@@ -4,9 +4,12 @@
 // guard catches every submit and link click in its own preview, says where
 // it would have gone, and leaves the other examples and the page alone. The
 // server renders the example inert, so nothing in it acts before the guard
-// listens; the guard lets go of it once it does.
+// listens; the guard lets go of it once it does. A Ctrl or ⌘ press inside
+// the preview stays the example's and the browser's, not the page's.
 import { clientEntry, css, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
+
+import { keepShortcutFromPage } from './page-keys.ts'
 
 const statusStyles = css({
   margin: 0,
@@ -45,8 +48,10 @@ export const ExampleGuard = clientEntry(import.meta.url, function ExampleGuard(h
   }
 
   let guard = ref((node, signal) => {
-    let preview = node.closest('[data-docs-preview]')
+    let preview = node.closest<HTMLElement>('[data-docs-preview]')
     if (!preview) return
+
+    preview.addEventListener('keydown', keepShortcutFromPage, { signal })
 
     preview.addEventListener(
       'submit',
