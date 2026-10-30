@@ -2296,7 +2296,8 @@
     "absent": [
       {
         "name": "chart",
-        "owner": "#22"
+        "owner": "#22",
+        "delivered": "#71"
       },
       {
         "name": "combobox",
