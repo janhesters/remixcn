@@ -20,6 +20,12 @@ export interface Lane {
   addedBy?: string
   /** Time limits that differ from `defaultLimits`, by Playwright project. */
   projectLimits?: Record<string, TimeLimits>
+  /**
+   * How long the lane may run before check stops it and fails it, so a test
+   * that never settles fails the lane, and CI keeps its diagnostics, before the
+   * job's own limit cancels everything.
+   */
+  deadlineMinutes?: number
 }
 
 /** A CI job's limits in minutes: the whole job, the browser install step, and the lane's own step. */
@@ -59,6 +65,9 @@ export const lanes: Lane[] = [
     // A slow Ubuntu mirror once took 16 min 27 s to install WebKit's system
     // libraries, and the passing suite took 5 min 45 s (#92).
     projectLimits: { webkit: { job: 40, install: 20, test: 12 } },
+    // The default 20-minute step leaves time to check and upload the diagnostics.
+    // WebKit's own 12-minute step limit ends its lane first.
+    deadlineMinutes: 15,
   },
   { name: 'components', script: 'check:components', checks: 'the catalog and browser-reachable imports' },
   { name: 'secrets', script: 'check:secrets', checks: 'no credentials in the repository' },
