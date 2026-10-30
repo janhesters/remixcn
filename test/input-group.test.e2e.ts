@@ -1,34 +1,47 @@
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
-import type { BrowserContext, BrowserContextOptions } from 'playwright'
+import type { BrowserContext, BrowserContextOptions, Page as BrowserPage } from 'playwright'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createInputGroupExamples } from './fixtures/input-group/server.tsx'
+import { createHold } from './held-entry.ts'
+import type { Hold } from './held-entry.ts'
 import { tags } from './html.ts'
 import { paintColors, toRgba } from './paint.ts'
+import { phase, probe, traceOnFailure, watchPage } from './phases.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was.
+const it = probe('input-group')
 
 interface OpenOptions {
   // off: the browser runs no script. never: scripting is on, but the page's scripts never load.
   javaScript?: 'on' | 'off' | 'never'
-  // Holds the page's entry module, and with it hydration, until this settles.
-  hold?: Promise<void>
+  // Holds the page's entry module, and with it hydration, until its release().
+  hold?: Hold
   // Answers the requests it takes, before the examples do.
   answer?: (request: Request) => Promise<Response> | undefined
+  // Labels the trace of the one context beside the page that the test exercises.
+  contextTrace?: string
 }
 
 // Pages open with reduced motion, so transitions take 0s and every read sees the final style.
-async function open(t: TestContext, { javaScript = 'on', hold, answer }: OpenOptions = {}) {
+async function open(t: TestContext, { javaScript = 'on', hold, answer, contextTrace }: OpenOptions = {}) {
+  phase(t, 'open: start')
+  // First, so its teardown keeps a failed test's trace before the page closes.
+  let trace = traceOnFailure(t)
   let examples = await createInputGroupExamples()
-  t.after(() => void examples.close())
+  t.after(() => examples.close())
 
   let server = await createTestServer((request) => answer?.(request) ?? examples.fetch(request))
   // The runner runs cleanups in the order they were added, and t.serve() adds the
   // close of its page and server. So the contexts a test opens beside that page
   // close first: a connection one keeps open would hold the server's close (#93).
   let contexts: BrowserContext[] = []
+  // Before the contexts' close, so its teardown keeps a failed test's trace of that context too.
+  let other = contextTrace ? traceOnFailure(t, { label: contextTrace }) : undefined
   t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = await t.serve(server)
   let browser = page.context().browser()!
@@ -38,6 +51,9 @@ async function open(t: TestContext, { javaScript = 'on', hold, answer }: OpenOpt
     return context
   }
   if (javaScript === 'off') page = await (await newContext({ javaScriptEnabled: false })).newPage()
+  // A page without JavaScript never answers the watchdog's checks.
+  page = watchPage(t, page, { watchdog: javaScript !== 'off' })
+  await trace.start(page)
 
   let errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -47,17 +63,17 @@ async function open(t: TestContext, { javaScript = 'on', hold, answer }: OpenOpt
       route.request().resourceType() === 'script' ? route.abort() : route.continue(),
     )
   }
-  if (hold) {
-    await page.route('**/entry.ts*', async (route) => {
-      await hold
-      await route.continue()
-    })
-  }
+  if (hold) await hold.attach(page, '**/entry.ts*')
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   // A held entry module also holds the load event, so such a page is read once it commits.
   await page.goto('/', { waitUntil: hold ? 'commit' : 'load' })
-  if (javaScript === 'on' && !hold) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server, errors, newContext }
+  phase(t, 'open: navigated')
+  if (javaScript === 'on' && !hold) {
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    phase(t, 'open: hydrated')
+  }
+  let traceContext = async (otherPage: BrowserPage) => other?.start(otherPage)
+  return { page, server, errors, newContext, traceContext }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -219,8 +235,9 @@ describe('Input Group and Input OTP examples', () => {
 
   it('pass them before the scripts run too', async (t) => {
     // axe runs as a script, so the server HTML is checked with the page's own modules held back.
-    let { newContext } = await open(t)
-    let before = await (await newContext()).newPage()
+    let { newContext, traceContext } = await open(t, { contextTrace: 'before' })
+    let before = watchPage(t, await (await newContext()).newPage(), { label: 'before' })
+    await traceContext(before)
     await before.route('**/assets/**', (route) =>
       route.request().resourceType() === 'stylesheet' ? route.continue() : route.abort(),
     )
@@ -604,15 +621,19 @@ describe('Input OTP', () => {
   })
 
   it('keeps a code typed before the page hydrates', async (t) => {
-    let release: () => void = () => {}
-    let { page, errors } = await open(t, { hold: new Promise<void>((resolve) => (release = resolve)) })
+    // Created before anything awaits, so its teardown settles the held entry even if the test fails first.
+    let hold = createHold(t, { record: (step) => phase(t, step) })
+    let { page, errors } = await open(t, { hold })
 
     await page.locator('#input-otp-demo-digits').click()
     await page.keyboard.type('1234')
+    phase(t, 'typed before hydration')
     assert.equal(await page.locator('html[data-ready]').count(), 0, 'the page has not hydrated yet')
-    release()
+    hold.release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    phase(t, 'hydrated')
     await page.waitForFunction(() => !document.querySelector('#input-otp-demo-digits')?.hasAttribute('data-pending'))
+    phase(t, 'pending input adopted')
 
     assert.equal(await page.locator('#input-otp-demo-digits').inputValue(), '1234')
     assert.equal(await slots(page, 'input-otp-demo-digits'), '1|2|3|4||')
