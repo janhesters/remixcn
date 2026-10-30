@@ -118,7 +118,9 @@
     "sidebar-examples": "node --import remix/node-tsx test/fixtures/sidebar/server.tsx",
     "capture:sidebar-examples": "node --import remix/node-tsx test/fixtures/sidebar/capture.ts",
     "combobox-examples": "node --import remix/node-tsx test/fixtures/combobox/server.tsx",
-    "capture:combobox-examples": "node --import remix/node-tsx test/fixtures/combobox/capture.ts"
+    "capture:combobox-examples": "node --import remix/node-tsx test/fixtures/combobox/capture.ts",
+    "chart-examples": "node --import remix/node-tsx test/fixtures/chart/server.tsx",
+    "capture:chart-examples": "node --import remix/node-tsx test/fixtures/chart/capture.ts"
   },
   "engines": {
     "node": ">=24.3.0"

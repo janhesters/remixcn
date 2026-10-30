@@ -467,7 +467,8 @@
         "react",
         "recharts"
       ],
-      "target": "registry/ui/chart.tsx"
+      "target": "registry/ui/chart.tsx",
+      "exampleTarget": "registry/examples/chart-example.tsx"
     },
     {
       "name": "checkbox",
