@@ -390,6 +390,14 @@ describe('Combobox examples', () => {
     )
     assert.equal(await page.getByRole('dialog', { name: 'Country' }).count(), 1)
     await page.keyboard.type('ja')
+    await page.waitForFunction(
+      () => {
+        let options = document.querySelectorAll('[data-example="In a popup"] [role="option"]')
+        return options.length === 1 && options[0].textContent?.trim() === 'Japan'
+      },
+      undefined,
+      { timeout: 5000 },
+    )
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
     await waitOpen(page, 'In a popup', false)
