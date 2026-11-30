@@ -128,6 +128,22 @@ const shots: Shot[] = [
     },
   },
   {
+    name: 'popup-keyboard-focus-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'In a popup',
+    async prepare(page) {
+      await page.locator('[data-example="In a popup"] [data-slot="combobox-trigger"]').focus()
+      await page.keyboard.press('Enter')
+      await waitOpen(page, 'In a popup')
+      await page.waitForFunction(
+        () => document.activeElement?.matches('[data-example="In a popup"] [data-slot="combobox-content"] input'),
+        undefined,
+        { timeout: 5000 },
+      )
+    },
+  },
+  {
     name: 'in-dialog-light',
     width: desktop,
     colorScheme: 'light',
