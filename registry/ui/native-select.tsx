@@ -123,6 +123,14 @@ const optionRule = css({ backgroundColor: 'Canvas', color: 'CanvasText' })
  */
 export function NativeSelect(handle: Handle<NativeSelectProps, SelectState>) {
   let controlledValues: readonly string[] | undefined
+  let element: HTMLSelectElement | undefined
+  let mounted = false
+  let rememberElement = ref<HTMLSelectElement>((node) => (element = node))
+
+  let showControlledValues = (select: HTMLSelectElement) => {
+    if (!controlledValues) return
+    for (let option of select.options) option.selected = controlledValues.includes(option.value)
+  }
 
   // The browser has already moved the choice when change fires. After the
   // owner's handlers ran, the options go back to the latest controlled value:
@@ -130,10 +138,7 @@ export function NativeSelect(handle: Handle<NativeSelectProps, SelectState>) {
   // declined is gone. Remix's own reflection covers only a single value.
   let restore = on<HTMLSelectElement, 'change'>('change', (event) => {
     let select = event.currentTarget
-    queueMicrotask(() => {
-      if (!controlledValues) return
-      for (let option of select.options) option.selected = controlledValues.includes(option.value)
-    })
+    queueMicrotask(() => showControlledValues(select))
   })
 
   return () => {
@@ -142,9 +147,24 @@ export function NativeSelect(handle: Handle<NativeSelectProps, SelectState>) {
     controlledValues = controlled ? list(value) : undefined
     handle.context.set({ values: list(controlled ? value : defaultValue), controlled })
 
+    // Since Remix 3.3, hydration keeps the options as the server rendered
+    // them, with a choice the user made before the script ran. A controlled
+    // select shows its owner's value instead.
+    if (!mounted && !onServer) {
+      mounted = true
+      handle.queueTask(() => {
+        if (element) showControlledValues(element)
+      })
+    }
+
     return (
       <div data-slot="native-select-wrapper" data-size={size} class={className} style={style} mix={[wrapperRule, mix]}>
-        <select data-slot="native-select" data-size={size} {...ariaStates(props)} mix={[selectRule, restore]}>
+        <select
+          data-slot="native-select"
+          data-size={size}
+          {...ariaStates(props)}
+          mix={[selectRule, rememberElement, restore]}
+        >
           {children}
         </select>
         <span data-slot="native-select-icon" aria-hidden="true" mix={iconRule}>
