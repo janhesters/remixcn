@@ -1183,6 +1183,9 @@ export function Calendar(handle: Handle<CalendarProps>) {
     }
     // A dropdown shows the month or year of its own grid: the first grid moves
     // so that grid shows the pick, then stays within the months it may reach.
+    // Each dropdown marks its option selected, so an older Remix 3 server
+    // writes the choice into the HTML, and takes the grid's month as its value,
+    // so Remix 3.3 shows it after hydrating a pick made before the script ran.
     let pick = (index: number, next: CivilDate) => setMonth(clampMonth(addMonths(next, -index)))
 
     let caption = (month: CivilDate, index: number) => {
@@ -1201,6 +1204,7 @@ export function Calendar(handle: Handle<CalendarProps>) {
             <select
               data-slot="calendar-dropdown"
               aria-label={labels.month}
+              value={String(shownMonth)}
               disabled={allDisabled || disableNavigation}
               mix={[
                 dropdownStyles,
@@ -1234,6 +1238,7 @@ export function Calendar(handle: Handle<CalendarProps>) {
             <select
               data-slot="calendar-dropdown"
               aria-label={labels.year}
+              value={String(shownYear)}
               disabled={allDisabled || disableNavigation}
               mix={[
                 dropdownStyles,
