@@ -206,6 +206,79 @@ function MultipleFrameworks(handle: Handle<Partial<Omit<ComboboxMultipleProps<st
   )
 }
 
+/**
+ * Opens a combobox with its search in the popup from a trigger scrolled out of view in its box, so
+ * positioning holds the open popup hidden. `reveal` scrolls the trigger into view and lets the
+ * positioning show the popup again, with no render of the combobox after it.
+ */
+async function openWithHiddenAnchor(t: TestContext) {
+  let hide = () => {}
+  function Scrolled(handle: Handle) {
+    let shown = true
+    hide = () => {
+      shown = false
+      void handle.update()
+    }
+    return () => (
+      <>
+        <button type="button" data-other>
+          Other
+        </button>
+        <div data-scroller style="block-size: 3rem; overflow: auto;">
+          <div style="block-size: 12rem;" />
+          {shown ? (
+            <Combobox name="framework" items={frameworks}>
+              <ComboboxTrigger aria-label="Framework">
+                <ComboboxValue placeholder="Select a framework" />
+              </ComboboxTrigger>
+              <ComboboxContent>
+                <ComboboxInput showTrigger={false} placeholder="Search" aria-label="Search frameworks" />
+                <ComboboxEmpty>No items found.</ComboboxEmpty>
+                <ComboboxList>{(entry: string) => <ComboboxItem value={entry}>{entry}</ComboboxItem>}</ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+          ) : null}
+          <div style="block-size: 12rem;" />
+        </div>
+      </>
+    )
+  }
+  let { container } = mount(t, <Scrolled />)
+  await settle()
+  let trigger = container.querySelector<HTMLButtonElement>('[data-slot="combobox-trigger"]')!
+  let scroller = container.querySelector<HTMLElement>('[data-scroller]')!
+  let other = container.querySelector<HTMLButtonElement>('[data-other]')!
+  let { input, content } = parts(container)
+
+  trigger.focus({ preventScroll: true })
+  assert.equal(scroller.scrollTop, 0)
+  await key(trigger, 'ArrowDown')
+  assert.ok(isOpen(content))
+  assert.ok(content.hasAttribute('data-anchor-hidden'), 'positioning hides the popup of a trigger out of view')
+  assert.equal(getComputedStyle(content).visibility, 'hidden')
+  assert.equal(document.activeElement, trigger, 'a hidden search can’t take focus')
+
+  let calls = 0
+  let focus = input.focus
+  input.focus = function (this: HTMLInputElement, options?: FocusOptions) {
+    calls++
+    focus.call(this, options)
+  }
+
+  return {
+    trigger,
+    input,
+    content,
+    other,
+    hide,
+    focusCalls: () => calls,
+    async reveal() {
+      scroller.scrollTop += trigger.getBoundingClientRect().top - scroller.getBoundingClientRect().top
+      await settle()
+    },
+  }
+}
+
 function formValues(form: HTMLFormElement, name = 'framework') {
   return new FormData(form).getAll(name)
 }
@@ -1193,6 +1266,54 @@ describe('Combobox', () => {
     assert.equal(trigger.textContent?.trim(), 'Remix')
     assert.equal(document.activeElement, trigger)
     assert.equal(input.value, '', 'the search starts over next time')
+  })
+
+  it('moves focus to the search once positioning shows a popup it hid at first', async (t) => {
+    let opened = await openWithHiddenAnchor(t)
+    let { trigger, input, content } = opened
+
+    await opened.reveal()
+    assert.equal(content.hasAttribute('data-anchor-hidden'), false)
+    assert.equal(getComputedStyle(content).visibility, 'visible')
+    assert.equal(document.activeElement, input, 'the search takes focus once the popup shows')
+    await type(input, 'rem')
+    await key(input, 'ArrowDown')
+    await key(input, 'Enter')
+    await wait(10)
+    assert.equal(isOpen(content), false)
+    assert.equal(trigger.textContent?.trim(), 'Remix')
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it('drops a pending focus move when the popup closes before it shows', async (t) => {
+    let opened = await openWithHiddenAnchor(t)
+    let { trigger, content } = opened
+
+    await key(trigger, 'Escape')
+    assert.equal(isOpen(content), false)
+    await opened.reveal()
+    assert.equal(opened.focusCalls(), 0, 'the closed popup’s search never takes focus')
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it('drops a pending focus move when the popup goes away before it shows', async (t) => {
+    let opened = await openWithHiddenAnchor(t)
+
+    opened.hide()
+    await settle()
+    assert.equal(opened.content.isConnected, false)
+    await opened.reveal()
+    assert.equal(opened.focusCalls(), 0, 'the removed popup’s search never takes focus')
+    assert.equal(opened.input.contains(document.activeElement), false)
+  })
+
+  it('leaves focus on the control you moved to while the popup was still hidden', async (t) => {
+    let opened = await openWithHiddenAnchor(t)
+
+    opened.other.focus()
+    await opened.reveal()
+    assert.equal(opened.focusCalls(), 0, 'the search never takes focus once you moved on')
+    assert.equal(document.activeElement, opened.other)
   })
 
   it('renders groups through a collection and names each by its label', async (t) => {

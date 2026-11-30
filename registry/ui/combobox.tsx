@@ -2051,6 +2051,55 @@ export function ComboboxContent(handle: Handle<ComboboxContentProps, ContentApi>
     }, announceDelay)
   }
 
+  // The search's focus handoff for this opening, while positioning still hides the popup.
+  let handoff: { popup: HTMLElement; stop: () => void } | null = null
+  handle.signal.addEventListener('abort', () => stopHandoff())
+
+  function stopHandoff(popup?: HTMLElement) {
+    if (!handoff || (popup && handoff.popup !== popup)) return
+    handoff.stop()
+    handoff = null
+  }
+
+  /**
+   * Focuses the search in the open popup while focus is still on the opener or nowhere. Says
+   * whether the handoff is over: focus landed, or the popup, its search or the user moved on.
+   */
+  function focusSearch(popup: HTMLElement) {
+    let input = api.input
+    if (!api.open || api.popup !== popup || !popup.isConnected || !popup.matches(':popover-open')) return true
+    if (!api.inputInPopup || !input || !popup.contains(input)) return true
+    let document = popup.ownerDocument
+    let active = document.activeElement
+    if (active === input) return true
+    if (active && active !== document.body && !api.trigger?.contains(active)) return true
+    if (popup.hasAttribute('data-anchor-hidden')) return false
+    input.focus({ preventScroll: true })
+    return document.activeElement === input
+  }
+
+  /** Moves focus to the search now, or once positioning shows the popup it hides. */
+  function handOffFocus(popup: HTMLElement) {
+    if (focusSearch(popup)) return stopHandoff()
+    if (handoff?.popup === popup) return
+    stopHandoff()
+    let view = popup.ownerDocument.defaultView
+    if (!view) return
+    let retry = () => {
+      if (focusSearch(popup)) stopHandoff(popup)
+    }
+    let observer = new view.MutationObserver(retry)
+    observer.observe(popup, { attributes: true, attributeFilter: ['data-anchor-hidden', 'style'] })
+    popup.addEventListener('toggle', retry)
+    handoff = {
+      popup,
+      stop: () => {
+        observer.disconnect()
+        popup.removeEventListener('toggle', retry)
+      },
+    }
+  }
+
   function resolveAnchor(anchor: ComboboxContentProps['anchor']): Element | null {
     if (anchor === undefined || anchor === null) return api.anchor()
     if (typeof anchor === 'function') return anchor()
@@ -2123,6 +2172,7 @@ export function ComboboxContent(handle: Handle<ComboboxContentProps, ContentApi>
             let popup = node as HTMLElement
             api.popup = popup
             signal.addEventListener('abort', () => {
+              stopHandoff(popup)
               if (api.popup === popup) api.popup = null
             })
           }),
@@ -2144,11 +2194,9 @@ export function ComboboxContent(handle: Handle<ComboboxContentProps, ContentApi>
             })
           }),
           afterMixins(() => {
-            if (!open) return
+            if (!open) return stopHandoff()
             // A search in the popup takes focus once the popup shows.
-            if (api.inputInPopup && api.input && api.input.ownerDocument.activeElement !== api.input) {
-              api.input.focus({ preventScroll: true })
-            }
+            if (api.inputInPopup && api.popup) handOffFocus(api.popup)
             api.revealHighlighted()
           }),
         ]}
