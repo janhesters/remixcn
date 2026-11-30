@@ -39,7 +39,7 @@ before(async () => {
   buildRegistryFolder({
     root: join(root, 'test/fixtures/registries/installable'),
     out: join(scratch, 'r'),
-    remix: '3.0.0',
+    remix: '3.3.0',
   })
   registry = await serveRegistry(join(scratch, 'r'), '/remixcn/r/')
 

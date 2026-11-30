@@ -41,7 +41,7 @@ export const page: DocsPage = {
       <Section {...sections.needs}>
         <List>
           <li>
-            A Remix 3 app with <Code>remix@3.0.0</Code>, such as one from <Code>npx remix new</Code>.
+            A Remix 3 app, such as one from <Code>npx remix new</Code>. RemixCN is tested with <Code>remix@3.3.0</Code>.
           </li>
           <li>Node 24.3 or later to run the command line.</li>
           <li>Nothing else: the components add no npm package.</li>

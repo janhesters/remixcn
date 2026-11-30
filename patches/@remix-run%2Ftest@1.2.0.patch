@@ -1,35 +1,21 @@
-diff --git a/dist/app/client/entry.js b/dist/app/client/entry.js
-index ca5dca612b71f77188b75c2191fbea94a6341eda..cb6bbeac64b669f59c880485715c9c38dcf46771 100644
---- a/dist/app/client/entry.js
-+++ b/dist/app/client/entry.js
-@@ -175,6 +175,9 @@ function runInIframe(testFile, only) {
-         iframe.width = Math.max(parentBody?.scrollWidth ?? 0, 800).toString();
-         iframe.height = Math.max(Math.round((parentBody?.scrollHeight ?? 0) / 2), 400).toString();
-         document.body.appendChild(iframe);
-+        // RemixCN patch: keep the running file's frame in the window as the
-+        // results above it grow. Engines throttle animation frames outside it.
-+        iframe.scrollIntoView({ block: 'start', inline: 'nearest' });
-         function onMessage(event) {
-             if (event.source !== iframe.contentWindow)
-                 return;
 diff --git a/dist/lib/context.js b/dist/lib/context.js
-index a1f31bba577b470f37dc3aabaf36169a54dba3bc..6a490481957d58f76af2d0305c72dba21717e0ba 100644
+index d43005347e07a71a4cd54941caaedebac07eee52..cb5bbfbd35bc47b58df25c3bfebac68ada4ce969 100644
 --- a/dist/lib/context.js
 +++ b/dist/lib/context.js
-@@ -1,24 +1,47 @@
- import { createFakeTimers } from './fake-timers.js';
- import { mock } from './mock.js';
+@@ -2,8 +2,28 @@ import { createFakeTimers } from './fake-timers.js';
+ import { createMockTracker } from './mock.js';
+ import { waitFor } from './wait-for.js';
  export function createTestContext(options) {
 +    // RemixCN patch: each cleanup keeps a label, so a stalled one can be named,
 +    // and the servers t.serve() took and its cleanups didn't close can be
 +    // released without them. Each server closes once: a release waits for a
 +    // close its cleanup started. Once released, a t.serve() call that resumes
 +    // closes what it opened. A beforeStep that throws keeps the rest from
-+    // starting. The restores of t.mock.method() and t.useFakeTimers() keep their
-+    // place in the queue and run once: a release runs those a stalled cleanup
-+    // kept from running, so the next test starts with the original methods and
-+    // real timers.
++    // starting. The restores of t.mock keep their place in the queue and run
++    // once: a release runs those a stalled cleanup kept from running, so the
++    // next test starts with the original methods.
      let cleanups = [];
+     let mockCleanups = [];
 +    let openServers = new Map();
 +    let pendingRestores = new Set();
 +    let runnerRestore = (restore) => {
@@ -42,33 +28,23 @@ index a1f31bba577b470f37dc3aabaf36169a54dba3bc..6a490481957d58f76af2d0305c72dba2
 +    };
 +    let released = false;
 +    let afterCount = 0;
-     let testContext = {
-         signal: options?.signal ?? new AbortController().signal,
-         mock: {
-             fn: mock.fn,
-             method(obj, methodName, impl) {
-                 let mockFn = mock.method(obj, methodName, impl);
--                if (mockFn.mock.restore)
--                    cleanups.push(mockFn.mock.restore);
-+                if (mockFn.mock.restore) {
-+                    cleanups.push({ label: 't.mock.method() restore', fn: runnerRestore(mockFn.mock.restore) });
-+                }
-                 return mockFn;
-             },
+     let lifetime = new AbortController();
+     let fakeTimers;
+     let closed = false;
+@@ -27,9 +47,10 @@ export function createTestContext(options) {
+         waitFor(condition, options) {
+             return waitFor(condition, options, pollingSignal);
          },
+-        mock: createMockTracker((restore) => mockCleanups.push(restore), (restore) => cleanups.push(restore)),
++        mock: createMockTracker((restore) => mockCleanups.push(runnerRestore(restore)), (restore) => cleanups.push({ label: 't.mock restore', fn: runnerRestore(restore) })),
          after(fn) {
 -            cleanups.push(fn);
 +            afterCount++;
 +            cleanups.push({ label: `t.after() callback ${afterCount}`, fn });
          },
-         useFakeTimers() {
-             let timers = createFakeTimers();
--            cleanups.push(timers.restore);
-+            cleanups.push({ label: 't.useFakeTimers() restore', fn: runnerRestore(timers.restore) });
-             return timers;
-         },
-         async serve(server) {
-@@ -26,10 +49,21 @@ export function createTestContext(options) {
+         useFakeTimers(options) {
+             if (closed || signal.aborted)
+@@ -48,10 +69,21 @@ export function createTestContext(options) {
              if (!e2e) {
                  throw new Error('t.serve() is only available in E2E test suites');
              }
@@ -90,7 +66,7 @@ index a1f31bba577b470f37dc3aabaf36169a54dba3bc..6a490481957d58f76af2d0305c72dba2
              if (e2e.playwrightPageOptions?.navigationTimeout != null) {
                  page.setDefaultNavigationTimeout(e2e.playwrightPageOptions.navigationTimeout);
              }
-@@ -39,29 +73,45 @@ export function createTestContext(options) {
+@@ -61,31 +93,40 @@ export function createTestContext(options) {
              let coverageEnabled = e2e.coverage && e2e.browser.browserType().name() === 'chromium';
              if (coverageEnabled) {
                  await page.coverage.startJSCoverage({ resetOnNavigation: false });
@@ -132,38 +108,59 @@ index a1f31bba577b470f37dc3aabaf36169a54dba3bc..6a490481957d58f76af2d0305c72dba2
      return {
          testContext,
 -        async cleanup() {
--            for (let fn of cleanups)
 +        async cleanup(onStep, beforeStep) {
+             lifetime.abort();
+             closeTimers();
+             timerSignal.removeEventListener('abort', closeTimers);
+             let errors = timerErrors.splice(0);
+-            for (let fn of cleanups) {
 +            for (let { label, fn } of cleanups) {
 +                beforeStep?.();
 +                onStep?.(label);
-                 await fn();
-+            }
+                 try {
+                     await fn();
+                 }
+@@ -95,6 +136,8 @@ export function createTestContext(options) {
+             }
              cleanups.length = 0;
+             while (mockCleanups.length > 0) {
++                beforeStep?.();
++                onStep?.('t.mock restore');
+                 try {
+                     mockCleanups.pop()?.();
+                 }
+@@ -110,5 +153,16 @@ export function createTestContext(options) {
+                     .join('\n'));
+             }
          },
 +        async release() {
 +            released = true;
++            closeTimers();
++            let reversed = new Set(mockCleanups);
 +            for (let restore of pendingRestores)
-+                restore();
++                if (!reversed.has(restore))
++                    restore();
++            while (mockCleanups.length > 0)
++                mockCleanups.pop()?.();
 +            await Promise.all([...openServers.values()].map((close) => close()));
 +        },
      };
  }
 diff --git a/dist/lib/executor.js b/dist/lib/executor.js
-index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050ae333469e 100644
+index 6f2a77eb3021d6e9d2ca1397fbd1db2e10a8c23b..80cc9b985483f7d5ee39f0fdeb42248289b91c37 100644
 --- a/dist/lib/executor.js
 +++ b/dist/lib/executor.js
-@@ -1,4 +1,9 @@
- import { createTestContext } from './context.js';
+@@ -2,6 +2,9 @@ import { createTestContext } from './context.js';
+ // Test code may replace global timers before hooks or subsequent deadlines run.
+ const realSetTimeout = globalThis.setTimeout.bind(globalThis);
+ const realClearTimeout = globalThis.clearTimeout.bind(globalThis);
 +// RemixCN patch: deadlines count runner time, so a test that fakes timers or
 +// pauses a browser clock can't stop them.
-+const runnerSetTimeout = globalThis.setTimeout;
-+const runnerClearTimeout = globalThis.clearTimeout;
 +const runnerNow = performance.now.bind(performance);
  export async function runTests(options) {
      let suites = getRegisteredSuites();
      let e2eCoverageEntries = [];
-@@ -30,6 +35,11 @@ export async function runTests(options) {
+@@ -33,6 +36,11 @@ export async function runTests(options) {
              break;
      }
      let hasOnly = hasOnlyPatterns || hasOnlySuites || hasOnlyTests;
@@ -175,7 +172,7 @@ index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050a
      for (let suite of suites) {
          let suiteHasOnlyTests = suite.tests.some((test) => test.only);
          // If any suite or test uses .only, skip suites that do not contain focused work
-@@ -54,10 +64,18 @@ export async function runTests(options) {
+@@ -57,10 +65,18 @@ export async function runTests(options) {
              }
              continue;
          }
@@ -195,7 +192,7 @@ index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050a
              }
              catch (error) {
                  results.tests.push(createFailedHookResult('beforeAll', suite.name, error, performance.now() - startTime));
-@@ -66,6 +84,11 @@ export async function runTests(options) {
+@@ -69,6 +85,11 @@ export async function runTests(options) {
              }
          }
          for (let test of suite.tests) {
@@ -207,14 +204,11 @@ index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050a
              // If any suite or test uses .only, skip tests that are not focused
              if (hasOnly && !suite.only && !test.only) {
                  results.tests.push(createPendingResult(test.name, suite.name, 'skipped'));
-@@ -87,37 +110,79 @@ export async function runTests(options) {
-             };
-             let testError;
-             let afterEachError;
-+            let cleanupError;
+@@ -93,40 +114,81 @@ export async function runTests(options) {
+             let cleanupError;
              let testFailed = false;
              let afterEachFailed = false;
-+            let cleanupFailed = false;
++            let teardownError;
 +            let releaseError;
 +            let fullName = getFullTestName(suite.name, test.name);
              let testAbortController = new AbortController();
@@ -244,13 +238,24 @@ index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050a
                  testError = error;
              }
              finally {
--                await cleanup();
+-                try {
+-                    await cleanup();
+-                }
+-                catch (error) {
+-                    cleanupError = createHookFailure('cleanup', error);
+-                }
 -                if (suite.afterEach) {
 +                let phase = 'cleanup';
 +                let onStep = (label) => (phase = label);
 +                let guard = createTeardownGuard(deadlines?.cleanup, (ms) => createDeadlineError(file, fullName, phase, ms));
 +                let teardown = () => guard.settle(async () => {
-+                    await cleanup(onStep, guard.check);
++                    try {
++                        await cleanup(onStep, guard.check);
++                    }
++                    catch (error) {
++                        guard.check();
++                        cleanupError = createHookFailure('cleanup', error);
++                    }
 +                    if (suite.afterEach) {
 +                        try {
 +                            await runLifecycleHooks('afterEach', suite.afterEach, undefined, undefined, true, guardStep(guard, onStep));
@@ -264,9 +269,9 @@ index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050a
 +                });
 +                if (deadlines) {
 +                    // RemixCN patch: cleanups and teardown hooks share one deadline. When
-+                    // one stalls or throws, the test reports it after its own failure,
-+                    // and the runner stops waiting on the rest. Once the deadline passes,
-+                    // its guard keeps the rest from starting, also when the stalled one
++                    // one stalls, the test reports it after its own failure, and the
++                    // runner stops waiting on the rest. Once the deadline passes, its
++                    // guard keeps the rest from starting, also when the stalled one
 +                    // resumes while the next test runs, or the deadline's timer is late.
                      try {
 -                        await runLifecycleHooks('afterEach', suite.afterEach, undefined, undefined, true);
@@ -275,8 +280,7 @@ index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050a
                      catch (error) {
 -                        afterEachFailed = true;
 -                        afterEachError = error;
-+                        cleanupFailed = true;
-+                        cleanupError = isDeadlineError(error) ? error : createHookFailure(phase, error);
++                        teardownError = isDeadlineError(error) ? error : createHookFailure(phase, error);
                      }
 +                    // Then the runner closes what the test still holds, such as the
 +                    // contexts it opened, or a server it gave t.serve() before a deadline
@@ -290,15 +294,15 @@ index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050a
 +                else {
 +                    await teardown();
                  }
--                if (testFailed || afterEachFailed) {
-+                if (testFailed || afterEachFailed || cleanupFailed || releaseError) {
+-                if (testFailed || cleanupError || afterEachFailed) {
++                if (testFailed || cleanupError || teardownError || afterEachFailed || releaseError) {
                      result.status = 'failed';
--                    result.error = createTestError(testFailed ? testError : undefined, afterEachFailed ? createHookFailure('afterEach', afterEachError) : undefined);
-+                    result.error = createTestError(testFailed ? testError : undefined, cleanupFailed ? cleanupError : undefined, afterEachFailed ? createHookFailure('afterEach', afterEachError) : undefined, releaseError);
+-                    result.error = createTestError(testFailed ? testError : undefined, cleanupError, afterEachFailed ? createHookFailure('afterEach', afterEachError) : undefined);
++                    result.error = createTestError(testFailed ? testError : undefined, cleanupError, teardownError, afterEachFailed ? createHookFailure('afterEach', afterEachError) : undefined, releaseError);
                      results.failed++;
                  }
                  else {
-@@ -129,12 +194,22 @@ export async function runTests(options) {
+@@ -138,12 +200,22 @@ export async function runTests(options) {
          }
          if (suite.afterAll) {
              let startTime = performance.now();
@@ -322,7 +326,7 @@ index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050a
              }
          }
      }
-@@ -144,6 +219,9 @@ export async function runTests(options) {
+@@ -153,6 +225,9 @@ export async function runTests(options) {
      if (e2eCoverageEntries.length > 0) {
          results.e2eBrowserCoverageEntries = e2eCoverageEntries;
      }
@@ -332,7 +336,7 @@ index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050a
      return results;
  }
  function createE2EOptions(options, addE2ECoverageEntries) {
-@@ -201,10 +279,86 @@ function createPendingResult(name, suiteName, status, reason) {
+@@ -210,10 +285,86 @@ function createPendingResult(name, suiteName, status, reason) {
          result.reason = reason;
      return result;
  }
@@ -355,13 +359,13 @@ index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050a
 +function withinDeadline(run, ms, stalled, abortController) {
 +    let timeoutId;
 +    let deadline = new Promise((_, reject) => {
-+        timeoutId = runnerSetTimeout(() => {
++        timeoutId = realSetTimeout(() => {
 +            let error = stalled(ms);
 +            reject(error);
 +            abortController?.abort(error);
 +        }, ms);
 +    });
-+    return Promise.race([Promise.resolve().then(run), deadline]).finally(() => runnerClearTimeout(timeoutId));
++    return Promise.race([Promise.resolve().then(run), deadline]).finally(() => realClearTimeout(timeoutId));
 +}
 +function createTeardownGuard(ms, stalled) {
 +    let controller = new AbortController();
@@ -422,21 +426,6 @@ index 9fe0f226196b49fad958ab6cc2744561a9d4be57..8dc28ae50a5b191240951bcc437e050a
      }
  }
  async function runRunnable(label, fn, options, abortController, ...signals) {
-@@ -277,10 +431,12 @@ function createHookFailure(hookName, error) {
-     let cause = error instanceof Error ? error : new Error(String(error));
-     return new Error(`${hookName} failed: ${cause.message}`, { cause });
- }
--function createTestError(primaryError, secondaryError = undefined) {
-+function createTestError(primaryError, ...secondaryErrors) {
-     let message = primaryError !== undefined ? getErrorMessage(primaryError) : undefined;
-     let stack = primaryError instanceof Error ? primaryError.stack : undefined;
--    if (secondaryError) {
-+    for (let secondaryError of secondaryErrors) {
-+        if (!secondaryError)
-+            continue;
-         message = message ? `${message}\n${secondaryError.message}` : secondaryError.message;
-         stack =
-             stack && secondaryError.stack
 diff --git a/dist/lib/worker-e2e-file.js b/dist/lib/worker-e2e-file.js
 index 234b917adde69b5a2f81bbcc7c50acd18d590641..f57b7a59531cf6b5ed6f569cf118f5ffe64a6782 100644
 --- a/dist/lib/worker-e2e-file.js
@@ -546,13 +535,13 @@ index 234b917adde69b5a2f81bbcc7c50acd18d590641..f57b7a59531cf6b5ed6f569cf118f5ff
      if (!isRecord(value) || typeof value.file !== 'string') {
          throw new Error('Invalid E2E test worker data');
 diff --git a/dist/lib/worker-process.js b/dist/lib/worker-process.js
-index e13bfd28ee32514de3b25fd6d27663ca61f4ca01..65fd69ea12cb1ad06b29526ded854c85a6e3ff76 100644
+index 27dbda3f0e77e203d451ceea41615889ef48135c..a117c84cda244fcfc0d88e679be7561fbb97c9be 100644
 --- a/dist/lib/worker-process.js
 +++ b/dist/lib/worker-process.js
 @@ -1,9 +1,17 @@
 +import * as path from 'node:path';
 +import { fileURLToPath } from 'node:url';
- import { runServerTestFile } from './worker-server.js';
+ import { isRecord, runServerTestFile } from './worker-server.js';
  import { createFailedResults } from './worker-results.js';
  const workerData = await readWorkerData();
  const results = await runWorkerProcessFile(workerData);
@@ -567,7 +556,7 @@ index e13bfd28ee32514de3b25fd6d27663ca61f4ca01..65fd69ea12cb1ad06b29526ded854c85
  }
  if (process.connected) {
      process.disconnect();
-@@ -51,6 +59,11 @@ async function sendResults(results) {
+@@ -51,3 +59,8 @@ async function sendResults(results) {
          send(results, undefined, undefined, (error) => (error ? reject(error) : resolve()));
      });
  }
@@ -576,28 +565,11 @@ index e13bfd28ee32514de3b25fd6d27663ca61f4ca01..65fd69ea12cb1ad06b29526ded854c85
 +        ? path.relative(process.cwd(), fileURLToPath(value.file))
 +        : 'a test file';
 +}
- function isRecord(value) {
-     return typeof value === 'object' && value !== null;
- }
-diff --git a/src/app/client/entry.ts b/src/app/client/entry.ts
-index 36e671a959f3ddb206a2c394faa278a497d6a64a..0fe4f81a9946170ca7b3a0da450d2433529db5af 100644
---- a/src/app/client/entry.ts
-+++ b/src/app/client/entry.ts
-@@ -197,6 +197,9 @@ function runInIframe(
-     iframe.width = Math.max(parentBody?.scrollWidth ?? 0, 800).toString()
-     iframe.height = Math.max(Math.round((parentBody?.scrollHeight ?? 0) / 2), 400).toString()
-     document.body.appendChild(iframe)
-+    // RemixCN patch: keep the running file's frame in the window as the
-+    // results above it grow. Engines throttle animation frames outside it.
-+    iframe.scrollIntoView({ block: 'start', inline: 'nearest' })
- 
-     function onMessage(event: MessageEvent) {
-       if (event.source !== iframe.contentWindow) return
 diff --git a/src/lib/context.ts b/src/lib/context.ts
-index f8e014772a7d00065943b292348c037fe0b754de..40f5e3b94ede1fca5a71c08f94353a19694f72a2 100644
+index 9069ddfc7f8b8960444e47a95c7c734901e88d83..f4a14f20c87ef155b9bd3849db07a7b177905182 100644
 --- a/src/lib/context.ts
 +++ b/src/lib/context.ts
-@@ -107,9 +107,30 @@ export interface CreateTestContextE2EOptions {
+@@ -114,10 +114,30 @@ export interface CreateTestContextE2EOptions {
  
  export function createTestContext(options?: CreateTestContextOptions): {
    testContext: TestContext
@@ -611,11 +583,11 @@ index f8e014772a7d00065943b292348c037fe0b754de..40f5e3b94ede1fca5a71c08f94353a19
 +  // released without them. Each server closes once: a release waits for a
 +  // close its cleanup started. Once released, a t.serve() call that resumes
 +  // closes what it opened. A beforeStep that throws keeps the rest from
-+  // starting. The restores of t.mock.method() and t.useFakeTimers() keep their
-+  // place in the queue and run once: a release runs those a stalled cleanup
-+  // kept from running, so the next test starts with the original methods and
-+  // real timers.
++  // starting. The restores of t.mock keep their place in the queue and run
++  // once: a release runs those a stalled cleanup kept from running, so the
++  // next test starts with the original methods.
 +  let cleanups: Array<{ label: string; fn: () => void | Promise<void> }> = []
+   let mockCleanups: Array<() => void> = []
 +  let openServers = new Map<TestServer, () => Promise<void>>()
 +  let pendingRestores = new Set<() => void>()
 +  let runnerRestore = (restore: () => void) => {
@@ -627,33 +599,26 @@ index f8e014772a7d00065943b292348c037fe0b754de..40f5e3b94ede1fca5a71c08f94353a19
 +  }
 +  let released = false
 +  let afterCount = 0
- 
-   let testContext: TestContext = {
-     signal: options?.signal ?? new AbortController().signal,
-@@ -117,16 +138,19 @@ export function createTestContext(options?: CreateTestContextOptions): {
-       fn: mock.fn,
-       method(obj, methodName, impl) {
-         let mockFn = mock.method(obj, methodName, impl as any)
--        if (mockFn.mock.restore) cleanups.push(mockFn.mock.restore)
-+        if (mockFn.mock.restore) {
-+          cleanups.push({ label: 't.mock.method() restore', fn: runnerRestore(mockFn.mock.restore) })
-+        }
-         return mockFn
-       },
+   let lifetime = new AbortController()
+   let fakeTimers: FakeTimers | undefined
+   let closed = false
+@@ -144,11 +164,12 @@ export function createTestContext(options?: CreateTestContextOptions): {
+       return waitFor(condition, options, pollingSignal)
      },
+     mock: createMockTracker(
+-      (restore) => mockCleanups.push(restore),
+-      (restore) => cleanups.push(restore),
++      (restore) => mockCleanups.push(runnerRestore(restore)),
++      (restore) => cleanups.push({ label: 't.mock restore', fn: runnerRestore(restore) }),
+     ),
      after(fn) {
 -      cleanups.push(fn)
 +      afterCount++
 +      cleanups.push({ label: `t.after() callback ${afterCount}`, fn })
      },
-     useFakeTimers() {
-       let timers = createFakeTimers()
--      cleanups.push(timers.restore)
-+      cleanups.push({ label: 't.useFakeTimers() restore', fn: runnerRestore(timers.restore) })
-       return timers
-     },
-     async serve(server) {
-@@ -135,10 +159,21 @@ export function createTestContext(options?: CreateTestContextOptions): {
+     useFakeTimers(options) {
+       if (closed || signal.aborted) throw new Error('This test context has already finished')
+@@ -167,10 +188,21 @@ export function createTestContext(options?: CreateTestContextOptions): {
          throw new Error('t.serve() is only available in E2E test suites')
        }
  
@@ -675,7 +640,7 @@ index f8e014772a7d00065943b292348c037fe0b754de..40f5e3b94ede1fca5a71c08f94353a19
        if (e2e.playwrightPageOptions?.navigationTimeout != null) {
          page.setDefaultNavigationTimeout(e2e.playwrightPageOptions.navigationTimeout)
        }
-@@ -149,20 +184,27 @@ export function createTestContext(options?: CreateTestContextOptions): {
+@@ -181,20 +213,27 @@ export function createTestContext(options?: CreateTestContextOptions): {
        let coverageEnabled = e2e.coverage && e2e.browser.browserType().name() === 'chromium'
        if (coverageEnabled) {
          await page.coverage.startJSCoverage({ resetOnNavigation: false })
@@ -714,33 +679,52 @@ index f8e014772a7d00065943b292348c037fe0b754de..40f5e3b94ede1fca5a71c08f94353a19
        })
  
        return page
-@@ -171,10 +213,19 @@ export function createTestContext(options?: CreateTestContextOptions): {
+@@ -203,12 +242,14 @@ export function createTestContext(options?: CreateTestContextOptions): {
  
    return {
      testContext,
 -    async cleanup() {
--      for (let fn of cleanups) await fn()
 +    async cleanup(onStep, beforeStep) {
+       lifetime.abort()
+       closeTimers()
+       timerSignal.removeEventListener('abort', closeTimers)
+       let errors = timerErrors.splice(0)
+-      for (let fn of cleanups) {
 +      for (let { label, fn } of cleanups) {
 +        beforeStep?.()
 +        onStep?.(label)
-+        await fn()
-+      }
+         try {
+           await fn()
+         } catch (error) {
+@@ -217,6 +258,8 @@ export function createTestContext(options?: CreateTestContextOptions): {
+       }
        cleanups.length = 0
+       while (mockCleanups.length > 0) {
++        beforeStep?.()
++        onStep?.('t.mock restore')
+         try {
+           mockCleanups.pop()?.()
+         } catch (error) {
+@@ -233,6 +276,14 @@ export function createTestContext(options?: CreateTestContextOptions): {
+         )
+       }
      },
 +    async release() {
 +      released = true
-+      for (let restore of pendingRestores) restore()
++      closeTimers()
++      let reversed = new Set(mockCleanups)
++      for (let restore of pendingRestores) if (!reversed.has(restore)) restore()
++      while (mockCleanups.length > 0) mockCleanups.pop()?.()
 +      await Promise.all([...openServers.values()].map((close) => close()))
 +    },
    }
  }
  
 diff --git a/src/lib/executor.ts b/src/lib/executor.ts
-index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef3840627d0623d3 100644
+index 66e301b33f8f195937c551a4b7cfb2c833ac6062..d360be88f4f9e9260a6d67256656cba52e1dcdb2 100644
 --- a/src/lib/executor.ts
 +++ b/src/lib/executor.ts
-@@ -38,8 +38,30 @@ type RunTestsE2EOptions = Omit<CreateTestContextE2EOptions, 'addE2ECoverageEntri
+@@ -42,8 +42,28 @@ type RunTestsE2EOptions = Omit<CreateTestContextE2EOptions, 'addE2ECoverageEntri
  
  export interface RunTestsOptions extends Partial<RunTestsE2EOptions> {
    only?: SerializedOnlyPattern[]
@@ -764,14 +748,12 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
 +
 +// RemixCN patch: deadlines count runner time, so a test that fakes timers or
 +// pauses a browser clock can't stop them.
-+const runnerSetTimeout = globalThis.setTimeout
-+const runnerClearTimeout = globalThis.clearTimeout
 +const runnerNow = performance.now.bind(performance)
 +
  export async function runTests(options?: RunTestsOptions): Promise<TestResults> {
    let suites = getRegisteredSuites()
    let e2eCoverageEntries: Array<{ entries: V8CoverageEntry[]; baseUrl: string }> = []
-@@ -76,6 +98,11 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
+@@ -80,6 +100,11 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
    }
  
    let hasOnly = hasOnlyPatterns || hasOnlySuites || hasOnlyTests
@@ -783,7 +765,7 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
  
    for (let suite of suites) {
      let suiteHasOnlyTests = suite.tests.some((test) => test.only)
-@@ -104,10 +131,29 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
+@@ -108,10 +133,29 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
        continue
      }
  
@@ -814,7 +796,7 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
        } catch (error) {
          results.tests.push(
            createFailedHookResult('beforeAll', suite.name, error, performance.now() - startTime),
-@@ -118,6 +164,12 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
+@@ -122,6 +166,12 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
      }
  
      for (let test of suite.tests) {
@@ -827,14 +809,11 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
        // If any suite or test uses .only, skip tests that are not focused
        if (hasOnly && !suite.only && !test.only) {
          results.tests.push(createPendingResult(test.name, suite.name, 'skipped'))
-@@ -148,46 +200,123 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
-       }
-       let testError: unknown
-       let afterEachError: unknown
-+      let cleanupError: unknown
+@@ -155,49 +205,125 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
+       let cleanupError: Error | undefined
        let testFailed = false
        let afterEachFailed = false
-+      let cleanupFailed = false
++      let teardownError: Error | undefined
 +      let releaseError: Error | undefined
 +      let fullName = getFullTestName(suite.name, test.name)
  
@@ -890,7 +869,11 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
          testFailed = true
          testError = error
        } finally {
--        await cleanup()
+-        try {
+-          await cleanup()
+-        } catch (error) {
+-          cleanupError = createHookFailure('cleanup', error)
+-        }
 -        if (suite.afterEach) {
 +        let phase = 'cleanup'
 +        let onStep = (label: string) => (phase = label)
@@ -899,7 +882,12 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
 +        )
 +        let teardown = () =>
 +          guard.settle(async () => {
-+            await cleanup(onStep, guard.check)
++            try {
++              await cleanup(onStep, guard.check)
++            } catch (error) {
++              guard.check()
++              cleanupError = createHookFailure('cleanup', error)
++            }
 +            if (suite.afterEach) {
 +              try {
 +                await runLifecycleHooks(
@@ -920,9 +908,9 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
 +
 +        if (deadlines) {
 +          // RemixCN patch: cleanups and teardown hooks share one deadline. When
-+          // one stalls or throws, the test reports it after its own failure,
-+          // and the runner stops waiting on the rest. Once the deadline passes,
-+          // its guard keeps the rest from starting, also when the stalled one
++          // one stalls, the test reports it after its own failure, and the
++          // runner stops waiting on the rest. Once the deadline passes, its
++          // guard keeps the rest from starting, also when the stalled one
 +          // resumes while the next test runs, or the deadline's timer is late.
            try {
 -            await runLifecycleHooks('afterEach', suite.afterEach, undefined, undefined, true)
@@ -935,8 +923,7 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
            } catch (error) {
 -            afterEachFailed = true
 -            afterEachError = error
-+            cleanupFailed = true
-+            cleanupError = isDeadlineError(error) ? error : createHookFailure(phase, error)
++            teardownError = isDeadlineError(error) ? (error as Error) : createHookFailure(phase, error)
 +          }
 +          // Then the runner closes what the test still holds, such as the
 +          // contexts it opened, or a server it gave t.serve() before a deadline
@@ -955,18 +942,19 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
 +          await teardown()
          }
  
--        if (testFailed || afterEachFailed) {
-+        if (testFailed || afterEachFailed || cleanupFailed || releaseError) {
+-        if (testFailed || cleanupError || afterEachFailed) {
++        if (testFailed || cleanupError || teardownError || afterEachFailed || releaseError) {
            result.status = 'failed'
            result.error = createTestError(
              testFailed ? testError : undefined,
-+            cleanupFailed ? (cleanupError as Error) : undefined,
+             cleanupError,
++            teardownError,
              afterEachFailed ? createHookFailure('afterEach', afterEachError) : undefined,
 +            releaseError,
            )
            results.failed++
          } else {
-@@ -201,13 +330,39 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
+@@ -211,13 +337,39 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
  
      if (suite.afterAll) {
        let startTime = performance.now()
@@ -1007,7 +995,7 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
        }
      }
    }
-@@ -220,6 +375,10 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
+@@ -230,6 +382,10 @@ export async function runTests(options?: RunTestsOptions): Promise<TestResults>
      results.e2eBrowserCoverageEntries = e2eCoverageEntries
    }
  
@@ -1018,7 +1006,7 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
    return results
  }
  
-@@ -307,10 +466,148 @@ async function runLifecycleHooks(
+@@ -317,10 +473,148 @@ async function runLifecycleHooks(
    abortController?: AbortController,
    inheritedSignal?: AbortSignal,
    reverse = false,
@@ -1064,14 +1052,14 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
 +): Promise<void> {
 +  let timeoutId: ReturnType<typeof setTimeout> | undefined
 +  let deadline = new Promise<never>((_, reject) => {
-+    timeoutId = runnerSetTimeout(() => {
++    timeoutId = realSetTimeout(() => {
 +      let error = stalled(ms)
 +      reject(error)
 +      abortController?.abort(error)
 +    }, ms)
 +  })
 +  return Promise.race([Promise.resolve().then(run), deadline]).finally(() =>
-+    runnerClearTimeout(timeoutId),
++    realClearTimeout(timeoutId),
 +  )
 +}
 +
@@ -1169,22 +1157,6 @@ index 0e65008f2b95420e4b28c0431cc05338efa8f654..565ef7f6cd9efcdb49897edeef384062
    }
  }
  
-@@ -407,12 +704,13 @@ function createHookFailure(hookName: string, error: unknown): Error {
- 
- function createTestError(
-   primaryError: unknown,
--  secondaryError: Error | undefined = undefined,
-+  ...secondaryErrors: Array<Error | undefined>
- ): TestResult['error'] {
-   let message = primaryError !== undefined ? getErrorMessage(primaryError) : undefined
-   let stack = primaryError instanceof Error ? primaryError.stack : undefined
- 
--  if (secondaryError) {
-+  for (let secondaryError of secondaryErrors) {
-+    if (!secondaryError) continue
-     message = message ? `${message}\n${secondaryError.message}` : secondaryError.message
-     stack =
-       stack && secondaryError.stack
 diff --git a/src/lib/reporters/results.ts b/src/lib/reporters/results.ts
 index c432ddeb959c52286136c3dae9d0aba298fb17d6..167cce1287c36ffeed5d6e5db0cb809844b87888 100644
 --- a/src/lib/reporters/results.ts
@@ -1330,14 +1302,14 @@ index 845271c7e1344f3c3aba3e5928a960f9931e756d..1ac9219bd7b9849b0e01ba538df00852
    if (!isRecord(value) || typeof value.file !== 'string') {
      throw new Error('Invalid E2E test worker data')
 diff --git a/src/lib/worker-process.ts b/src/lib/worker-process.ts
-index d9c85fdea62039e7f7f8590f00f8706506720729..8c347c159c178931e29578fcdcf2416ddb408928 100644
+index 6e38721e3de223d1e83345d7836154aa48e5a50f..92c869232d1c2c0fa4375240ef5ded5242df9bc1 100644
 --- a/src/lib/worker-process.ts
 +++ b/src/lib/worker-process.ts
 @@ -1,3 +1,5 @@
 +import * as path from 'node:path'
 +import { fileURLToPath } from 'node:url'
  import type { TestResults } from './reporters/results.ts'
- import { runServerTestFile } from './worker-server.ts'
+ import { isRecord, runServerTestFile } from './worker-server.ts'
  import { createFailedResults } from './worker-results.ts'
 @@ -8,6 +10,15 @@ const results = await runWorkerProcessFile(workerData)
  
@@ -1355,16 +1327,13 @@ index d9c85fdea62039e7f7f8590f00f8706506720729..8c347c159c178931e29578fcdcf2416d
  }
  
  if (process.connected) {
-@@ -66,6 +77,12 @@ async function sendResults(results: TestResults): Promise<void> {
+@@ -65,3 +76,9 @@ async function sendResults(results: TestResults): Promise<void> {
+     send(results, undefined, undefined, (error) => (error ? reject(error) : resolve()))
    })
  }
- 
++
 +function describeFile(value: unknown): string {
 +  return isRecord(value) && typeof value.file === 'string'
 +    ? path.relative(process.cwd(), fileURLToPath(value.file))
 +    : 'a test file'
 +}
-+
- function isRecord(value: unknown): value is Record<string, unknown> {
-   return typeof value === 'object' && value !== null
- }

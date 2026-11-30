@@ -480,7 +480,7 @@ describe('checkCliPackage', () => {
       files: ['src'],
       engines: { node: '>=22' },
       dependencies: { kleur: '4.1.5' },
-      peerDependencies: { remix: '3.0.0' },
+      peerDependencies: { remix: '3.3.0' },
     }
 
     assert.deepEqual(checkCliPackage(pkg, { engines: { node: '>=24.3.0' } }), [
@@ -518,11 +518,11 @@ describe('checkCliImport', () => {
 
 describe('checkBrowserPackage', () => {
   it('lets a browser package depend on remix only', () => {
-    assert.deepEqual(checkBrowserPackage({ name: '@remixcn/docs', dependencies: { remix: '3.0.0' } }), [])
+    assert.deepEqual(checkBrowserPackage({ name: '@remixcn/docs', dependencies: { remix: '3.3.0' } }), [])
   })
 
   it('reports any other runtime dependency', () => {
-    let pkg = { name: '@remixcn/docs', dependencies: { remix: '3.0.0', react: '19.2.0', tailwindcss: '4.1.0' } }
+    let pkg = { name: '@remixcn/docs', dependencies: { remix: '3.3.0', react: '19.2.0', tailwindcss: '4.1.0' } }
 
     assert.deepEqual(checkBrowserPackage(pkg), ['@remixcn/docs: dependencies may only list remix (react, tailwindcss)'])
   })

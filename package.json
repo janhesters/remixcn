@@ -112,11 +112,11 @@
     "oxlint": "1.90.0",
     "playwright": "1.64.1",
     "prettier": "3.9.10",
-    "remix": "3.0.0",
+    "remix": "3.3.0",
     "shadcn": "4.23.0",
     "typescript": "7.0.2"
   },
   "patchedDependencies": {
-    "@remix-run/test@1.0.0": "patches/@remix-run%2Ftest@1.0.0.patch"
+    "@remix-run/test@1.2.0": "patches/@remix-run%2Ftest@1.2.0.patch"
   }
 }

@@ -40,7 +40,7 @@ function app(files: Record<string, unknown>) {
 }
 
 function remixApp(extra: Record<string, unknown> = {}) {
-  return app({ 'package.json': { name: 'shop', type: 'module', dependencies: { remix: '3.0.0' } }, ...extra })
+  return app({ 'package.json': { name: 'shop', type: 'module', dependencies: { remix: '3.3.0' } }, ...extra })
 }
 
 function failure(run: () => unknown): CliError {
@@ -66,10 +66,16 @@ describe('checkRemixProject', () => {
     checkRemixProject(readProject(remixApp()))
   })
 
+  it('accepts an app on an earlier Remix 3 release', () => {
+    for (let remix of ['3.0.0', '^3.1.0']) {
+      checkRemixProject(readProject(remixApp({ 'package.json': { name: 'shop', dependencies: { remix } } })))
+    }
+  })
+
   it('prefers the installed remix version over the declared range', () => {
     let root = remixApp({
       'package.json': { name: 'shop', dependencies: { remix: 'latest' } },
-      'node_modules/remix/package.json': { name: 'remix', version: '3.0.0' },
+      'node_modules/remix/package.json': { name: 'remix', version: '3.3.0' },
     })
 
     checkRemixProject(readProject(root))
@@ -112,7 +118,7 @@ describe('resolveAlias', () => {
     let root = remixApp({
       'package.json': {
         name: 'shop',
-        dependencies: { remix: '3.0.0' },
+        dependencies: { remix: '3.3.0' },
         imports: { '#remixcn/ui/*': './app/ui/public/components/ui/*', '#app/*': { default: './app/*' } },
       },
       'tsconfig.json': { compilerOptions: { ...tsconfig.compilerOptions, paths: { '~/*': ['./app/*'] } } },
@@ -140,7 +146,7 @@ describe('resolveAlias', () => {
     let root = remixApp({
       'package.json': {
         name: 'shop',
-        dependencies: { remix: '3.0.0' },
+        dependencies: { remix: '3.3.0' },
         imports: { '#remixcn/*': './app/remixcn/*', '#remixcn/ui/*': './app/ui/public/ui/*' },
       },
     })
@@ -222,7 +228,7 @@ describe('components.json', () => {
     let root = remixApp({
       'package.json': {
         name: 'shop',
-        dependencies: { remix: '3.0.0' },
+        dependencies: { remix: '3.3.0' },
         imports: {
           '#remixcn/ui/*': './app/ui/public/components/ui/*',
           '#remixcn/lib/*': './app/ui/public/lib/*',

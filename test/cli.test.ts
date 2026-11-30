@@ -1,6 +1,6 @@
 // Checks the remixcn package as npm would ship it: packs packages/cli, runs
 // the packed executable against a fixture registry on a local host, and
-// proves that the Remix 3.0.0 app it sets up compiles and renders the component.
+// proves that the Remix 3.3.0 app it sets up compiles and renders the component.
 import { spawn, spawnSync } from 'node:child_process'
 import {
   copyFileSync,
@@ -56,7 +56,7 @@ describe('the packed remixcn executable', () => {
     return result
   }
 
-  /** Copies the Remix 3.0.0 consumer fixture next to the workspace's installed packages. */
+  /** Copies the Remix 3.3.0 consumer fixture next to the workspace's installed packages. */
   function createApp(name: string, config: Record<string, unknown>, registryUrl = registry.url) {
     let app = join(scratch, name)
     cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })

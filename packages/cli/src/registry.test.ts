@@ -407,7 +407,7 @@ describe('dependencyClosure', () => {
 })
 
 describe('buildRegistry', () => {
-  let remix = '3.0.0'
+  let remix = '3.3.0'
 
   it('writes the index and one payload per item, sorted by name', () => {
     let output = buildRegistry(makeSource(), { remix })
@@ -444,7 +444,7 @@ describe('buildRegistry', () => {
           content: "import { cx } from '#remixcn/lib/cx.ts'\n\nexport function Button() {}\n",
         },
       ],
-      meta: { remix: '3.0.0', license: 'MIT', source: `${shadcnFile}/ui/button.tsx` },
+      meta: { remix: '3.3.0', license: 'MIT', source: `${shadcnFile}/ui/button.tsx` },
     })
     assert.deepEqual(index.items[0].files, [
       { path: 'registry/ui/button.tsx', type: 'registry:ui', target: '@ui/button.tsx' },
@@ -454,7 +454,7 @@ describe('buildRegistry', () => {
   it('credits RemixCN without an upstream source on items outside the catalog', () => {
     let licensesPayload = JSON.parse(buildRegistry(makeSource(), { remix }).get('licenses.json') ?? '')
 
-    assert.deepEqual(licensesPayload.meta, { remix: '3.0.0', license: 'MIT' })
+    assert.deepEqual(licensesPayload.meta, { remix: '3.3.0', license: 'MIT' })
     assert.equal(licensesPayload.registryDependencies, undefined)
   })
 
