@@ -82,7 +82,7 @@ Keys during an input method composition belong to it: the search waits for the c
 | ArrowDown, ArrowUp on a chip | Open the list from the input |
 | Typing on a chip | Goes on in the input |
 
-With the search in a popup, the trigger opens the list with Enter, Space, ArrowDown and ArrowUp and moves focus to the search; a choice, Escape and Tab close it, and focus goes back to the trigger. Typing on the closed trigger of a single combobox chooses the next item that starts with the letters, as a native select does.
+With the search in a popup, the trigger opens the list with Enter, Space, ArrowDown and ArrowUp and moves focus to the search. While positioning still hides the popup, such as for a trigger scrolled out of view, focus moves once the popup shows, unless you moved it to another control first. A choice, Escape and Tab close it, and focus goes back to the trigger. Typing on the closed trigger of a single combobox chooses the next item that starts with the letters, as a native select does.
 
 ## API
 
