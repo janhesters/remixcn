@@ -132,6 +132,36 @@ describe('Calendar and Date Picker examples', () => {
     assert.ok(server.length > 20)
   })
 
+  for (let [label, choice] of [
+    ['Month', '11'],
+    ['Year', '2025'],
+  ] as const) {
+    it(`show the grid's month in the ${label.toLowerCase()} dropdown once it hydrates after an earlier pick`, async (t) => {
+      let examples = await createCalendarExamples()
+      t.after(() => void examples.close())
+      let page = await t.serve(await createTestServer(examples.fetch))
+      let release!: () => void
+      let held = new Promise<void>((resolve) => (release = resolve))
+      await page.route(/entry\.ts/, async (route) => {
+        await held
+        await route.continue()
+      })
+      // A module script holds DOMContentLoaded, so wait for the server's HTML instead.
+      await page.goto('/', { waitUntil: 'commit' })
+      let single = example(page, 'calendar-single')
+      let dropdown = single.locator(`select[aria-label="${label}"]`)
+      await dropdown.waitFor()
+
+      await dropdown.selectOption(choice)
+      release()
+      await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+
+      assert.equal(await single.locator('[data-slot="calendar-grid"]').getAttribute('aria-label'), 'October 2026')
+      assert.equal(await single.locator('select[aria-label="Month"]').inputValue(), '10')
+      assert.equal(await single.locator('select[aria-label="Year"]').inputValue(), '2026')
+    })
+  }
+
   for (let timezoneId of ['Pacific/Kiritimati', 'Pacific/Pago_Pago']) {
     it(`keep today and every picked day in a browser in ${timezoneId}`, async (t) => {
       let { page: unhydrated } = await open(t, { hydrate: false })
