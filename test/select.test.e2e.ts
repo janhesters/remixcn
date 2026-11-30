@@ -222,7 +222,8 @@ describe('Select examples', () => {
     await waitOpen(page, 'Groups')
     await page.keyboard.press('Tab')
     await waitOpen(page, 'Groups', false)
-    await page.waitForFunction(() => document.activeElement?.getAttribute('data-slot') === 'select-trigger')
+    // The select moves focus on in a later task, so focus on the Groups trigger is no answer yet.
+    await page.waitForFunction(() => !document.activeElement?.closest('[data-example="Groups"]'))
     assert.equal(await trigger(page, 'Icons').evaluate((element) => element === document.activeElement), true)
     assert.equal(await value(page, 'Groups'), 'Spinach')
     assert.equal(await page.locator('[inert]').count(), 0)
