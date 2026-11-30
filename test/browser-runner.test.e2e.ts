@@ -48,7 +48,7 @@ async function runFixtures(t: TestContext, names: string[]) {
 const runTimeout = { timeout: 120_000 }
 
 const frameChecks = [
-  'ok after a window of results > sits below the first window of the page',
+  'ok after a window of results > follows results that fill the window',
   'ok after a window of results > shows the whole frame in the window',
   'ok after a window of results > renders a control and gets 30 animation frames within 5 seconds',
 ]

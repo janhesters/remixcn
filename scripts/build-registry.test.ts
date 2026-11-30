@@ -77,7 +77,7 @@ describe('build:registry', () => {
     let theme = JSON.parse(readFileSync(join(out, 'theme.json'), 'utf8'))
     assert.equal(theme.files[0].content, readFileSync(join(fixture, 'registry/lib/theme.css'), 'utf8'))
     assert.deepEqual(theme.meta, {
-      remix: '3.0.0',
+      remix: '3.3.0',
       license: 'MIT',
       source:
         'https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/themes.ts',

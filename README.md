@@ -28,7 +28,7 @@ It installs no npm package, never replaces a file you changed without `--overwri
 
 ## Registry
 
-Once the site is live, the registry is at https://janhesters.github.io/remixcn/r/registry.json, and each item at `/remixcn/r/<name>.json`. It follows the registry and registry-item schemas of shadcn 4.23.0. Items install only source files: no npm packages, since your app already has `remix@3.0.0`. Every item also installs RemixCN's license and the license texts of the projects it adapts.
+Once the site is live, the registry is at https://janhesters.github.io/remixcn/r/registry.json, and each item at `/remixcn/r/<name>.json`. It follows the registry and registry-item schemas of shadcn 4.23.0. Items install only source files: no npm packages, since your app already has Remix 3. The registry is built and tested with `remix@3.3.0`. Every item also installs RemixCN's license and the license texts of the projects it adapts.
 
 `remixcn add` is the installer for Remix apps. shadcn's MCP server reads the `registries` map that `remixcn init` writes, so it lists, searches, and shows RemixCN items. shadcn's CLI can install them too. The tests check this setup with shadcn 4.23.0:
 

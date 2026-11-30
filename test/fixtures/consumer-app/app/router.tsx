@@ -8,7 +8,7 @@ import { createRouter } from 'remix/router'
 import { invoices } from './invoices.ts'
 import { Disclosure } from './public/disclosure.tsx'
 
-// A Remix 3.0.0 app as `remix new` sets it up, reduced to one page: the
+// A Remix 3.3.0 app as `remix new` sets it up, reduced to one page: the
 // end-to-end tests serve it locally and install components into it.
 let assets = createAssetServer({
   basePath: '/assets',

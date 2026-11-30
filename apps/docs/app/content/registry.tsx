@@ -32,9 +32,7 @@ export const page: DocsPage = {
       <Section {...sections.format}>
         <List>
           <li>Items follow the registry and registry-item schemas of shadcn 4.23.0.</li>
-          <li>
-            Items install only source files and list no npm package: your app already has <Code>remix@3.0.0</Code>.
-          </li>
+          <li>Items install only source files and list no npm package: your app already has Remix 3.</li>
           <li>Every item brings RemixCN's license and the license texts of the projects it adapts.</li>
         </List>
       </Section>

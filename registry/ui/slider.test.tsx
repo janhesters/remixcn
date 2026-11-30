@@ -266,8 +266,8 @@ describe('Slider on the server', () => {
 
     assert.match(part(single, 'slider').get('style') ?? '', /--slider-start: 0; --slider-end: 0\.25/)
     assert.match(part(range, 'slider').get('style') ?? '', /--slider-start: 0\.1; --slider-end: 0\.7/)
-    assert.equal(part(single, 'slider-range').get('data-from-start'), '')
-    assert.equal(part(range, 'slider-range').get('data-from-start'), undefined)
+    assert.equal(part(single, 'slider-range').has('data-from-start'), true)
+    assert.equal(part(range, 'slider-range').has('data-from-start'), false)
   })
 
   it('marks every part with its orientation, and names a vertical thumb as vertical', async () => {
@@ -283,7 +283,7 @@ describe('Slider on the server', () => {
   it('disables every thumb natively, so a form leaves it out', async () => {
     let html = await renderToString(<Slider name="volume" aria-label="Volume" defaultValue={[20, 40]} disabled />)
 
-    assert.equal(part(html, 'slider').get('data-disabled'), '')
+    assert.equal(part(html, 'slider').has('data-disabled'), true)
     assert.deepEqual(
       thumbs(html).map((thumb) => thumb.has('disabled')),
       [true, true],

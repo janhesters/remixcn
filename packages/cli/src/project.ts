@@ -7,7 +7,7 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { CliError } from './errors.ts'
 import { checkRegistryUrl } from './network.ts'
 
-export const supportedRemix = '3.0.0'
+export const supportedRemix = '3.3.0'
 export const configVersion = 1
 export const configSchemaUrl = 'https://janhesters.github.io/remixcn/schema/components.json'
 export const defaultNamespace = '@remixcn'

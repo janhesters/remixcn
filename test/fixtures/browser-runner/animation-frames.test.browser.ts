@@ -4,7 +4,7 @@ import { describe, it } from 'remix/test'
 // Runs after a file whose results fill the runner's window. Once a frame
 // outside the window shows content, WebKit stops its animation frames, and
 // Firefox slows them to one a second, so component tests crawl until the
-// runner's progress timeout.
+// runner's progress timeout. The runner puts the running file's frame first.
 const frame = window.frameElement as HTMLIFrameElement
 const runner = window.parent
 
@@ -24,10 +24,10 @@ function countAnimationFrames(target: number, limitMs: number) {
 }
 
 describe('after a window of results', () => {
-  it('sits below the first window of the page', () => {
-    let top = frame.getBoundingClientRect().top + runner.scrollY
+  it('follows results that fill the window', () => {
+    let { height } = runner.document.getElementById('test-root')!.getBoundingClientRect()
 
-    assert.ok(top >= runner.innerHeight, `the frame starts at ${top}px, inside the first ${runner.innerHeight}px`)
+    assert.ok(height >= runner.innerHeight, `the results take ${height}px of a ${runner.innerHeight}px window`)
   })
 
   it('shows the whole frame in the window', () => {

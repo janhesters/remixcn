@@ -60,7 +60,7 @@ SOFTWARE.
 
 ## Remix
 
-The `remix` agent skill, copied from the `remix new` template in `@remix-run/cli` 1.0.1, which remix 3.0.0 installs. Code adapted later from Remix packages, such as `@remix-run/ui` at commit `6ab529634e35cac4eff786b048800831d1c5cf99` of https://github.com/remix-run/remix, falls under the same license.
+The `remix` agent skill, copied from the `remix new` template in `@remix-run/cli` 1.0.3, which remix 3.3.0 installs. Code adapted later from Remix packages, such as `@remix-run/ui` at commit `6ab529634e35cac4eff786b048800831d1c5cf99` of https://github.com/remix-run/remix, falls under the same license.
 
 ```text
 MIT License

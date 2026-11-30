@@ -31,7 +31,7 @@ let registry: Awaited<ReturnType<typeof serveRegistry>>
 
 before(async () => {
   scratch = mkdtempSync(join(tmpdir(), 'remixcn-cli-'))
-  buildRegistryFolder({ root: fixture, out: join(scratch, 'r'), remix: '3.0.0' })
+  buildRegistryFolder({ root: fixture, out: join(scratch, 'r'), remix: '3.3.0' })
   registry = await serveRegistry(join(scratch, 'r'), '/remixcn/r/')
 })
 
@@ -54,7 +54,7 @@ async function remixcn(argv: string[], environment: Partial<CliEnvironment> = {}
 
 let apps = 0
 
-/** Copies the Remix 3.0.0 consumer fixture and points @remixcn at the local registry. */
+/** Copies the Remix 3.3.0 consumer fixture and points @remixcn at the local registry. */
 function createApp(config: Record<string, unknown> = {}) {
   let app = join(scratch, `app-${++apps}`)
   cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })
@@ -355,6 +355,18 @@ describe('remixcn add', () => {
     assert.equal(read(app, `${lib}/cx.ts`), read(fixture, 'registry/lib/cx.ts'))
   })
 
+  it('installs items built for Remix 3.3.0 into an app on an earlier Remix 3 release', async () => {
+    let app = await initializedApp()
+    let pkg = JSON.parse(read(app, 'package.json'))
+    writeFileSync(join(app, 'package.json'), JSON.stringify({ ...pkg, dependencies: { remix: '3.0.0' } }))
+
+    let result = await remixcn(['add', 'button', '--cwd', app])
+
+    assert.equal(payload('button').meta.remix, '3.3.0')
+    assert.equal(result.code, 0, result.stderr)
+    assert.equal(read(app, `${lib}/cx.ts`), read(fixture, 'registry/lib/cx.ts'))
+  })
+
   it('changes nothing when it runs again', async () => {
     let app = await initializedApp()
     await remixcn(['add', 'button', '--cwd', app])
@@ -573,6 +585,12 @@ describe('remixcn add', () => {
       /@tailwind is a Tailwind directive/,
     ],
     ['a missing item', () => ({ cx: new Response('', { status: 404 }) }), 5, /Nothing at .*cx\.json \(404\)/],
+    [
+      'an item written for another Remix major',
+      () => ({ cx: { ...payload('cx'), meta: { ...payload('cx').meta, remix: '4.0.0' } } }),
+      5,
+      /cx is written for remix 4\.0\.0, but the app runs remix 3\.3\.0/,
+    ],
   ] as Array<[string, () => Record<string, unknown>, number, RegExp]>) {
     it(`refuses ${name} with exit code ${code} and writes nothing`, async () => {
       let app = await initializedApp()

@@ -1,6 +1,6 @@
 // Checks the built registry with the tools that consume it: a static host
 // under /remixcn/r/, shadcn's pinned schema, validator, MCP server and CLI,
-// and a Remix 3.0.0 app that installs a component and compiles.
+// and a Remix 3.3.0 app that installs a component and compiles.
 import { spawn, spawnSync } from 'node:child_process'
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -97,7 +97,7 @@ describe('the built registry', () => {
   let out = ''
   let registry: Awaited<ReturnType<typeof serveRegistry>>
 
-  /** Copies the Remix 3.0.0 consumer fixture next to the workspace's installed packages. */
+  /** Copies the Remix 3.3.0 consumer fixture next to the workspace's installed packages. */
   function createApp(name: string, shadcnSetup = false) {
     let app = join(scratch, name)
     cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })

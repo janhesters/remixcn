@@ -34,11 +34,11 @@ describe('ariaStates', () => {
     assert.deepEqual(props, { 'aria-invalid': true })
   })
 
-  it('makes the server write aria-invalid="true", where a bare attribute would read as false', async () => {
-    let bare = attributes(await renderToString(<input aria-invalid={true} />), 'input')
-    let literal = attributes(await renderToString(<input {...ariaStates({ 'aria-invalid': true })} />), 'input')
+  it('makes the server write aria-invalid="true" and aria-required="false"', async () => {
+    let html = await renderToString(<input {...ariaStates({ 'aria-invalid': true, 'aria-required': false })} />)
+    let input = attributes(html, 'input')
 
-    assert.equal(bare.get('aria-invalid'), '')
-    assert.equal(literal.get('aria-invalid'), 'true')
+    assert.equal(input.get('aria-invalid'), 'true')
+    assert.equal(input.get('aria-required'), 'false')
   })
 })
