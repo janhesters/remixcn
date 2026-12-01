@@ -2146,9 +2146,16 @@
       "dependsOn": [
         "message",
         "bubble",
-        "tooltip"
+        "tooltip",
+        "code-block",
+        "button",
+        "input-group",
+        "icons",
+        "styles"
       ],
-      "upstreamImports": [],
+      "upstreamImports": [
+        "react"
+      ],
       "target": "registry/examples/ai-message.tsx",
       "note": "Upstream's Message pattern. It installs as ai-message, so the base message item keeps its name and install path."
     },
@@ -2162,7 +2169,11 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/checkpoint-demo.tsx",
       "dependsOn": [
         "marker",
-        "button"
+        "button",
+        "message",
+        "bubble",
+        "icons",
+        "styles"
       ],
       "upstreamImports": [
         "ai",
@@ -2180,7 +2191,12 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/suggestion",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/suggestion-demo.tsx",
       "dependsOn": [
-        "button"
+        "button",
+        "message",
+        "bubble",
+        "input-group",
+        "icons",
+        "styles"
       ],
       "upstreamImports": [
         "lucide-react",

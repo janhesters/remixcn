@@ -618,6 +618,53 @@
       "files": [{ "path": "registry/examples/reasoning.tsx", "type": "registry:component", "target": "@components/reasoning.tsx" }]
     },
     {
+      "name": "ai-message",
+      "type": "registry:component",
+      "title": "AI Message",
+      "description": "An AI Elements pattern: one turn of a conversation, the person's message as a Bubble and the agent's reply as text or your own content, with Copy, Edit, ratings and Retry.",
+      "registryDependencies": [
+        "@remixcn/bubble",
+        "@remixcn/button",
+        "@remixcn/code-block",
+        "@remixcn/icons",
+        "@remixcn/input-group",
+        "@remixcn/message",
+        "@remixcn/styles",
+        "@remixcn/tooltip"
+      ],
+      "files": [{ "path": "registry/examples/ai-message.tsx", "type": "registry:component", "target": "@components/ai-message.tsx" }]
+    },
+    {
+      "name": "checkpoint",
+      "type": "registry:component",
+      "title": "Checkpoint",
+      "description": "An AI Elements pattern: a separator Marker after a turn that names a point in the conversation and restores it through your callback.",
+      "registryDependencies": [
+        "@remixcn/bubble",
+        "@remixcn/button",
+        "@remixcn/icons",
+        "@remixcn/marker",
+        "@remixcn/message",
+        "@remixcn/styles"
+      ],
+      "files": [{ "path": "registry/examples/checkpoint.tsx", "type": "registry:component", "target": "@components/checkpoint.tsx" }]
+    },
+    {
+      "name": "suggestion",
+      "type": "registry:component",
+      "title": "Suggestion",
+      "description": "An AI Elements pattern: prompts the person sends in one press, as outline Buttons in a row that scrolls sideways and fades the end with more to show.",
+      "registryDependencies": [
+        "@remixcn/bubble",
+        "@remixcn/button",
+        "@remixcn/icons",
+        "@remixcn/input-group",
+        "@remixcn/message",
+        "@remixcn/styles"
+      ],
+      "files": [{ "path": "registry/examples/suggestion.tsx", "type": "registry:component", "target": "@components/suggestion.tsx" }]
+    },
+    {
       "name": "anchor-position",
       "type": "registry:lib",
       "title": "Anchor positioning",
