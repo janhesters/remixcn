@@ -89,7 +89,7 @@ export function checkSourceHeader(source: string, title: string): string[] {
 export interface CatalogItem {
   name: string
   title: string
-  kind: 'component' | 'recipe' | 'helper'
+  kind: 'component' | 'recipe' | 'helper' | 'pattern'
   batch: number
   source: string
   docs?: string
@@ -123,16 +123,118 @@ export interface Catalog {
     registryWithoutSource: string[]
     note?: string
   }
+  /** The pinned index of the AI Elements pages that `patterns` reconciles against. */
+  aiElements?: { index: string; docsPages: number; note?: string }
   upstreamImportNotes?: Record<string, string>
-  batches: Array<{ id: number; title: string; description: string }>
+  /** A batch with a ticket holds AI Elements patterns, and that ticket ports them. */
+  batches: Array<{ id: number; title: string; description: string; ticket?: string }>
   outOfScope: Array<{ name: string; reason: string }>
   entries: CatalogItem[]
   helpers: CatalogItem[]
+  /** The AI Elements patterns: recipes of base entries, apart from the base Components count. */
+  patterns?: CatalogItem[]
+  /** The base entries registry.json lacked at a handover, each with the ticket that owns it. */
+  handover?: {
+    request: string
+    date: string
+    note?: string
+    absent: Array<{ name: string; owner: string; delivered?: string }>
+  }
 }
 
-const targetDirectories = { component: 'registry/ui', recipe: 'registry/examples', helper: 'registry/lib' }
+const targetDirectories = {
+  component: 'registry/ui',
+  recipe: 'registry/examples',
+  helper: 'registry/lib',
+  pattern: 'registry/examples',
+}
 // Helpers include the theme stylesheet and the icons, so they may be CSS or TSX.
-const targetExtensions = { component: ['tsx'], recipe: ['tsx'], helper: ['ts', 'tsx', 'css'] }
+const targetExtensions = { component: ['tsx'], recipe: ['tsx'], helper: ['ts', 'tsx', 'css'], pattern: ['tsx'] }
+const aiElementsPages = 'apps/v4/content/docs/ai-elements/base'
+const aiElementsDocs = 'https://ui.shadcn.com/docs/ai-elements/base'
+
+/** Every item of the catalog: the base entries, the helpers and the AI Elements patterns. */
+export function catalogItems(catalog: Catalog): CatalogItem[] {
+  return [...catalog.entries, ...catalog.helpers, ...(catalog.patterns ?? [])]
+}
+
+/** The upstream name of a pattern: its AI Elements page, such as tool for .../ai-elements/base/tool.mdx. */
+function patternPage(catalog: Catalog, pattern: CatalogItem): string | undefined {
+  let { repository, commit } = catalog.upstream.shadcn
+  let prefix = `${repository}/blob/${commit}/${aiElementsPages}/`
+  if (!pattern.source.startsWith(prefix)) return undefined
+  return /^([a-z0-9]+(?:-[a-z0-9]+)*)\.mdx$/.exec(pattern.source.slice(prefix.length))?.[1]
+}
+
+function checkPattern(pattern: CatalogItem, catalog: Catalog): string[] {
+  let problems: string[] = []
+  let { repository, commit } = catalog.upstream.shadcn
+  let { name } = pattern
+  let page = patternPage(catalog, pattern)
+
+  if (page === undefined) {
+    problems.push(`${name}: source must link ${aiElementsPages}/<pattern>.mdx at shadcn commit ${commit}`)
+  } else {
+    let docs = `${aiElementsDocs}/${page}`
+    if (pattern.docs !== docs) problems.push(`${name}: docs must link ${docs}, the page its source renders`)
+
+    // A base entry keeps its name and install path, so a pattern of the same name takes the ai- prefix.
+    let taken = catalog.entries.some((entry) => entry.name === page)
+    let installId = taken ? `ai-${page}` : page
+    if (name !== installId) {
+      problems.push(
+        taken
+          ? `${name}: installs as ${installId}, so the base ${page} item keeps its name and install path`
+          : `${name}: installs as ${installId}, the name of its upstream page`,
+      )
+    }
+  }
+
+  if (
+    pattern.example !== undefined &&
+    !pattern.example.startsWith(`${repository}/blob/${commit}/apps/v4/examples/base/`)
+  ) {
+    problems.push(`${name}: example must link a file in apps/v4/examples/base at shadcn commit ${commit}`)
+  }
+
+  return problems
+}
+
+/** Checks the patterns against the pinned AI Elements index: one pattern per page, as many as it lists. */
+function checkPatternReconciliation(catalog: Catalog): string[] {
+  let patterns = catalog.patterns ?? []
+  let problems: string[] = []
+  let { repository, commit } = catalog.upstream.shadcn
+
+  let pages = new Map<string, string>()
+  for (let pattern of patterns) {
+    let page = patternPage(catalog, pattern)
+    if (page === undefined) continue
+
+    let first = pages.get(page)
+    if (first === undefined) pages.set(page, pattern.name)
+    else problems.push(`${pattern.name}: links the same AI Elements page as ${first}`)
+  }
+
+  let { aiElements } = catalog
+  if (aiElements === undefined) {
+    if (patterns.length > 0) {
+      problems.push(
+        `aiElements: needs the pinned index of the AI Elements pages to count the ${patterns.length} patterns against`,
+      )
+    }
+    return problems
+  }
+
+  if (aiElements.index !== `${repository}/blob/${commit}/${aiElementsPages}/meta.json`) {
+    problems.push(`aiElements: index must link ${aiElementsPages}/meta.json at shadcn commit ${commit}`)
+  }
+  if (patterns.length !== aiElements.docsPages) {
+    problems.push(`aiElements: ${patterns.length} patterns, but docsPages says ${aiElements.docsPages}`)
+  }
+
+  return problems
+}
 
 function expectedTargets(item: CatalogItem) {
   return targetExtensions[item.kind].map((extension) => `${targetDirectories[item.kind]}/${item.name}.${extension}`)
@@ -153,7 +255,9 @@ function checkItem(item: CatalogItem, catalog: Catalog, byName: Map<string, Cata
   // Components and recipes port shadcn/ui files. Helpers may also port the
   // behavior of another pinned upstream, such as Base UI or Remix.
   let pinned = item.kind === 'helper' ? Object.values(catalog.upstream) : [shadcn]
-  if (!pinned.some(({ repository, commit }) => item.source.startsWith(`${repository}/blob/${commit}/`))) {
+  if (item.kind === 'pattern') {
+    problems.push(...checkPattern(item, catalog))
+  } else if (!pinned.some(({ repository, commit }) => item.source.startsWith(`${repository}/blob/${commit}/`))) {
     problems.push(
       item.kind === 'helper'
         ? `${item.name}: source must link a file at a pinned upstream commit`
@@ -161,12 +265,20 @@ function checkItem(item: CatalogItem, catalog: Catalog, byName: Map<string, Cata
     )
   }
 
-  if (item.kind !== 'helper' && !item.docs?.startsWith('https://ui.shadcn.com/docs/components/')) {
+  if (
+    (item.kind === 'component' || item.kind === 'recipe') &&
+    !item.docs?.startsWith('https://ui.shadcn.com/docs/components/')
+  ) {
     problems.push(`${item.name}: docs must link a page of the Components docs`)
   }
 
-  if (!catalog.batches.some((batch) => batch.id === item.batch)) {
+  let batch = catalog.batches.find(({ id }) => id === item.batch)
+  if (!batch) {
     problems.push(`${item.name}: batch ${item.batch} does not exist`)
+  } else if (item.kind === 'pattern' && batch.ticket === undefined) {
+    problems.push(`${item.name}: batch ${item.batch} has no ticket; a pattern lands in a ticketed AI Elements batch`)
+  } else if (item.kind !== 'pattern' && batch.ticket !== undefined) {
+    problems.push(`${item.name}: batch ${item.batch} is an AI Elements batch, which holds only patterns`)
   }
 
   let targets = expectedTargets(item)
@@ -248,8 +360,10 @@ function checkReconciliation(catalog: Catalog): string[] {
 
 /** Checks the catalog's links, batches, dependencies, targets and reconciliation counts. */
 export function checkCatalog(catalog: Catalog): string[] {
-  let items = [...catalog.entries, ...catalog.helpers]
-  let byName = new Map(items.map((item) => [item.name, item]))
+  let items = catalogItems(catalog)
+  // The first item of a name wins, so a pattern that reuses a base name can't move the base entry's batch.
+  let byName = new Map<string, CatalogItem>()
+  for (let item of items) if (!byName.has(item.name)) byName.set(item.name, item)
   let problems = items.flatMap((item) => checkItem(item, catalog, byName))
 
   let seen = new Set<string>()
@@ -263,6 +377,7 @@ export function checkCatalog(catalog: Catalog): string[] {
   }
 
   problems.push(...checkReconciliation(catalog))
+  problems.push(...checkPatternReconciliation(catalog))
 
   for (let batch of catalog.batches) {
     if (!items.some((item) => item.batch === batch.id)) problems.push(`batch ${batch.id} has no entries`)
@@ -271,12 +386,54 @@ export function checkCatalog(catalog: Catalog): string[] {
   return problems
 }
 
+const ticket = /^#[1-9][0-9]*$/
+
+/**
+ * Checks the handover inventory against the items registry.json ships: every
+ * base entry without an item has an owner ticket, and an entry absent at the
+ * handover that ships since names the PR that delivered it. A catalog entry
+ * alone installs nothing, so this keeps each missing payload owned.
+ */
+export function checkInventory(catalog: Catalog, shipped: string[]): string[] {
+  let problems: string[] = []
+  let shipping = new Set(shipped)
+  let base = new Set(catalog.entries.map((entry) => entry.name))
+  let absent = catalog.handover?.absent ?? []
+  let listed = new Set<string>()
+
+  for (let { name, owner, delivered } of absent) {
+    if (!base.has(name)) {
+      problems.push(`handover: ${name} is not a base entry`)
+      continue
+    }
+    if (listed.has(name)) {
+      problems.push(`handover: ${name} listed more than once`)
+      continue
+    }
+    listed.add(name)
+
+    if (!ticket.test(owner)) problems.push(`handover: ${name} needs an owner ticket, such as #21`)
+    if (delivered !== undefined && !ticket.test(delivered)) {
+      problems.push(`handover: ${name} needs the delivering PR, such as #79`)
+    } else if (delivered === undefined && shipping.has(name)) {
+      problems.push(`handover: ${name} ships now, so it needs the PR that delivered it`)
+    } else if (delivered !== undefined && !shipping.has(name)) {
+      problems.push(`handover: ${name} is marked delivered by ${delivered}, but registry.json has no ${name} item`)
+    }
+  }
+
+  let unowned = catalog.entries.filter(({ name }) => !shipping.has(name) && !listed.has(name))
+  for (let { name } of unowned) {
+    problems.push(`${name}: registry.json has no ${name} item, and handover.absent names no owner for it`)
+  }
+
+  return problems
+}
+
 /** Reports registry source files that no catalog entry names as its target. */
 export function checkRegistryFiles(catalog: Catalog, files: string[]): string[] {
   let targets = new Set(
-    [...catalog.entries, ...catalog.helpers].flatMap((item) =>
-      item.exampleTarget ? [item.target, item.exampleTarget] : [item.target],
-    ),
+    catalogItems(catalog).flatMap((item) => (item.exampleTarget ? [item.target, item.exampleTarget] : [item.target])),
   )
 
   return files

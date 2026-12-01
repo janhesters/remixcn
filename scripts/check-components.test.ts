@@ -15,7 +15,10 @@ describe('check:components', () => {
     let result = checkComponents('.')
 
     assert.equal(result.status, 0, result.stderr)
-    assert.match(result.stdout, /registry\/catalog\.json: 67 entries and 15 helpers in 8 batches/)
+    assert.match(
+      result.stdout,
+      /registry\/catalog\.json: 67 entries, 15 helpers and 21 AI Elements patterns in 16 batches/,
+    )
   })
 
   it('passes a registry that keeps the contracts', () => {

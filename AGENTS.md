@@ -275,7 +275,11 @@ The patch gives the end-to-end runner deadlines (#91). The runner has only a tes
 
 `registry/catalog.json` reconciles the 64 files in shadcn/ui's `apps/v4/registry/bases/base/ui` at the pinned commit with the 66 Base pages of the Components docs. It adds the Data Table, Date Picker, and Typography recipes. Sonner is a dependency-free entry compatible with Toast: it keeps Sonner's `Toaster` and `toast()` names on top of RemixCN's Toast.
 
-Each entry has a `source` link at the pinned commit (a helper that ports Base UI or Remix behavior links their pinned file instead), a `docs` link, its `batch`, what it `dependsOn`, the `upstreamImports` the port replaces, and its `target`. A ported component adds its `exampleTarget`, and its `dependsOn` lists the entries and helpers its file imports. A dependency lands in the same batch or an earlier one. Batches 1 to 8 order the follow-up work. Separate AI Elements patterns and the Blocks collection are listed under `outOfScope`, not as entries.
+Each entry has a `source` link at the pinned commit (a helper that ports Base UI or Remix behavior links their pinned file instead), a `docs` link, its `batch`, what it `dependsOn`, the `upstreamImports` the port replaces, and its `target`. A ported component adds its `exampleTarget`, and its `dependsOn` lists the entries and helpers its file imports. A dependency lands in the same batch or an earlier one. Batches 1 to 8 order the base work. The Blocks collection is listed under `outOfScope`, not as entries.
+
+`patterns` lists the 21 AI Elements patterns (R-1154), apart from the base entries, so the 67 entries and their counts stay as they are. Each pattern links its page in `apps/v4/content/docs/ai-elements/base/` at the pinned shadcn commit as its `source`, that page's URL as its `docs`, and its demo in `apps/v4/examples/base/` as its `example`. It installs under its page's name, or `ai-<name>` when a base entry has that name, so Message installs as `ai-message` and the base `message` keeps its URL and install path. A pattern is a recipe of base entries: its `target` is `registry/examples/<name>.tsx`, and it ships as `registry:component`, so the installer and MCP server need nothing new. Patterns land in batches 9 to 16, each with the `ticket` that ports it, and no base entry shares those batches. `aiElements` names the pinned index of the pages, and the count must match it. Catalog, registry and site read the install IDs from this one list. A pattern ships only once its ticket adds its `registry.json` item with its source.
+
+`handover` lists the base entries `registry.json` lacked when R-1154 moved RemixCN to the DealBill team, each with the ticket that owns its payload. `check:components` reads `registry.json`: every base entry without an item needs an owner there, and one that ships since names its delivering PR.
 
 Change the catalog when a ticket changes an entry. `checkCatalog` in `scripts/contracts.ts` keeps it consistent.
 
@@ -356,7 +360,7 @@ Jan decided these on his cards. Follow them, and ask the PM before changing one.
 
 - C-976: the names, phrase, keywords, and homepage above.
 - C-977: a neutral component showcase with system fonts, gray surfaces, clear focus, small radii, and light and dark themes.
-- C-978: the first release ports the component catalog. The separate AI Elements patterns and the Blocks collection stay out.
+- C-978: the first release ports the component catalog. The Blocks collection stays out. R-1154 supersedes its AI Elements part: the catalog lists every AI Elements pattern.
 - C-979: the docs are component-reference-first.
 - C-980: RemixCN is MIT licensed.
 - C-981: the site is static, on GitHub Pages under `/remixcn/`.

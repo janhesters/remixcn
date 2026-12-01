@@ -19,6 +19,36 @@ function catalogItem(name: string, title: string, kind: CatalogItem['kind'], tar
   }
 }
 
+const aiElementsPage =
+  'https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base'
+
+/** The Tool pattern as a later batch ships it: a recipe of base components in registry/examples. */
+function withToolPattern(source: RegistrySource): RegistrySource {
+  source.catalog.patterns = [
+    {
+      name: 'tool',
+      title: 'Tool',
+      kind: 'pattern',
+      source: `${aiElementsPage}/tool.mdx`,
+      target: 'registry/examples/tool.tsx',
+    },
+  ]
+  source.registry.items.push({
+    name: 'tool',
+    type: 'registry:component',
+    title: 'Tool',
+    description: 'A tool call from input to output.',
+    registryDependencies: ['@remixcn/button'],
+    files: [{ path: 'registry/examples/tool.tsx', type: 'registry:component', target: '@components/tool.tsx' }],
+  })
+  source.files.set(
+    'registry/examples/tool.tsx',
+    "import { Button } from '#remixcn/ui/button.tsx'\n\nexport function Tool() {}\n",
+  )
+  source.imports.set('registry/examples/tool.tsx', ['remix/component', '#remixcn/ui/button.tsx'])
+  return source
+}
+
 function licenses(): RegistryItem {
   return {
     name: 'licenses',
@@ -373,6 +403,14 @@ describe('checkRegistry', () => {
     })
     assert.deepEqual(problems, ['button: title "Push button" differs from "Button" in registry/catalog.json'])
   })
+
+  it('ships a catalog pattern as a registry:component recipe', () => {
+    let source = withToolPattern(makeSource())
+    assert.deepEqual(checkRegistry(source), [])
+
+    item(source, 'tool').type = 'registry:ui'
+    assert.deepEqual(checkRegistry(source), ['tool: a catalog pattern has type registry:component'])
+  })
 })
 
 describe('checkSourcePath', () => {
@@ -456,6 +494,12 @@ describe('buildRegistry', () => {
 
     assert.deepEqual(licensesPayload.meta, { remix: '3.3.0', license: 'MIT' })
     assert.equal(licensesPayload.registryDependencies, undefined)
+  })
+
+  it("credits a pattern's upstream page", () => {
+    let tool = JSON.parse(buildRegistry(withToolPattern(makeSource()), { remix }).get('tool.json') ?? '')
+
+    assert.deepEqual(tool.meta, { remix: '3.3.0', license: 'MIT', source: `${aiElementsPage}/tool.mdx` })
   })
 
   it('normalizes newlines and drops a byte order mark', () => {
