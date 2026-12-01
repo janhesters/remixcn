@@ -762,6 +762,76 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
+    "installs the workspace registry's Terminal and Test Results into a clean app that renders and serves their examples",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'patterns-workspace-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('terminal', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        await remixcn(['add', 'terminal', 'test-results', '--cwd', app])
+
+        let components = join(app, 'app/ui/public/components')
+        for (let file of ['terminal.tsx', 'test-results.tsx']) {
+          let source = readFileSync(join(components, file), 'utf8')
+          assert.match(source, /import \{[^}]*Trace[^}]*\} from '\.\/ui\/trace\.tsx'/, file)
+          assert.match(source, /import \{ CodeBlock, CodeBlockContent \} from '\.\/ui\/code-block\.tsx'/, file)
+          assert.doesNotMatch(source, /#remixcn\//, file)
+        }
+
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { TerminalError } from '../ui/public/components/terminal.tsx'",
+            "import { TestResultsSuites } from '../ui/public/components/test-results.tsx'",
+            '',
+            'process.stdout.write(await renderToString(<><TerminalError /><TestResultsSuites /></>))',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        assert.match(rendered.stdout, /pnpm lint exited with code 1/)
+        assert.match(rendered.stdout, /Command failed with exit code 1\./)
+        assert.match(rendered.stdout, /Ran 8 tests, 2 failed, 1 skipped/)
+        assert.match(rendered.stdout, /Expected status 200, received 500/)
+
+        let assets = createAssetServer({
+          basePath: '/assets',
+          rootDir: app,
+          allowFiles: ['app/**/public/**'],
+          allowPackages: ['remix'],
+          watch: false,
+        })
+        try {
+          for (let path of [
+            'app/ui/public/components/terminal.tsx',
+            'app/ui/public/components/test-results.tsx',
+            'app/ui/public/components/ui/trace.tsx',
+            'app/ui/public/components/ui/code-block.tsx',
+            'app/ui/public/components/ui/collapsible.tsx',
+          ]) {
+            let response = await assets.fetch(new Request(`http://localhost/assets/${path}`))
+            assert.equal(response?.status, 200, path)
+          }
+        } finally {
+          await assets.close()
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
     "serves the registries remixcn init configures through its MCP server, as shadcn's MCP server finds them",
     { timeout: 60_000 },
     async () => {

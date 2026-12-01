@@ -747,6 +747,36 @@
       ]
     },
     {
+      "name": "terminal",
+      "type": "registry:component",
+      "title": "Terminal",
+      "description": "A command an agent runs as a Trace row: running, exited and failed states, and its output in a Code Block that follows new lines until the reader scrolls back.",
+      "registryDependencies": [
+        "@remixcn/button",
+        "@remixcn/code-block",
+        "@remixcn/collapsible",
+        "@remixcn/icons",
+        "@remixcn/trace"
+      ],
+      "files": [{ "path": "registry/examples/terminal.tsx", "type": "registry:component", "target": "@components/terminal.tsx" }]
+    },
+    {
+      "name": "test-results",
+      "type": "registry:component",
+      "title": "Test Results",
+      "description": "A test run an agent starts as a Trace row: counts of passed, failed and skipped tests, a row per suite, and each failure's error in a Code Block.",
+      "registryDependencies": [
+        "@remixcn/button",
+        "@remixcn/code-block",
+        "@remixcn/collapsible",
+        "@remixcn/icons",
+        "@remixcn/trace"
+      ],
+      "files": [
+        { "path": "registry/examples/test-results.tsx", "type": "registry:component", "target": "@components/test-results.tsx" }
+      ]
+    },
+    {
       "name": "anchor-position",
       "type": "registry:lib",
       "title": "Anchor positioning",
