@@ -1,0 +1,268 @@
+import * as assert from 'remix/assert'
+import { createTestServer } from 'remix/node-fetch-server/test'
+import { describe, it } from 'remix/test'
+import type { TestContext } from 'remix/test'
+
+import { findAccessibilityViolations } from './accessibility.ts'
+import { createTerminalExamples } from './fixtures/terminal/server.tsx'
+
+// Pages open with reduced motion, so panels move in 0s and running titles
+// don't shimmer.
+async function open(t: TestContext, { hydrate = true } = {}) {
+  let examples = await createTerminalExamples()
+  t.after(() => void examples.close())
+
+  let server = await createTestServer(examples.fetch)
+  let page = await t.serve(server)
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+  await page.goto('/')
+  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  return { page, server }
+}
+
+type Page = Awaited<ReturnType<typeof open>>['page']
+
+/** The output of the demo's running command. */
+const running = '[data-example="Terminal demo"] [data-slot="code-block-content"][aria-busy="true"]'
+
+function example(page: Page, title: string) {
+  return page.locator(`[data-example="${title}"]`).first()
+}
+
+function focusedText(page: Page) {
+  return page.evaluate(() => document.activeElement?.textContent?.trim())
+}
+
+type Output = Awaited<ReturnType<ReturnType<Page['locator']>['elementHandle']>>
+
+/**
+ * The output a selector finds now, kept as that element. A selector for the
+ * running output would find the next command's once this one ends.
+ */
+function pin(page: Page, selector: string): Promise<Output> {
+  return page.locator(selector).elementHandle()
+}
+
+/** How far the element is scrolled from its last line, in pixels. */
+function distanceFromEnd(output: Output) {
+  return output.evaluate((node) => Math.round(node.scrollHeight - node.clientHeight - node.scrollTop))
+}
+
+function atEnd(page: Page, output: Output) {
+  return page.waitForFunction((node) => node.scrollHeight - node.clientHeight - node.scrollTop <= 1, output)
+}
+
+/** The states the server renders, which hydration must keep. */
+function states(page: Page) {
+  return page
+    .locator('[data-slot="trace-line"], [data-slot="trace-collapsible-trigger"], [data-slot="code-block-content"]')
+    .evaluateAll((nodes) =>
+      nodes.map((node) =>
+        [
+          node.getAttribute('data-slot'),
+          node.getAttribute('data-status'),
+          node.getAttribute('aria-expanded'),
+          node.textContent?.trim().slice(0, 24),
+        ].join(' '),
+      ),
+    )
+}
+
+describe('Terminal and Test Results examples', () => {
+  it('open and close rows with Enter and Space, and scroll the output with the keyboard', async (t) => {
+    let { page } = await open(t)
+    let errorExample = example(page, 'Exit code')
+    let lint = errorExample.getByRole('button', { name: 'pnpm lint exited with code 1' })
+    let install = errorExample.getByRole('button', { name: 'Ran pnpm install' })
+
+    await install.focus()
+    await page.keyboard.press('Enter')
+    assert.equal(await install.getAttribute('aria-expanded'), 'true')
+    await errorExample.getByText('Lockfile is up to date').waitFor()
+    await page.keyboard.press(' ')
+    assert.equal(await install.getAttribute('aria-expanded'), 'false')
+
+    await page.keyboard.press('Tab')
+    assert.equal(await focusedText(page), 'pnpm lint exited with code 1 (failed)')
+    assert.equal(await lint.getAttribute('aria-expanded'), 'true')
+
+    // The output is the next tab stop. It starts at its last line, and the keyboard scrolls it.
+    let output = await pin(page, '[data-example="Exit code"] [data-slot="code-block-content"]')
+    await page.keyboard.press('Tab')
+    assert.equal(await output.evaluate((node) => node === document.activeElement), true)
+    assert.ok((await distanceFromEnd(output)) <= 1)
+    await page.keyboard.press('Home')
+    await page.waitForFunction((node) => node.scrollTop === 0, output)
+    await page.keyboard.press('End')
+    await atEnd(page, output)
+
+    let suites = example(page, 'Suites')
+    let auth = suites.getByRole('button', { name: 'auth.test.ts, 3 tests' })
+    await auth.focus()
+    await page.keyboard.press('Enter')
+    await suites.getByText('logs in with valid credentials').waitFor()
+    await page.keyboard.press('Tab')
+    assert.equal(await focusedText(page), 'user-api.test.ts, 3 tests, 1 failed, 1 skipped')
+  })
+
+  it('stream the demo output, keep the place of a reader who scrolls back, and follow again from the end', async (t) => {
+    let { page } = await open(t)
+    let demo = example(page, 'Terminal demo')
+    await demo.getByRole('button', { name: 'Replay' }).click()
+
+    let test = demo.getByRole('button', { name: /^Running pnpm test/ })
+    await test.waitFor()
+    await demo.getByText('app/invoices/tax.test.ts').waitFor()
+    assert.equal(await test.getAttribute('aria-expanded'), 'true')
+
+    await demo.getByText('app/payments/reminders.test.ts').waitFor()
+    let output = await pin(page, running)
+    await output.hover()
+    await page.mouse.wheel(0, -2000)
+    await page.waitForFunction((node) => node.scrollTop === 0, output)
+
+    await demo.getByText('app/reports/export.test.ts').waitFor()
+    assert.equal(await output.evaluate((node) => node.scrollTop), 0)
+
+    // The wheel doesn't wait for its scroll, which can land after more lines arrived.
+    await page.mouse.wheel(0, 2000)
+    await atEnd(page, output)
+    await demo.getByText('Test Files  10 passed (10)').waitFor()
+    await demo.getByText('Tests  57 passed (57)').waitFor()
+    assert.ok((await distanceFromEnd(output)) <= 1)
+
+    await demo.getByRole('button', { name: 'Ran pnpm build' }).waitFor({ timeout: 10_000 })
+    await demo.getByText('Lint and tests pass').waitFor()
+    let titles = await demo.locator('[data-slot="trace-title"]').allTextContents()
+    assert.deepEqual(titles, ['Ran pnpm lint', 'Ran pnpm test', 'Ran pnpm build'])
+  })
+
+  it('stay back when a touch held at the end swipes toward older lines while output streams', async (t) => {
+    let { page } = await open(t)
+    if (page.context().browser()?.browserType().name() !== 'chromium') return // Touch input runs through Chromium's DevTools protocol only.
+    let demo = example(page, 'Terminal demo')
+    await demo.getByRole('button', { name: 'Replay' }).click()
+
+    await demo.getByText('app/payments/reminders.test.ts').waitFor()
+    let output = await pin(page, running)
+    assert.ok((await distanceFromEnd(output)) <= 1)
+    let box = (await output.boundingBox())!
+    let from = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+
+    // The touch starts at the end, more lines arrive while it's held, then it swipes toward older lines.
+    let cdp = await page.context().newCDPSession(page)
+    try {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] })
+      await demo.getByText('app/payments/matching.test.ts').waitFor()
+      for (let step = 1; step <= 12; step++) {
+        await cdp.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ ...from, y: from.y + step * 5 }],
+        })
+        await page.waitForTimeout(16)
+      }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    } finally {
+      await cdp.detach()
+    }
+
+    let back = await distanceFromEnd(output)
+    assert.ok(back > 20, `after the swipe, the output is ${back}px from the end`)
+    await demo.getByText('Tests  57 passed (57)').waitFor()
+    let distance = await distanceFromEnd(output)
+    assert.ok(distance >= back, `the output went back to ${distance}px from the end`)
+  })
+
+  it('run the tests again, announce the results, and open on the failure', async (t) => {
+    let { page } = await open(t)
+    let demo = example(page, 'Test results demo')
+    let region = demo.locator('[data-slot="trace-announcer"]')
+    assert.equal(await region.textContent(), '')
+
+    await demo.getByRole('button', { name: 'Replay' }).click()
+    await demo.getByRole('button', { name: 'Running pnpm test checkout (in progress)' }).waitFor()
+    let results = demo.getByRole('button', { name: 'Ran 5 tests, 1 failed' })
+    await results.waitFor({ timeout: 5_000 })
+    assert.equal(await results.getAttribute('aria-expanded'), 'true')
+    assert.equal(await region.textContent(), 'Ran 5 tests, 1 failed')
+    await demo.getByText('Expected 2 charge attempts, received 1').waitFor()
+  })
+
+  it('render the first state on the server, keep it through hydration, and read without JavaScript', async (t) => {
+    let { page, server } = await open(t, { hydrate: false })
+    let before = await states(page)
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    assert.deepEqual(await states(page), before)
+
+    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+    t.after(() => context.close())
+    let staticPage = await context.newPage()
+    await staticPage.goto('/')
+
+    let terminal = example(staticPage, 'Terminal demo')
+    await terminal.getByText('/invoices/:id').waitFor()
+    // Replay is a plain button there: pressing it sends nothing and changes nothing.
+    let replay = terminal.getByRole('button', { name: 'Replay' })
+    assert.equal(await replay.getAttribute('type'), 'button')
+    await replay.click()
+    assert.equal(staticPage.url(), `${server.baseUrl}/`)
+    await terminal.getByText('/invoices/:id').waitFor()
+
+    let suites = example(staticPage, 'Suites')
+    await suites.getByText('Expected status 200, received 500').waitFor()
+    await suites.getByText('Exceeded timeout of 5000 ms for a test.').waitFor()
+    assert.equal(await suites.getByRole('button', { name: /^Ran 8 tests/ }).getAttribute('type'), 'button')
+
+    let serverOnly = example(page, 'Server only')
+    let lint = serverOnly.getByRole('button', { name: /^pnpm lint exited/ })
+    await lint.click()
+    assert.equal(await lint.getAttribute('aria-expanded'), 'false')
+  })
+
+  it("pass axe's WCAG 2.2 A and AA rules in both color schemes, with rows open", async (t) => {
+    let { page } = await open(t)
+    await example(page, 'Terminal states')
+      .getByRole('button', { name: /^pnpm typecheck exited/ })
+      .click()
+    await example(page, 'Test results states')
+      .getByRole('button', { name: /^Ran 3 tests/ })
+      .click()
+    await example(page, 'Test results states')
+      .getByRole('button', { name: /^Found no tests/ })
+      .click()
+
+    for (let colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme })
+      assert.deepEqual(await findAccessibilityViolations(page), [], colorScheme)
+    }
+  })
+
+  it('keep the output left to right in right-to-left text', async (t) => {
+    let { page } = await open(t)
+    let output = page.locator('[aria-labelledby="direction"] [data-slot="code-block-content"]').first()
+    assert.equal(await output.evaluate((node) => getComputedStyle(node).direction), 'ltr')
+    let line = page.locator('[aria-labelledby="direction"] [data-slot="trace-line"]').first()
+    assert.equal(await line.evaluate((node) => getComputedStyle(node).direction), 'rtl')
+  })
+
+  it('reflow to a 320px wide viewport without scrolling sideways, also with text at 200%', async (t) => {
+    let { page } = await open(t)
+    await page.setViewportSize({ width: 320, height: 640 })
+
+    for (let fontSize of ['', '32px']) {
+      for (let colorScheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme })
+        await page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
+
+        let { width, overflowing } = await page.evaluate(() => ({
+          width: document.documentElement.scrollWidth,
+          overflowing: [...document.body.querySelectorAll('*')]
+            .filter((element) => element.getBoundingClientRect().right > innerWidth)
+            .map((element) => `${element.localName}: ${element.textContent?.trim().slice(0, 40)}`)
+            .at(-1),
+        }))
+        assert.equal(width, 320, `${colorScheme}, root font size ${fontSize || 'default'}: ${width}px, ${overflowing}`)
+      }
+    }
+  })
+})
