@@ -570,6 +570,53 @@
       "files": [{ "path": "registry/examples/typography.tsx", "type": "registry:component", "target": "@components/typography.tsx" }]
     },
     {
+      "name": "tool",
+      "type": "registry:component",
+      "title": "Tool",
+      "description": "An AI Elements pattern: a tool call as a Trace row, from running to done, failed, denied or waiting for approval, with its input and result in Code Blocks.",
+      "registryDependencies": [
+        "@remixcn/bubble",
+        "@remixcn/button",
+        "@remixcn/code-block",
+        "@remixcn/icons",
+        "@remixcn/message",
+        "@remixcn/trace"
+      ],
+      "files": [{ "path": "registry/examples/tool.tsx", "type": "registry:component", "target": "@components/tool.tsx" }]
+    },
+    {
+      "name": "confirmation",
+      "type": "registry:component",
+      "title": "Confirmation",
+      "description": "An AI Elements pattern: an Item that asks to approve or deny a tool call, sends one decision per approval id, and says the answer.",
+      "registryDependencies": [
+        "@remixcn/bubble",
+        "@remixcn/button",
+        "@remixcn/icons",
+        "@remixcn/item",
+        "@remixcn/message",
+        "@remixcn/tool",
+        "@remixcn/trace"
+      ],
+      "files": [{ "path": "registry/examples/confirmation.tsx", "type": "registry:component", "target": "@components/confirmation.tsx" }]
+    },
+    {
+      "name": "stack-trace",
+      "type": "registry:component",
+      "title": "Stack Trace",
+      "description": "An AI Elements pattern: a failed call as a Trace row that opens its stack, with your own frames first, as links if you like, and the framework frames folded away.",
+      "registryDependencies": [
+        "@remixcn/bubble",
+        "@remixcn/button",
+        "@remixcn/code-block",
+        "@remixcn/icons",
+        "@remixcn/message",
+        "@remixcn/tool",
+        "@remixcn/trace"
+      ],
+      "files": [{ "path": "registry/examples/stack-trace.tsx", "type": "registry:component", "target": "@components/stack-trace.tsx" }]
+    },
+    {
       "name": "sources",
       "type": "registry:component",
       "title": "Sources",
