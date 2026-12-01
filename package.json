@@ -101,6 +101,8 @@
     "capture:thinking-examples": "node --import remix/node-tsx test/fixtures/thinking/capture.ts",
     "turn-examples": "node --import remix/node-tsx test/fixtures/turn/server.tsx",
     "capture:turn-examples": "node --import remix/node-tsx test/fixtures/turn/capture.ts",
+    "chat-examples": "node --import remix/node-tsx test/fixtures/chat/server.tsx",
+    "capture:chat-examples": "node --import remix/node-tsx test/fixtures/chat/capture.ts",
     "composer-examples": "node --import remix/node-tsx test/fixtures/composer/server.tsx",
     "capture:composer-examples": "node --import remix/node-tsx test/fixtures/composer/capture.ts",
     "terminal-examples": "node --import remix/node-tsx test/fixtures/terminal/server.tsx",

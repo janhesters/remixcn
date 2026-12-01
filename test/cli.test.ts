@@ -898,6 +898,94 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
+    "installs the workspace registry's Chat with every pattern and part it composes, and its demo compiles and renders",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'chat-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('chat', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        await remixcn(['add', 'chat', '--cwd', app])
+
+        let installed = join(app, 'app/ui/public')
+        let files = readdirSync(installed, { recursive: true, encoding: 'utf8' }).filter((file) => /\.tsx?$/.test(file))
+        for (let file of [
+          'components/chat.tsx',
+          'components/ai-message.tsx',
+          'components/prompt-input.tsx',
+          'components/model-selector.tsx',
+          'components/suggestion.tsx',
+          'components/ui/message-scroller.tsx',
+          'components/ui/attachment.tsx',
+          'components/ui/empty.tsx',
+          'components/ui/input-group.tsx',
+          'components/ui/spinner.tsx',
+        ]) {
+          assert.ok(files.includes(file), files.join('\n'))
+        }
+        for (let file of files) {
+          let source = readFileSync(join(installed, file), 'utf8')
+          for (let [, specifier] of source.matchAll(/^import [^'"]*['"]([^'"]+)['"]/gm)) {
+            assert.ok(specifier === 'remix/component' || specifier.startsWith('.'), `${file} imports ${specifier}`)
+          }
+        }
+        let chat = readFileSync(join(installed, 'components/chat.tsx'), 'utf8')
+        assert.match(chat, /from '\.\/ai-message\.tsx'/)
+        assert.match(chat, /from '\.\/ui\/message-scroller\.tsx'/)
+
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { ChatDemo } from '../ui/public/components/chat.tsx'",
+            '',
+            'process.stdout.write(',
+            '  await renderToString(',
+            '    <main>',
+            '      <ChatDemo />',
+            "      <ChatDemo messages={[{ id: 'q', role: 'user', text: 'Ship <it>' }]} title=\"Saved\" />",
+            '    </main>,',
+            '  ),',
+            ')',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        for (let text of ['What should we build?', 'Add a dark mode toggle to the settings page.', 'Ship &lt;it&gt;']) {
+          assert.ok(rendered.stdout.includes(text), text)
+        }
+        assert.match(rendered.stdout, /data-message-id="q"/)
+
+        let assets = createAssetServer({
+          basePath: '/assets',
+          rootDir: app,
+          allowFiles: ['app/**/public/**'],
+          allowPackages: ['remix'],
+          watch: false,
+        })
+        try {
+          for (let file of files) {
+            let response = await assets.fetch(new Request(`http://localhost/assets/app/ui/public/${file}`))
+            assert.equal(response?.status, 200, file)
+          }
+        } finally {
+          await assets.close()
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
     "serves the registries remixcn init configures through its MCP server, as shadcn's MCP server finds them",
     { timeout: 60_000 },
     async () => {
