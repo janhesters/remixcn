@@ -570,6 +570,30 @@
       "files": [{ "path": "registry/examples/typography.tsx", "type": "registry:component", "target": "@components/typography.tsx" }]
     },
     {
+      "name": "sources",
+      "type": "registry:component",
+      "title": "Sources",
+      "description": "The links an agent used for a reply, on Trace: a row that says how many there are and opens into a new-tab link for each unique URL. Only http and https URLs become links.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/icons", "@remixcn/styles", "@remixcn/trace"],
+      "files": [{ "path": "registry/examples/sources.tsx", "type": "registry:component", "target": "@components/sources.tsx" }]
+    },
+    {
+      "name": "inline-citation",
+      "type": "registry:component",
+      "title": "Inline Citation",
+      "description": "A source in the sentence it supports: a chip with its host name that opens a Hover Card with the source's title, description, quote and link, on hover, keyboard focus or a tap.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/hover-card", "@remixcn/styles"],
+      "files": [{ "path": "registry/examples/inline-citation.tsx", "type": "registry:component", "target": "@components/inline-citation.tsx" }]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:component",
+      "title": "File Tree",
+      "description": "The files an agent changed, as folders that open: Collapsible folders and file buttons keyed by path, one tab stop with arrow keys and typeahead, and selection through your callbacks.",
+      "registryDependencies": ["@remixcn/collapsible", "@remixcn/composite", "@remixcn/icons", "@remixcn/styles"],
+      "files": [{ "path": "registry/examples/file-tree.tsx", "type": "registry:component", "target": "@components/file-tree.tsx" }]
+    },
+    {
       "name": "anchor-position",
       "type": "registry:lib",
       "title": "Anchor positioning",

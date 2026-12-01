@@ -2022,7 +2022,10 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/sources",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/sources-demo.tsx",
       "dependsOn": [
-        "trace"
+        "trace",
+        "button",
+        "icons",
+        "styles"
       ],
       "upstreamImports": [
         "ai",
@@ -2041,7 +2044,8 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/inline-citation-demo.tsx",
       "dependsOn": [
         "hover-card",
-        "button"
+        "button",
+        "styles"
       ],
       "upstreamImports": [],
       "target": "registry/examples/inline-citation.tsx"
@@ -2056,7 +2060,9 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/file-tree-demo.tsx",
       "dependsOn": [
         "collapsible",
-        "button"
+        "composite",
+        "icons",
+        "styles"
       ],
       "upstreamImports": [
         "lucide-react",
