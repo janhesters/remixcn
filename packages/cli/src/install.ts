@@ -1,7 +1,8 @@
 // Plans where each item file goes in the app and what it holds there: the
 // target alias picks the directory, each file must keep the source rules the
-// registry build checks, and each #remixcn/ui or #remixcn/lib import becomes a
-// relative path to the installed file. Nothing is written here.
+// registry build checks, and each #remixcn/ui, #remixcn/lib or
+// #remixcn/components import becomes a relative path to the installed file.
+// Nothing is written here.
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs'
 import { dirname, relative, resolve, sep } from 'node:path'
 
@@ -33,7 +34,7 @@ export interface PlaceOptions {
 }
 
 const scriptFile = /\.[cm]?[jt]sx?$/
-const aliasImport = /(['"])#remixcn\/(ui|lib)\/([^'"\n]*)\1/g
+const aliasImport = /(['"])#remixcn\/(ui|lib|components)\/([^'"\n]*)\1/g
 
 function toImportPath(from: string, to: string) {
   let path = relative(dirname(from), to).split(sep).join('/')
@@ -78,16 +79,19 @@ export function placeFiles(items: Item[], options: PlaceOptions): FileContent[] 
   let files = placed.map(({ item, file, path }) => {
     if (!scriptFile.test(path)) return { path, content: file.content, item: item.name }
 
-    let content = file.content.replace(aliasImport, (specifier, quote: string, alias: 'ui' | 'lib', rest: string) => {
-      let target = installed.get(`@${alias}/${rest}`) ?? resolve(directories[alias], rest)
-      if (!isPlainPath(rest) || (!installed.has(`@${alias}/${rest}`) && !existsSync(target))) {
-        problems.push(
-          `${item.name}: ${file.path} imports #remixcn/${alias}/${rest}, which neither this install nor the app provides`,
-        )
-        return specifier
-      }
-      return `${quote}${toImportPath(path, target)}${quote}`
-    })
+    let content = file.content.replace(
+      aliasImport,
+      (specifier, quote: string, alias: keyof Directories, rest: string) => {
+        let target = installed.get(`@${alias}/${rest}`) ?? resolve(directories[alias], rest)
+        if (!isPlainPath(rest) || (!installed.has(`@${alias}/${rest}`) && !existsSync(target))) {
+          problems.push(
+            `${item.name}: ${file.path} imports #remixcn/${alias}/${rest}, which neither this install nor the app provides`,
+          )
+          return specifier
+        }
+        return `${quote}${toImportPath(path, target)}${quote}`
+      },
+    )
     return { path, content, item: item.name }
   })
 

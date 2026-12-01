@@ -28,7 +28,7 @@ npx remixcn add button card dialog
 npx remixcn add --all
 ```
 
-`add` installs each item with everything it depends on: helpers, theme tokens, and license texts. Each `#remixcn/ui/...` or `#remixcn/lib/...` import becomes a relative path to the installed file, so the app compiles with `rewriteRelativeImportExtensions` and Remix's asset server.
+`add` installs each item with everything it depends on: helpers, theme tokens, and license texts. Each `#remixcn/ui/...`, `#remixcn/lib/...` or `#remixcn/components/...` import becomes a relative path to the installed file, so the app compiles with `rewriteRelativeImportExtensions` and Remix's asset server.
 
 An item can be:
 

@@ -30,7 +30,8 @@
   "workspaces": ["packages/*", "apps/*"],
   "imports": {
     "#remixcn/ui/*": "./registry/ui/*",
-    "#remixcn/lib/*": "./registry/lib/*"
+    "#remixcn/lib/*": "./registry/lib/*",
+    "#remixcn/components/*": "./registry/examples/*"
   },
   "scripts": {
     "check": "node scripts/check.ts",
