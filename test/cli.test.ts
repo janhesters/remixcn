@@ -412,6 +412,86 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
+    "installs the workspace registry's Tool, Confirmation and Stack Trace into a clean app that renders and compiles their examples",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'patterns-workspace/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('tool-patterns', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        await remixcn(['add', 'tool', 'confirmation', 'stack-trace', '--cwd', app])
+
+        let installed = join(app, 'app/ui/public')
+        let files = readdirSync(installed, { recursive: true, encoding: 'utf8' }).filter((file) => /\.tsx?$/.test(file))
+        for (let pattern of ['tool', 'confirmation', 'stack-trace']) {
+          assert.ok(files.includes(`components/${pattern}.tsx`), files.join('\n'))
+        }
+        // Each installed file imports only Remix's component package and other installed files.
+        for (let file of files) {
+          let source = readFileSync(join(installed, file), 'utf8')
+          for (let [, specifier] of source.matchAll(/^import [^'"]*['"]([^'"]+)['"]/gm)) {
+            assert.ok(specifier === 'remix/component' || specifier.startsWith('.'), `${file} imports ${specifier}`)
+          }
+        }
+        assert.match(
+          readFileSync(join(installed, 'components/confirmation.tsx'), 'utf8'),
+          /import \{ Tool, ToolIcon \} from '\.\/tool\.tsx'/,
+        )
+
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { ConfirmationDemo, ConfirmationStates } from '../ui/public/components/confirmation.tsx'",
+            "import { StackTraceDemo, StackTraceFrames } from '../ui/public/components/stack-trace.tsx'",
+            "import { ToolDemo, ToolInputOutput, ToolStates } from '../ui/public/components/tool.tsx'",
+            '',
+            'let examples = [ToolStates, ToolInputOutput, ToolDemo, ConfirmationStates, ConfirmationDemo, StackTraceFrames, StackTraceDemo]',
+            "for (let Example of examples) process.stdout.write((await renderToString(<Example />)) + '\\n')",
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        for (let text of [
+          'Ran git status --short',
+          'Called lookupInvoice',
+          'Run bun run deploy:preview?',
+          'formatInvoice in app/lib/billing.ts:42',
+          'Send message',
+        ]) {
+          assert.ok(rendered.stdout.includes(text), text)
+        }
+
+        let assets = createAssetServer({
+          basePath: '/assets',
+          rootDir: app,
+          allowFiles: ['app/**/public/**'],
+          allowPackages: ['remix'],
+          watch: false,
+        })
+        try {
+          for (let file of files) {
+            let response = await assets.fetch(new Request(`http://localhost/assets/app/ui/public/${file}`))
+            assert.equal(response?.status, 200, file)
+          }
+        } finally {
+          await assets.close()
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
     "installs the workspace registry's Dropdown Menu into an app that checks indexed access",
     { timeout: 120_000 },
     async () => {
