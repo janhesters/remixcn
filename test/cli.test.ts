@@ -334,6 +334,84 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
+    "installs the workspace registry's AI Message, Checkpoint and Suggestion into a clean app that renders and compiles their examples",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'turn-workspace/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('turn-patterns', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        await remixcn(['add', 'ai-message', 'checkpoint', 'suggestion', '--cwd', app])
+
+        let installed = join(app, 'app/ui/public')
+        let files = readdirSync(installed, { recursive: true, encoding: 'utf8' }).filter((file) => /\.tsx?$/.test(file))
+        for (let pattern of ['ai-message', 'checkpoint', 'suggestion']) {
+          assert.ok(files.includes(`components/${pattern}.tsx`), files.join('\n'))
+        }
+        // The base Message keeps its own name and install path.
+        assert.ok(files.includes('components/ui/message.tsx'), files.join('\n'))
+        // Each installed file imports only Remix's component package and other installed files.
+        for (let file of files) {
+          let source = readFileSync(join(installed, file), 'utf8')
+          for (let [, specifier] of source.matchAll(/^import [^'"]*['"]([^'"]+)['"]/gm)) {
+            assert.ok(specifier === 'remix/component' || specifier.startsWith('.'), `${file} imports ${specifier}`)
+          }
+        }
+
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { AiMessageCustomContent, AiMessageDemo } from '../ui/public/components/ai-message.tsx'",
+            "import { CheckpointDemo } from '../ui/public/components/checkpoint.tsx'",
+            "import { SuggestionDemo } from '../ui/public/components/suggestion.tsx'",
+            '',
+            'let examples = [AiMessageDemo, AiMessageCustomContent, CheckpointDemo, SuggestionDemo]',
+            "for (let Example of examples) process.stdout.write((await renderToString(<Example />)) + '\\n')",
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        for (let text of [
+          'How do I add a settings dialog?',
+          'remixcn add dialog',
+          'Release <strong>2.4</strong> adds three things:',
+          'Restore to Button renamed',
+          'Fix the failing build',
+        ]) {
+          assert.ok(rendered.stdout.includes(text), text)
+        }
+
+        let assets = createAssetServer({
+          basePath: '/assets',
+          rootDir: app,
+          allowFiles: ['app/**/public/**'],
+          allowPackages: ['remix'],
+          watch: false,
+        })
+        try {
+          for (let file of files) {
+            let response = await assets.fetch(new Request(`http://localhost/assets/app/ui/public/${file}`))
+            assert.equal(response?.status, 200, file)
+          }
+        } finally {
+          await assets.close()
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
     "installs the workspace registry's Dropdown Menu into an app that checks indexed access",
     { timeout: 120_000 },
     async () => {
