@@ -8,9 +8,18 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuLinkItem,
+  DropdownMenuPortal,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   dropdownMenuTrigger,
 } from './dropdown-menu.tsx'
@@ -175,5 +184,93 @@ describe('Dropdown Menu on the server', () => {
         ),
       /inside a DropdownMenuRadioGroup/,
     )
+  })
+})
+
+function Account() {
+  return () => (
+    <DropdownMenu>
+      <DropdownMenuTrigger>Account</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>My account</DropdownMenuLabel>
+          <DropdownMenuItem>
+            Profile
+            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuLinkItem href="/settings">Settings</DropdownMenuLinkItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuRadioGroup defaultValue="bottom">
+          <DropdownMenuLabel>Panel position</DropdownMenuLabel>
+          <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="bottom">Bottom</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>Invite</DropdownMenuSubTrigger>
+          <DropdownMenuPortal>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>Email</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuPortal>
+        </DropdownMenuSub>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+describe('Dropdown Menu groups, links and submenus on the server', () => {
+  it('names each group by its label and separates groups with a separator', async () => {
+    let html = await renderToString(<Account />)
+    let [group] = slots(html, 'dropdown-menu-group')
+    let [radioGroup] = slots(html, 'dropdown-menu-radio-group')
+    let labels = slots(html, 'dropdown-menu-label')
+
+    assert.equal(group?.get('role'), 'group')
+    assert.equal(group?.get('aria-labelledby'), labels[0]?.get('id'))
+    assert.equal(radioGroup?.get('aria-labelledby'), labels[1]?.get('id'))
+    assert.notEqual(labels[0]?.get('id'), labels[1]?.get('id'))
+    assert.equal(slots(html, 'dropdown-menu-separator')[0]?.get('role'), 'separator')
+    assert.equal(slotTag(html, 'dropdown-menu-shortcut'), 'span')
+  })
+
+  it('renders a link item as a link that works without JavaScript', async () => {
+    let html = await renderToString(<Account />)
+    let [link] = slots(html, 'dropdown-menu-link-item')
+
+    assert.equal(slotTag(html, 'dropdown-menu-link-item'), 'a')
+    assert.equal(link?.get('role'), 'menuitem')
+    assert.equal(link?.get('href'), '/settings')
+  })
+
+  it('renders a submenu whose trigger is an item of the outer menu', async () => {
+    let html = await renderToString(<Account />)
+    let trigger = attributes(html, 'slot:dropdown-menu-sub-trigger')
+    let content = attributes(html, 'slot:dropdown-menu-sub-content')
+
+    assert.equal(slotTag(html, 'dropdown-menu-sub-trigger'), 'button')
+    assert.equal(trigger.get('type'), 'button')
+    assert.equal(trigger.get('role'), 'menuitem')
+    assert.equal(trigger.get('aria-haspopup'), 'menu')
+    assert.equal(trigger.get('aria-expanded'), 'false')
+    assert.equal(trigger.get('aria-controls'), content.get('id'))
+    assert.equal(content.get('role'), 'menu')
+    assert.equal(content.get('aria-labelledby'), trigger.get('id'))
+    assert.notEqual(content.get('id'), attributes(html, 'slot:dropdown-menu-content').get('id'))
+  })
+
+  it('disables the trigger of a disabled menu, which then opens nothing natively', async () => {
+    let html = await renderToString(
+      <DropdownMenu disabled>
+        <DropdownMenuTrigger>More</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Archive</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    )
+    let trigger = attributes(html, 'slot:dropdown-menu-trigger')
+
+    assert.ok(trigger.has('disabled'))
+    assert.ok(!trigger.has('popovertarget'))
   })
 })

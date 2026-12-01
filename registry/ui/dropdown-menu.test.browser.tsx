@@ -9,9 +9,17 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuLinkItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   dropdownMenuCheckedChangeType,
   dropdownMenuOpenChangeType,
@@ -727,5 +735,442 @@ describe('Dropdown Menu in the browser', () => {
     await settle()
     assert.deepEqual(checkedOptions(content), ['Panel'])
     assert.equal(isOpen(content), false)
+  })
+})
+
+/** A mouse pointer event on `element`, at its center unless `at` says otherwise. */
+function pointer(type: string, element: Element, at = center(element)) {
+  element.dispatchEvent(
+    new PointerEvent(type, {
+      bubbles: type !== 'pointerenter' && type !== 'pointerleave',
+      cancelable: true,
+      composed: true,
+      pointerId: 1,
+      isPrimary: true,
+      pointerType: 'mouse',
+      ...at,
+    }),
+  )
+}
+
+/** The click Enter or Space sends to a focused button. */
+function keyClick(element: Element = document.activeElement ?? document.body) {
+  element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 }))
+}
+
+function subContent(content: Element) {
+  let sub = content.querySelector<HTMLElement>('[data-slot="dropdown-menu-sub-content"]')
+  assert.ok(sub, 'no submenu')
+  return sub
+}
+
+// A File menu as shadcn's examples write one: groups with labels, shortcuts, a submenu and a link.
+function File(handle: Handle<DropdownMenuProps & { left?: number; subDelay?: number }>) {
+  return () => {
+    let { left = 200, subDelay, ...root } = handle.props
+    return (
+      <DropdownMenu {...root}>
+        <DropdownMenuTrigger mix={at(left, 100)}>File</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>Document</DropdownMenuLabel>
+            <DropdownMenuItem>
+              New <DropdownMenuShortcut>⌘N</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger delay={subDelay}>Share</DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                <DropdownMenuItem>Email</DropdownMenuItem>
+                <DropdownMenuItem>Message</DropdownMenuItem>
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+            <DropdownMenuItem disabled>Print</DropdownMenuItem>
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuLinkItem href="#help">Help</DropdownMenuLinkItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )
+  }
+}
+
+describe('DropdownMenu submenus, groups and links', () => {
+  it('opens a submenu with the arrow toward it, closes it with the other or Escape, and an item in it closes every menu', async (t) => {
+    let { container } = mount(t, <File />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let share = menuItem(content, 'Share')
+    let sub = subContent(content)
+    trigger.focus()
+    trigger.click()
+    await settle()
+    assert.equal(focused(), 'New ⌘N', 'the label and the shortcut are no items of their own')
+    key('ArrowDown')
+    assert.equal(document.activeElement, share)
+    assert.equal(isOpen(sub), false, 'focus alone opens nothing')
+
+    key('ArrowRight')
+    await settle()
+    assert.equal(isOpen(sub), true)
+    assert.equal(share.getAttribute('aria-expanded'), 'true')
+    assert.equal(sub.getAttribute('aria-labelledby'), share.id)
+    assert.equal(focused(), 'Email')
+    assert.ok(sub.getBoundingClientRect().left >= content.getBoundingClientRect().right - 1, 'beside the menu')
+    key('ArrowDown')
+    assert.equal(focused(), 'Message', 'the submenu has its own items')
+    key('ArrowDown')
+    assert.equal(focused(), 'Email')
+
+    key('ArrowLeft')
+    await settle()
+    assert.equal(isOpen(sub), false)
+    assert.equal(isOpen(content), true)
+    assert.equal(document.activeElement, share)
+
+    keyClick(share)
+    await settle()
+    assert.equal(focused(), 'Email', 'Enter opens it too')
+    key('Escape')
+    await settle()
+    assert.equal(isOpen(sub), false, 'Escape closes only the submenu')
+    assert.equal(isOpen(content), true)
+    assert.equal(document.activeElement, share)
+
+    key('ArrowRight')
+    await settle()
+    keyClick()
+    await settle()
+    assert.equal(isOpen(content), false, 'an item of the submenu closes every menu')
+    assert.equal(isOpen(sub), false)
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it('swaps the arrows that open and close a submenu in right-to-left text', async (t) => {
+    let { container } = mount(
+      t,
+      <div dir="rtl">
+        <File left={400} />
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let sub = subContent(content)
+    trigger.focus()
+    trigger.click()
+    await settle()
+    key('ArrowDown')
+
+    key('ArrowRight')
+    await settle()
+    assert.equal(isOpen(sub), false)
+    key('ArrowLeft')
+    await settle()
+    assert.equal(isOpen(sub), true)
+    assert.equal(sub.dataset.side, 'left')
+    assert.ok(sub.getBoundingClientRect().right <= content.getBoundingClientRect().left + 1)
+    key('ArrowRight')
+    await settle()
+    assert.equal(isOpen(sub), false)
+  })
+
+  it('opens a submenu after the pointer rests on its trigger, and closes it when the pointer moves to another item', async (t) => {
+    let { container } = mount(t, <File subDelay={40} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let share = menuItem(content, 'Share')
+    let sub = subContent(content)
+    press(trigger)
+    await settle()
+
+    hover(share)
+    assert.equal(document.activeElement, share, 'the pointer highlights it')
+    await wait(10)
+    assert.equal(isOpen(sub), false)
+    await settle(50)
+    assert.equal(isOpen(sub), true)
+    assert.equal(document.activeElement, share, 'focus stays on the trigger')
+
+    // Onto the submenu: it stays, and its item lights up.
+    let email = menuItem(sub, 'Email')
+    pointer('pointerout', share, center(email))
+    pointer('pointerleave', share, center(email))
+    hover(email)
+    await settle()
+    assert.equal(isOpen(sub), true)
+    assert.equal(focused(), 'Email')
+    assert.ok(share.hasAttribute('data-popup-open'), 'its trigger stays highlighted')
+
+    // Onto another item of the outer menu: it closes.
+    let neu = menuItem(content, 'New ⌘N')
+    pointer('pointerleave', sub, center(neu))
+    hover(neu)
+    await settle()
+    assert.equal(isOpen(sub), false)
+    assert.equal(focused(), 'New ⌘N')
+  })
+
+  it('opens no submenu whose trigger a fieldset disabled while the pointer rested on it', async (t) => {
+    let { container } = mount(
+      t,
+      <fieldset>
+        <File subDelay={60} modal={false} />
+      </fieldset>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let share = menuItem(content, 'Share')
+    let sub = subContent(content)
+    press(trigger)
+    await settle()
+
+    hover(share)
+    await wait(10)
+    container.querySelector('fieldset')!.disabled = true
+    await settle(100)
+    assert.equal(isOpen(sub), false, 'the delay finds it disabled')
+  })
+
+  it('opens no submenu whose trigger a fieldset disabled when the pointer arrived, though the delay finds it enabled', async (t) => {
+    let { container } = mount(
+      t,
+      <fieldset>
+        <File subDelay={60} modal={false} />
+      </fieldset>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let share = menuItem(content, 'Share')
+    let sub = subContent(content)
+    let fieldset = container.querySelector('fieldset')!
+    press(trigger)
+    await settle()
+
+    fieldset.disabled = true
+    hover(share)
+    await wait(10)
+    fieldset.disabled = false
+    await settle(100)
+    assert.equal(isOpen(sub), false, 'the pointer arrived on a disabled trigger')
+
+    // The next arrival finds it enabled.
+    pointer('pointerleave', share)
+    await settle()
+    hover(share)
+    await settle(100)
+    assert.equal(isOpen(sub), true)
+  })
+
+  it('opens a submenu on hover in the first legend of a disabled fieldset, which stays enabled', async (t) => {
+    let { container } = mount(
+      t,
+      <fieldset disabled>
+        <legend>
+          <File subDelay={20} modal={false} />
+        </legend>
+      </fieldset>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let share = menuItem(content, 'Share')
+    let sub = subContent(content)
+    assert.equal(share.matches(':disabled'), false)
+    press(trigger)
+    await settle()
+
+    hover(share)
+    await settle(80)
+    assert.equal(isOpen(sub), true)
+  })
+
+  it('names a group by its label, separates groups, and runs a link item from the keys', async (t) => {
+    let { container } = mount(t, <File />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let group = content.querySelector('[role="group"]')!
+    assert.equal(document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent, 'Document')
+    assert.equal(content.querySelector('[data-slot="dropdown-menu-separator"]')?.getAttribute('role'), 'separator')
+
+    let followed = 0
+    let help = menuItem(content, 'Help')
+    help.addEventListener('click', (event) => {
+      event.preventDefault()
+      followed += 1
+    })
+    trigger.focus()
+    trigger.click()
+    await settle()
+    key('End')
+    assert.equal(document.activeElement, help, 'the keys reach the link, past the disabled item')
+    assert.equal(help.getAttribute('role'), 'menuitem')
+    key(' ')
+    await settle()
+    assert.equal(followed, 1, 'Space follows it, as Enter does natively')
+  })
+
+  it('closes every menu on Tab from a submenu and moves on from the trigger', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <File />
+        <button type="button" mix={at(500, 100)}>
+          After
+        </button>
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let sub = subContent(content)
+    trigger.focus()
+    trigger.click()
+    await settle()
+    key('ArrowDown')
+    key('ArrowRight')
+    await settle()
+    assert.equal(isOpen(sub), true)
+
+    key('Tab')
+    await settle()
+    assert.equal(isOpen(sub), false)
+    assert.equal(isOpen(content), false)
+    assert.equal(focused(), 'After')
+  })
+
+  it('keeps focus on an item the keys reached before the frame in which a click moves focus to the menu', async (t) => {
+    let { container } = mount(t, <File />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    trigger.focus()
+    press(trigger)
+    // The menu shows once the update commits, and takes focus only on the next frame.
+    await Promise.resolve()
+    await Promise.resolve()
+    assert.equal(isOpen(content), true)
+    key('ArrowDown', trigger)
+    assert.equal(focused(), 'New ⌘N')
+    await settle()
+    assert.equal(focused(), 'New ⌘N', 'the frame leaves focus where the keys put it')
+  })
+
+  it('closes when it becomes disabled, and stays closed when it starts open and disabled', async (t) => {
+    let setDisabled: (disabled: boolean) => void = () => {}
+    function Switchable(handle: Handle) {
+      let disabled = false
+      setDisabled = (next) => {
+        disabled = next
+        void handle.update()
+      }
+      return () => <File defaultOpen modal={false} disabled={disabled} />
+    }
+    let { container } = mount(
+      t,
+      <div>
+        <Switchable />
+        <File defaultOpen disabled left={400} />
+      </div>,
+    )
+    await settle()
+    let switchable = parts(container, 0)
+    let disabledFromTheStart = parts(container, 1)
+    assert.equal(isOpen(switchable.content), true)
+    assert.equal(isOpen(disabledFromTheStart.content), false)
+    assert.ok((disabledFromTheStart.trigger as HTMLButtonElement).disabled)
+    assert.ok(!disabledFromTheStart.trigger.hasAttribute('popovertarget'))
+
+    setDisabled(true)
+    await settle()
+    assert.equal(isOpen(switchable.content), false)
+    assert.equal(switchable.trigger.getAttribute('aria-expanded'), 'false')
+    assert.ok((switchable.trigger as HTMLButtonElement).disabled)
+
+    setDisabled(false)
+    await settle()
+    assert.equal(isOpen(switchable.content), false, 'enabling it again leaves it closed')
+  })
+
+  it('takes focus only for the request that opens it, not for a keyboard opening its owner declined', async (t) => {
+    let setOpen: (open: boolean) => void = () => {}
+    function Owned(handle: Handle) {
+      let open = false
+      setOpen = (next) => {
+        open = next
+        void handle.update()
+      }
+      return () => (
+        <div>
+          <button type="button">Show actions</button>
+          <DropdownMenu open={open} modal={false}>
+            <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem>Duplicate</DropdownMenuItem>
+              <DropdownMenuItem>Archive</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      )
+    }
+    let { container } = mount(t, <Owned />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let show = container.querySelector('button')!
+
+    show.focus()
+    setOpen(true)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(document.activeElement, show, 'the app opened it, so focus stays on its button')
+    setOpen(false)
+    await settle()
+
+    trigger.focus()
+    key('ArrowDown')
+    await settle()
+    assert.equal(isOpen(content), false, 'the owner kept it closed')
+
+    show.focus()
+    setOpen(true)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(document.activeElement, show, 'the declined Arrow Down left no focus behind')
+  })
+
+  it('keeps focus in the menu when the focused item leaves', async (t) => {
+    function Removable(handle: Handle) {
+      let items = ['Invoice 1', 'Invoice 2', 'Invoice 3']
+      return () => (
+        <DropdownMenu>
+          <DropdownMenuTrigger mix={at(100, 100)}>Invoices</DropdownMenuTrigger>
+          <DropdownMenuContent>
+            {items.map((name) => (
+              <DropdownMenuItem
+                key={name}
+                closeOnClick={false}
+                mix={on('click', () => {
+                  items = items.filter((other) => other !== name)
+                  void handle.update()
+                })}
+              >
+                {name}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )
+    }
+    let { container } = mount(t, <Removable />)
+    await settle()
+    let { trigger, content } = parts(container)
+    trigger.focus()
+    trigger.click()
+    await settle()
+    key('ArrowDown')
+    assert.equal(focused(), 'Invoice 2')
+
+    keyClick()
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(focused(), 'Invoice 1', 'the first item takes focus, not the page')
+    key('ArrowDown')
+    assert.equal(focused(), 'Invoice 3', 'the keys still work')
   })
 })
