@@ -1,0 +1,320 @@
+// The Context, Model Selector and Prompt Input examples on one synthetic
+// page, with both themes side by side, right-to-left text, and the patterns
+// rendered outside any client entry. It is a test fixture for browser tests
+// and UI reviews, not the public site. Every model, number and file is made
+// up, and nothing leaves the page but the forms that post to /echo.
+import { css } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
+import { ImportMap } from 'remix/component/server'
+import type { ImportMapData } from 'remix/component/server'
+
+import { Context, ContextExample, ContextLimits } from '../../../registry/examples/context.tsx'
+import {
+  ModelEffortSelector,
+  ModelSelector,
+  ModelSelectorExample,
+  exampleProviders,
+} from '../../../registry/examples/model-selector.tsx'
+import { PromptInput, PromptInputExample, PromptInputForm } from '../../../registry/examples/prompt-input.tsx'
+import { ComposerRtl } from './islands.tsx'
+
+interface ScriptEntry {
+  href: string
+  importMap: ImportMapData
+  preloads: readonly string[]
+}
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const shrinkingColumn = 'minmax(0, 1fr)'
+
+const pageStyles = css({
+  maxWidth: '72rem',
+  marginInline: 'auto',
+  padding: space(6),
+  display: 'grid',
+  gridTemplateColumns: shrinkingColumn,
+  gap: space(12),
+  '@media (max-width: 40rem)': { padding: space(4), gap: space(10) },
+})
+// A long path such as registry/examples may break, so large text still reflows.
+const headerStyles = css({
+  display: 'grid',
+  gap: space(2),
+  '& p': { margin: 0, maxWidth: '40rem', overflowWrap: 'anywhere' },
+})
+// The long title may break anywhere, so it fits 320px with text at 200%.
+const titleStyles = css({
+  margin: 0,
+  overflowWrap: 'anywhere',
+  fontSize: 'var(--text-3xl)',
+  lineHeight: 'var(--text-3xl--line-height)',
+  fontWeight: 600,
+  letterSpacing: '-0.025em',
+})
+const sectionStyles = css({ display: 'grid', gridTemplateColumns: shrinkingColumn, gap: space(6) })
+const sectionTitleStyles = css({
+  margin: 0,
+  fontSize: 'var(--text-xl)',
+  lineHeight: 'var(--text-xl--line-height)',
+  fontWeight: 600,
+})
+const gridStyles = css({
+  display: 'grid',
+  gap: space(6),
+  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 26rem), 1fr))',
+})
+const exampleStyles = css({
+  display: 'grid',
+  gridTemplateColumns: shrinkingColumn,
+  alignContent: 'start',
+  gap: space(3),
+  margin: 0,
+  padding: space(5),
+  border: '1px solid var(--border)',
+  borderRadius: 'var(--radius-xl)',
+  '& > h3': { margin: 0, fontSize: 'var(--text-base)', lineHeight: 'var(--text-base--line-height)', fontWeight: 600 },
+})
+const wideStyles = css({ gridColumn: '1 / -1' })
+const mutedStyles = css({
+  margin: 0,
+  color: 'var(--muted-foreground)',
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+})
+const themesStyles = css({
+  display: 'grid',
+  gap: space(6),
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 22rem), 1fr))',
+})
+const themePanelStyles = css({
+  display: 'grid',
+  gridTemplateColumns: shrinkingColumn,
+  gap: space(5),
+  alignContent: 'start',
+  padding: space(6),
+  border: '1px solid var(--border)',
+  borderRadius: 'var(--radius-xl)',
+  '& h3': { margin: 0, fontSize: 'var(--text-base)', fontWeight: 600 },
+})
+const echoListStyles = css({
+  display: 'grid',
+  gap: space(1),
+  margin: 0,
+  '& dt': { fontWeight: 600 },
+  '& dd': { margin: 0 },
+})
+
+function Section(handle: Handle<{ id: string; title: string; description: string; children?: RemixNode }>) {
+  return () => {
+    let { id, title, description, children } = handle.props
+
+    return (
+      <section aria-labelledby={id} mix={sectionStyles}>
+        <h2 id={id} mix={sectionTitleStyles}>
+          {title}
+        </h2>
+        <p mix={mutedStyles}>{description}</p>
+        {children}
+      </section>
+    )
+  }
+}
+
+function Example(
+  handle: Handle<{ id: string; title: string; description?: string; wide?: boolean; children?: RemixNode }>,
+) {
+  return () => {
+    let { id, title, description, wide, children } = handle.props
+
+    return (
+      <figure mix={[exampleStyles, wide ? wideStyles : null]} data-example={id}>
+        <h3>{title}</h3>
+        {description ? <p mix={mutedStyles}>{description}</p> : null}
+        {children}
+      </figure>
+    )
+  }
+}
+
+function Document(
+  handle: Handle<{ title: string; stylesheets: string[]; script?: ScriptEntry; children?: RemixNode }>,
+) {
+  return () => {
+    let { title, stylesheets, script, children } = handle.props
+
+    return (
+      <html lang="en">
+        <head>
+          <meta charset="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="color-scheme" content="light dark" />
+          {stylesheets.map((href) => (
+            <link key={href} rel="stylesheet" href={href} />
+          ))}
+          <title>{title}</title>
+          {script ? <ImportMap value={script.importMap} /> : null}
+          {script?.preloads.map((href) => (
+            <link key={href} rel="modulepreload" href={href} />
+          ))}
+          {script ? <script type="module" src={script.href}></script> : null}
+        </head>
+        <body>{children}</body>
+      </html>
+    )
+  }
+}
+
+function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
+  return () => {
+    let { theme } = handle.props
+
+    return (
+      <div data-theme={theme} data-panel={theme} mix={themePanelStyles}>
+        <h3>{theme === 'light' ? 'Light' : 'Dark'}</h3>
+        <ContextExample />
+        <ModelSelectorExample model="claude-sonnet-4-5" effort="high" />
+        <PromptInputExample />
+      </div>
+    )
+  }
+}
+
+export function ComposerExamples(handle: Handle<{ stylesheets: string[]; script: ScriptEntry }>) {
+  return () => (
+    <Document
+      title="RemixCN Context, Model Selector and Prompt Input examples"
+      stylesheets={handle.props.stylesheets}
+      script={handle.props.script}
+    >
+      <main mix={pageStyles}>
+        <header mix={headerStyles}>
+          <h1 mix={titleStyles}>Context, Model Selector and Prompt Input</h1>
+          <p>The AI Elements composer patterns from registry/examples, rendered on the server and hydrated.</p>
+          <p mix={mutedStyles}>
+            A synthetic test fixture with made-up models, token counts and files, not the public site. Nothing is sent
+            to a model: the native forms post to /echo, which shows what the server received.
+          </p>
+        </header>
+
+        <Section id="context" title="Context" description="How much of the context window the conversation used.">
+          <div mix={gridStyles}>
+            <Example id="context-example" title="Context" description="Rest the pointer on the button or focus it.">
+              <ContextExample />
+            </Example>
+            <Example
+              id="context-limits"
+              title="Limits"
+              description="Early, near the limit, past it, and without a known limit."
+            >
+              <ContextLimits />
+            </Example>
+          </div>
+        </Section>
+
+        <Section id="model-selector" title="Model Selector" description="The model and how hard it thinks.">
+          <div mix={gridStyles}>
+            <Example
+              id="model-selector-example"
+              title="Model Selector"
+              description="Send reads both choices from the form."
+              wide
+            >
+              <ModelSelectorExample />
+            </Example>
+          </div>
+        </Section>
+
+        <Section
+          id="prompt-input"
+          title="Prompt Input"
+          description="Attach files, pick a model, and send with Enter. Shift+Enter adds a line."
+        >
+          <div mix={gridStyles}>
+            <Example id="prompt-input-example" title="Prompt Input" description="Shows what it would send." wide>
+              <PromptInputExample />
+            </Example>
+            <Example
+              id="prompt-input-form"
+              title="Native form"
+              description="Posts the text, the files and the model to /echo."
+              wide
+            >
+              <PromptInputForm action="/echo" />
+            </Example>
+          </div>
+        </Section>
+
+        <Section id="themes" title="Themes" description="data-theme overrides the system preference inside it.">
+          <div mix={themesStyles}>
+            <ThemePanel theme="light" />
+            <ThemePanel theme="dark" />
+          </div>
+        </Section>
+
+        <Section
+          id="direction"
+          title="Direction"
+          description="In right-to-left text, the buttons and the menus swap sides."
+        >
+          <div mix={gridStyles}>
+            <Example id="composer-rtl" title="Arabic" wide>
+              <ComposerRtl />
+            </Example>
+          </div>
+        </Section>
+
+        <Section
+          id="server-only"
+          title="Without a client entry"
+          description="The page renders these itself, so no script runs them: the server's HTML alone."
+        >
+          <div mix={gridStyles}>
+            <Example id="server-only-context" title="Context">
+              <div>
+                <Context
+                  usedTokens={10_660}
+                  maxTokens={128_000}
+                  usage={{ input: 8420, output: 1260, reasoning: 980 }}
+                />
+              </div>
+            </Example>
+            <Example id="server-only-prompt-input" title="Prompt Input" wide>
+              <PromptInput action="/echo">
+                <ModelSelector providers={exampleProviders} name="model" />
+                <ModelEffortSelector name="effort" defaultValue="medium" />
+              </PromptInput>
+            </Example>
+          </div>
+        </Section>
+      </main>
+    </Document>
+  )
+}
+
+export function Echo(
+  handle: Handle<{ stylesheets: string[]; method: string; path: string; fields: Array<[string, string]> }>,
+) {
+  return () => {
+    let { stylesheets, method, path, fields } = handle.props
+
+    return (
+      <Document title="Received" stylesheets={stylesheets}>
+        <main mix={pageStyles}>
+          <h1 mix={titleStyles}>Received</h1>
+          <p data-echo="request">
+            {method} {path}
+          </p>
+          <dl mix={echoListStyles} data-echo="fields">
+            {fields.map(([name, value], index) => (
+              <div key={`${name}-${index}`}>
+                <dt>{name}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href="/">Back to the examples</a>
+        </main>
+      </Document>
+    )
+  }
+}
