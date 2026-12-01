@@ -28,5 +28,17 @@ export interface DocsPage {
    * heading and summary, and it shows no breadcrumbs or table of contents.
    */
   landing?: boolean
+  /** For a component page: its catalog entry, and the examples it shows from its example file. */
+  reference?: {
+    name: string
+    examples: string[]
+    exampleFile: string
+    /** The usage snippet's code. */
+    usage: string
+    /** The items the install command names, such as `select` and `field`. */
+    installs: string[]
+    /** The repository files the page tells readers to install or copy. */
+    files: string[]
+  }
   Content: (handle: Handle) => () => RemixNode
 }
