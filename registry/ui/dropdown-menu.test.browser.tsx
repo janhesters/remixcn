@@ -278,6 +278,55 @@ describe('Dropdown Menu in the browser', () => {
     assert.equal(focused(), 'Light')
   })
 
+  it('moves focus to the first choice once the page scrolls a trigger below the window into view', async (t) => {
+    let { container } = mount(
+      t,
+      <div mix={css({ paddingBlockStart: '150vh', paddingBlockEnd: '150vh' })}>
+        <DropdownMenu>
+          <DropdownMenuTrigger>Theme</DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuRadioGroup aria-label="Theme" defaultValue="system">
+              <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>,
+    )
+    t.after(() => window.scrollTo(0, 0))
+    await settle()
+    let { trigger, content } = parts(container)
+
+    // A key can reach the trigger before the browser scrolls it into view, as WebKit's
+    // focus() does on its next rendering update. The menu opens hidden, next to a trigger out of view.
+    window.scrollTo(0, 0)
+    trigger.focus({ preventScroll: true })
+    key('ArrowDown', trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(content.hasAttribute('data-anchor-hidden'), true)
+    assert.equal(document.activeElement, trigger)
+
+    trigger.scrollIntoView({ block: 'center' })
+    await settle()
+    assert.equal(content.hasAttribute('data-anchor-hidden'), false)
+    assert.equal(focused(), 'Light')
+
+    // A menu that closes while it waits takes no focus once its trigger shows.
+    key('Escape')
+    await settle()
+    window.scrollTo(0, 0)
+    await settle()
+    key('ArrowDown', trigger)
+    await settle()
+    key('Escape', trigger)
+    await settle()
+    assert.equal(isOpen(content), false)
+    trigger.scrollIntoView({ block: 'center' })
+    await settle()
+    assert.equal(document.activeElement, trigger)
+  })
+
   it('moves from the menu itself to a choice with the arrow keys and letters after a click opened it', async (t) => {
     let { container } = mount(t, <Theme />)
     await settle()

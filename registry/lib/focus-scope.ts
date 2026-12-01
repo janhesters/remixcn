@@ -116,8 +116,8 @@ export interface FocusScope {
 }
 
 /**
- * Moves focus into `container` on the next animation frame, once a popup that
- * just opened is visible, and returns the scope: a function that ends it.
+ * Moves focus into `container` on the first animation frame on which a popup
+ * that just opened is visible, and returns the scope: a function that ends it.
  * Ending it returns focus, unless the user already moved focus somewhere
  * outside the container.
  */
@@ -166,9 +166,21 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
   container.addEventListener('keydown', noteInteraction, true)
   container.addEventListener('pointerdown', noteInteraction, true)
 
-  let frame = view.requestAnimationFrame(() => {
+  // The popup may still be hidden on that frame, such as a menu whose
+  // positioner hides it while its trigger is out of view, before the browser
+  // scrolls a just-focused trigger into view. Initial focus then waits for it
+  // to show, unless focus moves away from where it was meanwhile, also on the
+  // frame it shows.
+  let deferred = false
+  function moveIn() {
+    if (options.initialFocus === false || interacted) return stopNoting()
+    if (deferred && getFocused(document) !== focused) return stopNoting()
+    if (!isVisible(container)) {
+      deferred = true
+      frame = view.requestAnimationFrame(moveIn)
+      return
+    }
     stopNoting()
-    if (options.initialFocus === false || interacted) return
     let explicit = resolve(options.initialFocus)
     let active = getFocused(document)
     if (!explicit && active && container.contains(active)) return
@@ -183,7 +195,8 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
       addedTabIndex = true
     }
     target.focus()
-  })
+  }
+  let frame = view.requestAnimationFrame(moveIn)
 
   function getReturnTarget() {
     let target = current.returnFocus === undefined ? returnTarget : resolve(current.returnFocus || null)
