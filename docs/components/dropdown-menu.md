@@ -1,8 +1,8 @@
 # Dropdown Menu
 
-A button that opens a menu of choices, of which one is chosen, such as a theme picker with Light, Dark and System. The menu is a native `popover` element in the top layer. A click, Enter, Space or an arrow key opens it. The arrow keys, Home, End and typed letters move between its choices, and Enter, Space or a click chooses one. A choice and Escape close it and return focus to the trigger. Tab closes it and moves on from the trigger, and a press elsewhere closes it.
+A button that opens a menu: actions, such as a row's Edit and Delete, options that turn on and off, such as a table's columns, or choices of which one is chosen, such as a theme picker with Light, Dark and System. The menu is a native `popover` element in the top layer. A click, Enter, Space or an arrow key opens it. The arrow keys, Home, End and typed letters move between its items, skipping disabled ones, and Enter, Space or a click activates one. An action, a choice and Escape close it and return focus to the trigger; an option keeps it open. Tab closes it and moves on from the trigger, and a press elsewhere closes it.
 
-This first port covers the single-choice picker approved on #83: the root, a trigger that composes with Button, the popup, a radio group and its choices. Actions, links, checkboxes, labels, separators, shortcuts and submenus aren't ported yet (see the map below).
+The port covers the single-choice picker approved on #83, and the actions and options the Table and Data Table examples need (#21): the root, a trigger that composes with Button, the popup, actions, options, and a radio group and its choices. Group labels and separators are native markup. Links, shortcuts and submenus aren't ported yet (see the map below).
 
 - Source: `registry/ui/dropdown-menu.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts` and `anchor-position.ts`.
 - Example: `registry/examples/dropdown-menu-example.tsx`, which also uses `registry/ui/button.tsx`, so the item depends on `@remixcn/button` and one `remixcn add @remixcn/dropdown-menu` installs both. Run it with `bun run dropdown-menu-examples`.
@@ -81,6 +81,45 @@ The menu: a `<div role="menu">` in the top layer, named by its trigger. It takes
 
 It renders `data-open` or `data-closed`, and while open `data-side`, `data-align`, and the CSS variables `--anchor-width`, `--anchor-height`, `--available-width`, `--available-height` and `--transform-origin`. It's at least as wide as its trigger and 8rem, as wide as its longest choice, never wider or taller than the room beside the trigger, and scrolls what doesn't fit. A wider minimum you set, such as `min(14rem, var(--available-width, 100%))`, should keep that room as its limit.
 
+### `DropdownMenuItem`
+
+An action: `<button type="button" role="menuitem">`. Run it from your own `on('click', …)`, which a click, Enter or Space fires. Then the item closes the menu, and focus returns to the trigger, or to the content's `finalFocus`. When the action removed the trigger, such as a row's Delete, focus goes to a neighbor of the trigger, never the page. Call `preventDefault()` in your listener to keep the menu open, such as when the action failed. It takes every button prop, `mix`, and:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'destructive'` | `'default'` | `'destructive'` draws an action that deletes or can't be undone in the destructive color |
+| `inset` | `boolean` | `false` | Indents its text to line up with items that show a mark at the start |
+| `closeOnClick` | `boolean` | `true` | Whether activating it closes the menu |
+| `disabled` | `boolean` | | A native disabled button: the keys and the pointer skip it, and it can't be activated |
+
+Bind an action to what it acts on by a stable ID in your listener, such as `on('click', () => remove(row.id))`, never by its place on the page.
+
+### `DropdownMenuCheckboxItem`
+
+An option that turns on and off: `<button type="button" role="menuitemcheckbox">` with `aria-checked`, `data-checked` and a check mark at its end while it's on. A click, Enter or Space sends `DropdownMenuCheckedChangeEvent` on it with the next state, and the menu stays open for the next option. It takes every button prop, `mix`, `inset` and `disabled` as `DropdownMenuItem` does, and:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | | Whether it's on, for an option you control. Update it from `DropdownMenuCheckedChangeEvent` |
+| `defaultChecked` | `boolean` | `false` | Whether it starts on, for an option that keeps its own state |
+| `closeOnClick` | `boolean` | `false` | Whether turning it on or off closes the menu |
+
+```tsx
+<DropdownMenuCheckboxItem
+  checked={!hidden.has('status')}
+  mix={on(dropdownMenuCheckedChangeType, (event) => {
+    hidden = event.checked ? without(hidden, 'status') : with(hidden, 'status')
+    handle.update()
+  })}
+>
+  Status
+</DropdownMenuCheckboxItem>
+```
+
+### Group labels and separators
+
+Use native markup, as the Data Table's row actions do: a `<div role="group" aria-labelledby={labelId}>` around the items with a `<div id={labelId}>` label in it, and an `<hr>` between groups. The keys skip both, since they aren't items.
+
 ### `DropdownMenuRadioGroup` and `DropdownMenuRadioItem`
 
 `DropdownMenuRadioGroup` is a `<div role="group">` that holds which choice is chosen: `value`, for a group you control, or `defaultValue`. Name it with `aria-label` when the trigger's name doesn't say what the choices are for. Choosing another choice sends `DropdownMenuValueChangeEvent` on it, once. Choosing the current one again closes the menu and sends nothing.
@@ -93,8 +132,9 @@ It renders `data-open` or `data-closed`, and while open `data-side`, `data-align
 | --- | --- | --- | --- |
 | `DropdownMenuOpenChangeEvent` (`dropdownMenuOpenChangeType`) | the content, before it opens or closes | No | keeps the current state |
 | `DropdownMenuValueChangeEvent` (`dropdownMenuValueChangeType`) | the radio group, before another choice is chosen | Yes | keeps the current choice and the menu open |
+| `DropdownMenuCheckedChangeEvent` (`dropdownMenuCheckedChangeType`) | the option, before it turns on or off | Yes | keeps its current state |
 
-Each has `cause`, the event that asked. `DropdownMenuOpenChangeEvent` has `open`, the next state, and `reason`: `'trigger-press'`, `'item-press'`, `'list-navigation'` (an arrow key), `'escape-key'`, `'outside-press'`, `'focus-out'` (Tab or focus leaving) or `'trigger-removed'`. `DropdownMenuValueChangeEvent` has `value`.
+Each has `cause`, the event that asked. `DropdownMenuOpenChangeEvent` has `open`, the next state, and `reason`: `'trigger-press'`, `'item-press'`, `'list-navigation'` (an arrow key), `'escape-key'`, `'outside-press'`, `'focus-out'` (Tab or focus leaving) or `'trigger-removed'`. `DropdownMenuValueChangeEvent` has `value`, and `DropdownMenuCheckedChangeEvent` `checked`, the next state.
 
 ```tsx
 <DropdownMenuContent mix={on(dropdownMenuOpenChangeType, (event) => { open = event.open; handle.update() })}>
@@ -102,15 +142,15 @@ Each has `cause`, the event that asked. `DropdownMenuOpenChangeEvent` has `open`
 
 ### Also exported
 
-The types `DropdownMenuProps`, `DropdownMenuContentProps`, `DropdownMenuRadioGroupProps`, `DropdownMenuRadioItemProps`, `DropdownMenuOpenChangeReason` and `CollisionAvoidance`.
+The types `DropdownMenuProps`, `DropdownMenuContentProps`, `DropdownMenuItemProps`, `DropdownMenuCheckboxItemProps`, `DropdownMenuRadioGroupProps`, `DropdownMenuRadioItemProps`, `DropdownMenuOpenChangeReason` and `CollisionAvoidance`.
 
 ## Composition
 
-- **Without JavaScript.** Until the menu runs, the trigger opens it natively with `popovertarget`. The browser shows it in the middle of the screen, and Escape or a press elsewhere closes it. Its choices are `<button type="button">`, so they submit no form around the menu, and do nothing else. A page that renders a menu outside any client entry keeps this native menu.
+- **Without JavaScript.** Until the menu runs, the trigger opens it natively with `popovertarget`. The browser shows it in the middle of the screen, and Escape or a press elsewhere closes it. Its items are `<button type="button">`, so they submit no form around the menu, and do nothing else. A menu of actions should keep its trigger off until it runs, as the table examples do, and say why. A page that renders a menu outside any client entry keeps this native menu.
 - **Stays in the document.** The content renders while closed, hidden, so the trigger's `aria-controls` always points at it.
 - **Modal.** By default the rest of the page is inert while the menu is open and doesn't scroll, and a press or tap outside only closes the menu. The trigger stays usable, so it can close it. With `modal={false}`, the page stays usable, and a press outside closes the menu and still reaches what you pressed.
 - **Several menus.** Each menu holds its own state and choice. A press in one non-modal menu is outside another, so it closes the other.
-- **Pointer and touch.** The pointer focuses the choice it rests on. On touch, a tap opens the menu and another chooses.
+- **Pointer and touch.** The pointer focuses the item it rests on, unless it's disabled. On touch, a tap opens the menu and another chooses.
 - **Focus.** The focused choice gets the accent background, as in shadcn, and the shared 2px `--ring` outline from `focusRing()` when the keyboard moved focus there, so it stays easy to find when the check mark is on another choice.
 - **Clipping.** The menu sits in the top layer, so a box with `overflow: hidden` around the trigger doesn't clip it.
 - **Overrides.** A `css()` you pass with `mix` renders after the part's own rule, so it wins, as in `mix={css({ minWidth: 'min(14rem, var(--available-width, 100%))' })}`.
@@ -134,12 +174,16 @@ The types `DropdownMenuProps`, `DropdownMenuContentProps`, `DropdownMenuRadioGro
 | Popup `finalFocus` | Same | `initialFocus` isn't ported: keys focus the first or last choice, a click the menu itself |
 | `w-(--anchor-width)` | At least the trigger's width and 8rem, else as wide as its choices | shadcn's popup takes the trigger's width, which wraps choices under a narrow trigger |
 | `Menu.RadioGroup`, `RadioItem`, `RadioItemIndicator` | `DropdownMenuRadioGroup`, `DropdownMenuRadioItem` with its check mark | `onValueChange` becomes `DropdownMenuValueChangeEvent`; values are strings; the indicator isn't a separate part. `closeOnClick` defaults to `true`, not `false`, since the approved picker closes on a choice. The group's and items' `disabled` aren't ported |
-| Item `label` | Not ported | Typed letters match the choice's text |
-| `Menu.Item`, `LinkItem`, `CheckboxItem`, `Group`, `GroupLabel`, `Separator`, `SubmenuRoot`, `SubmenuTrigger`; shadcn's `DropdownMenuPortal`, `DropdownMenuShortcut` and `inset` | Not ported | Outside the approved single-choice picker of #83; a later ticket can add them |
+| Item `label` | Not ported | Typed letters match the item's text |
+| `Menu.Item`, shadcn's `DropdownMenuItem` with `variant` and `inset` | `DropdownMenuItem` | `onClick` becomes your `on('click', …)`; `preventDefault()` there keeps the menu open, like `eventDetails.cancel()`. `closeOnClick` defaults to `true`. `disabled` is the native attribute, so a disabled item isn't focusable; Base UI keeps it focusable with `aria-disabled` |
+| `Menu.CheckboxItem`, `CheckboxItemIndicator`; shadcn's `DropdownMenuCheckboxItem` | `DropdownMenuCheckboxItem` with its check mark | `onCheckedChange` becomes `DropdownMenuCheckedChangeEvent`, cancelable. `closeOnClick` defaults to `false`, as in Base UI. The indicator isn't a separate part |
+| `Menu.Group`, `GroupLabel`, `Separator`; shadcn's `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuSeparator` | Native markup: `role="group"` with `aria-labelledby`, and `<hr>` | The #21 brief keeps them native; the Data Table's row actions show both |
+| `LinkItem`, `SubmenuRoot`, `SubmenuTrigger`; shadcn's `DropdownMenuPortal`, `DropdownMenuShortcut`, `DropdownMenuSub` | Not ported | No approved example needs them yet |
 | `Menu.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's menu doesn't draw them; `modal` makes the page inert instead of a backdrop |
 | Classes in `style-mira.css` | Same measures and colors: `text-xs`, `min-h-7`, `rounded-md` choices, `p-1`, `rounded-lg` popup | `ring-1` becomes a border, drawn in `CanvasText` in forced colors, with a `Highlight` outline on the focused choice. Keyboard focus also draws the shared `--ring` outline, which shadcn's `focus:bg-accent` alone doesn't |
 | Fade, zoom and slide in and out | A fade in | A transform would move the box the positioning measures; it closes at once |
 | Examples: With Radio Group, Radio with Icons | `DropdownMenuThemePicker` | A Light, Dark and System picker on an icon button, with icons drawn with `Icon`, that closes on a choice |
+| Actions and checkboxes in use | Table's `TableWithActions`, the Data Table's Columns menu and `PaymentActions` | See [Table](table.md) and [Data Table](data-table.md); `bun run table-examples` shows them |
 | Every other example | Not ported | They show the parts this port leaves out |
 
 ## Accessibility checks
@@ -153,6 +197,8 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - A press elsewhere closes it; a modal menu makes the page inert until it closes.
 - Touch opens it, chooses and closes it with a tap elsewhere.
 - Two pickers keep their own choice and ids.
+- An action is a `menuitem`: a click, Enter or Space runs it once, closes the menu and puts focus back on the trigger; a listener that cancels keeps it open. A disabled action is skipped by the arrow keys and the pointer and never runs. When the action removes the trigger, focus stays on the page's controls, not the page itself.
+- An option is a `menuitemcheckbox` with `aria-checked`: a click, Enter or Space turns it on or off and keeps the menu open; a controlled option the owner declines keeps its state; Escape closes the menu with focus on the trigger.
 - Without JavaScript, the trigger opens the menu natively, and neither it nor a choice submits a form.
 - It stays beside its trigger at both edges of a phone screen, and fits 320px with text at 200%.
 - In right-to-left text it lines up with the trigger's right edge, and the check sits at the left end.

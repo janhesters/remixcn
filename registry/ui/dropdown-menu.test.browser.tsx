@@ -7,10 +7,13 @@ import type { TestContext } from 'remix/test'
 
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
+  dropdownMenuCheckedChangeType,
   dropdownMenuOpenChangeType,
   dropdownMenuValueChangeType,
 } from './dropdown-menu.tsx'
@@ -126,6 +129,91 @@ function Theme(handle: Handle<ThemeProps>) {
 function checked(content: Element) {
   return [...content.querySelectorAll('[role="menuitemradio"][aria-checked="true"]')].map((radio) =>
     radio.textContent?.trim(),
+  )
+}
+
+function menuItem(container: ParentNode, name: string) {
+  let found = [
+    ...container.querySelectorAll<HTMLElement>('[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]'),
+  ].find((element) => element.textContent?.trim() === name)
+  assert.ok(found, `no item ${name}`)
+  return found
+}
+
+interface ActionsProps {
+  /** Every action that ran, in order. */
+  log: string[]
+  /** Actions whose listener keeps the menu open. */
+  failing?: string[]
+}
+
+// Row actions as an app writes them: each action runs from its own click listener.
+function Actions(handle: Handle<ActionsProps>) {
+  return () => {
+    let { log, failing = [] } = handle.props
+    let action = (name: string) =>
+      on<HTMLButtonElement, 'click'>('click', (event) => {
+        log.push(name)
+        if (failing.includes(name)) event.preventDefault()
+      })
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger mix={at(100, 100)}>Actions</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem mix={action('Edit')}>Edit</DropdownMenuItem>
+          <DropdownMenuItem disabled mix={action('Archive')}>
+            Archive
+          </DropdownMenuItem>
+          <hr />
+          <DropdownMenuItem variant="destructive" mix={action('Delete')}>
+            Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )
+  }
+}
+
+interface ColumnsProps {
+  /** Every change the items were told about, in order. */
+  log?: string[]
+  /** Cancels every change. */
+  decline?: boolean
+}
+
+// A columns picker as an app writes one: it holds which columns show and updates them from the change event.
+function Columns(handle: Handle<ColumnsProps>) {
+  let shown = new Set(['email', 'amount'])
+  return () => {
+    let { log = [], decline = false } = handle.props
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger mix={at(100, 100)}>Columns</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          {['status', 'email', 'amount'].map((column) => (
+            <DropdownMenuCheckboxItem
+              key={column}
+              checked={shown.has(column)}
+              mix={on(dropdownMenuCheckedChangeType, (event) => {
+                log.push(`${column}:${event.checked}`)
+                if (decline) return event.preventDefault()
+                if (event.checked) shown.add(column)
+                else shown.delete(column)
+                void handle.update()
+              })}
+            >
+              {column}
+            </DropdownMenuCheckboxItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )
+  }
+}
+
+function checkedOptions(content: Element) {
+  return [...content.querySelectorAll('[role="menuitemcheckbox"][aria-checked="true"]')].map((option) =>
+    option.textContent?.trim(),
   )
 }
 
@@ -464,5 +552,131 @@ describe('Dropdown Menu in the browser', () => {
     assert.deepEqual(second, [])
     assert.deepEqual(checked(one.content), ['Light'])
     assert.deepEqual(checked(two.content), ['System'])
+  })
+
+  it('runs an action once, closes and returns focus to the trigger, and stays open when the action keeps it', async (t) => {
+    let log: string[] = []
+    let { container } = mount(t, <Actions log={log} failing={['Delete']} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    assert.equal(menuItem(content, 'Edit').getAttribute('role'), 'menuitem')
+    assert.equal(menuItem(content, 'Edit').getAttribute('type'), 'button')
+
+    trigger.focus()
+    press(trigger)
+    await settle()
+    press(menuItem(content, 'Edit'))
+    await settle()
+    assert.deepEqual(log, ['Edit'])
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+
+    press(trigger)
+    await settle()
+    press(menuItem(content, 'Delete'))
+    await settle()
+    assert.deepEqual(log, ['Edit', 'Delete'])
+    assert.equal(isOpen(content), true)
+  })
+
+  it('skips a disabled action with the keyboard and the mouse, and activates the others with Enter', async (t) => {
+    let log: string[] = []
+    let { container } = mount(t, <Actions log={log} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let archive = menuItem(content, 'Archive')
+    assert.equal(archive.hasAttribute('disabled'), true)
+    assert.equal(archive.dataset.disabled, '')
+
+    trigger.focus()
+    key('ArrowDown', trigger)
+    await settle()
+    assert.equal(focused(), 'Edit')
+    key('ArrowDown')
+    assert.equal(focused(), 'Delete')
+    key('ArrowUp')
+    assert.equal(focused(), 'Edit')
+    key('End')
+    assert.equal(focused(), 'Delete')
+
+    hover(archive)
+    assert.equal(focused(), 'Delete')
+    // A disabled button takes no click, as the browser's own press gives it none.
+    archive.click()
+    await settle()
+    assert.deepEqual(log, [])
+    assert.equal(isOpen(content), true)
+
+    // A button turns Enter into a click.
+    menuItem(content, 'Delete').click()
+    await settle()
+    assert.deepEqual(log, ['Delete'])
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it('turns options on and off, keeps the menu open, and keeps them as they were when a listener declines', async (t) => {
+    let log: string[] = []
+    let { container } = mount(t, <Columns log={log} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    assert.deepEqual(checkedOptions(content), ['email', 'amount'])
+    assert.equal(menuItem(content, 'status').getAttribute('aria-checked'), 'false')
+
+    trigger.focus()
+    press(trigger)
+    await settle()
+    press(menuItem(content, 'status'))
+    await settle()
+    press(menuItem(content, 'email'))
+    await settle()
+    assert.deepEqual(log, ['status:true', 'email:false'])
+    assert.deepEqual(checkedOptions(content), ['status', 'amount'])
+    assert.ok(menuItem(content, 'status').querySelector('[data-slot="dropdown-menu-checkbox-item-indicator"] svg'))
+    assert.equal(menuItem(content, 'email').querySelector('svg'), null)
+    assert.equal(isOpen(content), true)
+
+    key('Escape')
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+
+    let declined: string[] = []
+    let other = mount(t, <Columns log={declined} decline />)
+    await settle()
+    let second = parts(other.container)
+    press(second.trigger)
+    await settle()
+    press(menuItem(second.content, 'amount'))
+    await settle()
+    assert.deepEqual(declined, ['amount:false'])
+    assert.deepEqual(checkedOptions(second.content), ['email', 'amount'])
+    assert.equal(isOpen(second.content), true)
+  })
+
+  it('keeps an uncontrolled option, and closes for one that asks it to', async (t) => {
+    let { container } = mount(
+      t,
+      <DropdownMenu>
+        <DropdownMenuTrigger>View</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuCheckboxItem defaultChecked>Status bar</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem closeOnClick>Panel</DropdownMenuCheckboxItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    trigger.click()
+    await settle()
+    // Space and Enter turn into a click on a button, as the keyboard sends it.
+    menuItem(content, 'Status bar').click()
+    await settle()
+    assert.deepEqual(checkedOptions(content), [])
+    assert.equal(isOpen(content), true)
+    menuItem(content, 'Panel').click()
+    await settle()
+    assert.deepEqual(checkedOptions(content), ['Panel'])
+    assert.equal(isOpen(content), false)
   })
 })
