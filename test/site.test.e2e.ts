@@ -197,12 +197,59 @@ describe('the static site', () => {
   })
 })
 
-/** Clicks the middle of an element with the real mouse, as a reader would, whatever covers it or keeps it from events. */
+/**
+ * Clicks the middle of an element with the real mouse, as a reader would,
+ * whatever covers it or keeps it from events. It clicks where the element
+ * rests: a typed space scrolls the page, and Firefox scrolls smoothly, so a
+ * place read during that scroll would click whatever passes there next.
+ */
 async function clickWithMouse(page: Page, locator: ReturnType<Page['locator']>) {
-  await locator.scrollIntoViewIfNeeded({ timeout: 5_000 })
-  let box = await locator.boundingBox()
-  assert.ok(box, 'the element shows')
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  let { x, y } = await restingCenter(page, locator)
+  await page.mouse.click(x, y)
+}
+
+/**
+ * Where the middle of an element rests in the window. Each read follows a
+ * scroll into view, which waits until the element holds still for two
+ * animation frames, and brings it back when a scroll carried it out of the
+ * window. A smooth scroll can pause for a frame or two on its way, so the
+ * middle counts as resting once it stays in one place inside the window for
+ * 150ms. Fails when it doesn't within five seconds, which bound the scrolls
+ * and reads too, since a page without JavaScript has no action timeout.
+ */
+async function restingCenter(page: Page, locator: ReturnType<Page['locator']>, { rest = 150, timeout = 5_000 } = {}) {
+  let deadline = Date.now() + timeout
+  let { width, height } = page.viewportSize()!
+  let places: string[] = []
+  let resting: { x: number; y: number; since: number } | undefined
+
+  let left = () => Math.max(1, deadline - Date.now())
+
+  while (Date.now() < deadline) {
+    let box: Awaited<ReturnType<typeof locator.boundingBox>>
+    try {
+      await locator.scrollIntoViewIfNeeded({ timeout: left() })
+      box = await locator.boundingBox({ timeout: left() })
+    } catch (error) {
+      if (error instanceof Error && error.name === 'TimeoutError') break
+      throw error
+    }
+    let now = Date.now()
+    if (now >= deadline) break
+    assert.ok(box, 'the element shows')
+    let x = box.x + box.width / 2
+    let y = box.y + box.height / 2
+    places.push(`(${Math.round(x)}, ${Math.round(y)})`)
+
+    let inWindow = x >= 0 && x < width && y >= 0 && y < height
+    if (!inWindow) resting = undefined
+    else if (resting?.x !== x || resting.y !== y) resting = { x, y, since: now }
+    else if (now - resting.since >= rest) return { x, y }
+  }
+
+  assert.fail(
+    `${locator} didn't come to rest in the window within ${timeout}ms; its middle was last at ${places.slice(-5).join(', then ') || 'no place'}`,
+  )
 }
 
 /**
