@@ -1,0 +1,653 @@
+import * as assert from 'remix/assert'
+import { createTestServer } from 'remix/node-fetch-server/test'
+import { describe, it } from 'remix/test'
+import type { TestContext } from 'remix/test'
+
+import { findAccessibilityViolations } from './accessibility.ts'
+import { createTableExamples } from './fixtures/table/server.tsx'
+
+interface OpenOptions {
+  // off: the browser runs no script. never: scripting is on, but the page's scripts never load.
+  javaScript?: 'on' | 'off' | 'never'
+  path?: string
+  width?: number
+  colorScheme?: 'light' | 'dark'
+  // How the clipboard answers a write; it records each one. Leaves the browser's own clipboard when unset.
+  clipboard?: 'resolve' | 'reject'
+}
+
+async function open(
+  t: TestContext,
+  { javaScript = 'on', path = '/', width = 1280, colorScheme = 'light', clipboard }: OpenOptions = {},
+) {
+  let examples = await createTableExamples()
+  t.after(() => void examples.close())
+
+  let server = await createTestServer(examples.fetch)
+  let page = await t.serve(server)
+  if (javaScript === 'off') {
+    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+    t.after(() => context.close())
+    page = await context.newPage()
+  }
+
+  let errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
+  if (javaScript === 'never') {
+    await page.route('**/assets/**', (route) =>
+      route.request().url().endsWith('.css') ? route.continue() : route.abort(),
+    )
+  }
+  if (clipboard) {
+    await page.addInitScript((answer) => {
+      let writes: string[] = []
+      Object.assign(window, { clipboardWrites: writes })
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          writeText: async (text: string) => {
+            writes.push(text)
+            if (answer === 'reject') throw new DOMException('Write permission denied.', 'NotAllowedError')
+          },
+        },
+      })
+    }, clipboard)
+  }
+  await page.setViewportSize({ width, height: 720 })
+  await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+  // Firefox holds load until the entry hydrated every client entry, so a hydrated page is read once its DOM is in.
+  if (javaScript === 'on') {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+  } else await page.goto(path)
+  return { page, errors }
+}
+
+type Page = Awaited<ReturnType<typeof open>>['page']
+
+function example(page: Page, title: string) {
+  return page.locator(`[data-example="${title}"]`)
+}
+
+function rowIds(page: Page, title: string) {
+  return example(page, title)
+    .locator('tr[data-row-id]')
+    .evaluateAll((rows) => rows.map((row) => row.getAttribute('data-row-id')))
+}
+
+function emails(page: Page, title: string) {
+  return example(page, title)
+    .locator('tr[data-row-id] th[scope="row"]')
+    .evaluateAll((cells) => cells.map((cell) => cell.textContent))
+}
+
+const ids = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, index) => `pay-${String(from + index).padStart(3, '0')}`)
+
+describe('Table and Data Table examples', () => {
+  it('serve every table as HTML that works without JavaScript, page links included', async (t) => {
+    let { page } = await open(t, { javaScript: 'off' })
+    let paged = example(page, 'Paged')
+
+    assert.deepEqual(await rowIds(page, 'Paged'), ids(1, 10))
+    assert.ok(await page.locator('[data-slot="data-table-pending"]').first().isVisible())
+    assert.equal(await paged.getByRole('button', { name: 'Amount' }).isDisabled(), true)
+    assert.equal(await paged.getByRole('checkbox', { name: 'Select customer01@example.com' }).isDisabled(), true)
+
+    await paged.getByRole('link', { name: 'Next' }).click()
+    await page.waitForURL(/\?page=2$/)
+    assert.deepEqual(await rowIds(page, 'Paged'), ids(11, 20))
+    assert.equal(await example(page, 'Paged').locator('[data-slot="data-table-page"]').textContent(), 'Page 2 of 3')
+
+    await example(page, 'Paged').getByRole('link', { name: 'Next' }).click()
+    await page.waitForURL(/\?page=3$/)
+    assert.deepEqual(await rowIds(page, 'Paged'), ids(21, 23))
+    assert.equal(await example(page, 'Paged').locator('[data-page-link="next"]').getAttribute('href'), null)
+  })
+
+  it('start the controlled and server tables on the page their links name, without JavaScript', async (t) => {
+    let { page } = await open(t, { javaScript: 'off' })
+    let triggers = await page.locator('[data-columns-menu], [aria-label^="Actions for"]').all()
+    assert.ok(triggers.length > 10)
+    for (let trigger of triggers) {
+      assert.equal(await trigger.isDisabled(), true)
+    }
+
+    await example(page, 'Controlled').getByRole('link', { name: 'Next' }).click()
+    await page.waitForURL(/\?page=2$/)
+    assert.deepEqual(await rowIds(page, 'Controlled'), ['derv1ws0', '5kma53ae'])
+    assert.ok(
+      (await example(page, 'Controlled').locator('[data-slot="data-table-state"]').textContent())!.includes(
+        'Page 2 of 3',
+      ),
+    )
+
+    await example(page, 'Server results').getByRole('link', { name: 'Next' }).click()
+    await page.waitForURL(/\?page=3$/)
+    assert.deepEqual(await rowIds(page, 'Server results'), ids(5, 6))
+    assert.equal(
+      await example(page, 'Server results').locator('[data-slot="data-table-page"]').textContent(),
+      'Page 3 of 12',
+    )
+    assert.deepEqual(await rowIds(page, 'Controlled'), ['bhqecj4p'])
+  })
+
+  it('hydrate the controlled and server tables on the page the address names', async (t) => {
+    let { page } = await open(t, { path: '/?page=2' })
+    assert.deepEqual(await rowIds(page, 'Controlled'), ['derv1ws0', '5kma53ae'])
+    assert.deepEqual(await rowIds(page, 'Server results'), ids(3, 4))
+    await example(page, 'Server results').getByRole('link', { name: 'Next' }).click()
+    await example(page, 'Server results').locator('tr[data-row-id="pay-005"]').waitFor()
+  })
+
+  it('sends the native fields of a table with a form', async (t) => {
+    let { page } = await open(t, { javaScript: 'off' })
+    let form = example(page, 'Fields')
+
+    await form.getByRole('combobox', { name: 'Assignee of Build the payments API' }).selectOption('david')
+    await form.getByRole('spinbutton', { name: 'Quantity of USB-C hub' }).fill('4')
+    await form.getByRole('button', { name: 'Save' }).click()
+    await page.locator('[data-echo="fields"]').waitFor()
+
+    let fields = await page
+      .locator('[data-echo="fields"] > div')
+      .evaluateAll((rows) =>
+        rows.map((row) => [row.querySelector('dt')!.textContent, row.querySelector('dd')!.textContent]),
+      )
+    assert.deepEqual(fields, [
+      ['assignee-homepage', 'sarah'],
+      ['assignee-api', 'david'],
+      ['assignee-tests', 'emily'],
+      ['quantity-mouse', '1'],
+      ['quantity-keyboard', '2'],
+      ['quantity-hub', '4'],
+    ])
+  })
+
+  it('keeps the controls off, says why, and keeps the page links working when the script never loads', async (t) => {
+    let { page } = await open(t, { javaScript: 'never' })
+    let paged = example(page, 'Paged')
+    let note = paged.locator('[data-slot="data-table-pending"]')
+
+    await note.waitFor({ state: 'visible', timeout: 5000 })
+    assert.equal(await paged.getByRole('searchbox', { name: 'Filter emails' }).isDisabled(), true)
+
+    await paged.getByRole('link', { name: 'Next' }).click()
+    await page.waitForURL(/\?page=2$/)
+    assert.deepEqual(await rowIds(page, 'Paged'), ids(11, 20))
+  })
+
+  it('sort, filter, page and select with the keyboard once hydrated', async (t) => {
+    let { page, errors } = await open(t)
+    let paged = example(page, 'Paged')
+    assert.equal(await paged.locator('[data-slot="data-table-pending"]').count(), 0)
+
+    let filter = paged.getByRole('searchbox', { name: 'Filter emails' })
+    await filter.scrollIntoViewIfNeeded()
+    await filter.focus()
+    await page.keyboard.type('customer0')
+    await paged.locator('tr[data-row-id]').nth(8).waitFor()
+    assert.deepEqual(await rowIds(page, 'Paged'), ids(1, 9))
+    assert.equal(await filter.evaluate((input) => input === document.activeElement), true)
+
+    // Tab moves from the filter to the Columns menu, the table's region, then the header's controls.
+    await page.keyboard.press('Tab')
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), 'Columns')
+    await page.keyboard.press('Tab')
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('role')), 'region')
+    await page.keyboard.press('Tab')
+    assert.equal(
+      await page.evaluate(() => document.activeElement?.getAttribute('aria-label')),
+      'Select all rows on this page',
+    )
+    await page.keyboard.press('Space')
+    await page.waitForFunction(() =>
+      document
+        .querySelector('[data-example="Paged"] [data-slot="data-table-selection"]')
+        ?.textContent?.startsWith('9 of 9'),
+    )
+
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[data-example="Paged"] th[data-column="email"]')?.getAttribute('aria-sort') ===
+        'ascending',
+    )
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[data-example="Paged"] th[data-column="email"]')?.getAttribute('aria-sort') ===
+        'descending',
+    )
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-sort')), 'email')
+    assert.deepEqual(
+      await emails(page, 'Paged'),
+      [9, 8, 7, 6, 5, 4, 3, 2, 1].map((n) => `customer0${n}@example.com`),
+    )
+
+    // Clearing the filter keeps the nine rows selected and shows the rest.
+    await filter.fill('')
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[data-example="Paged"] [data-slot="data-table-selection"]')?.textContent ===
+        '9 of 23 row(s) selected.',
+    )
+    assert.deepEqual(errors, [])
+  })
+
+  it('page with real pointer presses, without leaving the page, and keeps the selection by row', async (t) => {
+    let { page } = await open(t)
+    let paged = example(page, 'Paged')
+
+    await paged.getByRole('checkbox', { name: 'Select customer02@example.com' }).click()
+    let next = paged.getByRole('link', { name: 'Next' })
+    await next.click()
+    await paged.locator('tr[data-row-id="pay-011"]').waitFor()
+    assert.equal(new URL(page.url()).search, '')
+    assert.deepEqual(await rowIds(page, 'Paged'), ids(11, 20))
+
+    await next.click()
+    await paged.locator('tr[data-row-id="pay-021"]').waitFor()
+    // Next is off on the last page, so focus moves to Previous.
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-page-link')), 'previous')
+
+    // Twenty rows a page keep row 21 in view, on page 2 of 2.
+    await paged.getByRole('combobox', { name: 'Rows per page' }).selectOption('20')
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[data-example="Paged"] [data-slot="data-table-page"]')?.textContent === 'Page 2 of 2',
+    )
+    assert.deepEqual(await rowIds(page, 'Paged'), ids(21, 23))
+
+    await paged.getByRole('link', { name: 'Previous' }).click()
+    await paged.locator('tr[data-row-id="pay-002"]').waitFor()
+    assert.equal(await paged.locator('tr[data-row-id="pay-002"]').getAttribute('data-state'), 'selected')
+    assert.equal(await paged.locator('[data-slot="data-table-page"]').textContent(), 'Page 1 of 2')
+  })
+
+  it('removes only the selected rows the filter shows, and keeps the page inside what is left', async (t) => {
+    let { page } = await open(t)
+    let controlled = example(page, 'Controlled')
+
+    await controlled.getByRole('link', { name: 'Next' }).click()
+    await controlled.getByRole('link', { name: 'Next' }).click()
+    await controlled.locator('tr[data-row-id="bhqecj4p"]').waitFor()
+    await controlled.getByRole('checkbox', { name: 'Select carmella@example.com' }).click()
+    await controlled.getByRole('link', { name: 'Previous' }).click()
+    await controlled.getByRole('checkbox', { name: 'Select Monserrat44@example.com' }).click()
+    await controlled.getByRole('searchbox', { name: 'Filter emails' }).fill('monserrat')
+    await controlled.getByRole('button', { name: 'Remove 1 selected' }).click()
+
+    let state = controlled.locator('[data-slot="data-table-state"]')
+    await page.waitForFunction(() =>
+      document
+        .querySelector('[data-example="Controlled"] [data-slot="data-table-state"]')
+        ?.textContent?.includes('Selected: bhqecj4p'),
+    )
+    assert.ok((await state.textContent())!.includes('Page 1 of 1'))
+    await controlled.getByRole('searchbox', { name: 'Filter emails' }).fill('')
+    await controlled.locator('tr[data-row-id]').nth(1).waitFor()
+    assert.equal(await controlled.locator('tr[data-row-id="derv1ws0"]').count(), 0)
+  })
+
+  it('show server results, mark the table busy while it waits, and show an error', async (t) => {
+    let { page } = await open(t)
+    let server = example(page, 'Server results')
+
+    await server.getByRole('link', { name: 'Next' }).click()
+    await server.locator('table[aria-busy="true"]').waitFor()
+    await server.locator('tr[data-row-id="pay-003"]').waitFor()
+    assert.equal(await server.locator('table').getAttribute('aria-busy'), null)
+    assert.equal(await server.locator('[data-slot="data-table-page"]').textContent(), 'Page 2 of 12')
+
+    await server.getByRole('searchbox', { name: 'Filter emails' }).fill('fail')
+    await server.getByRole('alert').waitFor()
+    assert.equal(await server.locator('tr[data-row-id]').count(), 0)
+  })
+
+  it('show and hide columns from the Columns menu with the keyboard and the pointer', async (t) => {
+    let { page } = await open(t)
+    let payments = example(page, 'Payments')
+    let trigger = payments.getByRole('button', { name: 'Columns', exact: true })
+    let menu = page.getByRole('menu', { name: 'Columns' })
+    let header = (column: string) => payments.locator(`thead th[data-column="${column}"]`)
+
+    await trigger.scrollIntoViewIfNeeded()
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    await menu.waitFor()
+    let options = await menu
+      .getByRole('menuitemcheckbox')
+      .evaluateAll((items) => items.map((item) => [item.textContent?.trim(), item.getAttribute('aria-checked')]))
+    assert.deepEqual(options, [
+      ['Status', 'true'],
+      ['Email', 'true'],
+      ['Amount', 'true'],
+    ])
+    // The menu moves focus to its first item on its first frame, which WebKit can run late.
+    await page.waitForFunction((name) => document.activeElement?.textContent?.trim() === name, 'Status')
+
+    await page.keyboard.press('Enter')
+    await header('status').waitFor({ state: 'detached' })
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press(' ')
+    await header('amount').waitFor({ state: 'detached' })
+    assert.ok(await menu.isVisible())
+    assert.equal(await menu.getByRole('menuitemcheckbox', { name: 'Amount' }).getAttribute('aria-checked'), 'false')
+
+    await page.keyboard.press('Escape')
+    await menu.waitFor({ state: 'hidden' })
+    assert.equal(await trigger.evaluate((element) => element === document.activeElement), true)
+
+    await trigger.click()
+    await menu.getByRole('menuitemcheckbox', { name: 'Status' }).click()
+    await header('status').waitFor()
+    await menu.getByRole('menuitemcheckbox', { name: 'Amount' }).click()
+    await header('amount').waitFor()
+    assert.ok(await menu.isVisible())
+    await page.mouse.click(5, 5)
+    await menu.waitFor({ state: 'hidden' })
+  })
+
+  it('run row actions for the row’s own payment, close, and give focus back', async (t) => {
+    let { page } = await open(t)
+    let payments = example(page, 'Payments')
+    let status = payments.locator('[data-slot="data-table-action"]')
+    let trigger = payments.getByRole('button', { name: 'Actions for ken99@example.com' })
+
+    await payments.getByRole('button', { name: 'Amount' }).click()
+    await trigger.scrollIntoViewIfNeeded()
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    let menu = page.getByRole('menu').filter({ hasText: 'View payment details' })
+    await menu.waitFor()
+    // The menu moves focus to its first item on its first frame, which WebKit can run late.
+    await page.waitForFunction((name) => document.activeElement?.textContent?.trim() === name, 'Copy payment ID')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('Enter')
+    await menu.waitFor({ state: 'hidden' })
+    assert.equal(await status.textContent(), 'Showing payment m5gr84i9.')
+    assert.equal(await trigger.evaluate((element) => element === document.activeElement), true)
+
+    await page.keyboard.press('Enter')
+    await menu.waitFor()
+    await page.keyboard.press('Escape')
+    await menu.waitFor({ state: 'hidden' })
+    assert.equal(await trigger.evaluate((element) => element === document.activeElement), true)
+
+    await payments.getByRole('button', { name: 'Actions for Silas22@example.com' }).click()
+    await page.getByRole('menuitem', { name: 'View customer' }).click()
+    assert.equal(await status.textContent(), 'Showing the customer Silas22@example.com.')
+  })
+
+  for (let clipboard of ['resolve', 'reject'] as const) {
+    it(`copy a payment id from the keyboard, closing only once the clipboard ${clipboard}s`, async (t) => {
+      let { page } = await open(t, { clipboard })
+      for (let title of ['Payments', 'Controlled']) {
+        let table = example(page, title)
+        let trigger = table.getByRole('button', { name: 'Actions for ken99@example.com' })
+        let status = table.locator('[data-slot="data-table-action"]')
+        await trigger.scrollIntoViewIfNeeded()
+        await trigger.focus()
+        await page.keyboard.press('Enter')
+        let menu = page.getByRole('menu').filter({ hasText: 'View payment details' })
+        await menu.waitFor()
+        await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Copy payment ID')
+        await page.keyboard.press('Enter')
+
+        if (clipboard === 'resolve') {
+          await menu.waitFor({ state: 'hidden' })
+          assert.equal(await status.textContent(), 'Copied payment ID m5gr84i9.')
+          assert.equal(await trigger.evaluate((element) => element === document.activeElement), true)
+        } else {
+          // The page outside the open menu is inert, so the message must be in the menu, where getByText finds it.
+          let message = menu.getByText('Couldn’t copy payment ID m5gr84i9: the browser didn’t allow it.')
+          await message.waitFor()
+          assert.equal(await menu.isVisible(), true)
+          assert.equal(
+            await message.evaluate(
+              (element) => element.closest('[aria-live="assertive"]')?.closest('[role="menu"]') != null,
+            ),
+            true,
+            'the message is in no live region of the menu',
+          )
+          assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), 'Copy payment ID')
+          assert.equal(
+            await page.evaluate(() => {
+              let id = document.activeElement?.getAttribute('aria-describedby')
+              return id ? document.getElementById(id)?.textContent : null
+            }),
+            'Couldn’t copy payment ID m5gr84i9: the browser didn’t allow it.',
+          )
+          await page.keyboard.press('Escape')
+          await menu.waitFor({ state: 'hidden' })
+        }
+      }
+      assert.deepEqual(
+        await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites),
+        ['m5gr84i9', 'm5gr84i9'],
+      )
+    })
+  }
+
+  it('remove a payment from its row actions and keep focus on a control', async (t) => {
+    let { page } = await open(t)
+    let controlled = example(page, 'Controlled')
+
+    await controlled.getByRole('button', { name: 'Actions for ken99@example.com' }).scrollIntoViewIfNeeded()
+    await controlled.getByRole('button', { name: 'Actions for ken99@example.com' }).focus()
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Copy payment ID')
+    await page.getByRole('menuitem', { name: 'Remove payment' }).focus()
+    await page.keyboard.press('Enter')
+    await controlled.locator('tr[data-row-id="m5gr84i9"]').waitFor({ state: 'detached' })
+    assert.equal(await controlled.locator('[data-slot="data-table-action"]').textContent(), 'Removed payment m5gr84i9.')
+    assert.equal(await page.evaluate(() => document.activeElement === document.body), false)
+  })
+
+  it('move focus on from Remove and Restore when each turns itself off, from the keyboard', async (t) => {
+    let { page } = await open(t)
+    let controlled = example(page, 'Controlled')
+
+    await controlled.getByRole('checkbox', { name: 'Select ken99@example.com' }).check()
+    await controlled.getByRole('button', { name: 'Remove 1 selected' }).scrollIntoViewIfNeeded()
+    await controlled.getByRole('button', { name: 'Remove 1 selected' }).focus()
+    await page.keyboard.press('Enter')
+    let restore = controlled.getByRole('button', { name: 'Restore rows' })
+    await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Restore rows')
+
+    await page.keyboard.press('Enter')
+    await controlled.locator('tr[data-row-id="m5gr84i9"]').waitFor()
+    assert.equal(await restore.isDisabled(), true)
+    assert.equal(
+      await controlled
+        .getByRole('searchbox', { name: 'Filter emails' })
+        .evaluate((element) => element === document.activeElement),
+      true,
+    )
+  })
+
+  it('count the selected rows the server says match after the filter changes', async (t) => {
+    let { page } = await open(t)
+    let server = example(page, 'Server results')
+    let summary = server.locator('[data-slot="data-table-selection"]')
+
+    await server.getByRole('checkbox', { name: 'Select all rows on this page' }).check()
+    await server.getByRole('searchbox', { name: 'Filter emails' }).fill('customer01')
+    await server.locator('[data-slot="data-table-page"]', { hasText: 'Page 1 of 1' }).waitFor()
+    await server.locator('table:not([aria-busy])').waitFor()
+    assert.equal(await summary.textContent(), '1 of 1 row(s) selected.1 selected row(s) hidden by the filter.')
+  })
+
+  it('run a product’s actions in the With Actions table, skipping the disabled Edit', async (t) => {
+    let { page } = await open(t)
+    let table = example(page, 'With Actions')
+    let status = table.locator('[data-slot="table-actions-status"]')
+    let names = () => table.locator('tbody th').allTextContents()
+
+    await table.getByRole('button', { name: 'Actions for USB-C hub', exact: true }).scrollIntoViewIfNeeded()
+    await table.getByRole('button', { name: 'Actions for USB-C hub', exact: true }).focus()
+    await page.keyboard.press('Enter')
+    let edit = page.getByRole('menuitem', { name: 'Edit' })
+    await page.getByRole('menuitem', { name: 'Duplicate' }).waitFor()
+    assert.equal(await edit.isDisabled(), true)
+    // The menu moves focus to its first item on its first frame, which WebKit can run late.
+    await page.waitForFunction((name) => document.activeElement?.textContent?.trim() === name, 'Duplicate')
+    await page.keyboard.press('Enter')
+    await table.getByRole('button', { name: 'Actions for USB-C hub (copy)' }).waitFor()
+    assert.equal(await status.textContent(), 'Duplicated USB-C hub.')
+
+    await table.getByRole('button', { name: 'Actions for Wireless mouse', exact: true }).click()
+    await page.getByRole('menuitem', { name: 'Delete' }).click()
+    await table.getByRole('button', { name: 'Actions for Wireless mouse', exact: true }).waitFor({ state: 'detached' })
+    assert.equal(await status.textContent(), 'Deleted Wireless mouse.')
+    assert.equal(
+      (await names()).some((name) => name.includes('Wireless mouse')),
+      false,
+    )
+
+    // Deleting the rest from the keyboard keeps focus in the table, on the row that says it's empty at the end.
+    for (let name of ['Mechanical keyboard', 'USB-C hub', 'USB-C hub (copy)']) {
+      let trigger = table.getByRole('button', { name: `Actions for ${name}`, exact: true })
+      await trigger.scrollIntoViewIfNeeded()
+      await trigger.focus()
+      await page.keyboard.press('Enter')
+      await page.waitForFunction(() => document.activeElement?.getAttribute('role') === 'menuitem')
+      await page.getByRole('menuitem', { name: 'Delete' }).focus()
+      await page.keyboard.press('Enter')
+      await trigger.waitFor({ state: 'detached' })
+      await page.waitForFunction(() => document.activeElement !== document.body)
+      assert.equal(await table.evaluate((element) => element.contains(document.activeElement)), true)
+    }
+    assert.deepEqual(await names(), [])
+    assert.equal(
+      await table
+        .locator('[data-slot="table-actions-empty"] td')
+        .evaluate((element) => element === document.activeElement && element.textContent),
+      'No products.',
+    )
+  })
+
+  it('have no accessibility violations once hydrated, in light and dark', async (t) => {
+    for (let colorScheme of ['light', 'dark'] as const) {
+      let { page } = await open(t, { colorScheme })
+      await example(page, 'Paged').getByRole('checkbox', { name: 'Select customer01@example.com' }).click()
+      let violations = await findAccessibilityViolations(page)
+      assert.deepEqual(violations, [], `${colorScheme}:\n${violations.join('\n')}`)
+    }
+  })
+
+  it('fit 320px with text at 200%, with wide tables scrolling in their own region', async (t) => {
+    let { page } = await open(t, { width: 320 })
+    await page.locator('html').evaluate((html) => (html.style.fontSize = '32px'))
+
+    let overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    )
+    assert.equal(overflow, 0)
+    let region = example(page, 'Paged').locator('[data-slot="table-container"]')
+    assert.ok(await region.evaluate((element) => element.scrollWidth > element.clientWidth))
+    let select = example(page, 'Paged').getByRole('combobox', { name: 'Rows per page' })
+    assert.ok(
+      await select.evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
+      'the page size is cut off',
+    )
+  })
+
+  it('show a refused copy inside the open menu at 320px with text at 200%', async (t) => {
+    let { page } = await open(t, { width: 320, clipboard: 'reject' })
+    await page.locator('html').evaluate((html) => (html.style.fontSize = '32px'))
+    for (let title of ['Payments', 'Controlled']) {
+      let trigger = example(page, title).getByRole('button', { name: 'Actions for ken99@example.com' })
+      await trigger.scrollIntoViewIfNeeded()
+      await trigger.focus()
+      await page.keyboard.press('Enter')
+      let menu = page.getByRole('menu').filter({ hasText: 'View payment details' })
+      await menu.waitFor()
+      await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Copy payment ID')
+      await page.keyboard.press('Enter')
+      let alert = menu.getByText('Couldn’t copy payment ID m5gr84i9: the browser didn’t allow it.')
+      await alert.waitFor()
+      // The alert and the focused Copy are whole inside the window and the menu's own scroll box, with nothing to scroll.
+      let placement = await alert.evaluate((element) => {
+        let menuBox = element.closest('[role="menu"]')!.getBoundingClientRect()
+        let inside = (target: Element) => {
+          let box = target.getBoundingClientRect()
+          return [{ left: 0, top: 0, right: innerWidth, bottom: innerHeight }, menuBox].every(
+            (outer) =>
+              box.left >= outer.left - 0.5 &&
+              box.right <= outer.right + 0.5 &&
+              box.top >= outer.top - 0.5 &&
+              box.bottom <= outer.bottom + 0.5,
+          )
+        }
+        return {
+          alert: inside(element),
+          copy: document.activeElement?.textContent?.trim() === 'Copy payment ID' && inside(document.activeElement),
+          wraps: element.scrollWidth <= element.clientWidth + 1,
+        }
+      })
+      assert.deepEqual(placement, { alert: true, copy: true, wraps: true }, `${title}: ${JSON.stringify(placement)}`)
+      await page.keyboard.press('Escape')
+      await menu.waitFor({ state: 'hidden' })
+    }
+  })
+
+  it('have no accessibility violations with a refused copy in the open menu, in light and dark', async (t) => {
+    for (let colorScheme of ['light', 'dark'] as const) {
+      let { page } = await open(t, { colorScheme, clipboard: 'reject' })
+      for (let title of ['Payments', 'Controlled']) {
+        let trigger = example(page, title).getByRole('button', { name: 'Actions for ken99@example.com' })
+        await trigger.scrollIntoViewIfNeeded()
+        await trigger.focus()
+        await page.keyboard.press('Enter')
+        let menu = page.getByRole('menu').filter({ hasText: 'View payment details' })
+        await menu.waitFor()
+        await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Copy payment ID')
+        await page.keyboard.press('Enter')
+        await menu.getByText('Couldn’t copy payment ID m5gr84i9: the browser didn’t allow it.').waitFor()
+        let violations = await findAccessibilityViolations(page)
+        assert.deepEqual(violations, [], `${colorScheme}, ${title}:\n${violations.join('\n')}`)
+        await page.keyboard.press('Escape')
+        await menu.waitFor({ state: 'hidden' })
+      }
+    }
+  })
+
+  it('mirror the columns and the page arrows in right-to-left text', async (t) => {
+    let { page } = await open(t)
+    let table = example(page, 'المدفوعات')
+    let region = await table.locator('[data-slot="table-container"]').boundingBox()
+    let amount = await table.locator('tr[data-row-id] td').last().boundingBox()
+    let select = await table.locator('tr[data-row-id] td').first().boundingBox()
+
+    assert.ok(select!.x + select!.width > region!.x + region!.width - 60, 'the checkboxes sit at the right')
+    assert.ok(amount!.x < region!.x + 200, 'the amounts sit at the left')
+    let arrow = table.locator('[data-page-link="next"] svg')
+    assert.equal(await arrow.evaluate((svg) => getComputedStyle(svg).transform !== 'none'), true)
+  })
+
+  it('draw row borders and the frame in forced colors', async (t) => {
+    let { page } = await open(t)
+    await page.emulateMedia({ forcedColors: 'active' })
+    let colors = await example(page, 'Payments').evaluate((element) => {
+      let probe = document.createElement('div')
+      probe.style.color = 'CanvasText'
+      element.append(probe)
+      let text = getComputedStyle(probe).color
+      probe.remove()
+      return {
+        text,
+        row: getComputedStyle(element.querySelector('tr[data-row-id]')!).borderBottomColor,
+        frame: getComputedStyle(element.querySelector('[data-slot="table-container"]')!).borderTopColor,
+      }
+    })
+
+    assert.equal(colors.row, colors.text)
+    assert.equal(colors.frame, colors.text)
+  })
+})
