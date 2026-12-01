@@ -1,0 +1,101 @@
+// Client entries of the turn fixture page only: suggestions in a narrow row
+// whose owner lists every pick, so the tests can count them, and a reply
+// whose owner streams chunks on request and lists every action it hears.
+import { clientEntry, css, on } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { Button } from '#remixcn/ui/button.tsx'
+import { AiMessage } from '#remixcn/components/ai-message.tsx'
+import { Suggestion, Suggestions } from '#remixcn/components/suggestion.tsx'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const logStyles = css({
+  display: 'grid',
+  gap: space(3),
+  width: '100%',
+  maxWidth: '16rem',
+  minWidth: 0,
+  fontSize: 'var(--text-sm)',
+  '& ol': { margin: 0, paddingInlineStart: space(5) },
+  '& > button': { justifySelf: 'start' },
+})
+
+const wideStyles = css({ maxWidth: '24rem' })
+
+const prompts = ['Fix the failing build', 'Write tests for the form', 'Add a loading state', 'Find unused dependencies']
+
+/** Suggestions too wide for their row, whose owner writes down each pick. */
+export const SuggestionLog = clientEntry(import.meta.url, function SuggestionLog(handle: Handle) {
+  let picks: string[] = []
+
+  return () => (
+    <div mix={logStyles}>
+      <Suggestions aria-label="Suggestions">
+        {prompts.map((prompt) => (
+          <Suggestion
+            key={prompt}
+            suggestion={prompt}
+            onSelect={(value) => {
+              picks = [...picks, value]
+              void handle.update()
+            }}
+          />
+        ))}
+      </Suggestions>
+      <ol aria-label="Picks">
+        {picks.map((pick, index) => (
+          <li key={index}>{pick}</li>
+        ))}
+      </ol>
+    </div>
+  )
+})
+
+const chunks = ['Checked ', 'the invoice ', 'export.\n\n', '```sh\n', 'bun run export ', '--month 2026-11\n', '```']
+
+/** A reply that grows one chunk per press of Next chunk, as a stream does, with a log of its actions. */
+export const StreamingReply = clientEntry(import.meta.url, function StreamingReply(handle: Handle) {
+  let sent = 1
+  let log: string[] = []
+  let write = (entry: string) => {
+    log = [...log, entry]
+    void handle.update()
+  }
+
+  return () => {
+    let streaming = sent < chunks.length
+
+    return (
+      <div mix={[logStyles, wideStyles]}>
+        <AiMessage
+          messageId="export"
+          from="assistant"
+          text={chunks.slice(0, sent).join('')}
+          streaming={streaming}
+          onRate={(rating) => write(`rate ${rating ?? 'none'}`)}
+          onRetry={(id) => {
+            sent = 1
+            write(`retry ${id}`)
+          }}
+        />
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!streaming}
+          focusableWhenDisabled
+          mix={on('click', () => {
+            sent = Math.min(sent + 1, chunks.length)
+            void handle.update()
+          })}
+        >
+          Next chunk
+        </Button>
+        <ol aria-label="Actions">
+          {log.map((entry, index) => (
+            <li key={index}>{entry}</li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
+})
