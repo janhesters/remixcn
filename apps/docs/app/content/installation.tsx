@@ -1,0 +1,194 @@
+import {
+  browserEntrySnippet,
+  componentsJson,
+  json,
+  packageImports,
+  registryUrl,
+  relativeImportExample,
+  themeHrefSnippet,
+  themeLinkSnippet,
+  themePath,
+} from '../install.ts'
+import type { DocsPage } from '../page.ts'
+import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
+
+const sections = {
+  needs: { id: 'what-you-need', title: 'What you need' },
+  cli: { id: 'cli', title: 'Set up with the CLI' },
+  theme: { id: 'theme', title: 'Link the theme' },
+  entries: { id: 'client-entries', title: 'Start the browser runtime' },
+  manual: { id: 'manual', title: 'Copy by hand' },
+  registry: { id: 'components-json', title: 'components.json and the registry' },
+  trouble: { id: 'troubleshooting', title: 'When something goes wrong' },
+}
+
+export const page: DocsPage = {
+  path: 'docs/installation/',
+  title: 'Installation',
+  summary: 'Set up a Remix 3 app for RemixCN with the CLI or by hand, link the theme, and start the browser runtime.',
+  group: 'Getting started',
+  keywords: [
+    'install',
+    'setup',
+    'init',
+    'add',
+    'manual',
+    'copy',
+    'components.json',
+    'aliases',
+    'imports',
+    'theme.css',
+    'clientEntry',
+    'run',
+    'registry',
+    'overwrite',
+  ],
+  sections: Object.values(sections),
+  Content: () => () => (
+    <>
+      <Section {...sections.needs}>
+        <List>
+          <li>
+            A Remix 3 app, such as one from <Code>npx remix new</Code>. RemixCN is built and tested with{' '}
+            <Code>remix@3.3.0</Code>, and installs into earlier Remix 3 releases too.
+          </li>
+          <li>Node 24.3 or later, to run the CLI.</li>
+          <li>
+            Nothing else. The components import only <Code>remix/component</Code> and each other, so your{' '}
+            <Code>package.json</Code> keeps <Code>remix</Code> as its only runtime dependency.
+          </li>
+        </List>
+      </Section>
+      <Section {...sections.cli}>
+        <Snippet title="Terminal" code={'npx remixcn init\nnpx remixcn add button'} label="the setup commands" />
+        <List ordered>
+          <li>
+            <Code>init</Code> writes <Code>components.json</Code>, maps the <Code>#remixcn/</Code> import aliases in{' '}
+            <Code>package.json</Code>, and installs the theme stylesheet with the license texts.
+          </li>
+          <li>
+            <Code>add</Code> copies a component and every file it imports into your app, and rewrites its{' '}
+            <Code>#remixcn/</Code> imports to relative paths. Each component page lists the files it installs. Import
+            them by relative paths in your own code too, such as <Code>../ui/public/components/ui/button.tsx</Code> from{' '}
+            <Code>app/actions/</Code>.
+          </li>
+          <li>
+            The files are yours. Change them like any other file of your app: no package updates them behind your back.
+          </li>
+        </List>
+        <P>
+          The default aliases point into <Code>app/ui/public/</Code>, because Remix's asset server serves files under a{' '}
+          <Code>public/</Code> directory to the browser, and client entries run there. The{' '}
+          <A to="docs/cli/">CLI page</A> lists every command.
+        </P>
+      </Section>
+      <Section {...sections.theme}>
+        <P>
+          <Code>{themePath}</Code> holds the color, type, space and motion tokens every component reads, and the cascade
+          layers that let your styles win. Link it first in <Code>{'<head>'}</Code>, before any other stylesheet.
+          Resolve its URL once with the asset server:
+        </P>
+        <Snippet title="app/assets.ts" code={themeHrefSnippet} label="the theme URL" />
+        <Snippet title="app/actions/document.tsx" code={themeLinkSnippet} label="the theme link" />
+        <P>
+          The <A to="docs/theming/">Theming</A> page shows how to change tokens, switch between light and dark, and
+          override a component's styles.
+        </P>
+      </Section>
+      <Section {...sections.entries}>
+        <P>
+          The server renders every component to HTML, and much of it works before any script runs: links, buttons,
+          forms, native selects, and dialogs that open with invoker commands where the browser supports them.
+          Interactive parts, such as a select's list or a menu's keys, run in the browser inside a component you mark
+          with <Code>clientEntry(...)</Code>. Client entries hydrate once your browser entry calls <Code>run()</Code>:
+        </P>
+        <Snippet title="app/actions/public/entry.ts" code={browserEntrySnippet} label="the browser entry" />
+        <P>
+          Render the asset server's import map and the module script of this entry in your document, as Remix's
+          Interactivity guide shows (<Code>node_modules/remix/guides/05-interactivity.md</Code>). For browsers that
+          support one import map only, use its <Code>remix/multiple-import-maps-polyfill</Code> in{' '}
+          <Code>loadModule</Code>. The <A to="docs/remix-components/">Remix components</A> page explains what may cross
+          into a client entry.
+        </P>
+      </Section>
+      <Section {...sections.manual}>
+        <P>You don't need the CLI. To copy a component by hand:</P>
+        <List ordered>
+          <li>
+            Copy <Code>registry/lib/theme.css</Code> to <Code>{themePath}</Code>, and <Code>LICENSE</Code> and{' '}
+            <Code>THIRD_PARTY_NOTICES.md</Code> to <Code>app/ui/public/lib/remixcn/</Code>.
+          </li>
+          <li>
+            Open the component's page and copy each file its Installation section lists to the path beside it. The files
+            under <Code>registry/ui/</Code> go to <Code>app/ui/public/components/ui/</Code>, those under{' '}
+            <Code>registry/lib/</Code> to <Code>app/ui/public/lib/</Code>, and recipes under{' '}
+            <Code>registry/examples/</Code> to <Code>app/ui/public/components/</Code>.
+          </li>
+          <li>
+            Change each <Code>#remixcn/ui/</Code>, <Code>#remixcn/lib/</Code> and <Code>#remixcn/components/</Code>{' '}
+            import in the copied files to a relative path to the file it names, as <Code>remixcn add</Code> does. In{' '}
+            <Code>{relativeImportExample.file}</Code>, <Code>{relativeImportExample.from}</Code> becomes{' '}
+            <Code>{relativeImportExample.to}</Code>.
+          </li>
+          <li>Link the theme and start the browser runtime as above.</li>
+        </List>
+        <P>
+          Import the copied files by relative paths in your own code too. A <Code>remix new</Code> app's{' '}
+          <Code>tsconfig.json</Code> sets <Code>rewriteRelativeImportExtensions</Code>, so TypeScript accepts a{' '}
+          <Code>.ts</Code> or <Code>.tsx</Code> extension only on a relative import, and reports error TS2877 for{' '}
+          <Code>#remixcn/ui/button.tsx</Code>. The usage snippets on these pages import through the aliases, as the
+          registry source does.
+        </P>
+        <P>
+          Each file starts with its license header. Keep it, and keep the license texts beside the files you copied.
+        </P>
+      </Section>
+      <Section {...sections.registry}>
+        <P>
+          <Code>init</Code> writes this <Code>components.json</Code> into a new app. It follows shadcn's format without
+          its Tailwind and React settings, and <Code>registries</Code> names where <Code>@remixcn</Code> items come
+          from: <Code>{registryUrl}</Code>.
+        </P>
+        <Snippet title="components.json" code={json(componentsJson)} label="components.json" />
+        <P>
+          <Code>init</Code> also maps the <Code>#remixcn/</Code> aliases in <Code>package.json</Code>, so{' '}
+          <Code>remixcn add</Code> and the MCP server find your directories. Each points into a <Code>public/</Code>{' '}
+          directory, which Remix's asset server serves to the browser:
+        </P>
+        <Snippet title="package.json" code={json({ imports: packageImports })} label="the import aliases" />
+        <P>
+          Every component page links its registry payload. <Code>remixcn add @remixcn/button</Code>, a payload's URL and
+          a local file all install the same item. shadcn's MCP server reads <Code>registries</Code> too, so an AI client
+          finds RemixCN's items; the <A to="docs/mcp/">MCP page</A> has the setup.
+        </P>
+      </Section>
+      <Section {...sections.trouble}>
+        <List>
+          <li>
+            <strong>Another Remix version.</strong> <Code>init</Code> and <Code>add</Code> refuse an app whose{' '}
+            <Code>package.json</Code> lists no <Code>remix</Code>, or whose installed <Code>remix</Code>, or the version{' '}
+            <Code>package.json</Code> names when none is installed, has another major version. They write nothing:{' '}
+            <Code>RemixCN supports Remix 3 apps, but package.json resolves remix to 2.17.0.</Code> RemixCN has no React
+            or Remix 2 version.
+          </li>
+          <li>
+            <strong>Unstyled components.</strong> The theme isn't linked, or loads after another stylesheet. Link it
+            first in <Code>{'<head>'}</Code>. A deleted theme comes back with the next <Code>remixcn add</Code>, since
+            every component depends on it.
+          </li>
+          <li>
+            <strong>Nothing reacts.</strong> The browser entry never calls <Code>run()</Code>, or the component isn't
+            inside a <Code>clientEntry(...)</Code>. The server's HTML still works: forms submit, links navigate, and a
+            select or combobox stays a native select. Check the browser console for a module the asset server didn't
+            serve: its <Code>allowFiles</Code> must cover <Code>app/**/public/**</Code>.
+          </li>
+          <li>
+            <strong>A file you changed.</strong> <Code>add</Code> never replaces a file you edited. It lists the files
+            and writes nothing; in a terminal it asks first. Pass <Code>--overwrite</Code> to replace them, or{' '}
+            <Code>--dry-run</Code> to see what would change.
+          </li>
+        </List>
+      </Section>
+    </>
+  ),
+}

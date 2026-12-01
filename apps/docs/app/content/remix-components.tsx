@@ -1,0 +1,170 @@
+import type { DocsPage } from '../page.ts'
+import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
+
+const sections = {
+  model: { id: 'components', title: 'Components are Remix components' },
+  props: { id: 'props', title: 'Props are element props' },
+  mix: { id: 'mixins', title: 'Mixins: styles, events and refs' },
+  events: { id: 'events', title: 'Events and controlled state' },
+  refs: { id: 'refs', title: 'Refs' },
+  entries: { id: 'client-entries', title: 'Client entries' },
+  react: { id: 'not-react', title: 'Not React' },
+}
+
+export const page: DocsPage = {
+  path: 'docs/remix-components/',
+  title: 'Remix components, events and refs',
+  navTitle: 'Remix components',
+  summary:
+    "How RemixCN components use Remix 3's own component model: element props, mixins, DOM events, refs and client entries.",
+  group: 'Getting started',
+  keywords: [
+    'remix/component',
+    'handle',
+    'mix',
+    'on',
+    'ref',
+    'css',
+    'events',
+    'custom events',
+    'controlled',
+    'uncontrolled',
+    'clientEntry',
+    'hydration',
+    'react',
+    'asChild',
+  ],
+  sections: Object.values(sections),
+  Content: () => () => (
+    <>
+      <Section {...sections.model}>
+        <P>
+          Every part is a Remix 3 component from <Code>remix/component</Code>: a function that gets a{' '}
+          <Code>handle</Code> and returns a render function. The server renders it to HTML, and in the browser it runs
+          inside the client entry that renders it. <Code>node_modules/remix/guides/04-rendering-ui.md</Code> and{' '}
+          <Code>05-interactivity.md</Code> in your app explain the model.
+        </P>
+      </Section>
+      <Section {...sections.props}>
+        <P>
+          A part takes the props of the native element it renders, such as <Code>{"Props<'button'>"}</Code>, and adds
+          its own. Its API table on the component page says which element, which props it adds, and which it keeps for
+          itself. Attributes go through to the element: <Code>id</Code>, <Code>name</Code>, <Code>aria-*</Code>,{' '}
+          <Code>data-*</Code> and <Code>form</Code> work as on the element. Use HTML's names: <Code>for</Code> on a
+          label and <Code>class</Code>, as Remix does.
+        </P>
+      </Section>
+      <Section {...sections.mix}>
+        <P>
+          Each part forwards <Code>mix</Code> to its element, so the mixins of <Code>remix/component</Code> reach it:{' '}
+          <Code>css()</Code> for styles, <Code>on()</Code> for events and <Code>ref()</Code> for the element itself.
+          Pass one or a list.
+        </P>
+        <Snippet
+          title="TSX"
+          code={`import { css, on } from 'remix/component'
+import { Button } from '#remixcn/ui/button.tsx'
+
+<Button
+  variant="outline"
+  mix={[
+    css({ width: '100%' }),
+    on('click', () => {
+      saved = true
+      void handle.update()
+    }),
+  ]}
+>
+  Save draft
+</Button>`}
+          label="mixins on a button"
+        />
+        <P>
+          A part with a native look also exports its styles as mixins, such as <Code>buttonVariants()</Code>, so a link
+          keeps its role and navigation while it looks like a button:{' '}
+          <Code>{'<a href="/invoices" mix={buttonVariants()}>'}</Code>. This is where shadcn uses <Code>asChild</Code>.
+        </P>
+      </Section>
+      <Section {...sections.events}>
+        <P>
+          A control built on a native element dispatches the element's own events: a checkbox or a switch sends{' '}
+          <Code>change</Code>, an input sends <Code>input</Code>, a form sends <Code>submit</Code>. To control one, pass
+          its value and update it from the event:
+        </P>
+        <Snippet
+          title="TSX"
+          code={`<Switch
+  checked={enabled}
+  mix={on('change', (event) => {
+    enabled = event.currentTarget.checked
+    void handle.update()
+  })}
+/>`}
+          label="a controlled switch"
+        />
+        <P>
+          A composite part without one native element, such as Toggle Group, Accordion or Tabs, dispatches a typed DOM
+          event that bubbles, such as <Code>ToggleGroupChangeEvent</Code> with the type{' '}
+          <Code>toggleGroupChangeType</Code>. Listen with <Code>on(toggleGroupChangeType, (event) =&gt; …)</Code> and
+          read <Code>event.value</Code>. Most are cancelable: <Code>event.preventDefault()</Code> keeps the current
+          state. They take the place of shadcn's <Code>onValueChange</Code>. Parts that run only inside your client
+          entry, such as Select, Combobox, Dialog and Menubar, may also take Base UI's callbacks, such as{' '}
+          <Code>onValueChange</Code> and <Code>onOpenChange</Code>. Each component page lists its events, callbacks and
+          their fields.
+        </P>
+        <P>
+          Without a value prop, a part keeps its own state from <Code>defaultValue</Code>, <Code>defaultChecked</Code>{' '}
+          or <Code>defaultOpen</Code>, and the event still tells you about each change.
+        </P>
+      </Section>
+      <Section {...sections.refs}>
+        <P>
+          There's no <Code>forwardRef</Code>. Pass <Code>ref()</Code> with <Code>mix</Code>: it calls you with the
+          element once it's in the document, and with a signal that aborts when it leaves.
+        </P>
+        <Snippet
+          title="TSX"
+          code={`import { ref } from 'remix/component'
+
+<Input
+  name="email"
+  mix={ref((input, signal) => {
+    input.focus()
+    signal.addEventListener('abort', () => console.log('removed'))
+  })}
+/>`}
+          label="a ref mixin"
+        />
+      </Section>
+      <Section {...sections.entries}>
+        <P>
+          <Code>clientEntry(import.meta.url, Component)</Code> marks a component that hydrates in the browser. Remix
+          serializes its props to JSON, and renders its component children on the server to static HTML. So:
+        </P>
+        <List>
+          <li>
+            Parts that take your mixins or functions, or that hold live children, such as a select, a menu or a toggle
+            group, aren't entries themselves. Put them in a component of yours that you mark with{' '}
+            <Code>clientEntry(...)</Code>, as every example on these pages does.
+          </li>
+          <li>
+            Give an entry only JSON props: strings, numbers, booleans, lists and plain objects, such as the{' '}
+            <Code>action</Code> of a form. Keep functions and mixins inside it.
+          </li>
+          <li>
+            The server's HTML must work without the entry: links navigate, forms submit, and each component page says
+            what works before its script runs.
+          </li>
+        </List>
+      </Section>
+      <Section {...sections.react}>
+        <P>
+          RemixCN has no React version and works with no React library, shadcn plugin, Tailwind setup or headless UI
+          kit. It adapts shadcn/ui's design and Base UI's behavior to Remix's own components: there are no hooks,
+          providers, <Code>asChild</Code> or <Code>className</Code> props. The{' '}
+          <A to="docs/installation/">Installation</A> page shows the native Remix setup it needs.
+        </P>
+      </Section>
+    </>
+  ),
+}

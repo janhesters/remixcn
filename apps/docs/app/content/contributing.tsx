@@ -3,6 +3,8 @@ import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
 
 const sections = {
   setup: { id: 'set-up', title: 'Set up' },
+  testing: { id: 'testing', title: 'Testing' },
+  docs: { id: 'docs', title: 'Documenting a component' },
   rules: { id: 'rules', title: 'The rules every change keeps' },
 }
 
@@ -11,7 +13,7 @@ export const page: DocsPage = {
   title: 'Contributing',
   summary: 'How to work on RemixCN: the workspace, its checks and the contracts every change keeps.',
   group: 'Project',
-  keywords: ['contribute', 'bun', 'checks', 'tests', 'AGENTS.md'],
+  keywords: ['contribute', 'bun', 'checks', 'tests', 'testing', 'playwright', 'docs', 'AGENTS.md'],
   sections: Object.values(sections),
   Content: () => () => (
     <>
@@ -20,6 +22,46 @@ export const page: DocsPage = {
         <P>
           <Code>bun run check</Code> runs every check, from formatting to the browser tests in Chromium, Firefox and
           WebKit. CI runs the same checks for every pull request.
+        </P>
+      </Section>
+      <Section {...sections.testing}>
+        <P>
+          Each check is a lane that runs alone, so you run only what your change touches. Tests sit beside the code they
+          test.
+        </P>
+        <Snippet
+          title="Terminal"
+          code={
+            'bun run typecheck\nbun run test\nbun run check test browser --project chromium\nbun run check e2e --project firefox\nbun run check:components'
+          }
+          label="the test commands"
+        />
+        <List>
+          <li>
+            <Code>*.test.ts</Code> runs on the server: logic, server HTML, the registry and the CLI, which{' '}
+            <Code>test/cli.test.ts</Code> packs and installs into a clean Remix app.
+          </li>
+          <li>
+            <Code>*.test.browser.tsx</Code> runs a component in Chromium, Firefox and WebKit, with real keyboard and
+            pointer input.
+          </li>
+          <li>
+            <Code>*.test.e2e.ts</Code> serves a fixture app or this site locally and drives it as a user would: with
+            JavaScript, without it, and with a script that never loads. <Code>test/accessibility.ts</Code> runs
+            axe-core's WCAG 2.2 A and AA rules on a page.
+          </li>
+          <li>
+            Browsers need Playwright's builds: <Code>bunx playwright install chromium firefox webkit</Code>.
+          </li>
+        </List>
+      </Section>
+      <Section {...sections.docs}>
+        <P>
+          A component page is a short module in <Code>apps/docs/app/content/components/</Code>. The page reads
+          everything else from the source: the title and summary from the catalog and the registry, the files{' '}
+          <Code>remixcn add</Code> installs, the API tables from the part's props, its JSDoc and its events, and the
+          examples from the example file's exports and their JSDoc. A renamed prop or a new example shows up without an
+          edit, and a missing description fails the build.
         </P>
       </Section>
       <Section {...sections.rules}>
