@@ -86,6 +86,21 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ matrix.project }}
+      # Ubuntu's us-west-2 EC2 mirror sent WebKit's system libraries at about
+      # 80 kB/s, past the install limit (#164, C-3549). Only that entry changes,
+      # so the other mirrors, the security archive and APT's signatures stay.
+      - name: Use Ubuntu's primary archive instead of the us-west-2 mirror
+        if: matrix.lane == 'e2e' && matrix.project == 'webkit'
+        run: |
+          list=/etc/apt/apt-mirrors.txt
+          slow='^https?://us-west-2\.ec2\.archive\.ubuntu\.com/ubuntu/?([[:space:]]|$)'
+          if [ -f "$list" ] && grep -Eq "$slow" "$list"; then
+            sudo sed -i -E "s#$slow#https://archive.ubuntu.com/ubuntu/\1#" "$list"
+            echo "Replaced the us-west-2 mirror entry with https://archive.ubuntu.com/ubuntu/."
+          else
+            echo "No us-west-2 mirror entry, so the mirror list stays as it is."
+          fi
+          if [ -f "$list" ]; then cat "$list"; fi
       - name: Install the browser and its system libraries
         if: matrix.project
         timeout-minutes: ${{ matrix.installMinutes }}

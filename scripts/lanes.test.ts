@@ -85,7 +85,7 @@ describe('laneMatrix', () => {
     ])
   })
 
-  it('gives the WebKit end-to-end job its own install and test limits, and every other job 20 minutes', () => {
+  it('gives the WebKit component and end-to-end jobs their own limits, and every other job 20 minutes', () => {
     let plans = planLanes({ scripts: allScripts, files: ['a.test.ts', 'b.test.browser.tsx', 'c.test.e2e.ts'] })
     let limits = Object.fromEntries(
       laneMatrix(plans, { nodes, projects }).map((entry) => [
@@ -93,9 +93,10 @@ describe('laneMatrix', () => {
         { job: entry.jobMinutes, install: entry.installMinutes, test: entry.testMinutes },
       ]),
     )
-    let { 'e2e (webkit)': webkit, ...others } = limits
+    let { 'e2e (webkit)': webkit, 'browser (webkit)': components, ...others } = limits
 
     assert.deepEqual(webkit, { job: 40, install: 20, test: 12 })
+    assert.deepEqual(components, { job: 45, install: 20, test: 20 })
     for (let [name, other] of Object.entries(others)) assert.deepEqual(other, defaultLimits, name)
   })
 
