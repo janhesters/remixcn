@@ -1,0 +1,77 @@
+// The setup the installation guide shows, built from the installer's own
+// defaults, so the guide says what `remixcn init` writes. test/cli.test.ts
+// follows the manual steps with these same values.
+import { defaultDirectories } from '../../../packages/cli/src/init.ts'
+import {
+  configSchemaUrl,
+  configVersion,
+  defaultAliases,
+  defaultNamespace,
+  defaultRegistryUrl,
+} from '../../../packages/cli/src/project.ts'
+
+/** Where the theme stylesheet lands with the default aliases. */
+export const themePath = `${defaultDirectories.lib}/theme.css`
+
+/** The registry URL template `@remixcn` resolves through. */
+export const registryUrl = defaultRegistryUrl
+
+/** The components.json `remixcn init` writes into a new app. */
+export const componentsJson = {
+  $schema: configSchemaUrl,
+  version: configVersion,
+  rsc: false,
+  tsx: true,
+  css: themePath,
+  aliases: defaultAliases,
+  registries: { [defaultNamespace]: defaultRegistryUrl },
+}
+
+/** The package.json `imports` that map the `#remixcn/` aliases to browser-reachable directories. */
+export const packageImports: Record<string, string> = Object.fromEntries(
+  Object.entries(defaultAliases).map(([name, alias]) => [
+    `${alias}/*`,
+    `./${defaultDirectories[name as keyof typeof defaultDirectories]}/*`,
+  ]),
+)
+
+export const json = (value: unknown) => JSON.stringify(value, null, 2)
+
+/** Resolving the theme's URL once, in app/assets.ts. */
+export const themeHrefSnippet = `// app/assets.ts
+export const assetServer = createAssetServer({
+  basePath: '/assets',
+  rootDir: process.cwd(),
+  allowFiles: ['app/**/public/**'],
+  allowPackages: ['remix'],
+})
+
+export const themeHref = await assetServer.getHref('${themePath}')`
+
+/** Linking the theme first in the document's head. */
+export const themeLinkSnippet = `<head>
+  <meta charSet="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href={themeHref} />
+  {/* your other stylesheets, then the import map and the entry script */}
+</head>`
+
+/** Starting the browser runtime once, so client entries hydrate. */
+export const browserEntrySnippet = `// app/actions/public/entry.ts
+import { run } from 'remix/component'
+
+let app = run({
+  async loadModule(moduleUrl, exportName) {
+    let mod = await import(moduleUrl)
+    return mod[exportName]
+  },
+})
+
+await app.ready()`
+
+/** How a copied file's alias import becomes relative: Toggle Group's import of the shared styles. */
+export const relativeImportExample = {
+  file: `${defaultDirectories.ui}/toggle-group.tsx`,
+  from: "'#remixcn/lib/styles.ts'",
+  to: "'../../lib/styles.ts'",
+}

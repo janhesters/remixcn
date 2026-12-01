@@ -50,9 +50,24 @@ export const page: DocsPage = {
       <Section {...sections.docs}>
         <P>
           The docs put the components first (C-979). Each <A to="docs/components/">component page</A> shows its examples
-          running, their source to copy, and how to add it. The <A to="docs/registry/">registry</A>, the{' '}
-          <A to="docs/cli/">command line</A> and the <A to="docs/mcp/">MCP server</A> have pages of their own.
+          running, their source to copy, its API, keys and forms, and how to add it. The{' '}
+          <A to="docs/registry/">registry</A>, the <A to="docs/cli/">command line</A> and the{' '}
+          <A to="docs/mcp/">MCP server</A> have pages of their own.
         </P>
+        <List>
+          <li>
+            <A to="docs/installation/">Installation</A>: the CLI, copying by hand, the theme and the browser runtime.
+          </li>
+          <li>
+            <A to="docs/theming/">Theming</A>: tokens, light and dark, and style overrides.
+          </li>
+          <li>
+            <A to="docs/remix-components/">Remix components</A>: props, mixins, events, refs and client entries.
+          </li>
+          <li>
+            <A to="docs/browser-support/">Browser support</A>: the versions and browsers RemixCN is tested with.
+          </li>
+        </List>
       </Section>
     </>
   ),

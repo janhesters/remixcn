@@ -1,9 +1,10 @@
 import type { DocsPage } from '../page.ts'
-import { A, Code, P, Section } from '../ui.tsx'
+import { A, Code, List, P, Section } from '../ui.tsx'
 
 const sections = {
   license: { id: 'license', title: 'License' },
   credits: { id: 'credits', title: 'Credits' },
+  copies: { id: 'your-copies', title: 'In your copies' },
 }
 
 export const page: DocsPage = {
@@ -33,6 +34,22 @@ export const page: DocsPage = {
           <A href="https://github.com/janhesters/remixcn/blob/main/SOURCES.md">SOURCES.md</A> lists what comes from
           where.
         </P>
+      </Section>
+      <Section {...sections.copies}>
+        <List>
+          <li>
+            Every installed file starts with a header that names it, RemixCN's license, and the projects it adapts. Keep
+            it when you change the file.
+          </li>
+          <li>
+            <Code>remixcn add</Code> installs <Code>LICENSE</Code> and <Code>THIRD_PARTY_NOTICES.md</Code> in{' '}
+            <Code>app/ui/public/lib/remixcn/</Code>. Copy both when you install by hand.
+          </li>
+          <li>
+            Each component page ends with its sources: the shadcn/ui file, docs and example it adapts, and the Base UI
+            behavior it follows.
+          </li>
+        </List>
       </Section>
     </>
   ),

@@ -48,6 +48,11 @@ describe('navigation', () => {
     )
   })
 
+  it('lists the introduction and the guides as getting started', () => {
+    let titles = navigation.find((entry) => entry.title === 'Getting started')!.items.map((item) => item.title)
+    assert.deepEqual(titles, ['Introduction', 'Installation', 'Theming', 'Remix components', 'Browser support'])
+  })
+
   it('lists the registry, the CLI and MCP as tools, and contributing, accessibility and licenses as the project', () => {
     let titles = (group: string) => navigation.find((entry) => entry.title === group)!.items.map((item) => item.title)
     assert.deepEqual(titles('Tools'), ['Registry', 'CLI', 'MCP server'])

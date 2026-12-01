@@ -1,8 +1,9 @@
 import type { DocsPage } from '../page.ts'
-import { List, P, Section } from '../ui.tsx'
+import { A, Code, List, P, Section } from '../ui.tsx'
 
 const sections = {
   checks: { id: 'what-is-checked', title: 'What is checked' },
+  pages: { id: 'per-component', title: 'For each component' },
   gaps: { id: 'what-is-not', title: 'What is not' },
 }
 
@@ -23,6 +24,15 @@ export const page: DocsPage = {
           <li>Reduced motion, forced colors and right-to-left text.</li>
           <li>axe-core's WCAG 2.2 A and AA rules on every example page.</li>
         </List>
+      </Section>
+      <Section {...sections.pages}>
+        <P>
+          Each <A to="docs/components/">component page</A> has a <strong>Keyboard and focus</strong> section with its
+          keys, roles and the labels you supply, a <strong>Forms</strong> section where it takes part in a form, and a{' '}
+          <strong>Without JavaScript</strong> section. Your part is the content: name icon-only buttons with{' '}
+          <Code>aria-label</Code>, connect a label to its control with <Code>for</Code>, and keep heading levels in
+          order.
+        </P>
       </Section>
       <Section {...sections.gaps}>
         <P>
