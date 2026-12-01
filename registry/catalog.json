@@ -34,13 +34,14 @@
       "date-picker",
       "typography"
     ],
+    "companionRecipes": [
+      "form"
+    ],
     "sourceOnly": [
       "sonner"
     ],
-    "registryWithoutSource": [
-      "form"
-    ],
-    "note": "The 64 files in apps/v4/registry/bases/base/ui and the 66 Base pages of the Components docs agree except for these lists. Sonner has a source file but its docs page redirects to Toast. _registry.ts lists form with no file and no docs page, so it is not an entry."
+    "registryWithoutSource": [],
+    "note": "The 64 files in apps/v4/registry/bases/base/ui and the 66 Base pages of the Components docs agree except for these lists. Sonner has a source file but its docs page redirects to Toast. _registry.ts lists form with no file and no docs page; RemixCN's own Form recipe is a companion to the Forms guide, so it counts as neither."
   },
   "aiElements": {
     "index": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/meta.json",
@@ -796,6 +797,31 @@
       ],
       "target": "registry/ui/field.tsx",
       "exampleTarget": "registry/examples/field-example.tsx"
+    },
+    {
+      "name": "form",
+      "title": "Form",
+      "kind": "recipe",
+      "batch": 2,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/forms/react-hook-form.mdx",
+      "docs": "https://ui.shadcn.com/docs/forms/react-hook-form",
+      "note": "A RemixCN companion recipe to the Forms guide, which has no Components page or registry file: a native form with browser and server validation instead of React Hook Form and Zod.",
+      "dependsOn": [
+        "alert",
+        "button",
+        "field",
+        "icons",
+        "input",
+        "native-select",
+        "textarea"
+      ],
+      "upstreamImports": [
+        "@hookform/resolvers",
+        "react",
+        "react-hook-form",
+        "zod"
+      ],
+      "target": "registry/examples/form.tsx"
     },
     {
       "name": "hover-card",

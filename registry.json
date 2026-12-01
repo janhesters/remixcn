@@ -614,6 +614,22 @@
       "files": [{ "path": "registry/examples/date-picker.tsx", "type": "registry:component", "target": "@components/date-picker.tsx" }]
     },
     {
+      "name": "form",
+      "type": "registry:component",
+      "title": "Form",
+      "description": "A native form that posts to your action, built from Field, Input, Native Select, Textarea and Alert: browser and server validation, field errors, an error for the whole form, and a saved notice, also without JavaScript.",
+      "registryDependencies": [
+        "@remixcn/alert",
+        "@remixcn/button",
+        "@remixcn/field",
+        "@remixcn/icons",
+        "@remixcn/input",
+        "@remixcn/native-select",
+        "@remixcn/textarea"
+      ],
+      "files": [{ "path": "registry/examples/form.tsx", "type": "registry:component", "target": "@components/form.tsx" }]
+    },
+    {
       "name": "typography",
       "type": "registry:component",
       "title": "Typography",

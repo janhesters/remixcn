@@ -986,6 +986,78 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
+    "installs the workspace registry's Form recipe into a clean app, where it compiles, renders and serves",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'form-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('form', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        let added = await remixcn(['add', '@remixcn/form', '--cwd', app])
+        let files = [
+          'components/form.tsx',
+          'components/ui/alert.tsx',
+          'components/ui/field.tsx',
+          'components/ui/native-select.tsx',
+          'components/ui/textarea.tsx',
+          'lib/icons.tsx',
+        ]
+        for (let file of files) assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
+        assert.match(added.stdout, /✓ Created 12 files:/, 'init installed the theme')
+        assert.match(readFileSync(join(app, 'app/ui/public/components/form.tsx'), 'utf8'), /from '\.\/ui\/field\.tsx'/)
+
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render-form.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { InvoiceForm } from '../ui/public/components/form.tsx'",
+            '',
+            'process.stdout.write(',
+            '  await renderToString(',
+            "    <InvoiceForm action=\"/invoices\" values={{ amount: '25000' }} errors={{ amount: [{ message: 'Too much.' }] }} />,",
+            '  ),',
+            ')',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-form.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        assert.match(rendered.stdout, /<form [^>]*action="\/invoices"[^>]*method="post"/)
+        assert.match(rendered.stdout, /id="invoice-form-amount"[^>]*aria-invalid="true"/)
+        assert.match(
+          rendered.stdout,
+          /<div role="alert" data-slot="field-error" id="invoice-form-amount-error"[^>]*>.*Too much\./,
+        )
+
+        let assets = createAssetServer({
+          basePath: '/assets',
+          rootDir: app,
+          allowFiles: ['app/**/public/**'],
+          allowPackages: ['remix'],
+          watch: false,
+        })
+        try {
+          for (let file of [...files, 'lib/theme.css']) {
+            let response = await assets.fetch(new Request(`http://localhost/assets/app/ui/public/${file}`))
+            assert.equal(response?.status, 200, file)
+          }
+        } finally {
+          await assets.close()
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
     "serves the registries remixcn init configures through its MCP server, as shadcn's MCP server finds them",
     { timeout: 60_000 },
     async () => {

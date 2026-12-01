@@ -119,6 +119,8 @@ export interface Catalog {
     sourceFiles: number
     docsPages: number
     docsOnlyRecipes: string[]
+    /** RemixCN recipes that accompany a shadcn guide rather than a Components page, such as Form. */
+    companionRecipes?: string[]
     sourceOnly: string[]
     registryWithoutSource: string[]
     note?: string
@@ -265,7 +267,13 @@ function checkItem(item: CatalogItem, catalog: Catalog, byName: Map<string, Cata
     )
   }
 
-  if (
+  let companion = catalog.reconciliation.companionRecipes?.includes(item.name) ?? false
+  if (companion) {
+    if (item.kind !== 'recipe') problems.push(`${item.name}: only a recipe can be a companion recipe`)
+    if (!item.docs?.startsWith('https://ui.shadcn.com/docs/')) {
+      problems.push(`${item.name}: docs must link the shadcn guide it accompanies`)
+    }
+  } else if (
     (item.kind === 'component' || item.kind === 'recipe') &&
     !item.docs?.startsWith('https://ui.shadcn.com/docs/components/')
   ) {
@@ -323,7 +331,10 @@ function checkReconciliation(catalog: Catalog): string[] {
   let problems: string[] = []
   let { reconciliation, entries } = catalog
   let components = entries.filter((entry) => entry.kind === 'component')
-  let recipes = entries.filter((entry) => entry.kind === 'recipe').map((entry) => entry.name)
+  let companions = reconciliation.companionRecipes ?? []
+  let recipes = entries
+    .filter((entry) => entry.kind === 'recipe' && !companions.includes(entry.name))
+    .map((entry) => entry.name)
   let names = new Set(entries.map((entry) => entry.name))
 
   if (components.length !== reconciliation.sourceFiles) {
@@ -338,7 +349,13 @@ function checkReconciliation(catalog: Catalog): string[] {
     )
   }
 
-  let docsPages = entries.length - reconciliation.sourceOnly.length
+  for (let name of companions) {
+    if (!entries.some((entry) => entry.name === name)) {
+      problems.push(`reconciliation: companion recipe ${name} is not an entry`)
+    }
+  }
+
+  let docsPages = entries.length - reconciliation.sourceOnly.length - companions.length
   if (docsPages !== reconciliation.docsPages) {
     problems.push(
       `reconciliation: ${docsPages} entries have their own docs page, but docsPages says ${reconciliation.docsPages}`,

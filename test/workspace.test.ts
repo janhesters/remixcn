@@ -139,12 +139,13 @@ describe('catalog', () => {
     assert.deepEqual(checkCatalog(catalog), [])
   })
 
-  it('lists all 64 base UI files and the three recipes', () => {
+  it('lists all 64 base UI files, the three recipes, and Form as a companion to the Forms guide', () => {
     let components = catalog.entries.filter((entry) => entry.kind === 'component')
     let recipes = catalog.entries.filter((entry) => entry.kind === 'recipe').map((entry) => entry.name)
 
     assert.equal(components.length, 64)
-    assert.deepEqual(recipes, ['data-table', 'date-picker', 'typography'])
+    assert.deepEqual(recipes, ['data-table', 'date-picker', 'form', 'typography'])
+    assert.deepEqual(catalog.reconciliation.companionRecipes, ['form'])
     assert.equal(catalog.namespace, '@remixcn')
   })
 
@@ -175,7 +176,9 @@ describe('catalog', () => {
     let tickets = new Map(catalog.batches.map((batch) => [batch.id, batch.ticket]))
     let patterns = Object.fromEntries((catalog.patterns ?? []).map((entry) => [entry.name, tickets.get(entry.batch)]))
 
-    assert.equal(catalog.entries.length, 67)
+    // Form accompanies the Forms guide and counts toward neither total.
+    let companions = catalog.reconciliation.companionRecipes ?? []
+    assert.equal(catalog.entries.filter((entry) => !companions.includes(entry.name)).length, 67)
     assert.deepEqual(patterns, {
       'chain-of-thought': '#118',
       reasoning: '#118',

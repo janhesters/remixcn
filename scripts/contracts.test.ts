@@ -435,6 +435,46 @@ describe('checkCatalog', () => {
     ])
   })
 
+  it('accepts a companion recipe that links its guide and counts as no Components page', () => {
+    let catalog = validCatalog()
+    catalog.reconciliation.companionRecipes = ['form']
+    catalog.entries.push({
+      name: 'form',
+      title: 'Form',
+      kind: 'recipe',
+      batch: 1,
+      source:
+        'https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/forms/react-hook-form.mdx',
+      docs: 'https://ui.shadcn.com/docs/forms/react-hook-form',
+      dependsOn: ['button'],
+      upstreamImports: ['react-hook-form'],
+      target: 'registry/examples/form.tsx',
+    })
+
+    assert.deepEqual(checkCatalog(catalog), [])
+  })
+
+  it('keeps companion recipes to recipe entries, and other entries to Components pages', () => {
+    let catalog = validCatalog()
+    catalog.reconciliation.companionRecipes = ['button']
+    catalog.entries[3].docs = 'https://ui.shadcn.com/docs/forms/react-hook-form'
+
+    assert.deepEqual(checkCatalog(catalog).slice(0, 2), [
+      'button: only a recipe can be a companion recipe',
+      'typography: docs must link a page of the Components docs',
+    ])
+  })
+
+  it('requires each companion recipe to be an entry', () => {
+    let catalog = validCatalog()
+    catalog.reconciliation.companionRecipes = ['form']
+
+    assert.deepEqual(checkCatalog(catalog), [
+      'reconciliation: companion recipe form is not an entry',
+      'reconciliation: 2 entries have their own docs page, but docsPages says 3',
+    ])
+  })
+
   it('requires every batch to hold an entry', () => {
     let catalog = validCatalog()
     catalog.batches.push({ id: 3, title: 'Empty', description: 'Nothing.' })
