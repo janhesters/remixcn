@@ -712,6 +712,41 @@
       "files": [{ "path": "registry/examples/suggestion.tsx", "type": "registry:component", "target": "@components/suggestion.tsx" }]
     },
     {
+      "name": "context",
+      "type": "registry:component",
+      "title": "Context",
+      "description": "How much of the model's context window the conversation has used: a button with the share used, and a Hover Card with the tokens used of the limit, a Progress bar and the tokens of each kind.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/hover-card", "@remixcn/progress"],
+      "files": [{ "path": "registry/examples/context.tsx", "type": "registry:component", "target": "@components/context.tsx" }]
+    },
+    {
+      "name": "model-selector",
+      "type": "registry:component",
+      "title": "Model Selector",
+      "description": "Two Dropdown Menus on Input Group buttons: one picks the model the agent runs, grouped by provider, the other how hard it thinks. Each can send its choice with the form.",
+      "registryDependencies": ["@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/input-group", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/examples/model-selector.tsx", "type": "registry:component", "target": "@components/model-selector.tsx" }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:component",
+      "title": "Prompt Input",
+      "description": "The field people message an agent with: a native form with an Input Group textarea, attached files as Attachment chips, room for the Model Selector menus, and a send button. Enter sends and Shift+Enter adds a line.",
+      "registryDependencies": [
+        "@remixcn/attachment",
+        "@remixcn/button",
+        "@remixcn/icons",
+        "@remixcn/input-group",
+        "@remixcn/model-selector",
+        "@remixcn/styles"
+      ],
+      "files": [
+        { "path": "registry/examples/prompt-input.tsx", "type": "registry:component", "target": "@components/prompt-input.tsx" }
+      ]
+    },
+    {
       "name": "anchor-position",
       "type": "registry:lib",
       "title": "Anchor positioning",
