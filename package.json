@@ -105,6 +105,8 @@
     "capture:terminal-examples": "node --import remix/node-tsx test/fixtures/terminal/capture.ts",
     "select-examples": "node --import remix/node-tsx test/fixtures/select/server.tsx",
     "capture:select-examples": "node --import remix/node-tsx test/fixtures/select/capture.ts",
+    "table-examples": "node --import remix/node-tsx test/fixtures/table/server.tsx",
+    "capture:table-examples": "node --import remix/node-tsx test/fixtures/table/capture.ts",
     "dropdown-menu-examples": "node --import remix/node-tsx test/fixtures/dropdown-menu/server.tsx",
     "capture:dropdown-menu-examples": "node --import remix/node-tsx test/fixtures/dropdown-menu/capture.ts",
     "calendar-examples": "node --import remix/node-tsx test/fixtures/calendar/server.tsx",
