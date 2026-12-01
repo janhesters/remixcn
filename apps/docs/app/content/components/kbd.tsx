@@ -1,0 +1,32 @@
+import * as examples from '../../../../../registry/examples/kbd-example.tsx'
+import { componentPage } from '../../component-page.tsx'
+import { Code, List, P } from '../../ui.tsx'
+
+export const page = componentPage({
+  name: 'kbd',
+  keywords: ['keyboard', 'key', 'shortcut', 'hotkey', 'kbd', 'samp'],
+  usage: `import { Kbd, KbdGroup } from '#remixcn/ui/kbd.tsx'
+
+<KbdGroup>
+  <Kbd>Ctrl</Kbd>
+  <span>+</span>
+  <Kbd>B</Kbd>
+</KbdGroup>`,
+  usageNotes: () => (
+    <P>
+      Kbd renders native <Code>{'<kbd>'}</Code> elements. Put menu items and other output in <Code>{'<samp>'}</Code>{' '}
+      inside <Code>{'<kbd>'}</Code>.
+    </P>
+  ),
+  examples: { module: examples },
+  accessibility: () => (
+    <List>
+      <li>
+        A <Code>{'<kbd>'}</Code> takes no <Code>aria-label</Code>. Show a symbol such as ⌘ hidden, with its name in
+        visually hidden text and a <Code>title</Code>, as the examples' <Code>Key</Code> component does.
+      </li>
+      <li>Keys keep an outline in forced colors, and their text is 4.5:1 or more in both themes.</li>
+    </List>
+  ),
+  withoutJavaScript: () => <P>Kbd is markup and styles: it needs no script.</P>,
+})

@@ -161,15 +161,62 @@ describe('the site build', () => {
     assert.equal(html.match(/<form\b/g)?.length, 1, 'only the example renders a form')
   })
 
-  it('renders every example inert, so it does nothing until its guard runs in the browser', () => {
-    let html = read('docs/components/button/index.html')
-    let canvases = [...html.matchAll(/<div data-docs-canvas=""[^>]*>/g)].map(([tag]) => tag)
-    let previews = [...html.matchAll(/<div data-docs-preview=""[^>]*>/g)].map(([tag]) => tag)
+  it('renders every example of every component page inert, so it does nothing until its guard runs', () => {
+    for (let page of pages.filter((candidate) => candidate.reference)) {
+      let html = read(staticFilePath(href(page.path), basePath))
+      let canvases = [...html.matchAll(/<div data-docs-canvas=""[^>]*>/g)].map(([tag]) => tag)
+      let previews = [...html.matchAll(/<div data-docs-preview=""[^>]*>/g)].map(([tag]) => tag)
+      let examples = page.reference!.examples.length
 
-    assert.equal(canvases.length, 4)
-    for (let canvas of canvases) assert.match(canvas, /\sinert(?:=""|\s|>)/)
-    for (let preview of previews) assert.match(preview, /\sdata-pending=""/)
-    assert.equal(html.match(/This example runs with JavaScript\./g)?.length, 4)
+      assert.equal(canvases.length, examples, page.title)
+      for (let canvas of canvases) assert.match(canvas, /\sinert(?:=""|\s|>)/)
+      assert.equal(previews.length, examples, page.title)
+      for (let preview of previews) assert.match(preview, /\sdata-pending=""/)
+      assert.equal(html.match(/This example runs with JavaScript\./g)?.length, examples, page.title)
+    }
+  })
+
+  it('links each component page to its source, its registry payload and the upstream it adapts', () => {
+    for (let page of pages.filter((candidate) => candidate.reference)) {
+      let { name, installs } = page.reference!
+      let html = read(staticFilePath(href(page.path), basePath))
+      assert.ok(html.includes(`href="https://janhesters.github.io/remixcn/r/${name}.json"`), `${name} payload link`)
+      assert.ok(html.includes(`npx remixcn add ${installs.join(' ')}`), `${name} install command`)
+    }
+    let html = read('docs/components/select/index.html')
+    assert.match(html, /href="https:\/\/github\.com\/janhesters\/remixcn\/blob\/main\/registry\/ui\/select\.tsx"/)
+    assert.match(html, /href="https:\/\/github\.com\/shadcn-ui\/ui\/blob\/[0-9a-f]{40}\/[^"]*select[^"]*"/)
+    assert.match(html, /npx remixcn add select field/)
+  })
+
+  it('lists the props a root shares with every shape, and says only of a part with an element that it forwards mix there', () => {
+    let section = (html: string, id: string) => {
+      let start = html.indexOf(`aria-labelledby="${id}"`)
+      assert.notEqual(start, -1, id)
+      return html.slice(start, html.indexOf('</section>', start))
+    }
+    let prop = (name: string) => new RegExp(`<code[^>]*>${name}\\??</code>`)
+
+    let select = section(read('docs/components/select/index.html'), 'api-select')
+    for (let name of ['onOpenChange', 'open', 'items', 'name', 'multiple', 'onValueChange'])
+      assert.match(select, prop(name))
+    assert.doesNotMatch(select, /SelectBase|to its element/)
+
+    let combobox = section(read('docs/components/combobox/index.html'), 'api-combobox')
+    for (let name of ['items', 'filter', 'onInputValueChange', 'filteredItems', 'multiple'])
+      assert.match(combobox, prop(name))
+    assert.doesNotMatch(combobox, /ComboboxBase|to its element/)
+
+    let trigger = section(read('docs/components/select/index.html'), 'api-selecttrigger')
+    assert.match(trigger, /to its element/)
+  })
+
+  it('documents a component alias as a part, where the pages that pass it on link it', () => {
+    let dropdown = read('docs/components/dropdown-menu/index.html')
+    assert.match(dropdown, /<h3 id="api-dropdownmenusubcontent"/)
+    assert.match(dropdown, /The same part as <a href="#api-dropdownmenucontent"/)
+    let menubar = read('docs/components/menubar/index.html')
+    assert.match(menubar, /href="\/remixcn\/docs\/components\/dropdown-menu\/#api-dropdownmenusubcontent"/)
   })
 
   it('replaces an earlier build, but no folder with other files', { timeout: 60_000 }, async () => {

@@ -1,0 +1,39 @@
+import * as examples from '../../../../../registry/examples/input-example.tsx'
+import { componentPage } from '../../component-page.tsx'
+import { Code, List, P } from '../../ui.tsx'
+
+export const page = componentPage({
+  name: 'input',
+  keywords: ['text field', 'textbox', 'email', 'number', 'date', 'file', 'form'],
+  usage: `import { Input } from '#remixcn/ui/input.tsx'
+
+<Input id="email" name="email" type="email" autocomplete="email" required />`,
+  usageNotes: () => (
+    <P>
+      Use <Code>defaultValue</Code> in server-rendered forms: it's what a reset returns to, and hydration keeps what the
+      user typed before it. <Code>value</Code> makes the input controlled: Remix puts it back on every change you don't
+      render.
+    </P>
+  ),
+  examples: { module: examples, props: { InputForm: { action: '/invoices' } } },
+  keyboard: [['Tab', 'Moves focus to the input. Every other key is the browser’s own.']],
+  accessibility: () => (
+    <List>
+      <li>
+        Give it an id and a label's <Code>for</Code>, or an <Code>aria-label</Code> when no visible text names it.
+      </li>
+      <li>
+        Mark an error with <Code>aria-invalid</Code>, written as the string Remix 3 needs, and name it in{' '}
+        <Code>aria-describedby</Code>.
+      </li>
+      <li>Its focus ring and border stay visible in forced colors.</li>
+    </List>
+  ),
+  forms: () => (
+    <P>
+      It's a native input: submission, validation, reset, <Code>form</Code> and <Code>list</Code> suggestions are the
+      browser's own.
+    </P>
+  ),
+  withoutJavaScript: () => <P>Input needs no script, and hydration keeps a value typed before it.</P>,
+})
