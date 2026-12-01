@@ -195,24 +195,7 @@ export interface CollisionAvoidance {
   align?: 'shift' | 'none'
 }
 
-export interface HoverCardContentProps extends Props<'div'> {
-  /** The side of the trigger to show on (defaults to `'bottom'`). `'inline-start'` and `'inline-end'` follow the text direction. */
-  side?: Side
-  /** The gap to the trigger, in pixels (defaults to `4`). */
-  sideOffset?: number
-  /** How to align along that side (defaults to `'center'`). */
-  align?: Align
-  /** Shift away from the aligned edge, in pixels (defaults to `4`, as in shadcn). */
-  alignOffset?: number
-  /** Space to keep from the edges of the viewport and `collisionBoundary`, in pixels (defaults to `5`). */
-  collisionPadding?: number
-  /** An element whose box also limits where the card goes. */
-  collisionBoundary?: Element | null
-  /** How to stay in view: flip to the other side, shift along the edge, or neither. */
-  collisionAvoidance?: CollisionAvoidance
-  /** What to place against instead of the trigger: an element, a point, or a function that returns one when it opens. */
-  anchor?: AnchorTarget | (() => AnchorTarget)
-}
+export interface HoverCardContentProps extends Props<'div'>, HoverCardContentOptions {}
 
 // Shows the host in the top layer while open. The browser hides a closed popover.
 const topLayer = createMixin<HTMLElement, [open: boolean]>(
@@ -256,62 +239,123 @@ const contentStyles = css(
   ),
 )
 
+export interface HoverCardContentOptions {
+  /** The side of the trigger to show on (defaults to `'bottom'`). `'inline-start'` and `'inline-end'` follow the text direction. */
+  side?: Side
+  /** The gap to the trigger, in pixels (defaults to `4`). */
+  sideOffset?: number
+  /** How to align along that side (defaults to `'center'`). */
+  align?: Align
+  /** Shift away from the aligned edge, in pixels (defaults to `4`, as in shadcn). */
+  alignOffset?: number
+  /** Space to keep from the edges of the viewport and `collisionBoundary`, in pixels (defaults to `5`). */
+  collisionPadding?: number
+  /** An element whose box also limits where the card goes. */
+  collisionBoundary?: Element | null
+  /** How to stay in view: flip to the other side, shift along the edge, or neither. */
+  collisionAvoidance?: CollisionAvoidance
+  /** What to place against instead of the trigger: an element, a point, or a function that returns one when it opens. */
+  anchor?: AnchorTarget | (() => AnchorTarget)
+}
+
+const contentMixin = createMixin<HTMLElement, [options: HoverCardContentOptions]>((handle) => (options) => {
+  let api = useHoverCard(handle, 'hoverCardContent()')
+  let {
+    side = 'bottom',
+    sideOffset = 4,
+    align = 'center',
+    alignOffset = 4,
+    collisionPadding = 5,
+    collisionBoundary = null,
+    collisionAvoidance = {},
+    anchor,
+  } = options
+  let { open } = api
+
+  return (
+    <handle.element
+      popover="manual"
+      data-open={open ? '' : undefined}
+      data-closed={open ? undefined : ''}
+      mix={[
+        ref((node, signal) => api.attachContent(node, signal)),
+        topLayer(open),
+        anchorPosition({
+          open,
+          anchor: anchor ?? (() => api.trigger),
+          side,
+          sideOffset,
+          align,
+          alignOffset,
+          collisionPadding,
+          boundary: collisionBoundary,
+          flip: collisionAvoidance.side !== 'none',
+          shift: collisionAvoidance.align !== 'none',
+        }),
+        dismissableLayer({
+          open,
+          trigger: () => api.trigger,
+          onDismiss: ({ reason, event }) => {
+            let change = reason === 'close-request' ? 'escape-key' : reason
+            let card = api.content
+            let hadFocus = card !== null && card.contains(card.ownerDocument.activeElement)
+            // Escape from a link in the card puts focus back on the trigger, before the card hides it.
+            // Other dismissals leave focus where the press or Tab put it.
+            if (api.setOpen(false, change, event) && change === 'escape-key' && hadFocus) api.trigger?.focus()
+          },
+        }),
+      ]}
+    />
+  )
+})
+
+/**
+ * Makes any element the card, with the behavior of HoverCardContent but not
+ * its look, such as a span that sits in a sentence, where a div would end
+ * the paragraph: `<span mix={[cardStyles, hoverCardContent()]}>`. Place it
+ * right after the trigger, so Tab reaches its links next.
+ */
+export function hoverCardContent(
+  options: HoverCardContentOptions = {},
+): MixinDescriptor<HTMLElement, [options: HoverCardContentOptions]> {
+  return contentMixin(options)
+}
+
 /**
  * The card. It may hold links and buttons: the pointer and keyboard focus can
  * move onto it. It stays in the document while closed, hidden.
  */
 export function HoverCardContent(handle: Handle<HoverCardContentProps>) {
   return () => {
-    let api = useHoverCard(handle, 'HoverCardContent')
     let {
-      side = 'bottom',
-      sideOffset = 4,
-      align = 'center',
-      alignOffset = 4,
-      collisionPadding = 5,
-      collisionBoundary = null,
-      collisionAvoidance = {},
+      side,
+      sideOffset,
+      align,
+      alignOffset,
+      collisionPadding,
+      collisionBoundary,
+      collisionAvoidance,
       anchor,
       mix,
       ...props
     } = handle.props
-    let { open } = api
 
     return (
       <div
         data-slot="hover-card-content"
         {...props}
-        popover="manual"
-        data-open={open ? '' : undefined}
-        data-closed={open ? undefined : ''}
         mix={[
           contentStyles,
           mix,
-          ref((node, signal) => api.attachContent(node, signal)),
-          topLayer(open),
-          anchorPosition({
-            open,
-            anchor: anchor ?? (() => api.trigger),
+          hoverCardContent({
             side,
             sideOffset,
             align,
             alignOffset,
             collisionPadding,
-            boundary: collisionBoundary,
-            flip: collisionAvoidance.side !== 'none',
-            shift: collisionAvoidance.align !== 'none',
-          }),
-          dismissableLayer({
-            open,
-            trigger: () => api.trigger,
-            onDismiss: ({ reason, event }) => {
-              let change = reason === 'close-request' ? 'escape-key' : reason
-              let card = api.content
-              let hadFocus = card !== null && card.contains(card.ownerDocument.activeElement)
-              // Escape from a link in the card puts focus back on the trigger, before the card hides it.
-              // Other dismissals leave focus where the press or Tab put it.
-              if (api.setOpen(false, change, event) && change === 'escape-key' && hadFocus) api.trigger?.focus()
-            },
+            collisionBoundary,
+            collisionAvoidance,
+            anchor,
           }),
         ]}
       />

@@ -40,6 +40,10 @@ Groups the parts and holds whether the card is open. It renders no element. Take
 
 The card, a `<div>` in the top layer. It takes every `div` prop, `mix`, and the placement props of [`PopoverContent`](popover.md#popovercontent): `side` (`'bottom'`), `sideOffset` (`4`), `align` (`'center'`), `alignOffset` (`4`, as shadcn sets it), `collisionPadding`, `collisionBoundary`, `collisionAvoidance` and `anchor`. It renders the same data attributes and CSS variables, never grows wider or taller than the room beside the trigger, and scrolls what doesn't fit.
 
+### `hoverCardContent()`
+
+`hoverCardContent({ side, sideOffset, align, alignOffset, collisionPadding, collisionBoundary, collisionAvoidance, anchor })` makes any element the card, with `HoverCardContent`'s behavior and placement but not its look: a native manual popover, positioned, dismissed with Escape or a press outside, and the card the trigger's hover and focus reach. Use it where a `<div>` can't go, such as a `<span>` inside a paragraph, as Inline Citation does. Place it right after the trigger, so Tab reaches its links next.
+
 ### `HoverCardOpenChangeEvent`
 
 Dispatched on the card before it opens or closes, with `open`, `reason` and `cause`. Cancelable, and it doesn't bubble. `reason` is `'trigger-hover'`, `'trigger-focus'`, `'focus-out'`, `'escape-key'`, `'outside-press'`, `'parent-dismissed'` or `'trigger-removed'`. Also exported: `hoverCardOpenChangeType` and the types.
@@ -63,7 +67,7 @@ Dispatched on the card before it opens or closes, with `open`, `reason` and `cau
 | Trigger `delay`, `closeDelay` | Same, with Base UI's defaults of 600 and 300 | |
 | Hover with Base UI's safe polygon | `hover-intent.ts`: a bridge across the gap the size of both boxes | Simpler than a polygon; diagonal moves rely on the close delay |
 | Focus opens it | Same, on keyboard focus only (`:focus-visible`) | A click that focuses the link doesn't |
-| `HoverCardContent` on `Portal`, `Positioner` and `Popup` | `HoverCardContent`, a native popover | Same placement props and defaults as shadcn |
+| `HoverCardContent` on `Portal`, `Positioner` and `Popup` | `HoverCardContent`, a native popover, and `hoverCardContent()` | Same placement props and defaults as shadcn |
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; `w-64` stays within the room on screen |
 | Fade and zoom | A fade in | As in Popover |
 | `PreviewCard.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's hover card doesn't draw them |
