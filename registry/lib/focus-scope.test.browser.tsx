@@ -327,6 +327,57 @@ describe('createFocusScope', () => {
     release()
   })
 
+  it('waits for a popup still hidden on its first frame, and moves focus in once it shows', async (t) => {
+    let { popup } = setup(t)
+    // As a positioner hides a menu whose trigger the page hasn't scrolled into view yet.
+    popup.style.visibility = 'hidden'
+    let release = createFocusScope(popup)
+    t.after(release)
+    await nextFrame()
+    await nextFrame()
+    assert.equal(focused(), 'Trigger')
+
+    popup.style.visibility = ''
+    await nextFrame()
+    assert.equal(focused(), 'First')
+  })
+
+  it('stops waiting for a hidden popup once it closes or the user moves focus', async (t) => {
+    let { toolbar, popup } = setup(t)
+    popup.style.visibility = 'hidden'
+    let release = createFocusScope(popup)
+    await nextFrame()
+    release()
+    await settle()
+    popup.style.visibility = ''
+    await nextFrame()
+    assert.equal(focused(), 'Trigger', 'a closed popup takes no focus')
+
+    popup.style.visibility = 'hidden'
+    release = createFocusScope(popup)
+    t.after(release)
+    await nextFrame()
+    toolbar.querySelector<HTMLElement>('button:last-child')!.focus()
+    await nextFrame()
+    popup.style.visibility = ''
+    await nextFrame()
+    assert.equal(focused(), 'After', 'focus stays where the user moved it')
+    release()
+    await settle()
+
+    // Also when the popup shows before the next frame after the move.
+    let after = toolbar.querySelector<HTMLElement>('button:last-child')!
+    toolbar.querySelector<HTMLElement>('[data-trigger]')!.focus()
+    popup.style.visibility = 'hidden'
+    release = createFocusScope(popup)
+    t.after(release)
+    await nextFrame()
+    after.focus()
+    popup.style.visibility = ''
+    await nextFrame()
+    assert.equal(focused(), 'After', 'focus stays where the user moved it as the popup shows')
+  })
+
   it('skips initial focus when released before the next frame', async (t) => {
     let { popup } = setup(t)
     let release = createFocusScope(popup)
