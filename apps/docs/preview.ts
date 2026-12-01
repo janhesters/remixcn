@@ -1,4 +1,4 @@
-// Serves a site build as GitHub Pages does, at http://localhost:4441/remixcn/:
+// Serves a site build as GitHub Pages does, at http://localhost:4441/:
 // GET and HEAD only, each path segment decoded, a folder's index.html, a
 // redirect for a folder without its slash, 404.html for anything missing, and
 // the type from the extension alone, so a module with another extension fails

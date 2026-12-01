@@ -1,5 +1,5 @@
 // Serves the site on demand, rendering each page as it's asked for, at
-// http://localhost:4440/remixcn/. Run `bun run docs`. `bun run build:site`
+// http://localhost:4440/. Run `bun run docs`. `bun run build:site`
 // writes the static files GitHub Pages serves, and `bun run preview:site`
 // serves those.
 import * as http from 'node:http'

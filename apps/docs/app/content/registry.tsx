@@ -1,4 +1,5 @@
 import type { DocsPage } from '../page.ts'
+import { homepage } from '../site.ts'
 import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
 
 const sections = {
@@ -7,9 +8,11 @@ const sections = {
   shadcn: { id: 'with-shadcn', title: "With shadcn's tools" },
 }
 
+const registry = `${homepage}r/`
+
 const config = `{
   "registries": {
-    "@remixcn": "https://janhesters.github.io/remixcn/r/{name}.json"
+    "@remixcn": "${registry}{name}.json"
   }
 }`
 
@@ -23,8 +26,8 @@ export const page: DocsPage = {
     <>
       <Section {...sections.where}>
         <P>
-          The site serves the index at <Code>/remixcn/r/registry.json</Code> and each item at{' '}
-          <Code>/remixcn/r/{'{name}'}.json</Code>. Register it in your app's <Code>components.json</Code>:
+          The site serves the index at <Code>{`${registry}registry.json`}</Code> and each item at{' '}
+          <Code>{`${registry}{name}.json`}</Code>. Register it in your app's <Code>components.json</Code>:
         </P>
         <Snippet title="components.json" code={config} label="the registry config" />
       </Section>

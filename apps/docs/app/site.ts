@@ -1,11 +1,12 @@
-// The site's name, phrase and URLs (C-976, C-981). GitHub Pages serves the
-// site under the project path, so every page and asset URL starts with
-// basePath, and the local preview serves the same files under it.
+// The site's name, phrase and URLs (C-976, C-981, R-1202). GitHub Pages
+// serves the site at the root of remixcn.com. Every page and asset URL starts
+// with basePath, the homepage's path, and the local preview serves the same
+// files under it.
 
 export const siteName = 'RemixCN'
 export const seoPhrase = 'shadcn components for Remix V3'
 export const siteTitle = `${siteName} - ${seoPhrase}`
-export const homepage = 'https://janhesters.github.io/remixcn/'
+export const homepage = 'https://remixcn.com/'
 export const basePath = new URL(homepage).pathname
 export const repository = 'https://github.com/janhesters/remixcn'
 /** The article index the search loads when it opens, a static file under the base path. */

@@ -1,4 +1,4 @@
-// Writes the static site GitHub Pages serves under /remixcn/: each page as
+// Writes the static site GitHub Pages serves at the root of remixcn.com: each page as
 // <path>/index.html, so a direct load of a nested page works without server
 // rewrites, 404.html, the stylesheets and every browser module the pages
 // load, the search's article index, and .nojekyll. It fetches them all from

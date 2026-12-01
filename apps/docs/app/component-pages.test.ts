@@ -112,7 +112,7 @@ describe('the component pages', () => {
       for (let path of ['registry/lib/theme.css', 'LICENSE', 'THIRD_PARTY_NOTICES.md'])
         assert.ok(paths.includes(path), `${reference.name} misses ${path}`)
       for (let file of reference.files) assert.match(file.installsTo, /^app\/ui\/public\//, file.path)
-      assert.equal(reference.payload, `https://janhesters.github.io/remixcn/r/${reference.name}.json`)
+      assert.equal(reference.payload, `https://remixcn.com/r/${reference.name}.json`)
     }
   })
 

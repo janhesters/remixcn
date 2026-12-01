@@ -4,11 +4,13 @@ import { fileURLToPath } from 'node:url'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { checkWorkflow } from '../scripts/contracts.ts'
+import { checkPagesWorkflow, checkWorkflow } from '../scripts/contracts.ts'
 import { supportedNode } from '../scripts/lanes.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const workflowFiles = readdirSync(`${root}/.github/workflows`).map((file) => `.github/workflows/${file}`)
+const workflowFiles = readdirSync(`${root}/.github/workflows`)
+  .sort()
+  .map((file) => `.github/workflows/${file}`)
 
 function read(file: string) {
   return readFileSync(`${root}/${file}`, 'utf8')
@@ -19,9 +21,10 @@ function lines(pattern: RegExp) {
 }
 
 describe('CI', () => {
-  it('keeps every workflow within the CI contract', () => {
-    assert.deepEqual(workflowFiles, ['.github/workflows/ci.yml'])
-    for (let file of workflowFiles) assert.deepEqual(checkWorkflow(read(file)), [], file)
+  it('keeps CI within its contract, and the Pages deployment within its own (R-1202)', () => {
+    assert.deepEqual(workflowFiles, ['.github/workflows/ci.yml', '.github/workflows/pages.yml'])
+    assert.deepEqual(checkWorkflow(read('.github/workflows/ci.yml')), [])
+    assert.deepEqual(checkPagesWorkflow(read('.github/workflows/pages.yml')), [])
   })
 
   it('runs on the Node versions the workspace supports', () => {
