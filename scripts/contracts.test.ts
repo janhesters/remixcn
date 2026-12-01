@@ -140,6 +140,7 @@ describe('checkImport', () => {
       'remix/component/jsx-runtime',
       '#remixcn/ui/button.tsx',
       '#remixcn/lib/cx.ts',
+      '#remixcn/components/ai-message.tsx',
     ]) {
       assert.equal(checkImport(specifier, { allowRelative: false }), undefined, specifier)
     }

@@ -87,7 +87,9 @@ export const itemName = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const licenseFiles = new Set(['LICENSE', 'THIRD_PARTY_NOTICES.md'])
 const registrySource = /^registry\/(ui|lib|examples)\/[a-z0-9]+(-[a-z0-9]+)*\.(tsx?|css)$/
 const aliasDirectories = { ui: '@ui', lib: '@lib', examples: '@components' } as const
-const aliasImport = /^#remixcn\/(ui|lib)\/(.+)$/
+// #remixcn/components/ names a recipe in registry/examples, which installs in the app's components directory.
+const aliasImport = /^#remixcn\/(ui|lib|components)\/(.+)$/
+const aliasFolders = { ui: 'ui', lib: 'lib', components: 'examples' } as const
 
 /**
  * A relative path that names a file inside its directory: no parent or empty
@@ -239,7 +241,7 @@ function checkImports(
     let alias = aliasImport.exec(specifier)
     if (!alias) return []
 
-    let owner = owners.get(`registry/${alias[1]}/${alias[2]}`)
+    let owner = owners.get(`registry/${aliasFolders[alias[1] as keyof typeof aliasFolders]}/${alias[2]}`)
     if (owner === undefined) return [`${item.name}: ${file.path} imports ${specifier}, which no item ships`]
     if (owner !== item.name && !dependencies.has(owner)) {
       return [

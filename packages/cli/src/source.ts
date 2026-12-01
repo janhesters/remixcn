@@ -90,7 +90,7 @@ const allowedPackageImports = new Set([
   'remix/component/jsx-dev-runtime',
 ])
 
-const registryAliasPattern = /^#remixcn\/(ui|lib)\/[a-z0-9-]+\.tsx?$/
+const registryAliasPattern = /^#remixcn\/(ui|lib|components)\/[a-z0-9-]+\.tsx?$/
 
 /**
  * Checks one import of browser-reachable source. Registry files reach each
@@ -106,12 +106,12 @@ export function checkImport(specifier: string, options: { allowRelative: boolean
   if (specifier.startsWith('./') || specifier.startsWith('../')) {
     return options.allowRelative
       ? undefined
-      : `"${specifier}": import registry files through #remixcn/ui/ or #remixcn/lib/ so the installer can rewrite the path`
+      : `"${specifier}": import registry files through #remixcn/ui/, #remixcn/lib/ or #remixcn/components/ so the installer can rewrite the path`
   }
 
   if (allowedPackageImports.has(specifier) || registryAliasPattern.test(specifier)) return undefined
 
-  return `"${specifier}": browser-reachable source imports only remix/component and #remixcn/ui/ or #remixcn/lib/ files`
+  return `"${specifier}": browser-reachable source imports only remix/component and #remixcn/ui/, #remixcn/lib/ or #remixcn/components/ files`
 }
 
 type Context =

@@ -49,6 +49,31 @@ function withToolPattern(source: RegistrySource): RegistrySource {
   return source
 }
 
+/** Chat composes the Tool pattern, as the Chat pattern composes AI Message, Prompt Input and Suggestion. */
+function withChatPattern(source: RegistrySource): RegistrySource {
+  source.catalog.patterns?.push({
+    name: 'chat',
+    title: 'Chat',
+    kind: 'pattern',
+    source: `${aiElementsPage}/chat.mdx`,
+    target: 'registry/examples/chat.tsx',
+  })
+  source.registry.items.push({
+    name: 'chat',
+    type: 'registry:component',
+    title: 'Chat',
+    description: 'A thread of turns.',
+    registryDependencies: ['@remixcn/tool'],
+    files: [{ path: 'registry/examples/chat.tsx', type: 'registry:component', target: '@components/chat.tsx' }],
+  })
+  source.files.set(
+    'registry/examples/chat.tsx',
+    "import { Tool } from '#remixcn/components/tool.tsx'\n\nexport function Chat() {}\n",
+  )
+  source.imports.set('registry/examples/chat.tsx', ['remix/component', '#remixcn/components/tool.tsx'])
+  return source
+}
+
 function licenses(): RegistryItem {
   return {
     name: 'licenses',
@@ -355,9 +380,9 @@ describe('checkRegistry', () => {
     )
 
     assert.deepEqual(problems, [
-      'button: registry/ui/button.tsx: "lodash": browser-reachable source imports only remix/component and #remixcn/ui/ or #remixcn/lib/ files',
+      'button: registry/ui/button.tsx: "lodash": browser-reachable source imports only remix/component and #remixcn/ui/, #remixcn/lib/ or #remixcn/components/ files',
       'button: registry/ui/button.tsx: "node:fs" is a Node built-in, which browser-reachable source must not use',
-      'button: registry/ui/button.tsx: "../lib/cx.ts": import registry files through #remixcn/ui/ or #remixcn/lib/ so the installer can rewrite the path',
+      'button: registry/ui/button.tsx: "../lib/cx.ts": import registry files through #remixcn/ui/, #remixcn/lib/ or #remixcn/components/ so the installer can rewrite the path',
     ])
   })
 
@@ -402,6 +427,16 @@ describe('checkRegistry', () => {
       item(source, 'button').title = 'Push button'
     })
     assert.deepEqual(problems, ['button: title "Push button" differs from "Button" in registry/catalog.json'])
+  })
+
+  it('lets a pattern import a recipe it depends on through #remixcn/components/', () => {
+    let source = withChatPattern(withToolPattern(makeSource()))
+    assert.deepEqual(checkRegistry(source), [])
+
+    item(source, 'chat').registryDependencies = ['@remixcn/button']
+    assert.deepEqual(checkRegistry(source), [
+      'chat: registry/examples/chat.tsx imports #remixcn/components/tool.tsx from tool, so it must list @remixcn/tool in registryDependencies',
+    ])
   })
 
   it('ships a catalog pattern as a registry:component recipe', () => {

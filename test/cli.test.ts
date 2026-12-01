@@ -239,6 +239,101 @@ describe('the packed remixcn executable', () => {
   })
 
   it(
+    'installs a pattern that composes another pattern, as Chat composes AI Message',
+    { timeout: 120_000 },
+    async () => {
+      // A copy of the fixture registry with two AI Elements patterns: Suggestion renders the
+      // fixture's Button, and Chat imports Suggestion from the components directory.
+      let copy = join(scratch, 'patterns-registry')
+      cpSync(fixture, copy, { recursive: true })
+      let header = (title: string) =>
+        `// RemixCN ${title}: https://janhesters.github.io/remixcn/\n// Copyright (c) 2026 Jan Hesters. MIT License.\n// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).\n// License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md\n`
+      mkdirSync(join(copy, 'registry/examples'))
+      writeFileSync(
+        join(copy, 'registry/examples/suggestion.tsx'),
+        `${header('Suggestion')}import type { Handle } from 'remix/component'\n\nimport { Button } from '#remixcn/ui/button.tsx'\n\nexport function Suggestion(handle: Handle<{ text: string }>) {\n  return () => <Button label={handle.props.text} variant="outline" />\n}\n`,
+      )
+      writeFileSync(
+        join(copy, 'registry/examples/chat.tsx'),
+        `${header('Chat')}import { Suggestion } from '#remixcn/components/suggestion.tsx'\n\nexport function Chat() {\n  return () => (\n    <section aria-label="Chat">\n      <Suggestion text="Summarize the invoice" />\n    </section>\n  )\n}\n`,
+      )
+
+      let page =
+        'https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base'
+      let catalogPath = join(copy, 'registry/catalog.json')
+      let catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
+      catalog.patterns = [
+        {
+          name: 'suggestion',
+          title: 'Suggestion',
+          kind: 'pattern',
+          source: `${page}/suggestion.mdx`,
+          target: 'registry/examples/suggestion.tsx',
+        },
+        {
+          name: 'chat',
+          title: 'Chat',
+          kind: 'pattern',
+          source: `${page}/chat.mdx`,
+          target: 'registry/examples/chat.tsx',
+        },
+      ]
+      writeFileSync(catalogPath, JSON.stringify(catalog))
+
+      let registryPath = join(copy, 'registry.json')
+      let manifest = JSON.parse(readFileSync(registryPath, 'utf8'))
+      let pattern = (name: string, title: string, dependency: string) => ({
+        name,
+        type: 'registry:component',
+        title,
+        description: `The ${title} pattern.`,
+        registryDependencies: [dependency],
+        files: [
+          { path: `registry/examples/${name}.tsx`, type: 'registry:component', target: `@components/${name}.tsx` },
+        ],
+      })
+      manifest.items.push(
+        pattern('suggestion', 'Suggestion', '@remixcn/button'),
+        pattern('chat', 'Chat', '@remixcn/suggestion'),
+      )
+      writeFileSync(registryPath, JSON.stringify(manifest))
+
+      let out = join(scratch, 'patterns-site/r')
+      let build = await runNode([bin, 'build', registryPath, '--output', out], scratch)
+      assert.equal(build.status, 0, build.stdout + build.stderr)
+      let patterns = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('patterns', {}, patterns.url)
+        await remixcn(['init', '--cwd', app])
+        await remixcn(['add', 'chat', '--cwd', app])
+
+        let chat = readFileSync(join(app, 'app/ui/public/components/chat.tsx'), 'utf8')
+        assert.match(chat, /import \{ Suggestion \} from '\.\/suggestion\.tsx'/)
+        assert.match(
+          readFileSync(join(app, 'app/ui/public/components/suggestion.tsx'), 'utf8'),
+          /import \{ Button \} from '\.\/ui\/button\.tsx'/,
+        )
+
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render.tsx'),
+          "import { renderToString } from 'remix/component/server'\n\nimport { Chat } from '../ui/public/components/chat.tsx'\n\nprocess.stdout.write(await renderToString(<Chat />))\n",
+        )
+        typecheck(app)
+
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        assert.match(
+          rendered.stdout,
+          /<section aria-label="Chat"><button type="button" class="[^"]*button-outline[^"]*">Summarize the invoice<\/button><\/section>/,
+        )
+      } finally {
+        await patterns.close()
+      }
+    },
+  )
+
+  it(
     "installs the workspace registry's Dropdown Menu into an app that checks indexed access",
     { timeout: 120_000 },
     async () => {

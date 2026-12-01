@@ -103,6 +103,47 @@ describe('placeFiles', () => {
     assert.equal(files[0].path, join(root, 'app/ui/public/lib/cx.ts'))
   })
 
+  it('points a recipe at the recipe it composes in the components directory, also when --path moves it', () => {
+    let root = app()
+    let greeting = item('greeting', [
+      [
+        'registry/examples/greeting.tsx',
+        'registry:component',
+        '@components/greeting.tsx',
+        'export const Greeting = 1\n',
+      ],
+    ])
+    let welcome = item('welcome', [
+      [
+        'registry/examples/welcome.tsx',
+        'registry:component',
+        '@components/welcome.tsx',
+        "import { Greeting } from '#remixcn/components/greeting.tsx'\nimport { Icon } from '#remixcn/lib/icons.tsx'\n",
+      ],
+    ])
+
+    let files = placeFiles([icons, greeting, welcome], { root, directories: directoriesOf(root) })
+    assert.equal(files[2].path, join(root, 'app/ui/public/components/welcome.tsx'))
+    assert.equal(
+      files[2].content,
+      "import { Greeting } from './greeting.tsx'\nimport { Icon } from '../lib/icons.tsx'\n",
+    )
+
+    files = placeFiles([icons, greeting, welcome], {
+      root,
+      directories: directoriesOf(root),
+      requested: new Set(['welcome']),
+      path: join(root, 'app/actions/public/widgets'),
+    })
+    assert.equal(files[2].path, join(root, 'app/actions/public/widgets/welcome.tsx'))
+    assert.match(files[2].content, /from '\.\.\/\.\.\/\.\.\/ui\/public\/components\/greeting\.tsx'/)
+
+    let error = failure(() => placeFiles([icons, welcome], { root, directories: directoriesOf(root) }))
+    assert.deepEqual(error.details, [
+      'welcome: registry/examples/welcome.tsx imports #remixcn/components/greeting.tsx, which neither this install nor the app provides',
+    ])
+  })
+
   it('accepts an import of a file the app already has, and rejects one nobody provides', () => {
     let root = app()
     mkdirSync(join(root, 'app/ui/public/lib'), { recursive: true })
@@ -136,13 +177,13 @@ describe('placeFiles', () => {
 
     assert.equal(error.code, 'REGISTRY')
     assert.deepEqual(error.details, [
-      'broken: registry/lib/a.ts: "lodash": browser-reachable source imports only remix/component and #remixcn/ui/ or #remixcn/lib/ files',
+      'broken: registry/lib/a.ts: "lodash": browser-reachable source imports only remix/component and #remixcn/ui/, #remixcn/lib/ or #remixcn/components/ files',
       'broken: registry/lib/a.ts: "node:fs" is a Node built-in, which browser-reachable source must not use',
-      'broken: registry/lib/b.ts: "./missing.ts": import registry files through #remixcn/ui/ or #remixcn/lib/ so the installer can rewrite the path',
+      'broken: registry/lib/b.ts: "./missing.ts": import registry files through #remixcn/ui/, #remixcn/lib/ or #remixcn/components/ so the installer can rewrite the path',
       'broken: registry/lib/b.ts: "react" brings in React, which browser-reachable source must not use',
       'broken: registry/lib/c.css: "tailwindcss" brings in Tailwind, which browser-reachable source must not use',
       'broken: registry/lib/c.css: @tailwind is a Tailwind directive, which shipped CSS must not use',
-      'broken: registry/lib/d.ts: "clsx": browser-reachable source imports only remix/component and #remixcn/ui/ or #remixcn/lib/ files',
+      'broken: registry/lib/d.ts: "clsx": browser-reachable source imports only remix/component and #remixcn/ui/, #remixcn/lib/ or #remixcn/components/ files',
     ])
   })
 
