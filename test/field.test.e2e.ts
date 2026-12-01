@@ -2,6 +2,7 @@ import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
+import type { BrowserContext } from 'playwright'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
@@ -9,16 +10,27 @@ import { createFieldExamples } from './fixtures/field/server.tsx'
 import { tags } from './html.ts'
 import { paintColors, toRgba } from './paint.ts'
 
+interface OpenOptions {
+  javaScriptEnabled?: boolean
+  // Answers the requests it takes, before the examples do.
+  answer?: (request: Request) => Promise<Response> | undefined
+}
+
 // Pages open with reduced motion, so transitions take 0s and every read sees the final style.
-async function open(t: TestContext, { javaScriptEnabled = true } = {}) {
+async function open(t: TestContext, { javaScriptEnabled = true, answer }: OpenOptions = {}) {
   let examples = await createFieldExamples()
   t.after(() => void examples.close())
 
-  let server = await createTestServer(examples.fetch)
+  let server = await createTestServer((request) => answer?.(request) ?? examples.fetch(request))
+  // The runner runs cleanups in the order they were added, and t.serve() adds the
+  // close of its page and server. So the context a test opens beside that page
+  // closes first: a connection it keeps open would hold the server's close (#93, #140).
+  let contexts: BrowserContext[] = []
+  t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = await t.serve(server)
   if (!javaScriptEnabled) {
     let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
+    contexts.push(context)
     page = await context.newPage()
   }
 
@@ -237,6 +249,26 @@ describe('Field examples', () => {
     assert.equal(await invoice(page).getByLabel('Customer (required)').inputValue(), 'Globex AG')
     assert.equal(await invoice(page).getByLabel('Due date (required)').inputValue(), '2026-12-01')
     assert.deepEqual(await checkReferences(page), [])
+  })
+
+  // Node 24's server.close() waits for every connection that hasn't finished a request.
+  // In CI, the test above stalled in that close while its own context was still open (#140).
+  it('close the context without JavaScript before the server, also with a request unanswered', async (t) => {
+    let arrived = Promise.withResolvers<void>()
+    let { page } = await open(t, {
+      javaScriptEnabled: false,
+      answer(request) {
+        if (new URL(request.url).pathname !== '/unanswered') return undefined
+        arrived.resolve()
+        return new Promise((resolve) =>
+          request.signal.addEventListener('abort', () => resolve(new Response(null, { status: 499 }))),
+        )
+      },
+    })
+    let late = setTimeout(() => arrived.reject(new Error('the request never reached the server')), 10_000)
+    void page.goto('/unanswered').catch(() => {})
+
+    await arrived.promise.finally(() => clearTimeout(late))
   })
 
   it("show the browser's messages in FieldError once hydrated, focus the first one, and clear each when fixed", async (t) => {
