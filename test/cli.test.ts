@@ -522,6 +522,72 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
+    "installs the workspace registry's Task, Queue and Subagent patterns into an app that renders their examples",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'agent-work-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('agent-work', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        let added = await remixcn(['add', 'task', 'queue', 'subagent', '--cwd', app])
+        for (let file of [
+          'components/task.tsx',
+          'components/queue.tsx',
+          'components/subagent.tsx',
+          'components/ui/trace.tsx',
+        ]) {
+          assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
+        }
+
+        // Each installed file imports only remix and the files the installer put beside it.
+        let installed = readdirSync(join(app, 'app/ui/public'), { recursive: true, encoding: 'utf8' })
+        for (let file of installed.filter((name) => /\.tsx?$/.test(name))) {
+          let source = readFileSync(join(app, 'app/ui/public', file), 'utf8')
+          for (let [, specifier] of source.matchAll(/from '([^']+)'/g)) {
+            assert.ok(/^remix\/|^\.\.?\//.test(specifier), `${file} imports ${specifier}`)
+          }
+        }
+
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render-agent-work.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { QueueDemo, QueueExample } from '../ui/public/components/queue.tsx'",
+            "import { SubagentDemo, SubagentExample } from '../ui/public/components/subagent.tsx'",
+            "import { TaskDemo, TaskExample } from '../ui/public/components/task.tsx'",
+            '',
+            'for (let Example of [TaskExample, TaskDemo, QueueExample, QueueDemo, SubagentExample, SubagentDemo]) {',
+            '  process.stdout.write(`${await renderToString(<Example />)}\\n`)',
+            '}',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-agent-work.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        for (let text of [
+          'Running the metadata tests',
+          'Updated the page metadata',
+          'Fix the focus ring on the select trigger',
+          '4 completed',
+          'Failed to run the benchmark agent',
+          'Ran the research agent',
+        ]) {
+          assert.ok(rendered.stdout.includes(text), text)
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
     "installs the workspace registry's Sources, Inline Citation and File Tree patterns into an app that renders and serves them",
     { timeout: 120_000 },
     async () => {

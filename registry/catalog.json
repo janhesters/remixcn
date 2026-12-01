@@ -1891,7 +1891,11 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/task",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/task-demo.tsx",
       "dependsOn": [
-        "trace"
+        "trace",
+        "collapsible",
+        "button",
+        "spinner",
+        "icons"
       ],
       "upstreamImports": [
         "ai",
@@ -1910,7 +1914,10 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/queue",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/queue-demo.tsx",
       "dependsOn": [
-        "trace"
+        "trace",
+        "collapsible",
+        "button",
+        "icons"
       ],
       "upstreamImports": [
         "ai",
@@ -1929,8 +1936,12 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/subagent-demo.tsx",
       "dependsOn": [
         "trace",
+        "collapsible",
         "code-block",
-        "badge"
+        "badge",
+        "button",
+        "spinner",
+        "icons"
       ],
       "upstreamImports": [
         "ai",

@@ -655,6 +655,44 @@
       "files": [{ "path": "registry/examples/stack-trace.tsx", "type": "registry:component", "target": "@components/stack-trace.tsx" }]
     },
     {
+      "name": "task",
+      "type": "registry:component",
+      "title": "Task",
+      "description": "The steps an agent takes on a piece of work, as it takes them, on Trace: tasks and steps keyed by your IDs, with running, done, failed and cancelled states, and a task that stays open while it runs.",
+      "registryDependencies": [
+        "@remixcn/button",
+        "@remixcn/collapsible",
+        "@remixcn/icons",
+        "@remixcn/spinner",
+        "@remixcn/trace"
+      ],
+      "files": [{ "path": "registry/examples/task.tsx", "type": "registry:component", "target": "@components/task.tsx" }]
+    },
+    {
+      "name": "queue",
+      "type": "registry:component",
+      "title": "Queue",
+      "description": "An agent's todo list on Trace, split into what is left and what is done: todos keyed by your IDs, pending, in progress and completed, with descriptions that open.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/trace"],
+      "files": [{ "path": "registry/examples/queue.tsx", "type": "registry:component", "target": "@components/queue.tsx" }]
+    },
+    {
+      "name": "subagent",
+      "type": "registry:component",
+      "title": "Subagent",
+      "description": "A subagent run on Trace, with its task, model and tools, its tool calls and nested runs keyed by your IDs, and its result, in running, done, failed and cancelled states.",
+      "registryDependencies": [
+        "@remixcn/badge",
+        "@remixcn/button",
+        "@remixcn/code-block",
+        "@remixcn/collapsible",
+        "@remixcn/icons",
+        "@remixcn/spinner",
+        "@remixcn/trace"
+      ],
+      "files": [{ "path": "registry/examples/subagent.tsx", "type": "registry:component", "target": "@components/subagent.tsx" }]
+    },
+    {
       "name": "sources",
       "type": "registry:component",
       "title": "Sources",
