@@ -350,7 +350,8 @@ export function splitCodeLines(code: string): string[] {
  * ending is split across two tokens, and drops one trailing newline.
  */
 export function splitTokenLines(tokens: CodeBlockToken[]): CodeBlockToken[][] {
-  let lines: CodeBlockToken[][] = [[]]
+  let line: CodeBlockToken[] = []
+  let lines: CodeBlockToken[][] = [line]
   // A token that ends with a carriage return has already broken the line, so
   // a line feed that starts the next token completes that same break.
   let afterCarriageReturn = false
@@ -362,12 +363,15 @@ export function splitTokenLines(tokens: CodeBlockToken[]): CodeBlockToken[][] {
 
     let pieces = text.replace(lineEnding, '\n').split('\n')
     pieces.forEach((piece, index) => {
-      if (index > 0) lines.push([])
-      if (piece !== '') lines[lines.length - 1].push({ ...token, text: piece })
+      if (index > 0) {
+        line = []
+        lines.push(line)
+      }
+      if (piece !== '') line.push({ ...token, text: piece })
     })
   }
 
-  if (lines.length > 1 && lines[lines.length - 1].length === 0) lines.pop()
+  if (lines.length > 1 && line.length === 0) lines.pop()
   return lines
 }
 
