@@ -1,0 +1,52 @@
+import * as examples from '../../../../../registry/examples/input-group-example.tsx'
+import { componentPage } from '../../component-page.tsx'
+import { Code, List, P } from '../../ui.tsx'
+
+export const page = componentPage({
+  name: 'input-group',
+  keywords: ['addon', 'prefix', 'suffix', 'input', 'search', 'icon', 'button'],
+  usage: `import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from '#remixcn/ui/input-group.tsx'
+
+<InputGroup>
+  <InputGroupInput id="website" name="website" placeholder="acme.example" />
+  <InputGroupAddon>
+    <InputGroupText>https://</InputGroupText>
+  </InputGroupAddon>
+  <InputGroupAddon align="inline-end">
+    <InputGroupButton type="submit">Check</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>`,
+  usageNotes: () => (
+    <P>
+      Keyboard focus and screen readers follow the order you write the parts in; <Code>align</Code> moves only the look.
+      Add <Code>data-slot="input-group-control"</Code> to your own control, such as a native select, so the group draws
+      its ring and a press on an addon focuses it.
+    </P>
+  ),
+  examples: {
+    module: examples,
+    props: { InputGroupInCard: { action: '/invoices' }, InputGroupSearchForm: { action: '/search' } },
+  },
+  keyboard: [['Tab', 'Moves through the control and the addons’ buttons in the order they’re written.']],
+  accessibility: () => (
+    <List>
+      <li>
+        Set <Code>aria-invalid</Code> and <Code>aria-describedby</Code> on the control, as on a plain Input.
+      </li>
+      <li>A press on an addon's text focuses the control; a press on its buttons doesn't.</li>
+      <li>The ring and border are on the group, also in forced colors.</li>
+    </List>
+  ),
+  forms: () => (
+    <P>
+      The group adds no form of its own. Its buttons are <Code>type="button"</Code> unless you say otherwise, and Enter
+      and submit buttons send their form.
+    </P>
+  ),
+  withoutJavaScript: () => (
+    <P>
+      The control, its addons and form submission work before any script runs. Buttons that copy, count or clear need
+      your client entry.
+    </P>
+  ),
+})
