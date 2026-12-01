@@ -1812,8 +1812,13 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/chain-of-thought-demo.tsx",
       "dependsOn": [
         "trace",
+        "collapsible",
         "code-block",
-        "badge"
+        "badge",
+        "button",
+        "spinner",
+        "icons",
+        "styles"
       ],
       "upstreamImports": [
         "ai",
@@ -1832,7 +1837,11 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/reasoning",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/reasoning-demo.tsx",
       "dependsOn": [
-        "trace"
+        "trace",
+        "collapsible",
+        "button",
+        "spinner",
+        "icons"
       ],
       "upstreamImports": [
         "@ai-sdk/react",
@@ -1849,7 +1858,11 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/plan",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/plan-demo.tsx",
       "dependsOn": [
-        "trace"
+        "trace",
+        "collapsible",
+        "button",
+        "icons",
+        "styles"
       ],
       "upstreamImports": [
         "ai",

@@ -594,6 +594,30 @@
       "files": [{ "path": "registry/examples/file-tree.tsx", "type": "registry:component", "target": "@components/file-tree.tsx" }]
     },
     {
+      "name": "chain-of-thought",
+      "type": "registry:component",
+      "title": "Chain of Thought",
+      "description": "A summary row on Trace, such as Researched in 3 steps, that opens into the steps an agent took: lines, links and rows with search results, logs and images. It opens while the steps run and keeps the reader's choice.",
+      "registryDependencies": ["@remixcn/badge", "@remixcn/button", "@remixcn/code-block", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/spinner", "@remixcn/styles", "@remixcn/trace"],
+      "files": [{ "path": "registry/examples/chain-of-thought.tsx", "type": "registry:component", "target": "@components/chain-of-thought.tsx" }]
+    },
+    {
+      "name": "plan",
+      "type": "registry:component",
+      "title": "Plan",
+      "description": "A plan on Trace: a title and progress such as 2 of 4 done, steps that are done, running or not started, actions beside it and a footer under it. It runs while it streams and stays as open as the reader left it.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/styles", "@remixcn/trace"],
+      "files": [{ "path": "registry/examples/plan.tsx", "type": "registry:component", "target": "@components/plan.tsx" }]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:component",
+      "title": "Reasoning",
+      "description": "Streamed reasoning on Trace: a Thinking line until text arrives, then a row that opens while it streams, closes when it's done with the time it took, and keeps the reader's choice.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/spinner", "@remixcn/trace"],
+      "files": [{ "path": "registry/examples/reasoning.tsx", "type": "registry:component", "target": "@components/reasoning.tsx" }]
+    },
+    {
       "name": "anchor-position",
       "type": "registry:lib",
       "title": "Anchor positioning",

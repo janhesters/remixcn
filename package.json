@@ -93,6 +93,8 @@
     "capture:trace-examples": "node --import remix/node-tsx test/fixtures/trace/capture.ts",
     "references-examples": "node --import remix/node-tsx test/fixtures/references/server.tsx",
     "capture:references-examples": "node --import remix/node-tsx test/fixtures/references/capture.ts",
+    "thinking-examples": "node --import remix/node-tsx test/fixtures/thinking/server.tsx",
+    "capture:thinking-examples": "node --import remix/node-tsx test/fixtures/thinking/capture.ts",
     "select-examples": "node --import remix/node-tsx test/fixtures/select/server.tsx",
     "capture:select-examples": "node --import remix/node-tsx test/fixtures/select/capture.ts",
     "dropdown-menu-examples": "node --import remix/node-tsx test/fixtures/dropdown-menu/server.tsx",

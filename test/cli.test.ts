@@ -450,6 +450,79 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
+    "installs the workspace registry's Chain of Thought, Reasoning and Plan into a clean app, where they compile, render and serve",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'thinking-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('thinking', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        let added = await remixcn(['add', 'chain-of-thought', 'reasoning', 'plan', '--cwd', app])
+        let files = [
+          'components/chain-of-thought.tsx',
+          'components/plan.tsx',
+          'components/reasoning.tsx',
+          'components/ui/badge.tsx',
+          'components/ui/code-block.tsx',
+          'components/ui/collapsible.tsx',
+          'components/ui/spinner.tsx',
+          'components/ui/trace.tsx',
+        ]
+        for (let file of files) assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
+        assert.match(readFileSync(join(app, 'app/ui/public/components/plan.tsx'), 'utf8'), /from '\.\/ui\/trace\.tsx'/)
+
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render-thinking.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { ChainOfThoughtFinished } from '../ui/public/components/chain-of-thought.tsx'",
+            "import { PlanInProgress } from '../ui/public/components/plan.tsx'",
+            "import { ReasoningEmpty } from '../ui/public/components/reasoning.tsx'",
+            '',
+            'for (let Example of [ChainOfThoughtFinished, ReasoningEmpty, PlanInProgress]) {',
+            "  process.stdout.write((await renderToString(<Example />)) + '<!-- next -->')",
+            '}',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-thinking.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        let [chain, reasoning, plan] = rendered.stdout.split('<!-- next -->')
+        assert.match(chain, /<button [^>]*aria-expanded="true"[^>]*>.*Researched in 5 steps/)
+        assert.match(chain, /Read the build log for dpl_8Kx2/)
+        assert.doesNotMatch(reasoning, /<button/)
+        assert.match(reasoning, /Thinking.*\(in progress\)/)
+        assert.match(plan, /Plan: migrate to Base UI.*2 of 4 done/)
+        assert.match(plan, /Rename asChild to render.*\(in progress\)/)
+
+        let assets = createAssetServer({
+          basePath: '/assets',
+          rootDir: app,
+          allowFiles: ['app/**/public/**'],
+          allowPackages: ['remix'],
+          watch: false,
+        })
+        try {
+          for (let file of [...files, 'lib/icons.tsx', 'lib/styles.ts', 'lib/theme.css']) {
+            let response = await assets.fetch(new Request(`http://localhost/assets/app/ui/public/${file}`))
+            assert.equal(response?.status, 200, file)
+          }
+        } finally {
+          await assets.close()
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+  it(
     "serves the registries remixcn init configures through its MCP server, as shadcn's MCP server finds them",
     { timeout: 60_000 },
     async () => {
