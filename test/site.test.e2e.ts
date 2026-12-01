@@ -102,8 +102,9 @@ async function open(
 
 type Page = Awaited<ReturnType<typeof open>>['page']
 
+/** The page's own heading, which comes before any heading an example renders, as Typography's do. */
 function heading(page: Page) {
-  return page.getByRole('heading', { level: 1 })
+  return page.getByRole('heading', { level: 1 }).first()
 }
 
 function example(page: Page, name: string) {
@@ -169,7 +170,7 @@ describe('the static site', () => {
   it('opens a page from the navigation, and its examples run there', async (t) => {
     let { page, problems } = await open(t, href('docs/'), { clipboard: 'resolve' })
 
-    await page.locator('#docs-navigation').getByRole('link', { name: 'Button' }).click()
+    await page.locator('#docs-navigation').getByRole('link', { name: 'Button', exact: true }).click()
     await waitForText(heading(page), 'Button')
     assert.equal(new URL(page.url()).pathname, button)
     assert.equal(await page.locator('#docs-navigation [aria-current="page"]').getAttribute('href'), button)
@@ -186,7 +187,7 @@ describe('the static site', () => {
   it('keeps the examples running when the page opens itself in place again', async (t) => {
     let { page, departures } = await open(t, button)
 
-    await page.locator('#docs-navigation').getByRole('link', { name: 'Button' }).click()
+    await page.locator('#docs-navigation').getByRole('link', { name: 'Button', exact: true }).click()
     await page.waitForURL((url) => url.pathname === button)
     await example(page, 'ButtonForm').getByRole('button', { name: 'Send reminder' }).click()
     await waitForText(exampleStatus(page, 'ButtonForm'), 'intent=send')
@@ -481,6 +482,81 @@ describe('with the example guard blocked', () => {
   })
 })
 
+describe('the component pages', () => {
+  const componentPages = pages.filter((page) => page.reference)
+  const guides = pages.filter((page) => page.group === 'Getting started')
+
+  it('fit 320px without scrolling sideways, every component page and guide', { timeout: 300_000 }, async (t) => {
+    let { page } = await open(t, button, { width: 320 })
+    for (let docsPage of [...guides, ...componentPages]) {
+      await page.goto(href(docsPage.path))
+      await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+      let overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      assert.equal(overflow, 0, `${docsPage.title} scrolls sideways by ${overflow}px`)
+    }
+  })
+
+  it('run an example in its non-default state: the controlled switch says when it turns off', async (t) => {
+    let { page } = await open(t, href('docs/components/switch/'))
+    let controlled = example(page, 'SwitchControlled')
+
+    await waitForText(controlled.getByRole('status'), 'Automatic payment is on.')
+    await controlled.getByRole('switch', { name: 'Pay invoices automatically' }).click()
+    await waitForText(controlled.getByRole('status'), 'Automatic payment is off.')
+  })
+
+  it('find a component by the name of one of its parts', async (t) => {
+    let { page } = await open(t, href('docs/'))
+
+    await page.keyboard.press('Control+k')
+    let search = await searchReady(page)
+    await page.keyboard.type('MenubarSubTrigger')
+    await waitForText(search.getByRole('option', { selected: true }), 'Menubar')
+    await page.keyboard.press('Enter')
+
+    await waitForText(heading(page), 'Menubar')
+    assert.equal(new URL(page.url()).pathname, href('docs/components/menubar/'))
+  })
+
+  it('link a part another component passes on to the page that documents it', async (t) => {
+    let { page } = await open(t, href('docs/components/menubar/'))
+
+    await page
+      .getByRole('region', { name: 'Menubar parts from Dropdown Menu' })
+      .getByRole('link', { name: 'DropdownMenuSubTrigger' })
+      .click()
+    await waitForText(heading(page), 'Dropdown Menu')
+    assert.equal(new URL(page.url()).hash, '#api-dropdownmenusubtrigger')
+    assert.ok(await page.locator('#api-dropdownmenusubtrigger').isVisible())
+  })
+
+  it('link the manual installation, which shows the configuration the CLI writes', async (t) => {
+    let { page } = await open(t, href('docs/components/select/'))
+
+    await page.getByRole('link', { name: 'manual installation' }).click()
+    await waitForText(heading(page), 'Installation')
+    assert.equal(new URL(page.url()).hash, '#manual')
+    let configuration = page.locator('#components-json').locator('..')
+    await waitForText(configuration, 'https://janhesters.github.io/remixcn/r/{name}.json')
+    await waitForText(configuration, '"#remixcn/ui/*": "./app/ui/public/components/ui/*"')
+  })
+
+  it('read without JavaScript: install, usage, API, keys and credits show, and the examples stay still', async (t) => {
+    let { page, departures } = await open(t, href('docs/components/select/'), { javaScript: false })
+
+    for (let name of ['Installation', 'Usage', 'API reference', 'Keyboard and focus', 'Forms', 'Source and credits'])
+      assert.ok(await page.getByRole('heading', { level: 2, name }).isVisible(), name)
+    assert.ok(await page.getByRole('heading', { level: 3, name: 'SelectTrigger' }).isVisible())
+    assert.ok(await page.getByText('npx remixcn add select field').first().isVisible())
+
+    let examples = pages.find((candidate) => candidate.reference?.name === 'select')!.reference!.examples
+    assert.equal(await page.getByText('This example runs with JavaScript.').count(), examples.length)
+    let form = example(page, 'SelectForm')
+    await clickWithMouse(page, form.getByRole('button', { name: 'Save', exact: true }))
+    assert.deepEqual(departures, [])
+  })
+})
+
 describe('accessibility', () => {
   for (let [label, options] of [
     ['wide and light', { width: 1280, colorScheme: 'light' }],
@@ -489,6 +565,21 @@ describe('accessibility', () => {
   ] as const) {
     it(`finds no WCAG 2.2 A or AA violations on the Button page, ${label}`, async (t) => {
       let { page } = await open(t, button, options)
+      assert.deepEqual(await findAccessibilityViolations(page), [])
+    })
+  }
+
+  for (let [path, options] of [
+    ['docs/components/select/', { width: 1280, colorScheme: 'light' }],
+    ['docs/components/combobox/', { width: 1280, colorScheme: 'dark' }],
+    ['docs/components/menubar/', { width: 1280, colorScheme: 'light' }],
+    ['docs/components/input-otp/', { width: 390, colorScheme: 'dark' }],
+    ['docs/components/typography/', { width: 390, colorScheme: 'light' }],
+    ['docs/installation/', { width: 1280, colorScheme: 'dark' }],
+    ['docs/remix-components/', { width: 390, colorScheme: 'light' }],
+  ] as const) {
+    it(`finds none on ${path} at ${options.width}px, ${options.colorScheme}`, async (t) => {
+      let { page } = await open(t, href(path), options)
       assert.deepEqual(await findAccessibilityViolations(page), [])
     })
   }
