@@ -11,6 +11,7 @@ import {
   createTypeahead,
   findTypeaheadMatch,
   getNextIndex,
+  isDisabledItem,
   isFocusableItem,
   rovingFocus,
 } from '#remixcn/lib/composite.ts'
@@ -19,14 +20,16 @@ import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
 import { CheckIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
-import { focusRing, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { disabledState, focusRing, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
-// A button that opens a menu of choices, of which one is chosen, such as a
-// theme picker with Light, Dark and System. A click, Enter, Space or an arrow
-// key on the trigger opens it; the arrow keys, Home, End and typed letters
-// move between its choices; Enter, Space or a click chooses one. A choice and
-// Escape close it and return focus to the trigger, a press elsewhere closes
-// it, and Tab closes it and moves on from the trigger.
+// A button that opens a menu: actions, such as Edit and Delete, options that
+// turn on and off, such as the columns a table shows, and choices of which
+// one is chosen, such as a theme picker with Light, Dark and System. A click,
+// Enter, Space or an arrow key on the trigger opens it; the arrow keys, Home,
+// End and typed letters move between its items; Enter, Space or a click
+// activates one. An action, a choice and Escape close it and return focus to
+// the trigger, an option keeps it open, a press elsewhere closes it, and Tab
+// closes it and moves on from the trigger.
 //
 // The menu is a native popover in the top layer, above everything and outside
 // any box that clips its overflow. Until the browser runs it, and on a page
@@ -81,10 +84,30 @@ export class DropdownMenuValueChangeEvent extends Event {
   }
 }
 
+export const dropdownMenuCheckedChangeType = 'remixcn:dropdown-menu-checked-change' as const
+
+/**
+ * Dispatched on a checkbox item before it turns on or off, and bubbles.
+ * `checked` is the next state. Cancel it with `preventDefault()` to keep the
+ * current state. It takes the place of Base UI's `onCheckedChange`.
+ */
+export class DropdownMenuCheckedChangeEvent extends Event {
+  readonly checked: boolean
+  /** The click that asked for the change. */
+  readonly cause: Event | undefined
+
+  constructor(checked: boolean, cause?: Event) {
+    super(dropdownMenuCheckedChangeType, { bubbles: true, cancelable: true })
+    this.checked = checked
+    this.cause = cause
+  }
+}
+
 declare global {
   interface HTMLElementEventMap {
     [dropdownMenuOpenChangeType]: DropdownMenuOpenChangeEvent
     [dropdownMenuValueChangeType]: DropdownMenuValueChangeEvent
+    [dropdownMenuCheckedChangeType]: DropdownMenuCheckedChangeEvent
   }
 }
 
@@ -110,10 +133,13 @@ interface MenuApi {
   adoptId(part: 'trigger' | 'content', id: string): void
 }
 
-const itemSelector = '[role="menuitemradio"]'
+const itemSelector = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]'
 
+/** The items that can take focus: shown and not disabled. */
 function getItems(content: HTMLElement) {
-  return [...content.querySelectorAll<HTMLElement>(itemSelector)]
+  return [...content.querySelectorAll<HTMLElement>(itemSelector)].filter(
+    (item) => isFocusableItem(item) && !isDisabledItem(item),
+  )
 }
 
 /** Holds the menu for the parts inside it. It renders no element. */
@@ -331,7 +357,7 @@ const menuKeys = createMixin<HTMLElement>((handle) => {
         let content = event.currentTarget as HTMLElement
         if (event.defaultPrevented || event.target !== content) return
         if (event.ctrlKey || event.metaKey || event.altKey) return
-        let items = getItems(content).filter(isFocusableItem)
+        let items = getItems(content)
         let none = items.map(() => false)
         let next = getNextIndex(event.key, -1, none, { orientation: 'vertical', loop: true })
         if (next === undefined) {
@@ -360,7 +386,7 @@ const pointerFocus = createMixin<HTMLElement>((handle) => () => (
       on('pointermove', (event) => {
         if (event.pointerType === 'touch') return
         let item = (event.target as Element).closest<HTMLElement>(itemSelector)
-        if (!item || item.ownerDocument.activeElement === item) return
+        if (!item || isDisabledItem(item) || item.ownerDocument.activeElement === item) return
         item.focus({ preventScroll: true })
       }),
       on('pointerout', (event) => {
@@ -382,6 +408,9 @@ const contentStyles = css(
   mergeStyles(
     {
       ...textXs,
+      // A menu in a table cell, such as a row's actions, still starts its text at the start of the line, and wraps it.
+      textAlign: 'start',
+      whiteSpace: 'normal',
       boxSizing: 'border-box',
       // As wide as the trigger, and as its longest choice, but never wider or taller than the room beside it.
       width: 'max-content',
@@ -420,7 +449,7 @@ export function DropdownMenuContent(handle: Handle<DropdownMenuContentProps>) {
   function initialFocus() {
     let content = api.content
     if (!content) return null
-    let items = getItems(content).filter(isFocusableItem)
+    let items = getItems(content)
     if (api.focus === 'first') return items[0] ?? content
     if (api.focus === 'last') return items.at(-1) ?? content
     return content
@@ -584,43 +613,46 @@ export function DropdownMenuRadioGroup(handle: Handle<DropdownMenuRadioGroupProp
   }
 }
 
-const itemStyles = css(
-  mergeStyles(
-    {
-      ...textXs,
-      position: 'relative',
-      display: 'flex',
-      alignItems: 'center',
-      gap: space(2),
-      boxSizing: 'border-box',
-      width: '100%',
-      minWidth: 0,
-      minHeight: space(7),
-      margin: 0,
-      paddingBlock: space(1.5),
-      paddingInlineStart: space(2),
-      // Room for the check mark at the end.
-      paddingInlineEnd: space(8),
-      border: 0,
-      borderRadius: 'var(--radius-md)',
-      background: 'none',
-      color: 'inherit',
-      font: 'inherit',
-      textAlign: 'start',
-      overflowWrap: 'break-word',
-      cursor: 'default',
-      userSelect: 'none',
-      outline: 'none',
-      // The background marks the choice under the pointer or focus, as in shadcn.
-      '&:focus': { backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' },
-      '& svg': { flexShrink: 0, width: '0.875rem', height: '0.875rem', pointerEvents: 'none' },
-    },
-    // The background alone is too faint to find from the keyboard, so the shared ring marks keyboard focus too.
-    focusRing(),
-    // Forced colors drop the background, so an outline marks the focused choice there.
-    { '@media (forced-colors: active)': { '&:focus': { outline: '2px solid Highlight', outlineOffset: '-2px' } } },
-  ),
+const itemBase = mergeStyles(
+  {
+    ...textXs,
+    position: 'relative',
+    display: 'flex',
+    alignItems: 'center',
+    gap: space(2),
+    boxSizing: 'border-box',
+    width: '100%',
+    minWidth: 0,
+    minHeight: space(7),
+    margin: 0,
+    paddingBlock: space(1.5),
+    paddingInlineStart: space(2),
+    // Room for the check mark at the end.
+    paddingInlineEnd: space(8),
+    border: 0,
+    borderRadius: 'var(--radius-md)',
+    background: 'none',
+    color: 'inherit',
+    font: 'inherit',
+    textAlign: 'start',
+    overflowWrap: 'break-word',
+    cursor: 'default',
+    userSelect: 'none',
+    outline: 'none',
+    // The background marks the choice under the pointer or focus, as in shadcn.
+    '&:focus': { backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' },
+    '& svg': { flexShrink: 0, width: '0.875rem', height: '0.875rem', pointerEvents: 'none' },
+    // An inset item lines its text up with the text of items that show a mark at the start.
+    '&[data-inset]': { paddingInlineStart: space(8) },
+  },
+  // The background alone is too faint to find from the keyboard, so the shared ring marks keyboard focus too.
+  focusRing(),
+  // Forced colors drop the background, so an outline marks the focused item there.
+  { '@media (forced-colors: active)': { '&:focus': { outline: '2px solid Highlight', outlineOffset: '-2px' } } },
+  disabledState,
 )
+
+const itemStyles = css(itemBase)
 
 const indicatorStyles = css({
   position: 'absolute',
@@ -675,6 +707,132 @@ export function DropdownMenuRadioItem(handle: Handle<DropdownMenuRadioItemProps>
         ]}
       >
         <span data-slot="dropdown-menu-radio-item-indicator" aria-hidden="true" mix={indicatorStyles}>
+          {checked ? <CheckIcon /> : null}
+        </span>
+        {children}
+      </button>
+    )
+  }
+}
+
+export interface DropdownMenuItemProps extends Props<'button'> {
+  /** `'destructive'` draws an action that deletes or can't be undone in the destructive color. */
+  variant?: 'default' | 'destructive'
+  /** Lines its text up with items that show a mark at the start. */
+  inset?: boolean
+  /** Whether activating it closes the menu (defaults to `true`). */
+  closeOnClick?: boolean
+}
+
+// An action has no mark at the end, so it keeps the same padding on both sides.
+const actionItemStyles = css(
+  mergeStyles(itemBase, {
+    paddingInlineEnd: space(2),
+    '&[data-variant="destructive"]': {
+      color: 'var(--destructive)',
+      '&:focus': {
+        backgroundColor:
+          'light-dark(color-mix(in oklab, var(--destructive) 10%, transparent), color-mix(in oklab, var(--destructive) 20%, transparent))',
+        color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))',
+      },
+    },
+  }),
+)
+
+/**
+ * An action: `<button type="button" role="menuitem">`. Run it from your own
+ * `on('click', …)`: a click, Enter or Space activates it, closes the menu and
+ * returns focus to the trigger. Call `preventDefault()` in your listener to
+ * keep the menu open, such as when the action failed. A `disabled` item
+ * can't be activated or focused, as a disabled button.
+ */
+export function DropdownMenuItem(handle: Handle<DropdownMenuItemProps>) {
+  return () => {
+    let menu = useMenu(handle, 'DropdownMenuItem')
+    let { type = 'button', variant = 'default', inset, closeOnClick = true, mix, ...props } = handle.props
+
+    return (
+      <button
+        data-slot="dropdown-menu-item"
+        data-variant={variant}
+        data-inset={inset ? '' : undefined}
+        data-disabled={props.disabled ? '' : undefined}
+        {...props}
+        type={type}
+        role="menuitem"
+        mix={[
+          actionItemStyles,
+          mix,
+          on('click', (event) => {
+            if (event.defaultPrevented || !menu.running || !closeOnClick) return
+            menu.setOpen(false, 'item-press', event)
+          }),
+        ]}
+      />
+    )
+  }
+}
+
+export interface DropdownMenuCheckboxItemProps extends Props<'button'> {
+  /** Whether it's on, for an item you control. Update it from `DropdownMenuCheckedChangeEvent`. */
+  checked?: boolean
+  /** Whether it's on at the start. */
+  defaultChecked?: boolean
+  /** Lines its text up with items that show a mark at the start. */
+  inset?: boolean
+  /** Whether turning it on or off closes the menu (defaults to `false`, so several can change in a row). */
+  closeOnClick?: boolean
+}
+
+/**
+ * An option that turns on and off: `<button type="button"
+ * role="menuitemcheckbox">` with `aria-checked` and a check mark at its end
+ * while it's on. A click, Enter or Space turns it on or off and keeps the menu
+ * open, unless a `DropdownMenuCheckedChangeEvent` listener cancels it.
+ */
+export function DropdownMenuCheckboxItem(handle: Handle<DropdownMenuCheckboxItemProps>) {
+  let uncontrolled = handle.props.defaultChecked ?? false
+
+  return () => {
+    let menu = useMenu(handle, 'DropdownMenuCheckboxItem')
+    let {
+      type = 'button',
+      checked = uncontrolled,
+      defaultChecked: _defaultChecked,
+      inset,
+      closeOnClick = false,
+      mix,
+      children,
+      ...props
+    } = handle.props
+
+    return (
+      <button
+        data-slot="dropdown-menu-checkbox-item"
+        data-checked={checked ? '' : undefined}
+        data-inset={inset ? '' : undefined}
+        data-disabled={props.disabled ? '' : undefined}
+        {...props}
+        type={type}
+        role="menuitemcheckbox"
+        aria-checked={checked ? 'true' : 'false'}
+        mix={[
+          itemStyles,
+          mix,
+          on('click', (event) => {
+            if (event.defaultPrevented || !menu.running) return
+            let change = new DropdownMenuCheckedChangeEvent(!checked, event)
+            event.currentTarget.dispatchEvent(change)
+            if (change.defaultPrevented) return
+            if (handle.props.checked === undefined) {
+              uncontrolled = !checked
+              void handle.update()
+            }
+            if (closeOnClick) menu.setOpen(false, 'item-press', event)
+          }),
+        ]}
+      >
+        <span data-slot="dropdown-menu-checkbox-item-indicator" aria-hidden="true" mix={indicatorStyles}>
           {checked ? <CheckIcon /> : null}
         </span>
         {children}

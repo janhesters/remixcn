@@ -6,7 +6,9 @@ import { attributes, slotTag, slots, tags } from '../../test/html.ts'
 import { buttonVariants } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
@@ -70,6 +72,53 @@ describe('Dropdown Menu on the server', () => {
     let group = attributes(html, 'slot:dropdown-menu-radio-group')
     assert.equal(group.get('role'), 'group')
     assert.equal(group.get('aria-label'), 'Theme')
+  })
+
+  it('renders actions and options as buttons that submit no form, with a check on the options that are on', async () => {
+    let html = await renderToString(
+      <DropdownMenu>
+        <DropdownMenuTrigger>Row</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Edit</DropdownMenuItem>
+          <DropdownMenuItem disabled>Archive</DropdownMenuItem>
+          <DropdownMenuItem variant="destructive" inset>
+            Delete
+          </DropdownMenuItem>
+          <DropdownMenuCheckboxItem checked>Email</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem defaultChecked={false}>Amount</DropdownMenuCheckboxItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    )
+    let items = tags(html).filter((tag) => tag.attributes.get('role')?.startsWith('menuitem'))
+    assert.deepEqual(
+      items.map((tag) => [
+        tag.name,
+        tag.attributes.get('role'),
+        tag.attributes.get('type'),
+        tag.attributes.get('aria-checked') ?? '',
+        tag.attributes.has('disabled'),
+      ]),
+      [
+        ['button', 'menuitem', 'button', '', false],
+        ['button', 'menuitem', 'button', '', true],
+        ['button', 'menuitem', 'button', '', false],
+        ['button', 'menuitemcheckbox', 'button', 'true', false],
+        ['button', 'menuitemcheckbox', 'button', 'false', false],
+      ],
+    )
+    assert.deepEqual(
+      slots(html, 'dropdown-menu-item').map((item) => [item.get('data-variant'), item.has('data-inset')]),
+      [
+        ['default', false],
+        ['default', false],
+        ['destructive', true],
+      ],
+    )
+    let indicators = html.split('data-slot="dropdown-menu-checkbox-item-indicator"').slice(1)
+    assert.deepEqual(
+      indicators.map((rest) => rest.slice(0, rest.indexOf('</span>')).includes('<svg')),
+      [true, false],
+    )
   })
 
   it('takes the value of a group you control', async () => {
