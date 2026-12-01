@@ -492,7 +492,7 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
-    "installs the workspace registry's Dropdown Menu into an app that checks indexed access",
+    "installs the workspace registry's Dropdown Menu, Context Menu, Menubar and Navigation Menu into an app that checks indexed access",
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'workspace-site/r')
@@ -505,11 +505,15 @@ describe('the packed remixcn executable', () => {
         assert.equal(compilerOptions.noUncheckedIndexedAccess, true)
 
         await remixcn(['init', '--cwd', app])
-        let added = await remixcn(['add', 'dropdown-menu', '--cwd', app])
+        let added = await remixcn(['add', 'dropdown-menu', 'context-menu', 'menubar', 'navigation-menu', '--cwd', app])
         for (let file of [
           'components/ui/dropdown-menu.tsx',
+          'components/ui/context-menu.tsx',
+          'components/ui/menubar.tsx',
+          'components/ui/navigation-menu.tsx',
           'lib/anchor-position.ts',
           'lib/composite.ts',
+          'lib/hover-intent.ts',
           'lib/layer.ts',
         ]) {
           assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
