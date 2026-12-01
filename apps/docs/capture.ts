@@ -35,8 +35,16 @@ interface Shot {
 }
 
 const button = href('docs/components/button/')
+const select = href('docs/components/select/')
 const desktop = 1280
 const narrow = 390
+
+function scrollTo(selector: string) {
+  return async (page: Page) => {
+    await page.locator(selector).scrollIntoViewIfNeeded()
+    await page.evaluate((target) => document.querySelector(target)?.scrollIntoView(), selector)
+  }
+}
 
 async function openMenu(page: Page) {
   await page.getByRole('button', { name: 'Toggle Sidebar' }).click()
@@ -137,6 +145,84 @@ const shots: Shot[] = [
     fontSize: '32px',
   },
   { name: 'without-javascript-narrow-light', path: button, width: narrow, colorScheme: 'light', javaScript: false },
+  { name: 'select-desktop-light', path: select, width: desktop, colorScheme: 'light' },
+  { name: 'select-desktop-dark', path: select, width: desktop, colorScheme: 'dark' },
+  { name: 'select-narrow-light', path: select, width: narrow, colorScheme: 'light' },
+  { name: 'select-narrow-dark', path: select, width: narrow, colorScheme: 'dark' },
+  {
+    name: 'select-api-desktop-light',
+    path: select,
+    width: desktop,
+    colorScheme: 'light',
+    prepare: scrollTo('#api-reference'),
+  },
+  {
+    name: 'select-api-narrow-dark',
+    path: select,
+    width: narrow,
+    colorScheme: 'dark',
+    prepare: scrollTo('#api-reference'),
+  },
+  {
+    name: 'select-keys-desktop-dark',
+    path: select,
+    width: desktop,
+    colorScheme: 'dark',
+    prepare: scrollTo('#keyboard-and-focus'),
+  },
+  {
+    name: 'select-install-desktop-light',
+    path: select,
+    width: desktop,
+    colorScheme: 'light',
+    prepare: scrollTo('#installation'),
+  },
+  {
+    name: 'combobox-filtered-desktop-dark',
+    path: href('docs/components/combobox/'),
+    width: desktop,
+    colorScheme: 'dark',
+    async prepare(page) {
+      let basic = page.locator('[data-docs-example="ComboboxBasic"]')
+      await basic.scrollIntoViewIfNeeded()
+      await basic.getByRole('combobox', { name: 'Framework' }).click()
+      await page.keyboard.type('re')
+      await page.getByRole('option', { name: 'Remix' }).waitFor()
+    },
+  },
+  {
+    name: 'menubar-parts-from-dropdown-menu-light',
+    path: href('docs/components/menubar/'),
+    width: desktop,
+    colorScheme: 'light',
+    prepare: scrollTo('#api-from-dropdown-menu'),
+  },
+  {
+    name: 'select-without-javascript-narrow-light',
+    path: select,
+    width: narrow,
+    colorScheme: 'light',
+    javaScript: false,
+  },
+  { name: 'select-320-text-200-light', path: select, width: 320, height: 640, colorScheme: 'light', fontSize: '32px' },
+  { name: 'installation-desktop-light', path: href('docs/installation/'), width: desktop, colorScheme: 'light' },
+  {
+    name: 'installation-manual-narrow-dark',
+    path: href('docs/installation/'),
+    width: narrow,
+    colorScheme: 'dark',
+    prepare: scrollTo('#manual'),
+  },
+  {
+    name: 'installation-configuration-desktop-dark',
+    path: href('docs/installation/'),
+    width: desktop,
+    colorScheme: 'dark',
+    prepare: scrollTo('#components-json'),
+  },
+  { name: 'theming-desktop-light', path: href('docs/theming/'), width: desktop, colorScheme: 'light' },
+  { name: 'remix-components-narrow-light', path: href('docs/remix-components/'), width: narrow, colorScheme: 'light' },
+  { name: 'browser-support-desktop-dark', path: href('docs/browser-support/'), width: desktop, colorScheme: 'dark' },
   {
     name: 'example-without-javascript-light',
     path: button,
