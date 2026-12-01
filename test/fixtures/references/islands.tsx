@@ -1,0 +1,268 @@
+// Client entries of the Sources, Inline Citation and File Tree fixture page
+// only: a tree whose entries change while the reader uses it, sources whose
+// URLs mustn't become links, a citation whose card starts open, and the
+// patterns in right-to-left text. The tests drive them.
+import { clientEntry, css, on } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import {
+  FileTree,
+  FileTreeActions,
+  FileTreeFile,
+  FileTreeFolder,
+  FileTreeItems,
+  folderPaths,
+} from '../../../registry/examples/file-tree.tsx'
+import type { FileTreeNode } from '../../../registry/examples/file-tree.tsx'
+import {
+  InlineCitation,
+  InlineCitationCard,
+  InlineCitationCardBody,
+  InlineCitationCardTrigger,
+  InlineCitationQuote,
+  InlineCitationSource,
+  InlineCitationText,
+} from '../../../registry/examples/inline-citation.tsx'
+import { SourceList } from '../../../registry/examples/sources.tsx'
+import { Button } from '#remixcn/ui/button.tsx'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const stackStyles = css({ display: 'grid', gap: space(3), width: '100%', maxWidth: '20rem' })
+const rowStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2) })
+const logStyles = css({
+  margin: 0,
+  color: 'var(--muted-foreground)',
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+  overflowWrap: 'anywhere',
+})
+const textStyles = css({ margin: 0, maxWidth: '24rem', fontSize: 'var(--text-sm)', lineHeight: 1.625 })
+
+const before: FileTreeNode[] = [
+  {
+    type: 'folder',
+    name: 'app',
+    path: 'app',
+    children: [
+      { type: 'file', name: 'layout.tsx', path: 'app/layout.tsx' },
+      { type: 'file', name: 'page.tsx', path: 'app/page.tsx' },
+    ],
+  },
+  {
+    type: 'folder',
+    name: 'lib',
+    path: 'lib',
+    children: [
+      { type: 'file', name: 'format.ts', path: 'lib/format.ts' },
+      { type: 'file', name: 'session.ts', path: 'lib/session.ts' },
+    ],
+  },
+]
+
+// The agent's next change: a new folder first, the two folders swapped, and
+// a new file before the focused one.
+const after: FileTreeNode[] = [
+  {
+    type: 'folder',
+    name: 'docs',
+    path: 'docs',
+    children: [{ type: 'file', name: 'setup.md', path: 'docs/setup.md' }],
+  },
+  {
+    type: 'folder',
+    name: 'lib',
+    path: 'lib',
+    children: [
+      { type: 'file', name: 'cookies.ts', path: 'lib/cookies.ts' },
+      { type: 'file', name: 'format.ts', path: 'lib/format.ts' },
+      { type: 'file', name: 'session.ts', path: 'lib/session.ts' },
+    ],
+  },
+  {
+    type: 'folder',
+    name: 'app',
+    path: 'app',
+    children: [
+      { type: 'file', name: 'layout.tsx', path: 'app/layout.tsx' },
+      { type: 'file', name: 'page.tsx', path: 'app/page.tsx' },
+    ],
+  },
+]
+
+/**
+ * A tree the agent changes: the button swaps in the next set of entries.
+ * Folders start open but `lib`; the log lists every callback.
+ */
+export const ChangingFileTree = clientEntry(import.meta.url, function ChangingFileTree(handle: Handle) {
+  let changed = false
+  let log: string[] = []
+
+  return () => (
+    <div mix={stackStyles}>
+      <FileTree
+        aria-label="Files the agent changes"
+        defaultExpanded={['app', 'docs']}
+        onSelect={(path) => {
+          log = [...log, `selected ${path}`]
+          void handle.update()
+        }}
+        onExpandedChange={(expanded) => {
+          log = [...log, `open ${expanded.join(', ') || 'none'}`]
+          void handle.update()
+        }}
+      >
+        <FileTreeItems nodes={changed ? after : before} />
+      </FileTree>
+      <div mix={rowStyles}>
+        <Button
+          variant="outline"
+          size="sm"
+          mix={on('click', () => {
+            changed = !changed
+            void handle.update()
+          })}
+        >
+          {changed ? 'Undo the change' : 'Apply the change'}
+        </Button>
+      </div>
+      <p data-log mix={logStyles}>
+        {log.join('; ')}
+      </p>
+    </div>
+  )
+})
+
+/** A tree whose open folders its owner keeps, with an action beside a file. */
+export const ControlledFileTree = clientEntry(import.meta.url, function ControlledFileTree(handle: Handle) {
+  let expanded: string[] = ['src']
+  let opened = ''
+
+  return () => (
+    <div mix={stackStyles}>
+      <FileTree
+        aria-label="Files with actions"
+        expanded={expanded}
+        onExpandedChange={(next) => {
+          expanded = next
+          void handle.update()
+        }}
+      >
+        <FileTreeFolder path="src" name="src">
+          <FileTreeFile path="src/index.ts" name="index.ts">
+            <FileTreeActions>
+              <Button
+                variant="ghost"
+                size="xs"
+                mix={on('click', () => {
+                  opened = 'src/index.ts'
+                  void handle.update()
+                })}
+              >
+                Diff
+              </Button>
+            </FileTreeActions>
+          </FileTreeFile>
+        </FileTreeFolder>
+        <FileTreeFile path="README.md" name="README.md" />
+      </FileTree>
+      <p data-log mix={logStyles}>
+        Open: {expanded.join(', ') || 'none'}
+        {opened ? `; diff of ${opened}` : ''}
+      </p>
+    </div>
+  )
+})
+
+/** Sources whose URLs come from anywhere: only http and https become links, and markup stays text. */
+export const UnsafeSources = clientEntry(import.meta.url, function UnsafeSources() {
+  return () => (
+    <SourceList
+      defaultOpen
+      sources={[
+        { url: 'javascript:alert(document.domain)', title: 'A script link' },
+        { url: 'data:text/html,<b>hi</b>', title: 'A data link' },
+        { url: 'https://docs.example.com/<b>tags</b>', title: '<img src=x onerror=alert(1)>' },
+        { url: 'not a url' },
+        { url: 'http://plain.example.com/page' },
+      ]}
+    />
+  )
+})
+
+/** A citation whose card starts open, once the script runs, for the screenshots. */
+export const OpenCitation = clientEntry(import.meta.url, function OpenCitation() {
+  return () => (
+    <p mix={textStyles}>
+      <InlineCitation>
+        <InlineCitationText>The finished HTML streams into the same response.</InlineCitationText>{' '}
+        <InlineCitationCard defaultOpen>
+          <InlineCitationCardTrigger sources={['https://docs.example.com/reference/frame']} />
+          <InlineCitationCardBody>
+            <InlineCitationSource
+              url="https://docs.example.com/reference/frame"
+              title="Frame"
+              description="Shows a fallback until the content inside it has loaded."
+            >
+              <InlineCitationQuote>The finished HTML replaces the fallback in the same response.</InlineCitationQuote>
+            </InlineCitationSource>
+          </InlineCitationCardBody>
+        </InlineCitationCard>
+      </InlineCitation>
+    </p>
+  )
+})
+
+/** A citation whose only URL mustn't be a link: the chip is a button that opens the card. */
+export const ButtonCitation = clientEntry(import.meta.url, function ButtonCitation() {
+  return () => (
+    <p mix={textStyles}>
+      Notes from a meeting.{' '}
+      <InlineCitationCard>
+        <InlineCitationCardTrigger sources={['javascript:alert(1)']} />
+        <InlineCitationCardBody>
+          <InlineCitationSource url="javascript:alert(1)" title="Meeting notes" description="Kept as text." />
+        </InlineCitationCardBody>
+      </InlineCitationCard>
+    </p>
+  )
+})
+
+const arabicFiles: FileTreeNode[] = [
+  {
+    type: 'folder',
+    name: 'app',
+    path: 'app',
+    children: [
+      {
+        type: 'folder',
+        name: 'routes',
+        path: 'app/routes',
+        children: [{ type: 'file', name: 'home.tsx', path: 'app/routes/home.tsx' }],
+      },
+      { type: 'file', name: 'root.tsx', path: 'app/root.tsx' },
+    ],
+  },
+]
+
+/** The tree and sources in right-to-left text, with Arabic labels. */
+export const RightToLeft = clientEntry(import.meta.url, function RightToLeft() {
+  return () => (
+    <div mix={stackStyles}>
+      <FileTree
+        aria-label="الملفات المعدلة"
+        defaultExpanded={folderPaths(arabicFiles)}
+        defaultSelectedPath="app/root.tsx"
+      >
+        <FileTreeItems nodes={arabicFiles} />
+      </FileTree>
+      <SourceList
+        defaultOpen
+        title={(count) => `المصادر المستخدمة: ${count}`}
+        sources={[
+          { url: 'https://docs.example.com/ar/install', title: 'تثبيت المشروع' },
+          { url: 'https://www.example.net/ar/cli' },
+        ]}
+      />
+    </div>
+  )
+})

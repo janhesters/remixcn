@@ -364,6 +364,92 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
+    "installs the workspace registry's Sources, Inline Citation and File Tree patterns into an app that renders and serves them",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'references-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('references', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        let added = await remixcn(['add', 'sources', 'inline-citation', 'file-tree', '--cwd', app])
+        for (let file of [
+          'components/sources.tsx',
+          'components/inline-citation.tsx',
+          'components/file-tree.tsx',
+          'components/ui/trace.tsx',
+          'components/ui/hover-card.tsx',
+          'components/ui/collapsible.tsx',
+          'lib/composite.ts',
+        ]) {
+          assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
+        }
+
+        // Each installed file imports only remix and the files the installer put beside it.
+        let installed = readdirSync(join(app, 'app/ui/public'), { recursive: true, encoding: 'utf8' })
+        let scripts = installed.filter((name) => /\.tsx?$/.test(name))
+        for (let file of scripts) {
+          let source = readFileSync(join(app, 'app/ui/public', file), 'utf8')
+          for (let [, specifier] of source.matchAll(/from '([^']+)'/g)) {
+            assert.ok(/^remix\/|^\.\.?\//.test(specifier), `${file} imports ${specifier}`)
+          }
+        }
+
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render-references.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { FileTreeExample } from '../ui/public/components/file-tree.tsx'",
+            "import { InlineCitationExample } from '../ui/public/components/inline-citation.tsx'",
+            "import { SourcesDemo, SourcesExample } from '../ui/public/components/sources.tsx'",
+            '',
+            'for (let Example of [SourcesExample, SourcesDemo, InlineCitationExample, FileTreeExample]) {',
+            '  process.stdout.write(`${await renderToString(<Example />)}\\n`)',
+            '}',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-references.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        for (let text of [
+          'Used 3 sources',
+          'Run pnpm create starter',
+          'example.org +1',
+          'components/ui/button.tsx',
+          'login-form.tsx',
+        ]) {
+          assert.ok(rendered.stdout.includes(text), text)
+        }
+
+        // The browser loads every installed module through Remix's asset server.
+        let assets = createAssetServer({
+          basePath: '/assets',
+          rootDir: app,
+          allowFiles: ['app/**/public/**'],
+          allowPackages: ['remix'],
+          watch: false,
+        })
+        try {
+          for (let file of scripts) {
+            let response = await assets.fetch(new Request(`http://localhost/assets/app/ui/public/${file}`))
+            assert.equal(response?.status, 200, file)
+          }
+        } finally {
+          await assets.close()
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
     "serves the registries remixcn init configures through its MCP server, as shadcn's MCP server finds them",
     { timeout: 60_000 },
     async () => {
