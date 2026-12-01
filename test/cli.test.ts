@@ -680,6 +680,87 @@ describe('the packed remixcn executable', () => {
       }
     },
   )
+
+  it(
+    "installs the workspace registry's Context, Model Selector and Prompt Input, whose examples compile and render",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'composer-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('composer', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        let added = await remixcn(['add', 'context', 'model-selector', 'prompt-input', '--cwd', app])
+        for (let file of [
+          'components/context.tsx',
+          'components/model-selector.tsx',
+          'components/prompt-input.tsx',
+          'components/ui/attachment.tsx',
+          'components/ui/dropdown-menu.tsx',
+          'components/ui/hover-card.tsx',
+          'components/ui/input-group.tsx',
+          'components/ui/progress.tsx',
+        ]) {
+          assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
+        }
+        let prompt = readFileSync(join(app, 'app/ui/public/components/prompt-input.tsx'), 'utf8')
+        assert.match(prompt, /from '\.\/model-selector\.tsx'/)
+        assert.match(prompt, /from '\.\/ui\/attachment\.tsx'/)
+
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { ContextExample } from '../ui/public/components/context.tsx'",
+            "import { ModelSelectorExample } from '../ui/public/components/model-selector.tsx'",
+            "import { PromptInputExample } from '../ui/public/components/prompt-input.tsx'",
+            '',
+            'process.stdout.write(',
+            '  await renderToString(',
+            '    <main>',
+            '      <ContextExample />',
+            '      <ModelSelectorExample />',
+            '      <PromptInputExample />',
+            '    </main>,',
+            '  ),',
+            ')',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        assert.match(rendered.stdout, />8% context</)
+        assert.match(rendered.stdout, /<input type="hidden" name="model" value="gpt-5"/)
+        assert.match(rendered.stdout, /<input id="[^"]+" type="file" name="files" multiple/)
+
+        let assets = createAssetServer({
+          basePath: '/assets',
+          rootDir: app,
+          allowFiles: ['app/**/public/**'],
+          allowPackages: ['remix'],
+          watch: false,
+        })
+        try {
+          for (let name of ['context', 'model-selector', 'prompt-input']) {
+            let path = `app/ui/public/components/${name}.tsx`
+            let response = await assets.fetch(new Request(`http://localhost/assets/${path}`))
+            assert.equal(response?.status, 200, path)
+          }
+        } finally {
+          await assets.close()
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
   it(
     "serves the registries remixcn init configures through its MCP server, as shadcn's MCP server finds them",
     { timeout: 60_000 },
