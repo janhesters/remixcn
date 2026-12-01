@@ -1,0 +1,145 @@
+// The catalog and registry metadata the component pages are generated from,
+// read at build time on the server: each entry's title, files, upstream
+// sources, the registry item that ships it, and the files `remixcn add`
+// installs with it, in the order it installs them.
+import { readFileSync } from 'node:fs'
+
+import { defaultDirectories } from '../../../packages/cli/src/init.ts'
+import { dependencyClosure } from '../../../packages/cli/src/registry.ts'
+import type { Catalog, CatalogItem, RegistryItem } from '../../../packages/cli/src/registry.ts'
+import { homepage, repository } from './site.ts'
+
+const root = new URL('../../../', import.meta.url)
+
+function readJson<T>(file: string): T {
+  return JSON.parse(readFileSync(new URL(file, root), 'utf8')) as T
+}
+
+export interface CatalogEntry extends CatalogItem {
+  docs: string
+  example?: string
+  behavior?: string
+  exampleTarget?: string
+}
+
+const catalog = readJson<Omit<Catalog, 'entries'> & { entries: CatalogEntry[] }>('registry/catalog.json')
+const registry = readJson<{ items: RegistryItem[] }>('registry.json')
+
+/** A file `remixcn add` installs: where it comes from, and where it lands with `remixcn init`'s defaults. */
+export interface InstalledFile {
+  item: string
+  path: string
+  installsTo: string
+}
+
+export interface ComponentReference {
+  name: string
+  title: string
+  /** The registry item's description, which the page uses as its summary. */
+  description: string
+  /** The file users copy, such as `registry/ui/checkbox.tsx`. */
+  target: string
+  /** The file of its examples, such as `registry/examples/checkbox-example.tsx`. */
+  exampleTarget?: string
+  /** The `@remixcn` items it imports from. */
+  dependencies: string[]
+  /** Every file `remixcn add <name>` installs, dependencies first. */
+  files: InstalledFile[]
+  /** The registry payload shadcn's tools and `remixcn add` read. */
+  payload: string
+  /** The page in the repository with its API, its composition notes and its source and behavior map. */
+  notes: string
+  /** Links to the source and docs the entry adapts. */
+  upstream: { source: string; docs: string; example?: string; behavior?: string }
+}
+
+/** The family pages that document several entries in one file. */
+const sharedNotes: Record<string, string> = {
+  checkbox: 'controls',
+  'radio-group': 'controls',
+  switch: 'controls',
+  toggle: 'controls',
+  'toggle-group': 'controls',
+}
+
+function installPath(path: string, target: string | undefined): string {
+  let placeholder = /^@(ui|lib|components)\/(.+)$/.exec(target ?? '')
+  if (!placeholder) return path
+  let directory = defaultDirectories[placeholder[1] as keyof typeof defaultDirectories]
+  return `${directory}/${placeholder[2]}`
+}
+
+/** The source file of a repository path on GitHub. */
+export function repositoryFile(path: string): string {
+  return `${repository}/blob/main/${path}`
+}
+
+/** Every file `remixcn add <names…>` installs, each once, the dependencies of each name first. */
+export function installedFiles(names: string[]): InstalledFile[] {
+  let byName = new Map(registry.items.map((candidate) => [candidate.name, candidate]))
+  let items = [...new Set(names.flatMap((name) => dependencyClosure(registry.items, name)))]
+  return items.flatMap((dependency) =>
+    (byName.get(dependency)?.files ?? []).map((file) => ({
+      item: dependency,
+      path: file.path,
+      installsTo: installPath(file.path, file.target),
+    })),
+  )
+}
+
+/** The `#remixcn/` modules a snippet imports, such as `#remixcn/ui/field.tsx`. */
+export function aliasImports(code: string): string[] {
+  return [...new Set([...code.matchAll(/\bfrom\s+'(#remixcn\/[^']+)'/g)].map((match) => match[1]!))]
+}
+
+/** The catalog entry whose file an alias import names, such as `field` for `#remixcn/ui/field.tsx`. */
+export function entryOfImport(specifier: string): string {
+  let match = /^#remixcn\/(ui|lib|components)\/([^/]+)$/.exec(specifier)
+  let directory = match && (match[1] === 'components' ? 'examples' : match[1])
+  let entry = match && catalog.entries.find((candidate) => candidate.target === `registry/${directory}/${match[2]}`)
+  if (!entry) throw new Error(`No catalog entry ships ${specifier}`)
+  return entry.name
+}
+
+/**
+ * What a page's install command names: the entry, then each entry a snippet
+ * imports that the entry doesn't install, such as Field for Select's usage.
+ */
+export function installNames(name: string, snippet: string): string[] {
+  let installed = new Set(installedFiles([name]).map((file) => file.item))
+  let extra = aliasImports(snippet)
+    .map(entryOfImport)
+    .filter((entry) => !installed.has(entry))
+  return [name, ...new Set(extra)]
+}
+
+/** Everything a component page shows about the entry `name`. Throws for an entry that doesn't ship. */
+export function componentReference(name: string): ComponentReference {
+  let entry = catalog.entries.find((candidate) => candidate.name === name)
+  if (!entry) throw new Error(`The catalog has no entry ${name}`)
+  let item = registry.items.find((candidate) => candidate.name === name)
+  if (!item) throw new Error(`registry.json doesn't ship ${name} yet`)
+
+  let files = installedFiles([name])
+
+  return {
+    name,
+    title: entry.title,
+    description: item.description ?? '',
+    target: entry.target,
+    ...(entry.exampleTarget && { exampleTarget: entry.exampleTarget }),
+    dependencies: (item.registryDependencies ?? []).map((dependency) => dependency.replace(/^@remixcn\//, '')),
+    files,
+    payload: new URL(`r/${name}.json`, homepage).href,
+    notes: `docs/components/${sharedNotes[name] ?? name}.md`,
+    upstream: {
+      source: entry.source,
+      docs: entry.docs,
+      ...(entry.example && { example: entry.example }),
+      ...(entry.behavior && { behavior: entry.behavior }),
+    },
+  }
+}
+
+/** The names of every catalog entry, recipes too, but not the AI Elements patterns. */
+export const catalogNames: string[] = catalog.entries.map((entry) => entry.name)

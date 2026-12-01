@@ -165,7 +165,7 @@ export function Snippet(handle: Handle<{ title: string; code: string; label: str
 export interface ExampleProps {
   id: string
   title: string
-  description: string
+  description: RemixNode
   /** The example file in registry/examples, and the export the preview renders. */
   file: string
   name: string

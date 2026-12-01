@@ -1,0 +1,628 @@
+// Builds a component's reference page from the catalog, the registry and the
+// component's own source: its title, summary, install commands and file list,
+// its parts with their typed props and events, its credits, and its examples'
+// descriptions. A page module adds only what the source can't say: a usage
+// snippet, the examples it shows, and its keyboard, form and no-JavaScript notes.
+import { css } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
+
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
+import { readExportDescription, readModuleApi } from './api.ts'
+import type { BaseDoc, MemberDoc, ModuleApi, PartDoc, PropsDoc, ReexportDoc } from './api.ts'
+import type { DocsPage } from './page.ts'
+import { componentReference, installedFiles, installNames, repositoryFile } from './reference.ts'
+import type { ComponentReference, InstalledFile } from './reference.ts'
+import { A, Code, Example, List, P, Section, Snippet } from './ui.tsx'
+
+export interface ExamplesSpec {
+  /** The component's example module, such as `import * as examples from '…/checkbox-example.tsx'`. */
+  module: Record<string, unknown>
+  /** Examples the page leaves out, such as one that opens a modal dialog as the page loads. */
+  exclude?: string[]
+  /** The props an example needs, such as the action of its form. */
+  props?: Record<string, Record<string, unknown>>
+  /** Headings that differ from the export's name without the component's. */
+  titles?: Record<string, string>
+  /** Descriptions of examples without a doc comment, or that say it differently. */
+  descriptions?: Record<string, string>
+}
+
+export interface ComponentPageContent {
+  /** The catalog entry, such as `radio-group`. */
+  name: string
+  keywords?: string[]
+  /** The imports and markup a typical use needs. */
+  usage: string
+  /** What the usage snippet shows, and the choices behind it. */
+  usageNotes?: () => RemixNode
+  examples: ExamplesSpec
+  /** The keys the component answers to, and what each does. */
+  keyboard?: Array<[keys: string, action: string]>
+  /** Focus, roles and what the component announces. */
+  accessibility: () => RemixNode
+  /** How it takes part in a native form. */
+  forms?: () => RemixNode
+  /** What works before its script runs, and what needs it. */
+  withoutJavaScript: () => RemixNode
+}
+
+export const componentSections = {
+  installation: { id: 'installation', title: 'Installation' },
+  usage: { id: 'usage', title: 'Usage' },
+  examples: { id: 'examples', title: 'Examples' },
+  api: { id: 'api-reference', title: 'API reference' },
+  accessibility: { id: 'keyboard-and-focus', title: 'Keyboard and focus' },
+  forms: { id: 'forms', title: 'Forms' },
+  withoutJavaScript: { id: 'without-javascript', title: 'Without JavaScript' },
+  credits: { id: 'credits', title: 'Source and credits' },
+}
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const styles = {
+  part: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) }),
+  h3: css({
+    margin: 0,
+    fontSize: 'var(--text-base)',
+    lineHeight: 'var(--text-base--line-height)',
+    fontWeight: 600,
+    overflowWrap: 'anywhere',
+    scrollMarginBlockStart: space(20),
+  }),
+  h4: css({
+    margin: 0,
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    fontWeight: 600,
+  }),
+  // Table cells keep to one line by default; reference text wraps instead.
+  cell: css({ whiteSpace: 'normal', verticalAlign: 'top', minWidth: '6rem', '& code': { overflowWrap: 'anywhere' } }),
+  files: css({ '& code, & a': { overflowWrap: 'anywhere' } }),
+}
+
+/** The PascalCase name examples start with, such as `RadioGroup` or `InputOTP`. */
+export function exportPrefix(title: string): string {
+  return title
+    .split(/\s+/)
+    .map((word) => word[0]!.toUpperCase() + word.slice(1))
+    .join('')
+}
+
+/** A heading for an example export, such as `With icons` for `TabsWithIcons`. */
+export function exampleTitle(title: string, name: string): string {
+  let prefix = exportPrefix(title)
+  let rest = name.startsWith(prefix) ? name.slice(prefix.length) : name
+  if (rest === '') return title
+  let words = rest
+    .replace(/Rtl/g, 'RightToLeft')
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .split(' ')
+  return words
+    .map((word, index) => (/^[A-Z]{2,}$/.test(word) ? word : index === 0 ? word : word.toLowerCase()))
+    .join(' ')
+}
+
+/** A doc comment's text, with its `code` spans as inline code. */
+export function docText(text: string): RemixNode[] {
+  return text.split(/`([^`]+)`/).map((piece, index) => (index % 2 === 1 ? <Code key={index}>{piece}</Code> : piece))
+}
+
+/** A slug for ids, such as `with-icons`. */
+function slug(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+function joinCode(names: string[]): RemixNode[] {
+  return names.flatMap((name, index) => [
+    index === 0 ? '' : index === names.length - 1 ? ' and ' : ', ',
+    <Code key={name}>{name}</Code>,
+  ])
+}
+
+/** The part a props type belongs to, such as `DialogPopup` for `DialogPopupProps`. */
+function partOfProps(type: string): string {
+  return type.replace(/<.*$/s, '').replace(/Props$/, '')
+}
+
+function BaseSentence(handle: Handle<{ bases: BaseDoc[] }>) {
+  return () => {
+    let { bases } = handle.props
+    if (bases.length === 0) return null
+    return (
+      <P>
+        {bases.flatMap((base, index) => {
+          let subject =
+            base.element !== undefined ? (
+              <>
+                the props of <Code>{`<${base.element}>`}</Code>
+              </>
+            ) : (
+              <>
+                the props of <Code>{partOfProps(base.type!)}</Code>
+              </>
+            )
+          let except = base.omit.length > 0 ? <> except {joinCode(base.omit)}</> : null
+          return [
+            index === 0 ? 'Takes ' : ', and ',
+            <span key={index}>
+              {subject}
+              {except}
+            </span>,
+          ]
+        })}
+        {bases.some((base) => base.element !== undefined) ? (
+          <>
+            {', and forwards them, with '}
+            <Code>mix</Code>
+            {', to its element.'}
+          </>
+        ) : (
+          ', and passes them on.'
+        )}
+      </P>
+    )
+  }
+}
+
+function MembersTable(handle: Handle<{ label: string; members: MemberDoc[]; heading: string }>) {
+  return () => {
+    let { label, members, heading } = handle.props
+    return (
+      <Table containerProps={{ role: 'region', 'aria-label': label, tabIndex: 0 }}>
+        <TableHeader>
+          <TableRow>
+            <TableHead scope="col">{heading}</TableHead>
+            <TableHead scope="col">Type</TableHead>
+            <TableHead scope="col">Description</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {members.map((member) => (
+            <TableRow key={member.name}>
+              <TableCell mix={styles.cell}>
+                <Code>{`${member.name}${member.optional ? '?' : ''}`}</Code>
+              </TableCell>
+              <TableCell mix={styles.cell}>
+                <Code>{member.type}</Code>
+              </TableCell>
+              <TableCell mix={styles.cell}>
+                {docText(member.description || (member.optional ? 'Optional.' : 'Required.'))}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    )
+  }
+}
+
+function PropsBlock(handle: Handle<{ part: string; props: PropsDoc }>) {
+  return () => {
+    let { part, props } = handle.props
+    return (
+      <>
+        <BaseSentence bases={props.bases} />
+        {props.members.length > 0 ? (
+          <MembersTable label={`${part} props`} heading="Prop" members={props.members} />
+        ) : null}
+      </>
+    )
+  }
+}
+
+function Part(handle: Handle<{ part: PartDoc }>) {
+  return () => {
+    let { part } = handle.props
+    let id = `api-${slug(part.name)}`
+    let empty = part.props.bases.length === 0 && part.props.members.length === 0 && part.oneOf.length === 0
+    return (
+      <section aria-labelledby={id} mix={styles.part}>
+        <h3 id={id} mix={styles.h3}>
+          <Code>{part.name}</Code>
+        </h3>
+        {part.description ? <P>{docText(part.description)}</P> : null}
+        {part.clientEntry ? (
+          <P>
+            A client entry: it hydrates on its own, so you can render it from server markup. Its props must serialize to
+            JSON.
+          </P>
+        ) : null}
+        {part.alias ? (
+          <P>
+            The same part as <A href={`#api-${slug(part.alias)}`}>{part.alias}</A>, under another name, with the same
+            props.
+          </P>
+        ) : null}
+        <PropsBlock part={part.name} props={part.props} />
+        {part.oneOf.length > 0 ? <P>It also takes the props of one of these shapes:</P> : null}
+        {part.oneOf.map((shape) => (
+          <div key={shape.name} mix={styles.part}>
+            <h4 mix={styles.h4}>
+              With <Code>{shape.name}</Code>
+            </h4>
+            <PropsBlock part={`${part.name}, ${shape.name},`} props={shape} />
+          </div>
+        ))}
+        {empty ? <P>It takes no props.</P> : null}
+      </section>
+    )
+  }
+}
+
+function NamesTable(
+  handle: Handle<{ label: string; heading: string; rows: Array<{ name: string; description: string }> }>,
+) {
+  return () => (
+    <Table containerProps={{ role: 'region', 'aria-label': handle.props.label, tabIndex: 0 }}>
+      <TableHeader>
+        <TableRow>
+          <TableHead scope="col">{handle.props.heading}</TableHead>
+          <TableHead scope="col">Description</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {handle.props.rows.map((row) => (
+          <TableRow key={row.name}>
+            <TableCell mix={styles.cell}>
+              <Code>{row.name}</Code>
+            </TableCell>
+            <TableCell mix={styles.cell}>{docText(row.description || '—')}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}
+
+/** Where a re-exported name is documented: its source module's page, at its part or event, or its table. */
+interface ReexportLink extends ReexportDoc {
+  title: string
+  to: string
+}
+
+function reexportLinks(reexports: ReexportDoc[]): ReexportLink[] {
+  return reexports.map((reexport) => {
+    let match = /^#remixcn\/ui\/([a-z0-9-]+)\.tsx$/.exec(reexport.from)
+    if (!match) throw new Error(`The docs can't link ${reexport.name} from ${reexport.from}`)
+    let source = componentReference(match[1]!)
+    let api = readModuleApi(source.target)
+    let anchor = [...api.parts, ...api.events].some((entry) => entry.name === reexport.original)
+      ? `api-${slug(reexport.original)}`
+      : [...api.functions, ...api.values].some((entry) => entry.name === reexport.original)
+        ? 'api-functions-and-values'
+        : undefined
+    if (!anchor) throw new Error(`${source.target} documents no ${reexport.original}`)
+    return { ...reexport, title: source.title, to: `docs/components/${source.name}/#${anchor}` }
+  })
+}
+
+function Reexports(handle: Handle<{ links: ReexportLink[]; title: string }>) {
+  return () => {
+    let { links, title } = handle.props
+    let sources = [...new Set(links.map((link) => link.title))]
+    return (
+      <>
+        {sources.map((source) => {
+          let id = `api-from-${slug(source)}`
+          return (
+            <section key={source} aria-labelledby={id} mix={styles.part}>
+              <h3 id={id} mix={styles.h3}>
+                From {source}
+              </h3>
+              <P>
+                {title} passes these on from {source}. They take the same props and dispatch the same events.
+              </P>
+              <Table containerProps={{ role: 'region', 'aria-label': `${title} parts from ${source}`, tabIndex: 0 }}>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead scope="col">Export</TableHead>
+                    <TableHead scope="col">Documented as</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {links
+                    .filter((link) => link.title === source)
+                    .map((link) => (
+                      <TableRow key={link.name}>
+                        <TableCell mix={styles.cell}>
+                          <Code>{link.name}</Code>
+                        </TableCell>
+                        <TableCell mix={styles.cell}>
+                          <A to={link.to}>{link.original}</A>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                </TableBody>
+              </Table>
+            </section>
+          )
+        })}
+      </>
+    )
+  }
+}
+
+function ApiReference(handle: Handle<{ api: ModuleApi; reference: ComponentReference }>) {
+  return () => {
+    let { api, reference } = handle.props
+    let others = [...api.functions, ...api.values]
+    let partProps = new Set(api.parts.map((part) => `${part.name}Props`))
+    let types = api.types.filter((type) => !partProps.has(type.name))
+    return (
+      <>
+        <P>
+          Generated from <A href={repositoryFile(reference.target)}>{reference.target}</A>. A part that renders an
+          element says which element's props it takes, and forwards them with <Code>mix</Code>, so your{' '}
+          <Code>css()</Code>, <Code>on()</Code> and <Code>ref()</Code> mixins reach that element. A part without that
+          sentence, such as a root that renders no element of its own, takes only the props its table lists.
+        </P>
+        {api.parts.map((part) => (
+          <Part key={part.name} part={part} />
+        ))}
+        {api.events.map((event) => {
+          let id = `api-${slug(event.name)}`
+          return (
+            <section key={event.name} aria-labelledby={id} mix={styles.part}>
+              <h3 id={id} mix={styles.h3}>
+                <Code>{event.name}</Code>
+              </h3>
+              {event.description ? <P>{docText(event.description)}</P> : null}
+              <P>
+                Its type is <Code>{event.type}</Code>, exported as <Code>{event.typeConstant}</Code>. Listen with{' '}
+                <Code>{`on(${event.typeConstant}, (event) => …)`}</Code>.
+              </P>
+              {event.fields.length > 0 ? (
+                <MembersTable label={`${event.name} fields`} heading="Field" members={event.fields} />
+              ) : null}
+            </section>
+          )
+        })}
+        {api.reexports.length > 0 ? <Reexports links={reexportLinks(api.reexports)} title={reference.title} /> : null}
+        {others.length > 0 ? (
+          <section aria-labelledby="api-functions-and-values" mix={styles.part}>
+            <h3 id="api-functions-and-values" mix={styles.h3}>
+              Functions and values
+            </h3>
+            <NamesTable label={`${reference.title} functions and values`} heading="Export" rows={others} />
+          </section>
+        ) : null}
+        {types.length > 0 ? (
+          <section aria-labelledby="api-types" mix={styles.part}>
+            <h3 id="api-types" mix={styles.h3}>
+              Types
+            </h3>
+            <NamesTable label={`${reference.title} types`} heading="Type" rows={types} />
+          </section>
+        ) : null}
+      </>
+    )
+  }
+}
+
+function Installation(handle: Handle<{ reference: ComponentReference; installs: string[]; files: InstalledFile[] }>) {
+  return () => {
+    let { reference, installs, files } = handle.props
+    let extra = installs.slice(1)
+    return (
+      <>
+        <P>
+          Add {reference.title} with everything it imports
+          {extra.length > 0
+            ? `, and ${extra.map((name) => componentReference(name).title).join(' and ')}, which the usage below uses too,`
+            : ''}{' '}
+          to a Remix 3 app that ran <Code>npx remixcn init</Code>. You own the copied source from then on.
+        </P>
+        <Snippet title="Terminal" code={`npx remixcn add ${installs.join(' ')}`} label="the install command" />
+        <P>
+          Or copy these files by hand, as the <A to="docs/installation/#manual">manual installation</A> describes. Each
+          lands where <Code>remixcn init</Code> puts it, and its <Code>#remixcn/</Code> imports resolve through your{' '}
+          <Code>package.json</Code> imports.
+        </P>
+        <List>
+          {files.map((file) => (
+            <li key={file.path} mix={styles.files}>
+              <A href={repositoryFile(file.path)}>{file.path}</A> to <Code>{file.installsTo}</Code>
+            </li>
+          ))}
+        </List>
+      </>
+    )
+  }
+}
+
+function Credits(handle: Handle<{ reference: ComponentReference }>) {
+  return () => {
+    let { reference } = handle.props
+    let { upstream } = reference
+    return (
+      <List>
+        <li>
+          Source: <A href={repositoryFile(reference.target)}>{reference.target}</A>
+          {reference.exampleTarget ? (
+            <>
+              , examples: <A href={repositoryFile(reference.exampleTarget)}>{reference.exampleTarget}</A>
+            </>
+          ) : null}
+          .
+        </li>
+        <li mix={styles.files}>
+          Registry item: <Code>{`@remixcn/${reference.name}`}</Code>, served at{' '}
+          <A href={reference.payload}>{reference.payload}</A>
+          {reference.dependencies.length > 0 ? (
+            <>, with {joinCode(reference.dependencies.map((name) => `@remixcn/${name}`))}</>
+          ) : null}
+          .
+        </li>
+        <li>
+          The composition notes and the source and behavior map, with every upstream prop and what it became:{' '}
+          <A href={repositoryFile(reference.notes)}>{reference.notes}</A>.
+        </li>
+        <li>
+          Adapted from shadcn/ui's <A href={upstream.source}>{reference.title} source</A> and{' '}
+          <A href={upstream.docs}>docs</A>
+          {upstream.behavior ? (
+            <>
+              , with the behavior of <A href={upstream.behavior}>Base UI's {reference.title}</A>
+            </>
+          ) : null}
+          . shadcn/ui and Base UI are MIT licensed; <A to="docs/licenses/">Licenses and credits</A> lists their notices.
+        </li>
+      </List>
+    )
+  }
+}
+
+interface ResolvedExample {
+  name: string
+  title: string
+  description: string
+  // A component or a client entry of the example module, rendered with its props.
+  Component: any
+  props: Record<string, unknown>
+}
+
+/**
+ * The examples of a page: every export of the example file named after the
+ * component, such as `TabsWithIcons`, apart from the ones it leaves out, in
+ * the file's order. Fails on an example without a description, and on one
+ * whose required props the page doesn't give.
+ */
+function readExamples(reference: ComponentReference, file: string, spec: ExamplesSpec): ResolvedExample[] {
+  let prefix = exportPrefix(reference.title)
+  let parts = readModuleApi(file).parts.filter(
+    (part) => part.name.startsWith(prefix) && /^[A-Z]/.test(part.name.slice(prefix.length) || 'X'),
+  )
+  for (let name of [...(spec.exclude ?? []), ...Object.keys(spec.props ?? {})]) {
+    if (!parts.some((part) => part.name === name)) throw new Error(`${file} has no example ${name}`)
+  }
+  return parts
+    .filter((part) => !spec.exclude?.includes(part.name))
+    .map((part) => {
+      let props = spec.props?.[part.name] ?? {}
+      let missing = part.props.members.filter(
+        (member) => !member.optional && member.name !== 'children' && !(member.name in props),
+      )
+      if (missing.length > 0) {
+        throw new Error(`${reference.name}: ${part.name} needs ${missing.map((member) => member.name).join(', ')}`)
+      }
+      let description = spec.descriptions?.[part.name] ?? readExportDescription(file, part.name)
+      if (description === '') throw new Error(`${reference.name}: ${part.name} needs a description`)
+      if (typeof spec.module[part.name] !== 'function') throw new Error(`${file} doesn't export ${part.name}`)
+      return {
+        name: part.name,
+        title: spec.titles?.[part.name] ?? exampleTitle(reference.title, part.name),
+        description,
+        Component: spec.module[part.name],
+        props,
+      }
+    })
+}
+
+/** A component's reference page, from its catalog entry, its registry item, its source and `content`. */
+export function componentPage(content: ComponentPageContent): DocsPage {
+  let reference = componentReference(content.name)
+  let exampleFile = reference.exampleTarget ?? reference.target
+  let examples = readExamples(reference, exampleFile, content.examples)
+  let installs = installNames(content.name, content.usage)
+  let files = installedFiles(installs)
+  let moduleApi = readModuleApi(reference.target)
+  // A recipe that is its own example file documents its styles, not its examples, as parts.
+  let api =
+    exampleFile === reference.target
+      ? { ...moduleApi, parts: moduleApi.parts.filter((part) => !part.name.startsWith(exportPrefix(reference.title))) }
+      : moduleApi
+  let s = componentSections
+  let sections = [
+    s.installation,
+    s.usage,
+    s.examples,
+    s.api,
+    s.accessibility,
+    ...(content.forms ? [s.forms] : []),
+    s.withoutJavaScript,
+    s.credits,
+  ]
+  let exportNames = [...api.parts, ...api.events, ...api.functions, ...api.values, ...api.reexports].map(
+    (entry) => entry.name,
+  )
+
+  return {
+    path: `docs/components/${content.name}/`,
+    title: reference.title,
+    summary: reference.description,
+    group: 'Components',
+    keywords: [...new Set([content.name, ...(content.keywords ?? []), ...exportNames])],
+    sections,
+    reference: {
+      name: content.name,
+      examples: examples.map((example) => example.name),
+      exampleFile,
+      usage: content.usage,
+      installs,
+      files: files.map((file) => file.path),
+    },
+    Content: () => () => (
+      <>
+        <Section {...s.installation}>
+          <Installation reference={reference} installs={installs} files={files} />
+        </Section>
+        <Section {...s.usage}>
+          <Snippet title="Usage" code={content.usage} label="the usage example" />
+          {content.usageNotes?.()}
+          <P>
+            The snippet imports through the <Code>#remixcn/</Code> aliases, as the registry source does. In your app,
+            import the files <Code>remixcn add</Code> installed by relative paths, as{' '}
+            <A to="docs/installation/#manual">Copy by hand</A> explains.
+          </P>
+        </Section>
+        <Section {...s.examples}>
+          <P>Each example runs on its own. Their forms and links stay on this page and say what they would send.</P>
+          {examples.map((example) => (
+            <Example
+              key={example.name}
+              id={`example-${slug(example.title)}`}
+              title={example.title}
+              description={docText(example.description)}
+              file={exampleFile}
+              name={example.name}
+            >
+              <example.Component {...example.props} />
+            </Example>
+          ))}
+        </Section>
+        <Section {...s.api}>
+          <ApiReference api={api} reference={reference} />
+        </Section>
+        <Section {...s.accessibility}>
+          {content.keyboard && content.keyboard.length > 0 ? (
+            <Table containerProps={{ role: 'region', 'aria-label': `${reference.title} keys`, tabIndex: 0 }}>
+              <TableHeader>
+                <TableRow>
+                  <TableHead scope="col">Key</TableHead>
+                  <TableHead scope="col">What it does</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {content.keyboard.map(([keys, action]) => (
+                  <TableRow key={keys}>
+                    <TableCell mix={styles.cell}>{keys}</TableCell>
+                    <TableCell mix={styles.cell}>{action}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          ) : null}
+          {content.accessibility()}
+        </Section>
+        {content.forms ? <Section {...s.forms}>{content.forms()}</Section> : null}
+        <Section {...s.withoutJavaScript}>{content.withoutJavaScript()}</Section>
+        <Section {...s.credits}>
+          <Credits reference={reference} />
+        </Section>
+      </>
+    ),
+  }
+}
