@@ -17,7 +17,7 @@ describe('check:components', () => {
     assert.equal(result.status, 0, result.stderr)
     assert.match(
       result.stdout,
-      /registry\/catalog\.json: 67 entries, 15 helpers and 21 AI Elements patterns in 16 batches/,
+      /registry\/catalog\.json: 68 entries, 15 helpers and 21 AI Elements patterns in 16 batches/,
     )
   })
 
