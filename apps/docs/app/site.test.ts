@@ -1,15 +1,15 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { homepage as approvedHomepage, seoPhrase as approvedPhrase } from '../../../scripts/contracts.ts'
+import { seoPhrase as approvedPhrase } from '../../../scripts/contracts.ts'
 import { basePath, canonicalUrl, homepage, href, pageTitle, seoPhrase, siteTitle } from './site.ts'
 
 describe('the site identity', () => {
-  it('keeps the approved phrase and homepage (C-976, C-981)', () => {
+  it('keeps the approved phrase (C-976) and serves the site at the root of remixcn.com (R-1202)', () => {
     assert.equal(seoPhrase, approvedPhrase)
-    assert.equal(homepage, approvedHomepage)
+    assert.equal(homepage, 'https://remixcn.com/')
     assert.equal(siteTitle, 'RemixCN - shadcn components for Remix V3')
-    assert.equal(basePath, '/remixcn/')
+    assert.equal(basePath, '/')
   })
 
   it('titles the home page with the site title and every other page with its own title first', () => {
@@ -19,14 +19,14 @@ describe('the site identity', () => {
 })
 
 describe('href', () => {
-  it('puts every page under the project path, ending in a slash so a static host serves its index.html', () => {
-    assert.equal(href(), '/remixcn/')
-    assert.equal(href('docs/'), '/remixcn/docs/')
-    assert.equal(href('docs/components/button/'), '/remixcn/docs/components/button/')
+  it('puts every page under the base path, ending in a slash so a static host serves its index.html', () => {
+    assert.equal(href(), '/')
+    assert.equal(href('docs/'), '/docs/')
+    assert.equal(href('docs/components/button/'), '/docs/components/button/')
   })
 
-  it('keeps a fragment and refuses paths that would leave the project path or skip the slash', () => {
-    assert.equal(href('docs/#install'), '/remixcn/docs/#install')
+  it('keeps a fragment and refuses paths that would leave the base path or skip the slash', () => {
+    assert.equal(href('docs/#install'), '/docs/#install')
     assert.throws(() => href('/docs/'), /docs\//)
     assert.throws(() => href('../other/'), /\.\.\/other\//)
     assert.throws(() => href('docs'), /end in a slash/)
@@ -34,7 +34,7 @@ describe('href', () => {
   })
 
   it('makes canonical URLs on the approved homepage', () => {
-    assert.equal(canonicalUrl(''), 'https://janhesters.github.io/remixcn/')
-    assert.equal(canonicalUrl('docs/cli/'), 'https://janhesters.github.io/remixcn/docs/cli/')
+    assert.equal(canonicalUrl(''), 'https://remixcn.com/')
+    assert.equal(canonicalUrl('docs/cli/'), 'https://remixcn.com/docs/cli/')
   })
 })

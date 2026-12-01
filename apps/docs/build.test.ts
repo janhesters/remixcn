@@ -99,12 +99,23 @@ describe('the site build', () => {
       }
     }
 
+    // A relative import that climbs out of the assets, such as ../../../../registry/lib/theme-keeper.ts,
+    // reaches its module through the import map every page carries.
+    let importMap = JSON.parse(
+      attribute(read('index.html'), /<script[^>]*type="importmap"[^>]*>(.*?)<\/script>/s)!,
+    ) as {
+      imports?: Record<string, string>
+      scopes?: Record<string, Record<string, string>>
+    }
+    let mapped = new Map(
+      [importMap.imports ?? {}, ...Object.values(importMap.scopes ?? {})].flatMap((entries) => Object.entries(entries)),
+    )
     for (let file of files.filter((name) => name.endsWith('.js'))) {
       let module = `${basePath}${file}`
       for (let [, specifier] of read(file).matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)"(\.{1,2}\/[^"]+)"/g)) {
         let target = new URL(specifier!, new URL(module, 'http://localhost')).pathname
-        // Paths above the site resolve through the import map, which the previous loop checked.
-        if (target.startsWith(basePath)) assert.ok(exists(target), `${file} imports ${specifier}, which is missing`)
+        let resolved = exists(target) ? target : mapped.get(target)
+        assert.ok(resolved !== undefined && exists(resolved), `${file} imports ${specifier}, which is missing`)
       }
     }
 
@@ -220,7 +231,7 @@ describe('the site build', () => {
     for (let page of pages.filter((candidate) => candidate.reference)) {
       let { name, installs } = page.reference!
       let html = read(staticFilePath(href(page.path), basePath))
-      assert.ok(html.includes(`href="https://janhesters.github.io/remixcn/r/${name}.json"`), `${name} payload link`)
+      assert.ok(html.includes(`href="https://remixcn.com/r/${name}.json"`), `${name} payload link`)
       assert.ok(html.includes(`npx remixcn add ${installs.join(' ')}`), `${name} install command`)
     }
     let html = read('docs/components/select/index.html')
@@ -256,7 +267,7 @@ describe('the site build', () => {
     assert.match(dropdown, /<h3 id="api-dropdownmenusubcontent"/)
     assert.match(dropdown, /The same part as <a href="#api-dropdownmenucontent"/)
     let menubar = read('docs/components/menubar/index.html')
-    assert.match(menubar, /href="\/remixcn\/docs\/components\/dropdown-menu\/#api-dropdownmenusubcontent"/)
+    assert.ok(menubar.includes(`href="${href('docs/components/dropdown-menu/#api-dropdownmenusubcontent')}"`))
   })
 
   it('replaces an earlier build, but no folder with other files', { timeout: 60_000 }, async () => {

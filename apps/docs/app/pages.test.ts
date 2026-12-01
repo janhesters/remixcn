@@ -74,7 +74,7 @@ describe('searchEntries', () => {
     assert.equal(searchEntries.length, pages.length - 1)
     let button = searchEntries.find((entry) => entry.title === 'Button')
     assert.deepEqual(button && { href: button.href, group: button.group }, {
-      href: '/remixcn/docs/components/button/',
+      href: '/docs/components/button/',
       group: 'Components',
     })
     assert.ok(button?.keywords.includes('submit'))

@@ -555,6 +555,36 @@ function quoted(values: string[]) {
   return values.map((value) => `"${value}"`).join(', ')
 }
 
+/**
+ * The rules every workflow keeps: free hosted runners, actions pinned to a
+ * commit, caches without fallback keys, and no secrets.
+ */
+function checkRunnerAndInputs(workflow: string): string[] {
+  let problems: string[] = []
+
+  for (let [, runner] of workflow.matchAll(/^\s*runs-on:\s*(.+?)\s*$/gm)) {
+    if (runner !== 'ubuntu-24.04') {
+      problems.push(
+        `runs-on "${runner}": use ubuntu-24.04, a standard hosted runner that is free for public repositories`,
+      )
+    }
+  }
+
+  for (let [, action] of workflow.matchAll(/^\s*(?:- )?uses:\s*([^\s#]+)/gm)) {
+    if (!/^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/.test(action))
+      problems.push(`"${action}": pin each action to a full commit SHA`)
+  }
+
+  if (/^\s*restore-keys:/m.test(workflow)) {
+    problems.push('restore-keys: caches restore their exact key only, so a cache from another lockfile never stands in')
+  }
+
+  let secrets = [...workflow.matchAll(/\$\{\{\s*(secrets\.[\w-]+)/g)].map((match) => match[1])
+  if (secrets.length > 0) problems.push(`workflows read no secrets (${quoted(secrets)})`)
+
+  return problems
+}
+
 const publishing = [
   /\b(?:npm|bun|yarn|pnpm) publish\b/,
   /^\s*environment:/m,
@@ -586,25 +616,7 @@ export function checkWorkflow(workflow: string): string[] {
     problems.push(`permissions must be "contents: read" only, and no job asks for write access${found}`)
   }
 
-  for (let [, runner] of workflow.matchAll(/^\s*runs-on:\s*(.+?)\s*$/gm)) {
-    if (runner !== 'ubuntu-24.04') {
-      problems.push(
-        `runs-on "${runner}": use ubuntu-24.04, a standard hosted runner that is free for public repositories`,
-      )
-    }
-  }
-
-  for (let [, action] of workflow.matchAll(/^\s*(?:- )?uses:\s*([^\s#]+)/gm)) {
-    if (!/^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/.test(action))
-      problems.push(`"${action}": pin each action to a full commit SHA`)
-  }
-
-  if (/^\s*restore-keys:/m.test(workflow)) {
-    problems.push('restore-keys: caches restore their exact key only, so a cache from another lockfile never stands in')
-  }
-
-  let secrets = [...workflow.matchAll(/\$\{\{\s*(secrets\.[\w-]+)/g)].map((match) => match[1])
-  if (secrets.length > 0) problems.push(`workflows read no secrets (${quoted(secrets)})`)
+  problems.push(...checkRunnerAndInputs(workflow))
 
   let published = publishing.flatMap((pattern) => pattern.exec(workflow)?.[0].trim() ?? [])
   if (published.length > 0) problems.push(`workflows publish and deploy nothing (${quoted(published)})`)
@@ -617,6 +629,81 @@ export function checkWorkflow(workflow: string): string[] {
   }
   for (let days of limits.filter((days) => days > 14)) {
     problems.push(`retention-days ${days}: keep diagnostics for 14 days at most`)
+  }
+
+  return problems
+}
+
+const pagesPermissions = ['contents: read', 'pages: write', 'id-token: write']
+
+/**
+ * Checks the Pages workflow (R-1202): it deploys the site and the registry
+ * from main only, on a push or by hand, in one job of the github-pages
+ * environment that may write only Pages and its OIDC token, never cancels a
+ * running deployment, ends within 10 minutes, and keeps the rules every
+ * workflow keeps. It builds the registry after the site, since the site build
+ * replaces its folder, and uploads that one folder.
+ */
+export function checkPagesWorkflow(workflow: string): string[] {
+  let problems: string[] = []
+
+  let triggers = readBlockKeys(workflow, 'on')
+  for (let trigger of triggers) {
+    if (trigger !== 'push' && trigger !== 'workflow_dispatch') {
+      problems.push(`trigger "${trigger}": Pages deploys only on pushes to main and by hand`)
+    }
+  }
+  if (!triggers.includes('workflow_dispatch')) problems.push('Pages must be startable by hand, with workflow_dispatch')
+  if (!/^ {2}push:\n {4}branches: \[main\]$/m.test(workflow))
+    problems.push('push must run for main only, as "branches: [main]"')
+
+  if (!/^permissions:\n {2}contents: read\n(?! )/m.test(workflow)) {
+    problems.push('the workflow\'s permissions must be "contents: read" only')
+  }
+  let jobs = readBlockKeys(workflow, 'jobs')
+  if (jobs.length !== 1) problems.push(`Pages builds and deploys in one job (${quoted(jobs)})`)
+  let jobPermissions = /^ {4}permissions:\n((?: {6}.+\n)*)/m
+    .exec(workflow)?.[1]
+    ?.split('\n')
+    .filter(Boolean)
+    .map((line) => line.trim())
+  let granted = [...workflow.matchAll(/^\s*([\w-]+: (?:read|write)(?:-all)?)\s*$/gm)].map((match) => match[1]!)
+  let expected = ['contents: read', ...pagesPermissions]
+  if (
+    jobPermissions === undefined ||
+    jobPermissions.join(',') !== pagesPermissions.join(',') ||
+    granted.join(',') !== expected.join(',')
+  ) {
+    problems.push(`the job's permissions must be ${quoted(pagesPermissions)}, and nothing else asks for access`)
+  }
+
+  if (!/^ {4}environment:\n {6}name: github-pages$/m.test(workflow)) {
+    problems.push('the job deploys in the github-pages environment')
+  }
+  if (!/^concurrency:\n {2}group: pages\n {2}cancel-in-progress: false$/m.test(workflow)) {
+    problems.push('concurrency must be the "pages" group, without canceling a deployment in progress')
+  }
+  let limits = [...workflow.matchAll(/^\s*timeout-minutes:\s*(.+?)\s*$/gm)].map((match) => match[1]!)
+  if (!/^ {4}timeout-minutes: 10$/m.test(workflow) || limits.some((limit) => !(Number(limit) <= 10))) {
+    problems.push(`the job ends within 10 minutes, as "timeout-minutes: 10" (${quoted(limits)})`)
+  }
+
+  problems.push(...checkRunnerAndInputs(workflow))
+
+  let published = [/\b(?:npm|bun|yarn|pnpm) publish\b/, /\bgh release\b/].flatMap(
+    (pattern) => pattern.exec(workflow)?.[0].trim() ?? [],
+  )
+  if (published.length > 0) problems.push(`Pages publishes nothing but the site (${quoted(published)})`)
+
+  let site = workflow.indexOf('run: bun run build:site -- --out dist/site\n')
+  let registry = workflow.indexOf('run: bun run build:registry -- --out dist/site/r\n')
+  let upload =
+    /^\s*- uses: actions\/upload-pages-artifact@\S+.*\n {8}with:\n {10}path: dist\/site$/m.exec(workflow)?.index ?? -1
+  let deploy = /^\s*uses: actions\/deploy-pages@/m.exec(workflow)?.index ?? -1
+  if (site === -1 || registry < site || upload < registry || deploy < upload) {
+    problems.push(
+      'build the site into dist/site, then the registry into dist/site/r, then upload dist/site and deploy it, in that order',
+    )
   }
 
   return problems

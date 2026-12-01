@@ -40,10 +40,10 @@ describe('the static site', () => {
   }
 
   it('redirects a page without its slash, and shows the not-found page with the chrome for a missing one', async (t) => {
-    let { page, problems } = await open(t, '/remixcn/docs/components/button')
+    let { page, problems } = await open(t, '/docs/components/button')
     assert.equal(new URL(page.url()).pathname, button)
 
-    await page.goto('/remixcn/docs/missing/')
+    await page.goto('/docs/missing/')
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     assert.equal(await heading(page).textContent(), 'Page not found')
     await page.getByRole('button', { name: /Search the docs/ }).waitFor()

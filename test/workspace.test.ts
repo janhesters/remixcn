@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { checkCatalog, checkInventory, checkPackageMetadata, homepage, seoPhrase } from '../scripts/contracts.ts'
+import { homepage as siteHomepage } from '../apps/docs/app/site.ts'
+import { checkCatalog, checkInventory, checkPackageMetadata, seoPhrase } from '../scripts/contracts.ts'
 import type { Catalog } from '../scripts/contracts.ts'
 import { listPackageFiles, listWorkspaceFiles } from '../scripts/workspace.ts'
 
@@ -119,12 +120,12 @@ describe('metadata', () => {
     assert.equal(readJson('apps/docs/package.json').name, '@remixcn/docs')
   })
 
-  it('keeps the phrase and homepage in the README', () => {
+  it("keeps the phrase and the site's homepage in the README", () => {
     let readme = read('README.md')
 
     assert.match(readme, /^# RemixCN$/m)
     assert.ok(readme.includes(seoPhrase))
-    assert.ok(readme.includes(homepage))
+    assert.ok(readme.includes(siteHomepage))
   })
 
   it('keeps the CLI unpublished until Jan releases it', () => {

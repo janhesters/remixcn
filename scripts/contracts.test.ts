@@ -11,6 +11,7 @@ import {
   checkPackageMetadata,
   checkRegistryFiles,
   checkSourceHeader,
+  checkPagesWorkflow,
   checkWorkflow,
   findCssImports,
   findFontFaces,
@@ -825,6 +826,91 @@ jobs:
   it('reports an artifact upload without a retention limit', () => {
     assert.deepEqual(checkWorkflow(workflow.replace('          retention-days: 7\n', '')), [
       'each upload-artifact step sets retention-days (1 upload, 0 limits)',
+    ])
+  })
+})
+
+describe('checkPagesWorkflow', () => {
+  let sha = 'a'.repeat(40)
+  let workflow = `name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: \${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@${sha} # v7.0.1
+      - run: bun install --frozen-lockfile
+      - name: Build the site
+        run: bun run build:site -- --out dist/site
+      - name: Add the registry
+        run: bun run build:registry -- --out dist/site/r
+      - uses: actions/upload-pages-artifact@${sha} # v5.0.0
+        with:
+          path: dist/site
+      - id: deployment
+        uses: actions/deploy-pages@${sha} # v5.0.1
+`
+
+  it('accepts one pinned job that builds the site and the registry and deploys them from main', () => {
+    assert.deepEqual(checkPagesWorkflow(workflow), [])
+  })
+
+  it('reports other triggers, wider access, another environment, canceled deployments and longer limits', () => {
+    let risky = workflow
+      .replace('  workflow_dispatch:\n', '  pull_request:\n')
+      .replace('    branches: [main]\n', '')
+      .replace('      id-token: write\n', '      id-token: write\n      contents: write\n')
+      .replace('name: github-pages', 'name: production')
+      .replace('cancel-in-progress: false', 'cancel-in-progress: true')
+      .replace('timeout-minutes: 10', 'timeout-minutes: 30')
+      .replace(`actions/checkout@${sha}`, 'actions/checkout@v7')
+      .replace(
+        'run: bun install --frozen-lockfile',
+        'run: npm publish\n        env:\n          TOKEN: ${{ secrets.NPM_TOKEN }}',
+      )
+
+    assert.deepEqual(checkPagesWorkflow(risky), [
+      'trigger "pull_request": Pages deploys only on pushes to main and by hand',
+      'Pages must be startable by hand, with workflow_dispatch',
+      'push must run for main only, as "branches: [main]"',
+      'the job\'s permissions must be "contents: read", "pages: write", "id-token: write", and nothing else asks for access',
+      'the job deploys in the github-pages environment',
+      'concurrency must be the "pages" group, without canceling a deployment in progress',
+      'the job ends within 10 minutes, as "timeout-minutes: 10" ("30")',
+      '"actions/checkout@v7": pin each action to a full commit SHA',
+      'workflows read no secrets ("secrets.NPM_TOKEN")',
+      'Pages publishes nothing but the site ("npm publish")',
+    ])
+  })
+
+  it('reports a registry built before the site, whose build would replace it', () => {
+    let swapped = workflow
+      .replace('run: bun run build:site -- --out dist/site\n', 'run: SITE\n')
+      .replace('run: bun run build:registry -- --out dist/site/r\n', 'run: bun run build:site -- --out dist/site\n')
+      .replace('run: SITE\n', 'run: bun run build:registry -- --out dist/site/r\n')
+
+    assert.deepEqual(checkPagesWorkflow(swapped), [
+      'build the site into dist/site, then the registry into dist/site/r, then upload dist/site and deploy it, in that order',
     ])
   })
 })
