@@ -55,6 +55,10 @@ export const lanes: Lane[] = [
     checks: 'browser component tests',
     tests: { pattern: /\.test\.browser\.tsx?$/, label: '*.test.browser.{ts,tsx}' },
     perProject: true,
+    // A slow Ubuntu mirror kept WebKit's system libraries installing until the
+    // 20-minute job limit canceled the job, before the suite ran (#164, C-3539).
+    // Both steps keep 20 minutes, and five more cover checkout, tools and diagnostics.
+    projectLimits: { webkit: { job: 45, install: 20, test: 20 } },
   },
   {
     name: 'e2e',
