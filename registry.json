@@ -198,6 +198,24 @@
       "files": [{ "path": "registry/ui/command.tsx", "type": "registry:ui", "target": "@ui/command.tsx" }]
     },
     {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A menu at the pointer on a right click, at the focused element with Shift+F10 or the Context Menu key, and on a held touch that a scroll cancels. It shares Dropdown Menu's items, submenus and keys.",
+      "registryDependencies": [
+        "@remixcn/anchor-position",
+        "@remixcn/dropdown-menu",
+        "@remixcn/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -225,12 +243,13 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "A button that opens a menu of choices, of which one is chosen, such as a Light, Dark and System theme picker, with keys, typing, touch and a check on the current choice. Its native popover opens before any script runs.",
+      "description": "A button that opens a menu of actions or choices: items, links, groups, labels, separators, shortcuts, checkbox and radio items and submenus, with keys, typing, touch and focus back. Its native popover opens before any script runs.",
       "registryDependencies": [
         "@remixcn/anchor-position",
         "@remixcn/button",
         "@remixcn/composite",
         "@remixcn/focus-scope",
+        "@remixcn/hover-intent",
         "@remixcn/icons",
         "@remixcn/layer",
         "@remixcn/modal",
@@ -326,6 +345,24 @@
       "files": [{ "path": "registry/ui/marker.tsx", "type": "registry:ui", "target": "@ui/marker.tsx" }]
     },
     {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A row of menu buttons, as at the top of a desktop app: the arrow keys move between them and from menu to menu, and once one is open the pointer opens the others. It shares Dropdown Menu's items.",
+      "registryDependencies": [
+        "@remixcn/composite",
+        "@remixcn/dropdown-menu",
+        "@remixcn/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
+        }
+      ]
+    },
+    {
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
@@ -350,6 +387,29 @@
       "description": "A native select with a chevron, two sizes, option groups, and default or controlled values in the server HTML.",
       "registryDependencies": ["@remixcn/aria", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
       "files": [{ "path": "registry/ui/native-select.tsx", "type": "registry:ui", "target": "@ui/native-select.tsx" }]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A site's main links in a nav landmark: buttons show panels of links on hover, a click or Enter, the arrow keys move between them, and the current page is marked. Every link works without JavaScript.",
+      "registryDependencies": [
+        "@remixcn/anchor-position",
+        "@remixcn/composite",
+        "@remixcn/focus-scope",
+        "@remixcn/hover-intent",
+        "@remixcn/icons",
+        "@remixcn/layer",
+        "@remixcn/styles",
+        "@remixcn/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.tsx"
+        }
+      ]
     },
     {
       "name": "pagination",
