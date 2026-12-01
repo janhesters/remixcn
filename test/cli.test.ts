@@ -14,7 +14,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { Client } from '@modelcontextprotocol/client'
@@ -23,6 +23,9 @@ import * as assert from 'remix/assert'
 import { createAssetServer } from 'remix/assets'
 import { after, before, describe, it } from 'remix/test'
 
+import { packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
+import { componentReference } from '../apps/docs/app/reference.ts'
+import { defaultDirectories } from '../packages/cli/src/init.ts'
 import { tsc } from '../scripts/typescript.ts'
 import { startMcp } from './mcp-client.ts'
 import { serveRegistry } from './static-server.ts'
@@ -1116,6 +1119,183 @@ describe('the packed remixcn executable', () => {
         assert.match(search, /cx/)
       } finally {
         mcp.close()
+      }
+    },
+  )
+  it(
+    'follows the installation guide with the workspace registry: only remix at runtime, a missing theme, a server-only render, a changed file and another Remix',
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'guide-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('getting-started', {}, workspace.url)
+        let dependencies = () => JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies
+        assert.deepEqual(dependencies(), { remix: '3.3.0' })
+
+        let init = await remixcn(['init', '--cwd', app])
+        assert.match(init.stdout, /Link the theme in <head>, before any other stylesheet/)
+        assert.match(init.stdout, /run\(\) in app\/actions\/public\/entry\.ts/)
+        await remixcn(['add', 'switch', 'native-select', 'toggle-group', '--cwd', app])
+        assert.deepEqual(dependencies(), { remix: '3.3.0' }, 'the components add no dependency')
+        assert.deepEqual(
+          JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).imports,
+          packageImports,
+          'init maps the aliases the manual steps show',
+        )
+
+        // A deleted theme comes back with the next add, since every component depends on it.
+        rmSync(join(app, themePath))
+        let restored = await remixcn(['add', 'switch', '--cwd', app])
+        assert.match(restored.stdout, new RegExp(`✓ Created 1 file:\\n {4}${themePath}`))
+        assert.equal(
+          readFileSync(join(app, themePath), 'utf8'),
+          readFileSync(join(root, 'registry/lib/theme.css'), 'utf8'),
+        )
+
+        // Without a client entry, the server's HTML is native controls that submit a form.
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render-form.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { NativeSelect, NativeSelectOption } from '../ui/public/components/ui/native-select.tsx'",
+            "import { Switch } from '../ui/public/components/ui/switch.tsx'",
+            "import { ToggleGroup, ToggleGroupItem } from '../ui/public/components/ui/toggle-group.tsx'",
+            '',
+            'process.stdout.write(',
+            '  await renderToString(',
+            '    <form action="/settings" method="post">',
+            '      <Switch name="autopay" aria-label="Pay automatically" />',
+            '      <NativeSelect name="plan" aria-label="Plan" defaultValue="team">',
+            '        <NativeSelectOption value="solo">Solo</NativeSelectOption>',
+            '        <NativeSelectOption value="team">Team</NativeSelectOption>',
+            '      </NativeSelect>',
+            '      <ToggleGroup aria-label="Alignment" defaultValue={[\'start\']}>',
+            '        <ToggleGroupItem value="start">Start</ToggleGroupItem>',
+            '        <ToggleGroupItem value="end">End</ToggleGroupItem>',
+            '      </ToggleGroup>',
+            '    </form>,',
+            '  ),',
+            ')',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-form.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        assert.match(
+          rendered.stdout,
+          /<input [^>]*type="checkbox" role="switch"[^>]*name="autopay"|<input [^>]*name="autopay"[^>]*type="checkbox" role="switch"/,
+        )
+        assert.match(rendered.stdout, /<select [^>]*name="plan"/)
+        assert.match(rendered.stdout, /<option [^>]*value="team" selected/)
+        // Before its script runs, each toggle is a button of its own that shows whether it's pressed.
+        assert.match(rendered.stdout, /<button [^>]*value="start"[^>]*aria-pressed="true"/)
+
+        // A changed file stays until --overwrite.
+        let switchFile = join(app, 'app/ui/public/components/ui/switch.tsx')
+        let installed = readFileSync(switchFile, 'utf8')
+        writeFileSync(switchFile, `${installed}// My change\n`)
+        let refused = await runNode([bin, 'add', 'switch', '--cwd', app], scratch)
+        assert.equal(refused.status, 7, refused.stdout + refused.stderr)
+        assert.match(refused.stderr, /- app\/ui\/public\/components\/ui\/switch\.tsx/)
+        assert.equal(readFileSync(switchFile, 'utf8'), `${installed}// My change\n`)
+        await remixcn(['add', 'switch', '--overwrite', '--cwd', app])
+        assert.equal(readFileSync(switchFile, 'utf8'), installed)
+
+        // Another Remix major is refused, and nothing is written. The CLI reads the installed remix
+        // first, so this app has none installed, only the Remix 2 its package.json names.
+        let old = join(scratch, 'remix-2')
+        cpSync(join(root, 'test/fixtures/consumer-app'), old, { recursive: true })
+        let manifest = JSON.parse(readFileSync(join(old, 'package.json'), 'utf8'))
+        writeFileSync(join(old, 'package.json'), JSON.stringify({ ...manifest, dependencies: { remix: '2.17.0' } }))
+        let before = readdirSync(old, { recursive: true, encoding: 'utf8' }).sort()
+        for (let command of [['init'], ['add', 'switch']]) {
+          let result = await runNode([bin, ...command, '--cwd', old], scratch)
+          assert.equal(result.status, 3, command.join(' '))
+          assert.match(result.stderr, /RemixCN supports Remix 3 apps, but package\.json resolves remix to 2\.17\.0\./)
+        }
+        assert.deepEqual(readdirSync(old, { recursive: true, encoding: 'utf8' }).sort(), before)
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
+    'copies a component by hand as the installation guide lists it, and it compiles, renders and serves',
+    { timeout: 120_000 },
+    async () => {
+      let app = join(scratch, 'manual-copy')
+      cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })
+      symlinkSync(join(root, 'node_modules'), join(app, 'node_modules'), 'dir')
+      let directories: Record<string, string> = defaultDirectories
+
+      // Copy each file to the path the page lists, with its alias imports made relative, as the guide says.
+      let { files } = componentReference('toggle-group')
+      for (let file of files) {
+        let target = join(app, file.installsTo)
+        mkdirSync(dirname(target), { recursive: true })
+        let text = readFileSync(join(root, file.path), 'utf8')
+        if (/\.tsx?$/.test(target)) {
+          text = text.replace(/(['"])#remixcn\/(ui|lib|components)\/([^'"]+)\1/g, (_match, quote, alias, rest) => {
+            let path = relative(dirname(target), join(app, directories[alias]!, rest))
+            return `${quote}${path.startsWith('.') ? path : `./${path}`}${quote}`
+          })
+        }
+        writeFileSync(target, text)
+      }
+      assert.ok(files.some((file) => file.installsTo === themePath))
+      assert.ok(
+        readFileSync(join(app, relativeImportExample.file), 'utf8').includes(relativeImportExample.to),
+        'the guide shows the rewrite it asks for',
+      )
+      assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, { remix: '3.3.0' })
+
+      mkdirSync(join(app, 'app/actions'), { recursive: true })
+      writeFileSync(
+        join(app, 'app/actions/render-toggles.tsx'),
+        [
+          "import { renderToString } from 'remix/component/server'",
+          '',
+          "import { ToggleGroup, ToggleGroupItem } from '../ui/public/components/ui/toggle-group.tsx'",
+          '',
+          'process.stdout.write(',
+          '  await renderToString(',
+          '    <ToggleGroup aria-label="Text style" multiple defaultValue={[\'bold\']}>',
+          '      <ToggleGroupItem value="bold">Bold</ToggleGroupItem>',
+          '      <ToggleGroupItem value="italic">Italic</ToggleGroupItem>',
+          '    </ToggleGroup>,',
+          '  ),',
+          ')',
+          '',
+        ].join('\n'),
+      )
+      typecheck(app)
+      let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-toggles.tsx'], app)
+      assert.equal(rendered.status, 0, rendered.stderr)
+      assert.match(rendered.stdout, /<div [^>]*role="group"/)
+      assert.match(rendered.stdout, /value="bold"[^>]*aria-pressed="true"/)
+      assert.match(rendered.stdout, /value="italic"[^>]*aria-pressed="false"/)
+
+      let assets = createAssetServer({
+        basePath: '/assets',
+        rootDir: app,
+        allowFiles: ['app/**/public/**'],
+        allowPackages: ['remix'],
+        watch: false,
+      })
+      try {
+        for (let file of files.filter((candidate) => /\.(tsx?|css)$/.test(candidate.installsTo))) {
+          let response = await assets.fetch(new Request(`http://localhost/assets/${file.installsTo}`))
+          assert.equal(response?.status, 200, file.installsTo)
+        }
+      } finally {
+        await assets.close()
       }
     },
   )
