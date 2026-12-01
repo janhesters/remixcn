@@ -2,9 +2,9 @@
 
 A button that opens a menu: actions, such as a row's Edit and Delete, options that turn on and off, such as a table's columns, or choices of which one is chosen, such as a theme picker with Light, Dark and System. The menu is a native `popover` element in the top layer. A click, Enter, Space or an arrow key opens it. The arrow keys, Home, End and typed letters move between its items, skipping disabled ones, and Enter, Space or a click activates one. An action, a choice and Escape close it and return focus to the trigger; an option keeps it open. Tab closes it and moves on from the trigger, and a press elsewhere closes it.
 
-The port covers the single-choice picker approved on #83, and the actions and options the Table and Data Table examples need (#21): the root, a trigger that composes with Button, the popup, actions, options, and a radio group and its choices. Group labels and separators are native markup. Links, shortcuts and submenus aren't ported yet (see the map below).
+The port covers the single-choice picker approved on #83, the actions and options the Table and Data Table examples need (#21), and the parts [Context Menu](context-menu.md) and [Menubar](menubar.md) share with it (#16): the root, a trigger that composes with Button, the popup, actions, links, options, a radio group and its choices, groups with labels, separators, shortcuts and submenus. This file also holds the menu engine those two build on, and each part takes its `data-slot` from the menu it's in, such as `context-menu-item` inside a Context Menu.
 
-- Source: `registry/ui/dropdown-menu.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts` and `anchor-position.ts`.
+- Source: `registry/ui/dropdown-menu.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts` and `hover-intent.ts`.
 - Example: `registry/examples/dropdown-menu-example.tsx`, which also uses `registry/ui/button.tsx`, so the item depends on `@remixcn/button` and one `remixcn add @remixcn/dropdown-menu` installs both. Run it with `bun run dropdown-menu-examples`.
 - Upstream: shadcn/ui [`dropdown-menu.tsx`](https://github.com/shadcn-ui/ui/blob/055aa6b7837b1808456a24beb4c97a677864aa82/apps/v4/registry/bases/base/ui/dropdown-menu.tsx), the same file as at the catalog's pinned commit, its Mira classes in [`style-mira.css`](https://github.com/shadcn-ui/ui/blob/055aa6b7837b1808456a24beb4c97a677864aa82/apps/v4/registry/styles/style-mira.css), its [docs](https://ui.shadcn.com/docs/components/base/dropdown-menu), and [Base UI 1.6.0's Menu](https://github.com/mui/base-ui/tree/b34551d644f2e58ebf8fc1050d949f6654ceca6c/packages/react/src/menu) ([docs](https://base-ui.com/react/components/menu.md)).
 
@@ -55,6 +55,7 @@ Groups the parts and holds whether the menu is open. It renders no element.
 | `open` | `boolean` | | Whether it's open, for a menu you control. Update it from `DropdownMenuOpenChangeEvent` |
 | `defaultOpen` | `boolean` | `false` | Whether it starts open. It takes no focus then |
 | `modal` | `boolean` | `true` | Whether the page behind it waits: it can't be scrolled or used, and a press outside only closes the menu |
+| `disabled` | `boolean` | `false` | Disables its trigger, and the menu closes and stays closed |
 
 ### `DropdownMenuTrigger` and `dropdownMenuTrigger()`
 
@@ -116,9 +117,23 @@ An option that turns on and off: `<button type="button" role="menuitemcheckbox">
 </DropdownMenuCheckboxItem>
 ```
 
-### Group labels and separators
+### `DropdownMenuLinkItem`
 
-Use native markup, as the Data Table's row actions do: a `<div role="group" aria-labelledby={labelId}>` around the items with a `<div id={labelId}>` label in it, and an `<hr>` between groups. The keys skip both, since they aren't items.
+A native link as an item: `<a role="menuitem">`. It navigates as any link does, also before the menu's script runs. Enter follows it natively, and Space too. Following it closes the menu. It takes every link prop, `mix`, `inset`, and `closeOnClick` (default `true`).
+
+### `DropdownMenuGroup`, `DropdownMenuLabel` and `DropdownMenuSeparator`
+
+`DropdownMenuGroup` is a `<div role="group">` around related items. A `DropdownMenuLabel` inside it names it, through `aria-labelledby`; inside a `DropdownMenuRadioGroup`, the label names the radio group. The label takes `inset`. `DropdownMenuSeparator` is a `<div role="separator">` between groups. The keys skip labels and separators, since they aren't items. Native markup, as in the Data Table's row actions, still works.
+
+### `DropdownMenuShortcut`
+
+A `<span>` at the end of an item that shows the keys that run it, such as `⌘E`. It only shows them: your app listens for the keys itself.
+
+### `DropdownMenuSub`, `DropdownMenuSubTrigger` and `DropdownMenuSubContent`
+
+`DropdownMenuSub` groups a submenu: it renders no element and takes `open`, `defaultOpen`, `disabled` and `closeParentOnEsc` (default `false`: Escape closes only the submenu). `DropdownMenuSubTrigger` is the item that opens it, `<button type="button" role="menuitem" aria-haspopup="menu">` with a chevron that points at the submenu. The pointer resting on it opens it after `delay` (default `100` ms), unless `openOnHover` is `false`, or the item was disabled when the pointer arrived or is when the delay ends, such as by a disabled `<fieldset>` around it (an item in a disabled fieldset's first `<legend>` stays enabled, as the browser has it); a click, Enter, Space and the arrow that points at the submenu open it at its first item, and the other arrow closes it. It takes `inset` and `closeDelay` too. `DropdownMenuSubContent` is a `DropdownMenuContent` beside the item, on `'inline-end'` with shadcn's offsets, so in right-to-left text it opens to the left.
+
+`DropdownMenuPortal` is shadcn's portal part. The menu already shows in the top layer, so it renders its children where they are.
 
 ### `DropdownMenuRadioGroup` and `DropdownMenuRadioItem`
 
@@ -134,7 +149,7 @@ Use native markup, as the Data Table's row actions do: a `<div role="group" aria
 | `DropdownMenuValueChangeEvent` (`dropdownMenuValueChangeType`) | the radio group, before another choice is chosen | Yes | keeps the current choice and the menu open |
 | `DropdownMenuCheckedChangeEvent` (`dropdownMenuCheckedChangeType`) | the option, before it turns on or off | Yes | keeps its current state |
 
-Each has `cause`, the event that asked. `DropdownMenuOpenChangeEvent` has `open`, the next state, and `reason`: `'trigger-press'`, `'item-press'`, `'list-navigation'` (an arrow key), `'escape-key'`, `'outside-press'`, `'focus-out'` (Tab or focus leaving) or `'trigger-removed'`. `DropdownMenuValueChangeEvent` has `value`, and `DropdownMenuCheckedChangeEvent` `checked`, the next state.
+Each has `cause`, the event that asked. `DropdownMenuOpenChangeEvent` has `open`, the next state, and `reason`: `'trigger-press'`, `'item-press'`, `'list-navigation'` (an arrow key), `'escape-key'`, `'outside-press'`, `'focus-out'` (Tab or focus leaving) `'trigger-hover'` (a submenu or a menubar menu under the pointer), `'sibling-open'` (another menubar menu opens), `'sibling-close-refused'` (a menubar menu stays closed because the open one refused to close), `'parent-dismissed'` (the menu around a submenu closed) or `'trigger-removed'`. `DropdownMenuValueChangeEvent` has `value`, and `DropdownMenuCheckedChangeEvent` `checked`, the next state.
 
 ```tsx
 <DropdownMenuContent mix={on(dropdownMenuOpenChangeType, (event) => { open = event.open; handle.update() })}>
@@ -142,7 +157,7 @@ Each has `cause`, the event that asked. `DropdownMenuOpenChangeEvent` has `open`
 
 ### Also exported
 
-The types `DropdownMenuProps`, `DropdownMenuContentProps`, `DropdownMenuItemProps`, `DropdownMenuCheckboxItemProps`, `DropdownMenuRadioGroupProps`, `DropdownMenuRadioItemProps`, `DropdownMenuOpenChangeReason` and `CollisionAvoidance`.
+The types `DropdownMenuProps`, `DropdownMenuContentProps`, `DropdownMenuItemProps`, `DropdownMenuLinkItemProps`, `DropdownMenuCheckboxItemProps`, `DropdownMenuRadioGroupProps`, `DropdownMenuRadioItemProps`, `DropdownMenuLabelProps`, `DropdownMenuSubProps`, `DropdownMenuSubTriggerProps`, `DropdownMenuSubContentProps`, `DropdownMenuOpenChangeReason` and `CollisionAvoidance`. `MenuRoot`, `useMenu`, `menuOfTrigger` and their types are the engine Context Menu and Menubar build on; an app doesn't need them.
 
 ## Composition
 
@@ -162,10 +177,11 @@ The types `DropdownMenuProps`, `DropdownMenuContentProps`, `DropdownMenuItemProp
 | `DropdownMenu` on Base UI's `Menu.Root` | `DropdownMenu` | |
 | Root `open`, `defaultOpen`, `modal` | Same | Base UI's default: modal. The arrows always loop |
 | Root `onOpenChange` | `DropdownMenuOpenChangeEvent` on the content | Cancelable, like `eventDetails.cancel()` |
-| Root `loopFocus`, `disabled`, `orientation`, `highlightItemOnHover`, `actionsRef`, `onOpenChangeComplete`, `handle`, `triggerId` | Not ported | A vertical menu with one trigger that loops, focused under the pointer; no exit animation to wait for |
+| Root `disabled` | Same | |
+| Root `loopFocus`, `orientation`, `highlightItemOnHover`, `actionsRef`, `onOpenChangeComplete`, `handle`, `triggerId` | Not ported | A vertical menu with one trigger that loops, focused under the pointer; no exit animation to wait for |
 | `DropdownMenuTrigger` on `Menu.Trigger` | `DropdownMenuTrigger` and `dropdownMenuTrigger()` | `dropdownMenuTrigger()` replaces `render` and `nativeButton` |
 | Trigger opens on press and drags to an item | Opens on click | Choosing by releasing the pointer over a choice isn't ported |
-| Trigger `openOnHover`, `delay`, `closeDelay` | Not ported | The menu opens on press |
+| Trigger `openOnHover`, `delay`, `closeDelay` | On `DropdownMenuSubTrigger` only | A root menu opens on press; Menubar opens its menus under the pointer once one is open |
 | Trigger `data-popup-open` | Same | `data-pressed` isn't ported |
 | `DropdownMenuContent` on `Portal`, `Positioner` and `Popup` | `DropdownMenuContent`, a native popover | The top layer replaces the portal and its `container` |
 | Positioner `side`, `align`, `sideOffset`, `alignOffset` | Same, with shadcn's defaults | Offsets are numbers; the offset functions aren't ported |
@@ -177,14 +193,18 @@ The types `DropdownMenuProps`, `DropdownMenuContentProps`, `DropdownMenuItemProp
 | Item `label` | Not ported | Typed letters match the item's text |
 | `Menu.Item`, shadcn's `DropdownMenuItem` with `variant` and `inset` | `DropdownMenuItem` | `onClick` becomes your `on('click', …)`; `preventDefault()` there keeps the menu open, like `eventDetails.cancel()`. `closeOnClick` defaults to `true`. `disabled` is the native attribute, so a disabled item isn't focusable; Base UI keeps it focusable with `aria-disabled` |
 | `Menu.CheckboxItem`, `CheckboxItemIndicator`; shadcn's `DropdownMenuCheckboxItem` | `DropdownMenuCheckboxItem` with its check mark | `onCheckedChange` becomes `DropdownMenuCheckedChangeEvent`, cancelable. `closeOnClick` defaults to `false`, as in Base UI. The indicator isn't a separate part |
-| `Menu.Group`, `GroupLabel`, `Separator`; shadcn's `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuSeparator` | Native markup: `role="group"` with `aria-labelledby`, and `<hr>` | The #21 brief keeps them native; the Data Table's row actions show both |
-| `LinkItem`, `SubmenuRoot`, `SubmenuTrigger`; shadcn's `DropdownMenuPortal`, `DropdownMenuShortcut`, `DropdownMenuSub` | Not ported | No approved example needs them yet |
+| `Menu.Group`, `GroupLabel`, `Separator`; shadcn's `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuSeparator` | `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuSeparator` | The label names its group with `aria-labelledby`; the separator is a `div`, as in Base UI. Native markup, as in the Data Table's row actions, still works |
+| `Menu.LinkItem` | `DropdownMenuLinkItem` | A native `<a>`, which works before the script runs; Space follows it too |
+| shadcn's `DropdownMenuShortcut` | `DropdownMenuShortcut` | |
+| `Menu.SubmenuRoot`, `SubmenuTrigger`; shadcn's `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent` | `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent` | Opens on hover with Base UI's 100 ms delay, a click, Enter, Space or the inward arrow; the pointer's safe path comes from `hover-intent.ts` |
+| shadcn's `DropdownMenuPortal` | `DropdownMenuPortal` | Renders its children in place: the top layer does what the portal did |
 | `Menu.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's menu doesn't draw them; `modal` makes the page inert instead of a backdrop |
 | Classes in `style-mira.css` | Same measures and colors: `text-xs`, `min-h-7`, `rounded-md` choices, `p-1`, `rounded-lg` popup | `ring-1` becomes a border, drawn in `CanvasText` in forced colors, with a `Highlight` outline on the focused choice. Keyboard focus also draws the shared `--ring` outline, which shadcn's `focus:bg-accent` alone doesn't |
 | Fade, zoom and slide in and out | A fade in | A transform would move the box the positioning measures; it closes at once |
 | Examples: With Radio Group, Radio with Icons | `DropdownMenuThemePicker` | A Light, Dark and System picker on an icon button, with icons drawn with `Icon`, that closes on a choice |
 | Actions and checkboxes in use | Table's `TableWithActions`, the Data Table's Columns menu and `PaymentActions` | See [Table](table.md) and [Data Table](data-table.md); `bun run table-examples` shows them |
-| Every other example | Not ported | They show the parts this port leaves out |
+| Examples with groups, shortcuts, submenus and links | Context Menu's and Menubar's examples | `bun run menu-examples` shows them, with the fixture's own Dropdown Menu of these parts |
+| Every other example | Not ported | The theme picker stays the one Dropdown Menu example (#115) |
 
 ## Accessibility checks
 
@@ -203,6 +223,9 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - It stays beside its trigger at both edges of a phone screen, and fits 320px with text at 200%.
 - In right-to-left text it lines up with the trigger's right edge, and the check sits at the left end.
 - axe-core finds no WCAG 2.2 A or AA violation with menus open, in both themes.
+- A submenu opens under the resting pointer after its delay, but not when its item became disabled meanwhile, and with a click, Enter, Space or the inward arrow at its first item; the other arrow and Escape close it with focus back on its item. In right-to-left text it opens to the left, and the arrows swap. Tab from a submenu closes every menu and moves on from the trigger.
+- A group is named by its label; the keys skip labels and separators; Space follows a link item, and following it closes the menu.
+- A disabled menu keeps its trigger disabled and stays closed.
 - It fades in only without reduced motion; its border is `CanvasText` and the focused choice's outline `Highlight` in forced colors.
 
 Not checked, so not claimed:
