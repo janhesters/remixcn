@@ -7,6 +7,7 @@ import {
   checkCliImport,
   checkCliPackage,
   checkImport,
+  checkInventory,
   checkPackageMetadata,
   checkRegistryFiles,
   checkSourceHeader,
@@ -258,6 +259,55 @@ function validCatalog(): Catalog {
   }
 }
 
+/**
+ * The valid catalog with two AI Elements patterns in their own batches: Tool,
+ * and a Toast pattern that installs as ai-toast because the base toast entry
+ * keeps its name.
+ */
+function catalogWithPatterns(): Catalog {
+  let catalog = validCatalog()
+  let pin = catalog.upstream.shadcn.commit
+  let page = `https://github.com/shadcn-ui/ui/blob/${pin}/apps/v4/content/docs/ai-elements/base`
+
+  catalog.aiElements = { index: `${page}/meta.json`, docsPages: 2 }
+  catalog.batches.push(
+    { id: 3, title: 'Tool', description: 'Tool calls.', ticket: '#120' },
+    { id: 4, title: 'AI Toast', description: 'Notifications.', ticket: '#124' },
+  )
+  catalog.patterns = [
+    {
+      name: 'tool',
+      title: 'Tool',
+      kind: 'pattern',
+      batch: 3,
+      source: `${page}/tool.mdx`,
+      docs: 'https://ui.shadcn.com/docs/ai-elements/base/tool',
+      example: `https://github.com/shadcn-ui/ui/blob/${pin}/apps/v4/examples/base/tool-demo.tsx`,
+      dependsOn: ['button'],
+      upstreamImports: ['ai', 'react'],
+      target: 'registry/examples/tool.tsx',
+    },
+    {
+      name: 'ai-toast',
+      title: 'AI Toast',
+      kind: 'pattern',
+      batch: 4,
+      source: `${page}/toast.mdx`,
+      docs: 'https://ui.shadcn.com/docs/ai-elements/base/toast',
+      dependsOn: ['toast', 'tool'],
+      upstreamImports: ['react'],
+      target: 'registry/examples/ai-toast.tsx',
+    },
+  ]
+  return catalog
+}
+
+function pattern(catalog: Catalog, name: string) {
+  let found = catalog.patterns?.find((entry) => entry.name === name)
+  if (!found) throw new Error(`no pattern ${name}`)
+  return found
+}
+
 describe('checkCatalog', () => {
   it('accepts a consistent catalog', () => {
     assert.deepEqual(checkCatalog(validCatalog()), [])
@@ -392,6 +442,144 @@ describe('checkCatalog', () => {
   })
 })
 
+describe('checkCatalog with AI Elements patterns', () => {
+  it('accepts patterns in their own ticketed batches', () => {
+    assert.deepEqual(checkCatalog(catalogWithPatterns()), [])
+  })
+
+  it('requires the AI Elements page at the pinned commit and its docs URL', () => {
+    let catalog = catalogWithPatterns()
+    pattern(catalog, 'tool').source =
+      'https://github.com/shadcn-ui/ui/blob/main/apps/v4/content/docs/ai-elements/base/tool.mdx'
+    pattern(catalog, 'ai-toast').docs = 'https://ui.shadcn.com/docs/components/base/toast'
+    pattern(catalog, 'ai-toast').example =
+      'https://github.com/shadcn-ui/ui/blob/main/apps/v4/examples/base/toast-demo.tsx'
+
+    assert.deepEqual(checkCatalog(catalog), [
+      'tool: source must link apps/v4/content/docs/ai-elements/base/<pattern>.mdx at shadcn commit 96da9cc7f1aa10580a3741664e2a77c721206c00',
+      'ai-toast: docs must link https://ui.shadcn.com/docs/ai-elements/base/toast, the page its source renders',
+      'ai-toast: example must link a file in apps/v4/examples/base at shadcn commit 96da9cc7f1aa10580a3741664e2a77c721206c00',
+    ])
+  })
+
+  it('installs a pattern under its upstream name, or ai-<name> when a base entry has that name', () => {
+    let catalog = catalogWithPatterns()
+    pattern(catalog, 'tool').name = 'ai-tool'
+    pattern(catalog, 'ai-tool').target = 'registry/examples/ai-tool.tsx'
+    pattern(catalog, 'ai-toast').dependsOn = ['toast']
+    assert.deepEqual(checkCatalog(catalog), ['ai-tool: installs as tool, the name of its upstream page'])
+
+    catalog = catalogWithPatterns()
+    pattern(catalog, 'ai-toast').name = 'toast'
+    pattern(catalog, 'toast').target = 'registry/examples/toast.tsx'
+    assert.deepEqual(checkCatalog(catalog), [
+      'toast: installs as ai-toast, so the base toast item keeps its name and install path',
+      'toast: listed more than once',
+    ])
+  })
+
+  it('reports two patterns for one upstream page and a count that misses the AI Elements index', () => {
+    let catalog = catalogWithPatterns()
+    let copy = { ...pattern(catalog, 'tool'), name: 'tools', target: 'registry/examples/tools.tsx' }
+    catalog.patterns?.push(copy)
+
+    assert.deepEqual(checkCatalog(catalog), [
+      'tools: installs as tool, the name of its upstream page',
+      'tools: links the same AI Elements page as tool',
+      'aiElements: 3 patterns, but docsPages says 2',
+    ])
+  })
+
+  it('keeps patterns and base entries in separate batches', () => {
+    let catalog = catalogWithPatterns()
+    catalog.entries[3].batch = 3
+    pattern(catalog, 'tool').batch = 1
+
+    assert.deepEqual(checkCatalog(catalog), [
+      'typography: batch 3 is an AI Elements batch, which holds only patterns',
+      'tool: batch 1 has no ticket; a pattern lands in a ticketed AI Elements batch',
+    ])
+  })
+
+  it('ships a pattern as a recipe in registry/examples, which is its own example', () => {
+    let catalog = catalogWithPatterns()
+    pattern(catalog, 'tool').target = 'registry/ui/tool.tsx'
+    pattern(catalog, 'ai-toast').exampleTarget = 'registry/examples/ai-toast-example.tsx'
+
+    assert.deepEqual(checkCatalog(catalog), [
+      'tool: a pattern belongs at registry/examples/tool.tsx',
+      'ai-toast: only a component names an example; a pattern is its own example',
+    ])
+  })
+
+  it('needs the AI Elements index to count patterns against', () => {
+    let catalog = catalogWithPatterns()
+    delete catalog.aiElements
+
+    assert.deepEqual(checkCatalog(catalog), [
+      'aiElements: needs the pinned index of the AI Elements pages to count the 2 patterns against',
+    ])
+
+    catalog = catalogWithPatterns()
+    if (catalog.aiElements) catalog.aiElements.index = 'https://ui.shadcn.com/docs/ai-elements'
+    assert.deepEqual(checkCatalog(catalog), [
+      'aiElements: index must link apps/v4/content/docs/ai-elements/base/meta.json at shadcn commit 96da9cc7f1aa10580a3741664e2a77c721206c00',
+    ])
+  })
+})
+
+describe('checkInventory', () => {
+  function catalogWithHandover(): Catalog {
+    let catalog = catalogWithPatterns()
+    catalog.handover = {
+      request: 'R-1',
+      date: '2026-11-30',
+      absent: [
+        { name: 'toast', owner: '#12' },
+        { name: 'sonner', owner: '#12', delivered: '#40' },
+      ],
+    }
+    return catalog
+  }
+
+  it('accepts an owner for every unshipped base entry, and a delivering PR for each that shipped since', () => {
+    assert.deepEqual(checkInventory(catalogWithHandover(), ['button', 'sonner', 'typography', 'use-timer']), [])
+  })
+
+  it('reports a base entry that ships nothing and has no owner', () => {
+    assert.deepEqual(checkInventory(catalogWithHandover(), ['sonner', 'typography']), [
+      'button: registry.json has no button item, and handover.absent names no owner for it',
+    ])
+  })
+
+  it('leaves patterns and helpers to their own tickets', () => {
+    assert.deepEqual(checkInventory(catalogWithHandover(), ['button', 'sonner', 'typography']), [])
+  })
+
+  it('keeps the delivered marks in step with registry.json', () => {
+    assert.deepEqual(checkInventory(catalogWithHandover(), ['button', 'toast', 'typography']), [
+      'handover: toast ships now, so it needs the PR that delivered it',
+      'handover: sonner is marked delivered by #40, but registry.json has no sonner item',
+    ])
+  })
+
+  it('names only base entries, once each, with an owner ticket', () => {
+    let catalog = catalogWithHandover()
+    catalog.handover?.absent.push(
+      { name: 'tool', owner: '#120' },
+      { name: 'toast', owner: '#13' },
+      { name: 'typography', owner: 'Table work', delivered: 'soon' },
+    )
+
+    assert.deepEqual(checkInventory(catalog, ['button', 'sonner', 'typography']), [
+      'handover: tool is not a base entry',
+      'handover: toast listed more than once',
+      'handover: typography needs an owner ticket, such as #21',
+      'handover: typography needs the delivering PR, such as #79',
+    ])
+  })
+})
+
 describe('checkRegistryFiles', () => {
   it('accepts files the catalog lists as targets', () => {
     let files = ['registry/ui/button.tsx', 'registry/lib/use-timer.ts', 'registry/ui/button.test.browser.tsx']
@@ -407,6 +595,10 @@ describe('checkRegistryFiles', () => {
     assert.deepEqual(checkRegistryFiles(validCatalog(), ['registry/examples/button-example.tsx']), [
       'registry/examples/button-example.tsx: not a target in registry/catalog.json',
     ])
+  })
+
+  it("accepts a pattern's file", () => {
+    assert.deepEqual(checkRegistryFiles(catalogWithPatterns(), ['registry/examples/tool.tsx']), [])
   })
 
   it('reports registry files without a catalog entry', () => {

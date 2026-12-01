@@ -6,7 +6,7 @@ A list of lines for the steps an agent takes, such as calling a tool, reading a 
 - Examples: `registry/examples/trace-example.tsx`. Run them with `bun run trace-examples` (http://localhost:4429/).
 - Upstream: shadcn/ui [`trace.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/trace.tsx), its Trace classes in `apps/v4/registry/styles/style-vega.css`, and its [docs](https://ui.shadcn.com/docs/components/base/trace).
 
-Use Trace for the steps, [Message](message.md) for the reply, and [Marker](marker.md) for notes and dividers between turns. The AI Elements patterns built on Trace, such as Plan, Queue or Tool, aren't part of this port (C-978).
+Use Trace for the steps, [Message](message.md) for the reply, and [Marker](marker.md) for notes and dividers between turns. The AI Elements patterns built on Trace, such as Plan, Queue or Tool, are catalog patterns of their own (R-1154).
 
 ## Usage
 

@@ -175,9 +175,10 @@ export function buildRegistryFolder(build: RegistryBuild): string[] {
     typeof catalog.namespace !== 'string' ||
     typeof catalog.homepage !== 'string' ||
     !Array.isArray(catalog.entries) ||
-    !Array.isArray(catalog.helpers)
+    !Array.isArray(catalog.helpers) ||
+    (catalog.patterns !== undefined && !Array.isArray(catalog.patterns))
   ) {
-    fail(['registry/catalog.json needs a namespace, a homepage, entries and helpers'])
+    fail(['registry/catalog.json needs a namespace, a homepage, entries and helpers, and patterns as a list if any'])
   }
 
   let inputProblems = (build.checkInput ?? checkRegistryShape)(registry)

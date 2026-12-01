@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { checkCatalog, checkPackageMetadata, homepage, seoPhrase } from '../scripts/contracts.ts'
+import { checkCatalog, checkInventory, checkPackageMetadata, homepage, seoPhrase } from '../scripts/contracts.ts'
 import type { Catalog } from '../scripts/contracts.ts'
 import { listPackageFiles, listWorkspaceFiles } from '../scripts/workspace.ts'
 
@@ -162,12 +162,73 @@ describe('catalog', () => {
     assert.ok(sonner?.dependsOn.includes('toast'))
   })
 
-  it('leaves AI Elements patterns and Blocks out of the first release', () => {
+  it('leaves Blocks out of the release', () => {
     assert.deepEqual(
       catalog.outOfScope.map((item) => item.name),
-      ['AI Elements patterns', 'Blocks'],
+      ['Blocks'],
     )
     assert.ok(!catalog.entries.some((entry) => /\/(blocks|ai-elements)\//.test(entry.source)))
+  })
+
+  it('lists the 21 AI Elements patterns apart from the 67 base entries, each with its ticket', () => {
+    let tickets = new Map(catalog.batches.map((batch) => [batch.id, batch.ticket]))
+    let patterns = Object.fromEntries((catalog.patterns ?? []).map((entry) => [entry.name, tickets.get(entry.batch)]))
+
+    assert.equal(catalog.entries.length, 67)
+    assert.deepEqual(patterns, {
+      'chain-of-thought': '#118',
+      reasoning: '#118',
+      plan: '#118',
+      task: '#119',
+      queue: '#119',
+      subagent: '#119',
+      tool: '#120',
+      confirmation: '#120',
+      'stack-trace': '#120',
+      terminal: '#121',
+      'test-results': '#121',
+      sources: '#122',
+      'inline-citation': '#122',
+      'file-tree': '#122',
+      context: '#123',
+      'model-selector': '#123',
+      'prompt-input': '#123',
+      'ai-message': '#124',
+      checkpoint: '#124',
+      suggestion: '#124',
+      chat: '#125',
+    })
+  })
+
+  it('installs the Message pattern as ai-message, so the base message item keeps its name', () => {
+    let message = catalog.patterns?.find((entry) => entry.name === 'ai-message')
+
+    assert.equal(message?.docs, 'https://ui.shadcn.com/docs/ai-elements/base/message')
+    assert.equal(catalog.entries.find((entry) => entry.name === 'message')?.target, 'registry/ui/message.tsx')
+  })
+
+  it('names an owner for each base entry absent at handover, and ships every other one', () => {
+    let registry = readJson('registry.json') as { items: Array<{ name: string }> }
+
+    assert.deepEqual(
+      catalog.handover?.absent.map(({ name, owner }) => [name, owner]),
+      [
+        ['chart', '#22'],
+        ['combobox', '#18'],
+        ['context-menu', '#16'],
+        ['data-table', '#21'],
+        ['menubar', '#16'],
+        ['navigation-menu', '#16'],
+        ['table', '#21'],
+      ],
+    )
+    assert.deepEqual(
+      checkInventory(
+        catalog,
+        registry.items.map((item) => item.name),
+      ),
+      [],
+    )
   })
 })
 
@@ -175,7 +236,17 @@ describe('contributor docs and credits', () => {
   it('records the contracts and each accepted card decision', () => {
     let agents = read('AGENTS.md')
 
-    for (let fact of ['C-976', 'C-977', 'C-978', 'C-979', 'C-980', 'C-981', '#remixcn/ui/', '#remixcn/lib/']) {
+    for (let fact of [
+      'C-976',
+      'C-977',
+      'C-978',
+      'C-979',
+      'C-980',
+      'C-981',
+      'R-1154',
+      '#remixcn/ui/',
+      '#remixcn/lib/',
+    ]) {
       assert.ok(agents.includes(fact), fact)
     }
     assert.ok(agents.includes('node_modules/remix/INDEX.md'))

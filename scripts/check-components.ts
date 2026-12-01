@@ -4,9 +4,11 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import {
+  catalogItems,
   checkBrowserPackage,
   checkCatalog,
   checkImport,
+  checkInventory,
   checkRegistryFiles,
   checkSourceHeader,
   findCssImports,
@@ -51,6 +53,10 @@ function checkSource(file: string, imports: Map<string, string[]>, allowRelative
 }
 
 let catalog = JSON.parse(readFileSync(join(root, 'registry/catalog.json'), 'utf8')) as Catalog
+let registryPath = join(root, 'registry.json')
+let shipped = existsSync(registryPath)
+  ? (JSON.parse(readFileSync(registryPath, 'utf8')) as { items: Array<{ name: string }> }).items.map(({ name }) => name)
+  : undefined
 let registryFiles = ['registry/ui', 'registry/lib', 'registry/examples'].flatMap(listSource)
 let docsFiles = listSource('apps/docs').filter((file) => file.includes('/public/'))
 let imports = readScriptImports(
@@ -60,7 +66,7 @@ let imports = readScriptImports(
 
 // A component's example file names its title as "<title> examples".
 function headerTitle(file: string): string | undefined {
-  for (let item of [...catalog.entries, ...catalog.helpers]) {
+  for (let item of catalogItems(catalog)) {
     if (item.target === file) return item.title
     if (item.exampleTarget === file) return `${item.title} examples`
   }
@@ -75,6 +81,7 @@ function checkHeader(file: string): string[] {
 
 let problems = [
   ...checkCatalog(catalog).map((problem) => `registry/catalog.json: ${problem}`),
+  ...(shipped ? checkInventory(catalog, shipped) : []).map((problem) => `registry/catalog.json: ${problem}`),
   ...checkRegistryFiles(catalog, registryFiles),
   ...registryFiles.flatMap(checkHeader),
   ...registryFiles.flatMap((file) => checkSource(file, imports, false)),
@@ -94,8 +101,11 @@ if (problems.length > 0) {
 } else {
   let entries = catalog.entries.length
   let helpers = catalog.helpers.length
+  let patterns = catalog.patterns?.length ?? 0
   let batches = catalog.batches.length
   let files = registryFiles.length + docsFiles.length
-  process.stdout.write(`✓ registry/catalog.json: ${entries} entries and ${helpers} helpers in ${batches} batches\n`)
+  process.stdout.write(
+    `✓ registry/catalog.json: ${entries} entries, ${helpers} helpers and ${patterns} AI Elements patterns in ${batches} batches\n`,
+  )
   process.stdout.write(`✓ ${files} browser-reachable files import only remix/component and #remixcn aliases\n`)
 }

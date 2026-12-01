@@ -42,7 +42,7 @@ export interface Registry {
 export interface CatalogItem {
   name: string
   title: string
-  kind: 'component' | 'recipe' | 'helper'
+  kind: 'component' | 'recipe' | 'helper' | 'pattern'
   source: string
   target: string
 }
@@ -52,6 +52,12 @@ export interface Catalog {
   homepage: string
   entries: CatalogItem[]
   helpers: CatalogItem[]
+  /** AI Elements patterns, which ship as recipes. */
+  patterns?: CatalogItem[]
+}
+
+function catalogItems(catalog: Catalog): CatalogItem[] {
+  return [...catalog.entries, ...catalog.helpers, ...(catalog.patterns ?? [])]
 }
 
 export interface RegistrySource {
@@ -127,6 +133,7 @@ function expectedFileType(path: string) {
 function expectedItemType(entry: CatalogItem) {
   if (entry.kind === 'component') return { type: 'registry:ui', kind: 'catalog component' }
   if (entry.kind === 'recipe') return { type: 'registry:component', kind: 'catalog recipe' }
+  if (entry.kind === 'pattern') return { type: 'registry:component', kind: 'catalog pattern' }
   return entry.target.endsWith('.css')
     ? { type: 'registry:style', kind: 'catalog helper written in CSS' }
     : { type: 'registry:lib', kind: 'catalog helper written in TypeScript' }
@@ -265,7 +272,7 @@ function checkCatalogEntry(item: RegistryItem, entry: CatalogItem | undefined): 
 function checkItem(item: RegistryItem, source: RegistrySource, owners: Map<string, string>): string[] {
   let problems: string[] = []
   let names = new Set(source.registry.items.map((entry) => entry.name))
-  let catalog = new Map([...source.catalog.entries, ...source.catalog.helpers].map((entry) => [entry.name, entry]))
+  let catalog = new Map(catalogItems(source.catalog).map((entry) => [entry.name, entry]))
 
   if (!itemName.test(item.name)) problems.push(`${item.name}: item names are lowercase words joined by hyphens`)
   if (item.name === 'registry') problems.push('registry: the index is registry.json, so no item may take this name')
@@ -400,7 +407,7 @@ function toJson(value: unknown) {
  */
 export function buildRegistry(source: RegistrySource, options: { remix: string }): Map<string, string> {
   let { registry, catalog } = source
-  let sources = new Map([...catalog.entries, ...catalog.helpers].map((entry) => [entry.name, entry.source]))
+  let sources = new Map(catalogItems(catalog).map((entry) => [entry.name, entry.source]))
   let items = [...registry.items].sort((left, right) => (left.name < right.name ? -1 : 1))
 
   let payloads = items.map((item) => {

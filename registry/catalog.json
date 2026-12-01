@@ -42,10 +42,17 @@
     ],
     "note": "The 64 files in apps/v4/registry/bases/base/ui and the 66 Base pages of the Components docs agree except for these lists. Sonner has a source file but its docs page redirects to Toast. _registry.ts lists form with no file and no docs page, so it is not an entry."
   },
+  "aiElements": {
+    "index": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/meta.json",
+    "docsPages": 21,
+    "note": "The 21 Base pages that apps/v4/content/docs/ai-elements/base/meta.json lists at the shadcn commit. Each pattern composes base entries and ships as a registry:component recipe in registry/examples, so the installer and MCP server need nothing new. Its source links its page, and its example the page's demo in apps/v4/examples/base. Message installs as ai-message, so the base message item keeps its name. R-1154 adds the patterns that Jan's C-978 answer had left out of the first release; Blocks stay out. A pattern ships once its batch's ticket adds it to registry.json."
+  },
   "upstreamImportNotes": {
     "cn": "shadcn's class-name helper (clsx and tailwind-merge) for Tailwind classes.",
     "icon-placeholder": "shadcn's stand-in for the icon library a project picks.",
-    "react": "Listed where a file imports it. Every upstream component renders with React."
+    "react": "Listed where a file imports it. Every upstream component renders with React.",
+    "ai": "The AI SDK, which upstream's AI Elements demos use for the chat state and streamed parts. Patterns take the caller's data and callbacks instead.",
+    "@ai-sdk/react": "The AI SDK's React hooks, such as useChat, in upstream's AI Elements demos."
   },
   "batches": [
     {
@@ -87,13 +94,57 @@
       "id": 8,
       "title": "Messages, code and traces",
       "description": "The newer message, attachment, questionnaire, trace and code block components."
+    },
+    {
+      "id": 9,
+      "title": "Chain of Thought, Reasoning and Plan",
+      "description": "Trace patterns for how an agent thinks: grouped steps, streamed reasoning and plan progress.",
+      "ticket": "#118"
+    },
+    {
+      "id": 10,
+      "title": "Task, Queue and Subagent",
+      "description": "Trace patterns for work in progress: task steps, pending and finished queue items, and nested subagent runs.",
+      "ticket": "#119"
+    },
+    {
+      "id": 11,
+      "title": "Tool, Confirmation and Stack Trace",
+      "description": "Tool calls from input to output, approvals before a tool runs, and readable stack frames.",
+      "ticket": "#120"
+    },
+    {
+      "id": 12,
+      "title": "Terminal and Test Results",
+      "description": "Streamed command output and grouped test suites on Code Block.",
+      "ticket": "#121"
+    },
+    {
+      "id": 13,
+      "title": "Sources, Inline Citation and File Tree",
+      "description": "Where an answer comes from, citations inside its text, and a tree of files.",
+      "ticket": "#122"
+    },
+    {
+      "id": 14,
+      "title": "Context, Model Selector and Prompt Input",
+      "description": "The composer: context window use, the model choice, and the prompt with its attachments.",
+      "ticket": "#123"
+    },
+    {
+      "id": 15,
+      "title": "AI Message, Checkpoint and Suggestion",
+      "description": "Reply turns with their actions, points to return to, and suggested prompts.",
+      "ticket": "#124"
+    },
+    {
+      "id": 16,
+      "title": "Chat",
+      "description": "The thread: messages, the composer and suggestions in a Message Scroller.",
+      "ticket": "#125"
     }
   ],
   "outOfScope": [
-    {
-      "name": "AI Elements patterns",
-      "reason": "Outside the first release (Jan's C-978 answer)."
-    },
     {
       "name": "Blocks",
       "reason": "Outside the first release (Jan's C-978 answer)."
@@ -1568,8 +1619,13 @@
       "batch": 1,
       "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/components/theme-provider.tsx",
       "behavior": "https://github.com/pacocoursey/next-themes/blob/3a43743798db3008a0fc59e8bcc9d6e1bb5d4752/next-themes/src/script.ts",
-      "dependsOn": ["theme"],
-      "upstreamImports": ["react", "next-themes"],
+      "dependsOn": [
+        "theme"
+      ],
+      "upstreamImports": [
+        "react",
+        "next-themes"
+      ],
       "target": "registry/lib/theme-keeper.ts",
       "note": "Replaces shadcn's next-themes ThemeProvider: a head bootstrap that applies a saved Light or Dark choice before the first paint, and a keeper that reads, sets and keeps the choice on <html> through in-place document updates. System clears data-theme, so theme.css follows the device."
     },
@@ -1744,5 +1800,437 @@
       "target": "registry/lib/civil-date.ts",
       "note": "Replaces the date-fns arithmetic behind react-day-picker: YYYY-MM-DD days counted in the Gregorian calendar with integers, so no Date parses a string and no host time zone moves a day. Labels, weekday order and digits come from Intl."
     }
-  ]
+  ],
+  "patterns": [
+    {
+      "name": "chain-of-thought",
+      "title": "Chain of Thought",
+      "kind": "pattern",
+      "batch": 9,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/chain-of-thought.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/chain-of-thought",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/chain-of-thought-demo.tsx",
+      "dependsOn": [
+        "trace",
+        "code-block",
+        "badge"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react",
+        "react"
+      ],
+      "target": "registry/examples/chain-of-thought.tsx"
+    },
+    {
+      "name": "reasoning",
+      "title": "Reasoning",
+      "kind": "pattern",
+      "batch": 9,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/reasoning.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/reasoning",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/reasoning-demo.tsx",
+      "dependsOn": [
+        "trace"
+      ],
+      "upstreamImports": [
+        "@ai-sdk/react",
+        "react"
+      ],
+      "target": "registry/examples/reasoning.tsx"
+    },
+    {
+      "name": "plan",
+      "title": "Plan",
+      "kind": "pattern",
+      "batch": 9,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/plan.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/plan",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/plan-demo.tsx",
+      "dependsOn": [
+        "trace"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react"
+      ],
+      "target": "registry/examples/plan.tsx"
+    },
+    {
+      "name": "task",
+      "title": "Task",
+      "kind": "pattern",
+      "batch": 10,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/task.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/task",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/task-demo.tsx",
+      "dependsOn": [
+        "trace"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react",
+        "react"
+      ],
+      "target": "registry/examples/task.tsx"
+    },
+    {
+      "name": "queue",
+      "title": "Queue",
+      "kind": "pattern",
+      "batch": 10,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/queue.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/queue",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/queue-demo.tsx",
+      "dependsOn": [
+        "trace"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react"
+      ],
+      "target": "registry/examples/queue.tsx"
+    },
+    {
+      "name": "subagent",
+      "title": "Subagent",
+      "kind": "pattern",
+      "batch": 10,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/subagent.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/subagent",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/subagent-demo.tsx",
+      "dependsOn": [
+        "trace",
+        "code-block",
+        "badge"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react",
+        "react"
+      ],
+      "target": "registry/examples/subagent.tsx"
+    },
+    {
+      "name": "tool",
+      "title": "Tool",
+      "kind": "pattern",
+      "batch": 11,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/tool.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/tool",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/tool-demo.tsx",
+      "dependsOn": [
+        "trace",
+        "code-block"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react"
+      ],
+      "target": "registry/examples/tool.tsx"
+    },
+    {
+      "name": "confirmation",
+      "title": "Confirmation",
+      "kind": "pattern",
+      "batch": 11,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/confirmation.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/confirmation",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/confirmation-demo.tsx",
+      "dependsOn": [
+        "item",
+        "button"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react",
+        "react"
+      ],
+      "target": "registry/examples/confirmation.tsx"
+    },
+    {
+      "name": "stack-trace",
+      "title": "Stack Trace",
+      "kind": "pattern",
+      "batch": 11,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/stack-trace.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/stack-trace",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/stack-trace-demo.tsx",
+      "dependsOn": [
+        "trace",
+        "code-block"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react"
+      ],
+      "target": "registry/examples/stack-trace.tsx"
+    },
+    {
+      "name": "terminal",
+      "title": "Terminal",
+      "kind": "pattern",
+      "batch": 12,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/terminal.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/terminal",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/terminal-demo.tsx",
+      "dependsOn": [
+        "trace",
+        "code-block"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react",
+        "react"
+      ],
+      "target": "registry/examples/terminal.tsx"
+    },
+    {
+      "name": "test-results",
+      "title": "Test Results",
+      "kind": "pattern",
+      "batch": 12,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/test-results.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/test-results",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/test-results-demo.tsx",
+      "dependsOn": [
+        "trace",
+        "code-block"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react"
+      ],
+      "target": "registry/examples/test-results.tsx"
+    },
+    {
+      "name": "sources",
+      "title": "Sources",
+      "kind": "pattern",
+      "batch": 13,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/sources.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/sources",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/sources-demo.tsx",
+      "dependsOn": [
+        "trace"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react"
+      ],
+      "target": "registry/examples/sources.tsx"
+    },
+    {
+      "name": "inline-citation",
+      "title": "Inline Citation",
+      "kind": "pattern",
+      "batch": 13,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/inline-citation.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/inline-citation",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/inline-citation-demo.tsx",
+      "dependsOn": [
+        "hover-card",
+        "button"
+      ],
+      "upstreamImports": [],
+      "target": "registry/examples/inline-citation.tsx"
+    },
+    {
+      "name": "file-tree",
+      "title": "File Tree",
+      "kind": "pattern",
+      "batch": 13,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/file-tree.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/file-tree",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/file-tree-demo.tsx",
+      "dependsOn": [
+        "collapsible",
+        "button"
+      ],
+      "upstreamImports": [
+        "lucide-react",
+        "react"
+      ],
+      "target": "registry/examples/file-tree.tsx"
+    },
+    {
+      "name": "context",
+      "title": "Context",
+      "kind": "pattern",
+      "batch": 14,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/context.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/context",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/context-demo.tsx",
+      "dependsOn": [
+        "hover-card",
+        "progress"
+      ],
+      "upstreamImports": [],
+      "target": "registry/examples/context.tsx"
+    },
+    {
+      "name": "model-selector",
+      "title": "Model Selector",
+      "kind": "pattern",
+      "batch": 14,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/model-selector.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/model-selector",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/model-selector-demo.tsx",
+      "dependsOn": [
+        "dropdown-menu",
+        "input-group"
+      ],
+      "upstreamImports": [
+        "lucide-react",
+        "react"
+      ],
+      "target": "registry/examples/model-selector.tsx"
+    },
+    {
+      "name": "prompt-input",
+      "title": "Prompt Input",
+      "kind": "pattern",
+      "batch": 14,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/prompt-input.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/prompt-input",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/prompt-input-demo.tsx",
+      "dependsOn": [
+        "input-group",
+        "attachment",
+        "dropdown-menu"
+      ],
+      "upstreamImports": [
+        "lucide-react",
+        "react"
+      ],
+      "target": "registry/examples/prompt-input.tsx"
+    },
+    {
+      "name": "ai-message",
+      "title": "AI Message",
+      "kind": "pattern",
+      "batch": 15,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/message.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/message",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/message-demo.tsx",
+      "dependsOn": [
+        "message",
+        "bubble",
+        "tooltip"
+      ],
+      "upstreamImports": [],
+      "target": "registry/examples/ai-message.tsx",
+      "note": "Upstream's Message pattern. It installs as ai-message, so the base message item keeps its name and install path."
+    },
+    {
+      "name": "checkpoint",
+      "title": "Checkpoint",
+      "kind": "pattern",
+      "batch": 15,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/checkpoint.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/checkpoint",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/checkpoint-demo.tsx",
+      "dependsOn": [
+        "marker",
+        "button"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "react"
+      ],
+      "target": "registry/examples/checkpoint.tsx"
+    },
+    {
+      "name": "suggestion",
+      "title": "Suggestion",
+      "kind": "pattern",
+      "batch": 15,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/suggestion.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/suggestion",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/suggestion-demo.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "upstreamImports": [
+        "lucide-react",
+        "react"
+      ],
+      "target": "registry/examples/suggestion.tsx"
+    },
+    {
+      "name": "chat",
+      "title": "Chat",
+      "kind": "pattern",
+      "batch": 16,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/chat.mdx",
+      "docs": "https://ui.shadcn.com/docs/ai-elements/base/chat",
+      "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/chat-demo.tsx",
+      "dependsOn": [
+        "message-scroller",
+        "message",
+        "bubble",
+        "input-group",
+        "ai-message",
+        "prompt-input",
+        "suggestion"
+      ],
+      "upstreamImports": [
+        "ai",
+        "@ai-sdk/react",
+        "lucide-react",
+        "motion",
+        "react"
+      ],
+      "target": "registry/examples/chat.tsx",
+      "note": "Composes the AI Message, Prompt Input and Suggestion patterns in a Message Scroller, as #125 decides; upstream builds it from Message Scroller, Message, Bubble and Input Group."
+    }
+  ],
+  "handover": {
+    "request": "R-1154",
+    "date": "2026-11-30",
+    "note": "The base entries registry.json lacked when RemixCN moved to the DealBill team, each with the ticket that owns its payload. A catalog entry alone installs nothing. An entry that ships since names the PR that delivered it.",
+    "absent": [
+      {
+        "name": "chart",
+        "owner": "#22"
+      },
+      {
+        "name": "combobox",
+        "owner": "#18",
+        "delivered": "#79"
+      },
+      {
+        "name": "context-menu",
+        "owner": "#16"
+      },
+      {
+        "name": "data-table",
+        "owner": "#21"
+      },
+      {
+        "name": "menubar",
+        "owner": "#16"
+      },
+      {
+        "name": "navigation-menu",
+        "owner": "#16"
+      },
+      {
+        "name": "table",
+        "owner": "#21"
+      }
+    ]
+  }
 }
