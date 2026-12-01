@@ -1,0 +1,716 @@
+import { on } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
+import { renderToString } from 'remix/component/server'
+import { render } from 'remix/component/test'
+import * as assert from 'remix/assert'
+import { describe, it } from 'remix/test'
+import type { TestContext } from 'remix/test'
+
+import {
+  DataTable,
+  DataTableChangeEvent,
+  dataTableChangeType,
+  DataTableControlled,
+  DataTableDemo,
+  DataTableServer,
+  defaultDataTableState,
+  paymentColumns,
+  payments,
+} from './data-table.tsx'
+import type { DataTableChange, DataTableState, Payment } from './data-table.tsx'
+
+const tokens = { '--spacing': '4px' }
+
+function mount(t: TestContext, node: RemixNode) {
+  let result = render(<div style={tokens}>{node}</div>)
+  t.after(result.cleanup)
+  // A link the table doesn't take over would leave the test page.
+  let unhandled: string[] = []
+  let guard = (event: MouseEvent) => {
+    let link = (event.target as Element).closest?.('a[href]')
+    if (link && !event.defaultPrevented) {
+      event.preventDefault()
+      unhandled.push(link.getAttribute('href') ?? '')
+    }
+  }
+  document.addEventListener('click', guard)
+  t.after(() => document.removeEventListener('click', guard))
+  return { ...result, unhandled }
+}
+
+const frames = () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)))
+
+function rowIds(container: HTMLElement) {
+  return [...container.querySelectorAll('tr[data-row-id]')].map((row) => row.getAttribute('data-row-id'))
+}
+
+function checkbox(container: HTMLElement, label: string) {
+  let found = container.querySelector<HTMLInputElement>(`input[type="checkbox"][aria-label="${label}"]`)
+  assert.ok(found, `no checkbox "${label}"`)
+  return found
+}
+
+function text(container: HTMLElement, slot: string) {
+  return container.querySelector(`[data-slot="${slot}"]`)?.textContent ?? ''
+}
+
+function type(input: HTMLInputElement, value: string) {
+  input.focus()
+  input.value = value
+  input.dispatchEvent(new Event('input', { bubbles: true }))
+}
+
+function payment(id: string, email: string, amount: number): Payment {
+  return { id, email, amount, status: 'success' }
+}
+
+const many = Array.from({ length: 12 }, (_, index) =>
+  payment(`p${index + 1}`, `user${String(index + 1).padStart(2, '0')}@example.com`, 100 + index),
+)
+
+function menuItem(container: ParentNode, name: string) {
+  let found = [...container.querySelectorAll<HTMLElement>('[role="menuitem"], [role="menuitemcheckbox"]')].find(
+    (element) => element.textContent?.trim() === name,
+  )
+  assert.ok(found, `no item ${name}`)
+  return found
+}
+
+function menuOf(trigger: Element) {
+  let content = document.getElementById(trigger.getAttribute('aria-controls') ?? '')
+  assert.ok(content, 'no menu for the trigger')
+  return content
+}
+
+const isOpen = (content: Element) => content.matches(':popover-open')
+
+// A clipboard that records what it was asked to write and answers when the test says.
+function fakeClipboard(t: TestContext) {
+  let writes: string[] = []
+  let answers: Array<{ resolve: () => void; reject: (error: Error) => void }> = []
+  Object.defineProperty(navigator, 'clipboard', {
+    configurable: true,
+    value: {
+      writeText: (text: string) => {
+        writes.push(text)
+        return new Promise<void>((resolve, reject) => answers.push({ resolve, reject }))
+      },
+    },
+  })
+  t.after(() => void Reflect.deleteProperty(navigator, 'clipboard'))
+  return {
+    writes,
+    allow: () => answers.shift()!.resolve(),
+    deny: () => answers.shift()!.reject(new DOMException('Write permission denied.', 'NotAllowedError')),
+  }
+}
+
+async function openActions(container: HTMLElement, email: string) {
+  let trigger = container.querySelector<HTMLButtonElement>(`button[aria-label="Actions for ${email}"]`)!
+  trigger.focus()
+  trigger.click()
+  await frames()
+  let content = menuOf(trigger)
+  assert.ok(isOpen(content))
+  return { trigger, content }
+}
+
+function Uncontrolled(handle: Handle<{ rows?: Payment[]; defaultState?: Partial<DataTableState> }>) {
+  let columns = paymentColumns()
+  return () => (
+    <DataTable
+      caption="Payments"
+      rows={handle.props.rows ?? payments}
+      columns={columns}
+      getRowId={(row) => row.id}
+      selectable
+      filterColumn="email"
+      pageSizes={[2, 5, 10]}
+      columnsMenu
+      defaultState={handle.props.defaultState}
+    />
+  )
+}
+
+// Keeps the whole state, records each change, and declines the changes `decline` names.
+function Controlled(
+  handle: Handle<{
+    rows: Payment[]
+    start?: Partial<DataTableState>
+    decline?: DataTableChange[]
+    log: DataTableChangeEvent[]
+  }>,
+) {
+  let state: DataTableState = { ...defaultDataTableState, ...handle.props.start }
+  let columns = paymentColumns()
+
+  return () => (
+    <DataTable
+      caption="Controlled payments"
+      rows={handle.props.rows}
+      columns={columns}
+      getRowId={(row) => row.id}
+      selectable
+      filterColumn="email"
+      pageSizes={[2, 5, 10]}
+      columnsMenu
+      state={state}
+      mix={on(dataTableChangeType, (event) => {
+        handle.props.log.push(event)
+        if (handle.props.decline?.includes(event.change)) {
+          event.preventDefault()
+          return
+        }
+        state = event.state
+        void handle.update()
+      })}
+    />
+  )
+}
+
+describe('Data Table in the browser', () => {
+  it('turns its controls on once it runs, without the note that says they need the script', async (t) => {
+    let { container } = mount(t, <Uncontrolled />)
+    await frames()
+
+    assert.equal(container.querySelector('[data-slot="data-table-pending"]'), null)
+    assert.equal(container.querySelectorAll('button:disabled, input:disabled, select:disabled').length, 0)
+    assert.ok(container.querySelector('[data-slot="data-table"][data-running]'))
+  })
+
+  it('hydrates the server HTML in place and keeps its rows and order', async (t) => {
+    let node = (
+      <Uncontrolled rows={many} defaultState={{ pageSize: 5, sort: { column: 'amount', direction: 'descending' } }} />
+    )
+    let container = document.createElement('div')
+    document.body.append(container)
+    t.after(() => container.remove())
+    container.innerHTML = (await renderToString(node)).replace(/<head>[\s\S]*?<\/head>/, '')
+    let serverRows = [...container.querySelectorAll('tr[data-row-id]')]
+
+    let result = render(node, { container })
+    t.after(result.cleanup)
+    await frames()
+
+    assert.deepEqual(rowIds(container), ['p12', 'p11', 'p10', 'p9', 'p8'])
+    assert.equal(container.querySelectorAll('[data-slot="data-table"]').length, 1)
+    assert.ok(
+      serverRows.every((row) => row.isConnected),
+      'hydration replaced the server rows',
+    )
+    assert.equal(container.querySelector('[data-slot="data-table-pending"]'), null)
+  })
+
+  it('sorts from a header button, says the order with aria-sort, and keeps focus on the button', async (t) => {
+    let { container } = mount(t, <Uncontrolled />)
+    await frames()
+    let amount = container.querySelector<HTMLButtonElement>('button[data-sort="amount"]')!
+    amount.focus()
+
+    amount.click()
+    await frames()
+    assert.deepEqual(rowIds(container), ['3u1reuv4', 'm5gr84i9', 'bhqecj4p', 'derv1ws0', '5kma53ae'])
+    assert.equal(container.querySelector('th[data-column="amount"]')!.getAttribute('aria-sort'), 'ascending')
+    assert.equal(document.activeElement, amount)
+
+    amount.click()
+    await frames()
+    assert.deepEqual(rowIds(container), ['5kma53ae', 'derv1ws0', 'bhqecj4p', 'm5gr84i9', '3u1reuv4'])
+    assert.equal(container.querySelector('th[data-column="amount"]')!.getAttribute('aria-sort'), 'descending')
+
+    container.querySelector<HTMLButtonElement>('button[data-sort="email"]')!.click()
+    await frames()
+    assert.equal(container.querySelector('th[data-column="amount"]')!.hasAttribute('aria-sort'), false)
+    assert.equal(container.querySelector('th[data-column="email"]')!.getAttribute('aria-sort'), 'ascending')
+    assert.deepEqual(rowIds(container), ['3u1reuv4', 'bhqecj4p', 'm5gr84i9', 'derv1ws0', '5kma53ae'])
+  })
+
+  it('filters, goes back to the first page, and keeps focus in the filter', async (t) => {
+    let { container } = mount(t, <Uncontrolled rows={many} defaultState={{ pageSize: 2, page: 3 }} />)
+    await frames()
+    assert.deepEqual(rowIds(container), ['p7', 'p8'])
+    let filter = container.querySelector<HTMLInputElement>('input[type="search"]')!
+
+    type(filter, 'USER1')
+    await frames()
+    assert.deepEqual(rowIds(container), ['p10', 'p11'])
+    assert.equal(text(container, 'data-table-page'), 'Page 1 of 2')
+    assert.equal(document.activeElement, filter)
+
+    type(filter, 'nobody')
+    await frames()
+    assert.deepEqual(rowIds(container), [])
+    assert.equal(text(container, 'data-table-empty'), 'No results.')
+    assert.equal(checkbox(container, 'Select all rows on this page').disabled, true)
+  })
+
+  it('pages with the links without leaving the page, and hands focus over at the last page', async (t) => {
+    let { container, unhandled } = mount(t, <Uncontrolled rows={many} defaultState={{ pageSize: 5 }} />)
+    await frames()
+    let next = container.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!
+    let previous = container.querySelector<HTMLAnchorElement>('[data-page-link="previous"]')!
+    assert.equal(previous.hasAttribute('href'), false)
+
+    next.focus()
+    next.click()
+    await frames()
+    assert.deepEqual(rowIds(container), ['p6', 'p7', 'p8', 'p9', 'p10'])
+    assert.equal(text(container, 'data-table-page'), 'Page 2 of 3')
+    assert.equal(document.activeElement, next)
+
+    next.click()
+    await frames()
+    assert.deepEqual(rowIds(container), ['p11', 'p12'])
+    assert.equal(next.hasAttribute('href'), false)
+    assert.equal(next.getAttribute('aria-disabled'), 'true')
+    assert.equal(document.activeElement, previous)
+
+    previous.click()
+    await frames()
+    assert.equal(text(container, 'data-table-page'), 'Page 2 of 3')
+    assert.deepEqual(unhandled, [])
+  })
+
+  it('changes the rows per page and keeps the first row of the page on the page that shows', async (t) => {
+    let { container } = mount(t, <Uncontrolled rows={many} defaultState={{ pageSize: 2, page: 4 }} />)
+    await frames()
+    assert.deepEqual(rowIds(container), ['p9', 'p10'])
+    let size = container.querySelector<HTMLSelectElement>('[data-slot="data-table-page-size"] select')!
+
+    size.value = '5'
+    size.dispatchEvent(new Event('change', { bubbles: true }))
+    await frames()
+    assert.deepEqual(rowIds(container), ['p6', 'p7', 'p8', 'p9', 'p10'])
+    assert.equal(text(container, 'data-table-page'), 'Page 2 of 3')
+  })
+
+  it('selects rows and whole pages, shows a mixed page, and keeps the selection across pages', async (t) => {
+    let { container } = mount(t, <Uncontrolled rows={many} defaultState={{ pageSize: 2 }} />)
+    await frames()
+    let page = checkbox(container, 'Select all rows on this page')
+
+    checkbox(container, 'Select user01@example.com').click()
+    await frames()
+    assert.equal(page.indeterminate, true)
+    assert.equal(page.checked, false)
+    assert.equal(container.querySelector('tr[data-row-id="p1"]')!.getAttribute('data-state'), 'selected')
+    assert.equal(text(container, 'data-table-selection'), '1 of 12 row(s) selected.')
+
+    page.click()
+    await frames()
+    assert.equal(page.indeterminate, false)
+    assert.equal(page.checked, true)
+    assert.equal(text(container, 'data-table-selection'), '2 of 12 row(s) selected.')
+
+    container.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!.click()
+    await frames()
+    assert.equal(page.checked, false)
+    assert.equal(page.indeterminate, false)
+    page.click()
+    await frames()
+    assert.equal(text(container, 'data-table-selection'), '4 of 12 row(s) selected.')
+
+    // Clearing page 2 leaves page 1 selected.
+    page.click()
+    await frames()
+    assert.equal(text(container, 'data-table-selection'), '2 of 12 row(s) selected.')
+    container.querySelector<HTMLAnchorElement>('[data-page-link="previous"]')!.click()
+    await frames()
+    assert.equal(page.checked, true)
+  })
+
+  it('says how many selected rows the filter hides, and counts only the ones that show', async (t) => {
+    let { container } = mount(t, <Uncontrolled rows={many} />)
+    await frames()
+    checkbox(container, 'Select user01@example.com').click()
+    checkbox(container, 'Select user02@example.com').click()
+    await frames()
+
+    type(container.querySelector<HTMLInputElement>('input[type="search"]')!, 'user01')
+    await frames()
+    assert.equal(
+      text(container, 'data-table-selection'),
+      '1 of 1 row(s) selected.1 selected row(s) hidden by the filter.',
+    )
+    assert.equal(checkbox(container, 'Select all rows on this page').checked, true)
+  })
+
+  it('keeps the page inside the pages and drops selected rows that went away when its rows change', async (t) => {
+    let rows = many
+    let update: () => void = () => {}
+    function Owner(handle: Handle) {
+      update = () => void handle.update()
+      return () => <Uncontrolled rows={rows} defaultState={{ pageSize: 5, page: 2 }} />
+    }
+    let { container } = mount(t, <Owner />)
+    await frames()
+    checkbox(container, 'Select user11@example.com').click()
+    await frames()
+    assert.equal(text(container, 'data-table-selection'), '1 of 12 row(s) selected.')
+
+    rows = many.slice(0, 8)
+    update()
+    await frames()
+    assert.equal(text(container, 'data-table-page'), 'Page 2 of 2')
+    assert.deepEqual(rowIds(container), ['p6', 'p7', 'p8'])
+    assert.equal(text(container, 'data-table-selection'), '0 of 8 row(s) selected.')
+
+    // The row comes back under the same id, but its earlier selection doesn't.
+    rows = many
+    update()
+    await frames()
+    assert.equal(text(container, 'data-table-selection'), '0 of 12 row(s) selected.')
+  })
+
+  it('asks a controlled owner first, and changes nothing when the owner declines', async (t) => {
+    let log: DataTableChangeEvent[] = []
+    let { container } = mount(
+      t,
+      <Controlled rows={many} start={{ pageSize: 2 }} decline={['selected', 'sort']} log={log} />,
+    )
+    await frames()
+    let first = checkbox(container, 'Select user01@example.com')
+
+    first.click()
+    await frames()
+    assert.equal(log.at(-1)?.change, 'selected')
+    assert.deepEqual(log.at(-1)?.state.selected, ['p1'])
+    assert.equal(first.checked, false)
+    assert.equal(container.querySelector('tr[data-row-id="p1"]')!.hasAttribute('data-state'), false)
+
+    container.querySelector<HTMLButtonElement>('button[data-sort="amount"]')!.click()
+    await frames()
+    assert.equal(log.at(-1)?.change, 'sort')
+    assert.equal(container.querySelector('th[data-column="amount"]')!.hasAttribute('aria-sort'), false)
+
+    container.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!.click()
+    await frames()
+    assert.equal(log.at(-1)?.change, 'page')
+    assert.equal(log.at(-1)?.state.page, 1)
+    assert.ok(log.at(-1)?.cause instanceof MouseEvent)
+    assert.deepEqual(rowIds(container), ['p3', 'p4'])
+    assert.ok(log.every((event) => event instanceof DataTableChangeEvent && event.bubbles && event.cancelable))
+  })
+
+  it('tells a controlled owner the page it keeps after rows go away', async (t) => {
+    let log: DataTableChangeEvent[] = []
+    let rows = many
+    let update: () => void = () => {}
+    function Owner(handle: Handle) {
+      update = () => void handle.update()
+      return () => <Controlled rows={rows} start={{ pageSize: 5, page: 2 }} log={log} />
+    }
+    let { container } = mount(t, <Owner />)
+    await frames()
+
+    rows = many.slice(0, 4)
+    update()
+    await frames()
+    await frames()
+    assert.deepEqual(rowIds(container), ['p1', 'p2', 'p3', 'p4'])
+    let pageEvents = log.filter((event) => event.change === 'page')
+    assert.equal(pageEvents.length, 1)
+    assert.equal(pageEvents[0].state.page, 0)
+  })
+
+  it('tells a controlled owner again after the page is back in range and rows go away a second time', async (t) => {
+    let log: DataTableChangeEvent[] = []
+    let rows = many
+    let update: () => void = () => {}
+    function Owner(handle: Handle) {
+      update = () => void handle.update()
+      return () => <Controlled rows={rows} start={{ pageSize: 5, page: 2 }} log={log} />
+    }
+    let { container } = mount(t, <Owner />)
+    await frames()
+
+    for (let round = 1; round <= 2; round++) {
+      rows = many.slice(0, 4)
+      update()
+      await frames()
+      await frames()
+      assert.deepEqual(rowIds(container), ['p1', 'p2', 'p3', 'p4'], `round ${round}`)
+      assert.equal(log.at(-1)?.change, 'page', `round ${round}`)
+      assert.equal(log.at(-1)?.state.page, 0, `round ${round}`)
+
+      rows = many
+      update()
+      await frames()
+      container.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!.click()
+      await frames()
+      container.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!.click()
+      await frames()
+      assert.equal(text(container, 'data-table-page'), 'Page 3 of 3', `round ${round}`)
+    }
+    // Each removal told the owner once: two clamps and four page links.
+    assert.equal(log.filter((event) => event.change === 'page').length, 6)
+  })
+
+  it('shows and hides the hideable columns from the Columns menu, which stays open between toggles', async (t) => {
+    let { container } = mount(t, <Uncontrolled rows={many} />)
+    await frames()
+    let trigger = container.querySelector<HTMLButtonElement>('[data-columns-menu]')!
+    assert.equal(trigger.disabled, false)
+    trigger.click()
+    await frames()
+    let content = menuOf(trigger)
+    assert.ok(isOpen(content))
+    let items = [...content.querySelectorAll('[role="menuitemcheckbox"]')]
+    assert.deepEqual(
+      items.map((item) => [item.textContent?.trim(), item.getAttribute('aria-checked')]),
+      [
+        ['Status', 'true'],
+        ['Email', 'true'],
+        ['Amount', 'true'],
+      ],
+    )
+
+    menuItem(content, 'Status').click()
+    await frames()
+    menuItem(content, 'Amount').click()
+    await frames()
+    assert.ok(isOpen(content))
+    assert.equal(menuItem(content, 'Status').getAttribute('aria-checked'), 'false')
+    assert.deepEqual(
+      [...container.querySelectorAll('thead th[data-column]')].map((cell) => cell.getAttribute('data-column')),
+      ['email'],
+    )
+
+    menuItem(content, 'Status').click()
+    await frames()
+    assert.equal(menuItem(content, 'Status').getAttribute('aria-checked'), 'true')
+    assert.ok(container.querySelector('thead th[data-column="status"]'))
+  })
+
+  it('keeps a column when a controlled owner declines to hide it', async (t) => {
+    let log: DataTableChangeEvent[] = []
+    let { container } = mount(t, <Controlled rows={many} decline={['hiddenColumns']} log={log} />)
+    await frames()
+    let trigger = container.querySelector<HTMLButtonElement>('[data-columns-menu]')!
+    trigger.click()
+    await frames()
+    let content = menuOf(trigger)
+
+    menuItem(content, 'Status').click()
+    await frames()
+    assert.equal(log.at(-1)?.change, 'hiddenColumns')
+    assert.deepEqual(log.at(-1)?.state.hiddenColumns, ['status'])
+    assert.equal(menuItem(content, 'Status').getAttribute('aria-checked'), 'true')
+    assert.ok(container.querySelector('thead th[data-column="status"]'))
+  })
+
+  it('runs a row action for the row’s own id after a sort, closes, and returns focus to its button', async (t) => {
+    let { container } = mount(t, <DataTableDemo />)
+    await frames()
+    container.querySelector<HTMLButtonElement>('button[data-sort="amount"]')!.click()
+    await frames()
+    let trigger = container.querySelector<HTMLButtonElement>('button[aria-label="Actions for Silas22@example.com"]')!
+    assert.equal(trigger.disabled, false)
+    trigger.focus()
+    trigger.click()
+    await frames()
+    let content = menuOf(trigger)
+    assert.ok(isOpen(content))
+    assert.deepEqual(
+      [...content.querySelectorAll('[role="menuitem"]')].map((item) => item.textContent?.trim()),
+      ['Copy payment ID', 'View customer', 'View payment details'],
+    )
+
+    menuItem(content, 'View payment details').click()
+    await frames()
+    assert.equal(text(container, 'data-table-action'), 'Showing payment 5kma53ae.')
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+  })
+
+  for (let [name, Example] of [
+    ['Payments', DataTableDemo],
+    ['Controlled', DataTableControlled],
+  ] as const) {
+    it(`${name}: copies the payment id, and closes the menu only once the clipboard confirms`, async (t) => {
+      let clipboard = fakeClipboard(t)
+      let { container } = mount(t, <Example />)
+      await frames()
+      let { trigger, content } = await openActions(container, 'ken99@example.com')
+
+      let copy = menuItem(content, 'Copy payment ID')
+      copy.focus()
+      copy.click()
+      await frames()
+      assert.deepEqual(clipboard.writes, ['m5gr84i9'])
+      assert.equal(isOpen(content), true, 'the menu waits for the clipboard')
+      assert.equal(text(container, 'data-table-action'), '')
+
+      clipboard.allow()
+      await frames()
+      await frames()
+      assert.equal(text(container, 'data-table-action'), 'Copied payment ID m5gr84i9.')
+      assert.equal(isOpen(content), false)
+      assert.equal(document.activeElement, trigger)
+    })
+
+    it(`${name}: says so beside Copy, in the open menu, when the browser refuses to copy`, async (t) => {
+      let clipboard = fakeClipboard(t)
+      let { container } = mount(t, <Example />)
+      await frames()
+      let { trigger, content } = await openActions(container, 'ken99@example.com')
+
+      let copy = menuItem(content, 'Copy payment ID')
+      copy.focus()
+      copy.click()
+      await frames()
+      clipboard.deny()
+      await frames()
+      await frames()
+      assert.deepEqual(clipboard.writes, ['m5gr84i9'])
+      assert.equal(isOpen(content), true)
+      assert.equal(document.activeElement, copy)
+
+      // The page outside the open menu is inert, so the error sits in the menu, right after Copy, and describes it.
+      // A menu owns only its choices, so the error takes no role, and the group around them announces it.
+      let error = copy.nextElementSibling
+      assert.ok(error instanceof HTMLElement, 'no error after Copy')
+      assert.equal(error.textContent, 'Couldn’t copy payment ID m5gr84i9: the browser didn’t allow it.')
+      assert.equal(copy.getAttribute('aria-describedby'), error.id)
+      assert.deepEqual(
+        error.getAttributeNames().filter((name) => name === 'role' || name.startsWith('aria-')),
+        [],
+      )
+      assert.equal(error.closest('[aria-live="assertive"]')?.getAttribute('role'), 'group')
+      assert.equal(error.closest('[inert]'), null)
+      // It wraps inside the menu, though the cell the menu sits in doesn't wrap.
+      assert.ok(
+        error.scrollWidth <= error.clientWidth + 1,
+        `the alert overflows: ${error.scrollWidth} > ${error.clientWidth}`,
+      )
+      assert.ok(error.getBoundingClientRect().right <= content.getBoundingClientRect().right + 0.5)
+
+      // A second try that works takes the error away, closes the menu and gives focus back.
+      copy.click()
+      await frames()
+      assert.equal(error.isConnected, false)
+      clipboard.allow()
+      await frames()
+      await frames()
+      assert.equal(isOpen(content), false)
+      assert.equal(document.activeElement, trigger)
+      assert.equal(text(container, 'data-table-action'), 'Copied payment ID m5gr84i9.')
+      assert.equal(copy.hasAttribute('aria-describedby'), false)
+    })
+  }
+
+  it('removes a payment from its row actions and keeps focus in the table', async (t) => {
+    let { container } = mount(t, <DataTableControlled />)
+    await frames()
+    let trigger = container.querySelector<HTMLButtonElement>('button[aria-label="Actions for ken99@example.com"]')!
+    trigger.focus()
+    trigger.click()
+    await frames()
+    menuItem(menuOf(trigger), 'Remove payment').click()
+    await frames()
+    await frames()
+
+    assert.equal(text(container, 'data-table-action'), 'Removed payment m5gr84i9.')
+    assert.equal(container.querySelector('tr[data-row-id="m5gr84i9"]'), null)
+    assert.equal(trigger.isConnected, false)
+    assert.ok(container.contains(document.activeElement), `focus is on ${document.activeElement?.outerHTML}`)
+  })
+
+  it('moves focus on from Remove and Restore once each turns itself off', async (t) => {
+    let { container } = mount(t, <DataTableControlled />)
+    await frames()
+    let button = (name: string) =>
+      [...container.querySelectorAll<HTMLButtonElement>('button:not([role])')].find((element) =>
+        element.textContent?.trim().startsWith(name),
+      )!
+    checkbox(container, 'Select ken99@example.com').click()
+    await frames()
+
+    button('Remove').focus()
+    button('Remove').click()
+    await frames()
+    await frames()
+    assert.equal(button('Remove').disabled, true, 'Remove is off')
+    assert.equal(document.activeElement, button('Restore'), `focus is on ${document.activeElement?.outerHTML}`)
+
+    button('Restore').click()
+    await frames()
+    await frames()
+    assert.equal(button('Restore').disabled, true, 'Restore is off')
+    assert.equal(
+      document.activeElement,
+      container.querySelector('input[type="search"]'),
+      `focus is on ${document.activeElement?.outerHTML}`,
+    )
+  })
+
+  it('keeps several tables apart', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <Uncontrolled rows={many} defaultState={{ pageSize: 5 }} />
+        <Uncontrolled rows={many} defaultState={{ pageSize: 5 }} />
+      </div>,
+    )
+    await frames()
+    let [first, second] = [...container.querySelectorAll<HTMLElement>('[data-slot="data-table"]')]
+    first.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!.click()
+    checkbox(second, 'Select user01@example.com').click()
+    await frames()
+
+    assert.deepEqual(rowIds(first), ['p6', 'p7', 'p8', 'p9', 'p10'])
+    assert.deepEqual(rowIds(second), ['p1', 'p2', 'p3', 'p4', 'p5'])
+    assert.equal(text(first, 'data-table-selection'), '0 of 12 row(s) selected.')
+    assert.equal(text(second, 'data-table-selection'), '1 of 12 row(s) selected.')
+    let ids = [...container.querySelectorAll('[id]')].map((element) => element.id)
+    assert.equal(new Set(ids).size, ids.length)
+  })
+
+  it('counts the selected rows the server says match, across a filter change', async (t) => {
+    let { container } = mount(t, <DataTableServer rows={many} delay={20} />)
+    await frames()
+    checkbox(container, 'Select all rows on this page').click()
+    await frames()
+    assert.equal(text(container, 'data-table-selection'), '2 of 12 row(s) selected.')
+
+    type(container.querySelector<HTMLInputElement>('input[type="search"]')!, 'user01')
+    await new Promise((resolve) => setTimeout(resolve, 60))
+    assert.deepEqual(rowIds(container), ['p1'])
+    assert.equal(
+      text(container, 'data-table-selection'),
+      '1 of 1 row(s) selected.1 selected row(s) hidden by the filter.',
+    )
+  })
+
+  it('shows server results, marks itself busy while it waits, and stops waiting once it is removed', async (t) => {
+    let { container, cleanup } = render(<DataTableServer rows={many} delay={40} />)
+    let cleaned = false
+    t.after(() => {
+      if (!cleaned) cleanup()
+    })
+    await frames()
+    assert.deepEqual(rowIds(container), ['p1', 'p2'])
+    assert.equal(text(container, 'data-table-page'), 'Page 1 of 6')
+
+    container.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!.click()
+    await frames()
+    assert.equal(container.querySelector('table')!.getAttribute('aria-busy'), 'true')
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    assert.equal(container.querySelector('table')!.hasAttribute('aria-busy'), false)
+    assert.deepEqual(rowIds(container), ['p3', 'p4'])
+
+    type(container.querySelector<HTMLInputElement>('input[type="search"]')!, 'fail')
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    assert.equal(container.querySelector('[role="alert"]')?.textContent?.includes('failed'), true)
+
+    let errors: unknown[] = []
+    let listener = (event: ErrorEvent) => errors.push(event.error)
+    window.addEventListener('error', listener)
+    t.after(() => window.removeEventListener('error', listener))
+    type(container.querySelector<HTMLInputElement>('input[type="search"]')!, 'user')
+    cleanup()
+    cleaned = true
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    assert.deepEqual(errors, [])
+  })
+})

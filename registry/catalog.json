@@ -610,11 +610,18 @@
       "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/components/base/data-table.mdx",
       "docs": "https://ui.shadcn.com/docs/components/base/data-table",
       "dependsOn": [
+        "theme",
+        "styles",
+        "icons",
         "badge",
         "button",
         "checkbox",
         "dropdown-menu",
         "input",
+        "label",
+        "native-select",
+        "pagination",
+        "spinner",
         "table"
       ],
       "upstreamImports": [
@@ -1423,12 +1430,16 @@
       "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/table.tsx",
       "docs": "https://ui.shadcn.com/docs/components/base/table",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/table-example.tsx",
-      "dependsOn": [],
+      "dependsOn": [
+        "theme",
+        "styles"
+      ],
       "upstreamImports": [
         "cn",
         "react"
       ],
-      "target": "registry/ui/table.tsx"
+      "target": "registry/ui/table.tsx",
+      "exampleTarget": "registry/examples/table-example.tsx"
     },
     {
       "name": "tabs",
@@ -2278,7 +2289,8 @@
       },
       {
         "name": "data-table",
-        "owner": "#21"
+        "owner": "#21",
+        "delivered": "#147"
       },
       {
         "name": "menubar",
@@ -2290,7 +2302,8 @@
       },
       {
         "name": "table",
-        "owner": "#21"
+        "owner": "#21",
+        "delivered": "#147"
       }
     ]
   }

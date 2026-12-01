@@ -483,6 +483,23 @@
       "files": [{ "path": "registry/ui/switch.tsx", "type": "registry:ui", "target": "@ui/switch.tsx" }]
     },
     {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Native table, caption, header, body, footer, row, head and cell parts in a container that scrolls sideways. No JavaScript needed.",
+      "registryDependencies": [
+        "@remixcn/badge",
+        "@remixcn/button",
+        "@remixcn/dropdown-menu",
+        "@remixcn/icons",
+        "@remixcn/input",
+        "@remixcn/native-select",
+        "@remixcn/styles",
+        "@remixcn/theme"
+      ],
+      "files": [{ "path": "registry/ui/table.tsx", "type": "registry:ui", "target": "@ui/table.tsx" }]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -543,6 +560,27 @@
       "description": "Lines for the steps an agent takes, with running, failed and pending states, rows that expand on Collapsible, link and dialog rows, and an option that announces changes of status.",
       "registryDependencies": ["@remixcn/collapsible", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
       "files": [{ "path": "registry/ui/trace.tsx", "type": "registry:ui", "target": "@ui/trace.tsx" }]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "A typed data table on Table: sorting, a text filter, pages, selection by row id across pages, controlled state, server results, and loading, error and empty states, without a table engine.",
+      "registryDependencies": [
+        "@remixcn/badge",
+        "@remixcn/button",
+        "@remixcn/checkbox",
+        "@remixcn/dropdown-menu",
+        "@remixcn/icons",
+        "@remixcn/input",
+        "@remixcn/label",
+        "@remixcn/native-select",
+        "@remixcn/pagination",
+        "@remixcn/spinner",
+        "@remixcn/styles",
+        "@remixcn/table"
+      ],
+      "files": [{ "path": "registry/examples/data-table.tsx", "type": "registry:component", "target": "@components/data-table.tsx" }]
     },
     {
       "name": "date-picker",
