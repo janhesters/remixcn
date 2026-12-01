@@ -1,0 +1,2438 @@
+[
+ {
+  "route": "/",
+  "cat": "compared",
+  "counterpart": "",
+  "note": ""
+ },
+ {
+  "route": "/blocks",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Blocks (out of scope by C-978)"
+ },
+ {
+  "route": "/colors",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Colors palette page (Tailwind colors)"
+ },
+ {
+  "route": "/create",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "shadcn Create and its project-ready page"
+ },
+ {
+  "route": "/sera",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Typeset and Sera styling systems"
+ },
+ {
+  "route": "/typeset",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Typeset and Sera styling systems"
+ },
+ {
+  "route": "/docs/_blocks",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Blocks (out of scope by C-978)"
+ },
+ {
+  "route": "/docs/_v0",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Registry services RemixCN doesn't offer: v0, the public registry directory and index, health checks, dynamic search, the registry API, authenticated and GitHub registries (the installer sends no credentials)"
+ },
+ {
+  "route": "/docs/cli",
+  "cat": "compared",
+  "counterpart": "docs/cli/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components-json",
+  "cat": "alias",
+  "counterpart": "docs/installation/#components-json",
+  "note": "Covered by the \"components.json and the registry\" section of Installation."
+ },
+ {
+  "route": "/docs/directory",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Registry services RemixCN doesn't offer: v0, the public registry directory and index, health checks, dynamic search, the registry API, authenticated and GitHub registries (the installer sends no credentials)"
+ },
+ {
+  "route": "/docs/figma",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Figma kit"
+ },
+ {
+  "route": "/docs",
+  "cat": "compared",
+  "counterpart": "docs/",
+  "note": ""
+ },
+ {
+  "route": "/docs/javascript",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "React, Tailwind, JavaScript-only and monorepo guides (not applicable to a Remix 3 TypeScript port)"
+ },
+ {
+  "route": "/docs/legacy",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "React, Tailwind, JavaScript-only and monorepo guides (not applicable to a Remix 3 TypeScript port)"
+ },
+ {
+  "route": "/docs/mcp",
+  "cat": "compared",
+  "counterpart": "docs/mcp/",
+  "note": ""
+ },
+ {
+  "route": "/docs/monorepo",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "React, Tailwind, JavaScript-only and monorepo guides (not applicable to a Remix 3 TypeScript port)"
+ },
+ {
+  "route": "/docs/new",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "shadcn Create and its project-ready page"
+ },
+ {
+  "route": "/docs/official",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "shadcn's official-website notice"
+ },
+ {
+  "route": "/docs/package-imports",
+  "cat": "alias",
+  "counterpart": "docs/installation/#cli",
+  "note": "RemixCN always uses package.json `#remixcn/` imports; Installation explains them."
+ },
+ {
+  "route": "/docs/react-19",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "React, Tailwind, JavaScript-only and monorepo guides (not applicable to a Remix 3 TypeScript port)"
+ },
+ {
+  "route": "/docs/skills",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "shadcn Skills for AI assistants"
+ },
+ {
+  "route": "/docs/tailwind-v4",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "React, Tailwind, JavaScript-only and monorepo guides (not applicable to a Remix 3 TypeScript port)"
+ },
+ {
+  "route": "/docs/theming",
+  "cat": "compared",
+  "counterpart": "docs/theming/",
+  "note": ""
+ },
+ {
+  "route": "/docs/typeset",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Typeset and Sera styling systems"
+ },
+ {
+  "route": "/docs/ai-elements",
+  "cat": "missing",
+  "counterpart": "AI Elements index (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds the AI Elements section."
+ },
+ {
+  "route": "/docs/components",
+  "cat": "compared",
+  "counterpart": "docs/components/",
+  "note": ""
+ },
+ {
+  "route": "/docs/dark-mode/astro",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/dark-mode",
+  "cat": "alias",
+  "counterpart": "docs/theming/#light-and-dark",
+  "note": "Covered by the \"Light and dark\" section of Theming (theme keeper)."
+ },
+ {
+  "route": "/docs/dark-mode/next",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/dark-mode/remix",
+  "cat": "alias",
+  "counterpart": "docs/theming/#light-and-dark",
+  "note": "Remix-specific dark mode lives in Theming. Framework difference: theme keeper instead of remix-themes."
+ },
+ {
+  "route": "/docs/dark-mode/tanstack-start",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/dark-mode/vite",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/forms/formisch",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/forms",
+  "cat": "missing",
+  "counterpart": "docs/components/form/",
+  "note": "RemixCN's Form recipe is the companion to this guide. Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/forms/next",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/forms/react-hook-form",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/forms/tanstack-form",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/helpers/ai-sdk",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "@shadcn/helpers for AI SDK and TanStack AI (React)"
+ },
+ {
+  "route": "/docs/helpers/tanstack-ai",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "@shadcn/helpers for AI SDK and TanStack AI (React)"
+ },
+ {
+  "route": "/docs/changelog/2023-06-new-cli",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2023-07-javascript",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2023-12-new-components",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2024-03-blocks",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2024-03-breadcrumb-otp",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2024-04-lift-mode",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2024-08-npx-shadcn-init",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2024-10-react-19",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2024-10-sidebar",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2024-11-icons",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2024-12-monorepo",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-01-blocks",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-02-registry-schema",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-02-tailwind-v4",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-04-cross-framework",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-04-mcp",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-04-shadcn-2-5",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-05-new-site",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-06-calendar",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-06-radix-ui",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-07-local-file-support",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-07-universal-registry",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-08-cli-3-mcp",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-09-registry-index",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-10-new-components",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-10-registry-directory",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2025-12-shadcn-create",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-01-base-ui",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-01-inline-side-styles",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-01-rtl",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-02-blocks",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-02-radix-ui",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-03-cli-v4",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-03-luma",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-04-component-composition",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-04-partial-preset-apply",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-04-pointer-cursor",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-04-preset-commands",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-04-sera",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-04-shadcn-apply",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-05-package-imports-target-aliases",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-05-registry-include",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-05-rhea",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-05-shadcn-eject",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-06-chat-components",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-06-github-registries",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-07-base-ui-default",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-07-dynamic-search",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-07-helpers",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-07-react-aria",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-07-toast",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-07-typeset",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-08-helpers-human-in-the-loop",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-08-private-github-registries",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-08-questionnaire",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-09-cn",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog/2026-10-ai-elements",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/changelog",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Changelog (RemixCN has no release yet; release prep is #39)"
+ },
+ {
+  "route": "/docs/installation/astro",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/installation/gatsby",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/installation",
+  "cat": "compared",
+  "counterpart": "docs/installation/",
+  "note": ""
+ },
+ {
+  "route": "/docs/installation/laravel",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/installation/manual",
+  "cat": "alias",
+  "counterpart": "docs/installation/#manual",
+  "note": "Covered by the \"Copy by hand\" section of Installation."
+ },
+ {
+  "route": "/docs/installation/next",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/installation/react-router",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/installation/remix",
+  "cat": "alias",
+  "counterpart": "docs/installation/",
+  "note": "shadcn's Remix guide sets up a React Router (Remix 2) app; RemixCN's Installation is the Remix 3 equivalent. Framework difference."
+ },
+ {
+  "route": "/docs/installation/tanstack-router",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/installation/tanstack",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/installation/vite",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/react/message-scroller",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "@shadcn/react headless packages (RemixCN ships source, no package)"
+ },
+ {
+  "route": "/docs/react/questionnaire",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "@shadcn/react headless packages (RemixCN ships source, no package)"
+ },
+ {
+  "route": "/docs/registry/api-reference",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Registry services RemixCN doesn't offer: v0, the public registry directory and index, health checks, dynamic search, the registry API, authenticated and GitHub registries (the installer sends no credentials)"
+ },
+ {
+  "route": "/docs/registry/authentication",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Registry services RemixCN doesn't offer: v0, the public registry directory and index, health checks, dynamic search, the registry API, authenticated and GitHub registries (the installer sends no credentials)"
+ },
+ {
+  "route": "/docs/registry/dynamic-search",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Registry services RemixCN doesn't offer: v0, the public registry directory and index, health checks, dynamic search, the registry API, authenticated and GitHub registries (the installer sends no credentials)"
+ },
+ {
+  "route": "/docs/registry/examples",
+  "cat": "missing",
+  "counterpart": "-",
+  "note": "Registry is supported, but RemixCN has no registry examples or FAQ, and no open work adds them."
+ },
+ {
+  "route": "/docs/registry/faq",
+  "cat": "missing",
+  "counterpart": "-",
+  "note": "Registry is supported, but RemixCN has no registry examples or FAQ, and no open work adds them."
+ },
+ {
+  "route": "/docs/registry/getting-started",
+  "cat": "missing",
+  "counterpart": "docs/registry/",
+  "note": "How to build your own registry: `remixcn build` exists but main has no guide. [PR #168](https://github.com/janhesters/remixcn/pull/168) adds a \"Build a registry\" section."
+ },
+ {
+  "route": "/docs/registry/github",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Registry services RemixCN doesn't offer: v0, the public registry directory and index, health checks, dynamic search, the registry API, authenticated and GitHub registries (the installer sends no credentials)"
+ },
+ {
+  "route": "/docs/registry/health",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Registry services RemixCN doesn't offer: v0, the public registry directory and index, health checks, dynamic search, the registry API, authenticated and GitHub registries (the installer sends no credentials)"
+ },
+ {
+  "route": "/docs/registry",
+  "cat": "compared",
+  "counterpart": "docs/registry/",
+  "note": ""
+ },
+ {
+  "route": "/docs/registry/mcp",
+  "cat": "alias",
+  "counterpart": "docs/mcp/",
+  "note": "Same topic as RemixCN's MCP server page."
+ },
+ {
+  "route": "/docs/registry/namespace",
+  "cat": "alias",
+  "counterpart": "docs/registry/#where-it-lives",
+  "note": "The `@remixcn` namespace is explained in \"Where it lives\"."
+ },
+ {
+  "route": "/docs/registry/open-in-v0",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Registry services RemixCN doesn't offer: v0, the public registry directory and index, health checks, dynamic search, the registry API, authenticated and GitHub registries (the installer sends no credentials)"
+ },
+ {
+  "route": "/docs/registry/registry-index",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Registry services RemixCN doesn't offer: v0, the public registry directory and index, health checks, dynamic search, the registry API, authenticated and GitHub registries (the installer sends no credentials)"
+ },
+ {
+  "route": "/docs/registry/registry-item-json",
+  "cat": "alias",
+  "counterpart": "docs/registry/#format",
+  "note": "Covered by the \"Format\" section of Registry."
+ },
+ {
+  "route": "/docs/registry/registry-json",
+  "cat": "alias",
+  "counterpart": "docs/registry/#format",
+  "note": "Covered by the \"Format\" section of Registry."
+ },
+ {
+  "route": "/docs/rtl",
+  "cat": "missing",
+  "counterpart": "docs/components/direction/ (partial)",
+  "note": "RTL is supported (logical properties, DirectionProvider). RemixCN has no RTL guide; the Direction page covers part of it. No open work."
+ },
+ {
+  "route": "/docs/rtl/next",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/rtl/start",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/rtl/vite",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Guide for another framework or form library"
+ },
+ {
+  "route": "/docs/utils/scroll-fade",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Tailwind utility pages scroll-fade and shimmer (RemixCN keeps `shimmer()` inside styles.ts, not as a documented utility)"
+ },
+ {
+  "route": "/docs/utils/shimmer",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Tailwind utility pages scroll-fade and shimmer (RemixCN keeps `shimmer()` inside styles.ts, not as a documented utility)"
+ },
+ {
+  "route": "/docs/ai-elements/base/chain-of-thought",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-chain-of-thought/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/chat",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-chat/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/checkpoint",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-checkpoint/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/confirmation",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-confirmation/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/context",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-context/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/file-tree",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-file-tree/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/inline-citation",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-inline-citation/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/message",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-message/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/model-selector",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-model-selector/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/plan",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-plan/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/prompt-input",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-prompt-input/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/queue",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-queue/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/reasoning",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-reasoning/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/sources",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-sources/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/stack-trace",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-stack-trace/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/subagent",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-subagent/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/suggestion",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-suggestion/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/task",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-task/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/terminal",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-terminal/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/test-results",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-test-results/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/base/tool",
+  "cat": "missing",
+  "counterpart": "docs/components/ai-tool/ (planned)",
+  "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page."
+ },
+ {
+  "route": "/docs/ai-elements/aria/chain-of-thought",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/chain-of-thought",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/chat",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/chat",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/checkpoint",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/checkpoint",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/confirmation",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/confirmation",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/context",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/context",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/file-tree",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/file-tree",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/inline-citation",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/inline-citation",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/message",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/message",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/model-selector",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/model-selector",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/plan",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/plan",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/prompt-input",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/prompt-input",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/queue",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/queue",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/reasoning",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/reasoning",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/sources",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/sources",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/stack-trace",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/stack-trace",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/subagent",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/subagent",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/suggestion",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/suggestion",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/task",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/task",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/terminal",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/terminal",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/test-results",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/test-results",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/aria/tool",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/tool",
+  "note": "React Aria variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/chain-of-thought",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/chain-of-thought",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/chat",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/chat",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/checkpoint",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/checkpoint",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/confirmation",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/confirmation",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/context",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/context",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/file-tree",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/file-tree",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/inline-citation",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/inline-citation",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/message",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/message",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/model-selector",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/model-selector",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/plan",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/plan",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/prompt-input",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/prompt-input",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/queue",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/queue",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/reasoning",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/reasoning",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/sources",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/sources",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/stack-trace",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/stack-trace",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/subagent",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/subagent",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/suggestion",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/suggestion",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/task",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/task",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/terminal",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/terminal",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/test-results",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/test-results",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/ai-elements/radix/tool",
+  "cat": "alternate",
+  "counterpart": "/docs/ai-elements/base/tool",
+  "note": "Radix UI variant."
+ },
+ {
+  "route": "/docs/components/base/accordion",
+  "cat": "compared",
+  "counterpart": "docs/components/accordion/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/alert-dialog",
+  "cat": "compared",
+  "counterpart": "docs/components/alert-dialog/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/alert",
+  "cat": "compared",
+  "counterpart": "docs/components/alert/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/aspect-ratio",
+  "cat": "compared",
+  "counterpart": "docs/components/aspect-ratio/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/attachment",
+  "cat": "missing",
+  "counterpart": "docs/components/attachment/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/avatar",
+  "cat": "compared",
+  "counterpart": "docs/components/avatar/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/badge",
+  "cat": "compared",
+  "counterpart": "docs/components/badge/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/breadcrumb",
+  "cat": "compared",
+  "counterpart": "docs/components/breadcrumb/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/bubble",
+  "cat": "missing",
+  "counterpart": "docs/components/bubble/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/button-group",
+  "cat": "compared",
+  "counterpart": "docs/components/button-group/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/button",
+  "cat": "compared",
+  "counterpart": "docs/components/button/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/calendar",
+  "cat": "missing",
+  "counterpart": "docs/components/calendar/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/card",
+  "cat": "compared",
+  "counterpart": "docs/components/card/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/carousel",
+  "cat": "missing",
+  "counterpart": "docs/components/carousel/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/chart",
+  "cat": "missing",
+  "counterpart": "docs/components/chart/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/checkbox",
+  "cat": "compared",
+  "counterpart": "docs/components/checkbox/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/code-block",
+  "cat": "missing",
+  "counterpart": "docs/components/code-block/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/collapsible",
+  "cat": "compared",
+  "counterpart": "docs/components/collapsible/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/combobox",
+  "cat": "compared",
+  "counterpart": "docs/components/combobox/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/command",
+  "cat": "missing",
+  "counterpart": "docs/components/command/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/context-menu",
+  "cat": "compared",
+  "counterpart": "docs/components/context-menu/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/data-table",
+  "cat": "missing",
+  "counterpart": "docs/components/data-table/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/date-picker",
+  "cat": "missing",
+  "counterpart": "docs/components/date-picker/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/dialog",
+  "cat": "compared",
+  "counterpart": "docs/components/dialog/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/direction",
+  "cat": "compared",
+  "counterpart": "docs/components/direction/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/drawer",
+  "cat": "compared",
+  "counterpart": "docs/components/drawer/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/dropdown-menu",
+  "cat": "compared",
+  "counterpart": "docs/components/dropdown-menu/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/empty",
+  "cat": "compared",
+  "counterpart": "docs/components/empty/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/field",
+  "cat": "compared",
+  "counterpart": "docs/components/field/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/hover-card",
+  "cat": "compared",
+  "counterpart": "docs/components/hover-card/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/input-group",
+  "cat": "compared",
+  "counterpart": "docs/components/input-group/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/input-otp",
+  "cat": "compared",
+  "counterpart": "docs/components/input-otp/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/input",
+  "cat": "compared",
+  "counterpart": "docs/components/input/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/item",
+  "cat": "compared",
+  "counterpart": "docs/components/item/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/kbd",
+  "cat": "compared",
+  "counterpart": "docs/components/kbd/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/label",
+  "cat": "compared",
+  "counterpart": "docs/components/label/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/marker",
+  "cat": "missing",
+  "counterpart": "docs/components/marker/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/menubar",
+  "cat": "compared",
+  "counterpart": "docs/components/menubar/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/message-scroller",
+  "cat": "missing",
+  "counterpart": "docs/components/message-scroller/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/message",
+  "cat": "missing",
+  "counterpart": "docs/components/message/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/native-select",
+  "cat": "compared",
+  "counterpart": "docs/components/native-select/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/navigation-menu",
+  "cat": "compared",
+  "counterpart": "docs/components/navigation-menu/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/pagination",
+  "cat": "compared",
+  "counterpart": "docs/components/pagination/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/popover",
+  "cat": "compared",
+  "counterpart": "docs/components/popover/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/progress",
+  "cat": "compared",
+  "counterpart": "docs/components/progress/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/questionnaire",
+  "cat": "missing",
+  "counterpart": "docs/components/questionnaire/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/radio-group",
+  "cat": "compared",
+  "counterpart": "docs/components/radio-group/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/resizable",
+  "cat": "missing",
+  "counterpart": "docs/components/resizable/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/scroll-area",
+  "cat": "missing",
+  "counterpart": "docs/components/scroll-area/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/select",
+  "cat": "compared",
+  "counterpart": "docs/components/select/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/separator",
+  "cat": "compared",
+  "counterpart": "docs/components/separator/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/sheet",
+  "cat": "compared",
+  "counterpart": "docs/components/sheet/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/sidebar",
+  "cat": "missing",
+  "counterpart": "docs/components/sidebar/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/skeleton",
+  "cat": "compared",
+  "counterpart": "docs/components/skeleton/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/slider",
+  "cat": "compared",
+  "counterpart": "docs/components/slider/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/spinner",
+  "cat": "compared",
+  "counterpart": "docs/components/spinner/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/switch",
+  "cat": "compared",
+  "counterpart": "docs/components/switch/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/table",
+  "cat": "missing",
+  "counterpart": "docs/components/table/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/tabs",
+  "cat": "compared",
+  "counterpart": "docs/components/tabs/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/textarea",
+  "cat": "compared",
+  "counterpart": "docs/components/textarea/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/toast",
+  "cat": "missing",
+  "counterpart": "docs/components/toast/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/toggle-group",
+  "cat": "compared",
+  "counterpart": "docs/components/toggle-group/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/toggle",
+  "cat": "compared",
+  "counterpart": "docs/components/toggle/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/tooltip",
+  "cat": "compared",
+  "counterpart": "docs/components/tooltip/",
+  "note": ""
+ },
+ {
+  "route": "/docs/components/base/trace",
+  "cat": "missing",
+  "counterpart": "docs/components/trace/",
+  "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/base/typography",
+  "cat": "compared",
+  "counterpart": "docs/components/typography/",
+  "note": "Upstream now redirects to /docs/typeset; compared anyway, see the page table."
+ },
+ {
+  "route": "/docs/components/aria/accordion",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/accordion",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/alert-dialog",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/alert-dialog",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/alert",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/alert",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/aspect-ratio",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/aspect-ratio",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/attachment",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/attachment",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/avatar",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/avatar",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/badge",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/badge",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/breadcrumb",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/breadcrumb",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/bubble",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/bubble",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/button-group",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/button-group",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/button",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/button",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/calendar",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/calendar",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/card",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/card",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/carousel",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/carousel",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/chart",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/chart",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/checkbox",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/checkbox",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/code-block",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/code-block",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/collapsible",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/collapsible",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/combobox",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/combobox",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/command",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/command",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/context-menu",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/context-menu",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/data-table",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/data-table",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/date-picker",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/date-picker",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/dialog",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/dialog",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/direction",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/direction",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/drawer",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/drawer",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/dropdown-menu",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/dropdown-menu",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/empty",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/empty",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/field",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/field",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/hover-card",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/hover-card",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/input-group",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/input-group",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/input-otp",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/input-otp",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/input",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/input",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/item",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/item",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/kbd",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/kbd",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/label",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/label",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/marker",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/marker",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/message-scroller",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/message-scroller",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/message",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/message",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/native-select",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/native-select",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/pagination",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/pagination",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/popover",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/popover",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/progress",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/progress",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/questionnaire",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/questionnaire",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/radio-group",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/radio-group",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/resizable",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/resizable",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/scroll-area",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/scroll-area",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/select",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/select",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/separator",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/separator",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/sheet",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/sheet",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/sidebar",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/sidebar",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/skeleton",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/skeleton",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/slider",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/slider",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/sonner",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/sonner",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/spinner",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/spinner",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/switch",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/switch",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/table",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/table",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/tabs",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/tabs",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/textarea",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/textarea",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/toast",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/toast",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/toggle-group",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/toggle-group",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/toggle",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/toggle",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/tooltip",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/tooltip",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/trace",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/trace",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/aria/typography",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/typography",
+  "note": "React Aria variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/accordion",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/accordion",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/alert-dialog",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/alert-dialog",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/alert",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/alert",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/aspect-ratio",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/aspect-ratio",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/attachment",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/attachment",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/avatar",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/avatar",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/badge",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/badge",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/breadcrumb",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/breadcrumb",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/bubble",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/bubble",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/button-group",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/button-group",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/button",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/button",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/calendar",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/calendar",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/card",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/card",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/carousel",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/carousel",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/chart",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/chart",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/checkbox",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/checkbox",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/code-block",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/code-block",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/collapsible",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/collapsible",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/combobox",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/combobox",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/command",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/command",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/context-menu",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/context-menu",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/data-table",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/data-table",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/date-picker",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/date-picker",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/dialog",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/dialog",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/direction",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/direction",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/drawer",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/drawer",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/dropdown-menu",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/dropdown-menu",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/empty",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/empty",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/field",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/field",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/hover-card",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/hover-card",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/input-group",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/input-group",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/input-otp",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/input-otp",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/input",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/input",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/item",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/item",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/kbd",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/kbd",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/label",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/label",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/marker",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/marker",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/menubar",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/menubar",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/message-scroller",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/message-scroller",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/message",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/message",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/native-select",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/native-select",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/navigation-menu",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/navigation-menu",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/pagination",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/pagination",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/popover",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/popover",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/progress",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/progress",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/questionnaire",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/questionnaire",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/radio-group",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/radio-group",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/resizable",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/resizable",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/scroll-area",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/scroll-area",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/select",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/select",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/separator",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/separator",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/sheet",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/sheet",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/sidebar",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/sidebar",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/skeleton",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/skeleton",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/slider",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/slider",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/sonner",
+  "cat": "missing",
+  "counterpart": "docs/components/sonner/",
+  "note": "No Base UI variant upstream, so Radix is the canonical reference. Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ },
+ {
+  "route": "/docs/components/radix/spinner",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/spinner",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/switch",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/switch",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/table",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/table",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/tabs",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/tabs",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/textarea",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/textarea",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/toast",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/toast",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/toggle-group",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/toggle-group",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/toggle",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/toggle",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/tooltip",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/tooltip",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/trace",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/trace",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/docs/components/radix/typography",
+  "cat": "alternate",
+  "counterpart": "/docs/components/base/typography",
+  "note": "Radix UI variant of the Base UI page."
+ },
+ {
+  "route": "/blocks/sidebar",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Blocks (out of scope by C-978)"
+ },
+ {
+  "route": "/blocks/dashboard",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Blocks (out of scope by C-978)"
+ },
+ {
+  "route": "/blocks/authentication",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Blocks (out of scope by C-978)"
+ },
+ {
+  "route": "/blocks/login",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Blocks (out of scope by C-978)"
+ },
+ {
+  "route": "/blocks/signup",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Blocks (out of scope by C-978)"
+ },
+ {
+  "route": "/charts/area",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Charts gallery (Chart component page comes with PR #168; the gallery is a Blocks-style showcase)"
+ },
+ {
+  "route": "/charts/bar",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Charts gallery (Chart component page comes with PR #168; the gallery is a Blocks-style showcase)"
+ },
+ {
+  "route": "/charts/line",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Charts gallery (Chart component page comes with PR #168; the gallery is a Blocks-style showcase)"
+ },
+ {
+  "route": "/charts/pie",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Charts gallery (Chart component page comes with PR #168; the gallery is a Blocks-style showcase)"
+ },
+ {
+  "route": "/charts/radar",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Charts gallery (Chart component page comes with PR #168; the gallery is a Blocks-style showcase)"
+ },
+ {
+  "route": "/charts/radial",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Charts gallery (Chart component page comes with PR #168; the gallery is a Blocks-style showcase)"
+ },
+ {
+  "route": "/charts/tooltip",
+  "cat": "unsupported",
+  "counterpart": "-",
+  "note": "Charts gallery (Chart component page comes with PR #168; the gallery is a Blocks-style showcase)"
+ },
+ {
+  "route": "/llms.txt",
+  "cat": "missing",
+  "counterpart": "llms.txt",
+  "note": "In shadcn's sidebar, not its sitemap. Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+ }
+]

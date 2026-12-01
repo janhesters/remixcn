@@ -1,0 +1,15 @@
+import { chromium } from '<remixcn checkout>/node_modules/playwright/index.mjs'
+import { writeFileSync } from 'node:fs'
+const b = await chromium.launch()
+const p = await b.newPage({ viewport: { width: 1280, height: 800 } })
+await p.goto('https://ui.shadcn.com/docs/components/base/dialog', { waitUntil: 'networkidle' })
+const shadcn = await p.evaluate(() => [...document.querySelectorAll('[data-slot=sidebar-group]')].map((g) => ({ group: g.querySelector('[data-slot=sidebar-group-label]')?.textContent.trim(), items: [...g.querySelectorAll('a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]) })))
+await p.goto('https://ui.shadcn.com/docs/components', { waitUntil: 'networkidle' })
+const index = await p.evaluate(() => ({ h: [...document.querySelectorAll('main h1, main h2, main h3')].map((h) => h.tagName + ' ' + h.textContent.trim()), links: [...document.querySelectorAll('main a')].map((a) => a.getAttribute('href')).filter((h) => h?.startsWith('/docs/')) }))
+const top = await p.evaluate(() => [...document.querySelectorAll('header a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]))
+await p.goto('http://localhost:4741/remixcn/docs/components/dialog/', { waitUntil: 'networkidle' })
+const remixcn = await p.evaluate(() => { const nav = document.querySelector('nav[aria-label=Docs]'); return [...nav.querySelectorAll('[data-slot=sidebar-group], section, div')].filter((g) => g.querySelector(':scope > [data-slot=sidebar-group-label], :scope > h2, :scope > p')).slice(0, 0) })
+const rx = await p.evaluate(() => { const nav = document.querySelector('nav[aria-label=Docs]'); return { html: nav.outerHTML.slice(0, 1500), links: [...nav.querySelectorAll('a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]) } })
+const rxIndex = await p.evaluate(async () => { const r = await fetch('/remixcn/docs/components/'); const d = new DOMParser().parseFromString(await r.text(), 'text/html'); return { h: [...d.querySelectorAll('main h1, main h2, main h3')].map((h) => h.tagName + ' ' + h.textContent.trim()), links: [...d.querySelectorAll('main a')].map((a) => a.getAttribute('href')) } })
+writeFileSync('sidebar.json', JSON.stringify({ shadcn, index, top, rx, rxIndex }, null, 1))
+await b.close()

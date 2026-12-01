@@ -1,0 +1,143 @@
+{
+ "at": "2026-12-01T23:51:11.490Z",
+ "out": {
+  "shadcn": {
+   "activeSidebarItem": {
+    "text": "Components",
+    "top": -715,
+    "inView": false
+   },
+   "search Control+k": [
+    "Search documentation..."
+   ],
+   "search results Control+k": [
+    "Alert Dialog",
+    "Dialog"
+   ],
+   "search Meta+k": [
+    "Search documentation..."
+   ],
+   "search results Meta+k": [
+    "Alert Dialog",
+    "Dialog",
+    "<mark>Dial</mark>og",
+    "Use the following composition to build a",
+    "A window overlaid on either the primary ",
+    "Compose Questionnaire inside a <mark>Dia"
+   ],
+   "search /": [
+    "Search documentation..."
+   ],
+   "search results /": [
+    "Alert Dialog",
+    "Dialog",
+    "<mark>Dial</mark>og",
+    "Use the following composition to build a",
+    "A window overlaid on either the primary ",
+    "Compose Questionnaire inside a <mark>Dia"
+   ],
+   "theme": {
+    "before": "HGtJha_variable VB9uPW_variable -5hxnG_variable -KZrLG_variable bpro2a_variable [--header-height:calc(var(--spacing)*14)] lg:[--header-height:calc(var(--spacing)*16)] light|null",
+    "after": "dark|null|rgba(0, 0, 0, 0)",
+    "control": "one header button, Toggle theme (light/dark)"
+   },
+   "copiedInstall": "pnpm dlx shadcn@latest add dialog",
+   "manualTab": "Install the following dependencies:\npnpm\nnpm\nyarn\nbun\npnpm add @base-ui/react\nCopy\nCopy and paste the following code into your project.\nExpand\ncomponents/ui/dialog.tsx\nCopy\n\"use client\"\nimport * as Re",
+   "viewCode": {
+    "tallCodeBlocksBefore": 4,
+    "after": 5
+   },
+   "firstExampleTrigger": "Open Dialog",
+   "dialogOpen": {
+    "tag": "DIV",
+    "modal": "no",
+    "title": "Edit profile",
+    "width": 384,
+    "focus": "INPUT "
+   },
+   "afterEscape": {
+    "dialogs": [],
+    "focus": "Open Dialog"
+   },
+   "mobileMenu": {
+    "label": null,
+    "groups": [
+     "Menu",
+     "Sections",
+     "Components",
+     "AI Elements",
+     "Get Started",
+     "@shadcn/react",
+     "@shadcn/helpers",
+     "Forms",
+     "Utilities",
+     "Registry"
+    ],
+    "links": 167,
+    "hasSearch": false,
+    "hasTheme": false
+   }
+  },
+  "remixcn": {
+   "activeSidebarItem": {
+    "text": "Dialog",
+    "top": 852,
+    "inView": false
+   },
+   "search Control+k": [
+    "Search the docs"
+   ],
+   "search results Control+k": [
+    "Introduction",
+    "Installation",
+    "Theming and style overrides",
+    "Remix components, events and refs",
+    "Browser and runtime support",
+    "Components"
+   ],
+   "search Meta+k": [
+    "Search the docs"
+   ],
+   "search results Meta+k": [
+    "Introduction",
+    "Installation",
+    "Theming and style overrides",
+    "Remix components, events and refs",
+    "Browser and runtime support",
+    "Components"
+   ],
+   "search /": [],
+   "theme": {
+    "before": "|null",
+    "after": "undefined|dark|rgba(0, 0, 0, 0)",
+    "control": "sidebar radio group Light / Dark / System"
+   },
+   "copiedInstall": "npx remixcn add dialog",
+   "firstExampleTrigger": "Edit customer",
+   "dialogOpen": {
+    "tag": "DIALOG",
+    "modal": "native modal",
+    "title": "Edit customer",
+    "width": 448,
+    "focus": "INPUT "
+   },
+   "afterEscape": {
+    "dialogs": [],
+    "focus": "Edit customer"
+   },
+   "mobileMenu": {
+    "label": null,
+    "groups": [
+     "Getting started",
+     "Components",
+     "Tools",
+     "Registry",
+     "Project"
+    ],
+    "links": 60,
+    "hasSearch": true,
+    "hasTheme": true
+   }
+  }
+ }
+}
