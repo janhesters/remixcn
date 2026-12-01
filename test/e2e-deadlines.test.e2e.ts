@@ -57,8 +57,8 @@ async function accepts(url: string) {
  * processes it reported, its worker and the browser among them, and its
  * servers that still answer.
  */
-async function findLeftovers(output: string) {
-  let report = /^fixture processes: (.+)$/m.exec(output)
+async function findLeftovers(stdout: string, output: string) {
+  let report = /^fixture processes: (.+)$/m.exec(stdout)
   assert.ok(report, `the fixture reported no processes\n${output}`)
   let { processes, servers } = JSON.parse(report[1]) as { processes: number[]; servers: string[] }
   if (existsSync('/proc')) assert.ok(processes.length > 1, `no browser among the fixture's processes\n${output}`)
@@ -104,26 +104,29 @@ async function runFixture(
     if (child.exitCode === null && child.signalCode === null) process.kill(-child.pid!, 'SIGKILL')
   })
 
-  let output = ''
-  child.stdout.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
-  child.stderr.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
+  // Apart, so a warning on stderr can't land inside a result on stdout.
+  let streams = { stdout: '', stderr: '' }
+  child.stdout.setEncoding('utf8').on('data', (chunk: string) => (streams.stdout += chunk))
+  child.stderr.setEncoding('utf8').on('data', (chunk: string) => (streams.stderr += chunk))
   let status = await new Promise<number | null>((resolve) => child.on('close', resolve))
   let elapsed = performance.now() - started
 
-  output = stripVTControlCharacters(output)
-  let leftovers = await findLeftovers(output)
-  let results = [...output.matchAll(/^(ok|not ok) \d+ - (.+?) # e2e:\w+( # SKIP)?/gm)].map(
+  let stdout = stripVTControlCharacters(streams.stdout)
+  let stderr = stripVTControlCharacters(streams.stderr)
+  let output = `stdout:\n${stdout}\nstderr:\n${stderr}`
+  let leftovers = await findLeftovers(stdout, output)
+  let results = [...stdout.matchAll(/^(ok|not ok) \d+ - (.+?) # e2e:\w+( # SKIP)?/gm)].map(
     ([, result, test, skip]) => `${result} ${test}${skip ?? ''}`,
   )
   // A file's own failure, such as a browser that never closed, has no test name.
-  let fileFailures = [...output.matchAll(/^not ok \d+ - {2}# e2e:\w+\n {2}---\n {2}message: (.+)$/gm)].map(
+  let fileFailures = [...stdout.matchAll(/^not ok \d+ - {2}# e2e:\w+\n {2}---\n {2}message: (.+)$/gm)].map(
     ([, message]) => message,
   )
   // Every result in TAP's order, a file's own failure with its message.
   let tap = [
-    ...output.matchAll(/^(ok|not ok) \d+ - (.*?) # e2e:\w+( # SKIP)?(?:\n {2}---\n {2}message: (.+))?$/gm),
+    ...stdout.matchAll(/^(ok|not ok) \d+ - (.*?) # e2e:\w+( # SKIP)?(?:\n {2}---\n {2}message: (.+))?$/gm),
   ].map(([, result, test, skip, message]) => (test ? `${result} ${test}${skip ?? ''}` : `${result} file: ${message}`))
-  return { status, output, elapsed, leftovers, results, fileFailures, tap }
+  return { status, stdout, stderr, output, elapsed, leftovers, results, fileFailures, tap }
 }
 
 function stalled(phase: string, file: string, test: string, ms: number) {
@@ -139,7 +142,7 @@ const runTimeout = { timeout: 120_000 }
 
 describe('the end-to-end runner deadlines', () => {
   it('fails a test that stalls in its body, names it and its phase, and runs the next', runTimeout, async (t) => {
-    let { status, output, elapsed, leftovers, results } = await runFixture(t, 'body-stall')
+    let { status, stdout, output, elapsed, leftovers, results } = await runFixture(t, 'body-stall')
 
     assert.equal(status, 1, output)
     assert.deepEqual(
@@ -148,17 +151,17 @@ describe('the end-to-end runner deadlines', () => {
       output,
     )
     assert.ok(
-      output.includes(
+      stdout.includes(
         stalled('test body', 'body-stall', 'body stall > waits on a page script that never settles', deadlines.run),
       ),
       output,
     )
     assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-    assert.deepEqual(leftovers, [])
+    assert.deepEqual(leftovers, [], output)
   })
 
   it('fails a test whose cleanup stalls, names it and the cleanup, and runs the next', runTimeout, async (t) => {
-    let { status, output, elapsed, leftovers, results } = await runFixture(t, 'cleanup-stall')
+    let { status, stdout, output, elapsed, leftovers, results } = await runFixture(t, 'cleanup-stall')
 
     assert.equal(status, 1, output)
     assert.deepEqual(
@@ -170,7 +173,7 @@ describe('the end-to-end runner deadlines', () => {
       output,
     )
     assert.ok(
-      output.includes(
+      stdout.includes(
         stalled(
           't.after() callback 1',
           'cleanup-stall',
@@ -181,29 +184,33 @@ describe('the end-to-end runner deadlines', () => {
       output,
     )
     assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-    assert.deepEqual(leftovers, [])
+    assert.deepEqual(leftovers, [], output)
   })
 
   it(
     'starts no cleanup or hook of an expired teardown when its stalled cleanup resumes during the next test',
     runTimeout,
     async (t) => {
-      let { status, output, elapsed, leftovers, results } = await runFixture(t, 'late-cleanup')
+      let { status, stdout, stderr, output, elapsed, leftovers, results } = await runFixture(t, 'late-cleanup')
       let test = 'late cleanup > registers a cleanup that resumes during the next test'
 
       assert.equal(status, 1, output)
       assert.deepEqual(results, [`not ok ${test}`, 'ok late cleanup > runs while the stalled cleanup resumes'], output)
-      assert.ok(output.includes(stalled('t.after() callback 1', 'late-cleanup', test, deadlines.cleanup)), output)
-      assert.ok(!output.includes('Retired the test worker'), output)
+      assert.ok(stdout.includes(stalled('t.after() callback 1', 'late-cleanup', test, deadlines.cleanup)), output)
+      assert.ok(!stderr.includes('Retired the test worker'), output)
       assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-      assert.deepEqual(leftovers, [])
+      assert.deepEqual(leftovers, [], output)
     },
   )
 
   it('starts no later afterAll hook once a stalled one resumes after its deadline', runTimeout, async (t) => {
-    let { status, output, elapsed, leftovers, results, fileFailures } = await runFixture(t, 'late-after-all', {
-      browserClose: deadlines.browserClose,
-    })
+    let { status, stdout, stderr, output, elapsed, leftovers, results, fileFailures } = await runFixture(
+      t,
+      'late-after-all',
+      {
+        browserClose: deadlines.browserClose,
+      },
+    )
 
     assert.equal(status, 1, output)
     assert.deepEqual(
@@ -212,21 +219,25 @@ describe('the end-to-end runner deadlines', () => {
       output,
     )
     assert.ok(
-      output.includes(
+      stdout.includes(
         `afterAll failed: Stalled in afterAll hook 1: ${fixtures}/late-after-all.test.e2e.ts > late afterAll gave no result within its ${deadlines.cleanup}ms deadline`,
       ),
       output,
     )
     assert.deepEqual(fileFailures, [stalledFile('browser.close()', 'late-after-all', deadlines.browserClose)], output)
     assert.ok(!output.includes('late afterAll hook started'), output)
-    assert.match(output, /^Retired the test worker for test\/fixtures\/e2e-deadlines\/late-after-all\.test\.e2e\.ts/m)
+    assert.match(
+      stderr,
+      /^Retired the test worker for test\/fixtures\/e2e-deadlines\/late-after-all\.test\.e2e\.ts/m,
+      output,
+    )
     assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-    assert.deepEqual(leftovers, [])
+    assert.deepEqual(leftovers, [], output)
   })
 
   it('stops a teardown whose step overruns its deadline before the deadline’s timer fires', runTimeout, async (t) => {
     let cleanup = 1_000
-    let { status, output, elapsed, leftovers, results } = await runFixture(t, 'overdue-teardown', { cleanup })
+    let { status, stdout, output, elapsed, leftovers, results } = await runFixture(t, 'overdue-teardown', { cleanup })
     let test = 'overdue cleanup > registers a cleanup that overruns its deadline'
     let chains = [1, 2, 3, 4, 5, 6, 7, 8].map(
       (length) => `overdue afterEach > overruns ${length} microtasks after its first afterEach hook returns`,
@@ -247,26 +258,27 @@ describe('the end-to-end runner deadlines', () => {
       ],
       output,
     )
-    assert.ok(output.includes(stalled('t.after() callback 1', 'overdue-teardown', test, cleanup)), output)
+    assert.ok(stdout.includes(stalled('t.after() callback 1', 'overdue-teardown', test, cleanup)), output)
     for (let chain of chains) {
       assert.match(
-        output,
+        stdout,
         new RegExp(
           `Stalled in afterEach hook [12]: ${fixtures}/overdue-teardown\\.test\\.e2e\\.ts > ${chain} gave no result within its ${cleanup}ms deadline`,
         ),
+        output,
       )
     }
-    assert.ok(output.includes(stalled('afterEach hook', 'overdue-teardown', throwing, cleanup)), output)
+    assert.ok(stdout.includes(stalled('afterEach hook', 'overdue-teardown', throwing, cleanup)), output)
     assert.ok(!output.includes('late afterEach failure'), output)
     assert.ok(
-      output.includes(
+      stdout.includes(
         `afterAll failed: Stalled in afterAll hook 1: ${fixtures}/overdue-teardown.test.e2e.ts > overdue afterAll gave no result within its ${cleanup}ms deadline`,
       ),
       output,
     )
-    assert.doesNotMatch(output, /^late .+ started$/m)
+    assert.doesNotMatch(stdout, /^late .+ started$/m, output)
     assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-    assert.deepEqual(leftovers, [])
+    assert.deepEqual(leftovers, [], output)
   })
 
   it(
@@ -274,9 +286,13 @@ describe('the end-to-end runner deadlines', () => {
     runTimeout,
     async (t) => {
       let cleanup = 1_000
-      let { status, output, elapsed, leftovers, results } = await runFixture(t, 'overdue-after-all-throws', {
-        cleanup,
-      })
+      let { status, stdout, stderr, output, elapsed, leftovers, results } = await runFixture(
+        t,
+        'overdue-after-all-throws',
+        {
+          cleanup,
+        },
+      )
 
       assert.equal(status, 1, output)
       assert.deepEqual(
@@ -289,18 +305,19 @@ describe('the end-to-end runner deadlines', () => {
         output,
       )
       assert.ok(
-        output.includes(
+        stdout.includes(
           `afterAll failed: Stalled in afterAll hook: ${fixtures}/overdue-after-all-throws.test.e2e.ts > overdue afterAll that throws gave no result within its ${cleanup}ms deadline`,
         ),
         output,
       )
       assert.ok(!output.includes('late afterAll failure'), output)
       assert.match(
-        output,
+        stderr,
         /^Retired the test worker for test\/fixtures\/e2e-deadlines\/overdue-after-all-throws\.test\.e2e\.ts/m,
+        output,
       )
       assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-      assert.deepEqual(leftovers, [])
+      assert.deepEqual(leftovers, [], output)
     },
   )
 
@@ -308,9 +325,13 @@ describe('the end-to-end runner deadlines', () => {
     'fails a file whose tests pass but whose browser never closes, and keeps the test results',
     runTimeout,
     async (t) => {
-      let { status, output, elapsed, leftovers, results, fileFailures } = await runFixture(t, 'browser-close-stall', {
-        browserClose: deadlines.browserClose,
-      })
+      let { status, stdout, stderr, output, elapsed, leftovers, results, fileFailures } = await runFixture(
+        t,
+        'browser-close-stall',
+        {
+          browserClose: deadlines.browserClose,
+        },
+      )
 
       assert.equal(status, 1, output)
       assert.deepEqual(
@@ -326,13 +347,14 @@ describe('the end-to-end runner deadlines', () => {
         [stalledFile('browser.close()', 'browser-close-stall', deadlines.browserClose)],
         output,
       )
-      assert.match(output, /^# pass 2\n# fail 1$/m)
+      assert.match(stdout, /^# pass 2\n# fail 1$/m, output)
       assert.match(
-        output,
+        stderr,
         /^Retired the test worker for test\/fixtures\/e2e-deadlines\/browser-close-stall\.test\.e2e\.ts/m,
+        output,
       )
       assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-      assert.deepEqual(leftovers, [])
+      assert.deepEqual(leftovers, [], output)
     },
   )
 
@@ -340,7 +362,7 @@ describe('the end-to-end runner deadlines', () => {
     'fails a file whose browser close rejects after its tests pass, and keeps the test results first',
     runTimeout,
     async (t) => {
-      let { status, output, elapsed, leftovers, tap } = await runFixture(t, 'browser-close-rejects')
+      let { status, stdout, stderr, output, elapsed, leftovers, tap } = await runFixture(t, 'browser-close-rejects')
 
       assert.equal(status, 1, output)
       assert.deepEqual(
@@ -352,13 +374,14 @@ describe('the end-to-end runner deadlines', () => {
         ],
         output,
       )
-      assert.match(output, /^# pass 2\n# fail 1$/m)
+      assert.match(stdout, /^# pass 2\n# fail 1$/m, output)
       assert.match(
-        output,
+        stderr,
         /^Retired the test worker for test\/fixtures\/e2e-deadlines\/browser-close-rejects\.test\.e2e\.ts/m,
+        output,
       )
       assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-      assert.deepEqual(leftovers, [])
+      assert.deepEqual(leftovers, [], output)
     },
   )
 
@@ -366,7 +389,7 @@ describe('the end-to-end runner deadlines', () => {
     'restores a method mock and fake timers queued behind a stalled cleanup before the next test starts',
     runTimeout,
     async (t) => {
-      let { status, output, elapsed, leftovers, results } = await runFixture(t, 'restore-after-stall')
+      let { status, stdout, stderr, output, elapsed, leftovers, results } = await runFixture(t, 'restore-after-stall')
       let test = 'restore after stall > mocks a method and fakes timers behind a stalled cleanup'
 
       assert.equal(status, 1, output)
@@ -376,12 +399,12 @@ describe('the end-to-end runner deadlines', () => {
         output,
       )
       assert.ok(
-        output.includes(stalled('t.after() callback 1', 'restore-after-stall', test, deadlines.cleanup)),
+        stdout.includes(stalled('t.after() callback 1', 'restore-after-stall', test, deadlines.cleanup)),
         output,
       )
-      assert.ok(!output.includes('Retired the test worker'), output)
+      assert.ok(!stderr.includes('Retired the test worker'), output)
       assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-      assert.deepEqual(leftovers, [])
+      assert.deepEqual(leftovers, [], output)
     },
   )
 
@@ -389,7 +412,7 @@ describe('the end-to-end runner deadlines', () => {
     'frees a server whose close waits on the test’s own context, and runs the next test in the same worker',
     runTimeout,
     async (t) => {
-      let { status, output, elapsed, leftovers, results } = await runFixture(t, 'held-connection')
+      let { status, stdout, stderr, output, elapsed, leftovers, results } = await runFixture(t, 'held-connection')
       let test = 'held connection > closes its server while its own context still holds a request'
 
       assert.equal(status, 1, output)
@@ -399,15 +422,16 @@ describe('the end-to-end runner deadlines', () => {
         output,
       )
       assert.match(
-        output,
+        stdout,
         new RegExp(
           `Stalled in t\\.serve\\(\\) server close \\(http://[^)]+\\): ${fixtures}/held-connection\\.test\\.e2e\\.ts > ${test} gave no result within its ${deadlines.cleanup}ms deadline`,
         ),
+        output,
       )
       assert.ok(!output.includes('Stalled in the release'), output)
-      assert.ok(!output.includes('Retired the test worker'), output)
+      assert.ok(!stderr.includes('Retired the test worker'), output)
       assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-      assert.deepEqual(leftovers, [])
+      assert.deepEqual(leftovers, [], output)
     },
   )
 
@@ -415,7 +439,7 @@ describe('the end-to-end runner deadlines', () => {
     'fails a passing test whose leftovers never close, with the release phase, and retires its worker',
     runTimeout,
     async (t) => {
-      let { status, output, elapsed, leftovers, results } = await runFixture(t, 'release-stall')
+      let { status, stdout, stderr, output, elapsed, leftovers, results } = await runFixture(t, 'release-stall')
       let test = 'release stall > leaves a context open that never closes'
 
       assert.equal(status, 1, output)
@@ -425,14 +449,18 @@ describe('the end-to-end runner deadlines', () => {
         output,
       )
       assert.ok(
-        output.includes(
+        stdout.includes(
           stalled('the release of its open contexts and t.serve() servers', 'release-stall', test, deadlines.release),
         ),
         output,
       )
-      assert.match(output, /^Retired the test worker for test\/fixtures\/e2e-deadlines\/release-stall\.test\.e2e\.ts/m)
+      assert.match(
+        stderr,
+        /^Retired the test worker for test\/fixtures\/e2e-deadlines\/release-stall\.test\.e2e\.ts/m,
+        output,
+      )
       assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-      assert.deepEqual(leftovers, [])
+      assert.deepEqual(leftovers, [], output)
     },
   )
 
@@ -440,7 +468,7 @@ describe('the end-to-end runner deadlines', () => {
     'closes the server a test gave t.serve() when its page never opened, before the next test',
     runTimeout,
     async (t) => {
-      let { status, output, elapsed, leftovers, results } = await runFixture(t, 'serve-stall')
+      let { status, stdout, output, elapsed, leftovers, results } = await runFixture(t, 'serve-stall')
 
       assert.equal(status, 1, output)
       assert.deepEqual(
@@ -453,13 +481,13 @@ describe('the end-to-end runner deadlines', () => {
         output,
       )
       assert.ok(
-        output.includes(
+        stdout.includes(
           stalled('test body', 'serve-stall', 'serve stall > stalls while t.serve() opens its page', deadlines.run),
         ),
         output,
       )
       assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-      assert.deepEqual(leftovers, [])
+      assert.deepEqual(leftovers, [], output)
     },
   )
 
@@ -467,7 +495,7 @@ describe('the end-to-end runner deadlines', () => {
     'keeps the body failure first when cleanup stalls too, and retires a worker it cannot free',
     runTimeout,
     async (t) => {
-      let { status, output, elapsed, leftovers, results } = await runFixture(t, 'retired-worker')
+      let { status, stdout, stderr, output, elapsed, leftovers, results } = await runFixture(t, 'retired-worker')
       let test = 'stall that retires its worker > stalls in its body, then in closing its server'
 
       assert.equal(status, 1, output)
@@ -476,19 +504,23 @@ describe('the end-to-end runner deadlines', () => {
         [`not ok ${test}`, 'ok stall that retires its worker > never runs once its worker retires # SKIP'],
         output,
       )
-      let body = output.indexOf(stalled('test body', 'retired-worker', test, deadlines.run))
-      let cleanup = output.search(
+      let body = stdout.indexOf(stalled('test body', 'retired-worker', test, deadlines.run))
+      let cleanup = stdout.search(
         new RegExp(
           `Stalled in t\\.serve\\(\\) server close \\(http://[^)]+\\): ${fixtures}/retired-worker\\.test\\.e2e\\.ts > ${test} gave no result within its ${deadlines.cleanup}ms deadline`,
         ),
       )
-      let release = output.indexOf(
+      let release = stdout.indexOf(
         stalled('the release of its open contexts and t.serve() servers', 'retired-worker', test, deadlines.release),
       )
       assert.ok(body >= 0 && cleanup > body && release > cleanup, output)
-      assert.match(output, /^Retired the test worker for test\/fixtures\/e2e-deadlines\/retired-worker\.test\.e2e\.ts/m)
+      assert.match(
+        stderr,
+        /^Retired the test worker for test\/fixtures\/e2e-deadlines\/retired-worker\.test\.e2e\.ts/m,
+        output,
+      )
       assert.ok(elapsed < bound, `ran ${Math.round(elapsed)}ms\n${output}`)
-      assert.deepEqual(leftovers, [])
+      assert.deepEqual(leftovers, [], output)
     },
   )
 })
