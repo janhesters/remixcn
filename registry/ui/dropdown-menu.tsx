@@ -2,11 +2,11 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { createMixin, css, on, ref } from 'remix/component'
-import type { Handle, MixinFactory, Props, RemixNode } from 'remix/component'
+import { createMixin, css, Fragment, on, ref } from 'remix/component'
+import type { Handle, MixinFactory, Props, RemixElement, RemixNode } from 'remix/component'
 
 import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
-import type { Align, Side } from '#remixcn/lib/anchor-position.ts'
+import type { Align, AnchorTarget, Side } from '#remixcn/lib/anchor-position.ts'
 import {
   createTypeahead,
   findTypeaheadMatch,
@@ -17,10 +17,12 @@ import {
 } from '#remixcn/lib/composite.ts'
 import { focusScope, getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
-import { CheckIcon } from '#remixcn/lib/icons.tsx'
+import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
+import { CheckIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
+import type { DismissReason } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
-import { disabledState, focusRing, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { disabledState, focusRing, mergeStyles, mirrorInRtl, transition } from '#remixcn/lib/styles.ts'
 
 // A button that opens a menu: actions, such as Edit and Delete, options that
 // turn on and off, such as the columns a table shows, and choices of which
@@ -29,26 +31,44 @@ import { disabledState, focusRing, mergeStyles, transition } from '#remixcn/lib/
 // End and typed letters move between its items; Enter, Space or a click
 // activates one. An action, a choice and Escape close it and return focus to
 // the trigger, an option keeps it open, a press elsewhere closes it, and Tab
-// closes it and moves on from the trigger.
+// closes it and moves on from the trigger. A submenu opens on hover, a click,
+// Enter, Space and the arrow key that points at it, and the opposite arrow
+// closes it.
 //
 // The menu is a native popover in the top layer, above everything and outside
 // any box that clips its overflow. Until the browser runs it, and on a page
 // without JavaScript, the trigger opens it natively with popovertarget: the
-// browser shows it in the middle of the screen, and its choices are plain
-// buttons that submit no form. Once it runs, it sits next to the trigger and
-// handles the keyboard. The parts run in the browser inside your client
-// entry, like Button, so they take your mixins.
+// browser shows it in the middle of the screen, its choices are plain
+// buttons that submit no form, and its links work. Once it runs, it sits next
+// to the trigger and handles the keyboard. The parts run in the browser
+// inside your client entry, like Button, so they take your mixins.
+//
+// This file also holds the menu engine Context Menu and Menubar build on.
+// Each part takes its data-slot from the family of the menu it's in, such as
+// context-menu-item inside a ContextMenu, and the styles that differ between
+// the families key on it.
 
 export type DropdownMenuOpenChangeReason =
-  'trigger-press' | 'item-press' | 'list-navigation' | 'escape-key' | 'outside-press' | 'focus-out' | 'trigger-removed'
+  | 'trigger-press'
+  | 'trigger-hover'
+  | 'item-press'
+  | 'list-navigation'
+  | 'escape-key'
+  | 'outside-press'
+  | 'focus-out'
+  | 'sibling-open'
+  | 'sibling-close-refused'
+  | 'parent-dismissed'
+  | 'trigger-removed'
 
 export const dropdownMenuOpenChangeType = 'remixcn:dropdown-menu-open-change' as const
 
 /**
  * Dispatched on the menu's content before it opens or closes. It doesn't
- * bubble. `open` is the next state and `reason` says what asked for it.
- * Cancel it with `preventDefault()` to keep the current state. It takes the
- * place of Base UI's `onOpenChange`.
+ * bubble, so a listener on the content hears only its own menu, not a
+ * submenu inside it. `open` is the next state and `reason` says what asked
+ * for it. Cancel it with `preventDefault()` to keep the current state. It
+ * takes the place of Base UI's `onOpenChange`.
  */
 export class DropdownMenuOpenChangeEvent extends Event {
   readonly open: boolean
@@ -111,20 +131,100 @@ declare global {
   }
 }
 
-/** What takes focus when the menu opens: its first or last item, the menu itself, or nothing. */
-type OpenFocus = 'first' | 'last' | 'menu' | 'none'
+/** The menu families that share this engine. Each part's data-slot starts with the family of its menu. */
+export type MenuFamily = 'dropdown-menu' | 'context-menu' | 'menubar'
 
-interface MenuApi {
+/** What takes focus when the menu opens: its first or last item, the menu itself, or nothing. */
+export type MenuFocus = 'first' | 'last' | 'menu' | 'none'
+
+export interface MenuOpenOptions {
+  /** The event that asked for the change. */
+  cause?: Event
+  /** What takes focus when it opens (defaults to `'menu'`). */
+  focus?: MenuFocus
+  /** What to place the menu against instead of its trigger, such as the pointer of a right click. */
+  anchor?: AnchorTarget
+}
+
+/** What a menu's `onOpenChange` learns about a change. */
+export interface MenuOpenChangeDetails {
+  /** What asked for the change. */
+  reason: DropdownMenuOpenChangeReason
+  /** The event that asked for the change, if any. */
+  cause: Event | undefined
+  /** Keeps the menu as it is. */
+  cancel(): void
+}
+
+/** What a group of menus, such as a menubar, can ask of one of its menus. */
+export interface MenuController {
+  readonly open: boolean
+  readonly trigger: HTMLElement | null
+  /** Asks to open or close the menu, and returns whether it changed. */
+  setOpen(open: boolean, reason: DropdownMenuOpenChangeReason, options?: MenuOpenOptions): boolean
+  /** Whether its owner holds it open, or it will be once a change it accepted renders. */
+  wantsOpen(): boolean
+  /** Resolves once the menu rendered again, with its owner's latest props. */
+  settle(): Promise<unknown>
+  /** Opens a menu whose opening waited for the group, as `beforeOpen` returning `'wait'` asked. */
+  release(): void
+  /**
+   * Keeps closed a menu the group refused to open, also when its owner already
+   * accepted it, and tells it once with `'sibling-close-refused'`.
+   */
+  refuse(cause?: Event): void
+}
+
+/** Ties sibling menus together, as a menubar does. `MenuRoot` takes it as `group`. */
+export interface MenuGroup {
+  /** The arrow keys that move along the group. A horizontal group opens its menus with Arrow Down. */
+  readonly orientation: 'horizontal' | 'vertical'
+  /**
+   * Called before one of its menus opens, after its own open change went
+   * through, so the open one closes first. Returns `true` when it may open,
+   * `false` when the open one refused to close, or `'wait'` when the open one
+   * closes only once its owner renders: the menu then stays closed until the
+   * group calls its `release` or `refuse`.
+   */
+  beforeOpen(menu: MenuController, cause?: Event): boolean | 'wait'
+  /** Called after one of its menus opened. */
+  opened(menu: MenuController): void
+  /** Called after one of its menus closed. */
+  closed(menu: MenuController): void
+  /** Whether one of its menus is open, so the pointer opens another at once. */
+  hasOpenMenu(): boolean
+  /** Asks to open the previous or next menu, as the arrow keys in a menu do. Returns whether it moved. */
+  move(menu: MenuController, step: 1 | -1, event: KeyboardEvent): boolean
+  /** Elements that stay usable while a modal menu of the group is open, such as the menubar. */
+  keep(): Iterable<Element | null>
+}
+
+/** The state a menu's parts share. Context Menu and Menubar read it to build their own parts. */
+export interface MenuApi extends MenuController {
+  family: MenuFamily
+  /** The menu this one is a submenu of. */
+  parent: MenuApi | null
+  group: MenuGroup | null
   open: boolean
+  /** Whether the browser runs the menu. Until then it renders closed. */
   running: boolean
   modal: boolean
+  disabled: boolean
+  closeParentOnEsc: boolean
   contentId: string
   triggerId: string
   trigger: HTMLElement | null
   content: HTMLElement | null
+  /** What the menu is placed against while open, when not its trigger. */
+  anchor: AnchorTarget
   /** What takes focus when it opens next. */
-  focus: OpenFocus
-  setOpen(open: boolean, reason: DropdownMenuOpenChangeReason, cause?: Event, focus?: OpenFocus): void
+  focus: MenuFocus
+  /** Closes this menu and every menu it's a submenu of, as choosing an item does. */
+  closeAll(reason: DropdownMenuOpenChangeReason, cause?: Event): void
+  /** Focuses its first or last item that can take focus. */
+  focusItem(which: 'first' | 'last'): void
+  /** Moves an open menu to another anchor, as a right click elsewhere in a context menu's area does. */
+  reposition(anchor: AnchorTarget): void
   /** Closes a non-modal menu once focus leaves both the trigger and the menu. */
   focusOut(event: FocusEvent): void
   attachTrigger(element: HTMLElement, signal: AbortSignal): void
@@ -135,22 +235,32 @@ interface MenuApi {
 
 const itemSelector = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]'
 
-/** The items that can take focus: shown and not disabled. */
-function getItems(content: HTMLElement) {
+/** The items of `content` itself, not of a submenu, that can take focus now, in document order. */
+function getItems(content: Element | null): HTMLElement[] {
+  if (!content) return []
   return [...content.querySelectorAll<HTMLElement>(itemSelector)].filter(
-    (item) => isFocusableItem(item) && !isDisabledItem(item),
+    (item) => item.closest('[role="menu"]') === content && isFocusableItem(item) && !isDisabledItem(item),
   )
 }
 
-/** Holds the menu for the parts inside it. It renders no element. */
-function MenuScope(handle: Handle<{ api: MenuApi; children?: RemixNode }, MenuApi>) {
-  handle.context.set(handle.props.api)
-  return () => handle.props.children
+/** The item of `content` itself, not of a submenu inside it, that `node` is in. */
+function ownItem(content: Element, node: EventTarget | null): HTMLElement | null {
+  let item = node instanceof Element ? node.closest<HTMLElement>(itemSelector) : null
+  return item && item.closest('[role="menu"]') === content ? item : null
 }
 
-function useMenu(handle: { context: { get(type: unknown): unknown } }, part: string) {
-  let api = handle.context.get(MenuScope) as MenuApi | undefined
-  if (!api) throw new Error(`${part} must be inside a DropdownMenu`)
+// Each trigger and its menu, so the outer menu's keys can open a submenu and a menubar finds its menus.
+const triggerMenus = new WeakMap<Element, MenuApi>()
+
+/** The menu `trigger` opens, such as each menu of a menubar from its button. */
+export function menuOfTrigger(trigger: Element): MenuController | undefined {
+  return triggerMenus.get(trigger)
+}
+
+/** The menu a part is in. */
+export function useMenu(handle: { context: { get(type: unknown): unknown } }, part: string): MenuApi {
+  let api = handle.context.get(MenuRoot) as MenuApi | undefined
+  if (!api) throw new Error(`${part} must be inside a DropdownMenu, ContextMenu or MenubarMenu`)
   return api
 }
 
@@ -164,49 +274,160 @@ export interface DropdownMenuProps {
    * or used, and a press outside only closes the menu. Defaults to `true`.
    */
   modal?: boolean
+  /** Whether the menu is disabled: its trigger is, and the menu closes and stays closed. */
+  disabled?: boolean
   children?: RemixNode
 }
 
-/** Groups the menu's trigger and content and holds whether it's open. It renders no element. */
-export function DropdownMenu(handle: Handle<DropdownMenuProps>) {
+export interface MenuRootProps extends DropdownMenuProps {
+  /** The family the parts' data-slots name (defaults to the outer menu's, or `'dropdown-menu'`). */
+  family?: MenuFamily
+  /** Whether this is a submenu of the menu it's in. */
+  nested?: boolean
+  /** In a submenu, whether Escape closes every menu instead of only this one (defaults to `false`). */
+  closeParentOnEsc?: boolean
+  /** Sibling menus this one belongs to, such as a menubar's. */
+  group?: MenuGroup
+  /** Called before the menu opens or closes, after its `DropdownMenuOpenChangeEvent` went through. */
+  onOpenChange?: (open: boolean, details: MenuOpenChangeDetails) => void
+}
+
+/**
+ * The menu engine Dropdown Menu, Context Menu and Menubar share: it holds
+ * whether a menu is open and what its parts need. It renders no element. Use
+ * `DropdownMenu`, `ContextMenu` or `MenubarMenu` instead.
+ */
+export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
   let uncontrolledOpen = handle.props.defaultOpen ?? false
   let found: Partial<Record<'trigger' | 'content', string>> = {}
+  let notified = false
+  // While the group waits for the open menu to close, this one stays closed.
+  let waiting = false
+  // A menu the group refused to open stays closed until its owner lets go of it or asks again.
+  let refused = false
   let update = () => void handle.update()
+  // Counts open and close requests, so an answer that comes late belongs to the latest one only.
+  let requests = 0
+  let wanted = () => (handle.props.open ?? uncontrolledOpen) && !refused
+
+  /** Tells the content's listeners and the owner about a change, and returns whether they let it happen. */
+  function notify(open: boolean, reason: DropdownMenuOpenChangeReason, cause?: Event, { always = false } = {}) {
+    let event = new DropdownMenuOpenChangeEvent(open, reason, cause)
+    api.content?.dispatchEvent(event)
+    // A canceled event ends the request, so the owner never hears of it, unless it must learn what happened.
+    if (event.defaultPrevented && !always) return false
+    let canceled = false
+    handle.props.onOpenChange?.(open, { reason, cause, cancel: () => (canceled = true) })
+    return !canceled
+  }
+
+  /** Asks the group to close its open menu for this one, and opens, waits or stays closed as it answers. */
+  function switchTo(cause?: Event) {
+    let verdict = api.group ? api.group.beforeOpen(api, cause) : true
+    if (verdict === false) {
+      api.refuse(cause)
+      return false
+    }
+    waiting = verdict === 'wait'
+    update()
+    return true
+  }
 
   let api: MenuApi = {
+    family: 'dropdown-menu',
+    parent: null,
+    group: null,
     open: false,
     running: false,
     modal: true,
+    disabled: false,
+    closeParentOnEsc: false,
     contentId: `${handle.id}-content`,
     triggerId: `${handle.id}-trigger`,
     trigger: null,
     content: null,
+    anchor: null,
     // A menu open from the start takes no focus: several of them on one page would take it from each other.
     focus: 'none',
-    setOpen(open, reason, cause, focus = 'menu') {
-      if (handle.signal.aborted || !api.running || open === api.open) return
-      let event = new DropdownMenuOpenChangeEvent(open, reason, cause)
-      api.content?.dispatchEvent(event)
-      if (event.defaultPrevented) return
-      if (open) api.focus = focus
+    setOpen(open, reason, { cause, focus = 'menu', anchor } = {}) {
+      if (handle.signal.aborted || !api.running) return false
+      if (open && api.disabled) return false
+      if (open === wanted()) return false
+      if (!notify(open, reason, cause)) return false
+      refused = false
+      waiting = false
+      let request = ++requests
       if (handle.props.open === undefined) uncontrolledOpen = open
+      if (open) {
+        api.focus = focus
+        api.anchor = anchor ?? null
+      }
+      if (!open || !api.group) {
+        update()
+        return true
+      }
+      // Only once this menu's own owner lets it open does the group close the open one.
+      if (handle.props.open === undefined) return switchTo(cause)
+      // A controlled menu's owner answers with its next render: open, the switch goes on; closed, nothing changes.
+      waiting = true
+      void handle.update().then(() => {
+        if (request !== requests || !waiting || handle.signal.aborted) return
+        if (handle.props.open) return void switchTo(cause)
+        waiting = false
+        update()
+      })
+      return true
+    },
+    wantsOpen: () => wanted(),
+    settle: () => handle.update(),
+    release() {
+      if (!waiting || handle.signal.aborted) return
+      waiting = false
+      update()
+    },
+    refuse(cause) {
+      if (handle.signal.aborted) return
+      waiting = false
+      uncontrolledOpen = false
+      // Its owner may take the opening in a render still to come, so a controlled menu stays held until it renders closed.
+      refused = handle.props.open !== undefined
+      api.focus = 'none'
+      // Its owner may have taken the opening already: this lets it reset its state.
+      notify(false, 'sibling-close-refused', cause, { always: true })
+      update()
+    },
+    closeAll(reason, cause) {
+      let top: MenuApi = api
+      while (top.parent) top = top.parent
+      // Closing the outer menu releases its layer, which closes the submenus.
+      top.setOpen(false, reason, { cause })
+    },
+    focusItem(which) {
+      let items = getItems(api.content)
+      ;(which === 'first' ? items[0] : items.at(-1))?.focus()
+    },
+    reposition(anchor) {
+      if (!api.open || handle.signal.aborted) return
+      api.anchor = anchor
       update()
     },
     focusOut(event) {
       // Without a next element, the window lost focus or a press elsewhere moved it: the layer decides.
       let next = event.relatedTarget
       let document = next instanceof Node ? next.ownerDocument : null
-      if (api.modal || !api.open || !document) return
+      if (api.parent || api.modal || !api.open || !document) return
       let inside = (node: Node | null) => Boolean(node && (api.content?.contains(node) || api.trigger?.contains(node)))
       if (inside(next as Node)) return
       // Once the browser has moved focus, so the focus scope doesn't pull it back to the trigger.
       document.defaultView?.setTimeout(() => {
-        if (!inside(document.activeElement)) api.setOpen(false, 'focus-out', event)
+        if (!inside(document.activeElement)) api.setOpen(false, 'focus-out', { cause: event })
       })
     },
     attachTrigger(element, signal) {
       api.trigger = element
+      triggerMenus.set(element, api)
       signal.addEventListener('abort', () => {
+        if (triggerMenus.get(element) === api) triggerMenus.delete(element)
         if (api.trigger !== element) return
         api.trigger = null
         // A keyed trigger that is replaced comes back before this runs; one that is gone closes the menu.
@@ -227,8 +448,18 @@ export function DropdownMenu(handle: Handle<DropdownMenuProps>) {
       update()
     },
   }
+  handle.context.set(api)
+  // A menu that leaves while open tells its group it closed.
+  handle.signal.addEventListener('abort', () => {
+    if (notified) api.group?.closed(api)
+  })
 
   return () => {
+    let { open, modal = true, disabled = false, closeParentOnEsc = false, family, nested = false, group } = handle.props
+    // The nearest menu outside this one, since context.get skips the component's own value.
+    let parent = nested ? ((handle.context.get(MenuRoot) as MenuApi | undefined) ?? null) : null
+    if (nested && !parent) throw new Error('A submenu must be inside a DropdownMenu, ContextMenu or MenubarMenu')
+
     // Tasks run only in the browser, after the first commit. Until then the menu renders closed.
     if (!api.running) {
       handle.queueTask(() => {
@@ -238,22 +469,79 @@ export function DropdownMenu(handle: Handle<DropdownMenuProps>) {
         update()
       })
     }
+
+    api.parent = parent
+    api.family = parent?.family ?? family ?? 'dropdown-menu'
+    api.group = parent ? null : (group ?? null)
+    api.disabled = disabled || (parent?.disabled ?? false)
+    // A menu that becomes disabled closes, and stays closed once enabled again.
+    if (api.disabled) uncontrolledOpen = false
+    api.closeParentOnEsc = closeParentOnEsc
     api.contentId = found.content ?? `${handle.id}-content`
     api.triggerId = found.trigger ?? `${handle.id}-trigger`
-    api.open = api.running && (handle.props.open ?? uncontrolledOpen)
-    api.modal = handle.props.modal ?? true
-    return <MenuScope api={api}>{handle.props.children}</MenuScope>
+    // An owner that lets go of a refused menu may open it again later.
+    if (refused && !open) refused = false
+    api.open = api.running && !api.disabled && !waiting && !refused && (open ?? uncontrolledOpen)
+    // A menu that renders closed takes no focus when it opens next, unless the request that opens it says.
+    if (!api.open && !waiting) api.focus = 'none'
+    // A submenu leaves the page to the menu it's in.
+    api.modal = modal && !parent
+
+    if (api.open !== notified) {
+      notified = api.open
+      let now = api.open
+      handle.queueTask(() => (now ? api.group?.opened(api) : api.group?.closed(api)))
+    }
+    return handle.props.children
   }
+}
+
+/** Groups the menu's trigger and content and holds whether it's open. It renders no element. */
+export function DropdownMenu(handle: Handle<DropdownMenuProps>) {
+  return () => <MenuRoot {...handle.props} family="dropdown-menu" />
+}
+
+/**
+ * shadcn's portal part. The content shows in the browser's top layer, which
+ * does what the portal did, so this renders its children where they are.
+ */
+export function DropdownMenuPortal(handle: Handle<{ children?: RemixNode }>) {
+  return () => handle.props.children
+}
+
+function getDirection(element: Element | null) {
+  return element && getComputedStyle(element).direction === 'rtl' ? 'rtl' : 'ltr'
+}
+
+/** The item a key on a trigger opens the menu at, or `undefined` when the key doesn't open it. */
+function openingKey(api: MenuApi, event: KeyboardEvent): 'first' | 'last' | undefined {
+  if (api.group?.orientation === 'vertical') {
+    let inward = getDirection(event.currentTarget as Element) === 'rtl' ? 'ArrowLeft' : 'ArrowRight'
+    return event.key === inward ? 'first' : undefined
+  }
+  if (event.key === 'ArrowDown') return 'first'
+  if (event.key === 'ArrowUp') return 'last'
+  return undefined
+}
+
+/** Whether a trigger is disabled now, natively, such as by a disabled fieldset around it, or with aria-disabled. */
+function isTriggerDisabled(trigger: Element) {
+  return trigger.matches(':disabled') || trigger.getAttribute('aria-disabled') === 'true'
 }
 
 const triggerMixin = createMixin<HTMLElement>((handle, type) => {
   // Only a button can open a popover natively.
   let native = type === 'button'
 
+  // Whether the pointer opened the menu by moving onto the trigger, as in a menubar with another menu open.
+  let openedByHover = false
+
   return (hostProps: { id?: string }) => {
     let api = useMenu(handle, 'dropdownMenuTrigger()')
+    if (!api.open) openedByHover = false
     let id = hostProps.id ?? api.triggerId
     if (id !== api.triggerId) handle.queueTask(() => api.adoptId('trigger', id))
+    let blocked = (event: Event) => api.disabled || isTriggerDisabled(event.currentTarget as Element)
 
     return (
       <handle.element
@@ -263,19 +551,33 @@ const triggerMixin = createMixin<HTMLElement>((handle, type) => {
         // Until it runs, the browser reports the state of a popovertarget button itself.
         aria-expanded={api.running ? String(api.open) : undefined}
         data-popup-open={api.open ? '' : undefined}
-        popovertarget={native && !api.running ? api.contentId : undefined}
+        data-disabled={api.disabled ? '' : undefined}
+        popovertarget={native && !api.running && !api.disabled ? api.contentId : undefined}
+        {...(api.disabled ? (native ? { disabled: true } : { 'aria-disabled': 'true' }) : {})}
         mix={[
           ref((node, signal) => api.attachTrigger(node, signal)),
           on('click', (event) => {
-            if (event.defaultPrevented) return
-            // A click without a pointer comes from Enter or Space, so the first choice takes focus.
-            api.setOpen(!api.open, 'trigger-press', event, event.detail === 0 ? 'first' : 'menu')
+            if (event.defaultPrevented || blocked(event)) return
+            // The click that follows the pointer onto a trigger that opened on the way keeps its menu open.
+            if (api.open && openedByHover && event.detail !== 0) {
+              openedByHover = false
+              return
+            }
+            // A click without a pointer comes from Enter or Space, so the first item takes focus.
+            api.setOpen(!api.open, 'trigger-press', { cause: event, focus: event.detail === 0 ? 'first' : 'menu' })
           }),
           on('keydown', (event) => {
-            if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
-            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+            if (event.defaultPrevented || blocked(event) || event.altKey || event.ctrlKey || event.metaKey) return
+            let which = openingKey(api, event)
+            if (!which) return
             event.preventDefault()
-            api.setOpen(true, 'list-navigation', event, event.key === 'ArrowDown' ? 'first' : 'last')
+            if (api.open) api.focusItem(which)
+            else api.setOpen(true, 'list-navigation', { cause: event, focus: which })
+          }),
+          // In a menubar with an open menu, the pointer opens the menu it moves onto.
+          on('pointerenter', (event) => {
+            if (event.pointerType === 'touch' || api.open || blocked(event) || !api.group?.hasOpenMenu()) return
+            openedByHover = api.setOpen(true, 'trigger-hover', { cause: event, focus: 'menu' })
           }),
           // Focus that leaves through the trigger leaves the menu too.
           on('focusout', (event) => api.focusOut(event)),
@@ -309,13 +611,17 @@ export interface CollisionAvoidance {
 }
 
 export interface DropdownMenuContentProps extends Props<'div'> {
-  /** The side of the trigger to show on (defaults to `'bottom'`). `'inline-start'` and `'inline-end'` follow the text direction. */
+  /**
+   * The side of the trigger to show on: `'bottom'` for a menu, `'inline-end'`
+   * for a submenu, a context menu and the menus of a vertical menubar.
+   * `'inline-start'` and `'inline-end'` follow the text direction.
+   */
   side?: Side
-  /** The gap to the trigger, in pixels (defaults to `4`). */
+  /** The gap to the trigger, in pixels (`4` for a menu, `8` in a menubar, `0` for a submenu and a context menu). */
   sideOffset?: number
   /** How to align along that side (defaults to `'start'`). */
   align?: Align
-  /** Shift away from the aligned edge, in pixels (defaults to `0`). */
+  /** Shift away from the aligned edge, in pixels (`0` for a menu, `-4` in a menubar, `-3` for a submenu, `4` in a context menu). */
   alignOffset?: number
   /** Space to keep from the edges of the viewport and `collisionBoundary`, in pixels (defaults to `5`). */
   collisionPadding?: number
@@ -325,10 +631,30 @@ export interface DropdownMenuContentProps extends Props<'div'> {
   collisionAvoidance?: CollisionAvoidance
   /**
    * What to focus when it closes, or `false` to leave focus alone. By default,
-   * the trigger, unless focus already moved elsewhere, or a neighbor once the
-   * trigger is gone.
+   * the trigger, or for a context menu the element focused before it opened,
+   * unless focus already moved elsewhere, or a neighbor once the trigger is gone.
    */
   finalFocus?: FocusScopeOptions['returnFocus']
+}
+
+interface Placement {
+  side: Side
+  sideOffset: number
+  align: Align
+  alignOffset: number
+}
+
+// shadcn's defaults for each family and for submenus.
+function defaultPlacement(api: MenuApi): Placement {
+  if (api.parent) {
+    return { side: 'inline-end', sideOffset: 0, align: 'start', alignOffset: api.family === 'context-menu' ? 4 : -3 }
+  }
+  if (api.family === 'context-menu') return { side: 'inline-end', sideOffset: 0, align: 'start', alignOffset: 4 }
+  if (api.family === 'menubar') {
+    let side: Side = api.group?.orientation === 'vertical' ? 'inline-end' : 'bottom'
+    return { side, sideOffset: 8, align: 'start', alignOffset: -4 }
+  }
+  return { side: 'bottom', sideOffset: 4, align: 'start', alignOffset: 0 }
 }
 
 // Shows the host in the top layer while open, and leaves it alone while
@@ -346,7 +672,7 @@ const topLayer = createMixin<HTMLElement, [open: boolean | null]>(
 )
 
 // The keys the menu takes while it has focus itself, as after a click opened
-// it, and the typed letters that pick a choice, as its choices take them.
+// it, and the typed letters that pick an item, as its items take them.
 const menuKeys = createMixin<HTMLElement>((handle) => {
   let typeahead = createTypeahead()
   handle.addEventListener('remove', () => typeahead.reset())
@@ -377,29 +703,119 @@ const menuKeys = createMixin<HTMLElement>((handle) => {
   )
 })
 
-// A mouse or pen over a choice gives it focus, as Base UI highlights the item
-// under the pointer, and leaving it gives focus back to the menu. Touch
-// pointers move nothing.
+// A mouse or pen over an item gives it focus, as Base UI highlights the item
+// under the pointer, and leaving it gives focus back to the menu. The trigger
+// of an open submenu keeps its highlight. Touch pointers move nothing.
 const pointerFocus = createMixin<HTMLElement>((handle) => () => (
   <handle.element
     mix={[
       on('pointermove', (event) => {
         if (event.pointerType === 'touch') return
-        let item = (event.target as Element).closest<HTMLElement>(itemSelector)
+        let item = ownItem(event.currentTarget as HTMLElement, event.target)
         if (!item || isDisabledItem(item) || item.ownerDocument.activeElement === item) return
         item.focus({ preventScroll: true })
       }),
       on('pointerout', (event) => {
         if (event.pointerType === 'touch') return
         let content = event.currentTarget as HTMLElement
-        let item = (event.target as Element).closest<HTMLElement>(itemSelector)
+        let item = ownItem(content, event.target)
         if (!item || item.contains(event.relatedTarget as Node | null)) return
-        if (item.ownerDocument.activeElement !== item) return
+        if (item.ownerDocument.activeElement !== item || item.getAttribute('aria-expanded') === 'true') return
         content.focus({ preventScroll: true })
       }),
     ]}
   />
 ))
+
+/**
+ * Where focus goes on the frame after the menu opens. An item the keys
+ * reached before that frame, such as with Arrow Down right after a click on
+ * the trigger, keeps focus.
+ */
+function initialFocusTarget(api: MenuApi): HTMLElement | null {
+  let content = api.content
+  if (!content) return null
+  let active = content.ownerDocument.activeElement
+  if (active instanceof HTMLElement && active !== content && content.contains(active)) return active
+  let items = getItems(content)
+  if (api.focus === 'first') return items[0] ?? content
+  if (api.focus === 'last') return items.at(-1) ?? content
+  return content
+}
+
+/**
+ * Moves focus to the tabbable element after the focused one, or the one
+ * before it, within the modal dialog it's in or the page.
+ */
+function moveFocusOn(document: Document, backward: boolean) {
+  let from = document.activeElement
+  if (!(from instanceof HTMLElement) || from === document.body) return
+  let tabbable = getTabbableElements(from.closest('dialog:modal') ?? document.body)
+  let index = tabbable.indexOf(from)
+  // A focused element outside the tab order, such as a context menu's area, still has a place in it.
+  if (index === -1) {
+    let after = tabbable.findIndex(
+      (element) => from.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING,
+    )
+    index = after === -1 ? tabbable.length : after
+    if (!backward) index -= 1
+  }
+  tabbable[backward ? index - 1 : index + 1]?.focus()
+}
+
+/** The keys a menu's content handles itself, besides the arrows that move between its items. */
+function onContentKeyDown(api: MenuApi, event: KeyboardEvent) {
+  let content = api.content
+  let target = event.target as Element
+  // Each menu handles only the keys of its own items; a submenu's bubble through it.
+  if (event.defaultPrevented || !content || target.closest('[role="menu"]') !== content) return
+  if (event.altKey || event.ctrlKey || event.metaKey) return
+
+  if (event.key === 'Tab') {
+    // Tab closes every menu and moves on from where the menu returns focus, as from a native select.
+    // The menu moves focus itself: the browser would move on from the menu, or nowhere while the
+    // page is inert, and Firefox skips its own Tab once focus moved during the key press.
+    event.preventDefault()
+    let top: MenuApi = api
+    while (top.parent) top = top.parent
+    if (!top.setOpen(false, 'focus-out', { cause: event })) return
+    let document = content.ownerDocument
+    // After the menu closed, let the page go and returned focus.
+    document.defaultView?.setTimeout(() => {
+      if (!top.open) moveFocusOn(document, event.shiftKey)
+    })
+    return
+  }
+
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+  let rtl = getDirection(content) === 'rtl'
+  let inward = rtl ? 'ArrowLeft' : 'ArrowRight'
+  let submenu = triggerMenus.get(target)
+
+  if (event.key === inward && submenu && !isDisabledItem(target)) {
+    event.preventDefault()
+    if (submenu.open) submenu.focusItem('first')
+    else submenu.setOpen(true, 'list-navigation', { cause: event, focus: 'first' })
+    return
+  }
+  // The other arrow closes a submenu, and a menu of a vertical menubar, which opens beside its button.
+  if (event.key !== inward && (api.parent || api.group?.orientation === 'vertical')) {
+    event.preventDefault()
+    api.setOpen(false, 'list-navigation', { cause: event })
+    return
+  }
+
+  // In a horizontal menubar, the other arrows move to the menu beside this one.
+  let top: MenuApi = api
+  while (top.parent) top = top.parent
+  if (top.group?.orientation !== 'horizontal') return
+  if (top.group.move(top, event.key === inward ? 1 : -1, event)) event.preventDefault()
+}
+
+function onDismiss(api: MenuApi, reason: DismissReason, event?: Event) {
+  if (reason === 'escape-key' && api.parent && api.closeParentOnEsc) api.closeAll('escape-key', event)
+  else api.setOpen(false, reason === 'close-request' ? 'escape-key' : reason, { cause: event })
+}
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const textXs = { fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' }
@@ -412,7 +828,7 @@ const contentStyles = css(
       textAlign: 'start',
       whiteSpace: 'normal',
       boxSizing: 'border-box',
-      // As wide as the trigger, and as its longest choice, but never wider or taller than the room beside it.
+      // As wide as the trigger, and as its longest item, but never wider or taller than the room beside it.
       width: 'max-content',
       minWidth: 'min(max(var(--anchor-width, 0px), 8rem), var(--available-width, calc(100% - 10px)))',
       maxWidth: 'var(--available-width, calc(100% - 10px))',
@@ -429,6 +845,11 @@ const contentStyles = css(
       color: 'var(--popover-foreground)',
       boxShadow: 'var(--shadow-md)',
       outline: 'none',
+      // A submenu doesn't follow its trigger's width, and stands out above the menu it's in.
+      '&[data-slot$="-sub-content"]': {
+        minWidth: 'min(6rem, var(--available-width, calc(100% - 10px)))',
+        boxShadow: 'var(--shadow-lg)',
+      },
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'flex', flexDirection: 'column' },
       // Fades in. A transform would move the box the positioning measures.
@@ -441,43 +862,17 @@ const contentStyles = css(
 /**
  * The menu: a `<div role="menu">` next to the trigger, in the top layer. It
  * stays in the document while closed, hidden, so the trigger's aria-controls
- * always points at it.
+ * always points at it. Inside a DropdownMenuSub, it's the submenu's content.
  */
 export function DropdownMenuContent(handle: Handle<DropdownMenuContentProps>) {
-  let api = useMenu(handle, 'DropdownMenuContent')
-
-  function initialFocus() {
-    let content = api.content
-    if (!content) return null
-    let items = getItems(content)
-    if (api.focus === 'first') return items[0] ?? content
-    if (api.focus === 'last') return items.at(-1) ?? content
-    return content
-  }
-
-  // Tab closes the menu and moves on from the trigger, or back with Shift. The menu moves
-  // focus itself, since the browser would move on from the menu, or nowhere while the page
-  // is inert, and Firefox skips its own Tab once focus moved during the key press.
-  function onKeyDown(event: KeyboardEvent) {
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.key !== 'Tab') return
-    let trigger = api.trigger
-    event.preventDefault()
-    api.setOpen(false, 'focus-out', event)
-    if (!trigger) return
-    setTimeout(() => {
-      if (api.open || trigger.ownerDocument.activeElement !== trigger) return
-      let stops = getTabbableElements(trigger.closest('dialog:modal') ?? trigger.ownerDocument.body)
-      let index = stops.indexOf(trigger)
-      if (index !== -1) stops[index + (event.shiftKey ? -1 : 1)]?.focus()
-    })
-  }
-
   return () => {
+    let api = useMenu(handle, 'DropdownMenuContent')
+    let defaults = defaultPlacement(api)
     let {
-      side = 'bottom',
-      sideOffset = 4,
-      align = 'start',
-      alignOffset = 0,
+      side = defaults.side,
+      sideOffset = defaults.sideOffset,
+      align = defaults.align,
+      alignOffset = defaults.alignOffset,
       collisionPadding = 5,
       collisionBoundary = null,
       collisionAvoidance = {},
@@ -487,17 +882,21 @@ export function DropdownMenuContent(handle: Handle<DropdownMenuContentProps>) {
       mix,
       ...props
     } = handle.props
-    let { open, running } = api
+    let { open, running, family } = api
+    let nested = api.parent !== null
     let contentId = id ?? api.contentId
     if (contentId !== api.contentId) handle.queueTask(() => api.adoptId('content', contentId))
+    // A context menu's area isn't a button that names it, and focus goes back to where it was.
+    let byArea = family === 'context-menu' && !nested
+    let returnFocus = finalFocus ?? (byArea ? undefined : () => api.trigger)
 
     return (
       <div
         role="menu"
-        aria-labelledby={api.triggerId}
+        aria-labelledby={byArea ? undefined : api.triggerId}
         aria-orientation="vertical"
         tabIndex={-1}
-        data-slot="dropdown-menu-content"
+        data-slot={`${family}-${nested ? 'sub-content' : 'content'}`}
         {...props}
         id={contentId}
         popover={running ? 'manual' : 'auto'}
@@ -511,7 +910,7 @@ export function DropdownMenuContent(handle: Handle<DropdownMenuContentProps>) {
           topLayer(running ? open : null),
           anchorPosition({
             open,
-            anchor: () => api.trigger,
+            anchor: () => api.anchor ?? api.trigger,
             side,
             sideOffset,
             align,
@@ -525,19 +924,21 @@ export function DropdownMenuContent(handle: Handle<DropdownMenuContentProps>) {
             open,
             modal: api.modal,
             trigger: () => api.trigger,
-            onDismiss: ({ reason, event }) =>
-              api.setOpen(false, reason === 'outside-press' ? 'outside-press' : 'escape-key', event),
+            onDismiss: ({ reason, event }) => onDismiss(api, reason, event),
           }),
           focusScope({
             open,
-            initialFocus: api.focus === 'none' ? false : initialFocus,
-            returnFocus: finalFocus ?? (() => api.trigger),
+            initialFocus: api.focus === 'none' ? false : () => initialFocusTarget(api),
+            returnFocus,
           }),
-          modalMixin({ open: open && api.modal, keep: () => [api.trigger] }),
+          modalMixin({
+            open: open && api.modal,
+            keep: () => (byArea ? [] : [api.trigger, ...(api.group?.keep() ?? [])]),
+          }),
           rovingFocus({ items: itemSelector, orientation: 'vertical', loop: true, typeahead: true }),
           menuKeys(),
           pointerFocus(),
-          on('keydown', (event) => onKeyDown(event)),
+          on('keydown', (event) => onContentKeyDown(api, event)),
           // Tab out of a non-modal menu closes it.
           on('focusout', (event) => api.focusOut(event)),
         ]}
@@ -548,10 +949,65 @@ export function DropdownMenuContent(handle: Handle<DropdownMenuContentProps>) {
   }
 }
 
+/** The content of a submenu. It's `DropdownMenuContent`, which places itself beside the submenu's trigger. */
+export const DropdownMenuSubContent = DropdownMenuContent
+export type DropdownMenuSubContentProps = DropdownMenuContentProps
+
+function isElement(node: unknown): node is RemixElement {
+  return typeof node === 'object' && node !== null && '$rmx' in node
+}
+
+/** The props of the first `type` element among `node`, through host elements and fragments, but not other components. */
+function findProps<P>(node: unknown, type: unknown): P | undefined {
+  if (Array.isArray(node)) {
+    for (let child of node) {
+      let found = findProps<P>(child, type)
+      if (found) return found
+    }
+    return undefined
+  }
+  if (!isElement(node)) return undefined
+  if (node.type === type) return node.props as P
+  if (typeof node.type === 'string' || node.type === Fragment) return findProps<P>(node.props.children, type)
+  return undefined
+}
+
+interface LabellingApi {
+  labelId: string
+  /** The id of a label the group's render couldn't see. */
+  found: string | undefined
+  adopt(id: string): void
+}
+
+/**
+ * Names a group by the DropdownMenuLabel inside it. The group finds a label
+ * among its children through host elements; one inside another component
+ * tells it its id from the browser.
+ */
+function createLabelling(handle: { id: string; signal: AbortSignal; update(): Promise<AbortSignal> }) {
+  let labelling: LabellingApi = {
+    labelId: `${handle.id}-label`,
+    found: undefined,
+    adopt(id) {
+      if (labelling.found === id || handle.signal.aborted) return
+      labelling.found = id
+      void handle.update()
+    },
+  }
+  return {
+    labelling,
+    labelledBy(children: RemixNode) {
+      let label = findProps<{ id?: string }>(children, DropdownMenuLabel)
+      return label ? (label.id ?? labelling.labelId) : labelling.found
+    },
+  }
+}
+
 const groupStyles = css({ display: 'flex', flexDirection: 'column' })
 
 interface RadioGroupApi {
   value: string | undefined
+  labelling: LabellingApi
   /** Asks to choose `value`, and says whether the menu may close. */
   choose(value: string, event: MouseEvent): boolean
 }
@@ -565,15 +1021,17 @@ export interface DropdownMenuRadioGroupProps extends Props<'div'> {
 
 /**
  * Holds the menu's choices, of which one at a time is chosen: a
- * `<div role="group">`. Name it with `aria-label` when the trigger's name
- * doesn't say what the choices are for.
+ * `<div role="group">`. A DropdownMenuLabel inside it names it; otherwise name
+ * it with `aria-label` when the trigger's name doesn't say what the choices are for.
  */
 export function DropdownMenuRadioGroup(handle: Handle<DropdownMenuRadioGroupProps, RadioGroupApi>) {
   useMenu(handle, 'DropdownMenuRadioGroup')
   let uncontrolled = handle.props.defaultValue
   let element: HTMLElement | null = null
+  let labels = createLabelling(handle)
   let api: RadioGroupApi = {
     value: undefined,
+    labelling: labels.labelling,
     choose(value, event) {
       // Choosing the current value again changes nothing, and reports nothing.
       if (value === api.value) return true
@@ -590,13 +1048,15 @@ export function DropdownMenuRadioGroup(handle: Handle<DropdownMenuRadioGroupProp
   handle.context.set(api)
 
   return () => {
-    let { value = uncontrolled, defaultValue: _defaultValue, mix, ...props } = handle.props
+    let menu = useMenu(handle, 'DropdownMenuRadioGroup')
+    let { value = uncontrolled, defaultValue: _defaultValue, children, mix, ...props } = handle.props
     api.value = value
 
     return (
       <div
         role="group"
-        data-slot="dropdown-menu-radio-group"
+        data-slot={`${menu.family}-radio-group`}
+        aria-labelledby={props['aria-label'] ? undefined : labels.labelledBy(children)}
         {...props}
         mix={[
           groupStyles,
@@ -608,7 +1068,9 @@ export function DropdownMenuRadioGroup(handle: Handle<DropdownMenuRadioGroupProp
             })
           }),
         ]}
-      />
+      >
+        {children}
+      </div>
     )
   }
 }
@@ -635,20 +1097,30 @@ const itemBase = mergeStyles(
     color: 'inherit',
     font: 'inherit',
     textAlign: 'start',
+    textDecoration: 'none',
     overflowWrap: 'break-word',
     cursor: 'default',
     userSelect: 'none',
     outline: 'none',
-    // The background marks the choice under the pointer or focus, as in shadcn.
-    '&:focus': { backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' },
+    // The background marks the item under the pointer or focus, and the trigger of an open submenu, as in shadcn.
+    '&:focus, &[data-popup-open]': { backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' },
     '& svg': { flexShrink: 0, width: '0.875rem', height: '0.875rem', pointerEvents: 'none' },
     // An inset item lines its text up with the text of items that show a mark at the start.
     '&[data-inset]': { paddingInlineStart: space(8) },
+    // A menubar's checkbox and radio items show their mark at the start, as in shadcn.
+    '&:is([data-slot="menubar-checkbox-item"], [data-slot="menubar-radio-item"])': {
+      paddingInlineStart: space(8),
+      paddingInlineEnd: space(2),
+    },
   },
   // The background alone is too faint to find from the keyboard, so the shared ring marks keyboard focus too.
   focusRing(),
   // Forced colors drop the background, so an outline marks the focused item there.
-  { '@media (forced-colors: active)': { '&:focus': { outline: '2px solid Highlight', outlineOffset: '-2px' } } },
+  {
+    '@media (forced-colors: active)': {
+      '&:focus, &[data-popup-open]': { outline: '2px solid Highlight', outlineOffset: '-2px' },
+    },
+  },
   disabledState,
 )
 
@@ -661,11 +1133,17 @@ const indicatorStyles = css({
   alignItems: 'center',
   justifyContent: 'center',
   pointerEvents: 'none',
+  ':where([data-slot="menubar-checkbox-item"], [data-slot="menubar-radio-item"]) > &': {
+    insetInlineEnd: 'auto',
+    insetInlineStart: space(2),
+  },
 })
 
 export interface DropdownMenuRadioItemProps extends Omit<Props<'button'>, 'value'> {
   /** The value the group takes when this choice is chosen. */
   value: string
+  /** Lines its text up with items that show a mark at the start. */
+  inset?: boolean
   /** Whether choosing it closes the menu (defaults to `true`). */
   closeOnClick?: boolean
 }
@@ -681,13 +1159,15 @@ export function DropdownMenuRadioItem(handle: Handle<DropdownMenuRadioItemProps>
     let menu = useMenu(handle, 'DropdownMenuRadioItem')
     let group = handle.context.get(DropdownMenuRadioGroup) as RadioGroupApi | undefined
     if (!group) throw new Error('DropdownMenuRadioItem must be inside a DropdownMenuRadioGroup')
-    let { type = 'button', value, closeOnClick = true, mix, children, ...props } = handle.props
+    let { type = 'button', value, inset, closeOnClick = true, mix, children, ...props } = handle.props
     let checked = group.value === value
 
     return (
       <button
-        data-slot="dropdown-menu-radio-item"
+        data-slot={`${menu.family}-radio-item`}
         data-checked={checked ? '' : undefined}
+        data-inset={inset ? '' : undefined}
+        data-disabled={props.disabled ? '' : undefined}
         {...props}
         type={type}
         value={value}
@@ -702,11 +1182,11 @@ export function DropdownMenuRadioItem(handle: Handle<DropdownMenuRadioItemProps>
               event.preventDefault()
               return
             }
-            if (closeOnClick) menu.setOpen(false, 'item-press', event)
+            if (closeOnClick) menu.closeAll('item-press', event)
           }),
         ]}
       >
-        <span data-slot="dropdown-menu-radio-item-indicator" aria-hidden="true" mix={indicatorStyles}>
+        <span data-slot={`${menu.family}-radio-item-indicator`} aria-hidden="true" mix={indicatorStyles}>
           {checked ? <CheckIcon /> : null}
         </span>
         {children}
@@ -742,9 +1222,10 @@ const actionItemStyles = css(
 /**
  * An action: `<button type="button" role="menuitem">`. Run it from your own
  * `on('click', …)`: a click, Enter or Space activates it, closes the menu and
- * returns focus to the trigger. Call `preventDefault()` in your listener to
- * keep the menu open, such as when the action failed. A `disabled` item
- * can't be activated or focused, as a disabled button.
+ * every menu it's in, and returns focus to the trigger. Call
+ * `preventDefault()` in your listener to keep the menu open, such as when the
+ * action failed. A `disabled` item can't be activated or focused, as a
+ * disabled button.
  */
 export function DropdownMenuItem(handle: Handle<DropdownMenuItemProps>) {
   return () => {
@@ -753,7 +1234,7 @@ export function DropdownMenuItem(handle: Handle<DropdownMenuItemProps>) {
 
     return (
       <button
-        data-slot="dropdown-menu-item"
+        data-slot={`${menu.family}-item`}
         data-variant={variant}
         data-inset={inset ? '' : undefined}
         data-disabled={props.disabled ? '' : undefined}
@@ -765,7 +1246,50 @@ export function DropdownMenuItem(handle: Handle<DropdownMenuItemProps>) {
           mix,
           on('click', (event) => {
             if (event.defaultPrevented || !menu.running || !closeOnClick) return
-            menu.setOpen(false, 'item-press', event)
+            menu.closeAll('item-press', event)
+          }),
+        ]}
+      />
+    )
+  }
+}
+
+export interface DropdownMenuLinkItemProps extends Omit<Props<'a'>, 'role'> {
+  /** Lines its text up with items that show a mark at the start. */
+  inset?: boolean
+  /** Whether following the link closes the menu (defaults to `true`). */
+  closeOnClick?: boolean
+}
+
+/**
+ * A native link as a menu item, in place of shadcn's `render={<a />}` and
+ * Base UI's LinkItem: `<a role="menuitem">`. It navigates as any link does,
+ * also before the browser runs the menu. Enter follows it natively, Space
+ * too, and following it closes the menu.
+ */
+export function DropdownMenuLinkItem(handle: Handle<DropdownMenuLinkItemProps>) {
+  return () => {
+    let menu = useMenu(handle, 'DropdownMenuLinkItem')
+    let { inset, closeOnClick = true, mix, ...props } = handle.props
+
+    return (
+      <a
+        data-slot={`${menu.family}-link-item`}
+        data-variant="default"
+        data-inset={inset ? '' : undefined}
+        {...props}
+        role="menuitem"
+        mix={[
+          actionItemStyles,
+          mix,
+          on('keydown', (event) => {
+            if (event.defaultPrevented || event.key !== ' ' || event.target !== event.currentTarget) return
+            event.preventDefault()
+            if (!event.repeat) event.currentTarget.click()
+          }),
+          on('click', (event) => {
+            if (event.defaultPrevented || !menu.running || !closeOnClick) return
+            menu.closeAll('item-press', event)
           }),
         ]}
       />
@@ -808,7 +1332,7 @@ export function DropdownMenuCheckboxItem(handle: Handle<DropdownMenuCheckboxItem
 
     return (
       <button
-        data-slot="dropdown-menu-checkbox-item"
+        data-slot={`${menu.family}-checkbox-item`}
         data-checked={checked ? '' : undefined}
         data-inset={inset ? '' : undefined}
         data-disabled={props.disabled ? '' : undefined}
@@ -828,14 +1352,247 @@ export function DropdownMenuCheckboxItem(handle: Handle<DropdownMenuCheckboxItem
               uncontrolled = !checked
               void handle.update()
             }
-            if (closeOnClick) menu.setOpen(false, 'item-press', event)
+            if (closeOnClick) menu.closeAll('item-press', event)
           }),
         ]}
       >
-        <span data-slot="dropdown-menu-checkbox-item-indicator" aria-hidden="true" mix={indicatorStyles}>
+        <span data-slot={`${menu.family}-checkbox-item-indicator`} aria-hidden="true" mix={indicatorStyles}>
           {checked ? <CheckIcon /> : null}
         </span>
         {children}
+      </button>
+    )
+  }
+}
+
+/** Groups related items, such as those under a DropdownMenuLabel, which names it: a `<div role="group">`. */
+export function DropdownMenuGroup(handle: Handle<Props<'div'>, LabellingApi>) {
+  let { labelling, labelledBy } = createLabelling(handle)
+  handle.context.set(labelling)
+
+  return () => {
+    let menu = useMenu(handle, 'DropdownMenuGroup')
+    let { children, mix, ...props } = handle.props
+
+    return (
+      <div
+        role="group"
+        data-slot={`${menu.family}-group`}
+        aria-labelledby={props['aria-label'] ? undefined : labelledBy(children)}
+        {...props}
+        mix={[groupStyles, mix]}
+      >
+        {children}
+      </div>
+    )
+  }
+}
+
+const labelStyles = css({
+  ...textXs,
+  paddingInline: space(2),
+  paddingBlock: space(1.5),
+  fontWeight: 500,
+  color: 'var(--muted-foreground)',
+  overflowWrap: 'break-word',
+  '&[data-inset]': { paddingInlineStart: space(8) },
+})
+
+export interface DropdownMenuLabelProps extends Props<'div'> {
+  /** Lines its text up with items that show a mark at the start. */
+  inset?: boolean
+}
+
+/**
+ * A heading for the items of a group, which it names. Put it inside a
+ * DropdownMenuGroup or DropdownMenuRadioGroup. The keys skip it, since it isn't an item.
+ */
+export function DropdownMenuLabel(handle: Handle<DropdownMenuLabelProps>) {
+  return () => {
+    let menu = useMenu(handle, 'DropdownMenuLabel')
+    // A label inside a radio group names it, also when the radio group is inside a group.
+    let radioGroup = handle.context.get(DropdownMenuRadioGroup) as RadioGroupApi | undefined
+    let labelling = radioGroup?.labelling ?? (handle.context.get(DropdownMenuGroup) as LabellingApi | undefined)
+    let { inset, id, mix, ...props } = handle.props
+    let labelId = id ?? labelling?.labelId
+    if (labelling && labelId && labelling.found !== labelId) handle.queueTask(() => labelling.adopt(labelId))
+
+    return (
+      <div
+        data-slot={`${menu.family}-label`}
+        data-inset={inset ? '' : undefined}
+        {...props}
+        id={labelId}
+        mix={[labelStyles, mix]}
+      />
+    )
+  }
+}
+
+const separatorStyles = css({
+  flexShrink: 0,
+  height: 0,
+  marginInline: space(-1),
+  marginBlock: space(1),
+  border: 'none',
+  // A border, so forced colors keep the line.
+  borderBlockStart: '1px solid var(--border)',
+})
+
+/** A line between groups of items: `<div role="separator">`, which the keys skip. */
+export function DropdownMenuSeparator(handle: Handle<Props<'div'>>) {
+  return () => {
+    let menu = useMenu(handle, 'DropdownMenuSeparator')
+    let { mix, ...props } = handle.props
+    return (
+      <div
+        role="separator"
+        aria-orientation="horizontal"
+        data-slot={`${menu.family}-separator`}
+        {...props}
+        mix={[separatorStyles, mix]}
+      />
+    )
+  }
+}
+
+const shortcutStyles = css({
+  ...textXs,
+  marginInlineStart: 'auto',
+  paddingInlineStart: space(2),
+  letterSpacing: '0.1em',
+  color: 'var(--muted-foreground)',
+  ':where([role^="menuitem"]:focus) &': { color: 'inherit' },
+})
+
+/** The keys that run an item, shown at its end. It only shows them: the app listens for the keys itself. */
+export function DropdownMenuShortcut(handle: Handle<Props<'span'>>) {
+  return () => {
+    let menu = useMenu(handle, 'DropdownMenuShortcut')
+    let { mix, ...props } = handle.props
+    return <span data-slot={`${menu.family}-shortcut`} {...props} mix={[shortcutStyles, mix]} />
+  }
+}
+
+export interface DropdownMenuSubProps {
+  /** Whether the submenu is open, for one you control. Update it from `DropdownMenuOpenChangeEvent` on its content. */
+  open?: boolean
+  /** Whether the submenu starts open. */
+  defaultOpen?: boolean
+  /** Keeps the submenu closed and its trigger disabled. */
+  disabled?: boolean
+  /** Whether Escape closes every menu instead of only this one (defaults to `false`). */
+  closeParentOnEsc?: boolean
+  children?: RemixNode
+}
+
+/** Groups a submenu's trigger, an item of the outer menu, and its content. It renders no element. */
+export function DropdownMenuSub(handle: Handle<DropdownMenuSubProps>) {
+  return () => <MenuRoot {...handle.props} nested />
+}
+
+export interface DropdownMenuSubTriggerProps extends Props<'button'> {
+  /** Lines its text up with items that show a mark at the start. */
+  inset?: boolean
+  /** Whether resting the pointer on it opens the submenu (defaults to `true`). */
+  openOnHover?: boolean
+  /** Milliseconds the pointer rests before the submenu opens (defaults to `100`). */
+  delay?: number
+  /** Milliseconds before the submenu closes once the pointer has left (defaults to `0`). */
+  closeDelay?: number
+}
+
+// The chevron points at the submenu, so it turns around in right-to-left text.
+const chevronStyles = css(mergeStyles({ display: 'inline-flex', marginInlineStart: 'auto' }, mirrorInRtl))
+
+/**
+ * The item that opens a submenu: `<button type="button" role="menuitem"
+ * aria-haspopup="menu">`. The pointer resting on it, a click, Enter, Space
+ * and the arrow key that points at the submenu open it.
+ */
+export function DropdownMenuSubTrigger(handle: Handle<DropdownMenuSubTriggerProps>) {
+  // Whether the button was disabled when the pointer arrived, such as by a disabled fieldset around it.
+  let disabledOnArrival = false
+
+  return () => {
+    let sub = useMenu(handle, 'DropdownMenuSubTrigger')
+    if (!sub.parent) throw new Error('DropdownMenuSubTrigger must be inside a DropdownMenuSub')
+    let menu = sub.parent
+    let {
+      type = 'button',
+      inset,
+      openOnHover = true,
+      delay = 100,
+      closeDelay = 0,
+      id,
+      children,
+      mix,
+      ...props
+    } = handle.props
+    let triggerId = id ?? sub.triggerId
+    if (triggerId !== sub.triggerId) handle.queueTask(() => sub.adoptId('trigger', triggerId))
+    let disabled = sub.disabled || Boolean(props.disabled)
+
+    return (
+      <button
+        data-slot={`${menu.family}-sub-trigger`}
+        data-popup-open={sub.open ? '' : undefined}
+        data-inset={inset ? '' : undefined}
+        data-disabled={disabled ? '' : undefined}
+        {...props}
+        id={triggerId}
+        type={type}
+        disabled={disabled}
+        role="menuitem"
+        aria-haspopup="menu"
+        aria-expanded={sub.open ? 'true' : 'false'}
+        aria-controls={sub.contentId}
+        mix={[
+          actionItemStyles,
+          mix,
+          ref((node, signal) => sub.attachTrigger(node, signal)),
+          on('click', (event) => {
+            if (event.defaultPrevented || !sub.running) return
+            // Enter and Space click with a detail of 0, and move focus into the submenu.
+            if (event.detail === 0) {
+              if (sub.open) sub.focusItem('first')
+              else sub.setOpen(true, 'trigger-press', { cause: event, focus: 'first' })
+            } else if (!sub.open) {
+              sub.setOpen(true, 'trigger-press', { cause: event, focus: 'none' })
+            }
+          }),
+          on(
+            'pointerenter',
+            (event) => {
+              disabledOnArrival = (event.currentTarget as HTMLButtonElement).matches(':disabled')
+            },
+            true,
+          ),
+          openOnHover && !disabled
+            ? hoverIntent({
+                open: sub.open,
+                delay,
+                closeDelay,
+                openOnFocus: false,
+                popup: () => sub.content,
+                onOpenChange: (open, reason, event) => {
+                  // A disabled fieldset disables the trigger without a prop, so the element itself
+                  // decides, when the pointer arrives and again once the delay ends.
+                  // Rendering again tells the hover intent it stays closed, so the next arrival asks anew.
+                  if (open && (disabledOnArrival || sub.trigger?.matches(':disabled'))) return void handle.update()
+                  sub.setOpen(open, open || reason !== 'focus-out' ? 'trigger-hover' : 'focus-out', {
+                    cause: event,
+                    focus: 'none',
+                  })
+                },
+              })
+            : undefined,
+        ]}
+      >
+        {children}
+        <span aria-hidden="true" mix={chevronStyles}>
+          <ChevronRightIcon />
+        </span>
       </button>
     )
   }
