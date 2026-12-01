@@ -853,6 +853,26 @@
       ]
     },
     {
+      "name": "chat",
+      "type": "registry:component",
+      "title": "Chat",
+      "description": "An AI Elements pattern: the thread of a conversation with an agent. AI Messages in a Message Scroller that anchors each question and follows the streamed reply, with Suggestions and a Prompt Input below.",
+      "registryDependencies": [
+        "@remixcn/ai-message",
+        "@remixcn/attachment",
+        "@remixcn/button",
+        "@remixcn/empty",
+        "@remixcn/icons",
+        "@remixcn/input-group",
+        "@remixcn/message-scroller",
+        "@remixcn/prompt-input",
+        "@remixcn/spinner",
+        "@remixcn/styles",
+        "@remixcn/suggestion"
+      ],
+      "files": [{ "path": "registry/examples/chat.tsx", "type": "registry:component", "target": "@components/chat.tsx" }]
+    },
+    {
       "name": "anchor-position",
       "type": "registry:lib",
       "title": "Anchor positioning",
