@@ -289,14 +289,14 @@ describe('Chain of Thought, Reasoning and Plan examples', () => {
     await example(page, 'Chain of thought: finished')
       .getByRole('button', { name: 'Charted the last five deploys' })
       .click()
-    for (let title of ['Chain of thought: demo', 'Reasoning: demo', 'Plan: demo']) {
-      await example(page, title).getByRole('button', { name: 'Run', exact: true }).click()
-    }
+    // One demo at a time: a demo that streams above moves the Run buttons below it,
+    // so a click could land where the button was and leave its demo unrun (#171).
     for (let [title, answer] of [
       ['Chain of thought: demo', 'Key it on the image directory instead.'],
       ['Reasoning: demo', 'Image optimization is the bottleneck.'],
       ['Plan: demo', 'Migrated Dialog and Alert Dialog.'],
     ]) {
+      await example(page, title).getByRole('button', { name: 'Run', exact: true }).click()
       await example(page, title).getByText(answer, { exact: false }).waitFor({ timeout: 15_000 })
     }
 
