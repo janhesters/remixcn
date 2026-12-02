@@ -1,8 +1,9 @@
 // The blocks as synthetic pages: each block fills a page of its own, as it
 // would in an app, and `/` links them all. A query string picks the theme
-// (`theme=dark`), right-to-left text (`dir=rtl`) and today (`today=2026-10-08`,
-// the default, so a calendar's page stays the same). It is a test fixture for
-// browser tests and UI reviews, not the public site.
+// (`theme=dark`), right-to-left text (`dir=rtl`), today (`today=2026-10-08`,
+// the default, so a calendar's page stays the same) and the route a login
+// form posts to (`action=/echo`, which lists what it got). It is a test
+// fixture for browser tests and UI reviews, not the public site.
 import { readFileSync } from 'node:fs'
 
 import type { Handle, RemixNode } from 'remix/component'
@@ -27,8 +28,8 @@ const catalogUrl = new URL('../../../registry/catalog.json', import.meta.url)
 /** Every block of the catalog, in its order. */
 export const blocks: FixtureBlock[] = JSON.parse(readFileSync(catalogUrl, 'utf8')).blocks.items
 
-/** A block's Page. A block with a calendar takes today. */
-export type BlockComponent = (handle: Handle<{ today?: string }>) => () => RemixNode
+/** A block's Page. A block with a calendar takes today, and a login block the route its form posts to. */
+export type BlockComponent = (handle: Handle<{ today?: string; action?: string }>) => () => RemixNode
 
 /** The day the fixture calls today, unless `?today=` names another. */
 export const fixtureToday = '2026-10-08'
@@ -95,10 +96,26 @@ export function BlockPage(
 
     return (
       <Document title={`RemixCN ${block.title}`} stylesheets={stylesheets} script={script} theme={theme} dir={dir}>
-        <Page today={search.get('today') ?? fixtureToday} />
+        <Page today={search.get('today') ?? fixtureToday} action={search.get('action') ?? undefined} />
       </Document>
     )
   }
+}
+
+/** What a form posted to `/echo`, one line per field, as a page Remix's runtime can open in place. */
+export function Echo(handle: Handle<{ stylesheets: string[]; lines: string[] }>) {
+  return () => (
+    <Document title="RemixCN blocks: posted" stylesheets={handle.props.stylesheets}>
+      <main>
+        <h1>Posted</h1>
+        <ul>
+          {handle.props.lines.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </main>
+    </Document>
+  )
 }
 
 /** Links every block. */

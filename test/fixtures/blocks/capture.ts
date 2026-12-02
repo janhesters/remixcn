@@ -1,7 +1,9 @@
 // Captures every block in headless Chromium for UI reviews: each on a wide
 // and a narrow window in both themes, and in the interaction that sets it
-// apart, such as a menu, a popover, a sheet or a collapsed sidebar. Run
-// `bun run capture:blocks-examples`; it writes docs/images/blocks/.
+// apart, such as a menu, a popover, a sheet, a collapsed sidebar or a
+// submitted login. Run `bun run capture:blocks-examples`; it writes
+// docs/images/blocks/. Name categories or blocks after `--`, such as `-- login`,
+// to capture only those.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -33,6 +35,21 @@ async function openMenu(page: Page, name: string) {
 }
 
 const sheet: State = { name: 'sheet-narrow', width: narrow, prepare: openSheet }
+
+/** Fills a login form from the keyboard and submits it, so the demo says what it would send. */
+function submitted(width: number, password = true): State {
+  return {
+    name: width === narrow ? 'submitted-narrow' : 'submitted',
+    width,
+    async prepare(page) {
+      await page.getByLabel('Email', { exact: true }).fill('reader@example.com')
+      if (password) await page.getByLabel('Password', { exact: true }).fill('a secret')
+      await page.getByLabel('Email', { exact: true }).press('Enter')
+      await page.getByRole('status').getByText('Demo: nothing was sent.').waitFor()
+      await page.getByRole('button', { name: 'Login', exact: true }).focus()
+    },
+  }
+}
 
 /** Each block's own interaction. */
 const states: Record<string, State> = {
@@ -111,7 +128,22 @@ const states: Record<string, State> = {
   'sidebar-14': sheet,
   'sidebar-15': { name: 'team-menu', width: desktop, prepare: (page) => openMenu(page, 'Acme Inc') },
   'sidebar-16': sheet,
+  'login-01': submitted(desktop),
+  'login-02': submitted(narrow),
+  'login-03': {
+    name: 'provider-pressed',
+    width: desktop,
+    async prepare(page) {
+      await page.getByRole('button', { name: 'Login with Apple' }).click()
+      await page.getByRole('status').getByText('Demo: nothing was sent.').waitFor()
+    },
+  },
+  'login-04': submitted(desktop),
+  'login-05': submitted(narrow, false),
 }
+
+const only = process.argv.slice(2)
+const chosen = blocks.filter((block) => only.length === 0 || only.includes(block.name) || only.includes(block.category))
 
 const output = fileURLToPath(new URL('../../../docs/images/blocks/', import.meta.url))
 mkdirSync(output, { recursive: true })
@@ -141,7 +173,7 @@ async function capture(
 }
 
 try {
-  for (let block of blocks) {
+  for (let block of chosen) {
     for (let colorScheme of ['light', 'dark'] as const) {
       await capture(`${block.name}-desktop-${colorScheme}`, `/${block.name}`, desktop, colorScheme)
       await capture(`${block.name}-narrow-${colorScheme}`, `/${block.name}`, narrow, colorScheme)
