@@ -41,6 +41,7 @@ Field
 | `DatePickerDateOfBirth` | Month and year dropdowns, no day after today, and a popover that closes once a day is picked | `today`, `locale`, `name` |
 | `DatePickerInput` | A text field for `YYYY-MM-DD` with a calendar button and a clear button | `today`, `locale`, `name`, `defaultValue`, `required`, `label` |
 | `DatePickerTime` | A day and a native time field side by side | `today`, `locale`, `name` (the time submits as `<name>-time`) |
+| `DatePickerNaturalLanguage` | A text field that reads English words, such as "tomorrow" or "next friday", with a calendar button, and a sentence that names the day | `today`, `locale`, `name` |
 | `DatePickerRtl` | Arabic or Hebrew, right to left | `today`, `name`, `language: 'ar' \| 'he'` |
 
 ## Behavior
@@ -70,7 +71,7 @@ Field
 | `date-picker-input` | `DatePickerInput` | Takes `YYYY-MM-DD` instead of `new Date(text)`, which guesses; adds validation, a description in words, and a clear button |
 | `date-picker-time` | `DatePickerTime` | |
 | `date-picker-rtl` | `DatePickerRtl` | Arabic and Hebrew through `Intl` |
-| `date-picker-natural-language` (`chrono-node`) | Not ported | It needs a parsing library, and typed days are `YYYY-MM-DD` only (AGENTS.md, Dates). #243 asks whether a small English reader that refuses numeric dates may ship |
+| `date-picker-natural-language` (`chrono-node`) | `DatePickerNaturalLanguage` | `parseNaturalDate` reads a fixed set of English phrases, month names and `YYYY-MM-DD` in place of chrono-node, and refuses numeric dates such as `03/04/2026` |
 | calendar-example's Date Picker with Dropdowns, with Range | `DatePickerDateOfBirth`, `DatePickerRange` | |
 
 ## Accessibility checks

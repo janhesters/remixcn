@@ -7,7 +7,11 @@ import type { Handle } from 'remix/component'
 
 import {
   addDays,
+  addMonths,
+  addYears,
   dateParts,
+  dayOfWeek,
+  daysInMonth,
   formatCivilDate,
   formatCivilDateRange,
   parseCivilDate,
@@ -536,6 +540,231 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
     )
   }
 })
+
+const numberWords: Record<string, number> = {
+  a: 1,
+  an: 1,
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  seven: 7,
+  eight: 8,
+  nine: 9,
+  ten: 10,
+  eleven: 11,
+  twelve: 12,
+}
+const weekdayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
+const monthNames = [
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
+]
+
+// A name or the first three letters or more of it, such as "dec" or "sept".
+const nameIn = (names: string[], word: string | undefined) =>
+  word && word.length >= 3 ? names.findIndex((name) => name.startsWith(word)) : -1
+const amountOf = (word: string | undefined) =>
+  word === undefined ? undefined : /^\d{1,4}$/.test(word) ? Number(word) : numberWords[word]
+type Unit = 'day' | 'week' | 'month' | 'year'
+const units: readonly string[] = ['day', 'week', 'month', 'year']
+const unitOf = (word: string | undefined): Unit | undefined => {
+  let unit = word?.replace(/s$/, '')
+  return unit !== undefined && units.includes(unit) ? (unit as Unit) : undefined
+}
+
+function shift(date: CivilDate, amount: number, unit: Unit): CivilDate {
+  if (unit === 'day') return addDays(date, amount)
+  if (unit === 'week') return addDays(date, amount * 7)
+  if (unit === 'month') return addMonths(date, amount)
+  return addYears(date, amount)
+}
+
+// The weekday on or after `from`, or strictly after or before it.
+function weekdayFrom(from: CivilDate, weekday: number, step: 'on-or-after' | 'after' | 'before') {
+  let days = (weekday - dayOfWeek(from) + 7) % 7
+  if (step === 'on-or-after') return addDays(from, days)
+  if (step === 'after') return addDays(from, days || 7)
+  return addDays(from, -((dayOfWeek(from) - weekday + 7) % 7 || 7))
+}
+
+function dayIn(year: number, month: number, dayText: string | undefined): CivilDate | undefined {
+  let day = Number(dayText?.replace(/(st|nd|rd|th)$/, ''))
+  if (!Number.isInteger(day) || day < 1 || year < 1 || year > 9999 || day > daysInMonth(year, month)) return undefined
+  return toCivilDate({ year, month, day })
+}
+
+/**
+ * Reads a day written in English words, counted from `today`: "today",
+ * "tomorrow", "in 2 days", "3 weeks from now", "next month", "next friday",
+ * "December 25", "25 Dec 2026", or YYYY-MM-DD. Anything else is `undefined`,
+ * also numeric dates such as 03/04/2026, which mean different days in
+ * different countries.
+ */
+export function parseNaturalDate(text: string, today: CivilDate): CivilDate | undefined {
+  let iso = parseCivilDate(text)
+  if (iso) return iso
+  let words = text.toLowerCase().replace(/,/g, ' ').trim().split(/\s+/)
+  let [first, second, third, fourth] = words
+  let phrase = words.join(' ')
+
+  if (phrase === 'today' || phrase === 'now') return today
+  if (phrase === 'tomorrow') return addDays(today, 1)
+  if (phrase === 'yesterday') return addDays(today, -1)
+  if (phrase === 'the day after tomorrow' || phrase === 'day after tomorrow') return addDays(today, 2)
+
+  if (words.length === 3 && first === 'in' && amountOf(second) !== undefined && unitOf(third)) {
+    return shift(today, amountOf(second)!, unitOf(third)!)
+  }
+  let amount = amountOf(first)
+  let unit = unitOf(second)
+  if (amount !== undefined && unit) {
+    if (words.length === 4 && third === 'from' && fourth === 'now') return shift(today, amount, unit)
+    if (words.length === 3 && third === 'later') return shift(today, amount, unit)
+    if (words.length === 3 && third === 'ago') return shift(today, -amount, unit)
+  }
+  if (words.length === 2 && (first === 'next' || first === 'last')) {
+    let sign = first === 'next' ? 1 : -1
+    if (unitOf(second)) return shift(today, sign, unitOf(second)!)
+    let weekday = nameIn(weekdayNames, second)
+    if (weekday >= 0) return weekdayFrom(today, weekday, first === 'next' ? 'after' : 'before')
+  }
+  let weekdayWord =
+    words.length === 2 && (first === 'this' || first === 'on') ? second : words.length === 1 ? first : ''
+  let weekday = nameIn(weekdayNames, weekdayWord)
+  if (weekday >= 0) return weekdayFrom(today, weekday, 'on-or-after')
+
+  if (words.length === 2 || words.length === 3) {
+    let year = third === undefined ? dateParts(today).year : /^\d{4}$/.test(third) ? Number(third) : -1
+    let month = nameIn(monthNames, first)
+    if (month >= 0) return dayIn(year, month + 1, second)
+    month = nameIn(monthNames, second)
+    if (month >= 0) return dayIn(year, month + 1, first)
+  }
+  return undefined
+}
+
+/** How the field writes a picked day, so it reads it back. */
+const wordDate = (date: CivilDate) => formatCivilDate(date, 'en-US', { month: 'long', day: '2-digit', year: 'numeric' })
+const scheduleStyles = css({ paddingInline: space(1) })
+const strongStyles = css({ fontWeight: 500 })
+
+/**
+ * A text field that reads a day in English words, such as "tomorrow" or
+ * "next friday", with a button that opens a calendar. Arrow Down in the field
+ * opens it too. Text it can't read keeps the last day, and the description
+ * says which day that is. Picking a day writes it into the field in words.
+ */
+export const DatePickerNaturalLanguage = clientEntry(
+  import.meta.url,
+  function DatePickerNaturalLanguage(handle: Handle<DatePickerProps>) {
+    let today = handle.props.today ?? todayIn()
+    let inputId = `${handle.id}-input`
+    let hintId = `${handle.id}-hint`
+    let contentId = `${handle.id}-content`
+    let input: HTMLInputElement | null = null
+    let open = false
+    let date: CivilDate | null = parseNaturalDate('In 2 days', today) ?? null
+    let month: CivilDate | undefined = date ?? undefined
+
+    function read() {
+      let parsed = input && parseNaturalDate(input.value, handle.props.today ?? today)
+      if (!parsed) return
+      date = parsed
+      month = parsed
+      void handle.update()
+    }
+
+    // What someone typed before the script ran counts.
+    handle.queueTask(read)
+
+    return () => {
+      let { locale = 'en-US', name } = handle.props
+      return (
+        <Field mix={fieldWidth(20)}>
+          <FieldLabel for={inputId}>Schedule Date</FieldLabel>
+          <InputGroup>
+            <InputGroupInput
+              id={inputId}
+              defaultValue="In 2 days"
+              placeholder="Tomorrow or next week"
+              autocomplete="off"
+              aria-describedby={hintId}
+              mix={[
+                ref((node) => (input = node)),
+                on('input', read),
+                on('keydown', (event) => {
+                  if (event.key !== 'ArrowDown' || event.altKey || open) return
+                  event.preventDefault()
+                  open = true
+                  void handle.update()
+                }),
+              ]}
+            />
+            <InputGroupAddon align="inline-end">
+              <Popover open={open}>
+                <InputGroupButton size="icon-xs" variant="ghost" aria-label="Select date" mix={popoverTrigger()}>
+                  <CalendarIcon />
+                </InputGroupButton>
+                <PopoverContent
+                  id={contentId}
+                  align="end"
+                  sideOffset={8}
+                  aria-label="Choose a date"
+                  initialFocus={calendarIn(contentId)}
+                  finalFocus={() => input}
+                  mix={[
+                    flushPopover,
+                    on(popoverOpenChangeType, (event) => {
+                      open = event.open
+                      void handle.update()
+                    }),
+                  ]}
+                >
+                  <Calendar
+                    today={handle.props.today ?? today}
+                    locale={locale}
+                    name={name}
+                    value={date}
+                    month={month}
+                    onMonthChange={(next) => {
+                      month = next
+                      void handle.update()
+                    }}
+                    captionLayout="dropdown"
+                    endMonth={toCivilDate({ year: dateParts(today).year + 5, month: 12, day: 1 })}
+                    onValueChange={(next) => {
+                      date = next
+                      if (next) month = next
+                      if (input && next) input.value = wordDate(next)
+                      open = false
+                      void handle.update()
+                    }}
+                  />
+                </PopoverContent>
+              </Popover>
+            </InputGroupAddon>
+          </InputGroup>
+          <FieldDescription id={hintId} mix={scheduleStyles}>
+            Your post will be published on <span mix={strongStyles}>{date ? wordDate(date) : '…'}</span>.
+          </FieldDescription>
+        </Field>
+      )
+    }
+  },
+)
 
 const rtl: Record<
   'ar' | 'he',

@@ -27,6 +27,7 @@ import {
   DatePickerDateOfBirth,
   DatePickerDemo,
   DatePickerInput,
+  DatePickerNaturalLanguage,
   DatePickerRange,
   DatePickerRtl,
   DatePickerTime,
@@ -311,6 +312,9 @@ export function CalendarExamples(handle: Handle<{ stylesheets: string[]; script:
               </Example>
               <Example title="Time" name="date-picker-time">
                 <DatePickerTime today={today} />
+              </Example>
+              <Example title="Natural language" name="date-picker-natural-language">
+                <DatePickerNaturalLanguage today={today} />
               </Example>
             </div>
           </Section>
