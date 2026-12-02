@@ -1,0 +1,173 @@
+{
+ "at": "2026-12-02T00:12:38.628Z",
+ "out": [
+  {
+   "name": "docs-home",
+   "site": "shadcn",
+   "url": "https://ui.shadcn.com/docs",
+   "before": {
+    "buttonsShown": 4,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   },
+   "after": {
+    "buttonsShown": 4,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   }
+  },
+  {
+   "name": "docs-home",
+   "site": "remixcn",
+   "url": "http://localhost:4741/remixcn/docs/",
+   "before": {
+    "buttonsShown": 1,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   },
+   "after": {
+    "buttonsShown": 1,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 3,
+    "tocShown": true
+   }
+  },
+  {
+   "name": "installation",
+   "site": "shadcn",
+   "url": "https://ui.shadcn.com/docs/installation",
+   "before": {
+    "buttonsShown": 8,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   },
+   "after": {
+    "buttonsShown": 8,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   }
+  },
+  {
+   "name": "installation",
+   "site": "remixcn",
+   "url": "http://localhost:4741/remixcn/docs/installation/",
+   "before": {
+    "buttonsShown": 6,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   },
+   "after": {
+    "buttonsShown": 6,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 3,
+    "tocShown": true
+   }
+  },
+  {
+   "name": "button",
+   "site": "shadcn",
+   "url": "https://ui.shadcn.com/docs/components/base/button",
+   "before": {
+    "buttonsShown": 63,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   },
+   "after": {
+    "buttonsShown": 63,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 455,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   }
+  },
+  {
+   "name": "button",
+   "site": "remixcn",
+   "url": "http://localhost:4741/remixcn/docs/components/button/",
+   "before": {
+    "buttonsShown": 61,
+    "inertRegions": 9,
+    "jsNotesShown": 9,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   },
+   "after": {
+    "buttonsShown": 61,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 3,
+    "tocShown": true
+   }
+  },
+  {
+   "name": "dialog",
+   "site": "shadcn",
+   "url": "https://ui.shadcn.com/docs/components/base/dialog",
+   "before": {
+    "buttonsShown": 27,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   },
+   "after": {
+    "buttonsShown": 27,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 903,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   }
+  },
+  {
+   "name": "dialog",
+   "site": "remixcn",
+   "url": "http://localhost:4741/remixcn/docs/components/dialog/",
+   "before": {
+    "buttonsShown": 19,
+    "inertRegions": 8,
+    "jsNotesShown": 8,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 0,
+    "tocShown": true
+   },
+   "after": {
+    "buttonsShown": 19,
+    "inertRegions": 0,
+    "jsNotesShown": 0,
+    "sidebarScrollTop": 0,
+    "themeRadiosShown": 3,
+    "tocShown": true
+   }
+  }
+ ]
+}

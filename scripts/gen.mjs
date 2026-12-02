@@ -2,7 +2,11 @@ import { readFileSync, writeFileSync } from 'node:fs'
 const ex = JSON.parse(readFileSync('extract.json'))
 const ia = JSON.parse(readFileSync('interact.json')).out
 const cap = JSON.parse(readFileSync('shots/capture-log.json'))
-const urls = readFileSync('urls.txt', 'utf8').trim().split('\n').map((u) => u.replace('https://ui.shadcn.com', '') || '/')
+const urls = JSON.parse(readFileSync('inventory-v1.json')).map((r) => r.route).filter((r) => r !== '/llms.txt')
+const pre = JSON.parse(readFileSync('out/data/prejs.json'))
+const preCtl = JSON.parse(readFileSync('out/data/prejs-controls.json'))
+const mc = JSON.parse(readFileSync('out/data/missing-checks.json'))
+ex.results = ex.results.filter((r) => r.key !== 'typography')
 const COMMIT = '4f06b0ddc66296ad2973a8458095991f18f5ab52'
 const SHORT = COMMIT.slice(0, 7)
 const src = (p) => `https://github.com/janhesters/remixcn/blob/${COMMIT}/${p}`
@@ -45,9 +49,11 @@ const unsupported = [
 ]
 for (const route of [...urls, '/llms.txt']) {
   const m = route.match(/^\/docs\/(components|ai-elements)\/(base|radix|aria)\/(.+)$/)
+  if (/^\/docs\/components\/(base|radix|aria)\/typography$/.test(route)) { add(route, 'redirect', '/docs/typeset', 'Answers 308 to /docs/typeset, which is counted under Not supported yet. Not compared: see [Sonner and Typography mapping](#sonner-and-typography-mapping).'); continue }
   if (compared.has(route)) { const r = compared.get(route); add(route, 'compared', r.remixcn.url.replace('http://localhost:4741/remixcn/', ''), route === '/docs/components/base/typography' ? 'Upstream now redirects to /docs/typeset; compared anyway, see the page table.' : ''); continue }
   if (m && m[1] === 'components' && m[2] === 'base' && missing168.includes(m[3])) { add(route, 'missing', `docs/components/${m[3]}/`, `Missing on main; ${PR168} adds it.`); continue }
-  if (route === '/docs/components/radix/sonner') { add(route, 'missing', 'docs/components/sonner/', `No Base UI variant upstream, so Radix is the canonical reference. Missing on main; ${PR168} adds it.`); continue }
+  if (route === '/docs/components/radix/sonner') { add(route, 'missing', 'docs/components/sonner/', `The chosen Sonner reference. Upstream has no Base UI Sonner page: /docs/components/base/sonner answers 308 to /docs/components/base/toast. Missing on main; ${PR168} adds it.`); continue }
+  if (route === '/docs/components/aria/sonner') { add(route, 'alternate', '/docs/components/radix/sonner', 'React Aria variant of the chosen Sonner reference (the Radix page).'); continue }
   if (m && m[1] === 'components' && m[2] !== 'base') { add(route, 'alternate', `/docs/components/base/${m[3]}`, `${m[2] === 'radix' ? 'Radix UI' : 'React Aria'} variant of the Base UI page.`); continue }
   if (m && m[1] === 'ai-elements' && m[2] === 'base') { add(route, 'missing', `docs/components/ai-${m[3]}/ (planned)`, `Missing; ${I126} adds every AI Element page.`); continue }
   if (m && m[1] === 'ai-elements') { add(route, 'alternate', `/docs/ai-elements/base/${m[3]}`, `${m[2] === 'radix' ? 'Radix UI' : 'React Aria'} variant.`); continue }
@@ -143,29 +149,31 @@ const L = []
 const P = (...a) => L.push(...a)
 const capDate = cap.captured.slice(0, 10)
 P(`# RemixCN docs vs shadcn's Base UI docs: parity audit`, '',
+  `**Revision 2** (${pre.at.slice(0, 10)}), for remo-i's [review](https://github.com/janhesters/remixcn/issues/172#issuecomment-7330053827): corrected the [Sonner and Typography mapping](#sonner-and-typography-mapping), added the [before and after JavaScript](#before-and-after-javascript) check and the [checks behind the missing rows](#checks-behind-the-missing-rows), and updated the counts. Revision 1 is [a2307ea](https://github.com/janhesters/remixcn/blob/a2307ea1d3c5253961fe421135896156135cac49/README.md).`, '',
   `Audit for [#172](https://github.com/janhesters/remixcn/issues/172) (R-1203). Read-only: nothing here changes the site or main.`, '',
   '## What was compared', '',
   `- **Upstream:** the live site, https://ui.shadcn.com, read on ${cap.captured.slice(0, 16).replace('T', ' ')} UTC (2 Dec 2026, just before 01:00 in Zurich) from its [sitemap](https://ui.shadcn.com/sitemap.xml) (405 URLs), its docs sidebar (adds \`/llms.txt\`) and its Components index. Base UI pages wherever shadcn offers them.`,
   `- **RemixCN:** \`bun run build:site\` at main commit [\`${SHORT}\`](https://github.com/janhesters/remixcn/commit/${COMMIT}), served with \`bun run preview:site\` (the same static files the hosting workflow publishes) at \`http://localhost:4741/remixcn/\`. Links in the tables point to the page's source at that commit.`,
   `- **Why not the deployed site:** \`https://janhesters.github.io/remixcn/\` answered 404 ("Site not found"), and \`/remixcn/docs/\` answered 301 to \`http://remixcn.com/docs/\`, which answered 404. Rechecked at 23:56 UTC; same answers, and \`https://remixcn.com/\` also answered 404. The hosting work is still open in [#170](https://github.com/janhesters/remixcn/issues/170) / [PR #171](https://github.com/janhesters/remixcn/pull/171), so no serving build could be identified.`,
-  `- **Fetch errors:** none. All ${ex.results.length * 2} compared page loads answered 200 on the first attempt; every upstream route in the inventory was read from the sitemap, sidebar or index, and the 25 non-component routes checked by hand answered 200.`,
+  `- **Fetch errors:** none. All ${ex.results.length * 2} compared page loads answered 200 on the first attempt (the table read also loaded the retired Typography pair, which answered 200 after its redirect); every upstream route in the inventory was read from the sitemap, sidebar or index, and the 25 non-component routes checked by hand answered 200.`,
   `- **How:** headless Chromium (Playwright, as in [\`apps/docs/capture.ts\`](${src('apps/docs/capture.ts')})), scratch output only. Each page loaded until the network was idle and fonts were ready, then the script read landmarks, headings in order, On this page, controls, example titles and computed sizes. Controls were exercised on the Dialog pair (search, theme, copy, View Code, the first example, the mobile menu).`,
   `- **In-flight work:** ${PR168} (open) adds the 21 remaining component pages, Sonner, Form, \`llms.txt\` and longer Registry, CLI and MCP guides. ${I126} (open) adds AI Elements. Gaps they cover are marked so; no new ticket needed.`, '')
 P('## Totals', '', '### Upstream routes (406)', '', '| Category | Routes | Meaning |', '| --- | ---: | --- |',
   `| Compared | ${count('compared')} | A RemixCN page exists and has a table below |`,
   `| Missing | ${count('missing')} | A supported feature without a RemixCN page on main (${inv.filter((r) => r.cat === 'missing' && /#168/.test(r.note)).length} covered by PR #168, ${inv.filter((r) => r.cat === 'missing' && /#126/.test(r.note)).length} by #126, ${inv.filter((r) => r.cat === 'missing' && /No open work|no open work/.test(r.note)).length} by nothing yet) |`,
   `| Alias | ${count('alias')} | Same topic as a RemixCN page or section; not counted again |`,
+  `| Redirect | ${count('redirect')} | Answers 308 to another upstream route that is counted there; not counted again |`,
   `| Alternate library | ${count('alternate')} | Radix UI or React Aria variant of a Base UI page; not counted again |`,
   `| Not supported yet | ${count('unsupported')} | Blocks, Create, other frameworks, changelog and similar |`,
   `| **Total** | **${inv.length}** | |`, '',
   `Canonical pages (compared + missing, without aliases and alternates): **${count('compared') + count('missing')}**. Of those, ${count('compared')} match a RemixCN page (${Math.round((100 * count('compared')) / (count('compared') + count('missing')))}%).`, '',
-  `RemixCN-only pages, with no upstream page: [Remix components](${src('apps/docs/app/content/remix-components.tsx')}), [Browser support](${src('apps/docs/app/content/browser-support.tsx')}), [Contributing](${src('apps/docs/app/content/contributing.tsx')}), [Accessibility](${src('apps/docs/app/content/accessibility.tsx')}), [Licenses and credits](${src('apps/docs/app/content/licenses.tsx')}).`, '',
+  `RemixCN-only pages, with no upstream page: [Remix components](${src('apps/docs/app/content/remix-components.tsx')}), [Browser support](${src('apps/docs/app/content/browser-support.tsx')}), [Contributing](${src('apps/docs/app/content/contributing.tsx')}), [Accessibility](${src('apps/docs/app/content/accessibility.tsx')}), [Licenses and credits](${src('apps/docs/app/content/licenses.tsx')}), and [Typography](${src('apps/docs/app/content/components/typography.tsx')}), whose upstream page now redirects to Typeset (see below).`, '',
   `### Comparison cells (${ex.results.length} page tables × 17 rows)`, '', '| Result | Cells |', '| --- | ---: |',
   ...Object.entries(tally).map(([k, v]) => `| ${k} | ${v} |`), '',
   'Rows that repeat on every page (header, sidebar, search, theme, typography) link one shared finding instead of repeating it.', '')
 // findings
 const findingText = {
-  F1: [`**Affects:** ${ex.results.filter((r) => isComp(r) && r.shadcn.viewCodeButtons).length} of the ${ex.results.filter(isComp).length} compared component pages (Direction and Typography have no upstream preview), and the 19 more from PR #168. **Evidence:** [Button 1280 light: shadcn](images/button-1280-light-shadcn.png) · [RemixCN](images/button-1280-light-remixcn.png); [Dialog 1280 dark: shadcn](images/dialog-1280-dark-shadcn.png) · [RemixCN](images/dialog-1280-dark-remixcn.png).`,
+  F1: [`**Affects:** ${ex.results.filter((r) => isComp(r) && r.shadcn.viewCodeButtons).length} of the ${ex.results.filter(isComp).length} compared component pages (Direction has no upstream preview), and the 19 more from PR #168. **Evidence:** [Button 1280 light: shadcn](images/button-1280-light-shadcn.png) · [RemixCN](images/button-1280-light-remixcn.png); [Dialog 1280 dark: shadcn](images/dialog-1280-dark-shadcn.png) · [RemixCN](images/dialog-1280-dark-remixcn.png).`,
     'shadcn: title, description, library tabs, then a 290px centered live preview with the first lines of code faded under a View Code button, all on the first screen. RemixCN: title and description, then Installation prose and a file list. A reader sees no component until they scroll to Examples (Dialog: about two screens down).',
     'Effect: the biggest difference in look and feel. Open work: none. Ticket: component page template (with F2).'],
   F2: ['**Affects:** every component page. **Evidence:** example and On this page rows below; Dialog example section read at 1280px.',
@@ -213,7 +221,7 @@ const findingText = {
     'shadcn: one icon button in the header toggles light and dark. RemixCN: Light / Dark / System radios at the bottom of the sidebar (in the menu on mobile). RemixCN offers System, which shadcn\'s toggle doesn\'t.',
     'Open work: none. Ticket: site chrome.'],
   F11: ['**Affects:** every component page. Framework difference, counted as "differs", not a gap.',
-    'shadcn shows Base UI / React Aria / Radix UI tabs under the description; RemixCN has one implementation, so the tabs don\'t apply. shadcn\'s API reference is short and links to Base UI\'s docs (6 of the compared pages have none). RemixCN generates full tables from the source: parts, props, events, exports. RemixCN\'s is the more complete one. Its Remix events (such as `DialogOpenChangeEvent`) and `mix` props are Remix API, not differences to fix.',
+    'shadcn shows Base UI / React Aria / Radix UI tabs under the description; RemixCN has one implementation, so the tabs don\'t apply. shadcn\'s API reference is short and links to Base UI\'s docs (${ex.results.filter((r) => isComp(r) && !r.shadcn.headings.some((h) => /^API Reference$/i.test(h.text))).length} of the compared pages have none). RemixCN generates full tables from the source: parts, props, events, exports. RemixCN\'s is the more complete one. Its Remix events (such as `DialogOpenChangeEvent`) and `mix` props are Remix API, not differences to fix.',
     `Open work: [#167](https://github.com/janhesters/remixcn/issues/167) explains inherited props. No ticket.`],
   F12: ['**Affects:** every page. RemixCN adds; not a gap.',
     'RemixCN shows breadcrumbs (Docs › Components › Dialog) and adds Keyboard and focus, Forms, Without JavaScript and Source and credits sections to component pages. shadcn has none of these. Keep them unless Jan wants them removed.',
@@ -273,9 +281,49 @@ P('## Controls exercised (Dialog pair, 1280px unless noted)', '', '| Control | s
   `| First example | "${i.shadcn.firstExampleTrigger}" → dialog "${i.shadcn.dialogOpen?.title}", ${i.shadcn.dialogOpen?.width}px, focus in first input; Escape closes, focus back on trigger | "${i.remixcn.firstExampleTrigger}" → native modal \`<dialog>\` "${i.remixcn.dialogOpen?.title}", ${i.remixcn.dialogOpen?.width}px, focus in first input; Escape closes, focus back on trigger |`,
   `| Current page in sidebar | scrolled into view | below the window (y=${i.remixcn.activeSidebarItem?.top}) |`,
   `| Mobile menu (390px) | "Menu": ${i.shadcn.mobileMenu?.links} links, no search, no theme | "Toggle Sidebar": ${i.remixcn.mobileMenu?.links} links, search and theme radios |`, '')
+// ---------- revision 2 sections ----------
+const tsHeads = JSON.parse(readFileSync('extract.json')).results.find((r) => r.key === 'typography').shadcn.headings.filter((h) => h.level === 'H2').map((h) => h.text)
+const rxTypo = JSON.parse(readFileSync('extract.json')).results.find((r) => r.key === 'typography').remixcn
+P('## Sonner and Typography mapping', '',
+  '| Upstream URL | Answer | Mapping in this report |', '| --- | --- | --- |',
+  '| [/docs/components/base/sonner](https://ui.shadcn.com/docs/components/base/sonner) | 308 to /docs/components/base/toast (not in the sitemap, so outside the 406) | Not a Sonner page. Base UI Toast is the reference for RemixCN Toast (missing on main, PR #168). The catalog\'s Sonner entry already links base/toast as its docs. |',
+  '| [/docs/components/radix/sonner](https://ui.shadcn.com/docs/components/radix/sonner) | 200 "Sonner" | **Chosen Sonner reference** (the brief: no Base UI variant, so the canonical page). Missing on main; PR #168 adds docs/components/sonner/. |',
+  '| [/docs/components/aria/sonner](https://ui.shadcn.com/docs/components/aria/sonner) | 200 "Sonner" | Alternate library of the Radix Sonner page. Before, it pointed at the Base UI URL by mistake. |',
+  '| [/docs/components/base/typography](https://ui.shadcn.com/docs/components/base/typography) | 308 to /docs/typeset | Redirect. No longer compared. |',
+  '| [/docs/components/radix/typography](https://ui.shadcn.com/docs/components/radix/typography) | 308 to /docs/typeset | Redirect. Before, it was counted as an alternate library. |',
+  '| [/docs/components/aria/typography](https://ui.shadcn.com/docs/components/aria/typography) | 308 to /docs/typeset | Redirect. Before, it was counted as an alternate library. |',
+  '| [/docs/typeset](https://ui.shadcn.com/docs/typeset) | 200 "Typeset" | Not supported yet, as before. |', '',
+  `**Why Typeset is not compared with RemixCN Typography.** Typeset is a styling system: one CSS file that styles rendered HTML and Markdown. Its sections are ${tsHeads.join(', ')}. RemixCN Typography is a reference page for styled text elements: Installation, Usage, ${rxTypo.examples.length} examples (${rxTypo.examples.join(', ')}) and an API reference. The two pages share no section, example or API, so a table would compare different things. RemixCN Typography follows shadcn's earlier Typography page at the pinned commit, which the catalog names as its source ([typography.mdx at 96da9cc](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/components/base/typography.mdx)). It now counts among the RemixCN-only pages. Whether RemixCN should port Typeset is a product question for Jan, not a gap.`, '',
+  `**What changed:** compared 55 → ${count('compared')}, alternate 173 → ${count('alternate')}, new Redirect ${count('redirect')}. Page tables 55 → ${ex.results.length}. F1 now counts ${ex.results.filter((r) => isComp(r) && r.shadcn.viewCodeButtons).length} of ${ex.results.filter(isComp).length} component pages. No finding's rank changes.`, '')
+// before and after JavaScript
+const sum = (side, k) => pre.results.reduce((a, r) => a + (r[side].diff?.[k]?.length ?? 0), 0)
+const errs = pre.results.flatMap((r) => ['shadcn', 'remixcn'].flatMap((s) => ['before', 'after'].filter((m) => r[s][m].error || r[s][m].attempts > 1).map((m) => `${r.key} ${s} ${m}`)))
+P('## Before and after JavaScript', '',
+  `Read ${pre.at.slice(0, 16).replace('T', ' ')} UTC for all ${pre.results.length} compared pairs (${pre.results.length * 2} pages, both sites) at 1280×800. **Before:** a Chromium context with JavaScript off, read at \`load\`, which is the HTML the server sends. **After:** JavaScript on, read at network idle with fonts ready, the same point the page tables use. Landmarks are \`header\`, \`nav\`, \`main\`, \`aside\`, \`footer\`, \`dialog\` and their ARIA roles, with their labels. Headings are H1 to H3 with their text. ${errs.length ? 'Retries: ' + errs.join(', ') : 'Every load answered on the first try.'}`, '',
+  '| | shadcn | RemixCN |', '| --- | --- | --- |',
+  `| Landmarks in the HTML, all pages | ${pre.results.reduce((a, r) => a + r.shadcn.diff.landmarksBefore, 0)} | ${pre.results.reduce((a, r) => a + r.remixcn.diff.landmarksBefore, 0)} |`,
+  `| Headings in the HTML, all pages | ${pre.results.reduce((a, r) => a + r.shadcn.diff.headingsBefore, 0)} | ${pre.results.reduce((a, r) => a + r.remixcn.diff.headingsBefore, 0)} |`,
+  `| Landmarks added or removed by scripts | ${sum('shadcn', 'landmarksAdded') + sum('shadcn', 'landmarksRemoved')} | ${sum('remixcn', 'landmarksAdded') + sum('remixcn', 'landmarksRemoved')} |`,
+  `| Headings added, removed or renamed by scripts | ${sum('shadcn', 'headingsAdded') + sum('shadcn', 'headingsRemoved')} | ${sum('remixcn', 'headingsAdded') + sum('remixcn', 'headingsRemoved')} |`,
+  `| Landmarks or headings shown or hidden by scripts | ${sum('shadcn', 'shownHeadingsAdded') + sum('shadcn', 'shownHeadingsHidden') + sum('shadcn', 'shownLandmarksAdded') + sum('shadcn', 'shownLandmarksHidden')} | ${sum('remixcn', 'shownHeadingsAdded') + sum('remixcn', 'shownHeadingsHidden') + sum('remixcn', 'shownLandmarksAdded') + sum('remixcn', 'shownLandmarksHidden')} |`, '',
+  'Result: on both sites, every landmark and heading the tables report is already in the server HTML, in the same order and with the same text and visibility. Scripts add none and change none. The search dialogs open only on demand; RemixCN\'s search title is in the HTML and stays hidden until opened.', '',
+  'What scripts do change, read on the four screenshot pages ([data](data/prejs-controls.json)):', '',
+  '| Page | shadcn: HTML → after scripts | RemixCN: HTML → after scripts |', '| --- | --- | --- |',
+  ...['docs-home', 'installation', 'button', 'dialog'].map((n) => { const s = preCtl.out.find((o) => o.name === n && o.site === 'shadcn'), x = preCtl.out.find((o) => o.name === n && o.site === 'remixcn'); return `| ${n} | sidebar scroll ${s.before.sidebarScrollTop} → ${s.after.sidebarScrollTop}px; buttons shown ${s.before.buttonsShown} → ${s.after.buttonsShown} | theme radios shown ${x.before.themeRadiosShown} → ${x.after.themeRadiosShown}; inert examples ${x.before.inertRegions} → ${x.after.inertRegions}; "runs with JavaScript" notes ${x.before.jsNotesShown} → ${x.after.jsNotesShown}; buttons shown ${x.before.buttonsShown} → ${x.after.buttonsShown} |` }), '',
+  'So shadcn\'s server HTML opens the sidebar at the top, and a script then scrolls it to the current page. That is the script behind F4\'s "current page in view". RemixCN\'s HTML hides the theme radios and locks each example (`inert`, with a note). Its scripts show the radios and unlock the examples. Neither changes the reading structure.', '')
+// missing checks
+const grp = (r) => r.route.startsWith('/docs/ai-elements') ? 'AI Elements' : /^\/docs\/components\//.test(r.route) ? 'Components' : 'Guides and files'
+P('## Checks behind the missing rows', '',
+  `Each of the ${mc.rows.length} rows was checked against the pinned build (\`4f06b0d\`, ${mc.builtRoutes} built pages in \`dist/site\`). **HTTP:** the answer of the preview server for each candidate RemixCN route. **Build:** whether the built route list contains it. **Nav:** whether the docs sidebar (${mc.navLinks} links) links it or names its title. **Catalog:** the matching \`registry/catalog.json\` entry or pattern, and whether \`registry.json\` ships its item. **#168:** whether PR #168's head (\`68a4f08\`) has its page module. A page is called missing only when every candidate answered 404, isn't built and isn't in the navigation. That holds for all ${mc.rows.length} rows. [Data](data/missing-checks.json).`, '')
+for (const g of ['Components', 'AI Elements', 'Guides and files']) {
+  const rs = mc.rows.filter((r) => grp(r) === g)
+  P(`**${g} (${rs.length})**`, '', '| Upstream | Candidate route: HTTP / build / nav | Nav title | Catalog | PR #168 page |', '| --- | --- | --- | --- | --- |')
+  for (const r of rs) P(`| ${r.route} | ${r.checks.map((c) => `\`${c.path}\`: ${c.http} / ${c.inBuild ? 'built' : 'not built'} / ${c.inNav ? 'linked' : 'not linked'}`).join('<br>')} | ${r.navTitle ? 'present' : 'absent'} | ${r.catalog} | ${r.pr168 ? 'yes' : r.route === '/llms.txt' ? 'build writes it' : r.route === '/docs/registry/getting-started' ? 'section "Build a registry"' : 'no'} |`)
+  P('')
+}
 // inventory
 P('## Route inventory', '', 'Every upstream route, once. RemixCN paths are relative to the site root `/remixcn/`.', '')
-const catTitle = { compared: 'Compared', missing: 'Missing', alias: 'Alias', alternate: 'Alternate library', unsupported: 'Not supported yet' }
+const catTitle = { compared: 'Compared', missing: 'Missing', alias: 'Alias', redirect: 'Redirect', alternate: 'Alternate library', unsupported: 'Not supported yet' }
 for (const c of Object.keys(catTitle)) {
   const rs = inv.filter((r) => r.cat === c)
   P(`<details${c === 'missing' ? ' open' : ''}><summary><b>${catTitle[c]}</b> (${rs.length})</summary>`, '', '| Upstream | RemixCN | Note |', '| --- | --- | --- |')

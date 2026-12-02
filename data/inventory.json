@@ -1561,9 +1561,9 @@
  },
  {
   "route": "/docs/components/base/typography",
-  "cat": "compared",
-  "counterpart": "docs/components/typography/",
-  "note": "Upstream now redirects to /docs/typeset; compared anyway, see the page table."
+  "cat": "redirect",
+  "counterpart": "/docs/typeset",
+  "note": "Answers 308 to /docs/typeset, which is counted under Not supported yet. Not compared: see [Sonner and Typography mapping](#sonner-and-typography-mapping)."
  },
  {
   "route": "/docs/components/aria/accordion",
@@ -1886,8 +1886,8 @@
  {
   "route": "/docs/components/aria/sonner",
   "cat": "alternate",
-  "counterpart": "/docs/components/base/sonner",
-  "note": "React Aria variant of the Base UI page."
+  "counterpart": "/docs/components/radix/sonner",
+  "note": "React Aria variant of the chosen Sonner reference (the Radix page)."
  },
  {
   "route": "/docs/components/aria/spinner",
@@ -1951,9 +1951,9 @@
  },
  {
   "route": "/docs/components/aria/typography",
-  "cat": "alternate",
-  "counterpart": "/docs/components/base/typography",
-  "note": "React Aria variant of the Base UI page."
+  "cat": "redirect",
+  "counterpart": "/docs/typeset",
+  "note": "Answers 308 to /docs/typeset, which is counted under Not supported yet. Not compared: see [Sonner and Typography mapping](#sonner-and-typography-mapping)."
  },
  {
   "route": "/docs/components/radix/accordion",
@@ -2289,7 +2289,7 @@
   "route": "/docs/components/radix/sonner",
   "cat": "missing",
   "counterpart": "docs/components/sonner/",
-  "note": "No Base UI variant upstream, so Radix is the canonical reference. Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
+  "note": "The chosen Sonner reference. Upstream has no Base UI Sonner page: /docs/components/base/sonner answers 308 to /docs/components/base/toast. Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it."
  },
  {
   "route": "/docs/components/radix/spinner",
@@ -2353,9 +2353,9 @@
  },
  {
   "route": "/docs/components/radix/typography",
-  "cat": "alternate",
-  "counterpart": "/docs/components/base/typography",
-  "note": "Radix UI variant of the Base UI page."
+  "cat": "redirect",
+  "counterpart": "/docs/typeset",
+  "note": "Answers 308 to /docs/typeset, which is counted under Not supported yet. Not compared: see [Sonner and Typography mapping](#sonner-and-typography-mapping)."
  },
  {
   "route": "/blocks/sidebar",

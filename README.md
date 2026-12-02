@@ -1,5 +1,7 @@
 # RemixCN docs vs shadcn's Base UI docs: parity audit
 
+**Revision 2** (2026-12-02), for remo-i's [review](https://github.com/janhesters/remixcn/issues/172#issuecomment-7330053827): corrected the [Sonner and Typography mapping](#sonner-and-typography-mapping), added the [before and after JavaScript](#before-and-after-javascript) check and the [checks behind the missing rows](#checks-behind-the-missing-rows), and updated the counts. Revision 1 is [a2307ea](https://github.com/janhesters/remixcn/blob/a2307ea1d3c5253961fe421135896156135cac49/README.md).
+
 Audit for [#172](https://github.com/janhesters/remixcn/issues/172) (R-1203). Read-only: nothing here changes the site or main.
 
 ## What was compared
@@ -7,7 +9,7 @@ Audit for [#172](https://github.com/janhesters/remixcn/issues/172) (R-1203). Rea
 - **Upstream:** the live site, https://ui.shadcn.com, read on 2026-12-01 23:44 UTC (2 Dec 2026, just before 01:00 in Zurich) from its [sitemap](https://ui.shadcn.com/sitemap.xml) (405 URLs), its docs sidebar (adds `/llms.txt`) and its Components index. Base UI pages wherever shadcn offers them.
 - **RemixCN:** `bun run build:site` at main commit [`4f06b0d`](https://github.com/janhesters/remixcn/commit/4f06b0ddc66296ad2973a8458095991f18f5ab52), served with `bun run preview:site` (the same static files the hosting workflow publishes) at `http://localhost:4741/remixcn/`. Links in the tables point to the page's source at that commit.
 - **Why not the deployed site:** `https://janhesters.github.io/remixcn/` answered 404 ("Site not found"), and `/remixcn/docs/` answered 301 to `http://remixcn.com/docs/`, which answered 404. Rechecked at 23:56 UTC; same answers, and `https://remixcn.com/` also answered 404. The hosting work is still open in [#170](https://github.com/janhesters/remixcn/issues/170) / [PR #171](https://github.com/janhesters/remixcn/pull/171), so no serving build could be identified.
-- **Fetch errors:** none. All 110 compared page loads answered 200 on the first attempt; every upstream route in the inventory was read from the sitemap, sidebar or index, and the 25 non-component routes checked by hand answered 200.
+- **Fetch errors:** none. All 108 compared page loads answered 200 on the first attempt (the table read also loaded the retired Typography pair, which answered 200 after its redirect); every upstream route in the inventory was read from the sitemap, sidebar or index, and the 25 non-component routes checked by hand answered 200.
 - **How:** headless Chromium (Playwright, as in [`apps/docs/capture.ts`](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/capture.ts)), scratch output only. Each page loaded until the network was idle and fonts were ready, then the script read landmarks, headings in order, On this page, controls, example titles and computed sizes. Controls were exercised on the Dialog pair (search, theme, copy, View Code, the first example, the mobile menu).
 - **In-flight work:** [PR #168](https://github.com/janhesters/remixcn/pull/168) (open) adds the 21 remaining component pages, Sonner, Form, `llms.txt` and longer Registry, CLI and MCP guides. [#126](https://github.com/janhesters/remixcn/issues/126) (open) adds AI Elements. Gaps they cover are marked so; no new ticket needed.
 
@@ -17,26 +19,27 @@ Audit for [#172](https://github.com/janhesters/remixcn/issues/172) (R-1203). Rea
 
 | Category | Routes | Meaning |
 | --- | ---: | --- |
-| Compared | 55 | A RemixCN page exists and has a table below |
+| Compared | 54 | A RemixCN page exists and has a table below |
 | Missing | 48 | A supported feature without a RemixCN page on main (23 covered by PR #168, 22 by #126, 3 by nothing yet) |
 | Alias | 10 | Same topic as a RemixCN page or section; not counted again |
-| Alternate library | 173 | Radix UI or React Aria variant of a Base UI page; not counted again |
+| Redirect | 3 | Answers 308 to another upstream route that is counted there; not counted again |
+| Alternate library | 171 | Radix UI or React Aria variant of a Base UI page; not counted again |
 | Not supported yet | 120 | Blocks, Create, other frameworks, changelog and similar |
 | **Total** | **406** | |
 
-Canonical pages (compared + missing, without aliases and alternates): **103**. Of those, 55 match a RemixCN page (53%).
+Canonical pages (compared + missing, without aliases and alternates): **102**. Of those, 54 match a RemixCN page (53%).
 
-RemixCN-only pages, with no upstream page: [Remix components](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/remix-components.tsx), [Browser support](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/browser-support.tsx), [Contributing](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/contributing.tsx), [Accessibility](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/accessibility.tsx), [Licenses and credits](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/licenses.tsx).
+RemixCN-only pages, with no upstream page: [Remix components](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/remix-components.tsx), [Browser support](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/browser-support.tsx), [Contributing](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/contributing.tsx), [Accessibility](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/accessibility.tsx), [Licenses and credits](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/licenses.tsx), and [Typography](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/components/typography.tsx), whose upstream page now redirects to Typeset (see below).
 
-### Comparison cells (55 page tables × 17 rows)
+### Comparison cells (54 page tables × 17 rows)
 
 | Result | Cells |
 | --- | ---: |
 | same | 99 |
-| differs | 639 |
-| missing | 99 |
-| n/a | 33 |
-| RemixCN only | 65 |
+| differs | 629 |
+| missing | 98 |
+| n/a | 32 |
+| RemixCN only | 60 |
 
 Rows that repeat on every page (header, sidebar, search, theme, typography) link one shared finding instead of repeating it.
 
@@ -67,7 +70,7 @@ Every proposed group changes the site's screens, so each needs the UI label, scr
 
 ### F1. No preview at the top of component pages
 
-**Affects:** 45 of the 47 compared component pages (Direction and Typography have no upstream preview), and the 19 more from PR #168. **Evidence:** [Button 1280 light: shadcn](images/button-1280-light-shadcn.png) · [RemixCN](images/button-1280-light-remixcn.png); [Dialog 1280 dark: shadcn](images/dialog-1280-dark-shadcn.png) · [RemixCN](images/dialog-1280-dark-remixcn.png).
+**Affects:** 45 of the 46 compared component pages (Direction has no upstream preview), and the 19 more from PR #168. **Evidence:** [Button 1280 light: shadcn](images/button-1280-light-shadcn.png) · [RemixCN](images/button-1280-light-remixcn.png); [Dialog 1280 dark: shadcn](images/dialog-1280-dark-shadcn.png) · [RemixCN](images/dialog-1280-dark-remixcn.png).
 
 shadcn: title, description, library tabs, then a 290px centered live preview with the first lines of code faded under a View Code button, all on the first screen. RemixCN: title and description, then Installation prose and a file list. A reader sees no component until they scroll to Examples (Dialog: about two screens down).
 
@@ -203,7 +206,7 @@ Open work: none. Ticket: site chrome.
 
 **Affects:** every component page. Framework difference, counted as "differs", not a gap.
 
-shadcn shows Base UI / React Aria / Radix UI tabs under the description; RemixCN has one implementation, so the tabs don't apply. shadcn's API reference is short and links to Base UI's docs (6 of the compared pages have none). RemixCN generates full tables from the source: parts, props, events, exports. RemixCN's is the more complete one. Its Remix events (such as `DialogOpenChangeEvent`) and `mix` props are Remix API, not differences to fix.
+shadcn shows Base UI / React Aria / Radix UI tabs under the description; RemixCN has one implementation, so the tabs don't apply. shadcn's API reference is short and links to Base UI's docs (${ex.results.filter((r) => isComp(r) && !r.shadcn.headings.some((h) => /^API Reference$/i.test(h.text))).length} of the compared pages have none). RemixCN generates full tables from the source: parts, props, events, exports. RemixCN's is the more complete one. Its Remix events (such as `DialogOpenChangeEvent`) and `mix` props are Remix API, not differences to fix.
 
 Open work: [#167](https://github.com/janhesters/remixcn/issues/167) explains inherited props. No ticket.
 
@@ -357,11 +360,119 @@ Captured 2026-12-01 23:44 UTC. Each pair: same width, height (1280×800 or 390×
 | Current page in sidebar | scrolled into view | below the window (y=852) |
 | Mobile menu (390px) | "Menu": 167 links, no search, no theme | "Toggle Sidebar": 60 links, search and theme radios |
 
+## Sonner and Typography mapping
+
+| Upstream URL | Answer | Mapping in this report |
+| --- | --- | --- |
+| [/docs/components/base/sonner](https://ui.shadcn.com/docs/components/base/sonner) | 308 to /docs/components/base/toast (not in the sitemap, so outside the 406) | Not a Sonner page. Base UI Toast is the reference for RemixCN Toast (missing on main, PR #168). The catalog's Sonner entry already links base/toast as its docs. |
+| [/docs/components/radix/sonner](https://ui.shadcn.com/docs/components/radix/sonner) | 200 "Sonner" | **Chosen Sonner reference** (the brief: no Base UI variant, so the canonical page). Missing on main; PR #168 adds docs/components/sonner/. |
+| [/docs/components/aria/sonner](https://ui.shadcn.com/docs/components/aria/sonner) | 200 "Sonner" | Alternate library of the Radix Sonner page. Before, it pointed at the Base UI URL by mistake. |
+| [/docs/components/base/typography](https://ui.shadcn.com/docs/components/base/typography) | 308 to /docs/typeset | Redirect. No longer compared. |
+| [/docs/components/radix/typography](https://ui.shadcn.com/docs/components/radix/typography) | 308 to /docs/typeset | Redirect. Before, it was counted as an alternate library. |
+| [/docs/components/aria/typography](https://ui.shadcn.com/docs/components/aria/typography) | 308 to /docs/typeset | Redirect. Before, it was counted as an alternate library. |
+| [/docs/typeset](https://ui.shadcn.com/docs/typeset) | 200 "Typeset" | Not supported yet, as before. |
+
+**Why Typeset is not compared with RemixCN Typography.** Typeset is a styling system: one CSS file that styles rendered HTML and Markdown. Its sections are Principles, Features, Building Your Typeset, Custom Typesets, Custom Themes, Accessibility and Dark Mode, Responsive Table, Overrides, Opting Out, Streaming, Prior Art. RemixCN Typography is a reference page for styled text elements: Installation, Usage, 14 examples (H1, H2, H3, H4, P, Blockquote, List, Inline code, Lead, Large, Small, Muted, Table, Demo) and an API reference. The two pages share no section, example or API, so a table would compare different things. RemixCN Typography follows shadcn's earlier Typography page at the pinned commit, which the catalog names as its source ([typography.mdx at 96da9cc](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/components/base/typography.mdx)). It now counts among the RemixCN-only pages. Whether RemixCN should port Typeset is a product question for Jan, not a gap.
+
+**What changed:** compared 55 → 54, alternate 173 → 171, new Redirect 3. Page tables 55 → 54. F1 now counts 45 of 46 component pages. No finding's rank changes.
+
+## Before and after JavaScript
+
+Read 2026-12-02 00:12 UTC for all 54 compared pairs (108 pages, both sites) at 1280×800. **Before:** a Chromium context with JavaScript off, read at `load`, which is the HTML the server sends. **After:** JavaScript on, read at network idle with fonts ready, the same point the page tables use. Landmarks are `header`, `nav`, `main`, `aside`, `footer`, `dialog` and their ARIA roles, with their labels. Headings are H1 to H3 with their text. Every load answered on the first try.
+
+| | shadcn | RemixCN |
+| --- | --- | --- |
+| Landmarks in the HTML, all pages | 230 | 579 |
+| Headings in the HTML, all pages | 707 | 1201 |
+| Landmarks added or removed by scripts | 0 | 0 |
+| Headings added, removed or renamed by scripts | 0 | 0 |
+| Landmarks or headings shown or hidden by scripts | 0 | 0 |
+
+Result: on both sites, every landmark and heading the tables report is already in the server HTML, in the same order and with the same text and visibility. Scripts add none and change none. The search dialogs open only on demand; RemixCN's search title is in the HTML and stays hidden until opened.
+
+What scripts do change, read on the four screenshot pages ([data](data/prejs-controls.json)):
+
+| Page | shadcn: HTML → after scripts | RemixCN: HTML → after scripts |
+| --- | --- | --- |
+| docs-home | sidebar scroll 0 → 0px; buttons shown 4 → 4 | theme radios shown 0 → 3; inert examples 0 → 0; "runs with JavaScript" notes 0 → 0; buttons shown 1 → 1 |
+| installation | sidebar scroll 0 → 0px; buttons shown 8 → 8 | theme radios shown 0 → 3; inert examples 0 → 0; "runs with JavaScript" notes 0 → 0; buttons shown 6 → 6 |
+| button | sidebar scroll 0 → 455px; buttons shown 63 → 63 | theme radios shown 0 → 3; inert examples 9 → 0; "runs with JavaScript" notes 9 → 0; buttons shown 61 → 61 |
+| dialog | sidebar scroll 0 → 903px; buttons shown 27 → 27 | theme radios shown 0 → 3; inert examples 8 → 0; "runs with JavaScript" notes 8 → 0; buttons shown 19 → 19 |
+
+So shadcn's server HTML opens the sidebar at the top, and a script then scrolls it to the current page. That is the script behind F4's "current page in view". RemixCN's HTML hides the theme radios and locks each example (`inert`, with a note). Its scripts show the radios and unlock the examples. Neither changes the reading structure.
+
+## Checks behind the missing rows
+
+Each of the 48 rows was checked against the pinned build (`4f06b0d`, 60 built pages in `dist/site`). **HTTP:** the answer of the preview server for each candidate RemixCN route. **Build:** whether the built route list contains it. **Nav:** whether the docs sidebar (59 links) links it or names its title. **Catalog:** the matching `registry/catalog.json` entry or pattern, and whether `registry.json` ships its item. **#168:** whether PR #168's head (`68a4f08`) has its page module. A page is called missing only when every candidate answered 404, isn't built and isn't in the navigation. That holds for all 48 rows. [Data](data/missing-checks.json).
+
+**Components (20)**
+
+| Upstream | Candidate route: HTTP / build / nav | Nav title | Catalog | PR #168 page |
+| --- | --- | --- | --- | --- |
+| /docs/components/base/attachment | `docs/components/attachment/`: 404 / not built / not linked | absent | catalog entry `attachment` (component, batch 8, target `registry/ui/attachment.tsx`); registry.json item ships | yes |
+| /docs/components/base/bubble | `docs/components/bubble/`: 404 / not built / not linked | absent | catalog entry `bubble` (component, batch 8, target `registry/ui/bubble.tsx`); registry.json item ships | yes |
+| /docs/components/base/calendar | `docs/components/calendar/`: 404 / not built / not linked | absent | catalog entry `calendar` (component, batch 6, target `registry/ui/calendar.tsx`); registry.json item ships | yes |
+| /docs/components/base/carousel | `docs/components/carousel/`: 404 / not built / not linked | absent | catalog entry `carousel` (component, batch 7, target `registry/ui/carousel.tsx`); registry.json item ships | yes |
+| /docs/components/base/chart | `docs/components/chart/`: 404 / not built / not linked | absent | catalog entry `chart` (component, batch 7, target `registry/ui/chart.tsx`); registry.json item ships | yes |
+| /docs/components/base/code-block | `docs/components/code-block/`: 404 / not built / not linked | absent | catalog entry `code-block` (component, batch 8, target `registry/ui/code-block.tsx`); registry.json item ships | yes |
+| /docs/components/base/command | `docs/components/command/`: 404 / not built / not linked | absent | catalog entry `command` (component, batch 6, target `registry/ui/command.tsx`); registry.json item ships | yes |
+| /docs/components/base/data-table | `docs/components/data-table/`: 404 / not built / not linked | absent | catalog entry `data-table` (recipe, batch 7, target `registry/examples/data-table.tsx`); registry.json item ships | yes |
+| /docs/components/base/date-picker | `docs/components/date-picker/`: 404 / not built / not linked | absent | catalog entry `date-picker` (recipe, batch 6, target `registry/examples/date-picker.tsx`); registry.json item ships | yes |
+| /docs/components/base/marker | `docs/components/marker/`: 404 / not built / not linked | absent | catalog entry `marker` (component, batch 8, target `registry/ui/marker.tsx`); registry.json item ships | yes |
+| /docs/components/base/message-scroller | `docs/components/message-scroller/`: 404 / not built / not linked | absent | catalog entry `message-scroller` (component, batch 8, target `registry/ui/message-scroller.tsx`); registry.json item ships | yes |
+| /docs/components/base/message | `docs/components/message/`: 404 / not built / not linked | absent | catalog entry `message` (component, batch 8, target `registry/ui/message.tsx`); registry.json item ships | yes |
+| /docs/components/base/questionnaire | `docs/components/questionnaire/`: 404 / not built / not linked | absent | catalog entry `questionnaire` (component, batch 8, target `registry/ui/questionnaire.tsx`); registry.json item ships | yes |
+| /docs/components/base/resizable | `docs/components/resizable/`: 404 / not built / not linked | absent | catalog entry `resizable` (component, batch 7, target `registry/ui/resizable.tsx`); registry.json item ships | yes |
+| /docs/components/base/scroll-area | `docs/components/scroll-area/`: 404 / not built / not linked | absent | catalog entry `scroll-area` (component, batch 3, target `registry/ui/scroll-area.tsx`); registry.json item ships | yes |
+| /docs/components/base/sidebar | `docs/components/sidebar/`: 404 / not built / not linked | absent | catalog entry `sidebar` (component, batch 5, target `registry/ui/sidebar.tsx`); registry.json item ships | yes |
+| /docs/components/base/table | `docs/components/table/`: 404 / not built / not linked | absent | catalog entry `table` (component, batch 1, target `registry/ui/table.tsx`); registry.json item ships | yes |
+| /docs/components/base/toast | `docs/components/toast/`: 404 / not built / not linked | absent | catalog entry `toast` (component, batch 7, target `registry/ui/toast.tsx`); registry.json item ships | yes |
+| /docs/components/base/trace | `docs/components/trace/`: 404 / not built / not linked | absent | catalog entry `trace` (component, batch 8, target `registry/ui/trace.tsx`); registry.json item ships | yes |
+| /docs/components/radix/sonner | `docs/components/sonner/`: 404 / not built / not linked | absent | catalog entry `sonner` (component, batch 7, target `registry/ui/sonner.tsx`); registry.json item ships | yes |
+
+**AI Elements (22)**
+
+| Upstream | Candidate route: HTTP / build / nav | Nav title | Catalog | PR #168 page |
+| --- | --- | --- | --- | --- |
+| /docs/ai-elements | `docs/ai-elements/`: 404 / not built / not linked | absent | catalog `aiElements` index lists 21 pages, `patterns` has 21 | no |
+| /docs/ai-elements/base/chain-of-thought | `docs/components/chain-of-thought/`: 404 / not built / not linked<br>`docs/ai-elements/chain-of-thought/`: 404 / not built / not linked | absent | catalog pattern `chain-of-thought` (batch 9, target `registry/examples/chain-of-thought.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/chat | `docs/components/chat/`: 404 / not built / not linked<br>`docs/ai-elements/chat/`: 404 / not built / not linked | absent | catalog pattern `chat` (batch 16, target `registry/examples/chat.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/checkpoint | `docs/components/checkpoint/`: 404 / not built / not linked<br>`docs/ai-elements/checkpoint/`: 404 / not built / not linked | absent | catalog pattern `checkpoint` (batch 15, target `registry/examples/checkpoint.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/confirmation | `docs/components/confirmation/`: 404 / not built / not linked<br>`docs/ai-elements/confirmation/`: 404 / not built / not linked | absent | catalog pattern `confirmation` (batch 11, target `registry/examples/confirmation.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/context | `docs/components/context/`: 404 / not built / not linked<br>`docs/ai-elements/context/`: 404 / not built / not linked | absent | catalog pattern `context` (batch 14, target `registry/examples/context.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/file-tree | `docs/components/file-tree/`: 404 / not built / not linked<br>`docs/ai-elements/file-tree/`: 404 / not built / not linked | absent | catalog pattern `file-tree` (batch 13, target `registry/examples/file-tree.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/inline-citation | `docs/components/inline-citation/`: 404 / not built / not linked<br>`docs/ai-elements/inline-citation/`: 404 / not built / not linked | absent | catalog pattern `inline-citation` (batch 13, target `registry/examples/inline-citation.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/message | `docs/components/ai-message/`: 404 / not built / not linked<br>`docs/ai-elements/message/`: 404 / not built / not linked | absent | catalog pattern `ai-message` (batch 15, target `registry/examples/ai-message.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/model-selector | `docs/components/model-selector/`: 404 / not built / not linked<br>`docs/ai-elements/model-selector/`: 404 / not built / not linked | absent | catalog pattern `model-selector` (batch 14, target `registry/examples/model-selector.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/plan | `docs/components/plan/`: 404 / not built / not linked<br>`docs/ai-elements/plan/`: 404 / not built / not linked | absent | catalog pattern `plan` (batch 9, target `registry/examples/plan.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/prompt-input | `docs/components/prompt-input/`: 404 / not built / not linked<br>`docs/ai-elements/prompt-input/`: 404 / not built / not linked | absent | catalog pattern `prompt-input` (batch 14, target `registry/examples/prompt-input.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/queue | `docs/components/queue/`: 404 / not built / not linked<br>`docs/ai-elements/queue/`: 404 / not built / not linked | absent | catalog pattern `queue` (batch 10, target `registry/examples/queue.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/reasoning | `docs/components/reasoning/`: 404 / not built / not linked<br>`docs/ai-elements/reasoning/`: 404 / not built / not linked | absent | catalog pattern `reasoning` (batch 9, target `registry/examples/reasoning.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/sources | `docs/components/sources/`: 404 / not built / not linked<br>`docs/ai-elements/sources/`: 404 / not built / not linked | absent | catalog pattern `sources` (batch 13, target `registry/examples/sources.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/stack-trace | `docs/components/stack-trace/`: 404 / not built / not linked<br>`docs/ai-elements/stack-trace/`: 404 / not built / not linked | absent | catalog pattern `stack-trace` (batch 11, target `registry/examples/stack-trace.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/subagent | `docs/components/subagent/`: 404 / not built / not linked<br>`docs/ai-elements/subagent/`: 404 / not built / not linked | absent | catalog pattern `subagent` (batch 10, target `registry/examples/subagent.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/suggestion | `docs/components/suggestion/`: 404 / not built / not linked<br>`docs/ai-elements/suggestion/`: 404 / not built / not linked | absent | catalog pattern `suggestion` (batch 15, target `registry/examples/suggestion.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/task | `docs/components/task/`: 404 / not built / not linked<br>`docs/ai-elements/task/`: 404 / not built / not linked | absent | catalog pattern `task` (batch 10, target `registry/examples/task.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/terminal | `docs/components/terminal/`: 404 / not built / not linked<br>`docs/ai-elements/terminal/`: 404 / not built / not linked | absent | catalog pattern `terminal` (batch 12, target `registry/examples/terminal.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/test-results | `docs/components/test-results/`: 404 / not built / not linked<br>`docs/ai-elements/test-results/`: 404 / not built / not linked | absent | catalog pattern `test-results` (batch 12, target `registry/examples/test-results.tsx`); registry.json item ships | no |
+| /docs/ai-elements/base/tool | `docs/components/tool/`: 404 / not built / not linked<br>`docs/ai-elements/tool/`: 404 / not built / not linked | absent | catalog pattern `tool` (batch 11, target `registry/examples/tool.tsx`); registry.json item ships | no |
+
+**Guides and files (6)**
+
+| Upstream | Candidate route: HTTP / build / nav | Nav title | Catalog | PR #168 page |
+| --- | --- | --- | --- | --- |
+| /docs/forms | `docs/components/form/`: 404 / not built / not linked<br>`docs/forms/`: 404 / not built / not linked | absent | catalog entry `form` (recipe, docs https://ui.shadcn.com/docs/forms/react-hook-form); registry.json item ships | yes |
+| /docs/registry/examples | `docs/registry/examples/`: 404 / not built / not linked | absent | not a catalog item; Registry page sections at the pinned build: where-it-lives, format, with-shadcn | no |
+| /docs/registry/faq | `docs/registry/faq/`: 404 / not built / not linked | absent | not a catalog item; Registry page sections at the pinned build: where-it-lives, format, with-shadcn | no |
+| /docs/registry/getting-started | `docs/registry/getting-started/`: 404 / not built / not linked | absent | not a catalog item; Registry page sections at the pinned build: where-it-lives, format, with-shadcn | section "Build a registry" |
+| /docs/rtl | `docs/rtl/`: 404 / not built / not linked | absent | no RTL guide in the catalog; related entry `direction` exists and has its page | no |
+| /llms.txt | `llms.txt`: 404 / not built / not linked | absent | not a catalog item | build writes it |
+
 ## Route inventory
 
 Every upstream route, once. RemixCN paths are relative to the site root `/remixcn/`.
 
-<details><summary><b>Compared</b> (55)</summary>
+<details><summary><b>Compared</b> (54)</summary>
 
 | Upstream | RemixCN | Note |
 | --- | --- | --- |
@@ -419,7 +530,6 @@ Every upstream route, once. RemixCN paths are relative to the site root `/remixc
 | [/docs/components/base/toggle-group](https://ui.shadcn.com/docs/components/base/toggle-group) | `docs/components/toggle-group/` |  |
 | [/docs/components/base/toggle](https://ui.shadcn.com/docs/components/base/toggle) | `docs/components/toggle/` |  |
 | [/docs/components/base/tooltip](https://ui.shadcn.com/docs/components/base/tooltip) | `docs/components/tooltip/` |  |
-| [/docs/components/base/typography](https://ui.shadcn.com/docs/components/base/typography) | `docs/components/typography/` | Upstream now redirects to /docs/typeset; compared anyway, see the page table. |
 
 </details>
 
@@ -473,7 +583,7 @@ Every upstream route, once. RemixCN paths are relative to the site root `/remixc
 | [/docs/components/base/table](https://ui.shadcn.com/docs/components/base/table) | `docs/components/table/` | Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it. |
 | [/docs/components/base/toast](https://ui.shadcn.com/docs/components/base/toast) | `docs/components/toast/` | Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it. |
 | [/docs/components/base/trace](https://ui.shadcn.com/docs/components/base/trace) | `docs/components/trace/` | Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it. |
-| [/docs/components/radix/sonner](https://ui.shadcn.com/docs/components/radix/sonner) | `docs/components/sonner/` | No Base UI variant upstream, so Radix is the canonical reference. Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it. |
+| [/docs/components/radix/sonner](https://ui.shadcn.com/docs/components/radix/sonner) | `docs/components/sonner/` | The chosen Sonner reference. Upstream has no Base UI Sonner page: /docs/components/base/sonner answers 308 to /docs/components/base/toast. Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it. |
 | [/llms.txt](https://ui.shadcn.com/llms.txt) | `llms.txt` | In shadcn's sidebar, not its sitemap. Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it. |
 
 </details>
@@ -495,7 +605,17 @@ Every upstream route, once. RemixCN paths are relative to the site root `/remixc
 
 </details>
 
-<details><summary><b>Alternate library</b> (173)</summary>
+<details><summary><b>Redirect</b> (3)</summary>
+
+| Upstream | RemixCN | Note |
+| --- | --- | --- |
+| [/docs/components/base/typography](https://ui.shadcn.com/docs/components/base/typography) | `/docs/typeset` | Answers 308 to /docs/typeset, which is counted under Not supported yet. Not compared: see [Sonner and Typography mapping](#sonner-and-typography-mapping). |
+| [/docs/components/aria/typography](https://ui.shadcn.com/docs/components/aria/typography) | `/docs/typeset` | Answers 308 to /docs/typeset, which is counted under Not supported yet. Not compared: see [Sonner and Typography mapping](#sonner-and-typography-mapping). |
+| [/docs/components/radix/typography](https://ui.shadcn.com/docs/components/radix/typography) | `/docs/typeset` | Answers 308 to /docs/typeset, which is counted under Not supported yet. Not compared: see [Sonner and Typography mapping](#sonner-and-typography-mapping). |
+
+</details>
+
+<details><summary><b>Alternate library</b> (171)</summary>
 
 | Upstream | RemixCN | Note |
 | --- | --- | --- |
@@ -594,7 +714,7 @@ Every upstream route, once. RemixCN paths are relative to the site root `/remixc
 | [/docs/components/aria/sidebar](https://ui.shadcn.com/docs/components/aria/sidebar) | `/docs/components/base/sidebar` | React Aria variant of the Base UI page. |
 | [/docs/components/aria/skeleton](https://ui.shadcn.com/docs/components/aria/skeleton) | `/docs/components/base/skeleton` | React Aria variant of the Base UI page. |
 | [/docs/components/aria/slider](https://ui.shadcn.com/docs/components/aria/slider) | `/docs/components/base/slider` | React Aria variant of the Base UI page. |
-| [/docs/components/aria/sonner](https://ui.shadcn.com/docs/components/aria/sonner) | `/docs/components/base/sonner` | React Aria variant of the Base UI page. |
+| [/docs/components/aria/sonner](https://ui.shadcn.com/docs/components/aria/sonner) | `/docs/components/radix/sonner` | React Aria variant of the chosen Sonner reference (the Radix page). |
 | [/docs/components/aria/spinner](https://ui.shadcn.com/docs/components/aria/spinner) | `/docs/components/base/spinner` | React Aria variant of the Base UI page. |
 | [/docs/components/aria/switch](https://ui.shadcn.com/docs/components/aria/switch) | `/docs/components/base/switch` | React Aria variant of the Base UI page. |
 | [/docs/components/aria/table](https://ui.shadcn.com/docs/components/aria/table) | `/docs/components/base/table` | React Aria variant of the Base UI page. |
@@ -605,7 +725,6 @@ Every upstream route, once. RemixCN paths are relative to the site root `/remixc
 | [/docs/components/aria/toggle](https://ui.shadcn.com/docs/components/aria/toggle) | `/docs/components/base/toggle` | React Aria variant of the Base UI page. |
 | [/docs/components/aria/tooltip](https://ui.shadcn.com/docs/components/aria/tooltip) | `/docs/components/base/tooltip` | React Aria variant of the Base UI page. |
 | [/docs/components/aria/trace](https://ui.shadcn.com/docs/components/aria/trace) | `/docs/components/base/trace` | React Aria variant of the Base UI page. |
-| [/docs/components/aria/typography](https://ui.shadcn.com/docs/components/aria/typography) | `/docs/components/base/typography` | React Aria variant of the Base UI page. |
 | [/docs/components/radix/accordion](https://ui.shadcn.com/docs/components/radix/accordion) | `/docs/components/base/accordion` | Radix UI variant of the Base UI page. |
 | [/docs/components/radix/alert-dialog](https://ui.shadcn.com/docs/components/radix/alert-dialog) | `/docs/components/base/alert-dialog` | Radix UI variant of the Base UI page. |
 | [/docs/components/radix/alert](https://ui.shadcn.com/docs/components/radix/alert) | `/docs/components/base/alert` | Radix UI variant of the Base UI page. |
@@ -671,7 +790,6 @@ Every upstream route, once. RemixCN paths are relative to the site root `/remixc
 | [/docs/components/radix/toggle](https://ui.shadcn.com/docs/components/radix/toggle) | `/docs/components/base/toggle` | Radix UI variant of the Base UI page. |
 | [/docs/components/radix/tooltip](https://ui.shadcn.com/docs/components/radix/tooltip) | `/docs/components/base/tooltip` | Radix UI variant of the Base UI page. |
 | [/docs/components/radix/trace](https://ui.shadcn.com/docs/components/radix/trace) | `/docs/components/base/trace` | Radix UI variant of the Base UI page. |
-| [/docs/components/radix/typography](https://ui.shadcn.com/docs/components/radix/typography) | `/docs/components/base/typography` | Radix UI variant of the Base UI page. |
 
 </details>
 
@@ -2102,35 +2220,13 @@ One table per compared pair. Status values: same, differs, missing (upstream has
 | Theme switching | differs | [F10](#f10) |
 | Spacing and typography | differs | H1 30px/36px vs 30px/36px; body 16px/24px vs 16px/28px; content 640px vs 704px. [F7](#f7) |
 
-### Typography
-
-[shadcn](https://ui.shadcn.com/docs/components/base/typography) · RemixCN `/remixcn/docs/components/typography/` ([source](https://github.com/janhesters/remixcn/blob/4f06b0ddc66296ad2973a8458095991f18f5ab52/apps/docs/app/content/components/typography.tsx))
-
-| Area | Result | What differs |
-| --- | --- | --- |
-| Header and top nav | differs | Shared: [F4](#f4) |
-| Sidebar groups and order (desktop) | differs | Shared: [F4](#f4) |
-| Sidebar (mobile) | differs | Shared: [F4](#f4), [F6](#f6) |
-| Breadcrumbs | RemixCN only | RemixCN: Docs › Components › Typography. shadcn has none. [F12](#f12) |
-| Title | differs | shadcn "Typeset", RemixCN "Typography" |
-| Description | differs | shadcn: "A styling system for HTML and rendered markdown, from blog posts to streaming chat. One CSS file you own." — RemixCN: "Styles for headings, paragraphs, quotes, lists, inline code, links and tables, as mixins for native elements." |
-| Preview/Code | n/a | Upstream redirects to /docs/typeset, a styling-system guide without a component preview. |
-| Installation CLI and Manual | RemixCN only | Upstream (Typeset) has no install block; RemixCN shows its usual one. |
-| Usage | RemixCN only | Only RemixCN has Usage (upstream redirects to Typeset). |
-| Examples and order | RemixCN only | shadcn 0: —. RemixCN 14: H1, H2, H3, H4, P, Blockquote, List, Inline code, Lead, Large, Small, Muted, Table, Demo. Same name: 0. [F2](#f2) |
-| API reference | RemixCN only | shadcn: none. RemixCN: 1 generated tables (Functions and values). [F11](#f11) |
-| On this page | differs | shadcn 11 entries: Principles, Features, Building Your Typeset, Custom Typesets, Custom Themes, Accessibility and Dark Mode, Responsive Table, Overrides, …. RemixCN 7: Installation, Usage, Examples, API reference, Keyboard and focus, Without JavaScript, Source and credits. RemixCN lists only H2s, so examples don't appear; no scroll highlight. [F2](#f2) |
-| Previous and next links | missing | shadcn: /docs/theming / /docs/dark-mode (top arrows and bottom links). RemixCN: none. [F5](#f5) |
-| Copy buttons | differs | shadcn 14 (incl. Copy Page, each example and install tab). RemixCN 16 (install, usage, each example source). [F9](#f9) |
-| Search with Cmd+K | differs | Both open search with Cmd+K and Ctrl+K. [F8](#f8) |
-| Theme switching | differs | [F10](#f10) |
-| Spacing and typography | differs | H1 30px/36px vs 30px/36px; body 16px/24px vs 16px/28px; content 640px vs 704px. [F7](#f7) |
-
 
 ## Raw evidence
 
 - [`data/inventory.json`](data/inventory.json): every upstream route with its category, counterpart and note.
-- [`data/extract.json`](data/extract.json): what the script read from each compared page on both sites.
+- [`data/extract.json`](data/extract.json): what the script read from each compared page on both sites, after scripts ran. It still holds the retired Typography pair, which the report leaves out.
+- [`data/prejs.json`](data/prejs.json) and [`data/prejs-controls.json`](data/prejs-controls.json): landmarks and headings before and after JavaScript, and the controls scripts change.
+- [`data/missing-checks.json`](data/missing-checks.json): the route, build, navigation, catalog and PR #168 checks behind each missing row.
 - [`data/interact.json`](data/interact.json): results of the controls exercised.
 - [`data/capture-log.json`](data/capture-log.json): each screenshot's URL, status, theme, fonts, stylesheets, width and scroll position.
 - [`scripts/`](scripts/): the scratch scripts that produced them, run against a `bun run preview:site` server on port 4741. `<remixcn checkout>` stands for a checkout of main at the audited commit.

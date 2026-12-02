@@ -1,0 +1,956 @@
+{
+ "at": "2026-12-02T00:13:38.777Z",
+ "build": "4f06b0d",
+ "builtRoutes": 60,
+ "navLinks": 59,
+ "rows": [
+  {
+   "route": "/docs/ai-elements",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds the AI Elements section.",
+   "name": "ai-elements",
+   "title": "AI Elements",
+   "checks": [
+    {
+     "path": "docs/ai-elements/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog `aiElements` index lists 21 pages, `patterns` has 21",
+   "pr168": false
+  },
+  {
+   "route": "/docs/forms",
+   "note": "RemixCN's Form recipe is the companion to this guide. Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "form",
+   "title": "Form",
+   "checks": [
+    {
+     "path": "docs/components/form/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/forms/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `form` (recipe, docs https://ui.shadcn.com/docs/forms/react-hook-form); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/registry/examples",
+   "note": "Registry is supported, but RemixCN has no registry examples or FAQ, and no open work adds them.",
+   "name": "examples",
+   "title": "examples",
+   "checks": [
+    {
+     "path": "docs/registry/examples/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "not a catalog item; Registry page sections at the pinned build: where-it-lives, format, with-shadcn",
+   "pr168": false
+  },
+  {
+   "route": "/docs/registry/faq",
+   "note": "Registry is supported, but RemixCN has no registry examples or FAQ, and no open work adds them.",
+   "name": "faq",
+   "title": "faq",
+   "checks": [
+    {
+     "path": "docs/registry/faq/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "not a catalog item; Registry page sections at the pinned build: where-it-lives, format, with-shadcn",
+   "pr168": false
+  },
+  {
+   "route": "/docs/registry/getting-started",
+   "note": "How to build your own registry: `remixcn build` exists but main has no guide. [PR #168](https://github.com/janhesters/remixcn/pull/168) adds a \"Build a registry\" section.",
+   "name": "getting-started",
+   "title": "getting-started",
+   "checks": [
+    {
+     "path": "docs/registry/getting-started/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "not a catalog item; Registry page sections at the pinned build: where-it-lives, format, with-shadcn",
+   "pr168": false
+  },
+  {
+   "route": "/docs/rtl",
+   "note": "RTL is supported (logical properties, DirectionProvider). RemixCN has no RTL guide; the Direction page covers part of it. No open work.",
+   "name": "rtl",
+   "title": "RTL",
+   "checks": [
+    {
+     "path": "docs/rtl/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "no RTL guide in the catalog; related entry `direction` exists and has its page",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/chain-of-thought",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "chain-of-thought",
+   "title": "Chain of Thought",
+   "checks": [
+    {
+     "path": "docs/components/chain-of-thought/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/chain-of-thought/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `chain-of-thought` (batch 9, target `registry/examples/chain-of-thought.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/chat",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "chat",
+   "title": "Chat",
+   "checks": [
+    {
+     "path": "docs/components/chat/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/chat/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `chat` (batch 16, target `registry/examples/chat.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/checkpoint",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "checkpoint",
+   "title": "Checkpoint",
+   "checks": [
+    {
+     "path": "docs/components/checkpoint/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/checkpoint/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `checkpoint` (batch 15, target `registry/examples/checkpoint.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/confirmation",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "confirmation",
+   "title": "Confirmation",
+   "checks": [
+    {
+     "path": "docs/components/confirmation/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/confirmation/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `confirmation` (batch 11, target `registry/examples/confirmation.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/context",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "context",
+   "title": "Context",
+   "checks": [
+    {
+     "path": "docs/components/context/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/context/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `context` (batch 14, target `registry/examples/context.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/file-tree",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "file-tree",
+   "title": "File Tree",
+   "checks": [
+    {
+     "path": "docs/components/file-tree/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/file-tree/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `file-tree` (batch 13, target `registry/examples/file-tree.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/inline-citation",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "inline-citation",
+   "title": "Inline Citation",
+   "checks": [
+    {
+     "path": "docs/components/inline-citation/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/inline-citation/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `inline-citation` (batch 13, target `registry/examples/inline-citation.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/message",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "ai-message",
+   "title": "AI Message",
+   "checks": [
+    {
+     "path": "docs/components/ai-message/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/message/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `ai-message` (batch 15, target `registry/examples/ai-message.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/model-selector",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "model-selector",
+   "title": "Model Selector",
+   "checks": [
+    {
+     "path": "docs/components/model-selector/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/model-selector/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `model-selector` (batch 14, target `registry/examples/model-selector.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/plan",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "plan",
+   "title": "Plan",
+   "checks": [
+    {
+     "path": "docs/components/plan/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/plan/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `plan` (batch 9, target `registry/examples/plan.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/prompt-input",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "prompt-input",
+   "title": "Prompt Input",
+   "checks": [
+    {
+     "path": "docs/components/prompt-input/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/prompt-input/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `prompt-input` (batch 14, target `registry/examples/prompt-input.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/queue",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "queue",
+   "title": "Queue",
+   "checks": [
+    {
+     "path": "docs/components/queue/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/queue/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `queue` (batch 10, target `registry/examples/queue.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/reasoning",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "reasoning",
+   "title": "Reasoning",
+   "checks": [
+    {
+     "path": "docs/components/reasoning/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/reasoning/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `reasoning` (batch 9, target `registry/examples/reasoning.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/sources",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "sources",
+   "title": "Sources",
+   "checks": [
+    {
+     "path": "docs/components/sources/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/sources/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `sources` (batch 13, target `registry/examples/sources.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/stack-trace",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "stack-trace",
+   "title": "Stack Trace",
+   "checks": [
+    {
+     "path": "docs/components/stack-trace/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/stack-trace/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `stack-trace` (batch 11, target `registry/examples/stack-trace.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/subagent",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "subagent",
+   "title": "Subagent",
+   "checks": [
+    {
+     "path": "docs/components/subagent/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/subagent/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `subagent` (batch 10, target `registry/examples/subagent.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/suggestion",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "suggestion",
+   "title": "Suggestion",
+   "checks": [
+    {
+     "path": "docs/components/suggestion/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/suggestion/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `suggestion` (batch 15, target `registry/examples/suggestion.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/task",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "task",
+   "title": "Task",
+   "checks": [
+    {
+     "path": "docs/components/task/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/task/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `task` (batch 10, target `registry/examples/task.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/terminal",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "terminal",
+   "title": "Terminal",
+   "checks": [
+    {
+     "path": "docs/components/terminal/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/terminal/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `terminal` (batch 12, target `registry/examples/terminal.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/test-results",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "test-results",
+   "title": "Test Results",
+   "checks": [
+    {
+     "path": "docs/components/test-results/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/test-results/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `test-results` (batch 12, target `registry/examples/test-results.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/ai-elements/base/tool",
+   "note": "Missing; [#126](https://github.com/janhesters/remixcn/issues/126) adds every AI Element page.",
+   "name": "tool",
+   "title": "Tool",
+   "checks": [
+    {
+     "path": "docs/components/tool/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    },
+    {
+     "path": "docs/ai-elements/tool/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog pattern `tool` (batch 11, target `registry/examples/tool.tsx`); registry.json item ships",
+   "pr168": false
+  },
+  {
+   "route": "/docs/components/base/attachment",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "attachment",
+   "title": "Attachment",
+   "checks": [
+    {
+     "path": "docs/components/attachment/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `attachment` (component, batch 8, target `registry/ui/attachment.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/bubble",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "bubble",
+   "title": "Bubble",
+   "checks": [
+    {
+     "path": "docs/components/bubble/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `bubble` (component, batch 8, target `registry/ui/bubble.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/calendar",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "calendar",
+   "title": "Calendar",
+   "checks": [
+    {
+     "path": "docs/components/calendar/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `calendar` (component, batch 6, target `registry/ui/calendar.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/carousel",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "carousel",
+   "title": "Carousel",
+   "checks": [
+    {
+     "path": "docs/components/carousel/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `carousel` (component, batch 7, target `registry/ui/carousel.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/chart",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "chart",
+   "title": "Chart",
+   "checks": [
+    {
+     "path": "docs/components/chart/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `chart` (component, batch 7, target `registry/ui/chart.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/code-block",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "code-block",
+   "title": "Code Block",
+   "checks": [
+    {
+     "path": "docs/components/code-block/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `code-block` (component, batch 8, target `registry/ui/code-block.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/command",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "command",
+   "title": "Command",
+   "checks": [
+    {
+     "path": "docs/components/command/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `command` (component, batch 6, target `registry/ui/command.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/data-table",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "data-table",
+   "title": "Data Table",
+   "checks": [
+    {
+     "path": "docs/components/data-table/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `data-table` (recipe, batch 7, target `registry/examples/data-table.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/date-picker",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "date-picker",
+   "title": "Date Picker",
+   "checks": [
+    {
+     "path": "docs/components/date-picker/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `date-picker` (recipe, batch 6, target `registry/examples/date-picker.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/marker",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "marker",
+   "title": "Marker",
+   "checks": [
+    {
+     "path": "docs/components/marker/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `marker` (component, batch 8, target `registry/ui/marker.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/message-scroller",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "message-scroller",
+   "title": "Message Scroller",
+   "checks": [
+    {
+     "path": "docs/components/message-scroller/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `message-scroller` (component, batch 8, target `registry/ui/message-scroller.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/message",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "message",
+   "title": "Message",
+   "checks": [
+    {
+     "path": "docs/components/message/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `message` (component, batch 8, target `registry/ui/message.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/questionnaire",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "questionnaire",
+   "title": "Questionnaire",
+   "checks": [
+    {
+     "path": "docs/components/questionnaire/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `questionnaire` (component, batch 8, target `registry/ui/questionnaire.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/resizable",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "resizable",
+   "title": "Resizable",
+   "checks": [
+    {
+     "path": "docs/components/resizable/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `resizable` (component, batch 7, target `registry/ui/resizable.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/scroll-area",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "scroll-area",
+   "title": "Scroll Area",
+   "checks": [
+    {
+     "path": "docs/components/scroll-area/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `scroll-area` (component, batch 3, target `registry/ui/scroll-area.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/sidebar",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "sidebar",
+   "title": "Sidebar",
+   "checks": [
+    {
+     "path": "docs/components/sidebar/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `sidebar` (component, batch 5, target `registry/ui/sidebar.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/table",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "table",
+   "title": "Table",
+   "checks": [
+    {
+     "path": "docs/components/table/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `table` (component, batch 1, target `registry/ui/table.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/toast",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "toast",
+   "title": "Toast",
+   "checks": [
+    {
+     "path": "docs/components/toast/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `toast` (component, batch 7, target `registry/ui/toast.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/base/trace",
+   "note": "Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "trace",
+   "title": "Trace",
+   "checks": [
+    {
+     "path": "docs/components/trace/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `trace` (component, batch 8, target `registry/ui/trace.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/docs/components/radix/sonner",
+   "note": "No Base UI variant upstream, so Radix is the canonical reference. Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "sonner",
+   "title": "Sonner",
+   "checks": [
+    {
+     "path": "docs/components/sonner/",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "catalog entry `sonner` (component, batch 7, target `registry/ui/sonner.tsx`); registry.json item ships",
+   "pr168": true
+  },
+  {
+   "route": "/llms.txt",
+   "note": "In shadcn's sidebar, not its sitemap. Missing on main; [PR #168](https://github.com/janhesters/remixcn/pull/168) adds it.",
+   "name": "llms.txt",
+   "title": "llms.txt",
+   "checks": [
+    {
+     "path": "llms.txt",
+     "http": 404,
+     "inBuild": false,
+     "inNav": false
+    }
+   ],
+   "navTitle": false,
+   "catalog": "not a catalog item",
+   "pr168": false
+  }
+ ]
+}
