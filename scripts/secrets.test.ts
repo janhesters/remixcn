@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -83,6 +83,43 @@ describe('check:secrets', () => {
     assert.match(result.stderr, /logs\/e2e\.log:2: looks like a GitHub token/)
     assert.doesNotMatch(result.stderr, /screenshot\.png/)
     assert.ok(!result.stderr.includes(examples['a GitHub token']))
+  })
+
+  it('fails a folder that holds a link, so an upload that follows it never publishes what it names', (t) => {
+    let outside = mkdtempSync(join(tmpdir(), 'remixcn-outside-'))
+    let directory = mkdtempSync(join(tmpdir(), 'remixcn-secrets-'))
+    t.after(() => {
+      rmSync(directory, { recursive: true, force: true })
+      rmSync(outside, { recursive: true, force: true })
+    })
+    writeFileSync(join(outside, 'placeholder.txt'), 'invented data outside the folder\n')
+    writeFileSync(join(directory, 'e2e.log'), 'ok\n')
+    symlinkSync(join(outside, 'placeholder.txt'), join(directory, 'linked.txt'))
+    mkdirSync(join(directory, 'traces'))
+    symlinkSync(outside, join(directory, 'traces/linked-folder'))
+
+    let result = checkSecrets([directory])
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /linked\.txt: is a link, not a regular file/)
+    assert.match(result.stderr, /traces\/linked-folder: is a link, not a regular file/)
+    assert.doesNotMatch(result.stdout, /hold no credentials/)
+  })
+
+  it('fails a folder that is itself a link', (t) => {
+    let outside = mkdtempSync(join(tmpdir(), 'remixcn-outside-'))
+    let parent = mkdtempSync(join(tmpdir(), 'remixcn-secrets-'))
+    t.after(() => {
+      rmSync(parent, { recursive: true, force: true })
+      rmSync(outside, { recursive: true, force: true })
+    })
+    writeFileSync(join(outside, 'e2e.log'), 'ok\n')
+    symlinkSync(outside, join(parent, '.diagnostics'))
+
+    let result = checkSecrets([join(parent, '.diagnostics')])
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /\.diagnostics: is a link, not a folder/)
   })
 
   it('reads binary files and logs with NUL bytes too', (t) => {

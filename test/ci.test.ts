@@ -77,6 +77,14 @@ describe('CI', () => {
     assert.doesNotMatch(lane, /allow-unauthenticated|AllowInsecureRepositories|trusted=yes/)
   })
 
+  it('uploads the diagnostics folder, whose name starts with a dot', () => {
+    let lane = read('.github/workflows/ci.yml').split(/^ {2}lane:$/m)[1]
+    let upload = lane.split(/^ {6}- /m).find((step) => step.startsWith('name: Upload the diagnostics')) ?? ''
+
+    assert.match(upload, /^ {10}path: \.diagnostics$/m)
+    assert.match(upload, /^ {10}include-hidden-files: true$/m)
+  })
+
   it('keys each cache by the lockfile or the Playwright version it holds', () => {
     let keys = lines(/^\s*key:\s*(.+)$/gm)
 

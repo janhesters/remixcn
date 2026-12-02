@@ -251,7 +251,7 @@ The style reference's Overrides section shows each case, and its browser test ch
 - It pins every action to a commit SHA and runs on `ubuntu-24.04`, a standard hosted runner that is free for public repositories.
 - It reads no secrets and publishes or deploys nothing.
 - Caches hold only downloads: Bun's packages keyed by `bun.lock`, and browsers keyed by the Playwright version. They have no fallback keys, so they can't hide a lockfile or source change.
-- A failed job uploads its lane logs from `.diagnostics/` only after `check:secrets` finds no credentials in them. It reads every file, binary or not. GitHub keeps them for 7 days.
+- A failed job uploads its lane logs from `.diagnostics/`, with `include-hidden-files`, since the upload skips a folder whose name starts with a dot, only after `check:secrets` finds no credentials in them. It reads every file, binary or not, and fails on a link, a linked folder, or anything else that isn't a file or folder, since the upload follows a link to what it names, also outside the folder. GitHub keeps them for 7 days.
 
 Browser and end-to-end tests use invented data and local servers. `t.serve` closes the server and browser after each test. `test/accessibility.ts` runs axe-core's WCAG 2.2 A and AA rules on a page.
 
