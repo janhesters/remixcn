@@ -231,7 +231,7 @@ export const page: DocsPage = {
           An error prints its message and each problem on stderr. With <Code>--json</Code>, it prints this on stdout
           instead:
         </P>
-        <Snippet title="remixcn add button --yes --json" code={conflict} label="a JSON error" />
+        <Snippet title="remixcn add button --yes --json" code={conflict} label="a JSON error" language="json" />
       </Section>
       <Section {...sections.troubleshooting}>
         <ReferenceTable

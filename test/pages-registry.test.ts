@@ -173,7 +173,8 @@ describe('the Pages artifact', () => {
   it('publishes the registry URL and the shadcn commands in the Installation guide', async () => {
     let response = await fetch(`${origin}docs/installation/`)
     assert.equal(response.status, 200)
-    let html = await response.text()
+    // The text the page shows: a command's colored pieces are spans.
+    let html = (await response.text()).replace(/<[^>]*>/g, '')
 
     for (let text of [registryUrl, itemUrl('button'), 'npx shadcn@latest add @remixcn/button']) {
       assert.ok(html.includes(text), text)

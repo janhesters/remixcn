@@ -160,10 +160,7 @@ describe('the examples', () => {
     await source.waitFor()
     assert.ok(await toggle.getByText('Hide Code').isVisible())
     assert.equal(await source.locator('pre[data-numbered]').count(), 1)
-    assert.ok(
-      (await source.locator('[data-slot="code-block-token"][style*="color"]').count()) > 20,
-      'the source is colored',
-    )
+    assert.ok((await source.locator('[data-tone]').count()) > 20, 'the source is colored')
 
     await lead.getByRole('button', { name: 'Edit customer' }).click()
     await lead.getByRole('dialog').waitFor()

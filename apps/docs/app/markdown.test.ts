@@ -158,6 +158,13 @@ describe('fenceInfo', () => {
     assert.equal(fenceInfo('app/assets.ts'), 'ts title="app/assets.ts"')
     assert.equal(fenceInfo('ButtonWithIcons'), 'tsx title="ButtonWithIcons"')
     assert.equal(fenceInfo('remixcn --help'), 'text title="remixcn --help"')
+    assert.equal(fenceInfo('LICENSE'), 'text title="LICENSE"')
+  })
+
+  it('takes the language the page colors the block in over its title', () => {
+    assert.equal(fenceInfo('remixcn add button --yes --json', 'json'), 'json title="remixcn add button --yes --json"')
+    assert.equal(fenceInfo('Install', 'bash'), 'bash title="Install"')
+    assert.equal(fenceInfo('Terminal', 'bash'), 'bash')
   })
 })
 
@@ -209,6 +216,30 @@ describe('the Markdown files', () => {
         headings.map((heading) => heading.replace(/`/g, '')),
         htmlHeadings,
       )
+
+      // Each block's fence names the language its page colors it in, and holds the code it shows.
+      let fences = async (path: string) => {
+        let markdown = await (await get(markdownHref(path))).text()
+        return [...markdown.matchAll(/^(`{3,})(.*)\n([\s\S]*?)\n\1$/gm)].map((match) => `${match[2]}\n${match[3]}`)
+      }
+      let usage = (await fences('docs/components/button/')).find((fence) => fence.startsWith('tsx title="Usage"\n'))
+      assert.ok(usage?.includes("from '../ui/button.tsx'") || usage?.includes('<Button'), 'the usage is a tsx fence')
+      assert.ok(
+        (await fences('docs/cli/')).some((fence) =>
+          fence.startsWith('json title="remixcn add button --yes --json"\n{'),
+        ),
+      )
+      assert.ok(
+        (await fences('docs/mcp/')).some((fence) => fence.startsWith('toml title="Codex: ~/.codex/config.toml"\n')),
+      )
+      assert.ok((await fences('docs/mcp/')).some((fence) => /^json title="stdin, MCP [\d-]+"\n\{"jsonrpc"/.test(fence)))
+      assert.ok(
+        (await fences('blocks/sidebar/')).some((fence) =>
+          fence.startsWith('bash title="Install"\nnpx shadcn@latest add @remixcn/sidebar-'),
+        ),
+      )
+      assert.ok((await fences('docs/registry/examples/')).some((fence) => fence.startsWith('js title="serve.mjs"\n')))
+      assert.ok((await fences('docs/registry/examples/')).some((fence) => fence.startsWith('text title="LICENSE"\n')))
 
       assert.equal((await get('/docs/components/not-a-component.md')).status, 404)
       assert.equal((await get('/docs/components/button/index.md')).status, 404)

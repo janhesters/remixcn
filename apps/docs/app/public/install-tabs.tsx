@@ -17,7 +17,9 @@ import {
 } from '../../../../registry/ui/code-block.tsx'
 import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
 
+import { tokenize } from './highlight.ts'
 import { revealType } from './reveal.ts'
+import { ToneText, toneRule } from './source-pane.tsx'
 
 export interface InstallMethod {
   /** The tab's value, such as `command`. */
@@ -105,7 +107,7 @@ export interface CommandTabsProps {
   commands: Array<{ id: string; label: string; code: string }>
 }
 
-/** A command for each package manager, with a tab for each and a button that copies the one shown. */
+/** A command for each package manager, colored as shell, with a tab for each and a button that copies the one shown. */
 export const CommandTabs = clientEntry(import.meta.url, function CommandTabs(handle: Handle<CommandTabsProps>) {
   let selected = handle.props.commands[0]!.id
 
@@ -121,7 +123,7 @@ export const CommandTabs = clientEntry(import.meta.url, function CommandTabs(han
 
     return (
       <Tabs id={id} value={current.id} data-docs-commands="" mix={change}>
-        <CodeBlock>
+        <CodeBlock data-language="bash">
           <CodeBlockHeader>
             <TabsList variant="line" aria-label="Package manager">
               {commands.map((command) => (
@@ -148,8 +150,9 @@ export const CommandTabs = clientEntry(import.meta.url, function CommandTabs(han
               data-docs-command=""
               data-label={command.label}
               data-selected={command.id === current.id ? '' : undefined}
+              mix={toneRule}
             >
-              {command.code}
+              <ToneText tokens={tokenize(command.code, 'bash')} />
             </CodeBlockContent>
           ))}
         </CodeBlock>
