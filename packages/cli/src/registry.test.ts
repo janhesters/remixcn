@@ -74,6 +74,35 @@ function withChatPattern(source: RegistrySource): RegistrySource {
   return source
 }
 
+/** A block as the Blocks collection ships it: a page and its sidebar in registry/blocks/sidebar-01/. */
+function withBlock(source: RegistrySource): RegistrySource {
+  let page = 'registry/blocks/sidebar-01/page.tsx'
+  let sidebar = 'registry/blocks/sidebar-01/app-sidebar.tsx'
+  source.catalog.blocks = {
+    items: [{ name: 'sidebar-01', title: 'Sidebar 01', category: 'sidebar', source: '', files: [page, sidebar] }],
+  }
+  source.registry.items.push({
+    name: 'sidebar-01',
+    type: 'registry:block',
+    title: 'Sidebar 01',
+    description: 'A sidebar with navigation grouped by section.',
+    registryDependencies: ['@remixcn/button'],
+    files: [
+      { path: page, type: 'registry:component', target: '@components/blocks/sidebar-01/page.tsx' },
+      { path: sidebar, type: 'registry:component', target: '@components/blocks/sidebar-01/app-sidebar.tsx' },
+    ],
+    categories: ['sidebar'],
+  })
+  source.files.set(
+    page,
+    "import { AppSidebar } from '#remixcn/components/blocks/sidebar-01/app-sidebar.tsx'\n\nexport function Page() {}\n",
+  )
+  source.files.set(sidebar, "import { Button } from '#remixcn/ui/button.tsx'\n\nexport function AppSidebar() {}\n")
+  source.imports.set(page, ['remix/component', '#remixcn/components/blocks/sidebar-01/app-sidebar.tsx'])
+  source.imports.set(sidebar, ['remix/component', '#remixcn/ui/button.tsx'])
+  return source
+}
+
 function licenses(): RegistryItem {
   return {
     name: 'licenses',
@@ -256,12 +285,12 @@ describe('checkRegistry', () => {
 
   it('rejects an item name, type, title or description that does not fit', () => {
     let problems = problemsAfter((source) => {
-      Object.assign(item(source, 'button'), { type: 'registry:block', description: '' })
+      Object.assign(item(source, 'button'), { type: 'registry:page', description: '' })
       source.registry.items.push({ ...licenses(), name: 'Licenses_2', files: [] })
     })
 
     for (let problem of [
-      'button: type registry:block is not one RemixCN ships (registry:ui, registry:component, registry:lib, registry:style, registry:file)',
+      'button: type registry:page is not one RemixCN ships (registry:ui, registry:component, registry:lib, registry:style, registry:file, registry:block)',
       'button: needs a title and a description',
       'Licenses_2: item names are lowercase words joined by hyphens',
       'Licenses_2: ships no files',
@@ -448,9 +477,57 @@ describe('checkRegistry', () => {
   })
 })
 
+describe('blocks', () => {
+  it('passes a block whose files install in a folder of its own and import each other through the alias', () => {
+    assert.deepEqual(checkRegistry(withBlock(makeSource())), [])
+  })
+
+  it('builds a block as a registry:block whose payloads shadcn accepts', () => {
+    let output = buildRegistry(withBlock(makeSource()), { remix: '3.3.0' })
+    let block = JSON.parse(output.get('sidebar-01.json')!)
+    assert.ok(registryItemSchema.safeParse(block).success)
+    assert.ok(registrySchema.safeParse(JSON.parse(output.get('registry.json')!)).success)
+    assert.equal(block.type, 'registry:block')
+    assert.deepEqual(
+      block.files.map((entry: { target: string }) => entry.target),
+      ['@components/blocks/sidebar-01/page.tsx', '@components/blocks/sidebar-01/app-sidebar.tsx'],
+    )
+  })
+
+  it("reports a block's file that leaves its folder, installs elsewhere, or that the catalog doesn't list", () => {
+    let source = withBlock(makeSource())
+    let block = item(source, 'sidebar-01')
+    block.files![1]!.target = '@components/app-sidebar.tsx'
+    assert.ok(
+      checkRegistry(source).some((problem) => problem.includes('@components/blocks/sidebar-01/app-sidebar.tsx')),
+      checkRegistry(source).join('\n'),
+    )
+
+    source = withBlock(makeSource())
+    item(source, 'sidebar-01').files!.pop()
+    assert.ok(checkRegistry(source).some((problem) => problem.includes('registry/catalog.json gives it')))
+
+    source = withBlock(makeSource())
+    item(source, 'sidebar-01').type = 'registry:component'
+    assert.ok(checkRegistry(source).includes('sidebar-01: a catalog block has type registry:block'))
+  })
+
+  it('reports a block that imports a component it does not list', () => {
+    let source = withBlock(makeSource())
+    item(source, 'sidebar-01').registryDependencies = []
+    assert.ok(
+      checkRegistry(source).some((problem) =>
+        problem.startsWith('sidebar-01: registry/blocks/sidebar-01/app-sidebar.tsx imports #remixcn/ui/button.tsx'),
+      ),
+      checkRegistry(source).join('\n'),
+    )
+  })
+})
+
 describe('checkSourcePath', () => {
   it('accepts registry source and the license texts', () => {
     for (let path of [
+      'registry/blocks/sidebar-01/page.tsx',
       'registry/ui/button.tsx',
       'registry/lib/cx.ts',
       'registry/lib/theme.css',

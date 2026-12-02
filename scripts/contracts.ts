@@ -135,6 +135,8 @@ export interface Catalog {
   helpers: CatalogItem[]
   /** The AI Elements patterns: recipes of base entries, apart from the base Components count. */
   patterns?: CatalogItem[]
+  /** The Blocks collection: whole layouts, by category. */
+  blocks?: CatalogBlocks
   /** The base entries registry.json lacked at a handover, each with the ticket that owns it. */
   handover?: {
     request: string
@@ -142,6 +144,30 @@ export interface Catalog {
     note?: string
     absent: Array<{ name: string; owner: string; delivered?: string }>
   }
+}
+
+export interface CatalogBlock {
+  name: string
+  title: string
+  kind: 'block'
+  /** The category it shows under, such as sidebar. */
+  category: string
+  /** Its folder in shadcn's Base blocks at the pinned commit. */
+  source: string
+  docs: string
+  dependsOn: string[]
+  upstreamImports: string[]
+  /** Its files in registry/blocks/<name>/, page.tsx first, which exports the block's Page. */
+  files: string[]
+}
+
+export interface CatalogBlocks {
+  /** The pinned index of shadcn's Base blocks. */
+  index: string
+  note?: string
+  /** A category ships every block of its upstream category, once its ticket lands. */
+  categories: Array<{ name: string; title: string; description: string; upstreamBlocks: number; ticket: string }>
+  items: CatalogBlock[]
 }
 
 const targetDirectories = {
@@ -404,6 +430,76 @@ export function checkCatalog(catalog: Catalog): string[] {
 }
 
 const ticket = /^#[1-9][0-9]*$/
+const blockFile = /^[a-z0-9]+(-[a-z0-9]+)*\.tsx$/
+const shadcnBlocks = 'apps/v4/registry/bases/base/blocks'
+
+function checkBlock(block: CatalogBlock, catalog: Catalog, names: Set<string>): string[] {
+  let problems: string[] = []
+  let { repository, commit } = catalog.upstream.shadcn
+  let category = catalog.blocks?.categories.find(({ name }) => name === block.category)
+
+  if (!category) problems.push(`${block.name}: category ${block.category} is not in blocks.categories`)
+  if (!new RegExp(`^${block.category}-[0-9]{2}$`).test(block.name)) {
+    problems.push(`${block.name}: a block is named after its category and number, such as ${block.category}-01`)
+  }
+  if (block.kind !== 'block') problems.push(`${block.name}: a block's kind is block`)
+  if (block.source !== `${repository}/tree/${commit}/${shadcnBlocks}/${block.name}`) {
+    problems.push(`${block.name}: source must link its folder in shadcn's Base blocks at commit ${commit}`)
+  }
+  if (block.docs !== `https://ui.shadcn.com/blocks/${block.category}#${block.name}`) {
+    problems.push(`${block.name}: docs must link https://ui.shadcn.com/blocks/${block.category}#${block.name}`)
+  }
+  for (let name of block.dependsOn) {
+    if (!names.has(name)) problems.push(`${block.name}: depends on ${name}, which is not in the catalog`)
+  }
+
+  let folder = `registry/blocks/${block.name}/`
+  if (block.files[0] !== `${folder}page.tsx`) problems.push(`${block.name}: its first file is ${folder}page.tsx`)
+  for (let file of block.files) {
+    if (!file.startsWith(folder) || !blockFile.test(file.slice(folder.length))) {
+      problems.push(`${block.name}: ${file} must be a .tsx file in ${folder}`)
+    }
+  }
+  if (new Set(block.files).size !== block.files.length) problems.push(`${block.name}: a file is listed twice`)
+
+  return problems
+}
+
+/**
+ * Checks the Blocks collection: each block's category, links, dependencies
+ * and files, and that a category lists every block its upstream category has.
+ */
+export function checkCatalogBlocks(catalog: Catalog): string[] {
+  let blocks = catalog.blocks
+  if (!blocks) return []
+
+  let names = new Set(catalogItems(catalog).map(({ name }) => name))
+  let problems = blocks.items.flatMap((block) => checkBlock(block, catalog, names))
+
+  let seen = new Set<string>()
+  for (let { name } of blocks.items) {
+    if (seen.has(name) || names.has(name)) problems.push(`${name}: listed more than once`)
+    seen.add(name)
+  }
+
+  for (let { name, upstreamBlocks, ticket: owner } of blocks.categories) {
+    let count = blocks.items.filter(({ category }) => category === name).length
+    if (count !== upstreamBlocks) {
+      problems.push(`blocks: category ${name} lists ${count} blocks, and its upstream category has ${upstreamBlocks}`)
+    }
+    if (!ticket.test(owner)) problems.push(`blocks: category ${name} needs the ticket that ports it, such as #175`)
+  }
+
+  return problems
+}
+
+/** Reports catalog blocks that registry.json doesn't ship: a category ships whole. */
+export function checkBlockInventory(catalog: Catalog, shipped: string[]): string[] {
+  let shipping = new Set(shipped)
+  return (catalog.blocks?.items ?? [])
+    .filter(({ name }) => !shipping.has(name))
+    .map(({ name }) => `${name}: registry.json has no ${name} item, and its category ships`)
+}
 
 /**
  * Checks the handover inventory against the items registry.json ships: every
@@ -449,9 +545,12 @@ export function checkInventory(catalog: Catalog, shipped: string[]): string[] {
 
 /** Reports registry source files that no catalog entry names as its target. */
 export function checkRegistryFiles(catalog: Catalog, files: string[]): string[] {
-  let targets = new Set(
-    catalogItems(catalog).flatMap((item) => (item.exampleTarget ? [item.target, item.exampleTarget] : [item.target])),
-  )
+  let targets = new Set([
+    ...catalogItems(catalog).flatMap((item) =>
+      item.exampleTarget ? [item.target, item.exampleTarget] : [item.target],
+    ),
+    ...(catalog.blocks?.items ?? []).flatMap((block) => block.files),
+  ])
 
   return files
     .filter((file) => !/\.test(\.browser|\.e2e)?\.tsx?$/.test(file) && !targets.has(file))

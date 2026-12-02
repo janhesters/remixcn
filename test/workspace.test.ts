@@ -108,6 +108,7 @@ describe('workspace', () => {
     assert.deepEqual(readJson('package.json').imports, {
       '#remixcn/ui/*': './registry/ui/*',
       '#remixcn/lib/*': './registry/lib/*',
+      '#remixcn/components/blocks/*': './registry/blocks/*',
       '#remixcn/components/*': './registry/examples/*',
     })
   })

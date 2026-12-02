@@ -90,7 +90,8 @@ const allowedPackageImports = new Set([
   'remix/component/jsx-dev-runtime',
 ])
 
-const registryAliasPattern = /^#remixcn\/(ui|lib|components)\/[a-z0-9-]+\.tsx?$/
+// A block's files sit one directory deeper, under #remixcn/components/blocks/<block>/.
+const registryAliasPattern = /^#remixcn\/((ui|lib|components)\/|components\/blocks\/[a-z0-9-]+\/)[a-z0-9-]+\.tsx?$/
 
 /**
  * Checks one import of browser-reachable source. Registry files reach each

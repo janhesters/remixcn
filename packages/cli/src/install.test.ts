@@ -144,6 +144,39 @@ describe('placeFiles', () => {
     ])
   })
 
+  it("installs a block's files in its own folder under the components directory, and points their imports there", () => {
+    let root = app()
+    let block = item('sidebar-01', [
+      [
+        'registry/blocks/sidebar-01/page.tsx',
+        'registry:component',
+        '@components/blocks/sidebar-01/page.tsx',
+        "import { AppSidebar } from '#remixcn/components/blocks/sidebar-01/app-sidebar.tsx'\nimport { cx } from '#remixcn/lib/cx.ts'\n",
+      ],
+      [
+        'registry/blocks/sidebar-01/app-sidebar.tsx',
+        'registry:component',
+        '@components/blocks/sidebar-01/app-sidebar.tsx',
+        "import { Button } from '#remixcn/ui/button.tsx'\n",
+      ],
+    ])
+
+    let files = placeFiles([cx, icons, button, block], { root, directories: directoriesOf(root) })
+    assert.deepEqual(
+      files.slice(3).map((file) => [file.path, file.content]),
+      [
+        [
+          join(root, 'app/ui/public/components/blocks/sidebar-01/page.tsx'),
+          "import { AppSidebar } from './app-sidebar.tsx'\nimport { cx } from '../../../lib/cx.ts'\n",
+        ],
+        [
+          join(root, 'app/ui/public/components/blocks/sidebar-01/app-sidebar.tsx'),
+          "import { Button } from '../../ui/button.tsx'\n",
+        ],
+      ],
+    )
+  })
+
   it('accepts an import of a file the app already has, and rejects one nobody provides', () => {
     let root = app()
     mkdirSync(join(root, 'app/ui/public/lib'), { recursive: true })

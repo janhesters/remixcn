@@ -47,6 +47,16 @@ export interface CatalogItem {
   target: string
 }
 
+/** A block of registry/catalog.json: a page layout of several files in registry/blocks/<name>/. */
+export interface CatalogBlock {
+  name: string
+  title: string
+  category: string
+  source: string
+  /** Its files in registry/blocks/<name>/, the page that renders the block first. */
+  files: string[]
+}
+
 export interface Catalog {
   namespace: string
   homepage: string
@@ -54,6 +64,8 @@ export interface Catalog {
   helpers: CatalogItem[]
   /** AI Elements patterns, which ship as recipes. */
   patterns?: CatalogItem[]
+  /** Blocks: whole layouts, such as a page with its sidebar, grouped by category. */
+  blocks?: { items: CatalogBlock[] }
 }
 
 function catalogItems(catalog: Catalog): CatalogItem[] {
@@ -69,7 +81,14 @@ export interface RegistrySource {
   imports: Map<string, string[]>
 }
 
-export const shippedTypes = ['registry:ui', 'registry:component', 'registry:lib', 'registry:style', 'registry:file']
+export const shippedTypes = [
+  'registry:ui',
+  'registry:component',
+  'registry:lib',
+  'registry:style',
+  'registry:file',
+  'registry:block',
+]
 const itemFields = new Set([
   '$schema',
   'name',
@@ -85,11 +104,22 @@ const itemFields = new Set([
 ])
 export const itemName = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const licenseFiles = new Set(['LICENSE', 'THIRD_PARTY_NOTICES.md'])
-const registrySource = /^registry\/(ui|lib|examples)\/[a-z0-9]+(-[a-z0-9]+)*\.(tsx?|css)$/
+const fileName = '[a-z0-9]+(-[a-z0-9]+)*'
+const registrySource = new RegExp(`^registry/(ui|lib|examples)/${fileName}\\.(tsx?|css)$`)
+// A block keeps its files in a directory of its own, so blocks never share a file.
+const blockSource = new RegExp(`^registry/blocks/(${fileName})/${fileName}\\.tsx$`)
 const aliasDirectories = { ui: '@ui', lib: '@lib', examples: '@components' } as const
-// #remixcn/components/ names a recipe in registry/examples, which installs in the app's components directory.
+// #remixcn/components/ names a recipe in registry/examples, which installs in
+// the app's components directory, and #remixcn/components/blocks/ a block's
+// file in registry/blocks, which installs in its blocks directory.
 const aliasImport = /^#remixcn\/(ui|lib|components)\/(.+)$/
 const aliasFolders = { ui: 'ui', lib: 'lib', components: 'examples' } as const
+
+/** The registry file an alias import names, such as registry/blocks/sidebar-01/page.tsx for #remixcn/components/blocks/sidebar-01/page.tsx. */
+function aliasSource(alias: keyof typeof aliasFolders, rest: string) {
+  if (alias === 'components' && rest.startsWith('blocks/')) return `registry/${rest}`
+  return `registry/${aliasFolders[alias]}/${rest}`
+}
 
 /**
  * A relative path that names a file inside its directory: no parent or empty
@@ -103,20 +133,26 @@ export function isPlainPath(path: string): boolean {
 
 /**
  * Checks a listed source path before anything reads it. Items ship
- * registry/ui, registry/lib and registry/examples source and the license
- * texts, and nothing else: no tests, server files, app code or secrets.
+ * registry/ui, registry/lib, registry/examples and registry/blocks source and
+ * the license texts, and nothing else: no tests, server files, app code or
+ * secrets.
  */
 export function checkSourcePath(path: string): string | undefined {
   if (!isPlainPath(path)) return `"${path}" must be a plain relative path inside the workspace`
 
-  if (!licenseFiles.has(path) && !registrySource.test(path)) {
-    return `"${path}" is not registry source: items ship registry/ui, registry/lib and registry/examples files without tests, and the license texts`
+  if (!licenseFiles.has(path) && !registrySource.test(path) && !blockSource.test(path)) {
+    return `"${path}" is not registry source: items ship registry/ui, registry/lib, registry/examples and registry/blocks/<block> files without tests, and the license texts`
   }
 }
 
-/** Where a file installs, as a shadcn target placeholder for the user's ui, lib or components alias. */
+/**
+ * Where a file installs, as a shadcn target placeholder for the user's ui, lib
+ * or components alias. A block's files install in a directory named after it
+ * under the components directory, such as @components/blocks/sidebar-01/.
+ */
 function expectedTarget(path: string) {
   if (licenseFiles.has(path)) return `@lib/remixcn/${path}`
+  if (blockSource.test(path)) return `@components/${path.slice('registry/'.length)}`
   let [, directory, name] = path.split('/') as [string, keyof typeof aliasDirectories, string]
   return `${aliasDirectories[directory]}/${name}`
 }
@@ -128,7 +164,7 @@ function expectedTarget(path: string) {
 function expectedFileType(path: string) {
   if (licenseFiles.has(path) || path.endsWith('.css')) return 'registry:file'
   if (path.startsWith('registry/ui/')) return 'registry:ui'
-  if (path.startsWith('registry/examples/')) return 'registry:component'
+  if (path.startsWith('registry/examples/') || path.startsWith('registry/blocks/')) return 'registry:component'
   return 'registry:lib'
 }
 
@@ -241,7 +277,7 @@ function checkImports(
     let alias = aliasImport.exec(specifier)
     if (!alias) return []
 
-    let owner = owners.get(`registry/${aliasFolders[alias[1] as keyof typeof aliasFolders]}/${alias[2]}`)
+    let owner = owners.get(aliasSource(alias[1] as keyof typeof aliasFolders, alias[2]!))
     if (owner === undefined) return [`${item.name}: ${file.path} imports ${specifier}, which no item ships`]
     if (owner !== item.name && !dependencies.has(owner)) {
       return [
@@ -271,10 +307,33 @@ function checkCatalogEntry(item: RegistryItem, entry: CatalogItem | undefined): 
   return problems
 }
 
+/** A block ships exactly the files its catalog entry lists, in that order, as a registry:block. */
+function checkCatalogBlock(item: RegistryItem, block: CatalogBlock | undefined): string[] {
+  if (!block) return [`${item.name}: not a block in registry/catalog.json`]
+
+  let problems: string[] = []
+  if (item.type !== 'registry:block') problems.push(`${item.name}: a catalog block has type registry:block`)
+  if (item.title && item.title !== block.title) {
+    problems.push(`${item.name}: title "${item.title}" differs from "${block.title}" in registry/catalog.json`)
+  }
+  let paths = (item.files ?? []).map((file) => file.path).filter((path) => path.startsWith('registry/'))
+  if (paths.join('\n') !== block.files.join('\n')) {
+    problems.push(
+      `${item.name}: ships ${paths.join(', ')}, but registry/catalog.json gives it ${block.files.join(', ')}`,
+    )
+  }
+  for (let path of paths) {
+    let match = blockSource.exec(path)
+    if (match && match[1] !== item.name) problems.push(`${item.name}: ${path} belongs to registry/blocks/${item.name}/`)
+  }
+  return problems
+}
+
 function checkItem(item: RegistryItem, source: RegistrySource, owners: Map<string, string>): string[] {
   let problems: string[] = []
   let names = new Set(source.registry.items.map((entry) => entry.name))
   let catalog = new Map(catalogItems(source.catalog).map((entry) => [entry.name, entry]))
+  let blocks = new Map((source.catalog.blocks?.items ?? []).map((block) => [block.name, block]))
 
   if (!itemName.test(item.name)) problems.push(`${item.name}: item names are lowercase words joined by hyphens`)
   if (item.name === 'registry') problems.push('registry: the index is registry.json, so no item may take this name')
@@ -314,7 +373,9 @@ function checkItem(item: RegistryItem, source: RegistrySource, owners: Map<strin
   }
 
   let shipsSource = files.some((file) => file.path.startsWith('registry/'))
-  if (shipsSource) problems.push(...checkCatalogEntry(item, catalog.get(item.name)))
+  if (shipsSource && (item.type === 'registry:block' || blocks.has(item.name))) {
+    problems.push(...checkCatalogBlock(item, blocks.get(item.name)))
+  } else if (shipsSource) problems.push(...checkCatalogEntry(item, catalog.get(item.name)))
   else if (files.length > 0 && item.type !== 'registry:file') {
     problems.push(`${item.name}: an item of license texts has type registry:file`)
   }
@@ -418,7 +479,9 @@ export function defaultServedUrl(homepage: string): string {
 export function buildRegistry(source: RegistrySource, options: { remix: string; url?: string }): Map<string, string> {
   let { registry, catalog } = source
   let url = options.url ?? defaultServedUrl(registry.homepage)
-  let sources = new Map(catalogItems(catalog).map((entry) => [entry.name, entry.source]))
+  let sources = new Map(
+    [...catalogItems(catalog), ...(catalog.blocks?.items ?? [])].map((entry) => [entry.name, entry.source]),
+  )
   let items = [...registry.items].sort((left, right) => (left.name < right.name ? -1 : 1))
 
   let payloads = items.map((item) => {
