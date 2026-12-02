@@ -92,12 +92,16 @@ export function aliasImports(code: string): string[] {
   return [...new Set([...code.matchAll(/\bfrom\s+'(#remixcn\/[^']+)'/g)].map((match) => match[1]!))]
 }
 
-/** The catalog entry whose file an alias import names, such as `field` for `#remixcn/ui/field.tsx`. */
+/** The catalog entry or helper whose file an alias import names, such as `field` for `#remixcn/ui/field.tsx`. */
 export function entryOfImport(specifier: string): string {
   let match = /^#remixcn\/(ui|lib|components)\/([^/]+)$/.exec(specifier)
   let directory = match && (match[1] === 'components' ? 'examples' : match[1])
-  let entry = match && catalog.entries.find((candidate) => candidate.target === `registry/${directory}/${match[2]}`)
-  if (!entry) throw new Error(`No catalog entry ships ${specifier}`)
+  let entry =
+    match &&
+    [...catalog.entries, ...catalog.helpers].find(
+      (candidate) => candidate.target === `registry/${directory}/${match[2]}`,
+    )
+  if (!entry) throw new Error(`No catalog entry or helper ships ${specifier}`)
   return entry.name
 }
 

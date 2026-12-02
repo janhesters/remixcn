@@ -34,6 +34,10 @@ export interface DocsPage {
     installs: string[]
     /** The repository files the page tells readers to install or copy. */
     files: string[]
+    /** The upstream packages its "In place of upstream packages" section covers. */
+    replaces: string[]
+    /** The catalog entries its Related section links. */
+    related: string[]
   }
   Content: (handle: Handle) => () => RemixNode
 }

@@ -18,6 +18,7 @@ import { Icon } from '../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../registry/lib/styles.ts'
 import { typography } from '../../../registry/examples/typography.tsx'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
 import { ExampleGuard } from './public/example-guard.tsx'
 import { SourcePane } from './public/source-pane.tsx'
 import { href } from './site.ts'
@@ -281,6 +282,51 @@ export function Section(handle: Handle<SectionInfo & { unsearched?: boolean; chi
   )
 }
 
+/** A heading inside a section, with an id to link to. */
+export function H3(handle: Handle<{ id: string; children?: RemixNode }>) {
+  return () => (
+    <h3 id={handle.props.id} mix={styles.h3}>
+      {handle.props.children}
+    </h3>
+  )
+}
+
+const cell = css({ whiteSpace: 'normal', verticalAlign: 'top', '& code': { overflowWrap: 'break-word' } })
+
+/**
+ * A reference table: a column heading for each column, and a row of cells.
+ * It scrolls sideways in its own region on a narrow screen, so the page doesn't.
+ */
+export function ReferenceTable(handle: Handle<{ label: string; columns: string[]; rows: RemixNode[][] }>) {
+  return () => {
+    let { label, columns, rows } = handle.props
+    return (
+      <Table containerProps={{ role: 'region', 'aria-label': label, tabIndex: 0 }}>
+        <TableHeader>
+          <TableRow>
+            {columns.map((column) => (
+              <TableHead key={column} scope="col">
+                {column}
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((row, index) => (
+            <TableRow key={index}>
+              {row.map((value, column) => (
+                <TableCell key={column} mix={cell}>
+                  {value}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    )
+  }
+}
+
 export function P(handle: Handle<{ children?: RemixNode }>) {
   return () => <p mix={styles.p}>{handle.props.children}</p>
 }
@@ -322,6 +368,12 @@ export interface ExampleProps {
   /** The example file in registry/examples, and the export the preview renders. */
   file: string
   name: string
+  /**
+   * A height for an example that fills the window in an app, such as a
+   * Sidebar layout: its preview then contains it, fixed parts too, at that
+   * height, and its page scrolls inside.
+   */
+  contained?: string
   children?: RemixNode
 }
 
@@ -335,7 +387,7 @@ export interface ExampleProps {
  */
 export function Example(handle: Handle<ExampleProps>) {
   return () => {
-    let { id, title, description, file, name, children } = handle.props
+    let { id, title, description, file, name, contained, children } = handle.props
 
     return (
       <section aria-labelledby={id} data-docs-example={name} mix={styles.example}>
@@ -344,7 +396,12 @@ export function Example(handle: Handle<ExampleProps>) {
         </h3>
         <p mix={styles.description}>{description}</p>
         <div data-docs-preview="" data-pending="" mix={styles.preview}>
-          <div data-docs-canvas="" inert>
+          <div
+            data-docs-canvas=""
+            data-docs-contained={contained === undefined ? undefined : ''}
+            inert
+            mix={contained === undefined ? undefined : css({ height: contained })}
+          >
             {children}
           </div>
           <p mix={styles.pendingNote}>This example runs with JavaScript. Its source is below.</p>

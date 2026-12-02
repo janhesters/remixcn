@@ -13,19 +13,23 @@ import { installCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
 import { componentReference, installedFiles, installNames, repositoryFile } from './reference.ts'
 import type { ComponentReference, InstalledFile } from './reference.ts'
-import { A, Code, Example, List, P, Section, Snippet } from './ui.tsx'
+import { A, Code, Example, List, P, ReferenceTable, Section, Snippet } from './ui.tsx'
 
 export interface ExamplesSpec {
   /** The component's example module, such as `import * as examples from '…/checkbox-example.tsx'`. */
   module: Record<string, unknown>
   /** Examples the page leaves out, such as one that opens a modal dialog as the page loads. */
   exclude?: string[]
+  /** Exports to show as examples whose names don't start with the component's, such as Form's `InvoiceForm`. */
+  include?: string[]
   /** The props an example needs, such as the action of its form. */
   props?: Record<string, Record<string, unknown>>
   /** Headings that differ from the export's name without the component's. */
   titles?: Record<string, string>
   /** Descriptions of examples without a doc comment, or that say it differently. */
   descriptions?: Record<string, string>
+  /** For examples that fill the window in an app, such as a Sidebar layout: the height of the preview that contains them. */
+  contained?: string
 }
 
 export interface ComponentPageContent {
@@ -45,6 +49,17 @@ export interface ComponentPageContent {
   forms?: () => RemixNode
   /** What works before its script runs, and what needs it. */
   withoutJavaScript: () => RemixNode
+  /** Loading, empty and error states, and the edge cases a user of the component meets. */
+  edgeCases?: () => RemixNode
+  /**
+   * The upstream packages the port does without, such as `recharts`, each with
+   * what takes its place: a native feature, or a part of RemixCN's own.
+   */
+  replaces?: Array<[upstream: string, instead: string]>
+  /** Catalog entries to read next, such as the recipe built on a component. */
+  related?: string[]
+  /** What the examples need on the page outside their previews, such as the Toaster that shows their toasts. */
+  extras?: () => RemixNode
 }
 
 export const componentSections = {
@@ -55,6 +70,9 @@ export const componentSections = {
   accessibility: { id: 'keyboard-and-focus', title: 'Keyboard and focus' },
   forms: { id: 'forms', title: 'Forms' },
   withoutJavaScript: { id: 'without-javascript', title: 'Without JavaScript' },
+  edgeCases: { id: 'loading-errors-and-edge-cases', title: 'Loading, errors and edge cases' },
+  replaces: { id: 'in-place-of-upstream-packages', title: 'In place of upstream packages' },
+  related: { id: 'related', title: 'Related' },
   credits: { id: 'credits', title: 'Source and credits' },
 }
 
@@ -476,6 +494,25 @@ function Credits(handle: Handle<{ reference: ComponentReference }>) {
   }
 }
 
+function Replaces(handle: Handle<{ title: string; replaces: Array<[upstream: string, instead: string]> }>) {
+  return () => {
+    let { title, replaces } = handle.props
+    return (
+      <>
+        <P>
+          shadcn's {title} builds on these packages. RemixCN installs none of them: your app needs only{' '}
+          <Code>remix</Code>.
+        </P>
+        <ReferenceTable
+          label={`${title} upstream packages`}
+          columns={['Upstream', 'In RemixCN']}
+          rows={replaces.map(([upstream, instead]) => [<Code>{upstream}</Code>, docText(instead)])}
+        />
+      </>
+    )
+  }
+}
+
 interface ResolvedExample {
   name: string
   title: string
@@ -494,32 +531,38 @@ interface ResolvedExample {
 function readExamples(reference: ComponentReference, file: string, spec: ExamplesSpec): ResolvedExample[] {
   let prefix = exportPrefix(reference.title)
   let parts = readModuleApi(file).parts.filter(
-    (part) => part.name.startsWith(prefix) && /^[A-Z]/.test(part.name.slice(prefix.length) || 'X'),
+    (part) =>
+      spec.include?.includes(part.name) ||
+      (part.name.startsWith(prefix) && /^[A-Z]/.test(part.name.slice(prefix.length) || 'X')),
   )
-  for (let name of [...(spec.exclude ?? []), ...Object.keys(spec.props ?? {})]) {
+  for (let name of [...(spec.exclude ?? []), ...(spec.include ?? []), ...Object.keys(spec.props ?? {})]) {
     if (!parts.some((part) => part.name === name)) throw new Error(`${file} has no example ${name}`)
   }
-  return parts
-    .filter((part) => !spec.exclude?.includes(part.name))
-    .map((part) => {
-      let props = spec.props?.[part.name] ?? {}
-      let missing = part.props.members.filter(
-        (member) => !member.optional && member.name !== 'children' && !(member.name in props),
-      )
-      if (missing.length > 0) {
-        throw new Error(`${reference.name}: ${part.name} needs ${missing.map((member) => member.name).join(', ')}`)
-      }
-      let description = spec.descriptions?.[part.name] ?? readExportDescription(file, part.name)
-      if (description === '') throw new Error(`${reference.name}: ${part.name} needs a description`)
-      if (typeof spec.module[part.name] !== 'function') throw new Error(`${file} doesn't export ${part.name}`)
-      return {
-        name: part.name,
-        title: spec.titles?.[part.name] ?? exampleTitle(reference.title, part.name),
-        description,
-        Component: spec.module[part.name],
-        props,
-      }
-    })
+  let shown = parts.filter((part) => !spec.exclude?.includes(part.name))
+  if (shown.length === 0) {
+    throw new Error(
+      `${reference.name}: ${file} has no example to show. Name exports that don't start with ${prefix} in examples.include.`,
+    )
+  }
+  return shown.map((part) => {
+    let props = spec.props?.[part.name] ?? {}
+    let missing = part.props.members.filter(
+      (member) => !member.optional && member.name !== 'children' && !(member.name in props),
+    )
+    if (missing.length > 0) {
+      throw new Error(`${reference.name}: ${part.name} needs ${missing.map((member) => member.name).join(', ')}`)
+    }
+    let description = spec.descriptions?.[part.name] ?? readExportDescription(file, part.name)
+    if (description === '') throw new Error(`${reference.name}: ${part.name} needs a description`)
+    if (typeof spec.module[part.name] !== 'function') throw new Error(`${file} doesn't export ${part.name}`)
+    return {
+      name: part.name,
+      title: spec.titles?.[part.name] ?? exampleTitle(reference.title, part.name),
+      description,
+      Component: spec.module[part.name],
+      props,
+    }
+  })
 }
 
 /** A component's reference page, from its catalog entry, its registry item, its source and `content`. */
@@ -530,11 +573,13 @@ export function componentPage(content: ComponentPageContent): DocsPage {
   let installs = installNames(content.name, content.usage)
   let files = installedFiles(installs)
   let moduleApi = readModuleApi(reference.target)
-  // A recipe that is its own example file documents its styles, not its examples, as parts.
+  // A recipe that is its own example file documents its parts, not the examples it shows, in the API reference.
+  let shown = new Set(examples.map((example) => example.name))
   let api =
     exampleFile === reference.target
-      ? { ...moduleApi, parts: moduleApi.parts.filter((part) => !part.name.startsWith(exportPrefix(reference.title))) }
+      ? { ...moduleApi, parts: moduleApi.parts.filter((part) => !shown.has(part.name)) }
       : moduleApi
+  let related = (content.related ?? []).map(componentReference)
   let s = componentSections
   let sections = [
     s.installation,
@@ -544,6 +589,9 @@ export function componentPage(content: ComponentPageContent): DocsPage {
     s.accessibility,
     ...(content.forms ? [s.forms] : []),
     s.withoutJavaScript,
+    ...(content.edgeCases ? [s.edgeCases] : []),
+    ...(content.replaces ? [s.replaces] : []),
+    ...(related.length > 0 ? [s.related] : []),
     s.credits,
   ]
   let exportNames = [...api.parts, ...api.events, ...api.functions, ...api.values, ...api.reexports].map(
@@ -563,6 +611,8 @@ export function componentPage(content: ComponentPageContent): DocsPage {
       usage: content.usage,
       installs,
       files: files.map((file) => file.path),
+      replaces: (content.replaces ?? []).map(([upstream]) => upstream),
+      related: related.map((entry) => entry.name),
     },
     Content: () => () => (
       <>
@@ -588,6 +638,7 @@ export function componentPage(content: ComponentPageContent): DocsPage {
               description={docText(example.description)}
               file={exampleFile}
               name={example.name}
+              {...(content.examples.contained === undefined ? {} : { contained: content.examples.contained })}
             >
               <example.Component {...example.props} />
             </Example>
@@ -619,9 +670,27 @@ export function componentPage(content: ComponentPageContent): DocsPage {
         </Section>
         {content.forms ? <Section {...s.forms}>{content.forms()}</Section> : null}
         <Section {...s.withoutJavaScript}>{content.withoutJavaScript()}</Section>
+        {content.edgeCases ? <Section {...s.edgeCases}>{content.edgeCases()}</Section> : null}
+        {content.replaces ? (
+          <Section {...s.replaces}>
+            <Replaces title={reference.title} replaces={content.replaces} />
+          </Section>
+        ) : null}
+        {related.length > 0 ? (
+          <Section {...s.related}>
+            <List>
+              {related.map((entry) => (
+                <li key={entry.name}>
+                  <A to={`docs/components/${entry.name}/`}>{entry.title}</A>: {entry.description}
+                </li>
+              ))}
+            </List>
+          </Section>
+        ) : null}
         <Section {...s.credits} unsearched>
           <Credits reference={reference} />
         </Section>
+        {content.extras?.()}
       </>
     ),
   }

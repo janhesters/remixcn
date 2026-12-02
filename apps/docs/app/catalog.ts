@@ -1,0 +1,76 @@
+// The site's machine-readable files, built from the same page list as the
+// navigation: sitemap.xml for search engines and llms.txt, the index the llmstxt.org convention gives language models,
+// with each component's page and registry payload. The static build writes
+// them beside the pages, with the registry at r/ and the components.json
+// schema at schema/components.json.
+import type { DocsPage } from './page.ts'
+import { catalogNames, componentReference } from './reference.ts'
+import { canonicalUrl, homepage, seoPhrase, siteName } from './site.ts'
+
+/** The files, by their path under the site's base path. */
+export const catalogFiles = {
+  sitemap: 'sitemap.xml',
+  llms: 'llms.txt',
+} as const
+
+/** The registry index and an item's payload, as the site serves them. */
+export const registryIndexUrl = new URL('r/registry.json', homepage).href
+export const componentsSchemaUrl = new URL('schema/components.json', homepage).href
+
+function escapeXml(text: string): string {
+  return text.replace(/[<>&'"]/g, (character) => `&#${character.charCodeAt(0)};`)
+}
+
+/** Every page of the site that search engines may index, by its canonical URL. */
+export function sitemap(pages: readonly DocsPage[]): string {
+  let urls = pages.map((page) => `  <url><loc>${escapeXml(canonicalUrl(page.path))}</loc></url>`)
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>
+`
+}
+
+/** Text on one line, for a Markdown list item. */
+function line(text: string): string {
+  return text.replace(/\s+/g, ' ').trim()
+}
+
+/** A group of the navigation, with its pages in order. */
+export interface PageGroup {
+  title: string
+  pages: readonly DocsPage[]
+}
+
+/** The llms.txt index: the project, each navigation group's pages with their summaries, and the registry. */
+export function llmsTxt(pages: readonly DocsPage[], groups: readonly PageGroup[]): string {
+  let home = pages.find((page) => page.path === '')
+  let sections = groups.map((group) => {
+    let items = group.pages.map((page) => {
+      let entry = `- [${page.title}](${canonicalUrl(page.path)}): ${line(page.summary)}`
+      return page.reference ? `${entry} Registry item: ${componentReference(page.reference.name).payload}` : entry
+    })
+    return `## ${group.title}\n\n${items.join('\n')}`
+  })
+
+  return `# ${siteName}
+
+> ${seoPhrase}. ${line(home?.summary ?? '')}
+
+RemixCN components are source you copy into a Remix 3 app and own. They need only \`remix\`: no React, Tailwind or other runtime package. Install them with \`npx remixcn add <name>\`, or serve them to an AI client with \`npx remixcn mcp\`.
+
+${sections.join('\n\n')}
+
+## Registry
+
+- [Registry index](${registryIndexUrl}): every item in shadcn's registry format, as \`@remixcn/<name>\`.
+- Item payloads: ${new URL('r/{name}.json', homepage).href}
+- [components.json schema](${componentsSchemaUrl})
+`
+}
+
+/** The catalog entries without a component page. The build fails while any is missing. */
+export function entriesWithoutPages(pages: readonly DocsPage[]): string[] {
+  let documented = new Set(pages.flatMap((page) => (page.reference ? [page.reference.name] : [])))
+  return catalogNames.filter((name) => !documented.has(name))
+}
