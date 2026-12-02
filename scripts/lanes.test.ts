@@ -490,9 +490,13 @@ describe('the end-to-end shards', () => {
   it("start each shard with its files that share a setup, then its longest files, by its project's times", () => {
     for (let project of projects) {
       let seconds = e2e.shards!.seconds[project]!
+      let timed = suite.flatMap((file) => (file in seconds ? [seconds[file]!] : [])).sort((a, b) => a - b)
+      let middle = Math.floor(timed.length / 2)
+      let typical = timed.length % 2 === 1 ? timed[middle]! : (timed[middle - 1]! + timed[middle]!) / 2
+      let weight = (file: string) => seconds[file] ?? typical
       let together = e2e.shards!.together?.[project] ?? []
       let shares = (file: string) => together.some((pattern) => pattern.test(file))
-      let byTime = (a: string, b: string) => seconds[b]! - seconds[a]! || (a < b ? -1 : 1)
+      let byTime = (a: string, b: string) => weight(b) - weight(a) || (a < b ? -1 : 1)
       for (let shard of shardsOf(workspace, project)) {
         let lead = shard.filter(shares)
         let rest = shard.filter((file) => !shares(file))

@@ -440,12 +440,13 @@ export function InstalledPage() {
       { timeout: 240_000 },
       async (t) => {
         let catalog = JSON.parse(readFileSync(join(root, 'registry/catalog.json'), 'utf8'))
-        let blocks: Array<{ name: string; title: string; files: string[] }> = catalog.blocks.items
+        let blocks: Array<{ name: string; title: string; category: string; files: string[] }> = catalog.blocks.items
         let app = createApp('blocks', form)
 
-        // An app's own files where a block could land: its own sidebar, as shadcn's blocks name theirs, and its own block.
+        // An app's own files where a block could land: its own sidebar and login form, as shadcn's blocks name theirs, and its own block.
         let own = {
           'app/ui/public/components/app-sidebar.tsx': 'export const AppSidebar = "the app\'s own"\n',
+          'app/ui/public/components/login-form.tsx': 'export const LoginForm = "the app\'s own"\n',
           'app/ui/public/components/blocks/sidebar-99/page.tsx': 'export const Page = "the app\'s own"\n',
         }
         for (let [path, content] of Object.entries(own)) {
@@ -480,8 +481,12 @@ export function InstalledPage() {
         // One typecheck, once every block has its route, covers the installed files and the routes alike.
         for (let block of blocks) {
           let id = block.name.replace('-', '')
-          // A block with a calendar takes today, so its month stays the same.
+          // A block with a calendar takes today, so its month stays the same, and a login takes the app's routes, as the site shows.
           let today = /\btoday\?: CivilDate\b/.test(readFileSync(join(root, block.files[0]!), 'utf8'))
+          let routes =
+            block.category === 'login'
+              ? ` action="/login"${block.name === 'login-05' ? '' : ' forgotPasswordHref="/forgot-password"'} signUpHref="/signup"`
+              : ''
           addRoute(
             app,
             `import { assets } from './assets.ts'
@@ -493,7 +498,7 @@ const themeHref = await assets.getHref('${themePath}')
 export function InstalledPage() {
   return () => (
     <Document title="${block.title}" head={<link rel="stylesheet" href={themeHref} />}>
-      <Page${today ? ' today="2026-10-08"' : ''} />
+      <Page${today ? ' today="2026-10-08"' : ''}${routes} />
     </Document>
   )
 }
@@ -507,7 +512,16 @@ export function InstalledPage() {
         await page.setViewportSize({ width: 1280, height: 720 })
         for (let block of blocks) {
           await visit(`/${block.name.replace('-', '')}`, 60_000)
-          assert.ok(await page.locator('[data-slot="sidebar"]').first().isVisible(), `${block.name} shows its sidebar`)
+          if (block.category === 'login') {
+            let form = page.locator('form[method="post"][action="/login"]')
+            assert.ok(await form.getByRole('textbox', { name: 'Email' }).isVisible(), `${block.name} shows its form`)
+            assert.ok(await form.getByRole('button', { name: 'Login', exact: true }).isEnabled(), block.name)
+          } else {
+            assert.ok(
+              await page.locator('[data-slot="sidebar"]').first().isVisible(),
+              `${block.name} shows its sidebar`,
+            )
+          }
         }
         assert.deepEqual(failures, [])
       },

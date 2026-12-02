@@ -1,7 +1,9 @@
 // Serves the blocks the way a Remix app would: each block as a page through
 // the render middleware, which resolves its client entry, and the stylesheets
 // and browser modules through Remix's asset server. `/<block>` shows one,
-// such as `/sidebar-07`. Run `bun run blocks-examples`.
+// such as `/sidebar-07`, and `/echo` lists what a form posted to it: each
+// field's name, with the email address and the password's length. Run `bun
+// run blocks-examples`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'
 
@@ -10,7 +12,7 @@ import { createRequestListener } from 'remix/node-fetch-server'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
-import { BlockPage, blocks, Index, loadPage } from './page.tsx'
+import { BlockPage, blocks, Echo, Index, loadPage } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 
@@ -38,6 +40,12 @@ export async function createBlockExamples() {
     '/assets/*',
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
   )
+  router.post('/echo', async (context) => {
+    let lines = [...(await context.request.formData())].map(([name, value]) =>
+      name === 'password' ? `password: ${String(value).length} characters` : `${name}: ${String(value)}`,
+    )
+    return context.render(<Echo stylesheets={hrefs} lines={lines} />)
+  })
   router.get('/:block', (context) => {
     let block = blocks.find(({ name }) => name === context.params.block)
     let Page = block && pages.get(block.name)

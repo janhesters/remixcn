@@ -3,13 +3,14 @@
 // sheet and the focus it gives back, collapsing with the trigger and the
 // keyboard shortcut, nested menus and dropdown menus from the keyboard, each
 // block's own interactions, and the server's HTML without JavaScript.
+import type { BrowserContext } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { afterAll, describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
-import { blocks } from './fixtures/blocks/page.tsx'
+import { blocks as catalogBlocks } from './fixtures/blocks/page.tsx'
 import { createBlockExamples } from './fixtures/blocks/server.tsx'
 
 interface OpenOptions {
@@ -33,10 +34,13 @@ async function open(t: TestContext, path: string, { javaScript = true, width = 1
   let examples = await (shared ??= createBlockExamples())
 
   let server = await createTestServer(examples.fetch)
+  // Cleanups run in the order they're registered, and the server's close waits for every request a context still
+  // holds, so close the context first. In CI, a test without JavaScript stalled in that close (#93, #198).
+  let context: BrowserContext | undefined
+  t.after(() => context?.close())
   let page = await t.serve(server)
   if (!javaScript) {
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
+    context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
     page = await context.newPage()
   }
   let errors: string[] = []
@@ -85,6 +89,8 @@ async function waitForFocus(locator: ReturnType<Page['locator']>) {
       }),
   )
 }
+
+const blocks = catalogBlocks.filter((block) => block.category === 'sidebar')
 
 // Sidebar 13 is a sidebar inside a dialog, which no trigger opens.
 const triggered = blocks.filter((block) => block.name !== 'sidebar-13')
