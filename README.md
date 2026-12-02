@@ -8,7 +8,7 @@ This branch is for review only. It holds screenshots of shadcn's site, so it nev
 - **Sizes and themes:** desktop 1280×800 and mobile 390×844, light and dark. Each site gets its own theme setting (`theme` on shadcn, `remixcn-theme` on RemixCN) and the matching color scheme.
 - **shadcn:** https://ui.shadcn.com/docs/components/base/table and https://ui.shadcn.com/docs/components/base/data-table. The Base UI Typography page now redirects to https://ui.shadcn.com/docs/typeset, which has no live examples, so the Typography examples come from https://ui.shadcn.com/view/new-york-v4/typography-<name>. The RTL Typography example renders nowhere.
 - **Before:** https://remixcn.com/, built from main at `784ee3d`.
-- **After:** the PR's commit [`3cec5cb`](https://github.com/janhesters/remixcn/commit/3cec5cbd26de5b790e092936cf6dffde211b1614), built with `bun run build:site` and served with `bun run preview:site`, which is what the Pages workflow publishes. The PR's later commits change only the batch's row file, which the site doesn't render. Captured on 2 December 2026; the times are in `after.json`, `interact-after.json` and `states-after.json`.
+- **After:** the PR's commit [`2b09bdd`](https://github.com/janhesters/remixcn/commit/2b09bddd838af3bd22eabe35ed8b384c9a5c1153), which gives the Arabic Table its caption-named region with a tab stop, built with `bun run build:site` and served with `bun run preview:site`, which is what the Pages workflow publishes. The PR's later commits change only the batch's row file, which the site doesn't render. Captured on 2 December 2026; the times are in `after.json`, `interact-after.json` and `states-after.json`.
 
 ## Files
 

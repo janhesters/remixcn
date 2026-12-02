@@ -1,6 +1,6 @@
 # Measured differences
 
-Run: 2026-12-02T17:30:54.191Z to 2026-12-02T17:37:38.853Z, chromium 156.0.8078.4, RemixCN at http://localhost:4757/. Desktop 1280×800. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.
+Run: 2026-12-02T18:37:25.434Z to 2026-12-02T18:44:23.570Z, chromium 156.0.8078.4, RemixCN at http://localhost:4760/. Desktop 1280×800. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.
 
 ## table: demo (lead) (light)
 
@@ -202,7 +202,8 @@ Structure (count of each tag, role and data-slot):
 | Element | shadcn | RemixCN |
 | --- | --- | --- |
 | `caption[data-slot=table-caption]` | 1 | 1 |
-| `div[data-slot=table-container]` | 1 | 1 |
+| `div[data-slot=table-container]` | 1 | 0 |
+| `div[role=region][data-slot=table-container]` | 0 | 1 |
 | `table[data-slot=table]` | 1 | 1 |
 | `tbody[data-slot=table-body]` | 1 | 1 |
 | `td[data-slot=table-cell]` | 30 | 22 |
@@ -211,9 +212,9 @@ Structure (count of each tag, role and data-slot):
 | `thead[data-slot=table-header]` | 1 | 1 |
 | `tr[data-slot=table-row]` | 9 | 9 |
 
-ARIA, roles and state only on shadcn: `table dir=rtl`. Only on RemixCN: `div dir=rtl`, `th scope=col`, `th scope=row`.
+ARIA, roles and state only on shadcn: `table dir=rtl`. Only on RemixCN: `div aria-labelledby=…`, `div dir=rtl`, `div role=region`, `th scope=col`, `th scope=row`.
 
-Tab order. shadcn: `div قائمة بفواتيرك الأخيرة.الفاتورةالحالةالط`. RemixCN: no stops.
+Tab order. shadcn: `div قائمة بفواتيرك الأخيرة.الفاتورةالحالةالط`. RemixCN: `div[role=region] قائمة بفواتيرك الأخيرة.الفاتورةالحالةالط`.
 
 ## table: rtl (dark)
 

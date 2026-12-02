@@ -1,7 +1,7 @@
 {
- "captured": "2026-12-02T17:38:25.118Z",
+ "captured": "2026-12-02T18:44:58.178Z",
  "browser": "chromium 156.0.8078.4",
- "remixBase": "http://localhost:4757/",
+ "remixBase": "http://localhost:4760/",
  "menus": {
   "data-table-demo-row-menu light shadcn": {
    "trigger": {
