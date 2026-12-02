@@ -2396,6 +2396,13 @@
         "ticket": "#176"
       },
       {
+        "name": "signup",
+        "title": "Signup",
+        "description": "Account creation pages: a card, two columns with a cover, a muted background, a card with an image, and an email-first form with social providers.",
+        "upstreamBlocks": 5,
+        "ticket": "#178"
+      },
+      {
         "name": "dashboard",
         "title": "Dashboard",
         "description": "An app's dashboard: a sidebar, summary cards, an interactive chart and a data table you select, reorder and edit.",
@@ -2970,6 +2977,123 @@
           "registry/blocks/login-05/page.tsx",
           "registry/blocks/login-05/icons.tsx",
           "registry/blocks/login-05/login-form.tsx"
+        ]
+      },
+      {
+        "name": "signup-01",
+        "title": "Signup 01",
+        "kind": "block",
+        "category": "signup",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/signup-01",
+        "docs": "https://ui.shadcn.com/blocks/signup#signup-01",
+        "dependsOn": [
+          "button",
+          "card",
+          "field",
+          "input",
+          "styles"
+        ],
+        "upstreamImports": [],
+        "files": [
+          "registry/blocks/signup-01/page.tsx",
+          "registry/blocks/signup-01/signup-form.tsx"
+        ]
+      },
+      {
+        "name": "signup-02",
+        "title": "Signup 02",
+        "kind": "block",
+        "category": "signup",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/signup-02",
+        "docs": "https://ui.shadcn.com/blocks/signup#signup-02",
+        "dependsOn": [
+          "button",
+          "field",
+          "icons",
+          "input",
+          "styles"
+        ],
+        "upstreamImports": [
+          "cn",
+          "icon-placeholder"
+        ],
+        "files": [
+          "registry/blocks/signup-02/page.tsx",
+          "registry/blocks/signup-02/icons.tsx",
+          "registry/blocks/signup-02/signup-form.tsx"
+        ]
+      },
+      {
+        "name": "signup-03",
+        "title": "Signup 03",
+        "kind": "block",
+        "category": "signup",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/signup-03",
+        "docs": "https://ui.shadcn.com/blocks/signup#signup-03",
+        "dependsOn": [
+          "button",
+          "card",
+          "field",
+          "icons",
+          "input",
+          "styles"
+        ],
+        "upstreamImports": [
+          "cn",
+          "icon-placeholder"
+        ],
+        "files": [
+          "registry/blocks/signup-03/page.tsx",
+          "registry/blocks/signup-03/icons.tsx",
+          "registry/blocks/signup-03/signup-form.tsx"
+        ]
+      },
+      {
+        "name": "signup-04",
+        "title": "Signup 04",
+        "kind": "block",
+        "category": "signup",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/signup-04",
+        "docs": "https://ui.shadcn.com/blocks/signup#signup-04",
+        "dependsOn": [
+          "button",
+          "card",
+          "field",
+          "icons",
+          "input",
+          "styles"
+        ],
+        "upstreamImports": [
+          "cn"
+        ],
+        "files": [
+          "registry/blocks/signup-04/page.tsx",
+          "registry/blocks/signup-04/icons.tsx",
+          "registry/blocks/signup-04/signup-form.tsx"
+        ]
+      },
+      {
+        "name": "signup-05",
+        "title": "Signup 05",
+        "kind": "block",
+        "category": "signup",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/signup-05",
+        "docs": "https://ui.shadcn.com/blocks/signup#signup-05",
+        "dependsOn": [
+          "button",
+          "field",
+          "icons",
+          "input",
+          "styles"
+        ],
+        "upstreamImports": [
+          "cn",
+          "icon-placeholder"
+        ],
+        "files": [
+          "registry/blocks/signup-05/page.tsx",
+          "registry/blocks/signup-05/icons.tsx",
+          "registry/blocks/signup-05/signup-form.tsx"
         ]
       },
       {

@@ -828,6 +828,70 @@
       "categories": ["authentication", "login"]
     },
     {
+      "name": "signup-01",
+      "type": "registry:block",
+      "title": "Signup 01",
+      "description": "A simple signup form.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/card", "@remixcn/field", "@remixcn/input", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/signup-01/page.tsx", "type": "registry:component", "target": "@components/blocks/signup-01/page.tsx" },
+        { "path": "registry/blocks/signup-01/signup-form.tsx", "type": "registry:component", "target": "@components/blocks/signup-01/signup-form.tsx" }
+      ],
+      "categories": ["authentication", "signup"]
+    },
+    {
+      "name": "signup-02",
+      "type": "registry:block",
+      "title": "Signup 02",
+      "description": "A two column signup page with a cover image.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/signup-02/page.tsx", "type": "registry:component", "target": "@components/blocks/signup-02/page.tsx" },
+        { "path": "registry/blocks/signup-02/icons.tsx", "type": "registry:component", "target": "@components/blocks/signup-02/icons.tsx" },
+        { "path": "registry/blocks/signup-02/signup-form.tsx", "type": "registry:component", "target": "@components/blocks/signup-02/signup-form.tsx" }
+      ],
+      "categories": ["authentication", "signup"]
+    },
+    {
+      "name": "signup-03",
+      "type": "registry:block",
+      "title": "Signup 03",
+      "description": "A signup page with a muted background color.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/card", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/signup-03/page.tsx", "type": "registry:component", "target": "@components/blocks/signup-03/page.tsx" },
+        { "path": "registry/blocks/signup-03/icons.tsx", "type": "registry:component", "target": "@components/blocks/signup-03/icons.tsx" },
+        { "path": "registry/blocks/signup-03/signup-form.tsx", "type": "registry:component", "target": "@components/blocks/signup-03/signup-form.tsx" }
+      ],
+      "categories": ["authentication", "signup"]
+    },
+    {
+      "name": "signup-04",
+      "type": "registry:block",
+      "title": "Signup 04",
+      "description": "A signup page with form and image.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/card", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/signup-04/page.tsx", "type": "registry:component", "target": "@components/blocks/signup-04/page.tsx" },
+        { "path": "registry/blocks/signup-04/icons.tsx", "type": "registry:component", "target": "@components/blocks/signup-04/icons.tsx" },
+        { "path": "registry/blocks/signup-04/signup-form.tsx", "type": "registry:component", "target": "@components/blocks/signup-04/signup-form.tsx" }
+      ],
+      "categories": ["authentication", "signup"]
+    },
+    {
+      "name": "signup-05",
+      "type": "registry:block",
+      "title": "Signup 05",
+      "description": "A simple signup form with social providers.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/signup-05/page.tsx", "type": "registry:component", "target": "@components/blocks/signup-05/page.tsx" },
+        { "path": "registry/blocks/signup-05/icons.tsx", "type": "registry:component", "target": "@components/blocks/signup-05/icons.tsx" },
+        { "path": "registry/blocks/signup-05/signup-form.tsx", "type": "registry:component", "target": "@components/blocks/signup-05/signup-form.tsx" }
+      ],
+      "categories": ["authentication", "signup"]
+    },
+    {
       "name": "dashboard-01",
       "type": "registry:block",
       "title": "Dashboard 01",
