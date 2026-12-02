@@ -111,8 +111,8 @@ describe('theme.css', () => {
     assertContrast(boundaryPairs, 3)
   })
 
-  it('uses system fonts and rem-based type, spacing and radii', () => {
-    assert.match(tokens.get('font-sans')?.light ?? '', /^ui-sans-serif, system-ui, sans-serif/)
+  it('uses Inter where installed, then system fonts, and rem-based type, spacing and radii', () => {
+    assert.match(tokens.get('font-sans')?.light ?? '', /^Inter, ui-sans-serif, system-ui, sans-serif/)
     assert.match(tokens.get('font-mono')?.light ?? '', /^ui-monospace, .*monospace$/)
 
     for (let name of [

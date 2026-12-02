@@ -207,7 +207,7 @@ describe('the preset fonts', () => {
     assert.deepEqual(problems, [])
   })
 
-  it('leave a docs page in the system fonts, without a font request', async (t) => {
+  it('leave a docs page in installed fonts, Inter first, without a font request', async (t) => {
     let fonts: string[] = []
     let { page, problems } = await open(t, button, { fonts })
 
@@ -215,8 +215,9 @@ describe('the preset fonts', () => {
     assert.equal(await page.locator('link[href*="create-assets"]').count(), 0)
     assert.equal(await page.evaluate(() => [...document.fonts].length), 0, 'no face declared')
     let stack = await page.evaluate(() => getComputedStyle(document.body).fontFamily)
-    assert.equal(firstFamily(stack), 'ui-sans-serif', stack)
-    assert.ok(systemFontStacks.sans.startsWith('ui-sans-serif'))
+    assert.equal(firstFamily(stack), 'Inter', stack)
+    assert.ok(!presetFontFaces.some(({ family }) => stack.includes(family)), stack)
+    assert.ok(stack.includes(systemFontStacks.sans.split(',')[0]!), stack)
     assert.deepEqual(problems, [])
   })
 
