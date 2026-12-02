@@ -1,0 +1,590 @@
+// Installs RemixCN items with shadcn's pinned CLI into fresh copies of the
+// Remix 3.3.0 consumer fixture, set up as the Installation guide says, from a
+// registry build served at the root of a local static host, as GitHub Pages
+// serves it. Each app type-checks, renders through its own router, asset
+// server and browser entry, and loads every module and stylesheet it needs.
+import { spawn, spawnSync } from 'node:child_process'
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
+import * as http from 'node:http'
+import type { AddressInfo } from 'node:net'
+import { tmpdir } from 'node:os'
+import { dirname, join, posix } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+import * as assert from 'remix/assert'
+import { createRequestListener } from 'remix/node-fetch-server'
+import { createTestServer } from 'remix/node-fetch-server/test'
+import { after, before, describe, it } from 'remix/test'
+import type { TestContext } from 'remix/test'
+
+import { readModuleApi } from '../apps/docs/app/api.ts'
+import { exportPrefix } from '../apps/docs/app/component-page.tsx'
+import {
+  buttonSnippet,
+  packageImports,
+  registryUrl,
+  rewriteOption,
+  shadcnCommands,
+  shadcnComponentsJson,
+  themePath,
+} from '../apps/docs/app/install.ts'
+import { createStaticSite } from '../apps/docs/preview.ts'
+import { findCssImports, findScriptImports, findTailwindDirectives } from '../packages/cli/src/source.ts'
+import { tsc } from '../scripts/typescript.ts'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const shadcn = join(root, 'node_modules/shadcn/dist/index.js')
+
+interface Payload {
+  name: string
+  registryDependencies?: string[]
+  files: Array<{ path: string; type: string; target: string; content: string }>
+}
+
+interface CatalogEntry {
+  name: string
+  title: string
+  target: string
+  exampleTarget?: string
+}
+
+/** Runs a Node script without blocking this process, which serves the registry it fetches. */
+function runNode(args: string[], cwd: string): Promise<{ status: number | null; output: string }> {
+  return new Promise((resolve) => {
+    let child = spawn(process.execPath, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
+    let output = ''
+    child.stdout.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
+    child.stderr.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
+    child.on('close', (status) => resolve({ status, output }))
+  })
+}
+
+/** Where a target placeholder installs, through the package.json imports the guide shows. */
+function installPath(target: string) {
+  let match = /^@(ui|lib|components)\/(.+)$/.exec(target)
+  assert.ok(match, target)
+  return posix.normalize(packageImports[`#remixcn/${match[1]}/*`]!.replace('*', match[2]!))
+}
+
+/** Every file under `directory`, relative to `app`. */
+function filesUnder(app: string, directory: string) {
+  if (!existsSync(join(app, directory))) return []
+  return readdirSync(join(app, directory), { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => posix.relative(app, join(entry.parentPath, entry.name)))
+    .sort()
+}
+
+/** The text shadcn's CLI writes for a TypeScript file: the file without the comments before its first statement, the license header among them. */
+function withoutHeader(content: string) {
+  return content.replace(/^(\s*(\/\/[^\n]*|\/\*[\s\S]*?\*\/))*\s*/, '')
+}
+
+describe("shadcn's CLI", () => {
+  let scratch = ''
+  let origin = ''
+  let server: http.Server | undefined
+  let version = ''
+  let apps = 0
+
+  async function fetchPayload(url: string): Promise<Payload> {
+    let response = await fetch(url)
+    assert.equal(response.status, 200, url)
+    return response.json()
+  }
+
+  /** The payloads `urls` install, with everything they depend on, by name. */
+  async function closure(urls: string[]) {
+    let payloads = new Map<string, Payload>()
+    async function visit(url: string) {
+      let payload = await fetchPayload(url)
+      if (payloads.has(payload.name)) return
+      payloads.set(payload.name, payload)
+      for (let dependency of payload.registryDependencies ?? []) {
+        assert.ok(dependency.startsWith(`${origin}r/`), `${payload.name} depends on ${dependency}`)
+        await visit(dependency)
+      }
+    }
+    for (let url of urls) await visit(url)
+    return payloads
+  }
+
+  /**
+   * Copies the consumer fixture and sets it up as the Installation guide's
+   * shadcn steps say: its components.json, with or without the @remixcn
+   * registry, the #remixcn/ imports, and tsconfig.json without the option that
+   * reports them.
+   */
+  function createApp(name: string, form: 'namespaced' | 'url') {
+    let app = join(scratch, `${++apps}-${name}`)
+    cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })
+    symlinkSync(join(root, 'node_modules'), join(app, 'node_modules'), 'dir')
+
+    let { registries, ...settings } = shadcnComponentsJson
+    let config =
+      form === 'namespaced'
+        ? {
+            ...settings,
+            registries: { '@remixcn': registries['@remixcn'].replace(registryUrl, `${origin}r/{name}.json`) },
+          }
+        : settings
+    writeFileSync(join(app, 'components.json'), JSON.stringify(config, null, 2))
+
+    let pkg = JSON.parse(readFileSync(join(app, 'package.json'), 'utf8'))
+    writeFileSync(join(app, 'package.json'), JSON.stringify({ ...pkg, imports: packageImports }, null, 2))
+
+    let tsconfig = JSON.parse(readFileSync(join(app, 'tsconfig.json'), 'utf8'))
+    assert.equal(tsconfig.compilerOptions[rewriteOption], true)
+    delete tsconfig.compilerOptions[rewriteOption]
+    writeFileSync(join(app, 'tsconfig.json'), JSON.stringify(tsconfig, null, 2))
+    return app
+  }
+
+  /** Runs the guide's command for `form` with `items` in place of Button, against the local registry. */
+  async function add(app: string, form: 'namespaced' | 'url', items: string[]) {
+    let [npx, cli, command, button, ...rest] = shadcnCommands[form].split(' ')
+    assert.deepEqual([npx, cli, command, rest], ['npx', 'shadcn@latest', 'add', []])
+    let args = items.map((item) =>
+      button!.replace('button', item).replace(registryUrl.replace('{name}.json', ''), `${origin}r/`),
+    )
+    let before = readFileSync(join(app, 'package.json'), 'utf8')
+
+    let result = await runNode([shadcn, 'add', ...args, '--yes'], app)
+
+    assert.equal(result.status, 0, result.output)
+    assert.equal(readFileSync(join(app, 'package.json'), 'utf8'), before, 'shadcn changed package.json')
+    for (let lockfile of ['package-lock.json', 'bun.lock', 'pnpm-lock.yaml', 'yarn.lock']) {
+      assert.equal(existsSync(join(app, lockfile)), false, lockfile)
+    }
+    return args
+  }
+
+  /**
+   * Checks that the app holds exactly the files of `payloads`, each where its
+   * target says and as the registry serves it, and that each imports only
+   * remix/component and installed files.
+   */
+  function checkInstalled(app: string, payloads: Map<string, Payload>) {
+    let expected = new Map<string, string>()
+    for (let payload of payloads.values()) {
+      for (let file of payload.files) {
+        let path = installPath(file.target)
+        assert.equal(expected.has(path), false, `${path} is installed twice`)
+        expected.set(path, file.type === 'registry:file' ? file.content : withoutHeader(file.content))
+      }
+    }
+
+    assert.deepEqual(filesUnder(app, 'app/ui'), [...expected.keys()].sort())
+    for (let [path, content] of expected) {
+      let installed = readFileSync(join(app, path), 'utf8')
+      assert.equal(installed, content, path)
+
+      let imports = /\.tsx?$/.test(path)
+        ? findScriptImports(installed, { jsx: path.endsWith('.tsx') })
+        : path.endsWith('.css')
+          ? findCssImports(installed)
+          : []
+      for (let specifier of imports) {
+        let alias = /^#remixcn\/(ui|lib|components)\/(.+)$/.exec(specifier)
+        if (alias) assert.ok(expected.has(installPath(`@${alias[1]}/${alias[2]}`)), `${path} imports ${specifier}`)
+        else assert.match(specifier, /^remix\/component(\/jsx-runtime)?$/, `${path} imports ${specifier}`)
+      }
+      if (path.endsWith('.css')) assert.deepEqual(findTailwindDirectives(installed), [], path)
+    }
+  }
+
+  function typecheck(app: string) {
+    let result = spawnSync(process.execPath, [tsc, '--noEmit', '-p', app], { encoding: 'utf8' })
+    assert.equal(result.status, 0, result.stdout + result.stderr)
+  }
+
+  /** Adds the route `/<name>` that renders `page`, a module of the app that exports InstalledPage. */
+  function addRoute(app: string, page: string, name = 'installed') {
+    let component = `Page${name.replace(/[^a-z0-9]/gi, '')}`
+    writeFileSync(join(app, `app/${name}.tsx`), page)
+    writeFileSync(
+      join(app, 'app/router.tsx'),
+      `${readFileSync(join(app, 'app/router.tsx'), 'utf8')}
+import { InstalledPage as ${component} } from './${name}.tsx'
+
+router.get('/${name}', (context) => context.render(<${component} />))
+`,
+    )
+  }
+
+  /**
+   * Serves the app and records every asset request, every one that failed,
+   * and every page or console error. `visit` opens one of its pages and waits
+   * until the browser entry has hydrated it.
+   */
+  async function serveInstalled(t: TestContext, app: string) {
+    let { router } = await import(pathToFileURL(join(app, 'app/router.tsx')).href)
+    let page = await t.serve(await createTestServer(router.fetch))
+    let requested = new Set<string>()
+    let failures: string[] = []
+    page.on('response', (response) => {
+      let { pathname } = new URL(response.url())
+      if (pathname.startsWith('/assets/')) requested.add(decodeURIComponent(pathname.slice('/assets/'.length)))
+      if (response.status() >= 400) failures.push(`${response.status()} ${pathname}`)
+    })
+    page.on('requestfailed', (request) => failures.push(`failed ${request.url()}`))
+    page.on('pageerror', (error) => failures.push(`page error: ${error.message}`))
+    page.on('console', (message) => {
+      if (message.type() === 'error') failures.push(`console error: ${message.text()}`)
+    })
+
+    async function visit(path: string, timeout?: number) {
+      let response = await page.goto(path, { waitUntil: 'commit', timeout })
+      assert.equal(response?.status(), 200, path)
+      try {
+        await page.locator('html[data-hydrated]').waitFor({ state: 'attached', timeout })
+      } catch (error) {
+        throw new Error(`${path} didn't hydrate. The failures so far:\n${failures.join('\n') || 'none'}`, {
+          cause: error,
+        })
+      }
+    }
+
+    return { page, requested, failures, visit }
+  }
+
+  async function openInstalled(t: TestContext, app: string) {
+    let installed = await serveInstalled(t, app)
+    await installed.visit('/installed')
+    return installed
+  }
+
+  before(async () => {
+    scratch = mkdtempSync(join(tmpdir(), 'remixcn-shadcn-'))
+    let site = join(scratch, 'site')
+    server = http.createServer(createRequestListener(createStaticSite(site, '/')))
+    await new Promise<void>((resolve) => server?.listen(0, '127.0.0.1', resolve))
+    origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`
+
+    let build = spawnSync(
+      process.execPath,
+      ['scripts/build-registry.ts', '--out', join(site, 'r'), '--url', `${origin}r/`],
+      { cwd: root, encoding: 'utf8' },
+    )
+    assert.equal(build.status, 0, build.stdout + build.stderr)
+    version = spawnSync(process.execPath, [shadcn, '--version'], { encoding: 'utf8' }).stdout.trim()
+  })
+
+  after(async () => {
+    await new Promise((resolve) => server?.close(resolve))
+    rmSync(scratch, { recursive: true, force: true })
+  })
+
+  it('is the version the workspace pins', () => {
+    let pinned = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).devDependencies.shadcn
+    assert.equal(version, pinned)
+  })
+
+  for (let form of ['namespaced', 'url'] as const) {
+    it(
+      `adds Button by its ${form === 'url' ? 'URL' : 'name'} into a fresh app that renders it with the theme`,
+      { timeout: 120_000 },
+      async (t) => {
+        let app = createApp('button', form)
+        let [address] = await add(app, form, ['button'])
+
+        checkInstalled(app, await closure([form === 'url' ? address! : `${origin}r/button.json`]))
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(join(app, 'app/actions/invoice-actions.tsx'), `${buttonSnippet}\n`)
+        addRoute(
+          app,
+          `import { assets } from './assets.ts'
+import { Document } from './document.tsx'
+import { InvoiceActions } from './actions/invoice-actions.tsx'
+
+const themeHref = await assets.getHref('${themePath}')
+
+export function InstalledPage() {
+  return () => (
+    <Document title="Invoice" head={<link rel="stylesheet" href={themeHref} />}>
+      <main>
+        <InvoiceActions />
+      </main>
+    </Document>
+  )
+}
+`,
+        )
+        typecheck(app)
+
+        let { page, requested, failures } = await openInstalled(t, app)
+
+        let save = page.getByRole('button', { name: 'Save invoice' })
+        await save.waitFor()
+        assert.notEqual(
+          await save.evaluate((button) => getComputedStyle(button).backgroundColor),
+          'rgba(0, 0, 0, 0)',
+          'Button has no color: the theme did not load',
+        )
+        assert.ok(requested.has(themePath), [...requested].join('\n'))
+        assert.deepEqual(failures, [])
+      },
+    )
+
+    it(
+      `adds Dialog by its ${form === 'url' ? 'URL' : 'name'} into a fresh app where it opens and closes`,
+      { timeout: 120_000 },
+      async (t) => {
+        let app = createApp('dialog', form)
+        let [address] = await add(app, form, ['dialog'])
+
+        let payloads = await closure([form === 'url' ? address! : `${origin}r/dialog.json`])
+        assert.deepEqual([...payloads.keys()].sort(), [
+          'button',
+          'dialog',
+          'focus-scope',
+          'icons',
+          'layer',
+          'licenses',
+          'modal',
+          'styles',
+          'theme',
+        ])
+        checkInstalled(app, payloads)
+        mkdirSync(join(app, 'app/actions/public'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/public/edit-invoice.tsx'),
+          `import { clientEntry } from 'remix/component'
+
+import { Button } from '#remixcn/ui/button.tsx'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '#remixcn/ui/dialog.tsx'
+
+export const EditInvoice = clientEntry(import.meta.url, function EditInvoice() {
+  return () => (
+    <Dialog>
+      <DialogTrigger>Edit invoice</DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Edit invoice</DialogTitle>
+          <DialogDescription>Change the due date of INV-0001 for Fixture Co.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose>Cancel</DialogClose>
+          <Button type="button">Save</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+})
+`,
+        )
+        addRoute(
+          app,
+          `import { assets } from './assets.ts'
+import { Document } from './document.tsx'
+import { EditInvoice } from './actions/public/edit-invoice.tsx'
+
+const themeHref = await assets.getHref('${themePath}')
+
+export function InstalledPage() {
+  return () => (
+    <Document title="Invoice" head={<link rel="stylesheet" href={themeHref} />}>
+      <main>
+        <EditInvoice />
+      </main>
+    </Document>
+  )
+}
+`,
+        )
+        typecheck(app)
+
+        let { page, requested, failures } = await openInstalled(t, app)
+
+        await page.getByRole('button', { name: 'Edit invoice' }).click()
+        let dialog = page.getByRole('dialog', { name: 'Edit invoice' })
+        await dialog.waitFor()
+        assert.notEqual(
+          await dialog.evaluate((element) => getComputedStyle(element).backgroundColor),
+          'rgba(0, 0, 0, 0)',
+          'Dialog has no surface color: the theme did not load',
+        )
+        await page.getByRole('button', { name: 'Cancel' }).click()
+        await dialog.waitFor({ state: 'hidden' })
+
+        for (let file of [themePath, ...filesUnder(app, 'app/ui').filter((path) => /\.tsx?$/.test(path))]) {
+          assert.ok(requested.has(file), `${file} was not requested:\n${[...requested].join('\n')}`)
+        }
+        assert.deepEqual(failures, [])
+      },
+    )
+  }
+
+  it(
+    'adds every item of the index into a fresh app that type-checks and renders every example',
+    { timeout: 240_000 },
+    async (t) => {
+      let index = (await fetchPayload(`${origin}r/registry.json`)) as unknown as { items: Array<{ name: string }> }
+      let names = index.items.map((item) => item.name)
+      let app = createApp('all', 'namespaced')
+      await add(app, 'namespaced', names)
+
+      let payloads = await closure(names.map((name) => `${origin}r/${name}.json`))
+      assert.deepEqual([...payloads.keys()].sort(), [...names].sort())
+      checkInstalled(app, payloads)
+      assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, { remix: '3.3.0' })
+      for (let upstream of ['react', 'react-dom', 'tailwindcss', '@base-ui/react', 'radix-ui']) {
+        assert.equal(existsSync(join(app, 'node_modules', upstream)), false, upstream)
+      }
+      typecheck(app)
+
+      // The app renders every example: the components' example files, copied in as the app's own code, which
+      // import the installed files through the aliases, and the examples recipes and patterns ship themselves.
+      let catalog = JSON.parse(readFileSync(join(root, 'registry/catalog.json'), 'utf8'))
+      let modules: Array<{ file: string; parts: Array<{ name: string; props: Record<string, unknown> }> }> = []
+      let entryModules: string[] = []
+      for (let entry of [...catalog.entries, ...catalog.patterns] as CatalogEntry[]) {
+        if (!payloads.has(entry.name)) continue
+        let source = entry.exampleTarget ?? entry.target
+        let file = entry.exampleTarget
+          ? `app/ui/public/examples/${posix.basename(source)}`
+          : installPath(`@components/${posix.basename(source)}`)
+        if (entry.exampleTarget) {
+          mkdirSync(join(app, dirname(file)), { recursive: true })
+          cpSync(join(root, source), join(app, file))
+        }
+
+        let api = readModuleApi(source)
+        let prefix = exportPrefix(entry.title)
+        let parts = entry.exampleTarget
+          ? api.parts.filter((part) => part.name.startsWith(prefix))
+          : api.parts.some((part) => part.clientEntry)
+            ? api.parts.filter((part) => part.clientEntry)
+            : api.parts.filter((part) => part.name.startsWith(prefix))
+        assert.ok(parts.length > 0, `${source} has no examples`)
+        if (parts.some((part) => part.clientEntry)) entryModules.push(file)
+
+        modules.push({
+          file,
+          parts: parts.map((part) => {
+            let required = part.props.members.filter((member) => !member.optional && member.name !== 'children')
+            let props = {
+              ...(required.some((member) => member.name === 'action') && { action: '/echo' }),
+              ...exampleProps[part.name],
+            }
+            let missing = required.filter((member) => !(member.name in props)).map((member) => member.name)
+            assert.deepEqual(missing, [], `${part.name} needs props: add them to exampleProps`)
+            return { name: part.name, props }
+          }),
+        })
+      }
+
+      // WebKit hydrates one page of all 571 examples in over a minute, though a page of 70 takes a few seconds:
+      // its work grows faster than the page. So the examples render on pages of about 60 each, a module's together.
+      let pages: Array<typeof modules> = [[]]
+      for (let module of modules) {
+        let current = pages.at(-1)!
+        let size = current.reduce((total, { parts }) => total + parts.length, 0)
+        if (current.length > 0 && size + module.parts.length > examplesPerPage) pages.push([module])
+        else current.push(module)
+      }
+      pages.forEach((group, number) =>
+        addRoute(
+          app,
+          [
+            "import { assets } from './assets.ts'",
+            "import { Document } from './document.tsx'",
+            ...group.map(({ file }, index) => `import * as example${index} from './${posix.relative('app', file)}'`),
+            '',
+            `const themeHref = await assets.getHref('${themePath}')`,
+            '',
+            'export function InstalledPage() {',
+            '  return () => (',
+            `    <Document title="Examples ${number + 1}" head={<link rel="stylesheet" href={themeHref} />}>`,
+            '      <main>',
+            ...group.flatMap(({ parts }, index) =>
+              parts.map(
+                ({ name, props }) =>
+                  `        <section aria-label=${JSON.stringify(name)}><example${index}.${name} {...${JSON.stringify(props)}} /></section>`,
+              ),
+            ),
+            '      </main>',
+            '    </Document>',
+            '  )',
+            '}',
+            '',
+          ].join('\n'),
+          `examples-${number + 1}`,
+        ),
+      )
+
+      // The installed items compile with the fixture's noUncheckedIndexedAccess, as checked above. The examples
+      // copied in as the app's own code are written for the workspace's settings, which don't set it.
+      let tsconfig = JSON.parse(readFileSync(join(app, 'tsconfig.json'), 'utf8'))
+      delete tsconfig.compilerOptions.noUncheckedIndexedAccess
+      writeFileSync(join(app, 'tsconfig.json'), JSON.stringify(tsconfig, null, 2))
+      typecheck(app)
+
+      let { page, requested, failures, visit } = await serveInstalled(t, app)
+      let shown: string[] = []
+      for (let number = 1; number <= pages.length; number++) {
+        await visit(`/examples-${number}`, 60_000)
+        shown.push(
+          ...(await page
+            .locator('main > section')
+            .evaluateAll((sections) => sections.map((section) => section.getAttribute('aria-label')!))),
+        )
+      }
+
+      assert.deepEqual(
+        shown,
+        modules.flatMap(({ parts }) => parts.map(({ name }) => name)),
+      )
+      for (let file of [themePath, ...entryModules]) {
+        assert.ok(requested.has(file), `${file} was not requested`)
+      }
+      assert.deepEqual(failures, [])
+    },
+  )
+})
+
+/** How many examples a page renders at most. */
+const examplesPerPage = 60
+
+/** Invented values for the examples whose props have no default. Every required `action` gets /echo. */
+const exampleProps: Record<string, Record<string, unknown>> = {
+  AttachmentTriggers: { href: '/files/invoice-0001.pdf' },
+  ButtonForm: { draftAction: '/echo' },
+  ButtonGroupStepper: { label: 'Seats', name: 'seats' },
+  CheckboxSelectAll: {
+    people: [
+      { id: '1', name: 'Ada Example', email: 'ada@example.com', role: 'Owner' },
+      { id: '2', name: 'Ben Sample', email: 'ben@example.com', role: 'Member' },
+    ],
+    selected: ['1'],
+  },
+  DataTableStates: { status: 'loading' },
+  RadioGroupControlled: { initialValue: 'yearly' },
+  SwitchControlled: { initiallyOn: true },
+  ToggleGroupJoined: { label: 'Text style' },
+  ChainOfThoughtPreview: {
+    title: 'Checking the invoice',
+    steps: [{ id: 'read', label: 'Read INV-0001', status: 'pending' }],
+  },
+  ReasoningPreview: { text: 'INV-0001 is due in 30 days, so no reminder goes out yet.' },
+  PlanPreview: { title: 'Send the reminders', steps: [{ title: 'List late invoices', status: 'done' }] },
+}
