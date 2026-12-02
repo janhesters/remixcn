@@ -2,9 +2,12 @@
 // whole on a wide and a narrow screen in both themes, its showcase after use,
 // a refused copy, the home page without JavaScript and at 320px with text at
 // 200%, then the Button page on a wide and a narrow screen in both themes, a
-// theme the reader picked, the menu and the search open, an example after a
+// theme the reader picked, the search open, an example after a
 // form and a copy, the components page, the introduction at 320px with text
-// at 200%, and the narrow page and an example without JavaScript. It builds
+// at 200%, and the narrow page and an example without JavaScript, then the
+// introduction, installation and Dialog pages on a wide and a narrow screen
+// in both themes, Dialog scrolled halfway with the header still on top, and
+// the narrow Menu open, also without JavaScript. It builds
 // the site into dist/site first and reads it back as GitHub Pages would serve
 // it. Run `bun run capture:site`.
 import { mkdirSync } from 'node:fs'
@@ -36,6 +39,7 @@ interface Shot {
 
 const button = href('docs/components/button/')
 const select = href('docs/components/select/')
+const dialog = href('docs/components/dialog/')
 const desktop = 1280
 const narrow = 390
 
@@ -47,12 +51,20 @@ function scrollTo(selector: string) {
 }
 
 async function openMenu(page: Page) {
-  await page.getByRole('button', { name: 'Toggle Sidebar' }).click()
-  await page.getByRole('dialog', { name: 'Sidebar' }).waitFor()
+  await page.getByRole('button', { name: 'Menu' }).click()
+  await page.getByRole('dialog', { name: 'Menu' }).waitFor()
 }
 
+/** Scrolls halfway down, where the header and the sidebar still show. */
+async function scrollHalfway(page: Page) {
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2))
+}
+
+/** Opens the search with its button, or with Ctrl+K on a narrow screen, which hides the button. */
 async function search(page: Page) {
-  await page.getByRole('button', { name: /Search the docs/ }).click()
+  let trigger = page.getByRole('button', { name: /Search the docs/ })
+  if (await trigger.isVisible()) await trigger.click()
+  else await page.keyboard.press('Control+k')
   await page.getByRole('dialog', { name: 'Search the docs' }).waitFor()
   await page.keyboard.type('but')
 }
@@ -113,11 +125,33 @@ const shots: Shot[] = [
     width: desktop,
     colorScheme: 'light',
     async prepare(page) {
-      await page.getByRole('radio', { name: 'Dark' }).check()
+      await page.getByRole('button', { name: 'Switch to dark theme' }).click()
     },
   },
-  { name: 'menu-narrow-light', path: button, width: narrow, colorScheme: 'light', prepare: openMenu },
-  { name: 'menu-narrow-dark', path: button, width: narrow, colorScheme: 'dark', prepare: openMenu },
+  ...[
+    ['introduction', href('docs/')],
+    ['installation', href('docs/installation/')],
+    ['dialog', href('docs/components/dialog/')],
+  ].flatMap(([name, path]) =>
+    (['light', 'dark'] as const).flatMap((colorScheme) => [
+      { name: `${name}-desktop-${colorScheme}`, path: path!, width: desktop, colorScheme },
+      { name: `${name}-narrow-${colorScheme}`, path: path!, width: narrow, colorScheme },
+    ]),
+  ),
+  { name: 'dialog-scrolled-desktop-light', path: dialog, width: desktop, colorScheme: 'light', prepare: scrollHalfway },
+  { name: 'dialog-scrolled-narrow-dark', path: dialog, width: narrow, colorScheme: 'dark', prepare: scrollHalfway },
+  { name: 'menu-narrow-light', path: dialog, width: narrow, colorScheme: 'light', prepare: openMenu },
+  { name: 'menu-narrow-dark', path: dialog, width: narrow, colorScheme: 'dark', prepare: openMenu },
+  {
+    name: 'menu-without-javascript-narrow-light',
+    path: dialog,
+    width: narrow,
+    colorScheme: 'light',
+    javaScript: false,
+    async prepare(page) {
+      await page.getByRole('button', { name: 'Menu' }).click()
+    },
+  },
   { name: 'search-desktop-light', path: button, width: desktop, colorScheme: 'light', prepare: search },
   { name: 'search-narrow-dark', path: button, width: narrow, colorScheme: 'dark', prepare: search },
   {
@@ -205,7 +239,6 @@ const shots: Shot[] = [
     javaScript: false,
   },
   { name: 'select-320-text-200-light', path: select, width: 320, height: 640, colorScheme: 'light', fontSize: '32px' },
-  { name: 'installation-desktop-light', path: href('docs/installation/'), width: desktop, colorScheme: 'light' },
   {
     name: 'installation-manual-narrow-dark',
     path: href('docs/installation/'),
