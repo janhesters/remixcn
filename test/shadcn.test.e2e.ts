@@ -516,6 +516,43 @@ export function InstalledPage() {
             let form = page.locator('form[method="post"][action="/login"]')
             assert.ok(await form.getByRole('textbox', { name: 'Email' }).isVisible(), `${block.name} shows its form`)
             assert.ok(await form.getByRole('button', { name: 'Login', exact: true }).isEnabled(), block.name)
+          } else if (block.category === 'dashboard') {
+            // The installed dashboard runs its chart's ranges, its table's selection, a keyboard reorder and a row's drawer.
+            let chart = page.locator('[data-slot="chart-area-interactive"]')
+            await chart.getByRole('group', { name: 'Time range' }).getByRole('button', { name: 'Last 7 days' }).click()
+            await chart.locator('[data-slot="chart-table"] tbody tr:nth-child(9)').waitFor({ state: 'detached' })
+            assert.equal(await chart.locator('[data-slot="chart-table"] tbody tr').count(), 8, block.name)
+            let table = page.getByRole('table', { name: 'Document sections' })
+            await table.getByRole('checkbox', { name: 'Select Cover page' }).check()
+            await page.getByText('1 of 68 row(s) selected.').waitFor()
+            await table.getByRole('button', { name: 'Reorder Cover page' }).press('Space')
+            await page.keyboard.press('ArrowDown')
+            await page.keyboard.press('Space')
+            await page.getByText('Dropped Cover page in row 2 of 10.').waitFor({ state: 'attached' })
+            await table.getByRole('button', { name: 'Cover page', exact: true }).click()
+            let drawer = page.getByRole('dialog', { name: 'Cover page' })
+            await drawer.getByLabel('Header').waitFor()
+            await drawer.getByRole('button', { name: 'Done' }).click()
+            await drawer.waitFor({ state: 'hidden' })
+
+            // Its sidebar collapses and comes back with the header's trigger, and on a phone opens as a sheet.
+            let trigger = page.getByRole('main').getByRole('button', { name: 'Toggle Sidebar' })
+            await trigger.click()
+            await page.locator('[data-slot="sidebar"][data-state="collapsed"]').waitFor({ state: 'attached' })
+            await trigger.click()
+            await page.locator('[data-slot="sidebar"][data-state="expanded"]').waitFor({ state: 'attached' })
+            await page.setViewportSize({ width: 390, height: 720 })
+            await visit(`/${block.name.replace('-', '')}`, 60_000)
+            assert.equal(await page.locator('[data-slot="sidebar"]:visible').count(), 0, `${block.name} hides its rail`)
+            let range = chart.getByRole('combobox', { name: 'Time range' })
+            assert.equal(await range.innerText(), 'Last 7 days', `${block.name} starts on 7 days on a phone`)
+            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390, block.name)
+            await trigger.click()
+            let sheet = page.getByRole('dialog')
+            await sheet.getByRole('link', { name: 'Lifecycle' }).waitFor()
+            await page.keyboard.press('Escape')
+            await sheet.waitFor({ state: 'hidden' })
+            await page.setViewportSize({ width: 1280, height: 720 })
           } else {
             assert.ok(
               await page.locator('[data-slot="sidebar"]').first().isVisible(),

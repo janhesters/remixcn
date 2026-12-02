@@ -1,7 +1,7 @@
 // Captures every block in headless Chromium for UI reviews: each on a wide
 // and a narrow window in both themes, and in the interaction that sets it
-// apart, such as a menu, a popover, a sheet, a collapsed sidebar or a
-// submitted login. Run `bun run capture:blocks-examples`; it writes
+// apart, such as a menu, a popover, a sheet, a collapsed sidebar, a
+// submitted login or a dashboard row's drawer. Run `bun run capture:blocks-examples`; it writes
 // docs/images/blocks/. Name categories or blocks after `--`, such as `-- login`,
 // to capture only those.
 import { mkdirSync } from 'node:fs'
@@ -140,6 +140,17 @@ const states: Record<string, State> = {
   },
   'login-04': submitted(desktop),
   'login-05': submitted(narrow, false),
+  'dashboard-01': {
+    name: 'row-drawer',
+    width: desktop,
+    async prepare(page) {
+      await page
+        .getByRole('table', { name: 'Document sections' })
+        .getByRole('button', { name: 'Cover page', exact: true })
+        .click()
+      await page.getByRole('dialog', { name: 'Cover page' }).waitFor()
+    },
+  },
 }
 
 const only = process.argv.slice(2)
@@ -158,6 +169,7 @@ async function capture(
   width: number,
   colorScheme: 'light' | 'dark',
   prepare?: (page: Page) => Promise<void>,
+  fullPage = false,
 ) {
   let page = await browser.newPage({ viewport: { width, height: 800 } })
   await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
@@ -167,16 +179,18 @@ async function capture(
   await page.mouse.move(width - 1, 1)
   await prepare?.(page)
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-  await page.screenshot({ path: `${output}${name}.png` })
+  await page.screenshot({ path: `${output}${name}.png`, fullPage })
   await page.close()
   process.stdout.write(`✓ docs/images/blocks/${name}.png\n`)
 }
 
 try {
   for (let block of chosen) {
+    // A dashboard scrolls past its chart to its table, so its wide and narrow shots take the whole page.
+    let fullPage = block.category === 'dashboard'
     for (let colorScheme of ['light', 'dark'] as const) {
-      await capture(`${block.name}-desktop-${colorScheme}`, `/${block.name}`, desktop, colorScheme)
-      await capture(`${block.name}-narrow-${colorScheme}`, `/${block.name}`, narrow, colorScheme)
+      await capture(`${block.name}-desktop-${colorScheme}`, `/${block.name}`, desktop, colorScheme, undefined, fullPage)
+      await capture(`${block.name}-narrow-${colorScheme}`, `/${block.name}`, narrow, colorScheme, undefined, fullPage)
     }
     let state = states[block.name]
     if (!state) throw new Error(`${block.name} has no interactive state to capture`)
