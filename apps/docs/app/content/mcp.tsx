@@ -35,8 +35,8 @@ export const page: DocsPage = {
           <Code>components.json</Code>, and <Code>@remixcn</Code>. <Code>remixcn help mcp</Code> prints these configs;
           remixcn changes no client config itself.
         </P>
-        {mcpClients.map(({ client, file, config }) => (
-          <Snippet title={`${client}: ${file}`} code={config} label={`the ${client} config`} />
+        {mcpClients.map(({ client, file, language, config }) => (
+          <Snippet title={`${client}: ${file}`} code={config} label={`the ${client} config`} language={language} />
         ))}
         <P>
           A client that starts the server outside the app passes the app's directory:{' '}
@@ -86,6 +86,7 @@ export const page: DocsPage = {
           title={`stdin, MCP ${mcpProtocol.modernVersion}`}
           code={sessionLines(mcpSessions.modern)}
           label="a modern session"
+          language="json"
         />
         <H3 id="protocol-legacy">MCP {mcpProtocol.legacyVersion}</H3>
         <P>
@@ -96,6 +97,7 @@ export const page: DocsPage = {
           title={`stdin, MCP ${mcpProtocol.legacyVersion}`}
           code={sessionLines(mcpSessions.legacy)}
           label="a legacy session"
+          language="json"
         />
         <P>
           A request without <Code>_meta</Code> before <Code>initialize</Code> gets error <Code>-32602</Code>.

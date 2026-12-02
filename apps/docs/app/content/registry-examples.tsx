@@ -253,7 +253,7 @@ export const page: DocsPage = {
           It prints the style tag of the button's <Code>css()</Code>, then the button, whose classes <Code>cx</Code>{' '}
           joined:
         </P>
-        <Snippet title="Output" code={renderedButton} label="the rendered button" />
+        <Snippet title="Output" code={renderedButton} label="the rendered button" language="html" />
         <P>
           In an app, render it in a route as any other component, and link the theme first in <Code>{'<head>'}</Code>,
           as the <A to="docs/installation/#theme">Installation guide</A> shows. The{' '}

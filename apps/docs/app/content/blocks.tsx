@@ -11,9 +11,9 @@ import { blockCategories } from '../blocks.ts'
 import type { SiteBlock, SiteCategory } from '../blocks.ts'
 import type { DocsPage } from '../page.ts'
 import { BlockPreview } from '../public/block-preview.tsx'
-import { SourcePane } from '../public/source-pane.tsx'
+import { languageOf } from '../public/highlight.ts'
 import { href } from '../site.ts'
-import { A, Code, P, Section, Snippet } from '../ui.tsx'
+import { A, Code, CodePane, P, Section, Snippet } from '../ui.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` })
@@ -79,18 +79,20 @@ function BlockViewer(handle: Handle<{ block: SiteBlock; unsearched?: boolean }>)
             <A href={block.preview}>Open {block.title} on its own page</A>
             <A href={block.upstream.docs}>shadcn/ui's {block.title}</A>
           </p>
-          <Snippet title="Install" code={block.command} label={`the ${block.name} add command`} />
+          <Snippet title="Install" code={block.command} label={`the ${block.name} add command`} language="bash" />
           <details data-docs-block-files="" mix={styles.files}>
             <summary>
               Source: {block.files.length} {block.files.length === 1 ? 'file' : 'files'}
             </summary>
             <div mix={styles.fileList}>
               {block.files.map((file) => (
-                <SourcePane
+                <CodePane
                   key={file.path}
                   title={file.installsTo}
                   code={file.code}
                   label={`the ${file.installsTo} source`}
+                  language={languageOf(file.installsTo)}
+                  colorOnOpen
                 />
               ))}
             </div>

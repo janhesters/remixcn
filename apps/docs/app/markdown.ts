@@ -7,6 +7,7 @@
 // against the article's public URL, so the file reads the same wherever it's
 // pasted.
 import { findElement, parseHtml, textContent } from './html.ts'
+import { languageOf } from './public/highlight.ts'
 import type { ElementNode, HtmlNode } from './html.ts'
 
 export interface ArticleInfo {
@@ -114,28 +115,15 @@ function codeFence(code: string, info: string) {
   return `${fence}${info}\n${code.replace(/\n$/, '')}\n${fence}`
 }
 
-const languages: Array<[RegExp, string]> = [
-  [/\.json\b/i, 'json'],
-  [/\.tsx$/i, 'tsx'],
-  [/\.ts$/i, 'ts'],
-  [/\.css$/i, 'css'],
-  [/\.html?$/i, 'html'],
-  [/\.toml$/i, 'toml'],
-  [/\.ya?ml$/i, 'yaml'],
-  [/\.md$/i, 'md'],
-  // An example's export, such as ButtonWithIcons, and a usage snippet.
-  [/^[A-Z][A-Za-z0-9]*$/, 'tsx'],
-]
-
 /**
- * The info string of a code block's fence, from its title: a terminal is
- * bash, a file its extension's language, an example's export or a usage
- * snippet TSX, and anything else, such as a command's output, text. The
- * title follows, but for a terminal, whose title says nothing more.
+ * The info string of a code block's fence: the language the page colors it
+ * in, or else its title's, where a terminal is bash, a file its extension's
+ * language, an example's export or a usage snippet TSX, and anything else,
+ * such as a command's output, text. The title follows, but for a terminal,
+ * whose title says nothing more.
  */
-export function fenceInfo(title: string): string {
-  if (/^terminal$/i.test(title)) return 'bash'
-  let language = languages.find(([pattern]) => pattern.test(title))?.[1] ?? 'text'
+export function fenceInfo(title: string, language: string = languageOf(title)): string {
+  if (/^terminal$/i.test(title)) return language
   return title === '' ? language : `${language} title=${JSON.stringify(title)}`
 }
 
@@ -213,7 +201,8 @@ function paragraph(nodes: HtmlNode[], context: Context) {
 function codeBlock(element: ElementNode) {
   let title = findElement(element, (child) => child.attributes.get('data-slot') === 'code-block-title')
   let code = findElement(element, (child) => child.name === 'code') ?? element
-  return codeFence(textContent(code), fenceInfo(title ? textContent(title).trim() : ''))
+  let language = element.attributes.get('data-language')
+  return codeFence(textContent(code), fenceInfo(title ? textContent(title).trim() : '', language || undefined))
 }
 
 /** The command for each package manager under its tabs, each a bash fence of its own, since a reader runs one of them. */

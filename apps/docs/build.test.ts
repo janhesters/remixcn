@@ -247,7 +247,11 @@ describe('the site build', () => {
     let main = /<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? ''
 
     assert.match(main, /<h1\b[^>]*>shadcn components for Remix V3<\/h1>/)
-    assert.ok(main.indexOf('npx remixcn init\nnpx remixcn add button') > main.indexOf('</h1>'))
+    // The commands' colored pieces are spans, so they read from the text the page shows.
+    let shown = main.replace(/<[^>]*>/g, '')
+    assert.ok(
+      shown.indexOf('npx remixcn init\nnpx remixcn add button') > shown.indexOf('shadcn components for Remix V3'),
+    )
     let links = [...main.matchAll(/<a\s[^>]*?\bhref="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map(([, link, text]) => [
       text,
       link,
@@ -312,9 +316,10 @@ describe('the site build', () => {
   it('frames every block on its category page, with its add command and the source of each of its files', () => {
     for (let category of blockCategories) {
       let html = read(staticFilePath(href(category.path), basePath))
+      let shown = html.replace(/<[^>]*>/g, '')
       for (let block of category.blocks) {
         assert.match(html, new RegExp(`<iframe src="${block.preview}" title="${block.title} preview"`))
-        assert.ok(html.includes(block.command), `${block.name} lacks its add command`)
+        assert.ok(shown.includes(block.command), `${block.name} lacks its add command`)
         for (let file of block.files) assert.ok(html.includes(file.installsTo), `${file.path} lacks its source`)
       }
     }

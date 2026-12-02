@@ -25,14 +25,12 @@ import {
   CodeBlockContent,
   CodeBlockHeader,
   CodeBlockTitle,
-  splitCodeLines,
-  splitTokenLines,
 } from '../../../registry/ui/code-block.tsx'
-import type { CodeBlockToken } from '../../../registry/ui/code-block.tsx'
 import { ExampleGuard } from './public/example-guard.tsx'
-import { highlight } from './public/highlight.ts'
+import { isPlain, languageOf, tokenize } from './public/highlight.ts'
+import type { Language } from './public/highlight.ts'
 import { MethodTabs } from './public/install-tabs.tsx'
-import { CopyShownCode, SourcePane } from './public/source-pane.tsx'
+import { CopyShownCode, SourcePane, ToneText, toneLines, toneNodes, toneRule } from './public/source-pane.tsx'
 import { href } from './site.ts'
 import { readExample } from './source.ts'
 
@@ -545,9 +543,17 @@ export function A(handle: Handle<{ to?: string; href?: string; children?: RemixN
   )
 }
 
-/** Code to read and copy, such as a command or a usage snippet. */
-export function Snippet(handle: Handle<{ title: string; code: string; label: string }>) {
-  return () => <SourcePane title={handle.props.title} code={handle.props.code} label={handle.props.label} />
+/**
+ * Code to read and copy, such as a command or a usage snippet, colored by
+ * its language: the title's, such as a file's extension or Terminal for
+ * shell commands, unless `language` names another, as for a command's JSON
+ * output.
+ */
+export function Snippet(handle: Handle<{ title: string; code: string; label: string; language?: Language }>) {
+  return () => {
+    let { title, code, label, language = languageOf(title) } = handle.props
+    return <CodePane title={title} code={code} label={label} language={language} />
+  }
 }
 
 export interface ExampleProps {
@@ -582,22 +588,15 @@ export interface ExampleProps {
 
 const peekLines = 6
 
-/** The first lines of the source, colored when it's TypeScript, for the closed View Code toggle. */
-function Peek(handle: Handle<{ code: string; highlighted: boolean }>) {
+/** The first lines of the source, colored, for the closed View Code toggle. */
+function Peek(handle: Handle<{ code: string; language: Language }>) {
   return () => {
-    let { code, highlighted } = handle.props
-    let lines = highlighted
-      ? splitTokenLines(highlight(code))
-      : splitCodeLines(code).map((line) => [{ text: line } as CodeBlockToken])
+    let { code, language } = handle.props
     return (
-      <pre aria-hidden="true" data-docs-code-peek="" mix={styles.peek}>
-        {lines.slice(0, peekLines).map((line, index) => (
+      <pre aria-hidden="true" data-docs-code-peek="" mix={[styles.peek, toneRule]}>
+        {toneLines(code.split('\n', peekLines).join('\n'), language).map((line, index) => (
           <span key={index}>
-            {line.map((token, at) => (
-              <span key={at} style={token.color ? { color: token.color } : undefined}>
-                {token.text}
-              </span>
-            ))}
+            {toneNodes(line)}
             {'\n'}
           </span>
         ))}
@@ -613,31 +612,57 @@ interface SourceDisclosureProps {
   code: string
   /** What the copy button copies, for its name, such as "the ButtonForm source". */
   label: string
-  /** Colors TypeScript and JSX, and numbers the lines. */
-  highlighted?: boolean
+  language: Language
+  /**
+   * Numbers the lines and colors them on the server, as an example's source.
+   * Without it, the source is a file that renders as text and is colored in
+   * the browser once it's opened, so a page of long files stays small.
+   */
+  numbered?: boolean
 }
 
 // Long code scrolls inside the pane, as in SourcePane, so the page keeps its place.
-const textContent = css({ maxHeight: '24rem' })
+const paneContent = css({ maxHeight: '24rem' })
+
+export interface CodePaneProps {
+  /** The pane's title, such as a file's path, or Terminal for shell commands. */
+  title: string
+  /** The text it shows and copies, exactly. */
+  code: string
+  /** What the copy button copies, for its name, such as "the source of app/ui/button.tsx". */
+  label: string
+  language: Language
+  /**
+   * Leaves the code as text on the server, and colors it in the browser
+   * once it shows, for a long file behind a disclosure.
+   */
+  colorOnOpen?: boolean
+}
 
 /**
- * Plain source the server renders as text, with a copy button that copies
- * the text it shows. The page carries the code once, where a SourcePane also
- * carries it in its props.
+ * Source the server renders, colored by its language, with a copy button
+ * that copies the text it shows. The page carries the code once, where a
+ * SourcePane also carries it in its props. Text, such as a command's
+ * output, stays plain.
  */
-function TextPane(handle: Handle<{ title: string; code: string; label: string }>) {
+export function CodePane(handle: Handle<CodePaneProps>) {
   return () => {
-    let { title, code, label } = handle.props
+    let { title, code, label, language, colorOnOpen = false } = handle.props
+    let plain = isPlain(language)
     return (
-      <CodeBlock data-docs-source="">
+      <CodeBlock data-docs-source="" data-language={language}>
         <CodeBlockHeader>
           <CodeBlockTitle>{title}</CodeBlockTitle>
           <CodeBlockActions>
             <CopyShownCode label={label} />
           </CodeBlockActions>
         </CodeBlockHeader>
-        <CodeBlockContent aria-label={title} mix={textContent}>
-          {code}
+        <CodeBlockContent
+          aria-label={title}
+          data-docs-highlight={colorOnOpen && !plain ? language : undefined}
+          mix={[paneContent, toneRule]}
+        >
+          {colorOnOpen || plain ? code : <ToneText tokens={tokenize(code, language)} />}
         </CodeBlockContent>
       </CodeBlock>
     )
@@ -651,21 +676,21 @@ function TextPane(handle: Handle<{ title: string; code: string; label: string }>
  */
 function SourceDisclosure(handle: Handle<SourceDisclosureProps>) {
   return () => {
-    let { title, code, label, highlighted = false } = handle.props
+    let { title, code, label, language, numbered = false } = handle.props
     return (
       <details data-docs-code="" mix={styles.source}>
         <summary data-docs-code-toggle="" mix={[styles.toggle, styles.focus]}>
-          <Peek code={code} highlighted={highlighted} />
+          <Peek code={code} language={language} />
           <span data-docs-code-label="" mix={styles.label}>
             <span mix={styles.showLabel}>View Code</span>
             <span mix={styles.hideLabel}>Hide Code</span>
             <span mix={styles.hidden}> for {title}</span>
           </span>
         </summary>
-        {highlighted ? (
-          <SourcePane title={title} code={code} label={label} highlighted />
+        {numbered ? (
+          <SourcePane title={title} code={code} label={label} language={language} />
         ) : (
-          <TextPane title={title} code={code} label={label} />
+          <CodePane title={title} code={code} label={label} language={language} colorOnOpen />
         )}
       </details>
     )
@@ -686,7 +711,7 @@ export function FileSource(handle: Handle<{ path: string; code: string }>) {
         <p mix={fileStyles.path}>
           <Code>{path}</Code>
         </p>
-        <SourceDisclosure title={path} code={code} label={`the source of ${path}`} />
+        <SourceDisclosure title={path} code={code} label={`the source of ${path}`} language={languageOf(path)} />
       </div>
     )
   }
@@ -696,7 +721,15 @@ export function FileSource(handle: Handle<{ path: string; code: string }>) {
 function ExampleSource(handle: Handle<{ file: string; name: string }>) {
   return () => {
     let { file, name } = handle.props
-    return <SourceDisclosure title={name} code={readExample(file, name)} label={`the ${name} source`} highlighted />
+    return (
+      <SourceDisclosure
+        title={name}
+        code={readExample(file, name)}
+        label={`the ${name} source`}
+        language="tsx"
+        numbered
+      />
+    )
   }
 }
 
