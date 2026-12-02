@@ -2,6 +2,7 @@
 // previous and next links the layout builds from them.
 import { page as accessibility } from './content/accessibility.tsx'
 import { aiElementPages, page as aiElements } from './content/ai-elements.tsx'
+import { blockCategoryPages, page as blocks } from './content/blocks.tsx'
 import { page as browserSupport } from './content/browser-support.tsx'
 import { page as cli } from './content/cli.tsx'
 import { componentPages, page as components } from './content/components.tsx'
@@ -36,6 +37,8 @@ export const pages: DocsPage[] = [
   ...componentPages,
   aiElements,
   ...aiElementPages,
+  blocks,
+  ...blockCategoryPages,
   registry,
   registryExamples,
   registryFaq,
@@ -52,8 +55,9 @@ export const pages: DocsPage[] = [
  * getting-started guides: the right-to-left guide, which shadcn/ui keeps out of
  * its sections, and the ones only RemixCN has, then the project's pages. AI
  * Elements' index sits in Sections beside Components, and its patterns follow
- * the components. The registry's examples and FAQ follow its guide, as
- * shadcn/ui's Registry section orders them. Every page but home appears once.
+ * the components. Blocks follow the patterns, one entry per category that
+ * ships. The registry's examples and FAQ follow its guide, as shadcn/ui's
+ * Registry section orders them. Every page but home appears once.
  */
 export const navigationGroups: Array<{ title: string; pages: DocsPage[] }> = [
   {
@@ -62,6 +66,7 @@ export const navigationGroups: Array<{ title: string; pages: DocsPage[] }> = [
       introduction,
       components,
       aiElements,
+      blocks,
       installation,
       theming,
       cli,
@@ -73,6 +78,7 @@ export const navigationGroups: Array<{ title: string; pages: DocsPage[] }> = [
   },
   { title: 'Components', pages: componentPages },
   { title: 'AI Elements', pages: aiElementPages },
+  { title: 'Blocks', pages: blockCategoryPages },
   { title: 'Get Started', pages: [rtl, remixComponents, browserSupport, accessibility] },
   { title: 'Project', pages: [contributing, licenses] },
 ]

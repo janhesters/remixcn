@@ -28,7 +28,8 @@ describe("the site's machine-readable files", () => {
       }
     }
     assert.ok(text.includes(registryIndexUrl))
-    let aiElements = text.slice(text.indexOf('\n## AI Elements\n'), text.indexOf('\n## Get Started\n'))
+    let aiElementsStart = text.indexOf('\n## AI Elements\n')
+    let aiElements = text.slice(aiElementsStart, text.indexOf('\n## ', aiElementsStart + 1))
     assert.ok(
       aiElements.startsWith(`\n## AI Elements\n\n- [AI Message](${canonicalUrl('docs/ai-elements/ai-message/')})`),
     )

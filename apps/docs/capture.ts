@@ -20,11 +20,14 @@
 // and the CLI, MCP and registry guides. Then the AI Elements section: its
 // index in both themes and widths, the Chat page and its demo after a reply,
 // a selected file in the File Tree, Prompt Input without JavaScript, AI
-// Message at 320px with text at 200%, and the search finding a pattern. Last,
-// Copy Page beside the title in both themes, its menu open on a wide screen
-// and its popover on a narrow one, a copy that worked and one the browser
-// refused, and a Markdown file as the browser shows it. It builds the site
-// into dist/site first and reads it back as GitHub Pages would serve
+// Message at 320px with text at 200%, and the search finding a pattern. Then
+// the Blocks section: the Sidebar collection on a wide and a narrow screen in
+// both themes, a block at a phone's width with its source open, a block's
+// preview page, and the collection without JavaScript. Last, Copy Page beside
+// the title in both themes, its menu open on a wide screen and its popover on
+// a narrow one, a copy that worked and one the browser refused, and a
+// Markdown file as the browser shows it. It builds the site into dist/site
+// first and reads it back as GitHub Pages would serve
 // it. Run `bun run capture:site`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -75,6 +78,18 @@ async function viewCode(page: Page, name: string) {
   let example = page.locator(`[data-docs-example="${name}"]`)
   await example.locator('summary[data-docs-code-toggle]').click()
   await example.locator('[data-docs-source]').waitFor()
+}
+
+const blocks = href('blocks/sidebar/')
+
+/** Scrolls to a block and waits until the page in its frame hydrated. */
+function showBlock(name: string) {
+  return async (page: Page) => {
+    let block = page.locator(`[data-docs-block="${name}"]`)
+    await block.scrollIntoViewIfNeeded()
+    await page.evaluate((target) => document.getElementById(target)?.scrollIntoView(), name)
+    await block.locator('iframe').contentFrame().locator('html[data-ready]').waitFor({ state: 'attached' })
+  }
 }
 
 async function openMenu(page: Page) {
@@ -461,6 +476,51 @@ const shots: Shot[] = [
   { name: 'theming-desktop-light', path: href('docs/theming/'), width: desktop, colorScheme: 'light' },
   { name: 'remix-components-narrow-light', path: href('docs/remix-components/'), width: narrow, colorScheme: 'light' },
   { name: 'browser-support-desktop-dark', path: href('docs/browser-support/'), width: desktop, colorScheme: 'dark' },
+  ...(['light', 'dark'] as const).flatMap((colorScheme) => [
+    { name: `blocks-desktop-${colorScheme}`, path: href('blocks/'), width: desktop, colorScheme },
+    {
+      name: `blocks-sidebar-07-desktop-${colorScheme}`,
+      path: blocks,
+      width: desktop,
+      colorScheme,
+      prepare: showBlock('sidebar-07'),
+    },
+    {
+      name: `blocks-sidebar-07-narrow-${colorScheme}`,
+      path: blocks,
+      width: narrow,
+      colorScheme,
+      prepare: showBlock('sidebar-07'),
+    },
+  ]),
+  {
+    name: 'blocks-phone-width-and-source-light',
+    path: blocks,
+    width: desktop,
+    colorScheme: 'light',
+    async prepare(page) {
+      await showBlock('sidebar-03')(page)
+      let block = page.locator('[data-docs-block="sidebar-03"]')
+      await block.getByRole('button', { name: 'Phone' }).click()
+      await block.getByText(/^Source: \d+ files$/).click()
+      await page.evaluate(() => document.getElementById('sidebar-03')?.scrollIntoView())
+      await page.mouse.wheel(0, 120)
+    },
+  },
+  {
+    name: 'blocks-preview-page-sidebar-15-dark',
+    path: href('blocks/view/sidebar-15/'),
+    width: desktop,
+    colorScheme: 'dark',
+  },
+  {
+    name: 'blocks-without-javascript-narrow-light',
+    path: blocks,
+    width: narrow,
+    colorScheme: 'light',
+    javaScript: false,
+    prepare: scrollTo('#sidebar-01'),
+  },
   {
     name: 'example-without-javascript-light',
     path: button,

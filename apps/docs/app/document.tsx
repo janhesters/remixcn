@@ -11,6 +11,7 @@ import type { ImportMapData } from 'remix/component/server'
 
 import { themeScript } from '../../../registry/lib/theme-keeper.ts'
 
+import { blockToday } from './blocks.ts'
 import type { DocsPage } from './page.ts'
 import { crumbsFor, navigation, neighborsFor, searchEntries } from './pages.ts'
 import type { Neighbors } from './pages.ts'
@@ -27,6 +28,9 @@ export interface ScriptEntry {
   importMap: ImportMapData
   preloads: readonly string[]
 }
+
+/** A block's Page export. A block with a calendar takes today. */
+export type BlockPage = (handle: Handle<{ today?: string }>) => () => RemixNode
 
 export interface SiteAssets {
   /** theme.css first, so its @layer statement orders the layers, then the site's own. */
@@ -131,6 +135,7 @@ const headerLinks = [
   { title: 'Home', href: href() },
   { title: 'Docs', href: href('docs/') },
   { title: 'Components', href: href('docs/components/') },
+  { title: 'Blocks', href: href('blocks/') },
 ]
 
 interface LayoutProps {
@@ -146,6 +151,8 @@ interface LayoutProps {
   copy?: CopyPageProps
   /** Leaves the heading, the summary and the table of contents to the page's content. */
   landing?: boolean
+  /** Gives the content the whole width, without the table of contents. */
+  wide?: boolean
   children?: RemixNode
 }
 
@@ -160,6 +167,7 @@ function Layout(handle: Handle<LayoutProps>) {
       neighbors = {},
       copy,
       landing = false,
+      wide = false,
       children,
     } = handle.props
     let paged = neighbors.previous !== undefined || neighbors.next !== undefined
@@ -191,9 +199,9 @@ function Layout(handle: Handle<LayoutProps>) {
               {landing ? (
                 <div data-docs-landing="">{children}</div>
               ) : (
-                <div data-docs-page="">
+                <div data-docs-page="" data-docs-wide={wide ? '' : undefined}>
                   <PageHeader crumbs={crumbs} title={title} summary={summary} actions={actions} />
-                  <TableOfContents sections={sections} />
+                  {wide ? null : <TableOfContents sections={sections} />}
                   <div data-docs-content="">{children}</div>
                   {paged ? <FooterPager {...neighbors} /> : null}
                 </div>
@@ -229,10 +237,40 @@ export function DocsDocument(handle: Handle<{ page: DocsPage; assets: SiteAssets
           neighbors={page.landing ? undefined : neighborsFor(href(page.path))}
           copy={page.landing ? undefined : { markdown: markdownHref(page.path), url: canonicalUrl(page.path) }}
           landing={page.landing}
+          wide={page.wide}
         >
           <Content />
         </Layout>
       </Document>
+    )
+  }
+}
+
+/** A block's preview page: the block alone, as an app would render it, in the reader's theme. Search engines skip it. */
+export function BlockViewDocument(handle: Handle<{ title: string; Page: BlockPage; assets: SiteAssets }>) {
+  return () => {
+    let { title, Page, assets } = handle.props
+
+    return (
+      <html lang="en">
+        <head>
+          <meta charset="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="color-scheme" content="light dark" />
+          <title>{pageTitle(`${title} preview`)}</title>
+          <meta name="robots" content="noindex" />
+          <script innerHTML={unsafeHTML(themeScript)} />
+          <link rel="stylesheet" href={assets.stylesheets[0]} />
+          <ImportMap value={assets.script.importMap} />
+          {assets.script.preloads.map((preload) => (
+            <link key={preload} rel="modulepreload" href={preload} />
+          ))}
+          <script type="module" src={assets.script.href}></script>
+        </head>
+        <body>
+          <Page today={blockToday} />
+        </body>
+      </html>
     )
   }
 }
