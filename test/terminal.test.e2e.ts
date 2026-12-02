@@ -1,3 +1,4 @@
+import type { BrowserContext, BrowserContextOptions } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
@@ -13,6 +14,10 @@ async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
   t.after(() => void examples.close())
 
   let server = await createTestServer(examples.fetch)
+  // Cleanups run in the order they're registered, and the server's close waits for every request a context still
+  // holds, so a context the test opens closes first. In CI, the no-JavaScript test stalled in that close (#93, #198).
+  let contexts: BrowserContext[] = []
+  t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = await t.serve(server)
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   if (clock) {
@@ -21,7 +26,15 @@ async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
   }
   await page.goto('/')
   if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server }
+  async function newContext(options: BrowserContextOptions) {
+    let context = await page
+      .context()
+      .browser()!
+      .newContext({ baseURL: server.baseUrl, ...options })
+    contexts.push(context)
+    return context
+  }
+  return { page, server, newContext }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -216,14 +229,12 @@ describe('Terminal and Test Results examples', () => {
   })
 
   it('render the first state on the server, keep it through hydration, and read without JavaScript', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
+    let { page, server, newContext } = await open(t, { hydrate: false })
     let before = await states(page)
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     assert.deepEqual(await states(page), before)
 
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let staticPage = await context.newPage()
+    let staticPage = await (await newContext({ javaScriptEnabled: false })).newPage()
     await staticPage.goto('/')
 
     let terminal = example(staticPage, 'Terminal demo')
