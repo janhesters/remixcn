@@ -1,0 +1,317 @@
+// Drives the Sidebar blocks on the fixture's pages, as an app would serve
+// them: every block on wide and narrow windows in both themes, the narrow
+// sheet and the focus it gives back, collapsing with the trigger and the
+// keyboard shortcut, nested menus and dropdown menus from the keyboard, each
+// block's own interactions, and the server's HTML without JavaScript.
+import * as assert from 'remix/assert'
+import { createTestServer } from 'remix/node-fetch-server/test'
+import { afterAll, describe, it } from 'remix/test'
+import type { TestContext } from 'remix/test'
+
+import { findAccessibilityViolations } from './accessibility.ts'
+import { blocks } from './fixtures/blocks/page.tsx'
+import { createBlockExamples } from './fixtures/blocks/server.tsx'
+
+interface OpenOptions {
+  javaScript?: boolean
+  width?: number
+}
+
+/**
+ * The file's one fixture server, made on its first use. Its asset server
+ * compiles each block's modules once, so the file's tests don't each compile
+ * all 16 blocks again, which cost about a quarter of the file's time.
+ */
+let shared: ReturnType<typeof createBlockExamples> | undefined
+
+/**
+ * Opens the fixture at a block and waits until it hydrated. The navigation
+ * waits for the document only, and hydration gets its own limit, as in
+ * test/sidebar.test.e2e.ts.
+ */
+async function open(t: TestContext, path: string, { javaScript = true, width = 1280 }: OpenOptions = {}) {
+  let examples = await (shared ??= createBlockExamples())
+
+  let server = await createTestServer(examples.fetch)
+  let page = await t.serve(server)
+  if (!javaScript) {
+    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+    t.after(() => context.close())
+    page = await context.newPage()
+  }
+  let errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.setViewportSize({ width, height: 720 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await visit(page, path, javaScript)
+  t.after(() => assert.deepEqual(errors, []))
+  return page
+}
+
+type Page = Awaited<ReturnType<typeof open>>
+
+async function visit(page: Page, path: string, javaScript = true) {
+  await page.goto(path, { waitUntil: 'domcontentloaded' })
+  if (javaScript) await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+}
+
+const sidebar = '[data-slot="sidebar"]'
+
+/** The trigger the page shows, in its header or its inset. */
+function trigger(page: Page) {
+  return page.locator('[data-slot="sidebar-trigger"]:visible').first()
+}
+
+/** The collapsible sidebar's state: the first sidebar that has one. */
+function state(page: Page) {
+  return page.locator(`${sidebar}[data-state]`).first().getAttribute('data-state')
+}
+
+async function isFocused(locator: ReturnType<Page['locator']>) {
+  return locator.evaluate((element) => element === document.activeElement)
+}
+
+async function waitForFocus(locator: ReturnType<Page['locator']>) {
+  await locator.evaluate(
+    (element) =>
+      new Promise<void>((resolve, reject) => {
+        let started = performance.now()
+        let check = () => {
+          if (element === document.activeElement) resolve()
+          else if (performance.now() - started > 5_000) reject(new Error('It never took focus'))
+          else requestAnimationFrame(check)
+        }
+        check()
+      }),
+  )
+}
+
+// Sidebar 13 is a sidebar inside a dialog, which no trigger opens.
+const triggered = blocks.filter((block) => block.name !== 'sidebar-13')
+
+describe('the Sidebar blocks', () => {
+  afterAll(async () => {
+    await (await shared)?.close()
+  })
+
+  // One test per block, so each stays well within the runner's 60-second limit on a slow machine. The theme
+  // is only data-theme on <html>, as the fixture's ?theme= sets it, so each width loads once and flips it.
+  for (let block of blocks) {
+    it(`renders ${block.title} at 1280px and 390px in both themes, without an error or an accessibility violation`, async (t) => {
+      let page = await open(t, `/${block.name}`)
+      let found: string[] = []
+      for (let width of [1280, 390]) {
+        if (width !== 1280) {
+          await page.setViewportSize({ width, height: 720 })
+          await visit(page, `/${block.name}`)
+        }
+        let shown = await page.locator(`${sidebar}:visible`).count()
+        // Narrow, every sidebar waits behind its trigger, apart from Sidebar 13's, which its dialog hides.
+        if (width === 1280) assert.ok(shown > 0, `${block.name} shows a sidebar at ${width}px`)
+        else assert.equal(shown, 0, `${block.name} hides its sidebar at ${width}px`)
+        for (let theme of ['light', 'dark']) {
+          await page.evaluate((value) => document.documentElement.setAttribute('data-theme', value), theme)
+          for (let violation of await findAccessibilityViolations(page)) found.push(`${width}px ${theme}: ${violation}`)
+        }
+      }
+      assert.deepEqual(found, [])
+    })
+  }
+
+  it('opens every sidebar as a sheet on a narrow window, and gives focus back to its trigger when Escape closes it', async (t) => {
+    let page = await open(t, `/${triggered[0]!.name}`, { width: 390 })
+    for (let block of triggered) {
+      await visit(page, `/${block.name}`)
+      let button = trigger(page)
+      await button.click()
+      let sheet = page.getByRole('dialog')
+      await sheet.waitFor()
+      assert.equal(await sheet.getAttribute('data-slot'), 'sidebar', `${block.name} shows its sidebar in the sheet`)
+      await page.keyboard.press('Escape')
+      await sheet.waitFor({ state: 'hidden' })
+      await waitForFocus(button)
+    }
+  })
+
+  it('collapses and expands every sidebar with its trigger and Ctrl+B on a wide window', async (t) => {
+    let page = await open(t, `/${triggered[0]!.name}`)
+    for (let block of triggered) {
+      await visit(page, `/${block.name}`)
+      assert.equal(await state(page), 'expanded', block.name)
+      await trigger(page).focus()
+      await page.keyboard.press('Enter')
+      await page.locator(`${sidebar}[data-state="collapsed"]`).first().waitFor({ state: 'attached' })
+      await page.keyboard.press('ControlOrMeta+b')
+      await page.locator(`${sidebar}[data-state="expanded"]`).first().waitFor({ state: 'attached' })
+    }
+  })
+
+  it('collapses Sidebar 07 to its icons, whose names show as tooltips', async (t) => {
+    let page = await open(t, '/sidebar-07')
+    await page.getByRole('main').getByRole('button', { name: 'Toggle Sidebar' }).click()
+    let collapsed = page.locator(`${sidebar}[data-state="collapsed"][data-collapsible="icon"]`)
+    await collapsed.waitFor({ state: 'attached' })
+    assert.ok(await collapsed.locator('summary', { hasText: 'Playground' }).isVisible())
+    let box = await collapsed.locator('[data-slot="sidebar-container"]').boundingBox()
+    assert.ok(box && box.width < 80, `the icon column is ${box?.width}px wide`)
+  })
+
+  it('opens nested menus from the keyboard, in Sidebar 07, 08 and the file tree of Sidebar 11', async (t) => {
+    let page = await open(t, '/sidebar-07')
+    let models = page.locator('summary', { hasText: 'Models' })
+    await models.focus()
+    await page.keyboard.press('Enter')
+    let genesis = page.getByRole('link', { name: 'Genesis' })
+    await genesis.waitFor()
+    await page.keyboard.press('Tab')
+    assert.ok(await isFocused(genesis))
+    await models.focus()
+    await page.keyboard.press('Enter')
+    await genesis.waitFor({ state: 'hidden' })
+
+    await visit(page, '/sidebar-08')
+    let toggle = page.locator('summary', { hasText: 'Models pages' })
+    await toggle.focus()
+    await page.keyboard.press('Space')
+    await page.getByRole('link', { name: 'Genesis' }).waitFor()
+
+    await visit(page, '/sidebar-11')
+    let lib = page.locator('summary', { hasText: /^lib$/ })
+    await lib.focus()
+    await page.keyboard.press('Enter')
+    await page.getByRole('link', { name: 'util.ts' }).waitFor()
+  })
+
+  it('moves through a dropdown menu with the arrow keys, and gives focus back to its trigger', async (t) => {
+    let page = await open(t, '/sidebar-07')
+    let teams = page.getByRole('button', { name: 'Acme Inc Enterprise' })
+    await teams.focus()
+    await page.keyboard.press('Enter')
+    let menu = page.getByRole('menu')
+    await menu.waitFor()
+    await page.keyboard.press('ArrowDown')
+    let focused = () => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '')
+    let first = await focused()
+    await page.keyboard.press('ArrowDown')
+    assert.notEqual(await focused(), first)
+    await page.keyboard.press('Escape')
+    await menu.waitFor({ state: 'hidden' })
+    await waitForFocus(teams)
+
+    let user = page.getByRole('button', { name: 'AM Alex Morgan alex@example.com' })
+    await user.click()
+    await page.getByRole('menuitem', { name: 'Log out' }).waitFor()
+    await page.keyboard.press('Escape')
+    await waitForFocus(user)
+  })
+
+  it('switches the mail folder of Sidebar 09 from its icon column, and filters the unread mail', async (t) => {
+    let page = await open(t, '/sidebar-09')
+    let drafts = page.getByRole('button', { name: 'Drafts' })
+    await drafts.click()
+    await page.getByRole('heading', { level: 2, name: 'Drafts' }).waitFor()
+    assert.equal(await drafts.getAttribute('aria-current'), 'true')
+
+    await page.getByRole('button', { name: 'Inbox' }).click()
+    let inbox = page.getByRole('region', { name: 'Inbox' }).getByRole('link')
+    await inbox.first().waitFor()
+    let all = await inbox.count()
+    await page.getByRole('switch', { name: 'Unreads' }).click()
+    await page.waitForFunction((count) => document.querySelectorAll('[role="region"] a').length < count, all)
+    assert.ok((await inbox.count()) > 0)
+  })
+
+  it('opens the page actions of Sidebar 10 in a popover, and gives focus back to its button', async (t) => {
+    let page = await open(t, '/sidebar-10')
+    let actions = page.getByRole('button', { name: 'Page actions' })
+    await actions.click()
+    let popover = page.getByLabel('Page actions').and(page.locator(':popover-open'))
+    await popover.waitFor()
+    assert.ok(await popover.getByRole('button', { name: 'Copy Link' }).isVisible())
+    await page.keyboard.press('Escape')
+    await popover.waitFor({ state: 'hidden' })
+    await waitForFocus(actions)
+  })
+
+  it('shows the settings of Sidebar 13 in a dialog, with its sidebar only on a wide window', async (t) => {
+    let page = await open(t, '/sidebar-13')
+    let dialog = page.getByRole('dialog', { name: 'Settings' })
+    await dialog.waitFor()
+    let appearance = dialog.getByRole('button', { name: 'Appearance' })
+    await appearance.click()
+    assert.equal(await appearance.getAttribute('aria-current'), 'true')
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+    await page.getByRole('button', { name: 'Open Dialog' }).click()
+    await dialog.waitFor()
+
+    await page.setViewportSize({ width: 390, height: 720 })
+    await page.waitForFunction(() => {
+      let nav = document.querySelector('dialog [data-slot="sidebar"]')
+      return nav && getComputedStyle(nav).display === 'none'
+    })
+  })
+
+  it('puts the sidebar of Sidebar 14 on the right, and of Sidebar 15 on both sides from 64rem', async (t) => {
+    let page = await open(t, '/sidebar-14')
+    let box = await page.locator(`${sidebar} [data-slot="sidebar-container"]`).boundingBox()
+    assert.ok(box && box.x > 640, `the sidebar starts at ${box?.x}px`)
+
+    await visit(page, '/sidebar-15')
+    assert.equal(await page.locator(`${sidebar}:visible`).count(), 2)
+    await page.setViewportSize({ width: 900, height: 720 })
+    await page.waitForFunction(
+      (selector) => [...document.querySelectorAll(selector)].filter((node) => node.checkVisibility()).length === 1,
+      sidebar,
+    )
+  })
+
+  it('keeps the sidebar of Sidebar 16 below its header, which stays at the top while the page scrolls', async (t) => {
+    let page = await open(t, '/sidebar-16')
+    let header = await page.locator('header').first().boundingBox()
+    let column = await page.locator(`${sidebar} [data-slot="sidebar-container"]`).boundingBox()
+    assert.ok(header && column)
+    assert.ok(column.y >= header.y + header.height - 1, `the sidebar starts at ${column.y}px, under ${header.height}px`)
+
+    // Narrow, the sidebar moves into its sheet, which can reset the scroll, so the page scrolls once it settled.
+    await page.setViewportSize({ width: 390, height: 720 })
+    await page.locator(`${sidebar}[data-mobile="true"]`).waitFor({ state: 'attached' })
+    await page.locator(`${sidebar} [data-slot="sidebar-container"]`).waitFor({ state: 'detached' })
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    await page.evaluate(() => window.scrollTo(0, 400))
+    await page.waitForFunction(() => window.scrollY >= 400)
+    assert.equal((await page.locator('header').first().boundingBox())?.y, 0)
+  })
+
+  it('keeps the newsletter of Sidebar 06 on the page, and sends nothing before its script runs or without it', async (t) => {
+    let page = await open(t, '/sidebar-06')
+    let posts: string[] = []
+    page.on('request', (request) => {
+      if (request.method() !== 'GET') posts.push(`${request.method()} ${request.url()}`)
+    })
+    await page.getByRole('textbox', { name: 'Email' }).fill('reader@example.com')
+    await page.getByRole('button', { name: 'Subscribe' }).click()
+    await page.getByRole('status').getByText("Thanks! We'd send the news to reader@example.com.").waitFor()
+
+    let still = await open(t, '/sidebar-06', { javaScript: false })
+    still.on('request', (request) => {
+      if (request.method() !== 'GET') posts.push(`${request.method()} ${request.url()}`)
+    })
+    let subscribe = still.getByRole('button', { name: 'Subscribe' })
+    assert.ok(await subscribe.isDisabled(), 'the button waits for the script')
+    let email = still.getByRole('textbox', { name: 'Email' })
+    await email.fill('reader@example.com')
+    await email.press('Enter')
+    await subscribe.click({ force: true })
+    // A submission would have started its request by now; the next visit shows none came before it.
+    await visit(still, '/sidebar-07', false)
+    assert.deepEqual(posts, [])
+  })
+
+  it('shows the sidebar and opens nested menus without JavaScript', async (t) => {
+    let page = await open(t, '/sidebar-07', { javaScript: false })
+    assert.ok(await page.locator(sidebar).first().isVisible())
+    await page.locator('summary', { hasText: 'Models' }).click()
+    assert.ok(await page.getByRole('link', { name: 'Genesis' }).isVisible())
+  })
+})

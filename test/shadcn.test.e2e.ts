@@ -170,11 +170,11 @@ describe("shadcn's CLI", () => {
   }
 
   /**
-   * Checks that the app holds exactly the files of `payloads`, each where its
-   * target says and as the registry serves it, and that each imports only
-   * remix/component and installed files.
+   * Checks that the app holds exactly the files of `payloads` and its `own`
+   * files, each installed one where its target says and as the registry
+   * serves it, and that each imports only remix/component and installed files.
    */
-  function checkInstalled(app: string, payloads: Map<string, Payload>) {
+  function checkInstalled(app: string, payloads: Map<string, Payload>, own: string[] = []) {
     let expected = new Map<string, string>()
     for (let payload of payloads.values()) {
       for (let file of payload.files) {
@@ -184,7 +184,7 @@ describe("shadcn's CLI", () => {
       }
     }
 
-    assert.deepEqual(filesUnder(app, 'app/ui'), [...expected.keys()].sort())
+    assert.deepEqual(filesUnder(app, 'app/ui'), [...expected.keys(), ...own].sort())
     for (let [path, content] of expected) {
       let installed = readFileSync(join(app, path), 'utf8')
       assert.equal(installed, content, path)
@@ -428,6 +428,86 @@ export function InstalledPage() {
 
         for (let file of [themePath, ...filesUnder(app, 'app/ui').filter((path) => /\.tsx?$/.test(path))]) {
           assert.ok(requested.has(file), `${file} was not requested:\n${[...requested].join('\n')}`)
+        }
+        assert.deepEqual(failures, [])
+      },
+    )
+  }
+
+  for (let form of ['namespaced', 'url'] as const) {
+    it(
+      `adds every block together by its ${form === 'url' ? 'URL' : 'name'}, beside the app's own files, and renders each`,
+      { timeout: 240_000 },
+      async (t) => {
+        let catalog = JSON.parse(readFileSync(join(root, 'registry/catalog.json'), 'utf8'))
+        let blocks: Array<{ name: string; title: string; files: string[] }> = catalog.blocks.items
+        let app = createApp('blocks', form)
+
+        // An app's own files where a block could land: its own sidebar, as shadcn's blocks name theirs, and its own block.
+        let own = {
+          'app/ui/public/components/app-sidebar.tsx': 'export const AppSidebar = "the app\'s own"\n',
+          'app/ui/public/components/blocks/sidebar-99/page.tsx': 'export const Page = "the app\'s own"\n',
+        }
+        for (let [path, content] of Object.entries(own)) {
+          mkdirSync(join(app, dirname(path)), { recursive: true })
+          writeFileSync(join(app, path), content)
+        }
+
+        let addresses = await add(
+          app,
+          form,
+          blocks.map((block) => block.name),
+        )
+        for (let [path, content] of Object.entries(own))
+          assert.equal(readFileSync(join(app, path), 'utf8'), content, path)
+
+        let payloads = await closure(
+          form === 'url' ? addresses : blocks.map((block) => `${origin}r/${block.name}.json`),
+        )
+        for (let block of blocks) {
+          let payload = payloads.get(block.name)
+          assert.ok(payload, `${block.name} wasn't installed`)
+          assert.deepEqual(
+            payload.files.map((file) => [file.path, file.type, file.target]),
+            block.files.map((path) => [path, 'registry:component', `@components/${path.slice('registry/'.length)}`]),
+          )
+          for (let dependency of payload.registryDependencies ?? []) {
+            assert.ok(payloads.has(dependency.slice(`${origin}r/`.length, -'.json'.length)), dependency)
+          }
+        }
+        checkInstalled(app, payloads, Object.keys(own))
+
+        // One typecheck, once every block has its route, covers the installed files and the routes alike.
+        for (let block of blocks) {
+          let id = block.name.replace('-', '')
+          // A block with a calendar takes today, so its month stays the same.
+          let today = /\btoday\?: CivilDate\b/.test(readFileSync(join(root, block.files[0]!), 'utf8'))
+          addRoute(
+            app,
+            `import { assets } from './assets.ts'
+import { Document } from './document.tsx'
+import { Page } from './ui/public/components/blocks/${block.name}/page.tsx'
+
+const themeHref = await assets.getHref('${themePath}')
+
+export function InstalledPage() {
+  return () => (
+    <Document title="${block.title}" head={<link rel="stylesheet" href={themeHref} />}>
+      <Page${today ? ' today="2026-10-08"' : ''} />
+    </Document>
+  )
+}
+`,
+            id,
+          )
+        }
+        typecheck(app)
+
+        let { page, failures, visit } = await serveInstalled(t, app)
+        await page.setViewportSize({ width: 1280, height: 720 })
+        for (let block of blocks) {
+          await visit(`/${block.name.replace('-', '')}`, 60_000)
+          assert.ok(await page.locator('[data-slot="sidebar"]').first().isVisible(), `${block.name} shows its sidebar`)
         }
         assert.deepEqual(failures, [])
       },
