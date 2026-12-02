@@ -40,6 +40,15 @@ function mount(t: TestContext, node: RemixNode) {
 
 const frames = () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)))
 
+/** Waits until the check holds, reading it every 10ms, and fails after 5 seconds. */
+async function until(check: () => boolean, what: string) {
+  let end = performance.now() + 5_000
+  while (!check()) {
+    if (performance.now() > end) throw new Error(`Timed out: ${what}`)
+    await new Promise((resolve) => setTimeout(resolve, 10))
+  }
+}
+
 function rowIds(container: HTMLElement) {
   return [...container.querySelectorAll('tr[data-row-id]')].map((row) => row.getAttribute('data-row-id'))
 }
@@ -674,8 +683,8 @@ describe('Data Table in the browser', () => {
     assert.equal(text(container, 'data-table-selection'), '2 of 12 row(s) selected.')
 
     type(container.querySelector<HTMLInputElement>('input[type="search"]')!, 'user01')
-    await new Promise((resolve) => setTimeout(resolve, 60))
-    assert.deepEqual(rowIds(container), ['p1'])
+    await until(() => rowIds(container).join() === 'p1', 'the server answers with the filtered rows')
+    assert.equal(container.querySelector('table')!.hasAttribute('aria-busy'), false)
     assert.equal(
       text(container, 'data-table-selection'),
       '1 of 1 row(s) selected.1 selected row(s) hidden by the filter.',
@@ -683,7 +692,11 @@ describe('Data Table in the browser', () => {
   })
 
   it('shows server results, marks itself busy while it waits, and stops waiting once it is removed', async (t) => {
-    let { container, cleanup } = render(<DataTableServer rows={many} delay={40} />)
+    // The made-up server answers after a delay the busy state can't outlast
+    // before it's read, also in a Firefox frame that runs few animation frames
+    // (PR #193's Firefox run read no attribute with a 40ms delay).
+    let delay = 1_000
+    let { container, cleanup } = render(<DataTableServer rows={many} delay={delay} />)
     let cleaned = false
     t.after(() => {
       if (!cleaned) cleanup()
@@ -692,16 +705,17 @@ describe('Data Table in the browser', () => {
     assert.deepEqual(rowIds(container), ['p1', 'p2'])
     assert.equal(text(container, 'data-table-page'), 'Page 1 of 6')
 
+    let table = () => container.querySelector('table')!
     container.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!.click()
-    await frames()
-    assert.equal(container.querySelector('table')!.getAttribute('aria-busy'), 'true')
-    await new Promise((resolve) => setTimeout(resolve, 80))
-    assert.equal(container.querySelector('table')!.hasAttribute('aria-busy'), false)
+    await until(() => table().getAttribute('aria-busy') === 'true', 'the table marks itself busy')
+    await until(() => !table().hasAttribute('aria-busy'), 'the table stops being busy')
     assert.deepEqual(rowIds(container), ['p3', 'p4'])
 
     type(container.querySelector<HTMLInputElement>('input[type="search"]')!, 'fail')
-    await new Promise((resolve) => setTimeout(resolve, 80))
-    assert.equal(container.querySelector('[role="alert"]')?.textContent?.includes('failed'), true)
+    await until(
+      () => container.querySelector('[role="alert"]')?.textContent?.includes('failed') === true,
+      'the failure shows',
+    )
 
     let errors: unknown[] = []
     let listener = (event: ErrorEvent) => errors.push(event.error)
@@ -710,7 +724,7 @@ describe('Data Table in the browser', () => {
     type(container.querySelector<HTMLInputElement>('input[type="search"]')!, 'user')
     cleanup()
     cleaned = true
-    await new Promise((resolve) => setTimeout(resolve, 80))
+    await new Promise((resolve) => setTimeout(resolve, delay + 200))
     assert.deepEqual(errors, [])
   })
 })
