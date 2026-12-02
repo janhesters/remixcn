@@ -1,10 +1,12 @@
 import { isBuiltin } from 'node:module'
 import { posix } from 'node:path'
 
+import { homepage } from '../packages/cli/src/homepage.ts'
+
 export { checkImport, findCssImports, findFontFaces, findTailwindDirectives } from '../packages/cli/src/source.ts'
 
 export const seoPhrase = 'shadcn components for Remix V3'
-export const homepage = 'https://remixcn.com/'
+export { homepage }
 export const repositoryUrl = 'git+https://github.com/janhesters/remixcn.git'
 export const requiredKeywords = [
   seoPhrase,
@@ -408,6 +410,8 @@ export function checkCatalog(catalog: Catalog): string[] {
   let byName = new Map<string, CatalogItem>()
   for (let item of items) if (!byName.has(item.name)) byName.set(item.name, item)
   let problems = items.flatMap((item) => checkItem(item, catalog, byName))
+  if (catalog.homepage !== homepage)
+    problems.push(`catalog: homepage must be ${homepage}, the site's one public origin`)
 
   let seen = new Set<string>()
   for (let { name } of items) {

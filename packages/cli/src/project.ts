@@ -5,13 +5,14 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 
 import { CliError } from './errors.ts'
+import { homepage } from './homepage.ts'
 import { checkRegistryUrl } from './network.ts'
 
 export const supportedRemix = '3.3.0'
 export const configVersion = 1
-export const configSchemaUrl = 'https://janhesters.github.io/remixcn/schema/components.json'
+export const configSchemaUrl = new URL('schema/components.json', homepage).href
 export const defaultNamespace = '@remixcn'
-export const defaultRegistryUrl = 'https://remixcn.com/r/{name}.json'
+export const defaultRegistryUrl = `${new URL('r/', homepage).href}{name}.json`
 export const defaultAliases = { ui: '#remixcn/ui', lib: '#remixcn/lib', components: '#remixcn/components' }
 export const aliasNames = ['ui', 'lib', 'components'] as const
 

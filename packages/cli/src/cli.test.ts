@@ -107,7 +107,7 @@ describe('remixcn', () => {
       for (let command of ['init', 'add', 'list', 'search', 'view', 'build', 'mcp'])
         assert.match(result.stdout, new RegExp(`^  ${command} `, 'm'))
       assert.match(result.stdout, /Exit codes:/)
-      assert.match(result.stdout, /https:\/\/janhesters\.github\.io\/remixcn\//)
+      assert.match(result.stdout, /https:\/\/remixcn\.com\//)
     }
 
     let add = await remixcn(['add', '--help'])
@@ -150,7 +150,7 @@ describe('remixcn', () => {
       title: 'RemixCN',
       version: '1.2.3',
       description: 'shadcn components for Remix V3',
-      websiteUrl: 'https://janhesters.github.io/remixcn/',
+      websiteUrl: 'https://remixcn.com/',
     })
     assert.match(
       result.stderr,
@@ -195,7 +195,7 @@ describe('remixcn init', () => {
     assert.equal(result.code, 0, result.stderr)
     assert.deepEqual(JSON.parse(read(app, 'components.json')), {
       registries: { '@remixcn': `${registry.url}{name}.json` },
-      $schema: 'https://janhesters.github.io/remixcn/schema/components.json',
+      $schema: 'https://remixcn.com/schema/components.json',
       version: 1,
       rsc: false,
       tsx: true,
@@ -240,7 +240,7 @@ describe('remixcn init', () => {
     assert.equal(
       read(app, 'components.json'),
       `{
-  "$schema": "https://janhesters.github.io/remixcn/schema/components.json",
+  "$schema": "https://remixcn.com/schema/components.json",
   "version": 1,
   "rsc": false,
   "tsx": true,

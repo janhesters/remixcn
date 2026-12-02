@@ -138,7 +138,7 @@ Each item names its dependencies by the URLs of their payloads, so shadcn's CLI 
 
 ```json
 {
-  "$schema": "https://janhesters.github.io/remixcn/schema/components.json",
+  "$schema": "https://remixcn.com/schema/components.json",
   "version": 1,
   "rsc": false,
   "tsx": true,

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://janhesters.github.io/remixcn/schema/components.json",
+  "$id": "https://remixcn.com/schema/components.json",
   "title": "RemixCN components.json",
   "description": "Where remixcn installs RemixCN items in a Remix 3 app. It follows shadcn's components.json without the Tailwind and React settings, and keeps any other field.",
   "type": "object",

@@ -1,7 +1,7 @@
 {
   "name": "@remixcn/docs",
   "private": true,
-  "description": "The RemixCN site: shadcn components for Remix V3, served as static files from GitHub Pages under /remixcn/",
+  "description": "The RemixCN site: shadcn components for Remix V3, served as static files from GitHub Pages at the root of remixcn.com",
   "keywords": [
     "shadcn components for Remix V3",
     "shadcn",
