@@ -14,7 +14,19 @@ import type { DocsPage } from './page.ts'
 import { CommandTabs } from './public/install-tabs.tsx'
 import { componentReference, installedSources, installNames, referencePath, repositoryFile } from './reference.ts'
 import type { ComponentReference, InstalledSource } from './reference.ts'
-import { A, Code, Example, FileSource, InstallMethods, List, P, ReferenceTable, Section, Snippet } from './ui.tsx'
+import {
+  A,
+  Code,
+  Example,
+  ExamplePreview,
+  FileSource,
+  InstallMethods,
+  List,
+  P,
+  ReferenceTable,
+  Section,
+  Snippet,
+} from './ui.tsx'
 
 export interface ExamplesSpec {
   /** The component's example module, such as `import * as examples from '…/checkbox-example.tsx'`. */
@@ -781,6 +793,27 @@ export function componentPage(content: ComponentPageContent): DocsPage {
       replaces: (content.replaces ?? []).map(([upstream]) => upstream),
       related: related.map((entry) => entry.name),
     },
+    Canvas: () => () => (
+      <>
+        {[...(lead ? [lead] : []), ...below].map((example) => (
+          <section key={example.name} aria-labelledby={example.id} data-docs-example={example.name} mix={styles.part}>
+            <h2 id={example.id} mix={styles.h3}>
+              {example.title}
+            </h2>
+            <ExamplePreview
+              fill={example.fill}
+              alignStart={example.alignStart}
+              {...(example.width === undefined ? {} : { width: example.width })}
+              note="This example runs with JavaScript."
+              {...(content.examples.contained === undefined ? {} : { contained: content.examples.contained })}
+            >
+              <example.Component {...example.props} />
+            </ExamplePreview>
+          </section>
+        ))}
+        {content.extras?.()}
+      </>
+    ),
     Content: () => () => (
       <>
         {lead ? (

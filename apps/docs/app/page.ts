@@ -47,4 +47,6 @@ export interface DocsPage {
     related: string[]
   }
   Content: (handle: Handle) => () => RemixNode
+  /** For a component page: its live examples alone, without their source, which the Create editor's canvas shows. */
+  Canvas?: (handle: Handle) => () => RemixNode
 }
