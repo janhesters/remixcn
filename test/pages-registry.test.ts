@@ -1,0 +1,182 @@
+// Builds what the Pages workflow uploads, in its order: the static site, then
+// the registry into its r/ folder. It serves the folder at the root, as
+// GitHub Pages serves https://remixcn.com/, and checks the registry against
+// shadcn's schemas and the source manifest, registry.json.
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import * as http from 'node:http'
+import type { AddressInfo } from 'node:net'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import * as assert from 'remix/assert'
+import { createRequestListener } from 'remix/node-fetch-server'
+import { after, before, describe, it } from 'remix/test'
+import { registryItemSchema, registrySchema } from 'shadcn/schema'
+
+import { createStaticSite } from '../apps/docs/preview.ts'
+import { itemUrl, registryUrl } from '../apps/docs/app/install.ts'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const homepage = 'https://remixcn.com/'
+
+interface SourceItem {
+  name: string
+  type: string
+  registryDependencies?: string[]
+  files: Array<{ path: string; type: string; target: string }>
+}
+
+interface Payload extends SourceItem {
+  $schema: string
+  meta: Record<string, unknown>
+  files: Array<{ path: string; type: string; target: string; content: string }>
+}
+
+const source: { homepage: string; items: SourceItem[] } = JSON.parse(readFileSync(join(root, 'registry.json'), 'utf8'))
+const remix = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).devDependencies.remix
+
+function run(args: string[]) {
+  let result = spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8' })
+  assert.equal(result.status, 0, result.stdout + result.stderr)
+}
+
+describe('the Pages artifact', () => {
+  let scratch = ''
+  let site = ''
+  let origin = ''
+  let server: http.Server | undefined
+  let payloads = new Map<string, Payload>()
+
+  async function fetchJson(url: string) {
+    let response = await fetch(url)
+    assert.equal(response.status, 200, url)
+    assert.match(response.headers.get('content-type') ?? '', /^application\/json/, url)
+    return response.json()
+  }
+
+  before(
+    async () => {
+      scratch = mkdtempSync(join(tmpdir(), 'remixcn-pages-'))
+      site = join(scratch, 'site')
+      server = http.createServer(createRequestListener(createStaticSite(site, '/')))
+      await new Promise<void>((resolve) => server?.listen(0, '127.0.0.1', resolve))
+      origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`
+
+      // .github/workflows/pages.yml runs build:site, then build:registry into its r/ folder.
+      run(['--import', 'remix/node-tsx', 'apps/docs/build.ts', '--out', site])
+      run(['scripts/build-registry.ts', '--out', join(site, 'r'), '--url', `${origin}r/`])
+
+      for (let { name } of source.items) payloads.set(name, await fetchJson(`${origin}r/${name}.json`))
+    },
+    { timeout: 180_000 },
+  )
+
+  after(async () => {
+    await new Promise((resolve) => server?.close(resolve))
+    rmSync(scratch, { recursive: true, force: true })
+  })
+
+  it("serves the index and one payload per source item, each in shadcn's schema, beside the site", async () => {
+    let index = await fetchJson(`${origin}r/registry.json`)
+    let result = registrySchema.safeParse(index)
+    assert.ok(result.success, result.error?.message)
+    assert.equal(index.homepage, homepage)
+    assert.equal(source.homepage, homepage)
+
+    let names = source.items.map((item) => item.name).sort()
+    assert.deepEqual(
+      index.items.map((item: SourceItem) => item.name),
+      names,
+    )
+    assert.deepEqual(
+      readdirSync(join(site, 'r')).sort(),
+      ['registry.json', ...names.map((name) => `${name}.json`)].sort(),
+    )
+    assert.equal(payloads.size, names.length)
+
+    for (let [name, payload] of payloads) {
+      let item = registryItemSchema.safeParse(payload)
+      assert.ok(item.success, `${name}: ${item.error?.message}`)
+      assert.deepEqual(
+        index.items.find((entry: SourceItem) => entry.name === name).files,
+        payload.files.map(({ content: _content, ...file }) => file),
+        name,
+      )
+    }
+
+    let home = await fetch(origin)
+    assert.equal(home.status, 200)
+    assert.match(await home.text(), /<title>RemixCN - shadcn components for Remix V3<\/title>/)
+  })
+
+  it('ships every source file as it is, with the homepage, license and Remix version in its meta', () => {
+    for (let item of source.items) {
+      let payload = payloads.get(item.name)!
+      assert.deepEqual(payload.meta.homepage, homepage, item.name)
+      assert.equal(payload.meta.license, 'MIT', item.name)
+      assert.equal(payload.meta.remix, remix, item.name)
+      assert.equal(payload.type, item.type, item.name)
+      assert.deepEqual(
+        payload.files.map(({ content: _content, ...file }) => file),
+        item.files,
+        item.name,
+      )
+      for (let file of payload.files) {
+        let text = readFileSync(join(root, file.path), 'utf8').replace(/^﻿/, '').replace(/\r\n?/g, '\n')
+        assert.equal(file.content, text, `${item.name}: ${file.path}`)
+      }
+    }
+  })
+
+  it('names each dependency by the URL of its payload beside it, and every URL serves that item', async () => {
+    for (let item of source.items) {
+      let expected = [...new Set(item.registryDependencies ?? [])]
+        .map((dependency) => dependency.replace(/^@remixcn\//, ''))
+        .sort()
+        .map((name) => `${origin}r/${name}.json`)
+      assert.deepEqual(payloads.get(item.name)!.registryDependencies ?? [], expected, item.name)
+    }
+
+    let urls = new Set([...payloads.values()].flatMap((payload) => payload.registryDependencies ?? []))
+    for (let url of urls) {
+      let name = /\/r\/([a-z0-9-]+)\.json$/.exec(url)?.[1]
+      assert.equal((await fetchJson(url)).name, name, url)
+    }
+  })
+
+  it('installs the license texts with every item that ships source', () => {
+    let licenses = payloads.get('licenses')!
+    assert.deepEqual(
+      licenses.files.map((file) => [file.target, file.content]),
+      [
+        ['@lib/remixcn/LICENSE', readFileSync(join(root, 'LICENSE'), 'utf8')],
+        ['@lib/remixcn/THIRD_PARTY_NOTICES.md', readFileSync(join(root, 'THIRD_PARTY_NOTICES.md'), 'utf8')],
+      ],
+    )
+
+    let byUrl = new Map([...payloads.values()].map((payload) => [`${origin}r/${payload.name}.json`, payload]))
+    function closure(payload: Payload, seen = new Set<string>()): Set<string> {
+      if (seen.has(payload.name)) return seen
+      seen.add(payload.name)
+      for (let url of payload.registryDependencies ?? []) closure(byUrl.get(url)!, seen)
+      return seen
+    }
+    for (let payload of payloads.values()) {
+      if (payload.files.some((file) => file.path.startsWith('registry/'))) {
+        assert.ok(closure(payload).has('licenses'), payload.name)
+      }
+    }
+  })
+
+  it('publishes the registry URL and the shadcn commands in the Installation guide', async () => {
+    let response = await fetch(`${origin}docs/installation/`)
+    assert.equal(response.status, 200)
+    let html = await response.text()
+
+    for (let text of [registryUrl, itemUrl('button'), 'npx shadcn@latest add @remixcn/button']) {
+      assert.ok(html.includes(text), text)
+    }
+  })
+})
