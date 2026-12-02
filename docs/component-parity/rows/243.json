@@ -1,0 +1,24 @@
+{
+  "batch": 243,
+  "ticket": "https://github.com/janhesters/remixcn/issues/243",
+  "rows": [
+    {
+      "name": "calendar",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "date-picker",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "direction",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

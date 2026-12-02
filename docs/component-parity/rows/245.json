@@ -1,0 +1,24 @@
+{
+  "batch": 245,
+  "ticket": "https://github.com/janhesters/remixcn/issues/245",
+  "rows": [
+    {
+      "name": "carousel",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "resizable",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "scroll-area",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

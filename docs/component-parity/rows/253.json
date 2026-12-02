@@ -1,0 +1,30 @@
+{
+  "batch": 253,
+  "ticket": "https://github.com/janhesters/remixcn/issues/253",
+  "rows": [
+    {
+      "name": "input",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "input-group",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "input-otp",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "textarea",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

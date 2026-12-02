@@ -1,0 +1,36 @@
+{
+  "batch": 247,
+  "ticket": "https://github.com/janhesters/remixcn/issues/247",
+  "rows": [
+    {
+      "name": "checkbox",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "radio-group",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "switch",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "label",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "field",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

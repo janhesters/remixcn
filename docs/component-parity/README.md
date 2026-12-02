@@ -1,0 +1,57 @@
+# Component parity checklist
+
+This checklist tracks whether each RemixCN component looks and behaves like shadcn's Base UI reference (R-1229). It has one row per canonical shadcn component, 66 in all, and counts how many are identical. It lives outside the served site; nothing here ships to remixcn.com.
+
+## How it works
+
+- **The inventory.** [`inventory.json`](inventory.json) lists the 66 components from shadcn's [Components index](https://ui.shadcn.com/docs/components) and [sitemap](https://ui.shadcn.com/sitemap.xml), each with its Base UI page and its RemixCN page, and the result of checking both routes and both sites' indexes and sitemaps. Radix and React Aria pages of the same component count once, as their Base UI row. Typography's Base UI page redirects to Typeset, so its row links the pinned page RemixCN's Typography follows. Form and Sonner are RemixCN-only companion pages: they show below the checklist and stay out of the 66. The mapping keeps the one the [#172 audit](https://github.com/janhesters/remixcn/issues/172#issuecomment-7330331629) set: `/docs/components/base/<name>` pairs with `/docs/components/<name>/`. `bun run parity:inventory` checks the live sites again and rewrites it.
+- **The rows.** Each batch keeps its own rows in `rows/<issue>.json`, so a batch's PR changes only its own file. [`rows/235.json`](rows/235.json) holds Accordion, the first row.
+- **The aggregate.** `bun run parity` checks that every component has exactly one row, in its batch's file, with the evidence its result needs, and prints the totals. `bun run parity --table` prints the progress and the whole checklist as Markdown too. Both are made from the rows on demand and aren't checked in, so a batch's PR changes only its own row file and its evidence. A checklist with problems gets no totals or table: the command lists the problems and exits 1. The test lane runs the same checks offline, in [`parity.test.ts`](parity.test.ts).
+- **The capture.** `bun run parity:capture <component>` compares one component's pages in headless Chromium and writes its results to scratch. See [Evidence](#evidence).
+
+## Results
+
+| Result | Means | Counts as identical |
+| --- | --- | --- |
+| Not started | Nobody has compared it yet. | No |
+| Pending | It was compared, and a gap or a missing piece of evidence remains. `findings` links what's open. | No |
+| Unavailable | One side can't be compared, such as a page that's missing or won't load. The inventory's route checks show why. | No |
+| Same | The evidence shows no difference that matters. | Yes |
+| Fixed | It differed, and the evidence of the fix, on the submitted build, shows it matches now. `fix` links the change. | Yes |
+| Differs: Remix or accessibility | It differs on purpose, for Remix or for measured accessibility, and the summary says why. | No |
+
+Progress is the identical rows out of 66. Justified, pending, unavailable and unstarted rows are counted separately.
+
+## Row format
+
+```json
+{
+  "name": "accordion",
+  "result": "pending",
+  "summary": "What the evidence shows, in one or two plain sentences.",
+  "evidence": ["accordion.md", "https://github.com/janhesters/remixcn/pull/123#issuecomment-1"],
+  "findings": ["https://github.com/janhesters/remixcn/issues/231"],
+  "fix": ["https://github.com/janhesters/remixcn/pull/124"]
+}
+```
+
+`result` is `not-started`, `pending`, `unavailable`, `same`, `fixed` or `justified`. Every result but `not-started` needs a `summary` and `evidence`; `pending` needs `findings`, and `fixed` needs `fix`. Links are files in this folder, relative to it, or `https://github.com/janhesters/remixcn/` links.
+
+## Evidence
+
+Each compared component gets a page here, such as [`accordion.md`](accordion.md), that explains its result from the evidence, and an `evidence/<component>/` folder with the capture's `capture.json`, `summary.md` and the side-by-side pairs. Keep the raw run in scratch.
+
+A comparison covers the lead preview and every example of both pages, mapped by the reference's example inventory, so a missing counterpart shows. For each example, in light and dark at 1280×800 and 390×844:
+
+- screenshot pairs at rest and after opening;
+- computed radius, padding, type size and weight, colors, borders, shadows, icon size and gap of the component's parts;
+- rendered tags, roles, ARIA, `data-slot` and state attributes, the accessibility tree, and the focus order;
+- scripted hover, pointer and keyboard open and close, with the animations that ran, the trigger's position and the page's scroll before and after, and the largest shift while it settles.
+
+The capture records its inputs: the date, both URLs and builds, the browser, viewports, themes and motion setting. The reference is the live, uncustomized Base UI docs view (#232's pin: Nova, Neutral, Lucide), in a fresh browser context. A baseline compares the public sites. A fix is checked against the submitted commit's Pages build, from `bun run build:site` and `bun run preview:site`, with `--remixcn http://localhost:4441 --ref <commit>`. External sites stay out of required CI. Jan's recordings and frames stay private.
+
+To add a component, add its examples to [`specs.ts`](specs.ts), run the capture, copy the retained files into `evidence/<component>/`, write its page, and update its row.
+
+## Checklist
+
+Run `bun run parity --table` for the current progress and checklist: one row per component, with both routes and their checks, the batch, the result, the evidence and what's open, then the RemixCN-only companion pages.

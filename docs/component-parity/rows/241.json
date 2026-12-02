@@ -1,0 +1,36 @@
+{
+  "batch": 241,
+  "ticket": "https://github.com/janhesters/remixcn/issues/241",
+  "rows": [
+    {
+      "name": "avatar",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "badge",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "breadcrumb",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "kbd",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "item",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "batch": 244,
+  "ticket": "https://github.com/janhesters/remixcn/issues/244",
+  "rows": [
+    {
+      "name": "card",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "empty",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "separator",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "skeleton",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "spinner",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

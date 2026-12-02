@@ -1,0 +1,36 @@
+{
+  "batch": 254,
+  "ticket": "https://github.com/janhesters/remixcn/issues/254",
+  "rows": [
+    {
+      "name": "attachment",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "bubble",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "marker",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "message",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "message-scroller",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

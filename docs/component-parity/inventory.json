@@ -1,0 +1,1194 @@
+{
+  "checkedAt": "2026-12-02 16:50 Europe/Zurich",
+  "sources": {
+    "shadcnIndex": {
+      "url": "https://ui.shadcn.com/docs/components",
+      "count": 66
+    },
+    "shadcnSitemap": {
+      "url": "https://ui.shadcn.com/sitemap.xml",
+      "count": 66
+    },
+    "remixcnIndex": {
+      "url": "https://remixcn.com/docs/components/",
+      "count": 68
+    },
+    "remixcnSitemap": {
+      "url": "https://remixcn.com/sitemap.xml",
+      "count": 68
+    }
+  },
+  "alternates": {
+    "radix": {
+      "count": 67,
+      "withoutBase": [
+        "sonner"
+      ]
+    },
+    "aria": {
+      "count": 65,
+      "withoutBase": [
+        "sonner"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "batch": 235,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/accordion",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/accordion/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "batch": 235,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/alert",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/alert/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "batch": 235,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/alert-dialog",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/alert-dialog/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "aspect-ratio",
+      "title": "Aspect Ratio",
+      "batch": 235,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/aspect-ratio",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/aspect-ratio/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "attachment",
+      "title": "Attachment",
+      "batch": 254,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/attachment",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/attachment/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "batch": 241,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/avatar",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/avatar/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "batch": 241,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/badge",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/badge/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "batch": 241,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/breadcrumb",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/breadcrumb/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "bubble",
+      "title": "Bubble",
+      "batch": 254,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/bubble",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/bubble/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "batch": 242,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/button",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/button/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "button-group",
+      "title": "Button Group",
+      "batch": 242,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/button-group",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/button-group/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "calendar",
+      "title": "Calendar",
+      "batch": 243,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/calendar",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/calendar/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "batch": 244,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/card",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/card/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "batch": 245,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/carousel",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/carousel/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "chart",
+      "title": "Chart",
+      "batch": 246,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/chart",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/chart/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "batch": 247,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/checkbox",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/checkbox/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "code-block",
+      "title": "Code Block",
+      "batch": 255,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/code-block",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/code-block/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "collapsible",
+      "title": "Collapsible",
+      "batch": 248,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/collapsible",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/collapsible/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "batch": 249,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/combobox",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/combobox/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "batch": 249,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/command",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/command/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "context-menu",
+      "title": "Context Menu",
+      "batch": 250,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/context-menu",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/context-menu/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "data-table",
+      "title": "Data Table",
+      "batch": 256,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/data-table",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/data-table/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "date-picker",
+      "title": "Date Picker",
+      "batch": 243,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/date-picker/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "batch": 251,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/dialog",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/dialog/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "direction",
+      "title": "Direction",
+      "batch": 243,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/direction",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/direction/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "batch": 251,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/drawer",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/drawer/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "batch": 250,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/dropdown-menu",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/dropdown-menu/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "empty",
+      "title": "Empty",
+      "batch": 244,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/empty",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/empty/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "field",
+      "title": "Field",
+      "batch": 247,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/field",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/field/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "hover-card",
+      "title": "Hover Card",
+      "batch": 252,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/hover-card",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/hover-card/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "batch": 253,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/input",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/input/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "input-group",
+      "title": "Input Group",
+      "batch": 253,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/input-group",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/input-group/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "input-otp",
+      "title": "Input OTP",
+      "batch": 253,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/input-otp",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/input-otp/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "item",
+      "title": "Item",
+      "batch": 241,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/item",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/item/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "batch": 241,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/kbd",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/kbd/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "batch": 247,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/label",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/label/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "marker",
+      "title": "Marker",
+      "batch": 254,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/marker",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/marker/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "menubar",
+      "title": "Menubar",
+      "batch": 250,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/menubar",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/menubar/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "message",
+      "title": "Message",
+      "batch": 254,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/message",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/message/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "message-scroller",
+      "title": "Message Scroller",
+      "batch": 254,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/message-scroller",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/message-scroller/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "native-select",
+      "title": "Native Select",
+      "batch": 249,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/native-select",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/native-select/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation Menu",
+      "batch": 250,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/navigation-menu",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/navigation-menu/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "batch": 248,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/pagination",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/pagination/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "batch": 252,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/popover",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/popover/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "batch": 246,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/progress",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/progress/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "questionnaire",
+      "title": "Questionnaire",
+      "batch": 255,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/questionnaire",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/questionnaire/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio Group",
+      "batch": 247,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/radio-group",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/radio-group/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "resizable",
+      "title": "Resizable",
+      "batch": 245,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/resizable",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/resizable/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll Area",
+      "batch": 245,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/scroll-area",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/scroll-area/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "batch": 249,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/select",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/select/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "batch": 244,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/separator",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/separator/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "sheet",
+      "title": "Sheet",
+      "batch": 251,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/sheet",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/sheet/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "batch": 251,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/sidebar",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/sidebar/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "batch": 244,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/skeleton",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/skeleton/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "batch": 246,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/slider",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/slider/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "batch": 244,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/spinner",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/spinner/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "batch": 247,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/switch",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/switch/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "batch": 256,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/table",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/table/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "batch": 248,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/tabs",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/tabs/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "batch": 253,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/textarea",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/textarea/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "batch": 252,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/toast",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/toast/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "batch": 242,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/toggle",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/toggle/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle Group",
+      "batch": 242,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/toggle-group",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/toggle-group/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "batch": 252,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/tooltip",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/tooltip/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "trace",
+      "title": "Trace",
+      "batch": 255,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/trace",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/trace/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      }
+    },
+    {
+      "name": "typography",
+      "title": "Typography",
+      "batch": 256,
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/typography",
+        "status": 308,
+        "index": true,
+        "sitemap": true,
+        "redirectsTo": "https://ui.shadcn.com/docs/typeset"
+      },
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/typography/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "note": "Base UI's page redirects to Typeset, a styling system with no shared section, so the comparable material is the pinned [typography.mdx](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/components/base/typography.mdx) RemixCN's page follows."
+    }
+  ],
+  "companions": [
+    {
+      "name": "form",
+      "title": "Form",
+      "batch": 253,
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/form/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "note": "A companion recipe to shadcn's [Forms guide](https://ui.shadcn.com/docs/forms), which has no Components page."
+    },
+    {
+      "name": "sonner",
+      "title": "Sonner",
+      "batch": 252,
+      "remixcn": {
+        "url": "https://remixcn.com/docs/components/sonner/",
+        "status": 200,
+        "index": true,
+        "sitemap": true
+      },
+      "note": "Base UI's Sonner URL redirects to Toast, which counts once, as Toast's row. RemixCN keeps Sonner's names on top of Toast.",
+      "shadcn": {
+        "url": "https://ui.shadcn.com/docs/components/base/sonner",
+        "status": 308,
+        "index": false,
+        "sitemap": false,
+        "redirectsTo": "https://ui.shadcn.com/docs/components/base/toast"
+      }
+    }
+  ]
+}
