@@ -2,6 +2,7 @@ import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
+import type { BrowserContext } from 'playwright'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createThinkingExamples } from './fixtures/thinking/server.tsx'
@@ -13,22 +14,28 @@ async function open(t: TestContext, { hydrate = true } = {}) {
   t.after(() => void examples.close())
 
   let server = await createTestServer(examples.fetch)
+  // The runner runs cleanups in the order they were added, and t.serve() adds the
+  // close of its page and server. So the contexts a test opens beside that page
+  // close first: a connection one keeps open would hold the server's close (#93).
+  let contexts: BrowserContext[] = []
+  t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = await t.serve(server)
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.goto('/')
   if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server }
+
+  async function withoutJavaScript() {
+    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+    contexts.push(context)
+    let staticPage = await context.newPage()
+    await staticPage.goto('/')
+    return staticPage
+  }
+
+  return { page, server, withoutJavaScript }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
-
-async function withoutJavaScript(t: TestContext, page: Page, baseURL: string) {
-  let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL })
-  t.after(() => context.close())
-  let staticPage = await context.newPage()
-  await staticPage.goto('/')
-  return staticPage
-}
 
 function example(page: Page, title: string) {
   return page.locator(`[data-example="${title}"]`).first()
@@ -252,12 +259,12 @@ describe('Chain of Thought, Reasoning and Plan examples', () => {
   })
 
   it('render the first state on the server, keep it through hydration, and change nothing without JavaScript', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
+    let { page, server, withoutJavaScript } = await open(t, { hydrate: false })
     let before = await states(page)
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     assert.deepEqual(await states(page), before)
 
-    let staticPage = await withoutJavaScript(t, page, server.baseUrl)
+    let staticPage = await withoutJavaScript()
     assert.deepEqual(await states(staticPage), before)
     let summary = staticPage
       .locator('[data-example="Chain of thought: collapsed"]')

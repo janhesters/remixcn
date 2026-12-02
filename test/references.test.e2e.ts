@@ -2,6 +2,7 @@ import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
+import type { BrowserContext } from 'playwright'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createReferencesExamples } from './fixtures/references/server.tsx'
@@ -12,6 +13,11 @@ async function open(t: TestContext, { hydrate = true } = {}) {
   t.after(() => void examples.close())
 
   let server = await createTestServer(examples.fetch)
+  // The runner runs cleanups in the order they were added, and t.serve() adds the
+  // close of its page and server. So the contexts a test opens beside that page
+  // close first: a connection one keeps open would hold the server's close (#93).
+  let contexts: BrowserContext[] = []
+  t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = await t.serve(server)
   let errors: string[] = []
   page.on('console', (message) => {
@@ -21,28 +27,24 @@ async function open(t: TestContext, { hydrate = true } = {}) {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.goto('/')
   if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server, errors }
+
+  async function newPage(options: { javaScriptEnabled?: boolean; hasTouch?: boolean }) {
+    let context = await page
+      .context()
+      .browser()!
+      .newContext({ ...options, baseURL: server.baseUrl })
+    contexts.push(context)
+    let next = await context.newPage()
+    await next.emulateMedia({ reducedMotion: 'reduce' })
+    await next.goto('/')
+    if (options.javaScriptEnabled !== false) await next.locator('html[data-ready]').waitFor({ state: 'attached' })
+    return next
+  }
+
+  return { page, server, errors, newPage }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
-
-async function newPage(
-  t: TestContext,
-  page: Page,
-  baseURL: string,
-  options: { javaScriptEnabled?: boolean; hasTouch?: boolean },
-) {
-  let context = await page
-    .context()
-    .browser()!
-    .newContext({ ...options, baseURL })
-  t.after(() => context.close())
-  let next = await context.newPage()
-  await next.emulateMedia({ reducedMotion: 'reduce' })
-  await next.goto('/')
-  if (options.javaScriptEnabled !== false) await next.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return next
-}
 
 function example(page: Page, title: string) {
   return page.locator(`[data-example="${title}"]`).first()
@@ -77,9 +79,9 @@ function states(page: Page) {
 
 describe('Sources examples', () => {
   it('keep the server HTML through hydration, without console errors', async (t) => {
-    let { page, server, errors } = await open(t)
+    let { page, errors, newPage } = await open(t)
     let hydrated = await states(page)
-    let still = await newPage(t, page, server.baseUrl, { javaScriptEnabled: false })
+    let still = await newPage({ javaScriptEnabled: false })
     assert.deepEqual(hydrated, await states(still))
     assert.deepEqual(errors, [])
   })
@@ -171,8 +173,8 @@ describe('Inline Citation examples', () => {
   })
 
   it('open the card on the first tap, and follow the link on the second', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let touch = await newPage(t, page, server.baseUrl, { hasTouch: true })
+    let { newPage } = await open(t, { hydrate: false })
+    let touch = await newPage({ hasTouch: true })
     let citation = example(touch, 'Inline citation')
     let chip = citation.locator('[data-slot="inline-citation-card-trigger"]').first()
     let card = citation.locator('[data-slot="inline-citation-card-body"]').first()
@@ -212,8 +214,8 @@ describe('Inline Citation examples', () => {
   })
 
   it('keep each citation in its paragraph and the chip a working link without JavaScript', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let still = await newPage(t, page, server.baseUrl, { javaScriptEnabled: false })
+    let { newPage } = await open(t, { hydrate: false })
+    let still = await newPage({ javaScriptEnabled: false })
     let citation = example(still, 'Inline citation')
 
     assert.equal(await citation.locator('p [data-slot="inline-citation-card-body"]').count(), 3)
@@ -368,8 +370,8 @@ describe('File Tree examples', () => {
   })
 
   it('show the server state and move nothing without JavaScript', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let still = await newPage(t, page, server.baseUrl, { javaScriptEnabled: false })
+    let { newPage } = await open(t, { hydrate: false })
+    let still = await newPage({ javaScriptEnabled: false })
     let tree = example(still, 'File tree')
     let ui = tree.getByRole('button', { name: 'ui', exact: true })
 
