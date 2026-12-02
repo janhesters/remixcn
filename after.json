@@ -1,6 +1,6 @@
 {
- "started": "2026-12-02T17:15:43.658Z",
- "finished": "2026-12-02T17:23:43.764Z",
+ "started": "2026-12-02T17:30:54.191Z",
+ "finished": "2026-12-02T17:37:38.853Z",
  "browser": "chromium 156.0.8078.4",
  "remixBase": "http://localhost:4757/",
  "results": [
@@ -1494,7 +1494,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "sc56aff6e-675-caption",
+       "aria-labelledby": "s133d94ce-675-caption",
        "tabindex": "0"
       },
       "box": [
@@ -4407,7 +4407,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "sc56aff6e-675-caption",
+       "aria-labelledby": "s133d94ce-675-caption",
        "tabindex": "0"
       },
       "box": [
@@ -6782,7 +6782,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "sc56aff6e-1067-caption",
+       "aria-labelledby": "s133d94ce-1067-caption",
        "tabindex": "0"
       },
       "box": [
@@ -8539,7 +8539,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "sc56aff6e-1067-caption",
+       "aria-labelledby": "s133d94ce-1067-caption",
        "tabindex": "0"
       },
       "box": [
@@ -27426,7 +27426,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "sc56aff6e-1624-caption",
+       "aria-labelledby": "s133d94ce-1624-caption",
        "tabindex": "0"
       },
       "box": [
@@ -28847,7 +28847,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "sc56aff6e-1624-caption",
+       "aria-labelledby": "s133d94ce-1624-caption",
        "tabindex": "0"
       },
       "box": [
@@ -33602,7 +33602,7 @@
       "attrs": {},
       "box": [
        590,
-       415.5
+       410.5
       ],
       "style": {
        "radius": "0px",
@@ -33628,7 +33628,7 @@
       "attrs": {},
       "box": [
        590,
-       415.5
+       410.5
       ],
       "style": {
        "radius": "0px",
@@ -33658,7 +33658,7 @@
       },
       "box": [
        590,
-       403.5
+       398.5
       ],
       "style": {
        "radius": "0px",
@@ -34194,7 +34194,7 @@
       },
       "box": [
        590,
-       251.5
+       246.5
       ],
       "style": {
        "radius": "4px",
@@ -34222,7 +34222,7 @@
       },
       "box": [
        588,
-       249.5
+       244.5
       ],
       "style": {
        "radius": "0px",
@@ -34335,7 +34335,7 @@
        "scope": "col"
       },
       "box": [
-       32.4,
+       33,
        40
       ],
       "style": {
@@ -34536,7 +34536,7 @@
       },
       "text": "Status",
       "box": [
-       115.1,
+       117.3,
        40
       ],
       "style": {
@@ -34566,7 +34566,7 @@
        "data-column": "email"
       },
       "box": [
-       259.3,
+       264.1,
        40
       ],
       "style": {
@@ -34684,7 +34684,7 @@
        "data-column": "amount"
       },
       "box": [
-       116.4,
+       118.6,
        40
       ],
       "style": {
@@ -34802,7 +34802,7 @@
        "data-column": "actions"
       },
       "box": [
-       64.8,
+       55,
        40
       ],
       "style": {
@@ -34858,7 +34858,7 @@
       },
       "box": [
        588,
-       209
+       204
       ],
       "style": {
        "radius": "0px",
@@ -34887,7 +34887,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -34914,8 +34914,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.4,
-       41.5
+       33,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -35113,8 +35113,8 @@
       },
       "text": "Success",
       "box": [
-       115.1,
-       41.5
+       117.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -35142,8 +35142,8 @@
        "scope": "row"
       },
       "box": [
-       259.3,
-       41.5
+       264.1,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -35197,8 +35197,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       116.4,
-       41.5
+       118.6,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -35252,8 +35252,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       64.8,
-       41.5
+       55,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -35281,19 +35281,19 @@
        "aria-label": "Actions for ken99@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c94-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -35315,8 +35315,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -35342,7 +35342,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -35555,7 +35555,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -35582,8 +35582,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.4,
-       42
+       33,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -35781,8 +35781,8 @@
       },
       "text": "Success",
       "box": [
-       115.1,
-       42
+       117.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -35810,8 +35810,8 @@
        "scope": "row"
       },
       "box": [
-       259.3,
-       42
+       264.1,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -35865,8 +35865,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       116.4,
-       42
+       118.6,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -35920,8 +35920,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       64.8,
-       42
+       55,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -35949,19 +35949,19 @@
        "aria-label": "Actions for Abe45@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c115-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -35983,8 +35983,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -36010,7 +36010,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -36223,7 +36223,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -36250,8 +36250,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.4,
-       42
+       33,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -36449,8 +36449,8 @@
       },
       "text": "Processing",
       "box": [
-       115.1,
-       42
+       117.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -36478,8 +36478,8 @@
        "scope": "row"
       },
       "box": [
-       259.3,
-       42
+       264.1,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -36533,8 +36533,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       116.4,
-       42
+       118.6,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -36588,8 +36588,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       64.8,
-       42
+       55,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -36617,19 +36617,19 @@
        "aria-label": "Actions for Monserrat44@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c136-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -36651,8 +36651,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -36678,7 +36678,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -36891,7 +36891,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -36918,8 +36918,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.4,
-       42
+       33,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -37117,8 +37117,8 @@
       },
       "text": "Success",
       "box": [
-       115.1,
-       42
+       117.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -37146,8 +37146,8 @@
        "scope": "row"
       },
       "box": [
-       259.3,
-       42
+       264.1,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -37201,8 +37201,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       116.4,
-       42
+       118.6,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -37256,8 +37256,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       64.8,
-       42
+       55,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -37285,19 +37285,19 @@
        "aria-label": "Actions for Silas22@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c157-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -37319,8 +37319,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -37346,7 +37346,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -37559,7 +37559,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -37586,8 +37586,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.4,
-       41.5
+       33,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -37785,8 +37785,8 @@
       },
       "text": "Failed",
       "box": [
-       115.1,
-       41.5
+       117.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -37814,8 +37814,8 @@
        "scope": "row"
       },
       "box": [
-       259.3,
-       41.5
+       264.1,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -37869,8 +37869,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       116.4,
-       41.5
+       118.6,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -37924,8 +37924,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       64.8,
-       41.5
+       55,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -37953,19 +37953,19 @@
        "aria-label": "Actions for carmella@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c178-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -37987,8 +37987,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -38014,7 +38014,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -42413,7 +42413,7 @@
       "attrs": {},
       "box": [
        590,
-       415.5
+       410.5
       ],
       "style": {
        "radius": "0px",
@@ -42439,7 +42439,7 @@
       "attrs": {},
       "box": [
        590,
-       415.5
+       410.5
       ],
       "style": {
        "radius": "0px",
@@ -42469,7 +42469,7 @@
       },
       "box": [
        590,
-       403.5
+       398.5
       ],
       "style": {
        "radius": "0px",
@@ -43005,7 +43005,7 @@
       },
       "box": [
        590,
-       251.5
+       246.5
       ],
       "style": {
        "radius": "4px",
@@ -43033,7 +43033,7 @@
       },
       "box": [
        588,
-       249.5
+       244.5
       ],
       "style": {
        "radius": "0px",
@@ -43146,7 +43146,7 @@
        "scope": "col"
       },
       "box": [
-       32.4,
+       33,
        40
       ],
       "style": {
@@ -43347,7 +43347,7 @@
       },
       "text": "Status",
       "box": [
-       115.1,
+       117.3,
        40
       ],
       "style": {
@@ -43377,7 +43377,7 @@
        "data-column": "email"
       },
       "box": [
-       259.3,
+       264.1,
        40
       ],
       "style": {
@@ -43495,7 +43495,7 @@
        "data-column": "amount"
       },
       "box": [
-       116.4,
+       118.6,
        40
       ],
       "style": {
@@ -43613,7 +43613,7 @@
        "data-column": "actions"
       },
       "box": [
-       64.8,
+       55,
        40
       ],
       "style": {
@@ -43669,7 +43669,7 @@
       },
       "box": [
        588,
-       209
+       204
       ],
       "style": {
        "radius": "0px",
@@ -43698,7 +43698,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -43725,8 +43725,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.4,
-       41.5
+       33,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -43924,8 +43924,8 @@
       },
       "text": "Success",
       "box": [
-       115.1,
-       41.5
+       117.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -43953,8 +43953,8 @@
        "scope": "row"
       },
       "box": [
-       259.3,
-       41.5
+       264.1,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -44008,8 +44008,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       116.4,
-       41.5
+       118.6,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -44063,8 +44063,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       64.8,
-       41.5
+       55,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -44092,19 +44092,19 @@
        "aria-label": "Actions for ken99@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c94-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -44126,8 +44126,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -44153,7 +44153,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -44366,7 +44366,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -44393,8 +44393,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.4,
-       42
+       33,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -44592,8 +44592,8 @@
       },
       "text": "Success",
       "box": [
-       115.1,
-       42
+       117.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -44621,8 +44621,8 @@
        "scope": "row"
       },
       "box": [
-       259.3,
-       42
+       264.1,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -44676,8 +44676,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       116.4,
-       42
+       118.6,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -44731,8 +44731,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       64.8,
-       42
+       55,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -44760,19 +44760,19 @@
        "aria-label": "Actions for Abe45@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c115-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -44794,8 +44794,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -44821,7 +44821,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -45034,7 +45034,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -45061,8 +45061,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.4,
-       42
+       33,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -45260,8 +45260,8 @@
       },
       "text": "Processing",
       "box": [
-       115.1,
-       42
+       117.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -45289,8 +45289,8 @@
        "scope": "row"
       },
       "box": [
-       259.3,
-       42
+       264.1,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -45344,8 +45344,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       116.4,
-       42
+       118.6,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -45399,8 +45399,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       64.8,
-       42
+       55,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -45428,19 +45428,19 @@
        "aria-label": "Actions for Monserrat44@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c136-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -45462,8 +45462,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -45489,7 +45489,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -45702,7 +45702,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -45729,8 +45729,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.4,
-       42
+       33,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -45928,8 +45928,8 @@
       },
       "text": "Success",
       "box": [
-       115.1,
-       42
+       117.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -45957,8 +45957,8 @@
        "scope": "row"
       },
       "box": [
-       259.3,
-       42
+       264.1,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -46012,8 +46012,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       116.4,
-       42
+       118.6,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -46067,8 +46067,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       64.8,
-       42
+       55,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -46096,19 +46096,19 @@
        "aria-label": "Actions for Silas22@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c157-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -46130,8 +46130,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -46157,7 +46157,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -46370,7 +46370,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -46397,8 +46397,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.4,
-       41.5
+       33,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -46596,8 +46596,8 @@
       },
       "text": "Failed",
       "box": [
-       115.1,
-       41.5
+       117.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -46625,8 +46625,8 @@
        "scope": "row"
       },
       "box": [
-       259.3,
-       41.5
+       264.1,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -46680,8 +46680,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       116.4,
-       41.5
+       118.6,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -46735,8 +46735,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       64.8,
-       41.5
+       55,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -46764,19 +46764,19 @@
        "aria-label": "Actions for carmella@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c178-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -46798,8 +46798,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -46825,7 +46825,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -51261,7 +51261,7 @@
       "attrs": {},
       "box": [
        590,
-       415.5
+       410.5
       ],
       "style": {
        "radius": "0px",
@@ -51290,7 +51290,7 @@
       },
       "box": [
        590,
-       415.5
+       410.5
       ],
       "style": {
        "radius": "0px",
@@ -51320,7 +51320,7 @@
       },
       "box": [
        590,
-       403.5
+       398.5
       ],
       "style": {
        "radius": "0px",
@@ -51856,7 +51856,7 @@
       },
       "box": [
        590,
-       251.5
+       246.5
       ],
       "style": {
        "radius": "4px",
@@ -51884,7 +51884,7 @@
       },
       "box": [
        588,
-       249.5
+       244.5
       ],
       "style": {
        "radius": "0px",
@@ -51997,7 +51997,7 @@
        "scope": "col"
       },
       "box": [
-       32.7,
+       33.3,
        40
       ],
       "style": {
@@ -52198,7 +52198,7 @@
       },
       "text": "الحالة",
       "box": [
-       106,
+       108,
        40
       ],
       "style": {
@@ -52228,7 +52228,7 @@
        "data-column": "email"
       },
       "box": [
-       261.5,
+       266.4,
        40
       ],
       "style": {
@@ -52346,7 +52346,7 @@
        "data-column": "amount"
       },
       "box": [
-       122.5,
+       124.8,
        40
       ],
       "style": {
@@ -52464,7 +52464,7 @@
        "data-column": "actions"
       },
       "box": [
-       65.4,
+       55.5,
        40
       ],
       "style": {
@@ -52520,7 +52520,7 @@
       },
       "box": [
        588,
-       209
+       204
       ],
       "style": {
        "radius": "0px",
@@ -52549,7 +52549,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -52576,8 +52576,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.7,
-       41.5
+       33.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -52775,8 +52775,8 @@
       },
       "text": "ناجح",
       "box": [
-       106,
-       41.5
+       108,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -52804,8 +52804,8 @@
        "scope": "row"
       },
       "box": [
-       261.5,
-       41.5
+       266.4,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -52859,8 +52859,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       122.5,
-       41.5
+       124.8,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -52914,8 +52914,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       65.4,
-       41.5
+       55.5,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -52943,19 +52943,19 @@
        "aria-label": "إجراءات ken99@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c452-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -52977,8 +52977,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -53004,7 +53004,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -53217,7 +53217,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -53244,8 +53244,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.7,
-       42
+       33.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -53443,8 +53443,8 @@
       },
       "text": "ناجح",
       "box": [
-       106,
-       42
+       108,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -53472,8 +53472,8 @@
        "scope": "row"
       },
       "box": [
-       261.5,
-       42
+       266.4,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -53527,8 +53527,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       122.5,
-       42
+       124.8,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -53582,8 +53582,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       65.4,
-       42
+       55.5,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -53611,19 +53611,19 @@
        "aria-label": "إجراءات Abe45@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c473-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -53645,8 +53645,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -53672,7 +53672,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -53885,7 +53885,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -53912,8 +53912,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.7,
-       42
+       33.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -54111,8 +54111,8 @@
       },
       "text": "قيد المعالجة",
       "box": [
-       106,
-       42
+       108,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -54140,8 +54140,8 @@
        "scope": "row"
       },
       "box": [
-       261.5,
-       42
+       266.4,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -54195,8 +54195,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       122.5,
-       42
+       124.8,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -54250,8 +54250,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       65.4,
-       42
+       55.5,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -54279,19 +54279,19 @@
        "aria-label": "إجراءات Monserrat44@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c494-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -54313,8 +54313,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -54340,7 +54340,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -54553,7 +54553,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -54580,8 +54580,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.7,
-       42
+       33.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -54779,8 +54779,8 @@
       },
       "text": "ناجح",
       "box": [
-       106,
-       42
+       108,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -54808,8 +54808,8 @@
        "scope": "row"
       },
       "box": [
-       261.5,
-       42
+       266.4,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -54863,8 +54863,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       122.5,
-       42
+       124.8,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -54918,8 +54918,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       65.4,
-       42
+       55.5,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -54947,19 +54947,19 @@
        "aria-label": "إجراءات Silas22@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c515-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -54981,8 +54981,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -55008,7 +55008,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -55221,7 +55221,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -55248,8 +55248,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.7,
-       41.5
+       33.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -55447,8 +55447,8 @@
       },
       "text": "فشل",
       "box": [
-       106,
-       41.5
+       108,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -55476,8 +55476,8 @@
        "scope": "row"
       },
       "box": [
-       261.5,
-       41.5
+       266.4,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -55531,8 +55531,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       122.5,
-       41.5
+       124.8,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -55586,8 +55586,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       65.4,
-       41.5
+       55.5,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -55615,19 +55615,19 @@
        "aria-label": "إجراءات carmella@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c536-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -55649,8 +55649,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -55676,7 +55676,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -60075,7 +60075,7 @@
       "attrs": {},
       "box": [
        590,
-       415.5
+       410.5
       ],
       "style": {
        "radius": "0px",
@@ -60104,7 +60104,7 @@
       },
       "box": [
        590,
-       415.5
+       410.5
       ],
       "style": {
        "radius": "0px",
@@ -60134,7 +60134,7 @@
       },
       "box": [
        590,
-       403.5
+       398.5
       ],
       "style": {
        "radius": "0px",
@@ -60670,7 +60670,7 @@
       },
       "box": [
        590,
-       251.5
+       246.5
       ],
       "style": {
        "radius": "4px",
@@ -60698,7 +60698,7 @@
       },
       "box": [
        588,
-       249.5
+       244.5
       ],
       "style": {
        "radius": "0px",
@@ -60811,7 +60811,7 @@
        "scope": "col"
       },
       "box": [
-       32.7,
+       33.3,
        40
       ],
       "style": {
@@ -61012,7 +61012,7 @@
       },
       "text": "الحالة",
       "box": [
-       106,
+       108,
        40
       ],
       "style": {
@@ -61042,7 +61042,7 @@
        "data-column": "email"
       },
       "box": [
-       261.5,
+       266.4,
        40
       ],
       "style": {
@@ -61160,7 +61160,7 @@
        "data-column": "amount"
       },
       "box": [
-       122.5,
+       124.8,
        40
       ],
       "style": {
@@ -61278,7 +61278,7 @@
        "data-column": "actions"
       },
       "box": [
-       65.4,
+       55.5,
        40
       ],
       "style": {
@@ -61334,7 +61334,7 @@
       },
       "box": [
        588,
-       209
+       204
       ],
       "style": {
        "radius": "0px",
@@ -61363,7 +61363,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -61390,8 +61390,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.7,
-       41.5
+       33.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -61589,8 +61589,8 @@
       },
       "text": "ناجح",
       "box": [
-       106,
-       41.5
+       108,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -61618,8 +61618,8 @@
        "scope": "row"
       },
       "box": [
-       261.5,
-       41.5
+       266.4,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -61673,8 +61673,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       122.5,
-       41.5
+       124.8,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -61728,8 +61728,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       65.4,
-       41.5
+       55.5,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -61757,19 +61757,19 @@
        "aria-label": "إجراءات ken99@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c452-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -61791,8 +61791,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -61818,7 +61818,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -62031,7 +62031,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -62058,8 +62058,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.7,
-       42
+       33.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -62257,8 +62257,8 @@
       },
       "text": "ناجح",
       "box": [
-       106,
-       42
+       108,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -62286,8 +62286,8 @@
        "scope": "row"
       },
       "box": [
-       261.5,
-       42
+       266.4,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -62341,8 +62341,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       122.5,
-       42
+       124.8,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -62396,8 +62396,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       65.4,
-       42
+       55.5,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -62425,19 +62425,19 @@
        "aria-label": "إجراءات Abe45@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c473-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -62459,8 +62459,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -62486,7 +62486,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -62699,7 +62699,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -62726,8 +62726,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.7,
-       42
+       33.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -62925,8 +62925,8 @@
       },
       "text": "قيد المعالجة",
       "box": [
-       106,
-       42
+       108,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -62954,8 +62954,8 @@
        "scope": "row"
       },
       "box": [
-       261.5,
-       42
+       266.4,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -63009,8 +63009,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       122.5,
-       42
+       124.8,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -63064,8 +63064,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       65.4,
-       42
+       55.5,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -63093,19 +63093,19 @@
        "aria-label": "إجراءات Monserrat44@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c494-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -63127,8 +63127,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -63154,7 +63154,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -63367,7 +63367,7 @@
       },
       "box": [
        588,
-       42
+       41
       ],
       "style": {
        "radius": "0px",
@@ -63394,8 +63394,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.7,
-       42
+       33.3,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -63593,8 +63593,8 @@
       },
       "text": "ناجح",
       "box": [
-       106,
-       42
+       108,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -63622,8 +63622,8 @@
        "scope": "row"
       },
       "box": [
-       261.5,
-       42
+       266.4,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -63677,8 +63677,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       122.5,
-       42
+       124.8,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -63732,8 +63732,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       65.4,
-       42
+       55.5,
+       41
       ],
       "style": {
        "radius": "0px",
@@ -63761,19 +63761,19 @@
        "aria-label": "إجراءات Silas22@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c515-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -63795,8 +63795,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -63822,7 +63822,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -64035,7 +64035,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -64062,8 +64062,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       32.7,
-       41.5
+       33.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -64261,8 +64261,8 @@
       },
       "text": "فشل",
       "box": [
-       106,
-       41.5
+       108,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -64290,8 +64290,8 @@
        "scope": "row"
       },
       "box": [
-       261.5,
-       41.5
+       266.4,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -64345,8 +64345,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       122.5,
-       41.5
+       124.8,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -64400,8 +64400,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       65.4,
-       41.5
+       55.5,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -64429,19 +64429,19 @@
        "aria-label": "إجراءات carmella@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c536-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -64463,8 +64463,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -64490,7 +64490,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -65595,7 +65595,7 @@
       "attrs": {},
       "box": [
        590,
-       365.5
+       363.5
       ],
       "style": {
        "radius": "0px",
@@ -65621,7 +65621,7 @@
       "attrs": {},
       "box": [
        590,
-       365.5
+       363.5
       ],
       "style": {
        "radius": "0px",
@@ -65651,7 +65651,7 @@
       },
       "box": [
        590,
-       277.5
+       275.5
       ],
       "style": {
        "radius": "0px",
@@ -65742,7 +65742,7 @@
       },
       "box": [
        590,
-       125.5
+       123.5
       ],
       "style": {
        "radius": "4px",
@@ -65770,7 +65770,7 @@
       },
       "box": [
        588,
-       123.5
+       121.5
       ],
       "style": {
        "radius": "0px",
@@ -65883,7 +65883,7 @@
        "scope": "col"
       },
       "box": [
-       37.2,
+       38,
        40
       ],
       "style": {
@@ -66084,7 +66084,7 @@
       },
       "text": "Status",
       "box": [
-       106.8,
+       109.1,
        40
       ],
       "style": {
@@ -66114,7 +66114,7 @@
        "data-column": "email"
       },
       "box": [
-       236.1,
+       241.2,
        40
       ],
       "style": {
@@ -66232,7 +66232,7 @@
        "data-column": "amount"
       },
       "box": [
-       133.6,
+       136.5,
        40
       ],
       "style": {
@@ -66350,7 +66350,7 @@
        "data-column": "actions"
       },
       "box": [
-       74.4,
+       63.3,
        40
       ],
       "style": {
@@ -66406,7 +66406,7 @@
       },
       "box": [
        588,
-       83
+       81
       ],
       "style": {
        "radius": "0px",
@@ -66435,7 +66435,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -66462,8 +66462,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       37.2,
-       41.5
+       38,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -66661,8 +66661,8 @@
       },
       "text": "Success",
       "box": [
-       106.8,
-       41.5
+       109.1,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -66690,8 +66690,8 @@
        "scope": "row"
       },
       "box": [
-       236.1,
-       41.5
+       241.2,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -66745,8 +66745,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       133.6,
-       41.5
+       136.5,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -66800,8 +66800,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       74.4,
-       41.5
+       63.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -66829,19 +66829,19 @@
        "aria-label": "Actions for ken99@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c243-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -66863,8 +66863,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -66890,7 +66890,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -67136,7 +67136,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -67163,8 +67163,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       37.2,
-       41.5
+       38,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -67362,8 +67362,8 @@
       },
       "text": "Success",
       "box": [
-       106.8,
-       41.5
+       109.1,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -67391,8 +67391,8 @@
        "scope": "row"
       },
       "box": [
-       236.1,
-       41.5
+       241.2,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -67446,8 +67446,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       133.6,
-       41.5
+       136.5,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -67501,8 +67501,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       74.4,
-       41.5
+       63.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -67530,19 +67530,19 @@
        "aria-label": "Actions for Abe45@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c265-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -67564,8 +67564,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -67591,7 +67591,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -68763,7 +68763,7 @@
       "attrs": {},
       "box": [
        590,
-       365.5
+       363.5
       ],
       "style": {
        "radius": "0px",
@@ -68789,7 +68789,7 @@
       "attrs": {},
       "box": [
        590,
-       365.5
+       363.5
       ],
       "style": {
        "radius": "0px",
@@ -68819,7 +68819,7 @@
       },
       "box": [
        590,
-       277.5
+       275.5
       ],
       "style": {
        "radius": "0px",
@@ -68910,7 +68910,7 @@
       },
       "box": [
        590,
-       125.5
+       123.5
       ],
       "style": {
        "radius": "4px",
@@ -68938,7 +68938,7 @@
       },
       "box": [
        588,
-       123.5
+       121.5
       ],
       "style": {
        "radius": "0px",
@@ -69051,7 +69051,7 @@
        "scope": "col"
       },
       "box": [
-       37.2,
+       38,
        40
       ],
       "style": {
@@ -69252,7 +69252,7 @@
       },
       "text": "Status",
       "box": [
-       106.8,
+       109.1,
        40
       ],
       "style": {
@@ -69282,7 +69282,7 @@
        "data-column": "email"
       },
       "box": [
-       236.1,
+       241.2,
        40
       ],
       "style": {
@@ -69400,7 +69400,7 @@
        "data-column": "amount"
       },
       "box": [
-       133.6,
+       136.5,
        40
       ],
       "style": {
@@ -69518,7 +69518,7 @@
        "data-column": "actions"
       },
       "box": [
-       74.4,
+       63.3,
        40
       ],
       "style": {
@@ -69574,7 +69574,7 @@
       },
       "box": [
        588,
-       83
+       81
       ],
       "style": {
        "radius": "0px",
@@ -69603,7 +69603,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -69630,8 +69630,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       37.2,
-       41.5
+       38,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -69829,8 +69829,8 @@
       },
       "text": "Success",
       "box": [
-       106.8,
-       41.5
+       109.1,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -69858,8 +69858,8 @@
        "scope": "row"
       },
       "box": [
-       236.1,
-       41.5
+       241.2,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -69913,8 +69913,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       133.6,
-       41.5
+       136.5,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -69968,8 +69968,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       74.4,
-       41.5
+       63.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -69997,19 +69997,19 @@
        "aria-label": "Actions for ken99@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c243-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -70031,8 +70031,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -70058,7 +70058,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -70304,7 +70304,7 @@
       },
       "box": [
        588,
-       41.5
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -70331,8 +70331,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       37.2,
-       41.5
+       38,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -70530,8 +70530,8 @@
       },
       "text": "Success",
       "box": [
-       106.8,
-       41.5
+       109.1,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -70559,8 +70559,8 @@
        "scope": "row"
       },
       "box": [
-       236.1,
-       41.5
+       241.2,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -70614,8 +70614,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       133.6,
-       41.5
+       136.5,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -70669,8 +70669,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       74.4,
-       41.5
+       63.3,
+       40.5
       ],
       "style": {
        "radius": "0px",
@@ -70698,19 +70698,19 @@
        "aria-label": "Actions for Abe45@example.com",
        "type": "button",
        "data-variant": "ghost",
-       "data-size": "icon-sm",
+       "data-size": "icon-xs",
        "aria-haspopup": "menu",
        "aria-controls": "c265-content",
        "aria-expanded": "false"
       },
       "box": [
-       32,
-       32
+       24,
+       24
       ],
       "style": {
        "radius": "4px",
        "padding": "4px 0px",
-       "margin": "-4px 0px",
+       "margin": "0px",
        "fontSize": "14px",
        "fontWeight": "500",
        "fontStyle": "normal",
@@ -70732,8 +70732,8 @@
        "aria-hidden": "true"
       },
       "box": [
-       16,
-       16
+       12,
+       12
       ],
       "style": {
        "radius": "0px",
@@ -70759,7 +70759,7 @@
       "attrs": {},
       "text": "",
       "box": [
-       9.3,
+       7,
        0
       ],
       "style": {
@@ -76555,7 +76555,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "c43-caption",
+       "aria-labelledby": "c520-caption",
        "tabindex": "0"
       },
       "box": [

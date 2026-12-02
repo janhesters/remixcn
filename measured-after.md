@@ -1,6 +1,6 @@
 # Measured differences
 
-Run: 2026-12-02T17:15:43.658Z to 2026-12-02T17:23:43.764Z, chromium 156.0.8078.4, RemixCN at http://localhost:4757/. Desktop 1280×800. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.
+Run: 2026-12-02T17:30:54.191Z to 2026-12-02T17:37:38.853Z, chromium 156.0.8078.4, RemixCN at http://localhost:4757/. Desktop 1280×800. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.
 
 ## table: demo (lead) (light)
 
@@ -296,7 +296,7 @@ No pair to measure: shadcn has no counterpart; RemixCN measured.
 | table-row size | 572×40 | 588×40 |
 | table-head color | rgb(0 0 0) | rgb(10 10 10) |
 | table-head textAlign | left | start |
-| table-head size | 32.5×40 | 32.4×40 |
+| table-head size | 32.5×40 | 33×40 |
 | checkbox color | rgb(0 0 0) | rgb(10 10 10) |
 | checkbox border | top 1px solid rgb(229 229 229), right 1px solid rgb(229 229 229), bottom 1px solid rgb(229 229 229), left 1px solid rgb(229 229 229) | top 1px solid rgb(134 134 134), right 1px solid rgb(134 134 134), bottom 1px solid rgb(134 134 134), left 1px solid rgb(134 134 134) |
 | checkbox shadow | none | rgba(0, 0, 0, 0.05) 0px 1px 2px 0px |
@@ -309,7 +309,7 @@ No pair to measure: shadcn has no counterpart; RemixCN measured.
 | button size | 81×32 | 73×32 |
 | table-body color | rgb(0 0 0) | rgb(10 10 10) |
 | table-cell color | rgb(0 0 0) | rgb(10 10 10) |
-| table-cell size | 32.5×41 | 32.4×41.5 |
+| table-cell size | 32.5×41 | 33×40.5 |
 | data-table | absent | present |
 | data-table-toolbar | absent | present |
 | dropdown-menu-checkbox-item | absent | present |
@@ -391,7 +391,7 @@ Tab order. shadcn: `input Filter emails...` → `button Columns` → `span[role=
 | table-container border | none | top 1px solid rgb(245 255 255 / 0.10), right 1px solid rgb(245 255 255 / 0.10), bottom 1px solid rgb(245 255 255 / 0.10), left 1px solid rgb(245 255 255 / 0.10) |
 | table-row size | 572×40 | 588×40 |
 | table-head textAlign | left | start |
-| table-head size | 32.5×40 | 32.4×40 |
+| table-head size | 32.5×40 | 33×40 |
 | checkbox background | rgb(255 255 255 / 0.04) | rgb(116 116 116 / 0.30) |
 | checkbox border | top 1px solid rgb(255 255 255 / 0.15), right 1px solid rgb(255 255 255 / 0.15), bottom 1px solid rgb(255 255 255 / 0.15), left 1px solid rgb(255 255 255 / 0.15) | top 1px solid rgb(115 115 115), right 1px solid rgb(115 115 115), bottom 1px solid rgb(115 115 115), left 1px solid rgb(115 115 115) |
 | checkbox shadow | none | rgba(0, 0, 0, 0.05) 0px 1px 2px 0px |
@@ -401,7 +401,7 @@ Tab order. shadcn: `input Filter emails...` → `button Columns` → `span[role=
 | button margin | 0px | 0px -8px |
 | button gap | 6px | 4px |
 | button size | 81×32 | 73×32 |
-| table-cell size | 32.5×41 | 32.4×41.5 |
+| table-cell size | 32.5×41 | 33×40.5 |
 | data-table | absent | present |
 | data-table-toolbar | absent | present |
 | dropdown-menu-checkbox-item | absent | present |
@@ -454,7 +454,7 @@ Tab order. shadcn: `input Filter emails...` → `button Columns` → `span[role=
 | table-row color | rgb(0 0 0) | rgb(10 10 10) |
 | table-row size | 572×40 | 588×40 |
 | table-head color | rgb(0 0 0) | rgb(10 10 10) |
-| table-head size | 31.1×40 | 32.7×40 |
+| table-head size | 31.1×40 | 33.3×40 |
 | checkbox color | rgb(0 0 0) | rgb(10 10 10) |
 | checkbox border | top 1px solid rgb(229 229 229), right 1px solid rgb(229 229 229), bottom 1px solid rgb(229 229 229), left 1px solid rgb(229 229 229) | top 1px solid rgb(134 134 134), right 1px solid rgb(134 134 134), bottom 1px solid rgb(134 134 134), left 1px solid rgb(134 134 134) |
 | checkbox shadow | none | rgba(0, 0, 0, 0.05) 0px 1px 2px 0px |
@@ -466,7 +466,7 @@ Tab order. shadcn: `input Filter emails...` → `button Columns` → `span[role=
 | button size | 135×32 | 120.9×32 |
 | table-body color | rgb(0 0 0) | rgb(10 10 10) |
 | table-cell color | rgb(0 0 0) | rgb(10 10 10) |
-| table-cell size | 31.1×41 | 32.7×41.5 |
+| table-cell size | 31.1×41 | 33.3×40.5 |
 | data-table | absent | present |
 | data-table-toolbar | absent | present |
 | dropdown-menu-checkbox-item | absent | present |
@@ -547,7 +547,7 @@ Tab order. shadcn: `input تصفية البريد الإلكتروني...` → `
 | table-container lineHeight | 26.25px | 24px |
 | table-container border | none | top 1px solid rgb(245 255 255 / 0.10), right 1px solid rgb(245 255 255 / 0.10), bottom 1px solid rgb(245 255 255 / 0.10), left 1px solid rgb(245 255 255 / 0.10) |
 | table-row size | 572×40 | 588×40 |
-| table-head size | 31.1×40 | 32.7×40 |
+| table-head size | 31.1×40 | 33.3×40 |
 | checkbox background | rgb(255 255 255 / 0.04) | rgb(116 116 116 / 0.30) |
 | checkbox border | top 1px solid rgb(255 255 255 / 0.15), right 1px solid rgb(255 255 255 / 0.15), bottom 1px solid rgb(255 255 255 / 0.15), left 1px solid rgb(255 255 255 / 0.15) | top 1px solid rgb(115 115 115), right 1px solid rgb(115 115 115), bottom 1px solid rgb(115 115 115), left 1px solid rgb(115 115 115) |
 | checkbox shadow | none | rgba(0, 0, 0, 0.05) 0px 1px 2px 0px |
@@ -556,7 +556,7 @@ Tab order. shadcn: `input تصفية البريد الإلكتروني...` → `
 | button margin | 0px | 0px -8px |
 | button gap | 6px | 4px |
 | button size | 135×32 | 120.9×32 |
-| table-cell size | 31.1×41 | 32.7×41.5 |
+| table-cell size | 31.1×41 | 33.3×40.5 |
 | data-table | absent | present |
 | data-table-toolbar | absent | present |
 | dropdown-menu-checkbox-item | absent | present |

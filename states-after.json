@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-02T17:24:15.220Z",
+ "captured": "2026-12-02T17:38:25.118Z",
  "browser": "chromium 156.0.8078.4",
  "remixBase": "http://localhost:4757/",
  "menus": {
@@ -65,22 +65,22 @@
   "data-table-demo-row-menu light remixcn": {
    "trigger": {
     "box": {
-     "x": 894,
-     "y": 387,
-     "width": 32,
-     "height": 32
+     "x": 902,
+     "y": 391,
+     "width": 24,
+     "height": 24
     },
     "name": "Actions for ken99@example.com"
    },
    "pointer": {
     "menu": {
      "x": 750,
-     "y": 423,
+     "y": 419,
      "width": 176,
      "height": 135
     },
     "offset": {
-     "start": -144,
+     "start": -152,
      "end": 0,
      "gap": 4
     },
@@ -183,22 +183,22 @@
   "data-table-demo-row-menu dark remixcn": {
    "trigger": {
     "box": {
-     "x": 894,
-     "y": 387,
-     "width": 32,
-     "height": 32
+     "x": 902,
+     "y": 391,
+     "width": 24,
+     "height": 24
     },
     "name": "Actions for ken99@example.com"
    },
    "pointer": {
     "menu": {
      "x": 750,
-     "y": 423,
+     "y": 419,
      "width": 176,
      "height": 135
     },
     "offset": {
-     "start": -144,
+     "start": -152,
      "end": 0,
      "gap": 4
     },
@@ -534,22 +534,22 @@
    "trigger": {
     "box": {
      "x": 354,
-     "y": 330,
-     "width": 32,
-     "height": 32
+     "y": 336,
+     "width": 24,
+     "height": 24
     },
     "name": "إجراءات ken99@example.com"
    },
    "pointer": {
     "menu": {
      "x": 354,
-     "y": 366,
+     "y": 364,
      "width": 160,
      "height": 135
     },
     "offset": {
      "start": 0,
-     "end": 128,
+     "end": 136,
      "gap": 4
     },
     "style": {
@@ -652,22 +652,22 @@
    "trigger": {
     "box": {
      "x": 354,
-     "y": 330,
-     "width": 32,
-     "height": 32
+     "y": 336,
+     "width": 24,
+     "height": 24
     },
     "name": "إجراءات ken99@example.com"
    },
    "pointer": {
     "menu": {
      "x": 354,
-     "y": 366,
+     "y": 364,
      "width": 160,
      "height": 135
     },
     "offset": {
      "start": 0,
-     "end": 128,
+     "end": 136,
      "gap": 4
     },
     "style": {
@@ -769,7 +769,7 @@
    "trigger": {
     "box": {
      "x": 345,
-     "y": 234,
+     "y": 236,
      "width": 74,
      "height": 32
     },
@@ -778,7 +778,7 @@
    "pointer": {
     "menu": {
      "x": 345,
-     "y": 270,
+     "y": 272,
      "width": 128,
      "height": 94
     },
@@ -885,7 +885,7 @@
    "trigger": {
     "box": {
      "x": 345,
-     "y": 234,
+     "y": 236,
      "width": 74,
      "height": 32
     },
@@ -894,7 +894,7 @@
    "pointer": {
     "menu": {
      "x": 345,
-     "y": 270,
+     "y": 272,
      "width": 128,
      "height": 94
     },
@@ -1320,7 +1320,7 @@
    "before": {
     "dir": "ltr",
     "clientWidth": 306,
-    "scrollWidth": 436,
+    "scrollWidth": 428,
     "scrollLeft": 0,
     "amountHeader": {
      "text": "Amount",
@@ -1336,16 +1336,16 @@
    "atEnd": {
     "dir": "ltr",
     "clientWidth": 306,
-    "scrollWidth": 436,
-    "scrollLeft": 130,
+    "scrollWidth": 428,
+    "scrollLeft": 122,
     "amountHeader": {
      "text": "Amount",
-     "left": 172,
-     "right": 49,
+     "left": 180,
+     "right": 41,
      "whole": true
     },
     "rowButton": {
-     "left": 267,
+     "left": 275,
      "visible": true
     }
    },
@@ -1390,7 +1390,7 @@
    "before": {
     "dir": "rtl",
     "clientWidth": 306,
-    "scrollWidth": 432,
+    "scrollWidth": 424,
     "scrollLeft": 0,
     "amountHeader": {
      "text": "المبلغ",
@@ -1399,19 +1399,19 @@
      "whole": false
     },
     "rowButton": {
-     "left": -117,
+     "left": -109,
      "visible": false
     }
    },
    "atEnd": {
     "dir": "rtl",
     "clientWidth": 306,
-    "scrollWidth": 432,
-    "scrollLeft": -125,
+    "scrollWidth": 424,
+    "scrollLeft": -117,
     "amountHeader": {
      "text": "المبلغ",
-     "left": 48,
-     "right": 170,
+     "left": 40,
+     "right": 178,
      "whole": true
     },
     "rowButton": {
