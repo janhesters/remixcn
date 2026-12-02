@@ -175,6 +175,29 @@ export function moveSliderThumb(values: readonly number[], index: number, value:
   return values.map((item, current) => (current === index ? next : item))
 }
 
+/**
+ * Moves one thumb towards a value and pushes its neighbours out of the way,
+ * as Base UI's default `push` does: snapped, within the track, each pair still
+ * the minimum steps apart. A neighbour moves only as far as it must, and stays
+ * where it was pushed when the thumb comes back. Returns a new array, or the
+ * same array when nothing moves.
+ */
+export function pushSliderThumb(values: readonly number[], index: number, value: number, range: SliderRange): number[] {
+  let spacing = gap(range)
+  let last = values.length - 1
+  let lowest = precise(range.min + index * spacing, range)
+  let highest = precise(lastStep(range) - (last - index) * spacing, range)
+  let next = [...values]
+  next[index] = Math.min(Math.max(snapSliderValue(value, range), lowest), highest)
+  for (let above = index + 1; above <= last; above++) {
+    next[above] = Math.max(next[above]!, precise(next[above - 1]! + spacing, range))
+  }
+  for (let below = index - 1; below >= 0; below--) {
+    next[below] = Math.min(next[below]!, precise(next[below + 1]! - spacing, range))
+  }
+  return sameValues(next, values) ? (values as number[]) : next
+}
+
 /** Where a value sits between min and max, from 0 to 1. */
 function fraction(value: number, range: SliderRange) {
   return precise((value - range.min) / (range.max - range.min), { ...range, min: 0, step: 1e-6 })
@@ -276,6 +299,13 @@ export interface SliderProps {
   largeStep?: number
   /** The steps two neighbouring thumbs keep between them. 0 by default, so thumbs may meet. */
   minStepsBetweenValues?: number
+  /**
+   * What a thumb the pointer drags or presses does at its neighbour. 'push',
+   * the default, moves the neighbours along and leaves them there when the
+   * thumb comes back. 'none' stops the thumb at its neighbour. Keys and
+   * assistive technology always stop a thumb at its neighbour.
+   */
+  thumbCollisionBehavior?: 'push' | 'none'
   orientation?: SliderOrientation
   disabled?: boolean
   /** The form field name. Each thumb submits its own value under it, from the lowest to the highest. */
@@ -493,6 +523,7 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
   let control: HTMLElement | undefined
   let inputs: HTMLInputElement[] = []
   let drag: Drag | undefined
+  let collision: SliderProps['thumbCollisionBehavior'] = 'push'
   let hydrated = false
 
   function isControlled() {
@@ -542,13 +573,15 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
   function change(next: readonly number[], index: number, reason: SliderChangeReason, native = false) {
     if (sameValues(next, current)) return false
     let values = [...next]
+    let moved = values.flatMap((value, thumb) => (value === current[thumb] ? [] : [thumb]))
     if (!isControlled()) uncontrolled = values
     current = values
     values.forEach((value, thumb) => {
       let input = inputs[thumb]
       if (input && input.value !== String(value)) input.value = String(value)
     })
-    if (!native && index >= 0) dispatchNative(inputs[index], 'input')
+    // A push moves neighbours too, and each input that moved tells its own listeners.
+    if (!native && index >= 0) for (let thumb of moved) dispatchNative(inputs[thumb], 'input')
     root?.dispatchEvent(new SliderChangeEvent(values, index, reason))
     void handle.update().then(() => {
       if (!handle.signal.aborted) syncInputs()
@@ -556,8 +589,8 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
     return true
   }
 
-  function commit(index: number, reason: SliderCommitReason, native = false) {
-    if (!native) dispatchNative(inputs[index], 'change')
+  function commit(index: number, reason: SliderCommitReason, native = false, moved: readonly number[] = [index]) {
+    if (!native) for (let thumb of moved) dispatchNative(inputs[thumb], 'change')
     root?.dispatchEvent(new SliderCommitEvent([...current], index, reason))
   }
 
@@ -570,15 +603,13 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
     if (!handle.signal.aborted) void handle.update()
   }
 
-  // Returns the dragged thumb to where the drag started. The other thumbs keep
-  // their values, which the owner may have changed during the drag.
+  // Returns every thumb to where the drag started, also the neighbours it pushed.
   function cancelDrag() {
     if (!drag) return
     let { startValues, index } = drag
     endDrag()
-    let startValue = startValues[index]
-    if (handle.signal.aborted || index >= current.length || startValue === undefined) return
-    change(moveSliderThumb(current, index, startValue, range), index, 'cancel')
+    if (handle.signal.aborted || index >= current.length || startValues.length !== current.length) return
+    change(startValues, index, 'cancel')
   }
 
   function valueAt(event: PointerEvent) {
@@ -614,8 +645,8 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
       drag.tied = []
       inputs[drag.index]?.focus({ preventScroll: true })
     }
-    let next = moveSliderThumb(current, drag.index, value, range)
-    if (change(next, drag.index, reason)) drag.reason = reason
+    let move = collision === 'push' ? pushSliderThumb : moveSliderThumb
+    if (change(move(current, drag.index, value, range), drag.index, reason)) drag.reason = reason
   }
 
   function startDrag(event: PointerEvent) {
@@ -655,7 +686,8 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
         if (isDisabled()) return cancelDrag()
         let { index: thumb, startValues, reason } = drag!
         endDrag()
-        if (!sameValues(startValues, current)) commit(thumb, reason)
+        let moved = current.flatMap((value, index) => (value === startValues[index] ? [] : [index]))
+        if (moved.length > 0) commit(thumb, reason, false, moved)
       },
       options,
     )
@@ -759,6 +791,7 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
       step,
       largeStep,
       minStepsBetweenValues,
+      thumbCollisionBehavior = 'push',
       orientation = 'horizontal',
       disabled = false,
       name,
@@ -776,6 +809,7 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
     } = handle.props
 
     range = getSliderRange({ min, max, step, largeStep, minStepsBetweenValues })
+    collision = thumbCollisionBehavior
     if (value !== undefined) {
       current = normalizeSliderValues(value, range)
       initialControlled ??= current

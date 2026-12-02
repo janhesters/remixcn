@@ -244,6 +244,66 @@ describe('Slider examples', () => {
     assert.deepEqual(await page.locator('[data-echo="fields"] dd').allTextContents(), ['200', '250'])
   })
 
+  it('submits and resets both values after a drag pushes the maximum, and a canceled push restores both', async (t) => {
+    let { page } = await open(t)
+    let summary = page.locator('[data-value="price"]')
+    let minimum = thumb(page, 'Form', 'Minimum price')
+    let maximum = thumb(page, 'Form', 'Maximum price')
+    let drag = async (from: number, to: number) => {
+      let start = await spot(page, 'Form', from)
+      let end = await spot(page, 'Form', to)
+      await page.mouse.move(start.x, start.y)
+      await page.mouse.down()
+      await page.mouse.move(end.x, end.y, { steps: 8 })
+      await page.mouse.up()
+    }
+
+    await drag(0.2, 0.9)
+    assert.deepEqual([await minimum.inputValue(), await maximum.inputValue()], ['900', '950'])
+    assert.equal(await summary.textContent(), 'Set your budget range ($900 – $950).')
+    assert.equal(await maximum.getAttribute('aria-valuetext'), '$950')
+
+    // Both thumbs still move from the keyboard after the push.
+    await maximum.focus()
+    await page.keyboard.press('Home')
+    await page.keyboard.press('End')
+    await minimum.focus()
+    await page.keyboard.press('ArrowRight')
+    assert.deepEqual([await minimum.inputValue(), await maximum.inputValue()], ['910', '1000'])
+
+    await page.getByRole('button', { name: 'Reset' }).click()
+    await page.waitForFunction(() =>
+      document.querySelector('[data-value="price"]')?.textContent?.includes('$200 – $800'),
+    )
+    assert.deepEqual([await minimum.inputValue(), await maximum.inputValue()], ['200', '800'])
+
+    if (engine(page) === 'chromium') {
+      // Only Chromium lets a test cancel a real touch, through CDP. The component tests cancel in every engine.
+      let session = await page.context().newCDPSession(page)
+      await session.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 })
+      let touch = (type: 'touchStart' | 'touchMove' | 'touchCancel', point?: { x: number; y: number }) =>
+        session.send('Input.dispatchTouchEvent', { type, touchPoints: point ? [point] : [] })
+      await page.evaluate(() => {
+        let log: string[] = ((window as any).commits = [])
+        document.addEventListener('remixcn:slider-commit', (event) => log.push(String((event as any).values)))
+        document.addEventListener('pointercancel', () => ((window as any).canceled = true), { capture: true })
+      })
+      await touch('touchStart', await spot(page, 'Form', 0.2))
+      await touch('touchMove', await spot(page, 'Form', 0.9))
+      assert.deepEqual([await minimum.inputValue(), await maximum.inputValue()], ['900', '950'])
+      await touch('touchCancel')
+      await page.waitForFunction(() => (window as any).canceled === true, undefined, { timeout: 5000 })
+      assert.deepEqual([await minimum.inputValue(), await maximum.inputValue()], ['200', '800'])
+      assert.deepEqual(await page.evaluate(() => (window as any).commits), [])
+      await session.send('Emulation.setTouchEmulationEnabled', { enabled: false })
+    }
+
+    await drag(0.2, 0.9)
+    await page.getByRole('button', { name: 'Apply' }).click()
+    await page.locator('[data-echo="fields"]').waitFor()
+    assert.deepEqual(await page.locator('[data-echo="fields"] dd').allTextContents(), ['900', '950'])
+  })
+
   it('works as native range inputs without JavaScript', async (t) => {
     let { page } = await open(t, { javaScriptEnabled: false })
 
