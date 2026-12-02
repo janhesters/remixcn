@@ -2925,7 +2925,6 @@ function layoutCartesian({ type, props, parts, config, format, size, activeIndex
     let color = seriesColor(props.dataKey, seriesIndex, own)
     let cells = propsOf<CellProps>(partsOf(props.children), Cell)
     let slot = slots.indexOf(props.stackId ?? `#${props.dataKey}`)
-    let slotOrder = reversed ? slots.length - 1 - slot : slot
     return {
       key: props.dataKey,
       kind: props.kind,
@@ -2943,7 +2942,7 @@ function layoutCartesian({ type, props, parts, config, format, size, activeIndex
         let category = categories[index]
         if (!range || !category || props.kind !== 'bar') return null
         let [end, base] = [value(range[1]), value(range[0])]
-        let across = category.start + gapAtSide + slotOrder * (barWidth + barGap)
+        let across = category.start + gapAtSide + slot * (barWidth + barGap)
         let cell = cells[index]?.fill
         let own =
           cell !== undefined
@@ -4144,7 +4143,9 @@ const tooltipRowRule = css({
   alignItems: 'center',
   columnGap: space(2),
   lineHeight: 1,
-  '&[data-nested]': { alignItems: 'end' },
+  // A lone item with its label nested keeps its value beside the name, as
+  // shadcn's does, and wraps the label instead.
+  '&[data-nested]': { alignItems: 'end', flexWrap: 'nowrap' },
 })
 
 const tooltipNameRule = css({
@@ -4155,6 +4156,7 @@ const tooltipNameRule = css({
 })
 
 const tooltipValueRule = css({
+  ':where([data-nested]) > &': { flexShrink: 0 },
   fontFamily: 'var(--font-mono)',
   fontWeight: 500,
   color: 'var(--foreground)',
