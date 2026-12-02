@@ -139,7 +139,7 @@ Labels may reach past the chart's box into its parent, such as a card's content,
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `indicator` | `'dot'`, `'line'` or `'dashed'` | `'dot'` | The swatch. With one value and a line or dash, the label nests beside it |
+| `indicator` | `'dot'`, `'line'` or `'dashed'` | `'dot'` | The swatch. With one value and a line or dash, the label nests beside it, above the name, and the value stays on the name's line while the label wraps, as in shadcn's |
 | `hideLabel`, `hideIndicator` | `boolean` | `false` | |
 | `labelKey`, `nameKey` | `string` | | The config or row key for the label and the names, as shadcn documents: `labelKey="visitors" nameKey="browser"` |
 | `labelFormatter` | `(label, payload) => node` | | Renders the label |
@@ -171,10 +171,10 @@ Rendering throws a `ChartError` that says what to fix, also on the server, for: 
 
 ## Composition
 
-- **Cards.** Wrap a chart in Card, and name it with `aria-labelledby` pointing at the card title, as every example does.
+- **Names.** Wrap a chart in Card and name it with `aria-labelledby` pointing at the card title, as most examples do, or name a chart on its own with `aria-label`, as the first-chart steps and the right-to-left example do.
 - **Your own SVG.** Any other child of a chart root renders inside its SVG, after the parts before it. For a gradient on an area or bar, use `LinearGradient`, which keeps its id apart from other charts'.
 - **Changing data.** New `data` or parts redraw the chart in place. A row the keyboard or pointer was on that no longer exists stops being inspected.
-- **Right to left.** The plot keeps its geometry, as in shadcn: give `XAxis` `reversed` to run the categories from right to left, which also swaps the arrow keys and the bars within each category. The legend, tooltip and table follow the text direction, and the config's labels translate the months, as the right-to-left example shows.
+- **Right to left.** The plot keeps its geometry, as in shadcn: give `XAxis` `reversed` to run the categories from right to left, which also swaps the arrow keys. Within each category the bars keep their series order, as Recharts draws them. The legend, tooltip and table follow the text direction, and the config's labels translate the months, as the right-to-left example shows.
 - **Without JavaScript.** The chart is an image named like the interactive one, with the same summary and table.
 
 ## Source and behavior map
@@ -199,10 +199,10 @@ Rendering throws a `ChartError` that says what to fix, also on the server, for: 
 | Recharts' animations | Bars grow and series fade in once, with `--duration-normal` | None for reduced motion. New data redraws without animating |
 | Recharts' default `#ccc` grid, `#fff` dots and slice edges, which shadcn's classes recolor | `--border` at 50% for the grid, `--muted` for the cursor and tracks, no slice edges | As shadcn's classes leave them |
 | `.cn-chart-tooltip` in `style-vega.css` | The same box: `--background`, a border at 50%, `--radius-lg`, `text-xs`, a large shadow | A `CanvasText` border in forced colors |
-| Docs: Your First Chart, Grid, Axis, Tooltip, Legend, Theming, Chart Config, RTL | `ChartBarExample`, `ChartBarStackedExample`, `ChartRtlExample` | The theme section's colors work through `color`, `theme` and `var()` |
+| Docs: Your First Chart, Add a Grid, Add an Axis, Add Tooltip, Add Legend, RTL | `ChartStepBars`, `ChartStepGrid`, `ChartStepAxis`, `ChartStepTooltip`, `ChartStepLegend`, `ChartRtlExample`, in the docs' order | Each chart is named with `aria-label`. The right-to-left chart cuts the axis's months to three letters, as shadcn's does, and keeps the full names in the tooltip, table and status. The Theming and Chart Config sections' colors work through `color`, `theme` and `var()` |
 | Examples: Area, Bar - Multiple, Line - Multiple, Pie - Donut with Text, Radial - Shape, Radar - Multiple | `ChartAreaExample`, `ChartBarExample`, `ChartLineExample`, `ChartPieExample`, `ChartRadialExample`, `ChartRadarExample` | The pie adds a legend |
-| `chart-tooltip.tsx` docs demo | `ChartTooltipExample` | The four tooltip variants, without the hand-drawn arrows |
-| `chart-demo.tsx`, the interactive bar chart | `ChartBarInteractiveExample` | Two weeks of invented data, with buttons that switch the series |
+| `chart-tooltip.tsx` docs demo | `ChartTooltipExample` | The four tooltip variants in the demo's cells, with its hand-drawn arrows and labels. The arrows are hidden from assistive technology |
+| `chart-demo.tsx`, the interactive bar chart | `ChartBarInteractiveExample`, the page's lead | The demo's 30 days and header, whose buttons show each series' total and switch the bars to it. The buttons add `aria-pressed` to shadcn's `data-active` |
 | — | `ChartBarStackedExample`, `ChartAreaStackedExample`, `ChartBarNegativeExample` | Stacks with a legend, and values below zero with a value axis and labels |
 | `apps/v4/registry/new-york-v4/charts/`, the 70 charts of shadcn's gallery | `registry/examples/charts/`, shown at `/charts/` | One file per chart, mapped one to one in `registry/catalog.json`'s `charts` |
 

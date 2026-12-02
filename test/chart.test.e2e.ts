@@ -329,6 +329,15 @@ describe('Chart examples', () => {
     assert.deepEqual(await interactive.getByRole('columnheader').allTextContents(), ['Date', 'Mobile'])
   })
 
+  it('keep a lone line item’s value beside its name, wrapping the nested label instead, as shadcn does', async (t) => {
+    let { page } = await open(t)
+    let item = example(page, 'tooltip-parts').locator('[data-slot="chart-tooltip-item"]').filter({ hasText: '12,486' })
+    let name = (await item.locator('[data-slot="chart-tooltip-name"]').boundingBox())!
+    let value = (await item.locator('[data-slot="chart-tooltip-value"]').boundingBox())!
+    assert.ok(value.x >= name.x + name.width, `the value sits beside the name: ${value.x} < ${name.x + name.width}`)
+    assert.ok(Math.abs(value.y + value.height - (name.y + name.height)) <= 1, 'on the name’s line, at the bottom')
+  })
+
   it('redraw at the new size when the window narrows', async (t) => {
     let { page } = await open(t)
     await waitMeasured(page)
@@ -465,16 +474,16 @@ describe('Chart examples', () => {
     let june = (await rtl.locator('[data-key="desktop"] path').last().boundingBox())!
     assert.ok(january.x > june.x, 'January on the right')
     let mobile = (await rtl.locator('[data-key="mobile"] path').first().boundingBox())!
-    assert.ok(mobile.x < january.x, 'the second series to the left of the first')
+    assert.ok(mobile.x > january.x, 'each month keeps its series in order, as Recharts does')
     let items = await rtl
       .locator('[data-slot="chart-legend-item"]')
       .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().x))
     assert.ok(items[0] > items[1], 'the legend reads from the right')
 
     await tabInto(page, 'rtl')
-    // Arabic digits and list punctuation, from the container's locale.
+    // Arabic list punctuation with Western digits, from the container's locale.
     await status(page, 'rtl')
-      .filter({ hasText: /^يناير: سطح المكتب ١٨٦ والجوال ٨٠$/ })
+      .filter({ hasText: /^يناير: سطح المكتب 186 والجوال 80$/ })
       .waitFor()
     await page.keyboard.press('ArrowLeft')
     await status(page, 'rtl').filter({ hasText: 'فبراير' }).waitFor()

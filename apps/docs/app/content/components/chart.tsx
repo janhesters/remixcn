@@ -62,8 +62,25 @@ export const Visitors = clientEntry(import.meta.url, function Visitors() {
     </>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
-    order: ['ChartTooltipExample', 'ChartRtlExample'],
+    // Base UI's page opens with the interactive bar chart, builds a first chart
+    // step by step, then shows the tooltip and right to left.
+    lead: 'ChartBarInteractiveExample',
+    order: [
+      'ChartStepBars',
+      'ChartStepGrid',
+      'ChartStepAxis',
+      'ChartStepTooltip',
+      'ChartStepLegend',
+      'ChartTooltipExample',
+      'ChartRtlExample',
+    ],
+    titles: {
+      ChartStepBars: 'Your first chart',
+      ChartStepGrid: 'Add a grid',
+      ChartStepAxis: 'Add an axis',
+      ChartStepTooltip: 'Add tooltip',
+      ChartStepLegend: 'Add legend',
+    },
     fill: true,
     module: examples,
   },
