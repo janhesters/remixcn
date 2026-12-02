@@ -2,26 +2,44 @@
 // Usage: node scripts/check-secrets.ts            (the files git tracks or would add)
 //        node scripts/check-secrets.ts <dir> ...  (every file in each folder, such as CI diagnostics)
 import { execFileSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 import { findSecrets, isSecretFile } from './secrets.ts'
 
-function listFiles(directory: string): string[] {
-  return readdirSync(directory, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => join(entry.parentPath, entry.name))
+/**
+ * Lists a folder's regular files, and refuses every entry the check can't read
+ * as one: a link, which an upload follows to what it names, also outside the
+ * folder, and anything else that isn't a file or a folder.
+ */
+function readFolder(directory: string): { files: string[]; refused: string[] } {
+  let name = relative(process.cwd(), directory) || directory
+  let root = lstatSync(directory)
+  if (root.isSymbolicLink()) return { files: [], refused: [`${name}: is a link, not a folder`] }
+  if (!root.isDirectory()) return { files: [], refused: [`${name}: is not a folder`] }
+
+  let files: string[] = []
+  let refused: string[] = []
+  for (let entry of readdirSync(directory, { recursive: true, withFileTypes: true })) {
+    let path = join(entry.parentPath, entry.name)
+    if (entry.isFile()) files.push(path)
+    else if (entry.isSymbolicLink()) refused.push(`${relative(process.cwd(), path)}: is a link, not a regular file`)
+    else if (!entry.isDirectory()) refused.push(`${relative(process.cwd(), path)}: is not a regular file`)
+  }
+  return { files, refused }
 }
 
 let directories = process.argv.slice(2)
+let folders = directories.map(readFolder)
+let refused = folders.flatMap((folder) => folder.refused)
 let files =
   directories.length > 0
-    ? directories.flatMap(listFiles)
+    ? folders.flatMap((folder) => folder.files)
     : execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' })
         .split('\0')
         .filter((file) => file !== '' && existsSync(file))
 
-let problems = files.flatMap((file) => {
+let credentials = files.flatMap((file) => {
   let name = directories.length > 0 ? relative(process.cwd(), file) : file
   if (isSecretFile(file)) return [`${name}: environment, key and certificate files must not be committed or uploaded`]
 
@@ -32,9 +50,14 @@ let problems = files.flatMap((file) => {
   return findSecrets(content).map(({ kind, line }) => `${name}:${line}: looks like ${kind}`)
 })
 
-if (problems.length > 0) {
-  for (let problem of problems) process.stderr.write(`✗ ${problem}\n`)
-  process.stderr.write('\nRemove the credential and use invented data. Revoke it if it was real.\n')
+if (refused.length > 0 || credentials.length > 0) {
+  for (let problem of [...refused, ...credentials]) process.stderr.write(`✗ ${problem}\n`)
+  if (refused.length > 0) {
+    process.stderr.write('\nA folder to upload holds only files and folders, so nothing in it leads past this check.\n')
+  }
+  if (credentials.length > 0) {
+    process.stderr.write('\nRemove the credential and use invented data. Revoke it if it was real.\n')
+  }
   process.exitCode = 1
 } else {
   let scope = directories.length > 0 ? `files in ${directories.join(', ')}` : 'repository files'

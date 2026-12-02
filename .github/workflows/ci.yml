@@ -128,3 +128,5 @@ jobs:
           path: .diagnostics
           retention-days: 7
           if-no-files-found: ignore
+          # The folder's name starts with a dot, which the action skips unless told.
+          include-hidden-files: true
