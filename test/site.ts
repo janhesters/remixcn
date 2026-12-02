@@ -1,0 +1,226 @@
+// What the site's end-to-end tests share: the static build, served as GitHub
+// Pages serves it, a page opened on it, and the helpers both test files use.
+// The tests live in two files, test/site.test.e2e.ts and
+// test/site-content.test.e2e.ts, so the e2e lane runs them side by side.
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+import * as assert from 'remix/assert'
+import { createTestServer } from 'remix/node-fetch-server/test'
+import { afterAll, beforeAll } from 'remix/test'
+import type { TestContext } from 'remix/test'
+
+import { href } from '../apps/docs/app/site.ts'
+import { buildSite } from '../apps/docs/build.ts'
+import { createStaticSite } from '../apps/docs/preview.ts'
+
+let site = ''
+
+/**
+ * Builds the static site once before the file's tests and removes it after
+ * them. Every test reads that build, so a module the build left out or named
+ * wrong fails here as it would on GitHub Pages.
+ */
+export function useSiteBuild() {
+  beforeAll(
+    async () => {
+      site = mkdtempSync(join(tmpdir(), 'remixcn-site-'))
+      await buildSite(site)
+    },
+    { timeout: 60_000 },
+  )
+
+  afterAll(() => rmSync(site, { recursive: true, force: true }))
+}
+
+type Clipboard = 'resolve' | 'reject'
+
+interface OpenOptions {
+  width?: number
+  javaScript?: boolean
+  clipboard?: Clipboard
+  colorScheme?: 'light' | 'dark'
+  reducedMotion?: 'reduce' | 'no-preference'
+  /** A glob of the scripts that never load. The page then isn't waited on to hydrate. */
+  block?: string
+}
+
+export async function open(
+  t: TestContext,
+  path: string,
+  {
+    width = 1280,
+    javaScript = true,
+    clipboard = 'resolve',
+    colorScheme = 'light',
+    reducedMotion = 'reduce',
+    block,
+  }: OpenOptions = {},
+) {
+  let server = await createTestServer(createStaticSite(site))
+  let page = await t.serve(server)
+  if (!javaScript) {
+    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+    t.after(() => context.close())
+    page = await context.newPage()
+  }
+  await page.setViewportSize({ width, height: 800 })
+  await page.emulateMedia({ colorScheme, reducedMotion })
+
+  if (block) await page.route(block, (route) => route.abort())
+
+  // Requests that fail and errors the page throws, apart from a 404 page itself.
+  let problems: string[] = []
+  page.on('response', (response) => {
+    if (response.status() >= 400 && response.request().resourceType() !== 'document') {
+      problems.push(`${response.status()} ${response.url()}`)
+    }
+  })
+  page.on('pageerror', (error) => problems.push(error.message))
+
+  await page.addInitScript((answer) => {
+    let writes: string[] = []
+    Object.assign(window, { clipboardWrites: writes })
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        async writeText(text: string) {
+          writes.push(text)
+          if (answer === 'reject') throw new DOMException('Write permission denied.', 'NotAllowedError')
+        },
+      },
+    })
+  }, clipboard)
+
+  // Every request to leave the site, such as an example's form or link going to its app's route.
+  let departures: string[] = []
+  page.on('request', (request) => {
+    let { pathname } = new URL(request.url())
+    if (!pathname.startsWith(href())) departures.push(`${request.method()} ${pathname}`)
+  })
+
+  await page.goto(path)
+  if (javaScript && !block) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  return { page, problems, departures }
+}
+
+export type Page = Awaited<ReturnType<typeof open>>['page']
+
+/** The page's own heading, which comes before any heading an example renders, as Typography's do. */
+export function heading(page: Page) {
+  return page.getByRole('heading', { level: 1 }).first()
+}
+
+export function example(page: Page, name: string) {
+  return page.locator(`[data-docs-example="${name}"]`)
+}
+
+export function exampleStatus(page: Page, name: string) {
+  return example(page, name).locator('[data-docs-example-status]')
+}
+
+export async function waitForText(locator: ReturnType<Page['locator']>, text: string | RegExp) {
+  await locator.filter({ hasText: text }).first().waitFor()
+}
+
+export const button = href('docs/components/button/')
+export const home = href()
+
+/**
+ * Waits until the search dialog shows and its enabled field took focus on its
+ * own, where typed keys go. The dialog focuses the field on its first frame,
+ * which comes late on a busy machine; a key pressed before it lands on the
+ * list, and the dialog then leaves focus where the user put it.
+ */
+export async function searchReady(page: Page) {
+  let search = page.getByRole('dialog', { name: 'Search the docs' })
+  await search.waitFor()
+  let field = await search.getByRole('combobox').elementHandle()
+  await page.waitForFunction(
+    (input) => input instanceof HTMLInputElement && !input.disabled && input === document.activeElement,
+    field,
+    { timeout: 5_000 },
+  )
+  return search
+}
+
+/**
+ * Clicks the middle of an element with the real mouse, as a reader would,
+ * whatever covers it or keeps it from events. It clicks where the element
+ * rests: a typed space scrolls the page, and Firefox scrolls smoothly, so a
+ * place read during that scroll would click whatever passes there next.
+ */
+export async function clickWithMouse(page: Page, locator: ReturnType<Page['locator']>) {
+  let { x, y } = await restingCenter(page, locator)
+  await page.mouse.click(x, y)
+}
+
+/**
+ * Where the middle of an element rests in the window. Each read follows a
+ * scroll into view, which waits until the element holds still for two
+ * animation frames, and brings it back when a scroll carried it out of the
+ * window. A smooth scroll can pause for a frame or two on its way, so the
+ * middle counts as resting once it stays in one place inside the window for
+ * 150ms. Fails when it doesn't within five seconds, which bound the scrolls
+ * and reads too, since a page without JavaScript has no action timeout.
+ */
+async function restingCenter(page: Page, locator: ReturnType<Page['locator']>, { rest = 150, timeout = 5_000 } = {}) {
+  let deadline = Date.now() + timeout
+  let { width, height } = page.viewportSize()!
+  let places: string[] = []
+  let resting: { x: number; y: number; since: number } | undefined
+
+  let left = () => Math.max(1, deadline - Date.now())
+
+  while (Date.now() < deadline) {
+    let box: Awaited<ReturnType<typeof locator.boundingBox>>
+    try {
+      await locator.scrollIntoViewIfNeeded({ timeout: left() })
+      box = await locator.boundingBox({ timeout: left() })
+    } catch (error) {
+      if (error instanceof Error && error.name === 'TimeoutError') break
+      throw error
+    }
+    let now = Date.now()
+    if (now >= deadline) break
+    assert.ok(box, 'the element shows')
+    let x = box.x + box.width / 2
+    let y = box.y + box.height / 2
+    places.push(`(${Math.round(x)}, ${Math.round(y)})`)
+
+    let inWindow = x >= 0 && x < width && y >= 0 && y < height
+    if (!inWindow) resting = undefined
+    else if (resting?.x !== x || resting.y !== y) resting = { x, y, since: now }
+    else if (now - resting.since >= rest) return { x, y }
+  }
+
+  assert.fail(
+    `${locator} didn't come to rest in the window within ${timeout}ms; its middle was last at ${places.slice(-5).join(', then ') || 'no place'}`,
+  )
+}
+
+/**
+ * Clicks an example's submit button and link with the mouse, then opens
+ * another page from the navigation. A form or link that got through would
+ * have left the site before that page opened.
+ */
+export async function assertExamplesStayStill(page: Page, departures: string[]) {
+  let form = example(page, 'ButtonForm')
+  await clickWithMouse(page, form.getByRole('button', { name: 'Send reminder' }))
+  await clickWithMouse(page, form.getByRole('button', { name: 'Save draft' }))
+  await clickWithMouse(page, example(page, 'ButtonAsLink').getByRole('link', { name: 'View invoices' }))
+
+  await page.locator('#docs-navigation').getByRole('link', { name: 'CLI' }).click()
+  await waitForText(heading(page), 'CLI')
+  assert.equal(new URL(page.url()).pathname, href('docs/cli/'))
+  assert.deepEqual(departures, [])
+}
+
+export function themeButton(page: Page, next: 'light' | 'dark') {
+  return page.locator('[data-docs-header]').getByRole('button', { name: `Switch to ${next} theme` })
+}
+
+export function isFocused(locator: ReturnType<Page['locator']>) {
+  return locator.evaluate((element) => element === document.activeElement)
+}
