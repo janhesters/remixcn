@@ -54,6 +54,29 @@ describe('CI', () => {
     )
   })
 
+  it("passes check the deadline of a browser lane's project", () => {
+    let lane = read('.github/workflows/ci.yml').split(/^ {2}lane:$/m)[1]
+
+    assert.match(lane, /^ {6}DEADLINE: \$\{\{ matrix\.deadlineMinutes \}\}$/m)
+    assert.match(
+      lane,
+      /- name: Run the lane\n(?: {8}.+\n)*? {8}run: bun run check .*\$\{DEADLINE:\+--deadline-minutes "\$DEADLINE"\}/,
+    )
+  })
+
+  it("skips Ubuntu's us-west-2 mirror before every browser install, keeping APT's other sources and signatures", () => {
+    let lane = read('.github/workflows/ci.yml').split(/^ {2}lane:$/m)[1]
+    let steps = lane.split(/^ {6}- /m)
+    let mirror = steps.findIndex((step) => step.startsWith("name: Use Ubuntu's primary archive"))
+    let install = steps.findIndex((step) => step.startsWith('name: Install the browser and its system libraries'))
+
+    assert.ok(mirror > 0 && mirror < install, 'the mirror step runs before the install')
+    assert.match(steps[install], /^ {8}if: matrix\.project$/m)
+    assert.match(steps[mirror], /^ {8}if: matrix\.project$/m)
+    assert.match(steps[mirror], /sudo sed -i -E "s#\$slow#https:\/\/archive\.ubuntu\.com\/ubuntu\/\\1#" "\$list"/)
+    assert.doesNotMatch(lane, /allow-unauthenticated|AllowInsecureRepositories|trusted=yes/)
+  })
+
   it('keys each cache by the lockfile or the Playwright version it holds', () => {
     let keys = lines(/^\s*key:\s*(.+)$/gm)
 

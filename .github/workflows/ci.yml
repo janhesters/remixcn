@@ -49,8 +49,9 @@ jobs:
     needs: plan
     runs-on: ubuntu-24.04
     # scripts/lanes.ts sets each job's limits: the whole job, the browser
-    # install, and the lane. A step that hits its limit fails the job, and the
-    # steps after it don't run.
+    # install, the lane's step, and check's deadline for a browser lane, which
+    # stops and reports the lane before its step's limit. A step that hits its
+    # limit fails the job, and the steps after it don't run.
     timeout-minutes: ${{ matrix.jobMinutes }}
     strategy:
       fail-fast: false
@@ -59,6 +60,7 @@ jobs:
     env:
       LANE: ${{ matrix.lane }}
       PROJECT: ${{ matrix.project }}
+      DEADLINE: ${{ matrix.deadlineMinutes }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -87,10 +89,12 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ matrix.project }}
       # Ubuntu's us-west-2 EC2 mirror sent WebKit's system libraries at about
-      # 80 kB/s, past the install limit (#164, C-3549). Only that entry changes,
-      # so the other mirrors, the security archive and APT's signatures stay.
+      # 80 kB/s, past the install limit (#164, C-3549), and later Firefox's and
+      # Chromium's at the same speed (#168, #171), so every browser install
+      # skips it. Only that entry changes, so the other mirrors, the security
+      # archive and APT's signatures stay.
       - name: Use Ubuntu's primary archive instead of the us-west-2 mirror
-        if: matrix.lane == 'e2e' && matrix.project == 'webkit'
+        if: matrix.project
         run: |
           list=/etc/apt/apt-mirrors.txt
           slow='^https?://us-west-2\.ec2\.archive\.ubuntu\.com/ubuntu/?([[:space:]]|$)'
@@ -108,7 +112,7 @@ jobs:
 
       - name: Run the lane
         timeout-minutes: ${{ matrix.testMinutes }}
-        run: bun run check "$LANE" ${PROJECT:+--project "$PROJECT"} --diagnostics .diagnostics
+        run: bun run check "$LANE" ${PROJECT:+--project "$PROJECT"} ${DEADLINE:+--deadline-minutes "$DEADLINE"} --diagnostics .diagnostics
 
       # Diagnostics come from fixtures with invented data. They are uploaded
       # only after a check finds no credentials in them.

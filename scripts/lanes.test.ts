@@ -1,7 +1,9 @@
+import { existsSync } from 'node:fs'
+
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { defaultLimits, laneMatrix, lanes, planLanes, readPassCount, supportedNode } from './lanes.ts'
+import { defaultLimits, laneArgs, laneMatrix, lanes, planLanes, readPassCount, supportedNode } from './lanes.ts'
 
 const allScripts = Object.fromEntries(lanes.map((lane) => [lane.script, 'true']))
 
@@ -85,31 +87,67 @@ describe('laneMatrix', () => {
     ])
   })
 
-  it('gives the WebKit component and end-to-end jobs their own limits, and every other job 20 minutes', () => {
+  describe('browser jobs', () => {
     let plans = planLanes({ scripts: allScripts, files: ['a.test.ts', 'b.test.browser.tsx', 'c.test.e2e.ts'] })
+    let entries = laneMatrix(plans, { nodes, projects })
     let limits = Object.fromEntries(
-      laneMatrix(plans, { nodes, projects }).map((entry) => [
+      entries.map((entry) => [
         entry.name,
-        { job: entry.jobMinutes, install: entry.installMinutes, test: entry.testMinutes },
+        {
+          job: entry.jobMinutes,
+          install: entry.installMinutes,
+          test: entry.testMinutes,
+          deadline: entry.deadlineMinutes,
+        },
       ]),
     )
-    let { 'e2e (webkit)': webkit, 'browser (webkit)': components, ...others } = limits
+    // The slowest passing lane steps in seconds: on main (runs 46808138399, 46805675018, 46770549502,
+    // 46663362655 and 46652230798), and on the pull requests that add site tests, #171 and #168.
+    let slowest: Record<string, { main: number; pullRequests: number }> = {
+      'browser (chromium)': { main: 128, pullRequests: 131 },
+      'browser (firefox)': { main: 144, pullRequests: 145 },
+      'browser (webkit)': { main: 145, pullRequests: 141 },
+      'e2e (chromium)': { main: 514, pullRequests: 466 },
+      'e2e (firefox)': { main: 836, pullRequests: 640 },
+      'e2e (webkit)': { main: 664, pullRequests: 778 },
+    }
 
-    assert.deepEqual(webkit, { job: 40, install: 20, test: 12 })
-    assert.deepEqual(components, { job: 45, install: 20, test: 20 })
-    for (let [name, other] of Object.entries(others)) assert.deepEqual(other, defaultLimits, name)
-  })
+    it('gives each browser job limits from its slowest passing lane on main, and every other job 20 minutes', () => {
+      assert.deepEqual(Object.fromEntries(Object.keys(slowest).map((name) => [name, limits[name]])), {
+        'browser (chromium)': { job: 29, install: 20, test: 4, deadline: 3 },
+        'browser (firefox)': { job: 29, install: 20, test: 4, deadline: 3 },
+        'browser (webkit)': { job: 30, install: 20, test: 5, deadline: 4 },
+        'e2e (chromium)': { job: 37, install: 20, test: 12, deadline: 11 },
+        'e2e (firefox)': { job: 44, install: 20, test: 19, deadline: 18 },
+        'e2e (webkit)': { job: 40, install: 20, test: 15, deadline: 14 },
+      })
+      let others = Object.entries(limits).filter(([name]) => !(name in slowest))
+      assert.ok(others.length > 0)
+      for (let [name, other] of others) assert.deepEqual(other, { ...defaultLimits, deadline: undefined }, name)
+    })
 
-  it('leaves the WebKit end-to-end job its full test limit after the slowest install seen, with time for the other steps', () => {
-    let plans = planLanes({ scripts: allScripts, files: ['c.test.e2e.ts'] })
-    let webkit = laneMatrix(plans, { nodes, projects }).find((entry) => entry.name === 'e2e (webkit)')
-    let slowestInstall = 16 + 27 / 60
-    let lastPassingSuite = 5 + 45 / 60
+    it('lets the slowest passing lanes seen finish, with a quarter more than on main', () => {
+      for (let [name, seconds] of Object.entries(slowest)) {
+        let deadline = (limits[name].deadline ?? 0) * 60
 
-    assert.ok(webkit)
-    assert.ok(slowestInstall < webkit.installMinutes)
-    assert.ok(webkit.testMinutes >= 2 * lastPassingSuite)
-    assert.ok(webkit.jobMinutes - webkit.installMinutes - webkit.testMinutes >= 8)
+        assert.ok(deadline >= 1.25 * seconds.main, name)
+        assert.ok(deadline > seconds.pullRequests, name)
+      }
+    })
+
+    it("ends an overdue lane with check's deadline first, then the step's limit, then the job's", () => {
+      let slowestInstall = 16 + 27 / 60
+
+      for (let name of Object.keys(slowest)) {
+        let { job, install, test, deadline = Infinity } = limits[name]
+
+        // check waits 12 seconds at most to stop and report an overdue lane.
+        assert.ok(test - deadline >= 1, name)
+        assert.ok(slowestInstall < install, name)
+        // Checkout, tools and packages took under a minute, so the rest is left for the diagnostics.
+        assert.ok(job - install - test >= 5, name)
+      }
+    })
   })
 
   it('leaves unbuilt lanes out', () => {
@@ -118,5 +156,32 @@ describe('laneMatrix', () => {
 
     assert.ok(!names.includes('browser'))
     assert.ok(!names.includes('e2e'))
+  })
+})
+
+describe('laneArgs', () => {
+  let lane = (name: string) => lanes.find((lane) => lane.name === name)!
+
+  it('runs the site tests first in each end-to-end project, then every end-to-end file', () => {
+    assert.deepEqual(laneArgs(lane('e2e'), 'firefox'), [
+      'run',
+      'test:e2e',
+      '--project',
+      'firefox',
+      'test/site.test.e2e.ts',
+      'test/site-content.test.e2e.ts',
+      '**/*.test.e2e.{ts,tsx}',
+    ])
+    assert.deepEqual(laneArgs(lane('browser'), 'webkit'), ['run', 'test:browser', '--project', 'webkit'])
+    assert.deepEqual(laneArgs(lane('lint'), 'webkit'), ['run', 'lint'])
+  })
+
+  it('starts only test files that exist and belong to their lane', () => {
+    for (let { name, startFirst, tests } of lanes) {
+      for (let file of startFirst?.files ?? []) {
+        assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `${name}: ${file}`)
+        assert.ok(tests?.pattern.test(file), `${name}: ${file}`)
+      }
+    }
   })
 })
