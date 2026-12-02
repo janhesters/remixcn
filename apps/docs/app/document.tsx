@@ -14,7 +14,7 @@ import type { DocsPage } from './page.ts'
 import { crumbsFor, navigation, neighborsFor, searchEntries } from './pages.ts'
 import type { Neighbors } from './pages.ts'
 import { DocsChrome } from './public/chrome.tsx'
-import { canonicalUrl, href, pageTitle, repository, seoPhrase, siteName } from './site.ts'
+import { canonicalUrl, href, pageTitle, repository, searchIndexUrl, seoPhrase, siteName } from './site.ts'
 import { A, FooterPager, PageHeader, TitlePager } from './ui.tsx'
 import type { SectionInfo } from './ui.tsx'
 
@@ -149,6 +149,7 @@ function Layout(handle: Handle<LayoutProps>) {
             navigation={navigation}
             links={headerLinks}
             search={searchEntries}
+            searchIndex={searchIndexUrl}
             repository={repository}
           />
           <div data-docs-body="">

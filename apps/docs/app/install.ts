@@ -35,6 +35,9 @@ export const packageImports: Record<string, string> = Object.fromEntries(
   ]),
 )
 
+/** The command that installs registry items, such as `npx remixcn add select field`. */
+export const installCommand = (names: string[]) => `npx remixcn add ${names.join(' ')}`
+
 export const json = (value: unknown) => JSON.stringify(value, null, 2)
 
 /** Resolving the theme's URL once, in app/assets.ts. */

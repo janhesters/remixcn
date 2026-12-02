@@ -12,8 +12,9 @@ import { createRouter } from 'remix/router'
 
 import { DocsDocument, NotFoundDocument } from './document.tsx'
 import type { SiteAssets } from './document.tsx'
-import { pages } from './pages.ts'
-import { basePath, href } from './site.ts'
+import { pages, searchEntries } from './pages.ts'
+import { createSearchIndex } from './search-index.ts'
+import { basePath, href, searchIndexUrl } from './site.ts'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 
@@ -68,6 +69,16 @@ export async function createDocsSite() {
     `${basePath}assets/*`,
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
   )
+  // Read once, from the pages this router renders, the first time anyone asks.
+  let searchIndex: Promise<string> | undefined
+  router.get(searchIndexUrl, async () => {
+    searchIndex ??= createSearchIndex(searchEntries, async (url) => {
+      let response = await router.fetch(new Request(new URL(url, 'http://localhost')))
+      if (response.status !== 200) throw new Error(`${url} answered ${response.status}, not 200`)
+      return response.text()
+    }).then((index) => JSON.stringify(index))
+    return new Response(await searchIndex, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
+  })
   for (let page of pages) {
     router.get(href(page.path), (context) => context.render(<DocsDocument page={page} assets={site} />))
   }
@@ -84,6 +95,8 @@ export async function createDocsSite() {
     fetch: (request: Request) => router.fetch(request),
     /** The URL of every page, then the not-found page. */
     urls: [...pages.map((page) => href(page.path)), notFoundPath],
+    /** The URLs of the data files the pages load, such as the search's article index, written as they are. */
+    files: [searchIndexUrl],
     /** The asset server, so the static build can follow each script's imports. */
     assets,
     close: () => assets.close(),

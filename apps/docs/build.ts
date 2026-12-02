@@ -1,8 +1,9 @@
 // Writes the static site GitHub Pages serves under /remixcn/: each page as
 // <path>/index.html, so a direct load of a nested page works without server
 // rewrites, 404.html, the stylesheets and every browser module the pages
-// load, and .nojekyll. It fetches them all from the same router `bun run docs`
-// serves, and fails on any page or asset that doesn't answer.
+// load, the search's article index, and .nojekyll. It fetches them all from
+// the same router `bun run docs` serves, and fails on any page or asset that
+// doesn't answer.
 // Usage: node --import remix/node-tsx apps/docs/build.ts [--out dist/site]
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
@@ -40,6 +41,13 @@ export async function buildSite(out: string): Promise<SiteBuild> {
       pages.set(url, await response.text())
     }
 
+    let data = new Map<string, Uint8Array>()
+    for (let url of site.files) {
+      let response = await get(url)
+      if (response.status !== 200) throw new Error(`${url} answered ${response.status}, not 200`)
+      data.set(url, new Uint8Array(await response.arrayBuffer()))
+    }
+
     // Follows every asset the pages name, and every asset those name in turn.
     let assets = new Map<string, string | Uint8Array>()
     let queue = [...pages.values()].flatMap((html) => findAssetUrls(html, assetPrefix))
@@ -73,6 +81,7 @@ export async function buildSite(out: string): Promise<SiteBuild> {
     let files = new Map<string, string | Uint8Array>()
     for (let [url, html] of pages)
       files.set(staticFilePath(url, basePath), rewriteAssetUrls(html, assetPrefix, renamed))
+    for (let [url, body] of data) files.set(staticFilePath(url, basePath), body)
     for (let [url, body] of assets) {
       files.set(
         staticFilePath(renamed.get(url)!, basePath),

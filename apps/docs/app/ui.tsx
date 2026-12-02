@@ -240,10 +240,18 @@ export interface SectionInfo {
   title: string
 }
 
-/** A section of a page, with the heading the table of contents links to. */
-export function Section(handle: Handle<SectionInfo & { children?: RemixNode }>) {
+/**
+ * A section of a page, with the heading the table of contents links to. The
+ * search finds its heading and text, unless `unsearched` keeps it out, as for
+ * the credits every component page repeats.
+ */
+export function Section(handle: Handle<SectionInfo & { unsearched?: boolean; children?: RemixNode }>) {
   return () => (
-    <section aria-labelledby={handle.props.id} mix={styles.section}>
+    <section
+      aria-labelledby={handle.props.id}
+      data-docs-unsearched={handle.props.unsearched ? '' : undefined}
+      mix={styles.section}
+    >
       <h2 id={handle.props.id} mix={styles.h2}>
         {handle.props.title}
       </h2>

@@ -6,8 +6,9 @@ import * as assert from 'remix/assert'
 import { afterAll, beforeAll, describe, it } from 'remix/test'
 
 import { text } from '../../test/html.ts'
-import { neighborsFor, pages } from './app/pages.ts'
-import { basePath, canonicalUrl, homepage, href, repository, seoPhrase, siteTitle } from './app/site.ts'
+import { neighborsFor, pages, searchEntries } from './app/pages.ts'
+import type { SearchIndex } from './app/public/search-match.ts'
+import { basePath, canonicalUrl, homepage, href, repository, searchIndexUrl, seoPhrase, siteTitle } from './app/site.ts'
 import { buildSite } from './build.ts'
 import { findAssetUrls, staticFilePath } from './static.ts'
 
@@ -46,6 +47,15 @@ describe('the site build', () => {
     for (let page of pages) assert.ok(exists(href(page.path)), `${href(page.path)} has no index.html`)
     assert.ok(files.includes('404.html'))
     assert.ok(files.includes('.nojekyll'))
+  })
+
+  it("writes the search's article index under the base path, with every page the search lists", () => {
+    assert.equal(staticFilePath(searchIndexUrl, basePath), 'search-index.json')
+    let index = JSON.parse(read('search-index.json')) as SearchIndex
+    assert.deepEqual(
+      index.pages.map((page) => page.href),
+      searchEntries.map((entry) => entry.href),
+    )
   })
 
   it('titles and describes every page with the approved phrase, and links it on the approved homepage', () => {

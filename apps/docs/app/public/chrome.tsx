@@ -55,6 +55,8 @@ export interface DocsChromeProps {
   /** The header's links, such as Home, Docs and Components. A narrow screen lists them first in the Menu instead. */
   links: NavItem[]
   search: SearchEntry[]
+  /** The URL of the search's article index. */
+  searchIndex: string
   repository: string
 }
 
@@ -324,7 +326,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
   }
 
   return () => {
-    let { current, navigation, links, repository, search } = handle.props
+    let { current, navigation, links, repository, search, searchIndex } = handle.props
 
     return (
       <SidebarProvider data-docs-chrome="" keyboardShortcut={false}>
@@ -351,7 +353,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
           </nav>
           <div data-docs-header-end="">
             {/* The open Menu keeps the rest of the page inert, the search too, so it closes first. */}
-            <DocsSearch entries={search} onOpen={closeMenuForSearch} />
+            <DocsSearch entries={search} index={searchIndex} onOpen={closeMenuForSearch} />
             <Separator orientation="vertical" decorative data-docs-search-separator="" />
             <a href={repository} mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>
               GitHub
