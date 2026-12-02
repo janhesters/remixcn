@@ -125,6 +125,9 @@ const scrollbarStyles = css(
     {
       position: 'absolute',
       display: 'none',
+      // A thumb sized for a wider area keeps its length until the area measures
+      // again in the next frame. Clipping keeps it from widening the page meanwhile.
+      overflow: 'clip',
       padding: '1px',
       touchAction: 'none',
       userSelect: 'none',
