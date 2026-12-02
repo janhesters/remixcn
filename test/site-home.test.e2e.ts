@@ -120,7 +120,7 @@ describe('the home page', () => {
     await nav.getByRole('link', { name: 'Docs', exact: true }).click()
     await waitForText(heading(page), 'Introduction')
     assert.ok(await sidebar.isVisible())
-    await sidebar.getByRole('link', { name: 'CLI' }).click()
+    await sidebar.getByRole('list', { name: 'Sections' }).getByRole('link', { name: 'CLI' }).click()
     await waitForText(heading(page), 'CLI')
 
     await nav.getByRole('link', { name: 'Home' }).click()

@@ -2,12 +2,16 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { crumbsFor, navigation, navigationGroups, neighborsFor, pages, searchEntries } from './pages.ts'
-import { href } from './site.ts'
+import { findPages } from './public/search-match.ts'
+import { basePath, href } from './site.ts'
 
 describe('the pages', () => {
-  it('have a unique path and title each, and the home page at the root', () => {
+  it('have a unique path each, a unique title within their navigation group, and the home page at the root', () => {
     assert.equal(new Set(pages.map((page) => page.path)).size, pages.length)
-    assert.equal(new Set(pages.map((page) => page.title)).size, pages.length)
+    for (let group of navigationGroups) {
+      let titles = [...group.pages, ...(group.unlisted ?? [])].map((page) => page.title)
+      assert.equal(new Set(titles).size, titles.length, group.title)
+    }
     assert.equal(pages[0]?.path, '')
     for (let page of pages) href(page.path)
   })
@@ -93,15 +97,42 @@ describe('navigation', () => {
     )
   })
 
-  it('lists the 21 AI Elements patterns in alphabetical order, with AI Message but not the base Message', () => {
-    let patterns = titles('AI Elements')
-    assert.equal(patterns.length, 21)
-    assert.ok(patterns.includes('AI Message'))
-    assert.ok(!patterns.includes('Message'), 'the base Message stays with the components')
-    assert.ok(titles('Components').includes('Message'))
+  it("lists the AI Elements Introduction first, then the 21 patterns in the order of shadcn/ui's index, with Message between Inline Citation and Model Selector", () => {
+    let group = navigation.find((entry) => entry.title === 'AI Elements')!
+    assert.deepEqual(group.items[0], { title: 'Introduction', href: href('docs/ai-elements/') })
     assert.deepEqual(
-      patterns,
-      patterns.toSorted((a, b) => a.localeCompare(b, 'en')),
+      group.items.slice(1).map((item) => item.title),
+      [
+        'Chain of Thought',
+        'Chat',
+        'Checkpoint',
+        'Confirmation',
+        'Context',
+        'File Tree',
+        'Inline Citation',
+        'Message',
+        'Model Selector',
+        'Plan',
+        'Prompt Input',
+        'Queue',
+        'Reasoning',
+        'Sources',
+        'Stack Trace',
+        'Subagent',
+        'Suggestion',
+        'Task',
+        'Terminal',
+        'Test Results',
+        'Tool',
+      ],
+    )
+    let message = group.items.find((item) => item.title === 'Message')
+    assert.equal(message?.href, href('docs/ai-elements/ai-message/'), 'the pattern keeps its URL')
+    assert.ok(
+      navigation
+        .find((entry) => entry.title === 'Components')!
+        .items.some((item) => item.title === 'Message' && item.href === href('docs/components/message/')),
+      'the base Message stays with the components',
     )
   })
 
@@ -113,15 +144,38 @@ describe('navigation', () => {
     )
   })
 
-  it("keeps the right-to-left guide and RemixCN's own guides under Get Started, and contributing and licenses under Project", () => {
-    assert.deepEqual(titles('Get Started'), ['RTL', 'Remix components', 'Browser support', 'Accessibility'])
+  it("links shadcn/ui's setup guides RemixCN has first under Get Started, then llms.txt, the right-to-left guide and RemixCN's own, and keeps contributing and licenses under Project", () => {
+    assert.deepEqual(titles('Get Started'), [
+      'Installation',
+      'Theming',
+      'Typeset',
+      'CLI',
+      'Skills',
+      'llms.txt',
+      'RTL',
+      'Remix components',
+      'Browser support',
+      'Accessibility',
+    ])
     assert.deepEqual(titles('Project'), ['Contributing', 'Licenses and credits'])
+    let llms = navigation
+      .find((group) => group.title === 'Get Started')!
+      .items.find((item) => item.title === 'llms.txt')
+    assert.deepEqual(
+      llms,
+      { title: 'llms.txt', href: `${basePath}llms.txt`, document: true },
+      'the browser opens the text index the site serves',
+    )
+    assert.ok(!searchEntries.some((entry) => entry.href === llms?.href), 'the search lists articles only')
   })
 })
 
 describe('searchEntries', () => {
-  it('lists every page but home under its navigation group, with its keywords, the unlisted ones too', () => {
+  it('lists every page but home once, under the group that places it, with its keywords, the unlisted ones too', () => {
     assert.equal(searchEntries.length, pages.length - 1)
+    assert.equal(new Set(searchEntries.map((entry) => entry.href)).size, searchEntries.length)
+    assert.equal(searchEntries.find((entry) => entry.href === href('docs/ai-elements/'))?.group, 'Sections')
+    assert.equal(searchEntries.find((entry) => entry.href === href('docs/installation/'))?.group, 'Sections')
     let found = (title: string) => searchEntries.find((entry) => entry.title === title)
     assert.deepEqual(found('MCP server') && { href: found('MCP server')!.href, group: found('MCP server')!.group }, {
       href: href('docs/mcp/'),
@@ -135,6 +189,18 @@ describe('searchEntries', () => {
       group: 'Components',
     })
     assert.ok(button?.keywords.includes('submit'))
+  })
+
+  it('finds the Message pattern by Message and by AI Message, and the base Message by Message, each under its group', () => {
+    let found = (search: string) =>
+      findPages(searchEntries, search).flatMap((group) =>
+        group.entries.filter((entry) => entry.title === 'Message').map((entry) => [group.group, entry.href]),
+      )
+    assert.deepEqual(found('message'), [
+      ['Components', href('docs/components/message/')],
+      ['AI Elements', href('docs/ai-elements/ai-message/')],
+    ])
+    assert.deepEqual(found('AI Message'), [['AI Elements', href('docs/ai-elements/ai-message/')]])
   })
 })
 
@@ -204,8 +270,15 @@ describe('neighborsFor', () => {
     assert.deepEqual(neighborsFor('/x/', groups, published), {})
   })
 
-  it("walks the site's own sidebar from Introduction to Licenses, through every listed page once", () => {
-    let sequence = navigation.flatMap((group) => group.items.map((item) => item.href))
+  it("walks the site's own sidebar from Introduction to Licenses, through every listed page once, where it first appears, but the AI Elements Introduction, which leads into its patterns", () => {
+    let articleUrls = new Set(pages.filter((page) => !page.landing).map((page) => href(page.path)))
+    let introduction = href('docs/ai-elements/')
+    let sidebar = [...new Set(navigation.flatMap((group) => group.items.map((item) => item.href)))].filter((url) =>
+      articleUrls.has(url),
+    )
+    let sequence = sidebar.filter((url) => url !== introduction)
+    sequence.splice(sequence.indexOf(href('docs/ai-elements/chain-of-thought/')), 0, introduction)
+    assert.equal(sequence.length, sidebar.length)
     assert.equal(neighborsFor(sequence[0]!).previous, undefined)
     assert.equal(neighborsFor(sequence.at(-1)!).next, undefined)
     for (let [index, url] of sequence.entries()) {
@@ -213,6 +286,16 @@ describe('neighborsFor', () => {
       assert.equal(previous?.href, sequence[index - 1])
       assert.equal(next?.href, sequence[index + 1])
     }
+    assert.deepEqual(neighborsFor(href('docs/components/')).next?.href, href('docs/installation/'))
+    assert.deepEqual(neighborsFor(href('docs/components/typography/')).next, {
+      title: 'Introduction',
+      href: introduction,
+    })
+    assert.deepEqual(neighborsFor(introduction).next?.href, href('docs/ai-elements/chain-of-thought/'))
+    assert.deepEqual(neighborsFor(href('docs/ai-elements/chain-of-thought/')).previous, {
+      title: 'Introduction',
+      href: introduction,
+    })
     assert.deepEqual(neighborsFor(href('docs/registry/')).next?.href, href('docs/components/accordion/'))
     assert.deepEqual(neighborsFor(href('docs/accessibility/')).next?.href, href('docs/registry/examples/'))
     assert.deepEqual(neighborsFor(href('docs/registry/faq/')).next?.href, href('docs/contributing/'))

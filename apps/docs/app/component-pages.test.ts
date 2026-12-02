@@ -81,16 +81,16 @@ describe('the component pages', () => {
       message.map((page) => [page.title, page.path]),
       [
         ['Message', 'docs/components/message/'],
-        ['AI Message', 'docs/ai-elements/ai-message/'],
+        ['Message', 'docs/ai-elements/ai-message/'],
       ],
     )
   })
 
-  it('take their title from the catalog and their summary from the registry item', () => {
+  it("take their title from the catalog, apart from AI Message, which shows shadcn/ui's Message, and their summary from the registry item", () => {
     for (let page of componentPages) {
       let reference = componentReference(page.reference!.name)
       let item = registry.items.find((candidate) => candidate.name === reference.name)
-      assert.equal(page.title, reference.title)
+      assert.equal(page.title, reference.name === 'ai-message' ? 'Message' : reference.title)
       assert.equal(page.summary, item?.description, reference.name)
     }
   })

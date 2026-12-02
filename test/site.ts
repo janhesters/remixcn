@@ -282,7 +282,11 @@ export async function assertExamplesStayStill(page: Page, departures: string[]) 
   await clickWithMouse(page, form.getByRole('button', { name: 'Save draft' }))
   await clickWithMouse(page, example(page, 'ButtonAsLink').getByRole('link', { name: 'View invoices' }))
 
-  await page.locator('#docs-navigation').getByRole('link', { name: 'CLI' }).click()
+  await page
+    .locator('#docs-navigation')
+    .getByRole('list', { name: 'Sections' })
+    .getByRole('link', { name: 'CLI' })
+    .click()
   await waitForText(heading(page), 'CLI')
   assert.equal(new URL(page.url()).pathname, href('docs/cli/'))
   assert.deepEqual(departures, [])

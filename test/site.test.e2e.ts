@@ -151,7 +151,11 @@ describe('the theme', () => {
     assert.equal(await scheme(page), 'light')
     await themeButton(page, 'dark').waitFor()
 
-    await page.locator('#docs-navigation').getByRole('link', { name: 'CLI' }).click()
+    await page
+      .locator('#docs-navigation')
+      .getByRole('list', { name: 'Sections' })
+      .getByRole('link', { name: 'CLI' })
+      .click()
     await waitForText(heading(page), 'CLI')
     assert.equal(await page.getAttribute('html', 'data-theme'), 'light')
     await themeButton(page, 'dark').waitFor()
@@ -203,7 +207,8 @@ describe('the header and the sidebar', () => {
     for (let width of [1280, 390]) {
       it(`keep ${href(path)} navigable at ${width}px while it scrolls`, async (t) => {
         let { page } = await open(t, href(path), { width })
-        let current = page.locator('#docs-navigation [aria-current="page"]')
+        // Installation is in Sections and Get Started (#237); the sidebar opens at the first.
+        let current = page.locator('#docs-navigation [aria-current="page"]').first()
         if (width === 1280) {
           await page.waitForFunction(
             () => {
@@ -285,7 +290,7 @@ describe("the header and Sections in shadcn/ui's order (#229)", () => {
     ])
     assert.equal(await sidebar.locator(`a[href="${href('blocks/')}"], a[href="${href('docs/mcp/')}"]`).count(), 0)
 
-    await sidebar.getByRole('link', { name: 'Skills', exact: true }).click()
+    await sidebar.getByRole('list', { name: 'Sections' }).getByRole('link', { name: 'Skills', exact: true }).click()
     await waitForText(heading(page), 'Skills')
     await page.getByRole('region', { name: 'Learn more' }).getByRole('link', { name: 'MCP Server' }).click()
     await waitForText(heading(page), 'MCP server')
@@ -341,7 +346,11 @@ describe("the header and Sections in shadcn/ui's order (#229)", () => {
         ['docs/typeset/', 'Typeset'],
         ['docs/skills/', 'Skills'],
       ] as const) {
-        let links = width === 1280 ? page.locator('#docs-navigation') : page.locator('#docs-menu')
+        // Get Started links Typeset and Skills again (#237), so follow the Sections entries.
+        let links =
+          width === 1280
+            ? page.locator('#docs-navigation').getByRole('list', { name: 'Sections' })
+            : page.locator('#docs-menu').getByRole('region', { name: 'Sections' })
         if (width === 390) await page.getByRole('button', { name: 'Menu' }).click()
         await links.getByRole('link', { name: title, exact: true }).click()
         await page.waitForURL(`**${href(path)}`, { timeout: 5_000 })
