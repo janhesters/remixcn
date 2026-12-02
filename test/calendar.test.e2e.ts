@@ -1,4 +1,5 @@
 import * as assert from 'remix/assert'
+import type { BrowserContext } from 'playwright'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -32,10 +33,13 @@ async function open(t: TestContext, options: OpenOptions = {}) {
   t.after(() => void examples.close())
 
   let server = await createTestServer(examples.fetch)
+  // Cleanups run in the order they're registered, and the server's close waits for every request a context still
+  // holds, so close the context first. In CI, a test without JavaScript stalled in that close (#93, #198).
+  let context: BrowserContext | undefined
+  t.after(() => context?.close())
   let page = await t.serve(server)
   if (!javaScriptEnabled || timezoneId || !hydrate) {
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled, timezoneId, baseURL: server.baseUrl })
-    t.after(() => context.close())
+    context = await page.context().browser()!.newContext({ javaScriptEnabled, timezoneId, baseURL: server.baseUrl })
     page = await context.newPage()
   }
   if (!hydrate) {
