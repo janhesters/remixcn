@@ -1,0 +1,4 @@
+desktop 1280x800 light: shadcn trigger moved 0px down, 0px across; RemixCN trigger moved -18px down, -114px across
+desktop 1280x800 dark: shadcn trigger moved 0px down, 0px across; RemixCN trigger moved -18px down, -114px across
+mobile 390x844 light: shadcn trigger moved 0px down, 0px across; RemixCN trigger moved -28px down, -44px across
+mobile 390x844 dark: shadcn trigger moved 0px down, 0px across; RemixCN trigger moved -28px down, -44px across
