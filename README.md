@@ -8,7 +8,7 @@ This branch is for review only. It holds screenshots of shadcn's site, so it nev
 - **Sizes and themes:** desktop 1280×800 and mobile 390×844, light and dark. Each site gets its own theme setting (`theme` on shadcn, `remixcn-theme` on RemixCN) and the matching color scheme.
 - **shadcn:** https://ui.shadcn.com/docs/components/base/table and https://ui.shadcn.com/docs/components/base/data-table. The Base UI Typography page now redirects to https://ui.shadcn.com/docs/typeset, which has no live examples, so the Typography examples come from https://ui.shadcn.com/view/new-york-v4/typography-<name>. The RTL Typography example renders nowhere.
 - **Before:** https://remixcn.com/, built from main at `784ee3d`.
-- **After:** the PR's branch, built with `bun run build:site` and served with `bun run preview:site`. That is what the Pages workflow publishes.
+- **After:** the PR's commit [`cad1718`](https://github.com/janhesters/remixcn/commit/cad1718a03e3519cd7376468761d93d91796ce88), built with `bun run build:site` and served with `bun run preview:site`, which is what the Pages workflow publishes. The PR's later commits change only the batch's row file, which the site doesn't render. Captured on 2 December 2026; the times are in `after.json`, `interact-after.json` and `states-after.json`.
 
 ## Files
 
@@ -18,6 +18,6 @@ This branch is for review only. It holds screenshots of shadcn's site, so it nev
 | `measured-before.md`, `measured-after.md` | For each pair at desktop size: computed radius, padding, margin, font, colors, borders, shadows, gap and alignment of the first element of each kind; tag, role and `data-slot` counts; ARIA and state attributes; Tab order |
 | `before.json`, `after.json` | The raw measurements behind those tables |
 | `interact-before.json`, `interact-after.json` | The same scripted interactions on both sites: row hover, the row actions menu by pointer and keyboard with Escape, Data Table filter, sort, select, Columns menu and pager, and Typography link states |
-| `scripts/` | The scripts that made all of this: `compare.mjs` (screens and measurements), `interact.mjs`, `analyze.mjs`, `compose.mjs`, and `overflow.mjs` (finds what widens a page at 320px) |
+| `states-after/`, `states-after.json` | The states plain screenshots don't show, from `states.mjs`: each menu open (Data Table's row and Columns menus in English and Arabic, and Table's row menu) in light and dark, with the menu's and an item's styles, its box against its button, focus on open, after ArrowDown and after Escape, by pointer and by keyboard; the four narrow tables at 390×844 scrolled to their end, with the scroll offsets and where Amount and the row button sit before and after; and Typography's demo with shadcn's article at RemixCN's article width (590px), with the lines of each block |
+| `scripts/` | The scripts that made all of this: `compare.mjs` (screens and measurements), `interact.mjs`, `analyze.mjs`, `compose.mjs`, `states.mjs` and `compose-states.mjs` (the states above), and `overflow.mjs` (finds what widens a page at 320px) |
 
-The after captures come from the PR's head before its last fix, which only lets inline code break at 320px with text at 200%. That fix changes none of these screens.

@@ -1,7 +1,7 @@
 {
- "captured": "2026-12-02T16:29:27.120Z",
+ "captured": "2026-12-02T17:23:44.410Z",
  "browser": "chromium 156.0.8078.4",
- "remixBase": "http://localhost:4756/",
+ "remixBase": "http://localhost:4757/",
  "shadcn": {
   "tableDemo": {
    "rowBg": "rgba(0, 0, 0, 0)",
@@ -146,8 +146,8 @@
    ],
    "columnsMenuBox": {
     "x": 751,
-    "y": 359,
-    "w": 176,
+    "y": 358,
+    "w": 175,
     "h": 92
    },
    "menuOpenAfterToggle": true,
@@ -214,7 +214,7 @@
    "trigger": {
     "box": {
      "x": 895,
-     "y": 389,
+     "y": 390,
      "w": 32,
      "h": 32
     },
@@ -238,13 +238,13 @@
     ],
     "menuBox": {
      "x": 799,
-     "y": 425,
+     "y": 426,
      "w": 128,
      "h": 103
     },
     "triggerBox": {
      "x": 895,
-     "y": 389,
+     "y": 390,
      "w": 32,
      "h": 32
     },

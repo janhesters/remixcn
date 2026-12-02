@@ -1,8 +1,8 @@
 {
- "started": "2026-12-02T16:23:05.515Z",
- "finished": "2026-12-02T16:29:26.714Z",
+ "started": "2026-12-02T17:15:43.658Z",
+ "finished": "2026-12-02T17:23:43.764Z",
  "browser": "chromium 156.0.8078.4",
- "remixBase": "http://localhost:4756/",
+ "remixBase": "http://localhost:4757/",
  "results": [
   {
    "component": "table",
@@ -1459,7 +1459,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-demo-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -1494,7 +1494,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "s181f9e43-675-caption",
+       "aria-labelledby": "sc56aff6e-675-caption",
        "tabindex": "0"
       },
       "box": [
@@ -4372,7 +4372,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-demo-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -4407,7 +4407,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "s181f9e43-675-caption",
+       "aria-labelledby": "sc56aff6e-675-caption",
        "tabindex": "0"
       },
       "box": [
@@ -5843,7 +5843,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-demo-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -5863,7 +5863,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-demo-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -6747,7 +6747,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-footer-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -6782,7 +6782,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "s181f9e43-837-caption",
+       "aria-labelledby": "sc56aff6e-1067-caption",
        "tabindex": "0"
       },
       "box": [
@@ -8504,7 +8504,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-footer-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -8539,7 +8539,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "s181f9e43-837-caption",
+       "aria-labelledby": "sc56aff6e-1067-caption",
        "tabindex": "0"
       },
       "box": [
@@ -9395,7 +9395,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-footer-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -9415,7 +9415,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-footer-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -10538,7 +10538,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-actions-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -12974,7 +12974,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-actions-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -14307,7 +14307,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-actions-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -14327,7 +14327,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-actions-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -15790,7 +15790,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-rtl-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -18701,7 +18701,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-rtl-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -20171,7 +20171,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-rtl-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -20191,7 +20191,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-rtl-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -20207,7 +20207,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-simple-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -20833,7 +20833,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-simple-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -21456,7 +21456,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-simple-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -21472,7 +21472,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-simple-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -21488,7 +21488,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-badges-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -22283,7 +22283,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-badges-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -23077,7 +23077,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-badges-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -23093,7 +23093,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-badges-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -23109,7 +23109,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-select-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -24508,7 +24508,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-select-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -25902,7 +25902,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-select-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -25918,7 +25918,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-select-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -25934,7 +25934,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-input-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -26649,7 +26649,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-input-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -27359,7 +27359,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-input-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -27375,7 +27375,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-input-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -27391,7 +27391,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-scrolling-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -27426,7 +27426,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "s181f9e43-1388-caption",
+       "aria-labelledby": "sc56aff6e-1624-caption",
        "tabindex": "0"
       },
       "box": [
@@ -28812,7 +28812,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-scrolling-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -28847,7 +28847,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "s181f9e43-1388-caption",
+       "aria-labelledby": "sc56aff6e-1624-caption",
        "tabindex": "0"
       },
       "box": [
@@ -30230,7 +30230,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-scrolling-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -30246,7 +30246,7 @@
    "remixcn": {
     "status": 200,
     "file": "table-scrolling-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/table/",
+    "url": "http://localhost:4757/docs/components/table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -33593,7 +33593,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-demo-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -42404,7 +42404,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-demo-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -47885,7 +47885,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-demo-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -47905,7 +47905,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-demo-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -51252,7 +51252,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-rtl-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -51261,7 +51261,7 @@
       "attrs": {},
       "box": [
        590,
-       378.5
+       415.5
       ],
       "style": {
        "radius": "0px",
@@ -51290,7 +51290,7 @@
       },
       "box": [
        590,
-       378.5
+       415.5
       ],
       "style": {
        "radius": "0px",
@@ -51305,7 +51305,7 @@
        "background": "transparent",
        "border": "none",
        "shadow": "none",
-       "gap": "normal",
+       "gap": "12px",
        "textAlign": "start",
        "whiteSpace": "normal",
        "verticalAlign": "baseline"
@@ -51320,7 +51320,7 @@
       },
       "box": [
        590,
-       378.5
+       403.5
       ],
       "style": {
        "radius": "0px",
@@ -51856,7 +51856,7 @@
       },
       "box": [
        590,
-       226.5
+       251.5
       ],
       "style": {
        "radius": "4px",
@@ -51884,7 +51884,7 @@
       },
       "box": [
        588,
-       224.5
+       249.5
       ],
       "style": {
        "radius": "0px",
@@ -51997,7 +51997,7 @@
        "scope": "col"
       },
       "box": [
-       36.8,
+       32.7,
        40
       ],
       "style": {
@@ -52198,7 +52198,7 @@
       },
       "text": "الحالة",
       "box": [
-       119.3,
+       106,
        40
       ],
       "style": {
@@ -52228,7 +52228,7 @@
        "data-column": "email"
       },
       "box": [
-       294.1,
+       261.5,
        40
       ],
       "style": {
@@ -52346,7 +52346,7 @@
        "data-column": "amount"
       },
       "box": [
-       137.8,
+       122.5,
        40
       ],
       "style": {
@@ -52457,13 +52457,70 @@
       }
      },
      {
+      "tag": "th",
+      "attrs": {
+       "data-slot": "table-head",
+       "scope": "col",
+       "data-column": "actions"
+      },
+      "box": [
+       65.4,
+       40
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "span",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       1,
+       1
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "-1px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
       "tag": "tbody",
       "attrs": {
        "data-slot": "table-body"
       },
       "box": [
        588,
-       184
+       209
       ],
       "style": {
        "radius": "0px",
@@ -52492,7 +52549,7 @@
       },
       "box": [
        588,
-       36.5
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -52519,8 +52576,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       36.8,
-       36.5
+       32.7,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -52718,8 +52775,8 @@
       },
       "text": "ناجح",
       "box": [
-       119.3,
-       36.5
+       106,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -52747,8 +52804,8 @@
        "scope": "row"
       },
       "box": [
-       294.1,
-       36.5
+       261.5,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -52802,8 +52859,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       137.8,
-       36.5
+       122.5,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -52852,6 +52909,307 @@
       }
      },
      {
+      "tag": "td",
+      "attrs": {
+       "data-slot": "table-cell"
+      },
+      "box": [
+       65.4,
+       41.5
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-trigger",
+       "aria-label": "إجراءات ken99@example.com",
+       "type": "button",
+       "data-variant": "ghost",
+       "data-size": "icon-sm",
+       "aria-haspopup": "menu",
+       "aria-controls": "c452-content",
+       "aria-expanded": "false"
+      },
+      "box": [
+       32,
+       32
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "4px 0px",
+       "margin": "-4px 0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "top 1px solid transparent, right 1px solid transparent, bottom 1px solid transparent, left 1px solid transparent",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "svg",
+      "attrs": {
+       "aria-hidden": "true"
+      },
+      "box": [
+       16,
+       16
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "path",
+      "attrs": {},
+      "text": "",
+      "box": [
+       9.3,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {
+       "role": "group",
+       "aria-labelledby": "c450-label",
+       "aria-live": "assertive"
+      },
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(110 111 111)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "نسخ معرف الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "hr",
+      "attrs": {},
+      "text": "",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "4px -4px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(128 128 128)",
+       "background": "transparent",
+       "border": "top 1px solid rgb(229 229 229)",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض العميل",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض تفاصيل الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
       "tag": "tr",
       "attrs": {
        "data-slot": "table-row",
@@ -52859,7 +53217,7 @@
       },
       "box": [
        588,
-       37
+       42
       ],
       "style": {
        "radius": "0px",
@@ -52886,8 +53244,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       36.8,
-       37
+       32.7,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53085,8 +53443,8 @@
       },
       "text": "ناجح",
       "box": [
-       119.3,
-       37
+       106,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53114,8 +53472,8 @@
        "scope": "row"
       },
       "box": [
-       294.1,
-       37
+       261.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53169,8 +53527,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       137.8,
-       37
+       122.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53219,6 +53577,307 @@
       }
      },
      {
+      "tag": "td",
+      "attrs": {
+       "data-slot": "table-cell"
+      },
+      "box": [
+       65.4,
+       42
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-trigger",
+       "aria-label": "إجراءات Abe45@example.com",
+       "type": "button",
+       "data-variant": "ghost",
+       "data-size": "icon-sm",
+       "aria-haspopup": "menu",
+       "aria-controls": "c473-content",
+       "aria-expanded": "false"
+      },
+      "box": [
+       32,
+       32
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "4px 0px",
+       "margin": "-4px 0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "top 1px solid transparent, right 1px solid transparent, bottom 1px solid transparent, left 1px solid transparent",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "svg",
+      "attrs": {
+       "aria-hidden": "true"
+      },
+      "box": [
+       16,
+       16
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "path",
+      "attrs": {},
+      "text": "",
+      "box": [
+       9.3,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {
+       "role": "group",
+       "aria-labelledby": "c471-label",
+       "aria-live": "assertive"
+      },
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(110 111 111)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "نسخ معرف الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "hr",
+      "attrs": {},
+      "text": "",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "4px -4px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(128 128 128)",
+       "background": "transparent",
+       "border": "top 1px solid rgb(229 229 229)",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض العميل",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض تفاصيل الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
       "tag": "tr",
       "attrs": {
        "data-slot": "table-row",
@@ -53226,7 +53885,7 @@
       },
       "box": [
        588,
-       37
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53253,8 +53912,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       36.8,
-       37
+       32.7,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53452,8 +54111,8 @@
       },
       "text": "قيد المعالجة",
       "box": [
-       119.3,
-       37
+       106,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53481,8 +54140,8 @@
        "scope": "row"
       },
       "box": [
-       294.1,
-       37
+       261.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53536,8 +54195,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       137.8,
-       37
+       122.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53586,6 +54245,307 @@
       }
      },
      {
+      "tag": "td",
+      "attrs": {
+       "data-slot": "table-cell"
+      },
+      "box": [
+       65.4,
+       42
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-trigger",
+       "aria-label": "إجراءات Monserrat44@example.com",
+       "type": "button",
+       "data-variant": "ghost",
+       "data-size": "icon-sm",
+       "aria-haspopup": "menu",
+       "aria-controls": "c494-content",
+       "aria-expanded": "false"
+      },
+      "box": [
+       32,
+       32
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "4px 0px",
+       "margin": "-4px 0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "top 1px solid transparent, right 1px solid transparent, bottom 1px solid transparent, left 1px solid transparent",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "svg",
+      "attrs": {
+       "aria-hidden": "true"
+      },
+      "box": [
+       16,
+       16
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "path",
+      "attrs": {},
+      "text": "",
+      "box": [
+       9.3,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {
+       "role": "group",
+       "aria-labelledby": "c492-label",
+       "aria-live": "assertive"
+      },
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(110 111 111)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "نسخ معرف الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "hr",
+      "attrs": {},
+      "text": "",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "4px -4px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(128 128 128)",
+       "background": "transparent",
+       "border": "top 1px solid rgb(229 229 229)",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض العميل",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض تفاصيل الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
       "tag": "tr",
       "attrs": {
        "data-slot": "table-row",
@@ -53593,7 +54553,7 @@
       },
       "box": [
        588,
-       37
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53620,8 +54580,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       36.8,
-       37
+       32.7,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53819,8 +54779,8 @@
       },
       "text": "ناجح",
       "box": [
-       119.3,
-       37
+       106,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53848,8 +54808,8 @@
        "scope": "row"
       },
       "box": [
-       294.1,
-       37
+       261.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53903,8 +54863,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       137.8,
-       37
+       122.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -53953,6 +54913,307 @@
       }
      },
      {
+      "tag": "td",
+      "attrs": {
+       "data-slot": "table-cell"
+      },
+      "box": [
+       65.4,
+       42
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-trigger",
+       "aria-label": "إجراءات Silas22@example.com",
+       "type": "button",
+       "data-variant": "ghost",
+       "data-size": "icon-sm",
+       "aria-haspopup": "menu",
+       "aria-controls": "c515-content",
+       "aria-expanded": "false"
+      },
+      "box": [
+       32,
+       32
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "4px 0px",
+       "margin": "-4px 0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "top 1px solid transparent, right 1px solid transparent, bottom 1px solid transparent, left 1px solid transparent",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "svg",
+      "attrs": {
+       "aria-hidden": "true"
+      },
+      "box": [
+       16,
+       16
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "path",
+      "attrs": {},
+      "text": "",
+      "box": [
+       9.3,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {
+       "role": "group",
+       "aria-labelledby": "c513-label",
+       "aria-live": "assertive"
+      },
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(110 111 111)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "نسخ معرف الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "hr",
+      "attrs": {},
+      "text": "",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "4px -4px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(128 128 128)",
+       "background": "transparent",
+       "border": "top 1px solid rgb(229 229 229)",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض العميل",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض تفاصيل الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
       "tag": "tr",
       "attrs": {
        "data-slot": "table-row",
@@ -53960,7 +55221,7 @@
       },
       "box": [
        588,
-       36.5
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -53987,8 +55248,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       36.8,
-       36.5
+       32.7,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -54186,8 +55447,8 @@
       },
       "text": "فشل",
       "box": [
-       119.3,
-       36.5
+       106,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -54215,8 +55476,8 @@
        "scope": "row"
       },
       "box": [
-       294.1,
-       36.5
+       261.5,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -54270,8 +55531,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       137.8,
-       36.5
+       122.5,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -54316,6 +55577,307 @@
        "gap": "normal",
        "textAlign": "end",
        "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "td",
+      "attrs": {
+       "data-slot": "table-cell"
+      },
+      "box": [
+       65.4,
+       41.5
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-trigger",
+       "aria-label": "إجراءات carmella@example.com",
+       "type": "button",
+       "data-variant": "ghost",
+       "data-size": "icon-sm",
+       "aria-haspopup": "menu",
+       "aria-controls": "c536-content",
+       "aria-expanded": "false"
+      },
+      "box": [
+       32,
+       32
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "4px 0px",
+       "margin": "-4px 0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "top 1px solid transparent, right 1px solid transparent, bottom 1px solid transparent, left 1px solid transparent",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "svg",
+      "attrs": {
+       "aria-hidden": "true"
+      },
+      "box": [
+       16,
+       16
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "path",
+      "attrs": {},
+      "text": "",
+      "box": [
+       9.3,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {
+       "role": "group",
+       "aria-labelledby": "c534-label",
+       "aria-live": "assertive"
+      },
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(110 111 111)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "نسخ معرف الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "hr",
+      "attrs": {},
+      "text": "",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "4px -4px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(128 128 128)",
+       "background": "transparent",
+       "border": "top 1px solid rgb(229 229 229)",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض العميل",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض تفاصيل الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(10 10 10)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
        "verticalAlign": "baseline"
       }
      },
@@ -55125,20 +56687,55 @@
        "whiteSpace": "normal",
        "verticalAlign": "baseline"
       }
+     },
+     {
+      "tag": "p",
+      "attrs": {
+       "data-slot": "data-table-action",
+       "role": "status"
+      },
+      "text": "",
+      "box": [
+       590,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(110 111 111)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
      }
     ],
     "tabs": [
      "input تصفية البريد الإلكتروني",
      "button الأعمدة",
-     "div[role=region] المدفوعاتالحالةالبريد الإلكترونيالمبلغنا",
+     "div[role=region] المدفوعاتالحالةالبريد الإلكترونيالمبلغال",
      "input تحديد كل صفوف هذه الصفحة",
      "button البريد الإلكتروني",
      "button المبلغ",
      "input تحديد ken99@example.com",
+     "button إجراءات ken99@example.com",
      "input تحديد Abe45@example.com",
+     "button إجراءات Abe45@example.com",
      "input تحديد Monserrat44@example.com",
+     "button إجراءات Monserrat44@example.com",
      "input تحديد Silas22@example.com",
+     "button إجراءات Silas22@example.com",
      "input تحديد carmella@example.com",
+     "button إجراءات carmella@example.com",
      "select 1020304050"
     ]
    }
@@ -58469,7 +60066,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-rtl-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -58478,7 +60075,7 @@
       "attrs": {},
       "box": [
        590,
-       378.5
+       415.5
       ],
       "style": {
        "radius": "0px",
@@ -58507,7 +60104,7 @@
       },
       "box": [
        590,
-       378.5
+       415.5
       ],
       "style": {
        "radius": "0px",
@@ -58522,7 +60119,7 @@
        "background": "transparent",
        "border": "none",
        "shadow": "none",
-       "gap": "normal",
+       "gap": "12px",
        "textAlign": "start",
        "whiteSpace": "normal",
        "verticalAlign": "baseline"
@@ -58537,7 +60134,7 @@
       },
       "box": [
        590,
-       378.5
+       403.5
       ],
       "style": {
        "radius": "0px",
@@ -59073,7 +60670,7 @@
       },
       "box": [
        590,
-       226.5
+       251.5
       ],
       "style": {
        "radius": "4px",
@@ -59101,7 +60698,7 @@
       },
       "box": [
        588,
-       224.5
+       249.5
       ],
       "style": {
        "radius": "0px",
@@ -59214,7 +60811,7 @@
        "scope": "col"
       },
       "box": [
-       36.8,
+       32.7,
        40
       ],
       "style": {
@@ -59415,7 +61012,7 @@
       },
       "text": "الحالة",
       "box": [
-       119.3,
+       106,
        40
       ],
       "style": {
@@ -59445,7 +61042,7 @@
        "data-column": "email"
       },
       "box": [
-       294.1,
+       261.5,
        40
       ],
       "style": {
@@ -59563,7 +61160,7 @@
        "data-column": "amount"
       },
       "box": [
-       137.8,
+       122.5,
        40
       ],
       "style": {
@@ -59674,13 +61271,70 @@
       }
      },
      {
+      "tag": "th",
+      "attrs": {
+       "data-slot": "table-head",
+       "scope": "col",
+       "data-column": "actions"
+      },
+      "box": [
+       65.4,
+       40
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "span",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       1,
+       1
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "-1px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
       "tag": "tbody",
       "attrs": {
        "data-slot": "table-body"
       },
       "box": [
        588,
-       184
+       209
       ],
       "style": {
        "radius": "0px",
@@ -59709,7 +61363,7 @@
       },
       "box": [
        588,
-       36.5
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -59736,8 +61390,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       36.8,
-       36.5
+       32.7,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -59935,8 +61589,8 @@
       },
       "text": "ناجح",
       "box": [
-       119.3,
-       36.5
+       106,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -59964,8 +61618,8 @@
        "scope": "row"
       },
       "box": [
-       294.1,
-       36.5
+       261.5,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -60019,8 +61673,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       137.8,
-       36.5
+       122.5,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -60069,6 +61723,307 @@
       }
      },
      {
+      "tag": "td",
+      "attrs": {
+       "data-slot": "table-cell"
+      },
+      "box": [
+       65.4,
+       41.5
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-trigger",
+       "aria-label": "إجراءات ken99@example.com",
+       "type": "button",
+       "data-variant": "ghost",
+       "data-size": "icon-sm",
+       "aria-haspopup": "menu",
+       "aria-controls": "c452-content",
+       "aria-expanded": "false"
+      },
+      "box": [
+       32,
+       32
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "4px 0px",
+       "margin": "-4px 0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "top 1px solid transparent, right 1px solid transparent, bottom 1px solid transparent, left 1px solid transparent",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "svg",
+      "attrs": {
+       "aria-hidden": "true"
+      },
+      "box": [
+       16,
+       16
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "path",
+      "attrs": {},
+      "text": "",
+      "box": [
+       9.3,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {
+       "role": "group",
+       "aria-labelledby": "c450-label",
+       "aria-live": "assertive"
+      },
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(161 161 161)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "نسخ معرف الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "hr",
+      "attrs": {},
+      "text": "",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "4px -4px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(128 128 128)",
+       "background": "transparent",
+       "border": "top 1px solid rgb(245 255 255 / 0.10)",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض العميل",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض تفاصيل الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
       "tag": "tr",
       "attrs": {
        "data-slot": "table-row",
@@ -60076,7 +62031,7 @@
       },
       "box": [
        588,
-       37
+       42
       ],
       "style": {
        "radius": "0px",
@@ -60103,8 +62058,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       36.8,
-       37
+       32.7,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -60302,8 +62257,8 @@
       },
       "text": "ناجح",
       "box": [
-       119.3,
-       37
+       106,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -60331,8 +62286,8 @@
        "scope": "row"
       },
       "box": [
-       294.1,
-       37
+       261.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -60386,8 +62341,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       137.8,
-       37
+       122.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -60436,6 +62391,307 @@
       }
      },
      {
+      "tag": "td",
+      "attrs": {
+       "data-slot": "table-cell"
+      },
+      "box": [
+       65.4,
+       42
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-trigger",
+       "aria-label": "إجراءات Abe45@example.com",
+       "type": "button",
+       "data-variant": "ghost",
+       "data-size": "icon-sm",
+       "aria-haspopup": "menu",
+       "aria-controls": "c473-content",
+       "aria-expanded": "false"
+      },
+      "box": [
+       32,
+       32
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "4px 0px",
+       "margin": "-4px 0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "top 1px solid transparent, right 1px solid transparent, bottom 1px solid transparent, left 1px solid transparent",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "svg",
+      "attrs": {
+       "aria-hidden": "true"
+      },
+      "box": [
+       16,
+       16
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "path",
+      "attrs": {},
+      "text": "",
+      "box": [
+       9.3,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {
+       "role": "group",
+       "aria-labelledby": "c471-label",
+       "aria-live": "assertive"
+      },
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(161 161 161)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "نسخ معرف الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "hr",
+      "attrs": {},
+      "text": "",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "4px -4px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(128 128 128)",
+       "background": "transparent",
+       "border": "top 1px solid rgb(245 255 255 / 0.10)",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض العميل",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض تفاصيل الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
       "tag": "tr",
       "attrs": {
        "data-slot": "table-row",
@@ -60443,7 +62699,7 @@
       },
       "box": [
        588,
-       37
+       42
       ],
       "style": {
        "radius": "0px",
@@ -60470,8 +62726,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       36.8,
-       37
+       32.7,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -60669,8 +62925,8 @@
       },
       "text": "قيد المعالجة",
       "box": [
-       119.3,
-       37
+       106,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -60698,8 +62954,8 @@
        "scope": "row"
       },
       "box": [
-       294.1,
-       37
+       261.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -60753,8 +63009,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       137.8,
-       37
+       122.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -60803,6 +63059,307 @@
       }
      },
      {
+      "tag": "td",
+      "attrs": {
+       "data-slot": "table-cell"
+      },
+      "box": [
+       65.4,
+       42
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-trigger",
+       "aria-label": "إجراءات Monserrat44@example.com",
+       "type": "button",
+       "data-variant": "ghost",
+       "data-size": "icon-sm",
+       "aria-haspopup": "menu",
+       "aria-controls": "c494-content",
+       "aria-expanded": "false"
+      },
+      "box": [
+       32,
+       32
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "4px 0px",
+       "margin": "-4px 0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "top 1px solid transparent, right 1px solid transparent, bottom 1px solid transparent, left 1px solid transparent",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "svg",
+      "attrs": {
+       "aria-hidden": "true"
+      },
+      "box": [
+       16,
+       16
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "path",
+      "attrs": {},
+      "text": "",
+      "box": [
+       9.3,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {
+       "role": "group",
+       "aria-labelledby": "c492-label",
+       "aria-live": "assertive"
+      },
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(161 161 161)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "نسخ معرف الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "hr",
+      "attrs": {},
+      "text": "",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "4px -4px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(128 128 128)",
+       "background": "transparent",
+       "border": "top 1px solid rgb(245 255 255 / 0.10)",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض العميل",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض تفاصيل الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
       "tag": "tr",
       "attrs": {
        "data-slot": "table-row",
@@ -60810,7 +63367,7 @@
       },
       "box": [
        588,
-       37
+       42
       ],
       "style": {
        "radius": "0px",
@@ -60837,8 +63394,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       36.8,
-       37
+       32.7,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -61036,8 +63593,8 @@
       },
       "text": "ناجح",
       "box": [
-       119.3,
-       37
+       106,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -61065,8 +63622,8 @@
        "scope": "row"
       },
       "box": [
-       294.1,
-       37
+       261.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -61120,8 +63677,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       137.8,
-       37
+       122.5,
+       42
       ],
       "style": {
        "radius": "0px",
@@ -61170,6 +63727,307 @@
       }
      },
      {
+      "tag": "td",
+      "attrs": {
+       "data-slot": "table-cell"
+      },
+      "box": [
+       65.4,
+       42
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-trigger",
+       "aria-label": "إجراءات Silas22@example.com",
+       "type": "button",
+       "data-variant": "ghost",
+       "data-size": "icon-sm",
+       "aria-haspopup": "menu",
+       "aria-controls": "c515-content",
+       "aria-expanded": "false"
+      },
+      "box": [
+       32,
+       32
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "4px 0px",
+       "margin": "-4px 0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "top 1px solid transparent, right 1px solid transparent, bottom 1px solid transparent, left 1px solid transparent",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "svg",
+      "attrs": {
+       "aria-hidden": "true"
+      },
+      "box": [
+       16,
+       16
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "path",
+      "attrs": {},
+      "text": "",
+      "box": [
+       9.3,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {
+       "role": "group",
+       "aria-labelledby": "c513-label",
+       "aria-live": "assertive"
+      },
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(161 161 161)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "نسخ معرف الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "hr",
+      "attrs": {},
+      "text": "",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "4px -4px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(128 128 128)",
+       "background": "transparent",
+       "border": "top 1px solid rgb(245 255 255 / 0.10)",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض العميل",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض تفاصيل الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
       "tag": "tr",
       "attrs": {
        "data-slot": "table-row",
@@ -61177,7 +64035,7 @@
       },
       "box": [
        588,
-       36.5
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -61204,8 +64062,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       36.8,
-       36.5
+       32.7,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -61403,8 +64261,8 @@
       },
       "text": "فشل",
       "box": [
-       119.3,
-       36.5
+       106,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -61432,8 +64290,8 @@
        "scope": "row"
       },
       "box": [
-       294.1,
-       36.5
+       261.5,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -61487,8 +64345,8 @@
        "data-slot": "table-cell"
       },
       "box": [
-       137.8,
-       36.5
+       122.5,
+       41.5
       ],
       "style": {
        "radius": "0px",
@@ -61533,6 +64391,307 @@
        "gap": "normal",
        "textAlign": "end",
        "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "td",
+      "attrs": {
+       "data-slot": "table-cell"
+      },
+      "box": [
+       65.4,
+       41.5
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "end",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "middle"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-trigger",
+       "aria-label": "إجراءات carmella@example.com",
+       "type": "button",
+       "data-variant": "ghost",
+       "data-size": "icon-sm",
+       "aria-haspopup": "menu",
+       "aria-controls": "c536-content",
+       "aria-expanded": "false"
+      },
+      "box": [
+       32,
+       32
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "4px 0px",
+       "margin": "-4px 0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "top 1px solid transparent, right 1px solid transparent, bottom 1px solid transparent, left 1px solid transparent",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "svg",
+      "attrs": {
+       "aria-hidden": "true"
+      },
+      "box": [
+       16,
+       16
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "path",
+      "attrs": {},
+      "text": "",
+      "box": [
+       9.3,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "center",
+       "whiteSpace": "nowrap",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {
+       "role": "group",
+       "aria-labelledby": "c534-label",
+       "aria-live": "assertive"
+      },
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "div",
+      "attrs": {},
+      "text": "الإجراءات",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "500",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(161 161 161)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "نسخ معرف الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "hr",
+      "attrs": {},
+      "text": "",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "4px -4px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(128 128 128)",
+       "background": "transparent",
+       "border": "top 1px solid rgb(245 255 255 / 0.10)",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض العميل",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
+     },
+     {
+      "tag": "button",
+      "attrs": {
+       "data-slot": "dropdown-menu-item",
+       "data-variant": "default",
+       "type": "button",
+       "role": "menuitem",
+       "tabindex": "-1"
+      },
+      "text": "عرض تفاصيل الدفع",
+      "box": [
+       0,
+       0
+      ],
+      "style": {
+       "radius": "4px",
+       "padding": "6px 8px",
+       "margin": "0px",
+       "fontSize": "12px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "16px",
+       "letterSpacing": "normal",
+       "color": "rgb(250 250 250)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "8px",
+       "textAlign": "start",
+       "whiteSpace": "normal",
        "verticalAlign": "baseline"
       }
      },
@@ -62342,6 +65501,36 @@
        "whiteSpace": "normal",
        "verticalAlign": "baseline"
       }
+     },
+     {
+      "tag": "p",
+      "attrs": {
+       "data-slot": "data-table-action",
+       "role": "status"
+      },
+      "text": "",
+      "box": [
+       590,
+       0
+      ],
+      "style": {
+       "radius": "0px",
+       "padding": "0px",
+       "margin": "0px",
+       "fontSize": "14px",
+       "fontWeight": "400",
+       "fontStyle": "normal",
+       "lineHeight": "20px",
+       "letterSpacing": "normal",
+       "color": "rgb(161 161 161)",
+       "background": "transparent",
+       "border": "none",
+       "shadow": "none",
+       "gap": "normal",
+       "textAlign": "start",
+       "whiteSpace": "normal",
+       "verticalAlign": "baseline"
+      }
      }
     ]
    }
@@ -62361,7 +65550,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-rtl-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -62381,7 +65570,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-rtl-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -62397,7 +65586,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-controlled-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -65565,7 +68754,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-controlled-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -68720,7 +71909,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-controlled-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -68736,7 +71925,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-controlled-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -68752,7 +71941,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-server-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -71016,7 +74205,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-server-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -73269,7 +76458,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-server-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -73285,7 +76474,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-server-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -73301,7 +76490,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-states-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -73366,7 +76555,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "c356-caption",
+       "aria-labelledby": "c43-caption",
        "tabindex": "0"
       },
       "box": [
@@ -74967,7 +78156,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-states-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -75032,7 +78221,7 @@
       "attrs": {
        "data-slot": "table-container",
        "role": "region",
-       "aria-labelledby": "c43-caption",
+       "aria-labelledby": "c356-caption",
        "tabindex": "0"
       },
       "box": [
@@ -76627,7 +79816,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-states-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -76643,7 +79832,7 @@
    "remixcn": {
     "status": 200,
     "file": "data-table-states-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/data-table/",
+    "url": "http://localhost:4757/docs/components/data-table/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -77682,7 +80871,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-demo-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -77990,7 +81179,7 @@
       "style": {
        "radius": "0px",
        "padding": "0px",
-       "margin": "0px",
+       "margin": "8px 0px 0px",
        "fontSize": "16px",
        "fontWeight": "400",
        "fontStyle": "normal",
@@ -78254,7 +81443,9 @@
      },
      {
       "tag": "table",
-      "attrs": {},
+      "attrs": {
+       "aria-label": "The king's treasury and his people's happiness"
+      },
       "box": [
        590,
        165
@@ -79746,7 +82937,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-demo-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -80054,7 +83245,7 @@
       "style": {
        "radius": "0px",
        "padding": "0px",
-       "margin": "0px",
+       "margin": "8px 0px 0px",
        "fontSize": "16px",
        "fontWeight": "400",
        "fontStyle": "normal",
@@ -80318,7 +83509,9 @@
      },
      {
       "tag": "table",
-      "attrs": {},
+      "attrs": {
+       "aria-label": "The king's treasury and his people's happiness"
+      },
       "box": [
        590,
        165
@@ -80790,7 +83983,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-demo-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -80810,7 +84003,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-demo-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -80886,7 +84079,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h1-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -81017,7 +84210,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h1-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -81092,7 +84285,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h1-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -81112,7 +84305,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h1-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -81188,7 +84381,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h2-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -81319,7 +84512,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h2-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -81394,7 +84587,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h2-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -81414,7 +84607,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h2-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -81490,7 +84683,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h3-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -81621,7 +84814,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h3-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -81696,7 +84889,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h3-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -81716,7 +84909,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h3-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -81792,7 +84985,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h4-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -81923,7 +85116,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h4-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -81998,7 +85191,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h4-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -82018,7 +85211,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-h4-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -82094,7 +85287,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-p-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -82225,7 +85418,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-p-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -82300,7 +85493,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-p-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -82320,7 +85513,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-p-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -82396,7 +85589,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-blockquote-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -82527,7 +85720,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-blockquote-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -82602,7 +85795,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-blockquote-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -82622,7 +85815,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-blockquote-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -83095,7 +86288,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-table-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -83157,7 +86350,9 @@
      },
      {
       "tag": "table",
-      "attrs": {},
+      "attrs": {
+       "aria-label": "The king's treasury and his people's happiness"
+      },
       "box": [
        590,
        165
@@ -84030,7 +87225,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-table-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -84092,7 +87287,9 @@
      },
      {
       "tag": "table",
-      "attrs": {},
+      "attrs": {
+       "aria-label": "The king's treasury and his people's happiness"
+      },
       "box": [
        590,
        165
@@ -84510,7 +87707,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-table-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -84530,7 +87727,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-table-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -84686,7 +87883,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-list-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -84753,7 +87950,7 @@
       "style": {
        "radius": "0px",
        "padding": "0px",
-       "margin": "0px",
+       "margin": "8px 0px 0px",
        "fontSize": "16px",
        "fontWeight": "400",
        "fontStyle": "normal",
@@ -84977,7 +88174,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-list-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -85044,7 +88241,7 @@
       "style": {
        "radius": "0px",
        "padding": "0px",
-       "margin": "0px",
+       "margin": "8px 0px 0px",
        "fontSize": "16px",
        "fontWeight": "400",
        "fontStyle": "normal",
@@ -85132,7 +88329,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-list-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -85152,7 +88349,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-list-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -85228,7 +88425,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-inline-code-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -85359,7 +88556,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-inline-code-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -85434,7 +88631,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-inline-code-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -85454,7 +88651,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-inline-code-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -85530,7 +88727,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-lead-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -85661,7 +88858,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-lead-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -85736,7 +88933,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-lead-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -85756,7 +88953,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-lead-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -85832,7 +89029,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-large-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -85963,7 +89160,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-large-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -86038,7 +89235,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-large-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -86058,7 +89255,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-large-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -86134,7 +89331,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-small-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -86265,7 +89462,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-small-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -86340,7 +89537,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-small-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -86360,7 +89557,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-small-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -86436,7 +89633,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-muted-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -86567,7 +89764,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-muted-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -86642,7 +89839,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-muted-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -86662,7 +89859,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-muted-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }
@@ -86678,7 +89875,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-rtl-desktop-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false,
     "measured": [
@@ -86989,7 +90186,7 @@
       "style": {
        "radius": "0px",
        "padding": "0px",
-       "margin": "0px",
+       "margin": "8px 0px 0px",
        "fontSize": "16px",
        "fontWeight": "400",
        "fontStyle": "normal",
@@ -87253,7 +90450,9 @@
      },
      {
       "tag": "table",
-      "attrs": {},
+      "attrs": {
+       "aria-label": "خزينة الملك وسعادة شعبه"
+      },
       "box": [
        590,
        165
@@ -87725,7 +90924,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-rtl-desktop-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true,
     "measured": [
@@ -88036,7 +91235,7 @@
       "style": {
        "radius": "0px",
        "padding": "0px",
-       "margin": "0px",
+       "margin": "8px 0px 0px",
        "fontSize": "16px",
        "fontWeight": "400",
        "fontStyle": "normal",
@@ -88300,7 +91499,9 @@
      },
      {
       "tag": "table",
-      "attrs": {},
+      "attrs": {
+       "aria-label": "خزينة الملك وسعادة شعبه"
+      },
       "box": [
        590,
        165
@@ -88768,7 +91969,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-rtl-mobile-light-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": false
    }
@@ -88784,7 +91985,7 @@
    "remixcn": {
     "status": 200,
     "file": "typography-rtl-mobile-dark-remixcn.png",
-    "url": "http://localhost:4756/docs/components/typography/",
+    "url": "http://localhost:4757/docs/components/typography/",
     "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Se",
     "dark": true
    }

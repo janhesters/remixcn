@@ -1,6 +1,6 @@
 # Measured differences
 
-Run: 2026-12-02T16:23:05.515Z to 2026-12-02T16:29:26.714Z, chromium 156.0.8078.4, RemixCN at http://localhost:4756/. Desktop 1280×800. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.
+Run: 2026-12-02T17:15:43.658Z to 2026-12-02T17:23:43.764Z, chromium 156.0.8078.4, RemixCN at http://localhost:4757/. Desktop 1280×800. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.
 
 ## table: demo (lead) (light)
 
@@ -454,7 +454,7 @@ Tab order. shadcn: `input Filter emails...` → `button Columns` → `span[role=
 | table-row color | rgb(0 0 0) | rgb(10 10 10) |
 | table-row size | 572×40 | 588×40 |
 | table-head color | rgb(0 0 0) | rgb(10 10 10) |
-| table-head size | 31.1×40 | 36.8×40 |
+| table-head size | 31.1×40 | 32.7×40 |
 | checkbox color | rgb(0 0 0) | rgb(10 10 10) |
 | checkbox border | top 1px solid rgb(229 229 229), right 1px solid rgb(229 229 229), bottom 1px solid rgb(229 229 229), left 1px solid rgb(229 229 229) | top 1px solid rgb(134 134 134), right 1px solid rgb(134 134 134), bottom 1px solid rgb(134 134 134), left 1px solid rgb(134 134 134) |
 | checkbox shadow | none | rgba(0, 0, 0, 0.05) 0px 1px 2px 0px |
@@ -466,13 +466,14 @@ Tab order. shadcn: `input Filter emails...` → `button Columns` → `span[role=
 | button size | 135×32 | 120.9×32 |
 | table-body color | rgb(0 0 0) | rgb(10 10 10) |
 | table-cell color | rgb(0 0 0) | rgb(10 10 10) |
-| table-cell size | 31.1×41 | 36.8×36.5 |
+| table-cell size | 31.1×41 | 32.7×41.5 |
 | data-table | absent | present |
 | data-table-toolbar | absent | present |
 | dropdown-menu-checkbox-item | absent | present |
 | dropdown-menu-checkbox-item-indicator | absent | present |
 | table-caption | absent | present |
 | checkbox-root | absent | present |
+| dropdown-menu-item | absent | present |
 | data-table-footer | absent | present |
 | data-table-selection | absent | present |
 | data-table-page-size | absent | present |
@@ -488,6 +489,7 @@ Tab order. shadcn: `input Filter emails...` → `button Columns` → `span[role=
 | pagination-link | absent | present |
 | pagination-previous-text | absent | present |
 | pagination-next-text | absent | present |
+| data-table-action | absent | present |
 
 Structure (count of each tag, role and data-slot):
 
@@ -495,7 +497,8 @@ Structure (count of each tag, role and data-slot):
 | --- | --- | --- |
 | `a[role=link][data-slot=pagination-link]` | 0 | 2 |
 | `button[data-slot=button]` | 3 | 2 |
-| `button[data-slot=dropdown-menu-trigger]` | 6 | 1 |
+| `button[data-slot=dropdown-menu-trigger]` | 6 | 6 |
+| `button[role=menuitem][data-slot=dropdown-menu-item]` | 0 | 15 |
 | `button[role=menuitemcheckbox][data-slot=dropdown-menu-checkbox-item]` | 0 | 3 |
 | `caption[data-slot=table-caption]` | 0 | 1 |
 | `div[data-slot=table-container]` | 1 | 0 |
@@ -504,21 +507,22 @@ Structure (count of each tag, role and data-slot):
 | `input[data-slot=checkbox]` | 0 | 6 |
 | `input[data-slot=input]` | 1 | 1 |
 | `li[data-slot=pagination-item]` | 0 | 2 |
+| `p[role=status][data-slot=data-table-action]` | 0 | 1 |
 | `p[role=status][data-slot=data-table-page]` | 0 | 1 |
 | `p[role=status][data-slot=data-table-selection]` | 0 | 1 |
-| `path` | 5 | 21 |
-| `svg` | 7 | 21 |
+| `path` | 5 | 26 |
+| `svg` | 7 | 26 |
 | `table[data-slot=table]` | 1 | 1 |
 | `tbody[data-slot=table-body]` | 1 | 1 |
-| `td[data-slot=table-cell]` | 25 | 15 |
-| `th[data-slot=table-head]` | 5 | 9 |
+| `td[data-slot=table-cell]` | 25 | 20 |
+| `th[data-slot=table-head]` | 5 | 10 |
 | `thead[data-slot=table-header]` | 1 | 1 |
 | `tr[data-slot=table-row]` | 6 | 6 |
 | `ul[data-slot=pagination-content]` | 0 | 1 |
 
-ARIA, roles and state only on shadcn: `input aria-hidden=true`, `span aria-checked=false`, `span aria-label=…`, `span role=checkbox`, `tr data-state=false`. Only on RemixCN: `a aria-disabled=true`, `a role=link`, `button aria-checked=true`, `button aria-controls=c404-content`, `button role=menuitemcheckbox`, `div aria-labelledby=…`, `div dir=rtl`, `div role=region`, `input aria-controls=c401-table`, `input aria-label=…`, `nav aria-label=…`, `p role=status`, `span aria-hidden=true`, `svg aria-hidden=true`, `th scope=col`, `th scope=row`.
+ARIA, roles and state only on shadcn: `input aria-hidden=true`, `span aria-checked=false`, `span aria-label=…`, `span role=checkbox`, `tr data-state=false`. Only on RemixCN: `a aria-disabled=true`, `a role=link`, `button aria-checked=true`, `button aria-controls=c404-content`, `button aria-controls=c452-content`, `button aria-controls=c473-content`, `button aria-controls=c494-content`, `button aria-controls=c515-content`, `button aria-controls=c536-content`, `button aria-label=…`, `button role=menuitem`, `button role=menuitemcheckbox`, `div aria-labelledby=…`, `div aria-live=assertive`, `div dir=rtl`, `div role=group`, `div role=region`, `input aria-controls=c401-table`, `input aria-label=…`, `nav aria-label=…`, `p role=status`, `span aria-hidden=true`, `svg aria-hidden=true`, `th scope=col`, `th scope=row`.
 
-Tab order. shadcn: `input تصفية البريد الإلكتروني...` → `button الأعمدة` → `span[role=checkbox] تحديد الكل` → `button البريد الإلكتروني` → `span[role=checkbox] تحديد الصف` → `button فتح القائمة` → `span[role=checkbox] تحديد الصف` → `button فتح القائمة` → `span[role=checkbox] تحديد الصف` → `button فتح القائمة` → `span[role=checkbox] تحديد الصف` → `button فتح القائمة` → `span[role=checkbox] تحديد الصف` → `button فتح القائمة`. RemixCN: `input تصفية البريد الإلكتروني` → `button الأعمدة` → `div[role=region] المدفوعاتالحالةالبريد الإلكترونيالمبلغنا` → `input تحديد كل صفوف هذه الصفحة` → `button البريد الإلكتروني` → `button المبلغ` → `input تحديد ken99@example.com` → `input تحديد Abe45@example.com` → `input تحديد Monserrat44@example.com` → `input تحديد Silas22@example.com` → `input تحديد carmella@example.com` → `select 1020304050`.
+Tab order. shadcn: `input تصفية البريد الإلكتروني...` → `button الأعمدة` → `span[role=checkbox] تحديد الكل` → `button البريد الإلكتروني` → `span[role=checkbox] تحديد الصف` → `button فتح القائمة` → `span[role=checkbox] تحديد الصف` → `button فتح القائمة` → `span[role=checkbox] تحديد الصف` → `button فتح القائمة` → `span[role=checkbox] تحديد الصف` → `button فتح القائمة` → `span[role=checkbox] تحديد الصف` → `button فتح القائمة`. RemixCN: `input تصفية البريد الإلكتروني` → `button الأعمدة` → `div[role=region] المدفوعاتالحالةالبريد الإلكترونيالمبلغال` → `input تحديد كل صفوف هذه الصفحة` → `button البريد الإلكتروني` → `button المبلغ` → `input تحديد ken99@example.com` → `button إجراءات ken99@example.com` → `input تحديد Abe45@example.com` → `button إجراءات Abe45@example.com` → `input تحديد Monserrat44@example.com` → `button إجراءات Monserrat44@example.com` → `input تحديد Silas22@example.com` → `button إجراءات Silas22@example.com` → `input تحديد carmella@example.com` → `button إجراءات carmella@example.com` → `select 1020304050`.
 
 ## data-table: rtl (dark)
 
@@ -543,7 +547,7 @@ Tab order. shadcn: `input تصفية البريد الإلكتروني...` → `
 | table-container lineHeight | 26.25px | 24px |
 | table-container border | none | top 1px solid rgb(245 255 255 / 0.10), right 1px solid rgb(245 255 255 / 0.10), bottom 1px solid rgb(245 255 255 / 0.10), left 1px solid rgb(245 255 255 / 0.10) |
 | table-row size | 572×40 | 588×40 |
-| table-head size | 31.1×40 | 36.8×40 |
+| table-head size | 31.1×40 | 32.7×40 |
 | checkbox background | rgb(255 255 255 / 0.04) | rgb(116 116 116 / 0.30) |
 | checkbox border | top 1px solid rgb(255 255 255 / 0.15), right 1px solid rgb(255 255 255 / 0.15), bottom 1px solid rgb(255 255 255 / 0.15), left 1px solid rgb(255 255 255 / 0.15) | top 1px solid rgb(115 115 115), right 1px solid rgb(115 115 115), bottom 1px solid rgb(115 115 115), left 1px solid rgb(115 115 115) |
 | checkbox shadow | none | rgba(0, 0, 0, 0.05) 0px 1px 2px 0px |
@@ -552,13 +556,14 @@ Tab order. shadcn: `input تصفية البريد الإلكتروني...` → `
 | button margin | 0px | 0px -8px |
 | button gap | 6px | 4px |
 | button size | 135×32 | 120.9×32 |
-| table-cell size | 31.1×41 | 36.8×36.5 |
+| table-cell size | 31.1×41 | 32.7×41.5 |
 | data-table | absent | present |
 | data-table-toolbar | absent | present |
 | dropdown-menu-checkbox-item | absent | present |
 | dropdown-menu-checkbox-item-indicator | absent | present |
 | table-caption | absent | present |
 | checkbox-root | absent | present |
+| dropdown-menu-item | absent | present |
 | data-table-footer | absent | present |
 | data-table-selection | absent | present |
 | data-table-page-size | absent | present |
@@ -574,6 +579,7 @@ Tab order. shadcn: `input تصفية البريد الإلكتروني...` → `
 | pagination-link | absent | present |
 | pagination-previous-text | absent | present |
 | pagination-next-text | absent | present |
+| data-table-action | absent | present |
 
 ## data-table: controlled (RemixCN extra) (light)
 
@@ -601,7 +607,7 @@ No pair to measure: shadcn has no counterpart; RemixCN measured.
 
 ## typography: demo (lead upstream) (light)
 
-179 properties equal. Differences:
+180 properties equal. Differences:
 
 | Element and property | shadcn | RemixCN |
 | --- | --- | --- |
@@ -612,7 +618,6 @@ No pair to measure: shadcn has no counterpart; RemixCN measured.
 | blockquote color | rgb(0 0 0) | rgb(10 10 10) |
 | h3 color | rgb(0 0 0) | rgb(10 10 10) |
 | ul color | rgb(0 0 0) | rgb(10 10 10) |
-| li margin | 8px 0px 0px | 0px |
 | li color | rgb(0 0 0) | rgb(10 10 10) |
 | table color | rgb(0 0 0) | rgb(10 10 10) |
 | thead color | rgb(0 0 0) | rgb(10 10 10) |
@@ -646,13 +651,13 @@ Structure (count of each tag, role and data-slot):
 | `tr` | 4 | 4 |
 | `ul` | 1 | 1 |
 
-ARIA, roles and state only on shadcn: none. Only on RemixCN: `div aria-label=…`, `div role=region`, `th scope=col`.
+ARIA, roles and state only on shadcn: none. Only on RemixCN: `div aria-label=…`, `div role=region`, `table aria-label=…`, `th scope=col`.
 
 Tab order. shadcn: `a a brilliant plan`. RemixCN: `a a brilliant plan` → `div[role=region] The king's treasury and his people's hap`.
 
 ## typography: demo (lead upstream) (dark)
 
-181 properties equal. Differences:
+182 properties equal. Differences:
 
 | Element and property | shadcn | RemixCN |
 | --- | --- | --- |
@@ -661,7 +666,6 @@ Tab order. shadcn: `a a brilliant plan`. RemixCN: `a a brilliant plan` → `div[
 | blockquote color | rgb(255 255 255) | rgb(250 250 250) |
 | h3 color | rgb(255 255 255) | rgb(250 250 250) |
 | ul color | rgb(255 255 255) | rgb(250 250 250) |
-| li margin | 8px 0px 0px | 0px |
 | li color | rgb(255 255 255) | rgb(250 250 250) |
 | table color | rgb(255 255 255) | rgb(250 250 250) |
 | thead color | rgb(255 255 255) | rgb(250 250 250) |
@@ -862,7 +866,7 @@ Structure (count of each tag, role and data-slot):
 | `thead` | 1 | 1 |
 | `tr` | 4 | 4 |
 
-ARIA, roles and state only on shadcn: none. Only on RemixCN: `div aria-label=…`, `div role=region`, `th scope=col`.
+ARIA, roles and state only on shadcn: none. Only on RemixCN: `div aria-label=…`, `div role=region`, `table aria-label=…`, `th scope=col`.
 
 Tab order. shadcn: no stops. RemixCN: `div[role=region] The king's treasury and his people's hap`.
 
@@ -886,12 +890,11 @@ Tab order. shadcn: no stops. RemixCN: `div[role=region] The king's treasury and 
 
 ## typography: list (light)
 
-25 properties equal. Differences:
+26 properties equal. Differences:
 
 | Element and property | shadcn | RemixCN |
 | --- | --- | --- |
 | ul color | rgb(0 0 0) | rgb(10 10 10) |
-| li margin | 8px 0px 0px | 0px |
 | li color | rgb(0 0 0) | rgb(10 10 10) |
 
 Structure (count of each tag, role and data-slot):
@@ -907,12 +910,11 @@ Tab order. shadcn: no stops. RemixCN: no stops.
 
 ## typography: list (dark)
 
-25 properties equal. Differences:
+26 properties equal. Differences:
 
 | Element and property | shadcn | RemixCN |
 | --- | --- | --- |
 | ul color | rgb(255 255 255) | rgb(250 250 250) |
-| li margin | 8px 0px 0px | 0px |
 | li color | rgb(255 255 255) | rgb(250 250 250) |
 
 ## typography: inline-code (light)

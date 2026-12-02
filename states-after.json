@@ -1,0 +1,1472 @@
+{
+ "captured": "2026-12-02T17:24:15.220Z",
+ "browser": "chromium 156.0.8078.4",
+ "remixBase": "http://localhost:4757/",
+ "menus": {
+  "data-table-demo-row-menu light shadcn": {
+   "trigger": {
+    "box": {
+     "x": 880,
+     "y": 421,
+     "width": 24,
+     "height": 24
+    },
+    "name": "Open menu"
+   },
+   "pointer": {
+    "menu": {
+     "x": 728,
+     "y": 449,
+     "width": 176,
+     "height": 125
+    },
+    "offset": {
+     "start": -152,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 176,
+     "radius": "10px",
+     "padding": "4px",
+     "border": "0px solid lab(90.952 0 -0.0000119209)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "lab(100 0 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "4px 6px",
+      "fontSize": "14px",
+      "color": "lab(0 0 0)",
+      "radius": "8px"
+     },
+     "text": [
+      "Actions",
+      "Copy payment ID",
+      "View customer",
+      "View payment details"
+     ]
+    },
+    "focus": "div[role=menu] ActionsCopy payment IDView customerView ",
+    "expanded": "true"
+   },
+   "file": "data-table-demo-row-menu-light-shadcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Open menu"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "div[role=menuitem] Copy payment ID",
+    "afterArrowDown": "div[role=menuitem] View customer",
+    "afterEscape": "button Open menu"
+   }
+  },
+  "data-table-demo-row-menu light remixcn": {
+   "trigger": {
+    "box": {
+     "x": 894,
+     "y": 387,
+     "width": 32,
+     "height": 32
+    },
+    "name": "Actions for ken99@example.com"
+   },
+   "pointer": {
+    "menu": {
+     "x": 750,
+     "y": 423,
+     "width": 176,
+     "height": 135
+    },
+    "offset": {
+     "start": -144,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 176,
+     "radius": "6px",
+     "padding": "4px",
+     "border": "1px solid oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "oklch(1 0 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "6px 8px",
+      "fontSize": "12px",
+      "color": "oklch(0.145 0 0)",
+      "radius": "4px"
+     },
+     "text": [
+      "Actions",
+      "Copy payment ID",
+      "View customer",
+      "View payment details"
+     ]
+    },
+    "focus": "div[role=menu] ActionsCopy payment IDView customerView ",
+    "expanded": "true"
+   },
+   "file": "data-table-demo-row-menu-light-remixcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Actions for ken99@example.com"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "button[role=menuitem] Copy payment ID",
+    "afterArrowDown": "button[role=menuitem] View customer",
+    "afterEscape": "button Actions for ken99@example.com"
+   }
+  },
+  "data-table-demo-row-menu dark shadcn": {
+   "trigger": {
+    "box": {
+     "x": 880,
+     "y": 421,
+     "width": 24,
+     "height": 24
+    },
+    "name": "Open menu"
+   },
+   "pointer": {
+    "menu": {
+     "x": 728,
+     "y": 449,
+     "width": 176,
+     "height": 125
+    },
+    "offset": {
+     "start": -152,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 176,
+     "radius": "10px",
+     "padding": "4px",
+     "border": "0px solid lab(100 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "lab(7.78201 -0.0000149012 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "4px 6px",
+      "fontSize": "14px",
+      "color": "lab(98.26 0 0)",
+      "radius": "8px"
+     },
+     "text": [
+      "Actions",
+      "Copy payment ID",
+      "View customer",
+      "View payment details"
+     ]
+    },
+    "focus": "div[role=menu] ActionsCopy payment IDView customerView ",
+    "expanded": "true"
+   },
+   "file": "data-table-demo-row-menu-dark-shadcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Open menu"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "div[role=menuitem] Copy payment ID",
+    "afterArrowDown": "div[role=menuitem] View customer",
+    "afterEscape": "button Open menu"
+   }
+  },
+  "data-table-demo-row-menu dark remixcn": {
+   "trigger": {
+    "box": {
+     "x": 894,
+     "y": 387,
+     "width": 32,
+     "height": 32
+    },
+    "name": "Actions for ken99@example.com"
+   },
+   "pointer": {
+    "menu": {
+     "x": 750,
+     "y": 423,
+     "width": 176,
+     "height": 135
+    },
+    "offset": {
+     "start": -144,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 176,
+     "radius": "6px",
+     "padding": "4px",
+     "border": "1px solid oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "oklch(0.205 0 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "6px 8px",
+      "fontSize": "12px",
+      "color": "oklch(0.985 0 0)",
+      "radius": "4px"
+     },
+     "text": [
+      "Actions",
+      "Copy payment ID",
+      "View customer",
+      "View payment details"
+     ]
+    },
+    "focus": "div[role=menu] ActionsCopy payment IDView customerView ",
+    "expanded": "true"
+   },
+   "file": "data-table-demo-row-menu-dark-remixcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Actions for ken99@example.com"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "button[role=menuitem] Copy payment ID",
+    "afterArrowDown": "button[role=menuitem] View customer",
+    "afterEscape": "button Actions for ken99@example.com"
+   }
+  },
+  "data-table-demo-columns-menu light shadcn": {
+   "trigger": {
+    "box": {
+     "x": 823,
+     "y": 323,
+     "width": 104,
+     "height": 32
+    },
+    "name": "Columns"
+   },
+   "pointer": {
+    "menu": {
+     "x": 751,
+     "y": 359,
+     "width": 176,
+     "height": 92
+    },
+    "offset": {
+     "start": -72,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 176,
+     "radius": "10px",
+     "padding": "4px",
+     "border": "0px solid lab(90.952 0 -0.0000119209)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "lab(100 0 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "4px 32px 4px 6px",
+      "fontSize": "14px",
+      "color": "lab(0 0 0)",
+      "radius": "8px"
+     },
+     "text": [
+      "Status",
+      "Email",
+      "Amount"
+     ]
+    },
+    "focus": "div[role=menu] statusemailamount",
+    "expanded": "true"
+   },
+   "file": "data-table-demo-columns-menu-light-shadcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Columns"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "div[role=menuitemcheckbox] status",
+    "afterArrowDown": "div[role=menuitemcheckbox] email",
+    "afterEscape": "button Columns"
+   }
+  },
+  "data-table-demo-columns-menu light remixcn": {
+   "trigger": {
+    "box": {
+     "x": 842,
+     "y": 291,
+     "width": 93,
+     "height": 32
+    },
+    "name": "Columns"
+   },
+   "pointer": {
+    "menu": {
+     "x": 759,
+     "y": 327,
+     "width": 176,
+     "height": 94
+    },
+    "offset": {
+     "start": -83,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 176,
+     "radius": "6px",
+     "padding": "4px",
+     "border": "1px solid oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "oklch(1 0 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "6px 32px 6px 8px",
+      "fontSize": "12px",
+      "color": "oklch(0.145 0 0)",
+      "radius": "4px"
+     },
+     "text": [
+      "Status",
+      "Email",
+      "Amount"
+     ]
+    },
+    "focus": "div[role=menu] Columns",
+    "expanded": "true"
+   },
+   "file": "data-table-demo-columns-menu-light-remixcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Columns"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "button[role=menuitemcheckbox] Status",
+    "afterArrowDown": "button[role=menuitemcheckbox] Email",
+    "afterEscape": "button Columns"
+   }
+  },
+  "data-table-demo-columns-menu dark shadcn": {
+   "trigger": {
+    "box": {
+     "x": 823,
+     "y": 323,
+     "width": 104,
+     "height": 32
+    },
+    "name": "Columns"
+   },
+   "pointer": {
+    "menu": {
+     "x": 751,
+     "y": 359,
+     "width": 176,
+     "height": 92
+    },
+    "offset": {
+     "start": -72,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 176,
+     "radius": "10px",
+     "padding": "4px",
+     "border": "0px solid lab(100 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "lab(7.78201 -0.0000149012 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "4px 32px 4px 6px",
+      "fontSize": "14px",
+      "color": "lab(98.26 0 0)",
+      "radius": "8px"
+     },
+     "text": [
+      "Status",
+      "Email",
+      "Amount"
+     ]
+    },
+    "focus": "div[role=menu] statusemailamount",
+    "expanded": "true"
+   },
+   "file": "data-table-demo-columns-menu-dark-shadcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Columns"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "div[role=menuitemcheckbox] status",
+    "afterArrowDown": "div[role=menuitemcheckbox] email",
+    "afterEscape": "button Columns"
+   }
+  },
+  "data-table-demo-columns-menu dark remixcn": {
+   "trigger": {
+    "box": {
+     "x": 842,
+     "y": 291,
+     "width": 93,
+     "height": 32
+    },
+    "name": "Columns"
+   },
+   "pointer": {
+    "menu": {
+     "x": 759,
+     "y": 327,
+     "width": 176,
+     "height": 94
+    },
+    "offset": {
+     "start": -83,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 176,
+     "radius": "6px",
+     "padding": "4px",
+     "border": "1px solid oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "oklch(0.205 0 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "6px 32px 6px 8px",
+      "fontSize": "12px",
+      "color": "oklch(0.985 0 0)",
+      "radius": "4px"
+     },
+     "text": [
+      "Status",
+      "Email",
+      "Amount"
+     ]
+    },
+    "focus": "div[role=menu] Columns",
+    "expanded": "true"
+   },
+   "file": "data-table-demo-columns-menu-dark-remixcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Columns"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "button[role=menuitemcheckbox] Status",
+    "afterArrowDown": "button[role=menuitemcheckbox] Email",
+    "afterEscape": "button Columns"
+   }
+  },
+  "data-table-rtl-row-menu light shadcn": {
+   "trigger": {
+    "box": {
+     "x": 374,
+     "y": 361,
+     "width": 24,
+     "height": 24
+    },
+    "name": "فتح القائمة"
+   },
+   "pointer": {
+    "menu": {
+     "x": 374,
+     "y": 389,
+     "width": 160,
+     "height": 125
+    },
+    "offset": {
+     "start": 0,
+     "end": 136,
+     "gap": 4
+    },
+    "style": {
+     "width": 160,
+     "radius": "10px",
+     "padding": "4px",
+     "border": "0px solid lab(90.952 0 -0.0000119209)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "lab(100 0 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "4px 6px",
+      "fontSize": "14px",
+      "color": "lab(0 0 0)",
+      "radius": "8px"
+     },
+     "text": [
+      "الإجراءات",
+      "نسخ معرف الدفع",
+      "عرض العميل",
+      "عرض تفاصيل الدفع"
+     ]
+    },
+    "focus": "div[role=menu] الإجراءاتنسخ معرف الدفععرض العميلعرض تفا",
+    "expanded": "true"
+   },
+   "file": "data-table-rtl-row-menu-light-shadcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button فتح القائمة"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "div[role=menuitem] نسخ معرف الدفع",
+    "afterArrowDown": "div[role=menuitem] عرض العميل",
+    "afterEscape": "button فتح القائمة"
+   }
+  },
+  "data-table-rtl-row-menu light remixcn": {
+   "trigger": {
+    "box": {
+     "x": 354,
+     "y": 330,
+     "width": 32,
+     "height": 32
+    },
+    "name": "إجراءات ken99@example.com"
+   },
+   "pointer": {
+    "menu": {
+     "x": 354,
+     "y": 366,
+     "width": 160,
+     "height": 135
+    },
+    "offset": {
+     "start": 0,
+     "end": 128,
+     "gap": 4
+    },
+    "style": {
+     "width": 160,
+     "radius": "6px",
+     "padding": "4px",
+     "border": "1px solid oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "oklch(1 0 0)",
+     "direction": "rtl",
+     "item": {
+      "height": 28,
+      "padding": "6px 8px",
+      "fontSize": "12px",
+      "color": "oklch(0.145 0 0)",
+      "radius": "4px"
+     },
+     "text": [
+      "الإجراءات",
+      "نسخ معرف الدفع",
+      "عرض العميل",
+      "عرض تفاصيل الدفع"
+     ]
+    },
+    "focus": "div[role=menu] الإجراءاتنسخ معرف الدفععرض العميلعرض تفا",
+    "expanded": "true"
+   },
+   "file": "data-table-rtl-row-menu-light-remixcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button إجراءات ken99@example.com"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "button[role=menuitem] نسخ معرف الدفع",
+    "afterArrowDown": "button[role=menuitem] عرض العميل",
+    "afterEscape": "button إجراءات ken99@example.com"
+   }
+  },
+  "data-table-rtl-row-menu dark shadcn": {
+   "trigger": {
+    "box": {
+     "x": 374,
+     "y": 361,
+     "width": 24,
+     "height": 24
+    },
+    "name": "فتح القائمة"
+   },
+   "pointer": {
+    "menu": {
+     "x": 374,
+     "y": 389,
+     "width": 160,
+     "height": 125
+    },
+    "offset": {
+     "start": 0,
+     "end": 136,
+     "gap": 4
+    },
+    "style": {
+     "width": 160,
+     "radius": "10px",
+     "padding": "4px",
+     "border": "0px solid lab(100 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "lab(7.78201 -0.0000149012 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "4px 6px",
+      "fontSize": "14px",
+      "color": "lab(98.26 0 0)",
+      "radius": "8px"
+     },
+     "text": [
+      "الإجراءات",
+      "نسخ معرف الدفع",
+      "عرض العميل",
+      "عرض تفاصيل الدفع"
+     ]
+    },
+    "focus": "div[role=menu] الإجراءاتنسخ معرف الدفععرض العميلعرض تفا",
+    "expanded": "true"
+   },
+   "file": "data-table-rtl-row-menu-dark-shadcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button فتح القائمة"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "div[role=menuitem] نسخ معرف الدفع",
+    "afterArrowDown": "div[role=menuitem] عرض العميل",
+    "afterEscape": "button فتح القائمة"
+   }
+  },
+  "data-table-rtl-row-menu dark remixcn": {
+   "trigger": {
+    "box": {
+     "x": 354,
+     "y": 330,
+     "width": 32,
+     "height": 32
+    },
+    "name": "إجراءات ken99@example.com"
+   },
+   "pointer": {
+    "menu": {
+     "x": 354,
+     "y": 366,
+     "width": 160,
+     "height": 135
+    },
+    "offset": {
+     "start": 0,
+     "end": 128,
+     "gap": 4
+    },
+    "style": {
+     "width": 160,
+     "radius": "6px",
+     "padding": "4px",
+     "border": "1px solid oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "oklch(0.205 0 0)",
+     "direction": "rtl",
+     "item": {
+      "height": 28,
+      "padding": "6px 8px",
+      "fontSize": "12px",
+      "color": "oklch(0.985 0 0)",
+      "radius": "4px"
+     },
+     "text": [
+      "الإجراءات",
+      "نسخ معرف الدفع",
+      "عرض العميل",
+      "عرض تفاصيل الدفع"
+     ]
+    },
+    "focus": "div[role=menu] الإجراءاتنسخ معرف الدفععرض العميلعرض تفا",
+    "expanded": "true"
+   },
+   "file": "data-table-rtl-row-menu-dark-remixcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button إجراءات ken99@example.com"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "button[role=menuitem] نسخ معرف الدفع",
+    "afterArrowDown": "button[role=menuitem] عرض العميل",
+    "afterEscape": "button إجراءات ken99@example.com"
+   }
+  },
+  "data-table-rtl-columns-menu light shadcn": {
+   "trigger": {
+    "box": {
+     "x": 353,
+     "y": 263,
+     "width": 86,
+     "height": 32
+    },
+    "name": "الأعمدة"
+   },
+   "pointer": {
+    "menu": {
+     "x": 353,
+     "y": 299,
+     "width": 128,
+     "height": 92
+    },
+    "offset": {
+     "start": 0,
+     "end": 42,
+     "gap": 4
+    },
+    "style": {
+     "width": 128,
+     "radius": "10px",
+     "padding": "4px",
+     "border": "0px solid lab(90.952 0 -0.0000119209)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "lab(100 0 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "4px 32px 4px 6px",
+      "fontSize": "14px",
+      "color": "lab(0 0 0)",
+      "radius": "8px"
+     },
+     "text": [
+      "Status",
+      "Email",
+      "Amount"
+     ]
+    },
+    "focus": "div[role=menu] statusemailamount",
+    "expanded": "true"
+   },
+   "file": "data-table-rtl-columns-menu-light-shadcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button الأعمدة"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "div[role=menuitemcheckbox] status",
+    "afterArrowDown": "div[role=menuitemcheckbox] email",
+    "afterEscape": "button الأعمدة"
+   }
+  },
+  "data-table-rtl-columns-menu light remixcn": {
+   "trigger": {
+    "box": {
+     "x": 345,
+     "y": 234,
+     "width": 74,
+     "height": 32
+    },
+    "name": "الأعمدة"
+   },
+   "pointer": {
+    "menu": {
+     "x": 345,
+     "y": 270,
+     "width": 128,
+     "height": 94
+    },
+    "offset": {
+     "start": 0,
+     "end": 54,
+     "gap": 4
+    },
+    "style": {
+     "width": 128,
+     "radius": "6px",
+     "padding": "4px",
+     "border": "1px solid oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "oklch(1 0 0)",
+     "direction": "rtl",
+     "item": {
+      "height": 28,
+      "padding": "6px 8px 6px 32px",
+      "fontSize": "12px",
+      "color": "oklch(0.145 0 0)",
+      "radius": "4px"
+     },
+     "text": [
+      "الحالة",
+      "البريد الإلكتروني",
+      "المبلغ"
+     ]
+    },
+    "focus": "div[role=menu] الأعمدة",
+    "expanded": "true"
+   },
+   "file": "data-table-rtl-columns-menu-light-remixcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button الأعمدة"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "button[role=menuitemcheckbox] الحالة",
+    "afterArrowDown": "button[role=menuitemcheckbox] البريد الإلكتروني",
+    "afterEscape": "button الأعمدة"
+   }
+  },
+  "data-table-rtl-columns-menu dark shadcn": {
+   "trigger": {
+    "box": {
+     "x": 353,
+     "y": 263,
+     "width": 86,
+     "height": 32
+    },
+    "name": "الأعمدة"
+   },
+   "pointer": {
+    "menu": {
+     "x": 353,
+     "y": 299,
+     "width": 128,
+     "height": 92
+    },
+    "offset": {
+     "start": 0,
+     "end": 42,
+     "gap": 4
+    },
+    "style": {
+     "width": 128,
+     "radius": "10px",
+     "padding": "4px",
+     "border": "0px solid lab(100 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "lab(7.78201 -0.0000149012 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "4px 32px 4px 6px",
+      "fontSize": "14px",
+      "color": "lab(98.26 0 0)",
+      "radius": "8px"
+     },
+     "text": [
+      "Status",
+      "Email",
+      "Amount"
+     ]
+    },
+    "focus": "div[role=menu] statusemailamount",
+    "expanded": "true"
+   },
+   "file": "data-table-rtl-columns-menu-dark-shadcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button الأعمدة"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "div[role=menuitemcheckbox] status",
+    "afterArrowDown": "div[role=menuitemcheckbox] email",
+    "afterEscape": "button الأعمدة"
+   }
+  },
+  "data-table-rtl-columns-menu dark remixcn": {
+   "trigger": {
+    "box": {
+     "x": 345,
+     "y": 234,
+     "width": 74,
+     "height": 32
+    },
+    "name": "الأعمدة"
+   },
+   "pointer": {
+    "menu": {
+     "x": 345,
+     "y": 270,
+     "width": 128,
+     "height": 94
+    },
+    "offset": {
+     "start": 0,
+     "end": 54,
+     "gap": 4
+    },
+    "style": {
+     "width": 128,
+     "radius": "6px",
+     "padding": "4px",
+     "border": "1px solid oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "oklch(0.205 0 0)",
+     "direction": "rtl",
+     "item": {
+      "height": 28,
+      "padding": "6px 8px 6px 32px",
+      "fontSize": "12px",
+      "color": "oklch(0.985 0 0)",
+      "radius": "4px"
+     },
+     "text": [
+      "الحالة",
+      "البريد الإلكتروني",
+      "المبلغ"
+     ]
+    },
+    "focus": "div[role=menu] الأعمدة",
+    "expanded": "true"
+   },
+   "file": "data-table-rtl-columns-menu-dark-remixcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button الأعمدة"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "button[role=menuitemcheckbox] الحالة",
+    "afterArrowDown": "button[role=menuitemcheckbox] البريد الإلكتروني",
+    "afterEscape": "button الأعمدة"
+   }
+  },
+  "table-actions-row-menu light shadcn": {
+   "trigger": {
+    "box": {
+     "x": 879,
+     "y": 387,
+     "width": 32,
+     "height": 32
+    },
+    "name": "Open menu"
+   },
+   "pointer": {
+    "menu": {
+     "x": 783,
+     "y": 423,
+     "width": 128,
+     "height": 101
+    },
+    "offset": {
+     "start": -96,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 128,
+     "radius": "10px",
+     "padding": "4px",
+     "border": "0px solid lab(90.952 0 -0.0000119209)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "lab(100 0 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "4px 6px",
+      "fontSize": "14px",
+      "color": "lab(0 0 0)",
+      "radius": "8px"
+     },
+     "text": [
+      "Edit",
+      "Duplicate",
+      "Delete"
+     ]
+    },
+    "focus": "div[role=menu] EditDuplicateDelete",
+    "expanded": "true"
+   },
+   "file": "table-actions-row-menu-light-shadcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Open menu"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "div[role=menuitem] Edit",
+    "afterArrowDown": "div[role=menuitem] Duplicate",
+    "afterEscape": "button Open menu"
+   }
+  },
+  "table-actions-row-menu light remixcn": {
+   "trigger": {
+    "box": {
+     "x": 895,
+     "y": 390,
+     "width": 32,
+     "height": 32
+    },
+    "name": "Actions for Wireless mouse"
+   },
+   "pointer": {
+    "menu": {
+     "x": 799,
+     "y": 426,
+     "width": 128,
+     "height": 103
+    },
+    "offset": {
+     "start": -96,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 128,
+     "radius": "6px",
+     "padding": "4px",
+     "border": "1px solid oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "oklch(1 0 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "6px 8px",
+      "fontSize": "12px",
+      "color": "oklch(0.145 0 0)",
+      "radius": "4px"
+     },
+     "text": [
+      "Edit",
+      "Duplicate",
+      "Delete"
+     ]
+    },
+    "focus": "div[role=menu] EditDuplicateDelete",
+    "expanded": "true"
+   },
+   "file": "table-actions-row-menu-light-remixcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Actions for Wireless mouse"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "button[role=menuitem] Edit",
+    "afterArrowDown": "button[role=menuitem] Duplicate",
+    "afterEscape": "button Actions for Wireless mouse"
+   }
+  },
+  "table-actions-row-menu dark shadcn": {
+   "trigger": {
+    "box": {
+     "x": 879,
+     "y": 387,
+     "width": 32,
+     "height": 32
+    },
+    "name": "Open menu"
+   },
+   "pointer": {
+    "menu": {
+     "x": 783,
+     "y": 423,
+     "width": 128,
+     "height": 101
+    },
+    "offset": {
+     "start": -96,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 128,
+     "radius": "10px",
+     "padding": "4px",
+     "border": "0px solid lab(100 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "lab(7.78201 -0.0000149012 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "4px 6px",
+      "fontSize": "14px",
+      "color": "lab(98.26 0 0)",
+      "radius": "8px"
+     },
+     "text": [
+      "Edit",
+      "Duplicate",
+      "Delete"
+     ]
+    },
+    "focus": "div[role=menu] EditDuplicateDelete",
+    "expanded": "true"
+   },
+   "file": "table-actions-row-menu-dark-shadcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Open menu"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "div[role=menuitem] Edit",
+    "afterArrowDown": "div[role=menuitem] Duplicate",
+    "afterEscape": "button Open menu"
+   }
+  },
+  "table-actions-row-menu dark remixcn": {
+   "trigger": {
+    "box": {
+     "x": 895,
+     "y": 390,
+     "width": 32,
+     "height": 32
+    },
+    "name": "Actions for Wireless mouse"
+   },
+   "pointer": {
+    "menu": {
+     "x": 799,
+     "y": 426,
+     "width": 128,
+     "height": 103
+    },
+    "offset": {
+     "start": -96,
+     "end": 0,
+     "gap": 4
+    },
+    "style": {
+     "width": 128,
+     "radius": "6px",
+     "padding": "4px",
+     "border": "1px solid oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "background": "oklch(0.205 0 0)",
+     "direction": "ltr",
+     "item": {
+      "height": 28,
+      "padding": "6px 8px",
+      "fontSize": "12px",
+      "color": "oklch(0.985 0 0)",
+      "radius": "4px"
+     },
+     "text": [
+      "Edit",
+      "Duplicate",
+      "Delete"
+     ]
+    },
+    "focus": "div[role=menu] EditDuplicateDelete",
+    "expanded": "true"
+   },
+   "file": "table-actions-row-menu-dark-remixcn.png",
+   "afterEscape": {
+    "open": false,
+    "focus": "button Actions for Wireless mouse"
+   },
+   "keyboard": {
+    "open": true,
+    "focus": "button[role=menuitem] Edit",
+    "afterArrowDown": "button[role=menuitem] Duplicate",
+    "afterEscape": "button Actions for Wireless mouse"
+   }
+  }
+ },
+ "scrolls": {
+  "table-demo shadcn": {
+   "before": {
+    "dir": "ltr",
+    "clientWidth": 260,
+    "scrollWidth": 333,
+    "scrollLeft": 0,
+    "amountHeader": {
+     "text": "Amount",
+     "left": 244,
+     "right": -73,
+     "whole": false
+    }
+   },
+   "atEnd": {
+    "dir": "ltr",
+    "clientWidth": 260,
+    "scrollWidth": 333,
+    "scrollLeft": 73,
+    "amountHeader": {
+     "text": "Amount",
+     "left": 171,
+     "right": 0,
+     "whole": true
+    }
+   },
+   "file": "table-demo-mobile-scrolled-shadcn.png"
+  },
+  "table-demo remixcn": {
+   "before": {
+    "dir": "ltr",
+    "clientWidth": 308,
+    "scrollWidth": 312,
+    "scrollLeft": 0,
+    "amountHeader": {
+     "text": "Amount",
+     "left": 233,
+     "right": -4,
+     "whole": false
+    }
+   },
+   "atEnd": {
+    "dir": "ltr",
+    "clientWidth": 308,
+    "scrollWidth": 312,
+    "scrollLeft": 4,
+    "amountHeader": {
+     "text": "Amount",
+     "left": 229,
+     "right": 0,
+     "whole": true
+    }
+   },
+   "file": "table-demo-mobile-scrolled-remixcn.png"
+  },
+  "table-rtl shadcn": {
+   "before": {
+    "dir": "rtl",
+    "clientWidth": 260,
+    "scrollWidth": 317,
+    "scrollLeft": 0,
+    "amountHeader": {
+     "text": "المبلغ",
+     "left": -57,
+     "right": 238,
+     "whole": false
+    }
+   },
+   "atEnd": {
+    "dir": "rtl",
+    "clientWidth": 260,
+    "scrollWidth": 317,
+    "scrollLeft": -57,
+    "amountHeader": {
+     "text": "المبلغ",
+     "left": 0,
+     "right": 181,
+     "whole": true
+    }
+   },
+   "file": "table-rtl-mobile-scrolled-shadcn.png"
+  },
+  "table-rtl remixcn": {
+   "before": {
+    "dir": "rtl",
+    "clientWidth": 308,
+    "scrollWidth": 308,
+    "scrollLeft": 0,
+    "amountHeader": {
+     "text": "المبلغ",
+     "left": 0,
+     "right": 230,
+     "whole": true
+    }
+   },
+   "atEnd": {
+    "dir": "rtl",
+    "clientWidth": 308,
+    "scrollWidth": 308,
+    "scrollLeft": 0,
+    "amountHeader": {
+     "text": "المبلغ",
+     "left": 0,
+     "right": 230,
+     "whole": true
+    }
+   },
+   "file": "table-rtl-mobile-scrolled-remixcn.png"
+  },
+  "data-table-demo shadcn": {
+   "before": {
+    "dir": "ltr",
+    "clientWidth": 306,
+    "scrollWidth": 422,
+    "scrollLeft": 0,
+    "amountHeader": {
+     "text": "Amount",
+     "left": 307,
+     "right": -76,
+     "whole": false
+    },
+    "rowButton": {
+     "left": 390,
+     "visible": false
+    }
+   },
+   "atEnd": {
+    "dir": "ltr",
+    "clientWidth": 306,
+    "scrollWidth": 422,
+    "scrollLeft": 116,
+    "amountHeader": {
+     "text": "Amount",
+     "left": 191,
+     "right": 40,
+     "whole": true
+    },
+    "rowButton": {
+     "left": 274,
+     "visible": true
+    }
+   },
+   "file": "data-table-demo-mobile-scrolled-shadcn.png"
+  },
+  "data-table-demo remixcn": {
+   "before": {
+    "dir": "ltr",
+    "clientWidth": 306,
+    "scrollWidth": 436,
+    "scrollLeft": 0,
+    "amountHeader": {
+     "text": "Amount",
+     "left": 302,
+     "right": -81,
+     "whole": false
+    },
+    "rowButton": {
+     "left": 397,
+     "visible": false
+    }
+   },
+   "atEnd": {
+    "dir": "ltr",
+    "clientWidth": 306,
+    "scrollWidth": 436,
+    "scrollLeft": 130,
+    "amountHeader": {
+     "text": "Amount",
+     "left": 172,
+     "right": 49,
+     "whole": true
+    },
+    "rowButton": {
+     "left": 267,
+     "visible": true
+    }
+   },
+   "file": "data-table-demo-mobile-scrolled-remixcn.png"
+  },
+  "data-table-rtl shadcn": {
+   "before": {
+    "dir": "rtl",
+    "clientWidth": 306,
+    "scrollWidth": 441,
+    "scrollLeft": 0,
+    "amountHeader": {
+     "text": "المبلغ",
+     "left": -95,
+     "right": 311,
+     "whole": false
+    },
+    "rowButton": {
+     "left": -127,
+     "visible": false
+    }
+   },
+   "atEnd": {
+    "dir": "rtl",
+    "clientWidth": 306,
+    "scrollWidth": 441,
+    "scrollLeft": -135,
+    "amountHeader": {
+     "text": "المبلغ",
+     "left": 40,
+     "right": 176,
+     "whole": true
+    },
+    "rowButton": {
+     "left": 8,
+     "visible": true
+    }
+   },
+   "file": "data-table-rtl-mobile-scrolled-shadcn.png"
+  },
+  "data-table-rtl remixcn": {
+   "before": {
+    "dir": "rtl",
+    "clientWidth": 306,
+    "scrollWidth": 432,
+    "scrollLeft": 0,
+    "amountHeader": {
+     "text": "المبلغ",
+     "left": -77,
+     "right": 295,
+     "whole": false
+    },
+    "rowButton": {
+     "left": -117,
+     "visible": false
+    }
+   },
+   "atEnd": {
+    "dir": "rtl",
+    "clientWidth": 306,
+    "scrollWidth": 432,
+    "scrollLeft": -125,
+    "amountHeader": {
+     "text": "المبلغ",
+     "left": 48,
+     "right": 170,
+     "whole": true
+    },
+    "rowButton": {
+     "left": 8,
+     "visible": true
+    }
+   },
+   "file": "data-table-rtl-mobile-scrolled-remixcn.png"
+  }
+ },
+ "typography": {
+  "remixcnArticleWidth": 590,
+  "shadcnViewport": 590,
+  "shadcnArticleWidth": 590,
+  "linesPerBlock": {
+   "shadcn": [
+    "h1 2",
+    "p 4",
+    "h2 1",
+    "p 2",
+    "blockquote 2",
+    "h3 1",
+    "p 2",
+    "li 1",
+    "li 1",
+    "li 1",
+    "p 3",
+    "h3 1",
+    "p 3",
+    "p 3",
+    "h3 1",
+    "p 2",
+    "p 3",
+    "p 2"
+   ],
+   "remixcn": [
+    "h1 2",
+    "p 3",
+    "h2 1",
+    "p 2",
+    "blockquote 2",
+    "h3 1",
+    "p 2",
+    "li 1",
+    "li 1",
+    "li 1",
+    "p 3",
+    "h3 1",
+    "p 3",
+    "p 3",
+    "h3 1",
+    "p 2",
+    "p 3",
+    "p 2"
+   ]
+  }
+ }
+}
