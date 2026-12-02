@@ -14,8 +14,11 @@
 // with text at 200% and focus in its content in both themes. Then the data and
 // widget pages: Data Table, Calendar, Chart and Sidebar in both themes and
 // widths, a filtered table, a shown toast and the contained Sidebar examples,
-// and the CLI, MCP and registry guides. It builds
-// the site into dist/site first and reads it back as GitHub Pages would serve
+// and the CLI, MCP and registry guides. Then the AI Elements section: its
+// index in both themes and widths, the Chat page and its demo after a reply,
+// a selected file in the File Tree, Prompt Input without JavaScript, AI
+// Message at 320px with text at 200%, and the search finding a pattern. It
+// builds the site into dist/site first and reads it back as GitHub Pages would serve
 // it. Run `bun run capture:site`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -49,6 +52,8 @@ const select = href('docs/components/select/')
 const dialog = href('docs/components/dialog/')
 const dataTable = href('docs/components/data-table/')
 const calendar = href('docs/components/calendar/')
+const aiElements = href('docs/ai-elements/')
+const chat = href('docs/ai-elements/chat/')
 const desktop = 1280
 const narrow = 390
 
@@ -449,6 +454,104 @@ const shots: Shot[] = [
     width: narrow,
     colorScheme: 'light',
     prepare: scrollTo('#for-tools'),
+  },
+  { name: 'ai-elements-desktop-light', path: aiElements, width: desktop, colorScheme: 'light', fullPage: true },
+  { name: 'ai-elements-desktop-dark', path: aiElements, width: desktop, colorScheme: 'dark' },
+  { name: 'ai-elements-narrow-dark', path: aiElements, width: narrow, colorScheme: 'dark' },
+  { name: 'chat-desktop-light', path: chat, width: desktop, colorScheme: 'light' },
+  { name: 'chat-narrow-dark', path: chat, width: narrow, colorScheme: 'dark' },
+  {
+    name: 'chat-demo-after-reply-desktop-dark',
+    path: chat,
+    width: desktop,
+    colorScheme: 'dark',
+    async prepare(page) {
+      let demo = page.locator('[data-docs-example="ChatDemo"]')
+      await demo.scrollIntoViewIfNeeded()
+      await demo.getByRole('button', { name: 'Add a dark mode toggle to the settings page.' }).click()
+      await demo
+        .locator(
+          '[data-slot="chat"][data-status="ready"] [data-slot="message-scroller-item"][data-message-id="turn-1-reply"]',
+        )
+        .waitFor()
+      await page.evaluate(() => document.querySelector('#example-demo')?.scrollIntoView())
+    },
+  },
+  {
+    name: 'chat-demo-after-reply-narrow-light',
+    path: chat,
+    width: narrow,
+    colorScheme: 'light',
+    async prepare(page) {
+      let demo = page.locator('[data-docs-example="ChatDemo"]')
+      await demo.scrollIntoViewIfNeeded()
+      await demo.getByRole('button', { name: 'Add a dark mode toggle to the settings page.' }).click()
+      await demo
+        .locator(
+          '[data-slot="chat"][data-status="ready"] [data-slot="message-scroller-item"][data-message-id="turn-1-reply"]',
+        )
+        .waitFor()
+      await page.evaluate(() =>
+        document.querySelector('[data-docs-example="ChatDemo"] [data-docs-canvas]')?.scrollIntoView(),
+      )
+    },
+  },
+  {
+    name: 'file-tree-selected-with-keys-desktop-light',
+    path: href('docs/ai-elements/file-tree/'),
+    width: desktop,
+    colorScheme: 'light',
+    async prepare(page) {
+      let tree = page.locator('[data-docs-example="FileTreeExample"]')
+      await tree.locator('[aria-current="true"]').focus()
+      await page.keyboard.press('End')
+      await page.keyboard.press('Enter')
+      await tree.locator('p').filter({ hasText: 'Selected: components/login-form.tsx' }).waitFor()
+      await page.evaluate(() => document.querySelector('#examples')?.scrollIntoView())
+    },
+  },
+  {
+    name: 'tool-api-desktop-dark',
+    path: href('docs/ai-elements/tool/'),
+    width: desktop,
+    colorScheme: 'dark',
+    prepare: scrollTo('#api-reference'),
+  },
+  {
+    name: 'prompt-input-without-javascript-narrow-light',
+    path: href('docs/ai-elements/prompt-input/'),
+    width: narrow,
+    colorScheme: 'light',
+    javaScript: false,
+    prepare: scrollTo('#examples'),
+  },
+  {
+    name: 'ai-message-320-text-200-light',
+    path: href('docs/ai-elements/ai-message/'),
+    width: 320,
+    height: 640,
+    colorScheme: 'light',
+    fontSize: '32px',
+  },
+  {
+    name: 'search-ai-elements-desktop-dark',
+    path: aiElements,
+    width: desktop,
+    colorScheme: 'dark',
+    prepare: searchFor('chain'),
+  },
+  {
+    name: 'menu-ai-elements-narrow-light',
+    path: chat,
+    width: narrow,
+    colorScheme: 'light',
+    async prepare(page) {
+      await openMenu(page)
+      await page
+        .getByRole('dialog', { name: 'Menu' })
+        .locator('[aria-current="page"]')
+        .evaluate((link) => link.scrollIntoView({ block: 'center' }))
+    },
   },
 ]
 
