@@ -1,0 +1,41 @@
+{
+  "batch": 254,
+  "ticket": "https://github.com/janhesters/remixcn/issues/254",
+  "rows": [
+    {
+      "name": "attachment",
+      "result": "pending",
+      "summary": "After #254, every shadcn example has its RemixCN counterpart in shadcn's order, with its content, lead and 24rem layout. Left: decorative icons hidden from assistive tech, a keyboard-reachable scrolling group, invented pictures instead of Unsplash photos, an extra link card in Trigger, and the font and grays of #232.",
+      "evidence": ["evidence/attachment/summary.md", "evidence/attachment/capture.json"],
+      "findings": ["https://github.com/janhesters/remixcn/issues/232"]
+    },
+    {
+      "name": "bubble",
+      "result": "pending",
+      "summary": "After #254, the lead and every example match shadcn's in order, content, structure and accessibility tree, adding Tooltip and Popover. Left: the Read button has a name shadcn's lacks, Show more is a plain button with aria-expanded instead of a Collapsible, and the font and grays of #232.",
+      "evidence": ["evidence/bubble/summary.md", "evidence/bubble/capture.json"],
+      "findings": ["https://github.com/janhesters/remixcn/issues/232"]
+    },
+    {
+      "name": "marker",
+      "result": "pending",
+      "summary": "After #254, the lead and every example match shadcn's in order, content, accessibility tree and focus order. Left: drawn icons instead of lucide's, and the font and grays of #232.",
+      "evidence": ["evidence/marker/summary.md", "evidence/marker/capture.json"],
+      "findings": ["https://github.com/janhesters/remixcn/issues/232"]
+    },
+    {
+      "name": "message",
+      "result": "pending",
+      "summary": "After #254, the lead and every example match shadcn's in order and content. Left: invented avatar drawings instead of shadcn's photos, decorative icons hidden from assistive tech, a status that announces a copy, and the font and grays of #232.",
+      "evidence": ["evidence/message/summary.md", "evidence/message/capture.json"],
+      "findings": ["https://github.com/janhesters/remixcn/issues/232"]
+    },
+    {
+      "name": "message-scroller",
+      "result": "pending",
+      "summary": "After #254, all eleven shadcn demos exist in its order, with their scripted conversations and controls. Left: shadcn's previews use the Rhea style and a blue theme, the viewports carry labels, the outline moves inside the card below 40rem, and the font and grays of #232.",
+      "evidence": ["evidence/message-scroller/summary.md", "evidence/message-scroller/capture.json"],
+      "findings": ["https://github.com/janhesters/remixcn/issues/232"]
+    }
+  ]
+}
