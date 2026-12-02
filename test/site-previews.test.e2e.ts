@@ -1,10 +1,14 @@
 import * as assert from 'remix/assert'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 
 import { pages } from '../apps/docs/app/pages.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { button, example, open, useSiteBuild, viewCode, viewCodeToggle } from './site.ts'
 import type { Page } from './site.ts'
+import { probe } from './phases.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#219).
+const it = probe('site-previews')
 
 useSiteBuild()
 
