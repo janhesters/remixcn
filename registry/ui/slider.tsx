@@ -42,7 +42,7 @@ function isFiniteNumber(value: unknown): value is number {
 
 /** Counts the decimal places of a number, also when it prints with an exponent, such as 1e-7. */
 function decimalPlaces(value: number) {
-  let [digits, exponent = '0'] = String(value).toLowerCase().split('e')
+  let [digits = '', exponent = '0'] = String(value).toLowerCase().split('e')
   let fraction = digits.split('.')[1]?.length ?? 0
   return Math.max(0, fraction - Number(exponent))
 }
@@ -132,14 +132,17 @@ export function normalizeSliderValues(value: number | readonly number[], range: 
   }
 
   let sorted = values.map((item) => snapSliderValue(item, range)).sort((a, b) => a - b)
-  for (let index = 1; index < sorted.length; index++) {
-    sorted[index] = Math.max(sorted[index], precise(sorted[index - 1] + spacing, range))
+  let raised: number[] = []
+  for (let item of sorted) {
+    let below = raised.at(-1)
+    raised.push(below === undefined ? item : Math.max(item, precise(below + spacing, range)))
   }
-  sorted[sorted.length - 1] = Math.min(sorted[sorted.length - 1], lastStep(range))
-  for (let index = sorted.length - 2; index >= 0; index--) {
-    sorted[index] = Math.min(sorted[index], precise(sorted[index + 1] - spacing, range))
-  }
-  return sorted
+  let upper = lastStep(range)
+  return raised.reduceRight<number[]>((result, item) => {
+    let lowered = Math.min(item, upper)
+    upper = precise(lowered - spacing, range)
+    return [lowered, ...result]
+  }, [])
 }
 
 /**
@@ -153,9 +156,11 @@ export function getThumbBounds(
   range: SliderRange,
 ): { lower: number; upper: number } {
   let spacing = gap(range)
+  let below = index > 0 ? values[index - 1] : undefined
+  let above = values[index + 1]
   return {
-    lower: index > 0 ? precise(values[index - 1] + spacing, range) : range.min,
-    upper: index < values.length - 1 ? precise(values[index + 1] - spacing, range) : lastStep(range),
+    lower: below === undefined ? range.min : precise(below + spacing, range),
+    upper: above === undefined ? lastStep(range) : precise(above - spacing, range),
   }
 }
 
@@ -460,14 +465,17 @@ function sameValues(a: readonly number[], b: readonly number[]) {
 }
 
 /** Which thumb a press at this value moves: the nearest, or, among thumbs on the same value, the one on the pressed side. */
-function closestThumb(values: readonly number[], value: number): { index: number; tied: number[] } {
+function closestThumb(values: readonly number[], value: number): { index: number; tied: number[] } | undefined {
   let distances = values.map((item) => Math.abs(item - value))
   let nearest = Math.min(...distances)
   let candidates = distances.flatMap((distance, index) => (distance === nearest ? [index] : []))
   let first = candidates[0]
-  if (candidates.length === 1 || values[candidates.at(-1)!] !== values[first]) return { index: first, tied: [] }
-  if (value > values[first]) return { index: candidates.at(-1)!, tied: [] }
-  if (value < values[first]) return { index: first, tied: [] }
+  let last = candidates.at(-1)
+  if (first === undefined || last === undefined) return undefined
+  let firstValue = values[first]
+  if (first === last || firstValue === undefined || values[last] !== firstValue) return { index: first, tied: [] }
+  if (value > firstValue) return { index: last, tied: [] }
+  if (value < firstValue) return { index: first, tied: [] }
   return { index: first, tied: candidates }
 }
 
@@ -569,8 +577,9 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
     if (!drag) return
     let { startValues, index } = drag
     endDrag()
-    if (handle.signal.aborted || index >= current.length) return
-    change(moveSliderThumb(current, index, startValues[index], range), index, 'cancel')
+    let startValue = startValues[index]
+    if (handle.signal.aborted || index >= current.length || startValue === undefined) return
+    change(moveSliderThumb(current, index, startValue, range), index, 'cancel')
   }
 
   function valueAt(event: PointerEvent) {
@@ -596,11 +605,13 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
 
   function moveTo(value: number, reason: 'track-press' | 'drag') {
     if (!drag) return
-    if (drag.tied.length > 0) {
-      let tiedValue = current[drag.tied[0]]
+    let firstTied = drag.tied[0]
+    let lastTied = drag.tied.at(-1)
+    if (firstTied !== undefined && lastTied !== undefined) {
+      let tiedValue = current[firstTied]
       let snapped = snapSliderValue(value, range)
       if (snapped === tiedValue) return
-      drag.index = snapped > tiedValue ? drag.tied.at(-1)! : drag.tied[0]
+      drag.index = tiedValue !== undefined && snapped > tiedValue ? lastTied : firstTied
       drag.tied = []
       inputs[drag.index]?.focus({ preventScroll: true })
     }
@@ -615,7 +626,9 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
     event.preventDefault()
 
     let value = valueAt(event)
-    let { index, tied } = closestThumb(current, value)
+    let closest = closestThumb(current, value)
+    if (!closest) return
+    let { index, tied } = closest
     let controller = new AbortController()
     drag = { pointerId: event.pointerId, index, tied, startValues: current, reason: 'track-press', controller }
     // Capture keeps the drag going outside the control. A script's synthetic
@@ -659,6 +672,7 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
     let rtl = orientation === 'horizontal' && isRtl(event.currentTarget as Element)
     let size = event.shiftKey ? Math.max(range.largeStep, range.step) : range.step
     let value = current[index]
+    if (value === undefined) return undefined
     let { lower, upper } = getThumbBounds(current, index, range)
 
     switch (event.key) {
@@ -785,6 +799,8 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
     })
 
     let multiple = current.length > 1
+    let first = current[0]
+    let last = current.at(-1)
     let formatter = format ? new Intl.NumberFormat(locale, format) : undefined
     let state = {
       'data-orientation': orientation,
@@ -792,8 +808,8 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
       'data-dragging': drag ? true : undefined,
     }
     let fill = {
-      '--slider-start': String(multiple ? fraction(current[0], range) : 0),
-      '--slider-end': String(fraction(current[current.length - 1], range)),
+      '--slider-start': String(multiple && first !== undefined ? fraction(first, range) : 0),
+      '--slider-end': String(last === undefined ? 0 : fraction(last, range)),
     }
     let fillText = Object.entries(fill)
       .map(([property, amount]) => `${property}: ${amount}`)

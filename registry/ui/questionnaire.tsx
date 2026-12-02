@@ -583,7 +583,7 @@ export function Questionnaire(handle: Handle<QuestionnaireProps, RootContext>) {
       if (after ?? before) return (after ?? before)!
     }
     let index = requested === null ? -1 : previousFlow.indexOf(requested)
-    return names[Math.min(Math.max(index, 0), names.length - 1)]
+    return names[Math.min(Math.max(index, 0), names.length - 1)] ?? null
   }
 
   function activeName() {
@@ -676,18 +676,20 @@ export function Questionnaire(handle: Handle<QuestionnaireProps, RootContext>) {
   function goPrevious() {
     if (pending) return
     let { items, index } = position()
-    if (index > 0) setItem(items[index - 1].name, 'previous')
+    let previous = index > 0 ? items[index - 1] : undefined
+    if (previous) setItem(previous.name, 'previous')
   }
 
   async function goNext() {
     if (pending || !form) return
     let { items, index } = position()
     let active = items[index]
-    if (!active || index >= items.length - 1) return
+    let next = items[index + 1]
+    if (!active || !next) return
     if (!(await passes(active, 'next'))) return
     // The question may have changed while a check ran.
     if (activeName() !== active.name) return
-    setItem(items[index + 1].name, 'next')
+    setItem(next.name, 'next')
   }
 
   // Checks the current question before moving on, and opens its error when it fails.
@@ -743,8 +745,9 @@ export function Questionnaire(handle: Handle<QuestionnaireProps, RootContext>) {
     if (!active || active.required) return
     setAnswers({ ...currentAnswers(), [active.name]: null }, active.name)
     attempted.delete(active.name)
-    if (index < items.length - 1) {
-      setItem(items[index + 1].name, 'skip')
+    let next = items[index + 1]
+    if (next) {
+      setItem(next.name, 'skip')
       return
     }
     // The last question: submit, once the skipped answer left the form.
@@ -843,10 +846,11 @@ export function Questionnaire(handle: Handle<QuestionnaireProps, RootContext>) {
     // From here the answers that passed are sent, also if the person edits them meanwhile.
     submitting.checking = false
     let failed = messages.findIndex(Boolean)
-    if (failed >= 0) {
+    let failedItem = items[failed]
+    if (failedItem) {
       pending = null
-      markInvalid(items[failed].name, messages[failed])
-      goTo(items[failed].name)
+      markInvalid(failedItem.name, messages[failed])
+      goTo(failedItem.name)
       return
     }
 
@@ -1477,7 +1481,7 @@ export function QuestionnaireItem(handle: Handle<QuestionnaireItemProps, ItemCon
           ? definedChoices.filter((other) => !other.disabled).map((other) => other.value)
           : choices.filter((other) => !other.disabled).map((other) => other.value)
         let index = order.indexOf(value)
-        return index >= 0 && index < keys.length ? keys[index] : null
+        return keys[index] ?? null
       },
       choiceValues: () => (layout?.choices ?? definedChoices ?? choices).map((choice) => choice.value),
       hasChoices: () => (layout?.choices ?? definedChoices ?? choices).length > 0,

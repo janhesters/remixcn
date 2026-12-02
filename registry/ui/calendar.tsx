@@ -412,11 +412,13 @@ function normalizeValue(mode: CalendarMode, value: unknown): CalendarValue {
   let dates = [...new Set(datesOf(value))].sort()
   if (mode === 'multiple') return dates
   if (mode === 'single') return dates[0] ?? null
-  if (dates.length === 0) return null
   // Only a range with one end stays open, being picked.
   let range = typeof value === 'object' && value !== null && !Array.isArray(value)
-  if (range && datesOf(value).length === 1) return { from: dates[0] }
-  return { from: dates[0], to: dates[dates.length - 1] }
+  let from = dates[0]
+  let to = dates[dates.length - 1]
+  if (from === undefined || to === undefined) return null
+  if (range && datesOf(value).length === 1) return { from }
+  return { from, to }
 }
 
 function sameValue(a: CalendarValue, b: CalendarValue) {
@@ -430,14 +432,17 @@ function firstSelected(value: CalendarValue): CivilDate | undefined {
   return value.from
 }
 
-/** The weeks of a month's grid, each a list of seven days, from its first week to its last, or six weeks. */
-function monthWeeks(month: CivilDate, weekStartsOn: Weekday, fixedWeeks: boolean): CivilDate[][] {
+/** The seven days of the week that starts on `start`. */
+function weekDates(start: CivilDate): CivilDate[] {
+  return Array.from({ length: 7 }, (_, day) => addDays(start, day))
+}
+
+/** The first days of a month's grid's weeks, from its first week to its last, or six weeks. */
+function monthWeekStarts(month: CivilDate, weekStartsOn: Weekday, fixedWeeks: boolean): CivilDate[] {
   let first = startOfWeek(month, weekStartsOn)
   let last = endOfWeek(endOfMonth(month), weekStartsOn)
   let count = fixedWeeks ? 6 : (daysBetween(first, last) + 1) / 7
-  return Array.from({ length: count }, (_, week) =>
-    Array.from({ length: 7 }, (_, day) => addDays(first, week * 7 + day)),
-  )
+  return Array.from({ length: count }, (_, week) => addDays(first, week * 7))
 }
 
 type Move = { by: 'day' | 'week' | 'month' | 'year'; step: 1 | -1 } | { by: 'week-start' | 'week-end'; step: 1 | -1 }
@@ -1089,7 +1094,7 @@ export function Calendar(handle: Handle<CalendarProps>) {
     }
     let first = clampMonth(validDate(monthProp) ?? uncontrolledMonth ?? today)
     let months = Array.from({ length: count }, (_, index) => addMonths(first, index))
-    let last = months[count - 1]
+    let last = addMonths(first, count - 1)
     let canGoBack = !disableNavigation && !allDisabled && (!navStart || first > navStart)
     let canGoForward = !disableNavigation && !allDisabled && (!lastFirst || first < lastFirst)
     let step = pagedNavigation ? count : 1
@@ -1134,10 +1139,13 @@ export function Calendar(handle: Handle<CalendarProps>) {
 
     let grids = months.map((month) => ({
       month,
-      weeks: monthWeeks(month, weekStartsOn, fixedWeeks).map((week) => week.map((date) => dayOf(date, month))),
+      weeks: monthWeekStarts(month, weekStartsOn, fixedWeeks).map((start) => ({
+        start,
+        days: weekDates(start).map((date) => dayOf(date, month)),
+      })),
     }))
     let reachable = (day: CalendarDay) => !day.outside && !day.hidden && !day.disabled
-    let inView = grids.flatMap((grid) => grid.weeks.flat().filter(reachable))
+    let inView = grids.flatMap((grid) => grid.weeks.flatMap((week) => week.days).filter(reachable))
     // One day is in the tab order: the focused one, else a picked one, today, or the first available.
     let target =
       (focused && grids.some((grid) => grid.month === focused!.month) && !unavailable(focused.date) && focused) ||
@@ -1275,7 +1283,7 @@ export function Calendar(handle: Handle<CalendarProps>) {
       )
     }
 
-    let weekdays = monthWeeks(first, weekStartsOn, false)[0]
+    let weekdays = weekDates(startOfWeek(first, weekStartsOn))
     let shown = reverseMonths ? [...grids].reverse() : grids
     let hiddenInputs: { name: string; value: string }[] = []
     if (name) {
@@ -1364,9 +1372,9 @@ export function Calendar(handle: Handle<CalendarProps>) {
                   )}
                   <tbody role="rowgroup" mix={rowGroupStyles}>
                     {weeks.map((week) => {
-                      let week1 = weekNumber(week[0].date, { weekStartsOn, firstWeekContainsDate })
+                      let week1 = weekNumber(week.start, { weekStartsOn, firstWeekContainsDate })
                       return (
-                        <tr key={week[0].date} role="row" data-slot="calendar-week" mix={weekStyles}>
+                        <tr key={week.start} role="row" data-slot="calendar-week" mix={weekStyles}>
                           {showWeekNumber ? (
                             <th
                               role="rowheader"
@@ -1378,7 +1386,7 @@ export function Calendar(handle: Handle<CalendarProps>) {
                               <span>{format.weekNumber(week1, locale)}</span>
                             </th>
                           ) : null}
-                          {week.map((day) => {
+                          {week.days.map((day) => {
                             let tabbable =
                               target !== undefined && day.date === target.date && day.month === target.month
                             return (
