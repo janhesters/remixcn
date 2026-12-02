@@ -3,7 +3,8 @@
 // skip links, the chrome, the page with its title's actions, Copy Page and the
 // links to the previous and next pages, its table of contents and the
 // credits.
-// A landing page, such as the home page, lays out its own content instead.
+// A landing page, such as the home page, lays out its own content across the
+// whole width instead, without the docs sidebar.
 import { unsafeHTML } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
@@ -183,9 +184,9 @@ function Layout(handle: Handle<LayoutProps>) {
       <>
         <div data-docs-skip-links="">
           <a href="#main-content">Skip to content</a>
-          <a href="#docs-navigation">Skip to navigation</a>
+          {landing ? null : <a href="#docs-navigation">Skip to navigation</a>}
         </div>
-        <div data-docs-layout="">
+        <div data-docs-layout="" data-docs-layout-landing={landing ? '' : undefined}>
           <DocsChrome
             current={current}
             navigation={navigation}
@@ -193,6 +194,7 @@ function Layout(handle: Handle<LayoutProps>) {
             search={searchEntries}
             searchIndex={searchIndexUrl}
             repository={repository}
+            sidebar={!landing}
           />
           <div data-docs-body="">
             <main id="main-content" tabIndex={-1} data-docs-main="">

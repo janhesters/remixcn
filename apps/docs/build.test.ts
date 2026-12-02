@@ -271,37 +271,33 @@ describe('the site build', () => {
     }
   })
 
-  it('leads the home page with the phrase, the setup commands and its links to the components and the docs', () => {
+  it('leads the home page with the announcement, the phrase and its two actions, without the docs sidebar', () => {
     let html = read('index.html')
     let main = /<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? ''
 
     assert.match(main, /<h1\b[^>]*>shadcn components for Remix V3<\/h1>/)
-    // The commands' colored pieces are spans, so they read from the text the page shows.
-    let shown = main.replace(/<[^>]*>/g, '')
-    assert.ok(
-      shown.indexOf('npx remixcn init\nnpx remixcn add button') > shown.indexOf('shadcn components for Remix V3'),
-    )
-    let links = [...main.matchAll(/<a\s[^>]*?\bhref="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map(([, link, text]) => [
-      text,
+    let links = [...main.matchAll(/<a\s[^>]*?\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map(([, link, inner]) => [
+      inner!.replace(/<[^>]*>/g, '').trim(),
       link,
     ])
-    assert.deepEqual(links.slice(0, 2), [
-      ['Browse components', href('docs/components/')],
-      ['Read the docs', href('docs/')],
+    assert.deepEqual(links.slice(0, 3), [
+      ['AI Elements for chat and agents', href('docs/ai-elements/')],
+      ['Get Started', href('docs/installation/')],
+      ['View Components', href('docs/components/')],
     ])
-    assert.ok(links.some(([, link]) => link === href('docs/cli/')))
-    assert.ok(links.some(([, link]) => link === href('docs/mcp/')))
-    assert.ok(links.some(([, link]) => link === href('docs/licenses/')))
+    assert.ok(main.indexOf('</h1>') < main.indexOf('data-docs-showcase=""'))
+    assert.doesNotMatch(html, /id="docs-navigation"|href="#docs-navigation"/)
+    assert.match(read('docs/index.html'), /id="docs-navigation"/)
   })
 
-  it("renders the home page's showcase inert, with its note, and with no form that sends anywhere", () => {
+  it("renders the home page's gallery inert, with its note, and with no form that sends anywhere", () => {
     let html = read('index.html')
-    let showcase = /<div data-docs-showcase=""[^>]*>/.exec(html)?.[0]
+    let showcase = /<section [^>]*data-docs-showcase=""[^>]*>/.exec(html)?.[0]
     let canvas = /<div data-docs-showcase-canvas=""[^>]*>/.exec(html)?.[0]
 
     assert.match(showcase ?? '', /\sdata-pending=""/)
     assert.match(canvas ?? '', /\sinert(?:=""|\s|>)/)
-    assert.equal(html.match(/The showcase runs with JavaScript\./g)?.length, 1)
+    assert.equal(html.match(/The examples run with JavaScript\./g)?.length, 1)
     let forms = html.match(/<form\b[^>]*>/g) ?? []
     assert.equal(forms.length, 1)
     assert.doesNotMatch(forms[0]!, /\b(?:action|method)=/)

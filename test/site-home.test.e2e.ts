@@ -1,0 +1,464 @@
+// The home page: its hero, the examples gallery and the results of the
+// gallery's cards, on the static build as GitHub Pages serves it.
+// test/site-content.test.e2e.ts drives the examples, component pages and
+// their accessibility, and test/site.ts holds what the site's files share.
+import * as assert from 'remix/assert'
+import { describe, it } from 'remix/test'
+
+import { href, repository } from '../apps/docs/app/site.ts'
+import { findAccessibilityViolations } from './accessibility.ts'
+import { clickWithMouse, heading, home, isFocused, open, themeButton, useSiteBuild, waitForText } from './site.ts'
+import type { Page } from './site.ts'
+
+useSiteBuild()
+
+/** A card of the home gallery, by the name of its cell. */
+function card(page: Page, name: string) {
+  return page.locator(`[data-docs-showcase-cell="${name}"]`)
+}
+
+/** The line where a gallery card says what its last action did. */
+function status(cell: ReturnType<Page['locator']>) {
+  return cell.locator('[data-docs-showcase-status]')
+}
+
+/** Whether the page scrolls sideways, which a layout that fits the window never does. */
+function overflows(page: Page) {
+  return page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
+}
+
+/**
+ * The gallery's visible columns from left to right, each with its cards
+ * from top to bottom, as a reader scans them.
+ */
+function visibleColumns(page: Page) {
+  return page.locator('[data-docs-showcase-column]').evaluateAll((columns) =>
+    columns
+      .filter((column) => column.getBoundingClientRect().width > 0)
+      .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+      .map((column) => [...column.children].map((cell) => cell.getAttribute('data-docs-showcase-cell'))),
+  )
+}
+
+/**
+ * Whatever the reader hits first at the middle of an element, with the
+ * bottom fade taking pointers as any other layer would. The fade lets
+ * pointers through, so only this shows whether it lies above the element.
+ */
+function topmostAt(page: Page, locator: ReturnType<Page['locator']>) {
+  return locator.evaluate((element) => {
+    let fade = document.querySelector<HTMLElement>('[data-docs-showcase-fade="bottom"]')!
+    fade.style.pointerEvents = 'auto'
+    let box = element.getBoundingClientRect()
+    let hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+    fade.style.pointerEvents = ''
+    return hit === fade ? 'fade' : element.contains(hit) ? 'element' : 'other'
+  })
+}
+
+/**
+ * Types into a field of the gallery and presses its buttons with the real
+ * mouse and keyboard, as a reader would. A gallery that took any of it
+ * would hold the text, open the alert dialog or mark another sidebar row.
+ */
+async function assertShowcaseStill(page: Page) {
+  let elements = card(page, 'ui-elements')
+  let before = page.url()
+
+  await clickWithMouse(page, elements.getByLabel('Name'))
+  await page.keyboard.type('Ada Lovelace')
+  assert.equal(await elements.getByLabel('Name').inputValue(), '')
+  await clickWithMouse(page, elements.getByRole('button', { name: 'Alert Dialog' }))
+  assert.equal(await page.getByRole('alertdialog').count(), 0)
+  let reports = page.locator('[data-docs-showcase]').getByRole('button', { name: 'Reports' })
+  await clickWithMouse(page, reports)
+  assert.equal(await reports.getAttribute('aria-pressed'), 'false')
+  assert.equal(page.url(), before)
+}
+
+describe('the home page', () => {
+  it('announces a shipped feature and opens it, the installation guide and the components from its links', async (t) => {
+    let { page, problems } = await open(t, home)
+    let main = page.locator('main')
+
+    assert.equal(await heading(page).textContent(), 'shadcn components for Remix V3')
+    assert.equal(
+      await page.locator('[data-docs-header]').getByRole('link', { name: 'GitHub' }).getAttribute('href'),
+      repository,
+    )
+
+    await main.getByRole('link', { name: 'AI Elements for chat and agents' }).click()
+    await waitForText(heading(page), 'AI Elements')
+    assert.equal(new URL(page.url()).pathname, href('docs/ai-elements/'))
+
+    let nav = page.getByRole('navigation', { name: 'Main' })
+    await nav.getByRole('link', { name: 'Home' }).click()
+    await waitForText(heading(page), 'shadcn components for Remix V3')
+    await main.getByRole('link', { name: 'Get Started' }).click()
+    await waitForText(heading(page), 'Installation')
+    assert.equal(new URL(page.url()).pathname, href('docs/installation/'))
+
+    await nav.getByRole('link', { name: 'Home' }).click()
+    await waitForText(heading(page), 'shadcn components for Remix V3')
+    await main.getByRole('link', { name: 'View Components' }).click()
+    await waitForText(heading(page), 'Components')
+    assert.equal(new URL(page.url()).pathname, href('docs/components/'))
+    assert.deepEqual(problems, [])
+  })
+
+  it('leaves out the docs sidebar, which the docs pages keep, also when pages open in place', async (t) => {
+    let { page } = await open(t, home)
+    let sidebar = page.locator('#docs-navigation')
+    let nav = page.getByRole('navigation', { name: 'Main' })
+
+    assert.equal(await sidebar.count(), 0)
+    assert.equal(await page.getByRole('link', { name: 'Skip to navigation' }).count(), 0)
+    let main = await page.locator('main').boundingBox()
+    assert.equal(main?.x, 0)
+    assert.equal(main?.width, 1280)
+
+    await nav.getByRole('link', { name: 'Docs', exact: true }).click()
+    await waitForText(heading(page), 'Introduction')
+    assert.ok(await sidebar.isVisible())
+    await sidebar.getByRole('link', { name: 'CLI' }).click()
+    await waitForText(heading(page), 'CLI')
+
+    await nav.getByRole('link', { name: 'Home' }).click()
+    await waitForText(heading(page), 'shadcn components for Remix V3')
+    assert.equal(await sidebar.count(), 0)
+  })
+
+  it('starts the content with the announcement and both actions, each with a visible focus ring, then the gallery', async (t) => {
+    let { page } = await open(t, home)
+
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Enter')
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'main-content')
+    for (let name of ['AI Elements for chat and agents', 'Get Started', 'View Components', 'Button']) {
+      await page.keyboard.press('Tab')
+      let focused = page.locator(':focus')
+      assert.equal((await focused.textContent())?.trim(), name)
+      assert.ok(
+        await focused.evaluate((element) => {
+          let style = getComputedStyle(element)
+          return element.matches(':focus-visible') && style.outlineStyle !== 'none' && style.outlineWidth === '2px'
+        }),
+        `${name} shows its focus ring`,
+      )
+    }
+    assert.equal(await page.locator('[data-docs-showcase] :focus').count(), 1)
+  })
+
+  for (let [width, columns] of [
+    [
+      1280,
+      [
+        ['ui-elements', 'sidebar-nav', 'savings-targets'],
+        ['contribution-history', 'claimable-balance', 'dividend-income'],
+        ['qr-connect', 'message-scroller', 'payments'],
+      ],
+    ],
+    [390, [['ui-elements', 'sidebar-nav', 'savings-targets']]],
+  ] as const) {
+    it(`shows the hero, then the reference's columns in its order, without scrolling sideways at ${width}px`, async (t) => {
+      let { page } = await open(t, home, { width })
+
+      let hero = await page.locator('#home-title').boundingBox()
+      let gallery = await page.locator('[data-docs-showcase]').boundingBox()
+      assert.ok(hero && gallery && hero.y + hero.height < gallery.y, 'the gallery starts below the hero')
+      assert.deepEqual(await visibleColumns(page), columns)
+      assert.equal(await overflows(page), false)
+    })
+  }
+
+  for (let [width, fade] of [
+    [1280, 256],
+    [1100, 320],
+    [390, 192],
+  ] as const) {
+    it(`fades the gallery's last ${fade}px into the footer's line at ${width}px, as the reference does`, async (t) => {
+      let { page } = await open(t, home, { width })
+
+      let box = await page.locator('[data-docs-showcase-fade="bottom"]').boundingBox()
+      let gallery = await page.locator('[data-docs-showcase]').boundingBox()
+      let footer = page.locator('[data-docs-footer]')
+      let line = await footer.boundingBox()
+      assert.equal(box?.height, fade)
+      assert.equal(Math.round(box!.y + box!.height), Math.round(gallery!.y + gallery!.height))
+      assert.equal(Math.round(line!.y), Math.round(gallery!.y + gallery!.height))
+      assert.equal(await footer.evaluate((element) => getComputedStyle(element).borderTopStyle), 'solid')
+    })
+  }
+
+  it('lets pointers through the fade and raises a card above it while it holds focus', async (t) => {
+    let { page } = await open(t, home)
+    let payments = card(page, 'payments')
+    let row = payments.getByRole('button', { name: /Recurring card payments/ })
+
+    await row.scrollIntoViewIfNeeded()
+    assert.equal(await topmostAt(page, row), 'fade')
+    await clickWithMouse(page, row)
+    await waitForText(status(payments), 'Recurring card payments opens its own page in an app.')
+
+    await payments.getByRole('button', { name: /Scheduled transfers/ }).focus()
+    assert.equal(await topmostAt(page, row), 'element')
+    await page.keyboard.press('Tab')
+    assert.ok(await isFocused(row))
+    assert.equal(await topmostAt(page, row), 'element')
+    await row.blur()
+    assert.equal(await topmostAt(page, row), 'fade')
+  })
+
+  it('shows on the page what each action of the cards did, and leaves the site for none of them', async (t) => {
+    let { page, departures } = await open(t, home, { width: 1440 })
+    let before = page.url()
+
+    let history = card(page, 'contribution-history')
+    let report = history.getByRole('button', { name: 'View Full Report' })
+    await report.click()
+    let months = history.getByRole('list', { name: 'Contributions by month' })
+    await waitForText(months, 'June$2,600')
+    await waitForText(months, 'Total$10,800')
+    assert.equal(await history.getByRole('button', { name: 'Hide Full Report' }).getAttribute('aria-expanded'), 'true')
+
+    let payout = card(page, 'payout-threshold')
+    await payout.getByLabel('Preferred Currency').selectOption('eur')
+    await payout.getByLabel('Notes').fill('Pay out on the 15th.')
+    await payout.getByRole('button', { name: 'Save Threshold' }).click()
+    await waitForText(status(payout), 'Saved: payouts start at $2,500.00, in EUR (Euro).')
+
+    for (let [name, title] of [
+      ['dividend-income', 'Dividend income'],
+      ['payout-threshold', 'Payout threshold'],
+    ] as const) {
+      let cell = card(page, name)
+      await cell.getByRole('button', { name: `Dismiss ${title.toLowerCase()}` }).click()
+      await waitForText(cell, `${title} dismissed.`)
+      let undo = cell.getByRole('button', { name: 'Undo' })
+      assert.ok(await isFocused(undo))
+      await page.keyboard.press('Enter')
+      let dismiss = cell.getByRole('button', { name: `Dismiss ${title.toLowerCase()}` })
+      await dismiss.waitFor()
+      assert.ok(await isFocused(dismiss))
+    }
+    assert.equal(await payout.getByLabel('Preferred Currency').inputValue(), 'eur')
+    assert.equal(await payout.getByLabel('Notes').inputValue(), 'Pay out on the 15th.')
+    await waitForText(status(payout), 'in EUR (Euro).')
+
+    let milestone = card(page, 'new-milestone')
+    let goal = milestone.getByLabel('Goal Name')
+    await milestone.getByRole('button', { name: 'Create Goal' }).click()
+    await waitForText(milestone.getByRole('alert'), 'Enter a name for the goal.')
+    assert.equal(await goal.getAttribute('aria-invalid'), 'true')
+    assert.ok(await isFocused(goal))
+    await page.keyboard.type('New Car')
+    assert.equal(await goal.getAttribute('aria-invalid'), null)
+    await milestone.getByRole('button', { name: 'Create Goal' }).click()
+    await waitForText(status(milestone), 'Created \u201cNew Car\u201d: $15,000 by Dec 2027.')
+    await milestone.getByLabel('Target Amount').fill('$20,000')
+    await milestone.getByRole('button', { name: 'Cancel' }).click()
+    await waitForText(status(milestone), 'Cancelled. Nothing was saved.')
+    assert.equal(await goal.inputValue(), '')
+    assert.equal(await milestone.getByLabel('Target Amount').inputValue(), '$15,000')
+
+    let access = card(page, 'account-access')
+    let email = access.getByLabel('Email Address')
+    let password = access.getByLabel('Current Password')
+    let update = access.getByRole('button', { name: 'Update Security' })
+    await update.click()
+    await waitForText(access.getByRole('alert').first(), 'Enter an email address, such as name@example.com.')
+    assert.ok(await isFocused(email))
+    assert.equal(await password.getAttribute('aria-invalid'), 'true')
+    await page.keyboard.type('artist@studio.example')
+    await password.fill('correct horse')
+    await update.click()
+    await waitForText(status(access), 'Security updated for artist@studio.example.')
+    assert.equal(await password.inputValue(), '')
+    assert.equal(await access.getByRole('alert').count(), 0)
+    await access.getByRole('button', { name: /Danger Zone/ }).click()
+    await waitForText(status(access), 'Danger Zone opens the archive settings in an app. Nothing was archived.')
+
+    let payments = card(page, 'payments')
+    await clickWithMouse(page, payments.getByRole('button', { name: /Change transfer limit/ }))
+    await waitForText(status(payments), 'Change transfer limit opens its own page in an app.')
+
+    assert.equal(page.url(), before)
+    assert.deepEqual(departures, [])
+  })
+
+  it('opens the alert dialog and the quick actions from the keyboard, and gives focus back', async (t) => {
+    let { page } = await open(t, home)
+    let elements = card(page, 'ui-elements')
+    let trigger = elements.getByRole('button', { name: 'Alert Dialog' })
+
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    let dialog = page.getByRole('alertdialog', { name: 'Allow accessory to connect?' })
+    await dialog.waitFor()
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+    assert.ok(await isFocused(trigger))
+
+    let actions = elements.getByRole('button', { name: 'Open quick actions' })
+    await actions.focus()
+    await page.keyboard.press('Enter')
+    let menu = page.getByRole('menu')
+    await menu.getByRole('menuitem', { name: 'Mute Conversation' }).waitFor()
+    await page.keyboard.press('Escape')
+    await menu.waitFor({ state: 'hidden' })
+    assert.ok(await isFocused(actions))
+  })
+
+  it("marks the sidebar row the reader presses, and leaves the page's shortcuts alone inside the gallery", async (t) => {
+    let { page } = await open(t, home)
+    let gallery = page.locator('[data-docs-showcase]')
+    let reports = gallery.getByRole('button', { name: 'Reports' })
+
+    await reports.click()
+    assert.equal(await reports.getAttribute('aria-pressed'), 'true')
+    assert.equal(await gallery.getByRole('button', { name: 'Documents' }).getAttribute('aria-pressed'), 'false')
+    assert.equal(await gallery.getByRole('button', { name: 'Analytics' }).getAttribute('aria-pressed'), 'true')
+
+    await page.evaluate(() => {
+      let presses: KeyboardEvent[] = []
+      Object.assign(window, { shortcutPresses: presses })
+      window.addEventListener(
+        'keydown',
+        (event) => {
+          if ((event.ctrlKey || event.metaKey) && !['Control', 'Meta'].includes(event.key)) presses.push(event)
+        },
+        { capture: true },
+      )
+    })
+    await reports.focus()
+    for (let key of ['Control+b', 'Control+k', 'Meta+k']) await page.keyboard.press(key)
+    assert.deepEqual(
+      await page.evaluate(() =>
+        (window as unknown as { shortcutPresses: KeyboardEvent[] }).shortcutPresses.map(
+          (event) => `${event.metaKey ? 'Meta' : 'Control'}+${event.key}:${event.defaultPrevented}`,
+        ),
+      ),
+      ['Control+b:false', 'Control+k:false', 'Meta+k:false'],
+    )
+    assert.equal(await page.getByRole('dialog', { name: 'Search the docs' }).isVisible(), false)
+  })
+
+  it('keeps the gallery running when a page opens in place, the home page itself too', async (t) => {
+    let { page, departures } = await open(t, home)
+    let brand = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home' })
+    let reports = page.locator('[data-docs-showcase]').getByRole('button', { name: 'Reports' })
+
+    await brand.click()
+    await page.waitForURL((url) => url.pathname === home)
+    await reports.click()
+    assert.equal(await reports.getAttribute('aria-pressed'), 'true')
+    assert.equal(await page.locator('[data-docs-showcase-canvas]').getAttribute('inert'), null)
+
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Docs', exact: true }).click()
+    await waitForText(heading(page), 'Introduction')
+    await brand.click()
+    await waitForText(heading(page), 'shadcn components for Remix V3')
+    await card(page, 'ui-elements').getByRole('button', { name: 'Alert Dialog' }).click()
+    await page.getByRole('alertdialog').waitFor()
+    assert.deepEqual(departures, [])
+  })
+
+  it('follows the device, then the theme the reader switches to', async (t) => {
+    let { page } = await open(t, home, { colorScheme: 'dark' })
+    let colors = () =>
+      card(page, 'savings-targets')
+        .locator('[data-slot="card"]')
+        .evaluate((element) => {
+          let style = getComputedStyle(element)
+          return `${style.backgroundColor} ${style.color}`
+        })
+
+    let dark = await colors()
+    await themeButton(page, 'light').click()
+    let light = await colors()
+    assert.notEqual(light, dark)
+    await themeButton(page, 'dark').click()
+    assert.equal(await colors(), dark)
+  })
+
+  it('keeps the Menu, GitHub and the theme in the narrow header, home, the docs and the components in the Menu', async (t) => {
+    let { page } = await open(t, home, { width: 390 })
+    let header = page.locator('[data-docs-header]')
+
+    assert.ok(await header.getByRole('link', { name: 'GitHub' }).isVisible())
+    assert.ok(await themeButton(page, 'dark').isVisible())
+    assert.equal(await page.getByRole('navigation', { name: 'Main' }).isVisible(), false)
+    assert.ok(await page.locator('main').getByRole('link', { name: 'Get Started' }).isVisible())
+    assert.ok(await page.locator('main').getByRole('link', { name: 'View Components' }).isVisible())
+
+    await header.getByRole('button', { name: 'Menu' }).click()
+    let menu = page.getByRole('dialog', { name: 'Menu' })
+    let first = await menu.getByRole('link').evaluateAll((links) => links.slice(0, 3).map((link) => link.textContent))
+    assert.deepEqual(first, ['Home', 'Docs', 'Components'])
+    await menu.getByRole('link', { name: 'Components' }).first().click()
+    await waitForText(heading(page), 'Components')
+  })
+
+  for (let width of [1280, 390]) {
+    it(`reads and links without JavaScript at ${width}px, and keeps the gallery still with a note`, async (t) => {
+      let { page, departures } = await open(t, home, { width, javaScript: false })
+      let main = page.locator('main')
+
+      assert.equal(await heading(page).textContent(), 'shadcn components for Remix V3')
+      assert.ok(await page.getByText('The examples run with JavaScript.').isVisible())
+      assert.equal(await overflows(page), false)
+      await assertShowcaseStill(page)
+
+      for (let [name, path, title] of [
+        ['AI Elements for chat and agents', 'docs/ai-elements/', 'AI Elements'],
+        ['Get Started', 'docs/installation/', 'Installation'],
+        ['View Components', 'docs/components/', 'Components'],
+      ] as const) {
+        await page.goto(home)
+        await main.getByRole('link', { name }).click()
+        await waitForText(heading(page), title)
+        assert.equal(new URL(page.url()).pathname, href(path))
+      }
+      assert.deepEqual(departures, [])
+    })
+  }
+
+  it('keeps the gallery still and says so once its script is late', async (t) => {
+    let { page, departures } = await open(t, home, { block: '**/showcase.tsx.js' })
+
+    await page.getByText('The examples run with JavaScript.').waitFor({ timeout: 10_000 })
+    await assertShowcaseStill(page)
+    assert.deepEqual(departures, [])
+  })
+
+  for (let [label, options] of [
+    ['wide and light', { width: 1280, colorScheme: 'light' }],
+    ['wide and dark', { width: 1280, colorScheme: 'dark' }],
+    ['wider, with four columns, and light', { width: 1440, colorScheme: 'light' }],
+    ['narrow and dark', { width: 390, colorScheme: 'dark' }],
+  ] as const) {
+    it(`finds no WCAG 2.2 A or AA violations, ${label}`, async (t) => {
+      let { page } = await open(t, home, options)
+      assert.deepEqual(await findAccessibilityViolations(page), [])
+    })
+  }
+
+  it('finds none after the gallery was used, with its report, results and errors showing', async (t) => {
+    let { page } = await open(t, home, { width: 1440, colorScheme: 'dark' })
+
+    await page.locator('[data-docs-showcase]').getByRole('button', { name: 'Reports' }).click()
+    await card(page, 'ui-elements').getByLabel('Name').fill('Ada Lovelace')
+    await card(page, 'contribution-history').getByRole('button', { name: 'View Full Report' }).click()
+    await card(page, 'dividend-income').getByRole('button', { name: 'Dismiss dividend income' }).click()
+    await card(page, 'payments')
+      .getByRole('button', { name: /Scheduled transfers/ })
+      .click()
+    await waitForText(status(card(page, 'payments')), 'Scheduled transfers')
+    await card(page, 'new-milestone').getByRole('button', { name: 'Create Goal' }).click()
+    await card(page, 'account-access').getByRole('button', { name: 'Update Security' }).click()
+    await card(page, 'account-access').getByRole('alert').nth(1).waitFor()
+    await card(page, 'payout-threshold').getByRole('button', { name: 'Save Threshold' }).click()
+    await waitForText(status(card(page, 'payout-threshold')), 'Saved')
+    assert.deepEqual(await findAccessibilityViolations(page), [])
+  })
+})

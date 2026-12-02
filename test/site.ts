@@ -1,7 +1,8 @@
 // What the site's end-to-end tests share: the static build, served as GitHub
 // Pages serves it, a page opened on it, and the helpers both test files use.
-// The tests live in two files, test/site.test.e2e.ts and
-// test/site-content.test.e2e.ts, so the e2e lane runs them side by side.
+// The tests live in several files, such as test/site.test.e2e.ts,
+// test/site-content.test.e2e.ts and test/site-home.test.e2e.ts, so the e2e
+// lane runs them side by side.
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'

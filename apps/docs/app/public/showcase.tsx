@@ -1,404 +1,546 @@
-// The home page's showcase: three cards built from the registry's Button,
-// Card, Field, Input, Checkbox, Tabs and Toggle, with made-up people and state
-// that stays on the page. The invite form never sends: the browser checks its
-// fields, and a submit only says what it would have sent. The server renders
-// the showcase inert, so before it runs, without scripting, or if its script
-// never loads, nothing in it can submit or take focus, and a note says it
-// runs with JavaScript. It binds no keyboard shortcuts, and a Ctrl or ⌘ press
-// inside it reaches neither the sidebar's nor the search's shortcut.
-import { clientEntry, css, on } from 'remix/component'
-import type { Handle } from 'remix/component'
+// The home page's examples gallery, after the cards demo of shadcn/ui's home
+// page (MIT, Copyright (c) 2023 shadcn; SOURCES.md names the files): columns
+// of cards built from the registry's components, with made-up figures, in
+// the reference's order, on a muted panel that fades into the page at its
+// top and its bottom. Wider screens show more columns. The cards that run in
+// the browser are client entries of their own, beside Message Scroller's
+// demo, and showcase-cards.tsx holds the rest. The server renders the gallery
+// inert, so before its guard runs, without scripting, or if its script never
+// loads, nothing in it can take focus, and a note says it runs with
+// JavaScript. It binds no keyboard shortcut, and a Ctrl or ⌘ press inside it
+// reaches neither the page's search nor a sidebar's shortcut. The fade at the
+// bottom lets pointers through, and a card that holds focus rises above it.
+import { clientEntry, css, on, ref } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 
-import { Icon } from '../../../../registry/lib/icons.tsx'
-import type { IconProps } from '../../../../registry/lib/icons.tsx'
-import { Button } from '../../../../registry/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
+import { EllipsisIcon, SearchIcon } from '../../../../registry/lib/icons.tsx'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '../../../../registry/ui/alert-dialog.tsx'
+import { Badge } from '../../../../registry/ui/badge.tsx'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '../../../../registry/ui/breadcrumb.tsx'
+import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { ButtonGroup } from '../../../../registry/ui/button-group.tsx'
+import { Card, CardContent, CardHeader } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
 import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-} from '../../../../registry/ui/field.tsx'
-import { Input } from '../../../../registry/ui/input.tsx'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
-import { Toggle, toggleChangeType } from '../../../../registry/ui/toggle.tsx'
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../../../../registry/ui/dropdown-menu.tsx'
+import { Field, FieldGroup } from '../../../../registry/ui/field.tsx'
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
+import {
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+  itemVariants,
+} from '../../../../registry/ui/item.tsx'
+import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+} from '../../../../registry/ui/sidebar.tsx'
+import { Switch } from '../../../../registry/ui/switch.tsx'
+import { Textarea } from '../../../../registry/ui/textarea.tsx'
+import { MessageScrollerDemo } from '../../../../registry/examples/message-scroller-example.tsx'
+
 import { keepShortcutFromPage } from './page-keys.ts'
+import {
+  AccountAccess,
+  ArrowRightIcon,
+  ArrowUpIcon,
+  BankIcon,
+  BarsIcon,
+  BellIcon,
+  BookIcon,
+  BrushIcon,
+  CalendarIcon,
+  CardIcon,
+  ChartLineIcon,
+  ChatIcon,
+  ChevronRightIcon,
+  ClaimableBalance,
+  ContributionHistory,
+  DividendIncome,
+  FileIcon,
+  GlobeIcon,
+  NewMilestone,
+  PayoutThreshold,
+  PieIcon,
+  PulseIcon,
+  QrConnect,
+  QuestionIcon,
+  RepeatIcon,
+  SavingsTargets,
+  SettingsIcon,
+  ShieldIcon,
+  Status,
+  TargetIcon,
+  TransferIcon,
+  TrendIcon,
+  UserIcon,
+  WalletIcon,
+} from './showcase-cards.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const text = (size: 'sm' | 'base') => ({
-  fontSize: `var(--text-${size})`,
-  lineHeight: `var(--text-${size}--line-height)`,
-})
 const hidden = {
   position: 'absolute',
   width: '1px',
   height: '1px',
   overflow: 'hidden',
   clipPath: 'inset(50%)',
+  whiteSpace: 'nowrap',
 } as const
 
 const styles = {
-  frame: css({
-    position: 'relative',
+  stack: css({ display: 'flex', flexDirection: 'column', gap: space(6) }),
+  row: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) }),
+  pushEnd: css({ marginInlineStart: 'auto' }),
+  rowWide: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(4) }),
+  choices: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(3), marginInlineStart: 'auto' }),
+  noResize: css({ resize: 'none' }),
+  sidebars: css({
     display: 'grid',
-    gridTemplateColumns: 'minmax(0, 1fr)',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 10rem), 1fr))',
     gap: space(4),
-    padding: space(4),
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-xl)',
-    backgroundColor: 'var(--muted)',
-    '@media (width >= 40rem)': { padding: space(6) },
+    width: '100%',
+    '@media (width >= 80rem)': { gap: space(6) },
   }),
-  grid: css({
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 17rem), 1fr))',
-    alignItems: 'start',
-    gap: space(4),
-  }),
-  status: css({
-    flex: '1 1 100%',
-    margin: 0,
-    ...text('sm'),
+  sidebarCard: css({ overflow: 'hidden', paddingBlock: 0, borderRadius: 'var(--radius-xl)' }),
+  sidebarWrapper: css({ minHeight: 0 }),
+  sidebar: css({ width: '100%', backgroundColor: 'transparent' }),
+  sidebarContent: css({ gap: 0, overflow: 'hidden' }),
+  sidebarMenu: css({ gap: space(1) }),
+  rowButton: css({ width: '100%', textAlign: 'start', font: 'inherit', cursor: 'pointer' }),
+  onward: css({
+    display: 'inline-flex',
+    flexShrink: 0,
     color: 'var(--muted-foreground)',
-    overflowWrap: 'anywhere',
-    // Empty, it takes no room but stays a live region, so its first message is announced.
-    '&:empty': { ...hidden, flex: 'none' },
+    '& svg': { width: '1rem', height: '1rem' },
   }),
-  muted: css({ margin: 0, ...text('sm'), color: 'var(--muted-foreground)' }),
-  panel: css({ paddingBlockStart: space(4) }),
-  stack: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) }),
-  toggles: css({ display: 'flex', flexWrap: 'wrap', gap: space(1) }),
-  note: css({
-    ...text('base'),
-    margin: 0,
-    padding: space(3),
-    border: '1px dashed var(--border)',
-    borderRadius: 'var(--radius-md)',
-    overflowWrap: 'anywhere',
-  }),
-  // Shows at once without scripting, and after two seconds while the showcase
+  hiddenLabel: css(hidden),
+  // Shows at once without scripting, and after two seconds while the guard
   // still hasn't run, such as when its script never loads.
   pendingNote: css({
     '@keyframes remixcn-docs-showcase-note': {
       to: { position: 'static', visibility: 'visible', height: 'auto', overflow: 'visible' },
     },
-    margin: 0,
-    ...text('sm'),
-    color: 'var(--muted-foreground)',
     position: 'absolute',
     insetInline: 0,
+    zIndex: 3,
     visibility: 'hidden',
     height: 0,
     overflow: 'hidden',
+    margin: 0,
+    textAlign: 'center',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    color: 'var(--muted-foreground)',
     ':where([data-pending]) > &': { animation: 'remixcn-docs-showcase-note 0s 2s forwards' },
     '@media (scripting: none)': { position: 'static', visibility: 'visible', height: 'auto', overflow: 'visible' },
   }),
 }
 
-/** A status line that announces each message, also the same one twice. */
-function createStatus(handle: Handle) {
-  let message = ''
-  return {
-    get message() {
-      return message
-    },
-    say(next: string) {
-      message = ''
-      void handle.update().then(() => {
-        message = next
-        void handle.update()
-      })
-    },
-    clear() {
-      message = ''
-      void handle.update()
-    },
-  }
-}
-
-interface Invite {
-  name: string
-  email: string
-  admin: boolean
-}
-
-/** What the invite form would have sent, in words. */
-function describeInvite({ name, email, admin }: Invite): string {
-  return `${name} would get an invite at ${email}${admin ? ', as an admin' : ''}. Nothing was sent.`
-}
-
-/** A native form: the browser checks the required fields and the email, and a submit stays on the page. */
-function InviteCard(handle: Handle) {
-  let status = createStatus(handle)
-
+/**
+ * Buttons, fields, badges, choices, an alert dialog and a button group with
+ * its menu, as the reference's first card shows them.
+ */
+export const UiElements = clientEntry(import.meta.url, function UiElements() {
   return () => (
-    <Card role="region" aria-labelledby="showcase-invite-title">
-      <CardHeader>
-        <CardTitle level={3} id="showcase-invite-title">
-          Invite a teammate
-        </CardTitle>
-        <CardDescription>Add someone to the Northwind workspace.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form
-          id="showcase-invite"
-          aria-labelledby="showcase-invite-title"
-          mix={[
-            on('submit', (event) => {
-              event.preventDefault()
-              let data = new FormData(event.currentTarget)
-              status.say(
-                describeInvite({
-                  name: String(data.get('name') ?? '').trim(),
-                  email: String(data.get('email') ?? '').trim(),
-                  admin: data.has('admin'),
-                }),
-              )
-            }),
-            on('reset', () => status.clear()),
-          ]}
-        >
-          <FieldGroup>
-            <Field>
-              <FieldLabel for="showcase-invite-name">Name</FieldLabel>
-              <Input id="showcase-invite-name" name="name" required autocomplete="off" placeholder="Ada Lovelace" />
-            </Field>
-            <Field>
-              <FieldLabel for="showcase-invite-email">Email</FieldLabel>
-              <Input
-                id="showcase-invite-email"
-                name="email"
-                type="email"
-                required
-                autocomplete="off"
-                placeholder="ada@northwind.example"
-              />
-            </Field>
-            <Field orientation="horizontal">
-              <Checkbox id="showcase-invite-admin" name="admin" aria-describedby="showcase-invite-admin-hint" />
-              <FieldContent>
-                <FieldLabel for="showcase-invite-admin">Make them an admin</FieldLabel>
-                <FieldDescription id="showcase-invite-admin-hint">
-                  Admins can invite and remove people.
-                </FieldDescription>
-              </FieldContent>
-            </Field>
-          </FieldGroup>
-        </form>
-      </CardContent>
-      <CardFooter>
-        <Button type="submit" form="showcase-invite">
-          Send invite
-        </Button>
-        <Button type="reset" form="showcase-invite" variant="outline">
-          Clear
-        </Button>
-        <p role="status" data-docs-showcase-status="" mix={styles.status}>
-          {status.message}
-        </p>
-      </CardFooter>
-    </Card>
-  )
-}
-
-type Channel = 'email' | 'mobile'
-
-const channels: { value: Channel; title: string; legend: string }[] = [
-  { value: 'email', title: 'Email', legend: 'Email me when' },
-  { value: 'mobile', title: 'Mobile', legend: 'Notify my phone when' },
-]
-
-const topics = [
-  { value: 'mentions', title: 'Someone mentions me' },
-  { value: 'joins', title: 'A teammate joins' },
-  { value: 'summary', title: 'The weekly summary is ready' },
-]
-
-/** The choices of both tabs in one line, such as "On: 2 by email, 1 on mobile." */
-function summarizeNotifications(counts: Record<Channel, number>): string {
-  return `On: ${counts.email} by email, ${counts.mobile} on mobile.`
-}
-
-/** Tabs with a set of checkboxes each. The choices live here, so each tab keeps its own. */
-function NotificationsCard(handle: Handle) {
-  let chosen: Record<Channel, Set<string>> = {
-    email: new Set(['mentions', 'summary']),
-    mobile: new Set(['mentions']),
-  }
-
-  return () => (
-    <Card role="region" aria-labelledby="showcase-notifications-title">
-      <CardHeader>
-        <CardTitle level={3} id="showcase-notifications-title">
-          Notifications
-        </CardTitle>
-        <CardDescription>Choose what reaches you, and where.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Tabs id="showcase-channels" defaultValue="email">
-          <TabsList aria-label="Channel">
-            {channels.map((channel) => (
-              <TabsTrigger key={channel.value} value={channel.value}>
-                {channel.title}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          {channels.map((channel) => (
-            <TabsContent key={channel.value} value={channel.value} tabindex={-1} mix={styles.panel}>
-              <FieldSet>
-                <FieldLegend variant="label">{channel.legend}</FieldLegend>
-                <FieldGroup data-slot="checkbox-group">
-                  {topics.map((topic) => {
-                    let id = `showcase-${channel.value}-${topic.value}`
-                    return (
-                      <Field key={topic.value} orientation="horizontal">
-                        <Checkbox
-                          id={id}
-                          checked={chosen[channel.value].has(topic.value)}
-                          mix={on('change', (event) => {
-                            if (event.currentTarget.checked) chosen[channel.value].add(topic.value)
-                            else chosen[channel.value].delete(topic.value)
-                            void handle.update()
-                          })}
-                        />
-                        <FieldLabel for={id}>{topic.title}</FieldLabel>
-                      </Field>
-                    )
-                  })}
-                </FieldGroup>
-              </FieldSet>
-            </TabsContent>
-          ))}
-        </Tabs>
-      </CardContent>
-      <CardFooter>
-        <p data-docs-showcase-summary="" mix={styles.muted}>
-          {summarizeNotifications({ email: chosen.email.size, mobile: chosen.mobile.size })}
-        </p>
-      </CardFooter>
-    </Card>
-  )
-}
-
-function BoldIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon label={handle.props.label}>
-      <path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z" />
-    </Icon>
-  )
-}
-
-function ItalicIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon label={handle.props.label}>
-      <path d="M11 5h7M6 19h7M14.5 5l-5 14" />
-    </Icon>
-  )
-}
-
-function UnderlineIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon label={handle.props.label}>
-      <path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14" />
-    </Icon>
-  )
-}
-
-const formats = {
-  bold: { label: 'Bold', icon: BoldIcon, style: css({ fontWeight: 700 }) },
-  italic: { label: 'Italic', icon: ItalicIcon, style: css({ fontStyle: 'italic' }) },
-  underline: {
-    label: 'Underline',
-    icon: UnderlineIcon,
-    style: css({ textDecoration: 'underline', textUnderlineOffset: '0.2em' }),
-  },
-}
-
-type Format = keyof typeof formats
-const formatNames = Object.keys(formats) as Format[]
-
-/** Toggles that format a note, so each pressed state shows in the text too. */
-function NoteCard(handle: Handle) {
-  let pressed = new Set<Format>(['bold'])
-
-  return () => (
-    <Card role="region" aria-labelledby="showcase-note-title">
-      <CardHeader>
-        <CardTitle level={3} id="showcase-note-title">
-          Format a note
-        </CardTitle>
-        <CardDescription>Each toggle changes the note below.</CardDescription>
-      </CardHeader>
+    <Card>
       <CardContent mix={styles.stack}>
-        <div
-          role="group"
-          aria-label="Formatting"
-          mix={[
-            styles.toggles,
-            on(toggleChangeType, (event) => {
-              let format = formatNames.find((name) => name === (event.target as HTMLButtonElement).value)
-              if (!format) return
-              if (event.pressed) pressed.add(format)
-              else pressed.delete(format)
-              void handle.update()
-            }),
-          ]}
-        >
-          {formatNames.map((format) => {
-            let FormatIcon = formats[format].icon
-            return (
-              <Toggle
-                key={format}
-                value={format}
-                variant="outline"
-                aria-label={formats[format].label}
-                pressed={pressed.has(format)}
+        <div mix={styles.row}>
+          <Button>
+            Button <ArrowRightIcon data-icon="inline-end" />
+          </Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="outline">Outline</Button>
+        </div>
+        <FieldGroup>
+          <Field>
+            <InputGroup>
+              <InputGroupInput aria-label="Name" autocomplete="off" placeholder="Name" />
+              <InputGroupAddon align="inline-end">
+                <InputGroupText>
+                  <SearchIcon />
+                </InputGroupText>
+              </InputGroupAddon>
+            </InputGroup>
+          </Field>
+          <Field>
+            <Textarea aria-label="Message" placeholder="Message" mix={styles.noResize} />
+          </Field>
+        </FieldGroup>
+        <div mix={styles.row}>
+          <Badge>Badge</Badge>
+          <Badge variant="secondary">Secondary</Badge>
+          <div mix={styles.choices}>
+            <RadioGroup defaultValue="apple" aria-label="Fruit preference">
+              <RadioGroupItem value="apple" aria-label="Apple" />
+              <RadioGroupItem value="banana" aria-label="Banana" />
+            </RadioGroup>
+            <Checkbox defaultChecked aria-label="Enable email alerts" />
+            <Switch defaultChecked aria-label="Enable compact notifications" />
+          </div>
+        </div>
+        <div mix={styles.rowWide}>
+          <AlertDialog>
+            <AlertDialogTrigger mix={buttonVariants({ variant: 'outline' })}>Alert Dialog</AlertDialogTrigger>
+            <AlertDialogContent size="sm">
+              <AlertDialogHeader>
+                <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Do you want to allow the USB accessory to connect to this device and your data?
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Don't allow</AlertDialogCancel>
+                <AlertDialogAction>Allow</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          <ButtonGroup mix={styles.pushEnd}>
+            <Button variant="outline">Button Group</Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label="Open quick actions"
+                mix={buttonVariants({ variant: 'outline', size: 'icon' })}
               >
-                <FormatIcon />
-              </Toggle>
+                <ArrowUpIcon />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" side="top">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+                  <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
+                  <DropdownMenuItem>Mark as Read</DropdownMenuItem>
+                  <DropdownMenuItem>Block User</DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuItem variant="destructive">Delete Conversation</DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </ButtonGroup>
+        </div>
+      </CardContent>
+    </Card>
+  )
+})
+
+type NavIcon = (handle: Handle<{ label?: string }>) => () => RemixNode
+
+interface NavSection {
+  label: string
+  items: { title: string; icon: NavIcon }[]
+}
+
+const navSections: NavSection[] = [
+  {
+    label: 'Planning',
+    items: [
+      { title: 'Documents', icon: FileIcon },
+      { title: 'Budget', icon: WalletIcon },
+      { title: 'Reports', icon: BarsIcon },
+      { title: 'Goals', icon: TargetIcon },
+      { title: 'Calendar', icon: CalendarIcon },
+    ],
+  },
+  {
+    label: 'Support',
+    items: [
+      { title: 'Help Center', icon: QuestionIcon },
+      { title: 'Docs', icon: BookIcon },
+      { title: 'Contact Us', icon: ChatIcon },
+      { title: 'Status', icon: PulseIcon },
+      { title: 'Community', icon: GlobeIcon },
+    ],
+  },
+  {
+    label: 'Overview',
+    items: [
+      { title: 'Analytics', icon: ChartLineIcon },
+      { title: 'Transactions', icon: TransferIcon },
+      { title: 'Investments', icon: TrendIcon },
+      { title: 'Accounts', icon: BankIcon },
+      { title: 'Spending', icon: PieIcon },
+    ],
+  },
+  {
+    label: 'Account',
+    items: [
+      { title: 'Profile', icon: UserIcon },
+      { title: 'Billing', icon: CardIcon },
+      { title: 'Notifications', icon: BellIcon },
+      { title: 'Security', icon: ShieldIcon },
+      { title: 'Appearance', icon: BrushIcon },
+    ],
+  },
+]
+
+/**
+ * Four sidebars in cards, in the order the reference shows them on a wide
+ * screen, two side by side where they fit. Each marks the row last pressed
+ * as current, as an app's navigation would, and starts as the reference does.
+ */
+export const SidebarNav = clientEntry(import.meta.url, function SidebarNav(handle: Handle) {
+  let active: Record<string, string> = { Overview: 'Analytics', Account: 'Billing' }
+
+  return () => (
+    <div mix={styles.sidebars}>
+      {navSections.map((section, index) => (
+        <Card key={section.label} mix={styles.sidebarCard}>
+          <SidebarProvider keyboardShortcut={false} mix={styles.sidebarWrapper}>
+            <Sidebar collapsible="none" mix={styles.sidebar}>
+              <SidebarContent mix={styles.sidebarContent}>
+                <SidebarGroup>
+                  <SidebarGroupLabel id={`showcase-nav-${index}`}>{section.label}</SidebarGroupLabel>
+                  <SidebarGroupContent>
+                    <SidebarMenu aria-labelledby={`showcase-nav-${index}`} mix={styles.sidebarMenu}>
+                      {section.items.map((item) => {
+                        let ItemIcon = item.icon
+                        let current = active[section.label] === item.title
+                        return (
+                          <SidebarMenuItem key={item.title}>
+                            <SidebarMenuButton
+                              isActive={current}
+                              aria-pressed={current ? 'true' : 'false'}
+                              mix={on('click', () => {
+                                active = { ...active, [section.label]: item.title }
+                                void handle.update()
+                              })}
+                            >
+                              <ItemIcon />
+                              <span>{item.title}</span>
+                            </SidebarMenuButton>
+                          </SidebarMenuItem>
+                        )
+                      })}
+                    </SidebarMenu>
+                  </SidebarGroupContent>
+                </SidebarGroup>
+              </SidebarContent>
+            </Sidebar>
+          </SidebarProvider>
+        </Card>
+      ))}
+    </div>
+  )
+})
+
+const paymentActions = [
+  {
+    title: 'Change transfer limit',
+    description: 'Adjust how much you can send from your balance.',
+    icon: SettingsIcon,
+  },
+  { title: 'Scheduled transfers', description: 'Set up a transfer to send at a later date.', icon: CalendarIcon },
+  { title: 'Recurring card payments', description: 'Manage your repeated card transactions.', icon: RepeatIcon },
+]
+
+/**
+ * A breadcrumb with a menu in its middle, and the actions of a payments page,
+ * each of which says where it would lead.
+ */
+export const Payments = clientEntry(import.meta.url, function Payments(handle: Handle<{ home: string }>) {
+  let message = ''
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <Breadcrumb aria-label="Payments breadcrumb">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href={handle.props.home}>Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  aria-label="Account options"
+                  mix={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                >
+                  <EllipsisIcon />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start">
+                  <DropdownMenuGroup>
+                    <DropdownMenuItem>Profile</DropdownMenuItem>
+                    <DropdownMenuItem>Statements</DropdownMenuItem>
+                    <DropdownMenuItem>Documents</DropdownMenuItem>
+                  </DropdownMenuGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Payments</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </CardHeader>
+      <CardContent>
+        <ItemGroup>
+          {paymentActions.map((action) => {
+            let ActionIcon = action.icon
+            return (
+              <div key={action.title} role="listitem">
+                <button
+                  type="button"
+                  mix={[
+                    itemVariants({ variant: 'muted' }),
+                    styles.rowButton,
+                    on('click', () => {
+                      message = `${action.title} opens its own page in an app. This demo stays here.`
+                      void handle.update()
+                    }),
+                  ]}
+                >
+                  <ItemMedia variant="icon">
+                    <ActionIcon />
+                  </ItemMedia>
+                  <ItemContent>
+                    <ItemTitle>{action.title}</ItemTitle>
+                    <ItemDescription>{action.description}</ItemDescription>
+                  </ItemContent>
+                  <span mix={styles.onward}>
+                    <ChevronRightIcon />
+                  </span>
+                </button>
+              </div>
             )
           })}
-        </div>
-        <p data-docs-showcase-note="" mix={[styles.note, ...[...pressed].map((format) => formats[format].style)]}>
-          The standup moves to 10:30 on Thursday.
-        </p>
+        </ItemGroup>
+        <Status message={message} />
       </CardContent>
     </Card>
   )
+})
+
+/**
+ * Lets go of the gallery once it listens, and again when an in-place
+ * navigation brings the server's inert gallery back while it keeps running.
+ * A Ctrl or ⌘ press inside the gallery stays the cards' and the browser's.
+ */
+export const ShowcaseGuard = clientEntry(import.meta.url, function ShowcaseGuard() {
+  let guard = ref((node, signal) => {
+    let root = node.closest<HTMLElement>('[data-docs-showcase]')
+    if (!root) return
+    root.addEventListener('keydown', keepShortcutFromPage, { signal })
+    let release = () => {
+      root.removeAttribute('data-pending')
+      root.querySelector(':scope > [data-docs-showcase-canvas]')?.removeAttribute('inert')
+    }
+    release()
+    let observer = new MutationObserver(release)
+    observer.observe(root, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['inert', 'data-pending'],
+    })
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true })
+  })
+
+  return () => <span hidden data-docs-showcase-guard="" mix={guard} />
+})
+
+/** One cell of a column, named for its card or demo, that rises above the fade while it holds focus. */
+function Cell(handle: Handle<{ name: string; children?: RemixNode }>) {
+  return () => <div data-docs-showcase-cell={handle.props.name}>{handle.props.children}</div>
 }
 
-export const Showcase = clientEntry(import.meta.url, function Showcase(handle: Handle) {
-  let running = false
-  let starting = false
-
-  return () => {
-    // The server and hydration render it inert; it lets go once it listens.
-    if (!starting && typeof document !== 'undefined') {
-      starting = true
-      handle.queueTask(() => {
-        running = true
-        void handle.update()
-      })
-    }
-
-    return (
-      <div
-        data-docs-showcase=""
-        data-pending={running ? undefined : ''}
-        mix={[styles.frame, on('keydown', (event) => keepShortcutFromPage(event))]}
-      >
-        {/* Above the cards, so a reader sees it before trying them. */}
-        {running ? null : <p mix={styles.pendingNote}>The showcase runs with JavaScript.</p>}
-        <div data-docs-showcase-canvas="" inert={running ? undefined : true} mix={styles.grid}>
-          <InviteCard />
-          <NotificationsCard />
-          <NoteCard />
+/**
+ * The gallery: the reference's columns in its order. The first shows at every
+ * width, the fourth from 48rem, the second from 64rem and the third from
+ * 87.5rem, so the visible ones keep the reference's left-to-right order.
+ */
+export function Showcase(handle: Handle<{ home: string }>) {
+  return () => (
+    <section aria-labelledby="showcase-title" data-docs-showcase="" data-pending="">
+      <h2 id="showcase-title" mix={styles.hiddenLabel}>
+        Examples
+      </h2>
+      <p data-docs-showcase-note="" mix={styles.pendingNote}>
+        The examples run with JavaScript.
+      </p>
+      <div data-docs-showcase-fade="top" aria-hidden="true" />
+      <div data-docs-showcase-canvas="" inert>
+        <div data-docs-showcase-column="1">
+          <Cell name="ui-elements">
+            <UiElements />
+          </Cell>
+          <Cell name="sidebar-nav">
+            <SidebarNav />
+          </Cell>
+          <Cell name="savings-targets">
+            <SavingsTargets />
+          </Cell>
+        </div>
+        <div data-docs-showcase-column="2">
+          <Cell name="contribution-history">
+            <ContributionHistory />
+          </Cell>
+          <Cell name="claimable-balance">
+            <ClaimableBalance />
+          </Cell>
+          <Cell name="dividend-income">
+            <DividendIncome />
+          </Cell>
+        </div>
+        <div data-docs-showcase-column="3">
+          <Cell name="new-milestone">
+            <NewMilestone />
+          </Cell>
+          <Cell name="payout-threshold">
+            <PayoutThreshold />
+          </Cell>
+          <Cell name="account-access">
+            <AccountAccess />
+          </Cell>
+        </div>
+        <div data-docs-showcase-column="4">
+          <Cell name="qr-connect">
+            <QrConnect />
+          </Cell>
+          <Cell name="message-scroller">
+            <MessageScrollerDemo />
+          </Cell>
+          <Cell name="payments">
+            <Payments home={handle.props.home} />
+          </Cell>
         </div>
       </div>
-    )
-  }
-})
+      <div data-docs-showcase-fade="bottom" aria-hidden="true" />
+      <ShowcaseGuard />
+    </section>
+  )
+}

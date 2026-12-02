@@ -1,0 +1,811 @@
+// The home gallery's cards, after the cards of shadcn/ui's home page (MIT,
+// Copyright (c) 2023 shadcn; SOURCES.md names the files), with made-up
+// figures, and the icons the gallery draws for RemixCN. A card whose buttons
+// promise an action is a client entry of its own, and each such button shows
+// its result on the page: a status line, a report it opens, a dismissed card
+// with Undo, or the field it needs filled. Nothing leaves the page.
+import { clientEntry, css, on, ref } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
+
+import { Icon } from '../../../../registry/lib/icons.tsx'
+import type { IconProps } from '../../../../registry/lib/icons.tsx'
+import { Badge } from '../../../../registry/ui/badge.tsx'
+import { Button } from '../../../../registry/ui/button.tsx'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '../../../../registry/ui/card.tsx'
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '../../../../registry/ui/field.tsx'
+import { Input } from '../../../../registry/ui/input.tsx'
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemFooter,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+  itemVariants,
+} from '../../../../registry/ui/item.tsx'
+import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
+import { Progress } from '../../../../registry/ui/progress.tsx'
+import { Separator } from '../../../../registry/ui/separator.tsx'
+import { Textarea } from '../../../../registry/ui/textarea.tsx'
+import { visuallyHidden } from '../../../../registry/lib/styles.ts'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` })
+
+const styles = {
+  overline: css({
+    ...text('xs'),
+    fontWeight: 500,
+    letterSpacing: '0.05em',
+    textTransform: 'uppercase',
+    color: 'var(--muted-foreground)',
+  }),
+  figure: css({ ...text('3xl'), fontWeight: 600, fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }),
+  stacked: css({ flexDirection: 'column', alignItems: 'stretch' }),
+  gap1: css({ gap: space(1) }),
+  gap3: css({ gap: space(3) }),
+  spread: css({ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space(2) }),
+  baseline: css({ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: space(2) }),
+  muted: css({ ...text('sm'), color: 'var(--muted-foreground)' }),
+  amount: css({ ...text('sm'), fontWeight: 500, fontVariantNumeric: 'tabular-nums' }),
+  total: css({ ...text('sm'), fontWeight: 600, fontVariantNumeric: 'tabular-nums' }),
+  heading: css({ ...text('base'), fontWeight: 600 }),
+  balance: css({ ...text('4xl'), fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }),
+  pending: css({
+    width: space(2),
+    height: space(2),
+    borderRadius: '9999px',
+    backgroundColor: 'oklch(0.795 0.184 86.047)',
+  }),
+  bottom: css({ display: 'flex', flex: '1 1 auto', flexDirection: 'column', justifyContent: 'flex-end' }),
+  bars: css({ display: 'flex', alignItems: 'flex-end', gap: space(3), width: '100%', height: '12.5rem' }),
+  bar: css({
+    display: 'flex',
+    flex: '1 1 0',
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
+    gap: space(2),
+    height: '100%',
+  }),
+  barFill: css({ minHeight: space(2), borderRadius: 'var(--radius-lg)' }),
+  barLabel: css({ ...text('xs'), textAlign: 'center', color: 'var(--muted-foreground)' }),
+  pair: css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: space(3),
+    width: '100%',
+    '@media (width >= 80rem)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+  }),
+  wideOnly: css({ display: 'none', '@media (width >= 80rem)': { display: 'flex' } }),
+  sparkline: css({
+    display: 'none',
+    alignItems: 'flex-end',
+    gap: space(1),
+    width: space(24),
+    height: space(8),
+    '@media (width >= 48rem)': { display: 'flex' },
+  }),
+  sparkBar: css({
+    flex: '1 1 0',
+    minHeight: space(1),
+    borderStartStartRadius: 'var(--radius-sm)',
+    borderStartEndRadius: 'var(--radius-sm)',
+    backgroundColor: 'var(--chart-2)',
+  }),
+  dismiss: css({ backgroundColor: 'var(--muted)' }),
+  qrFrame: css({
+    padding: space(4),
+    border: '1px solid var(--border)',
+    borderRadius: 'var(--radius-xl)',
+    backgroundColor: 'white',
+  }),
+  qr: css({ display: 'block', width: space(40), height: space(40), color: 'black' }),
+  qrContent: css({ display: 'flex', justifyContent: 'center', paddingBlockStart: space(6) }),
+  centered: css({ textAlign: 'center' }),
+  balanced: css({ textWrap: 'balance' }),
+  half: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space(3) }),
+  footerStack: css({ flexDirection: 'column', alignItems: 'stretch', gap: space(2) }),
+  footerStackWide: css({ flexDirection: 'column', alignItems: 'stretch', gap: space(4) }),
+  full: css({ width: '100%' }),
+  notes: css({ minHeight: '6.25rem' }),
+  danger: css({ color: 'var(--destructive)' }),
+  rowButton: css({ width: '100%', textAlign: 'start', font: 'inherit', cursor: 'pointer' }),
+  onward: css({ width: '1rem', height: '1rem', flexShrink: 0, color: 'var(--muted-foreground)' }),
+  clamp: css({ overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical' }),
+  // Stays in the accessibility tree while empty, so a screen reader announces its first message.
+  status: css({ margin: 0, ...text('sm'), color: 'var(--muted-foreground)', '&:empty': visuallyHidden }),
+  report: css({
+    display: 'grid',
+    gap: space(1),
+    margin: 0,
+    padding: 0,
+    listStyle: 'none',
+    '& > li': { display: 'flex', justifyContent: 'space-between', gap: space(2), ...text('sm') },
+    '& > li:last-child': { paddingBlockStart: space(1), borderBlockStart: '1px solid var(--border)', fontWeight: 600 },
+  }),
+}
+
+/** The line where a card says what its last action did. */
+export function Status(handle: Handle<{ message: string }>) {
+  return () => (
+    <p role="status" data-docs-showcase-status="" mix={styles.status}>
+      {handle.props.message}
+    </p>
+  )
+}
+
+/**
+ * A card's Dismiss button and what it leaves: a line that says the card was
+ * dismissed, with Undo, which brings it back. The dismissed card stays in the
+ * page, hidden, so Undo brings back what the reader chose and typed in it.
+ * Focus follows each step.
+ */
+function dismissible(handle: Handle, title: string) {
+  let dismissed = false
+  let undo: HTMLElement | undefined
+  let dismiss: HTMLElement | undefined
+
+  let toggle = async () => {
+    dismissed = !dismissed
+    await handle.update()
+    ;(dismissed ? undo : dismiss)?.focus()
+  }
+
+  return {
+    Card: (card: RemixNode) => (
+      <>
+        <div hidden={dismissed ? true : undefined}>{card}</div>
+        {dismissed ? (
+          <Card>
+            <CardContent mix={styles.spread}>
+              <span role="status" mix={styles.muted}>
+                {title} dismissed.
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                mix={[ref((node) => void (undo = node as HTMLElement)), on('click', toggle)]}
+              >
+                Undo
+              </Button>
+            </CardContent>
+          </Card>
+        ) : null}
+      </>
+    ),
+    Button: () => (
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label={`Dismiss ${title.toLowerCase()}`}
+        mix={[styles.dismiss, ref((node) => void (dismiss = node as HTMLElement)), on('click', toggle)]}
+      >
+        <CloseIcon />
+      </Button>
+    ),
+  }
+}
+
+/** Reads the fields a card's ref mixins collected, by name. */
+type Fields = Record<string, HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | undefined>
+
+function collect(fields: Fields, name: string) {
+  return ref((node) => void (fields[name] = node as HTMLInputElement))
+}
+
+/** An icon of stroke paths on Icon's 24 by 24 grid. */
+function drawn(paths: string[]) {
+  return function DrawnIcon(handle: Handle<IconProps>) {
+    return () => (
+      <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+        {paths.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </Icon>
+    )
+  }
+}
+
+export const ArrowRightIcon = drawn(['M4.5 12h15M13.5 6l6 6-6 6'])
+export const ArrowUpIcon = drawn(['M12 19.5v-15M6 10.5l6-6 6 6'])
+export const ChartLineIcon = drawn(['M3.5 3.5v17h17', 'm7 15 4-4.5 3 3 5.5-6'])
+export const TransferIcon = drawn(['M4 8.5h15M15.5 5l3.5 3.5-3.5 3.5', 'M20 15.5H5M8.5 12 5 15.5 8.5 19'])
+export const TrendIcon = drawn(['m3.5 17 6-6 4 4 7-7.5', 'M15 7.5h5.5V13'])
+export const BankIcon = drawn(['M3.5 9.5 12 4.5l8.5 5', 'M5 9.5v8M9.5 9.5v8M14.5 9.5v8M19 9.5v8M3.5 20h17'])
+export const PieIcon = drawn(['M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12V3.5Z', 'M15 3.8A8.5 8.5 0 0 1 20.2 9H15V3.8Z'])
+export const FileIcon = drawn(['M6 3.5h8l4 4v13H6v-17Z', 'M14 3.5v4h4'])
+export const WalletIcon = drawn([
+  'M4 7.5a2 2 0 0 1 2-2h12v3',
+  'M4 7.5v10a2 2 0 0 0 2 2h14v-11H6a2 2 0 0 1-2-2Z',
+  'M16 14h.01',
+])
+export const BarsIcon = drawn(['M3.5 20.5h17', 'M6.5 17v-5M11 17V7M15.5 17v-7M20 17V4.5'])
+export const TargetIcon = drawn([
+  'M12 20.5a8.5 8.5 0 1 1 0-17 8.5 8.5 0 0 1 0 17Z',
+  'M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z',
+  'M12 12h.01',
+])
+export const CalendarIcon = drawn(['M4.5 6h15v14h-15V6Z', 'M4.5 10.5h15M8.5 3.5v4M15.5 3.5v4'])
+export const QuestionIcon = drawn([
+  'M12 20.5a8.5 8.5 0 1 0-7.5-4.5L3.5 20.5l4.5-1a8.5 8.5 0 0 0 4 1Z',
+  'M9.8 9.5a2.3 2.3 0 0 1 4.4.8c0 1.6-2.2 1.9-2.2 3.2M12 16.5h.01',
+])
+export const BookIcon = drawn([
+  'M3.5 5.5c3-1 6-1 8.5 1v13c-2.5-2-5.5-2-8.5-1v-13Z',
+  'M20.5 5.5c-3-1-6-1-8.5 1v13c2.5-2 5.5-2 8.5-1v-13Z',
+])
+export const ChatIcon = drawn(['M12 20.5a8.5 8.5 0 1 0-7.5-4.5L3.5 20.5l4.5-1a8.5 8.5 0 0 0 4 1Z'])
+export const PulseIcon = drawn(['M3.5 12h4l2.5-6 4 12 2.5-6h4'])
+export const GlobeIcon = drawn([
+  'M12 20.5a8.5 8.5 0 1 1 0-17 8.5 8.5 0 0 1 0 17Z',
+  'M3.5 12h17M12 3.5c2.5 2.5 3.5 5.3 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.3-3.5-8.5s1-6 3.5-8.5Z',
+])
+export const UserIcon = drawn(['M12 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z', 'M4.5 20.5a7.5 7.5 0 0 1 15 0'])
+export const CardIcon = drawn(['M3 5.5h18v13H3v-13Z', 'M3 10h18M7 15h3'])
+export const BellIcon = drawn(['M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z', 'M10 20.5a2.2 2.2 0 0 0 4 0'])
+export const ShieldIcon = drawn(['M12 3.5 19.5 6v5.5c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6L12 3.5Z'])
+export const BrushIcon = drawn([
+  'M19.5 4.5c-3 1-6.5 4.2-8.5 7l1.5 1.5c2.8-2 6-5.5 7-8.5Z',
+  'M10.5 12.5c-2.5 0-4 1.5-4 4 0 1.5-1 2.5-2.5 3 3.5 1 7.5 0 8-3.5',
+])
+export const SettingsIcon = drawn([
+  'M12 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z',
+  'M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1',
+])
+export const RepeatIcon = drawn([
+  'M4.5 11V9.5a3 3 0 0 1 3-3h12M16 3l3.5 3.5L16 10',
+  'M19.5 13v1.5a3 3 0 0 1-3 3h-12M8 21l-3.5-3.5L8 14',
+])
+export const LockIcon = drawn(['M5 10.5h14v10H5v-10Z', 'M8 10.5V7.5a4 4 0 0 1 8 0v3'])
+export const AlertIcon = drawn(['M12 20.5a8.5 8.5 0 1 1 0-17 8.5 8.5 0 0 1 0 17Z', 'M12 7.5v5.5M12 16.5h.01'])
+export const CloseIcon = drawn(['M6 6l12 12M18 6 6 18'])
+export const ChevronRightIcon = drawn(['m9.5 6 6 6-6 6'])
+
+// A QR code of https://remixcn.com/, from qrencode at level M without a margin.
+const qrCells = [
+  '1111111001100100101111111',
+  '1000001001100111101000001',
+  '1011101010100010001011101',
+  '1011101010110111001011101',
+  '1011101010000100101011101',
+  '1000001010100011001000001',
+  '1111111010101010101111111',
+  '0000000010100010100000000',
+  '1011111000111100001111100',
+  '0110010110011100000100010',
+  '1101011111000111011011011',
+  '0100110110111010111000001',
+  '1010101110000000011110111',
+  '1011110110101100100101010',
+  '1010101001100111110111011',
+  '1000110110001100011110001',
+  '1011011011101011111110100',
+  '0000000010100001100011000',
+  '1111111000011000101010111',
+  '1000001011110010100011001',
+  '1011101011110001111110111',
+  '1011101011101111011011111',
+  '1011101011100111100001101',
+  '1000001001001100100111001',
+  '1111111010001010011111111',
+]
+
+const qrPath = qrCells
+  .flatMap((row, y) => [...row].map((cell, x) => (cell === '1' ? `M${x} ${y}h1v1h-1z` : '')))
+  .join('')
+
+export function SavingsTargets() {
+  let targets = [
+    { name: 'Retirement', goal: '$420,000', value: 65, saved: '$273,000' },
+    { name: 'Real Estate', goal: '$85,000', value: 32, saved: '$27,200' },
+  ]
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={3}>Savings Targets</CardTitle>
+        <CardDescription>
+          Active milestones for this year across your portfolio. Monitor how close you are to each savings goal.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ItemGroup mix={styles.gap3}>
+          {targets.map((target) => (
+            <Item key={target.name} variant="muted" mix={styles.stacked}>
+              <ItemContent mix={styles.gap3}>
+                <ItemDescription mix={styles.overline}>{target.name}</ItemDescription>
+                <span mix={styles.figure}>{target.goal}</span>
+                <Progress value={target.value} aria-label={`${target.name} savings progress`} />
+              </ItemContent>
+              <ItemFooter>
+                <span mix={styles.muted}>{target.value}% achieved</span>
+                <span mix={styles.amount}>{target.saved}</span>
+              </ItemFooter>
+            </Item>
+          ))}
+        </ItemGroup>
+      </CardContent>
+      <CardFooter>
+        <CardDescription mix={styles.centered}>You have not met your targets for this year.</CardDescription>
+      </CardFooter>
+    </Card>
+  )
+}
+
+const contributions = [
+  { month: 'Jan', name: 'January', amount: 1200 },
+  { month: 'Feb', name: 'February', amount: 1800 },
+  { month: 'Mar', name: 'March', amount: 1400 },
+  { month: 'Apr', name: 'April', amount: 2200 },
+  { month: 'May', name: 'May', amount: 1600 },
+  { month: 'Jun', name: 'June', amount: 2600 },
+]
+
+const barColors = [
+  'var(--chart-1)',
+  'var(--chart-2)',
+  'var(--chart-3)',
+  'var(--chart-4)',
+  'var(--chart-5)',
+  'var(--chart-2)',
+]
+
+const dollars = (value: number) => `$${value.toLocaleString('en-US')}`
+
+/** Six months of bars, whose View Full Report lists each month's amount and their total. */
+export const ContributionHistory = clientEntry(import.meta.url, function ContributionHistory(handle: Handle) {
+  let most = Math.max(...contributions.map((item) => item.amount))
+  let total = contributions.reduce((sum, item) => sum + item.amount, 0)
+  let report = false
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={3}>Contribution History</CardTitle>
+        <CardDescription>Last 6 months of activity</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div role="img" aria-label="Last 6 months of contribution activity" mix={styles.bars}>
+          {contributions.map((item, index) => (
+            <div key={item.month} mix={styles.bar}>
+              <div
+                mix={[
+                  styles.barFill,
+                  css({ height: `${(item.amount / most) * 100}%`, backgroundColor: barColors[index] }),
+                ]}
+              />
+              <span mix={styles.barLabel}>{item.month}</span>
+            </div>
+          ))}
+        </div>
+      </CardContent>
+      {report ? (
+        <CardContent>
+          <ul id="showcase-contribution-report" aria-label="Contributions by month" mix={styles.report}>
+            {contributions.map((item) => (
+              <li key={item.month}>
+                <span>{item.name}</span>
+                <span>{dollars(item.amount)}</span>
+              </li>
+            ))}
+            <li>
+              <span>Total</span>
+              <span>{dollars(total)}</span>
+            </li>
+          </ul>
+        </CardContent>
+      ) : null}
+      <CardContent>
+        <div mix={styles.pair}>
+          <Item variant="muted" mix={styles.stacked}>
+            <ItemContent mix={styles.gap1}>
+              <ItemDescription mix={styles.overline}>Upcoming</ItemDescription>
+              <span mix={styles.heading}>July</span>
+              <span mix={styles.muted}>Scheduled</span>
+            </ItemContent>
+          </Item>
+          <Item variant="muted" mix={[styles.stacked, styles.wideOnly]}>
+            <ItemContent mix={styles.gap1}>
+              <ItemDescription mix={styles.overline}>Savings Plan</ItemDescription>
+              <span mix={styles.heading}>Accelerated</span>
+              <span mix={styles.muted}>Recurring</span>
+            </ItemContent>
+          </Item>
+        </div>
+      </CardContent>
+      <CardFooter>
+        <Button
+          aria-expanded={report ? 'true' : 'false'}
+          aria-controls={report ? 'showcase-contribution-report' : undefined}
+          mix={[
+            styles.full,
+            on('click', () => {
+              report = !report
+              void handle.update()
+            }),
+          ]}
+        >
+          {report ? 'Hide Full Report' : 'View Full Report'}
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+})
+
+const usd = (value: number) => value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+export function ClaimableBalance() {
+  let royalties = 1842.5
+  let fee = 36.85
+  let total = royalties - fee
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardDescription>Claimable Balance</CardDescription>
+        <CardTitle level={3} mix={styles.balance}>
+          ${usd(total)}
+        </CardTitle>
+        <Badge variant="outline">
+          <span aria-hidden="true" mix={styles.pending} />
+          Pending Setup
+        </Badge>
+      </CardHeader>
+      <CardContent mix={styles.bottom}>
+        <Item variant="muted" mix={styles.stacked}>
+          <ItemContent mix={styles.gap3}>
+            <div mix={styles.spread}>
+              <span mix={styles.muted}>Net Royalties</span>
+              <span mix={styles.amount}>${usd(royalties)}</span>
+            </div>
+            <div mix={styles.spread}>
+              <span mix={styles.muted}>Processing Fee</span>
+              <span mix={styles.amount}>-${usd(fee)}</span>
+            </div>
+            <Separator decorative />
+            <div mix={styles.spread}>
+              <span mix={styles.muted}>Total Ready to Claim</span>
+              <span mix={styles.total}>${usd(total)} USD</span>
+            </div>
+          </ItemContent>
+        </Item>
+      </CardContent>
+      <CardFooter>
+        <CardDescription>
+          Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the
+          15th of each month.
+        </CardDescription>
+      </CardFooter>
+    </Card>
+  )
+}
+
+const holdings = [
+  { name: 'Northwind Energy', shares: '120 shares', data: [0.42, 0.44, 0.47, 0.51] },
+  { name: 'Contoso Rail', shares: '80 shares', data: [0.3, 0.28, 0.33, 0.36] },
+  { name: 'Fabrikam Foods', shares: '45 shares', data: [0.61, 0.66, 0.64, 0.7] },
+]
+
+/** Three holdings with their quarters' dividends, which the reader can dismiss and bring back. */
+export const DividendIncome = clientEntry(import.meta.url, function DividendIncome(handle: Handle) {
+  let dismiss = dismissible(handle, 'Dividend income')
+
+  return () =>
+    dismiss.Card(
+      <Card>
+        <CardHeader>
+          <CardTitle level={3}>Q2 Dividend Income</CardTitle>
+          <CardDescription>Quarterly dividend payouts across your portfolio holdings.</CardDescription>
+          <CardAction>{dismiss.Button()}</CardAction>
+        </CardHeader>
+        <CardContent>
+          <ItemGroup>
+            {holdings.map((holding) => {
+              let most = Math.max(...holding.data)
+              return (
+                <Item key={holding.name} variant="muted">
+                  <ItemContent>
+                    <ItemTitle>{holding.name}</ItemTitle>
+                    <ItemDescription>{holding.shares}</ItemDescription>
+                  </ItemContent>
+                  <div role="img" aria-label={`${holding.name} quarterly dividends`} mix={styles.sparkline}>
+                    {holding.data.map((value, index) => (
+                      <div key={index} mix={[styles.sparkBar, css({ height: `${(value / most) * 100}%` })]} />
+                    ))}
+                  </div>
+                </Item>
+              )
+            })}
+          </ItemGroup>
+        </CardContent>
+      </Card>,
+    )
+})
+
+/** A goal's name, amount and date. Create Goal asks for a name, then says what it created; Cancel resets the fields. */
+export const NewMilestone = clientEntry(import.meta.url, function NewMilestone(handle: Handle) {
+  let fields: Fields = {}
+  let missingName = false
+  let message = ''
+
+  let create = async () => {
+    let name = fields.name?.value.trim() ?? ''
+    missingName = name === ''
+    message = missingName
+      ? ''
+      : `Created \u201c${name}\u201d: ${fields.amount?.value} by ${fields.date?.value}. Nothing left this page.`
+    await handle.update()
+    if (missingName) fields.name?.focus()
+  }
+
+  let cancel = () => {
+    for (let field of Object.values(fields)) if (field instanceof HTMLInputElement) field.value = field.defaultValue
+    missingName = false
+    message = 'Cancelled. Nothing was saved.'
+    void handle.update()
+  }
+
+  let typed = on<HTMLInputElement>('input', () => {
+    if (!missingName) return
+    missingName = false
+    void handle.update()
+  })
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={3}>Set a new milestone</CardTitle>
+        <CardDescription>Define your financial target and we'll help you pace your savings.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <FieldGroup>
+          <Field invalid={missingName}>
+            <FieldLabel for="showcase-goal-name">Goal Name</FieldLabel>
+            <Input
+              id="showcase-goal-name"
+              autocomplete="off"
+              placeholder="e.g. New Car, Home Downpayment"
+              aria-invalid={missingName ? 'true' : undefined}
+              aria-describedby={missingName ? 'showcase-goal-name-error' : undefined}
+              mix={[collect(fields, 'name'), typed]}
+            />
+            {missingName ? <FieldError id="showcase-goal-name-error">Enter a name for the goal.</FieldError> : null}
+          </Field>
+          <div mix={styles.half}>
+            <Field>
+              <FieldLabel for="showcase-target-amount">Target Amount</FieldLabel>
+              <Input
+                id="showcase-target-amount"
+                autocomplete="off"
+                defaultValue="$15,000"
+                mix={collect(fields, 'amount')}
+              />
+            </Field>
+            <Field>
+              <FieldLabel for="showcase-target-date">Target Date</FieldLabel>
+              <Input
+                id="showcase-target-date"
+                autocomplete="off"
+                defaultValue="Dec 2027"
+                mix={collect(fields, 'date')}
+              />
+            </Field>
+          </div>
+        </FieldGroup>
+      </CardContent>
+      <CardFooter mix={styles.footerStack}>
+        <Button mix={[styles.full, on('click', create)]}>Create Goal</Button>
+        <Button variant="outline" mix={[styles.full, on('click', cancel)]}>
+          Cancel
+        </Button>
+        <Status message={message} />
+      </CardFooter>
+    </Card>
+  )
+})
+
+/** The currency and minimum of a payout, which Save Threshold confirms, and which the reader can dismiss. */
+export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThreshold(handle: Handle) {
+  let dismiss = dismissible(handle, 'Payout threshold')
+  let fields: Fields = {}
+  let message = ''
+
+  let save = () => {
+    let currency = fields.currency instanceof HTMLSelectElement ? fields.currency.selectedOptions[0]?.text : ''
+    message = `Saved: payouts start at $2,500.00, in ${currency}. Nothing left this page.`
+    void handle.update()
+  }
+
+  return () =>
+    dismiss.Card(
+      <Card>
+        <CardHeader>
+          <CardTitle level={3}>Payout Threshold</CardTitle>
+          <CardDescription>Set the minimum balance required before a payout is triggered.</CardDescription>
+          <CardAction>{dismiss.Button()}</CardAction>
+        </CardHeader>
+        <CardContent>
+          <FieldGroup>
+            <Field>
+              <FieldLabel for="showcase-currency">Preferred Currency</FieldLabel>
+              <NativeSelect
+                id="showcase-currency"
+                defaultValue="usd"
+                mix={[styles.full, ref((node) => void (fields.currency = node.querySelector('select') ?? undefined))]}
+              >
+                <NativeSelectOption value="usd">USD (US Dollar)</NativeSelectOption>
+                <NativeSelectOption value="eur">EUR (Euro)</NativeSelectOption>
+                <NativeSelectOption value="chf">CHF (Swiss Franc)</NativeSelectOption>
+              </NativeSelect>
+            </Field>
+            <Field>
+              <div mix={styles.baseline}>
+                <FieldLabel id="showcase-payout-label">Minimum Payout Amount</FieldLabel>
+                <span mix={css({ ...text('2xl'), fontWeight: 600, fontVariantNumeric: 'tabular-nums' })}>
+                  $2,500.00
+                </span>
+              </div>
+              <Progress
+                value={25}
+                aria-labelledby="showcase-payout-label"
+                getAriaValueText={() => '$2,500 of $10,000'}
+              />
+              <div mix={styles.spread}>
+                <FieldDescription>$50 (MIN)</FieldDescription>
+                <FieldDescription>$10,000 (MAX)</FieldDescription>
+              </div>
+            </Field>
+            <Field>
+              <FieldLabel for="showcase-payout-notes">Notes</FieldLabel>
+              <Textarea
+                id="showcase-payout-notes"
+                placeholder="Add any notes for this payout configuration..."
+                mix={styles.notes}
+              />
+            </Field>
+          </FieldGroup>
+        </CardContent>
+        <CardFooter mix={styles.footerStack}>
+          <Button mix={[styles.full, on('click', save)]}>Save Threshold</Button>
+          <Status message={message} />
+        </CardFooter>
+      </Card>,
+    )
+})
+
+type AccessField = 'email' | 'password'
+
+const accessErrors: Record<AccessField, string> = {
+  email: 'Enter an email address, such as name@example.com.',
+  password: 'Enter your current password.',
+}
+
+/**
+ * An email and a password, which Update Security asks for before it says it
+ * updated them, and a Danger Zone row that says where it would lead.
+ */
+export const AccountAccess = clientEntry(import.meta.url, function AccountAccess(handle: Handle) {
+  let fields: Fields = {}
+  let invalid: Partial<Record<AccessField, boolean>> = {}
+  let message = ''
+
+  let update = async () => {
+    let email = fields.email
+    invalid = {
+      email: !(email instanceof HTMLInputElement) || email.value.trim() === '' || !email.validity.valid,
+      password: (fields.password?.value ?? '') === '',
+    }
+    let first = (['email', 'password'] as const).find((name) => invalid[name])
+    message = first ? '' : `Security updated for ${email?.value.trim()}. Nothing left this page.`
+    if (!first && fields.password) fields.password.value = ''
+    await handle.update()
+    if (first) fields[first]?.focus()
+  }
+
+  let typed = (name: AccessField) =>
+    on<HTMLInputElement>('input', () => {
+      if (!invalid[name]) return
+      invalid = { ...invalid, [name]: false }
+      void handle.update()
+    })
+
+  let described = (name: AccessField) =>
+    invalid[name] ? { 'aria-invalid': 'true' as const, 'aria-describedby': `showcase-${name}-error` } : {}
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={3}>Account Access</CardTitle>
+        <CardDescription>Update your credentials or re-authenticate.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <FieldGroup>
+          {(
+            [
+              ['email', 'Email Address', 'email', 'artist@studio.example'],
+              ['password', 'Current Password', 'password', '\u2022'.repeat(16)],
+            ] as const
+          ).map(([name, label, type, placeholder]) => (
+            <Field key={name} invalid={invalid[name] === true}>
+              <FieldLabel for={`showcase-${name}`}>{label}</FieldLabel>
+              <Input
+                id={`showcase-${name}`}
+                type={type}
+                autocomplete="off"
+                placeholder={placeholder}
+                {...described(name)}
+                mix={[collect(fields, name), typed(name)]}
+              />
+              {invalid[name] ? <FieldError id={`showcase-${name}-error`}>{accessErrors[name]}</FieldError> : null}
+            </Field>
+          ))}
+        </FieldGroup>
+      </CardContent>
+      <CardFooter mix={styles.footerStackWide}>
+        <Button mix={[styles.full, on('click', update)]}>
+          <LockIcon data-icon="inline-start" />
+          Update Security
+        </Button>
+        <button
+          type="button"
+          mix={[
+            itemVariants({ variant: 'muted' }),
+            styles.rowButton,
+            on('click', () => {
+              message = 'Danger Zone opens the archive settings in an app. Nothing was archived.'
+              void handle.update()
+            }),
+          ]}
+        >
+          <ItemMedia variant="icon" mix={styles.danger}>
+            <AlertIcon />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Danger Zone</ItemTitle>
+            <ItemDescription mix={styles.clamp}>Archive account and remove catalog</ItemDescription>
+          </ItemContent>
+          <span mix={styles.onward}>
+            <ChevronRightIcon />
+          </span>
+        </button>
+        <Status message={message} />
+      </CardFooter>
+    </Card>
+  )
+})
+
+export function QrConnect() {
+  return () => (
+    <Card>
+      <CardContent mix={styles.qrContent}>
+        <div mix={styles.qrFrame}>
+          <svg
+            viewBox="0 0 25 25"
+            role="img"
+            aria-label="QR code of remixcn.com"
+            shape-rendering="crispEdges"
+            mix={styles.qr}
+          >
+            <rect width="25" height="25" fill="white" />
+            <path d={qrPath} fill="currentColor" />
+          </svg>
+        </div>
+      </CardContent>
+      <CardHeader mix={styles.centered}>
+        <CardTitle level={3}>Scan to open RemixCN on your phone</CardTitle>
+        <CardDescription mix={styles.balanced}>
+          The code links to remixcn.com, so you can try the components on a small screen.
+        </CardDescription>
+      </CardHeader>
+    </Card>
+  )
+}

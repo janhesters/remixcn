@@ -58,6 +58,8 @@ export interface DocsChromeProps {
   /** The URL of the search's article index. */
   searchIndex: string
   repository: string
+  /** Whether the sidebar shows beside the page on a wide screen (defaults to `true`). A landing page leaves it out. */
+  sidebar?: boolean
 }
 
 /** Where the sidebar shows beside the page, and the Menu button hides. */
@@ -326,7 +328,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
   }
 
   return () => {
-    let { current, navigation, links, repository, search, searchIndex } = handle.props
+    let { current, navigation, links, repository, search, searchIndex, sidebar = true } = handle.props
 
     return (
       <SidebarProvider data-docs-chrome="" keyboardShortcut={false}>
@@ -362,7 +364,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
             <ThemeToggle />
           </div>
         </header>
-        <DocsSidebar current={current} navigation={navigation} />
+        {sidebar ? <DocsSidebar current={current} navigation={navigation} /> : null}
       </SidebarProvider>
     )
   }

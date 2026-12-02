@@ -1,7 +1,8 @@
 // Captures the static site in headless Chromium for UI reviews: the home page
-// whole on a wide and a narrow screen in both themes, its showcase after use,
-// a refused copy, the home page without JavaScript and at 320px with text at
-// 200%, then the Button page on a wide and a narrow screen in both themes,
+// whole on a wide and a narrow screen in both themes and with its gallery's
+// four columns, the gallery's alert dialog and quick actions open, the cards'
+// results after their actions, a card that holds focus above the fade, the home page without JavaScript and at
+// 320px with text at 200%, then the Button page on a wide and a narrow screen in both themes,
 // the Accordion lead with an item open in both themes and widths, a theme the
 // reader picked, the search open, with article results in both
 // themes and on a narrow screen through /, an example after a
@@ -223,23 +224,41 @@ function searchFor(text: string) {
 
 const search = searchFor('but')
 
-/** Sends the invite, picks a tab and changes its choices, and presses a toggle, with made-up details. */
-async function useShowcase(page: Page) {
-  let invite = page.getByRole('region', { name: 'Invite a teammate', exact: true })
-  await invite.getByLabel('Name', { exact: true }).fill('Ada Lovelace')
-  await invite.getByLabel('Email', { exact: true }).fill('ada@northwind.example')
-  await invite.getByLabel('Make them an admin').check()
-  await invite.getByRole('button', { name: 'Send invite' }).click()
-  await invite.getByRole('status').filter({ hasText: 'Nothing was sent.' }).waitFor()
-  let notifications = page.getByRole('region', { name: 'Notifications', exact: true })
-  await notifications.getByRole('tab', { name: 'Mobile' }).click()
-  await notifications.getByLabel('A teammate joins').check()
-  await page.getByRole('region', { name: 'Format a note', exact: true }).getByRole('button', { name: 'Italic' }).click()
-  await page.evaluate(() => document.querySelector('#try-them')?.scrollIntoView())
+/** Opens the gallery's alert dialog. */
+async function openAlertDialog(page: Page) {
+  await page.locator('[data-docs-showcase]').getByRole('button', { name: 'Alert Dialog' }).click()
+  await page.getByRole('alertdialog').waitFor()
+}
+
+/** Opens the gallery's quick actions with the keyboard. */
+async function openQuickActions(page: Page) {
+  await page.locator('[data-docs-showcase]').getByRole('button', { name: 'Open quick actions' }).focus()
+  await page.keyboard.press('Enter')
+  await page.getByRole('menu').waitFor()
+}
+
+/** Tabs to the last payments row, which sits under the fade until it holds focus. */
+async function focusUnderFade(page: Page) {
+  let payments = page.locator('[data-docs-showcase-cell="payments"]')
+  await payments.getByRole('button', { name: /Scheduled transfers/ }).focus()
+  await page.keyboard.press('Tab')
+  await payments.evaluate((element) => element.scrollIntoView({ block: 'end' }))
+}
+
+/** Uses the cards' actions at 1440px: the report open, a goal created, a threshold saved and the account's fields asked for. */
+async function useCards(page: Page) {
+  let cell = (name: string) => page.locator(`[data-docs-showcase-cell="${name}"]`)
+  await cell('contribution-history').getByRole('button', { name: 'View Full Report' }).click()
+  await cell('new-milestone').getByLabel('Goal Name').fill('New Car')
+  await cell('new-milestone').getByRole('button', { name: 'Create Goal' }).click()
+  await cell('payout-threshold').getByRole('button', { name: 'Save Threshold' }).click()
+  await cell('account-access').getByRole('button', { name: 'Update Security' }).click()
+  await cell('account-access').getByRole('alert').nth(1).waitFor()
+  await page.evaluate(() => document.querySelector('[data-docs-showcase]')?.scrollIntoView())
 }
 
 async function showShowcase(page: Page) {
-  await page.evaluate(() => document.querySelector('#try-them')?.scrollIntoView())
+  await page.evaluate(() => document.querySelector('[data-docs-showcase]')?.scrollIntoView())
 }
 
 const shots: Shot[] = [
@@ -247,19 +266,19 @@ const shots: Shot[] = [
   { name: 'home-desktop-dark', path: href(), width: desktop, colorScheme: 'dark', fullPage: true },
   { name: 'home-narrow-light', path: href(), width: narrow, colorScheme: 'light', fullPage: true },
   { name: 'home-narrow-dark', path: href(), width: narrow, colorScheme: 'dark', fullPage: true },
-  { name: 'home-showcase-used-light', path: href(), width: desktop, colorScheme: 'light', prepare: useShowcase },
-  { name: 'home-showcase-used-narrow-dark', path: href(), width: narrow, colorScheme: 'dark', prepare: useShowcase },
+  { name: 'home-wider-light', path: href(), width: 1440, colorScheme: 'light', fullPage: true },
+  { name: 'home-alert-dialog-light', path: href(), width: desktop, colorScheme: 'light', prepare: openAlertDialog },
+  { name: 'home-quick-actions-dark', path: href(), width: desktop, colorScheme: 'dark', prepare: openQuickActions },
   {
-    name: 'home-copy-refused-light',
+    name: 'home-card-results-light',
     path: href(),
-    width: desktop,
+    width: 1440,
     colorScheme: 'light',
-    refuseCopy: true,
-    async prepare(page) {
-      await page.getByRole('button', { name: 'Copy the setup commands' }).click()
-      await page.getByRole('status').filter({ hasText: "Couldn't copy the setup commands" }).waitFor()
-    },
+    fullPage: true,
+    prepare: useCards,
   },
+  { name: 'home-focus-under-fade-light', path: href(), width: desktop, colorScheme: 'light', prepare: focusUnderFade },
+  { name: 'home-gallery-narrow-dark', path: href(), width: narrow, colorScheme: 'dark', prepare: showShowcase },
   {
     name: 'home-without-javascript-narrow-light',
     path: href(),

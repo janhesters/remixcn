@@ -378,14 +378,155 @@
     max-width: none;
   }
 
-  /* A landing page's own sections, with more room between them. */
+  /* A landing page takes the whole width, and its sections lay themselves out. */
   [data-docs-landing] {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /*
+   * The home page's examples gallery, after shadcn/ui's cards demo: a muted
+   * panel, the page's own background in the dark theme, whose columns run to
+   * its bottom edge. A wash of the page's background fades into it at the
+   * top in the light theme, and its bottom fades into the page above the
+   * footer's line. The bottom fade lets pointers through, and a card that
+   * holds focus rises above it, so nothing focus reaches stays faded.
+   */
+  [data-docs-showcase] {
+    --docs-showcase-gap: calc(var(--spacing) * 4);
+    --docs-showcase-padding: calc(var(--spacing) * 4);
+    --docs-showcase-panel: light-dark(var(--muted), var(--background));
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: var(--docs-showcase-padding) var(--docs-showcase-padding) 0;
+    background-color: var(--docs-showcase-panel);
+  }
+
+  [data-docs-showcase-fade] {
+    position: absolute;
+    inset-inline: 0;
+    pointer-events: none;
+  }
+
+  [data-docs-showcase-fade="top"] {
+    inset-block-start: 0;
+    z-index: 0;
+    height: 30rem;
+    background: linear-gradient(to bottom, var(--background), var(--docs-showcase-panel), transparent);
+  }
+
+  [data-docs-showcase-fade="bottom"] {
+    inset-block-end: 0;
+    z-index: 1;
+    height: 12rem;
+    background: linear-gradient(
+      to top,
+      var(--background),
+      color-mix(in oklab, var(--docs-showcase-panel) 80%, transparent),
+      transparent
+    );
+  }
+
+  [data-docs-showcase-canvas] {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: calc(var(--spacing) * 20);
-    max-width: 72rem;
+    gap: var(--docs-showcase-gap);
+    width: 100%;
     margin-inline: auto;
-    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 6) calc(var(--spacing) * 20);
+  }
+
+  [data-docs-showcase-column] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--docs-showcase-gap);
+    min-width: 0;
+  }
+
+  [data-docs-showcase-column="2"],
+  [data-docs-showcase-column="3"],
+  [data-docs-showcase-column="4"] {
+    display: none;
+  }
+
+  [data-docs-showcase-cell] {
+    position: relative;
+    min-width: 0;
+  }
+
+  [data-docs-showcase-cell]:focus-within {
+    z-index: 2;
+  }
+
+  /* The first card's two radios sit side by side, as in the reference. */
+  [data-docs-showcase] [role="radiogroup"] {
+    display: flex;
+    width: auto;
+  }
+
+  @media (width >= 48rem) {
+    [data-docs-showcase] {
+      --docs-showcase-gap: calc(var(--spacing) * 8);
+      --docs-showcase-padding: calc(var(--spacing) * 12);
+    }
+
+    [data-docs-showcase-canvas] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 48rem;
+    }
+
+    [data-docs-showcase-column="4"] {
+      display: flex;
+    }
+  }
+
+  @media (width >= 64rem) {
+    [data-docs-showcase] {
+      --docs-showcase-gap: calc(var(--spacing) * 6);
+      --docs-showcase-padding: calc(var(--spacing) * 6);
+    }
+
+    [data-docs-showcase-fade="bottom"] {
+      height: 20rem;
+    }
+
+    [data-docs-showcase-canvas] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: none;
+    }
+
+    [data-docs-showcase-column="2"] {
+      display: flex;
+    }
+  }
+
+  @media (width >= 80rem) {
+    [data-docs-showcase-fade="bottom"] {
+      height: 16rem;
+    }
+
+    [data-docs-showcase-canvas] {
+      max-width: 100rem;
+    }
+  }
+
+  @media (width >= 87.5rem) {
+    [data-docs-showcase-canvas] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    [data-docs-showcase-column="3"] {
+      display: flex;
+    }
+  }
+
+  @media (width >= 96rem) {
+    [data-docs-showcase-canvas] {
+      max-width: 118.75rem;
+    }
   }
 
   [data-docs-content] {
@@ -540,14 +681,6 @@
 
   /* Narrow screens leave out the search button and the breadcrumbs. Ctrl+K and ⌘K still open the search. */
   @media (width < 48rem) {
-    [data-docs-landing] {
-      padding-inline: calc(var(--spacing) * 4);
-    }
-
-    [data-docs-landing] {
-      gap: calc(var(--spacing) * 14);
-    }
-
     [data-docs-header] [data-docs-search-trigger],
     [data-docs-search-separator],
     [data-docs-page] > header [data-slot="breadcrumb"] {
@@ -586,6 +719,11 @@
 
     [data-docs-body] {
       flex-basis: 0%;
+    }
+
+    /* Without a sidebar, the page takes the row below the header to itself. */
+    [data-docs-layout-landing] > [data-docs-body] {
+      flex-basis: 100%;
     }
 
     [data-docs-menu-trigger] {
