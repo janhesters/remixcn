@@ -1,7 +1,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { contrastRatio, parseColor } from './color.ts'
+import { contrastRatio, paintedContrast, parseColor } from './color.ts'
 
 function assertClose(actual: number, expected: number, message?: string) {
   assert.ok(Math.abs(actual - expected) < 0.005, `${message ?? ''} expected ${expected}, got ${actual}`)
@@ -46,5 +46,33 @@ describe('contrastRatio', () => {
   it('blends a translucent foreground over the background first', () => {
     assertClose(contrastRatio(parseColor('oklch(1 0 0 / 0%)'), black), 1)
     assertClose(contrastRatio(parseColor('oklch(1 0 0 / 100%)'), black), 21)
+  })
+})
+
+describe('paintedContrast', () => {
+  let white = parseColor('oklch(1 0 0)')
+  let black = parseColor('oklch(0 0 0)')
+
+  it('keeps colors that are whole bytes as they are', () => {
+    assertClose(paintedContrast(black, white), 21)
+    assertClose(paintedContrast(white, black), 21)
+  })
+
+  it('takes the worst byte on each side, at or below the contrast Chromium paints', () => {
+    let text = parseColor('oklch(0.243 0.019 200.873)')
+    let fill = parseColor('oklch(0.609 0.126 221.723)')
+    let chromium = contrastRatio(
+      { r: 21 / 255, g: 35 / 255, b: 36 / 255, alpha: 1 },
+      { r: 0, g: 146 / 255, b: 184 / 255, alpha: 1 },
+    )
+
+    assert.ok(contrastRatio(text, fill) > 4.5)
+    assertClose(chromium, 4.472)
+    assert.ok(paintedContrast(text, fill) <= chromium)
+    assert.ok(paintedContrast(fill, text) <= chromium)
+  })
+
+  it('blends a translucent foreground before it rounds', () => {
+    assertClose(paintedContrast(parseColor('oklch(1 0 0 / 0%)'), black), 1)
   })
 })
