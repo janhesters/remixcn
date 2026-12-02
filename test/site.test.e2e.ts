@@ -6,7 +6,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { href } from '../apps/docs/app/site.ts'
+import { canonicalUrl, href } from '../apps/docs/app/site.ts'
 import {
   button,
   example,
@@ -266,7 +266,8 @@ function menuTookFocus(page: Page) {
 describe('the previous and next links', () => {
   let lastSection = href('docs/registry/faq/')
   let accordion = href('docs/components/accordion/')
-  let titleLinks = (page: Page) => page.locator('[data-docs-title-actions]').getByRole('link')
+  // The title's links to other pages, without Copy Page's menu links.
+  let titleLinks = (page: Page) => page.locator('[data-docs-title-actions] > a')
   let footer = (page: Page) => page.getByRole('navigation', { name: 'Previous and next pages' })
 
   async function names(links: ReturnType<Page['locator']>) {
@@ -275,7 +276,7 @@ describe('the previous and next links', () => {
     )
   }
 
-  it('cross from the last section to the first component at 390px with the arrows beside the title, and leave the named links to wider screens', async (t) => {
+  it("cross from the last section to the first component at 390px with the arrows in the title's actions, and leave the named links to wider screens", async (t) => {
     let { page, problems } = await open(t, lastSection, { width: 390 })
 
     assert.equal(await footer(page).isVisible(), false)
@@ -284,11 +285,14 @@ describe('the previous and next links', () => {
       ['Previous: Registry examples', href('docs/registry/examples/')],
       ['Next: Accordion', accordion],
     ])
+    // Beside Copy Page, below the title where the row has no room for them, and above the summary.
     let title = (await heading(page).boundingBox())!
+    let summary = (await page.locator('[data-docs-page] > header > p').boundingBox())!
     for (let link of await titleLinks(page).all()) {
       let box = (await link.boundingBox())!
       assert.ok(box.width >= 24 && box.height >= 24, `a ${box.width} by ${box.height} target`)
-      assert.ok(box.x >= title.x + title.width && box.x + box.width <= 390, `beside the title at ${box.x}`)
+      assert.ok(box.y >= title.y && box.y + box.height <= summary.y, `in the title's actions at ${box.y}`)
+      assert.ok(box.x + box.width <= 390, `inside the window at ${box.x}`)
     }
 
     await next.click()
@@ -329,6 +333,179 @@ describe('the previous and next links', () => {
       assert.equal(await heading(page).textContent(), 'Registry FAQ')
     })
   }
+})
+
+describe('Copy Page', () => {
+  let installation = href('docs/installation/')
+  let tools = /^https:\/\/(chatgpt\.com|claude\.ai|scira\.ai)\//
+  let copyPage = (page: Page) => page.locator('[data-docs-title-actions]').getByRole('button', { name: 'Copy Page' })
+  let copyStatus = (page: Page) => page.locator('[data-docs-copy-page-status]')
+  let menuTrigger = (page: Page) => page.locator('[data-docs-copy-page-trigger="menu"]')
+  let popoverTrigger = (page: Page) => page.locator('[data-docs-copy-page-trigger="popover"]')
+  let copied = (page: Page) => page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
+  let prompt = (url: string) => `Help me understand how to use the RemixCN documentation at ${url}.`
+
+  /**
+   * Answers every request to the AI tools with a stub page, so no prompt
+   * reaches a live service, and lists the requests.
+   */
+  async function stubTools(page: Page) {
+    let requests: string[] = []
+    await page.context().route(tools, (route) => {
+      requests.push(route.request().url())
+      return route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Stub</title>' })
+    })
+    return requests
+  }
+
+  for (let [path, title] of [
+    [installation, 'Installation'],
+    [button, 'Button'],
+  ] as const) {
+    it(`copies the Markdown that View as Markdown opens on ${path}, from the keyboard, and says so`, async (t) => {
+      let { page, problems } = await open(t, path)
+      let markdown = path.replace(/\/$/, '.md')
+
+      await copyPage(page).focus()
+      await page.keyboard.press('Enter')
+      await waitForText(copyStatus(page), 'Copied the page as Markdown')
+      let [text = ''] = await copied(page)
+      assert.ok(text.startsWith(`---\ntitle: "${title}"\n`), text.slice(0, 80))
+      assert.ok(text.includes(`\n# ${title}\n`))
+      if (title === 'Button') {
+        assert.ok(text.includes('\n```bash\nnpx remixcn add button\n```\n'), 'a command keeps its fence')
+        assert.ok(text.includes('\n| Prop | Type | Description |\n| --- | --- | --- |\n'), 'a table keeps its columns')
+        assert.ok(text.includes('[manual installation](https://remixcn.com/docs/installation/#manual)'))
+      } else {
+        assert.ok(text.includes('\n```json title="components.json"\n{\n'), 'a file keeps its fence and name')
+        assert.ok(text.includes('[CLI page](https://remixcn.com/docs/cli/)'), 'a link resolves on the public site')
+        assert.ok(
+          /\n## Copy by hand\n[\s\S]*\n1\. Copy `registry\/lib\/theme\.css`/.test(text),
+          'a heading and its steps',
+        )
+      }
+
+      // Escape closes the menu back on its button; Enter opens it at its first item.
+      await page.keyboard.press('Tab')
+      assert.ok(await isFocused(menuTrigger(page)))
+      await page.keyboard.press('Enter')
+      let view = page.getByRole('menuitem', { name: 'View as Markdown' })
+      await view.waitFor()
+      await page.waitForFunction(() => document.activeElement?.textContent === 'View as Markdown', null, {
+        timeout: 5_000,
+      })
+      await page.keyboard.press('Escape')
+      await view.waitFor({ state: 'hidden' })
+      assert.ok(await isFocused(menuTrigger(page)))
+
+      await page.keyboard.press('ArrowDown')
+      await page.waitForFunction(() => document.activeElement?.textContent === 'View as Markdown', null, {
+        timeout: 5_000,
+      })
+      let served = page.context().waitForEvent('response', (response) => new URL(response.url()).pathname === markdown)
+      let tab = page.context().waitForEvent('page')
+      await page.keyboard.press('Enter')
+      let response = await served
+      assert.equal(response.status(), 200)
+      assert.equal(await response.text(), text, 'View and Copy give the same bytes')
+      assert.equal(new URL((await tab).url()).pathname, markdown)
+      assert.deepEqual(problems, [])
+    })
+  }
+
+  it('says when the copy fails, and leaves the code blocks their own copy', async (t) => {
+    let refused = await open(t, button, { clipboard: 'reject' })
+    await copyPage(refused.page).click()
+    await waitForText(copyStatus(refused.page), "Couldn't copy the page. View as Markdown opens it instead.")
+    assert.equal(await copyPage(refused.page).getAttribute('data-copy-failed'), '')
+
+    let { page } = await open(t, button)
+    await page.getByRole('button', { name: 'Copy the install command' }).click()
+    await waitForText(page.getByRole('status').filter({ hasText: 'Copied the install command' }), 'Copied')
+    await copyPage(page).click()
+    await waitForText(copyStatus(page), 'Copied the page as Markdown')
+    let [command, markdown = ''] = await copied(page)
+    assert.equal(command, 'npx remixcn add button')
+    assert.ok(markdown.startsWith('---\ntitle: "Button"\n'))
+  })
+
+  for (let [path, fragment] of [
+    ['docs/installation/', 'manual'],
+    ['docs/components/button/', 'usage'],
+  ] as const)
+    for (let width of [1280, 390]) {
+      it(`lists View as Markdown, ChatGPT, Claude and Scira on ${path} at ${width}px, each opening its HTTPS address with the public article URL in a new tab only once chosen`, async (t) => {
+        // A local preview with a query and a fragment still hands over the public URL.
+        let { page, problems } = await open(t, `${href(path)}?from=preview#${fragment}`, { width })
+        let article = canonicalUrl(path)
+        assert.equal(article, `https://remixcn.com/${path}`)
+        let requests = await stubTools(page)
+        let wide = width >= 640
+        let trigger = wide ? menuTrigger(page) : popoverTrigger(page)
+        assert.equal(await (wide ? popoverTrigger(page) : menuTrigger(page)).isVisible(), false)
+
+        let links = () =>
+          wide
+            ? page.getByRole('menu').getByRole('menuitem')
+            : page.getByRole('dialog', { name: 'Page options' }).getByRole('link')
+        let show = async () => {
+          if (!(await links().first().isVisible())) await trigger.click()
+          await links().first().waitFor()
+        }
+
+        await show()
+        let shown = await Promise.all(
+          (await links().all()).map(async (link) => ({
+            name: (await link.textContent())?.trim(),
+            href: await link.getAttribute('href'),
+            target: await link.getAttribute('target'),
+            rel: await link.getAttribute('rel'),
+          })),
+        )
+        assert.deepEqual(
+          shown.map((link) => link.name),
+          ['View as Markdown', 'Open in ChatGPT', 'Open in Claude', 'Open in Scira'],
+        )
+        assert.equal(shown[0]!.href, href(path).replace(/\/$/, '.md'))
+        let addresses = ['https://chatgpt.com/', 'https://claude.ai/new', 'https://scira.ai/']
+        for (let [index, link] of shown.slice(1).entries()) {
+          let url = new URL(link.href!)
+          assert.equal(`${url.origin}${url.pathname}`, addresses[index])
+          assert.deepEqual([...url.searchParams.keys()], ['q'])
+          assert.equal(url.searchParams.get('q'), prompt(article))
+          assert.equal(link.target, '_blank')
+          assert.equal(link.rel, 'noopener noreferrer')
+        }
+        assert.deepEqual(requests, [], 'opening the menu asks nothing of the AI tools')
+
+        for (let [index, address] of addresses.entries()) {
+          await show()
+          let tab = page.context().waitForEvent('page')
+          await links()
+            .nth(index + 1)
+            .click()
+          let opened = await tab
+          await opened.waitForURL(shown[index + 1]!.href!, { timeout: 5_000 })
+          assert.ok(opened.url().startsWith(address))
+          await opened.close()
+        }
+        assert.deepEqual(
+          requests.map((url) => new URL(url).searchParams.get('q')),
+          Array(3).fill(prompt(article)),
+        )
+        assert.deepEqual(problems, [])
+      })
+    }
+
+  it('serves the Markdown file at its own URL without JavaScript, and a missing one as not found', async (t) => {
+    let { page } = await open(t, button.replace(/\/$/, '.md'), { javaScript: false })
+    let text = (await page.locator('body').textContent()) ?? ''
+    assert.ok(text.includes('# Button'), text.slice(0, 80))
+    assert.ok(text.includes('## API reference'))
+
+    let missing = await page.goto(href('docs/components/').replace(/\/$/, '/missing.md'))
+    assert.equal(missing?.status(), 404)
+  })
 })
 
 describe('the narrow layout', () => {

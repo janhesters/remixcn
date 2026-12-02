@@ -446,6 +446,87 @@
     margin: 0 auto;
   }
 
+  /*
+   * Copy Page, after shadcn/ui's docs: one secondary surface that a faint
+   * line splits between the copy button and the menu's chevron. From 40rem
+   * the chevron opens the dropdown menu, and below it the popover of larger
+   * links.
+   */
+  [data-docs-copy-page] {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    background-color: var(--secondary);
+  }
+
+  /* Where the row runs out of room, as at 320px with text at 200%, its label wraps, and the menu's chevron stays beside it. */
+  [data-docs-copy-page] > [data-docs-copy-page-button] {
+    flex-shrink: 1;
+    min-width: 0;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  [data-docs-copy-page] > [data-docs-copy-page-trigger] {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  /* A focused part's ring shows above its neighbor, and the line beside it steps aside. */
+  [data-docs-copy-page] > :focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+
+  [data-docs-copy-page-separator] {
+    flex: none;
+    width: 1px;
+    height: calc(var(--spacing) * 5);
+    background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+
+  [data-docs-copy-page]:has(> [data-docs-copy-page-trigger]:focus-visible) > [data-docs-copy-page-separator] {
+    opacity: 0;
+  }
+
+  [data-docs-copy-page-menu] {
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+  }
+
+  [data-docs-copy-page-popover] {
+    width: 13rem;
+    padding: var(--spacing);
+    gap: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  [data-docs-copy-page-popover] a {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: 400;
+  }
+
+  [data-docs-copy-page-menu] svg,
+  [data-docs-copy-page-popover] svg {
+    color: var(--muted-foreground);
+  }
+
+  @media (width < 40rem) {
+    [data-docs-copy-page-trigger="menu"] {
+      display: none;
+    }
+  }
+
+  @media (width >= 40rem) {
+    [data-docs-copy-page-trigger="popover"] {
+      display: none;
+    }
+  }
+
   /* Narrow screens leave out the search button and the breadcrumbs. Ctrl+K and ⌘K still open the search. */
   @media (width < 48rem) {
     [data-docs-landing] {

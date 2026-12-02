@@ -110,6 +110,12 @@ export async function open(
           writes.push(text)
           if (answer === 'reject') throw new DOMException('Write permission denied.', 'NotAllowedError')
         },
+        // A clipboard item's text may still be loading, as Copy Page's is: the write waits for it.
+        async write(items: ClipboardItem[]) {
+          let text = await (await items[0]!.getType('text/plain')).text()
+          writes.push(text)
+          if (answer === 'reject') throw new DOMException('Write permission denied.', 'NotAllowedError')
+        },
       },
     })
   }, clipboard)

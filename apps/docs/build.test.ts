@@ -8,7 +8,17 @@ import { afterAll, beforeAll, describe, it } from 'remix/test'
 import { text } from '../../test/html.ts'
 import { neighborsFor, pages, searchEntries } from './app/pages.ts'
 import type { SearchIndex } from './app/public/search-match.ts'
-import { basePath, canonicalUrl, homepage, href, repository, searchIndexUrl, seoPhrase, siteTitle } from './app/site.ts'
+import {
+  basePath,
+  canonicalUrl,
+  homepage,
+  href,
+  markdownHref,
+  repository,
+  searchIndexUrl,
+  seoPhrase,
+  siteTitle,
+} from './app/site.ts'
 import { buildSite, registryFolder, schemaFile } from './build.ts'
 import { findAssetUrls, staticFilePath } from './static.ts'
 
@@ -204,9 +214,12 @@ describe('the site build', () => {
         ...(previous ? [['prev', previous.href, `Previous: ${previous.title}`]] : []),
         ...(next ? [['next', next.href, `Next: ${next.title}`]] : []),
       ]
-      let actions = /<div data-docs-title-actions[^>]*>([\s\S]*?)<\/div>/.exec(html)?.[1] ?? ''
+      // The title's actions to the end of the header: Copy Page with its menu, then the page links.
+      let actions = /<div data-docs-title-actions[^>]*>([\s\S]*?)<\/header>/.exec(html)?.[1] ?? ''
       let footer = /<nav aria-label="Previous and next pages"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? ''
       assert.deepEqual(links(actions), expected, `${href(page.path)} beside the title`)
+      assert.ok(actions.includes(`href="${markdownHref(page.path)}"`), `${href(page.path)} links its Markdown file`)
+      assert.ok(exists(markdownHref(page.path)), `${markdownHref(page.path)} is a file`)
       assert.deepEqual(links(footer), expected, `${href(page.path)} below the article`)
       assert.ok(expected.length > 0)
       for (let [, link] of expected) assert.ok(link!.startsWith(basePath) && exists(link!), `${link} is a page`)

@@ -57,9 +57,11 @@ const styles = {
     letterSpacing: '-0.025em',
     textWrap: 'balance',
   }),
-  // Centered on the title's first line, at the end of its row.
+  // Centered on the title's first line, at the end of its row. With large
+  // text on a narrow screen, the page links wrap below Copy Page.
   titleActions: css({
     display: 'flex',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: space(2),
     minHeight: `calc(var(--text-3xl) * var(--text-3xl--line-height))`,

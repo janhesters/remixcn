@@ -20,8 +20,11 @@
 // and the CLI, MCP and registry guides. Then the AI Elements section: its
 // index in both themes and widths, the Chat page and its demo after a reply,
 // a selected file in the File Tree, Prompt Input without JavaScript, AI
-// Message at 320px with text at 200%, and the search finding a pattern. It
-// builds the site into dist/site first and reads it back as GitHub Pages would serve
+// Message at 320px with text at 200%, and the search finding a pattern. Last,
+// Copy Page beside the title in both themes, its menu open on a wide screen
+// and its popover on a narrow one, a copy that worked and one the browser
+// refused, and a Markdown file as the browser shows it. It builds the site
+// into dist/site first and reads it back as GitHub Pages would serve
 // it. Run `bun run capture:site`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -77,6 +80,27 @@ async function viewCode(page: Page, name: string) {
 async function openMenu(page: Page) {
   await page.getByRole('button', { name: 'Menu' }).click()
   await page.getByRole('dialog', { name: 'Menu' }).waitFor()
+}
+
+/** Opens Copy Page's menu from the keyboard, or its popover on a narrow screen, where it lists the same links. */
+async function openPageOptions(page: Page) {
+  let menu = page.locator('[data-docs-copy-page-trigger="menu"]')
+  if (await menu.isVisible()) {
+    await menu.focus()
+    await page.keyboard.press('Enter')
+    await page.getByRole('menuitem', { name: 'View as Markdown' }).waitFor()
+  } else {
+    await page.locator('[data-docs-copy-page-trigger="popover"]').click()
+    await page.getByRole('dialog', { name: 'Page options' }).waitFor()
+  }
+}
+
+/** Presses Copy Page and waits for its status. */
+function copyPage(status: string) {
+  return async (page: Page) => {
+    await page.getByRole('button', { name: 'Copy Page' }).click()
+    await page.locator('[data-docs-copy-page-status]').filter({ hasText: status }).waitFor()
+  }
 }
 
 /** Scrolls halfway down, where the header and the sidebar still show. */
@@ -637,6 +661,52 @@ const shots: Shot[] = [
         .locator('[aria-current="page"]')
         .evaluate((link) => link.scrollIntoView({ block: 'center' }))
     },
+  },
+  ...(['light', 'dark'] as const).flatMap((colorScheme): Shot[] => [
+    {
+      name: `copy-page-menu-desktop-${colorScheme}`,
+      path: href('docs/installation/'),
+      width: desktop,
+      colorScheme,
+      prepare: openPageOptions,
+    },
+    {
+      name: `copy-page-popover-narrow-${colorScheme}`,
+      path: button,
+      width: narrow,
+      colorScheme,
+      prepare: openPageOptions,
+    },
+  ]),
+  {
+    name: 'copy-page-copied-desktop-light',
+    path: button,
+    width: desktop,
+    colorScheme: 'light',
+    prepare: copyPage('Copied the page as Markdown'),
+  },
+  {
+    name: 'copy-page-refused-desktop-dark',
+    path: button,
+    width: desktop,
+    colorScheme: 'dark',
+    refuseCopy: true,
+    prepare: copyPage("Couldn't copy the page"),
+  },
+  {
+    name: 'copy-page-320-text-200-light',
+    path: button,
+    width: 320,
+    height: 640,
+    colorScheme: 'light',
+    fontSize: '32px',
+  },
+  {
+    name: 'copy-page-markdown-file-light',
+    path: href('docs/components/button/').replace(/\/$/, '.md'),
+    width: desktop,
+    colorScheme: 'light',
+    javaScript: false,
   },
 ]
 

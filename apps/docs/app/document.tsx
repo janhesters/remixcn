@@ -1,7 +1,8 @@
 // The document every page renders: the head with its title, description,
 // canonical and social tags, the stylesheets and the browser entry, then the
-// skip links, the chrome, the page with its table of contents and its links to
-// the previous and next pages, and the credits.
+// skip links, the chrome, the page with its title's actions, Copy Page and the
+// links to the previous and next pages, its table of contents and the
+// credits.
 // A landing page, such as the home page, lays out its own content instead.
 import { unsafeHTML } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
@@ -14,8 +15,10 @@ import type { DocsPage } from './page.ts'
 import { crumbsFor, navigation, neighborsFor, searchEntries } from './pages.ts'
 import type { Neighbors } from './pages.ts'
 import { DocsChrome } from './public/chrome.tsx'
+import { CopyPage } from './public/copy-page.tsx'
+import type { CopyPageProps } from './public/copy-page.tsx'
 import { OutlineSpy } from './public/outline-spy.tsx'
-import { canonicalUrl, href, pageTitle, repository, searchIndexUrl, seoPhrase, siteName } from './site.ts'
+import { canonicalUrl, href, markdownHref, pageTitle, repository, searchIndexUrl, seoPhrase, siteName } from './site.ts'
 import { A, FooterPager, PageHeader, TitlePager } from './ui.tsx'
 import type { SectionInfo } from './ui.tsx'
 
@@ -139,6 +142,8 @@ interface LayoutProps {
   sections: SectionInfo[]
   /** The pages before and after this one in the sidebar, linked beside the title and below the article. */
   neighbors?: Neighbors
+  /** The article's Markdown file and public URL, for the Copy Page control beside the title. */
+  copy?: CopyPageProps
   /** Leaves the heading, the summary and the table of contents to the page's content. */
   landing?: boolean
   children?: RemixNode
@@ -146,8 +151,25 @@ interface LayoutProps {
 
 function Layout(handle: Handle<LayoutProps>) {
   return () => {
-    let { current = '', title, summary, crumbs, sections, neighbors = {}, landing = false, children } = handle.props
+    let {
+      current = '',
+      title,
+      summary,
+      crumbs,
+      sections,
+      neighbors = {},
+      copy,
+      landing = false,
+      children,
+    } = handle.props
     let paged = neighbors.previous !== undefined || neighbors.next !== undefined
+    let actions =
+      copy || paged ? (
+        <>
+          {copy ? <CopyPage {...copy} /> : null}
+          {paged ? <TitlePager {...neighbors} /> : null}
+        </>
+      ) : undefined
 
     return (
       <>
@@ -170,12 +192,7 @@ function Layout(handle: Handle<LayoutProps>) {
                 <div data-docs-landing="">{children}</div>
               ) : (
                 <div data-docs-page="">
-                  <PageHeader
-                    crumbs={crumbs}
-                    title={title}
-                    summary={summary}
-                    actions={paged ? <TitlePager {...neighbors} /> : undefined}
-                  />
+                  <PageHeader crumbs={crumbs} title={title} summary={summary} actions={actions} />
                   <TableOfContents sections={sections} />
                   <div data-docs-content="">{children}</div>
                   {paged ? <FooterPager {...neighbors} /> : null}
@@ -210,6 +227,7 @@ export function DocsDocument(handle: Handle<{ page: DocsPage; assets: SiteAssets
           crumbs={crumbsFor(page.path)}
           sections={page.sections}
           neighbors={page.landing ? undefined : neighborsFor(href(page.path))}
+          copy={page.landing ? undefined : { markdown: markdownHref(page.path), url: canonicalUrl(page.path) }}
           landing={page.landing}
         >
           <Content />
