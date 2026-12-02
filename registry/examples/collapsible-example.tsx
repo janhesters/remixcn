@@ -11,7 +11,7 @@ import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { buttonVariants } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
-import { Field, FieldLabel } from '#remixcn/ui/field.tsx'
+import { Field } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
 
@@ -162,6 +162,9 @@ const fieldsStyles = css({
 })
 const subgridStyles = css({ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: 'subgrid', gap: space(2) })
 const settingsRow = css({ display: 'flex', alignItems: 'flex-start', gap: space(2) })
+// A native label, not FieldLabel: a caller's css() beats a part's own rule
+// only when it first renders after it, and a page may render a visually
+// hidden rule first, such as a dialog's hidden title.
 const hiddenLabel = css(visuallyHidden)
 
 function RadiusField(handle: Handle<{ label: string; name: string }>) {
@@ -169,9 +172,9 @@ function RadiusField(handle: Handle<{ label: string; name: string }>) {
     let id = `${handle.id}-input`
     return (
       <Field>
-        <FieldLabel for={id} mix={hiddenLabel}>
+        <label for={id} mix={hiddenLabel}>
           {handle.props.label}
-        </FieldLabel>
+        </label>
         <Input id={id} name={handle.props.name} inputMode="numeric" defaultValue="0" />
       </Field>
     )
