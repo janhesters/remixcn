@@ -3,24 +3,10 @@
 // article only, without the header, the navigation, the outline, the title's
 // page links, the credits, code, examples or hidden text, so a result names
 // what a reader sees there.
+import { decode, rawText, readAttributes, skipRawText, tokenRe, voidElements } from './html.ts'
+import type { Attributes } from './html.ts'
 import type { IndexedSection, SearchEntry, SearchIndex } from './public/search-match.ts'
 
-const voidElements = new Set([
-  'area',
-  'base',
-  'br',
-  'col',
-  'embed',
-  'hr',
-  'img',
-  'input',
-  'link',
-  'meta',
-  'source',
-  'track',
-  'wbr',
-])
-const rawText = new Set(['script', 'style', 'textarea', 'title'])
 const blocks = new Set([
   'address',
   'article',
@@ -54,8 +40,6 @@ const blocks = new Set([
 ])
 const headings = new Set(['h1', 'h2', 'h3', 'h4'])
 
-type Attributes = Map<string, string>
-
 /** Elements whose text isn't the article's: navigation, code, examples, controls, the title's actions, hidden text and marked parts. */
 function skips(name: string, attributes: Attributes) {
   return (
@@ -73,27 +57,6 @@ function skips(name: string, attributes: Attributes) {
     attributes.has('data-docs-unsearched')
   )
 }
-
-const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
-
-function decode(text: string) {
-  return text.replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, (whole, name: string) => {
-    if (name[0] !== '#') return entities[name.toLowerCase()] ?? whole
-    let code = name[1] === 'x' || name[1] === 'X' ? Number.parseInt(name.slice(2), 16) : Number(name.slice(1))
-    return Number.isFinite(code) && code <= 0x10ffff ? String.fromCodePoint(code) : whole
-  })
-}
-
-function readAttributes(source: string): Attributes {
-  let attributes: Attributes = new Map()
-  for (let match of source.matchAll(/([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)) {
-    attributes.set(match[1]!.toLowerCase(), decode(match[2] ?? match[3] ?? match[4] ?? ''))
-  }
-  return attributes
-}
-
-const tokenRe =
-  /<!--[\s\S]*?-->|<!(?:[^>]*)>|<\/([a-zA-Z][\w-]*)\s*>|<([a-zA-Z][\w-]*)((?:\s+[^\s"'>/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*(\/?)>|[^<]+|</g
 
 const collapse = (text: string) => text.replace(/\s+/g, ' ').trim()
 
@@ -122,11 +85,7 @@ export function readArticle(html: string): IndexedSection[] {
       let name = opening.toLowerCase()
       let attributes = readAttributes(attributeSource)
       if (rawText.has(name)) {
-        let closer = new RegExp(`</${name}`, 'gi')
-        closer.lastIndex = tokenRe.lastIndex
-        let end = closer.exec(html)?.index ?? -1
-        tokenRe.lastIndex = end === -1 ? html.length : end
-        if (end !== -1) tokenRe.lastIndex = html.indexOf('>', end) + 1 || html.length
+        tokenRe.lastIndex = skipRawText(html, name, tokenRe.lastIndex)
         continue
       }
       let reading = articleDepth !== -1 && skipDepth === -1
