@@ -5,7 +5,8 @@ import { join } from 'node:path'
 import * as assert from 'remix/assert'
 import { afterAll, beforeAll, describe, it } from 'remix/test'
 
-import { pages } from './app/pages.ts'
+import { text } from '../../test/html.ts'
+import { neighborsFor, pages } from './app/pages.ts'
 import { basePath, canonicalUrl, homepage, href, repository, seoPhrase, siteTitle } from './app/site.ts'
 import { buildSite } from './build.ts'
 import { findAssetUrls, staticFilePath } from './static.ts'
@@ -121,6 +122,34 @@ describe('the site build', () => {
         ['Components', href('docs/components/')],
       ])
       assert.ok(links(header!).some(([text, link]) => text === 'GitHub' && link === repository))
+    }
+  })
+
+  it('links each docs page to the pages before and after it in the sidebar, by name, beside its title and below it', () => {
+    let links = (html: string) =>
+      [...html.matchAll(/<a\s[^>]*?\bhref="([^"]*)"[^>]*?\brel="(prev|next)"[^>]*>([\s\S]*?)<\/a>/g)].map(
+        ([, link, rel, content]) => [rel, link, text(content!)],
+      )
+    for (let page of pages.filter((page) => !page.landing)) {
+      let html = read(staticFilePath(href(page.path), basePath))
+      let { previous, next } = neighborsFor(href(page.path))
+      let expected = [
+        ...(previous ? [['prev', previous.href, `Previous: ${previous.title}`]] : []),
+        ...(next ? [['next', next.href, `Next: ${next.title}`]] : []),
+      ]
+      let actions = /<div data-docs-title-actions[^>]*>([\s\S]*?)<\/div>/.exec(html)?.[1] ?? ''
+      let footer = /<nav aria-label="Previous and next pages"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? ''
+      assert.deepEqual(links(actions), expected, `${href(page.path)} beside the title`)
+      assert.deepEqual(links(footer), expected, `${href(page.path)} below the article`)
+      assert.ok(expected.length > 0)
+      for (let [, link] of expected) assert.ok(link!.startsWith(basePath) && exists(link!), `${link} is a page`)
+    }
+    let rels = (file: string) => links(read(file)).map(([rel]) => rel)
+    assert.deepEqual(rels('docs/index.html'), ['next', 'next'])
+    assert.deepEqual(rels('docs/licenses/index.html'), ['prev', 'prev'])
+    for (let file of ['index.html', '404.html']) {
+      assert.deepEqual(rels(file), [], file)
+      assert.doesNotMatch(read(file), /data-docs-title-actions|Previous and next pages/, file)
     }
   })
 

@@ -7,7 +7,9 @@
 // at 200%, and the narrow page and an example without JavaScript, then the
 // introduction, installation and Dialog pages on a wide and a narrow screen
 // in both themes, Dialog scrolled halfway with the header still on top, and
-// the narrow Menu open, also without JavaScript. It builds
+// the narrow Menu open, also without JavaScript, then the previous and next
+// links at the top and the end of a middle, the first and the last page, on a
+// wide and a narrow screen in both themes. It builds
 // the site into dist/site first and reads it back as GitHub Pages would serve
 // it. Run `bun run capture:site`.
 import { mkdirSync } from 'node:fs'
@@ -58,6 +60,11 @@ async function openMenu(page: Page) {
 /** Scrolls halfway down, where the header and the sidebar still show. */
 async function scrollHalfway(page: Page) {
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2))
+}
+
+/** Scrolls to the end of the page, where the article's named links to the previous and next pages sit. */
+async function scrollToEnd(page: Page) {
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
 }
 
 /** Opens the search with its button, or with Ctrl+K on a narrow screen, which hides the button. */
@@ -138,6 +145,30 @@ const shots: Shot[] = [
       { name: `${name}-narrow-${colorScheme}`, path: path!, width: narrow, colorScheme },
     ]),
   ),
+  // The previous and next links in both themes: the top of a page in the
+  // middle of the sequence, where it crosses from the sections to the
+  // components, and of the first and the last page, which show only one way,
+  // on a wide and a narrow screen, and the article's end with its named links
+  // on a wide screen. A narrow screen shows those only from 40rem, so only the
+  // middle page's end is captured there, without them.
+  ...(['light', 'dark'] as const).flatMap((colorScheme) =>
+    [
+      ['pager-middle', href('docs/registry/')],
+      ['pager-first', href('docs/')],
+      ['pager-last', href('docs/licenses/')],
+    ].flatMap(([name, path]): Shot[] => [
+      { name: `${name}-title-desktop-${colorScheme}`, path: path!, width: desktop, colorScheme },
+      { name: `${name}-title-narrow-${colorScheme}`, path: path!, width: narrow, colorScheme },
+      { name: `${name}-end-desktop-${colorScheme}`, path: path!, width: desktop, colorScheme, prepare: scrollToEnd },
+    ]),
+  ),
+  {
+    name: 'pager-middle-end-narrow-light',
+    path: href('docs/registry/'),
+    width: narrow,
+    colorScheme: 'light',
+    prepare: scrollToEnd,
+  },
   { name: 'dialog-scrolled-desktop-light', path: dialog, width: desktop, colorScheme: 'light', prepare: scrollHalfway },
   { name: 'dialog-scrolled-narrow-dark', path: dialog, width: narrow, colorScheme: 'dark', prepare: scrollHalfway },
   { name: 'menu-narrow-light', path: dialog, width: narrow, colorScheme: 'light', prepare: openMenu },

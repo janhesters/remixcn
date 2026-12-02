@@ -276,6 +276,74 @@ function menuTookFocus(page: Page) {
   })
 }
 
+describe('the previous and next links', () => {
+  let registry = href('docs/registry/')
+  let accordion = href('docs/components/accordion/')
+  let titleLinks = (page: Page) => page.locator('[data-docs-title-actions]').getByRole('link')
+  let footer = (page: Page) => page.getByRole('navigation', { name: 'Previous and next pages' })
+
+  async function names(links: ReturnType<Page['locator']>) {
+    return Promise.all(
+      (await links.all()).map((link) => link.getAttribute('href').then(async (url) => [await link.textContent(), url])),
+    )
+  }
+
+  it('cross from the last section to the first component at 390px with the arrows beside the title, and leave the named links to wider screens', async (t) => {
+    let { page, problems } = await open(t, registry, { width: 390 })
+
+    assert.equal(await footer(page).isVisible(), false)
+    let next = page.getByRole('link', { name: 'Next: Accordion', exact: true })
+    assert.deepEqual(await names(titleLinks(page)), [
+      ['Previous: MCP server', href('docs/mcp/')],
+      ['Next: Accordion', accordion],
+    ])
+    let title = (await heading(page).boundingBox())!
+    for (let link of await titleLinks(page).all()) {
+      let box = (await link.boundingBox())!
+      assert.ok(box.width >= 24 && box.height >= 24, `a ${box.width} by ${box.height} target`)
+      assert.ok(box.x >= title.x + title.width && box.x + box.width <= 390, `beside the title at ${box.x}`)
+    }
+
+    await next.click()
+    await waitForText(heading(page), 'Accordion')
+    assert.equal(new URL(page.url()).pathname, accordion)
+    assert.deepEqual(problems, [])
+  })
+
+  it('show only the way on at the first page and only the way back at the last, beside the title and below the article', async (t) => {
+    let first = await open(t, href('docs/'))
+    assert.deepEqual(await names(titleLinks(first.page)), [['Next: Components', href('docs/components/')]])
+    assert.deepEqual(await names(footer(first.page).getByRole('link')), [
+      ['Next: Components', href('docs/components/')],
+    ])
+    let row = (await footer(first.page).boundingBox())!
+    let onward = (await footer(first.page).getByRole('link').boundingBox())!
+    assert.equal(Math.round(onward.x + onward.width), Math.round(row.x + row.width), 'the way on ends the row')
+
+    let last = await open(t, href('docs/licenses/'))
+    assert.deepEqual(await names(titleLinks(last.page)), [['Previous: Contributing', href('docs/contributing/')]])
+    assert.deepEqual(await names(footer(last.page).getByRole('link')), [
+      ['Previous: Contributing', href('docs/contributing/')],
+    ])
+  })
+
+  for (let width of [390, 1280]) {
+    it(`work without JavaScript at ${width}px under the site's base path`, async (t) => {
+      let { page } = await open(t, registry, { width, javaScript: false })
+
+      await page.getByRole('link', { name: 'Next: Accordion', exact: true }).first().click()
+      await page.waitForURL(`**${accordion}`, { timeout: 5_000 })
+      assert.equal(await heading(page).textContent(), 'Accordion')
+
+      let back =
+        width === 390 ? titleLinks(page).first() : footer(page).getByRole('link', { name: 'Previous: Registry' })
+      await back.click()
+      await page.waitForURL(`**${registry}`, { timeout: 5_000 })
+      assert.equal(await heading(page).textContent(), 'Registry')
+    })
+  }
+})
+
 describe('the narrow layout', () => {
   it('opens the Menu from the keyboard over the page, marks the current page, and closes it back on its button', async (t) => {
     let { page, problems } = await open(t, button, { width: 390 })

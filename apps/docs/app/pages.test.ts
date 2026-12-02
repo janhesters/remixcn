@@ -1,7 +1,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { crumbsFor, navigation, pages, searchEntries } from './pages.ts'
+import { crumbsFor, navigation, neighborsFor, pages, searchEntries } from './pages.ts'
 import { href } from './site.ts'
 
 describe('the pages', () => {
@@ -89,5 +89,65 @@ describe('crumbsFor', () => {
     ])
     assert.deepEqual(crumbsFor('docs/'), [])
     assert.deepEqual(crumbsFor(''), [])
+  })
+})
+
+describe('neighborsFor', () => {
+  let groups = [
+    {
+      title: 'Sections',
+      items: [
+        { title: 'Introduction', href: '/a/' },
+        { title: 'CLI', href: '/b/' },
+      ],
+    },
+    {
+      title: 'Components',
+      items: [
+        { title: 'Accordion', href: '/c/' },
+        { title: 'Introduction again', href: '/a/' },
+        { title: 'Unpublished', href: '/x/' },
+        { title: 'Button', href: '/d/' },
+      ],
+    },
+  ]
+  let published = new Set(['/a/', '/b/', '/c/', '/d/'])
+
+  it('follows the sidebar across a group boundary', () => {
+    assert.deepEqual(neighborsFor('/b/', groups, published), {
+      previous: { title: 'Introduction', href: '/a/' },
+      next: { title: 'Accordion', href: '/c/' },
+    })
+  })
+
+  it('skips an alias of an earlier entry and an entry without a published page, and never links the page itself', () => {
+    assert.deepEqual(neighborsFor('/c/', groups, published), {
+      previous: { title: 'CLI', href: '/b/' },
+      next: { title: 'Button', href: '/d/' },
+    })
+    assert.deepEqual(neighborsFor('/d/', groups, published).previous, { title: 'Accordion', href: '/c/' })
+  })
+
+  it('gives the first page only a next one and the last only a previous one, without wrapping', () => {
+    assert.deepEqual(neighborsFor('/a/', groups, published), { next: { title: 'CLI', href: '/b/' } })
+    assert.deepEqual(neighborsFor('/d/', groups, published), { previous: { title: 'Accordion', href: '/c/' } })
+  })
+
+  it('gives a page outside the sequence, such as home or a missing page, no neighbors', () => {
+    assert.deepEqual(neighborsFor('/', groups, published), {})
+    assert.deepEqual(neighborsFor('/x/', groups, published), {})
+  })
+
+  it("walks the site's own sidebar from Introduction to Licenses, through every page but home once", () => {
+    let sequence = navigation.flatMap((group) => group.items.map((item) => item.href))
+    assert.equal(neighborsFor(sequence[0]!).previous, undefined)
+    assert.equal(neighborsFor(sequence.at(-1)!).next, undefined)
+    for (let [index, url] of sequence.entries()) {
+      let { previous, next } = neighborsFor(url)
+      assert.equal(previous?.href, sequence[index - 1])
+      assert.equal(next?.href, sequence[index + 1])
+    }
+    assert.deepEqual(neighborsFor(href('docs/registry/')).next?.href, href('docs/components/accordion/'))
+    assert.deepEqual(neighborsFor(href()), {})
   })
 })
