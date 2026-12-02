@@ -1,0 +1,21 @@
+DB-Eric II: Parity evidence for [janhesters/remixcn#245](https://github.com/janhesters/remixcn/issues/245): Carousel, Resizable and Scroll Area against shadcn's Base UI pages.
+
+This branch is for review only. It holds screenshots of shadcn's site, so it never merges into main.
+
+## What was captured
+
+- **When and how:** 2 December 2026 (UTC), headless Chromium 156.0.8078.4, fonts loaded, each preview scrolled into view. Screenshots use reduced motion; the scripted interactions run without it, so smooth scrolling and autoplay run.
+- **Sizes and themes:** desktop 1280×800 and mobile 390×844, light and dark. Each site gets its own theme setting (`theme` on shadcn, `remixcn-theme` on RemixCN) and the matching color scheme.
+- **shadcn:** https://ui.shadcn.com/docs/components/base/carousel, https://ui.shadcn.com/docs/components/base/resizable and https://ui.shadcn.com/docs/components/base/scroll-area.
+- **Before:** https://remixcn.com/, built from main at `3e95df0`.
+- **After:** the PR's commit [`6b6d76d`](https://github.com/janhesters/remixcn/commit/6b6d76d87d7c300aa96653dff683156e63f174b2), built with `bun run build:site` and served with `apps/docs/preview.ts`, as `bun run preview:site` serves it, which is what the Pages workflow publishes. The times are in `after.json` and `interact-after.json`.
+
+## Files
+
+| File | Holds |
+| --- | --- |
+| `pairs-before/`, `pairs-after/` | One image per example: shadcn on the left, RemixCN on the right, one row per size and theme. An example only RemixCN has shows alone |
+| `measured-before.md`, `measured-after.md` | For each pair at desktop size: computed radius, padding, margin, font, colors, borders, shadows, gap and alignment of the first element of each kind; tag, role and `data-slot` counts; ARIA and state attributes; Tab order |
+| `before.json`, `after.json` | The raw measurements behind those tables |
+| `interact-before.json`, `interact-after.json` | The same scripted interactions on both sites: each carousel's Next, arrow keys, the end, focus and button styles; the API count; autoplay unhovered, hovered and after the pointer leaves; the vertical carousel's Up and Down; each resizable handle's arrow keys, Home, End, Enter and a 40px drag, with the panel sizes; each scroll area's wheel, keys, focus ring and scrollbar boxes |
+| `scripts/` | The scripts that made all of this: `compare.mjs` (screens and measurements), `analyze.mjs`, `compose.mjs`, `pair.mjs`, `interact.mjs`, and `after.sh`, which builds the PR's site, serves it and runs the after capture |
