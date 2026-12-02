@@ -80,7 +80,7 @@ export function SliderRange() {
   )
 }
 
-/** Three thumbs that keep a step apart. */
+/** Three thumbs on one track. A thumb dragged into another pushes it along. */
 export function SliderMultiple() {
   return () => (
     <div mix={narrowStyles}>
@@ -90,7 +90,6 @@ export function SliderMultiple() {
         defaultValue={[10, 20, 70]}
         max={100}
         step={10}
-        minStepsBetweenValues={1}
       />
     </div>
   )
