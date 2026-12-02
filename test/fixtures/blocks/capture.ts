@@ -1,0 +1,157 @@
+// Captures every block in headless Chromium for UI reviews: each on a wide
+// and a narrow window in both themes, and in the interaction that sets it
+// apart, such as a menu, a popover, a sheet or a collapsed sidebar. Run
+// `bun run capture:blocks-examples`; it writes docs/images/blocks/.
+import { mkdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+import { chromium } from 'playwright'
+import type { Page } from 'playwright'
+import { createTestServer } from 'remix/node-fetch-server/test'
+
+import { blocks } from './page.tsx'
+import { createBlockExamples } from './server.tsx'
+
+interface State {
+  /** What the screenshot shows, in its file name, such as `version-menu`. */
+  name: string
+  width: number
+  prepare: (page: Page) => Promise<void>
+}
+
+const desktop = 1280
+const narrow = 390
+
+async function openSheet(page: Page) {
+  await page.locator('[data-slot="sidebar-trigger"]:visible').first().click()
+  await page.locator('dialog[data-slot="sidebar"][open]').waitFor()
+}
+
+async function openMenu(page: Page, name: string) {
+  await page.getByRole('button', { name, exact: true }).click()
+  await page.getByRole('menu').first().waitFor()
+}
+
+const sheet: State = { name: 'sheet-narrow', width: narrow, prepare: openSheet }
+
+/** Each block's own interaction. */
+const states: Record<string, State> = {
+  'sidebar-01': { name: 'version-menu', width: desktop, prepare: (page) => openMenu(page, 'Documentation v1.0.1') },
+  'sidebar-02': sheet,
+  'sidebar-03': sheet,
+  'sidebar-04': sheet,
+  'sidebar-05': {
+    name: 'two-sections-open',
+    width: desktop,
+    async prepare(page) {
+      await page.locator('summary', { hasText: 'Getting Started' }).click()
+    },
+  },
+  'sidebar-06': {
+    name: 'submenu',
+    width: desktop,
+    prepare: (page) => openMenu(page, 'Build Your Application'),
+  },
+  'sidebar-07': {
+    name: 'collapsed-tooltip',
+    width: desktop,
+    async prepare(page) {
+      await page.keyboard.press('Control+b')
+      await page.locator('[data-slot="sidebar"][data-state="collapsed"]').waitFor({ state: 'attached' })
+      await page.locator('summary', { hasText: 'Models' }).hover()
+      await page.locator('[data-slot="tooltip-content"]:popover-open').waitFor()
+    },
+  },
+  'sidebar-08': {
+    name: 'user-menu',
+    width: desktop,
+    prepare: (page) => openMenu(page, 'AM Alex Morgan alex@example.com'),
+  },
+  'sidebar-09': {
+    name: 'drafts-unread',
+    width: desktop,
+    async prepare(page) {
+      await page.getByRole('button', { name: 'Drafts' }).click()
+      await page.getByRole('heading', { level: 2, name: 'Drafts' }).waitFor()
+      await page.getByRole('switch', { name: 'Unreads' }).click()
+    },
+  },
+  'sidebar-10': {
+    name: 'page-actions',
+    width: desktop,
+    async prepare(page) {
+      await page.getByRole('button', { name: 'Page actions' }).click()
+      await page.locator('[aria-label="Page actions"]:popover-open').waitFor()
+    },
+  },
+  'sidebar-11': {
+    name: 'tree-keyboard',
+    width: desktop,
+    async prepare(page) {
+      let lib = page.locator('summary', { hasText: /^lib$/ })
+      await lib.focus()
+      await page.keyboard.press('Enter')
+      await page.keyboard.press('Tab')
+    },
+  },
+  'sidebar-12': {
+    name: 'day-picked',
+    width: desktop,
+    async prepare(page) {
+      await page.getByRole('button', { name: 'Tuesday, October 20, 2026' }).click()
+    },
+  },
+  'sidebar-13': {
+    name: 'appearance',
+    width: desktop,
+    async prepare(page) {
+      await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name: 'Appearance' }).click()
+    },
+  },
+  'sidebar-14': sheet,
+  'sidebar-15': { name: 'team-menu', width: desktop, prepare: (page) => openMenu(page, 'Acme Inc') },
+  'sidebar-16': sheet,
+}
+
+const output = fileURLToPath(new URL('../../../docs/images/blocks/', import.meta.url))
+mkdirSync(output, { recursive: true })
+
+let examples = await createBlockExamples()
+let server = await createTestServer(examples.fetch)
+let browser = await chromium.launch()
+
+async function capture(
+  name: string,
+  path: string,
+  width: number,
+  colorScheme: 'light' | 'dark',
+  prepare?: (page: Page) => Promise<void>,
+) {
+  let page = await browser.newPage({ viewport: { width, height: 800 } })
+  await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+  await page.goto(new URL(path, server.baseUrl).href)
+  await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  // Keeps the pointer off the rail at the window's corner.
+  await page.mouse.move(width - 1, 1)
+  await prepare?.(page)
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  await page.screenshot({ path: `${output}${name}.png` })
+  await page.close()
+  process.stdout.write(`✓ docs/images/blocks/${name}.png\n`)
+}
+
+try {
+  for (let block of blocks) {
+    for (let colorScheme of ['light', 'dark'] as const) {
+      await capture(`${block.name}-desktop-${colorScheme}`, `/${block.name}`, desktop, colorScheme)
+      await capture(`${block.name}-narrow-${colorScheme}`, `/${block.name}`, narrow, colorScheme)
+    }
+    let state = states[block.name]
+    if (!state) throw new Error(`${block.name} has no interactive state to capture`)
+    await capture(`${block.name}-${state.name}-light`, `/${block.name}`, state.width, 'light', state.prepare)
+  }
+} finally {
+  await browser.close()
+  await server.close()
+  await examples.close()
+}
