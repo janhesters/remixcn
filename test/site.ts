@@ -15,33 +15,40 @@ import type { TestContext } from 'remix/test'
 import { href } from '../apps/docs/app/site.ts'
 import { buildSite } from '../apps/docs/build.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
+import { sharedBuild, siteRunVariable } from './site-run.ts'
 
 let site = ''
 
 let built: Promise<void> | undefined
 
 /**
- * Builds the static site once before the file's first test, and removes it
- * when the file's worker exits. Every test reads that build, so a module the
- * build left out or named wrong fails here as it would on GitHub Pages. The
- * runner copies a file's top-level hooks into each of its describe blocks, so
- * a build in a plain beforeAll ran once per block, up to eight times for one
- * file, which kept WebKit's e2e step past its limit on a slow CI runner (#168).
- * The build gets two minutes: a file that starts late builds while the lane's
- * other WebKit files share the runner's four cores, and there a build of about
- * 15 seconds on a quiet machine missed a one-minute deadline (#193).
+ * Builds the static site once before the file's first test. Every test reads
+ * that build, so a module the build left out or named wrong fails here as it
+ * would on GitHub Pages. The runner copies a file's top-level hooks into each
+ * of its describe blocks, so a build in a plain beforeAll ran once per block,
+ * up to eight times for one file, which kept WebKit's e2e step past its limit
+ * on a slow CI runner (#168). The files of one test run share one build in the
+ * run's folder, which test/setup.ts names (#219); a file run without it builds
+ * its own and removes it when its process exits. The build gets three minutes,
+ * and a file that waits for another's build waits as long: it shares the
+ * runner's four cores with the lane's other files, and there a build missed a
+ * one-minute deadline (#193), and a build of 72 seconds on a busy machine kept
+ * a waiting file past two minutes (#219).
  */
 export function useSiteBuild() {
-  beforeAll(
-    () =>
-      (built ??= (async () => {
-        site = mkdtempSync(join(tmpdir(), 'remixcn-site-'))
-        let folder = site
-        process.once('exit', () => rmSync(folder, { recursive: true, force: true }))
-        await buildSite(site)
-      })()),
-    { timeout: 120_000 },
-  )
+  beforeAll(() => (built ??= prepareSite()), { timeout: 180_000 })
+}
+
+async function prepareSite() {
+  let run = process.env[siteRunVariable]
+  if (run) {
+    site = await sharedBuild(run, buildSite)
+    return
+  }
+  site = mkdtempSync(join(tmpdir(), 'remixcn-site-'))
+  let folder = site
+  process.once('exit', () => rmSync(folder, { recursive: true, force: true }))
+  await buildSite(site)
 }
 
 type Clipboard = 'resolve' | 'reject'
