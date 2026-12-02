@@ -132,7 +132,7 @@ describe('keyboard', () => {
     await trigger.click()
     let search = await searchReady(page)
     await page.keyboard.type('zzzz')
-    await waitForText(search.getByRole('status'), 'No page matches.')
+    await waitForText(search.getByRole('status'), 'No results found.')
     await page.keyboard.press('Escape')
 
     await search.waitFor({ state: 'hidden' })

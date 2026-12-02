@@ -9,6 +9,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
 import { readExportDescription, readModuleApi } from './api.ts'
 import type { BaseDoc, MemberDoc, ModuleApi, PartDoc, PropsDoc, ReexportDoc } from './api.ts'
+import { installCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
 import { componentReference, installedFiles, installNames, repositoryFile } from './reference.ts'
 import type { ComponentReference, InstalledFile } from './reference.ts'
@@ -415,7 +416,7 @@ function Installation(handle: Handle<{ reference: ComponentReference; installs: 
             : ''}{' '}
           to a Remix 3 app that ran <Code>npx remixcn init</Code>. You own the copied source from then on.
         </P>
-        <Snippet title="Terminal" code={`npx remixcn add ${installs.join(' ')}`} label="the install command" />
+        <Snippet title="Terminal" code={installCommand(installs)} label="the install command" />
         <P>
           Or copy these files by hand, as the <A to="docs/installation/#manual">manual installation</A> describes. Each
           lands where <Code>remixcn init</Code> puts it, and its <Code>#remixcn/</Code> imports resolve through your{' '}
@@ -618,7 +619,7 @@ export function componentPage(content: ComponentPageContent): DocsPage {
         </Section>
         {content.forms ? <Section {...s.forms}>{content.forms()}</Section> : null}
         <Section {...s.withoutJavaScript}>{content.withoutJavaScript()}</Section>
-        <Section {...s.credits}>
+        <Section {...s.credits} unsearched>
           <Credits reference={reference} />
         </Section>
       </>

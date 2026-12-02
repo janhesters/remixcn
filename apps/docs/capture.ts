@@ -2,7 +2,8 @@
 // whole on a wide and a narrow screen in both themes, its showcase after use,
 // a refused copy, the home page without JavaScript and at 320px with text at
 // 200%, then the Button page on a wide and a narrow screen in both themes, a
-// theme the reader picked, the search open, an example after a
+// theme the reader picked, the search open, with article results in both
+// themes and on a narrow screen through /, an example after a
 // form and a copy, the components page, the introduction at 320px with text
 // at 200%, and the narrow page and an example without JavaScript, then the
 // introduction, installation and Dialog pages on a wide and a narrow screen
@@ -67,14 +68,21 @@ async function scrollToEnd(page: Page) {
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
 }
 
-/** Opens the search with its button, or with Ctrl+K on a narrow screen, which hides the button. */
-async function search(page: Page) {
-  let trigger = page.getByRole('button', { name: /Search the docs/ })
-  if (await trigger.isVisible()) await trigger.click()
-  else await page.keyboard.press('Control+k')
-  await page.getByRole('dialog', { name: 'Search the docs' }).waitFor()
-  await page.keyboard.type('but')
+/** Opens the search with its button, or with / on a narrow screen, which hides the button, and types into it. */
+function searchFor(text: string) {
+  return async (page: Page) => {
+    let trigger = page.getByRole('button', { name: /Search the docs/ })
+    if (await trigger.isVisible()) await trigger.click()
+    else await page.keyboard.press('/')
+    let dialog = page.getByRole('dialog', { name: 'Search the docs' })
+    await dialog.waitFor()
+    await page.keyboard.type(text)
+    // The article index loads as the search opens; a search for text waits for its results.
+    if (text.length > 3) await dialog.locator('[data-docs-search-result]').first().waitFor()
+  }
 }
+
+const search = searchFor('but')
 
 /** Sends the invite, picks a tab and changes its choices, and presses a toggle, with made-up details. */
 async function useShowcase(page: Page) {
@@ -185,6 +193,34 @@ const shots: Shot[] = [
   },
   { name: 'search-desktop-light', path: button, width: desktop, colorScheme: 'light', prepare: search },
   { name: 'search-narrow-dark', path: button, width: narrow, colorScheme: 'dark', prepare: search },
+  {
+    name: 'search-article-desktop-light',
+    path: button,
+    width: desktop,
+    colorScheme: 'light',
+    prepare: searchFor('cascade layers'),
+  },
+  {
+    name: 'search-article-desktop-dark',
+    path: button,
+    width: desktop,
+    colorScheme: 'dark',
+    prepare: searchFor('cascade layers'),
+  },
+  {
+    name: 'search-heading-narrow-light',
+    path: button,
+    width: narrow,
+    colorScheme: 'light',
+    prepare: searchFor('registry'),
+  },
+  {
+    name: 'search-heading-narrow-dark',
+    path: button,
+    width: narrow,
+    colorScheme: 'dark',
+    prepare: searchFor('registry'),
+  },
   {
     name: 'example-after-submit-and-copy-light',
     path: button,

@@ -13,9 +13,10 @@ import { page as mcp } from './content/mcp.tsx'
 import { page as registry } from './content/registry.tsx'
 import { page as remixComponents } from './content/remix-components.tsx'
 import { page as theming } from './content/theming.tsx'
+import { installCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
 import type { NavGroup, NavItem } from './public/chrome.tsx'
-import type { SearchEntry } from './public/search.tsx'
+import type { SearchEntry } from './public/search-match.ts'
 import { href } from './site.ts'
 import type { Crumb } from './ui.tsx'
 
@@ -55,13 +56,17 @@ export const navigation: NavGroup[] = navigationGroups.map((group) => ({
   items: group.pages.map((page) => ({ title: page.navTitle ?? page.title, href: href(page.path) })),
 }))
 
-/** Every page in the navigation, under its group, with the words it's found by. */
+/**
+ * Every page in the navigation, under its group, with the words it's found
+ * by, and a component page's install command, which the search shows.
+ */
 export const searchEntries: SearchEntry[] = navigationGroups.flatMap((group) =>
   group.pages.map((page) => ({
     title: page.title,
     href: href(page.path),
     group: group.title,
     keywords: page.keywords ?? [],
+    ...(page.reference ? { install: installCommand(page.reference.installs) } : {}),
   })),
 )
 

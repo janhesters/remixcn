@@ -8,6 +8,8 @@ export const siteTitle = `${siteName} - ${seoPhrase}`
 export const homepage = 'https://janhesters.github.io/remixcn/'
 export const basePath = new URL(homepage).pathname
 export const repository = 'https://github.com/janhesters/remixcn'
+/** The article index the search loads when it opens, a static file under the base path. */
+export const searchIndexUrl = `${basePath}search-index.json`
 
 /**
  * The URL of a page on the site, such as `href('docs/cli/')`. A page path

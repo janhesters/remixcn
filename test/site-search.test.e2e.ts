@@ -1,0 +1,266 @@
+// The site search on the static build, as GitHub Pages serves it: titles,
+// headings and article text, the article index it loads once, its shortcuts
+// and its focus. test/site.ts holds the build and the helpers.
+import * as assert from 'remix/assert'
+import { describe, it } from 'remix/test'
+
+import { href, searchIndexUrl } from '../apps/docs/app/site.ts'
+import { button, example, heading, isFocused, open, searchReady, useSiteBuild, waitForText } from './site.ts'
+import type { Page } from './site.ts'
+
+useSiteBuild()
+
+function searchDialog(page: Page) {
+  return page.getByRole('dialog', { name: 'Search the docs' })
+}
+
+/** The requests for the article index, and every request URL, as the page sends them. */
+function watchRequests(page: Page) {
+  let urls: string[] = []
+  page.on('request', (request) => urls.push(request.url()))
+  return {
+    urls,
+    indexLoads: () => urls.filter((url) => new URL(url).pathname === searchIndexUrl),
+  }
+}
+
+/**
+ * Waits until the page scrolled to the heading: it shows in the window, in
+ * its upper half, or as high as the end of a short page lets it.
+ */
+async function waitForHeadingInView(page: Page, id: string) {
+  await page.waitForFunction(
+    (target) => {
+      let box = document.getElementById(target)?.getBoundingClientRect()
+      if (!box || box.top < 0 || box.bottom > window.innerHeight) return false
+      let atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+      return box.top < window.innerHeight / 2 || atEnd
+    },
+    id,
+    { timeout: 5_000 },
+  )
+}
+
+describe('the search', () => {
+  it('ranks Button first for its title, with its install command, and opens it', async (t) => {
+    let { page, problems } = await open(t, href('docs/'))
+
+    await page.keyboard.press('Control+k')
+    let search = await searchReady(page)
+    await page.keyboard.type('button')
+    await waitForText(search.getByRole('option', { selected: true }), /^Button$/)
+    assert.equal(await search.getByRole('option').first().textContent(), 'Button')
+    await waitForText(search.locator('[data-docs-search-install]'), 'npx remixcn add button')
+    await waitForText(search.getByRole('group', { name: 'In the articles' }), 'Button')
+
+    await page.keyboard.press('Enter')
+    await waitForText(heading(page), 'Button')
+    assert.equal(new URL(page.url()).pathname, button)
+    assert.deepEqual(problems, [])
+  })
+
+  it('finds a phrase from the Installation article, marks it, and opens its section', async (t) => {
+    let { page, problems } = await open(t, button)
+
+    await page.getByRole('button', { name: /Search the docs/ }).click()
+    let search = await searchReady(page)
+    await page.keyboard.type('the cascade layers that let your styles win')
+    let result = search.getByRole('option', { selected: true })
+    await waitForText(result, 'Installation')
+    await waitForText(result, 'Link the theme')
+    assert.equal(await result.locator('mark').textContent(), 'the cascade layers that let your styles win')
+
+    await page.keyboard.press('Enter')
+    await waitForText(heading(page), 'Installation')
+    assert.equal(new URL(page.url()).pathname, href('docs/installation/'))
+    assert.equal(new URL(page.url()).hash, '#theme')
+    await waitForHeadingInView(page, 'theme')
+    assert.deepEqual(problems, [])
+  })
+
+  it("ranks a Registry page heading before text, and opens its anchor, also on the page it's on", async (t) => {
+    let { page, problems } = await open(t, href('docs/registry/'))
+
+    await page.keyboard.press('/')
+    let search = await searchReady(page)
+    await page.keyboard.type("with shadcn's tools")
+    let result = search.getByRole('option', { selected: true })
+    await waitForText(result, 'Registry')
+    assert.equal(await result.locator('mark').first().textContent(), "With shadcn's tools")
+
+    await page.keyboard.press('Enter')
+    await search.waitFor({ state: 'hidden' })
+    await page.waitForURL((url) => url.hash === '#with-shadcn')
+    assert.equal(new URL(page.url()).pathname, href('docs/registry/'))
+    await waitForHeadingInView(page, 'with-shadcn')
+
+    assert.deepEqual(problems, [])
+  })
+
+  it('brings a section into view when its fragment is in the URL already, after the reader scrolled away', async (t) => {
+    let { page, problems } = await open(t, `${href('docs/registry/')}#with-shadcn`)
+    await waitForHeadingInView(page, 'with-shadcn')
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 5_000 })
+
+    await page.keyboard.press('/')
+    let search = await searchReady(page)
+    await page.keyboard.type("with shadcn's tools")
+    await waitForText(search.getByRole('option', { selected: true }), "With shadcn's tools")
+    await page.keyboard.press('Enter')
+    await search.waitFor({ state: 'hidden' })
+
+    await waitForHeadingInView(page, 'with-shadcn')
+    assert.equal(new URL(page.url()).hash, '#with-shadcn')
+    assert.deepEqual(problems, [])
+  })
+
+  it('shows the install command of the highlighted result only, also for a section of a component page', async (t) => {
+    let { page } = await open(t, href('docs/'))
+
+    await page.keyboard.press('Control+k')
+    let search = await searchReady(page)
+    let install = search.locator('[data-docs-search-install]')
+    await page.keyboard.type('button')
+    await waitForText(install, 'npx remixcn add button')
+
+    await page.keyboard.press('Control+a')
+    await page.keyboard.type('zzzz')
+    await waitForText(search.getByRole('status'), 'No results found.')
+    await install.waitFor({ state: 'detached' })
+
+    await page.keyboard.press('Control+a')
+    await page.keyboard.type('ButtonGroup')
+    let section = search.locator('[data-docs-search-result]').filter({ hasText: 'ButtonGroup' }).first()
+    await section.waitFor()
+    // The page titled Button Group comes first, so the arrow keys move the highlight to the section.
+    let above = await section.evaluate((option) => {
+      let options = [...option.closest('[role="listbox"]')!.querySelectorAll('[role="option"]')]
+      return options.indexOf(option)
+    })
+    for (let step = 0; step < above; step++) await page.keyboard.press('ArrowDown')
+    let selected = search.getByRole('option', { selected: true })
+    await waitForText(selected, 'ButtonGroup')
+    assert.equal(await selected.getAttribute('data-docs-search-result'), '')
+    assert.equal(await selected.locator('mark').first().textContent(), 'ButtonGroup')
+    await waitForText(install, 'npx remixcn add button-group')
+  })
+
+  it('says when nothing matches, and moves through the results with the arrow keys', async (t) => {
+    let { page } = await open(t, button)
+
+    await page.keyboard.press('Control+k')
+    let search = await searchReady(page)
+    await page.keyboard.type('zzzz')
+    await waitForText(search.getByRole('status'), 'No results found.')
+    assert.equal(await search.getByRole('option').count(), 0)
+
+    await page.keyboard.press('Control+a')
+    await page.keyboard.type('registry')
+    await waitForText(search.getByRole('option', { selected: true }), /^Registry$/)
+    await page.keyboard.press('ArrowDown')
+    let second = search.getByRole('option').nth(1)
+    assert.equal(await second.getAttribute('aria-selected'), 'true')
+    await page.keyboard.press('ArrowUp')
+    assert.equal(await search.getByRole('option').first().getAttribute('aria-selected'), 'true')
+  })
+
+  it('loads the index once, when it first opens, under the base path, and sends nothing typed', async (t) => {
+    let { page, problems } = await open(t, button)
+    let requests = watchRequests(page)
+    // The page has loaded and hydrated: nothing asked for the index yet.
+    await page.getByRole('button', { name: /Search the docs/ }).waitFor()
+    assert.deepEqual(requests.indexLoads(), [])
+
+    for (let term of ['cascade', 'registry']) {
+      await page.keyboard.press('Control+k')
+      let search = await searchReady(page)
+      await page.keyboard.type(term)
+      await search.locator('[data-docs-search-result]').first().waitFor()
+      await page.keyboard.press('Escape')
+      await search.waitFor({ state: 'hidden' })
+      // The shortcut ignores keys from inside a dialog, so the next one waits for focus to leave it.
+      await page.waitForFunction(() => !document.activeElement?.closest('dialog, [role="dialog"]'), null, {
+        timeout: 5_000,
+      })
+    }
+
+    assert.deepEqual(
+      requests.indexLoads().map((url) => new URL(url).search),
+      [''],
+    )
+    assert.deepEqual(
+      requests.urls.filter((url) => /cascade|registry\b/i.test(decodeURIComponent(url))),
+      [],
+    )
+    assert.deepEqual(problems, [])
+  })
+
+  it('finds pages by their titles when the index fails to load, and says so', async (t) => {
+    let { page } = await open(t, button)
+    await page.route(`**${searchIndexUrl}`, (route) => route.fulfill({ status: 404, body: 'Not found' }))
+
+    await page.keyboard.press('Control+k')
+    let search = await searchReady(page)
+    await waitForText(search.locator('[data-docs-search-footer]'), 'the article index didn’t load')
+    await page.keyboard.type('select')
+    await waitForText(search.getByRole('option', { selected: true }), /^Select$/)
+    assert.equal(await search.locator('[data-docs-search-result]').count(), 0)
+
+    await page.keyboard.press('Control+a')
+    await page.keyboard.type('the cascade layers')
+    await waitForText(search.getByRole('status'), 'No results found.')
+  })
+})
+
+describe('the search shortcuts', () => {
+  it('opens with /, Ctrl+K and ⌘K from the page, and Escape returns focus where it was', async (t) => {
+    let { page } = await open(t, button)
+
+    let link = page.locator('#docs-navigation').getByRole('link', { name: 'Select', exact: true })
+    for (let shortcut of ['/', 'Control+k', 'Meta+k']) {
+      await link.focus()
+      await page.keyboard.press(shortcut)
+      let search = await searchReady(page)
+      assert.equal(await search.getByRole('combobox').inputValue(), '', `${shortcut} types nothing`)
+      await page.keyboard.press('Escape')
+      await search.waitFor({ state: 'hidden' })
+      await page.waitForFunction(() => document.activeElement?.textContent === 'Select', null, { timeout: 5_000 })
+      assert.ok(await isFocused(link))
+    }
+  })
+
+  it('leaves / to a text field, an example and the open search', async (t) => {
+    let { page } = await open(t, button)
+
+    let email = example(page, 'ButtonForm').getByLabel('Billing email')
+    await email.scrollIntoViewIfNeeded()
+    await email.fill('')
+    await page.keyboard.press('/')
+    assert.equal(await email.inputValue(), '/')
+    await example(page, 'ButtonForm').getByRole('button').first().focus()
+    await page.keyboard.press('/')
+    assert.equal(await searchDialog(page).isVisible(), false)
+
+    await page.locator('#docs-navigation').getByRole('link', { name: 'Select', exact: true }).focus()
+    await page.keyboard.press('/')
+    let search = await searchReady(page)
+    await page.keyboard.type('a/b')
+    assert.equal(await search.getByRole('combobox').inputValue(), 'a/b')
+  })
+
+  it('leaves / to a dialog an example opens', async (t) => {
+    let { page } = await open(t, href('docs/components/dialog/'))
+
+    let trigger = page.locator('[data-docs-example] [data-docs-canvas]').getByRole('button').first()
+    await trigger.scrollIntoViewIfNeeded()
+    await trigger.click()
+    let opened = page
+      .getByRole('dialog')
+      .filter({ hasNot: page.locator('[data-docs-menu]') })
+      .first()
+    await opened.waitFor()
+    await page.keyboard.press('/')
+    assert.equal(await searchDialog(page).isVisible(), false)
+  })
+})
