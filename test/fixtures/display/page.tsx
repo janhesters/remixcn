@@ -94,7 +94,7 @@ import {
   SpinnerInField,
   SpinnerSizes,
 } from '../../../registry/examples/spinner-example.tsx'
-import { TypographyDemo } from '../../../registry/examples/typography.tsx'
+import { TypographyDemo, TypographyP } from '../../../registry/examples/typography.tsx'
 
 interface ScriptEntry {
   href: string
@@ -670,6 +670,39 @@ export function Echo(handle: Handle<{ stylesheets: string[]; fields: Array<[stri
             ))}
           </dl>
           <a href="/">Back to the examples</a>
+        </main>
+      </Document>
+    )
+  }
+}
+
+export const typographyOrders = ['alone', 'after-p', 'before-p'] as const
+export type TypographyOrder = (typeof typographyOrders)[number]
+
+/**
+ * The Typography article alone, after the plain paragraph example or before it, without a script. Remix orders
+ * each css() rule by where it first renders, so a rule the two share can change with the order (#225).
+ */
+export function TypographyOrderPage(handle: Handle<{ stylesheets: string[]; order: TypographyOrder }>) {
+  return () => {
+    let { stylesheets, order } = handle.props
+    let paragraph = (
+      <div key="paragraph" data-typography="paragraph">
+        <TypographyP />
+      </div>
+    )
+    let article = (
+      <div key="article" data-typography="article">
+        <TypographyDemo />
+      </div>
+    )
+
+    return (
+      <Document title={`Typography: ${order}`} stylesheets={stylesheets}>
+        <main mix={pageStyles}>
+          {order === 'after-p' ? paragraph : null}
+          {article}
+          {order === 'before-p' ? paragraph : null}
         </main>
       </Document>
     )

@@ -21,6 +21,7 @@ const cell = {
   '&[data-align="center"]': { textAlign: 'center' },
   '&[data-align="end"]': { textAlign: 'end' },
 }
+const lead = { margin: 0, ...text('xl'), color: 'var(--muted-foreground)' }
 
 export const typography = {
   h1: css({ ...heading, ...text('4xl'), fontWeight: 800 }),
@@ -36,7 +37,7 @@ export const typography = {
   h3: css({ ...heading, ...text('2xl'), fontWeight: 600, marginBlockStart: space(8) }),
   h4: css({ ...heading, ...text('xl'), fontWeight: 600 }),
   p: css({ margin: 0, lineHeight: space(7), '&:not(:first-child)': { marginBlockStart: space(6) } }),
-  lead: css({ margin: 0, ...text('xl'), color: 'var(--muted-foreground)' }),
+  lead: css(lead),
   large: css({ ...text('lg'), fontWeight: 600 }),
   small: css({ fontSize: 'var(--text-sm)', lineHeight: 1, fontWeight: 500 }),
   muted: css({ margin: 0, ...text('sm'), color: 'var(--muted-foreground)' }),
@@ -82,6 +83,10 @@ export const typography = {
   th: css({ ...cell, fontWeight: 700 }),
   td: css(cell),
 }
+
+// One rule for the article's lead, so its spacing doesn't depend on which of
+// typography.lead and typography.p first renders on the page.
+const articleLead = css({ ...lead, '&:not(:first-child)': { marginBlockStart: space(6) } })
 
 export function TypographyH1() {
   return () => <h1 mix={typography.h1}>Billing that gets out of the way</h1>
@@ -202,7 +207,7 @@ export function TypographyDemo() {
   return () => (
     <article>
       <h1 mix={typography.h1}>Getting paid on time</h1>
-      <p mix={[typography.lead, typography.p]}>
+      <p mix={articleLead}>
         A short guide to invoices, reminders and late fees, for teams that would rather do the work than chase it.
       </p>
       <h2 mix={typography.h2}>Sending an invoice</h2>

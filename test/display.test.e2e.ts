@@ -474,6 +474,41 @@ describe('Display and feedback styles', () => {
     assert.equal(Math.round(track.x + track.width), Math.round(fill.x + fill.width))
   })
 
+  it('keep the Typography lead 24px below the title wherever the plain paragraph example renders', async (t) => {
+    let { page, server } = await open(t, { hydrate: false })
+    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+    t.after(() => context.close())
+    let static_ = await context.newPage()
+    await static_.emulateMedia({ colorScheme: 'light' })
+
+    for (let order of ['alone', 'after-p', 'before-p']) {
+      await static_.goto(`/typography?order=${order}`)
+      let styles = await static_.locator('[data-typography="article"] article').evaluate((article) => {
+        let style = (element: Element | null) => getComputedStyle(element!)
+        let lead = style(article.querySelector('h1 + p'))
+        return {
+          leadMargin: lead.marginBlockStart,
+          leadSize: lead.fontSize,
+          leadColor: lead.color,
+          mutedColor: style(article.querySelector(':scope > p:last-child')).color,
+          paragraphMargin: style(article.querySelector('h2 + p')).marginBlockStart,
+        }
+      })
+      let { leadColor, mutedColor, ...sizes } = styles
+
+      assert.deepEqual(
+        sizes,
+        { leadMargin: '24px', leadSize: '20px', paragraphMargin: '24px' },
+        `${order}: ${JSON.stringify(sizes)}`,
+      )
+      assert.equal(leadColor, mutedColor, `${order}: the lead isn't muted`)
+      if (order !== 'alone') {
+        let plain = static_.locator('[data-typography="paragraph"] p')
+        assert.equal(await plain.evaluate((p) => getComputedStyle(p).marginBlockStart), '0px', order)
+      }
+    }
+  })
+
   it('reflow to a 320px wide viewport without scrolling sideways, also with text at 200%', async (t) => {
     let { page } = await open(t)
     await page.setViewportSize({ width: 320, height: 640 })

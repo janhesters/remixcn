@@ -21,6 +21,7 @@ import { typography } from './typography.tsx'
 `typography` holds one `css()` mixin for each of `h1`, `h2`, `h3`, `h4`, `p`, `lead`, `large`, `small`, `muted`, `link`, `blockquote`, `list`, `inlineCode`, `tableRegion`, `table`, `tr`, `th` and `td`. The file also exports an example for each: `TypographyH1` to `TypographyMuted`, `TypographyTable` and `TypographyDemo`.
 
 - No rule reaches an element you don't give a style to, so the recipe never restyles the rest of your app.
+- Give an element one mixin. Two mixins that set the same property, such as `lead` and `p` with their margins, resolve by which one first renders on the page, not by their order in `mix`. `TypographyDemo`'s lead paragraph has one `css()` rule of its own with the lead's text and the paragraph's top margin, so its spacing stays the same beside any other example.
 - Headings keep a scroll margin, so a sticky header doesn't cover them after a link jumps to them.
 - A table sits in a region that scrolls sideways on a narrow screen. Give the region `role="region"`, `tabindex="0"` and a name, such as its caption, so a keyboard can scroll it. Column headers use `scope="col"`, and `data-align="end"` aligns numbers.
 

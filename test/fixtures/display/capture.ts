@@ -2,7 +2,8 @@
 // reviews: the desktop page in both themes, the narrow page in both themes in
 // two parts, and the important non-default states: failed and replaced avatar
 // images, a reloading skeleton, an expanded breadcrumb with keyboard focus,
-// forced colors, and the alerts on a narrow screen with text at 200%.
+// forced colors, the alerts on a narrow screen with text at 200%, and the
+// Typography article alone and after the plain paragraph example, without a script.
 // Run `bun run capture:display-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -15,6 +16,8 @@ import { createDisplayExamples } from './server.tsx'
 
 interface Shot {
   name: string
+  // A page other than the examples, such as /typography?order=after-p, which runs no script.
+  path?: string
   width: number
   colorScheme: 'light' | 'dark'
   forcedColors?: 'active'
@@ -87,6 +90,20 @@ const shots: Shot[] = [
     },
   },
   { name: 'narrow-text-200-light', width: narrow, colorScheme: 'light', fontSize: '32px', clip: '#alert' },
+  {
+    name: 'typography-alone-light',
+    path: '/typography?order=alone',
+    width: desktop,
+    colorScheme: 'light',
+    clip: 'main',
+  },
+  {
+    name: 'typography-after-p-light',
+    path: '/typography?order=after-p',
+    width: desktop,
+    colorScheme: 'light',
+    clip: 'main',
+  },
 ]
 
 const output = fileURLToPath(new URL('../../../docs/images/display/', import.meta.url))
@@ -122,8 +139,8 @@ try {
     })
     // A paused clock keeps the loading state until the picture is taken.
     await page.clock.install()
-    await page.goto(server.baseUrl)
-    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    await page.goto(new URL(shot.path ?? '/', server.baseUrl).href)
+    if (!shot.path) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     if (shot.fontSize) await page.evaluate((size) => (document.documentElement.style.fontSize = size), shot.fontSize)
     // Avatars and charts are inline images; wait until each one loaded or failed.
     await page.evaluate(() => Promise.all([...document.images].map((image) => image.decode().catch(() => {}))))
