@@ -8,8 +8,8 @@ import type { TestContext } from 'remix/test'
 import { onSliderChange, Slider, SliderError, SliderRoot } from './slider.tsx'
 import type { SliderChangeEvent, SliderCommitEvent } from './slider.tsx'
 
-// 216px wide with a 16px thumb leaves 200px of travel, so 2px is one percent.
-const frame = 'width: 216px; height: 240px; padding: 0; font-size: 16px; --spacing: 0.25rem'
+// 212px wide with a 12px thumb leaves 200px of travel, so 2px is one percent.
+const frame = 'width: 212px; height: 240px; padding: 0; font-size: 16px; --spacing: 0.25rem'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(<div style={frame}>{node}</div>)
@@ -51,8 +51,8 @@ function press(input: HTMLInputElement, key: string, init: KeyboardEventInit = {
 function at(container: HTMLElement, fraction: number, axis: 'x' | 'y' = 'x') {
   let rect = slot(container, 'slider-control').getBoundingClientRect()
   if (axis === 'y')
-    return { clientX: rect.left + rect.width / 2, clientY: rect.bottom - 8 - fraction * (rect.height - 16) }
-  return { clientX: rect.left + 8 + fraction * (rect.width - 16), clientY: rect.top + rect.height / 2 }
+    return { clientX: rect.left + rect.width / 2, clientY: rect.bottom - 6 - fraction * (rect.height - 12) }
+  return { clientX: rect.left + 6 + fraction * (rect.width - 12), clientY: rect.top + rect.height / 2 }
 }
 
 function pointer(
@@ -342,7 +342,7 @@ describe('Slider pointer', () => {
     assert.deepEqual(values(vertical.container), ['75'])
   })
 
-  it('takes presses on a band of at least 24px across the track, around the 16px thumbs', async (t) => {
+  it('takes presses on a band of at least 24px across the track, around the 12px thumbs', async (t) => {
     let { container, act } = mount(t, <Slider aria-label="Volume" defaultValue={50} />)
     let control = slot(container, 'slider-control')
     let band = control.getBoundingClientRect()
@@ -350,8 +350,8 @@ describe('Slider pointer', () => {
     let edge = { clientX: at(container, 0.8).clientX, clientY: band.top + 1 }
 
     assert.equal(band.height, 24)
-    assert.equal(input.height, 16)
-    assert.equal(input.top - band.top, 4)
+    assert.equal(input.height, 12)
+    assert.equal(input.top - band.top, 6)
     assert.equal(document.elementFromPoint(edge.clientX, edge.clientY), control)
     await act(() => pointer(control, 'pointerdown', edge))
     await act(() => pointer(control, 'pointerup', edge))
@@ -361,8 +361,8 @@ describe('Slider pointer', () => {
     let verticalBand = slot(vertical.container, 'slider-control').getBoundingClientRect()
     let verticalInput = thumbs(vertical.container)[0].getBoundingClientRect()
     assert.equal(verticalBand.width, 24)
-    assert.equal(verticalInput.width, 16)
-    assert.equal(verticalInput.left - verticalBand.left, 4)
+    assert.equal(verticalInput.width, 12)
+    assert.equal(verticalInput.left - verticalBand.left, 6)
   })
 
   it('ignores other mouse buttons and a disabled slider', async (t) => {

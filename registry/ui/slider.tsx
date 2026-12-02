@@ -313,7 +313,7 @@ const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const vertical = '&[data-orientation="vertical"]'
 const thumbSize = 'var(--slider-thumb-size)'
 // The control takes presses on a band at least WCAG 2.2's 24px target size
-// across, wider than shadcn's 16px thumb, which it centers.
+// across, wider than shadcn's 12px thumb, which it centers.
 const bandSize = `max(24px, ${thumbSize})`
 // Where a thumb's input starts across the band, so the thumb sits in its middle.
 const inset = `calc(50% - ${thumbSize} / 2)`
@@ -322,7 +322,7 @@ const inset = `calc(50% - ${thumbSize} / 2)`
 const center = (fraction: string) => `calc(${thumbSize} / 2 + ${fraction} * (100% - ${thumbSize}))`
 
 const rootStyles = css({
-  '--slider-thumb-size': '1rem',
+  '--slider-thumb-size': '0.75rem',
   display: 'block',
   width: '100%',
   [vertical]: { display: 'inline-block', width: 'auto', height: '100%' },
@@ -354,11 +354,11 @@ const trackStyles = css({
   position: 'relative',
   flexGrow: 1,
   width: '100%',
-  height: space(1.5),
+  height: space(1),
   overflow: 'hidden',
   borderRadius: '9999px',
   backgroundColor: 'var(--muted)',
-  [vertical]: { width: space(1.5), height: '100%' },
+  [vertical]: { width: space(1), height: '100%' },
   // Forced colors drop background colors, so the track draws its edge.
   '@media (forced-colors: active)': { border: '1px solid CanvasText' },
 })
@@ -388,16 +388,15 @@ const thumbLook: Styles = mergeStyles(
     boxSizing: 'border-box',
     width: thumbSize,
     height: thumbSize,
-    border: '1px solid var(--primary)',
+    border: '1px solid var(--ring)',
     borderRadius: '9999px',
     backgroundColor: 'white',
-    boxShadow: 'var(--shadow-sm)',
     // The inputs of a range overlap, so only their thumbs take the pointer.
     pointerEvents: 'auto',
   },
   transition('box-shadow'),
 )
-const thumbHalo = { boxShadow: '0 0 0 4px color-mix(in oklab, var(--ring) 50%, transparent)' }
+const thumbHalo = { boxShadow: '0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent)' }
 
 // Firefox and Chromium-based browsers and Safari name the thumb differently,
 // and a browser drops a whole rule with a selector it doesn't know, so each

@@ -40,14 +40,20 @@ function thumb(page: Page, title: string, name: string) {
   return example(page, title).getByRole('slider', { name, exact: true })
 }
 
-/** The screen position of a fraction of a slider's track, where a thumb's center sits. */
+/**
+ * The screen position of a fraction of a slider's track, where a thumb's
+ * center sits, in whole pixels: Firefox reports a pointer's position in whole
+ * pixels, and a step of a 0 to 100 slider is under 1.5px.
+ */
 async function spot(page: Page, title: string, fraction: number, index = 0) {
   let control = example(page, title).locator('[data-slot="slider-control"]').nth(index)
   await control.scrollIntoViewIfNeeded()
   let box = (await control.boundingBox())!
-  if (box.height > box.width)
-    return { x: box.x + box.width / 2, y: box.y + box.height - 8 - fraction * (box.height - 16) }
-  return { x: box.x + 8 + fraction * (box.width - 16), y: box.y + box.height / 2 }
+  let point =
+    box.height > box.width
+      ? { x: box.x + box.width / 2, y: box.y + box.height - 6 - fraction * (box.height - 12) }
+      : { x: box.x + 6 + fraction * (box.width - 12), y: box.y + box.height / 2 }
+  return { x: Math.round(point.x), y: Math.round(point.y) }
 }
 
 function engine(page: Page) {
@@ -68,7 +74,7 @@ describe('Slider examples', () => {
 
     assert.match(html, /<input[^>]*type="range"[^>]*data-slot="slider-thumb"/)
     assert.equal(await page.getByRole('slider').count(), 30)
-    assert.equal(await thumb(page, 'Basic', 'Volume').inputValue(), '50')
+    assert.equal(await thumb(page, 'Basic', 'Volume').inputValue(), '75')
 
     await thumb(page, 'Basic', 'Volume').focus()
     await page.keyboard.press('End')
@@ -130,10 +136,10 @@ describe('Slider examples', () => {
       )
     }
 
-    // A press beside the 16px thumb, on the band's edge, still moves it.
+    // A press beside the 12px thumb, on the band's edge, still moves it.
     let control = example(page, 'Basic').locator('[data-slot="slider-control"]')
     let band = (await control.boundingBox())!
-    await page.mouse.click(band.x + 8 + 0.8 * (band.width - 16), band.y + 1)
+    await page.mouse.click(band.x + 6 + 0.8 * (band.width - 12), band.y + 1)
     assert.equal(await thumb(page, 'Basic', 'Volume').inputValue(), '80')
   })
 
