@@ -75,10 +75,12 @@ describe("the site's blocks", () => {
       catalog.blocks.items.map((entry: { category: string; name: string }) => [entry.category, entry.name]),
     )
     assert.deepEqual(
-      blockCategories.map((category) => category.name),
-      ['sidebar'],
+      blockCategories.map((category) => [category.name, category.blocks.length]),
+      [
+        ['sidebar', 16],
+        ['login', 5],
+      ],
     )
-    assert.equal(blockCategories[0]!.blocks.length, 16)
   })
 
   it('stay out of the components index', () => {

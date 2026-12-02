@@ -5,7 +5,7 @@
 // The site's catalog of blocks in blocks.ts drives these pages and the
 // preview pages alike.
 import { css } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 
 import { blockCategories } from '../blocks.ts'
 import type { SiteBlock, SiteCategory } from '../blocks.ts'
@@ -103,6 +103,55 @@ function BlockViewer(handle: Handle<{ block: SiteBlock; unsearched?: boolean }>)
   }
 }
 
+const loginRoute = `import { Page as LoginPage } from './ui/public/components/blocks/login-01/page.tsx'
+
+router.get('/login', (context) =>
+  context.render(
+    <Document title="Login">
+      <LoginPage action="/login" forgotPasswordHref="/forgot-password" signUpHref="/signup" />
+    </Document>,
+  ),
+)
+
+router.post('/login', async ({ request }) => {
+  let form = await request.formData()
+  let email = String(form.get('email') ?? '')
+  let password = String(form.get('password') ?? '')
+  // Check them with your own sign-in, keep the session, then go on with GET.
+  return new Response(null, { status: 303, headers: { Location: '/' } })
+})
+`
+
+/** A section a category adds before its blocks, such as how to connect them to an app. */
+interface CategoryGuide {
+  id: string
+  title: string
+  Content: () => () => RemixNode
+}
+
+const guides: Record<string, CategoryGuide> = {
+  login: {
+    id: 'your-routes',
+    title: 'Your routes',
+    Content: () => () => (
+      <>
+        <P>
+          Each Login block's <Code>Page</Code> takes your routes as props. With <Code>action</Code>, its form posts{' '}
+          <Code>email</Code> and <Code>password</Code> there, also before its script runs and without it. Login 05 asks
+          only for <Code>email</Code>, such as to send a sign-in link. Without <Code>action</Code>, it's the demo shown
+          here: it says what it would send and sends nothing.
+        </P>
+        <P>
+          <Code>forgotPasswordHref</Code> and <Code>signUpHref</Code> take your recovery and sign-up pages, and Login
+          03, 04 and 05 also take <Code>termsHref</Code> and <Code>privacyHref</Code>. The provider buttons do nothing:
+          make each a link to your provider's sign-in route.
+        </P>
+        <Snippet title="app/router.tsx" code={loginRoute} label="the login route example" />
+      </>
+    ),
+  },
+}
+
 /**
  * A category's blocks. On `blocks/`, which repeats the first category's,
  * the search leaves them to the category's own page.
@@ -110,6 +159,7 @@ function BlockViewer(handle: Handle<{ block: SiteBlock; unsearched?: boolean }>)
 function Collection(handle: Handle<{ category: SiteCategory; unsearched?: boolean }>) {
   return () => {
     let { category, unsearched } = handle.props
+    let guide = guides[category.name]
 
     return (
       <>
@@ -119,6 +169,11 @@ function Collection(handle: Handle<{ category: SiteCategory; unsearched?: boolea
           Its files land in <Code>components/blocks/&lt;name&gt;/</Code>, so blocks never replace each other's files,
           and it brings the components it uses. Its links and forms are demos: give them your own routes.
         </P>
+        {guide ? (
+          <Section id={guide.id} title={guide.title} unsearched={unsearched}>
+            <guide.Content />
+          </Section>
+        ) : null}
         {category.blocks.map((block) => (
           <BlockViewer key={block.name} block={block} unsearched={unsearched} />
         ))}
@@ -135,7 +190,10 @@ function categoryPage(category: SiteCategory): DocsPage {
     crumbTitle: category.title,
     summary: `${category.description} Preview each one, read its source, and add it with one command.`,
     keywords: ['blocks', 'layout', 'template', category.name, ...category.blocks.map((block) => block.name)],
-    sections: category.blocks.map((block) => ({ id: block.name, title: block.title })),
+    sections: [
+      ...(guides[category.name] ? [{ id: guides[category.name]!.id, title: guides[category.name]!.title }] : []),
+      ...category.blocks.map((block) => ({ id: block.name, title: block.title })),
+    ],
     wide: true,
     Content: () => () => <Collection category={category} />,
   }
