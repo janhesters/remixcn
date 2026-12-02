@@ -40,6 +40,8 @@ import { nextScheme } from './theme-toggle.ts'
 export interface NavItem {
   title: string
   href: string
+  /** A file that isn't a page, such as llms.txt, which the browser opens itself, not Remix's runtime in place. */
+  document?: boolean
 }
 
 export interface NavGroup {
@@ -231,7 +233,11 @@ function DocsMenu(
                 <ul>
                   {group.items.map((item) => (
                     <li key={item.href}>
-                      <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>
+                      <a
+                        href={item.href}
+                        aria-current={item.href === current ? 'page' : undefined}
+                        data-rmx-document={item.document ? '' : undefined}
+                      >
                         {item.title}
                       </a>
                     </li>
@@ -294,7 +300,11 @@ function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigatio
                   <SidebarMenu aria-labelledby={`docs-nav-${index}`}>
                     {group.items.map((item) => (
                       <SidebarMenuItem key={item.href}>
-                        <SidebarMenuButton href={item.href} isActive={item.href === current}>
+                        <SidebarMenuButton
+                          href={item.href}
+                          isActive={item.href === current}
+                          data-rmx-document={item.document ? '' : undefined}
+                        >
                           {item.title}
                         </SidebarMenuButton>
                       </SidebarMenuItem>

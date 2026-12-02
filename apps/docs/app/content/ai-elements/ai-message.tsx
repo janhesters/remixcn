@@ -4,7 +4,8 @@ import { A, Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'ai-message',
-  keywords: ['message', 'reply', 'copy', 'retry', 'rating', 'feedback', 'edit', 'stream', 'chat', 'ai'],
+  title: 'Message',
+  keywords: ['ai message', 'message', 'reply', 'copy', 'retry', 'rating', 'feedback', 'edit', 'stream', 'chat', 'ai'],
   usage: `// remixcn add ai-message installs it in your components directory.
 import { AiMessage } from '#remixcn/components/ai-message.tsx'
 
@@ -22,9 +23,10 @@ import { AiMessage } from '#remixcn/components/ai-message.tsx'
   usageNotes: () => (
     <>
       <P>
-        AI Elements' Message: one turn of a conversation, the person's question or the agent's reply, with Copy, Edit,
-        Good response, Bad response and Retry. It installs as <Code>ai-message</Code>, so the base{' '}
-        <A to="docs/components/message/">Message</A> keeps its name. Render it inside your client entry, where it can
+        The AI Elements Message pattern: one turn of a conversation, the person's question or the agent's reply, with
+        Copy, Edit, Good response, Bad response and Retry. It builds on the base{' '}
+        <A to="docs/components/message/">Message component</A>, so it installs as <Code>ai-message</Code> and its parts
+        start with <Code>AiMessage</Code>, and both fit in one app. Render it inside your client entry, where it can
         call you back. An action shows when you pass its callback.
       </P>
       <P>

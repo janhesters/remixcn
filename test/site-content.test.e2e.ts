@@ -86,9 +86,17 @@ describe('without JavaScript', () => {
 
       if (width === 390) {
         await page.getByRole('button', { name: 'Menu' }).click()
-        await page.locator('#docs-menu').getByRole('link', { name: 'CLI' }).click()
+        await page
+          .locator('#docs-menu')
+          .getByRole('region', { name: 'Sections' })
+          .getByRole('link', { name: 'CLI' })
+          .click()
       } else {
-        await page.locator('#docs-navigation').getByRole('link', { name: 'CLI' }).click()
+        await page
+          .locator('#docs-navigation')
+          .getByRole('list', { name: 'Sections' })
+          .getByRole('link', { name: 'CLI' })
+          .click()
       }
       await waitForText(heading(page), 'CLI')
       assert.equal(new URL(page.url()).pathname, href('docs/cli/'))

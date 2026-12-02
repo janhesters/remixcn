@@ -46,6 +46,37 @@ export interface PageGroup {
    * them, and the search and llms.txt still list them under the group.
    */
   unlisted?: readonly DocsPage[]
+  /**
+   * Pages another group places, which the sidebar and the Menu link again
+   * before the group's own pages, as shadcn/ui's AI Elements group starts with
+   * its Introduction and its Get Started group links the setup guides (#237).
+   * Each reads under `title`, or its navigation name. The search and llms.txt
+   * list each page once, under the group that places it. A leading link may
+   * also name one of the site's files, such as llms.txt, which shadcn/ui's Get
+   * Started links too: it reads outside the sequence of articles and the search.
+   */
+  leading?: readonly LeadingLink[]
+}
+
+/** What a group links before its own pages: a page another group places, or a file of the site. */
+export type LeadingLink = LeadingPage | LeadingFile
+
+/**
+ * A page a group links again, under another name if it needs one. With
+ * `readsHere`, the page reads at this link in the sequence of previous and
+ * next pages, not where its group places it, as the AI Elements Introduction
+ * leads into Chain of Thought (#237).
+ */
+export interface LeadingPage {
+  page: DocsPage
+  title?: string
+  readsHere?: boolean
+}
+
+/** One of the site's files, by its path under the base path, such as `llms.txt`. */
+export interface LeadingFile {
+  title: string
+  file: string
 }
 
 /** The llms.txt index: the project, each navigation group's pages, listed or unlisted, with their summaries, and the registry. */

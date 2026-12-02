@@ -86,6 +86,13 @@ export interface ExamplesSpec {
 export interface ComponentPageContent {
   /** The catalog entry, such as `radio-group`. */
   name: string
+  /**
+   * The page's name where shadcn/ui's differs from the catalog's title, such
+   * as Message for AI Elements' Message, which the catalog and the registry
+   * call AI Message to keep it apart from the base Message (#237). Its
+   * examples keep the names the catalog's title gives them.
+   */
+  title?: string
   keywords?: string[]
   /** The imports and markup a typical use needs. */
   usage: string
@@ -740,9 +747,10 @@ function ShownExample(
 
 /** A component's reference page, from its catalog entry, its registry item, its source and `content`. */
 export function componentPage(content: ComponentPageContent): DocsPage {
-  let reference = componentReference(content.name)
+  let catalogReference = componentReference(content.name)
+  let reference = content.title ? { ...catalogReference, title: content.title } : catalogReference
   let exampleFile = reference.exampleTarget ?? reference.target
-  let examples = readExamples(reference, exampleFile, content.examples)
+  let examples = readExamples(catalogReference, exampleFile, content.examples)
   let installs = installNames(content.name, content.usage)
   let sources = installedSources(installs)
   let moduleApi = readModuleApi(reference.target)

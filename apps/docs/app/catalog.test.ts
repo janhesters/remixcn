@@ -34,8 +34,11 @@ describe("the site's machine-readable files", () => {
     let aiElementsStart = text.indexOf('\n## AI Elements\n')
     let aiElements = text.slice(aiElementsStart, text.indexOf('\n## ', aiElementsStart + 1))
     assert.ok(
-      aiElements.startsWith(`\n## AI Elements\n\n- [AI Message](${canonicalUrl('docs/ai-elements/ai-message/')})`),
+      aiElements.startsWith(
+        `\n## AI Elements\n\n- [Chain of Thought](${canonicalUrl('docs/ai-elements/chain-of-thought/')})`,
+      ),
     )
+    assert.ok(aiElements.includes(`- [Message](${canonicalUrl('docs/ai-elements/ai-message/')})`))
     assert.ok(aiElements.includes(`Registry item: ${componentReference('ai-message').payload}`))
     assert.equal(aiElements.split('\n').filter((line) => line.startsWith('- [')).length, 21)
     for (let line of text.split('\n').filter((candidate) => candidate.startsWith('- ['))) {

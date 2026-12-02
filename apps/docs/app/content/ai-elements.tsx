@@ -1,5 +1,8 @@
+import { css } from 'remix/component'
+import type { Handle } from 'remix/component'
+
 import type { DocsPage } from '../page.ts'
-import { patternNames } from '../reference.ts'
+import { href } from '../site.ts'
 import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
 import { page as aiMessage } from './ai-elements/ai-message.tsx'
 import { page as chainOfThought } from './ai-elements/chain-of-thought.tsx'
@@ -22,9 +25,8 @@ import { page as task } from './ai-elements/task.tsx'
 import { page as terminal } from './ai-elements/terminal.tsx'
 import { page as testResults } from './ai-elements/test-results.tsx'
 import { page as tool } from './ai-elements/tool.tsx'
-import { PageGrid } from './components.tsx'
 
-/** The AI Elements pattern pages, in alphabetical order. */
+/** The AI Elements pattern pages, in alphabetical order of the names they show, as shadcn/ui's index lists them. */
 export const aiElementPages: DocsPage[] = [
   aiMessage,
   chainOfThought,
@@ -49,6 +51,84 @@ export const aiElementPages: DocsPage[] = [
   tool,
 ].toSorted((a, b) => a.title.localeCompare(b.title, 'en'))
 
+/**
+ * Each pattern's line on its card, by its install name: shadcn/ui's line from
+ * its AI Elements index, where it holds for the RemixCN pattern too.
+ */
+export const patternCardLines: Record<string, string> = {
+  'chain-of-thought': 'A summary that expands into the steps an agent took.',
+  chat: 'The thread. Message Scroller keeps your place while the reply streams.',
+  checkpoint: 'A point in the conversation you can return to.',
+  confirmation: 'A prompt to approve or deny a tool before it runs.',
+  context: 'How much of the context window the conversation has used.',
+  'file-tree': 'The files the agent changed, as a folder tree.',
+  'inline-citation': 'A source in the sentence that opens on hover.',
+  'ai-message': "One turn. The person's message, and the agent's reply with its actions.",
+  'model-selector': 'Two menus. One picks the model the agent runs, the other picks how hard it thinks.',
+  plan: 'The steps the agent plans to take, and how far it has got.',
+  'prompt-input': 'A message field with attachments and a send button.',
+  queue: "The agent's todo list, split into what is left and what is done.",
+  reasoning: "The agent's thinking as it streams.",
+  sources: 'The links the agent used for a reply.',
+  'stack-trace': 'A failed tool call and its stack frames.',
+  subagent: 'A subagent run, with its tool calls and result.',
+  suggestion: 'A short prompt you can send to the agent in one click.',
+  task: 'The steps the agent takes, as it takes them.',
+  terminal: 'A command the agent runs, with its output as it streams.',
+  'test-results': 'A test run by the agent, with its suites and failures.',
+  tool: 'A tool call the agent makes, from input to output.',
+}
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+
+// shadcn/ui's linked cards: a borderless surface with the name over its line,
+// in two columns from 40rem.
+const styles = {
+  grid: css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: space(4),
+    margin: 0,
+    padding: 0,
+    listStyle: 'none',
+    '@media (width >= 40rem)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+  }),
+  card: css({
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: space(1),
+    height: '100%',
+    padding: space(6),
+    borderRadius: 'var(--radius-xl)',
+    backgroundColor: 'var(--muted)',
+    color: 'var(--foreground)',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    textDecoration: 'none',
+    transition: 'background-color var(--duration-fast) var(--ease-out)',
+    '&:hover': { backgroundColor: 'color-mix(in oklab, var(--muted) 80%, transparent)' },
+  }),
+  name: css({ fontWeight: 500, overflowWrap: 'anywhere' }),
+  line: css({ color: 'var(--muted-foreground)', lineHeight: 1.625, overflowWrap: 'anywhere' }),
+}
+
+/** The patterns as linked cards, each with its name and its line. */
+function PatternCards(handle: Handle<{ pages: DocsPage[] }>) {
+  return () => (
+    <ul mix={styles.grid}>
+      {handle.props.pages.map((pattern) => (
+        <li key={pattern.path}>
+          <a href={href(pattern.path)} mix={styles.card}>
+            <span mix={styles.name}>{pattern.title}</span>
+            <span mix={styles.line}>{patternCardLines[pattern.reference!.name]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 const sections = {
   patterns: { id: 'patterns', title: 'Patterns' },
   install: { id: 'install-one', title: 'Install one' },
@@ -59,13 +139,28 @@ const sections = {
 export const page: DocsPage = {
   path: 'docs/ai-elements/',
   title: 'AI Elements',
-  summary: `The ${patternNames.length} AI Elements patterns of shadcn/ui, for chats and agents, built from RemixCN's components, in alphabetical order, each with its reference page.`,
-  keywords: ['ai', 'agent', 'chat', 'llm', 'patterns', 'ai sdk', 'index'],
+  summary: "Patterns for agentic interfaces, built from RemixCN's components.",
+  keywords: ['introduction', 'ai', 'agent', 'chat', 'llm', 'patterns', 'ai sdk', 'index'],
   sections: Object.values(sections),
   Content: () => () => (
     <>
+      <P>
+        AI Elements are patterns for building agentic interfaces. Each one is a composition of RemixCN components that
+        you copy into your app. There is no package to install. The code is yours.
+      </P>
+      <P>
+        A <A to="docs/ai-elements/chat/">Chat</A> is a list of <A to="docs/ai-elements/ai-message/">Message</A> turns
+        inside a <A to="docs/components/message-scroller/">Message Scroller</A>. The steps an agent takes inside a turn,
+        like <A to="docs/ai-elements/reasoning/">Reasoning</A>, <A to="docs/ai-elements/tool/">Tool</A> and{' '}
+        <A to="docs/ai-elements/plan/">Plan</A>, are built on <A to="docs/components/trace/">Trace</A>, so every step
+        has the same shape.
+      </P>
+      <P>
+        <strong>Building a chatbot?</strong> Start from <A to="docs/ai-elements/chat/">Chat</A>. It puts Message,
+        Suggestion and Prompt Input around a Message Scroller, and its demo streams scripted replies.
+      </P>
       <Section {...sections.patterns}>
-        <PageGrid pages={aiElementPages} />
+        <PatternCards pages={aiElementPages} />
       </Section>
       <Section {...sections.install}>
         <P>
@@ -74,8 +169,8 @@ export const page: DocsPage = {
         </P>
         <Snippet title="Terminal" code="npx remixcn add chat" label="the install command" />
         <P>
-          shadcn's Message pattern installs as <Code>ai-message</Code>, so the base{' '}
-          <A to="docs/components/message/">Message</A> keeps its name.
+          The Message pattern installs as <Code>ai-message</Code>, so the base{' '}
+          <A to="docs/components/message/">Message component</A> it builds on keeps its name.
         </P>
       </Section>
       <Section {...sections.how}>
@@ -104,7 +199,6 @@ export const page: DocsPage = {
           <li>
             No Markdown runtime: replies render as text with fenced code in a Code Block, or as children you render.
           </li>
-          <li>shadcn's Blocks, whole pages built from the components, aren't part of RemixCN.</li>
         </List>
       </Section>
     </>

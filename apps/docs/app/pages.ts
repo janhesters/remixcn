@@ -1,6 +1,7 @@
 // Every page of the site, and the navigation, breadcrumbs, search and
 // previous and next links the layout builds from them.
-import type { PageGroup } from './catalog.ts'
+import { catalogFiles } from './catalog.ts'
+import type { LeadingLink, LeadingPage, PageGroup } from './catalog.ts'
 import { page as accessibility } from './content/accessibility.tsx'
 import { aiElementPages, page as aiElements } from './content/ai-elements.tsx'
 import { blockCategoryPages, page as blocks } from './content/blocks.tsx'
@@ -25,7 +26,7 @@ import { installCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
 import type { NavGroup, NavItem } from './public/chrome.tsx'
 import type { SearchEntry } from './public/search-match.ts'
-import { href } from './site.ts'
+import { basePath, href } from './site.ts'
 import type { Crumb } from './ui.tsx'
 
 export const pages: DocsPage[] = [
@@ -57,12 +58,14 @@ export const pages: DocsPage[] = [
 /**
  * The sidebar's and the Menu's groups, in shadcn/ui's order where RemixCN
  * has the pages (C-3558, #229): the top sections, the components, the AI
- * Elements patterns, the block categories, the getting-started guides: the
+ * Elements patterns after their Introduction, the block categories, the
+ * getting-started guides: the setup guides shadcn/ui lists there too, the
  * right-to-left guide, which shadcn/ui keeps out of its sections, and the ones
  * only RemixCN has, then the Registry group with its examples and FAQ, and the
  * project's pages. Blocks is in the header, not in Sections, and the MCP guide
- * is linked from the Skills guide (C-3608). Every page but home appears once,
- * listed or unlisted.
+ * is linked from the Skills guide (C-3608). Every page but home is placed once,
+ * listed or unlisted; a group's `leading` links repeat a page placed
+ * elsewhere, or link a file, such as llms.txt under Get Started (#237).
  */
 export const navigationGroups: PageGroup[] = [
   {
@@ -71,16 +74,53 @@ export const navigationGroups: PageGroup[] = [
     unlisted: [mcp],
   },
   { title: 'Components', pages: componentPages },
-  { title: 'AI Elements', pages: aiElementPages },
+  {
+    title: 'AI Elements',
+    leading: [{ page: aiElements, title: 'Introduction', readsHere: true }],
+    pages: aiElementPages,
+  },
   { title: 'Blocks', pages: blockCategoryPages, unlisted: [blocks] },
-  { title: 'Get Started', pages: [rtl, remixComponents, browserSupport, accessibility] },
+  {
+    title: 'Get Started',
+    leading: [
+      ...[installation, theming, typeset, cli, skills].map((page) => ({ page })),
+      { title: 'llms.txt', file: catalogFiles.llms },
+    ],
+    pages: [rtl, remixComponents, browserSupport, accessibility],
+  },
   { title: 'Registry', pages: [registryExamples, registryFaq] },
   { title: 'Project', pages: [contributing, licenses] },
 ]
 
+const navItem = (page: DocsPage, title = page.navTitle ?? page.title): NavItem => ({ title, href: href(page.path) })
+
+const leadingItem = (link: LeadingLink): NavItem =>
+  'file' in link
+    ? { title: link.title, href: `${basePath}${link.file}`, document: true }
+    : navItem(link.page, link.title)
+
 export const navigation: NavGroup[] = navigationGroups.map((group) => ({
   title: group.title,
-  items: group.pages.map((page) => ({ title: page.navTitle ?? page.title, href: href(page.path) })),
+  items: [...(group.leading ?? []).map(leadingItem), ...group.pages.map((page) => navItem(page))],
+}))
+
+const readsHere = (group: PageGroup): LeadingPage[] =>
+  (group.leading ?? []).filter((link): link is LeadingPage => 'page' in link && link.readsHere === true)
+
+const readElsewhere = new Set(navigationGroups.flatMap((group) => readsHere(group).map((link) => link.page)))
+
+/**
+ * The sidebar's groups as the articles read in sequence: each group's listed
+ * pages, after the leading links that read in their place, such as the AI
+ * Elements Introduction, which reads before Chain of Thought, not after
+ * Components (#237). The other leading links only repeat a page or link a file.
+ */
+export const readingOrder: NavGroup[] = navigationGroups.map((group) => ({
+  title: group.title,
+  items: [
+    ...readsHere(group).map(leadingItem),
+    ...group.pages.filter((page) => !readElsewhere.has(page)).map((page) => navItem(page)),
+  ],
 }))
 
 /**
@@ -122,12 +162,12 @@ export interface Neighbors {
 }
 
 /**
- * The pages before and after a page in the sidebar's order, under their
+ * The pages before and after a page in the reading order, under their
  * sidebar names, across the groups and without wrapping. An entry that
  * repeats an earlier URL, or that has no published page, takes no place in
  * the sequence, and a page outside it, such as home, has no neighbors.
  */
-export function neighborsFor(url: string, groups: NavGroup[] = navigation, published = articleUrls): Neighbors {
+export function neighborsFor(url: string, groups: NavGroup[] = readingOrder, published = articleUrls): Neighbors {
   let sequence = groups
     .flatMap((group) => group.items)
     .filter(
