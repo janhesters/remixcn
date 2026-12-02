@@ -30,7 +30,11 @@
 // preview page, and the collection without JavaScript. Last, Copy Page beside
 // the title in both themes, its menu open on a wide screen and its popover on
 // a narrow one, a copy that worked and one the browser refused, and a
-// Markdown file as the browser shows it. The installation guide's setup,
+// Markdown file as the browser shows it. The Create editor on a wide and a
+// narrow screen in both themes, its introduction, a picker previewing a
+// choice, a picker opened by touch on a phone, the item search, Open Preset
+// refusing a code, the reset's confirmation, a component canvas and a block
+// canvas, and the editor at 320px with text at 200%. The installation guide's setup,
 // Dialog's Installation and its Manual panel with a file open show on both
 // screens in both themes, and Dialog's without JavaScript. It builds the site
 // into dist/site first and reads it back as GitHub Pages would serve it. Run
@@ -60,6 +64,8 @@ interface Shot {
   fullPage?: boolean
   /** A clipboard that refuses every copy. */
   refuseCopy?: boolean
+  /** A touch screen, so taps are touch input. */
+  touch?: boolean
   prepare?: (page: Page) => Promise<void>
 }
 
@@ -260,6 +266,153 @@ async function useCards(page: Page) {
 async function showShowcase(page: Page) {
   await page.evaluate(() => document.querySelector('[data-docs-showcase]')?.scrollIntoView())
 }
+
+const create = href('create/')
+const createShared = `${create}?preset=b1PzeM`
+
+/** Closes the editor's introduction, and waits until its frame shows the preset. */
+async function startEditor(page: Page) {
+  let welcome = page.getByRole('dialog', { name: 'Build your own RemixCN' })
+  await welcome.waitFor()
+  await welcome.getByRole('button', { name: 'Get Started' }).click()
+  await welcome.waitFor({ state: 'hidden' })
+  await editorFrameReady(page)
+}
+
+async function editorFrameReady(page: Page) {
+  let frame = page.locator('iframe[data-create-frame]').contentFrame()
+  await frame.locator('html[data-ready]').waitFor({ state: 'attached' })
+  await frame.locator('html[data-preset]').waitFor({ state: 'attached' })
+  await page.waitForTimeout(300)
+}
+
+/** Opens a picker and rests the pointer on a choice, which the preview shows. */
+function previewChoice(label: string, choice: string) {
+  return async (page: Page) => {
+    await startEditor(page)
+    await page.getByRole('button', { name: new RegExp(`^${label} (?!Accent)`) }).click()
+    await page.getByRole('menu', { name: label }).getByRole('menuitemradio', { name: choice }).hover()
+    await page.waitForTimeout(400)
+  }
+}
+
+const createShots: Shot[] = [
+  ...(['light', 'dark'] as const).flatMap((colorScheme): Shot[] => [
+    {
+      name: `create-desktop-${colorScheme}`,
+      path: createShared,
+      width: desktop,
+      height: 800,
+      colorScheme,
+      prepare: startEditor,
+    },
+    {
+      name: `create-narrow-${colorScheme}`,
+      path: createShared,
+      width: narrow,
+      colorScheme,
+      fullPage: true,
+      prepare: startEditor,
+    },
+  ]),
+  { name: 'create-welcome-desktop-light', path: create, width: desktop, height: 800, colorScheme: 'light' },
+  { name: 'create-welcome-narrow-dark', path: create, width: narrow, colorScheme: 'dark' },
+  {
+    name: 'create-picker-preview-desktop-dark',
+    path: create,
+    width: desktop,
+    height: 800,
+    colorScheme: 'dark',
+    prepare: previewChoice('Theme', 'Violet'),
+  },
+  {
+    name: 'create-picker-preview-desktop-light',
+    path: create,
+    width: desktop,
+    height: 800,
+    colorScheme: 'light',
+    prepare: previewChoice('Font', 'JetBrains Mono'),
+  },
+  {
+    name: 'create-picker-touch-narrow-light',
+    path: createShared,
+    width: narrow,
+    colorScheme: 'light',
+    touch: true,
+    async prepare(page) {
+      await startEditor(page)
+      await page.getByRole('button', { name: /^Theme / }).tap()
+      await page.getByRole('menu', { name: 'Theme' }).waitFor()
+    },
+  },
+  {
+    name: 'create-item-search-desktop-light',
+    path: createShared,
+    width: desktop,
+    height: 800,
+    colorScheme: 'light',
+    async prepare(page) {
+      await startEditor(page)
+      await page.keyboard.press('Control+p')
+      await page.getByRole('dialog', { name: 'Open a canvas' }).waitFor()
+      await page.keyboard.type('side')
+    },
+  },
+  {
+    name: 'create-open-preset-refused-desktop-dark',
+    path: createShared,
+    width: desktop,
+    height: 800,
+    colorScheme: 'dark',
+    async prepare(page) {
+      await startEditor(page)
+      await page.keyboard.press('o')
+      let dialog = page.getByRole('dialog', { name: 'Open Preset' })
+      await dialog.getByLabel('Preset code').fill('b!!')
+      await dialog.getByRole('button', { name: 'Open', exact: true }).click()
+      await dialog.getByRole('alert').waitFor()
+    },
+  },
+  {
+    name: 'create-reset-narrow-dark',
+    path: createShared,
+    width: narrow,
+    colorScheme: 'dark',
+    async prepare(page) {
+      await startEditor(page)
+      await page.locator('body').press('Shift+R')
+      await page.getByRole('alertdialog', { name: 'Reset to defaults?' }).waitFor()
+    },
+  },
+  {
+    name: 'create-canvas-button-desktop-light',
+    path: `${createShared}&item=button`,
+    width: desktop,
+    height: 800,
+    colorScheme: 'light',
+    prepare: startEditor,
+  },
+  {
+    name: 'create-canvas-block-desktop-dark',
+    path: `${createShared}&item=sidebar-07`,
+    width: desktop,
+    height: 800,
+    colorScheme: 'dark',
+    prepare: startEditor,
+  },
+  {
+    name: 'create-320-text-200-light',
+    path: createShared,
+    width: 320,
+    height: 640,
+    colorScheme: 'light',
+    fontSize: '32px',
+    async prepare(page) {
+      await startEditor(page)
+      await page.locator('[data-create-customizer]').scrollIntoViewIfNeeded()
+    },
+  },
+]
 
 const shots: Shot[] = [
   { name: 'home-desktop-light', path: href(), width: desktop, colorScheme: 'light', fullPage: true },
@@ -884,6 +1037,7 @@ const shots: Shot[] = [
     colorScheme: 'light',
     javaScript: false,
   },
+  ...createShots,
 ]
 
 const output = fileURLToPath(new URL('../../docs/images/site/', import.meta.url))
@@ -904,6 +1058,7 @@ try {
     let context = await browser.newContext({
       viewport: { width: shot.width, height: shot.height ?? 844 },
       javaScriptEnabled: javaScript,
+      hasTouch: shot.touch ?? false,
       permissions: ['clipboard-read', 'clipboard-write'],
     })
     let page = await context.newPage()

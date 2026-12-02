@@ -254,7 +254,7 @@ describe('the header and the sidebar', () => {
 })
 
 describe("the header and Sections in shadcn/ui's order (#229)", () => {
-  let header = ['Home', 'Docs', 'Components', 'Blocks']
+  let header = ['Home', 'Docs', 'Components', 'Blocks', 'Create']
   let sections = [
     'Introduction',
     'Components',

@@ -5,19 +5,26 @@
 // credits.
 // A landing page, such as the home page, lays out its own content across the
 // whole width instead, without the docs sidebar.
-import { unsafeHTML } from 'remix/component'
+import { css, unsafeHTML } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
+import { visuallyHidden } from '../../../registry/lib/styles.ts'
 import { themeScript } from '../../../registry/lib/theme-keeper.ts'
 
 import { blockToday } from './blocks.ts'
+import { createPath, createSummary, createTitle } from './create.tsx'
+import type { CreateCanvasPage } from './create.tsx'
 import type { DocsPage } from './page.ts'
 import { crumbsFor, navigation, neighborsFor, searchEntries } from './pages.ts'
 import type { Neighbors } from './pages.ts'
 import { DocsChrome } from './public/chrome.tsx'
 import { CopyPage } from './public/copy-page.tsx'
+import { CreateCanvas } from './public/create-canvas.tsx'
+import { CreateEditor } from './public/create-editor.tsx'
+import type { CreateItem } from './public/create-state.ts'
+import { CreateSample } from './public/create-sample.tsx'
 import type { CopyPageProps } from './public/copy-page.tsx'
 import { OutlineSpy } from './public/outline-spy.tsx'
 import { canonicalUrl, href, markdownHref, pageTitle, repository, searchIndexUrl, seoPhrase, siteName } from './site.ts'
@@ -131,12 +138,13 @@ function Credits() {
   )
 }
 
-/** The header's links on every page: home, the docs and the component reference (C-979). GitHub follows them. */
+/** The header's links on every page: home, the docs and the component reference (C-979), the blocks and the Create editor. GitHub follows them. */
 const headerLinks = [
   { title: 'Home', href: href() },
   { title: 'Docs', href: href('docs/') },
   { title: 'Components', href: href('docs/components/') },
   { title: 'Blocks', href: href('blocks/') },
+  { title: 'Create', href: href(createPath) },
 ]
 
 interface LayoutProps {
@@ -154,6 +162,8 @@ interface LayoutProps {
   landing?: boolean
   /** Gives the content the whole width, without the table of contents. */
   wide?: boolean
+  /** An app, such as the Create editor, that lays out the whole page below the header itself. */
+  app?: boolean
   children?: RemixNode
 }
 
@@ -169,6 +179,7 @@ function Layout(handle: Handle<LayoutProps>) {
       copy,
       landing = false,
       wide = false,
+      app = false,
       children,
     } = handle.props
     let paged = neighbors.previous !== undefined || neighbors.next !== undefined
@@ -186,7 +197,11 @@ function Layout(handle: Handle<LayoutProps>) {
           <a href="#main-content">Skip to content</a>
           {landing ? null : <a href="#docs-navigation">Skip to navigation</a>}
         </div>
-        <div data-docs-layout="" data-docs-layout-landing={landing ? '' : undefined}>
+        <div
+          data-docs-layout=""
+          data-docs-layout-landing={landing ? '' : undefined}
+          data-docs-app={app ? '' : undefined}
+        >
           <DocsChrome
             current={current}
             navigation={navigation}
@@ -198,7 +213,9 @@ function Layout(handle: Handle<LayoutProps>) {
           />
           <div data-docs-body="">
             <main id="main-content" tabIndex={-1} data-docs-main="">
-              {landing ? (
+              {app ? (
+                children
+              ) : landing ? (
                 <div data-docs-landing="">{children}</div>
               ) : (
                 <div data-docs-page="" data-docs-wide={wide ? '' : undefined}>
@@ -271,6 +288,82 @@ export function BlockViewDocument(handle: Handle<{ title: string; Page: BlockPag
         </head>
         <body>
           <Page today={blockToday} />
+        </body>
+      </html>
+    )
+  }
+}
+
+const createStyles = {
+  heading: css(visuallyHidden),
+  examples: css({
+    boxSizing: 'border-box',
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: 'calc(var(--spacing) * 10)',
+    maxWidth: '56rem',
+    marginInline: 'auto',
+    padding: 'calc(var(--spacing) * 6)',
+    '@media (width < 40rem)': { padding: 'calc(var(--spacing) * 4)' },
+  }),
+}
+
+/** The Create editor (#263): the site's header, then the customizer and its preview, which fill the window. */
+export function CreateDocument(handle: Handle<{ items: CreateItem[]; assets: SiteAssets }>) {
+  return () => (
+    <Document
+      title={pageTitle(createTitle)}
+      description={describePage({ summary: createSummary })}
+      path={createPath}
+      assets={handle.props.assets}
+    >
+      <Layout current={href(createPath)} title={createTitle} summary={createSummary} crumbs={[]} sections={[]} app>
+        <h1 mix={createStyles.heading}>{createTitle}</h1>
+        <CreateEditor items={handle.props.items} />
+      </Layout>
+    </Document>
+  )
+}
+
+/**
+ * A canvas of the Create editor alone, in its frame: the style sample, a
+ * component's or pattern's live examples, or a block, with the preview entry
+ * that takes the editor's presets. Search engines skip it.
+ */
+export function CreatePreviewDocument(handle: Handle<{ canvas: CreateCanvasPage; assets: SiteAssets }>) {
+  return () => {
+    let { canvas, assets } = handle.props
+
+    return (
+      <html lang="en">
+        <head>
+          <meta charset="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="color-scheme" content="light dark" />
+          <title>{pageTitle(`${canvas.title} preview`)}</title>
+          <meta name="robots" content="noindex" />
+          <script innerHTML={unsafeHTML(themeScript)} />
+          {assets.stylesheets.map((stylesheet) => (
+            <link key={stylesheet} rel="stylesheet" href={stylesheet} />
+          ))}
+          <ImportMap value={assets.script.importMap} />
+          {assets.script.preloads.map((preload) => (
+            <link key={preload} rel="modulepreload" href={preload} />
+          ))}
+          <script type="module" src={assets.script.href}></script>
+        </head>
+        <body data-create-preview-page={canvas.name}>
+          {canvas.group === 'Sample' ? (
+            <CreateSample />
+          ) : canvas.group === 'Blocks' ? (
+            canvas.render()
+          ) : (
+            <main mix={createStyles.examples}>
+              <h1 mix={createStyles.heading}>{canvas.title}</h1>
+              {canvas.render()}
+            </main>
+          )}
+          <CreateCanvas />
         </body>
       </html>
     )

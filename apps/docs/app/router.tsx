@@ -12,7 +12,14 @@ import { createRouter } from 'remix/router'
 
 import { allBlocks } from './blocks.ts'
 import { catalogFiles, entriesWithoutPages, llmsTxt, sitemap } from './catalog.ts'
-import { BlockViewDocument, DocsDocument, NotFoundDocument } from './document.tsx'
+import { createCanvases, createItems, createPath } from './create.tsx'
+import {
+  BlockViewDocument,
+  CreateDocument,
+  CreatePreviewDocument,
+  DocsDocument,
+  NotFoundDocument,
+} from './document.tsx'
 import type { BlockPage, SiteAssets } from './document.tsx'
 import { articleMarkdown } from './markdown.ts'
 import { articles, navigationGroups, pages, searchEntries } from './pages.ts'
@@ -74,6 +81,7 @@ export async function createDocsSite() {
     mounts: {
       docs: 'apps/docs/app',
       registry: 'registry',
+      cli: 'packages/cli/src',
       npm: existsSync(join(root, 'node_modules/.bun')) ? 'node_modules/.bun' : 'node_modules',
     },
     allowFiles: [
@@ -82,6 +90,11 @@ export async function createDocsSite() {
       'registry/lib/**',
       'registry/examples/**',
       'registry/blocks/**',
+      // The presets the Create editor shares with the installer: they import nothing but each other.
+      'packages/cli/src/preset.ts',
+      'packages/cli/src/preset-theme.ts',
+      'packages/cli/src/preset-palettes.ts',
+      'packages/cli/src/color.ts',
     ],
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
@@ -138,7 +151,18 @@ export async function createDocsSite() {
       context.render(<BlockViewDocument title={preview.title} Page={preview.Page} assets={site} />),
     )
   }
-  let pageUrls = [...pages.map((page) => href(page.path)), ...previews.map((preview) => preview.url)]
+  let canvases = await createCanvases()
+  let items = createItems(canvases)
+  router.get(href(createPath), (context) => context.render(<CreateDocument items={items} assets={site} />))
+  for (let canvas of canvases) {
+    router.get(canvas.preview, (context) => context.render(<CreatePreviewDocument canvas={canvas} assets={site} />))
+  }
+  let pageUrls = [
+    ...pages.map((page) => href(page.path)),
+    ...previews.map((preview) => preview.url),
+    href(createPath),
+    ...canvases.map((canvas) => canvas.preview),
+  ]
   router.get('*', (context) => {
     // A static host redirects a directory without its slash; so does this server.
     let withSlash = `${context.url.pathname}/`
@@ -150,7 +174,7 @@ export async function createDocsSite() {
 
   return {
     fetch: (request: Request) => router.fetch(request),
-    /** The URL of every page, the blocks' preview pages, then the not-found page. */
+    /** The URL of every page, the blocks' preview pages, the Create editor and its canvases, then the not-found page. */
     urls: [...pageUrls, notFoundPath],
     /** The URLs of the data files the pages load and the machine-readable files, such as the search's article index, sitemap.xml and each article's Markdown, written as they are. */
     files: [searchIndexUrl, ...catalog.keys(), ...articles.map((page) => markdownHref(page.path))],

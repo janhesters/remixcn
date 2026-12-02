@@ -736,6 +736,21 @@
   }
 
   /*
+   * An app, such as the Create editor, takes the whole width below the
+   * header, as shadcn/create does: the header's links lead back to the docs,
+   * so neither the sidebar nor its skip link shows.
+   */
+  [data-docs-app] [data-docs-sidebar],
+  [data-docs-skip-links]:has(+ [data-docs-app]) a[href="#docs-navigation"] {
+    display: none;
+  }
+
+  /* Without the sidebar, the page takes its own row below the header on every width. */
+  [data-docs-app] [data-docs-body] {
+    flex-basis: 100%;
+  }
+
+  /*
    * Wider screens put the table of contents at the window's end, where it
    * stays in view, and center the reading column in the room it leaves.
    */
