@@ -52,6 +52,7 @@
     "preview:site": "node apps/docs/preview.ts",
     "capture:site": "node --import remix/node-tsx apps/docs/capture.ts",
     "check:build": "node scripts/check-build.ts",
+    "conformance": "node --import remix/node-tsx scripts/conformance.ts",
     "style-reference": "node --import remix/node-tsx test/fixtures/style-reference/server.tsx",
     "capture:style-reference": "node --import remix/node-tsx test/fixtures/style-reference/capture.ts",
     "button-examples": "node --import remix/node-tsx test/fixtures/button/server.tsx",

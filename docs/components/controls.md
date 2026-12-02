@@ -2,7 +2,7 @@
 
 These five catalog entries port shadcn/ui's Base UI components at the pinned commit to Remix 3 with native HTML. This page is their API reference, their composition notes, and their source and behavior map: what each upstream prop and behavior became, and what RemixCN leaves out and why.
 
-Each entry's copyable examples live in `registry/examples/<name>-example.tsx`, after shadcn's example of the same name. `bun run controls` serves them all on one page (http://localhost:4403/), and `bun run capture:controls` writes the screenshots in `docs/images/controls/`.
+Their sources are `registry/ui/checkbox.tsx`, `radio-group.tsx`, `switch.tsx`, `toggle.tsx` and `toggle-group.tsx`. Each entry's copyable examples live in `registry/examples/<name>-example.tsx`, after shadcn's example of the same name. `bun run controls` serves them all on one page (http://localhost:4403/), and `bun run capture:controls` writes the screenshots in `docs/images/controls/`.
 
 ## How they run
 
