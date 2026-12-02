@@ -4,9 +4,18 @@
   "rows": [
     {
       "name": "accordion",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Before the fix, the public RemixCN Accordion moves 18px to 52.5px when a panel opens or closes, while the reference's stays put. The examples, starting state, type, spacing and Borders layout differ too.",
+      "evidence": [
+        "accordion.md",
+        "evidence/accordion/summary.md",
+        "evidence/accordion/capture.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/231",
+        "https://github.com/janhesters/remixcn/issues/235",
+        "https://github.com/janhesters/remixcn/issues/232"
+      ]
     },
     {
       "name": "alert",
