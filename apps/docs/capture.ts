@@ -26,9 +26,12 @@
 // preview page, and the collection without JavaScript. Last, Copy Page beside
 // the title in both themes, its menu open on a wide screen and its popover on
 // a narrow one, a copy that worked and one the browser refused, and a
-// Markdown file as the browser shows it. It builds the site into dist/site
-// first and reads it back as GitHub Pages would serve
-// it. Run `bun run capture:site`.
+// Markdown file as the browser shows it. The installation guide's setup,
+// Dialog's Installation and its Manual panel with a file open show on both
+// screens in both themes, and Dialog's without JavaScript. It builds the site
+// into dist/site first and reads it back as GitHub Pages would serve it. Run
+// `bun run capture:site`, or name the shots, such as
+// `bun run capture:site dialog-install`, to capture only those.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -71,6 +74,62 @@ function scrollTo(selector: string) {
     await page.locator(selector).scrollIntoViewIfNeeded()
     await page.evaluate((target) => document.querySelector(target)?.scrollIntoView(), selector)
   }
+}
+
+/** Picks Manual among the ways to install, and opens dialog.tsx's source. */
+async function openManual(page: Page) {
+  await page.getByRole('tablist', { name: 'Installation method' }).getByRole('tab', { name: 'Manual' }).click()
+  let file = page.locator('[data-docs-file$="/dialog.tsx"]')
+  await file.locator('summary').click()
+  await file.locator('[data-docs-source]').waitFor()
+}
+
+/**
+ * The installation guide's setup, Dialog's Installation with its commands,
+ * its Manual panel, and the dialog.tsx it opened there, on a wide and a
+ * narrow screen in both themes, and Dialog's Installation without JavaScript.
+ */
+function installShots(): Shot[] {
+  let sizes = [
+    ['desktop', desktop],
+    ['narrow', narrow],
+  ] as const
+  let schemes = ['light', 'dark'] as const
+  let views = [
+    { name: 'installation-setup', path: href('docs/installation/'), prepare: scrollTo('#set-up') },
+    { name: 'dialog-install-command', path: dialog, prepare: scrollTo('#installation') },
+    {
+      name: 'dialog-install-manual',
+      path: dialog,
+      prepare: async (page: Page) => {
+        await openManual(page)
+        await scrollTo('#installation')(page)
+      },
+    },
+    {
+      name: 'dialog-install-file',
+      path: dialog,
+      prepare: async (page: Page) => {
+        await openManual(page)
+        await scrollTo('[data-docs-file$="/dialog.tsx"]')(page)
+      },
+    },
+  ]
+  return [
+    ...views.flatMap((view) =>
+      sizes.flatMap(([size, width]) =>
+        schemes.map((colorScheme) => ({ ...view, name: `${view.name}-${size}-${colorScheme}`, width, colorScheme })),
+      ),
+    ),
+    {
+      name: 'dialog-install-without-javascript-narrow-light',
+      path: dialog,
+      width: narrow,
+      colorScheme: 'light',
+      javaScript: false,
+      prepare: scrollTo('#installation'),
+    },
+  ]
 }
 
 /** Opens an example's source with its View Code toggle. */
@@ -450,13 +509,7 @@ const shots: Shot[] = [
     javaScript: false,
   },
   { name: 'select-320-text-200-light', path: select, width: 320, height: 640, colorScheme: 'light', fontSize: '32px' },
-  {
-    name: 'installation-manual-narrow-dark',
-    path: href('docs/installation/'),
-    width: narrow,
-    colorScheme: 'dark',
-    prepare: scrollTo('#manual'),
-  },
+  ...installShots(),
   {
     name: 'installation-configuration-desktop-dark',
     path: href('docs/installation/'),
@@ -778,8 +831,12 @@ await buildSite(site)
 let server = await createTestServer(createStaticSite(site))
 let browser = await chromium.launch()
 
+// `bun run capture:site dialog-install` captures only the shots whose names start with one of the words.
+let only = process.argv.slice(2)
+let chosen = only.length === 0 ? shots : shots.filter((shot) => only.some((word) => shot.name.startsWith(word)))
+
 try {
-  for (let shot of shots) {
+  for (let shot of chosen) {
     let javaScript = shot.javaScript ?? true
     let context = await browser.newContext({
       viewport: { width: shot.width, height: shot.height ?? 844 },
