@@ -273,8 +273,54 @@ describe('Slider pointer', () => {
     ])
   })
 
-  it('stops a dragged thumb at its neighbour', async (t) => {
+  it('pushes the neighbour of a dragged thumb by default, keeps it there on the way back, and commits both', async (t) => {
     let { container, act } = mount(t, <Slider aria-label="Window" defaultValue={[20, 60]} minStepsBetweenValues={5} />)
+    let log = record(container)
+    let control = slot(container, 'slider-control')
+
+    await act(() => pointer(control, 'pointerdown', at(container, 0.2)))
+    await act(() => pointer(control, 'pointermove', at(container, 0.9)))
+    assert.deepEqual(values(container), ['90', '95'])
+    await act(() => pointer(control, 'pointermove', at(container, 0.3)))
+    await act(() => pointer(control, 'pointerup', at(container, 0.3)))
+
+    assert.deepEqual(values(container), ['30', '95'])
+    assert.equal(document.activeElement, thumbs(container)[0])
+    assert.deepEqual(log, [
+      'input 90',
+      'input 95',
+      'change drag 0 [90, 95]',
+      'input 30',
+      'change drag 0 [30, 95]',
+      'native change 30',
+      'native change 95',
+      'commit drag 0 [30, 95]',
+    ])
+  })
+
+  it('pushes the other way, and every thumb in turn on a slider with more than two', async (t) => {
+    let { container, act } = mount(
+      t,
+      <Slider aria-label="Window" defaultValue={[10, 40, 70]} minStepsBetweenValues={5} />,
+    )
+    let control = slot(container, 'slider-control')
+
+    await act(() => pointer(control, 'pointerdown', at(container, 0.1)))
+    await act(() => pointer(control, 'pointermove', at(container, 1.2)))
+    await act(() => pointer(control, 'pointerup', at(container, 1.2)))
+    assert.deepEqual(values(container), ['90', '95', '100'])
+
+    await act(() => pointer(control, 'pointerdown', at(container, 1)))
+    await act(() => pointer(control, 'pointermove', at(container, 0)))
+    await act(() => pointer(control, 'pointerup', at(container, 0)))
+    assert.deepEqual(values(container), ['0', '5', '10'])
+  })
+
+  it("stops a dragged thumb at its neighbour with thumbCollisionBehavior 'none'", async (t) => {
+    let { container, act } = mount(
+      t,
+      <Slider aria-label="Window" defaultValue={[20, 60]} minStepsBetweenValues={5} thumbCollisionBehavior="none" />,
+    )
     let control = slot(container, 'slider-control')
 
     await act(() => pointer(control, 'pointerdown', at(container, 0.2)))
@@ -282,6 +328,45 @@ describe('Slider pointer', () => {
     await act(() => pointer(control, 'pointerup', at(container, 0.9)))
 
     assert.deepEqual(values(container), ['55', '60'])
+  })
+
+  it('returns every thumb a canceled drag pushed to where it started, and commits nothing', async (t) => {
+    let { container, act } = mount(t, <Slider aria-label="Window" defaultValue={[20, 60]} />)
+    let log = record(container)
+    let control = slot(container, 'slider-control')
+
+    await act(() => pointer(control, 'pointerdown', at(container, 0.2), { pointerType: 'touch' }))
+    await act(() => pointer(control, 'pointermove', at(container, 0.8), { pointerType: 'touch' }))
+    assert.deepEqual(values(container), ['80', '80'])
+    await act(() => pointer(control, 'pointercancel', at(container, 0.8), { pointerType: 'touch' }))
+
+    assert.deepEqual(values(container), ['20', '60'])
+    assert.deepEqual(log.slice(-3), ['input 20', 'input 60', 'change cancel 0 [20, 60]'])
+    assert.ok(!log.some((entry) => entry.startsWith('commit') || entry.startsWith('native change')), log.join('; '))
+  })
+
+  it('leaves the keys to stop at a neighbour after a push, so both thumbs still move from the keyboard', async (t) => {
+    let { container, act } = mount(t, <Slider aria-label="Window" defaultValue={[25, 50]} />)
+    let control = slot(container, 'slider-control')
+
+    await act(() => pointer(control, 'pointerdown', at(container, 0.25)))
+    await act(() => pointer(control, 'pointermove', at(container, 0.8)))
+    await act(() => pointer(control, 'pointerup', at(container, 0.8)))
+    assert.deepEqual(values(container), ['80', '80'])
+
+    let [lower, upper] = thumbs(container)
+    await act(() => press(lower, 'ArrowRight'))
+    assert.deepEqual(values(container), ['80', '80'])
+    await act(() => press(lower, 'PageDown'))
+    await act(() => press(lower, 'End'))
+    assert.deepEqual(values(container), ['80', '80'])
+    await act(() => press(lower, 'ArrowLeft'))
+    assert.deepEqual(values(container), ['79', '80'])
+    await act(() => press(upper, 'Home'))
+    assert.deepEqual(values(container), ['79', '79'])
+    await act(() => press(upper, 'PageUp'))
+    await act(() => press(upper, 'End'))
+    assert.deepEqual(values(container), ['79', '100'])
   })
 
   it('lets the pointer pick which of two thumbs on the same value moves', async (t) => {
