@@ -7,14 +7,18 @@ import { findAccessibilityViolations } from './accessibility.ts'
 import { createTerminalExamples } from './fixtures/terminal/server.tsx'
 
 // Pages open with reduced motion, so panels move in 0s and running titles
-// don't shimmer.
-async function open(t: TestContext, { hydrate = true } = {}) {
+// don't shimmer. With clock, page timers run only inside runFor.
+async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
   let examples = await createTerminalExamples()
   t.after(() => void examples.close())
 
   let server = await createTestServer(examples.fetch)
   let page = await t.serve(server)
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+  if (clock) {
+    await page.clock.install()
+    await page.clock.pauseAt(Date.now() + 1000)
+  }
   await page.goto('/')
   if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
   return { page, server }
@@ -50,6 +54,24 @@ function distanceFromEnd(output: Output) {
 
 function atEnd(page: Page, output: Output) {
   return page.waitForFunction((node) => node.scrollHeight - node.clientHeight - node.scrollTop <= 1, output)
+}
+
+/**
+ * Waits from Node until `check` holds, for a page whose clock stands still,
+ * where waitForFunction's animation frames never come.
+ */
+async function poll(check: () => Promise<boolean>, what: string) {
+  for (let deadline = Date.now() + 5000; Date.now() < deadline;) {
+    if (await check()) return
+    await new Promise((resolve) => setTimeout(resolve, 20))
+  }
+  throw new Error(`Gave up waiting for ${what}`)
+}
+
+/** Releases the held clock a line's delay at a time, until `text` shows. */
+async function streamUntil(page: Page, text: ReturnType<Page['getByText']>) {
+  for (let step = 0; step < 100 && (await text.count()) === 0; step++) await page.clock.runFor(200)
+  await text.waitFor()
 }
 
 /** The states the server renders, which hydration must keep. */
@@ -106,33 +128,38 @@ describe('Terminal and Test Results examples', () => {
   })
 
   it('stream the demo output, keep the place of a reader who scrolls back, and follow again from the end', async (t) => {
-    let { page } = await open(t)
+    // The clock holds the stream while each wheel scrolls. A line that follows while Chromium's compositor
+    // still applies the wheel can undo the scroll on a busy machine; the browser tests cover those orders.
+    let { page } = await open(t, { clock: true })
     let demo = example(page, 'Terminal demo')
     await demo.getByRole('button', { name: 'Replay' }).click()
 
     let test = demo.getByRole('button', { name: /^Running pnpm test/ })
-    await test.waitFor()
-    await demo.getByText('app/invoices/tax.test.ts').waitFor()
+    await streamUntil(page, demo.getByText('app/invoices/tax.test.ts'))
     assert.equal(await test.getAttribute('aria-expanded'), 'true')
 
-    await demo.getByText('app/payments/reminders.test.ts').waitFor()
+    await streamUntil(page, demo.getByText('app/payments/reminders.test.ts'))
     let output = await pin(page, running)
+    assert.ok((await distanceFromEnd(output)) <= 1)
+    assert.ok(
+      await output.evaluate((node) => node.scrollHeight - node.clientHeight > 4),
+      'the output has older lines to scroll back to',
+    )
     await output.hover()
     await page.mouse.wheel(0, -2000)
-    await page.waitForFunction((node) => node.scrollTop === 0, output)
+    await poll(async () => (await output.evaluate((node) => node.scrollTop)) === 0, 'the wheel to reach the top')
 
-    await demo.getByText('app/reports/export.test.ts').waitFor()
+    await streamUntil(page, demo.getByText('app/reports/export.test.ts'))
     assert.equal(await output.evaluate((node) => node.scrollTop), 0)
 
-    // The wheel doesn't wait for its scroll, which can land after more lines arrived.
     await page.mouse.wheel(0, 2000)
-    await atEnd(page, output)
-    await demo.getByText('Test Files  10 passed (10)').waitFor()
-    await demo.getByText('Tests  57 passed (57)').waitFor()
+    await poll(async () => (await distanceFromEnd(output)) <= 1, 'the wheel to reach the end')
+    await streamUntil(page, demo.getByText('Test Files  10 passed (10)'))
+    await streamUntil(page, demo.getByText('Tests  57 passed (57)'))
     assert.ok((await distanceFromEnd(output)) <= 1)
 
-    await demo.getByRole('button', { name: 'Ran pnpm build' }).waitFor({ timeout: 10_000 })
-    await demo.getByText('Lint and tests pass').waitFor()
+    await streamUntil(page, demo.getByRole('button', { name: 'Ran pnpm build' }))
+    await streamUntil(page, demo.getByText('Lint and tests pass'))
     let titles = await demo.locator('[data-slot="trace-title"]').allTextContents()
     assert.deepEqual(titles, ['Ran pnpm lint', 'Ran pnpm test', 'Ran pnpm build'])
   })
