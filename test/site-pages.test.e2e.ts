@@ -10,8 +10,10 @@ useSiteBuild()
 
 // One visit per page checks both, since each page load is most of a test's
 // time, and WebKit's end-to-end job is close to its time limit.
+// The AI Elements pages have their own file, test/site-ai-elements.test.e2e.ts,
+// so another worker loads them at the same time.
 describe('every page', () => {
-  for (let page of pages) {
+  for (let page of pages.filter((candidate) => !candidate.path.startsWith('docs/ai-elements/'))) {
     let url = href(page.path)
 
     it(`loads ${url} directly, with every module it asks for, and reflows it to 320px without scrolling sideways, also with text at 200%`, async (t) => {

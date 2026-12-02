@@ -171,6 +171,7 @@ describe('laneArgs', () => {
       'test/site.test.e2e.ts',
       'test/site-content.test.e2e.ts',
       'test/site-pages.test.e2e.ts',
+      'test/site-ai-elements.test.e2e.ts',
       '**/*.test.e2e.{ts,tsx}',
     ])
     assert.deepEqual(laneArgs(lane('browser'), 'webkit'), ['run', 'test:browser', '--project', 'webkit'])
