@@ -135,7 +135,7 @@ When the slider hydrates, it takes over the values the user set before.
 
 - **Labels.** Name one thumb with `aria-label`, `aria-labelledby`, or `id` with `<label for>`. Name several thumbs with `thumbLabels`, and the group with `aria-label` or `aria-labelledby`, or put the slider in a `<fieldset>` with a `<legend>`.
 - **Value text.** Show the values next to the slider by listening for `SliderChangeEvent`, as the Controlled and Form examples do. Use `format` so screen readers hear the same text.
-- **Size.** A horizontal slider is as wide as its container. A vertical one is as tall as its container, at least 10rem. Set `--slider-thumb-size` on the root or an ancestor for larger thumbs; the default is 1rem. The control takes presses on a band at least 24px across, WCAG 2.2's minimum target size, so a slider takes 24px of height (or width, when vertical) around its 16px thumbs.
+- **Size.** A horizontal slider is as wide as its container. A vertical one is as tall as its container, at least 10rem. Set `--slider-thumb-size` on the root or an ancestor for larger thumbs; the default is 0.75rem. The control takes presses on a band at least 24px across, WCAG 2.2's minimum target size, so a slider takes 24px of height (or width, when vertical) around its 12px thumbs.
 - **Colors.** The track uses `--muted` and the thumb border and filled range `--primary`, so a `--primary` on an ancestor reaches them.
 - **Parts.** The root, control, track, range and thumbs carry `data-slot` (`slider`, `slider-control`, `slider-track`, `slider-range`, `slider-thumb`), and `data-orientation`, `data-disabled` and `data-dragging`. A thumb also has `data-index`. The root's `--slider-start` and `--slider-end` hold where the range starts and ends, from 0 to 1. Target them from a rule in `@layer app`.
 
@@ -160,13 +160,13 @@ When the slider hydrates, it takes over the values the user set before.
 | `render`, `className` and `style` functions | Not ported | `class`, `style`, `data-*` and `SliderRoot`'s `mix` |
 | `Field.Root` states (`data-valid`, `data-touched`, …) | Not ported | Field is ported with its own ticket |
 | `cn-slider`: `data-vertical:min-h-40` | `min-height: calc(var(--spacing) * 40)` on a vertical control | |
-| `cn-slider-track`: `bg-muted rounded-full h-1.5` / `w-1.5` | Same | Draws its edge in forced colors |
+| Nova's `cn-slider-track`: `bg-muted rounded-full h-1` / `w-1` | Same | Draws its edge in forced colors |
 | `cn-slider-range`: `bg-primary` | Same | `Highlight` in forced colors |
-| `cn-slider-thumb`: `size-4 rounded-full border border-primary bg-white shadow-sm` | Same, on `::-webkit-slider-thumb` and `::-moz-range-thumb` | The control around them is at least 24px across, so each thumb's pointer target meets WCAG 2.2's 24px |
-| `hover:ring-4 focus-visible:ring-4 ring-ring/50` | A 4px halo on hover and while dragging, and the theme's 2px outline in `--ring` on keyboard focus | The outline stays visible in forced colors |
+| Nova's `cn-slider-thumb`: `size-3 rounded-full border border-ring bg-white`, with `after:-inset-2` for a 28px pointer target | Same, on `::-webkit-slider-thumb` and `::-moz-range-thumb` | The control around them is at least 24px across, so each thumb's pointer target meets WCAG 2.2's 24px |
+| `hover:ring-3 active:ring-3 focus-visible:ring-3 ring-ring/50` | A 3px halo on hover and while dragging, and the theme's 2px outline in `--ring` on keyboard focus, since the halo at 50% falls short of the 3:1 a focus indicator needs | The outline stays visible in forced colors |
 | `data-disabled:opacity-50`, `disabled:pointer-events-none` | Same, on the control | The thumbs dim once, not twice |
 | `touch-none` on the control | `touch-action: pan-y` (horizontal) or `pan-x` (vertical) | The page still scrolls across the slider. A scroll cancels the drag |
-| Docs: Basic, Range, Multiple Thumbs, Vertical, Controlled, Disabled, RTL | `SliderBasic`, `SliderRange`, `SliderMultiple`, `SliderVertical`, `SliderControlled`, `SliderDisabled`, `SliderRtl` | |
+| Docs: Basic, Range, Multiple Thumbs, Vertical, Controlled, Disabled, RTL | `SliderBasic`, `SliderRange`, `SliderMultiple`, `SliderVertical`, `SliderControlled`, `SliderDisabled`, `SliderRtl` | The docs' values, each centered at most 20rem wide (`mx-auto w-full max-w-xs`). Each slider is named with `aria-label` or `thumbLabels` |
 | `field-slider` (Price Range) | `SliderPriceForm` | A form with per-thumb values, reset and currency value text. Uses a `<fieldset>` until Field is ported |
 
 ## Accessibility checks
