@@ -13,9 +13,10 @@ import { createRouter } from 'remix/router'
 import { catalogFiles, entriesWithoutPages, llmsTxt, sitemap } from './catalog.ts'
 import { DocsDocument, NotFoundDocument } from './document.tsx'
 import type { SiteAssets } from './document.tsx'
-import { navigationGroups, pages, searchEntries } from './pages.ts'
+import { articleMarkdown } from './markdown.ts'
+import { articles, navigationGroups, pages, searchEntries } from './pages.ts'
 import { createSearchIndex } from './search-index.ts'
-import { basePath, href, searchIndexUrl } from './site.ts'
+import { basePath, canonicalUrl, href, markdownHref, searchIndexUrl } from './site.ts'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 
@@ -87,16 +88,29 @@ export async function createDocsSite() {
     `${basePath}assets/*`,
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
   )
+  // The HTML this router renders for a page, which the search index and the Markdown files read.
+  let renderPage = async (url: string) => {
+    let response = await router.fetch(new Request(new URL(url, 'http://localhost')))
+    if (response.status !== 200) throw new Error(`${url} answered ${response.status}, not 200`)
+    return response.text()
+  }
   // Read once, from the pages this router renders, the first time anyone asks.
   let searchIndex: Promise<string> | undefined
   router.get(searchIndexUrl, async () => {
-    searchIndex ??= createSearchIndex(searchEntries, async (url) => {
-      let response = await router.fetch(new Request(new URL(url, 'http://localhost')))
-      if (response.status !== 200) throw new Error(`${url} answered ${response.status}, not 200`)
-      return response.text()
-    }).then((index) => JSON.stringify(index))
+    searchIndex ??= createSearchIndex(searchEntries, renderPage).then((index) => JSON.stringify(index))
     return new Response(await searchIndex, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
   })
+  // Each article's Markdown, read from its page as the router renders it now.
+  for (let page of articles) {
+    router.get(markdownHref(page.path), async () => {
+      let markdown = articleMarkdown(await renderPage(href(page.path)), {
+        title: page.title,
+        description: page.summary,
+        url: canonicalUrl(page.path),
+      })
+      return new Response(markdown, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } })
+    })
+  }
   for (let page of pages) {
     router.get(href(page.path), (context) => context.render(<DocsDocument page={page} assets={site} />))
   }
@@ -115,8 +129,8 @@ export async function createDocsSite() {
     fetch: (request: Request) => router.fetch(request),
     /** The URL of every page, then the not-found page. */
     urls: [...pages.map((page) => href(page.path)), notFoundPath],
-    /** The URLs of the data files the pages load and the machine-readable files, such as the search's article index and sitemap.xml, written as they are. */
-    files: [searchIndexUrl, ...catalog.keys()],
+    /** The URLs of the data files the pages load and the machine-readable files, such as the search's article index, sitemap.xml and each article's Markdown, written as they are. */
+    files: [searchIndexUrl, ...catalog.keys(), ...articles.map((page) => markdownHref(page.path))],
     /** The asset server, so the static build can follow each script's imports. */
     assets,
     close: () => assets.close(),
