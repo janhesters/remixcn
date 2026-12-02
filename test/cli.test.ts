@@ -17,7 +17,7 @@ import {
 import { createServer } from 'node:net'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
-import { dirname, join, relative } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { Client } from '@modelcontextprotocol/client'
@@ -29,7 +29,7 @@ import { after, before, describe, it } from 'remix/test'
 import { discoveryCommands, overwriteCommands, quickStart } from '../apps/docs/app/content/cli.tsx'
 import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
 import { packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
-import { componentReference } from '../apps/docs/app/reference.ts'
+import { installedSources } from '../apps/docs/app/reference.ts'
 import {
   appImports,
   buildCommand,
@@ -1452,60 +1452,59 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
-    'copies a component by hand as the installation guide lists it, and it compiles, renders and serves',
+    'copies Button and Dialog by hand as their pages show them, and they compile, render and serve',
     { timeout: 120_000 },
     async () => {
       let app = join(scratch, 'manual-copy')
       cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })
       symlinkSync(join(root, 'node_modules'), join(app, 'node_modules'), 'dir')
-      let directories: Record<string, string> = defaultDirectories
 
-      // Copy each file to the path the page lists, with its alias imports made relative, as the guide says.
-      let { files } = componentReference('toggle-group')
+      // Copy each file the Manual panels show, exactly as they show it, to the path above it.
+      let files = installedSources(['button', 'dialog'])
       for (let file of files) {
         let target = join(app, file.installsTo)
         mkdirSync(dirname(target), { recursive: true })
-        let text = readFileSync(join(root, file.path), 'utf8')
-        if (/\.tsx?$/.test(target)) {
-          text = text.replace(/(['"])#remixcn\/(ui|lib|components)\/([^'"]+)\1/g, (_match, quote, alias, rest) => {
-            let path = relative(dirname(target), join(app, directories[alias]!, rest))
-            return `${quote}${path.startsWith('.') ? path : `./${path}`}${quote}`
-          })
-        }
-        writeFileSync(target, text)
+        writeFileSync(target, file.code)
       }
       assert.ok(files.some((file) => file.installsTo === themePath))
       assert.ok(
-        readFileSync(join(app, relativeImportExample.file), 'utf8').includes(relativeImportExample.to),
-        'the guide shows the rewrite it asks for',
+        installedSources(['toggle-group'])
+          .find((file) => file.installsTo === relativeImportExample.file)!
+          .code.includes(relativeImportExample.to),
+        'the guide shows the import remixcn add writes',
       )
       assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, { remix: '3.3.0' })
 
       mkdirSync(join(app, 'app/actions'), { recursive: true })
       writeFileSync(
-        join(app, 'app/actions/render-toggles.tsx'),
+        join(app, 'app/actions/render-dialog.tsx'),
         [
           "import { renderToString } from 'remix/component/server'",
           '',
-          "import { ToggleGroup, ToggleGroupItem } from '../ui/public/components/ui/toggle-group.tsx'",
+          "import { Button } from '../ui/public/components/ui/button.tsx'",
+          "import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '../ui/public/components/ui/dialog.tsx'",
           '',
           'process.stdout.write(',
           '  await renderToString(',
-          '    <ToggleGroup aria-label="Text style" multiple defaultValue={[\'bold\']}>',
-          '      <ToggleGroupItem value="bold">Bold</ToggleGroupItem>',
-          '      <ToggleGroupItem value="italic">Italic</ToggleGroupItem>',
-          '    </ToggleGroup>,',
+          '    <Dialog>',
+          '      <DialogTrigger>Edit profile</DialogTrigger>',
+          '      <DialogContent>',
+          '        <DialogTitle>Edit profile</DialogTitle>',
+          '        <Button variant="outline">Save</Button>',
+          '      </DialogContent>',
+          '    </Dialog>,',
           '  ),',
           ')',
           '',
         ].join('\n'),
       )
       typecheck(app)
-      let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-toggles.tsx'], app)
+      let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-dialog.tsx'], app)
       assert.equal(rendered.status, 0, rendered.stderr)
-      assert.match(rendered.stdout, /<div [^>]*role="group"/)
-      assert.match(rendered.stdout, /value="bold"[^>]*aria-pressed="true"/)
-      assert.match(rendered.stdout, /value="italic"[^>]*aria-pressed="false"/)
+      // The trigger opens the native dialog by invoker command, before any script runs.
+      assert.match(rendered.stdout, /<button [^>]*data-slot="dialog-trigger"[^>]*command="show-modal"/)
+      assert.match(rendered.stdout, /<dialog [^>]*data-slot="dialog-content"/)
+      assert.match(rendered.stdout, /<button [^>]*data-slot="button"[^>]*data-variant="outline"[^>]*>Save/)
 
       let assets = createAssetServer({
         basePath: '/assets',

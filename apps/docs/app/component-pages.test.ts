@@ -8,7 +8,8 @@ import * as formExamples from '../../../registry/examples/form.tsx'
 import { readModuleApi } from './api.ts'
 import { arrangeExamples, componentPage } from './component-page.tsx'
 import { pages, searchEntries } from './pages.ts'
-import { catalogNames, componentReference, patternNames } from './reference.ts'
+import { remixcnCommands } from './install.ts'
+import { catalogNames, componentReference, installedFiles, installedSources, patternNames } from './reference.ts'
 import { href } from './site.ts'
 
 const root = new URL('../../../', import.meta.url)
@@ -279,6 +280,36 @@ describe('the component pages', () => {
     assert.deepEqual(select.installs, ['select', 'field'])
     let checkbox = componentPages.find((page) => page.reference!.name === 'checkbox')!.reference!
     assert.deepEqual(checkbox.installs, ['checkbox'])
+  })
+
+  it('offer the same remixcn command through npm, pnpm, yarn and bun', () => {
+    let runners = { npm: 'npx', pnpm: 'pnpm dlx', yarn: 'yarn dlx', bun: 'bunx' }
+    let commands = remixcnCommands(['init', 'add select field'])
+    assert.deepEqual(
+      commands.map((command) => command.id),
+      Object.keys(runners),
+    )
+    for (let command of commands) {
+      let run = runners[command.id as keyof typeof runners]
+      assert.deepEqual(command.code.split('\n'), [`${run} remixcn init`, `${run} remixcn add select field`])
+    }
+  })
+
+  it('show each file to copy by hand as remixcn add writes it: imports relative, everything else as the registry holds it', () => {
+    for (let names of [['button'], ['dialog'], ['select', 'field']]) {
+      let sources = installedSources(names)
+      assert.deepEqual(
+        sources.map(({ code: _code, ...file }) => file),
+        installedFiles(names),
+      )
+      for (let file of sources) {
+        let original = readFileSync(new URL(file.path, root), 'utf8')
+        assert.doesNotMatch(file.code, /#remixcn\//, `${file.installsTo} keeps an alias import`)
+        assert.equal(file.code.replace(/'(\.\.?\/[^']+)'/g, "'_'"), original.replace(/'#remixcn\/[^']+'/g, "'_'"))
+      }
+    }
+    let button = installedSources(['button']).find((file) => file.path === 'registry/ui/button.tsx')!
+    assert.ok(button.code.includes("from '../../lib/styles.ts'"))
   })
 
   it('cover the edge cases, the related components and each upstream package of the advanced entries', () => {

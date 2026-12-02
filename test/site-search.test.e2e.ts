@@ -41,6 +41,24 @@ async function waitForHeadingInView(page: Page, id: string) {
   )
 }
 
+/**
+ * Waits until an installation method's panel shows, its start in the upper
+ * half of the window. Its heading hides while scripting runs, so the panel
+ * itself has to come into view.
+ */
+async function waitForPanelInView(page: Page, value: string) {
+  await page.waitForFunction(
+    (method) => {
+      let panel = document.querySelector(`[data-docs-install-panel="${method}"]`)
+      if (!panel?.checkVisibility()) return false
+      let box = panel.getBoundingClientRect()
+      return box.top >= 0 && box.top < window.innerHeight / 2
+    },
+    value,
+    { timeout: 5_000 },
+  )
+}
+
 describe('the search', () => {
   it('ranks Button first for its title, with its install command, and opens it', async (t) => {
     let { page, problems } = await open(t, href('docs/'))
@@ -112,6 +130,37 @@ describe('the search', () => {
 
     await waitForHeadingInView(page, 'with-shadcn')
     assert.equal(new URL(page.url()).hash, '#with-shadcn')
+    assert.deepEqual(problems, [])
+  })
+
+  it("opens an installation method's result on its tab, also when its fragment is in the URL already and another tab shows", async (t) => {
+    let { page, problems } = await open(t, href('docs/installation/'))
+    let methods = page.getByRole('tablist', { name: 'Setup method' })
+    let choose = async () => {
+      await page.keyboard.press('/')
+      let search = await searchReady(page)
+      await page.keyboard.type('every component needs the theme stylesheet')
+      let result = search.getByRole('option', { selected: true })
+      await waitForText(result, 'Installation')
+      await waitForText(result, 'Manual')
+      await page.keyboard.press('Enter')
+      await search.waitFor({ state: 'hidden' })
+    }
+
+    await choose()
+    await page.waitForURL((url) => url.hash === '#manual')
+    await methods.getByRole('tab', { name: 'Manual', selected: true }).waitFor()
+    await waitForPanelInView(page, 'manual')
+
+    await methods.getByRole('tab', { name: 'Command' }).click()
+    await page.locator('[data-docs-install-panel="manual"]').waitFor({ state: 'hidden' })
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 5_000 })
+
+    await choose()
+    await methods.getByRole('tab', { name: 'Manual', selected: true }).waitFor()
+    await waitForPanelInView(page, 'manual')
+    assert.equal(new URL(page.url()).hash, '#manual')
     assert.deepEqual(problems, [])
   })
 

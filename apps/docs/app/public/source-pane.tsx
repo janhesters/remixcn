@@ -3,7 +3,7 @@
 // as text on the server and in the browser and never runs. An example's
 // source shows with line numbers, colored by highlight.ts, which runs in both
 // places, so the browser renders the server's lines.
-import { clientEntry, css } from 'remix/component'
+import { clientEntry, css, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import {
@@ -55,6 +55,34 @@ export const SourcePane = clientEntry(import.meta.url, function SourcePane(handl
             : code}
         </CodeBlockContent>
       </CodeBlock>
+    )
+  }
+})
+
+/**
+ * A copy button for a pane the server rendered as plain text: it copies the
+ * text its Code Block shows, so the page carries the code once, not again
+ * in the button's props.
+ */
+export const CopyShownCode = clientEntry(import.meta.url, function CopyShownCode(handle: Handle<{ label: string }>) {
+  let value = ''
+
+  let read = ref<HTMLButtonElement>((node) => {
+    let code = node.closest('[data-slot="code-block"]')?.querySelector('[data-slot="code-block-code"]')
+    value = code?.textContent ?? ''
+    void handle.update()
+  })
+
+  return () => {
+    let { label } = handle.props
+    return (
+      <CodeBlockCopyButton
+        value={value}
+        aria-label={`Copy ${label}`}
+        copiedLabel={`Copied ${label}`}
+        failedLabel={`Couldn't copy ${label}`}
+        mix={read}
+      />
     )
   }
 })

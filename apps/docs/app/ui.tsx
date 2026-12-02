@@ -19,10 +19,20 @@ import type { IconProps } from '../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../registry/lib/styles.ts'
 import { typography } from '../../../registry/examples/typography.tsx'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
-import { splitTokenLines } from '../../../registry/ui/code-block.tsx'
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockHeader,
+  CodeBlockTitle,
+  splitCodeLines,
+  splitTokenLines,
+} from '../../../registry/ui/code-block.tsx'
+import type { CodeBlockToken } from '../../../registry/ui/code-block.tsx'
 import { ExampleGuard } from './public/example-guard.tsx'
 import { highlight } from './public/highlight.ts'
-import { SourcePane } from './public/source-pane.tsx'
+import { MethodTabs } from './public/install-tabs.tsx'
+import { CopyShownCode, SourcePane } from './public/source-pane.tsx'
 import { href } from './site.ts'
 import { readExample } from './source.ts'
 
@@ -228,6 +238,83 @@ const styles = {
     ':where([data-pending]) > &': { animation: 'remixcn-docs-pending-note 0s 2s forwards' },
     '@media (scripting: none)': { position: 'static', visibility: 'visible', height: 'auto', overflow: 'visible' },
   }),
+}
+
+// The installation methods' panels. While scripting runs, the selected tab
+// shows its panel; without scripting, every panel shows under its own
+// heading. Remix layers each css() rule apart, so one rule holds all of it.
+function methodsRule(values: string[]) {
+  return css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: space(4),
+    scrollMarginBlockStart: space(20),
+    '& > [data-docs-install-panel]': {
+      display: 'grid',
+      gridTemplateColumns: 'minmax(0, 1fr)',
+      gap: space(4),
+      scrollMarginBlockStart: space(20),
+      '@media (scripting: enabled)': { display: 'none' },
+    },
+    ...Object.fromEntries(
+      values.map((value) => [
+        `&:has([data-docs-install-tabs] [role="tab"][value="${value}"][aria-selected="true"]) > [data-docs-install-panel="${value}"]`,
+        { display: 'grid' },
+      ]),
+    ),
+  })
+}
+
+const methodHeading = css({
+  ...heading,
+  ...text('base'),
+  fontWeight: 600,
+  '@media (scripting: enabled)': { display: 'none' },
+})
+
+export interface MethodPanel {
+  /** The tab's value, such as `command`. */
+  value: string
+  /** The tab's label, and the panel's heading without scripting, such as Command. */
+  title: string
+  /** The id of the panel's heading, which a link or a search result may name to select its tab, such as `manual`. */
+  panel: string
+  content: RemixNode
+}
+
+/**
+ * Ways to install, as tabs: Command first. The panels are the page's own
+ * content, so the source panes and command blocks in them hydrate on their
+ * own, and without scripting each shows in turn under its heading. Each
+ * heading has the panel's id, so the search index finds the panel's text
+ * under it, and a link to it selects its tab.
+ */
+export function InstallMethods(handle: Handle<{ id: string; label: string; methods: MethodPanel[] }>) {
+  return () => {
+    let { id, label, methods } = handle.props
+    return (
+      <div data-docs-install="" mix={methodsRule(methods.map((method) => method.value))}>
+        <MethodTabs
+          id={id}
+          label={label}
+          methods={methods.map(({ value, title, panel }) => ({ value, title, panel }))}
+        />
+        {methods.map((method) => (
+          <section
+            key={method.value}
+            role="tabpanel"
+            aria-labelledby={`${id}-tab-${encodeURIComponent(method.value)}`}
+            data-docs-install-panel={method.value}
+          >
+            <h3 id={method.panel} mix={methodHeading}>
+              {method.title}
+            </h3>
+            {method.content}
+          </section>
+        ))}
+      </div>
+    )
+  }
 }
 
 export interface Crumb {
@@ -495,13 +582,16 @@ export interface ExampleProps {
 
 const peekLines = 6
 
-/** The first lines of the source, colored, for the closed View Code toggle. */
-function Peek(handle: Handle<{ code: string }>) {
-  return () => (
-    <pre aria-hidden="true" data-docs-code-peek="" mix={styles.peek}>
-      {splitTokenLines(highlight(handle.props.code))
-        .slice(0, peekLines)
-        .map((line, index) => (
+/** The first lines of the source, colored when it's TypeScript, for the closed View Code toggle. */
+function Peek(handle: Handle<{ code: string; highlighted: boolean }>) {
+  return () => {
+    let { code, highlighted } = handle.props
+    let lines = highlighted
+      ? splitTokenLines(highlight(code))
+      : splitCodeLines(code).map((line) => [{ text: line } as CodeBlockToken])
+    return (
+      <pre aria-hidden="true" data-docs-code-peek="" mix={styles.peek}>
+        {lines.slice(0, peekLines).map((line, index) => (
           <span key={index}>
             {line.map((token, at) => (
               <span key={at} style={token.color ? { color: token.color } : undefined}>
@@ -511,32 +601,102 @@ function Peek(handle: Handle<{ code: string }>) {
             {'\n'}
           </span>
         ))}
-    </pre>
-  )
+      </pre>
+    )
+  }
+}
+
+interface SourceDisclosureProps {
+  /** The pane's title, such as the example's name or the path a file installs to. */
+  title: string
+  /** The text it shows and copies, exactly. */
+  code: string
+  /** What the copy button copies, for its name, such as "the ButtonForm source". */
+  label: string
+  /** Colors TypeScript and JSX, and numbers the lines. */
+  highlighted?: boolean
+}
+
+// Long code scrolls inside the pane, as in SourcePane, so the page keeps its place.
+const textContent = css({ maxHeight: '24rem' })
+
+/**
+ * Plain source the server renders as text, with a copy button that copies
+ * the text it shows. The page carries the code once, where a SourcePane also
+ * carries it in its props.
+ */
+function TextPane(handle: Handle<{ title: string; code: string; label: string }>) {
+  return () => {
+    let { title, code, label } = handle.props
+    return (
+      <CodeBlock data-docs-source="">
+        <CodeBlockHeader>
+          <CodeBlockTitle>{title}</CodeBlockTitle>
+          <CodeBlockActions>
+            <CopyShownCode label={label} />
+          </CodeBlockActions>
+        </CodeBlockHeader>
+        <CodeBlockContent aria-label={title} mix={textContent}>
+          {code}
+        </CodeBlockContent>
+      </CodeBlock>
+    )
+  }
 }
 
 /**
- * The example's source behind View Code, a native disclosure: it opens and
- * closes by keyboard and pointer, also without scripting, and leaves the
- * preview above it as it is.
+ * Source behind View Code, a native disclosure: it opens and closes by
+ * keyboard and pointer, also without scripting, and its pane copies the
+ * source once its script runs.
  */
-function ExampleSource(handle: Handle<{ file: string; name: string }>) {
+function SourceDisclosure(handle: Handle<SourceDisclosureProps>) {
   return () => {
-    let { file, name } = handle.props
-    let code = readExample(file, name)
+    let { title, code, label, highlighted = false } = handle.props
     return (
       <details data-docs-code="" mix={styles.source}>
         <summary data-docs-code-toggle="" mix={[styles.toggle, styles.focus]}>
-          <Peek code={code} />
+          <Peek code={code} highlighted={highlighted} />
           <span data-docs-code-label="" mix={styles.label}>
             <span mix={styles.showLabel}>View Code</span>
             <span mix={styles.hideLabel}>Hide Code</span>
-            <span mix={styles.hidden}> for {name}</span>
+            <span mix={styles.hidden}> for {title}</span>
           </span>
         </summary>
-        <SourcePane title={name} code={code} label={`the ${name} source`} highlighted />
+        {highlighted ? (
+          <SourcePane title={title} code={code} label={label} highlighted />
+        ) : (
+          <TextPane title={title} code={code} label={label} />
+        )}
       </details>
     )
+  }
+}
+
+const fileStyles = {
+  file: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(2), minWidth: 0 }),
+  path: css({ margin: 0, ...text('sm'), fontWeight: 500, overflowWrap: 'anywhere' }),
+}
+
+/** A file to copy by hand: the path it goes to, and its source behind View Code. */
+export function FileSource(handle: Handle<{ path: string; code: string }>) {
+  return () => {
+    let { path, code } = handle.props
+    return (
+      <div data-docs-file={path} mix={fileStyles.file}>
+        <p mix={fileStyles.path}>
+          <Code>{path}</Code>
+        </p>
+        <SourceDisclosure title={path} code={code} label={`the source of ${path}`} />
+      </div>
+    )
+  }
+}
+
+/** An example's source behind View Code, leaving the preview above it as it is. */
+function ExampleSource(handle: Handle<{ file: string; name: string }>) {
+  return () => {
+    let { file, name } = handle.props
+    return <SourceDisclosure title={name} code={readExample(file, name)} label={`the ${name} source`} highlighted />
   }
 }
 

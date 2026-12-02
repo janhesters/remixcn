@@ -7,6 +7,7 @@ import {
   packageImports,
   registryUrl,
   relativeImportExample,
+  remixcnCommands,
   rewriteOption,
   shadcnCommands,
   shadcnComponentsJson,
@@ -15,18 +16,94 @@ import {
   themePath,
 } from '../install.ts'
 import type { DocsPage } from '../page.ts'
-import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
+import { CommandTabs } from '../public/install-tabs.tsx'
+import { installedSources } from '../reference.ts'
+import { A, Code, FileSource, InstallMethods, List, P, Section, Snippet } from '../ui.tsx'
 
 const sections = {
   needs: { id: 'what-you-need', title: 'What you need' },
   shadcn: { id: 'shadcn', title: 'Add components with the shadcn CLI' },
   url: { id: 'url', title: 'Add by URL' },
-  cli: { id: 'cli', title: 'Set up with the RemixCN CLI' },
+  setup: { id: 'set-up', title: 'Set up with the RemixCN CLI or by hand' },
   theme: { id: 'theme', title: 'Link the theme and render Button' },
   entries: { id: 'client-entries', title: 'Start the browser runtime' },
-  manual: { id: 'manual', title: 'Copy by hand' },
   registry: { id: 'components-json', title: 'components.json and the registry' },
   trouble: { id: 'troubleshooting', title: 'When something goes wrong' },
+}
+
+// Every component imports the theme, and the theme the license texts.
+const baseFiles = installedSources(['theme'])
+
+function CommandSetup() {
+  return () => (
+    <>
+      <P>
+        RemixCN's own CLI sets the app up for you and rewrites the copied imports to relative paths, so you don't change{' '}
+        <Code>tsconfig.json</Code>.
+      </P>
+      <CommandTabs
+        id="set-up-command-tabs"
+        title="Setup commands"
+        label="the setup commands"
+        commands={remixcnCommands(['init', 'add button'])}
+      />
+      <List ordered>
+        <li>
+          <Code>init</Code> writes <Code>components.json</Code>, maps the <Code>#remixcn/</Code> import aliases in{' '}
+          <Code>package.json</Code>, and installs the theme stylesheet with the license texts.
+        </li>
+        <li>
+          <Code>add</Code> copies a component and every file it imports into your app, and rewrites its{' '}
+          <Code>#remixcn/</Code> imports to relative paths. Each component page lists the files it installs under
+          Manual. Import them by relative paths in your own code too, such as{' '}
+          <Code>../ui/public/components/ui/button.tsx</Code> from <Code>app/actions/</Code>.
+        </li>
+        <li>
+          The files are yours. Change them like any other file of your app: no package updates them behind your back.
+        </li>
+      </List>
+      <P>
+        Each command runs the same <Code>remixcn</Code> executable from npm, without adding it to your app. The default
+        aliases point into <Code>app/ui/public/</Code>, because Remix's asset server serves files under a{' '}
+        <Code>public/</Code> directory to the browser, and client entries run there. The <A to="docs/cli/">CLI page</A>{' '}
+        lists every command.
+      </P>
+    </>
+  )
+}
+
+function ManualSetup() {
+  return () => (
+    <>
+      <P>
+        You don't need the CLI. Every component needs the theme stylesheet and the license texts, so copy them first,
+        each to the path above it:
+      </P>
+      {baseFiles.map((file) => (
+        <FileSource key={file.path} path={file.installsTo} code={file.code} />
+      ))}
+      <List ordered>
+        <li>
+          Open the component's page, choose Manual under its Installation, and copy each file it shows to the path above
+          its code. It shows every file the component imports, the theme and the license texts too.
+        </li>
+        <li>
+          The files import each other by relative paths already, as <Code>remixcn add</Code> writes them. In{' '}
+          <Code>{relativeImportExample.file}</Code>, the registry's <Code>{relativeImportExample.from}</Code> is{' '}
+          <Code>{relativeImportExample.to}</Code>. If you put a file somewhere else, update the imports that reach it.
+        </li>
+        <li>Link the theme and start the browser runtime, as the next sections show.</li>
+      </List>
+      <P>
+        Import the copied files by relative paths in your own code too. A <Code>remix new</Code> app's{' '}
+        <Code>tsconfig.json</Code> sets <Code>rewriteRelativeImportExtensions</Code>, so TypeScript accepts a{' '}
+        <Code>.ts</Code> or <Code>.tsx</Code> extension only on a relative import, and reports error TS2877 for{' '}
+        <Code>#remixcn/ui/button.tsx</Code>. The usage snippets on these pages import through the aliases, as the
+        registry source does.
+      </P>
+      <P>Each file starts with its license header. Keep it, and keep the license texts beside the files you copied.</P>
+    </>
+  )
 }
 
 export const page: DocsPage = {
@@ -126,32 +203,19 @@ export const page: DocsPage = {
           shadcn's CLI finds them all without one.
         </P>
       </Section>
-      <Section {...sections.cli}>
+      <Section {...sections.setup}>
         <P>
-          RemixCN's own CLI sets the app up for you and rewrites the copied imports to relative paths, so you don't
-          change <Code>tsconfig.json</Code>.
+          Instead of shadcn's CLI, set your app up with the RemixCN CLI, or copy the files by hand. Either way, each
+          file lands at the same path.
         </P>
-        <Snippet title="Terminal" code={'npx remixcn init\nnpx remixcn add button'} label="the setup commands" />
-        <List ordered>
-          <li>
-            <Code>init</Code> writes <Code>components.json</Code>, maps the <Code>#remixcn/</Code> import aliases in{' '}
-            <Code>package.json</Code>, and installs the theme stylesheet with the license texts.
-          </li>
-          <li>
-            <Code>add</Code> copies a component and every file it imports into your app, and rewrites its{' '}
-            <Code>#remixcn/</Code> imports to relative paths. Each component page lists the files it installs. Import
-            them by relative paths in your own code too, such as <Code>../ui/public/components/ui/button.tsx</Code> from{' '}
-            <Code>app/actions/</Code>.
-          </li>
-          <li>
-            The files are yours. Change them like any other file of your app: no package updates them behind your back.
-          </li>
-        </List>
-        <P>
-          The default aliases point into <Code>app/ui/public/</Code>, because Remix's asset server serves files under a{' '}
-          <Code>public/</Code> directory to the browser, and client entries run there. The{' '}
-          <A to="docs/cli/">CLI page</A> lists every command.
-        </P>
+        <InstallMethods
+          id="set-up-method"
+          label="Setup method"
+          methods={[
+            { value: 'command', title: 'Command', panel: 'cli', content: <CommandSetup /> },
+            { value: 'manual', title: 'Manual', panel: 'manual', content: <ManualSetup /> },
+          ]}
+        />
       </Section>
       <Section {...sections.theme}>
         <P>
@@ -186,38 +250,6 @@ export const page: DocsPage = {
           support one import map only, use its <Code>remix/multiple-import-maps-polyfill</Code> in{' '}
           <Code>loadModule</Code>. The <A to="docs/remix-components/">Remix components</A> page explains what may cross
           into a client entry.
-        </P>
-      </Section>
-      <Section {...sections.manual}>
-        <P>You don't need the CLI. To copy a component by hand:</P>
-        <List ordered>
-          <li>
-            Copy <Code>registry/lib/theme.css</Code> to <Code>{themePath}</Code>, and <Code>LICENSE</Code> and{' '}
-            <Code>THIRD_PARTY_NOTICES.md</Code> to <Code>app/ui/public/lib/remixcn/</Code>.
-          </li>
-          <li>
-            Open the component's page and copy each file its Installation section lists to the path beside it. The files
-            under <Code>registry/ui/</Code> go to <Code>app/ui/public/components/ui/</Code>, those under{' '}
-            <Code>registry/lib/</Code> to <Code>app/ui/public/lib/</Code>, and recipes under{' '}
-            <Code>registry/examples/</Code> to <Code>app/ui/public/components/</Code>.
-          </li>
-          <li>
-            Change each <Code>#remixcn/ui/</Code>, <Code>#remixcn/lib/</Code> and <Code>#remixcn/components/</Code>{' '}
-            import in the copied files to a relative path to the file it names, as <Code>remixcn add</Code> does. In{' '}
-            <Code>{relativeImportExample.file}</Code>, <Code>{relativeImportExample.from}</Code> becomes{' '}
-            <Code>{relativeImportExample.to}</Code>.
-          </li>
-          <li>Link the theme and start the browser runtime as above.</li>
-        </List>
-        <P>
-          Import the copied files by relative paths in your own code too. A <Code>remix new</Code> app's{' '}
-          <Code>tsconfig.json</Code> sets <Code>rewriteRelativeImportExtensions</Code>, so TypeScript accepts a{' '}
-          <Code>.ts</Code> or <Code>.tsx</Code> extension only on a relative import, and reports error TS2877 for{' '}
-          <Code>#remixcn/ui/button.tsx</Code>. The usage snippets on these pages import through the aliases, as the
-          registry source does.
-        </P>
-        <P>
-          Each file starts with its license header. Keep it, and keep the license texts beside the files you copied.
         </P>
       </Section>
       <Section {...sections.registry}>

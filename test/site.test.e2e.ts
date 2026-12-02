@@ -380,7 +380,7 @@ describe('Copy Page', () => {
         assert.ok(text.includes('\n```json title="components.json"\n{\n'), 'a file keeps its fence and name')
         assert.ok(text.includes('[CLI page](https://remixcn.com/docs/cli/)'), 'a link resolves on the public site')
         assert.ok(
-          /\n## Copy by hand\n[\s\S]*\n1\. Copy `registry\/lib\/theme\.css`/.test(text),
+          /\n### Manual\n[\s\S]*\n1\. Open the component's page, choose Manual/.test(text),
           'a heading and its steps',
         )
       }

@@ -31,6 +31,7 @@ import {
   pageValue,
   prepareIndex,
 } from './search-match.ts'
+import { reveal } from './reveal.ts'
 import type { Marked, PreparedIndex, SearchEntry, SearchIndex } from './search-match.ts'
 
 export type { SearchEntry }
@@ -212,8 +213,9 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
     // following it again scrolls nowhere, so the heading comes into view here.
     if (url.hash !== location.hash) await navigate(url.href)
     let id = decodeURIComponent(url.hash.slice(1))
-    if (id) document.getElementById(id)?.scrollIntoView()
-    else window.scrollTo(0, 0)
+    let target = id ? document.getElementById(id) : null
+    if (target) reveal(target)
+    else if (!id) window.scrollTo(0, 0)
   }
 
   if (typeof document !== 'undefined') {

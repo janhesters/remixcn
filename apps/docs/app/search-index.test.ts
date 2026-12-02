@@ -65,9 +65,12 @@ describe('the search index', () => {
       assert.doesNotMatch(installation.sections[0]?.text ?? '', /Previous|Next/, "the title's page links stay out")
       assert.ok(installation.sections.some((section) => section.id === 'manual' && section.text.length > 100))
       let button = index.pages.find((page) => page.href === href('docs/components/button/'))!
-      let install = button.sections.find((section) => section.id === 'installation')
-      assert.ok(install?.text.includes('npx remixcn init'), 'inline code stays in')
-      assert.ok(!install?.text.includes('npx remixcn add button'), 'code blocks stay out')
+      let install = button.sections.find((section) => section.id === 'installation-command')
+      assert.ok(install?.text.includes('remixcn init'), 'inline code stays in')
+      assert.ok(!install?.text.includes('remixcn add button'), 'code blocks stay out')
+      let manual = button.sections.find((section) => section.id === 'installation-manual')
+      assert.ok(manual?.text.includes('remix/component'), "the Manual panel's text is its own section")
+      assert.ok(!manual?.text.includes('export function Button'), 'the files it shows stay out')
       assert.ok(!button.sections.some((section) => section.id === 'credits'))
     } finally {
       await site.close()

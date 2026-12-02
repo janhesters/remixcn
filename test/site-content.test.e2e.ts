@@ -259,6 +259,11 @@ describe('the component pages', () => {
     await page.getByRole('link', { name: 'manual installation' }).click()
     await waitForText(heading(page), 'Installation')
     assert.equal(new URL(page.url()).hash, '#manual')
+    await page
+      .getByRole('tablist', { name: 'Setup method' })
+      .getByRole('tab', { name: 'Manual', selected: true })
+      .waitFor()
+    assert.ok(await page.locator('[data-docs-install-panel="manual"]').isVisible())
     let configuration = page.locator('#components-json').locator('..')
     await waitForText(configuration, 'https://remixcn.com/r/{name}.json')
     await waitForText(configuration, '"#remixcn/ui/*": "./app/ui/public/components/ui/*"')

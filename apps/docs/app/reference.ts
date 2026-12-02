@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs'
 
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
+import { placeFiles } from '../../../packages/cli/src/install.ts'
 import { dependencyClosure } from '../../../packages/cli/src/registry.ts'
 import type { Catalog, CatalogItem, RegistryItem } from '../../../packages/cli/src/registry.ts'
 import { homepage, repository } from './site.ts'
@@ -89,6 +90,46 @@ export function installedFiles(names: string[]): InstalledFile[] {
       installsTo: installPath(file.path, file.target),
     })),
   )
+}
+
+/** A file `remixcn add` installs, with the content it gets in the app. */
+export interface InstalledSource extends InstalledFile {
+  /** The file as `remixcn add` writes it with `remixcn init`'s defaults: its `#remixcn/` imports relative. */
+  code: string
+}
+
+// placeFiles plans paths without touching the disk, so an app root of its own keeps them apart from this one.
+const appRoot = '/remixcn-app'
+
+/** Every file `remixcn add <names…>` installs, as it writes them into an app with `remixcn init`'s defaults. */
+export function installedSources(names: string[]): InstalledSource[] {
+  let files = installedFiles(names)
+  let byName = new Map(registry.items.map((candidate) => [candidate.name, candidate]))
+  let items = [...new Set(files.map((file) => file.item))].map((name) => ({
+    name,
+    type: byName.get(name)!.type,
+    registryDependencies: [],
+    source: name,
+    files: (byName.get(name)!.files ?? []).map((file) => ({
+      path: file.path,
+      type: file.type,
+      target: file.target ?? '',
+      content: readFileSync(new URL(file.path, root), 'utf8'),
+    })),
+  }))
+  let directories = {
+    ui: `${appRoot}/${defaultDirectories.ui}`,
+    lib: `${appRoot}/${defaultDirectories.lib}`,
+    components: `${appRoot}/${defaultDirectories.components}`,
+  }
+  let placed = placeFiles(items, { root: appRoot, directories })
+  return files.map((file, index) => {
+    let written = placed[index]!
+    if (written.path !== `${appRoot}/${file.installsTo}`) {
+      throw new Error(`${file.path} installs to ${written.path}, not ${file.installsTo}`)
+    }
+    return { ...file, code: written.content }
+  })
 }
 
 /** The `#remixcn/` modules a snippet imports, such as `#remixcn/ui/field.tsx`. */

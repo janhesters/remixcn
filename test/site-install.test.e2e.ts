@@ -1,0 +1,161 @@
+import * as assert from 'remix/assert'
+import { describe, it } from 'remix/test'
+
+import { remixcnCommands } from '../apps/docs/app/install.ts'
+import { installedSources } from '../apps/docs/app/reference.ts'
+import { href } from '../apps/docs/app/site.ts'
+import { button, open, useSiteBuild, waitForText } from './site.ts'
+import type { Page } from './site.ts'
+
+useSiteBuild()
+
+const dialog = href('docs/components/dialog/')
+const installation = href('docs/installation/')
+
+function panel(page: Page, value: 'command' | 'manual') {
+  return page.locator(`[data-docs-install-panel="${value}"]`)
+}
+
+function commands(page: Page) {
+  return page.locator('[data-docs-commands]')
+}
+
+async function clipboardWrites(page: Page) {
+  return page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
+}
+
+/** Moves focus along a tab list with the arrow keys from its selected tab, and selects the tab it lands on with Enter. */
+async function selectByKeyboard(page: Page, list: string, name: string) {
+  let tabs = page.getByRole('tablist', { name: list })
+  await tabs.getByRole('tab', { selected: true }).focus()
+  for (let step = 0; step < 4; step++) {
+    let focused = await page.evaluate(() => document.activeElement?.textContent)
+    if (focused === name) break
+    await page.keyboard.press('ArrowRight')
+  }
+  assert.equal(await page.evaluate(() => document.activeElement?.textContent), name)
+  await page.keyboard.press('Enter')
+  await tabs.getByRole('tab', { name, selected: true }).waitFor()
+}
+
+describe('the installation controls', () => {
+  it("switch Button's installation between Command and Manual by keyboard, and copy each package manager's command", async (t) => {
+    let { page, problems } = await open(t, button)
+
+    assert.ok(await panel(page, 'command').isVisible())
+    assert.ok(await panel(page, 'manual').isHidden())
+
+    await selectByKeyboard(page, 'Installation method', 'Manual')
+    await panel(page, 'manual').waitFor()
+    assert.ok(await panel(page, 'command').isHidden())
+    await selectByKeyboard(page, 'Installation method', 'Command')
+    await panel(page, 'command').waitFor()
+    assert.ok(await panel(page, 'manual').isHidden())
+
+    let expected = remixcnCommands(['add button'])
+    for (let command of expected) {
+      await selectByKeyboard(page, 'Package manager', command.label)
+      let shown = commands(page).getByRole('tabpanel', { name: `Install command for ${command.label}` })
+      assert.equal(await shown.textContent(), command.code)
+      assert.equal(await commands(page).getByRole('tabpanel').count(), 1)
+      await commands(page)
+        .getByRole('button', { name: `Copy the install command for ${command.label}` })
+        .click()
+      await waitForText(commands(page).getByRole('status'), `Copied the install command for ${command.label}`)
+    }
+    assert.deepEqual(
+      await clipboardWrites(page),
+      expected.map((command) => command.code),
+    )
+    // Each runs the same installer for the same item.
+    for (let command of expected) assert.match(command.code, /^(npx|pnpm dlx|yarn dlx|bunx) remixcn add button$/)
+    assert.deepEqual(problems, [])
+  })
+
+  it('shows every file Dialog needs to copy by hand, opens each by keyboard, and copies its source as it shows it', async (t) => {
+    let { page, problems } = await open(t, dialog)
+    let files = installedSources(['dialog'])
+
+    await page.getByRole('tab', { name: 'Manual' }).click()
+    let manual = panel(page, 'manual')
+    await manual.waitFor()
+    assert.deepEqual(
+      await manual
+        .locator('[data-docs-file]')
+        .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-docs-file'))),
+      files.map((file) => file.installsTo),
+    )
+
+    for (let file of [files[0]!, files.find((candidate) => candidate.path === 'registry/ui/dialog.tsx')!]) {
+      let item = manual.locator(`[data-docs-file="${file.installsTo}"]`)
+      let toggle = item.locator('summary')
+      await toggle.focus()
+      await page.keyboard.press('Enter')
+      await item.locator('[data-slot="code-block-code"]').waitFor()
+      assert.equal(await item.locator('[data-slot="code-block-code"]').textContent(), file.code)
+      await item.getByRole('button', { name: `Copy the source of ${file.installsTo}` }).click()
+      await waitForText(item.getByRole('status'), `Copied the source of ${file.installsTo}`)
+    }
+    assert.deepEqual(await clipboardWrites(page), [
+      files[0]!.code,
+      files.find((file) => file.path === 'registry/ui/dialog.tsx')!.code,
+    ])
+    assert.deepEqual(problems, [])
+  })
+
+  it('opens the installation guide on Manual from a link to it, and copies the setup commands under Command', async (t) => {
+    let { page, problems } = await open(t, `${installation}#manual`)
+
+    await page
+      .getByRole('tablist', { name: 'Setup method' })
+      .getByRole('tab', { name: 'Manual', selected: true })
+      .waitFor()
+    for (let file of installedSources(['theme']))
+      assert.ok(await panel(page, 'manual').getByText(file.installsTo).first().isVisible())
+
+    await page.getByRole('tab', { name: 'Command' }).click()
+    await selectByKeyboard(page, 'Package manager', 'bun')
+    await commands(page).getByRole('button', { name: 'Copy the setup commands for bun' }).click()
+    assert.deepEqual(await clipboardWrites(page), ['bunx remixcn init\nbunx remixcn add button'])
+
+    // In order after the setup: the theme, the browser runtime, then what to do when something goes wrong.
+    let order = await page.getByRole('heading', { level: 2 }).allTextContents()
+    let at = (title: string) => {
+      assert.ok(order.includes(title), title)
+      return order.indexOf(title)
+    }
+    assert.ok(at('Set up with the RemixCN CLI or by hand') < at('Link the theme and render Button'))
+    assert.ok(at('Link the theme and render Button') < at('Start the browser runtime'))
+    assert.ok(at('Start the browser runtime') < at('When something goes wrong'))
+    assert.deepEqual(problems, [])
+  })
+
+  it('read both ways to install without JavaScript, every command and every file', async (t) => {
+    for (let [path, names, command] of [
+      [installation, ['theme'], 'remixcn init'],
+      [button, ['button'], 'remixcn add button'],
+      [dialog, ['dialog'], 'remixcn add dialog'],
+    ] as const) {
+      let { page } = await open(t, path, { javaScript: false })
+
+      assert.equal(await page.getByRole('tablist').count(), 0, path)
+      assert.ok(await panel(page, 'command').getByRole('heading', { name: 'Command' }).isVisible(), path)
+      assert.ok(await panel(page, 'manual').getByRole('heading', { name: 'Manual' }).isVisible(), path)
+      for (let runner of ['npx', 'pnpm dlx', 'yarn dlx', 'bunx']) {
+        assert.ok(await commands(page).getByText(`${runner} ${command}`).first().isVisible(), `${path} ${runner}`)
+      }
+
+      let files = installedSources([...names])
+      for (let file of files) {
+        assert.ok(
+          await panel(page, 'manual').locator(`[data-docs-file="${file.installsTo}"]`).isVisible(),
+          file.installsTo,
+        )
+      }
+      let last = panel(page, 'manual').locator(`[data-docs-file="${files.at(-1)!.installsTo}"]`)
+      await last.locator('summary').click()
+      assert.equal(await last.locator('[data-slot="code-block-code"]').textContent(), files.at(-1)!.code)
+      assert.ok(await last.locator('[data-slot="code-block-code"]').isVisible())
+    }
+  })
+})

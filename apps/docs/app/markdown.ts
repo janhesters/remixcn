@@ -216,6 +216,19 @@ function codeBlock(element: ElementNode) {
   return codeFence(textContent(code), fenceInfo(title ? textContent(title).trim() : ''))
 }
 
+/** The command for each package manager under its tabs, each a bash fence of its own, since a reader runs one of them. */
+function commands(element: ElementNode) {
+  let found: ElementNode[] = []
+  let collect = (node: ElementNode) => {
+    for (let child of node.children.filter(isElement)) {
+      if (child.attributes.has('data-docs-command')) found.push(child)
+      else collect(child)
+    }
+  }
+  collect(element)
+  return found.map((command) => codeFence(textContent(command), 'bash'))
+}
+
 function list(element: ElementNode, context: Context) {
   let ordered = element.name === 'ol'
   let start = Number(element.attributes.get('start') ?? 1)
@@ -266,6 +279,7 @@ function table(element: ElementNode, context: Context) {
 
 function element(node: ElementNode, context: Context): string[] {
   if (skipped(node)) return []
+  if (node.attributes.has('data-docs-commands')) return commands(node)
   if (node.attributes.get('data-slot') === 'code-block') return [codeBlock(node)]
 
   let heading = /^h([1-6])$/.exec(node.name)
