@@ -246,11 +246,16 @@ describe('the search', () => {
   })
 
   it('finds pages by their titles when the index fails to load, and says so', async (t) => {
-    let { page } = await open(t, button)
+    let { page, problems } = await open(t, button)
     await page.route(`**${searchIndexUrl}`, (route) => route.fulfill({ status: 404, body: 'Not found' }))
+    // The notice can only show once the page has the 404, so its five seconds
+    // start there: a stall before the answer fails on the response, a notice
+    // that never renders fails on the footer (PR #270's CI run 46936221644).
+    let refused = page.waitForResponse((response) => new URL(response.url()).pathname === searchIndexUrl)
 
     await page.keyboard.press('Control+k')
     let search = await searchReady(page)
+    assert.equal((await refused).status(), 404)
     await waitForText(search.locator('[data-docs-search-footer]'), 'the article index didn’t load')
     await page.keyboard.type('select')
     await waitForText(search.getByRole('option', { selected: true }), /^Select$/)
@@ -259,6 +264,10 @@ describe('the search', () => {
     await page.keyboard.press('Control+a')
     await page.keyboard.type('the cascade layers')
     await waitForText(search.getByRole('status'), 'No results found.')
+    assert.deepEqual(
+      problems.map((problem) => problem.replace(/ https?:\/\/[^/]+/, ' ')),
+      [`404 ${searchIndexUrl}`],
+    )
   })
 })
 
