@@ -100,7 +100,10 @@ export const lanes: Lane[] = [
     deadlineMinutes: 15,
     // The site's two files are the longest, up to 214 and 160 s in Firefox on main, and in
     // name order they start last, so the lane waits on them at its end (#198).
-    startFirst: { files: ['test/site.test.e2e.ts', 'test/site-content.test.e2e.ts'], glob: '**/*.test.e2e.{ts,tsx}' },
+    startFirst: {
+      files: ['test/site.test.e2e.ts', 'test/site-content.test.e2e.ts', 'test/site-pages.test.e2e.ts'],
+      glob: '**/*.test.e2e.{ts,tsx}',
+    },
   },
   { name: 'components', script: 'check:components', checks: 'the catalog and browser-reachable imports' },
   { name: 'secrets', script: 'check:secrets', checks: 'no credentials in the repository' },

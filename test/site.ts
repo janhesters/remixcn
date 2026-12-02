@@ -6,9 +6,10 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+import type { BrowserContext } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
-import { afterAll, beforeAll } from 'remix/test'
+import { beforeAll } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { href } from '../apps/docs/app/site.ts'
@@ -17,21 +18,27 @@ import { createStaticSite } from '../apps/docs/preview.ts'
 
 let site = ''
 
+let built: Promise<void> | undefined
+
 /**
- * Builds the static site once before the file's tests and removes it after
- * them. Every test reads that build, so a module the build left out or named
- * wrong fails here as it would on GitHub Pages.
+ * Builds the static site once before the file's first test, and removes it
+ * when the file's worker exits. Every test reads that build, so a module the
+ * build left out or named wrong fails here as it would on GitHub Pages. The
+ * runner copies a file's top-level hooks into each of its describe blocks, so
+ * a build in a plain beforeAll ran once per block, up to eight times for one
+ * file, which kept WebKit's e2e step past its limit on a slow CI runner (#168).
  */
 export function useSiteBuild() {
   beforeAll(
-    async () => {
-      site = mkdtempSync(join(tmpdir(), 'remixcn-site-'))
-      await buildSite(site)
-    },
+    () =>
+      (built ??= (async () => {
+        site = mkdtempSync(join(tmpdir(), 'remixcn-site-'))
+        let folder = site
+        process.once('exit', () => rmSync(folder, { recursive: true, force: true }))
+        await buildSite(site)
+      })()),
     { timeout: 60_000 },
   )
-
-  afterAll(() => rmSync(site, { recursive: true, force: true }))
 }
 
 type Clipboard = 'resolve' | 'reject'
@@ -59,10 +66,15 @@ export async function open(
   }: OpenOptions = {},
 ) {
   let server = await createTestServer(createStaticSite(site))
+  // The runner runs cleanups in the order they were added, and t.serve() adds the
+  // close of its page and server. So the context a test opens beside that page
+  // closes first: a connection it keeps open would hold the server's close (#93).
+  let contexts: BrowserContext[] = []
+  t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = await t.serve(server)
   if (!javaScript) {
     let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
+    contexts.push(context)
     page = await context.newPage()
   }
   await page.setViewportSize({ width, height: 800 })

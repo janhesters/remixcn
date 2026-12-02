@@ -137,19 +137,6 @@ describe('with the example guard blocked', () => {
 })
 
 describe('the component pages', () => {
-  const componentPages = pages.filter((page) => page.reference)
-  const guides = pages.filter((page) => !page.reference && page.path !== '')
-
-  it('fit 320px without scrolling sideways, every component page and guide', { timeout: 300_000 }, async (t) => {
-    let { page } = await open(t, button, { width: 320 })
-    for (let docsPage of [...guides, ...componentPages]) {
-      await page.goto(href(docsPage.path))
-      await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-      let overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
-      assert.equal(overflow, 0, `${docsPage.title} scrolls sideways by ${overflow}px`)
-    }
-  })
-
   it('run an example in its non-default state: the controlled switch says when it turns off', async (t) => {
     let { page } = await open(t, href('docs/components/switch/'))
     let controlled = example(page, 'SwitchControlled')
@@ -157,6 +144,80 @@ describe('the component pages', () => {
     await waitForText(controlled.getByRole('status'), 'Automatic payment is on.')
     await controlled.getByRole('switch', { name: 'Pay invoices automatically' }).click()
     await waitForText(controlled.getByRole('status'), 'Automatic payment is off.')
+  })
+
+  it('run the data and widget examples in their non-default states: a filtered table and a shown toast', async (t) => {
+    let { page, departures } = await open(t, href('docs/components/data-table/'))
+    let demo = example(page, 'DataTableDemo')
+    await demo.locator('tr[data-row-id]').nth(1).waitFor()
+    await demo.getByRole('searchbox', { name: 'Filter emails' }).fill('monserrat')
+    await page.waitForFunction(
+      () => document.querySelectorAll('[data-docs-example="DataTableDemo"] tr[data-row-id]').length === 1,
+    )
+
+    await page.goto(href('docs/components/toast/'))
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    await example(page, 'ToastBasic').getByRole('button', { name: 'Show toast' }).click()
+    await waitForText(page.locator('[data-slot="toast"]'), 'Invoice sent')
+    assert.deepEqual(departures, [])
+  })
+
+  it('contain the full-window Sidebar examples in their previews, below the page heading', async (t) => {
+    let { page, problems } = await open(t, href('docs/components/sidebar/'))
+    let docs = example(page, 'SidebarDocs')
+    let canvas = await docs.locator('[data-docs-canvas]').boundingBox()
+    let sidebar = await docs.locator('[data-slot="sidebar-container"]').first().boundingBox()
+    assert.ok(canvas && sidebar)
+    assert.ok(
+      sidebar.y >= canvas.y - 1 && sidebar.y + sidebar.height <= canvas.y + canvas.height + 1,
+      'it stays inside',
+    )
+    assert.ok(sidebar.x >= canvas.x - 1 && sidebar.x + sidebar.width <= canvas.x + canvas.width + 1, 'it stays inside')
+
+    let title = await heading(page).boundingBox()
+    let onTop = await page.evaluate(
+      ([x, y]) => document.elementFromPoint(x!, y!)?.closest('h1')?.textContent,
+      [title!.x + 4, title!.y + title!.height / 2],
+    )
+    assert.equal(onTop, 'Sidebar')
+    assert.deepEqual(problems, [])
+  })
+
+  it('find a recipe by one of its helpers, and an MCP tool by its name', async (t) => {
+    let { page } = await open(t, href('docs/'))
+
+    for (let [query, title, path] of [
+      ['sortDataTableRows', 'Data Table', 'docs/components/data-table/'],
+      ['get_add_command_for_items', 'MCP server', 'docs/mcp/'],
+    ] as const) {
+      await page.keyboard.press('Control+k')
+      let search = await searchReady(page)
+      await page.keyboard.type(query)
+      await waitForText(search.getByRole('option', { selected: true }), title)
+      await page.keyboard.press('Enter')
+      await waitForText(heading(page), title)
+      assert.equal(new URL(page.url()).pathname, href(path))
+    }
+  })
+
+  it('read the tool guides without JavaScript: every command, exit code and MCP tool', async (t) => {
+    let { page } = await open(t, href('docs/cli/'), { javaScript: false })
+    for (let name of ['init', 'add', 'list', 'search', 'view', 'build', 'mcp'])
+      assert.ok(await page.getByRole('heading', { level: 3, name, exact: true }).isVisible(), name)
+    let codes = page.getByRole('region', { name: 'Exit codes' })
+    assert.equal(await codes.getByRole('row').count(), 11)
+
+    await page.goto(href('docs/mcp/'))
+    for (let name of [
+      'get_project_registries',
+      'list_items_in_registries',
+      'search_items_in_registries',
+      'view_items_in_registries',
+      'get_item_examples_from_registries',
+      'get_add_command_for_items',
+      'get_audit_checklist',
+    ])
+      assert.ok(await page.getByRole('heading', { level: 3, name }).isVisible(), name)
   })
 
   it('find a component by the name of one of its parts', async (t) => {
@@ -231,6 +292,15 @@ describe('accessibility', () => {
     ['docs/components/typography/', { width: 390, colorScheme: 'light' }],
     ['docs/installation/', { width: 1280, colorScheme: 'dark' }],
     ['docs/remix-components/', { width: 390, colorScheme: 'light' }],
+    ['docs/components/', { width: 1280, colorScheme: 'dark' }],
+    ['docs/components/data-table/', { width: 1280, colorScheme: 'light' }],
+    ['docs/components/sidebar/', { width: 1280, colorScheme: 'dark' }],
+    ['docs/components/calendar/', { width: 390, colorScheme: 'dark' }],
+    ['docs/components/chart/', { width: 390, colorScheme: 'light' }],
+    ['docs/components/toast/', { width: 1280, colorScheme: 'light' }],
+    ['docs/cli/', { width: 1280, colorScheme: 'light' }],
+    ['docs/mcp/', { width: 390, colorScheme: 'dark' }],
+    ['docs/registry/', { width: 1280, colorScheme: 'dark' }],
   ] as const) {
     it(`finds none on ${path} at ${options.width}px, ${options.colorScheme}`, async (t) => {
       let { page } = await open(t, href(path), options)

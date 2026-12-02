@@ -1,0 +1,36 @@
+// Every page of the site, on the static build as GitHub Pages serves it.
+import * as assert from 'remix/assert'
+import { describe, it } from 'remix/test'
+
+import { pages } from '../apps/docs/app/pages.ts'
+import { href } from '../apps/docs/app/site.ts'
+import { heading, open, useSiteBuild } from './site.ts'
+
+useSiteBuild()
+
+// One visit per page checks both, since each page load is most of a test's
+// time, and WebKit's end-to-end job is close to its time limit.
+describe('every page', () => {
+  for (let page of pages) {
+    let url = href(page.path)
+
+    it(`loads ${url} directly, with every module it asks for, and reflows it to 320px without scrolling sideways, also with text at 200%`, async (t) => {
+      let opened = await open(t, url)
+
+      assert.equal(await heading(opened.page).textContent(), page.title)
+      assert.deepEqual(opened.problems, [])
+      if (page.path !== '') {
+        let current = opened.page.locator('#docs-navigation [aria-current="page"]')
+        assert.equal(await current.getAttribute('href'), url)
+      }
+
+      await opened.page.setViewportSize({ width: 320, height: 800 })
+      for (let fontSize of ['', '32px']) {
+        await opened.page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
+        let width = await opened.page.evaluate(() => document.documentElement.scrollWidth)
+        assert.equal(width, 320, `${url} at ${fontSize || 'the default size'}`)
+      }
+      assert.deepEqual(opened.problems, [])
+    })
+  }
+})

@@ -11,7 +11,10 @@
 // the narrow Menu open, also without JavaScript, then the previous and next
 // links at the top and the end of a middle, the first and the last page, on a
 // wide and a narrow screen in both themes, and the installation page at 320px
-// with text at 200% and focus in its content in both themes. It builds
+// with text at 200% and focus in its content in both themes. Then the data and
+// widget pages: Data Table, Calendar, Chart and Sidebar in both themes and
+// widths, a filtered table, a shown toast and the contained Sidebar examples,
+// and the CLI, MCP and registry guides. It builds
 // the site into dist/site first and reads it back as GitHub Pages would serve
 // it. Run `bun run capture:site`.
 import { mkdirSync } from 'node:fs'
@@ -44,6 +47,8 @@ interface Shot {
 const button = href('docs/components/button/')
 const select = href('docs/components/select/')
 const dialog = href('docs/components/dialog/')
+const dataTable = href('docs/components/data-table/')
+const calendar = href('docs/components/calendar/')
 const desktop = 1280
 const narrow = 390
 
@@ -352,6 +357,98 @@ const shots: Shot[] = [
     async prepare(page) {
       await page.locator('[data-docs-example="ButtonForm"] [data-docs-source]').scrollIntoViewIfNeeded()
     },
+  },
+  { name: 'data-table-desktop-light', path: dataTable, width: desktop, colorScheme: 'light' },
+  { name: 'data-table-narrow-dark', path: dataTable, width: narrow, colorScheme: 'dark' },
+  {
+    name: 'data-table-filtered-desktop-dark',
+    path: dataTable,
+    width: desktop,
+    colorScheme: 'dark',
+    async prepare(page) {
+      let demo = page.locator('[data-docs-example="DataTableDemo"]')
+      await demo.scrollIntoViewIfNeeded()
+      await demo.getByRole('searchbox', { name: 'Filter emails' }).fill('monserrat')
+      await page.waitForFunction(
+        () => document.querySelectorAll('[data-docs-example="DataTableDemo"] tr[data-row-id]').length === 1,
+      )
+      await page.evaluate(() => document.querySelector('[data-docs-example="DataTableDemo"]')?.scrollIntoView())
+    },
+  },
+  {
+    name: 'data-table-without-javascript-narrow-light',
+    path: dataTable,
+    width: narrow,
+    colorScheme: 'light',
+    javaScript: false,
+    prepare: scrollTo('#examples'),
+  },
+  { name: 'calendar-desktop-dark', path: calendar, width: desktop, colorScheme: 'dark' },
+  { name: 'calendar-narrow-light', path: calendar, width: narrow, colorScheme: 'light' },
+  { name: 'chart-narrow-dark', path: href('docs/components/chart/'), width: narrow, colorScheme: 'dark' },
+  {
+    name: 'sidebar-contained-desktop-light',
+    path: href('docs/components/sidebar/'),
+    width: desktop,
+    colorScheme: 'light',
+    prepare: scrollTo('#examples'),
+  },
+  {
+    name: 'sidebar-contained-narrow-dark',
+    path: href('docs/components/sidebar/'),
+    width: narrow,
+    colorScheme: 'dark',
+    prepare: scrollTo('#examples'),
+  },
+  {
+    name: 'toast-shown-desktop-light',
+    path: href('docs/components/toast/'),
+    width: desktop,
+    colorScheme: 'light',
+    async prepare(page) {
+      let basic = page.locator('[data-docs-example="ToastBasic"]')
+      await basic.scrollIntoViewIfNeeded()
+      await basic.getByRole('button', { name: 'Show toast' }).click()
+      await page.locator('[data-slot="toast"]').filter({ hasText: 'Invoice sent' }).waitFor()
+    },
+  },
+  {
+    name: 'toast-upstream-narrow-dark',
+    path: href('docs/components/toast/'),
+    width: narrow,
+    colorScheme: 'dark',
+    prepare: scrollTo('#in-place-of-upstream-packages'),
+  },
+  { name: 'cli-desktop-light', path: href('docs/cli/'), width: desktop, colorScheme: 'light' },
+  {
+    name: 'cli-exit-codes-narrow-dark',
+    path: href('docs/cli/'),
+    width: narrow,
+    colorScheme: 'dark',
+    prepare: scrollTo('#exit-codes'),
+  },
+  { name: 'mcp-desktop-dark', path: href('docs/mcp/'), width: desktop, colorScheme: 'dark' },
+  {
+    name: 'mcp-tools-narrow-light',
+    path: href('docs/mcp/'),
+    width: narrow,
+    colorScheme: 'light',
+    prepare: scrollTo('#tools'),
+  },
+  { name: 'registry-desktop-light', path: href('docs/registry/'), width: desktop, colorScheme: 'light' },
+  {
+    name: 'registry-with-shadcn-desktop-dark',
+    path: href('docs/registry/'),
+    width: desktop,
+    colorScheme: 'dark',
+    prepare: scrollTo('#with-shadcn'),
+  },
+  {
+    name: 'components-for-tools-narrow-light',
+    path: href('docs/components/'),
+    width: narrow,
+    colorScheme: 'light',
+    prepare: scrollTo('#for-tools'),
   },
 ]
 
