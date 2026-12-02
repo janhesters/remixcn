@@ -99,9 +99,15 @@ export const lanes: Lane[] = [
     projectLimits: { chromium: measuredLimits(514), firefox: measuredLimits(836), webkit: measuredLimits(664) },
     deadlineMinutes: 15,
     // The site's two files are the longest, up to 214 and 160 s in Firefox on main, and in
-    // name order they start last, so the lane waits on them at its end (#198).
+    // name order they start last, so the lane waits on them at its end (#198). The AI
+    // Elements file loads 22 pages and runs its demos, about 70 s in Chromium.
     startFirst: {
-      files: ['test/site.test.e2e.ts', 'test/site-content.test.e2e.ts', 'test/site-pages.test.e2e.ts'],
+      files: [
+        'test/site.test.e2e.ts',
+        'test/site-content.test.e2e.ts',
+        'test/site-pages.test.e2e.ts',
+        'test/site-ai-elements.test.e2e.ts',
+      ],
       glob: '**/*.test.e2e.{ts,tsx}',
     },
   },

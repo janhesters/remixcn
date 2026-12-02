@@ -27,6 +27,9 @@ let built: Promise<void> | undefined
  * runner copies a file's top-level hooks into each of its describe blocks, so
  * a build in a plain beforeAll ran once per block, up to eight times for one
  * file, which kept WebKit's e2e step past its limit on a slow CI runner (#168).
+ * The build gets two minutes: a file that starts late builds while the lane's
+ * other WebKit files share the runner's four cores, and there a build of about
+ * 15 seconds on a quiet machine missed a one-minute deadline (#193).
  */
 export function useSiteBuild() {
   beforeAll(
@@ -37,7 +40,7 @@ export function useSiteBuild() {
         process.once('exit', () => rmSync(folder, { recursive: true, force: true }))
         await buildSite(site)
       })()),
-    { timeout: 60_000 },
+    { timeout: 120_000 },
   )
 }
 
@@ -46,6 +49,8 @@ type Clipboard = 'resolve' | 'reject'
 interface OpenOptions {
   width?: number
   javaScript?: boolean
+  /** A context with a touch screen, so taps are touch input. */
+  touch?: boolean
   clipboard?: Clipboard
   colorScheme?: 'light' | 'dark'
   reducedMotion?: 'reduce' | 'no-preference'
@@ -59,6 +64,7 @@ export async function open(
   {
     width = 1280,
     javaScript = true,
+    touch = false,
     clipboard = 'resolve',
     colorScheme = 'light',
     reducedMotion = 'reduce',
@@ -72,8 +78,11 @@ export async function open(
   let contexts: BrowserContext[] = []
   t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = await t.serve(server)
-  if (!javaScript) {
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+  if (!javaScript || touch) {
+    let context = await page
+      .context()
+      .browser()!
+      .newContext({ javaScriptEnabled: javaScript, hasTouch: touch, baseURL: server.baseUrl })
     contexts.push(context)
     page = await context.newPage()
   }
