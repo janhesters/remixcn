@@ -1,5 +1,4 @@
-// The page binds Ctrl or ⌘ shortcuts on the document: B toggles the sidebar
-// and K opens the search. A press inside the showcase or an example belongs to
+// The page binds a Ctrl or ⌘ shortcut on the document: K opens the search. A press inside the showcase or an example belongs to
 // it and the browser, so it stops there and never reaches the page's
 // handlers. The browser's own default still runs.
 

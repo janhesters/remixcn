@@ -1,35 +1,41 @@
-// The parts of every page that run in the browser: the navigation in a
-// Sidebar, which turns into a menu sheet on a narrow screen, the header with
-// the menu button, the search and the links to the docs, the components and
-// GitHub, and the theme switch. The page's content is the server's, beside
-// this entry, so its examples hydrate on their own.
-import { clientEntry, css, on } from 'remix/component'
-import type { Handle, MixValue } from 'remix/component'
+// The parts of every page that run in the browser, after shadcn/ui's site
+// (MIT, Copyright (c) 2023 shadcn; SOURCES.md names the files): the header,
+// which stays at the top while the page scrolls, with the links to the
+// docs and the components, the search, GitHub and the theme button, and the
+// navigation, as a sidebar beside the page on a wide screen and a Menu that
+// covers the screen on a narrow one. Both list the same groups in the same
+// order. The page's content is the server's, beside this entry, so its
+// examples hydrate on their own. docs.css places the parts on the page.
+import { clientEntry, on, ref } from 'remix/component'
+import type { Handle } from 'remix/component'
 
-import { pageTheme, themeChoices } from '../../../../registry/lib/theme-keeper.ts'
-import type { ThemeChoice, ThemeKeeper } from '../../../../registry/lib/theme-keeper.ts'
-import { buttonVariants } from '../../../../registry/ui/button.tsx'
-import { Field, FieldLabel } from '../../../../registry/ui/field.tsx'
-import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
+import { Icon } from '../../../../registry/lib/icons.tsx'
+import { pageTheme } from '../../../../registry/lib/theme-keeper.ts'
+import type { ThemeKeeper } from '../../../../registry/lib/theme-keeper.ts'
+import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import {
+  Popover,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+  popoverOpenChangeType,
+} from '../../../../registry/ui/popover.tsx'
+import { Separator } from '../../../../registry/ui/separator.tsx'
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-  SidebarRail,
-  SidebarTrigger,
-  getSidebarContext,
 } from '../../../../registry/ui/sidebar.tsx'
 
 import { DocsSearch } from './search.tsx'
 import type { SearchEntry } from './search.tsx'
+import { nextScheme } from './theme-toggle.ts'
 
 export interface NavItem {
   title: string
@@ -44,185 +50,317 @@ export interface NavGroup {
 export interface DocsChromeProps {
   /** The URL of the page on screen, which the navigation marks as the current page. */
   current: string
+  /** The groups of the sidebar and the Menu, in order. */
   navigation: NavGroup[]
-  /** The header's links before GitHub, such as Docs and Components. A narrow screen has them in the menu instead. */
+  /** The header's links, such as Home, Docs and Components. A narrow screen lists them first in the Menu instead. */
   links: NavItem[]
   search: SearchEntry[]
-  home: string
   repository: string
 }
 
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+/** Where the sidebar shows beside the page, and the Menu button hides. */
+const wideQuery = '(width >= 64rem)'
 
-const brandStyles = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: space(2),
-  minHeight: space(8),
-  paddingInline: space(2),
-  borderRadius: 'var(--radius-md)',
-  color: 'inherit',
-  fontWeight: 600,
-  textDecoration: 'none',
-})
-const markStyles = css({
-  display: 'inline-grid',
-  placeItems: 'center',
-  width: space(6),
-  height: space(6),
-  borderRadius: 'var(--radius-sm)',
-  backgroundColor: 'var(--primary)',
-  color: 'var(--primary-foreground)',
-  fontSize: 'var(--text-xs)',
-  lineHeight: 1,
-  fontWeight: 700,
-})
-const headerStyles = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  gap: space(2),
-  minHeight: space(14),
-  paddingInline: space(4),
-  paddingBlock: space(2),
-  borderBlockEnd: '1px solid var(--border)',
-  backgroundColor: 'var(--background)',
-})
-// The header names the site where the sidebar doesn't: on a narrow screen,
-// and while the sidebar is collapsed. Without scripting, the sidebar shows
-// above the page with the name in it.
-const headerBrandStyles = css({
-  display: 'none',
-  '&[data-shown]': { display: 'inline-flex' },
-  '@media (width < 48rem) and (scripting: enabled)': { display: 'inline-flex' },
-})
-const spacerStyles = css({ flex: '1 1 0%' })
-const mainNavStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(1) })
-const themeStyles = css({ '@media (scripting: none)': { display: 'none' } })
-const themeListStyles = css({ paddingInline: space(2), gap: space(2) })
-
-const themeLabels: Record<ThemeChoice, string> = { light: 'Light', dark: 'Dark', system: 'System' }
-
-function Brand(handle: Handle<{ href: string; shown?: boolean; mix?: MixValue }>) {
-  return () => (
-    <a href={handle.props.href} data-shown={handle.props.shown ? '' : undefined} mix={[brandStyles, handle.props.mix]}>
-      <span mix={markStyles} aria-hidden="true">
-        R
-      </span>
-      RemixCN
-    </a>
+/** Whether a click on a link opens it in this tab, as Remix's runtime then does in place. */
+function opensHere(event: MouseEvent) {
+  let link = event.target instanceof Element ? event.target.closest('a[href]') : null
+  return (
+    link instanceof HTMLAnchorElement &&
+    !event.defaultPrevented &&
+    event.button === 0 &&
+    !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) &&
+    (link.target === '' || link.target === '_self')
   )
 }
 
-/** Light, dark or the system's theme, as three native radios. It shows once it runs, since only a script can apply it. */
-function ThemeSwitch(handle: Handle) {
+function ThemeIcon() {
+  return () => (
+    <Icon>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+    </Icon>
+  )
+}
+
+/**
+ * One button that flips the page between light and dark, named by what it
+ * does. It shows once it runs, since only a script can apply a theme.
+ */
+function ThemeToggle(handle: Handle) {
   let keeper: ThemeKeeper | undefined
+  let deviceDark = false
   let starting = false
 
   return () => {
     if (!starting && typeof document !== 'undefined') {
       starting = true
       handle.queueTask(() => {
+        let device = window.matchMedia('(prefers-color-scheme: dark)')
+        deviceDark = device.matches
+        device.addEventListener(
+          'change',
+          (event) => {
+            deviceDark = event.matches
+            void handle.update()
+          },
+          { signal: handle.signal },
+        )
         keeper = pageTheme()
         keeper.addEventListener('change', () => void handle.update(), { signal: handle.signal })
         void handle.update()
       })
     }
 
+    let next = keeper ? nextScheme(keeper.choice, deviceDark) : undefined
+
     return (
-      <SidebarGroup mix={themeStyles}>
-        <SidebarGroupLabel id="docs-theme-label">Theme</SidebarGroupLabel>
-        <RadioGroup
-          aria-labelledby="docs-theme-label"
-          value={keeper?.choice}
-          disabled={keeper === undefined}
-          mix={[
-            themeListStyles,
-            on('change', (event) => {
-              let value = (event.target as HTMLInputElement).value
-              let choice = themeChoices.find((option) => option === value)
-              if (choice) keeper?.set(choice)
-            }),
-          ]}
-        >
-          {themeChoices.map((choice) => (
-            <Field key={choice} orientation="horizontal">
-              <RadioGroupItem id={`docs-theme-${choice}`} value={choice} />
-              <FieldLabel for={`docs-theme-${choice}`}>{themeLabels[choice]}</FieldLabel>
-            </Field>
-          ))}
-        </RadioGroup>
-      </SidebarGroup>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        disabled={next === undefined}
+        aria-label={next ? `Switch to ${next} theme` : 'Switch theme'}
+        data-docs-theme-toggle=""
+        mix={on('click', () => {
+          if (next) keeper?.set(next)
+        })}
+      >
+        <ThemeIcon />
+      </Button>
     )
   }
 }
 
-function DocsHeader(handle: Handle<Pick<DocsChromeProps, 'home' | 'links' | 'repository' | 'search'>>) {
+/** Two lines that turn into a cross while the Menu is open. */
+function MenuIcon() {
+  return () => (
+    <span data-docs-menu-icon="" aria-hidden="true">
+      <span />
+      <span />
+    </span>
+  )
+}
+
+/**
+ * The narrow screen's navigation: a Menu button that opens a popover under
+ * the header, as wide and tall as the rest of the screen. It lists the
+ * header's links, then the navigation's groups. Escape, the button and a
+ * link close it, and focus returns to the button. Without scripting, the
+ * browser opens it natively and its links open pages.
+ */
+function DocsMenu(
+  handle: Handle<
+    Pick<DocsChromeProps, 'current' | 'navigation' | 'links'> & {
+      header: () => HTMLElement | null
+      open: boolean
+      onOpenChange: (open: boolean) => void
+    }
+  >,
+) {
+  let content: HTMLElement | null = null
+  let starting = false
+
+  let setOpen = (next: boolean) => {
+    if (handle.props.open !== next) handle.props.onOpenChange(next)
+  }
+
   return () => {
-    let sidebar = getSidebarContext(handle)
-    let { home, links, repository, search } = handle.props
+    if (!starting && typeof document !== 'undefined') {
+      starting = true
+      handle.queueTask(() => {
+        // A Menu the browser opened before the script ran stays open.
+        if (content?.matches(':popover-open')) setOpen(true)
+        window.matchMedia(wideQuery).addEventListener(
+          'change',
+          (event) => {
+            if (event.matches) setOpen(false)
+          },
+          { signal: handle.signal },
+        )
+      })
+    }
+
+    let { current, navigation, links, header, open } = handle.props
 
     return (
-      <header data-docs-header="" mix={headerStyles}>
-        <SidebarTrigger />
-        <Brand
-          href={home}
-          shown={sidebar.running && (sidebar.isMobile || sidebar.state === 'collapsed')}
-          mix={headerBrandStyles}
-        />
-        <span mix={spacerStyles} />
-        <DocsSearch entries={search} />
-        <nav aria-label="Main" data-docs-main-nav="" mix={mainNavStyles}>
-          {links.map((link) => (
-            <a key={link.href} href={link.href} data-docs-in-menu="" mix={buttonVariants({ variant: 'ghost' })}>
-              {link.title}
-            </a>
-          ))}
-          <a href={repository} mix={buttonVariants({ variant: 'ghost' })}>
-            GitHub
-          </a>
-        </nav>
-      </header>
+      <Popover open={open} modal>
+        <PopoverTrigger data-docs-menu-trigger="" mix={buttonVariants({ variant: 'ghost' })}>
+          <MenuIcon />
+          Menu
+        </PopoverTrigger>
+        <PopoverContent
+          id="docs-menu"
+          data-docs-menu=""
+          anchor={() => header() ?? { x: 0, y: 0 }}
+          side="bottom"
+          align="start"
+          sideOffset={0}
+          collisionPadding={0}
+          collisionAvoidance={{ side: 'none', align: 'none' }}
+          mix={[
+            ref((node) => (content = node)),
+            on(popoverOpenChangeType, (event) => setOpen(event.open)),
+            on('click', (event) => {
+              if (opensHere(event)) setOpen(false)
+            }),
+          ]}
+        >
+          <nav aria-label="Docs" data-docs-menu-nav="">
+            <section aria-labelledby="docs-menu-title">
+              <PopoverTitle id="docs-menu-title" data-docs-menu-label="">
+                Menu
+              </PopoverTitle>
+              <ul>
+                {links.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} aria-current={link.href === current ? 'page' : undefined}>
+                      {link.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            {navigation.map((group, index) => (
+              <section key={group.title} aria-labelledby={`docs-menu-group-${index}`}>
+                <h2 id={`docs-menu-group-${index}`} data-docs-menu-label="">
+                  {group.title}
+                </h2>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item.href}>
+                      <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>
+                        {item.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </nav>
+        </PopoverContent>
+      </Popover>
+    )
+  }
+}
+
+/**
+ * Scrolls the sidebar, not the page, so the current page's link shows in its
+ * middle, unless it shows already. Returns false while the sidebar is hidden.
+ */
+function revealCurrent(container: HTMLElement) {
+  let active = container.querySelector('[aria-current="page"]')
+  if (!active || container.clientHeight === 0) return false
+  let box = container.getBoundingClientRect()
+  let item = active.getBoundingClientRect()
+  if (item.top < box.top || item.bottom > box.bottom) {
+    container.scrollTop += item.top - box.top - (container.clientHeight - item.height) / 2
+  }
+  return true
+}
+
+/** The wide screen's navigation, beside the page. It opens scrolled to the current page. */
+function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigation'>>) {
+  let container: HTMLElement | null = null
+  let revealed: string | undefined
+  let watching = false
+
+  let reveal = () => {
+    if (container && revealed !== handle.props.current && revealCurrent(container)) revealed = handle.props.current
+  }
+
+  return () => {
+    let { current, navigation } = handle.props
+    if (typeof document !== 'undefined' && revealed !== current) {
+      handle.queueTask(() => {
+        reveal()
+        if (watching) return
+        watching = true
+        // A sidebar that was hidden shows once the window is wide enough.
+        window.matchMedia(wideQuery).addEventListener('change', reveal, { signal: handle.signal })
+      })
+    }
+
+    return (
+      <Sidebar collapsible="none" data-docs-sidebar="">
+        <SidebarContent data-docs-sidebar-content="" mix={ref((node) => (container = node))}>
+          <nav id="docs-navigation" aria-label="Docs" tabIndex={-1}>
+            {navigation.map((group, index) => (
+              <SidebarGroup key={group.title}>
+                <SidebarGroupLabel id={`docs-nav-${index}`}>{group.title}</SidebarGroupLabel>
+                <SidebarGroupContent>
+                  <SidebarMenu aria-labelledby={`docs-nav-${index}`}>
+                    {group.items.map((item) => (
+                      <SidebarMenuItem key={item.href}>
+                        <SidebarMenuButton href={item.href} isActive={item.href === current}>
+                          {item.title}
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    ))}
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </SidebarGroup>
+            ))}
+          </nav>
+        </SidebarContent>
+      </Sidebar>
     )
   }
 }
 
 export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handle: Handle<DocsChromeProps>) {
+  let header: HTMLElement | null = null
+  let menuOpen = false
+
+  let setMenuOpen = (next: boolean) => {
+    menuOpen = next
+    void handle.update()
+  }
+
+  // The link that had focus in the Menu hides with it, so the search returns
+  // focus to the Menu's button.
+  let closeMenuForSearch = () => {
+    if (!menuOpen) return null
+    setMenuOpen(false)
+    return header?.querySelector<HTMLElement>('[data-docs-menu-trigger]') ?? null
+  }
+
   return () => {
-    let { current, navigation, links, home, repository, search } = handle.props
+    let { current, navigation, links, repository, search } = handle.props
 
     return (
-      <SidebarProvider data-docs-chrome="">
-        <Sidebar>
-          <SidebarHeader>
-            <Brand href={home} />
-          </SidebarHeader>
-          <SidebarContent>
-            <nav id="docs-navigation" aria-label="Docs" tabIndex={-1}>
-              {navigation.map((group, index) => (
-                <SidebarGroup key={group.title}>
-                  <SidebarGroupLabel id={`docs-nav-${index}`}>{group.title}</SidebarGroupLabel>
-                  <SidebarGroupContent>
-                    <SidebarMenu aria-labelledby={`docs-nav-${index}`}>
-                      {group.items.map((item) => (
-                        <SidebarMenuItem key={item.href}>
-                          <SidebarMenuButton href={item.href} isActive={item.href === current}>
-                            <span>{item.title}</span>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
-                      ))}
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </SidebarGroup>
-              ))}
-            </nav>
-          </SidebarContent>
-          <SidebarFooter>
-            <ThemeSwitch />
-          </SidebarFooter>
-          <SidebarRail />
-        </Sidebar>
-        <DocsHeader home={home} links={links} repository={repository} search={search} />
+      <SidebarProvider data-docs-chrome="" keyboardShortcut={false}>
+        <header data-docs-header="" mix={ref((node) => (header = node))}>
+          <DocsMenu
+            current={current}
+            navigation={navigation}
+            links={links}
+            header={() => header}
+            open={menuOpen}
+            onOpenChange={setMenuOpen}
+          />
+          <nav aria-label="Main" data-docs-main-nav="">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={link.href === current ? 'page' : undefined}
+                mix={buttonVariants({ variant: 'ghost', size: 'sm' })}
+              >
+                {link.title}
+              </a>
+            ))}
+          </nav>
+          <div data-docs-header-end="">
+            {/* The open Menu keeps the rest of the page inert, the search too, so it closes first. */}
+            <DocsSearch entries={search} onOpen={closeMenuForSearch} />
+            <Separator orientation="vertical" decorative data-docs-search-separator="" />
+            <a href={repository} mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+              GitHub
+            </a>
+            <Separator orientation="vertical" decorative data-docs-theme-separator="" />
+            <ThemeToggle />
+          </div>
+        </header>
+        <DocsSidebar current={current} navigation={navigation} />
       </SidebarProvider>
     )
   }

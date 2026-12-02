@@ -107,19 +107,20 @@ describe('the site build', () => {
     )
   })
 
-  it('gives every page a header that links to the docs, the components and GitHub', () => {
+  it('gives every page a header that links home, to the docs, the components and GitHub', () => {
     for (let page of pages) {
       let html = read(staticFilePath(href(page.path), basePath))
-      let nav = /<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1]
+      let header = /<header data-docs-header[^>]*>([\s\S]*?)<\/header>/.exec(html)?.[1]
+      let nav = header && /<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/.exec(header)?.[1]
       assert.ok(nav, `${href(page.path)} has no main navigation`)
-      assert.deepEqual(
-        [...nav.matchAll(/<a\s[^>]*?\bhref="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map(([, link, text]) => [text, link]),
-        [
-          ['Docs', href('docs/')],
-          ['Components', href('docs/components/')],
-          ['GitHub', repository],
-        ],
-      )
+      let links = (text: string) =>
+        [...text.matchAll(/<a\s[^>]*?\bhref="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map(([, link, text]) => [text, link])
+      assert.deepEqual(links(nav), [
+        ['Home', href()],
+        ['Docs', href('docs/')],
+        ['Components', href('docs/components/')],
+      ])
+      assert.ok(links(header!).some(([text, link]) => text === 'GitHub' && link === repository))
     }
   })
 

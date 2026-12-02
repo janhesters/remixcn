@@ -17,7 +17,6 @@ export const page: DocsPage = {
   path: 'docs/registry/',
   title: 'Registry',
   summary: "RemixCN serves its components as a registry in shadcn's format, so tools find them as @remixcn items.",
-  group: 'Tools',
   keywords: ['registry.json', 'shadcn', 'components.json', '@remixcn', 'namespace'],
   sections: Object.values(sections),
   Content: () => () => (

@@ -26,7 +26,6 @@ export const page: DocsPage = {
   path: 'docs/installation/',
   title: 'Installation',
   summary: 'Set up a Remix 3 app for RemixCN with the CLI or by hand, link the theme, and start the browser runtime.',
-  group: 'Getting started',
   keywords: [
     'install',
     'setup',

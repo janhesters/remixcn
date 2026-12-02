@@ -16,7 +16,6 @@ export const page: DocsPage = {
   navTitle: 'Theming',
   summary:
     'Change the tokens every component reads, switch between light and dark, and override a style with cascade layers.',
-  group: 'Getting started',
   keywords: [
     'theme',
     'tokens',

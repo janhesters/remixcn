@@ -553,7 +553,6 @@ export function componentPage(content: ComponentPageContent): DocsPage {
     path: `docs/components/${content.name}/`,
     title: reference.title,
     summary: reference.description,
-    group: 'Components',
     keywords: [...new Set([content.name, ...(content.keywords ?? []), ...exportNames])],
     sections,
     reference: {

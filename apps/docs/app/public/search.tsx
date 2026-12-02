@@ -26,33 +26,28 @@ export interface SearchEntry {
 
 export interface DocsSearchProps {
   entries: SearchEntry[]
+  /**
+   * Runs as the search opens, before it takes focus, such as to close a modal
+   * Menu that keeps it inert. It may return where focus goes back when the
+   * search closes, such as the Menu's button, since the element focused
+   * before may be gone by then.
+   */
+  onOpen?: () => HTMLElement | null | void
 }
 
+// The trigger takes the header's free room up to 16rem, and shrinks to 9rem
+// before the header wraps. Below 48rem, docs.css hides it, as shadcn/ui's
+// site does, and Ctrl+K or ⌘K still opens the search.
 const triggerStyles = css({
+  flex: '100 1 0%',
   justifyContent: 'flex-start',
-  minWidth: 0,
+  minWidth: '9rem',
+  maxWidth: '16rem',
   color: 'var(--muted-foreground)',
   fontWeight: 400,
-  // From 40rem, it takes the header's free room up to 16rem, and shrinks to
-  // 9rem before the header wraps, such as beside the sidebar and the links.
-  '@media (width >= 40rem)': { flex: '100 1 0%', minWidth: '9rem', maxWidth: '16rem' },
   '@media (scripting: none)': { display: 'none' },
 })
-const labelStyles = css({
-  flex: '1 1 auto',
-  minWidth: 0,
-  textAlign: 'start',
-  // Below 40rem only the icon shows; the label still names the button.
-  '@media (width < 40rem)': {
-    position: 'absolute',
-    width: '1px',
-    height: '1px',
-    overflow: 'hidden',
-    clipPath: 'inset(50%)',
-    whiteSpace: 'nowrap',
-  },
-})
-const shortcutStyles = css({ '@media (width < 40rem)': { display: 'none' } })
+const labelStyles = css({ flex: '1 1 auto', minWidth: 0, textAlign: 'start' })
 /** Whether a key press belongs to the page, not to a text field or a component example. */
 function belongsToPage(event: KeyboardEvent) {
   let target = event.target instanceof Element ? event.target : null
@@ -73,10 +68,12 @@ function isApple() {
  */
 export function DocsSearch(handle: Handle<DocsSearchProps>) {
   let open = false
+  let returnTo: HTMLElement | null = null
   let running = false
   let apple = false
 
   let setOpen = (next: boolean) => {
+    if (next && !open) returnTo = handle.props.onOpen?.() ?? null
     open = next
     void handle.update()
   }
@@ -112,11 +109,12 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
           disabled={!running}
           aria-haspopup="dialog"
           aria-keyshortcuts="Control+K Meta+K"
+          data-docs-search-trigger=""
           mix={[triggerStyles, on('click', () => setOpen(true))]}
         >
           <SearchIcon data-icon="inline-start" />
           <span mix={labelStyles}>Search the docs…</span>
-          <KbdGroup mix={shortcutStyles} aria-hidden="true">
+          <KbdGroup aria-hidden="true">
             <Kbd>{apple ? '⌘' : 'Ctrl'}</Kbd>
             <Kbd>K</Kbd>
           </KbdGroup>
@@ -124,6 +122,7 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
         <CommandDialog
           open={open}
           onOpenChange={setOpen}
+          finalFocus={returnTo ?? undefined}
           title="Search the docs"
           description="Find a component or a guide by its name."
         >
