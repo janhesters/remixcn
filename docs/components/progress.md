@@ -57,9 +57,9 @@ It renders `aria-valuemin`, `aria-valuemax`, `aria-valuenow` (clamped to the ran
 | Base UI's hidden "x" for NVDA | Not ported | The bar holds its label and value as children instead |
 | `Track`, `Indicator`, `Label`, `Value` | `ProgressTrack`, `ProgressIndicator`, `ProgressLabel`, `ProgressValue` | Remix context instead of React context. A label without an id takes the bar's; one with an id is found among the children, or tells the bar in the browser |
 | `data-indeterminate`, `data-progressing`, `data-complete` | Same | |
-| shadcn's track `h-1.5 rounded-full bg-muted`, fill `bg-primary transition-all` | Same, with `transition()` | |
+| shadcn's Nova track `h-1 rounded-full bg-muted`, fill `bg-primary transition-all` | Same, with `transition()` | The docs' Base UI previews use the Nova style |
 | No indeterminate style | A sliding bar, still for reduced motion | |
-| Docs: Label, Controlled, RTL; examples: Progress Bar, With Label, File Upload List | `ProgressWithLabel`, `ProgressControlled` (a native range input instead of Slider), `ProgressValues`, `ProgressFileList`, the Right to left section | |
+| Docs: the demo, Label, Controlled, RTL; examples: Progress Bar, With Label, File Upload List | `ProgressDemo`, `ProgressWithLabel`, `ProgressControlled`, `ProgressRtl`, in the docs' order, then `ProgressValues` and `ProgressFileList` | The bars without a visible label are named with `aria-label`. `ProgressRtl` shows Arabic digits with a function child |
 | — | `ProgressIndeterminate`, `ProgressFormatted` | |
 
 ## Accessibility checks

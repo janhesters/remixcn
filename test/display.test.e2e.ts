@@ -225,7 +225,6 @@ describe('Display and feedback examples', () => {
     for (let step = 0; step < 5; step++) await page.keyboard.press('ArrowRight')
     assert.equal(await bar.getAttribute('aria-valuenow'), '55')
     assert.equal(await bar.getAttribute('aria-valuetext'), '55%')
-    assert.equal(await controlled.locator('[data-slot="progress-value"]').innerText(), '55%')
 
     await page.keyboard.press('End')
     assert.equal(await bar.getAttribute('aria-valuenow'), '100')
