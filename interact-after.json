@@ -1,0 +1,384 @@
+{
+ "captured": "2026-12-02T16:29:27.120Z",
+ "browser": "chromium 156.0.8078.4",
+ "remixBase": "http://localhost:4756/",
+ "shadcn": {
+  "tableDemo": {
+   "rowBg": "rgba(0, 0, 0, 0)",
+   "rowHoverBg": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+   "rowTransition": "color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), outline-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), text-decoration-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), fill 0.15s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-from 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-via 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+   "rowHeights": [
+    40,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    36.5
+   ]
+  },
+  "tableActions": {
+   "rowBg": "rgba(0, 0, 0, 0)",
+   "rowHoverBg": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+   "trigger": {
+    "box": {
+     "x": 879,
+     "y": 387,
+     "w": 32,
+     "h": 32
+    },
+    "name": "Open menu",
+    "haspopup": "menu"
+   },
+   "icon": {
+    "w": 16,
+    "h": 16,
+    "strokeWidth": "2px",
+    "color": "lab(0 0 0)"
+   },
+   "pointerOpen": {
+    "expanded": "true",
+    "rowBgWhileOpen": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+    "focus": "div menu EditDuplicateDelete",
+    "items": [
+     "Edit",
+     "Duplicate",
+     "Delete"
+    ],
+    "menuBox": {
+     "x": 783,
+     "y": 423,
+     "w": 128,
+     "h": 101
+    },
+    "triggerBox": {
+     "x": 879,
+     "y": 387,
+     "w": 32,
+     "h": 32
+    },
+    "menuStyle": {
+     "radius": "10px",
+     "padding": "4px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "minWidth": "128px",
+     "width": 128
+    },
+    "itemStyle": {
+     "height": 28,
+     "padding": "4px 6px",
+     "radius": "8px",
+     "fontSize": "14px"
+    },
+    "afterArrowDown": "div menuitem Edit"
+   },
+   "escape": {
+    "menuVisible": false,
+    "focus": "button  Open menu",
+    "expanded": "false"
+   },
+   "keyboardOpen": {
+    "focus": "div menuitem Edit",
+    "menuVisible": true
+   },
+   "keyboardEscape": {
+    "focus": "button  Open menu"
+   }
+  },
+  "dataTable": {
+   "start": [
+    "successken99@example.com",
+    "successAbe45@example.com",
+    "processingMonserrat44@example.com",
+    "successSilas22@example.com",
+    "failedcarmella@example.com"
+   ],
+   "filterBox": {
+    "x": 353,
+    "y": 323,
+    "w": 384,
+    "h": 32
+   },
+   "filterPlaceholder": "Filter emails...",
+   "filtered": [
+    "successken99@example.com"
+   ],
+   "sortButtons": [
+    "Email"
+   ],
+   "sortedOnce": [
+    "successAbe45@example.com",
+    "failedcarmella@example.com",
+    "successken99@example.com",
+    "processingMonserrat44@example.com",
+    "successSilas22@example.com"
+   ],
+   "ariaSort": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "focusAfterSort": "button  Email",
+   "sortedTwice": [
+    "successSilas22@example.com",
+    "processingMonserrat44@example.com",
+    "successken99@example.com",
+    "failedcarmella@example.com",
+    "successAbe45@example.com"
+   ],
+   "summaryAfterSelect": "1 of 5 row(s) selected.",
+   "selectedRowState": "selected",
+   "selectedRowBg": "lab(96.52 -0.0000298023 0.0000119209)",
+   "columnsBox": {
+    "x": 823,
+    "y": 323,
+    "w": 104,
+    "h": 32
+   },
+   "columnsItems": [
+    "status",
+    "email",
+    "amount"
+   ],
+   "columnsMenuBox": {
+    "x": 751,
+    "y": 359,
+    "w": 176,
+    "h": 92
+   },
+   "menuOpenAfterToggle": true,
+   "headersAfterToggle": [
+    "",
+    "Email",
+    "Amount",
+    ""
+   ],
+   "focusAfterEscape": "button  Columns",
+   "pager": [
+    {
+     "tag": "button",
+     "text": "Previous",
+     "disabled": true,
+     "ariaDisabled": null,
+     "h": 28
+    },
+    {
+     "tag": "button",
+     "text": "Next",
+     "disabled": true,
+     "ariaDisabled": null,
+     "h": 28
+    }
+   ]
+  },
+  "typography": {
+   "link": {
+    "color": "lab(0 0 0)",
+    "decoration": "underline",
+    "offset": "4px",
+    "weight": "500"
+   },
+   "linkHover": {
+    "color": "lab(0 0 0)",
+    "decoration": "underline",
+    "offset": "4px",
+    "weight": "500"
+   },
+   "linkFocusOutline": "auto 1px"
+  }
+ },
+ "remixcn": {
+  "tableDemo": {
+   "rowBg": "rgba(0, 0, 0, 0)",
+   "rowHoverBg": "oklch(0.97 0 0 / 0.5)",
+   "rowTransition": "background-color cubic-bezier(0, 0, 0.2, 1)",
+   "rowHeights": [
+    40,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    36.5
+   ]
+  },
+  "tableActions": {
+   "rowBg": "rgba(0, 0, 0, 0)",
+   "rowHoverBg": "oklch(0.97 0 0 / 0.5)",
+   "trigger": {
+    "box": {
+     "x": 895,
+     "y": 389,
+     "w": 32,
+     "h": 32
+    },
+    "name": "Actions for Wireless mouse",
+    "haspopup": "menu"
+   },
+   "icon": {
+    "w": 16,
+    "h": 16,
+    "strokeWidth": "2px",
+    "color": "oklch(0.145 0 0)"
+   },
+   "pointerOpen": {
+    "expanded": "true",
+    "rowBgWhileOpen": "oklch(0.97 0 0 / 0.5)",
+    "focus": "div menu EditDuplicateDelete",
+    "items": [
+     "Edit",
+     "Duplicate",
+     "Delete"
+    ],
+    "menuBox": {
+     "x": 799,
+     "y": 425,
+     "w": 128,
+     "h": 103
+    },
+    "triggerBox": {
+     "x": 895,
+     "y": 389,
+     "w": 32,
+     "h": 32
+    },
+    "menuStyle": {
+     "radius": "6px",
+     "padding": "4px",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "minWidth": "128px",
+     "width": 128
+    },
+    "itemStyle": {
+     "height": 28,
+     "padding": "6px 8px",
+     "radius": "4px",
+     "fontSize": "12px"
+    },
+    "afterArrowDown": "button menuitem Edit"
+   },
+   "escape": {
+    "menuVisible": false,
+    "focus": "button  Actions for Wireless mouse",
+    "expanded": "false"
+   },
+   "keyboardOpen": {
+    "focus": "button menuitem Edit",
+    "menuVisible": true
+   },
+   "keyboardEscape": {
+    "focus": "button  Actions for Wireless mouse"
+   }
+  },
+  "dataTable": {
+   "start": [
+    "Successken99@example.com",
+    "SuccessAbe45@example.com",
+    "ProcessingMonserrat44@example.com",
+    "SuccessSilas22@example.com",
+    "Failedcarmella@example.com"
+   ],
+   "filterBox": {
+    "x": 345,
+    "y": 289,
+    "w": 384,
+    "h": 36
+   },
+   "filterPlaceholder": "Filter emails…",
+   "filtered": [
+    "Successken99@example.com"
+   ],
+   "sortButtons": [
+    "Email",
+    "Amount"
+   ],
+   "sortedOnce": [
+    "SuccessAbe45@example.com",
+    "Failedcarmella@example.com",
+    "Successken99@example.com",
+    "ProcessingMonserrat44@example.com",
+    "SuccessSilas22@example.com"
+   ],
+   "ariaSort": [
+    null,
+    null,
+    "ascending",
+    null,
+    null
+   ],
+   "focusAfterSort": "button  Email",
+   "sortedTwice": [
+    "SuccessSilas22@example.com",
+    "ProcessingMonserrat44@example.com",
+    "Successken99@example.com",
+    "Failedcarmella@example.com",
+    "SuccessAbe45@example.com"
+   ],
+   "summaryAfterSelect": "1 of 5 row(s) selected.",
+   "selectedRowState": "selected",
+   "selectedRowBg": "oklch(0.97 0 0)",
+   "columnsBox": {
+    "x": 842,
+    "y": 291,
+    "w": 93,
+    "h": 32
+   },
+   "columnsItems": [
+    "Status",
+    "Email",
+    "Amount"
+   ],
+   "columnsMenuBox": {
+    "x": 759,
+    "y": 327,
+    "w": 176,
+    "h": 94
+   },
+   "menuOpenAfterToggle": true,
+   "headersAfterToggle": [
+    "",
+    "Email",
+    "Amount",
+    "Actions"
+   ],
+   "focusAfterEscape": "button  Columns",
+   "pager": [
+    {
+     "tag": "a",
+     "text": "Previous",
+     "disabled": null,
+     "ariaDisabled": "true",
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Next",
+     "disabled": null,
+     "ariaDisabled": "true",
+     "h": 36
+    }
+   ]
+  },
+  "typography": {
+   "link": {
+    "color": "oklch(0.205 0 0)",
+    "decoration": "underline",
+    "offset": "4px",
+    "weight": "500"
+   },
+   "linkHover": {
+    "color": "oklch(0.205 0 0)",
+    "decoration": "underline",
+    "offset": "4px",
+    "weight": "500"
+   },
+   "linkFocusOutline": "solid 2px"
+  }
+ }
+}
