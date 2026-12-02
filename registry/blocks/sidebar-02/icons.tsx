@@ -1,20 +1,22 @@
 // RemixCN Sidebar 02: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 
-// The block's own icons, drawn for RemixCN on Icon's 24 by 24 grid. Replace
-// them with your app's icons as you like.
+// The block's own icons: the Lucide icons shadcn's block names, on Icon's
+// 24 by 24 grid. Replace them with your app's icons as you like.
 
 /** Rows of a gallery, the logo of a made-up company. */
 export function GalleryIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <rect x="4" y="9" width="16" height="6" rx="1.5" />
-      <path d="M6 4.5h12M6 19.5h12" />
+      <path d="M7 2h10" />
+      <path d="M5 6h14" />
+      <rect width="18" height="12" x="3" y="10" rx="2" />
     </Icon>
   )
 }
@@ -23,7 +25,8 @@ export function GalleryIcon(handle: Handle<IconProps>) {
 export function UpDownIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="m7.5 9 4.5-4.5L16.5 9M7.5 15l4.5 4.5 4.5-4.5" />
+      <path d="m7 15 5 5 5-5" />
+      <path d="m7 9 5-5 5 5" />
     </Icon>
   )
 }

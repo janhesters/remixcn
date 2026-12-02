@@ -1,18 +1,24 @@
 // RemixCN Sidebar 15: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 
-// The block's own icons, drawn for RemixCN on Icon's 24 by 24 grid. Replace
-// them with your app's icons as you like.
+// The block's own icons: the Lucide icons shadcn's block names, on Icon's
+// 24 by 24 grid. Replace them with your app's icons as you like.
 
 export function AudioIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M3 11v2M7 7v10M11 4v16M15 8v8M19 10v4" />
+      <path d="M2 10v3" />
+      <path d="M6 6v11" />
+      <path d="M10 3v18" />
+      <path d="M14 8v7" />
+      <path d="M18 5v13" />
+      <path d="M22 10v3" />
     </Icon>
   )
 }
@@ -20,7 +26,7 @@ export function AudioIcon(handle: Handle<IconProps>) {
 export function BadgeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M12 3.5 14.2 5l2.6-.1.9 2.5 2.1 1.6-.8 2.5.8 2.5-2.1 1.6-.9 2.5-2.6-.1L12 20.5 9.8 19l-2.6.1-.9-2.5-2.1-1.6.8-2.5-.8-2.5 2.1-1.6.9-2.5 2.6.1L12 3.5Z" />
+      <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
       <path d="m9 12 2 2 4-4" />
     </Icon>
   )
@@ -29,8 +35,8 @@ export function BadgeIcon(handle: Handle<IconProps>) {
 export function BellIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z" />
-      <path d="M10 20.5a2.2 2.2 0 0 0 4 0" />
+      <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+      <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
     </Icon>
   )
 }
@@ -38,10 +44,8 @@ export function BellIcon(handle: Handle<IconProps>) {
 export function BlocksIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <rect x="4" y="4" width="7" height="7" rx="1" />
-      <rect x="4" y="13" width="7" height="7" rx="1" />
-      <rect x="13" y="13" width="7" height="7" rx="1" />
-      <path d="m14.5 4.5 5 5M19.5 4.5l-5 5" />
+      <rect width="7" height="7" x="14" y="3" rx="1" />
+      <path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3" />
     </Icon>
   )
 }
@@ -49,8 +53,8 @@ export function BlocksIcon(handle: Handle<IconProps>) {
 export function CardIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <rect x="3" y="5.5" width="18" height="13" rx="2" />
-      <path d="M3 10h18M7 15h3" />
+      <rect width="20" height="14" x="2" y="5" rx="2" />
+      <line x1="2" x2="22" y1="10" y2="10" />
     </Icon>
   )
 }
@@ -58,7 +62,8 @@ export function CardIcon(handle: Handle<IconProps>) {
 export function ExternalIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M7.5 16.5 16.5 7.5M9 7.5h7.5V15" />
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
     </Icon>
   )
 }
@@ -67,8 +72,8 @@ export function ExternalIcon(handle: Handle<IconProps>) {
 export function GalleryIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <rect x="4" y="9" width="16" height="6" rx="1.5" />
-      <path d="M6 4.5h12M6 19.5h12" />
+      <polyline points="4 17 10 11 4 5" />
+      <line x1="12" x2="20" y1="19" y2="19" />
     </Icon>
   )
 }
@@ -76,7 +81,8 @@ export function GalleryIcon(handle: Handle<IconProps>) {
 export function HomeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4v-9.5Z" />
+      <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+      <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
     </Icon>
   )
 }
@@ -84,8 +90,8 @@ export function HomeIcon(handle: Handle<IconProps>) {
 export function InboxIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M3.5 13.5 6 5h12l2.5 8.5V19h-17v-5.5Z" />
-      <path d="M3.5 13.5h5l1 2h5l1-2h5" />
+      <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+      <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
     </Icon>
   )
 }
@@ -93,8 +99,8 @@ export function InboxIcon(handle: Handle<IconProps>) {
 export function LinkIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M10 13.5a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.6-5.6l-1.4 1.4" />
-      <path d="M14 10.5a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.6 5.6l1.4-1.4" />
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
     </Icon>
   )
 }
@@ -103,8 +109,9 @@ export function LinkIcon(handle: Handle<IconProps>) {
 export function LogOutIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M9.5 20H5.5a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 5.5 4h4" />
-      <path d="M10 12h10M16 8l4 4-4 4" />
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <polyline points="16 17 21 12 16 7" />
+      <line x1="21" x2="9" y1="12" y2="12" />
     </Icon>
   )
 }
@@ -112,7 +119,8 @@ export function LogOutIcon(handle: Handle<IconProps>) {
 export function PlusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M12 5v14M5 12h14" />
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
     </Icon>
   )
 }
@@ -120,8 +128,9 @@ export function PlusIcon(handle: Handle<IconProps>) {
 export function QuestionIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M12 20.5a8.5 8.5 0 1 0-7.5-4.5L3.5 20.5l4.5-1a8.5 8.5 0 0 0 4 1Z" />
-      <path d="M9.8 9.5a2.3 2.3 0 0 1 4.4.8c0 1.6-2.2 1.9-2.2 3.2M12 16.5h.01" />
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+      <path d="M12 17h.01" />
     </Icon>
   )
 }
@@ -129,9 +138,10 @@ export function QuestionIcon(handle: Handle<IconProps>) {
 export function SlidersIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
-      <circle cx="15" cy="7" r="2" />
-      <circle cx="9" cy="17" r="2" />
+      <path d="M20 7h-9" />
+      <path d="M14 17H5" />
+      <circle cx="17" cy="17" r="3" />
+      <circle cx="7" cy="7" r="3" />
     </Icon>
   )
 }
@@ -139,8 +149,11 @@ export function SlidersIcon(handle: Handle<IconProps>) {
 export function SparkleIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M12 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5Z" />
-      <path d="M18.5 15.5v4M16.5 17.5h4" />
+      <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+      <path d="M20 3v4" />
+      <path d="M22 5h-4" />
+      <path d="M4 17v2" />
+      <path d="M5 18H3" />
     </Icon>
   )
 }
@@ -148,8 +161,9 @@ export function SparkleIcon(handle: Handle<IconProps>) {
 export function StarOffIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M8.6 8.4 3.5 9.7l4.3 4.1-1 5.9L12 17l5.2 2.7-.4-2.4M19.5 11.3l1-1.6-5.9-.8L12 3.5l-1.4 2.9" />
-      <path d="m3.5 3.5 17 17" />
+      <path d="M8.34 8.34 2 9.27l5 4.87L5.82 21 12 17.77 18.18 21l-.59-3.43" />
+      <path d="M18.42 12.76 22 9.27l-6.91-1L12 2l-1.44 2.91" />
+      <line x1="2" x2="22" y1="2" y2="22" />
     </Icon>
   )
 }
@@ -157,7 +171,8 @@ export function StarOffIcon(handle: Handle<IconProps>) {
 export function TerminalIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="m5 7 5 5-5 5M12.5 17.5H19" />
+      <polyline points="4 17 10 11 4 5" />
+      <line x1="12" x2="20" y1="19" y2="19" />
     </Icon>
   )
 }
@@ -165,7 +180,11 @@ export function TerminalIcon(handle: Handle<IconProps>) {
 export function TrashIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1 13.5h10l1-13.5M10 10.5v6M14 10.5v6" />
+      <path d="M3 6h18" />
+      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+      <line x1="10" x2="10" y1="11" y2="17" />
+      <line x1="14" x2="14" y1="11" y2="17" />
     </Icon>
   )
 }
@@ -174,7 +193,8 @@ export function TrashIcon(handle: Handle<IconProps>) {
 export function UpDownIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="m7.5 9 4.5-4.5L16.5 9M7.5 15l4.5 4.5 4.5-4.5" />
+      <path d="m7 15 5 5 5-5" />
+      <path d="m7 9 5-5 5 5" />
     </Icon>
   )
 }
