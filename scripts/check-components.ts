@@ -5,8 +5,10 @@ import { join } from 'node:path'
 
 import {
   catalogItems,
+  checkBlockInventory,
   checkBrowserPackage,
   checkCatalog,
+  checkCatalogBlocks,
   checkImport,
   checkInventory,
   checkRegistryFiles,
@@ -57,19 +59,20 @@ let registryPath = join(root, 'registry.json')
 let shipped = existsSync(registryPath)
   ? (JSON.parse(readFileSync(registryPath, 'utf8')) as { items: Array<{ name: string }> }).items.map(({ name }) => name)
   : undefined
-let registryFiles = ['registry/ui', 'registry/lib', 'registry/examples'].flatMap(listSource)
+let registryFiles = ['registry/ui', 'registry/lib', 'registry/examples', 'registry/blocks'].flatMap(listSource)
 let docsFiles = listSource('apps/docs').filter((file) => file.includes('/public/'))
 let imports = readScriptImports(
   root,
   [...registryFiles, ...docsFiles].filter((file) => !file.endsWith('.css')),
 )
 
-// A component's example file names its title as "<title> examples".
+// A component's example file names its title as "<title> examples", and each file of a block the block's title.
 function headerTitle(file: string): string | undefined {
   for (let item of catalogItems(catalog)) {
     if (item.target === file) return item.title
     if (item.exampleTarget === file) return `${item.title} examples`
   }
+  return catalog.blocks?.items.find((block) => block.files.includes(file))?.title
 }
 
 function checkHeader(file: string): string[] {
@@ -81,7 +84,9 @@ function checkHeader(file: string): string[] {
 
 let problems = [
   ...checkCatalog(catalog).map((problem) => `registry/catalog.json: ${problem}`),
+  ...checkCatalogBlocks(catalog).map((problem) => `registry/catalog.json: ${problem}`),
   ...(shipped ? checkInventory(catalog, shipped) : []).map((problem) => `registry/catalog.json: ${problem}`),
+  ...(shipped ? checkBlockInventory(catalog, shipped) : []).map((problem) => `registry/catalog.json: ${problem}`),
   ...checkRegistryFiles(catalog, registryFiles),
   ...registryFiles.flatMap(checkHeader),
   ...registryFiles.flatMap((file) => checkSource(file, imports, false)),
@@ -103,9 +108,10 @@ if (problems.length > 0) {
   let helpers = catalog.helpers.length
   let patterns = catalog.patterns?.length ?? 0
   let batches = catalog.batches.length
+  let blocks = catalog.blocks?.items.length ?? 0
   let files = registryFiles.length + docsFiles.length
   process.stdout.write(
-    `✓ registry/catalog.json: ${entries} entries, ${helpers} helpers and ${patterns} AI Elements patterns in ${batches} batches\n`,
+    `✓ registry/catalog.json: ${entries} entries, ${helpers} helpers and ${patterns} AI Elements patterns in ${batches} batches, and ${blocks} blocks\n`,
   )
   process.stdout.write(`✓ ${files} browser-reachable files import only remix/component and #remixcn aliases\n`)
 }

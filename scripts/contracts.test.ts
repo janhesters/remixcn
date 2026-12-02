@@ -2,8 +2,10 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import {
+  checkBlockInventory,
   checkBrowserPackage,
   checkCatalog,
+  checkCatalogBlocks,
   checkCliImport,
   checkCliPackage,
   checkImport,
@@ -142,8 +144,20 @@ describe('checkImport', () => {
       '#remixcn/ui/button.tsx',
       '#remixcn/lib/cx.ts',
       '#remixcn/components/ai-message.tsx',
+      '#remixcn/components/blocks/sidebar-01/app-sidebar.tsx',
     ]) {
       assert.equal(checkImport(specifier, { allowRelative: false }), undefined, specifier)
+    }
+  })
+
+  it("refuses an alias deeper than a block's own folder, or another folder under components", () => {
+    for (let specifier of [
+      '#remixcn/components/blocks/sidebar-01/nav/user.tsx',
+      '#remixcn/components/blocks/page.tsx',
+      '#remixcn/components/extras/sidebar-01/page.tsx',
+      '#remixcn/ui/blocks/sidebar-01/page.tsx',
+    ]) {
+      assert.notEqual(checkImport(specifier, { allowRelative: false }), undefined, specifier)
     }
   })
 
@@ -622,6 +636,97 @@ describe('checkInventory', () => {
   })
 })
 
+function catalogWithBlocks(): Catalog {
+  let catalog = validCatalog()
+  let pin = catalog.upstream.shadcn.commit
+  let block = (number: string) => ({
+    name: `sidebar-${number}`,
+    title: `Sidebar ${number}`,
+    kind: 'block' as const,
+    category: 'sidebar',
+    source: `https://github.com/shadcn-ui/ui/tree/${pin}/apps/v4/registry/bases/base/blocks/sidebar-${number}`,
+    docs: `https://ui.shadcn.com/blocks/sidebar#sidebar-${number}`,
+    dependsOn: ['button'],
+    upstreamImports: ['react'],
+    files: [`registry/blocks/sidebar-${number}/page.tsx`, `registry/blocks/sidebar-${number}/app-sidebar.tsx`],
+  })
+  catalog.blocks = {
+    index: `https://github.com/shadcn-ui/ui/blob/${pin}/apps/v4/registry/bases/base/blocks/_registry.ts`,
+    note: 'Whole layouts.',
+    categories: [{ name: 'sidebar', title: 'Sidebar', description: 'Sidebars.', upstreamBlocks: 2, ticket: '#175' }],
+    items: [block('01'), block('02')],
+  }
+  return catalog
+}
+
+describe('checkCatalogBlocks', () => {
+  it('accepts a category that lists every upstream block, each with its links, dependencies and files', () => {
+    assert.deepEqual(checkCatalogBlocks(catalogWithBlocks()), [])
+    assert.deepEqual(checkCatalogBlocks(validCatalog()), [])
+  })
+
+  it('reports a category that lists fewer blocks than upstream has, or no ticket', () => {
+    let catalog = catalogWithBlocks()
+    catalog.blocks!.items.pop()
+    catalog.blocks!.categories[0]!.ticket = 'soon'
+    assert.deepEqual(checkCatalogBlocks(catalog), [
+      'blocks: category sidebar lists 1 blocks, and its upstream category has 2',
+      'blocks: category sidebar needs the ticket that ports it, such as #175',
+    ])
+  })
+
+  it("reports a block's unknown category, name, links and dependencies", () => {
+    let catalog = catalogWithBlocks()
+    let block = catalog.blocks!.items[1]!
+    Object.assign(block, {
+      category: 'login',
+      docs: 'https://ui.shadcn.com/blocks',
+      source: 'https://github.com/shadcn-ui/ui/tree/main/apps/v4/registry/bases/base/blocks/sidebar-02',
+      dependsOn: ['react-sidebar'],
+    })
+    assert.deepEqual(checkCatalogBlocks(catalog), [
+      'sidebar-02: category login is not in blocks.categories',
+      'sidebar-02: a block is named after its category and number, such as login-01',
+      `sidebar-02: source must link its folder in shadcn's Base blocks at commit ${catalog.upstream.shadcn.commit}`,
+      'sidebar-02: docs must link https://ui.shadcn.com/blocks/login#sidebar-02',
+      'sidebar-02: depends on react-sidebar, which is not in the catalog',
+      'blocks: category sidebar lists 1 blocks, and its upstream category has 2',
+    ])
+  })
+
+  it("keeps a block's files in its own folder, its page first, each once", () => {
+    let catalog = catalogWithBlocks()
+    catalog.blocks!.items[0]!.files = [
+      'registry/blocks/sidebar-01/app-sidebar.tsx',
+      'registry/blocks/sidebar-02/page.tsx',
+      'registry/blocks/sidebar-01/../ui/button.tsx',
+      'registry/blocks/sidebar-01/app-sidebar.tsx',
+    ]
+    assert.deepEqual(checkCatalogBlocks(catalog), [
+      'sidebar-01: its first file is registry/blocks/sidebar-01/page.tsx',
+      'sidebar-01: registry/blocks/sidebar-02/page.tsx must be a .tsx file in registry/blocks/sidebar-01/',
+      'sidebar-01: registry/blocks/sidebar-01/../ui/button.tsx must be a .tsx file in registry/blocks/sidebar-01/',
+      'sidebar-01: a file is listed twice',
+    ])
+  })
+
+  it('reports a block whose name another block or an entry has', () => {
+    let catalog = catalogWithBlocks()
+    catalog.blocks!.items[1]!.name = 'sidebar-01'
+    catalog.blocks!.items[1]!.files = ['registry/blocks/sidebar-01/page.tsx']
+    assert.ok(checkCatalogBlocks(catalog).includes('sidebar-01: listed more than once'))
+  })
+})
+
+describe('checkBlockInventory', () => {
+  it('reports each block of the catalog that registry.json lacks', () => {
+    assert.deepEqual(checkBlockInventory(catalogWithBlocks(), ['button', 'sidebar-01', 'sidebar-02']), [])
+    assert.deepEqual(checkBlockInventory(catalogWithBlocks(), ['button', 'sidebar-01']), [
+      'sidebar-02: registry.json has no sidebar-02 item, and its category ships',
+    ])
+  })
+})
+
 describe('checkRegistryFiles', () => {
   it('accepts files the catalog lists as targets', () => {
     let files = ['registry/ui/button.tsx', 'registry/lib/use-timer.ts', 'registry/ui/button.test.browser.tsx']
@@ -641,6 +746,14 @@ describe('checkRegistryFiles', () => {
 
   it("accepts a pattern's file", () => {
     assert.deepEqual(checkRegistryFiles(catalogWithPatterns(), ['registry/examples/tool.tsx']), [])
+  })
+
+  it("accepts a block's files, and no other file in its folder", () => {
+    let files = ['registry/blocks/sidebar-01/page.tsx', 'registry/blocks/sidebar-01/app-sidebar.tsx']
+    assert.deepEqual(checkRegistryFiles(catalogWithBlocks(), files), [])
+    assert.deepEqual(checkRegistryFiles(catalogWithBlocks(), ['registry/blocks/sidebar-01/extra.tsx']), [
+      'registry/blocks/sidebar-01/extra.tsx: not a target in registry/catalog.json',
+    ])
   })
 
   it('reports registry files without a catalog entry', () => {

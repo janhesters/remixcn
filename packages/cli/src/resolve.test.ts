@@ -138,7 +138,7 @@ describe('checkItem', () => {
     )
     assert.equal(problems.code, 'REGISTRY')
     assert.deepEqual(problems.details, [
-      'fancy: type registry:hook is not one remixcn installs (registry:ui, registry:component, registry:lib, registry:style, registry:file)',
+      'fancy: type registry:hook is not one remixcn installs (registry:ui, registry:component, registry:lib, registry:style, registry:file, registry:block)',
       'fancy: needs the npm packages clsx, which remixcn does not install: RemixCN items add no runtime packages',
       'fancy: tailwind is not supported: RemixCN items install plain source files',
       'fancy: cssVars is not supported: RemixCN items install plain source files',
