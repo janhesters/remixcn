@@ -1,0 +1,338 @@
+{
+ "component": "chart",
+ "script": "batches/246/interactions.ts",
+ "baseline": {
+  "inputs": {
+   "capturedAt": "2026-12-02T17:45:01.140Z",
+   "browser": "Chromium 156.0.8078.4, headless",
+   "theme": "light",
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "https://remixcn.com"
+   },
+   "remixcnBuild": "the deployed site"
+  },
+  "steps": {
+   "lead · desktop": {
+    "shadcn": {
+     "bars": 30,
+     "tooltip": "Apr 9, 2024Page Views59",
+     "buttons": [
+      {
+       "name": "Desktop7,324",
+       "active": "true"
+      },
+      {
+       "name": "Mobile7,250",
+       "active": "false"
+      }
+     ],
+     "afterMobile": [
+      "false",
+      "true"
+     ],
+     "afterMobileBars": 30,
+     "afterMobileHover": "Apr 9, 2024Page Views110",
+     "tabOrderAfterFirstButton": [
+      "button Mobile7,250",
+      "svg[role=application] Apr 2Apr 6Apr 10Apr 14Apr 18Apr 22Apr 26",
+      "a Browse the Charts Library"
+     ],
+     "arrowRightTooltip": "Apr 2, 2024Page Views180"
+    },
+    "remixcn": {
+     "bars": 14,
+     "tooltip": "Apr 5Desktop373",
+     "buttons": [
+      {
+       "name": "Desktop: 3,474",
+       "active": "true"
+      },
+      {
+       "name": "Mobile: 3,300",
+       "active": "false"
+      }
+     ],
+     "afterMobile": [
+      "false",
+      "true"
+     ],
+     "afterMobileBars": 14,
+     "afterMobileHover": "Apr 5Mobile290",
+     "tabOrderAfterFirstButton": [
+      "button Mobile: 3,300",
+      "div[role=application] Apr 2Apr 4Apr 6Apr 8Apr 10Apr 12Apr 14Ap",
+      "summary /** Buttons switch the series the bars s"
+     ],
+     "arrowRightTooltip": "Apr 2Mobile180"
+    }
+   },
+   "add-tooltip · desktop": {
+    "shadcn": {
+     "tooltip": "FebruaryDesktop305Mobile200"
+    },
+    "remixcn": {
+     "missing": "ChartStepTooltip isn't on the page"
+    }
+   },
+   "rtl · desktop": {
+    "shadcn": {
+     "tooltip": "مايوسطح المكتب209الجوال130"
+    },
+    "remixcn": {
+     "tooltip": "مايوسطح المكتب٢٠٩الجوال١٣٠"
+    }
+   },
+   "lead · mobile": {
+    "shadcn": {
+     "bars": 30,
+     "tooltip": "Apr 9, 2024Page Views59",
+     "buttons": [
+      {
+       "name": "Desktop7,324",
+       "active": "true"
+      },
+      {
+       "name": "Mobile7,250",
+       "active": "false"
+      }
+     ],
+     "afterMobile": [
+      "false",
+      "true"
+     ],
+     "afterMobileBars": 30,
+     "afterMobileHover": "Apr 9, 2024Page Views110",
+     "tabOrderAfterFirstButton": [
+      "button Mobile7,250",
+      "svg[role=application] Apr 1Apr 8Apr 15Apr 22Apr 30",
+      "a Browse the Charts Library"
+     ],
+     "arrowRightTooltip": "Apr 2, 2024Page Views180"
+    },
+    "remixcn": {
+     "bars": 14,
+     "tooltip": "Apr 4Desktop242",
+     "buttons": [
+      {
+       "name": "Desktop: 3,474",
+       "active": "true"
+      },
+      {
+       "name": "Mobile: 3,300",
+       "active": "false"
+      }
+     ],
+     "afterMobile": [
+      "false",
+      "true"
+     ],
+     "afterMobileBars": 14,
+     "afterMobileHover": "Apr 4Mobile260",
+     "tabOrderAfterFirstButton": [
+      "button Mobile: 3,300",
+      "div[role=application] Apr 2Apr 5Apr 8Apr 11Apr 14Apr 1Mobile15",
+      "summary /** Buttons switch the series the bars s"
+     ],
+     "arrowRightTooltip": "Apr 2Mobile180"
+    }
+   },
+   "add-tooltip · mobile": {
+    "shadcn": {
+     "tooltip": "FebruaryDesktop305Mobile200"
+    },
+    "remixcn": {
+     "missing": "ChartStepTooltip isn't on the page"
+    }
+   },
+   "rtl · mobile": {
+    "shadcn": {
+     "tooltip": "مايوسطح المكتب209الجوال130"
+    },
+    "remixcn": {
+     "tooltip": "مايوسطح المكتب٢٠٩الجوال١٣٠"
+    }
+   }
+  },
+  "pairs": [
+   "baseline/interaction-pairs/lead-desktop-hover.webp",
+   "baseline/interaction-pairs/lead-desktop-mobile-hover.webp",
+   "baseline/interaction-pairs/lead-desktop-arrow-right.webp",
+   "baseline/interaction-pairs/add-tooltip-desktop-hover.webp",
+   "baseline/interaction-pairs/rtl-desktop-hover.webp",
+   "baseline/interaction-pairs/lead-mobile-hover.webp",
+   "baseline/interaction-pairs/lead-mobile-mobile-hover.webp",
+   "baseline/interaction-pairs/lead-mobile-arrow-right.webp",
+   "baseline/interaction-pairs/add-tooltip-mobile-hover.webp",
+   "baseline/interaction-pairs/rtl-mobile-hover.webp"
+  ]
+ },
+ "fix": {
+  "inputs": {
+   "capturedAt": "2026-12-06T00:20:50.620Z",
+   "browser": "Chromium 156.0.8078.4, headless",
+   "theme": "light",
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "http://localhost:4461"
+   },
+   "remixcnBuild": "24ea4311"
+  },
+  "steps": {
+   "lead · desktop": {
+    "shadcn": {
+     "bars": 30,
+     "tooltip": "Apr 9, 2024Page Views59",
+     "buttons": [
+      {
+       "name": "Desktop7,324",
+       "active": "true"
+      },
+      {
+       "name": "Mobile7,250",
+       "active": "false"
+      }
+     ],
+     "afterMobile": [
+      "false",
+      "true"
+     ],
+     "afterMobileBars": 30,
+     "afterMobileHover": "Apr 9, 2024Page Views110",
+     "tabOrderAfterFirstButton": [
+      "button Mobile7,250",
+      "svg[role=application] Apr 2Apr 6Apr 10Apr 14Apr 18Apr 22Apr 26",
+      "a Browse the Charts Library"
+     ],
+     "arrowRightTooltip": "Apr 2, 2024Page Views180"
+    },
+    "remixcn": {
+     "bars": 30,
+     "tooltip": "Apr 9, 2024Page Views59",
+     "buttons": [
+      {
+       "name": "Desktop7,324",
+       "active": "true"
+      },
+      {
+       "name": "Mobile7,250",
+       "active": "false"
+      }
+     ],
+     "afterMobile": [
+      "false",
+      "true"
+     ],
+     "afterMobileBars": 30,
+     "afterMobileHover": "Apr 9, 2024Page Views110",
+     "tabOrderAfterFirstButton": [
+      "button Mobile7,250",
+      "div[role=application] Apr 1Apr 5Apr 10Apr 15Apr 20Apr 25Apr 30",
+      "summary /** * shadcn's chart demo: a button per "
+     ],
+     "arrowRightTooltip": "Apr 2, 2024Page Views180"
+    }
+   },
+   "add-tooltip · desktop": {
+    "shadcn": {
+     "tooltip": "FebruaryDesktop305Mobile200"
+    },
+    "remixcn": {
+     "tooltip": "FebruaryDesktop305Mobile200"
+    }
+   },
+   "rtl · desktop": {
+    "shadcn": {
+     "tooltip": "مايوسطح المكتب209الجوال130"
+    },
+    "remixcn": {
+     "tooltip": "مايوسطح المكتب209الجوال130"
+    }
+   },
+   "lead · mobile": {
+    "shadcn": {
+     "bars": 30,
+     "tooltip": "Apr 9, 2024Page Views59",
+     "buttons": [
+      {
+       "name": "Desktop7,324",
+       "active": "true"
+      },
+      {
+       "name": "Mobile7,250",
+       "active": "false"
+      }
+     ],
+     "afterMobile": [
+      "false",
+      "true"
+     ],
+     "afterMobileBars": 30,
+     "afterMobileHover": "Apr 9, 2024Page Views110",
+     "tabOrderAfterFirstButton": [
+      "button Mobile7,250",
+      "svg[role=application] Apr 1Apr 8Apr 15Apr 22Apr 30",
+      "a Browse the Charts Library"
+     ],
+     "arrowRightTooltip": "Apr 2, 2024Page Views180"
+    },
+    "remixcn": {
+     "bars": 30,
+     "tooltip": "Apr 9, 2024Page Views59",
+     "buttons": [
+      {
+       "name": "Desktop7,324",
+       "active": "true"
+      },
+      {
+       "name": "Mobile7,250",
+       "active": "false"
+      }
+     ],
+     "afterMobile": [
+      "false",
+      "true"
+     ],
+     "afterMobileBars": 30,
+     "afterMobileHover": "Apr 9, 2024Page Views110",
+     "tabOrderAfterFirstButton": [
+      "button Mobile7,250",
+      "div[role=application] Apr 3Apr 12Apr 21Apr 30Apr 1, 2024Page V",
+      "summary /** * shadcn's chart demo: a button per "
+     ],
+     "arrowRightTooltip": "Apr 2, 2024Page Views180"
+    }
+   },
+   "add-tooltip · mobile": {
+    "shadcn": {
+     "tooltip": "FebruaryDesktop305Mobile200"
+    },
+    "remixcn": {
+     "tooltip": "FebruaryDesktop305Mobile200"
+    }
+   },
+   "rtl · mobile": {
+    "shadcn": {
+     "tooltip": "مايوسطح المكتب209الجوال130"
+    },
+    "remixcn": {
+     "tooltip": "مايوسطح المكتب209الجوال130"
+    }
+   }
+  },
+  "pairs": [
+   "interaction-pairs/lead-desktop-hover.webp",
+   "interaction-pairs/lead-desktop-mobile-hover.webp",
+   "interaction-pairs/lead-desktop-arrow-right.webp",
+   "interaction-pairs/add-tooltip-desktop-hover.webp",
+   "interaction-pairs/rtl-desktop-hover.webp",
+   "interaction-pairs/lead-mobile-hover.webp",
+   "interaction-pairs/lead-mobile-mobile-hover.webp",
+   "interaction-pairs/lead-mobile-arrow-right.webp",
+   "interaction-pairs/add-tooltip-mobile-hover.webp",
+   "interaction-pairs/rtl-mobile-hover.webp"
+  ]
+ }
+}

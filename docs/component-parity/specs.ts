@@ -1863,3 +1863,154 @@ specs.push(
     ],
   },
 )
+
+// The reference's chart steps hold headings of their own, without ids, before
+// their previews, so a step's preview is the first one after its heading.
+const chartStep = (heading: string): Locate => ({ selector: `#${heading} ~ .preview, #${heading} ~ * .preview` })
+
+// Batch #246: Chart, Progress and Slider. The batch's own script,
+// batches/246/interactions.ts, drives their hovers, buttons, keys and drags.
+specs.push(
+  {
+    name: 'progress',
+    shadcnPath: '/docs/components/base/progress',
+    remixcnPath: '/docs/components/progress/',
+    root: '[data-slot="progress"]',
+    parts: {
+      root: ':scope',
+      track: '[data-slot="progress-track"]',
+      indicator: '[data-slot="progress-indicator"]',
+      label: '[data-slot="progress-label"]',
+      value: '[data-slot="progress-value"]',
+    },
+    examples: [
+      { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('ProgressDemo') },
+      { id: 'label', title: 'Label', shadcn: shadcnPreview('label'), remixcn: remixcnPreview('ProgressWithLabel') },
+      {
+        id: 'controlled',
+        title: 'Controlled',
+        shadcn: shadcnPreview('controlled'),
+        remixcn: remixcnPreview('ProgressControlled'),
+      },
+      { id: 'rtl', title: 'RTL', shadcn: shadcnPreview('rtl'), remixcn: remixcnPreview('ProgressRtl') },
+      { id: 'values', title: 'Values', remixcn: remixcnPreview('ProgressValues') },
+      { id: 'indeterminate', title: 'Indeterminate', remixcn: remixcnPreview('ProgressIndeterminate') },
+      { id: 'formatted', title: 'Formatted', remixcn: remixcnPreview('ProgressFormatted') },
+      { id: 'file-list', title: 'File list', remixcn: remixcnPreview('ProgressFileList') },
+    ],
+  },
+  {
+    name: 'slider',
+    shadcnPath: '/docs/components/base/slider',
+    remixcnPath: '/docs/components/slider/',
+    root: '[data-slot="slider"]',
+    parts: {
+      root: ':scope',
+      control: '[data-slot="slider-control"]',
+      track: '[data-slot="slider-track"]',
+      range: '[data-slot="slider-range"]',
+      thumb: '[data-slot="slider-thumb"]',
+    },
+    examples: [
+      { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('SliderBasic') },
+      { id: 'range', title: 'Range', shadcn: shadcnPreview('range'), remixcn: remixcnPreview('SliderRange') },
+      {
+        id: 'multiple',
+        title: 'Multiple Thumbs',
+        shadcn: shadcnPreview('multiple-thumbs'),
+        remixcn: remixcnPreview('SliderMultiple'),
+      },
+      {
+        id: 'vertical',
+        title: 'Vertical',
+        shadcn: shadcnPreview('vertical'),
+        remixcn: remixcnPreview('SliderVertical'),
+      },
+      {
+        id: 'controlled',
+        title: 'Controlled',
+        shadcn: shadcnPreview('controlled'),
+        remixcn: remixcnPreview('SliderControlled'),
+      },
+      {
+        id: 'disabled',
+        title: 'Disabled',
+        shadcn: shadcnPreview('disabled'),
+        remixcn: remixcnPreview('SliderDisabled'),
+      },
+      { id: 'rtl', title: 'RTL', shadcn: shadcnPreview('rtl'), remixcn: remixcnPreview('SliderRtl') },
+      { id: 'price-form', title: 'Price form', remixcn: remixcnPreview('SliderPriceForm') },
+    ],
+  },
+  {
+    name: 'chart',
+    shadcnPath: '/docs/components/base/chart',
+    remixcnPath: '/docs/components/chart/',
+    root: '[data-slot="chart"]',
+    parts: {
+      root: ':scope',
+      tooltip: '[data-slot="chart-tooltip"], .recharts-tooltip-wrapper > div',
+      legend: '[data-slot="chart-legend"], .recharts-legend-wrapper > div',
+      tick: '[data-slot="chart-tick"] text, .recharts-cartesian-axis-tick text',
+      bar: '[data-slot="chart-bar"] path, .recharts-bar-rectangle path',
+    },
+    examples: [
+      {
+        id: 'lead',
+        title: 'Lead preview',
+        shadcn: shadcnPreview(),
+        remixcn: remixcnPreview('ChartBarInteractiveExample'),
+      },
+      {
+        id: 'your-first-chart',
+        title: 'Your First Chart',
+        shadcn: shadcnPreview('your-first-chart'),
+        remixcn: remixcnPreview('ChartStepBars'),
+      },
+      {
+        id: 'add-a-grid',
+        title: 'Add a Grid',
+        shadcn: chartStep('add-a-grid'),
+        note: "The reference's preview is the first after #add-a-grid",
+        remixcn: remixcnPreview('ChartStepGrid'),
+      },
+      {
+        id: 'add-an-axis',
+        title: 'Add an Axis',
+        shadcn: chartStep('add-an-axis'),
+        note: "The reference's preview is the first after #add-an-axis",
+        remixcn: remixcnPreview('ChartStepAxis'),
+      },
+      {
+        id: 'add-tooltip',
+        title: 'Add Tooltip',
+        shadcn: chartStep('add-tooltip'),
+        note: "The reference's preview is the first after #add-tooltip",
+        remixcn: remixcnPreview('ChartStepTooltip'),
+      },
+      {
+        id: 'add-legend',
+        title: 'Add Legend',
+        shadcn: chartStep('add-legend'),
+        note: "The reference's preview is the first after #add-legend",
+        remixcn: remixcnPreview('ChartStepLegend'),
+      },
+      {
+        id: 'tooltip',
+        title: 'Tooltip',
+        shadcn: shadcnPreview('tooltip'),
+        remixcn: remixcnPreview('ChartTooltipExample'),
+      },
+      { id: 'rtl', title: 'RTL', shadcn: shadcnPreview('rtl'), remixcn: remixcnPreview('ChartRtlExample') },
+      { id: 'area', title: 'Area', remixcn: remixcnPreview('ChartAreaExample') },
+      { id: 'bar', title: 'Bar', remixcn: remixcnPreview('ChartBarExample') },
+      { id: 'bar-stacked', title: 'Bar stacked', remixcn: remixcnPreview('ChartBarStackedExample') },
+      { id: 'bar-negative', title: 'Bar negative', remixcn: remixcnPreview('ChartBarNegativeExample') },
+      { id: 'line', title: 'Line', remixcn: remixcnPreview('ChartLineExample') },
+      { id: 'area-stacked', title: 'Area stacked', remixcn: remixcnPreview('ChartAreaStackedExample') },
+      { id: 'pie', title: 'Pie', remixcn: remixcnPreview('ChartPieExample') },
+      { id: 'radial', title: 'Radial', remixcn: remixcnPreview('ChartRadialExample') },
+      { id: 'radar', title: 'Radar', remixcn: remixcnPreview('ChartRadarExample') },
+    ],
+  },
+)

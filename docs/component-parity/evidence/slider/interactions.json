@@ -1,0 +1,2046 @@
+{
+ "component": "slider",
+ "script": "batches/246/interactions.ts",
+ "baseline": {
+  "inputs": {
+   "capturedAt": "2026-12-02T18:43:56.838Z",
+   "browser": "Chromium 156.0.8078.4, headless",
+   "theme": "light",
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "https://remixcn.com"
+   },
+   "remixcnBuild": "the deployed site"
+  },
+  "steps": {
+   "lead · desktop": {
+    "shadcn": {
+     "start": {
+      "values": [
+       "75"
+      ],
+      "focused": -1,
+      "range": [
+       480,
+       237
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "size": "12px×12px",
+      "border": "lab(66.128 -0.0000298023 0.0000119209)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 12,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "24"
+      ],
+      "focused": 0,
+      "range": [
+       480,
+       80
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "81"
+      ],
+      "focused": 0,
+      "range": [
+       480,
+       255
+      ]
+     },
+     "ArrowLeft": [
+      "80"
+     ],
+     "ArrowRight": [
+      "81"
+     ],
+     "ArrowUp": [
+      "82"
+     ],
+     "ArrowDown": [
+      "81"
+     ],
+     "PageUp": [
+      "91"
+     ],
+     "PageDown": [
+      "81"
+     ],
+     "Shift+ArrowRight": [
+      "91"
+     ],
+     "Home": [
+      "0"
+     ],
+     "End": [
+      "100"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "auto 1px",
+      "boxShadow": "none"
+     }
+    },
+    "remixcn": {
+     "start": {
+      "values": [
+       "50"
+      ],
+      "focused": -1,
+      "range": [
+       345,
+       295
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "none",
+      "size": "590px×16px",
+      "border": "oklch(0.145 0 0)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 590,
+      "height": 16
+     },
+     "pressAtQuarter": {
+      "values": [
+       "24"
+      ],
+      "focused": 0,
+      "range": [
+       345,
+       146
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "81"
+      ],
+      "focused": 0,
+      "range": [
+       345,
+       473
+      ]
+     },
+     "ArrowLeft": [
+      "80"
+     ],
+     "ArrowRight": [
+      "81"
+     ],
+     "ArrowUp": [
+      "82"
+     ],
+     "ArrowDown": [
+      "81"
+     ],
+     "PageUp": [
+      "91"
+     ],
+     "PageDown": [
+      "81"
+     ],
+     "Shift+ArrowRight": [
+      "91"
+     ],
+     "Home": [
+      "0"
+     ],
+     "End": [
+      "100"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "none 3px",
+      "boxShadow": "none"
+     }
+    }
+   },
+   "range · desktop": {
+    "shadcn": {
+     "start": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": -1,
+      "range": [
+       563,
+       77
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "size": "12px×12px",
+      "border": "lab(66.128 -0.0000298023 0.0000119209)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 12,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": 0,
+      "range": [
+       563,
+       77
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "80",
+       "80"
+      ],
+      "focused": 0,
+      "range": [
+       732,
+       0
+      ]
+     },
+     "ArrowLeft": [
+      "75",
+      "80"
+     ],
+     "ArrowRight": [
+      "80",
+      "80"
+     ],
+     "ArrowUp": [
+      "80",
+      "80"
+     ],
+     "ArrowDown": [
+      "75",
+      "80"
+     ],
+     "PageUp": [
+      "80",
+      "80"
+     ],
+     "PageDown": [
+      "70",
+      "80"
+     ],
+     "Shift+ArrowRight": [
+      "80",
+      "80"
+     ],
+     "Home": [
+      "0",
+      "80"
+     ],
+     "End": [
+      "80",
+      "80"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "auto 1px",
+      "boxShadow": "none"
+     }
+    },
+    "remixcn": {
+     "start": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": -1,
+      "range": [
+       497,
+       144
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "none",
+      "size": "590px×16px",
+      "border": "oklch(0.145 0 0)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 590,
+      "height": 16
+     },
+     "pressAtQuarter": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": 0,
+      "range": [
+       497,
+       144
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "50",
+       "50"
+      ],
+      "focused": 0,
+      "range": [
+       640,
+       0
+      ]
+     },
+     "ArrowLeft": [
+      "45",
+      "50"
+     ],
+     "ArrowRight": [
+      "50",
+      "50"
+     ],
+     "ArrowUp": [
+      "50",
+      "50"
+     ],
+     "ArrowDown": [
+      "45",
+      "50"
+     ],
+     "PageUp": [
+      "50",
+      "50"
+     ],
+     "PageDown": [
+      "40",
+      "50"
+     ],
+     "Shift+ArrowRight": [
+      "50",
+      "50"
+     ],
+     "Home": [
+      "0",
+      "50"
+     ],
+     "End": [
+      "50",
+      "50"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "none 3px",
+      "boxShadow": "none"
+     }
+    }
+   },
+   "range-collisions · desktop": {
+    "shadcn": {
+     "start": [
+      25,
+      50
+     ],
+     "lowerTo80": [
+      80,
+      80
+     ],
+     "keysAfterPush": {
+      "thumb 0 ArrowRight": [
+       80,
+       80
+      ],
+      "thumb 0 End": [
+       80,
+       80
+      ],
+      "thumb 0 ArrowLeft": [
+       75,
+       80
+      ],
+      "thumb 0 PageDown": [
+       65,
+       80
+      ],
+      "thumb 0 PageUp": [
+       75,
+       80
+      ],
+      "thumb 0 Home": [
+       0,
+       80
+      ],
+      "thumb 1 Home": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowLeft": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowRight": [
+       0,
+       5
+      ],
+      "thumb 1 PageDown": [
+       0,
+       0
+      ],
+      "thumb 1 End": [
+       0,
+       100
+      ]
+     },
+     "lowerTo80Then30": [
+      30,
+      80
+     ],
+     "upperTo10": [
+      10,
+      10
+     ]
+    },
+    "remixcn": {
+     "start": [
+      25,
+      50
+     ],
+     "lowerTo80": [
+      50,
+      50
+     ],
+     "keysAfterPush": {
+      "thumb 0 ArrowRight": [
+       50,
+       50
+      ],
+      "thumb 0 End": [
+       50,
+       50
+      ],
+      "thumb 0 ArrowLeft": [
+       45,
+       50
+      ],
+      "thumb 0 PageDown": [
+       35,
+       50
+      ],
+      "thumb 0 PageUp": [
+       45,
+       50
+      ],
+      "thumb 0 Home": [
+       0,
+       50
+      ],
+      "thumb 1 Home": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowLeft": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowRight": [
+       0,
+       5
+      ],
+      "thumb 1 PageDown": [
+       0,
+       0
+      ],
+      "thumb 1 End": [
+       0,
+       100
+      ]
+     },
+     "lowerTo80Then30": [
+      30,
+      50
+     ],
+     "upperTo10": [
+      25,
+      25
+     ]
+    }
+   },
+   "multiple · desktop": {
+    "shadcn": {
+     "start": [
+      10,
+      20,
+      70
+     ],
+     "firstTo90": [
+      90,
+      90,
+      90
+     ],
+     "lastTo0": [
+      0,
+      0,
+      0
+     ]
+    },
+    "remixcn": {
+     "start": [
+      10,
+      20,
+      70
+     ],
+     "firstTo90": [
+      10,
+      20,
+      70
+     ],
+     "lastTo0": [
+      10,
+      20,
+      30
+     ]
+    }
+   },
+   "lead · mobile": {
+    "shadcn": {
+     "start": {
+      "values": [
+       "75"
+      ],
+      "focused": -1,
+      "range": [
+       65,
+       192
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "size": "12px×12px",
+      "border": "lab(66.128 -0.0000298023 0.0000119209)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 12,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "24"
+      ],
+      "focused": 0,
+      "range": [
+       65,
+       66
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "82"
+      ],
+      "focused": 0,
+      "range": [
+       65,
+       209
+      ]
+     },
+     "ArrowLeft": [
+      "81"
+     ],
+     "ArrowRight": [
+      "82"
+     ],
+     "ArrowUp": [
+      "83"
+     ],
+     "ArrowDown": [
+      "82"
+     ],
+     "PageUp": [
+      "92"
+     ],
+     "PageDown": [
+      "82"
+     ],
+     "Shift+ArrowRight": [
+      "92"
+     ],
+     "Home": [
+      "0"
+     ],
+     "End": [
+      "100"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "auto 1px",
+      "boxShadow": "none"
+     }
+    },
+    "remixcn": {
+     "start": {
+      "values": [
+       "50"
+      ],
+      "focused": -1,
+      "range": [
+       41,
+       154
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "none",
+      "size": "308px×16px",
+      "border": "oklch(0.145 0 0)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 308,
+      "height": 16
+     },
+     "pressAtQuarter": {
+      "values": [
+       "24"
+      ],
+      "focused": 0,
+      "range": [
+       41,
+       78
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "82"
+      ],
+      "focused": 0,
+      "range": [
+       41,
+       247
+      ]
+     },
+     "ArrowLeft": [
+      "81"
+     ],
+     "ArrowRight": [
+      "82"
+     ],
+     "ArrowUp": [
+      "83"
+     ],
+     "ArrowDown": [
+      "82"
+     ],
+     "PageUp": [
+      "92"
+     ],
+     "PageDown": [
+      "82"
+     ],
+     "Shift+ArrowRight": [
+      "92"
+     ],
+     "Home": [
+      "0"
+     ],
+     "End": [
+      "100"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "none 3px",
+      "boxShadow": "none"
+     }
+    }
+   },
+   "range · mobile": {
+    "shadcn": {
+     "start": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": -1,
+      "range": [
+       133,
+       62
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "size": "12px×12px",
+      "border": "lab(66.128 -0.0000298023 0.0000119209)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 12,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": 0,
+      "range": [
+       133,
+       62
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "85",
+       "85"
+      ],
+      "focused": 0,
+      "range": [
+       282,
+       0
+      ]
+     },
+     "ArrowLeft": [
+      "80",
+      "85"
+     ],
+     "ArrowRight": [
+      "85",
+      "85"
+     ],
+     "ArrowUp": [
+      "85",
+      "85"
+     ],
+     "ArrowDown": [
+      "80",
+      "85"
+     ],
+     "PageUp": [
+      "85",
+      "85"
+     ],
+     "PageDown": [
+      "75",
+      "85"
+     ],
+     "Shift+ArrowRight": [
+      "85",
+      "85"
+     ],
+     "Home": [
+      "0",
+      "85"
+     ],
+     "End": [
+      "85",
+      "85"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "auto 1px",
+      "boxShadow": "none"
+     }
+    },
+    "remixcn": {
+     "start": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": -1,
+      "range": [
+       122,
+       73
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "none",
+      "size": "308px×16px",
+      "border": "oklch(0.145 0 0)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 308,
+      "height": 16
+     },
+     "pressAtQuarter": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": 0,
+      "range": [
+       122,
+       73
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "50",
+       "50"
+      ],
+      "focused": 0,
+      "range": [
+       195,
+       0
+      ]
+     },
+     "ArrowLeft": [
+      "45",
+      "50"
+     ],
+     "ArrowRight": [
+      "50",
+      "50"
+     ],
+     "ArrowUp": [
+      "50",
+      "50"
+     ],
+     "ArrowDown": [
+      "45",
+      "50"
+     ],
+     "PageUp": [
+      "50",
+      "50"
+     ],
+     "PageDown": [
+      "40",
+      "50"
+     ],
+     "Shift+ArrowRight": [
+      "50",
+      "50"
+     ],
+     "Home": [
+      "0",
+      "50"
+     ],
+     "End": [
+      "50",
+      "50"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "none 3px",
+      "boxShadow": "none"
+     }
+    }
+   },
+   "range-collisions · mobile": {
+    "shadcn": {
+     "start": [
+      25,
+      50
+     ],
+     "lowerTo80": [
+      80,
+      80
+     ],
+     "keysAfterPush": {
+      "thumb 0 ArrowRight": [
+       80,
+       80
+      ],
+      "thumb 0 End": [
+       80,
+       80
+      ],
+      "thumb 0 ArrowLeft": [
+       75,
+       80
+      ],
+      "thumb 0 PageDown": [
+       65,
+       80
+      ],
+      "thumb 0 PageUp": [
+       75,
+       80
+      ],
+      "thumb 0 Home": [
+       0,
+       80
+      ],
+      "thumb 1 Home": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowLeft": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowRight": [
+       0,
+       5
+      ],
+      "thumb 1 PageDown": [
+       0,
+       0
+      ],
+      "thumb 1 End": [
+       0,
+       100
+      ]
+     },
+     "lowerTo80Then30": [
+      30,
+      80
+     ],
+     "upperTo10": [
+      10,
+      10
+     ]
+    },
+    "remixcn": {
+     "start": [
+      25,
+      50
+     ],
+     "lowerTo80": [
+      50,
+      50
+     ],
+     "keysAfterPush": {
+      "thumb 0 ArrowRight": [
+       50,
+       50
+      ],
+      "thumb 0 End": [
+       50,
+       50
+      ],
+      "thumb 0 ArrowLeft": [
+       45,
+       50
+      ],
+      "thumb 0 PageDown": [
+       35,
+       50
+      ],
+      "thumb 0 PageUp": [
+       45,
+       50
+      ],
+      "thumb 0 Home": [
+       0,
+       50
+      ],
+      "thumb 1 Home": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowLeft": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowRight": [
+       0,
+       5
+      ],
+      "thumb 1 PageDown": [
+       0,
+       0
+      ],
+      "thumb 1 End": [
+       0,
+       100
+      ]
+     },
+     "lowerTo80Then30": [
+      30,
+      50
+     ],
+     "upperTo10": [
+      25,
+      25
+     ]
+    }
+   },
+   "multiple · mobile": {
+    "shadcn": {
+     "start": [
+      10,
+      20,
+      70
+     ],
+     "firstTo90": [
+      90,
+      90,
+      90
+     ],
+     "lastTo0": [
+      0,
+      0,
+      0
+     ]
+    },
+    "remixcn": {
+     "start": [
+      10,
+      20,
+      70
+     ],
+     "firstTo90": [
+      10,
+      20,
+      70
+     ],
+     "lastTo0": [
+      10,
+      20,
+      30
+     ]
+    }
+   }
+  },
+  "pairs": [
+   "baseline/interaction-pairs/lead-desktop-pressed.webp",
+   "baseline/interaction-pairs/lead-desktop-dragged.webp",
+   "baseline/interaction-pairs/lead-desktop-focused.webp",
+   "baseline/interaction-pairs/range-desktop-pressed.webp",
+   "baseline/interaction-pairs/range-desktop-dragged.webp",
+   "baseline/interaction-pairs/range-desktop-focused.webp",
+   "baseline/interaction-pairs/range-collisions-desktop-pushed.webp",
+   "baseline/interaction-pairs/range-collisions-desktop-keys-after-push.webp",
+   "baseline/interaction-pairs/range-collisions-desktop-reversed.webp",
+   "baseline/interaction-pairs/range-collisions-desktop-pushed-down.webp",
+   "baseline/interaction-pairs/multiple-desktop-pushed.webp",
+   "baseline/interaction-pairs/multiple-desktop-pushed-down.webp",
+   "baseline/interaction-pairs/lead-mobile-pressed.webp",
+   "baseline/interaction-pairs/lead-mobile-dragged.webp",
+   "baseline/interaction-pairs/lead-mobile-focused.webp",
+   "baseline/interaction-pairs/range-mobile-pressed.webp",
+   "baseline/interaction-pairs/range-mobile-dragged.webp",
+   "baseline/interaction-pairs/range-mobile-focused.webp",
+   "baseline/interaction-pairs/range-collisions-mobile-pushed.webp",
+   "baseline/interaction-pairs/range-collisions-mobile-keys-after-push.webp",
+   "baseline/interaction-pairs/range-collisions-mobile-reversed.webp",
+   "baseline/interaction-pairs/range-collisions-mobile-pushed-down.webp",
+   "baseline/interaction-pairs/multiple-mobile-pushed.webp",
+   "baseline/interaction-pairs/multiple-mobile-pushed-down.webp"
+  ]
+ },
+ "fix": {
+  "inputs": {
+   "capturedAt": "2026-12-06T00:20:50.620Z",
+   "browser": "Chromium 156.0.8078.4, headless",
+   "theme": "light",
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "http://localhost:4461"
+   },
+   "remixcnBuild": "24ea4311"
+  },
+  "steps": {
+   "lead · desktop": {
+    "shadcn": {
+     "start": {
+      "values": [
+       "75"
+      ],
+      "focused": -1,
+      "range": [
+       480,
+       237
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "size": "12px×12px",
+      "border": "lab(66.128 -0.0000298023 0.0000119209)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 12,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "24"
+      ],
+      "focused": 0,
+      "range": [
+       480,
+       80
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "81"
+      ],
+      "focused": 0,
+      "range": [
+       480,
+       255
+      ]
+     },
+     "ArrowLeft": [
+      "80"
+     ],
+     "ArrowRight": [
+      "81"
+     ],
+     "ArrowUp": [
+      "82"
+     ],
+     "ArrowDown": [
+      "81"
+     ],
+     "PageUp": [
+      "91"
+     ],
+     "PageDown": [
+      "81"
+     ],
+     "Shift+ArrowRight": [
+      "91"
+     ],
+     "Home": [
+      "0"
+     ],
+     "End": [
+      "100"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "auto 1px",
+      "boxShadow": "none"
+     }
+    },
+    "remixcn": {
+     "start": {
+      "values": [
+       "75"
+      ],
+      "focused": -1,
+      "range": [
+       480,
+       237
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "none",
+      "size": "320px×12px",
+      "border": "oklch(0.145 0 0)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 320,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "24"
+      ],
+      "focused": 0,
+      "range": [
+       480,
+       80
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "81"
+      ],
+      "focused": 0,
+      "range": [
+       480,
+       255
+      ]
+     },
+     "ArrowLeft": [
+      "80"
+     ],
+     "ArrowRight": [
+      "81"
+     ],
+     "ArrowUp": [
+      "82"
+     ],
+     "ArrowDown": [
+      "81"
+     ],
+     "PageUp": [
+      "91"
+     ],
+     "PageDown": [
+      "81"
+     ],
+     "Shift+ArrowRight": [
+      "91"
+     ],
+     "Home": [
+      "0"
+     ],
+     "End": [
+      "100"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "none 3px",
+      "boxShadow": "none"
+     }
+    }
+   },
+   "range · desktop": {
+    "shadcn": {
+     "start": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": -1,
+      "range": [
+       563,
+       77
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "size": "12px×12px",
+      "border": "lab(66.128 -0.0000298023 0.0000119209)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 12,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": 0,
+      "range": [
+       563,
+       77
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "80",
+       "80"
+      ],
+      "focused": 0,
+      "range": [
+       732,
+       0
+      ]
+     },
+     "ArrowLeft": [
+      "75",
+      "80"
+     ],
+     "ArrowRight": [
+      "80",
+      "80"
+     ],
+     "ArrowUp": [
+      "80",
+      "80"
+     ],
+     "ArrowDown": [
+      "75",
+      "80"
+     ],
+     "PageUp": [
+      "80",
+      "80"
+     ],
+     "PageDown": [
+      "70",
+      "80"
+     ],
+     "Shift+ArrowRight": [
+      "80",
+      "80"
+     ],
+     "Home": [
+      "0",
+      "80"
+     ],
+     "End": [
+      "80",
+      "80"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "auto 1px",
+      "boxShadow": "none"
+     }
+    },
+    "remixcn": {
+     "start": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": -1,
+      "range": [
+       563,
+       77
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "none",
+      "size": "320px×12px",
+      "border": "oklch(0.145 0 0)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 320,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": 0,
+      "range": [
+       563,
+       77
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "80",
+       "80"
+      ],
+      "focused": 0,
+      "range": [
+       732,
+       0
+      ]
+     },
+     "ArrowLeft": [
+      "75",
+      "80"
+     ],
+     "ArrowRight": [
+      "80",
+      "80"
+     ],
+     "ArrowUp": [
+      "80",
+      "80"
+     ],
+     "ArrowDown": [
+      "75",
+      "80"
+     ],
+     "PageUp": [
+      "80",
+      "80"
+     ],
+     "PageDown": [
+      "70",
+      "80"
+     ],
+     "Shift+ArrowRight": [
+      "80",
+      "80"
+     ],
+     "Home": [
+      "0",
+      "80"
+     ],
+     "End": [
+      "80",
+      "80"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "none 3px",
+      "boxShadow": "none"
+     }
+    }
+   },
+   "range-collisions · desktop": {
+    "shadcn": {
+     "start": [
+      25,
+      50
+     ],
+     "lowerTo80": [
+      80,
+      80
+     ],
+     "keysAfterPush": {
+      "thumb 0 ArrowRight": [
+       80,
+       80
+      ],
+      "thumb 0 End": [
+       80,
+       80
+      ],
+      "thumb 0 ArrowLeft": [
+       75,
+       80
+      ],
+      "thumb 0 PageDown": [
+       65,
+       80
+      ],
+      "thumb 0 PageUp": [
+       75,
+       80
+      ],
+      "thumb 0 Home": [
+       0,
+       80
+      ],
+      "thumb 1 Home": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowLeft": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowRight": [
+       0,
+       5
+      ],
+      "thumb 1 PageDown": [
+       0,
+       0
+      ],
+      "thumb 1 End": [
+       0,
+       100
+      ]
+     },
+     "lowerTo80Then30": [
+      30,
+      80
+     ],
+     "upperTo10": [
+      10,
+      10
+     ]
+    },
+    "remixcn": {
+     "start": [
+      25,
+      50
+     ],
+     "lowerTo80": [
+      80,
+      80
+     ],
+     "keysAfterPush": {
+      "thumb 0 ArrowRight": [
+       80,
+       80
+      ],
+      "thumb 0 End": [
+       80,
+       80
+      ],
+      "thumb 0 ArrowLeft": [
+       75,
+       80
+      ],
+      "thumb 0 PageDown": [
+       65,
+       80
+      ],
+      "thumb 0 PageUp": [
+       75,
+       80
+      ],
+      "thumb 0 Home": [
+       0,
+       80
+      ],
+      "thumb 1 Home": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowLeft": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowRight": [
+       0,
+       5
+      ],
+      "thumb 1 PageDown": [
+       0,
+       0
+      ],
+      "thumb 1 End": [
+       0,
+       100
+      ]
+     },
+     "lowerTo80Then30": [
+      30,
+      80
+     ],
+     "upperTo10": [
+      10,
+      10
+     ]
+    }
+   },
+   "multiple · desktop": {
+    "shadcn": {
+     "start": [
+      10,
+      20,
+      70
+     ],
+     "firstTo90": [
+      90,
+      90,
+      90
+     ],
+     "lastTo0": [
+      0,
+      0,
+      0
+     ]
+    },
+    "remixcn": {
+     "start": [
+      10,
+      20,
+      70
+     ],
+     "firstTo90": [
+      90,
+      90,
+      90
+     ],
+     "lastTo0": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "lead · mobile": {
+    "shadcn": {
+     "start": {
+      "values": [
+       "75"
+      ],
+      "focused": -1,
+      "range": [
+       65,
+       192
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "size": "12px×12px",
+      "border": "lab(66.128 -0.0000298023 0.0000119209)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 12,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "24"
+      ],
+      "focused": 0,
+      "range": [
+       65,
+       66
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "82"
+      ],
+      "focused": 0,
+      "range": [
+       65,
+       209
+      ]
+     },
+     "ArrowLeft": [
+      "81"
+     ],
+     "ArrowRight": [
+      "82"
+     ],
+     "ArrowUp": [
+      "83"
+     ],
+     "ArrowDown": [
+      "82"
+     ],
+     "PageUp": [
+      "92"
+     ],
+     "PageDown": [
+      "82"
+     ],
+     "Shift+ArrowRight": [
+      "92"
+     ],
+     "Home": [
+      "0"
+     ],
+     "End": [
+      "100"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "auto 1px",
+      "boxShadow": "none"
+     }
+    },
+    "remixcn": {
+     "start": {
+      "values": [
+       "75"
+      ],
+      "focused": -1,
+      "range": [
+       41,
+       228
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "none",
+      "size": "308px×12px",
+      "border": "oklch(0.145 0 0)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 308,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "24"
+      ],
+      "focused": 0,
+      "range": [
+       41,
+       77
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "81"
+      ],
+      "focused": 0,
+      "range": [
+       41,
+       246
+      ]
+     },
+     "ArrowLeft": [
+      "80"
+     ],
+     "ArrowRight": [
+      "81"
+     ],
+     "ArrowUp": [
+      "82"
+     ],
+     "ArrowDown": [
+      "81"
+     ],
+     "PageUp": [
+      "91"
+     ],
+     "PageDown": [
+      "81"
+     ],
+     "Shift+ArrowRight": [
+      "91"
+     ],
+     "Home": [
+      "0"
+     ],
+     "End": [
+      "100"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "none 3px",
+      "boxShadow": "none"
+     }
+    }
+   },
+   "range · mobile": {
+    "shadcn": {
+     "start": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": -1,
+      "range": [
+       133,
+       62
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "size": "12px×12px",
+      "border": "lab(66.128 -0.0000298023 0.0000119209)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 12,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": 0,
+      "range": [
+       133,
+       62
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "85",
+       "85"
+      ],
+      "focused": 0,
+      "range": [
+       282,
+       0
+      ]
+     },
+     "ArrowLeft": [
+      "80",
+      "85"
+     ],
+     "ArrowRight": [
+      "85",
+      "85"
+     ],
+     "ArrowUp": [
+      "85",
+      "85"
+     ],
+     "ArrowDown": [
+      "80",
+      "85"
+     ],
+     "PageUp": [
+      "85",
+      "85"
+     ],
+     "PageDown": [
+      "75",
+      "85"
+     ],
+     "Shift+ArrowRight": [
+      "85",
+      "85"
+     ],
+     "Home": [
+      "0",
+      "85"
+     ],
+     "End": [
+      "85",
+      "85"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "auto 1px",
+      "boxShadow": "none"
+     }
+    },
+    "remixcn": {
+     "start": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": -1,
+      "range": [
+       121,
+       74
+      ]
+     },
+     "hoverThumb": {
+      "boxShadow": "none",
+      "size": "308px×12px",
+      "border": "oklch(0.145 0 0)",
+      "input": "INPUT"
+     },
+     "thumbBox": {
+      "width": 308,
+      "height": 12
+     },
+     "pressAtQuarter": {
+      "values": [
+       "25",
+       "50"
+      ],
+      "focused": 0,
+      "range": [
+       121,
+       74
+      ]
+     },
+     "dragToEightyPercent": {
+      "values": [
+       "80",
+       "80"
+      ],
+      "focused": 0,
+      "range": [
+       284,
+       0
+      ]
+     },
+     "ArrowLeft": [
+      "75",
+      "80"
+     ],
+     "ArrowRight": [
+      "80",
+      "80"
+     ],
+     "ArrowUp": [
+      "80",
+      "80"
+     ],
+     "ArrowDown": [
+      "75",
+      "80"
+     ],
+     "PageUp": [
+      "80",
+      "80"
+     ],
+     "PageDown": [
+      "70",
+      "80"
+     ],
+     "Shift+ArrowRight": [
+      "80",
+      "80"
+     ],
+     "Home": [
+      "0",
+      "80"
+     ],
+     "End": [
+      "80",
+      "80"
+     ],
+     "focusVisible": {
+      "matches": true,
+      "outline": "none 3px",
+      "boxShadow": "none"
+     }
+    }
+   },
+   "range-collisions · mobile": {
+    "shadcn": {
+     "start": [
+      25,
+      50
+     ],
+     "lowerTo80": [
+      80,
+      80
+     ],
+     "keysAfterPush": {
+      "thumb 0 ArrowRight": [
+       80,
+       80
+      ],
+      "thumb 0 End": [
+       80,
+       80
+      ],
+      "thumb 0 ArrowLeft": [
+       75,
+       80
+      ],
+      "thumb 0 PageDown": [
+       65,
+       80
+      ],
+      "thumb 0 PageUp": [
+       75,
+       80
+      ],
+      "thumb 0 Home": [
+       0,
+       80
+      ],
+      "thumb 1 Home": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowLeft": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowRight": [
+       0,
+       5
+      ],
+      "thumb 1 PageDown": [
+       0,
+       0
+      ],
+      "thumb 1 End": [
+       0,
+       100
+      ]
+     },
+     "lowerTo80Then30": [
+      30,
+      80
+     ],
+     "upperTo10": [
+      10,
+      10
+     ]
+    },
+    "remixcn": {
+     "start": [
+      25,
+      50
+     ],
+     "lowerTo80": [
+      80,
+      80
+     ],
+     "keysAfterPush": {
+      "thumb 0 ArrowRight": [
+       80,
+       80
+      ],
+      "thumb 0 End": [
+       80,
+       80
+      ],
+      "thumb 0 ArrowLeft": [
+       75,
+       80
+      ],
+      "thumb 0 PageDown": [
+       65,
+       80
+      ],
+      "thumb 0 PageUp": [
+       75,
+       80
+      ],
+      "thumb 0 Home": [
+       0,
+       80
+      ],
+      "thumb 1 Home": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowLeft": [
+       0,
+       0
+      ],
+      "thumb 1 ArrowRight": [
+       0,
+       5
+      ],
+      "thumb 1 PageDown": [
+       0,
+       0
+      ],
+      "thumb 1 End": [
+       0,
+       100
+      ]
+     },
+     "lowerTo80Then30": [
+      30,
+      80
+     ],
+     "upperTo10": [
+      10,
+      10
+     ]
+    }
+   },
+   "multiple · mobile": {
+    "shadcn": {
+     "start": [
+      10,
+      20,
+      70
+     ],
+     "firstTo90": [
+      90,
+      90,
+      90
+     ],
+     "lastTo0": [
+      0,
+      0,
+      0
+     ]
+    },
+    "remixcn": {
+     "start": [
+      10,
+      20,
+      70
+     ],
+     "firstTo90": [
+      90,
+      90,
+      90
+     ],
+     "lastTo0": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "pairs": [
+   "interaction-pairs/lead-desktop-pressed.webp",
+   "interaction-pairs/lead-desktop-dragged.webp",
+   "interaction-pairs/lead-desktop-focused.webp",
+   "interaction-pairs/range-desktop-pressed.webp",
+   "interaction-pairs/range-desktop-dragged.webp",
+   "interaction-pairs/range-desktop-focused.webp",
+   "interaction-pairs/range-collisions-desktop-pushed.webp",
+   "interaction-pairs/range-collisions-desktop-keys-after-push.webp",
+   "interaction-pairs/range-collisions-desktop-reversed.webp",
+   "interaction-pairs/range-collisions-desktop-pushed-down.webp",
+   "interaction-pairs/multiple-desktop-pushed.webp",
+   "interaction-pairs/multiple-desktop-pushed-down.webp",
+   "interaction-pairs/lead-mobile-pressed.webp",
+   "interaction-pairs/lead-mobile-dragged.webp",
+   "interaction-pairs/lead-mobile-focused.webp",
+   "interaction-pairs/range-mobile-pressed.webp",
+   "interaction-pairs/range-mobile-dragged.webp",
+   "interaction-pairs/range-mobile-focused.webp",
+   "interaction-pairs/range-collisions-mobile-pushed.webp",
+   "interaction-pairs/range-collisions-mobile-keys-after-push.webp",
+   "interaction-pairs/range-collisions-mobile-reversed.webp",
+   "interaction-pairs/range-collisions-mobile-pushed-down.webp",
+   "interaction-pairs/multiple-mobile-pushed.webp",
+   "interaction-pairs/multiple-mobile-pushed-down.webp"
+  ]
+ }
+}

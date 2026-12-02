@@ -1,0 +1,330 @@
+{
+ "component": "progress",
+ "script": "batches/246/interactions.ts",
+ "baseline": {
+  "inputs": {
+   "capturedAt": "2026-12-02T18:07:47.805Z",
+   "browser": "Chromium 156.0.8078.4, headless",
+   "theme": "light",
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "https://remixcn.com"
+   },
+   "remixcnBuild": "the deployed site"
+  },
+  "steps": {
+   "lead · desktop": {
+    "shadcn": {
+     "early": {
+      "valuenow": "13",
+      "fill": 13,
+      "transition": "none 0s",
+      "afterScreenshot": "13"
+     },
+     "after1500ms": {
+      "valuenow": "66",
+      "fill": 66,
+      "transition": "all 0.15s"
+     }
+    },
+    "remixcn": {
+     "missing": "ProgressDemo isn't on the page"
+    }
+   },
+   "controlled · desktop": {
+    "shadcn": {
+     "start": {
+      "bar": "50",
+      "slider": "50"
+     },
+     "fiveArrowRight": {
+      "bar": "55",
+      "slider": "55"
+     },
+     "End": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "pressAtQuarter": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "names": {
+      "bar": null,
+      "slider": null
+     }
+    },
+    "remixcn": {
+     "start": {
+      "bar": "50",
+      "slider": "50"
+     },
+     "fiveArrowRight": {
+      "bar": "55",
+      "slider": "55"
+     },
+     "End": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "pressAtQuarter": {
+      "bar": "24",
+      "slider": "24"
+     },
+     "names": {
+      "bar": "c43-label",
+      "slider": "Set the progress"
+     }
+    }
+   },
+   "lead · mobile": {
+    "shadcn": {
+     "early": {
+      "valuenow": "13",
+      "fill": 13,
+      "transition": "none 0s",
+      "afterScreenshot": "13"
+     },
+     "after1500ms": {
+      "valuenow": "66",
+      "fill": 66,
+      "transition": "all 0.15s"
+     }
+    },
+    "remixcn": {
+     "missing": "ProgressDemo isn't on the page"
+    }
+   },
+   "controlled · mobile": {
+    "shadcn": {
+     "start": {
+      "bar": "50",
+      "slider": "50"
+     },
+     "fiveArrowRight": {
+      "bar": "55",
+      "slider": "55"
+     },
+     "End": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "pressAtQuarter": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "names": {
+      "bar": null,
+      "slider": null
+     }
+    },
+    "remixcn": {
+     "start": {
+      "bar": "50",
+      "slider": "50"
+     },
+     "fiveArrowRight": {
+      "bar": "55",
+      "slider": "55"
+     },
+     "End": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "pressAtQuarter": {
+      "bar": "24",
+      "slider": "24"
+     },
+     "names": {
+      "bar": "c43-label",
+      "slider": "Set the progress"
+     }
+    }
+   }
+  },
+  "pairs": [
+   "baseline/interaction-pairs/lead-desktop-start.webp",
+   "baseline/interaction-pairs/lead-desktop-filled.webp",
+   "baseline/interaction-pairs/controlled-desktop-end.webp",
+   "baseline/interaction-pairs/controlled-desktop-pressed.webp",
+   "baseline/interaction-pairs/lead-mobile-start.webp",
+   "baseline/interaction-pairs/lead-mobile-filled.webp",
+   "baseline/interaction-pairs/controlled-mobile-end.webp",
+   "baseline/interaction-pairs/controlled-mobile-pressed.webp"
+  ]
+ },
+ "fix": {
+  "inputs": {
+   "capturedAt": "2026-12-06T00:20:50.620Z",
+   "browser": "Chromium 156.0.8078.4, headless",
+   "theme": "light",
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "http://localhost:4461"
+   },
+   "remixcnBuild": "24ea4311"
+  },
+  "steps": {
+   "lead · desktop": {
+    "shadcn": {
+     "early": {
+      "valuenow": "13",
+      "fill": 13,
+      "transition": "none 0s",
+      "afterScreenshot": "13"
+     },
+     "after1500ms": {
+      "valuenow": "66",
+      "fill": 66,
+      "transition": "all 0.15s"
+     }
+    },
+    "remixcn": {
+     "early": {
+      "valuenow": "13",
+      "fill": 13,
+      "transition": "width 0.1s",
+      "afterScreenshot": "13"
+     },
+     "after1500ms": {
+      "valuenow": "66",
+      "fill": 66,
+      "transition": "width 0.1s"
+     }
+    }
+   },
+   "controlled · desktop": {
+    "shadcn": {
+     "start": {
+      "bar": "50",
+      "slider": "50"
+     },
+     "fiveArrowRight": {
+      "bar": "55",
+      "slider": "55"
+     },
+     "End": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "pressAtQuarter": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "names": {
+      "bar": null,
+      "slider": null
+     }
+    },
+    "remixcn": {
+     "start": {
+      "bar": "50",
+      "slider": "50"
+     },
+     "fiveArrowRight": {
+      "bar": "55",
+      "slider": "55"
+     },
+     "End": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "pressAtQuarter": {
+      "bar": "24",
+      "slider": "24"
+     },
+     "names": {
+      "bar": "Monthly goal",
+      "slider": "Set the progress"
+     }
+    }
+   },
+   "lead · mobile": {
+    "shadcn": {
+     "early": {
+      "valuenow": "13",
+      "fill": 13,
+      "transition": "none 0s",
+      "afterScreenshot": "13"
+     },
+     "after1500ms": {
+      "valuenow": "66",
+      "fill": 66,
+      "transition": "all 0.15s"
+     }
+    },
+    "remixcn": {
+     "early": {
+      "valuenow": "13",
+      "fill": 13,
+      "transition": "width 0.1s",
+      "afterScreenshot": "13"
+     },
+     "after1500ms": {
+      "valuenow": "66",
+      "fill": 66,
+      "transition": "width 0.1s"
+     }
+    }
+   },
+   "controlled · mobile": {
+    "shadcn": {
+     "start": {
+      "bar": "50",
+      "slider": "50"
+     },
+     "fiveArrowRight": {
+      "bar": "55",
+      "slider": "55"
+     },
+     "End": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "pressAtQuarter": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "names": {
+      "bar": null,
+      "slider": null
+     }
+    },
+    "remixcn": {
+     "start": {
+      "bar": "50",
+      "slider": "50"
+     },
+     "fiveArrowRight": {
+      "bar": "55",
+      "slider": "55"
+     },
+     "End": {
+      "bar": "100",
+      "slider": "100"
+     },
+     "pressAtQuarter": {
+      "bar": "24",
+      "slider": "24"
+     },
+     "names": {
+      "bar": "Monthly goal",
+      "slider": "Set the progress"
+     }
+    }
+   }
+  },
+  "pairs": [
+   "interaction-pairs/lead-desktop-start.webp",
+   "interaction-pairs/lead-desktop-filled.webp",
+   "interaction-pairs/controlled-desktop-end.webp",
+   "interaction-pairs/controlled-desktop-pressed.webp",
+   "interaction-pairs/lead-mobile-start.webp",
+   "interaction-pairs/lead-mobile-filled.webp",
+   "interaction-pairs/controlled-mobile-end.webp",
+   "interaction-pairs/controlled-mobile-pressed.webp"
+  ]
+ }
+}
