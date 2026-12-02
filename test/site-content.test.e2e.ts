@@ -103,6 +103,28 @@ describe('without JavaScript', () => {
     assert.ok(await form.locator('[data-docs-source] pre').isVisible())
     await assertExamplesStayStill(page, departures)
   })
+
+  it('opens the right-to-left guide from the navigation, and its links to the Direction reference and example', async (t) => {
+    let { page } = await open(t, button, { javaScript: false })
+    let rtl = href('docs/rtl/')
+
+    await page.locator('#docs-navigation').getByRole('link', { name: 'RTL', exact: true }).click()
+    await waitForText(heading(page), 'Right to left')
+    assert.equal(new URL(page.url()).pathname, rtl)
+    assert.ok(await page.getByText('npx remixcn add direction').first().isVisible())
+
+    await page.getByRole('main').getByRole('link', { name: 'Direction', exact: true }).click()
+    await waitForText(heading(page), 'Direction')
+    assert.equal(new URL(page.url()).pathname, href('docs/components/direction/'))
+
+    await page.goto(rtl)
+    await page.getByRole('main').getByRole('link', { name: 'Switch example' }).first().click()
+    await waitForText(heading(page), 'Direction')
+    assert.equal(new URL(page.url()).hash, '#example-switch')
+    let switchExample = page.locator('#example-switch').locator('..')
+    assert.ok(await switchExample.getByText('This example runs with JavaScript.').isVisible())
+    assert.ok(await switchExample.locator('[data-docs-source] pre').isVisible())
+  })
 })
 
 describe('with the example guard blocked', () => {

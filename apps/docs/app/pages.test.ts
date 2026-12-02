@@ -63,8 +63,8 @@ describe('navigation', () => {
     )
   })
 
-  it("keeps RemixCN's own guides under Get Started, and contributing and licenses under Project", () => {
-    assert.deepEqual(titles('Get Started'), ['Remix components', 'Browser support', 'Accessibility'])
+  it("keeps the right-to-left guide and RemixCN's own guides under Get Started, and contributing and licenses under Project", () => {
+    assert.deepEqual(titles('Get Started'), ['RTL', 'Remix components', 'Browser support', 'Accessibility'])
     assert.deepEqual(titles('Project'), ['Contributing', 'Licenses and credits'])
   })
 })
