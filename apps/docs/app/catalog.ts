@@ -40,13 +40,19 @@ function line(text: string): string {
 export interface PageGroup {
   title: string
   pages: readonly DocsPage[]
+  /**
+   * Pages of the group that the sidebar and the Menu leave out, as shadcn/ui's
+   * leave out its MCP guide and its Blocks: another page or the header links
+   * them, and the search and llms.txt still list them under the group.
+   */
+  unlisted?: readonly DocsPage[]
 }
 
-/** The llms.txt index: the project, each navigation group's pages with their summaries, and the registry. */
+/** The llms.txt index: the project, each navigation group's pages, listed or unlisted, with their summaries, and the registry. */
 export function llmsTxt(pages: readonly DocsPage[], groups: readonly PageGroup[]): string {
   let home = pages.find((page) => page.path === '')
   let sections = groups.map((group) => {
-    let items = group.pages.map((page) => {
+    let items = [...group.pages, ...(group.unlisted ?? [])].map((page) => {
       let entry = `- [${page.title}](${canonicalUrl(page.path)}): ${line(page.summary)}`
       return page.reference ? `${entry} Registry item: ${componentReference(page.reference.name).payload}` : entry
     })

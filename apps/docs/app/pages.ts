@@ -1,5 +1,6 @@
 // Every page of the site, and the navigation, breadcrumbs, search and
 // previous and next links the layout builds from them.
+import type { PageGroup } from './catalog.ts'
 import { page as accessibility } from './content/accessibility.tsx'
 import { aiElementPages, page as aiElements } from './content/ai-elements.tsx'
 import { blockCategoryPages, page as blocks } from './content/blocks.tsx'
@@ -17,7 +18,9 @@ import { page as registryFaq } from './content/registry-faq.tsx'
 import { page as registry } from './content/registry.tsx'
 import { page as remixComponents } from './content/remix-components.tsx'
 import { page as rtl } from './content/rtl.tsx'
+import { page as skills } from './content/skills.tsx'
 import { page as theming } from './content/theming.tsx'
+import { page as typeset } from './content/typeset.tsx'
 import { installCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
 import type { NavGroup, NavItem } from './public/chrome.tsx'
@@ -30,6 +33,8 @@ export const pages: DocsPage[] = [
   introduction,
   installation,
   theming,
+  typeset,
+  skills,
   rtl,
   remixComponents,
   browserSupport,
@@ -51,35 +56,25 @@ export const pages: DocsPage[] = [
 
 /**
  * The sidebar's and the Menu's groups, in shadcn/ui's order where RemixCN
- * has the pages (C-3558): the top sections, then the components, then the
- * getting-started guides: the right-to-left guide, which shadcn/ui keeps out of
- * its sections, and the ones only RemixCN has, then the project's pages. AI
- * Elements' index sits in Sections beside Components, and its patterns follow
- * the components. Blocks follow the patterns, one entry per category that
- * ships. The registry's examples and FAQ follow its guide, as shadcn/ui's
- * Registry section orders them. Every page but home appears once.
+ * has the pages (C-3558, #229): the top sections, the components, the AI
+ * Elements patterns, the block categories, the getting-started guides: the
+ * right-to-left guide, which shadcn/ui keeps out of its sections, and the ones
+ * only RemixCN has, then the Registry group with its examples and FAQ, and the
+ * project's pages. Blocks is in the header, not in Sections, and the MCP guide
+ * is linked from the Skills guide (C-3608). Every page but home appears once,
+ * listed or unlisted.
  */
-export const navigationGroups: Array<{ title: string; pages: DocsPage[] }> = [
+export const navigationGroups: PageGroup[] = [
   {
     title: 'Sections',
-    pages: [
-      introduction,
-      components,
-      aiElements,
-      blocks,
-      installation,
-      theming,
-      cli,
-      mcp,
-      registry,
-      registryExamples,
-      registryFaq,
-    ],
+    pages: [introduction, components, aiElements, installation, theming, cli, typeset, skills, registry],
+    unlisted: [mcp],
   },
   { title: 'Components', pages: componentPages },
   { title: 'AI Elements', pages: aiElementPages },
-  { title: 'Blocks', pages: blockCategoryPages },
+  { title: 'Blocks', pages: blockCategoryPages, unlisted: [blocks] },
   { title: 'Get Started', pages: [rtl, remixComponents, browserSupport, accessibility] },
+  { title: 'Registry', pages: [registryExamples, registryFaq] },
   { title: 'Project', pages: [contributing, licenses] },
 ]
 
@@ -89,11 +84,12 @@ export const navigation: NavGroup[] = navigationGroups.map((group) => ({
 }))
 
 /**
- * Every page in the navigation, under its group, with the words it's found
- * by, and a component page's install command, which the search shows.
+ * Every page in the navigation, listed or unlisted, under its group, with the
+ * words it's found by, and a component page's install command, which the
+ * search shows.
  */
 export const searchEntries: SearchEntry[] = navigationGroups.flatMap((group) =>
-  group.pages.map((page) => ({
+  [...group.pages, ...(group.unlisted ?? [])].map((page) => ({
     title: page.title,
     href: href(page.path),
     group: group.title,

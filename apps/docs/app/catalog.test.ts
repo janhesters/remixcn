@@ -28,6 +28,9 @@ describe("the site's machine-readable files", () => {
       }
     }
     assert.ok(text.includes(registryIndexUrl))
+    // The MCP guide stays out of the sidebar (C-3608), and llms.txt still lists it under Sections.
+    let sections = text.slice(text.indexOf('\n## Sections\n'), text.indexOf('\n## Components\n'))
+    assert.ok(sections.includes(`[MCP server](${canonicalUrl('docs/mcp/')})`))
     let aiElementsStart = text.indexOf('\n## AI Elements\n')
     let aiElements = text.slice(aiElementsStart, text.indexOf('\n## ', aiElementsStart + 1))
     assert.ok(

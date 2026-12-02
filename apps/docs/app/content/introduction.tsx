@@ -62,6 +62,12 @@ export const page: DocsPage = {
             <A to="docs/theming/">Theming</A>: tokens, light and dark, and style overrides.
           </li>
           <li>
+            <A to="docs/typeset/">Typeset</A>: the type scale and the Typography recipe for long-form text.
+          </li>
+          <li>
+            <A to="docs/skills/">Skills</A>: the RemixCN skill for your AI assistant.
+          </li>
+          <li>
             <A to="docs/remix-components/">Remix components</A>: props, mixins, events, refs and client entries.
           </li>
           <li>

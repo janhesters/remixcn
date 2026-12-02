@@ -1,7 +1,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { crumbsFor, navigation, neighborsFor, pages, searchEntries } from './pages.ts'
+import { crumbsFor, navigation, navigationGroups, neighborsFor, pages, searchEntries } from './pages.ts'
 import { href } from './site.ts'
 
 describe('the pages', () => {
@@ -27,17 +27,20 @@ describe('the pages', () => {
 describe('navigation', () => {
   let titles = (group: string) => navigation.find((entry) => entry.title === group)!.items.map((item) => item.title)
 
-  it("follows shadcn/ui's groups: the sections, the components, AI Elements, then the guides and the project only RemixCN has", () => {
+  it("follows shadcn/ui's groups: the sections, the components, AI Elements, the guides, the registry, then the project only RemixCN has", () => {
     assert.deepEqual(
       navigation.map((group) => group.title),
-      ['Sections', 'Components', 'AI Elements', 'Blocks', 'Get Started', 'Project'],
+      ['Sections', 'Components', 'AI Elements', 'Blocks', 'Get Started', 'Registry', 'Project'],
     )
   })
 
-  it('links every page but home exactly once', () => {
-    let linked = navigation.flatMap((group) => group.items.map((item) => item.href)).sort()
+  it('places every page but home exactly once, in the sidebar or unlisted under a group', () => {
+    let placed = navigationGroups
+      .flatMap((group) => [...group.pages, ...(group.unlisted ?? [])])
+      .map((page) => href(page.path))
+      .sort()
     assert.deepEqual(
-      linked,
+      placed,
       pages
         .filter((page) => page.path !== '')
         .map((page) => href(page.path))
@@ -45,19 +48,39 @@ describe('navigation', () => {
     )
   })
 
-  it("lists the sections in shadcn/ui's order, as far as RemixCN has them", () => {
+  it("lists the sections in shadcn/ui's order, as far as RemixCN has them, without Blocks or the MCP guide", () => {
     assert.deepEqual(titles('Sections'), [
       'Introduction',
       'Components',
       'AI Elements',
-      'Blocks',
       'Installation',
       'Theming',
       'CLI',
-      'MCP server',
+      'Typeset',
+      'Skills',
       'Registry',
-      'Registry examples',
-      'Registry FAQ',
+    ])
+  })
+
+  it('leaves Blocks to the header and the MCP guide to the Skills guide (C-3608), out of the sidebar and the Menu', () => {
+    let linked = navigation.flatMap((group) => group.items.map((item) => item.href))
+    assert.ok(!linked.includes(href('blocks/')))
+    assert.ok(!linked.includes(href('docs/mcp/')))
+    assert.deepEqual(
+      navigationGroups
+        .map((group) => [group.title, (group.unlisted ?? []).map((page) => page.path)])
+        .filter(([, unlisted]) => unlisted.length > 0),
+      [
+        ['Sections', ['docs/mcp/']],
+        ['Blocks', ['blocks/']],
+      ],
+    )
+  })
+
+  it("lists the registry's examples and FAQ in the Registry group, as shadcn/ui does", () => {
+    assert.deepEqual(navigation.find((group) => group.title === 'Registry')!.items, [
+      { title: 'Examples', href: href('docs/registry/examples/') },
+      { title: 'FAQ', href: href('docs/registry/faq/') },
     ])
   })
 
@@ -97,8 +120,15 @@ describe('navigation', () => {
 })
 
 describe('searchEntries', () => {
-  it('lists every page but home under its navigation group, with its keywords', () => {
+  it('lists every page but home under its navigation group, with its keywords, the unlisted ones too', () => {
     assert.equal(searchEntries.length, pages.length - 1)
+    let found = (title: string) => searchEntries.find((entry) => entry.title === title)
+    assert.deepEqual(found('MCP server') && { href: found('MCP server')!.href, group: found('MCP server')!.group }, {
+      href: href('docs/mcp/'),
+      group: 'Sections',
+    })
+    assert.equal(found('Blocks')?.href, href('blocks/'))
+    assert.equal(found('Registry FAQ')?.group, 'Registry')
     let button = searchEntries.find((entry) => entry.title === 'Button')
     assert.deepEqual(button && { href: button.href, group: button.group }, {
       href: '/docs/components/button/',
@@ -174,7 +204,7 @@ describe('neighborsFor', () => {
     assert.deepEqual(neighborsFor('/x/', groups, published), {})
   })
 
-  it("walks the site's own sidebar from Introduction to Licenses, through every page but home once", () => {
+  it("walks the site's own sidebar from Introduction to Licenses, through every listed page once", () => {
     let sequence = navigation.flatMap((group) => group.items.map((item) => item.href))
     assert.equal(neighborsFor(sequence[0]!).previous, undefined)
     assert.equal(neighborsFor(sequence.at(-1)!).next, undefined)
@@ -183,8 +213,10 @@ describe('neighborsFor', () => {
       assert.equal(previous?.href, sequence[index - 1])
       assert.equal(next?.href, sequence[index + 1])
     }
-    assert.deepEqual(neighborsFor(href('docs/registry/')).next?.href, href('docs/registry/examples/'))
-    assert.deepEqual(neighborsFor(href('docs/registry/faq/')).next?.href, href('docs/components/accordion/'))
+    assert.deepEqual(neighborsFor(href('docs/registry/')).next?.href, href('docs/components/accordion/'))
+    assert.deepEqual(neighborsFor(href('docs/accessibility/')).next?.href, href('docs/registry/examples/'))
+    assert.deepEqual(neighborsFor(href('docs/registry/faq/')).next?.href, href('docs/contributing/'))
     assert.deepEqual(neighborsFor(href()), {})
+    assert.deepEqual(neighborsFor(href('docs/mcp/')), {}, 'an unlisted page reads outside the sequence')
   })
 })

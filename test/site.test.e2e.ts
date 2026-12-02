@@ -6,6 +6,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { snippets as typeset } from '../apps/docs/app/content/typeset.tsx'
 import { canonicalUrl, href } from '../apps/docs/app/site.ts'
 import {
   button,
@@ -252,6 +253,155 @@ describe('the header and the sidebar', () => {
   })
 })
 
+describe("the header and Sections in shadcn/ui's order (#229)", () => {
+  let header = ['Home', 'Docs', 'Components', 'Blocks']
+  let sections = [
+    'Introduction',
+    'Components',
+    'AI Elements',
+    'Installation',
+    'Theming',
+    'CLI',
+    'Typeset',
+    'Skills',
+    'Registry',
+  ]
+  let groups = ['Sections', 'Components', 'AI Elements', 'Blocks', 'Get Started', 'Registry', 'Project']
+  let texts = (locator: ReturnType<Page['locator']>) =>
+    locator.evaluateAll((nodes) => nodes.map((node) => node.textContent?.trim() ?? ''))
+
+  // One visit per width checks the lists and follows the links, since each page
+  // load is most of a test's time and required CI must stay under 10 minutes (#229).
+  it('lists them at 1280px, with Blocks only in the header and the registry examples and FAQ in the Registry group, and reaches the unlisted MCP guide from Skills and the search', async (t) => {
+    let { page, problems } = await open(t, href('docs/'))
+
+    assert.deepEqual(await texts(page.getByRole('navigation', { name: 'Main' }).getByRole('link')), header)
+    let sidebar = page.locator('#docs-navigation')
+    assert.deepEqual(await texts(sidebar.locator('[data-sidebar="group-label"]')), groups)
+    assert.deepEqual(await texts(sidebar.getByRole('list', { name: 'Sections' }).getByRole('link')), sections)
+    assert.deepEqual(await texts(sidebar.getByRole('list', { name: 'Registry' }).getByRole('link')), [
+      'Examples',
+      'FAQ',
+    ])
+    assert.equal(await sidebar.locator(`a[href="${href('blocks/')}"], a[href="${href('docs/mcp/')}"]`).count(), 0)
+
+    await sidebar.getByRole('link', { name: 'Skills', exact: true }).click()
+    await waitForText(heading(page), 'Skills')
+    await page.getByRole('region', { name: 'Learn more' }).getByRole('link', { name: 'MCP Server' }).click()
+    await waitForText(heading(page), 'MCP server')
+    assert.equal(new URL(page.url()).pathname, href('docs/mcp/'))
+    assert.equal(await sidebar.locator('[aria-current="page"]').count(), 0)
+
+    await sidebar.getByRole('link', { name: 'FAQ', exact: true }).click()
+    await waitForText(heading(page), 'Registry FAQ')
+    assert.equal(await sidebar.locator('[aria-current="page"]').textContent(), 'FAQ')
+
+    await page.keyboard.press('Control+k')
+    let search = await searchReady(page)
+    await page.keyboard.type('mcp server')
+    await waitForText(search.getByRole('option', { selected: true }), 'MCP server')
+    await page.keyboard.press('Enter')
+    await waitForText(heading(page), 'MCP server')
+    assert.deepEqual(problems, [])
+  })
+
+  it('lists them in the Menu at 390px, opens Typeset from it, and gives focus back to the Menu button', async (t) => {
+    let { page, problems } = await open(t, href('docs/'), { width: 390 })
+
+    let trigger = page.getByRole('button', { name: 'Menu' })
+    await trigger.click()
+    let menu = page.getByRole('dialog', { name: 'Menu' })
+    await menu.waitFor()
+    await menuTookFocus(page)
+    assert.deepEqual(await texts(menu.locator('[data-docs-menu-label]')), ['Menu', ...groups])
+    assert.deepEqual(await texts(menu.getByRole('region', { name: 'Menu' }).getByRole('link')), header)
+    assert.deepEqual(await texts(menu.getByRole('region', { name: 'Sections' }).getByRole('link')), sections)
+    assert.equal(await menu.locator(`a[href="${href('docs/mcp/')}"]`).count(), 0)
+    assert.equal(await menu.locator(`a[href="${href('blocks/')}"]`).count(), 1, 'Blocks once, among the header links')
+
+    await page.keyboard.press('Escape')
+    await menu.waitFor({ state: 'hidden' })
+    assert.ok(await isFocused(trigger))
+
+    await trigger.click()
+    await menu.getByRole('region', { name: 'Sections' }).getByRole('link', { name: 'Typeset' }).click()
+    await waitForText(heading(page), 'Typeset')
+    await menu.waitFor({ state: 'hidden' })
+    assert.equal(new URL(page.url()).pathname, href('docs/typeset/'))
+    assert.deepEqual(problems, [])
+  })
+
+  it("opens Typeset, Skills and the MCP guide without JavaScript at 1280px and 390px under the site's base path", async (t) => {
+    let { page } = await open(t, href('docs/mcp/'), { javaScript: false })
+    assert.equal(await heading(page).textContent(), 'MCP server')
+
+    for (let width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 800 })
+      for (let [path, title] of [
+        ['docs/typeset/', 'Typeset'],
+        ['docs/skills/', 'Skills'],
+      ] as const) {
+        let links = width === 1280 ? page.locator('#docs-navigation') : page.locator('#docs-menu')
+        if (width === 390) await page.getByRole('button', { name: 'Menu' }).click()
+        await links.getByRole('link', { name: title, exact: true }).click()
+        await page.waitForURL(`**${href(path)}`, { timeout: 5_000 })
+        assert.equal(await heading(page).textContent(), title, `${title} at ${width}px`)
+      }
+
+      await page.getByRole('region', { name: 'Learn more' }).getByRole('link', { name: 'MCP Server' }).click()
+      await page.waitForURL(`**${href('docs/mcp/')}`, { timeout: 5_000 })
+      assert.equal(await heading(page).textContent(), 'MCP server', `the MCP guide at ${width}px`)
+    }
+  })
+})
+
+describe("the Typeset guide's rules for rendered HTML (#229)", () => {
+  it('style the text around a Code Block and leave the Code Block as it was', async (t) => {
+    let { page, problems } = await open(t, href('docs/components/code-block/'), { javaScript: false })
+
+    let result = await page.evaluate((rules) => {
+      let main = document.querySelector('main')!
+      let text = document.createElement('div')
+      text.innerHTML = '<h2>Due dates</h2><p>Invoices follow <code>INV-YYYY-0001</code>.</p>'
+      main.append(text)
+      let blocks = () =>
+        [...main.querySelectorAll('[data-slot="code-block-code"]')].map((code) => {
+          let { fontSize, fontFamily, lineHeight } = getComputedStyle(code)
+          return `${fontSize} ${lineHeight} ${fontFamily}`
+        })
+      let own = () => {
+        let size = (selector: string) => getComputedStyle(text.querySelector(selector)!).fontSize
+        return { heading: size('h2'), code: size('code') }
+      }
+      let before = { blocks: blocks(), text: own() }
+
+      main.classList.add('prose')
+      let style = document.createElement('style')
+      style.textContent = rules
+      document.head.append(style)
+
+      let probe = document.createElement('span')
+      probe.style.fontSize = 'var(--text-3xl)'
+      main.append(probe)
+      let textSm = document.createElement('span')
+      textSm.style.fontSize = 'var(--text-sm)'
+      main.append(textSm)
+      let expected = { heading: getComputedStyle(probe).fontSize, code: getComputedStyle(textSm).fontSize }
+      return { before, after: { blocks: blocks(), text: own() }, expected }
+    }, typeset.prose.code)
+
+    assert.ok(result.before.blocks.length > 0, 'the page shows Code Blocks')
+    assert.ok(
+      result.before.blocks.some((block) => !block.startsWith(`${result.expected.code} `)),
+      "a Code Block's code starts at a size the rule for code would change",
+    )
+    assert.notDeepEqual(result.before.text, result.expected, 'the rules have something to change')
+    assert.deepEqual(result.after.text, result.expected)
+    assert.deepEqual(result.after.blocks, result.before.blocks)
+    assert.deepEqual(problems, [])
+  })
+})
+
 /**
  * Waits until focus moved into the open Menu. Its focus scope moves it on the
  * first frame the Menu shows, which comes late on a busy machine, so a key
@@ -264,7 +414,7 @@ function menuTookFocus(page: Page) {
 }
 
 describe('the previous and next links', () => {
-  let lastSection = href('docs/registry/faq/')
+  let lastSection = href('docs/registry/')
   let accordion = href('docs/components/accordion/')
   // The title's links to other pages, without Copy Page's menu links.
   let titleLinks = (page: Page) => page.locator('[data-docs-title-actions] > a')
@@ -282,7 +432,7 @@ describe('the previous and next links', () => {
     assert.equal(await footer(page).isVisible(), false)
     let next = page.getByRole('link', { name: 'Next: Accordion', exact: true })
     assert.deepEqual(await names(titleLinks(page)), [
-      ['Previous: Registry examples', href('docs/registry/examples/')],
+      ['Previous: Skills', href('docs/skills/')],
       ['Next: Accordion', accordion],
     ])
     // Beside Copy Page, below the title where the row has no room for them, and above the summary.
@@ -327,10 +477,10 @@ describe('the previous and next links', () => {
       assert.equal(await heading(page).textContent(), 'Accordion')
 
       let back =
-        width === 390 ? titleLinks(page).first() : footer(page).getByRole('link', { name: 'Previous: Registry FAQ' })
+        width === 390 ? titleLinks(page).first() : footer(page).getByRole('link', { name: 'Previous: Registry' })
       await back.click()
       await page.waitForURL(`**${lastSection}`, { timeout: 5_000 })
-      assert.equal(await heading(page).textContent(), 'Registry FAQ')
+      assert.equal(await heading(page).textContent(), 'Registry')
     })
   }
 })

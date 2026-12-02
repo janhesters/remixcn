@@ -18,7 +18,9 @@
 // with text at 200% and focus in its content in both themes. Then the data and
 // widget pages: Data Table, Calendar, Chart and Sidebar in both themes and
 // widths, a filtered table, a shown toast and the contained Sidebar examples,
-// and the CLI, MCP and registry guides. Then the AI Elements section: its
+// and the CLI guide, the Typeset and Skills guides in both themes and widths,
+// with the Menu open over Skills and its Learn more links, and the MCP and
+// registry guides. Then the AI Elements section: its
 // index in both themes and widths, the Chat page and its demo after a reply,
 // a selected file in the File Tree, Prompt Input without JavaScript, AI
 // Message at 320px with text at 200%, and the search finding a pattern. Then
@@ -670,6 +672,31 @@ const shots: Shot[] = [
     width: narrow,
     colorScheme: 'dark',
     prepare: scrollTo('#exit-codes'),
+  },
+  { name: 'typeset-desktop-light', path: href('docs/typeset/'), width: desktop, colorScheme: 'light' },
+  { name: 'typeset-desktop-dark', path: href('docs/typeset/'), width: desktop, colorScheme: 'dark' },
+  {
+    name: 'typeset-scale-narrow-dark',
+    path: href('docs/typeset/'),
+    width: narrow,
+    colorScheme: 'dark',
+    prepare: scrollTo('#type-scale'),
+  },
+  { name: 'skills-desktop-light', path: href('docs/skills/'), width: desktop, colorScheme: 'light' },
+  { name: 'skills-desktop-dark', path: href('docs/skills/'), width: desktop, colorScheme: 'dark' },
+  {
+    name: 'skills-learn-more-narrow-light',
+    path: href('docs/skills/'),
+    width: narrow,
+    colorScheme: 'light',
+    prepare: scrollTo('#learn-more'),
+  },
+  {
+    name: 'skills-menu-narrow-dark',
+    path: href('docs/skills/'),
+    width: narrow,
+    colorScheme: 'dark',
+    prepare: openMenu,
   },
   { name: 'mcp-desktop-dark', path: href('docs/mcp/'), width: desktop, colorScheme: 'dark' },
   {
