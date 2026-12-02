@@ -178,6 +178,7 @@ A line between groups, hidden from assistive technology. The scroll buttons show
 | Item `data-selected`, `data-highlighted`, `data-disabled` | Same | |
 | Base UI's focus moving into the list | Focus stays on the trigger, with `aria-activedescendant` | The WAI-ARIA select-only combobox, with `composite.ts` |
 | Base UI's typing on the closed trigger | Same | Chooses as a native select does |
+| Base UI's press on the trigger, held and let go over an item, which chooses it after a delay | Chooses once the pointer moved, or after 300ms | Timed by the events' own time stamps, so a quick click that a busy page handles late, such as the Dashboard block's, keeps the list open |
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; the focus ring is the theme's outline; the dark hover tint is 40% instead of 50%, so the placeholder keeps 4.5:1; the menu translucency of shadcn's create options isn't ported |
 | `w-(--anchor-width)` and items without wrapping | At least the trigger's width, as wide as the longest item, within the viewport | Long items wrap instead of being cut off |
 | The trigger's value on one line, cut off | One line while it fits | It wraps once the trigger has no more room, so 320px with text at 200% shows all of it |
@@ -193,7 +194,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - A choice made in the native select before hydration stays, and the label names the trigger once it runs.
 - The trigger is a combobox with `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls` and `aria-required`; the list is a listbox named by the trigger's label, with groups named by their labels; separators and scroll buttons are hidden from assistive technology.
 - The keyboard opens, moves, types, chooses, cancels and moves on as the table above says, with real key presses; Tab closes the list and moves on past the page the open list kept inert.
-- A click and a press dragged from the trigger choose; a click outside closes and returns focus to the trigger; a label focuses the trigger without opening it.
+- A click and a press dragged from the trigger choose, and a quick click the page handles late leaves the list open; a click outside closes and returns focus to the trigger; a label focuses the trigger without opening it.
 - The form gets one value from one control, also from several selects; required validation focuses the trigger and marks it invalid until a valid choice; a reset returns to the default.
 - Changing items, a value without an item, a disabled chosen item, disabled items and groups, a controlled value the owner declines, and cancelled changes behave as described.
 - The chosen item opens over the trigger with its text where the value is, and the list opens on every side beside the trigger otherwise, also mirrored in right-to-left text.

@@ -970,7 +970,8 @@ export function SelectTrigger(handle: Handle<SelectTriggerProps>) {
     if (wasOpen) return
 
     // Pressing on the trigger, moving to an item and letting go chooses it.
-    let start = { time: performance.now(), x: event.clientX, y: event.clientY }
+    // Timed by the events' own time stamps, when the user pressed and let go: a busy page handles the release late.
+    let start = { time: event.timeStamp, x: event.clientX, y: event.clientY }
     let document = trigger.ownerDocument
     document.addEventListener(
       'pointerup',
@@ -978,7 +979,7 @@ export function SelectTrigger(handle: Handle<SelectTriggerProps>) {
         setTimeout(() => (pressed = false))
         let target = up.target instanceof Element ? up.target.closest<HTMLElement>('[data-slot="select-item"]') : null
         let moved = Math.hypot(up.clientX - start.x, up.clientY - start.y) > 4
-        if (!target || !api.list?.contains(target) || (!moved && performance.now() - start.time < 300)) return
+        if (!target || !api.list?.contains(target) || (!moved && up.timeStamp - start.time < 300)) return
         let record = api.records().find((entry) => entry.element === target)
         if (record) api.choose(record, up)
       },

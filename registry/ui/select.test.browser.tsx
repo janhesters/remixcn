@@ -883,6 +883,47 @@ describe('Select', () => {
     assert.equal(valueText(trigger), 'Banana')
   })
 
+  it('times a press by when the user pressed and let go, not by when a busy page handles it', async (t) => {
+    let { container } = mount(
+      t,
+      <div style="padding: 200px 40px;">
+        <Fruit defaultValue="blueberry" content={{}} />
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let at = center(trigger)
+    let init = { bubbles: true, cancelable: true, pointerType: 'mouse', button: 0, ...at }
+    function pressUntil(release: () => Promise<void>) {
+      trigger.dispatchEvent(new PointerEvent('pointerdown', init))
+      return release()
+    }
+    function letGo(up: PointerEvent) {
+      document.elementFromPoint(at.clientX, at.clientY)!.dispatchEvent(up)
+    }
+
+    // A quick click whose release the page handles 400ms late, as a busy page does, leaves the list open.
+    await pressUntil(async () => {
+      let up = new PointerEvent('pointerup', init)
+      await settle()
+      while (performance.now() - up.timeStamp < 400);
+      letGo(up)
+    })
+    await settle()
+    assert.ok(isOpen(content), 'the list stays open after a quick click')
+    await key(trigger, 'Escape')
+
+    // A press held 400ms and let go over the lined-up item chooses it.
+    await pressUntil(async () => {
+      await settle()
+      await wait(400)
+      letGo(new PointerEvent('pointerup', init))
+    })
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(valueText(trigger), 'Blueberry')
+  })
+
   it('highlights an item under the pointer, and lets a label focus the trigger without opening it', async (t) => {
     let { container } = mount(
       t,
