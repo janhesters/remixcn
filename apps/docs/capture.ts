@@ -28,6 +28,7 @@
 // Message at 320px with text at 200%, and the search finding a pattern. Then
 // the Blocks section: its featured Dashboard collection, the Sidebar block on a
 // wide and a narrow screen in both themes, the Login collection with its guide
+// and two of its blocks in both themes, the Signup collection with its guide
 // and two of its blocks in both themes, the Dashboard block on a wide and a
 // narrow screen in both themes, a block at a phone's width with its source
 // open, two blocks' preview pages, and the collection without JavaScript. Last, Copy Page beside
@@ -163,6 +164,7 @@ async function viewCode(page: Page, name: string) {
 
 const blocks = href('blocks/sidebar/')
 const loginBlocks = href('blocks/login/')
+const signupBlocks = href('blocks/signup/')
 const dashboardBlocks = href('blocks/dashboard/')
 
 /** Scrolls to a block and waits until the page in its frame hydrated. */
@@ -827,6 +829,23 @@ const shots: Shot[] = [
       width: narrow,
       colorScheme,
       prepare: showBlock('login-01'),
+    },
+  ]),
+  ...(['light', 'dark'] as const).flatMap((colorScheme) => [
+    { name: `blocks-signup-desktop-${colorScheme}`, path: signupBlocks, width: desktop, colorScheme },
+    {
+      name: `blocks-signup-04-desktop-${colorScheme}`,
+      path: signupBlocks,
+      width: desktop,
+      colorScheme,
+      prepare: showBlock('signup-04'),
+    },
+    {
+      name: `blocks-signup-01-narrow-${colorScheme}`,
+      path: signupBlocks,
+      width: narrow,
+      colorScheme,
+      prepare: showBlock('signup-01'),
     },
   ]),
   ...(['light', 'dark'] as const).flatMap((colorScheme) => [

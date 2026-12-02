@@ -14,6 +14,7 @@ useSiteBuild()
 
 const sidebar = href('blocks/sidebar/')
 const login = href('blocks/login/')
+const signup = href('blocks/signup/')
 const dashboard = href('blocks/dashboard/')
 const sidebarBlocks = blockCategories.find((category) => category.name === 'sidebar')!.blocks
 
@@ -73,7 +74,7 @@ describe('the Blocks section', () => {
       .locator('[data-docs-block]')
       .evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-block')))
     assert.deepEqual(names, ['dashboard-01'])
-    assert.deepEqual(await categories.getByRole('link').allInnerTexts(), ['Sidebar', 'Login', 'Dashboard'])
+    assert.deepEqual(await categories.getByRole('link').allInnerTexts(), ['Sidebar', 'Login', 'Signup', 'Dashboard'])
     await frameOf(page, 'dashboard-01')
 
     await categories.getByRole('link', { name: 'Sidebar' }).click()
@@ -95,6 +96,17 @@ describe('the Blocks section', () => {
       loginBlocks.map((entry) => entry.name),
     )
 
+    await page.getByRole('navigation', { name: 'Block categories' }).getByRole('link', { name: 'Signup' }).click()
+    await waitForText(heading(page), 'Signup blocks')
+    assert.equal(new URL(page.url()).pathname, signup)
+    let signupBlocks = blockCategories.find((category) => category.name === 'signup')!.blocks
+    assert.deepEqual(
+      await page
+        .locator('[data-docs-block]')
+        .evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-block'))),
+      signupBlocks.map((entry) => entry.name),
+    )
+
     await page.getByRole('navigation', { name: 'Block categories' }).getByRole('link', { name: 'Dashboard' }).click()
     await waitForText(heading(page), 'Dashboard blocks')
     assert.equal(new URL(page.url()).pathname, dashboard)
@@ -108,14 +120,9 @@ describe('the Blocks section', () => {
       await page.goto(entry.preview)
       await page.locator('html[data-ready]').waitFor({ state: 'attached' })
       assert.equal(await page.title(), `${entry.title} preview - RemixCN - shadcn components for Remix V3`)
-      let shows =
-        entry.category === 'login'
-          ? page.getByRole('textbox', { name: 'Email' })
-          : page.locator('[data-slot="sidebar"]')
-      assert.ok(
-        await shows.first().isVisible(),
-        `${entry.name} shows its ${entry.category === 'login' ? 'form' : 'sidebar'}`,
-      )
+      let form = entry.category === 'login' || entry.category === 'signup'
+      let shows = form ? page.getByRole('textbox', { name: 'Email' }) : page.locator('[data-slot="sidebar"]')
+      assert.ok(await shows.first().isVisible(), `${entry.name} shows its ${form ? 'form' : 'sidebar'}`)
     }
     assert.deepEqual(problems, [])
   })
@@ -179,6 +186,36 @@ describe('the Blocks section', () => {
     await block(page, 'login-03').getByRole('button', { name: 'Copy the login-03 add command' }).click()
     assert.deepEqual(await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites), [
       'npx shadcn@latest add @remixcn/login-03',
+    ])
+    assert.deepEqual(posts, [])
+    assert.deepEqual(problems, [])
+  })
+
+  it('runs a signup in its frame from the keyboard, sending nothing, and shows how to give it your routes', async (t) => {
+    let { page, problems } = await open(t, signup)
+    let posts: string[] = []
+    page.on('request', (request) => {
+      if (request.method() !== 'GET') posts.push(`${request.method()} ${request.url()}`)
+    })
+    let routes = page.getByRole('region', { name: 'Your routes' })
+    assert.match(await routes.innerText(), /<SignupPage action="\/signup" signInHref="\/login" \/>/)
+    assert.match(await routes.innerText(), /router\.post\('\/signup'/)
+
+    let { frame } = await frameOf(page, 'signup-04')
+    await frame.getByRole('textbox', { name: 'Email' }).fill('reader@example.com')
+    await frame.getByLabel('Password', { exact: true }).fill('a long secret')
+    await frame.getByLabel('Confirm Password', { exact: true }).fill('a long secret')
+    await frame.getByLabel('Confirm Password', { exact: true }).press('Enter')
+    await frame
+      .getByRole('status')
+      .getByText('Demo: nothing was sent. Your app would create an account for reader@example.com here.')
+      .waitFor()
+    await frame.getByRole('button', { name: 'Sign up with Meta' }).click()
+    await frame.getByRole('status').getByText('Your app would continue with Meta here.').waitFor()
+
+    await block(page, 'signup-04').getByRole('button', { name: 'Copy the signup-04 add command' }).click()
+    assert.deepEqual(await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites), [
+      'npx shadcn@latest add @remixcn/signup-04',
     ])
     assert.deepEqual(posts, [])
     assert.deepEqual(problems, [])

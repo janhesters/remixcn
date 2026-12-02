@@ -337,8 +337,9 @@ describe('the site build', () => {
       assert.doesNotMatch(html, /rel="canonical"/)
       assert.match(html, /<script type="module" src="\//)
       assert.match(html, /localStorage\.getItem\("remixcn-theme"\)/, `${block.name} keeps the reader's theme`)
-      let shows = block.category === 'login' ? /<form method="post"/ : /data-slot="sidebar/
-      assert.match(html, shows, `${block.name} renders its ${block.category === 'login' ? 'form' : 'sidebar'}`)
+      let form = block.category === 'login' || block.category === 'signup'
+      let shows = form ? /<form method="post"/ : /data-slot="sidebar/
+      assert.match(html, shows, `${block.name} renders its ${form ? 'form' : 'sidebar'}`)
     }
   })
 

@@ -79,9 +79,23 @@ describe("the site's blocks", () => {
       [
         ['sidebar', 16],
         ['login', 5],
+        ['signup', 5],
         ['dashboard', 1],
       ],
     )
+  })
+
+  it("cover every public block of shadcn's pinned Base index, apart from its showcase previews", () => {
+    // The names in apps/v4/registry/bases/base/blocks/_registry.ts at the pinned commit (catalog.blocks.index), in
+    // its order. preview, preview-02 and preview-03 serve shadcn's own showcase and tooling, outside its categories.
+    let numbered = (category: string, count: number) =>
+      Array.from({ length: count }, (_, index) => `${category}-${String(index + 1).padStart(2, '0')}`)
+    let pinned = [...numbered('login', 5), ...numbered('signup', 5), 'dashboard-01', ...numbered('sidebar', 16)]
+    assert.match(
+      catalog.blocks.index,
+      /\/96da9cc7f1aa10580a3741664e2a77c721206c00\/apps\/v4\/registry\/bases\/base\/blocks\/_registry\.ts$/,
+    )
+    assert.deepEqual(allBlocks.map((entry) => entry.name).sort(), pinned.sort())
   })
 
   it('stay out of the components index', () => {

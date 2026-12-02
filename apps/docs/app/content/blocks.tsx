@@ -123,6 +123,28 @@ router.post('/login', async ({ request }) => {
 })
 `
 
+const signupRoute = `import { Page as SignupPage } from './ui/public/components/blocks/signup-01/page.tsx'
+
+router.get('/signup', (context) =>
+  context.render(
+    <Document title="Sign up">
+      <SignupPage action="/signup" signInHref="/login" />
+    </Document>,
+  ),
+)
+
+router.post('/signup', async ({ request }) => {
+  let form = await request.formData()
+  let name = String(form.get('name') ?? '')
+  let email = String(form.get('email') ?? '')
+  let password = String(form.get('password') ?? '')
+  let confirmation = String(form.get('confirm-password') ?? '')
+  // Check them again here: a form sent without the script skips the browser's match check.
+  // Create the account with your own sign-up, keep the session, then go on with GET.
+  return new Response(null, { status: 303, headers: { Location: '/' } })
+})
+`
+
 /** A section a category adds before its blocks, such as how to connect them to an app. */
 interface CategoryGuide {
   id: string
@@ -148,6 +170,27 @@ const guides: Record<string, CategoryGuide> = {
           make each a link to your provider's sign-in route.
         </P>
         <Snippet title="app/router.tsx" code={loginRoute} label="the login route example" />
+      </>
+    ),
+  },
+  signup: {
+    id: 'your-routes',
+    title: 'Your routes',
+    Content: () => () => (
+      <>
+        <P>
+          Each Signup block's <Code>Page</Code> takes your routes as props. With <Code>action</Code>, its form posts
+          there, also before its script runs and without it: Signup 01, 02 and 03 send <Code>name</Code>,{' '}
+          <Code>email</Code>, <Code>password</Code> and <Code>confirm-password</Code>, Signup 04 the same without{' '}
+          <Code>name</Code>, and Signup 05 only <Code>email</Code>. The browser asks for 8 characters and, once the
+          script runs, a matching confirmation, so check both again on your server. Without <Code>action</Code>, it's
+          the demo shown here: it says what it would send and sends nothing.
+        </P>
+        <P>
+          <Code>signInHref</Code> takes your sign-in page, and Signup 03, 04 and 05 also take <Code>termsHref</Code> and{' '}
+          <Code>privacyHref</Code>. The provider buttons do nothing: make each a link to your provider's sign-up route.
+        </P>
+        <Snippet title="app/router.tsx" code={signupRoute} label="the signup route example" />
       </>
     ),
   },
