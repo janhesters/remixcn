@@ -8,10 +8,12 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { lanes } from './lanes.ts'
 import { isRunning, waitForExit } from './processes.ts'
 
 const check = fileURLToPath(new URL('check.ts', import.meta.url))
 const fixtures = fileURLToPath(new URL('../test/fixtures/lanes/', import.meta.url))
+const root = fileURLToPath(new URL('..', import.meta.url))
 
 function runCheck(fixture: string, args: string[], env: Record<string, string> = {}, node: string[] = []) {
   let result = spawnSync(process.execPath, [...node, check, ...args], {
@@ -234,6 +236,74 @@ describe('check', () => {
     },
   )
 
+  it("runs only a shard's own files, and the whole lane's files and glob without a shard", { timeout: 60_000 }, (t) => {
+    let diagnostics = scratchDirectory(t)
+    let first = runCheck('shards', ['e2e', '--shard', '1/2', '--diagnostics', diagnostics])
+    let second = runCheck('shards', ['e2e', '--shard', '2/2'])
+    let whole = runCheck('shards', ['e2e'])
+
+    assert.equal(first.status, 0, first.output)
+    assert.match(first.stdout, /^files: test\/alpha\.test\.e2e\.ts test\/gamma\.test\.e2e\.ts$/m)
+    assert.match(first.stdout, /^▸ e2e \(shard 1\/2\): /m)
+    assert.match(readFileSync(join(diagnostics, 'e2e-shard-1-of-2.log'), 'utf8'), /^files: /m)
+    assert.equal(second.status, 0, second.output)
+    assert.match(second.stdout, /^files: test\/beta\.test\.e2e\.ts$/m)
+    assert.equal(whole.status, 0, whole.output)
+    assert.match(
+      whole.stdout,
+      /^files: test\/alpha\.test\.e2e\.ts test\/beta\.test\.e2e\.ts test\/gamma\.test\.e2e\.ts \*\*\/\*\.test\.e2e\.\{ts,tsx\}$/m,
+    )
+  })
+
+  it('fails a shard without test files instead of running the whole lane', { timeout: 60_000 }, () => {
+    // The fixture's only e2e file lands in shard 1, and its lane's script never ends.
+    let { status, stdout } = runCheck('stuck', ['e2e', '--shard', '2/2'])
+
+    assert.equal(status, 1, stdout)
+    assert.match(stdout, /^ {2}✗ e2e: shard 2\/2 has no test files, so it proves nothing$/m)
+    assert.doesNotMatch(stdout, /^stuck /m)
+  })
+
+  it('rejects a shard it cannot read, and a lane without shards', () => {
+    for (let value of ['3/2', '0/2', 'one']) {
+      let { status, output } = runCheck('shards', ['e2e', '--shard', value])
+      assert.equal(status, 1, value)
+      assert.ok(
+        output.includes(`--shard takes a shard and a count of whole numbers, such as 1/2, not "${value}"`),
+        output,
+      )
+      assert.doesNotMatch(output, /^files: /m)
+    }
+
+    let { status, output } = runCheck('shards', ['format', '--shard', '1/2'])
+    assert.equal(status, 1)
+    assert.match(output, /--shard runs one shard of a split lane, and format has no shards/)
+    assert.doesNotMatch(output, /formatted/)
+  })
+
+  it('fails a requested shard of a lane without test files, which runs unsharded as not built', (t) => {
+    let directory = scratchWorkspace(t, { e2e: [] })
+    let run = (args: string[]) =>
+      spawnSync(process.execPath, [check, ...args], {
+        cwd: directory,
+        encoding: 'utf8',
+        env: { ...process.env, GITHUB_ACTIONS: '', GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' },
+        timeout: 30_000,
+      })
+
+    let sharded = run(['e2e', '--shard', '1/2'])
+    let whole = run(['e2e'])
+
+    assert.equal(sharded.status, 1, sharded.stdout)
+    assert.match(
+      sharded.stdout,
+      /^ {2}✗ e2e: not built yet, no \*\.test\.e2e\.\{ts,tsx\} files yet, so shard 1\/2 has no test files$/m,
+    )
+    assert.match(sharded.stdout, /^0 passed, 1 failed, 0 not built yet$/m)
+    assert.equal(whole.status, 0, whole.stdout)
+    assert.match(whole.stdout, /^ {2}○ e2e: not built yet/m)
+  })
+
   it('rejects a lane it does not know', () => {
     let { status, output } = runCheck('empty', ['docs'])
 
@@ -242,30 +312,120 @@ describe('check', () => {
   })
 })
 
+/**
+ * Writes a workspace in a scratch folder with every lane's script, a server, a
+ * browser and the given end-to-end test files, and a Playwright config with the
+ * given projects, so check plans it as it plans RemixCN's.
+ */
+function scratchWorkspace(t: TestContext, options: { e2e?: string[]; projects?: string[]; without?: string[] } = {}) {
+  let { e2e = ['alpha', 'beta'], projects = ['chromium', 'firefox', 'webkit'], without = [] } = options
+  let directory = scratchDirectory(t)
+  let scripts = Object.fromEntries(
+    lanes.filter((lane) => !without.includes(lane.script)).map((lane) => [lane.script, 'node files.ts']),
+  )
+  writeFileSync(join(directory, 'package.json'), JSON.stringify({ name: 'lanes-scratch', type: 'module', scripts }))
+  writeFileSync(join(directory, 'files.ts'), "process.stdout.write('ℹ pass 1\\n')\n")
+  writeFileSync(
+    join(directory, 'playwright.config.ts'),
+    `export default { projects: ${JSON.stringify(projects.map((name) => ({ name })))} }\n`,
+  )
+  for (let file of ['total.test.ts', 'button.test.browser.tsx', ...e2e.map((name) => `${name}.test.e2e.ts`)]) {
+    writeFileSync(join(directory, file), 'export {}\n')
+  }
+  return directory
+}
+
+/** Plans a workspace as CI does, and reads the matrix and the run summary it writes. */
+function plan(t: TestContext, cwd: string) {
+  let output = join(scratchDirectory(t), 'output')
+  let summary = join(scratchDirectory(t), 'summary.md')
+  writeFileSync(output, '')
+  writeFileSync(summary, '')
+  let result = spawnSync(process.execPath, [check, '--plan'], {
+    cwd,
+    encoding: 'utf8',
+    env: { ...process.env, GITHUB_ACTIONS: 'true', GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: summary },
+    timeout: 30_000,
+  })
+  let matrix = /^matrix=(.*)$/m.exec(readFileSync(output, 'utf8'))?.[1]
+  return {
+    status: result.status,
+    output: result.stdout + result.stderr,
+    matrix: matrix ? (JSON.parse(matrix) as Array<{ name: string; shard?: string; artifact: string }>) : undefined,
+    summary: readFileSync(summary, 'utf8'),
+  }
+}
+
 describe('check --plan', () => {
-  it('lists the built lanes as the CI matrix and says why the others are not built', { timeout: 60_000 }, (t) => {
-    let directory = scratchDirectory(t)
-    let outputFile = join(directory, 'output')
-    let summaryFile = join(directory, 'summary.md')
-    writeFileSync(outputFile, '')
-    writeFileSync(summaryFile, '')
+  it(
+    'lists every lane as one CI matrix, with two e2e shards per browser and the files of each',
+    { timeout: 60_000 },
+    (t) => {
+      let { status, output, matrix, summary } = plan(t, scratchWorkspace(t))
 
-    let { status, stdout } = runCheck('broken', ['--plan'], {
-      GITHUB_ACTIONS: 'true',
-      GITHUB_OUTPUT: outputFile,
-      GITHUB_STEP_SUMMARY: summaryFile,
-    })
+      assert.equal(status, 0, output)
+      assert.deepEqual(
+        matrix?.map((entry) => entry.name),
+        [
+          'format',
+          'lint',
+          'typecheck',
+          'test (Node 24.3.0)',
+          'test (Node 26.13.0)',
+          'browser (chromium)',
+          'browser (firefox)',
+          'browser (webkit)',
+          'e2e (chromium, shard 1/2)',
+          'e2e (chromium, shard 2/2)',
+          'e2e (firefox, shard 1/2)',
+          'e2e (firefox, shard 2/2)',
+          'e2e (webkit, shard 1/2)',
+          'e2e (webkit, shard 2/2)',
+          'components',
+          'secrets',
+          'build (Node 24.3.0)',
+          'build (Node 26.13.0)',
+          'registry',
+          'site',
+        ],
+      )
+      assert.match(summary, /^\| e2e \(webkit, shard 2\/2\) \| 1 \| `beta\.test\.e2e\.ts` \|$/m)
+    },
+  )
 
-    assert.equal(status, 0)
-    let matrix = JSON.parse(/^matrix=(.*)$/m.exec(readFileSync(outputFile, 'utf8'))?.[1] ?? 'null')
-    assert.deepEqual(
-      matrix.map((entry: { name: string }) => entry.name),
-      ['format', 'lint', 'typecheck', 'test (Node 24.3.0)', 'test (Node 26.13.0)', 'secrets'],
-    )
+  it('plans RemixCN itself completely', { timeout: 60_000 }, (t) => {
+    let { status, output, matrix } = plan(t, root)
+
+    assert.equal(status, 0, output)
+    assert.equal(matrix?.length, 20)
+  })
+
+  it('fails without a matrix when a lane is missing, and names it', { timeout: 60_000 }, (t) => {
+    let { status, output, matrix, summary } = plan(t, scratchWorkspace(t, { without: ['lint', 'test:e2e'] }))
+
+    assert.equal(status, 1)
+    assert.equal(matrix, undefined)
+    assert.match(output, /^The CI plan is incomplete: lane lint is not built yet, no "lint" script yet$/m)
     assert.match(
-      readFileSync(summaryFile, 'utf8'),
-      /^\| e2e \| end-to-end tests against local servers \| not built yet, no "test:e2e" script yet \|$/m,
+      output,
+      /^::error title=The CI plan is incomplete::lane e2e is not built yet, no "test:e2e" script yet$/m,
     )
-    assert.match(stdout, /^::notice title=Lane e2e is not built yet::no "test:e2e" script yet$/m)
+    assert.match(summary, /^- lane lint is not built yet, no "lint" script yet$/m)
+  })
+
+  it('fails without a matrix when a browser is missing', { timeout: 60_000 }, (t) => {
+    let { status, output, matrix } = plan(t, scratchWorkspace(t, { projects: ['chromium', 'firefox'] }))
+
+    assert.equal(status, 1)
+    assert.equal(matrix, undefined)
+    assert.match(output, /^The CI plan is incomplete: the Playwright config has no webkit project$/m)
+  })
+
+  it('fails without a matrix when a shard would have no test files', { timeout: 60_000 }, (t) => {
+    let { status, output, matrix } = plan(t, scratchWorkspace(t, { e2e: ['alpha'] }))
+
+    assert.equal(status, 1)
+    assert.equal(matrix, undefined)
+    assert.match(output, /^The CI plan is incomplete: e2e \(chromium, shard 2\/2\) has no test files$/m)
   })
 })

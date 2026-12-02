@@ -20,10 +20,9 @@ async function importConfig(file: string): Promise<PlaywrightConfig> {
   return module.default
 }
 
-// remix test's browser runner lists a row for every finished test file and
-// suite above the frame of the file that runs next. The patched runner scrolls
-// that frame into the window (patches/@remix-run%2Ftest@1.0.0.patch, PR #62),
-// so both lanes share one config in Playwright's default 1280 by 720 window.
+// Since @remix-run/test 1.1.0, the browser runner puts the frame of the file
+// that runs next first in its page, so it stays in the window (#116), and both
+// lanes share one config in Playwright's default 1280 by 720 window.
 describe('browser lanes', () => {
   it('runs the browser and end-to-end tests through the shared config', () => {
     let scripts = readJson('package.json').scripts as Record<string, string>

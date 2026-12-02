@@ -1,0 +1,9 @@
+{
+  "name": "lanes-shards",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:format": "node -e \"process.stdout.write('formatted\\n')\"",
+    "test:e2e": "node files.ts"
+  }
+}

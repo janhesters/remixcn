@@ -1,7 +1,8 @@
 # Checks every pull request and every push to main. It needs no secrets, only
 # reads the repository, publishes and deploys nothing, and runs on GitHub's
 # free hosted runners. scripts/check.ts plans and runs the lanes, the same
-# way `bun run check` does locally.
+# way `bun run check` does locally. The e2e lane runs in two shards per
+# browser. The CI job at the end is the one check branch protection requires.
 name: CI
 
 on:
@@ -39,8 +40,10 @@ jobs:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
       - run: bun install --frozen-lockfile
-      # Lists the built lanes as the matrix below. Lanes that aren't built yet
-      # show up as notices and in the run summary, never as passing jobs.
+      # Lists every lane as the matrix below, the e2e lane as two shards per
+      # browser with their files in the run summary. A lane that isn't built, a
+      # missing browser or a shard without files fails the plan, so the CI job
+      # never passes on a smaller matrix.
       - id: plan
         run: bun run check --plan
 
@@ -60,6 +63,7 @@ jobs:
     env:
       LANE: ${{ matrix.lane }}
       PROJECT: ${{ matrix.project }}
+      SHARD: ${{ matrix.shard }}
       DEADLINE: ${{ matrix.deadlineMinutes }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -112,7 +116,7 @@ jobs:
 
       - name: Run the lane
         timeout-minutes: ${{ matrix.testMinutes }}
-        run: bun run check "$LANE" ${PROJECT:+--project "$PROJECT"} ${DEADLINE:+--deadline-minutes "$DEADLINE"} --diagnostics .diagnostics
+        run: bun run check "$LANE" ${PROJECT:+--project "$PROJECT"} ${SHARD:+--shard "$SHARD"} ${DEADLINE:+--deadline-minutes "$DEADLINE"} --diagnostics .diagnostics
 
       # Diagnostics come from fixtures with invented data. They are uploaded
       # only after a check finds no credentials in them.
@@ -124,9 +128,30 @@ jobs:
         if: failure() && steps.scan.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: diagnostics-${{ matrix.lane }}-${{ matrix.project || matrix.node }}
+          # Each job's own name, with its shard, so every failed job keeps its diagnostics.
+          name: diagnostics-${{ matrix.artifact }}
           path: .diagnostics
           retention-days: 7
           if-no-files-found: ignore
           # The folder's name starts with a dot, which the action skips unless told.
           include-hidden-files: true
+
+  # The one check branch protection requires. It waits for the plan and every
+  # lane job, and passes only when both report success, so a failed, canceled
+  # or skipped job, or a failed plan, fails it. GitHub counts a skipped
+  # required job as passing, so it runs whatever happened before it.
+  ci:
+    name: CI
+    needs: [plan, lane]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require the plan and every lane job to pass
+        env:
+          PLAN: ${{ needs.plan.result }}
+          LANES: ${{ needs.lane.result }}
+        run: |
+          echo "The plan ended with: $PLAN. The lane jobs ended with: $LANES."
+          test "$PLAN" = success
+          test "$LANES" = success
