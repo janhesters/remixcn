@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/remix/schema/remix.json",
   "test": {
+    "setup": "./test/setup.ts",
     "exclude": ["**/node_modules/**", "**/dist/**", "test/fixtures/**"],
     "playwright": {
       "configFile": "./playwright.config.ts"
