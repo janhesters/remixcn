@@ -828,6 +828,28 @@
       "categories": ["authentication", "login"]
     },
     {
+      "name": "dashboard-01",
+      "type": "registry:block",
+      "title": "Dashboard 01",
+      "description": "A dashboard with sidebar, charts and data table.",
+      "registryDependencies": ["@remixcn/avatar", "@remixcn/badge", "@remixcn/button", "@remixcn/card", "@remixcn/chart", "@remixcn/civil-date", "@remixcn/data-table", "@remixcn/drawer", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/input", "@remixcn/label", "@remixcn/select", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/sonner", "@remixcn/styles", "@remixcn/tabs", "@remixcn/toggle-group", "@remixcn/use-mobile"],
+      "files": [
+        { "path": "registry/blocks/dashboard-01/page.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/page.tsx" },
+        { "path": "registry/blocks/dashboard-01/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/app-sidebar.tsx" },
+        { "path": "registry/blocks/dashboard-01/chart-area-interactive.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/chart-area-interactive.tsx" },
+        { "path": "registry/blocks/dashboard-01/data-table.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/data-table.tsx" },
+        { "path": "registry/blocks/dashboard-01/data.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/data.tsx" },
+        { "path": "registry/blocks/dashboard-01/icons.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/icons.tsx" },
+        { "path": "registry/blocks/dashboard-01/nav-documents.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/nav-documents.tsx" },
+        { "path": "registry/blocks/dashboard-01/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/nav-main.tsx" },
+        { "path": "registry/blocks/dashboard-01/nav-secondary.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/nav-secondary.tsx" },
+        { "path": "registry/blocks/dashboard-01/nav-user.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/nav-user.tsx" },
+        { "path": "registry/blocks/dashboard-01/section-cards.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/section-cards.tsx" },
+        { "path": "registry/blocks/dashboard-01/site-header.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/site-header.tsx" }
+      ],
+      "categories": ["dashboard"]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",

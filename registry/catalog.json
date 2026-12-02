@@ -2394,6 +2394,13 @@
         "description": "Sign-in pages: a card, two columns with a cover, a muted background, a card with an image, and an email-only form.",
         "upstreamBlocks": 5,
         "ticket": "#176"
+      },
+      {
+        "name": "dashboard",
+        "title": "Dashboard",
+        "description": "An app's dashboard: a sidebar, summary cards, an interactive chart and a data table you select, reorder and edit.",
+        "upstreamBlocks": 1,
+        "ticket": "#177"
       }
     ],
     "items": [
@@ -2963,6 +2970,62 @@
           "registry/blocks/login-05/page.tsx",
           "registry/blocks/login-05/icons.tsx",
           "registry/blocks/login-05/login-form.tsx"
+        ]
+      },
+      {
+        "name": "dashboard-01",
+        "title": "Dashboard 01",
+        "kind": "block",
+        "category": "dashboard",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/dashboard-01",
+        "docs": "https://ui.shadcn.com/blocks/dashboard#dashboard-01",
+        "dependsOn": [
+          "avatar",
+          "badge",
+          "button",
+          "card",
+          "chart",
+          "civil-date",
+          "data-table",
+          "drawer",
+          "dropdown-menu",
+          "icons",
+          "input",
+          "label",
+          "select",
+          "separator",
+          "sidebar",
+          "sonner",
+          "styles",
+          "tabs",
+          "toggle-group",
+          "use-mobile"
+        ],
+        "upstreamImports": [
+          "@dnd-kit/core",
+          "@dnd-kit/modifiers",
+          "@dnd-kit/sortable",
+          "@dnd-kit/utilities",
+          "@tanstack/react-table",
+          "icon-placeholder",
+          "react",
+          "recharts",
+          "sonner",
+          "zod"
+        ],
+        "files": [
+          "registry/blocks/dashboard-01/page.tsx",
+          "registry/blocks/dashboard-01/app-sidebar.tsx",
+          "registry/blocks/dashboard-01/chart-area-interactive.tsx",
+          "registry/blocks/dashboard-01/data-table.tsx",
+          "registry/blocks/dashboard-01/data.tsx",
+          "registry/blocks/dashboard-01/icons.tsx",
+          "registry/blocks/dashboard-01/nav-documents.tsx",
+          "registry/blocks/dashboard-01/nav-main.tsx",
+          "registry/blocks/dashboard-01/nav-secondary.tsx",
+          "registry/blocks/dashboard-01/nav-user.tsx",
+          "registry/blocks/dashboard-01/section-cards.tsx",
+          "registry/blocks/dashboard-01/site-header.tsx"
         ]
       }
     ]
