@@ -169,7 +169,7 @@ describe('the component pages', () => {
     await waitForText(heading(page), 'Installation')
     assert.equal(new URL(page.url()).hash, '#manual')
     let configuration = page.locator('#components-json').locator('..')
-    await waitForText(configuration, 'https://janhesters.github.io/remixcn/r/{name}.json')
+    await waitForText(configuration, 'https://remixcn.com/r/{name}.json')
     await waitForText(configuration, '"#remixcn/ui/*": "./app/ui/public/components/ui/*"')
   })
 
