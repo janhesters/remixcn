@@ -1,7 +1,9 @@
 // Serves the display and feedback examples the way a Remix app would: the
 // page through the render middleware, which resolves client entries, and the
 // stylesheet and browser modules through Remix's asset server. Forms post to
-// /echo, which shows what the server received. Run `bun run display-examples`.
+// /echo, which shows what the server received, and /typography?order=alone,
+// after-p or before-p shows the Typography article with the plain paragraph
+// example in that order. Run `bun run display-examples`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'
 
@@ -10,7 +12,8 @@ import { createRequestListener } from 'remix/node-fetch-server'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
-import { DisplayExamples, Echo } from './page.tsx'
+import { DisplayExamples, Echo, TypographyOrderPage, typographyOrders } from './page.tsx'
+import type { TypographyOrder } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 
@@ -32,6 +35,11 @@ export async function createDisplayExamples() {
 
   let router = createRouter({ middleware: [render({ assets })] })
   router.get('/', (context) => context.render(<DisplayExamples stylesheets={hrefs} script={script} />))
+  router.get('/typography', (context) => {
+    let order = context.url.searchParams.get('order') ?? 'alone'
+    if (!typographyOrders.includes(order as TypographyOrder)) return new Response('Unknown order', { status: 404 })
+    return context.render(<TypographyOrderPage stylesheets={hrefs} order={order as TypographyOrder} />)
+  })
   router.get(
     '/assets/*',
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
