@@ -28,6 +28,12 @@ describe("the site's machine-readable files", () => {
       }
     }
     assert.ok(text.includes(registryIndexUrl))
+    let aiElements = text.slice(text.indexOf('\n## AI Elements\n'), text.indexOf('\n## Get Started\n'))
+    assert.ok(
+      aiElements.startsWith(`\n## AI Elements\n\n- [AI Message](${canonicalUrl('docs/ai-elements/ai-message/')})`),
+    )
+    assert.ok(aiElements.includes(`Registry item: ${componentReference('ai-message').payload}`))
+    assert.equal(aiElements.split('\n').filter((line) => line.startsWith('- [')).length, 21)
     for (let line of text.split('\n').filter((candidate) => candidate.startsWith('- ['))) {
       assert.doesNotMatch(line, /\s{2}|\t/, 'each entry stays on one line')
     }
@@ -37,5 +43,7 @@ describe("the site's machine-readable files", () => {
     assert.deepEqual(entriesWithoutPages(pages), [])
     let withoutTable = pages.filter((page) => page.reference?.name !== 'table')
     assert.deepEqual(entriesWithoutPages(withoutTable), ['table'])
+    let withoutChat = pages.filter((page) => page.reference?.name !== 'chat')
+    assert.deepEqual(entriesWithoutPages(withoutChat), ['chat'])
   })
 })

@@ -24,10 +24,10 @@ describe('the pages', () => {
 describe('navigation', () => {
   let titles = (group: string) => navigation.find((entry) => entry.title === group)!.items.map((item) => item.title)
 
-  it("follows shadcn/ui's groups: the sections, the components, then the guides and the project only RemixCN has", () => {
+  it("follows shadcn/ui's groups: the sections, the components, AI Elements, then the guides and the project only RemixCN has", () => {
     assert.deepEqual(
       navigation.map((group) => group.title),
-      ['Sections', 'Components', 'Get Started', 'Project'],
+      ['Sections', 'Components', 'AI Elements', 'Get Started', 'Project'],
     )
   })
 
@@ -46,6 +46,7 @@ describe('navigation', () => {
     assert.deepEqual(titles('Sections'), [
       'Introduction',
       'Components',
+      'AI Elements',
       'Installation',
       'Theming',
       'CLI',
@@ -60,6 +61,18 @@ describe('navigation', () => {
     assert.deepEqual(
       components,
       components.toSorted((a, b) => a.localeCompare(b, 'en')),
+    )
+  })
+
+  it('lists the 21 AI Elements patterns in alphabetical order, with AI Message but not the base Message', () => {
+    let patterns = titles('AI Elements')
+    assert.equal(patterns.length, 21)
+    assert.ok(patterns.includes('AI Message'))
+    assert.ok(!patterns.includes('Message'), 'the base Message stays with the components')
+    assert.ok(titles('Components').includes('Message'))
+    assert.deepEqual(
+      patterns,
+      patterns.toSorted((a, b) => a.localeCompare(b, 'en')),
     )
   })
 
@@ -86,6 +99,10 @@ describe('crumbsFor', () => {
     assert.deepEqual(crumbsFor('docs/components/button/'), [
       { title: 'Docs', path: 'docs/' },
       { title: 'Components', path: 'docs/components/' },
+    ])
+    assert.deepEqual(crumbsFor('docs/ai-elements/plan/'), [
+      { title: 'Docs', path: 'docs/' },
+      { title: 'AI Elements', path: 'docs/ai-elements/' },
     ])
     assert.deepEqual(crumbsFor('docs/'), [])
     assert.deepEqual(crumbsFor(''), [])

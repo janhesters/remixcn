@@ -4,7 +4,7 @@
 // them beside the pages, with the registry at r/ and the components.json
 // schema at schema/components.json.
 import type { DocsPage } from './page.ts'
-import { catalogNames, componentReference } from './reference.ts'
+import { catalogNames, componentReference, patternNames } from './reference.ts'
 import { canonicalUrl, homepage, seoPhrase, siteName } from './site.ts'
 
 /** The files, by their path under the site's base path. */
@@ -69,8 +69,8 @@ ${sections.join('\n\n')}
 `
 }
 
-/** The catalog entries without a component page. The build fails while any is missing. */
+/** The catalog entries and AI Elements patterns without a reference page. The build fails while any is missing. */
 export function entriesWithoutPages(pages: readonly DocsPage[]): string[] {
   let documented = new Set(pages.flatMap((page) => (page.reference ? [page.reference.name] : [])))
-  return catalogNames.filter((name) => !documented.has(name))
+  return [...catalogNames, ...patternNames].filter((name) => !documented.has(name))
 }

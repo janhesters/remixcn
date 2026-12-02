@@ -184,10 +184,11 @@ const summaryStyles = css({
 const llmsUrl = new URL(catalogFiles.llms, homepage).href
 const sitemapUrl = new URL(catalogFiles.sitemap, homepage).href
 
-function ComponentList(_handle: Handle) {
+/** Reference pages as a grid of cards, each with its title and summary. */
+export function PageGrid(handle: Handle<{ pages: DocsPage[] }>) {
   return () => (
     <ul mix={gridStyles}>
-      {componentPages.map((component) => (
+      {handle.props.pages.map((component) => (
         <li key={component.path}>
           <a href={href(component.path)} mix={cardStyles}>
             <span mix={titleStyles}>{component.title}</span>
@@ -209,7 +210,7 @@ export const page: DocsPage = {
   Content: () => () => (
     <>
       <Section {...sections.components}>
-        <ComponentList />
+        <PageGrid pages={componentPages} />
       </Section>
       <Section {...sections.install}>
         <P>Add any component by its name. The command copies it with everything it needs into your app.</P>
@@ -234,8 +235,9 @@ export const page: DocsPage = {
             written against shadcn's Sonner. Its toasts look and behave as Toast's.
           </li>
           <li>
-            The AI Elements patterns get their pages in a later release. The ones that have shipped install already with{' '}
-            <Code>remixcn add</Code>.
+            The AI Elements patterns, such as Chat, Tool and Plan, are recipes built from these components. They have{' '}
+            <A to="docs/ai-elements/">pages of their own</A>. The base <A to="docs/components/message/">Message</A> is
+            here, and AI Elements' Message installs as <Code>ai-message</Code>.
           </li>
           <li>shadcn's Blocks, whole pages built from the components, aren't part of RemixCN.</li>
         </List>

@@ -286,6 +286,30 @@ describe('the site build', () => {
     assert.match(html, /npx remixcn add select field/)
   })
 
+  it('lists every AI Elements pattern on its index, credits its AI Elements page, and installs it from the built registry', () => {
+    let index = read('docs/ai-elements/index.html')
+    let patterns = pages.filter((page) => page.path.startsWith('docs/ai-elements/') && page.reference)
+    assert.equal(patterns.length, 21)
+    for (let page of patterns) {
+      assert.ok(index.includes(`href="${href(page.path)}"`), `the index links ${page.title}`)
+      let html = read(staticFilePath(href(page.path), basePath))
+      assert.match(html, /href="https:\/\/ui\.shadcn\.com\/docs\/ai-elements\/base\/[a-z-]+"/, page.title)
+      assert.match(
+        html,
+        /href="https:\/\/github\.com\/shadcn-ui\/ui\/blob\/[0-9a-f]{40}\/apps\/v4\/examples\/base\/[a-z-]+-demo\.tsx"/,
+      )
+      for (let name of page.reference!.installs) {
+        assert.ok(
+          files.includes(`${registryFolder}/${name}.json`),
+          `npx remixcn add ${name} finds no item in the build`,
+        )
+      }
+    }
+    let message = read('docs/ai-elements/ai-message/index.html')
+    assert.ok(message.includes('npx remixcn add ai-message'))
+    assert.ok(message.includes(`href="${href('docs/components/message/')}"`), 'AI Message links the base Message')
+  })
+
   it('lists the props a root shares with every shape, and says only of a part with an element that it forwards mix there', () => {
     let section = (html: string, id: string) => {
       let start = html.indexOf(`aria-labelledby="${id}"`)
