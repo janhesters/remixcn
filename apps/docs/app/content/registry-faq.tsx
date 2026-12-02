@@ -63,6 +63,7 @@ const resolutionErrors: Array<[installer: string, says: string, fix: string]> = 
 export const page: DocsPage = {
   path: 'docs/registry/faq/',
   title: 'Registry FAQ',
+  navTitle: 'FAQ',
   summary:
     'Answers about RemixCN registries: schemas, URL templates, dependency URLs, targets, license files, and the errors remixcn and shadcn give.',
   keywords: [

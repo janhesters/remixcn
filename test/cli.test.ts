@@ -27,6 +27,8 @@ import { after, before, describe, it } from 'remix/test'
 
 import { discoveryCommands, overwriteCommands, quickStart } from '../apps/docs/app/content/cli.tsx'
 import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
+import { snippets as typesetGuide } from '../apps/docs/app/content/typeset.tsx'
+import { skill, skillCommands } from '../apps/docs/app/skill.ts'
 import { packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
 import {
@@ -1242,6 +1244,60 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
+    'follows the RemixCN skill in a clean Remix 3 app: sets it up, finds, previews and installs Dialog, and builds a registry',
+    { timeout: 180_000 },
+    async () => {
+      assert.equal(skill.name, 'remixcn')
+      assert.match(skill.version, /^\d+\.\d+\.\d+$/)
+      let commands = cliCommands.map(({ name }) => name)
+      for (let command of skillCommands) {
+        assert.match(command, /^npx remixcn [a-z]+( |$)/, 'the skill may run only remixcn, as allowed-tools says')
+        assert.ok(commands.includes(command.split(' ')[2]!), `${command} names a remixcn command`)
+      }
+
+      let out = join(scratch, 'skill-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('skill', {}, workspace.url)
+        let author = join(scratch, 'skill-registry')
+        cpSync(fixture, author, { recursive: true })
+        let outputs: string[] = []
+        for (let command of skillCommands) {
+          let args = command.replace(/^npx remixcn /, '').split(' ')
+          // A registry author builds in their registry's folder; every other command runs in the app.
+          let result =
+            args[0] === 'build'
+              ? await runNode([bin, ...args], author)
+              : await runNode([bin, ...args, '--cwd', app], app)
+          assert.equal(result.status, 0, `${command}\n${result.stdout}${result.stderr}`)
+          outputs.push(result.stdout)
+        }
+
+        let ran = (command: string) => outputs[skillCommands.indexOf(command)]!
+        assert.match(ran('npx remixcn search --query dialog'), /\bdialog\b/)
+        assert.equal(JSON.parse(ran('npx remixcn view dialog'))[0].name, 'dialog')
+        assert.match(ran('npx remixcn add dialog --dry-run'), /Dry run: nothing was written\./)
+        assert.ok(existsSync(join(app, defaultDirectories.ui, 'dialog.tsx')))
+        assert.ok(existsSync(join(author, 'dist/r/button.json')))
+
+        mkdirSync(join(app, 'app/actions'), { recursive: true })
+        writeFileSync(
+          join(app, 'app/actions/render.tsx'),
+          "import { renderToString } from 'remix/component/server'\n\nimport { Dialog, DialogContent, DialogTitle, DialogTrigger } from '../ui/public/components/ui/dialog.tsx'\n\nprocess.stdout.write(\n  await renderToString(\n    <Dialog>\n      <DialogTrigger>Delete invoice</DialogTrigger>\n      <DialogContent>\n        <DialogTitle>Delete INV-2026-0001?</DialogTitle>\n      </DialogContent>\n    </Dialog>,\n  ),\n)\n",
+        )
+        typecheck(app)
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        assert.match(rendered.stdout, /<dialog\b[^>]*>[\s\S]*Delete INV-2026-0001\?/)
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
     'follows the installation guide with the workspace registry: only remix at runtime, a missing theme, a server-only render, a changed file and another Remix',
     { timeout: 120_000 },
     async () => {
@@ -1404,6 +1460,44 @@ describe('the packed remixcn executable', () => {
         assert.match(rendered.stdout, /lang="ar"/)
         assert.match(rendered.stdout, /<p>المجموع<\/p>.*<svg[^>]*>.*<p>Total<\/p>/s)
         assert.match(rendered.stdout, /<p class="[^"]+">Two invoices are due\.<\/p>/)
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
+    "follows the Typeset guide in a fresh app: its article compiles and renders with the recipe's styles",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'typeset-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('typeset', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        await remixcn(['add', 'typography', '--cwd', app])
+
+        let { article } = typesetGuide
+        mkdirSync(join(app, dirname(article.file)), { recursive: true })
+        writeFileSync(join(app, article.file), `${article.code}\n`)
+        writeFileSync(
+          join(app, 'app/actions/render-typeset.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { InvoiceHelp } from './invoice-help.tsx'",
+            '',
+            'process.stdout.write(await renderToString(<InvoiceHelp />))',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-typeset.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        assert.match(rendered.stdout, /<h1 class="[^"]+">Payment terms<\/h1>/)
+        assert.match(rendered.stdout, /<code class="[^"]+">INV-YYYY-0001<\/code>/)
       } finally {
         await workspace.close()
       }

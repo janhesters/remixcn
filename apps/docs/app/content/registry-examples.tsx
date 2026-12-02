@@ -44,6 +44,7 @@ const payload = builtFiles().get('button.json')!
 export const page: DocsPage = {
   path: 'docs/registry/examples/',
   title: 'Registry examples',
+  navTitle: 'Examples',
   summary:
     'Build a small registry with remixcn build: a Button that imports a helper, served from a local folder and installed into a Remix 3 app with remixcn or shadcn.',
   keywords: [

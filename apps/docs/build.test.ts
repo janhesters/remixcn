@@ -7,8 +7,9 @@ import { afterAll, beforeAll, describe, it } from 'remix/test'
 
 import { text } from '../../test/html.ts'
 import { allBlocks, blockCategories } from './app/blocks.ts'
-import { neighborsFor, pages, searchEntries } from './app/pages.ts'
+import { navigation, neighborsFor, pages, searchEntries } from './app/pages.ts'
 import type { SearchIndex } from './app/public/search-match.ts'
+import { skillText } from './app/skill.ts'
 import {
   basePath,
   canonicalUrl,
@@ -211,11 +212,38 @@ describe('the site build', () => {
     }
   })
 
-  it('links each docs page to the pages before and after it in the sidebar, by name, beside its title and below it', () => {
+  it('links the MCP guide from the Skills guide under the base path, and from no sidebar or Menu (C-3608), and Blocks only among the header links', () => {
+    let skills = read(staticFilePath(href('docs/skills/'), basePath))
+    let main = /<main\b[\s\S]*<\/main>/.exec(skills)?.[0] ?? ''
+    let learnMore = main.slice(main.indexOf('id="learn-more"'))
+    assert.match(learnMore, new RegExp(`<a\\s[^>]*?\\bhref="${href('docs/mcp/')}"[^>]*>MCP Server</a>`))
+    assert.ok(exists(href('docs/mcp/')))
+    for (let page of pages) {
+      let html = read(staticFilePath(href(page.path), basePath))
+      let navs = html.match(/<nav\b[^>]*\baria-label="Docs"[\s\S]*?<\/nav>/g) ?? []
+      assert.ok(navs.length > 0, `${href(page.path)} has no navigation`)
+      for (let nav of navs) {
+        assert.ok(!nav.includes(`href="${href('docs/mcp/')}"`), `${href(page.path)} lists the MCP guide`)
+        // The Menu starts with the header's links, Blocks among them; the sidebar has the header beside it.
+        let blocks = nav.split(`href="${href('blocks/')}"`).length - 1
+        assert.equal(blocks, nav.includes('data-docs-menu-nav') ? 1 : 0, `${href(page.path)} lists Blocks again`)
+      }
+    }
+    assert.ok(read('llms.txt').includes(`(${canonicalUrl('docs/mcp/')})`))
+  })
+
+  it('holds every page and Markdown file the RemixCN skill sends an assistant to', () => {
+    let urls = [...skillText.matchAll(/https:\/\/remixcn\.com\/[^\s`)]*/g)].map(([url]) => url.replace(/[.,]$/, ''))
+    assert.ok(urls.length > 5)
+    for (let url of urls) assert.ok(exists(basePath + url.slice(homepage.length)), `the skill links ${url}`)
+  })
+
+  it('links each docs page in the sidebar to the pages before and after it, by name, beside its title and below it', () => {
     let links = (html: string) =>
       [...html.matchAll(/<a\s[^>]*?\bhref="([^"]*)"[^>]*?\brel="(prev|next)"[^>]*>([\s\S]*?)<\/a>/g)].map(
         ([, link, rel, content]) => [rel, link, text(content!)],
       )
+    let listed = new Set(navigation.flatMap((group) => group.items.map((item) => item.href)))
     for (let page of pages.filter((page) => !page.landing)) {
       let html = read(staticFilePath(href(page.path), basePath))
       let { previous, next } = neighborsFor(href(page.path))
@@ -230,7 +258,8 @@ describe('the site build', () => {
       assert.ok(actions.includes(`href="${markdownHref(page.path)}"`), `${href(page.path)} links its Markdown file`)
       assert.ok(exists(markdownHref(page.path)), `${markdownHref(page.path)} is a file`)
       assert.deepEqual(links(footer), expected, `${href(page.path)} below the article`)
-      assert.ok(expected.length > 0)
+      // A page outside the sidebar, such as Blocks or the MCP guide, reads on its own.
+      assert.equal(expected.length > 0, listed.has(href(page.path)), href(page.path))
       for (let [, link] of expected) assert.ok(link!.startsWith(basePath) && exists(link!), `${link} is a page`)
     }
     let rels = (file: string) => links(read(file)).map(([rel]) => rel)
