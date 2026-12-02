@@ -1,0 +1,362 @@
+// RemixCN Sidebar 09: https://janhesters.github.io/remixcn/
+// Copyright (c) 2026 Jan Hesters. MIT License.
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
+import { css, on } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
+
+import type { IconProps } from '#remixcn/lib/icons.tsx'
+import { Label } from '#remixcn/ui/label.tsx'
+import {
+  getSidebarContext,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarHeader,
+  SidebarInput,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from '#remixcn/ui/sidebar.tsx'
+import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
+import { Switch } from '#remixcn/ui/switch.tsx'
+import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+
+import {
+  ArchiveIcon,
+  FileIcon,
+  InboxIcon,
+  SendIcon,
+  TerminalIcon,
+  TrashIcon,
+} from '#remixcn/components/blocks/sidebar-09/icons.tsx'
+import { NavUser } from '#remixcn/components/blocks/sidebar-09/nav-user.tsx'
+
+interface Folder {
+  title: string
+  icon: (handle: Handle<IconProps>) => () => RemixNode
+  /** The messages it holds, by their place in `mails`. */
+  mails: number[]
+}
+
+interface Mail {
+  name: string
+  email: string
+  subject: string
+  date: string
+  teaser: string
+  unread: boolean
+}
+
+// Sample data. A real app reads the folders and messages from its server.
+const data = {
+  user: { name: 'Alex Morgan', email: 'alex@example.com', initials: 'AM' },
+  folders: [
+    { title: 'Inbox', icon: InboxIcon, mails: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
+    { title: 'Drafts', icon: FileIcon, mails: [1, 6, 8] },
+    { title: 'Sent', icon: SendIcon, mails: [3, 5, 9, 2, 0] },
+    { title: 'Junk', icon: ArchiveIcon, mails: [7, 4] },
+    { title: 'Trash', icon: TrashIcon, mails: [2, 8, 5, 1] },
+  ] satisfies Folder[],
+  mails: [
+    {
+      name: 'William Smith',
+      email: 'williamsmith@example.com',
+      subject: 'Meeting Tomorrow',
+      date: '09:34 AM',
+      teaser:
+        'Hi team, just a reminder about our meeting tomorrow at 10 AM.\nPlease come prepared with your project updates.',
+      unread: true,
+    },
+    {
+      name: 'Alice Smith',
+      email: 'alicesmith@example.com',
+      subject: 'Re: Project Update',
+      date: 'Yesterday',
+      teaser:
+        "Thanks for the update. The progress looks great so far.\nLet's schedule a call to discuss the next steps.",
+      unread: true,
+    },
+    {
+      name: 'Bob Johnson',
+      email: 'bobjohnson@example.com',
+      subject: 'Weekend Plans',
+      date: '2 days ago',
+      teaser:
+        "Hey everyone! I'm thinking of organizing a team outing this weekend.\nWould you be interested in a hiking trip or a beach day?",
+      unread: false,
+    },
+    {
+      name: 'Emily Davis',
+      email: 'emilydavis@example.com',
+      subject: 'Re: Question about Budget',
+      date: '2 days ago',
+      teaser:
+        "I've reviewed the budget numbers you sent over.\nCan we set up a quick call to discuss some potential adjustments?",
+      unread: true,
+    },
+    {
+      name: 'Michael Wilson',
+      email: 'michaelwilson@example.com',
+      subject: 'Important Announcement',
+      date: '1 week ago',
+      teaser:
+        "Please join us for an all-hands meeting this Friday at 3 PM.\nWe have some exciting news to share about the company's future.",
+      unread: false,
+    },
+    {
+      name: 'Sarah Brown',
+      email: 'sarahbrown@example.com',
+      subject: 'Re: Feedback on Proposal',
+      date: '1 week ago',
+      teaser:
+        "Thank you for sending over the proposal. I've reviewed it and have some thoughts.\nCould we schedule a meeting to discuss my feedback in detail?",
+      unread: false,
+    },
+    {
+      name: 'David Lee',
+      email: 'davidlee@example.com',
+      subject: 'New Project Idea',
+      date: '1 week ago',
+      teaser:
+        "I've been brainstorming and came up with an interesting project concept.\nDo you have time this week to discuss its potential impact and feasibility?",
+      unread: true,
+    },
+    {
+      name: 'Olivia Wilson',
+      email: 'oliviawilson@example.com',
+      subject: 'Vacation Plans',
+      date: '1 week ago',
+      teaser:
+        "Just a heads up that I'll be taking a two-week vacation next month.\nI'll make sure all my projects are up to date before I leave.",
+      unread: false,
+    },
+    {
+      name: 'James Martin',
+      email: 'jamesmartin@example.com',
+      subject: 'Re: Conference Registration',
+      date: '1 week ago',
+      teaser:
+        "I've completed the registration for the upcoming tech conference.\nLet me know if you need any additional information from my end.",
+      unread: false,
+    },
+    {
+      name: 'Sophia White',
+      email: 'sophiawhite@example.com',
+      subject: 'Team Dinner',
+      date: '1 week ago',
+      teaser:
+        "To celebrate our recent project success, I'd like to organize a team dinner.\nAre you available next Friday evening? Please let me know your preferences.",
+      unread: true,
+    },
+  ] satisfies Mail[],
+}
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const wide = '@media (width >= 48rem)'
+
+const styles = {
+  // The two sidebars sit side by side inside the outer one, which clips the second while it's collapsed to icons.
+  pair: css({ display: 'flex', flex: '1 1 auto', minHeight: 0, overflow: 'hidden' }),
+  icons: css({
+    '--sidebar-width': 'calc(var(--sidebar-width-icon) + 1px)',
+    flexShrink: 0,
+    borderInlineEnd: '1px solid var(--sidebar-border)',
+  }),
+  // The column is as wide as an icon, so its rows are squares that clip their labels, as when a sidebar collapses to icons.
+  logo: css({ width: space(8), height: space(8), minHeight: 0, padding: 0, whiteSpace: 'nowrap' }),
+  folder: css({ width: space(8), height: space(8), minHeight: 0, padding: space(2), whiteSpace: 'nowrap' }),
+  mark: css({
+    display: 'flex',
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: space(8),
+    aspectRatio: '1',
+    borderRadius: 'var(--radius-lg)',
+    backgroundColor: 'var(--sidebar-primary)',
+    color: 'var(--sidebar-primary-foreground)',
+    '& > svg': { width: '1rem', height: '1rem' },
+  }),
+  company: css({
+    display: 'grid',
+    flex: '1 1 auto',
+    minWidth: 0,
+    textAlign: 'start',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 1.25,
+    '& > span': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+    '& > span:first-child': { fontWeight: 500 },
+    '& > span:last-child': { fontSize: 'var(--text-xs)' },
+  }),
+  list: css({ display: 'none', flex: '1 1 0', minWidth: 0, [wide]: { display: 'flex' } }),
+  listHeader: css({ gap: space(3.5), padding: space(4), borderBottom: '1px solid var(--sidebar-border)' }),
+  titleRow: css({ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }),
+  title: css({ margin: 0, color: 'var(--foreground)', fontSize: 'var(--text-base)', fontWeight: 500 }),
+  unreads: css({ display: 'flex', alignItems: 'center', gap: space(2), fontSize: 'var(--text-sm)' }),
+  mails: css({ paddingInline: 0 }),
+  mail: css({
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: space(2),
+    padding: space(4),
+    borderBottom: '1px solid var(--sidebar-border)',
+    color: 'inherit',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 1.25,
+    textDecoration: 'none',
+    whiteSpace: 'nowrap',
+    '&:last-child': { borderBottom: 0 },
+    '&:hover': { backgroundColor: 'var(--sidebar-accent)', color: 'var(--sidebar-accent-foreground)' },
+  }),
+  from: css({ display: 'flex', alignItems: 'center', gap: space(2), width: '100%' }),
+  date: css({ marginInlineStart: 'auto', fontSize: 'var(--text-xs)' }),
+  subject: css({ fontWeight: 500 }),
+  teaser: css({
+    display: '-webkit-box',
+    width: '100%',
+    overflow: 'hidden',
+    fontSize: 'var(--text-xs)',
+    whiteSpace: 'break-spaces',
+    WebkitBoxOrient: 'vertical',
+    WebkitLineClamp: 2,
+  }),
+  empty: css({ margin: 0, padding: space(4), color: 'var(--muted-foreground)', fontSize: 'var(--text-sm)' }),
+}
+
+/**
+ * An app's sidebar made of two: a column of folders that stays while the
+ * sidebar is collapsed to icons, and the open folder's messages, which a
+ * search and an unread switch filter. Choosing a folder expands the sidebar.
+ */
+export function AppSidebar(handle: Handle<SidebarProps>) {
+  let active: Folder = data.folders[0]!
+  let query = ''
+  let unreadOnly = false
+
+  return () => {
+    let sidebar = getSidebarContext(handle)
+    let words = query.trim().toLowerCase()
+    let mails = active.mails
+      .flatMap((index) => data.mails[index] ?? [])
+      .filter((mail) => !unreadOnly || mail.unread)
+      .filter((mail) => !words || `${mail.name} ${mail.subject} ${mail.teaser}`.toLowerCase().includes(words))
+
+    return (
+      <Sidebar collapsible="icon" {...handle.props}>
+        <div mix={styles.pair}>
+          <Sidebar collapsible="none" mix={styles.icons}>
+            <SidebarHeader>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton size="lg" href="#" mix={styles.logo}>
+                    <span mix={styles.mark}>
+                      <TerminalIcon />
+                    </span>
+                    <span mix={styles.company}>
+                      <span>Acme Inc</span>
+                      <span>Enterprise</span>
+                    </span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarHeader>
+            <SidebarContent>
+              <SidebarGroup>
+                <SidebarGroupContent>
+                  <SidebarMenu aria-label="Folders">
+                    {data.folders.map((folder) => (
+                      <SidebarMenuItem key={folder.title}>
+                        <Tooltip disabled={sidebar.isMobile}>
+                          <SidebarMenuButton
+                            isActive={folder === active}
+                            aria-current={folder === active ? 'true' : undefined}
+                            mix={[
+                              styles.folder,
+                              tooltipTrigger({ describe: false }),
+                              on('click', () => {
+                                active = folder
+                                handle.update()
+                                sidebar.setOpen(true)
+                              }),
+                            ]}
+                          >
+                            <folder.icon />
+                            <span>{folder.title}</span>
+                          </SidebarMenuButton>
+                          <TooltipContent side="right" align="center" aria-hidden="true">
+                            {folder.title}
+                          </TooltipContent>
+                        </Tooltip>
+                      </SidebarMenuItem>
+                    ))}
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </SidebarGroup>
+            </SidebarContent>
+            <SidebarFooter>
+              <NavUser user={data.user} />
+            </SidebarFooter>
+          </Sidebar>
+
+          <Sidebar collapsible="none" mix={styles.list}>
+            <SidebarHeader mix={styles.listHeader}>
+              <div mix={styles.titleRow}>
+                <h2 id="mail-folder" mix={styles.title}>
+                  {active.title}
+                </h2>
+                <Label mix={styles.unreads}>
+                  <span>Unreads</span>
+                  <Switch
+                    name="unread"
+                    checked={unreadOnly}
+                    mix={on('change', (event) => {
+                      unreadOnly = event.currentTarget.checked
+                      handle.update()
+                    })}
+                  />
+                </Label>
+              </div>
+              <form role="search" mix={on('submit', (event) => event.preventDefault())}>
+                <SidebarInput
+                  type="search"
+                  name="q"
+                  aria-label={`Search ${active.title}`}
+                  placeholder="Type to search..."
+                  value={query}
+                  mix={on('input', (event) => {
+                    query = event.currentTarget.value
+                    handle.update()
+                  })}
+                />
+              </form>
+            </SidebarHeader>
+            <SidebarContent>
+              <SidebarGroup mix={styles.mails}>
+                <SidebarGroupContent aria-labelledby="mail-folder" role="region">
+                  {mails.length ? (
+                    mails.map((mail) => (
+                      <a key={mail.email} href="#" mix={styles.mail}>
+                        <span mix={styles.from}>
+                          <span>{mail.name}</span>
+                          <span mix={styles.date}>{mail.date}</span>
+                        </span>
+                        <span mix={styles.subject}>{mail.subject}</span>
+                        <span mix={styles.teaser}>{mail.teaser}</span>
+                      </a>
+                    ))
+                  ) : (
+                    <p mix={styles.empty}>No messages match.</p>
+                  )}
+                </SidebarGroupContent>
+              </SidebarGroup>
+            </SidebarContent>
+          </Sidebar>
+        </div>
+      </Sidebar>
+    )
+  }
+}

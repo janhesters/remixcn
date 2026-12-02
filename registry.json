@@ -517,6 +517,253 @@
       "files": [{ "path": "registry/ui/sidebar.tsx", "type": "registry:ui", "target": "@ui/sidebar.tsx" }]
     },
     {
+      "name": "sidebar-01",
+      "type": "registry:block",
+      "title": "Sidebar 01",
+      "description": "A simple sidebar with navigation grouped by section.",
+      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/sidebar-01/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/page.tsx" },
+        { "path": "registry/blocks/sidebar-01/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-01/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/icons.tsx" },
+        { "path": "registry/blocks/sidebar-01/search-form.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/search-form.tsx" },
+        { "path": "registry/blocks/sidebar-01/version-switcher.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/version-switcher.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-02",
+      "type": "registry:block",
+      "title": "Sidebar 02",
+      "description": "A sidebar with collapsible sections.",
+      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/collapsible", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/sidebar-02/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-02/page.tsx" },
+        { "path": "registry/blocks/sidebar-02/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-02/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-02/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-02/icons.tsx" },
+        { "path": "registry/blocks/sidebar-02/search-form.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-02/search-form.tsx" },
+        { "path": "registry/blocks/sidebar-02/version-switcher.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-02/version-switcher.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-03",
+      "type": "registry:block",
+      "title": "Sidebar 03",
+      "description": "A sidebar with submenus.",
+      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar"],
+      "files": [
+        { "path": "registry/blocks/sidebar-03/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-03/page.tsx" },
+        { "path": "registry/blocks/sidebar-03/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-03/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-03/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-03/icons.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-04",
+      "type": "registry:block",
+      "title": "Sidebar 04",
+      "description": "A floating sidebar with submenus.",
+      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar"],
+      "files": [
+        { "path": "registry/blocks/sidebar-04/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-04/page.tsx" },
+        { "path": "registry/blocks/sidebar-04/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-04/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-04/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-04/icons.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-05",
+      "type": "registry:block",
+      "title": "Sidebar 05",
+      "description": "A sidebar with collapsible submenus.",
+      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/sidebar-05/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-05/page.tsx" },
+        { "path": "registry/blocks/sidebar-05/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-05/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-05/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-05/icons.tsx" },
+        { "path": "registry/blocks/sidebar-05/search-form.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-05/search-form.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-06",
+      "type": "registry:block",
+      "title": "Sidebar 06",
+      "description": "A sidebar with submenus as dropdowns.",
+      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/button", "@remixcn/card", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/sidebar-06/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-06/page.tsx" },
+        { "path": "registry/blocks/sidebar-06/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-06/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-06/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-06/icons.tsx" },
+        { "path": "registry/blocks/sidebar-06/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-06/nav-main.tsx" },
+        { "path": "registry/blocks/sidebar-06/sidebar-opt-in-form.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-06/sidebar-opt-in-form.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-07",
+      "type": "registry:block",
+      "title": "Sidebar 07",
+      "description": "A sidebar that collapses to icons.",
+      "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles", "@remixcn/tooltip"],
+      "files": [
+        { "path": "registry/blocks/sidebar-07/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/page.tsx" },
+        { "path": "registry/blocks/sidebar-07/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-07/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/icons.tsx" },
+        { "path": "registry/blocks/sidebar-07/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/nav-main.tsx" },
+        { "path": "registry/blocks/sidebar-07/nav-projects.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/nav-projects.tsx" },
+        { "path": "registry/blocks/sidebar-07/nav-user.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/nav-user.tsx" },
+        { "path": "registry/blocks/sidebar-07/team-switcher.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/team-switcher.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-08",
+      "type": "registry:block",
+      "title": "Sidebar 08",
+      "description": "An inset sidebar with secondary navigation.",
+      "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/sidebar-08/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/page.tsx" },
+        { "path": "registry/blocks/sidebar-08/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-08/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/icons.tsx" },
+        { "path": "registry/blocks/sidebar-08/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/nav-main.tsx" },
+        { "path": "registry/blocks/sidebar-08/nav-projects.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/nav-projects.tsx" },
+        { "path": "registry/blocks/sidebar-08/nav-secondary.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/nav-secondary.tsx" },
+        { "path": "registry/blocks/sidebar-08/nav-user.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/nav-user.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-09",
+      "type": "registry:block",
+      "title": "Sidebar 09",
+      "description": "Collapsible nested sidebars.",
+      "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/switch", "@remixcn/tooltip"],
+      "files": [
+        { "path": "registry/blocks/sidebar-09/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-09/page.tsx" },
+        { "path": "registry/blocks/sidebar-09/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-09/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-09/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-09/icons.tsx" },
+        { "path": "registry/blocks/sidebar-09/nav-user.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-09/nav-user.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-10",
+      "type": "registry:block",
+      "title": "Sidebar 10",
+      "description": "A sidebar in a popover.",
+      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/button", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/popover", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/sidebar-10/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/page.tsx" },
+        { "path": "registry/blocks/sidebar-10/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-10/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/icons.tsx" },
+        { "path": "registry/blocks/sidebar-10/nav-actions.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/nav-actions.tsx" },
+        { "path": "registry/blocks/sidebar-10/nav-favorites.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/nav-favorites.tsx" },
+        { "path": "registry/blocks/sidebar-10/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/nav-main.tsx" },
+        { "path": "registry/blocks/sidebar-10/nav-secondary.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/nav-secondary.tsx" },
+        { "path": "registry/blocks/sidebar-10/nav-workspaces.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/nav-workspaces.tsx" },
+        { "path": "registry/blocks/sidebar-10/team-switcher.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/team-switcher.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-11",
+      "type": "registry:block",
+      "title": "Sidebar 11",
+      "description": "A sidebar with a collapsible file tree.",
+      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/sidebar-11/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-11/page.tsx" },
+        { "path": "registry/blocks/sidebar-11/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-11/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-11/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-11/icons.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-12",
+      "type": "registry:block",
+      "title": "Sidebar 12",
+      "description": "A sidebar with a calendar.",
+      "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/calendar", "@remixcn/civil-date", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar"],
+      "files": [
+        { "path": "registry/blocks/sidebar-12/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/page.tsx" },
+        { "path": "registry/blocks/sidebar-12/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-12/calendars.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/calendars.tsx" },
+        { "path": "registry/blocks/sidebar-12/date-picker.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/date-picker.tsx" },
+        { "path": "registry/blocks/sidebar-12/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/icons.tsx" },
+        { "path": "registry/blocks/sidebar-12/nav-user.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/nav-user.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-13",
+      "type": "registry:block",
+      "title": "Sidebar 13",
+      "description": "A sidebar in a dialog.",
+      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/button", "@remixcn/dialog", "@remixcn/icons", "@remixcn/sidebar", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/sidebar-13/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-13/page.tsx" },
+        { "path": "registry/blocks/sidebar-13/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-13/icons.tsx" },
+        { "path": "registry/blocks/sidebar-13/settings-dialog.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-13/settings-dialog.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-14",
+      "type": "registry:block",
+      "title": "Sidebar 14",
+      "description": "A sidebar on the right.",
+      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/sidebar"],
+      "files": [
+        { "path": "registry/blocks/sidebar-14/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-14/page.tsx" },
+        { "path": "registry/blocks/sidebar-14/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-14/app-sidebar.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-15",
+      "type": "registry:block",
+      "title": "Sidebar 15",
+      "description": "A left and right sidebar.",
+      "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/calendar", "@remixcn/civil-date", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/sidebar-15/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/page.tsx" },
+        { "path": "registry/blocks/sidebar-15/calendars.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/calendars.tsx" },
+        { "path": "registry/blocks/sidebar-15/date-picker.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/date-picker.tsx" },
+        { "path": "registry/blocks/sidebar-15/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/icons.tsx" },
+        { "path": "registry/blocks/sidebar-15/nav-favorites.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/nav-favorites.tsx" },
+        { "path": "registry/blocks/sidebar-15/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/nav-main.tsx" },
+        { "path": "registry/blocks/sidebar-15/nav-secondary.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/nav-secondary.tsx" },
+        { "path": "registry/blocks/sidebar-15/nav-user.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/nav-user.tsx" },
+        { "path": "registry/blocks/sidebar-15/nav-workspaces.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/nav-workspaces.tsx" },
+        { "path": "registry/blocks/sidebar-15/sidebar-left.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/sidebar-left.tsx" },
+        { "path": "registry/blocks/sidebar-15/sidebar-right.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/sidebar-right.tsx" },
+        { "path": "registry/blocks/sidebar-15/team-switcher.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/team-switcher.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
+      "name": "sidebar-16",
+      "type": "registry:block",
+      "title": "Sidebar 16",
+      "description": "A sidebar with a sticky site header.",
+      "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/sidebar-16/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/page.tsx" },
+        { "path": "registry/blocks/sidebar-16/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/app-sidebar.tsx" },
+        { "path": "registry/blocks/sidebar-16/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/icons.tsx" },
+        { "path": "registry/blocks/sidebar-16/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/nav-main.tsx" },
+        { "path": "registry/blocks/sidebar-16/nav-projects.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/nav-projects.tsx" },
+        { "path": "registry/blocks/sidebar-16/nav-secondary.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/nav-secondary.tsx" },
+        { "path": "registry/blocks/sidebar-16/nav-user.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/nav-user.tsx" },
+        { "path": "registry/blocks/sidebar-16/search-form.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/search-form.tsx" },
+        { "path": "registry/blocks/sidebar-16/site-header.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/site-header.tsx" }
+      ],
+      "categories": ["sidebar", "dashboard"]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",

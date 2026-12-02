@@ -148,7 +148,7 @@
   "outOfScope": [
     {
       "name": "Blocks",
-      "reason": "Outside the first release (Jan's C-978 answer)."
+      "reason": "Outside the first release (Jan's C-978 answer). R-1205 brings blocks in category by category: the categories under blocks ship, and the rest stay out until their tickets land."
     }
   ],
   "entries": [
@@ -2374,6 +2374,470 @@
         "name": "table",
         "owner": "#21",
         "delivered": "#147"
+      }
+    ]
+  },
+  "blocks": {
+    "index": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/_registry.ts",
+    "note": "Blocks are whole layouts, such as a page with its sidebar, ported from the Base blocks at the shadcn commit. Each keeps its files in registry/blocks/<name>/, which install under the app's components directory in blocks/<name>/, so blocks never replace each other's files. A category lists every block its upstream category has once its ticket lands; the site shows the categories that ship.",
+    "categories": [
+      {
+        "name": "sidebar",
+        "title": "Sidebar",
+        "description": "Layouts built on Sidebar: documentation, app and inbox navigation, nested and right-hand sidebars, and a sidebar in a dialog.",
+        "upstreamBlocks": 16,
+        "ticket": "#175"
+      }
+    ],
+    "items": [
+      {
+        "name": "sidebar-01",
+        "title": "Sidebar 01",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-01",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-01",
+        "dependsOn": [
+          "breadcrumb",
+          "dropdown-menu",
+          "icons",
+          "label",
+          "separator",
+          "sidebar",
+          "styles"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-01/page.tsx",
+          "registry/blocks/sidebar-01/app-sidebar.tsx",
+          "registry/blocks/sidebar-01/icons.tsx",
+          "registry/blocks/sidebar-01/search-form.tsx",
+          "registry/blocks/sidebar-01/version-switcher.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-02",
+        "title": "Sidebar 02",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-02",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-02",
+        "dependsOn": [
+          "breadcrumb",
+          "collapsible",
+          "dropdown-menu",
+          "icons",
+          "label",
+          "separator",
+          "sidebar",
+          "styles"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-02/page.tsx",
+          "registry/blocks/sidebar-02/app-sidebar.tsx",
+          "registry/blocks/sidebar-02/icons.tsx",
+          "registry/blocks/sidebar-02/search-form.tsx",
+          "registry/blocks/sidebar-02/version-switcher.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-03",
+        "title": "Sidebar 03",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-03",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-03",
+        "dependsOn": [
+          "breadcrumb",
+          "icons",
+          "separator",
+          "sidebar"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-03/page.tsx",
+          "registry/blocks/sidebar-03/app-sidebar.tsx",
+          "registry/blocks/sidebar-03/icons.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-04",
+        "title": "Sidebar 04",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-04",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-04",
+        "dependsOn": [
+          "breadcrumb",
+          "icons",
+          "separator",
+          "sidebar"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-04/page.tsx",
+          "registry/blocks/sidebar-04/app-sidebar.tsx",
+          "registry/blocks/sidebar-04/icons.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-05",
+        "title": "Sidebar 05",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-05",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-05",
+        "dependsOn": [
+          "breadcrumb",
+          "icons",
+          "label",
+          "separator",
+          "sidebar",
+          "styles"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-05/page.tsx",
+          "registry/blocks/sidebar-05/app-sidebar.tsx",
+          "registry/blocks/sidebar-05/icons.tsx",
+          "registry/blocks/sidebar-05/search-form.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-06",
+        "title": "Sidebar 06",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-06",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-06",
+        "dependsOn": [
+          "breadcrumb",
+          "button",
+          "card",
+          "dropdown-menu",
+          "icons",
+          "separator",
+          "sidebar",
+          "styles"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-06/page.tsx",
+          "registry/blocks/sidebar-06/app-sidebar.tsx",
+          "registry/blocks/sidebar-06/icons.tsx",
+          "registry/blocks/sidebar-06/nav-main.tsx",
+          "registry/blocks/sidebar-06/sidebar-opt-in-form.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-07",
+        "title": "Sidebar 07",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-07",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-07",
+        "dependsOn": [
+          "avatar",
+          "breadcrumb",
+          "dropdown-menu",
+          "icons",
+          "separator",
+          "sidebar",
+          "styles",
+          "tooltip"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-07/page.tsx",
+          "registry/blocks/sidebar-07/app-sidebar.tsx",
+          "registry/blocks/sidebar-07/icons.tsx",
+          "registry/blocks/sidebar-07/nav-main.tsx",
+          "registry/blocks/sidebar-07/nav-projects.tsx",
+          "registry/blocks/sidebar-07/nav-user.tsx",
+          "registry/blocks/sidebar-07/team-switcher.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-08",
+        "title": "Sidebar 08",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-08",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-08",
+        "dependsOn": [
+          "avatar",
+          "breadcrumb",
+          "dropdown-menu",
+          "icons",
+          "separator",
+          "sidebar",
+          "styles"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-08/page.tsx",
+          "registry/blocks/sidebar-08/app-sidebar.tsx",
+          "registry/blocks/sidebar-08/icons.tsx",
+          "registry/blocks/sidebar-08/nav-main.tsx",
+          "registry/blocks/sidebar-08/nav-projects.tsx",
+          "registry/blocks/sidebar-08/nav-secondary.tsx",
+          "registry/blocks/sidebar-08/nav-user.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-09",
+        "title": "Sidebar 09",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-09",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-09",
+        "dependsOn": [
+          "avatar",
+          "breadcrumb",
+          "dropdown-menu",
+          "icons",
+          "label",
+          "separator",
+          "sidebar",
+          "switch",
+          "tooltip"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-09/page.tsx",
+          "registry/blocks/sidebar-09/app-sidebar.tsx",
+          "registry/blocks/sidebar-09/icons.tsx",
+          "registry/blocks/sidebar-09/nav-user.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-10",
+        "title": "Sidebar 10",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-10",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-10",
+        "dependsOn": [
+          "breadcrumb",
+          "button",
+          "dropdown-menu",
+          "icons",
+          "popover",
+          "separator",
+          "sidebar",
+          "styles"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-10/page.tsx",
+          "registry/blocks/sidebar-10/app-sidebar.tsx",
+          "registry/blocks/sidebar-10/icons.tsx",
+          "registry/blocks/sidebar-10/nav-actions.tsx",
+          "registry/blocks/sidebar-10/nav-favorites.tsx",
+          "registry/blocks/sidebar-10/nav-main.tsx",
+          "registry/blocks/sidebar-10/nav-secondary.tsx",
+          "registry/blocks/sidebar-10/nav-workspaces.tsx",
+          "registry/blocks/sidebar-10/team-switcher.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-11",
+        "title": "Sidebar 11",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-11",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-11",
+        "dependsOn": [
+          "breadcrumb",
+          "icons",
+          "separator",
+          "sidebar",
+          "styles"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-11/page.tsx",
+          "registry/blocks/sidebar-11/app-sidebar.tsx",
+          "registry/blocks/sidebar-11/icons.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-12",
+        "title": "Sidebar 12",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-12",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-12",
+        "dependsOn": [
+          "avatar",
+          "breadcrumb",
+          "calendar",
+          "civil-date",
+          "dropdown-menu",
+          "icons",
+          "separator",
+          "sidebar"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-12/page.tsx",
+          "registry/blocks/sidebar-12/app-sidebar.tsx",
+          "registry/blocks/sidebar-12/calendars.tsx",
+          "registry/blocks/sidebar-12/date-picker.tsx",
+          "registry/blocks/sidebar-12/icons.tsx",
+          "registry/blocks/sidebar-12/nav-user.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-13",
+        "title": "Sidebar 13",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-13",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-13",
+        "dependsOn": [
+          "breadcrumb",
+          "button",
+          "dialog",
+          "icons",
+          "sidebar",
+          "styles"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-13/page.tsx",
+          "registry/blocks/sidebar-13/icons.tsx",
+          "registry/blocks/sidebar-13/settings-dialog.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-14",
+        "title": "Sidebar 14",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-14",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-14",
+        "dependsOn": [
+          "breadcrumb",
+          "sidebar"
+        ],
+        "upstreamImports": [
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-14/page.tsx",
+          "registry/blocks/sidebar-14/app-sidebar.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-15",
+        "title": "Sidebar 15",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-15",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-15",
+        "dependsOn": [
+          "avatar",
+          "breadcrumb",
+          "calendar",
+          "civil-date",
+          "dropdown-menu",
+          "icons",
+          "separator",
+          "sidebar",
+          "styles"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-15/page.tsx",
+          "registry/blocks/sidebar-15/calendars.tsx",
+          "registry/blocks/sidebar-15/date-picker.tsx",
+          "registry/blocks/sidebar-15/icons.tsx",
+          "registry/blocks/sidebar-15/nav-favorites.tsx",
+          "registry/blocks/sidebar-15/nav-main.tsx",
+          "registry/blocks/sidebar-15/nav-secondary.tsx",
+          "registry/blocks/sidebar-15/nav-user.tsx",
+          "registry/blocks/sidebar-15/nav-workspaces.tsx",
+          "registry/blocks/sidebar-15/sidebar-left.tsx",
+          "registry/blocks/sidebar-15/sidebar-right.tsx",
+          "registry/blocks/sidebar-15/team-switcher.tsx"
+        ]
+      },
+      {
+        "name": "sidebar-16",
+        "title": "Sidebar 16",
+        "kind": "block",
+        "category": "sidebar",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/sidebar-16",
+        "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-16",
+        "dependsOn": [
+          "avatar",
+          "breadcrumb",
+          "dropdown-menu",
+          "icons",
+          "label",
+          "separator",
+          "sidebar",
+          "styles"
+        ],
+        "upstreamImports": [
+          "icon-placeholder",
+          "react"
+        ],
+        "files": [
+          "registry/blocks/sidebar-16/page.tsx",
+          "registry/blocks/sidebar-16/app-sidebar.tsx",
+          "registry/blocks/sidebar-16/icons.tsx",
+          "registry/blocks/sidebar-16/nav-main.tsx",
+          "registry/blocks/sidebar-16/nav-projects.tsx",
+          "registry/blocks/sidebar-16/nav-secondary.tsx",
+          "registry/blocks/sidebar-16/nav-user.tsx",
+          "registry/blocks/sidebar-16/search-form.tsx",
+          "registry/blocks/sidebar-16/site-header.tsx"
+        ]
       }
     ]
   }
