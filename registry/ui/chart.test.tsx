@@ -502,6 +502,19 @@ describe('BarChart on the server', () => {
     assert.ok(desktop[0].left > desktop[5].left, 'January on the right')
   })
 
+  it('keeps the series in their order within each category along a reversed axis, as Recharts does', async () => {
+    let html = await chart(
+      <BarChart data={visits}>
+        <XAxis dataKey="month" reversed />
+        <Bar dataKey="desktop" />
+        <Bar dataKey="mobile" />
+      </BarChart>,
+    )
+    let [desktop, mobile] = [bars(html, 'desktop'), bars(html, 'mobile')]
+    assert.ok(desktop[0].left > desktop[5].left, 'January on the right')
+    assert.ok(desktop[0].left < mobile[0].left, 'the first series on the left of its category')
+  })
+
   it('skips category labels that would overlap, keeping the last', async () => {
     let months = Array.from({ length: 24 }, (_, index) => ({ month: `Month number ${index + 1}`, desktop: index }))
     let html = await chart(
@@ -514,6 +527,26 @@ describe('BarChart on the server', () => {
     assert.match(labels, /Month number 24$/)
     assert.ok(!labels.includes('Month number 23'))
     assert.ok(labels.length > 0)
+  })
+
+  it('keeps at least minTickGap pixels between the labels it draws, as Recharts does', async () => {
+    let days = Array.from({ length: 30 }, (_, index) => ({ day: `Apr ${index + 1}`, desktop: index }))
+    let tickXs = (html: string) =>
+      [...html.matchAll(/<g data-slot="chart-tick"><text x="([\d.]+)"/g)].map((match) => Number(match[1]))
+    let labelsOf = (gap?: number) =>
+      chart(
+        <BarChart data={days}>
+          <XAxis dataKey="day" tickLine={false} minTickGap={gap} />
+          <Bar dataKey="desktop" />
+        </BarChart>,
+      )
+    let [packed, spaced] = await Promise.all([labelsOf(), labelsOf(32)])
+    let spacedXs = tickXs(spaced)
+    assert.ok(spacedXs.length < tickXs(packed).length, 'fewer labels with the wider gap')
+    assert.match(text(spaced.slice(spaced.indexOf('<g data-slot="chart-x-axis"'))), /Apr 30/)
+    for (let index = 1; index < spacedXs.length; index++) {
+      assert.ok(spacedXs[index]! - spacedXs[index - 1]! > 32, `labels ${index - 1} and ${index} keep the gap`)
+    }
   })
 
   it('gives each chart its own ids, so several on a page keep their descriptions apart', async () => {
