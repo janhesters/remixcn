@@ -53,7 +53,7 @@ function normalize(text: string) {
 
 function startsAWord(text: string, query: string) {
   for (let index = text.indexOf(query, 1); index > 0; index = text.indexOf(query, index + 1)) {
-    if (!wordCharRe.test(text[index - 1])) return true
+    if (!wordCharRe.test(text.charAt(index - 1))) return true
   }
   return false
 }
@@ -769,7 +769,7 @@ export function CommandInput(handle: Handle<CommandInputProps>) {
     let start = current ? navigation.indexOf(current) : -1
     for (let index = start + step; index >= 0 && index < navigation.length; index += step) {
       let record = navigation[index]
-      if (record.group === current?.group || record.disabled) continue
+      if (!record || record.group === current?.group || record.disabled) continue
       // The first enabled item of that group.
       let target = navigation.find((other) => other.group === record.group && !other.disabled) ?? record
       event.preventDefault()
@@ -783,7 +783,8 @@ export function CommandInput(handle: Handle<CommandInputProps>) {
       { orientation: 'vertical', loop: command.loop },
     )
     event.preventDefault()
-    if (next !== undefined && next !== start) command.highlight(navigation[next])
+    let target = next === undefined || next === start ? undefined : navigation[next]
+    if (target) command.highlight(target)
   }
 
   let keys = on<HTMLInputElement, 'keydown'>('keydown', (event) => {

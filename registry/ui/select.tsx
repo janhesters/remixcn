@@ -740,7 +740,7 @@ export function Select<Value extends string = string>(handle: Handle<SelectProps
       )
       if (index === -1) return true
       let record = list[index]
-      if (!handle.props.multiple) commit([record.value], 'list-navigation', event, true)
+      if (record && !handle.props.multiple) commit([record.value], 'list-navigation', event, true)
       return true
     },
     highlight(record, options = {}) {
@@ -1175,12 +1175,13 @@ export function SelectValue(handle: Handle<SelectValueProps>) {
     let { placeholder, children, mix, ...props } = handle.props
     api.placeholder = placeholder
     let values = api.values
-    let empty = values.length === 0
+    let [first] = values
+    let empty = first === undefined
     let content: RemixNode
-    if (typeof children === 'function') content = children(api.multiple ? [...values] : (values[0] ?? null))
+    if (typeof children === 'function') content = children(api.multiple ? [...values] : (first ?? null))
     else if (children !== undefined) content = children
-    else if (empty) content = placeholder ?? api.nullContent()
-    else if (!api.multiple) content = api.contentFor(values[0])
+    else if (first === undefined) content = placeholder ?? api.nullContent()
+    else if (!api.multiple) content = api.contentFor(first)
     else
       content = values.flatMap((value, index) =>
         index === 0 ? [api.contentFor(value)] : [', ', api.contentFor(value)],
@@ -1344,7 +1345,7 @@ function alignWithTrigger(popup: HTMLElement, options: ItemAlignedOptions): (() 
       ['margin', '0px'],
       ['max-height', 'none'],
       ['--anchor-width', `${triggerRect.width}px`],
-    ]) {
+    ] as const) {
       set(property, value)
     }
     list.scrollTop = 0

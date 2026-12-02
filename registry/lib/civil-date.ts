@@ -35,7 +35,7 @@ const monthLengths = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 
 /** The number of days in a month, 1 to 12, of a year. */
 export function daysInMonth(year: number, month: number): number {
-  return month === 2 && isLeapYear(year) ? 29 : monthLengths[month - 1]
+  return month === 2 && isLeapYear(year) ? 29 : (monthLengths[month - 1] ?? Number.NaN)
 }
 
 const pattern = /^(\d{4})-(\d{2})-(\d{2})$/

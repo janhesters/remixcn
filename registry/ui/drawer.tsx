@@ -94,6 +94,13 @@ export function resolveSnapPoints(
   return kept
 }
 
+/** How far an offset sits from the first snap point toward the second, from 0 to 1. */
+function snapProgress(offsets: readonly number[], offset: number) {
+  let [first, second] = offsets
+  if (first === undefined || second === undefined) return 0
+  return clamp((offset - first) / (second - first), 0, 1)
+}
+
 function closestIndex(values: readonly number[], target: number) {
   let closest = -1
   let distance = Infinity
@@ -213,12 +220,13 @@ export function decideSwipeRelease({
     let offsets = ordered.map((point) => point.offset)
     let current = closestIndex(offsets, activeOffset)
     let point = ordered[closestIndex(offsets, target)]
+    if (!point) return { type: 'rest' }
     let at = target
     if (direction !== 0 && Math.sign(speed) === direction && Math.abs(speed) >= SNAP_VELOCITY_THRESHOLD) {
       let next = clamp(current + direction, 0, ordered.length - 1)
       if (next === current && direction > 0) return close(point)
       let adjacent = ordered[next]
-      if (next !== current && (direction > 0 ? target < adjacent.offset : target > adjacent.offset)) {
+      if (adjacent && next !== current && (direction > 0 ? target < adjacent.offset : target > adjacent.offset)) {
         point = adjacent
         at = adjacent.offset
       }
@@ -233,6 +241,7 @@ export function decideSwipeRelease({
         target,
       )
     ]
+  if (!closest) return { type: 'rest' }
   if (speed >= FAST_SWIPE_VELOCITY && delta > 0) return close(closest)
   return settle(closest, target)
 }
@@ -926,7 +935,7 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
     function restingProgress() {
       if (!snapping() || points.length < 2) return 0
       let offsets = points.map((point) => point.offset).sort((a, b) => a - b)
-      return clamp((activeOffset - offsets[0]) / (offsets[1] - offsets[0]), 0, 1)
+      return snapProgress(offsets, activeOffset)
     }
 
     function measure() {
@@ -1200,7 +1209,7 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
       if (snapping() && points.length >= 2) {
         let offsets = points.map((point) => point.offset).sort((a, b) => a - b)
         let offset = clamp(current.baseOffset + delta, 0, measures.popupHeight)
-        progress = clamp((offset - offsets[0]) / (offsets[1] - offsets[0]), 0, 1)
+        progress = snapProgress(offsets, offset)
       } else {
         progress = current.size > 0 ? Math.max(0, delta) / current.size : 0
       }

@@ -111,7 +111,7 @@ export function isChartColor(value: string): boolean {
     if (token === ')') {
       depth--
       if (depth < 0) return false
-    } else if (colorFunctions.has(name.toLowerCase())) depth++
+    } else if (name !== undefined && colorFunctions.has(name.toLowerCase())) depth++
     else return false
   }
   return depth === 0
@@ -228,6 +228,16 @@ function n(value: number) {
 export type CurveType = 'linear' | 'monotone' | 'natural' | 'step'
 export type Point = readonly [x: number, y: number]
 
+/** The number at `index`, or NaN past the list's ends, as arithmetic on a missing value gives. */
+function at(values: readonly number[], index: number): number {
+  return values[index] ?? Number.NaN
+}
+
+/** The point at `index`, or a point of NaNs past the list's ends. */
+function pointAt(points: readonly Point[], index: number): Point {
+  return points[index] ?? [Number.NaN, Number.NaN]
+}
+
 function sign(value: number) {
   return value < 0 ? -1 : 1
 }
@@ -235,17 +245,17 @@ function sign(value: number) {
 /** Tangents that keep a curve monotone between points, after Steffen (1990). */
 function monotoneTangents(points: readonly Point[]) {
   let count = points.length
-  let widths = points.slice(1).map(([x], index) => x - points[index][0])
-  let slopes = points.slice(1).map(([, y], index) => (y - points[index][1]) / widths[index])
+  let widths = points.slice(1).map(([x], index) => x - pointAt(points, index)[0])
+  let slopes = points.slice(1).map(([, y], index) => (y - pointAt(points, index)[1]) / at(widths, index))
   let tangents = Array.from({ length: count }, () => 0)
   for (let index = 1; index < count - 1; index++) {
-    let [s0, s1] = [slopes[index - 1], slopes[index]]
-    let [h0, h1] = [widths[index - 1], widths[index]]
+    let [s0, s1] = [at(slopes, index - 1), at(slopes, index)]
+    let [h0, h1] = [at(widths, index - 1), at(widths, index)]
     let p = (s0 * h1 + s1 * h0) / (h0 + h1)
     tangents[index] = (sign(s0) + sign(s1)) * Math.min(Math.abs(s0), Math.abs(s1), 0.5 * Math.abs(p)) || 0
   }
-  tangents[0] = (3 * slopes[0] - tangents[1]) / 2
-  tangents[count - 1] = (3 * slopes[count - 2] - tangents[count - 2]) / 2
+  tangents[0] = (3 * at(slopes, 0) - at(tangents, 1)) / 2
+  tangents[count - 1] = (3 * at(slopes, count - 2) - at(tangents, count - 2)) / 2
   return tangents
 }
 
@@ -254,23 +264,26 @@ function naturalControls(values: readonly number[]) {
   let segments = values.length - 1
   let lower = Array.from({ length: segments }, () => 1)
   let diagonal = Array.from({ length: segments }, () => 4)
-  let right = values.slice(0, segments).map((value, index) => 4 * value + 2 * values[index + 1])
+  let right = values.slice(0, segments).map((value, index) => 4 * value + 2 * at(values, index + 1))
   diagonal[0] = 2
-  right[0] = values[0] + 2 * values[1]
+  right[0] = at(values, 0) + 2 * at(values, 1)
   lower[segments - 1] = 2
   diagonal[segments - 1] = 7
-  right[segments - 1] = 8 * values[segments - 1] + values[segments]
+  right[segments - 1] = 8 * at(values, segments - 1) + at(values, segments)
   // Thomas algorithm for the tridiagonal system, with ones above the diagonal.
   for (let index = 1; index < segments; index++) {
-    let factor = lower[index] / diagonal[index - 1]
-    diagonal[index] -= factor
-    right[index] -= factor * right[index - 1]
+    let factor = at(lower, index) / at(diagonal, index - 1)
+    diagonal[index] = at(diagonal, index) - factor
+    right[index] = at(right, index) - factor * at(right, index - 1)
   }
   let first = Array.from({ length: segments }, () => 0)
-  first[segments - 1] = right[segments - 1] / diagonal[segments - 1]
-  for (let index = segments - 2; index >= 0; index--) first[index] = (right[index] - first[index + 1]) / diagonal[index]
+  first[segments - 1] = at(right, segments - 1) / at(diagonal, segments - 1)
+  for (let index = segments - 2; index >= 0; index--)
+    first[index] = (at(right, index) - at(first, index + 1)) / at(diagonal, index)
   let second = first.map((_, index) =>
-    index < segments - 1 ? 2 * values[index + 1] - first[index + 1] : (values[segments] + first[segments - 1]) / 2,
+    index < segments - 1
+      ? 2 * at(values, index + 1) - at(first, index + 1)
+      : (at(values, segments) + at(first, segments - 1)) / 2,
   )
   return [first, second] as const
 }
@@ -290,18 +303,18 @@ export function curvePath(
   curve: CurveType = 'linear',
   options: { move?: boolean } = {},
 ): string {
-  if (points.length === 0) return ''
-  let start = `${options.move === false ? 'L' : 'M'}${joinPoint(points[0])}`
-  if (points.length === 1) return start
-  let rest = points.slice(1)
-  let distinct = rest.every(([x], index) => x !== points[index][0])
+  let [head, ...rest] = points
+  if (head === undefined) return ''
+  let start = `${options.move === false ? 'L' : 'M'}${joinPoint(head)}`
+  if (rest.length === 0) return start
+  let distinct = rest.every(([x], index) => x !== pointAt(points, index)[0])
 
   if (curve === 'step') {
     return (
       start +
       rest
         .map(([x, y], index) => {
-          let middle = (points[index][0] + x) / 2
+          let middle = (pointAt(points, index)[0] + x) / 2
           return `H${n(middle)}V${n(y)}H${n(x)}`
         })
         .join('')
@@ -315,9 +328,9 @@ export function curvePath(
       start +
       rest
         .map(([x, y], index) => {
-          let [x0, y0] = points[index]
+          let [x0, y0] = pointAt(points, index)
           let third = (x - x0) / 3
-          return `C${n(x0 + third)},${n(y0 + third * tangents[index])} ${n(x - third)},${n(y - third * tangents[index + 1])} ${joinPoint([x, y])}`
+          return `C${n(x0 + third)},${n(y0 + third * at(tangents, index))} ${n(x - third)},${n(y - third * at(tangents, index + 1))} ${joinPoint([x, y])}`
         })
         .join('')
     )
@@ -329,7 +342,7 @@ export function curvePath(
     rest
       .map(
         (point, index) =>
-          `C${n(firstX[index])},${n(firstY[index])} ${n(secondX[index])},${n(secondY[index])} ${joinPoint(point)}`,
+          `C${n(at(firstX, index))},${n(at(firstY, index))} ${n(at(secondX, index))},${n(at(secondY, index))} ${joinPoint(point)}`,
       )
       .join('')
   )
@@ -337,11 +350,15 @@ export function curvePath(
 
 /** Splits points at the gaps of missing values, so a line or area breaks there instead of joining across. */
 function segments<T>(items: readonly (T | null)[]): T[][] {
-  let result: T[][] = [[]]
+  let result: T[][] = []
+  let current: T[] = []
   for (let item of items) {
-    if (item === null) result.push([])
-    else result[result.length - 1].push(item)
+    if (item === null) {
+      result.push(current)
+      current = []
+    } else current.push(item)
   }
+  result.push(current)
   return result.filter((segment) => segment.length > 0)
 }
 
@@ -413,20 +430,25 @@ function inTriangle([x, y]: Point, [ax, ay]: Point, [bx, by]: Point, [cx, cy]: P
 function isOnWayTo(point: Point, from: Point, box: { left: number; top: number; right: number; bottom: number }) {
   let [x, y] = point
   if (x >= box.left && x <= box.right && y >= box.top && y <= box.bottom) return true
-  let corners: Point[] = [
-    [box.left, box.top],
-    [box.right, box.top],
-    [box.right, box.bottom],
-    [box.left, box.bottom],
+  let topLeft: Point = [box.left, box.top]
+  let topRight: Point = [box.right, box.top]
+  let bottomRight: Point = [box.right, box.bottom]
+  let bottomLeft: Point = [box.left, box.bottom]
+  let edges: [Point, Point][] = [
+    [topLeft, topRight],
+    [topRight, bottomRight],
+    [bottomRight, bottomLeft],
+    [bottomLeft, topLeft],
   ]
-  return corners.some((corner, index) => inTriangle(point, from, corner, corners[(index + 1) % 4]))
+  return edges.some(([corner, next]) => inTriangle(point, from, corner, next))
 }
 
 type Corners = [topLeft: number, topRight: number, bottomRight: number, bottomLeft: number]
 
 function roundedRect(x: number, y: number, width: number, height: number, [tl, tr, br, bl]: Corners) {
   let max = Math.min(width, height) / 2
-  let [a, b, c, d] = [tl, tr, br, bl].map((radius) => Math.max(0, Math.min(radius, max)))
+  let clamp = (radius: number) => Math.max(0, Math.min(radius, max))
+  let [a, b, c, d] = [clamp(tl), clamp(tr), clamp(br), clamp(bl)]
   if (a + b + c + d === 0) return `M${n(x)},${n(y)}H${n(x + width)}V${n(y + height)}H${n(x)}Z`
   let arc = (radius: number, toX: number, toY: number) => `A${n(radius)},${n(radius)} 0 0 1 ${n(toX)},${n(toY)}`
   return (
@@ -543,7 +565,7 @@ function configFor(config: ChartConfig, payload: unknown, key: string) {
 /** The text of a category, through its config label when it has one. */
 function categoryText(config: ChartConfig, value: unknown) {
   let text = value === undefined || value === null ? '' : String(value)
-  return (Object.hasOwn(config, text) ? config[text].label : undefined) ?? text
+  return (Object.hasOwn(config, text) ? config[text]?.label : undefined) ?? text
 }
 
 function itemLabel(config: ChartConfig, item: ChartPayloadItem, nameKey?: string) {
@@ -870,8 +892,8 @@ function visibleTicks(positions: number[], widths: number[], interval: XAxisProp
   let shown = positions.map(() => false)
   let kept: number | undefined
   for (let index of order) {
-    let room = kept === undefined ? 0 : (widths[index] + widths[kept]) / 2 + 4
-    if (kept === undefined || Math.abs(positions[index] - positions[kept]) >= room) {
+    let room = kept === undefined ? 0 : (at(widths, index) + at(widths, kept)) / 2 + 4
+    if (kept === undefined || Math.abs(at(positions, index) - at(positions, kept)) >= room) {
       shown[index] = true
       kept = index
     }
@@ -1080,7 +1102,7 @@ export function Bar(handle: Handle<BarProps>) {
         {label &&
           series.bars.map((bar, index) => {
             let value = series.values[index]
-            if (!bar || value === null) return null
+            if (!bar || value === null || value === undefined) return null
             let inside = labelOptions.position === 'inside'
             let y = bar.negative ? bar.y + bar.height + (inside ? -6 : 6) : bar.y + (inside ? 6 : -6)
             return (
@@ -1444,10 +1466,10 @@ export function ChartTooltipContent(handle: Handle<ChartTooltipContentProps>) {
       mix,
       ...props
     } = handle.props
-    if (!active || payload.length === 0) return null
+    let [first] = payload
+    if (!active || first === undefined) return null
     let swatchColor = color === undefined ? undefined : checkColor(color, 'The tooltip color')
 
-    let [first] = payload
     let key = labelKey ?? first.dataKey ?? first.name ?? 'value'
     let labelText =
       !labelKey && typeof label === 'string' ? categoryText(config, label) : configFor(config, first, key)?.label
@@ -1821,29 +1843,29 @@ function layoutCartesian({ type, props, parts, config, format, size, activeIndex
   let xKey = xAxis.dataKey
 
   // Values, stacked where series share a stack id: positive values up from zero, negative ones down.
-  let values = seriesProps.map((series) => data.map((row, index) => readValue(row, series.dataKey, index)))
-  let ranges = seriesProps.map((): ([number, number] | null)[] => [])
   let stacks = new Map<string, { up: number[]; down: number[] }>()
-  seriesProps.forEach((series, seriesIndex) => {
+  let columns = seriesProps.map((series) => {
+    let values = data.map((row, index) => readValue(row, series.dataKey, index))
     let stack = series.stackId === undefined ? undefined : stacks.get(series.stackId)
     if (series.stackId !== undefined && !stack) {
       stack = { up: data.map(() => 0), down: data.map(() => 0) }
       stacks.set(series.stackId, stack)
     }
-    ranges[seriesIndex] = values[seriesIndex].map((value, row) => {
+    let ranges = values.map((value, row): [number, number] | null => {
       if (value === null) return null
       if (!stack) return [0, value]
       let side = value >= 0 ? stack.up : stack.down
-      let base = side[row]
+      let base = side[row] ?? 0
       side[row] = base + value
       return [base, base + value]
     })
+    return { props: series, values, ranges }
   })
-  let extent = ranges.flat().flatMap((range) => range ?? [])
+  let extent = columns.flatMap(({ ranges }) => ranges).flatMap((range) => range ?? [])
   let ticks = yAxis?.domain
     ? spacedTicks(yAxis.domain, yAxis.tickCount ?? 5)
     : niceTicks(Math.min(0, ...extent), Math.max(0, ...extent), yAxis?.tickCount ?? 5)
-  let domain: [number, number] = yAxis?.domain ?? [ticks[0], ticks[ticks.length - 1]]
+  let domain: [number, number] = yAxis?.domain ?? [at(ticks, 0), at(ticks, ticks.length - 1)]
 
   // Room for the axes.
   let yLabelWidth = Math.max(
@@ -1903,7 +1925,7 @@ function layoutCartesian({ type, props, parts, config, format, size, activeIndex
     barWidth = inner / slots.length
   }
 
-  let series: SeriesModel[] = seriesProps.map((props, seriesIndex) => {
+  let series: SeriesModel[] = columns.map(({ props, values, ranges }, seriesIndex) => {
     let color = seriesColor(
       props.dataKey,
       seriesIndex,
@@ -1915,15 +1937,17 @@ function layoutCartesian({ type, props, parts, config, format, size, activeIndex
       key: props.dataKey,
       kind: props.kind,
       color,
-      values: values[seriesIndex],
-      points: ranges[seriesIndex].map((range, index) =>
-        range ? { x: categories[index].x, y: y(range[1]), y0: y(range[0]) } : null,
-      ),
-      bars: ranges[seriesIndex].map((range, index) => {
-        if (!range || props.kind !== 'bar') return null
+      values,
+      points: ranges.map((range, index) => {
+        let category = categories[index]
+        return range && category ? { x: category.x, y: y(range[1]), y0: y(range[0]) } : null
+      }),
+      bars: ranges.map((range, index) => {
+        let category = categories[index]
+        if (!range || !category || props.kind !== 'bar') return null
         let [top, bottom] = [y(range[1]), y(range[0])]
         return {
-          x: categories[index].start + gapAtSide + slotOrder * (barWidth + barGap),
+          x: category.start + gapAtSide + slotOrder * (barWidth + barGap),
           y: Math.min(top, bottom),
           width: barWidth,
           height: Math.abs(bottom - top),
@@ -1966,14 +1990,16 @@ function layoutPolar({ type, props, parts, config, size, activeIndex }: LayoutIn
     let nameKey = pie.nameKey ?? 'name'
     let [innerRadius, outerRadius, radiusScale] = ringRadii(pie.innerRadius, pie.outerRadius, maxRadius, [0, 0.8])
     let { startAngle = 0, endAngle = 360, paddingAngle = 0 } = pie
-    let values = data.map((row, index) => {
+    let rows = data.map((row, index) => {
       let value = readValue(row, dataKey, index)
       checkNonNegative(value, dataKey, index, 'A pie chart')
-      return value
+      return { row, value }
     })
+    let values = rows.map(({ value }) => value)
     // Shares of the values over the largest one, whose sum can't overflow as the values' own can.
     let largest = Math.max(0, ...values.map((value) => value ?? 0))
-    let scaled = values.map((value) => (value !== null && largest > 0 ? value / largest : 0))
+    let scale = (value: number | null) => (value !== null && largest > 0 ? value / largest : 0)
+    let scaled = values.map(scale)
     let total = scaled.reduce((sum, value) => sum + value, 0)
     let drawn = scaled.filter((value) => value > 0).length
     let direction = Math.sign(endAngle - startAngle) || 1
@@ -1981,9 +2007,8 @@ function layoutPolar({ type, props, parts, config, size, activeIndex }: LayoutIn
     let padding = drawn > 1 ? Math.min(paddingAngle, fullSpan / drawn) : 0
     let span = Math.max(0, fullSpan - (fullSpan >= 360 ? drawn : drawn - 1) * padding)
     let angle = startAngle
-    let sectors = data.map((row, index): SectorModel => {
-      let value = values[index]
-      let share = total > 0 ? (scaled[index] / total) * span : 0
+    let sectors = rows.map(({ row, value }, index): SectorModel => {
+      let share = total > 0 ? (scale(value) / total) * span : 0
       let start = angle
       let end = angle + share * direction
       if (share > 0) angle = end + padding * direction
@@ -2011,26 +2036,28 @@ function layoutPolar({ type, props, parts, config, size, activeIndex }: LayoutIn
     let [innerRadius, outerRadius, radiusScale] = ringRadii(props.innerRadius, props.outerRadius, maxRadius, [0, 0.8])
     let { startAngle = 90, endAngle = -270 } = props
     let count = data.length
+    let spokeAngle = (index: number) => startAngle + ((endAngle - startAngle) * index) / Math.max(count, 1)
     let spokes = data.map((row, index) => ({
       index,
-      angle: startAngle + ((endAngle - startAngle) * index) / Math.max(count, 1),
+      angle: spokeAngle(index),
       value: angleAxis?.dataKey === undefined ? index : field(row, angleAxis.dataKey),
     }))
-    let values = radars.map((radar) =>
-      data.map((row, index) => {
+    let columns = radars.map((radar) => ({
+      radar,
+      values: data.map((row, index) => {
         let value = readValue(row, radar.dataKey, index)
         checkNonNegative(value, radar.dataKey, index, 'A radar chart')
         return value
       }),
-    )
-    let ticks = niceTicks(0, Math.max(0, ...values.flat().map((value) => value ?? 0)), 5)
-    let r = linear([0, ticks[ticks.length - 1]], [innerRadius, outerRadius])
-    let series = radars.map((radar, seriesIndex) => ({
+    }))
+    let ticks = niceTicks(0, Math.max(0, ...columns.flatMap(({ values }) => values).map((value) => value ?? 0)), 5)
+    let r = linear([0, at(ticks, ticks.length - 1)], [innerRadius, outerRadius])
+    let series = columns.map(({ radar, values }, seriesIndex) => ({
       key: radar.dataKey,
       color: seriesColor(radar.dataKey, seriesIndex, radar.fill ?? radar.stroke),
-      values: values[seriesIndex],
-      points: values[seriesIndex].map((value, index) => {
-        let [x, y] = polarToCartesian(cx, cy, r(value ?? 0), spokes[index].angle)
+      values,
+      points: values.map((value, index) => {
+        let [x, y] = polarToCartesian(cx, cy, r(value ?? 0), spokeAngle(index))
         return { x, y }
       }),
     }))
@@ -2046,18 +2073,18 @@ function layoutPolar({ type, props, parts, config, size, activeIndex }: LayoutIn
   if (!bar) return { ...base, innerRadius, outerRadius, radiusScale, startAngle, endAngle }
   let dataKey = checkKey(bar.dataKey, 'The radial bar dataKey')
   let nameKey = bar.nameKey ?? 'name'
-  let values = data.map((row, index) => {
+  let rows = data.map((row, index) => {
     let value = readValue(row, dataKey, index)
     checkNonNegative(value, dataKey, index, 'A radial bar chart')
-    return value
+    return { row, value }
   })
+  let values = rows.map(({ value }) => value)
   let [low, high] = props.domain ?? [0, Math.max(0, ...values.map((value) => value ?? 0))]
   if (!Number.isFinite(high - low)) throw rangeError(low, high)
   let angleOf = linear([low, high], [startAngle, endAngle])
   let ring = data.length > 0 ? (outerRadius - innerRadius) / data.length : 0
   let gap = Math.max(0, Math.min(ring / 2, percentOf(props.barCategoryGap, ring, ring * 0.1)))
-  let sectors = data.map((row, index): SectorModel => {
-    let value = values[index]
+  let sectors = rows.map(({ row, value }, index): SectorModel => {
     let name = String(field(row, nameKey) ?? index)
     let fill = field(row, 'fill')
     let clamped = Math.max(low, Math.min(high, value ?? low))
@@ -2112,17 +2139,21 @@ function rowAt(model: ChartModel, [x, y]: Point): number {
 }
 
 /** Where the tooltip points for a row: the top value of a category, a slice's middle, a ring's end or a spoke's farthest value. */
-function anchorOf(model: ChartModel, index: number): { x: number; y: number } {
+function anchorOf(model: ChartModel, index: number): { x: number; y: number } | null {
   if (model.kind === 'cartesian') {
+    let category = model.categories[index]
+    if (!category) return null
     let tops = model.series.flatMap((series) => {
       let point = series.points[index]
       let bar = series.bars[index]
       return bar ? [bar.y] : point ? [point.y] : []
     })
-    return { x: model.categories[index].x, y: Math.min(model.plot.bottom, ...tops) }
+    return { x: category.x, y: Math.min(model.plot.bottom, ...tops) }
   }
   if (model.type === 'radar') {
-    let points = model.series.map((series) => series.points[index])
+    let spoke = model.spokes[index]
+    if (!spoke) return null
+    let points = model.series.flatMap((series) => series.points[index] ?? [])
     let far = points.reduce<{ x: number; y: number } | undefined>(
       (best, point) =>
         !best || Math.hypot(point.x - model.cx, point.y - model.cy) > Math.hypot(best.x - model.cx, best.y - model.cy)
@@ -2130,32 +2161,31 @@ function anchorOf(model: ChartModel, index: number): { x: number; y: number } {
           : best,
       undefined,
     )
-    let [x, y] = far
-      ? [far.x, far.y]
-      : polarToCartesian(model.cx, model.cy, model.outerRadius, model.spokes[index].angle)
+    let [x, y] = far ? [far.x, far.y] : polarToCartesian(model.cx, model.cy, model.outerRadius, spoke.angle)
     return { x, y }
   }
   let sector = model.sectors[index]
+  if (!sector) return null
   let angle = model.type === 'radial' ? sector.endAngle : (sector.startAngle + sector.endAngle) / 2
   let [x, y] = polarToCartesian(model.cx, model.cy, (sector.innerRadius + sector.outerRadius) / 2, angle)
   return { x, y }
 }
 
 function payloadOf(model: ChartModel, data: ChartData, index: number, pieKey: string | undefined): ChartPayloadItem[] {
-  if (index < 0) return []
+  let row = index < 0 ? undefined : data[index]
+  if (row === undefined) return []
   if (model.kind === 'cartesian' || model.type === 'radar') {
     return model.series.map((series) => ({
       dataKey: series.key,
       name: series.key,
-      value: series.values[index],
+      value: series.values[index] ?? null,
       color: series.color,
-      payload: data[index],
+      payload: row,
     }))
   }
   let sector = model.sectors[index]
-  return [
-    { dataKey: pieKey ?? 'value', name: sector.name, value: sector.value, color: sector.color, payload: data[index] },
-  ]
+  if (!sector) return []
+  return [{ dataKey: pieKey ?? 'value', name: sector.name, value: sector.value, color: sector.color, payload: row }]
 }
 
 function legendOf(model: ChartModel, data: ChartData): ChartPayloadItem[] {
@@ -2173,7 +2203,7 @@ function legendOf(model: ChartModel, data: ChartData): ChartPayloadItem[] {
     name: sector.name,
     value: sector.name,
     color: sector.color,
-    payload: data[sector.index],
+    payload: data[sector.index] ?? {},
   }))
 }
 
@@ -2366,9 +2396,9 @@ function ChartFrame(handle: Handle<FrameProps, FrameState>) {
           : undefined
     let label = (row: number) =>
       model.kind === 'cartesian'
-        ? model.categories[row].value
+        ? model.categories[row]?.value
         : model.type === 'radar'
-          ? model.spokes[row].value
+          ? model.spokes[row]?.value
           : undefined
     let payload = payloadOf(model, data, index, pieKey)
     let center =
@@ -2536,10 +2566,8 @@ function ChartFrame(handle: Handle<FrameProps, FrameState>) {
               <tbody>
                 {tableRows.map((row) => {
                   let items = payloadOf(model, data, row, pieKey)
-                  let rowLabel =
-                    model.kind === 'polar' && model.type !== 'radar'
-                      ? (config[model.sectors[row].name]?.label ?? model.sectors[row].name)
-                      : categoryText(config, label(row))
+                  let sector = model.kind === 'polar' && model.type !== 'radar' ? model.sectors[row] : undefined
+                  let rowLabel = sector ? (config[sector.name]?.label ?? sector.name) : categoryText(config, label(row))
                   return (
                     <tr key={row}>
                       <th scope="row">{rowLabel}</th>
@@ -2572,6 +2600,7 @@ function ChartCursor(handle: Handle) {
     let index = model.activeIndex
     if (model.kind === 'cartesian') {
       let category = model.categories[index]
+      if (!category) return null
       let { plot } = model
       if (model.series.some((series) => series.kind === 'bar')) {
         return (
@@ -2597,7 +2626,9 @@ function ChartCursor(handle: Handle) {
       )
     }
     if (model.type === 'radar') {
-      let [x, y] = polarToCartesian(model.cx, model.cy, model.outerRadius, model.spokes[index].angle)
+      let spoke = model.spokes[index]
+      if (!spoke) return null
+      let [x, y] = polarToCartesian(model.cx, model.cy, model.outerRadius, spoke.angle)
       return (
         <line data-slot="chart-cursor" x1={n(model.cx)} y1={n(model.cy)} x2={n(x)} y2={n(y)} mix={cursorLineRule} />
       )
