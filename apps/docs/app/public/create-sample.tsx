@@ -1,0 +1,191 @@
+// The Create editor's style sample: a small interactive page of RemixCN
+// components that shows every choice of a preset, before the full canvases
+// land. The theme, base color, chart color, radius, fonts and menu choices
+// reach it through the tokens the frame sets, and it names the style and the
+// icon library, which RemixCN's single component base stores in the preset.
+import { clientEntry, css, on, ref } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { defaultPreset, fontOptions, parsePresetCode } from '../../../../packages/cli/src/preset.ts'
+import type { PresetConfig } from '../../../../packages/cli/src/preset.ts'
+import { resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
+import { Badge } from '../../../../registry/ui/badge.tsx'
+import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+  dropdownMenuCheckedChangeType,
+} from '../../../../registry/ui/dropdown-menu.tsx'
+import { Field, FieldDescription, FieldLabel } from '../../../../registry/ui/field.tsx'
+import { Input } from '../../../../registry/ui/input.tsx'
+import { presetAppliedType } from './create-canvas.tsx'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+
+const styles = {
+  page: css({
+    boxSizing: 'border-box',
+    minHeight: '100svh',
+    display: 'grid',
+    placeItems: 'center',
+    padding: space(6),
+    backgroundColor: 'var(--background)',
+    color: 'var(--foreground)',
+    '@media (width < 30rem)': { padding: space(3) },
+  }),
+  card: css({ width: 'min(100%, 32rem)' }),
+  grid: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(5) }),
+  row: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) }),
+  facts: css({
+    display: 'grid',
+    gridTemplateColumns: 'max-content minmax(0, 1fr)',
+    gap: `${space(1)} ${space(4)}`,
+    margin: 0,
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    '& dt': { color: 'var(--muted-foreground)' },
+    '& dd': { margin: 0, fontWeight: 500, overflowWrap: 'anywhere' },
+  }),
+  chart: css({
+    display: 'flex',
+    alignItems: 'flex-end',
+    gap: space(2),
+    height: space(24),
+    padding: space(3),
+    borderRadius: 'var(--radius-lg)',
+    backgroundColor: 'var(--muted)',
+  }),
+  bar: css({ flex: '1 1 0', minWidth: 0, borderRadius: 'var(--radius-sm)' }),
+  menu: css({ minWidth: '12rem' }),
+}
+
+const bars = [
+  { token: 'chart-1', height: '90%' },
+  { token: 'chart-2', height: '65%' },
+  { token: 'chart-3', height: '75%' },
+  { token: 'chart-4', height: '45%' },
+  { token: 'chart-5', height: '30%' },
+]
+
+function shownPreset(): PresetConfig {
+  let code = document.documentElement.dataset.preset
+  let parsed = code ? parsePresetCode(code) : undefined
+  return parsed?.ok ? parsed.config : defaultPreset
+}
+
+export const CreateSample = clientEntry(import.meta.url, function CreateSample(handle: Handle) {
+  let config = defaultPreset
+  let notifications = true
+
+  let follow = ref((_node, signal) => {
+    config = shownPreset()
+    void handle.update()
+    window.addEventListener(
+      presetAppliedType,
+      (event) => {
+        config = (event as CustomEvent<PresetConfig>).detail
+        void handle.update()
+      },
+      { signal },
+    )
+  })
+
+  return () => {
+    let resolved = resolvePreset(config)
+    let heading = resolved.fonts.headingInherits ? resolved.fonts.body : resolved.fonts.heading
+    let radius = resolved.radius === 'default' ? 'Default' : resolved.radius
+    let headingFont = fontOptions.find((font) => font.value === heading.value)?.label ?? heading.label
+
+    return (
+      <main
+        data-create-sample=""
+        data-style={config.style}
+        data-icon-library={config.iconLibrary}
+        mix={[styles.page, follow]}
+      >
+        <Card mix={styles.card}>
+          <CardHeader>
+            <CardTitle level={1}>Ship your design system</CardTitle>
+            <CardDescription>
+              <span data-create-sample-style="">{resolved.style.label}</span>: {resolved.style.description}
+            </CardDescription>
+          </CardHeader>
+          <CardContent mix={styles.grid}>
+            <Field>
+              <FieldLabel for="create-sample-name">Project name</FieldLabel>
+              <Input id="create-sample-name" name="project" placeholder="Acme dashboard" autocomplete="off" />
+              <FieldDescription>The preset applies to every component you add.</FieldDescription>
+            </Field>
+            <div mix={styles.row}>
+              <Button>Create project</Button>
+              <Button variant="secondary">Preview</Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>Options</DropdownMenuTrigger>
+                <DropdownMenuContent mix={styles.menu}>
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel>Project</DropdownMenuLabel>
+                    <DropdownMenuItem>
+                      Rename <DropdownMenuShortcut>F2</DropdownMenuShortcut>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                    <DropdownMenuCheckboxItem
+                      checked={notifications}
+                      mix={on(dropdownMenuCheckedChangeType, (event) => {
+                        notifications = event.checked
+                        void handle.update()
+                      })}
+                    >
+                      Notifications
+                    </DropdownMenuCheckboxItem>
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+            <div mix={styles.row}>
+              <Badge>Theme</Badge>
+              <Badge variant="secondary">Base color</Badge>
+              <Badge variant="outline">Radius {radius}</Badge>
+            </div>
+            <div role="img" aria-label="The five chart colors" data-create-sample-chart="" mix={styles.chart}>
+              {bars.map((bar) => (
+                <span
+                  key={bar.token}
+                  mix={styles.bar}
+                  style={{ height: bar.height, backgroundColor: `var(--${bar.token})` }}
+                />
+              ))}
+            </div>
+            <dl mix={styles.facts}>
+              <dt>Style</dt>
+              <dd>{resolved.style.label}</dd>
+              <dt>Heading</dt>
+              <dd>{headingFont}</dd>
+              <dt>Font</dt>
+              <dd>{resolved.fonts.body.label}</dd>
+              <dt>Icon library</dt>
+              <dd data-create-sample-icons="">{resolved.iconLibrary.label}</dd>
+              <dt>Menu</dt>
+              <dd>
+                {resolved.menu.label}, {resolved.menu.accent === 'bold' ? 'bold' : 'subtle'} accent
+              </dd>
+            </dl>
+          </CardContent>
+          <CardFooter mix={styles.row}>
+            <Button variant="ghost">Cancel</Button>
+            <Button variant="link">Read the docs</Button>
+          </CardFooter>
+        </Card>
+      </main>
+    )
+  }
+})

@@ -7,6 +7,7 @@ import { afterAll, beforeAll, describe, it } from 'remix/test'
 
 import { text } from '../../test/html.ts'
 import { allBlocks, blockCategories } from './app/blocks.ts'
+import { createCanvases } from './app/create.tsx'
 import { navigation, neighborsFor, pages, searchEntries } from './app/pages.ts'
 import type { SearchIndex } from './app/public/search-match.ts'
 import { skillText } from './app/skill.ts'
@@ -194,7 +195,7 @@ describe('the site build', () => {
     )
   })
 
-  it('gives every page a header that links home, to the docs, the components, the blocks and GitHub', () => {
+  it('gives every page a header that links home, to the docs, the components, the blocks, the Create editor and GitHub', () => {
     for (let page of pages) {
       let html = read(staticFilePath(href(page.path), basePath))
       let header = /<header data-docs-header[^>]*>([\s\S]*?)<\/header>/.exec(html)?.[1]
@@ -207,6 +208,7 @@ describe('the site build', () => {
         ['Docs', href('docs/')],
         ['Components', href('docs/components/')],
         ['Blocks', href('blocks/')],
+        ['Create', href('create/')],
       ])
       assert.ok(links(header!).some(([text, link]) => text === 'GitHub' && link === repository))
     }
@@ -336,6 +338,23 @@ describe('the site build', () => {
       assert.match(html, /localStorage\.getItem\("remixcn-theme"\)/, `${block.name} keeps the reader's theme`)
       assert.match(html, /data-slot="sidebar/, `${block.name} renders its sidebar`)
     }
+  })
+
+  it('writes the Create editor with its canvases, and each canvas page with the preview entry, out of search engines', async () => {
+    let editor = read(staticFilePath(href('create/'), basePath))
+    assert.match(editor, new RegExp(`<link rel="canonical" href="${canonicalUrl('create/')}"`))
+    assert.match(editor, /data-create-editor=""/)
+    let canvases = await createCanvases()
+    assert.ok(canvases.length > allBlocks.length + 60, `${canvases.length} canvases`)
+    for (let canvas of canvases) {
+      assert.ok(editor.includes(`"preview":"${canvas.preview}"`), `the editor lists ${canvas.name}`)
+      assert.ok(exists(canvas.preview), `${canvas.preview} has no index.html`)
+      let html = read(staticFilePath(canvas.preview, basePath))
+      assert.match(html, /<meta name="robots" content="noindex"/)
+      assert.match(html, /data-create-canvas=""/, `${canvas.name} has the preview entry`)
+    }
+    let sample = read(staticFilePath(href('create/preview/sample/'), basePath))
+    assert.match(sample, /data-create-sample=""/)
   })
 
   it('frames every block on its category page, with its add command and the source of each of its files', () => {

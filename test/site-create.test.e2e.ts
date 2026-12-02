@@ -1,0 +1,429 @@
+// The Create editor (#263) on the static build, as GitHub Pages serves it:
+// the header's way in, a shared link and a hard reload, each picker's preview
+// by pointer and keys, also on a narrow window, and its commit, locks and
+// shuffle, undo and redo on the current canvas with the share link updated in
+// place, Back and Forward through visited canvases (C-3628), the reset's
+// confirmation, Open Preset, Copy and Share, an inherited heading font, the
+// item search, the frame's messages, touch on a phone's width, text at 200%,
+// the theme and axe-core. test/site.ts holds the build and the helpers.
+import * as assert from 'remix/assert'
+import { describe, it } from 'remix/test'
+import type { TestContext } from 'remix/test'
+
+import { encodePreset, parsePresetCode, updatePreset, defaultPreset } from '../packages/cli/src/preset.ts'
+import type { PresetConfig, PresetField } from '../packages/cli/src/preset.ts'
+import { href } from '../apps/docs/app/site.ts'
+import { findAccessibilityViolations } from './accessibility.ts'
+import { home, hydrated, isFocused, open, useSiteBuild } from './site.ts'
+import type { Page } from './site.ts'
+
+useSiteBuild()
+
+const create = href('create/')
+
+function preset(changes: Partial<Record<PresetField, string>>): PresetConfig {
+  let applied = updatePreset(defaultPreset, changes)
+  assert.ok(applied.ok)
+  return applied.config
+}
+
+const blue = preset({ theme: 'blue', chartColor: 'blue', radius: 'large' })
+
+function updatePresetOrFail(code: string, changes: Partial<Record<PresetField, string>>): PresetConfig {
+  let parsed = parsePresetCode(code)
+  assert.ok(parsed.ok)
+  let applied = updatePreset(parsed.config, changes)
+  assert.ok(applied.ok)
+  return applied.config
+}
+
+/** Polls until `read` gives `expected`, then returns it; fails with the last value after five seconds. */
+async function until<T>(read: () => Promise<T>, expected: T, what: string): Promise<T> {
+  let last: T | undefined
+  for (let started = Date.now(); Date.now() - started < 5_000;) {
+    last = await read()
+    if (last === expected) return last
+    await new Promise((resolve) => setTimeout(resolve, 50))
+  }
+  assert.equal(last, expected, what)
+  return last as T
+}
+
+const urlPreset = (page: Page) => new URL(page.url()).searchParams.get('preset')
+
+function frame(page: Page) {
+  return page.locator('iframe[data-create-frame]').contentFrame()
+}
+
+/** The preset the preview frame shows, as its root names it. */
+const framePreset = (page: Page) => frame(page).locator('html').getAttribute('data-preset')
+
+async function frameReady(page: Page) {
+  await frame(page).locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+  await frame(page).locator('[data-create-canvas]').waitFor({ state: 'attached' })
+}
+
+/** Opens the editor past its introduction, which the first visit shows. */
+async function openEditor(t: TestContext, path: string, options: Parameters<typeof open>[2] = {}) {
+  let opened = await open(t, path, options)
+  let welcome = opened.page.getByRole('dialog', { name: 'Build your own RemixCN' })
+  await welcome.waitFor()
+  await welcome.getByRole('button', { name: 'Get Started' }).click()
+  await welcome.waitFor({ state: 'hidden' })
+  await frameReady(opened.page)
+  return opened
+}
+
+/** A picker's button, which its label and its value name, such as "Theme Neutral". */
+const picker = (page: Page, label: string) =>
+  page.locator('[data-create-picker]').getByRole('button', { name: new RegExp(`^${label} (?!Accent)`) })
+const status = (page: Page) => page.locator('[data-create-status]')
+
+/** Waits until the URL and the frame both show a preset. */
+async function showsPreset(page: Page, code: string, what: string) {
+  await until(async () => urlPreset(page), code, `${what}: the URL`)
+  await until(() => framePreset(page), code, `${what}: the frame`)
+}
+
+/** Waits until the URL and the frame both show a canvas. */
+async function showsCanvas(page: Page, name: string, what: string) {
+  await until(async () => new URL(page.url()).searchParams.get('item') ?? 'sample', name, `${what}: the URL's canvas`)
+  await until(
+    () => page.locator('iframe[data-create-frame]').getAttribute('data-create-frame'),
+    name,
+    `${what}: the frame's canvas`,
+  )
+}
+
+/** Opens a canvas through the item search. */
+async function openCanvas(page: Page, title: string) {
+  await page.locator('body').press('Control+p')
+  let search = page.getByRole('dialog', { name: 'Open a canvas' })
+  await search.waitFor()
+  await page.keyboard.type(title.toLowerCase())
+  await search.getByRole('option', { name: title, exact: true }).click()
+  await search.waitFor({ state: 'hidden' })
+}
+
+/** Commits a theme from its picker, and closes the picker. */
+async function chooseTheme(page: Page, name: string) {
+  await picker(page, 'Theme').click()
+  await page.getByRole('menu', { name: 'Theme' }).getByRole('menuitemradio', { name }).click()
+  await page.keyboard.press('Escape')
+  await showsPreset(page, encodePreset(preset({ theme: name.toLowerCase() })), `choosing ${name}`)
+}
+
+describe('the Create editor', () => {
+  it('opens from the header, writes the default preset into the URL, and welcomes a first visit once', async (t) => {
+    let { page, problems } = await open(t, home)
+
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Create' }).click()
+    let welcome = page.getByRole('dialog', { name: 'Build your own RemixCN' })
+    await welcome.waitFor()
+    assert.equal(new URL(page.url()).pathname, create)
+    await until(async () => urlPreset(page), encodePreset(defaultPreset), 'the URL names the default preset')
+    await welcome.getByRole('button', { name: 'Get Started' }).click()
+    await frameReady(page)
+    assert.equal(await framePreset(page), encodePreset(defaultPreset))
+
+    await page.reload()
+    await hydrated(page)
+    await frameReady(page)
+    assert.equal(await welcome.isVisible(), false, 'the introduction shows once')
+    assert.deepEqual(problems, [])
+  })
+
+  it('recreates a shared link’s preset and canvas on a direct visit and after a hard reload', async (t) => {
+    let link = `${create}?preset=${encodePreset(blue)}&item=button`
+    let { page, problems } = await openEditor(t, link)
+
+    assert.equal((await frame(page).locator('[data-docs-example]').count()) > 0, true)
+    assert.equal(await page.locator('iframe[data-create-frame]').getAttribute('data-create-frame'), 'button')
+    await until(() => framePreset(page), encodePreset(blue), 'the frame shows the shared preset')
+    assert.equal(await page.getByRole('button', { name: 'Theme Blue', exact: true }).count(), 1)
+
+    await page.reload()
+    await hydrated(page)
+    await frameReady(page)
+    assert.equal(urlPreset(page), encodePreset(blue))
+    await until(() => framePreset(page), encodePreset(blue), 'the reload shows the same preset')
+    assert.equal(new URL(page.url()).searchParams.get('item'), 'button')
+    assert.deepEqual(problems, [])
+  })
+
+  it('previews a choice under the pointer and the keys, puts the preset back on Escape, and commits a choice', async (t) => {
+    let { page } = await openEditor(t, create)
+    let start = encodePreset(defaultPreset)
+
+    await picker(page, 'Theme').click()
+    let menu = page.getByRole('menu', { name: 'Theme' })
+    await menu.getByRole('menuitemradio', { name: 'Blue' }).hover()
+    await until(() => framePreset(page), encodePreset(preset({ theme: 'blue' })), 'the pointer previews Blue')
+    assert.equal(urlPreset(page), start, 'a preview changes no URL')
+    await page.keyboard.press('ArrowDown')
+    await until(() => framePreset(page), encodePreset(preset({ theme: 'cyan' })), 'the keys preview Cyan')
+    await page.keyboard.press('Escape')
+    await until(() => framePreset(page), start, 'closing the picker puts the preset back')
+    assert.equal(await isFocused(picker(page, 'Theme')), true)
+
+    await picker(page, 'Theme').click()
+    await menu.getByRole('menuitemradio', { name: 'Green' }).click()
+    let green = encodePreset(preset({ theme: 'green' }))
+    await until(async () => urlPreset(page), green, 'a choice goes into the URL')
+    assert.equal(await framePreset(page), green)
+    await page.keyboard.press('Escape')
+    await until(() => framePreset(page), green, 'the chosen preset stays once the picker closes')
+  })
+
+  it('keeps locked choices on shuffle, and undoes and redoes with the keys', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`)
+
+    await page.locator('[data-create-picker="theme"]').hover()
+    await page.getByRole('button', { name: 'Lock Theme' }).click()
+    assert.equal(await page.getByRole('button', { name: 'Unlock Theme' }).getAttribute('aria-pressed'), 'true')
+    await page.getByRole('button', { name: 'Shuffle', exact: true }).click()
+    await until(async () => urlPreset(page) !== encodePreset(blue), true, 'shuffle moves to another preset')
+    let shuffled = urlPreset(page)!
+    let parsed = parsePresetCode(shuffled)
+    assert.ok(parsed.ok && parsed.config.theme === 'blue', 'the locked theme stays')
+
+    await page.locator('body').press('r')
+    await until(async () => urlPreset(page) !== shuffled, true, 'R shuffles again')
+    let again = urlPreset(page)!
+    await page.keyboard.press('Control+z')
+    await until(async () => urlPreset(page), shuffled, 'Ctrl+Z undoes')
+    await page.keyboard.press('Control+Shift+z')
+    await until(async () => urlPreset(page), again, 'Ctrl+Shift+Z redoes')
+    await until(() => framePreset(page), again, 'the frame follows the redo')
+  })
+
+  it('updates the share link in place on choices, undo and redo, and keeps the canvas', async (t) => {
+    let { page } = await openEditor(t, create)
+    let shows = (code: string, what: string) => showsPreset(page, code, what)
+    let entries = () => page.evaluate(() => history.length)
+    let [start, blueTheme, greenTheme] = [defaultPreset, preset({ theme: 'blue' }), preset({ theme: 'green' })].map(
+      encodePreset,
+    )
+    let before = await entries()
+
+    await chooseTheme(page, 'Blue')
+    assert.equal(await entries(), before, 'a choice adds no browser entry')
+    await openCanvas(page, 'Button')
+    await showsCanvas(page, 'button', 'opening Button')
+    assert.equal(await entries(), before + 1, 'a canvas adds one')
+    await chooseTheme(page, 'Green')
+
+    for (let [key, code, what] of [
+      ['Control+z', blueTheme, 'Ctrl+Z'],
+      ['Control+z', start, 'Ctrl+Z again'],
+      ['Control+Shift+z', blueTheme, 'Ctrl+Shift+Z'],
+      ['Control+Shift+z', greenTheme, 'Ctrl+Shift+Z again'],
+    ] as const) {
+      await page.keyboard.press(key)
+      await shows(code, `${what} on Button`)
+      await showsCanvas(page, 'button', `${what} on Button`)
+    }
+    assert.equal(await entries(), before + 1, 'undo and redo add no browser entry')
+  })
+
+  it('restores each visited canvas with its preset on Back and Forward, also after a choice following Back', async (t) => {
+    let { page } = await openEditor(t, create)
+    let shows = (code: string, what: string) => showsPreset(page, code, what)
+    let [blueTheme, greenTheme, redTheme] = ['blue', 'green', 'red'].map((theme) => encodePreset(preset({ theme })))
+
+    await chooseTheme(page, 'Blue')
+    await openCanvas(page, 'Button')
+    await chooseTheme(page, 'Green')
+
+    await page.goBack()
+    await showsCanvas(page, 'sample', 'Back')
+    await shows(blueTheme, 'Back')
+    await chooseTheme(page, 'Red')
+    await showsCanvas(page, 'sample', 'a choice after Back')
+    await page.goForward()
+    await showsCanvas(page, 'button', 'Forward after the choice')
+    await shows(greenTheme, 'Forward after the choice')
+    await page.goBack()
+    await showsCanvas(page, 'sample', 'Back again')
+    await shows(redTheme, 'Back again')
+
+    await page.keyboard.press('Control+z')
+    await shows(greenTheme, 'Ctrl+Z after Back goes to the preset shown before it')
+    await showsCanvas(page, 'sample', 'Ctrl+Z after Back')
+  })
+
+  it('previews choices from the keys on a narrow window too, and sets an inherited heading in the body’s font', async (t) => {
+    let mono = encodePreset(preset({ font: 'jetbrains-mono', fontHeading: 'inherit' }))
+    let { page } = await openEditor(t, `${create}?preset=${mono}`, { width: 650 })
+
+    let fonts = await frame(page)
+      .locator('h1')
+      .first()
+      .evaluate((heading) => [getComputedStyle(heading).fontFamily, getComputedStyle(document.body).fontFamily])
+    assert.equal(fonts[0], fonts[1], 'the heading inherits the body’s monospace stack')
+
+    await picker(page, 'Theme').focus()
+    await page.keyboard.press('Enter')
+    let menu = page.getByRole('menu', { name: 'Theme' })
+    await menu.waitFor()
+    let focused = () =>
+      page.evaluate(() =>
+        document.activeElement?.getAttribute('role') === 'menuitemradio'
+          ? (document.activeElement as HTMLButtonElement).value
+          : '',
+      )
+    let first = ''
+    await until(async () => (first = await focused()) !== '', true, 'the menu focuses a theme')
+    await page.keyboard.press('ArrowDown')
+    let theme = ''
+    await until(async () => ![first, ''].includes((theme = await focused())), true, 'ArrowDown moves to the next theme')
+    let previewed = encodePreset(updatePresetOrFail(mono, { theme }))
+    assert.notEqual(previewed, mono)
+    await until(() => framePreset(page), previewed, `the keys preview ${theme}`)
+    assert.equal(urlPreset(page), mono, 'a preview changes no URL')
+    await page.keyboard.press('Escape')
+    await until(() => framePreset(page), mono, 'Escape puts the preset back')
+  })
+
+  it('asks before it resets, and Shift+R confirms', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`)
+
+    await page.locator('body').press('Shift+R')
+    let confirm = page.getByRole('alertdialog', { name: 'Reset to defaults?' })
+    await confirm.waitFor()
+    await confirm.getByRole('button', { name: 'Cancel' }).click()
+    await confirm.waitFor({ state: 'hidden' })
+    assert.equal(urlPreset(page), encodePreset(blue))
+
+    await page.locator('body').press('Shift+R')
+    await confirm.waitFor()
+    await page.keyboard.press('Shift+R')
+    await confirm.waitFor({ state: 'hidden' })
+    let parsed = parsePresetCode(urlPreset(page)!)
+    assert.ok(parsed.ok && parsed.config.theme === 'neutral' && parsed.config.style === 'nova')
+  })
+
+  it('opens a pasted preset, and keeps the one it shows with a message for one it can’t read', async (t) => {
+    let { page } = await openEditor(t, create)
+
+    await page.locator('body').press('o')
+    let dialog = page.getByRole('dialog', { name: 'Open Preset' })
+    let field = dialog.getByLabel('Preset code')
+    await field.fill('not a preset')
+    await dialog.getByRole('button', { name: 'Open', exact: true }).click()
+    let error = dialog.getByRole('alert')
+    await error.waitFor()
+    assert.equal(await field.getAttribute('aria-invalid'), 'true')
+    assert.equal(urlPreset(page), encodePreset(defaultPreset))
+
+    await field.fill(`--preset ${encodePreset(blue)}`)
+    await dialog.getByRole('button', { name: 'Open', exact: true }).click()
+    await dialog.waitFor({ state: 'hidden' })
+    await until(async () => urlPreset(page), encodePreset(blue), 'the pasted preset opens')
+    await until(() => framePreset(page), encodePreset(blue), 'the frame shows it')
+  })
+
+  it('reports a shared link the parser refuses, and keeps the default preset', async (t) => {
+    let { page, problems } = await openEditor(t, `${create}?preset=b!!`)
+
+    await until(
+      async () => /names no preset the editor can open/.test((await status(page).textContent()) ?? ''),
+      true,
+      'the status names the refused link',
+    )
+    assert.equal(await status(page).getAttribute('data-kind'), 'error')
+    assert.equal(await framePreset(page), encodePreset(defaultPreset))
+    assert.deepEqual(problems, [])
+  })
+
+  it('copies the preset and a link to it, and says so when the clipboard refuses', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}&item=card`)
+    let code = `--preset ${encodePreset(blue)}`
+
+    await page.locator('[data-create-copy]').click()
+    await until(() => page.locator('[data-create-copy]').textContent(), 'Copied', 'the button says Copied')
+    await page.getByRole('button', { name: 'Share', exact: true }).click()
+    await until(
+      async () => (await status(page).textContent())?.startsWith('Copied a link') ?? false,
+      true,
+      'Share says so',
+    )
+    let writes = await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
+    assert.equal(writes[0], code)
+    let link = new URL(writes[1]!)
+    assert.equal(link.pathname, create)
+    assert.equal(link.searchParams.get('preset'), encodePreset(blue))
+    assert.equal(link.searchParams.get('item'), 'card')
+
+    let refused = await openEditor(t, create, { clipboard: 'reject' })
+    await refused.page.locator('[data-create-copy]').click()
+    await until(() => status(refused.page).getAttribute('data-kind'), 'error', 'a refused copy is an error')
+    assert.match((await status(refused.page).textContent()) ?? '', /--preset b0/)
+  })
+
+  it('finds a canvas with Ctrl+P and opens it in the frame, which keeps the preset', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`)
+
+    await page.locator('body').press('Control+p')
+    let search = page.getByRole('dialog', { name: 'Open a canvas' })
+    await search.waitFor()
+    await page.keyboard.type('sidebar 07')
+    await search.getByRole('option', { name: 'Sidebar 07' }).click()
+    await search.waitFor({ state: 'hidden' })
+    await until(async () => new URL(page.url()).searchParams.get('item'), 'sidebar-07', 'the URL names the canvas')
+    await frameReady(page)
+    assert.equal((await frame(page).locator('[data-slot="sidebar"]').count()) > 0, true)
+    await until(() => framePreset(page), encodePreset(blue), 'the new canvas shows the preset')
+  })
+
+  it('passes shortcuts pressed in the frame on, and ignores messages from anywhere but the editor', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`)
+
+    await frame(page)
+      .locator('[data-create-sample]')
+      .click({ position: { x: 4, y: 4 } })
+    await page.keyboard.press('d')
+    await until(() => page.locator('html').getAttribute('data-theme'), 'dark', 'D in the frame switches the theme')
+
+    let frameHandle = await page.locator('iframe[data-create-frame]').elementHandle()
+    let document = (await frameHandle!.contentFrame())!
+    await document.evaluate(() => {
+      window.postMessage({ source: 'remixcn-create', type: 'preset', code: 'b1' }, '*')
+    })
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    assert.equal(await framePreset(page), encodePreset(blue), 'the frame takes presets only from the editor')
+  })
+
+  it('works by touch on a phone’s width, also with text at 200%, without scrolling sideways', async (t) => {
+    let { page, problems } = await openEditor(t, create, { width: 375, touch: true })
+
+    await picker(page, 'Theme').tap()
+    let menu = page.getByRole('menu', { name: 'Theme' })
+    await menu.waitFor()
+    await menu.getByRole('menuitemradio', { name: 'Violet' }).tap()
+    await menu.waitFor({ state: 'hidden' })
+    await until(async () => urlPreset(page), encodePreset(preset({ theme: 'violet' })), 'a tap commits')
+    await until(() => framePreset(page), encodePreset(preset({ theme: 'violet' })), 'the frame shows it')
+
+    await page.getByRole('button', { name: 'Lock Theme' }).tap()
+    assert.equal(await page.getByRole('button', { name: 'Unlock Theme' }).getAttribute('aria-pressed'), 'true')
+
+    await page.setViewportSize({ width: 320, height: 800 })
+    for (let fontSize of ['', '32px']) {
+      await page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
+      let width = await page.evaluate(() => document.documentElement.scrollWidth)
+      assert.equal(width, 320, `the editor at ${fontSize || 'the default size'}`)
+    }
+    assert.deepEqual(problems, [])
+  })
+
+  it('passes axe-core in both themes, and says it needs JavaScript without it', async (t) => {
+    for (let colorScheme of ['light', 'dark'] as const) {
+      let { page } = await openEditor(t, create, { colorScheme })
+      assert.deepEqual(await findAccessibilityViolations(page), [], colorScheme)
+    }
+
+    let { page } = await open(t, create, { javaScript: false })
+    assert.equal(await page.getByText('The editor runs with JavaScript.').isVisible(), true)
+  })
+})
