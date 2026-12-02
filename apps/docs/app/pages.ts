@@ -11,6 +11,8 @@ import { page as installation } from './content/installation.tsx'
 import { page as introduction } from './content/introduction.tsx'
 import { page as licenses } from './content/licenses.tsx'
 import { page as mcp } from './content/mcp.tsx'
+import { page as registryExamples } from './content/registry-examples.tsx'
+import { page as registryFaq } from './content/registry-faq.tsx'
 import { page as registry } from './content/registry.tsx'
 import { page as remixComponents } from './content/remix-components.tsx'
 import { page as rtl } from './content/rtl.tsx'
@@ -35,6 +37,8 @@ export const pages: DocsPage[] = [
   aiElements,
   ...aiElementPages,
   registry,
+  registryExamples,
+  registryFaq,
   cli,
   mcp,
   contributing,
@@ -48,10 +52,25 @@ export const pages: DocsPage[] = [
  * getting-started guides: the right-to-left guide, which shadcn/ui keeps out of
  * its sections, and the ones only RemixCN has, then the project's pages. AI
  * Elements' index sits in Sections beside Components, and its patterns follow
- * the components. Every page but home appears once.
+ * the components. The registry's examples and FAQ follow its guide, as
+ * shadcn/ui's Registry section orders them. Every page but home appears once.
  */
 export const navigationGroups: Array<{ title: string; pages: DocsPage[] }> = [
-  { title: 'Sections', pages: [introduction, components, aiElements, installation, theming, cli, mcp, registry] },
+  {
+    title: 'Sections',
+    pages: [
+      introduction,
+      components,
+      aiElements,
+      installation,
+      theming,
+      cli,
+      mcp,
+      registry,
+      registryExamples,
+      registryFaq,
+    ],
+  },
   { title: 'Components', pages: componentPages },
   { title: 'AI Elements', pages: aiElementPages },
   { title: 'Get Started', pages: [rtl, remixComponents, browserSupport, accessibility] },

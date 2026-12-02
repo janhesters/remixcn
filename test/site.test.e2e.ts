@@ -264,7 +264,7 @@ function menuTookFocus(page: Page) {
 }
 
 describe('the previous and next links', () => {
-  let registry = href('docs/registry/')
+  let lastSection = href('docs/registry/faq/')
   let accordion = href('docs/components/accordion/')
   let titleLinks = (page: Page) => page.locator('[data-docs-title-actions]').getByRole('link')
   let footer = (page: Page) => page.getByRole('navigation', { name: 'Previous and next pages' })
@@ -276,12 +276,12 @@ describe('the previous and next links', () => {
   }
 
   it('cross from the last section to the first component at 390px with the arrows beside the title, and leave the named links to wider screens', async (t) => {
-    let { page, problems } = await open(t, registry, { width: 390 })
+    let { page, problems } = await open(t, lastSection, { width: 390 })
 
     assert.equal(await footer(page).isVisible(), false)
     let next = page.getByRole('link', { name: 'Next: Accordion', exact: true })
     assert.deepEqual(await names(titleLinks(page)), [
-      ['Previous: MCP server', href('docs/mcp/')],
+      ['Previous: Registry examples', href('docs/registry/examples/')],
       ['Next: Accordion', accordion],
     ])
     let title = (await heading(page).boundingBox())!
@@ -316,17 +316,17 @@ describe('the previous and next links', () => {
 
   for (let width of [390, 1280]) {
     it(`work without JavaScript at ${width}px under the site's base path`, async (t) => {
-      let { page } = await open(t, registry, { width, javaScript: false })
+      let { page } = await open(t, lastSection, { width, javaScript: false })
 
       await page.getByRole('link', { name: 'Next: Accordion', exact: true }).first().click()
       await page.waitForURL(`**${accordion}`, { timeout: 5_000 })
       assert.equal(await heading(page).textContent(), 'Accordion')
 
       let back =
-        width === 390 ? titleLinks(page).first() : footer(page).getByRole('link', { name: 'Previous: Registry' })
+        width === 390 ? titleLinks(page).first() : footer(page).getByRole('link', { name: 'Previous: Registry FAQ' })
       await back.click()
-      await page.waitForURL(`**${registry}`, { timeout: 5_000 })
-      assert.equal(await heading(page).textContent(), 'Registry')
+      await page.waitForURL(`**${lastSection}`, { timeout: 5_000 })
+      assert.equal(await heading(page).textContent(), 'Registry FAQ')
     })
   }
 })
@@ -373,7 +373,7 @@ describe('the narrow layout', () => {
     assert.ok(await isFocused(trigger))
 
     await trigger.click()
-    await menu.getByRole('link', { name: 'Registry' }).click()
+    await menu.getByRole('link', { name: 'Registry', exact: true }).click()
     await waitForText(heading(page), 'Registry')
     await menu.waitFor({ state: 'hidden' })
     assert.deepEqual(problems, [])

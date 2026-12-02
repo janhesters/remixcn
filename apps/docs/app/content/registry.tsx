@@ -159,8 +159,14 @@ export const page: DocsPage = {
           <li>an import from an item the importer doesn't list, an npm or Node import, and a Tailwind directive.</li>
         </List>
         <P>
-          The same source gives the same bytes: items, dependencies and keys keep a fixed order, with LF newlines. The
-          build replaces only an earlier build, never a folder with other files.
+          The same source gives the same bytes: items, dependencies and keys keep a fixed order, with LF newlines. Give
+          the build an output folder of its own: it replaces the whole folder, so every JSON file in it goes, also one
+          it didn't write. It refuses a folder that holds anything else, such as an HTML page or a subfolder.
+        </P>
+        <P>
+          <A to="docs/registry/examples/">Registry examples</A> walks through a whole registry, from its files to a
+          component that renders in an app, with both installers. The <A to="docs/registry/faq/">Registry FAQ</A>{' '}
+          answers questions about schemas, URLs, targets and license files, and shows the errors each installer gives.
         </P>
       </Section>
       <Section {...sections.shadcn}>
@@ -201,6 +207,10 @@ export const page: DocsPage = {
           RemixCN supports none of shadcn's React and Tailwind transforms, such as its icon library, class prefix and
           server component steps. RemixCN source uses no React icons, no Tailwind classes and no server components, so
           they find nothing to change.
+        </P>
+        <P>
+          <A to="docs/registry/examples/#install-with-shadcn">The walkthrough</A> installs a registry of your own with
+          shadcn's CLI, and <A to="docs/registry/faq/#resolution-errors">the FAQ</A> shows the errors it gives.
         </P>
       </Section>
       <Section {...sections.limits}>
