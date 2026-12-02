@@ -130,6 +130,42 @@ describe('the installation controls', () => {
     assert.deepEqual(problems, [])
   })
 
+  it("chooses a setup from its card by pointer and keyboard, under the requirements' note, and opens the Introduction's question by keyboard", async (t) => {
+    let { page, problems } = await open(t, installation)
+
+    let note = page.getByRole('note').filter({ hasText: 'What you need' })
+    await waitForText(note, 'Node 24.3 or later')
+    let cards = page.getByRole('list', { name: 'Setups' }).getByRole('link')
+    assert.equal(await cards.count(), 3)
+    let tabs = page.getByRole('tablist', { name: 'Setup method' })
+
+    await cards.filter({ hasText: /^Manual/ }).click()
+    await tabs.getByRole('tab', { name: 'Manual', selected: true }).waitFor()
+    assert.equal(new URL(page.url()).hash, '#manual')
+    assert.ok(await panel(page, 'manual').isVisible())
+
+    await cards.filter({ hasText: /^RemixCN CLI/ }).focus()
+    await page.keyboard.press('Enter')
+    await tabs.getByRole('tab', { name: 'Command', selected: true }).waitFor()
+    assert.equal(new URL(page.url()).hash, '#cli')
+    assert.ok(await panel(page, 'command').isVisible())
+
+    await cards.filter({ hasText: /^shadcn CLI/ }).click()
+    await page.waitForURL((url) => url.hash === '#shadcn')
+    await page.waitForFunction(() => {
+      let top = document.getElementById('shadcn')!.getBoundingClientRect().top
+      return top >= 0 && top < window.innerHeight / 2
+    })
+
+    await page.goto(href('docs/'))
+    let question = page.locator('[data-docs-question]')
+    assert.equal(await question.getByText('--dry-run').first().isVisible(), false, 'the answer starts closed')
+    await question.locator('summary').focus()
+    await page.keyboard.press('Enter')
+    await question.getByText('--dry-run').first().waitFor()
+    assert.deepEqual(problems, [])
+  })
+
   it('read both ways to install without JavaScript, every command and every file', async (t) => {
     for (let [path, names, command] of [
       [installation, ['theme'], 'remixcn init'],

@@ -266,9 +266,47 @@ function table(element: ElementNode, context: Context) {
   return [[line(header), line(Array(width).fill('---')), ...body.map(line)].join('\n')]
 }
 
+/** Blocks as one quote, a blank line between them inside it. */
+function quote(blocks: string[]) {
+  return blocks.length === 0 ? [] : [blocks.join('\n\n').replace(/^/gm, '> ').replace(/^> $/gm, '>')]
+}
+
+/** Task cards as a list: each card's title as its link, then its description after a colon. */
+function cards(element: ElementNode, context: Context) {
+  let links: ElementNode[] = []
+  let collect = (node: ElementNode) => {
+    for (let child of node.children.filter(isElement)) {
+      if (skipped(child)) continue
+      if (child.name === 'a') links.push(child)
+      else collect(child)
+    }
+  }
+  collect(element)
+  let part = (link: ElementNode, name: string) => {
+    let found = findElement(link, (child) => child.attributes.has(name))
+    return found ? renderInline(found.children, context).replace(/\s+/g, ' ').trim() : ''
+  }
+  let rendered = links.map((link) => {
+    let title = part(link, 'data-docs-card-title')
+    let target = link.attributes.get('href')
+    let text = part(link, 'data-docs-card-text')
+    let name = target === undefined ? title : `[${title}](${resolveLink(target, context.base)})`
+    return `- ${text === '' ? name : `${name}: ${text}`}`
+  })
+  return rendered.length === 0 ? [] : [rendered.join('\n')]
+}
+
 function element(node: ElementNode, context: Context): string[] {
   if (skipped(node)) return []
   if (node.attributes.has('data-docs-commands')) return commands(node)
+  if (node.attributes.has('data-docs-callout')) return quote(renderBlocks(node.children, context))
+  if (node.attributes.has('data-docs-cards')) return cards(node, context)
+  if (node.attributes.has('data-docs-question')) {
+    let summary = findElement(node, (child) => child.name === 'summary')
+    let answer = node.children.filter(isElement).find((child) => child.name !== 'summary')
+    let question = summary ? renderInline(summary.children, context).replace(/\s+/g, ' ').trim() : ''
+    return [...(question === '' ? [] : [`**${question}**`]), ...(answer ? renderBlocks(answer.children, context) : [])]
+  }
   if (node.attributes.get('data-slot') === 'code-block') return [codeBlock(node)]
 
   let heading = /^h([1-6])$/.exec(node.name)
@@ -293,7 +331,7 @@ function element(node: ElementNode, context: Context): string[] {
     case 'hr':
       return ['---']
     case 'blockquote':
-      return renderBlocks(node.children, context).map((block) => block.replace(/^/gm, '> ').replace(/^> $/gm, '>'))
+      return quote(renderBlocks(node.children, context))
     default:
       return renderBlocks(node.children, context)
   }

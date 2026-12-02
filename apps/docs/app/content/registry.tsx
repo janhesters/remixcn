@@ -2,7 +2,7 @@ import { componentsSchemaUrl, registryIndexUrl } from '../catalog.ts'
 import { componentsJson, json } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { exampleItem } from '../tools.ts'
-import { A, Code, H3, List, P, ReferenceTable, Section, Snippet } from '../ui.tsx'
+import { A, Callout, Code, H3, List, P, ReferenceTable, Section, Snippet, TaskCards } from '../ui.tsx'
 
 const sections = {
   where: { id: 'where-it-lives', title: 'Where it lives' },
@@ -46,6 +46,51 @@ export const page: DocsPage = {
   sections: Object.values(sections),
   Content: () => () => (
     <>
+      <P>
+        RemixCN serves its components as a registry in shadcn's format, so <Code>remixcn</Code> and shadcn's CLI and MCP
+        server install them. <Code>remixcn build</Code> builds a registry of your own the same way, for the components,
+        helpers and recipes you share between your Remix 3 apps.
+      </P>
+      <Callout label="Note">
+        A RemixCN registry serves source for Remix 3 apps. Its items add no npm package, Tailwind config or CSS
+        variables, and each one names the Remix version it was tested with.
+      </Callout>
+      <P>Start with the part you need:</P>
+      <TaskCards
+        label="Registry guides"
+        cards={[
+          {
+            title: 'Where it lives',
+            description: 'The index and item URLs the site serves.',
+            to: 'docs/registry/#where-it-lives',
+          },
+          {
+            title: 'Namespaces',
+            description: 'Map @remixcn and your own registries in components.json.',
+            to: 'docs/registry/#configuration',
+          },
+          {
+            title: 'Item format',
+            description: 'The fields, types, targets and dependencies of an item.',
+            to: 'docs/registry/#item-format',
+          },
+          {
+            title: 'Build a registry',
+            description: 'Check registry.json and write the files a static host serves.',
+            to: 'docs/registry/#build-a-registry',
+          },
+          {
+            title: 'Examples',
+            description: 'A whole registry, from its files to a component that renders in an app.',
+            to: 'docs/registry/examples/',
+          },
+          {
+            title: 'FAQ',
+            description: 'Schemas, URLs, targets, license files and the errors each installer gives.',
+            to: 'docs/registry/faq/',
+          },
+        ]}
+      />
       <Section {...sections.where}>
         <P>The site serves the registry as static files:</P>
         <List>

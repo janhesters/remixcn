@@ -18,10 +18,9 @@ import {
 import type { DocsPage } from '../page.ts'
 import { CommandTabs } from '../public/install-tabs.tsx'
 import { installedSources } from '../reference.ts'
-import { A, Code, FileSource, InstallMethods, List, P, Section, Snippet } from '../ui.tsx'
+import { A, Callout, Code, FileSource, InstallMethods, List, P, Section, Snippet, TaskCards } from '../ui.tsx'
 
 const sections = {
-  needs: { id: 'what-you-need', title: 'What you need' },
   shadcn: { id: 'shadcn', title: 'Add components with the shadcn CLI' },
   url: { id: 'url', title: 'Add by URL' },
   setup: { id: 'set-up', title: 'Set up with the RemixCN CLI or by hand' },
@@ -135,19 +134,34 @@ export const page: DocsPage = {
   sections: Object.values(sections),
   Content: () => () => (
     <>
-      <Section {...sections.needs}>
-        <List>
-          <li>
-            A Remix 3 app, such as one from <Code>npx remix new</Code>. RemixCN is built and tested with{' '}
-            <Code>remix@3.3.0</Code>, and installs into earlier Remix 3 releases too.
-          </li>
-          <li>Node 24.3 or later, to run the CLI.</li>
-          <li>
-            Nothing else. The components import only <Code>remix/component</Code> and each other, so your{' '}
-            <Code>package.json</Code> keeps <Code>remix</Code> as its only runtime dependency.
-          </li>
-        </List>
-      </Section>
+      <Callout id="what-you-need" label="What you need">
+        A Remix 3 app, such as one from <Code>npx remix new</Code>, and Node 24.3 or later to run the CLI. RemixCN is
+        built and tested with <Code>remix@3.3.0</Code>, and installs into earlier Remix 3 releases too. Nothing else:
+        the components import only <Code>remix/component</Code> and each other, so <Code>remix</Code> stays your only
+        runtime dependency.
+      </Callout>
+      <P>Choose the setup that matches how you add components.</P>
+      <TaskCards
+        label="Setups"
+        columns={3}
+        cards={[
+          {
+            title: 'shadcn CLI',
+            description: "Add RemixCN items with shadcn's own CLI, by name or by URL.",
+            to: 'docs/installation/#shadcn',
+          },
+          {
+            title: 'RemixCN CLI',
+            description: 'Set your app up, and copy components with relative imports.',
+            to: 'docs/installation/#cli',
+          },
+          {
+            title: 'Manual',
+            description: 'Copy each file by hand, without a CLI.',
+            to: 'docs/installation/#manual',
+          },
+        ]}
+      />
       <Section {...sections.shadcn}>
         <P>
           RemixCN serves its items in shadcn's registry format at <Code>{registryUrl}</Code>, so shadcn's own CLI copies
@@ -184,12 +198,12 @@ export const page: DocsPage = {
             Nothing is added to your dependencies. The components import only <Code>remix/component</Code> and each
             other.
           </li>
-          <li>
-            Use this <Code>components.json</Code> or the one <Code>remixcn init</Code> writes, not both: shadcn's CLI
-            refuses the <Code>version</Code> and <Code>css</Code> fields RemixCN's adds, and <Code>remixcn</Code> needs
-            them.
-          </li>
         </List>
+        <Callout label="Note">
+          Use this <Code>components.json</Code> or the one <Code>remixcn init</Code> writes, not both: shadcn's CLI
+          refuses the <Code>version</Code> and <Code>css</Code> fields RemixCN's adds, and <Code>remixcn</Code> needs
+          them.
+        </Callout>
       </Section>
       <Section {...sections.url}>
         <P>

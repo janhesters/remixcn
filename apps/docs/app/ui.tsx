@@ -13,10 +13,11 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '../../../registry/ui/breadcrumb.tsx'
+import { Alert } from '../../../registry/ui/alert.tsx'
 import { buttonVariants } from '../../../registry/ui/button.tsx'
-import { Icon } from '../../../registry/lib/icons.tsx'
+import { ChevronDownIcon, Icon } from '../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../registry/lib/icons.tsx'
-import { visuallyHidden } from '../../../registry/lib/styles.ts'
+import { transition, visuallyHidden } from '../../../registry/lib/styles.ts'
 import { typography } from '../../../registry/examples/typography.tsx'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
 import {
@@ -559,6 +560,96 @@ export function ReferenceTable(handle: Handle<{ label: string; columns: string[]
   }
 }
 
+// The parts of the guides that set content off: a callout, task cards, a
+// question that opens in place and a rule, after shadcn/ui's guides (#236).
+const guideStyles = {
+  callout: css({
+    scrollMarginBlockStart: space(20),
+    paddingInline: space(4),
+    paddingBlock: space(3),
+    borderColor: 'transparent',
+    borderRadius: 'var(--radius-xl)',
+    backgroundColor: 'var(--muted)',
+    color: 'var(--foreground)',
+  }),
+  calloutBody: css({
+    ...body,
+    fontSize: 'var(--text-sm)',
+    lineHeight: '1.625',
+    overflowWrap: 'break-word',
+    '& p': { margin: 0 },
+  }),
+  cards: css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: space(4),
+    margin: 0,
+    padding: 0,
+    listStyle: 'none',
+    '@media (width >= 40rem)': {
+      gap: space(6),
+      '&[data-columns="2"]': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+      '&[data-columns="3"]': { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
+    },
+  }),
+  cardItem: css({ display: 'grid', minWidth: 0 }),
+  // The whole card is its link, as on shadcn/ui's site, so the theme's focus
+  // ring goes around it.
+  card: css({
+    display: 'grid',
+    minWidth: 0,
+    alignContent: 'start',
+    gap: space(1),
+    padding: space(6),
+    border: '1px solid transparent',
+    borderRadius: 'var(--radius-xl)',
+    backgroundColor: 'var(--muted)',
+    color: 'var(--foreground)',
+    textDecoration: 'none',
+    ...transition('background-color'),
+    '&:hover': { backgroundColor: 'var(--accent)' },
+  }),
+  cardTitle: css({ ...text('base'), fontWeight: 500, overflowWrap: 'anywhere' }),
+  cardText: css({
+    ...text('sm'),
+    color: 'var(--muted-foreground)',
+    overflowWrap: 'anywhere',
+  }),
+  question: css({ borderBlockEnd: '1px solid var(--border)' }),
+  questionSummary: css({
+    display: 'flex',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: space(4),
+    paddingBlock: space(4),
+    ...text('sm'),
+    fontWeight: 500,
+    cursor: 'pointer',
+    listStyle: 'none',
+    '&::-webkit-details-marker': { display: 'none' },
+    '&::marker': { content: '""' },
+    '&:hover': { textDecoration: 'underline' },
+    '& > svg': {
+      flexShrink: 0,
+      width: '1rem',
+      height: '1rem',
+      translate: '0 0.125rem',
+      color: 'var(--muted-foreground)',
+      ...transition('rotate'),
+    },
+    ':where([open]) > & > svg': { rotate: '180deg' },
+  }),
+  answer: css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: space(3),
+    paddingBlockEnd: space(4),
+    ...text('sm'),
+    '& p': { margin: 0 },
+  }),
+  rule: css({ width: '100%', margin: 0, border: 0, borderBlockStart: '1px solid var(--border)' }),
+}
+
 export function P(handle: Handle<{ children?: RemixNode }>) {
   return () => <p mix={styles.p}>{handle.props.children}</p>
 }
@@ -585,6 +676,88 @@ export function A(handle: Handle<{ to?: string; href?: string; children?: RemixN
     >
       {handle.props.children}
     </a>
+  )
+}
+
+/**
+ * A note set off from the text, as shadcn's guides set theirs: a muted panel
+ * whose label leads in bold, such as Note. It's static, so assistive
+ * technology reads it in place as a note, and the Markdown file quotes it.
+ */
+export function Callout(handle: Handle<{ id?: string; label?: string; children?: RemixNode }>) {
+  return () => {
+    let { id, label, children } = handle.props
+    return (
+      <Alert id={id} role="note" data-docs-callout="" mix={guideStyles.callout}>
+        <div mix={guideStyles.calloutBody}>
+          <p>
+            {label ? <strong>{label}: </strong> : null}
+            {children}
+          </p>
+        </div>
+      </Alert>
+    )
+  }
+}
+
+export interface TaskCard {
+  title: string
+  description: string
+  /** A page of the site or a section of one, such as `docs/registry/examples/` or `docs/installation/#manual`. */
+  to: string
+}
+
+/**
+ * Choices or next steps as cards in a grid, as shadcn's guides offer theirs:
+ * each card is one link, its title and its description below. Below 40rem
+ * they stack.
+ */
+export function TaskCards(handle: Handle<{ label: string; cards: TaskCard[]; columns?: 2 | 3 }>) {
+  return () => {
+    let { label, cards, columns = 2 } = handle.props
+    return (
+      <ul role="list" aria-label={label} data-docs-cards="" data-columns={columns} mix={guideStyles.cards}>
+        {cards.map((card) => (
+          <li key={card.to} mix={guideStyles.cardItem}>
+            <a href={href(card.to)} mix={guideStyles.card}>
+              <span data-docs-card-title="" mix={guideStyles.cardTitle}>
+                {card.title}
+              </span>
+              <span data-docs-card-text="" mix={guideStyles.cardText}>
+                {card.description}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+}
+
+/** A question and its answer that open in place, natively, so they open by keyboard and without scripting. */
+export function Question(handle: Handle<{ question: string; children?: RemixNode }>) {
+  return () => (
+    <details data-docs-question="" mix={guideStyles.question}>
+      <summary mix={guideStyles.questionSummary}>
+        <span>{handle.props.question}</span>
+        <ChevronDownIcon />
+      </summary>
+      <div mix={guideStyles.answer}>{handle.props.children}</div>
+    </details>
+  )
+}
+
+/** The rule between the parts of a long reference, such as each command of the CLI. */
+export function Rule() {
+  return () => <hr mix={guideStyles.rule} />
+}
+
+/** A short label above a block it names, such as Options above a command's help. */
+export function Label(handle: Handle<{ children?: RemixNode }>) {
+  return () => (
+    <p mix={styles.p}>
+      <strong>{handle.props.children}</strong>
+    </p>
   )
 }
 
