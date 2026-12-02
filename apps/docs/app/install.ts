@@ -127,3 +127,27 @@ export const relativeImportExample = {
   from: "'#remixcn/lib/styles.ts'",
   to: "'../../lib/styles.ts'",
 }
+
+/** The package managers the install commands come in, and how each runs a package's executable without adding it. */
+export const packageRunners = [
+  { id: 'npm', label: 'npm', run: 'npx' },
+  { id: 'pnpm', label: 'pnpm', run: 'pnpm dlx' },
+  { id: 'yarn', label: 'yarn', run: 'yarn dlx' },
+  { id: 'bun', label: 'bun', run: 'bunx' },
+] as const
+
+/** One command, or a few, as a package manager runs them. */
+export interface PackageCommand {
+  id: string
+  label: string
+  code: string
+}
+
+/** The `remixcn` commands `lines` names, such as `add button`, as each package manager runs them, one per line. */
+export function remixcnCommands(lines: string[]): PackageCommand[] {
+  return packageRunners.map(({ id, label, run }) => ({
+    id,
+    label,
+    code: lines.map((line) => `${run} remixcn ${line}`).join('\n'),
+  }))
+}

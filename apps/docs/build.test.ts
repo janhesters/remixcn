@@ -26,13 +26,20 @@ import { findAssetUrls, staticFilePath } from './static.ts'
 let out = ''
 let files: string[] = []
 
+/**
+ * A site build gets three minutes, as in test/site.ts: the server lane runs its
+ * files side by side on CI's four cores, and there a build took over a minute
+ * (#219, PR #202).
+ */
+const buildTimeout = 180_000
+
 beforeAll(
   async () => {
     out = mkdtempSync(join(tmpdir(), 'remixcn-site-'))
     await buildSite(out)
     files = readdirSync(out, { recursive: true, encoding: 'utf8' }).filter((file) => file.includes('.'))
   },
-  { timeout: 60_000 },
+  { timeout: buildTimeout },
 )
 
 afterAll(() => rmSync(out, { recursive: true, force: true }))
@@ -382,7 +389,7 @@ describe('the site build', () => {
     assert.ok(menubar.includes(`href="${href('docs/components/dropdown-menu/#api-dropdownmenusubcontent')}"`))
   })
 
-  it('replaces an earlier build, but no folder with other files', { timeout: 60_000 }, async () => {
+  it('replaces an earlier build, but no folder with other files', { timeout: buildTimeout }, async () => {
     let other = mkdtempSync(join(tmpdir(), 'remixcn-other-'))
     try {
       mkdirSync(join(other, 'notes'))

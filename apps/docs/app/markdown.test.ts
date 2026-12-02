@@ -110,6 +110,23 @@ Ported from [shadcn/ui](https://github.com/shadcn-ui/ui).
     )
   })
 
+  it("writes each package manager's command as a fence of its own, without the tabs that pick one", () => {
+    let markdown = articleMarkdown(
+      `<div data-docs-page=""><h3>Command</h3><div data-docs-commands=""><div data-slot="code-block">
+        <div data-slot="code-block-header"><div role="tablist"><button role="tab">npm</button><button role="tab">bun</button></div><button>Copy</button></div>
+        <pre data-docs-command="" data-label="npm"><code>npx remixcn add button</code></pre>
+        <pre data-docs-command="" data-label="bun"><code>bunx remixcn add button</code></pre>
+      </div></div></div>`,
+      info,
+    )
+    assert.ok(
+      markdown.endsWith(
+        '### Command\n\n```bash\nnpx remixcn add button\n```\n\n```bash\nbunx remixcn add button\n```\n',
+      ),
+      markdown,
+    )
+  })
+
   it('writes only the front matter for a page without an article, such as the home page', () => {
     assert.equal(
       articleMarkdown('<main><div data-docs-landing=""><h1>RemixCN</h1></div></main>', info),
@@ -165,7 +182,15 @@ describe('the Markdown files', () => {
       assert.ok(!button.includes('Copy Page') && !button.includes('Next:') && !button.includes('On this page'))
 
       let installation = await (await get(markdownHref('docs/installation/'))).text()
-      let headings = installation.match(/^#{1,6} .*/gm) ?? []
+      // A heading of a file the page shows, such as THIRD_PARTY_NOTICES.md under Manual, sits in its fence.
+      let fence = ''
+      let headings = installation.split('\n').filter((line) => {
+        let marker = /^`{3,}/.exec(line)?.[0]
+        if (marker && fence === '') fence = marker
+        else if (marker && marker.length >= fence.length && line.trim() === marker) fence = ''
+        else return fence === '' && /^#{1,6} /.test(line)
+        return false
+      })
       let article = findElement(parseHtml(await (await get(href('docs/installation/'))).text()), (element) =>
         element.attributes.has('data-docs-page'),
       )!

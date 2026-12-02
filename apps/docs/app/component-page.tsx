@@ -9,11 +9,12 @@ import type { Handle, RemixNode } from 'remix/component'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
 import { readExportDescription, readModuleApi } from './api.ts'
 import type { BaseDoc, MemberDoc, ModuleApi, PartDoc, PropsDoc, ReexportDoc } from './api.ts'
-import { installCommand } from './install.ts'
+import { remixcnCommands } from './install.ts'
 import type { DocsPage } from './page.ts'
-import { componentReference, installedFiles, installNames, referencePath, repositoryFile } from './reference.ts'
-import type { ComponentReference, InstalledFile } from './reference.ts'
-import { A, Code, Example, List, P, ReferenceTable, Section, Snippet } from './ui.tsx'
+import { CommandTabs } from './public/install-tabs.tsx'
+import { componentReference, installedSources, installNames, referencePath, repositoryFile } from './reference.ts'
+import type { ComponentReference, InstalledSource } from './reference.ts'
+import { A, Code, Example, FileSource, InstallMethods, List, P, ReferenceTable, Section, Snippet } from './ui.tsx'
 
 export interface ExamplesSpec {
   /** The component's example module, such as `import * as examples from '…/checkbox-example.tsx'`. */
@@ -446,33 +447,66 @@ function ApiReference(handle: Handle<{ api: ModuleApi; reference: ComponentRefer
   }
 }
 
-function Installation(handle: Handle<{ reference: ComponentReference; installs: string[]; files: InstalledFile[] }>) {
+function Installation(
+  handle: Handle<{ reference: ComponentReference; installs: string[]; sources: InstalledSource[] }>,
+) {
   return () => {
-    let { reference, installs, files } = handle.props
+    let { reference, installs, sources } = handle.props
     let extra = installs.slice(1)
     return (
-      <>
-        <P>
-          Add {reference.title} with everything it imports
-          {extra.length > 0
-            ? `, and ${extra.map((name) => componentReference(name).title).join(' and ')}, which the usage below uses too,`
-            : ''}{' '}
-          to a Remix 3 app that ran <Code>npx remixcn init</Code>. You own the copied source from then on.
-        </P>
-        <Snippet title="Terminal" code={installCommand(installs)} label="the install command" />
-        <P>
-          Or copy these files by hand, as the <A to="docs/installation/#manual">manual installation</A> describes. Each
-          lands where <Code>remixcn init</Code> puts it, and its <Code>#remixcn/</Code> imports resolve through your{' '}
-          <Code>package.json</Code> imports.
-        </P>
-        <List>
-          {files.map((file) => (
-            <li key={file.path} mix={styles.files}>
-              <A href={repositoryFile(file.path)}>{file.path}</A> to <Code>{file.installsTo}</Code>
-            </li>
-          ))}
-        </List>
-      </>
+      <InstallMethods
+        id="installation-method"
+        label="Installation method"
+        methods={[
+          {
+            value: 'command',
+            title: 'Command',
+            panel: 'installation-command',
+            content: (
+              <>
+                <P>
+                  Add {reference.title} with everything it imports
+                  {extra.length > 0
+                    ? `, and ${extra.map((name) => componentReference(name).title).join(' and ')}, which the usage below uses too,`
+                    : ''}{' '}
+                  to a Remix 3 app set up with <Code>remixcn init</Code>, as the{' '}
+                  <A to="docs/installation/">installation guide</A> shows. You own the copied source from then on.
+                </P>
+                <CommandTabs
+                  id="installation-command-tabs"
+                  title="Install command"
+                  label="the install command"
+                  commands={remixcnCommands([`add ${installs.join(' ')}`])}
+                />
+              </>
+            ),
+          },
+          {
+            value: 'manual',
+            title: 'Manual',
+            panel: 'installation-manual',
+            content: (
+              <>
+                <P>
+                  Copy each file to the path above it, in a Remix 3 app. Your app needs nothing else: the files import
+                  only <Code>remix/component</Code> and each other, by relative paths, as <Code>remixcn add</Code>{' '}
+                  writes them. Skip a file you copied for another component already: it's the same file.
+                </P>
+                {sources.map((file) => (
+                  <FileSource key={file.path} path={file.installsTo} code={file.code} />
+                ))}
+                <P>
+                  If you put a file somewhere else, update the relative imports that reach it. Keep each file's license
+                  header, and the license texts beside the files. Then{' '}
+                  <A to="docs/installation/#theme">link the theme</A> and{' '}
+                  <A to="docs/installation/#client-entries">start the browser runtime</A>, as the installation guide
+                  shows.
+                </P>
+              </>
+            ),
+          },
+        ]}
+      />
     )
   }
 }
@@ -675,7 +709,7 @@ export function componentPage(content: ComponentPageContent): DocsPage {
   let exampleFile = reference.exampleTarget ?? reference.target
   let examples = readExamples(reference, exampleFile, content.examples)
   let installs = installNames(content.name, content.usage)
-  let files = installedFiles(installs)
+  let sources = installedSources(installs)
   let moduleApi = readModuleApi(reference.target)
   // A recipe that is its own example file documents its parts, not the examples it shows, in the API reference.
   let shown = new Set(examples.map((example) => example.name))
@@ -720,7 +754,7 @@ export function componentPage(content: ComponentPageContent): DocsPage {
       exampleFile,
       usage: content.usage,
       installs,
-      files: files.map((file) => file.path),
+      files: sources.map((file) => file.path),
       replaces: (content.replaces ?? []).map(([upstream]) => upstream),
       related: related.map((entry) => entry.name),
     },
@@ -737,15 +771,15 @@ export function componentPage(content: ComponentPageContent): DocsPage {
           />
         ) : null}
         <Section {...s.installation}>
-          <Installation reference={reference} installs={installs} files={files} />
+          <Installation reference={reference} installs={installs} sources={sources} />
         </Section>
         <Section {...s.usage}>
           <Snippet title="Usage" code={content.usage} label="the usage example" />
           {content.usageNotes?.()}
           <P>
             The snippet imports through the <Code>#remixcn/</Code> aliases, as the registry source does. In your app,
-            import the files <Code>remixcn add</Code> installed by relative paths, as{' '}
-            <A to="docs/installation/#manual">Copy by hand</A> explains.
+            import the files <Code>remixcn add</Code> installed by relative paths, as the{' '}
+            <A to="docs/installation/#manual">manual installation</A> explains.
           </P>
         </Section>
         {below.length > 0 ? (
