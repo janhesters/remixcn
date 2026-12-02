@@ -149,6 +149,29 @@ describe('Scroll Area in the browser', () => {
     assert.equal(thumb('horizontal').getBoundingClientRect().height, bar('horizontal').clientHeight - 2)
   })
 
+  it('keeps a thumb sized for a wider area inside its track until the area measures again', async (t) => {
+    let { act, container } = mount(
+      t,
+      <div data-testid="page" style="width: 600px; overflow: auto">
+        <ScrollArea style="width: 100%; height: 160px">
+          <div style="width: 1200px; height: 120px">Invoices</div>
+          <ScrollBar orientation="horizontal" />
+        </ScrollArea>
+      </div>,
+    )
+    await settle(act)
+    let page = container.querySelector('[data-testid="page"]') as HTMLElement
+    let { thumb } = parts(container)
+    assert.ok(thumb('horizontal').getBoundingClientRect().width > 250)
+
+    page.style.width = '200px'
+    assert.equal(page.scrollWidth, page.clientWidth)
+
+    await frames()
+    assert.ok(thumb('horizontal').getBoundingClientRect().width < 200)
+    assert.equal(page.scrollWidth, page.clientWidth)
+  })
+
   it('scrolls when its thumb is dragged, in proportion to the content', async (t) => {
     let { act, container } = mount(t, <Tall />)
     await settle(act)
