@@ -23,9 +23,11 @@ import * as assert from 'remix/assert'
 import { createAssetServer } from 'remix/assets'
 import { after, before, describe, it } from 'remix/test'
 
+import { discoveryCommands, overwriteCommands, quickStart } from '../apps/docs/app/content/cli.tsx'
 import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
 import { packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
 import { componentReference } from '../apps/docs/app/reference.ts'
+import { cliCommands, cliUsage, exitCodeTable, mcpSessions, mcpTools, sessionLines } from '../apps/docs/app/tools.ts'
 import { defaultDirectories } from '../packages/cli/src/init.ts'
 import { tsc } from '../scripts/typescript.ts'
 import { startMcp } from './mcp-client.ts'
@@ -45,6 +47,32 @@ function runNode(args: string[], cwd: string): Promise<{ status: number | null; 
     child.stdout.setEncoding('utf8').on('data', (chunk: string) => (stdout += chunk))
     child.stderr.setEncoding('utf8').on('data', (chunk: string) => (stderr += chunk))
     child.on('close', (status) => resolve({ status, stdout, stderr }))
+  })
+}
+
+/** Sends a session's lines to an MCP server process and collects one answer per request, then closes its input. */
+function mcpSession(args: string[], cwd: string, messages: ReadonlyArray<{ id?: number }>) {
+  let expected = messages.filter((message) => message.id !== undefined).length
+  return new Promise<Array<{ id: number; result?: any; error?: any }>>((resolve, reject) => {
+    let child = spawn(process.execPath, args, { cwd, stdio: ['pipe', 'pipe', 'pipe'] })
+    let answers: Array<{ id: number; result?: any; error?: any }> = []
+    let buffer = ''
+    let timer = setTimeout(() => {
+      child.kill()
+      reject(new Error(`The MCP server answered ${answers.length} of ${expected} requests`))
+    }, 20_000)
+    child.stdout.setEncoding('utf8').on('data', (chunk: string) => {
+      buffer += chunk
+      let lines = buffer.split('\n')
+      buffer = lines.pop()!
+      answers.push(...lines.filter(Boolean).map((line) => JSON.parse(line)))
+      if (answers.length >= expected) child.stdin.end()
+    })
+    child.on('close', () => {
+      clearTimeout(timer)
+      resolve(answers)
+    })
+    child.stdin.write(`${sessionLines(messages)}\n`)
   })
 }
 
@@ -1123,6 +1151,94 @@ describe('the packed remixcn executable', () => {
       }
     },
   )
+  it(
+    'prints the help the CLI guide shows, and runs its commands, errors and MCP sessions with the workspace registry',
+    { timeout: 180_000 },
+    async () => {
+      assert.equal((await remixcn(['--help'])).stdout, cliUsage)
+      for (let { name, help } of cliCommands) assert.equal((await remixcn(['help', name])).stdout, help, name)
+
+      let out = join(scratch, 'cli-guide-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('cli-guide', {}, workspace.url)
+        let run = (command: string) =>
+          runNode([bin, ...command.replace(/^npx remixcn /, '').split(' '), '--cwd', app], app)
+
+        for (let command of [...quickStart, ...discoveryCommands]) {
+          let result = await run(command)
+          assert.equal(result.status, 0, `${command}\n${result.stdout}${result.stderr}`)
+        }
+        assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, { remix: '3.3.0' })
+        assert.match((await run('npx remixcn search --query dialog')).stdout, /alert-dialog/)
+
+        let [dryRun, overwrite, json] = overwriteCommands
+        let button = join(app, defaultDirectories.ui, 'button.tsx')
+        let original = readFileSync(button, 'utf8')
+        writeFileSync(button, `${original}// Mine\n`)
+
+        let conflict = await run(json!)
+        let codes = Object.fromEntries(exitCodeTable.map(([code, name]) => [name, code]))
+        assert.equal(conflict.status, codes.CONFLICT)
+        let error = JSON.parse(conflict.stdout).error
+        assert.deepEqual(Object.keys(error), ['code', 'exitCode', 'message', 'details'])
+        assert.equal(error.code, 'CONFLICT')
+        assert.deepEqual(error.details, [`${defaultDirectories.ui}/button.tsx`])
+
+        let preview = await run(dryRun!)
+        assert.equal(preview.status, 0, preview.stderr)
+        assert.match(preview.stdout, /Dry run: nothing was written\./)
+        assert.ok(readFileSync(button, 'utf8').endsWith('// Mine\n'))
+        assert.equal((await run(overwrite!)).status, 0)
+        assert.equal(readFileSync(button, 'utf8'), original)
+
+        let missing = await runNode([bin, 'add', 'button', '--cwd', join(scratch, 'no-app')], scratch)
+        assert.equal(missing.status, codes.PROJECT, missing.stderr)
+
+        // The registry guide's rules: a template may keep a query string, the index lists files without their contents.
+        let query = createApp('cli-guide-query', {
+          registries: {
+            '@remixcn': `${workspace.url}{name}.json`,
+            '@acme': `${workspace.url}{name}.json?version=1`,
+          },
+        })
+        let viewed = await runNode([bin, 'view', '@acme/kbd', '--cwd', query], query)
+        assert.equal(viewed.status, 0, viewed.stderr)
+        assert.equal(JSON.parse(viewed.stdout)[0].name, 'kbd')
+        let index = JSON.parse(readFileSync(join(out, 'registry.json'), 'utf8'))
+        let kbd = index.items.find((item: { name: string }) => item.name === 'kbd')
+        assert.deepEqual(Object.keys(kbd.files[0]).sort(), ['path', 'target', 'type'])
+
+        // The CLI guide's troubleshooting: a missing item and an oversized file exit with REGISTRY, not NETWORK.
+        let absent = await run('npx remixcn view no-such-item')
+        assert.equal(absent.status, codes.REGISTRY, absent.stderr)
+        assert.match(absent.stderr, /Nothing at .*no-such-item\.json \(404\)/)
+        writeFileSync(join(out, 'huge.json'), `{"name":"huge","padding":"${'x'.repeat(6 * 1024 * 1024)}"}`)
+        let huge = await run('npx remixcn view huge')
+        assert.equal(huge.status, codes.REGISTRY, huge.stderr)
+        assert.match(huge.stderr, /is larger than 5242880 bytes/)
+
+        for (let mode of ['modern', 'legacy'] as const) {
+          let answers = await mcpSession([bin, 'mcp'], app, mcpSessions[mode])
+          assert.ok(
+            answers.every((answer) => answer.error === undefined),
+            JSON.stringify(answers),
+          )
+          let tools = answers.find((answer) => answer.id === 2)!.result.tools as Array<{ name: string }>
+          assert.deepEqual(
+            tools.map((tool) => tool.name),
+            mcpTools.map((tool) => tool.name),
+            mode,
+          )
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
   it(
     'follows the installation guide with the workspace registry: only remix at runtime, a missing theme, a server-only render, a changed file and another Remix',
     { timeout: 120_000 },
