@@ -1,9 +1,9 @@
 // The blocks as synthetic pages: each block fills a page of its own, as it
 // would in an app, and `/` links them all. A query string picks the theme
 // (`theme=dark`), right-to-left text (`dir=rtl`), today (`today=2026-10-08`,
-// the default, so a calendar's page stays the same) and the route a login
-// form posts to (`action=/echo`, which lists what it got). It is a test
-// fixture for browser tests and UI reviews, not the public site.
+// the default, so a calendar's page stays the same) and the route a login or
+// signup form posts to (`action=/echo`, which lists what it got). It is a
+// test fixture for browser tests and UI reviews, not the public site.
 import { readFileSync } from 'node:fs'
 
 import type { Handle, RemixNode } from 'remix/component'
@@ -28,7 +28,7 @@ const catalogUrl = new URL('../../../registry/catalog.json', import.meta.url)
 /** Every block of the catalog, in its order. */
 export const blocks: FixtureBlock[] = JSON.parse(readFileSync(catalogUrl, 'utf8')).blocks.items
 
-/** A block's Page. A block with a calendar takes today, and a login block the route its form posts to. */
+/** A block's Page. A block with a calendar takes today, and a login or signup block the route its form posts to. */
 export type BlockComponent = (handle: Handle<{ today?: string; action?: string }>) => () => RemixNode
 
 /** The day the fixture calls today, unless `?today=` names another. */

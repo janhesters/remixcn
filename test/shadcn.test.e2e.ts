@@ -443,10 +443,11 @@ export function InstalledPage() {
         let blocks: Array<{ name: string; title: string; category: string; files: string[] }> = catalog.blocks.items
         let app = createApp('blocks', form)
 
-        // An app's own files where a block could land: its own sidebar and login form, as shadcn's blocks name theirs, and its own block.
+        // An app's own files where a block could land: its own sidebar, login and signup forms, as shadcn's blocks name theirs, and its own block.
         let own = {
           'app/ui/public/components/app-sidebar.tsx': 'export const AppSidebar = "the app\'s own"\n',
           'app/ui/public/components/login-form.tsx': 'export const LoginForm = "the app\'s own"\n',
+          'app/ui/public/components/signup-form.tsx': 'export const SignupForm = "the app\'s own"\n',
           'app/ui/public/components/blocks/sidebar-99/page.tsx': 'export const Page = "the app\'s own"\n',
         }
         for (let [path, content] of Object.entries(own)) {
@@ -481,12 +482,14 @@ export function InstalledPage() {
         // One typecheck, once every block has its route, covers the installed files and the routes alike.
         for (let block of blocks) {
           let id = block.name.replace('-', '')
-          // A block with a calendar takes today, so its month stays the same, and a login takes the app's routes, as the site shows.
+          // A block with a calendar takes today, so its month stays the same, and a login or signup takes the app's routes, as the site shows.
           let today = /\btoday\?: CivilDate\b/.test(readFileSync(join(root, block.files[0]!), 'utf8'))
           let routes =
             block.category === 'login'
               ? ` action="/login"${block.name === 'login-05' ? '' : ' forgotPasswordHref="/forgot-password"'} signUpHref="/signup"`
-              : ''
+              : block.category === 'signup'
+                ? ` action="/signup" signInHref="/login"${['signup-01', 'signup-02'].includes(block.name) ? '' : ' termsHref="/terms" privacyHref="/privacy"'}`
+                : ''
           addRoute(
             app,
             `import { assets } from './assets.ts'
@@ -516,6 +519,11 @@ export function InstalledPage() {
             let form = page.locator('form[method="post"][action="/login"]')
             assert.ok(await form.getByRole('textbox', { name: 'Email' }).isVisible(), `${block.name} shows its form`)
             assert.ok(await form.getByRole('button', { name: 'Login', exact: true }).isEnabled(), block.name)
+          } else if (block.category === 'signup') {
+            let form = page.locator('form[method="post"][action="/signup"]')
+            assert.ok(await form.getByRole('textbox', { name: 'Email' }).isVisible(), `${block.name} shows its form`)
+            assert.ok(await form.getByRole('button', { name: 'Create Account', exact: true }).isEnabled(), block.name)
+            assert.equal(await page.getByRole('link', { name: 'Sign in' }).getAttribute('href'), '/login', block.name)
           } else if (block.category === 'dashboard') {
             // The installed dashboard runs its chart's ranges, its table's selection, a keyboard reorder and a row's drawer.
             let chart = page.locator('[data-slot="chart-area-interactive"]')
