@@ -3,7 +3,8 @@
 // command block with a tab for each package manager and a button that copies
 // the command shown. Both are Tabs from the registry. Their panels hide by
 // CSS while scripting runs, not with the hidden attribute, so without
-// scripting every panel shows, one after the other, and the tabs hide. Those
+// scripting every panel shows, one after the other, and the tabs hide. So do
+// the method tabs two seconds after the page shows while they still don't run. Those
 // rules sit in docs.css, in the app layer, which beats the components' own.
 import { clientEntry, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
@@ -44,8 +45,24 @@ export interface MethodTabsProps {
  * so their source panes hydrate on their own. A link to a panel's id, such
  * as `#manual`, selects its tab.
  */
+/**
+ * The panel a reader used while every panel showed before the tabs ran: the
+ * one that holds focus, or else one past the first with a file open.
+ */
+function readerPanel(tabs: HTMLElement, first: string) {
+  let panels = [
+    ...(tabs.closest('[data-docs-install]')?.querySelectorAll<HTMLElement>(':scope > [data-docs-install-panel]') ?? []),
+  ]
+  let active = document.activeElement
+  let focused = panels.find((panel) => active !== null && panel.contains(active))
+  let opened = panels.find((panel) => panel.dataset.docsInstallPanel !== first && panel.querySelector('details[open]'))
+  return (focused ?? opened)?.dataset.docsInstallPanel
+}
+
 export const MethodTabs = clientEntry(import.meta.url, function MethodTabs(handle: Handle<MethodTabsProps>) {
   let selected = handle.props.methods[0]!.value
+  // Until the tabs run, the panels show as they do without scripting, once two seconds pass.
+  let ready = false
 
   let change = on<HTMLDivElement, typeof tabsChangeType>(tabsChangeType, (event) => {
     if (event.defaultPrevented || event.value === null) return
@@ -63,7 +80,13 @@ export const MethodTabs = clientEntry(import.meta.url, function MethodTabs(handl
       let method = methodOf(window.location.hash.slice(1))
       if (method) show(method)
     }
-    follow()
+    // A reader who used the panels before the tabs ran, by focusing in one or
+    // opening a file, keeps that panel, so nothing they opened hides or loses focus.
+    let used = readerPanel(node, handle.props.methods[0]!.value)
+    if (used) selected = used
+    ready = true
+    void handle.update()
+    if (!used) follow()
     window.addEventListener('hashchange', follow, { signal })
     // A search result for a panel on this page, also when its fragment is in the URL already.
     document.addEventListener(
@@ -83,7 +106,13 @@ export const MethodTabs = clientEntry(import.meta.url, function MethodTabs(handl
   return () => {
     let { id, label, methods } = handle.props
     return (
-      <Tabs id={id} value={selected} data-docs-install-tabs="" mix={[change, followHash]}>
+      <Tabs
+        id={id}
+        value={selected}
+        data-docs-install-tabs=""
+        data-docs-ready={ready ? '' : undefined}
+        mix={[change, followHash]}
+      >
         <TabsList variant="line" aria-label={label}>
           {methods.map((method) => (
             <TabsTrigger key={method.value} value={method.value}>

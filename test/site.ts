@@ -15,6 +15,7 @@ import type { TestContext } from 'remix/test'
 import { href } from '../apps/docs/app/site.ts'
 import { buildSite } from '../apps/docs/build.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
+import type { Hold } from './held-entry.ts'
 import { sharedBuild, siteRunVariable } from './site-run.ts'
 
 let site = ''
@@ -63,6 +64,8 @@ interface OpenOptions {
   reducedMotion?: 'reduce' | 'no-preference'
   /** A glob of the scripts that never load. The page then isn't waited on to hydrate. */
   block?: string
+  /** Holds the page's entry module, and with it hydration, until its release(). The page is read once it commits. */
+  hold?: Hold
 }
 
 export async function open(
@@ -76,6 +79,7 @@ export async function open(
     colorScheme = 'light',
     reducedMotion = 'reduce',
     block,
+    hold,
   }: OpenOptions = {},
 ) {
   let server = await createTestServer(createStaticSite(site))
@@ -97,6 +101,7 @@ export async function open(
   await page.emulateMedia({ colorScheme, reducedMotion })
 
   if (block) await page.route(block, (route) => route.abort())
+  if (hold) await hold.attach(page, '**/entry.ts*')
 
   // Requests that fail and errors the page throws, apart from a 404 page itself.
   let problems: string[] = []
@@ -134,7 +139,9 @@ export async function open(
     if (!pathname.startsWith(href())) departures.push(`${request.method()} ${pathname}`)
   })
 
-  if (javaScript && !block) await visit(page, path)
+  // A held entry module also holds the load event.
+  if (hold) await page.goto(path, { waitUntil: 'commit' })
+  else if (javaScript && !block) await visit(page, path)
   else await page.goto(path)
   return { page, problems, departures }
 }

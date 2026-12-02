@@ -238,11 +238,31 @@ const styles = {
   }),
 }
 
-// The installation methods' panels. While scripting runs, the selected tab
-// shows its panel; without scripting, every panel shows under its own
-// heading. Remix layers each css() rule apart, so one rule holds all of it.
+// The installation methods' panels. Once the tabs run, the selected tab
+// shows its panel. Without scripting, and two seconds after the page shows
+// while the tabs' script still hasn't run, such as when it loads slowly or
+// never, every panel shows under its own heading, so its files stay readable.
+// Remix layers each css() rule apart, so one rule holds all of it.
+const tabsReady = '[data-docs-install-tabs][data-docs-ready]'
+
+const pendingHidden = {
+  position: 'absolute',
+  insetInline: 0,
+  visibility: 'hidden',
+  height: 0,
+  overflow: 'hidden',
+  animation: 'remixcn-docs-install-pending 0s 2s forwards',
+} as const
+
+const pendingKeyframes = {
+  '@keyframes remixcn-docs-install-pending': {
+    to: { position: 'static', visibility: 'visible', height: 'auto', overflow: 'visible' },
+  },
+}
+
 function methodsRule(values: string[]) {
   return css({
+    ...pendingKeyframes,
     display: 'grid',
     gridTemplateColumns: 'minmax(0, 1fr)',
     gap: space(4),
@@ -252,22 +272,36 @@ function methodsRule(values: string[]) {
       gridTemplateColumns: 'minmax(0, 1fr)',
       gap: space(4),
       scrollMarginBlockStart: space(20),
-      '@media (scripting: enabled)': { display: 'none' },
+    },
+    '@media (scripting: enabled)': {
+      [`&:has(${tabsReady}) > [data-docs-install-panel]`]: { display: 'none' },
+      [`&:not(:has(${tabsReady})) > [data-docs-install-panel]`]: pendingHidden,
     },
     ...Object.fromEntries(
       values.map((value) => [
         `&:has([data-docs-install-tabs] [role="tab"][value="${value}"][aria-selected="true"]) > [data-docs-install-panel="${value}"]`,
-        { display: 'grid' },
+        {
+          display: 'grid',
+          position: 'static',
+          visibility: 'visible',
+          height: 'auto',
+          overflow: 'visible',
+          animation: 'none',
+        },
       ]),
     ),
   })
 }
 
 const methodHeading = css({
+  ...pendingKeyframes,
   ...heading,
   ...text('base'),
   fontWeight: 600,
-  '@media (scripting: enabled)': { display: 'none' },
+  '@media (scripting: enabled)': {
+    [`:where([data-docs-install]:has(${tabsReady})) > * > &`]: { display: 'none' },
+    [`:where([data-docs-install]:not(:has(${tabsReady}))) > * > &`]: pendingHidden,
+  },
 })
 
 export interface MethodPanel {
