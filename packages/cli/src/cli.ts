@@ -35,7 +35,7 @@ export interface CliEnvironment {
 
 const docs = 'https://janhesters.github.io/remixcn/'
 
-const usage = `Usage: remixcn <command> [options]
+export const usage = `Usage: remixcn <command> [options]
 
 shadcn components for Remix V3. remixcn copies component source from a
 registry into your Remix 3 app, where you own it.
@@ -69,7 +69,7 @@ Exit codes:
 Docs: ${docs}
 `
 
-const commandHelp: Record<string, string> = {
+export const commandHelp: Record<string, string> = {
   init: `Usage: remixcn init [items...] [options]
 
 Prepares an existing Remix 3 app: writes components.json, maps the default
