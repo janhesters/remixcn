@@ -23,6 +23,7 @@ import * as assert from 'remix/assert'
 import { createAssetServer } from 'remix/assets'
 import { after, before, describe, it } from 'remix/test'
 
+import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
 import { packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
 import { componentReference } from '../apps/docs/app/reference.ts'
 import { defaultDirectories } from '../packages/cli/src/init.ts'
@@ -1220,6 +1221,71 @@ describe('the packed remixcn executable', () => {
           assert.match(result.stderr, /RemixCN supports Remix 3 apps, but package\.json resolves remix to 2\.17\.0\./)
         }
         assert.deepEqual(readdirSync(old, { recursive: true, encoding: 'utf8' }).sort(), before)
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
+    'follows the right-to-left guide in a fresh app: its commands, and its files compile and render',
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'rtl-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('right-to-left', {}, workspace.url)
+        for (let command of [rtlGuide.install, rtlGuide.helpers].flatMap((snippet) => snippet.code.split('\n'))) {
+          let [npx, name, ...args] = command.split(' ')
+          assert.deepEqual([npx, name], ['npx', 'remixcn'], command)
+          await remixcn([...args, '--cwd', app])
+        }
+
+        // The guide's modules, in the files it names, with the reader's own toolbar beside them.
+        for (let snippet of [rtlGuide.scope, rtlGuide.logical, rtlGuide.mirror, rtlGuide.read]) {
+          mkdirSync(join(app, dirname(snippet.file)), { recursive: true })
+          writeFileSync(join(app, snippet.file), `${snippet.code}\n`)
+        }
+        writeFileSync(
+          join(app, 'app/actions/invoice-toolbar.tsx'),
+          'export function InvoiceToolbar() {\n  return () => <p>شريط الفواتير</p>\n}\n',
+        )
+        writeFileSync(
+          join(app, 'app/actions/render-rtl.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { DirectionProvider } from '../ui/public/components/ui/direction.tsx'",
+            "import { ArabicSection } from './arabic-section.tsx'",
+            "import { InvoiceTotal } from './invoice-total.tsx'",
+            "import { note } from './note.ts'",
+            "import { OnwardIcon } from './onward-icon.tsx'",
+            '',
+            'process.stdout.write(',
+            '  await renderToString(',
+            '    <main>',
+            '      <ArabicSection />',
+            '      <DirectionProvider direction="rtl" lang="ar">',
+            '        <InvoiceTotal />',
+            '        <OnwardIcon />',
+            '      </DirectionProvider>',
+            '      <InvoiceTotal />',
+            '      <p mix={note}>Two invoices are due.</p>',
+            '    </main>,',
+            '  ),',
+            ')',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-rtl.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        assert.match(rendered.stdout, /<div [^>]*dir="rtl"[^>]*>\s*<p>شريط الفواتير<\/p>/)
+        assert.match(rendered.stdout, /lang="ar"/)
+        assert.match(rendered.stdout, /<p>المجموع<\/p>.*<svg[^>]*>.*<p>Total<\/p>/s)
+        assert.match(rendered.stdout, /<p class="[^"]+">Two invoices are due\.<\/p>/)
       } finally {
         await workspace.close()
       }

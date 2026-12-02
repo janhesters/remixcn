@@ -12,6 +12,7 @@ import { page as licenses } from './content/licenses.tsx'
 import { page as mcp } from './content/mcp.tsx'
 import { page as registry } from './content/registry.tsx'
 import { page as remixComponents } from './content/remix-components.tsx'
+import { page as rtl } from './content/rtl.tsx'
 import { page as theming } from './content/theming.tsx'
 import { installCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
@@ -25,6 +26,7 @@ export const pages: DocsPage[] = [
   introduction,
   installation,
   theming,
+  rtl,
   remixComponents,
   browserSupport,
   components,
@@ -40,14 +42,15 @@ export const pages: DocsPage[] = [
 /**
  * The sidebar's and the Menu's groups, in shadcn/ui's order where RemixCN
  * has the pages (C-3558): the top sections, then the components, then the
- * getting-started guides only RemixCN has, then the project's pages. Every
+ * getting-started guides: the right-to-left guide, which shadcn/ui keeps out of
+ * its sections, and the ones only RemixCN has, then the project's pages. Every
  * page but home appears once. Add AI Elements after Components, and in
  * Sections, once its pages ship.
  */
 const navigationGroups: Array<{ title: string; pages: DocsPage[] }> = [
   { title: 'Sections', pages: [introduction, components, installation, theming, cli, mcp, registry] },
   { title: 'Components', pages: componentPages },
-  { title: 'Get Started', pages: [remixComponents, browserSupport, accessibility] },
+  { title: 'Get Started', pages: [rtl, remixComponents, browserSupport, accessibility] },
   { title: 'Project', pages: [contributing, licenses] },
 ]
 
