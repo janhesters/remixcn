@@ -3,7 +3,6 @@
 // proves that the Remix 3.3.0 app it sets up compiles and renders the component.
 import { spawn, spawnSync } from 'node:child_process'
 import {
-  copyFileSync,
   cpSync,
   existsSync,
   mkdirSync,
@@ -56,24 +55,13 @@ import { defaultDirectories } from '../packages/cli/src/init.ts'
 import { rewriteOption, shadcnComponentsJson } from '../apps/docs/app/install.ts'
 import { tsc } from '../scripts/typescript.ts'
 import { startMcp } from './mcp-client.ts'
+import { createConsumerApp, packCli, runNode, typecheckApp } from './packed-cli.ts'
+import type { PackedCli } from './packed-cli.ts'
 import { serveRegistry } from './static-server.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const cli = join(root, 'packages/cli')
 const fixture = join(root, 'test/fixtures/registries/installable')
 const shadcn = join(root, 'node_modules/shadcn/dist/index.js')
-
-/** Runs a Node script without blocking this process, which serves the registry it fetches. */
-function runNode(args: string[], cwd: string): Promise<{ status: number | null; stdout: string; stderr: string }> {
-  return new Promise((resolve) => {
-    let child = spawn(process.execPath, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
-    let stdout = ''
-    let stderr = ''
-    child.stdout.setEncoding('utf8').on('data', (chunk: string) => (stdout += chunk))
-    child.stderr.setEncoding('utf8').on('data', (chunk: string) => (stderr += chunk))
-    child.on('close', (status) => resolve({ status, stdout, stderr }))
-  })
-}
 
 /** Sends a session's lines to an MCP server process and collects one answer per request, then closes its input. */
 function mcpSession(args: string[], cwd: string, messages: ReadonlyArray<{ id?: number }>) {
@@ -122,7 +110,7 @@ function argumentsOf(command: string, program: string) {
 describe('the packed remixcn executable', () => {
   let scratch = ''
   let bin = ''
-  let packed: { filename: string; files: Array<{ path: string }> }
+  let packed: PackedCli['packed']
   let registry: Awaited<ReturnType<typeof serveRegistry>>
 
   async function remixcn(args: string[], cwd = scratch) {
@@ -133,49 +121,20 @@ describe('the packed remixcn executable', () => {
 
   /** Copies the Remix 3.3.0 consumer fixture next to the workspace's installed packages. */
   function createApp(name: string, config: Record<string, unknown>, registryUrl = registry.url) {
-    let app = join(scratch, name)
-    cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })
-    symlinkSync(join(root, 'node_modules'), join(app, 'node_modules'), 'dir')
-    writeFileSync(
-      join(app, 'components.json'),
-      JSON.stringify({ registries: { '@remixcn': `${registryUrl}{name}.json` }, ...config }),
-    )
-    return app
+    return createConsumerApp(join(scratch, name), registryUrl, config)
   }
 
   function typecheck(app: string) {
-    let result = spawnSync(process.execPath, [tsc, '--noEmit', '-p', app], { encoding: 'utf8' })
+    let result = typecheckApp(app)
     assert.equal(result.status, 0, result.stdout + result.stderr)
   }
 
   before(async () => {
     scratch = mkdtempSync(join(tmpdir(), 'remixcn-packed-'))
 
-    // Build and pack a copy, so this test never races the build of packages/cli/dist.
-    let pkg = join(scratch, 'package-source')
-    mkdirSync(pkg)
-    for (let file of ['package.json', 'LICENSE', 'README.md', 'components.schema.json'])
-      copyFileSync(join(cli, file), join(pkg, file))
-    let build = spawnSync(
-      process.execPath,
-      [tsc, '-p', join(cli, 'tsconfig.build.json'), '--outDir', join(pkg, 'dist')],
-      { encoding: 'utf8' },
-    )
-    assert.equal(build.status, 0, build.stdout + build.stderr)
-
-    let pack = spawnSync('npm', ['pack', '--json', '--ignore-scripts', '--pack-destination', scratch], {
-      cwd: pkg,
-      encoding: 'utf8',
-    })
-    assert.equal(pack.status, 0, pack.stderr)
-    // npm 10 and 11 print a list of packages, npm 12 an object keyed by name.
-    let report = JSON.parse(pack.stdout)
-    packed = Array.isArray(report) ? report[0] : Object.values<typeof packed>(report)[0]
-    let unpacked = join(scratch, 'unpacked')
-    mkdirSync(unpacked)
-    let extract = spawnSync('tar', ['-xzf', join(scratch, packed.filename), '-C', unpacked], { encoding: 'utf8' })
-    assert.equal(extract.status, 0, extract.stderr)
-    bin = join(unpacked, 'package/dist/bin.js')
+    let cli = packCli(scratch)
+    bin = cli.bin
+    packed = cli.packed
 
     let out = join(scratch, 'site/r')
     let registryBuild = await runNode([bin, 'build', join(fixture, 'registry.json'), '--output', out], scratch)
