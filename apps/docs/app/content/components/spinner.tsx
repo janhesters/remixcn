@@ -18,7 +18,7 @@ export const page = componentPage({
       what's pending, such as inside a button.
     </P>
   ),
-  examples: { module: examples },
+  examples: { fill: ['SpinnerSizes'], module: examples },
   accessibility: () => (
     <List>
       <li>

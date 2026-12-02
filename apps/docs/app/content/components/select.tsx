@@ -39,7 +39,12 @@ import {
       to type and filter, use <A to="docs/components/combobox/">Combobox</A>.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['SelectItemAligned', 'SelectWithGroups', 'SelectLargeList', 'SelectDisabled', 'SelectInvalid', 'SelectRtl'],
+    fill: ['SelectInline'],
+    module: examples,
+  },
   keyboard: [
     ['Arrow Down, Arrow Up, Enter, Space', 'Open the list with the chosen item highlighted, or the first.'],
     ['Home, End', 'Open the list, or move, to the first or last item.'],

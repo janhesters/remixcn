@@ -18,6 +18,7 @@ export const page = componentPage({
     </P>
   ),
   examples: {
+    fill: true,
     module: examples,
     descriptions: {
       SkeletonForm: 'Placeholders for a form with labels, fields and a button.',

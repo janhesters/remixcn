@@ -40,6 +40,7 @@ import {
     </>
   ),
   examples: {
+    fill: true,
     module: examples,
     descriptions: {
       ResizableHorizontal: 'Two panels side by side, split by a line you drag or move with the arrow keys.',

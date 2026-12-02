@@ -40,7 +40,16 @@ import {
     </P>
   ),
   examples: {
+    fill: true,
     module: examples,
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'AttachmentImages',
+      'AttachmentStates',
+      'AttachmentSizes',
+      'AttachmentScrollableGroup',
+      'AttachmentTriggers',
+    ],
     props: {
       AttachmentTriggers: { href: 'https://example.com/files/contract-review.txt' },
       AttachmentComposer: { action: '/messages' },

@@ -23,7 +23,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '#remix
       <Code>activateOnFocus</Code> when panels show at once.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['TabsLine', 'TabsVertical', 'TabsDisabled', 'TabsWithIcons'],
+    module: examples,
+  },
   keyboard: [
     ['Tab', 'Enters the list at the selected tab, and leaves it with the next Tab.'],
     [

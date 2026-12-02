@@ -16,7 +16,7 @@ export const page = componentPage({
       absolute and filling the box, with <Code>object-fit</Code> for an image.
     </P>
   ),
-  examples: { module: examples },
+  examples: { fill: true, module: examples },
   accessibility: () => (
     <List>
       <li>The box adds no role. Give the image or video inside it its own text alternative.</li>

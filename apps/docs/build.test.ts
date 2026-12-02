@@ -254,7 +254,9 @@ describe('the site build', () => {
 
   it("shows the examples' source as text", () => {
     let html = read('docs/components/button/index.html')
-    assert.match(html, /&lt;form action=\{action\} method="post" mix=\{stackStyles\}&gt;/)
+    // The colored pieces are spans; source shown as text has its < escaped, so removing tags leaves the text.
+    let text = html.replace(/<[^>]*>/g, '')
+    assert.match(text, /&lt;form action=\{action\} method="post" mix=\{stackStyles\}&gt;/)
     assert.equal(html.match(/<form\b/g)?.length, 1, 'only the example renders a form')
   })
 

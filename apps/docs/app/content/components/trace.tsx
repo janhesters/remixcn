@@ -42,7 +42,27 @@ export const page = componentPage({
       </P>
     </>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'TraceStatus',
+      'TraceDescriptionDemo',
+      'TraceCollapsibleDemo',
+      'TraceOpen',
+      'TraceLink',
+      'TraceDialog',
+      'TraceSheet',
+      'TraceGroupDemo',
+      'TraceSources',
+      'TraceSteps',
+      'TraceCommit',
+      'TraceTurn',
+      'TraceThinking',
+      'TraceToolCalls',
+    ],
+    fill: true,
+    module: examples,
+  },
   keyboard: [
     ['Tab', 'Reaches each row that expands, links or opens something. A plain line isn’t a tab stop.'],
     ['Enter, Space', 'Expand or collapse a row, or open its dialog.'],

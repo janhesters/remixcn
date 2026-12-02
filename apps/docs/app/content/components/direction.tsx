@@ -17,7 +17,8 @@ export const page = componentPage({
       <Code>directionOf(element)</Code>.
     </P>
   ),
-  examples: { module: examples },
+  // Base UI's Direction page opens with no preview, so this one keeps every example under Examples.
+  examples: { module: examples, lead: false },
   accessibility: () => (
     <List>
       <li>

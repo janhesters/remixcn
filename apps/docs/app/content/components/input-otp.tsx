@@ -27,7 +27,21 @@ export const page = componentPage({
       input holds the code; the slots draw it.
     </P>
   ),
-  examples: { module: examples, props: { InputOTPForm: { action: '/verify' } } },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'InputOTPDigitsOnly',
+      'InputOTPWithSeparator',
+      'InputOTPDisabled',
+      'InputOTPControlled',
+      'InputOTPInvalid',
+      'InputOTPFourDigits',
+      'InputOTPAlphanumeric',
+      'InputOTPForm',
+    ],
+    module: examples,
+    props: { InputOTPForm: { action: '/verify' } },
+  },
   keyboard: [
     ['Characters', 'Fill the next slot, or replace the selected character. Refused characters never arrive.'],
     ['Backspace', 'Deletes the selected character.'],

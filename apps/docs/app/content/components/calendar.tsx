@@ -41,7 +41,19 @@ export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Han
       </P>
     </>
   ),
-  examples: { module: examples },
+  examples: {
+    module: examples,
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'CalendarRange',
+      'CalendarWithPresets',
+      'CalendarWithTime',
+      'CalendarBookedDates',
+      'CalendarCustomDays',
+      'CalendarWeekNumbers',
+      'CalendarRtl',
+    ],
+  },
   keyboard: [
     ['Arrow keys', 'A day or a week, into the next month. In right-to-left text Left moves forward.'],
     ['Home, End', 'The start or end of the week.'],

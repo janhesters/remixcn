@@ -22,7 +22,7 @@ export const page = componentPage({
       in an element with <Code>role="listitem"</Code>, since a link can't be a list item itself.
     </P>
   ),
-  examples: { module: examples },
+  examples: { fill: true, module: examples },
   keyboard: [['Tab, Enter', 'Reach and follow a link row, or the actions of a row.']],
   accessibility: () => (
     <List>

@@ -1,0 +1,221 @@
+import * as assert from 'remix/assert'
+import { describe, it } from 'remix/test'
+
+import { pages } from '../apps/docs/app/pages.ts'
+import { href } from '../apps/docs/app/site.ts'
+import { button, example, open, useSiteBuild, viewCode, viewCodeToggle } from './site.ts'
+import type { Page } from './site.ts'
+
+useSiteBuild()
+
+const dialog = href('docs/components/dialog/')
+
+/** The ids more than one element on the page has. */
+function repeatedIds(page: Page) {
+  return page.evaluate(() => {
+    let ids = [...document.querySelectorAll('[id]')].map((element) => element.id)
+    return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))]
+  })
+}
+
+/** The outline's link the spy marks as the part of the page in view. */
+async function waitForCurrent(page: Page, hash: string) {
+  await page.waitForFunction(
+    (expected) => {
+      let marked = document.querySelectorAll('[data-docs-toc] a[aria-current="location"]')
+      return marked.length === 1 && marked[0]!.getAttribute('href') === expected
+    },
+    hash,
+    { timeout: 5_000 },
+  )
+}
+
+describe('the lead preview', () => {
+  for (let [path, name] of [
+    [button, 'ButtonVariantsAndSizes'],
+    [dialog, 'DialogWithForm'],
+  ] as const) {
+    it(`opens ${path} with ${name} running in the first screen, before Installation, and shows it once`, async (t) => {
+      let { page, problems } = await open(t, path)
+      let lead = page.locator('[data-docs-lead]')
+
+      assert.equal(await lead.getAttribute('data-docs-example'), name)
+      assert.equal(await example(page, name).count(), 1)
+      assert.ok(
+        await lead.evaluate(
+          (section) =>
+            (section.compareDocumentPosition(document.getElementById('installation')!) &
+              Node.DOCUMENT_POSITION_FOLLOWING) !==
+            0,
+        ),
+        'the preview comes before Installation',
+      )
+      let preview = await lead.locator('[data-docs-preview]').boundingBox()
+      assert.ok(preview && preview.y + preview.height < 800, 'the preview shows in the first screen')
+      assert.equal(await lead.locator('[data-docs-canvas]').getAttribute('inert'), null)
+      assert.deepEqual(await repeatedIds(page), [])
+      assert.deepEqual(problems, [])
+    })
+  }
+
+  it("opens and closes Dialog's preview, keeps focus inside, returns it to the trigger, and leaves the other demos alone", async (t) => {
+    let { page, departures } = await open(t, dialog)
+    let lead = example(page, 'DialogWithForm')
+    let trigger = lead.getByRole('button', { name: 'Edit customer' })
+    let popup = lead.getByRole('dialog')
+    let focused = (locator: typeof trigger) => locator.evaluate((element) => element === document.activeElement)
+    let focusInside = () =>
+      page.waitForFunction(() => document.activeElement?.closest('[data-docs-lead] dialog[open]') != null)
+
+    await trigger.click()
+    await popup.waitFor()
+    await focusInside()
+    for (let step = 0; step < 6; step++) await page.keyboard.press('Tab')
+    await focusInside()
+    await page.keyboard.press('Escape')
+    await popup.waitFor({ state: 'hidden' })
+    assert.ok(await focused(trigger), 'Escape returns focus to the trigger')
+
+    await trigger.press('Enter')
+    await popup.waitFor()
+    await popup.getByRole('button', { name: 'Cancel' }).click()
+    await popup.waitFor({ state: 'hidden' })
+    assert.ok(await focused(trigger), 'Cancel returns focus to the trigger')
+
+    let controlled = example(page, 'DialogControlled')
+    assert.equal(await controlled.getByRole('dialog').count(), 0, 'another demo stays closed')
+    assert.deepEqual(await repeatedIds(page), [])
+    assert.deepEqual(departures, [])
+  })
+})
+
+describe('the examples', () => {
+  it("reach each example by its earlier link: the lead's at the top, the others under Examples", async (t) => {
+    for (let [hash, name] of [
+      ['#example-with-form', 'DialogWithForm'],
+      ['#example-controlled', 'DialogControlled'],
+    ] as const) {
+      let { page } = await open(t, `${dialog}${hash}`)
+      assert.equal(
+        await page.evaluate(() =>
+          document.querySelector(':target')?.closest('[data-docs-example]')?.getAttribute('data-docs-example'),
+        ),
+        name,
+      )
+      let preview = await example(page, name).locator('[data-docs-preview]').boundingBox()
+      assert.ok(preview && preview.y >= 0 && preview.y < 800, `${hash} scrolls its preview into view`)
+    }
+  })
+
+  for (let name of ['dropdown-menu', 'form']) {
+    it(`land ${name}'s earlier Examples link on its lead, its only example, also without JavaScript`, async (t) => {
+      for (let javaScript of [true, false]) {
+        let { page } = await open(t, `${href(`docs/components/${name}/`)}#examples`, { javaScript })
+        let target = page.locator(':target')
+        assert.equal(await target.getAttribute('data-docs-lead'), '', `${javaScript}`)
+        let preview = await target.locator('[data-docs-preview]').boundingBox()
+        assert.ok(preview && preview.y >= 0 && preview.y < 800, `#examples scrolls the lead into view (${javaScript})`)
+      }
+    })
+  }
+
+  it('list every example below the lead in the outline, which marks the part the reader scrolled to', async (t) => {
+    let { page } = await open(t, dialog)
+    let outline = page.getByRole('navigation', { name: 'On this page' })
+    let below = pages
+      .find((candidate) => candidate.reference?.name === 'dialog')!
+      .sections.find((section) => section.id === 'examples')!.subsections!
+
+    let listed = await outline
+      .locator('a[href="#examples"] + ul a')
+      .evaluateAll((links) => links.map((link) => [link.getAttribute('href'), link.textContent]))
+    assert.deepEqual(
+      listed,
+      below.map((subsection) => [`#${subsection.id}`, subsection.title]),
+    )
+
+    await outline.getByRole('link', { name: 'Controlled', exact: true }).click()
+    await waitForCurrent(page, '#example-controlled')
+    await page.evaluate(() => document.getElementById('api-reference')!.scrollIntoView())
+    await waitForCurrent(page, '#api-reference')
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+    await waitForCurrent(page, '#credits')
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.waitForFunction(() => document.querySelector('[data-docs-toc] a[aria-current]') === null)
+  })
+
+  it('open and close View Code by keyboard, with numbered, colored source, while the preview keeps working', async (t) => {
+    let { page } = await open(t, dialog)
+    let lead = example(page, 'DialogWithForm')
+    let toggle = viewCodeToggle(page, 'DialogWithForm')
+    let source = lead.locator('[data-docs-source]')
+    assert.equal(await source.isVisible(), false)
+
+    await toggle.focus()
+    await page.keyboard.press('Enter')
+    await source.waitFor()
+    assert.ok(await toggle.getByText('Hide Code').isVisible())
+    assert.equal(await source.locator('pre[data-numbered]').count(), 1)
+    assert.ok(
+      (await source.locator('[data-slot="code-block-token"][style*="color"]').count()) > 20,
+      'the source is colored',
+    )
+
+    await lead.getByRole('button', { name: 'Edit customer' }).click()
+    await lead.getByRole('dialog').waitFor()
+    await page.keyboard.press('Escape')
+    await lead.getByRole('dialog').waitFor({ state: 'hidden' })
+
+    await toggle.focus()
+    await page.keyboard.press('Space')
+    await source.waitFor({ state: 'hidden' })
+    assert.ok(await toggle.getByText('View Code').isVisible())
+  })
+
+  it("scroll long source inside its pane at 390px, so the page doesn't scroll sideways", async (t) => {
+    let { page } = await open(t, button, { width: 390 })
+    await viewCode(page, 'ButtonForm')
+    let pre = example(page, 'ButtonForm').locator('[data-docs-source] pre')
+
+    let { scrollWidth, clientWidth } = await pre.evaluate((element) => ({
+      scrollWidth: element.scrollWidth,
+      clientWidth: element.clientWidth,
+    }))
+    assert.ok(scrollWidth > clientWidth, 'a long line runs past the pane')
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
+  })
+})
+
+describe('without JavaScript', () => {
+  it('shows every example under its heading, reached from the outline, and opens its source', async (t) => {
+    let { page } = await open(t, dialog, { javaScript: false })
+    let lead = example(page, 'DialogWithForm')
+    for (let part of [
+      lead.getByRole('heading', { level: 2, name: 'With form', exact: true }),
+      lead.locator(':scope > p').first(),
+    ]) {
+      let box = await part.boundingBox()
+      assert.ok(
+        box && box.width > 100 && box.height > 10,
+        'the lead shows its heading and description without scripting',
+      )
+    }
+    let below = pages
+      .find((candidate) => candidate.reference?.name === 'dialog')!
+      .sections.find((section) => section.id === 'examples')!.subsections!
+    for (let { title } of below)
+      assert.ok(await page.getByRole('heading', { level: 3, name: title, exact: true }).isVisible(), title)
+
+    await page
+      .getByRole('navigation', { name: 'On this page' })
+      .getByRole('link', { name: 'Controlled', exact: true })
+      .click()
+    assert.equal(new URL(page.url()).hash, '#example-controlled')
+    for (let name of ['DialogControlled', 'DialogWithForm']) {
+      let source = example(page, name).locator('[data-docs-source] pre')
+      assert.equal(await source.isVisible(), false)
+      await viewCodeToggle(page, name).click()
+      assert.ok(await source.isVisible(), name)
+    }
+  })
+})

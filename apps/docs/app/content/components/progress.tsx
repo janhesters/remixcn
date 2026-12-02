@@ -18,7 +18,7 @@ export const page = componentPage({
       track. <Code>format</Code> and <Code>getAriaValueText</Code> change the text it shows and announces.
     </P>
   ),
-  examples: { module: examples },
+  examples: { fill: true, module: examples },
   accessibility: () => (
     <List>
       <li>

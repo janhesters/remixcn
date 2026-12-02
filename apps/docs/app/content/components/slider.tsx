@@ -15,7 +15,13 @@ export const page = componentPage({
       that already hydrates, render <Code>SliderRoot</Code>, which takes mixins such as <Code>onSliderChange()</Code>.
     </P>
   ),
-  examples: { module: examples, props: { SliderPriceForm: { action: '/products' } } },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['SliderRange', 'SliderMultiple', 'SliderVertical', 'SliderControlled', 'SliderDisabled', 'SliderRtl'],
+    fill: true,
+    module: examples,
+    props: { SliderPriceForm: { action: '/products' } },
+  },
   keyboard: [
     ['Arrow Right, Arrow Up', 'One step up. In right-to-left text, Arrow Right moves down.'],
     ['Arrow Left, Arrow Down', 'One step down. In right-to-left text, Arrow Left moves up.'],

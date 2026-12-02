@@ -38,6 +38,8 @@ import {
     </P>
   ),
   examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['DialogCustomCloseButton', 'DialogNoCloseButton', 'DialogWithStickyFooter', 'DialogScrollableContent'],
     module: examples,
     exclude: ['DialogStartsOpen'],
     props: { DialogWithForm: { action: '/customers' } },

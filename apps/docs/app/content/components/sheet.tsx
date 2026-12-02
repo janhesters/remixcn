@@ -36,7 +36,12 @@ import {
       Dialog's parts, state and events, and runs inside your client entry.
     </P>
   ),
-  examples: { module: examples, props: { SheetWithForm: { action: '/profile' } } },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['SheetSides', 'SheetNoCloseButton'],
+    module: examples,
+    props: { SheetWithForm: { action: '/profile' } },
+  },
   keyboard: [
     ['Tab, Shift+Tab', 'Move through the sheet, and wrap inside it.'],
     ['Escape', 'Closes it, and focus returns to its trigger.'],

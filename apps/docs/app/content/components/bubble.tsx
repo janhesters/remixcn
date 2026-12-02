@@ -28,7 +28,12 @@ import { Bubble, BubbleContent, BubbleReactions, bubbleContentVariants } from '#
       named by its text.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['BubbleAlignment', 'BubbleGrouped', 'BubbleLinksAndButtons', 'BubbleWithReactions', 'BubbleShowMore'],
+    fill: true,
+    module: examples,
+  },
   keyboard: [['Tab', 'Reaches a bubble that is a link or a button, and reaction buttons.']],
   accessibility: () => (
     <List>

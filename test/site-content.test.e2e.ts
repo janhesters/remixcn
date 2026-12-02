@@ -21,6 +21,8 @@ import {
   searchReady,
   themeButton,
   useSiteBuild,
+  viewCode,
+  viewCodeToggle,
   waitForText,
 } from './site.ts'
 import type { Page } from './site.ts'
@@ -56,8 +58,10 @@ describe('the examples', () => {
     let { page } = await open(t, button)
     let code = readExample('registry/examples/button-example.tsx', 'ButtonForm')
 
+    await viewCode(page, 'ButtonForm')
     let source = example(page, 'ButtonForm').locator('[data-docs-source] pre')
-    assert.equal(await source.evaluate((pre) => pre.textContent), code)
+    // Each numbered line ends with a line break, the last one too.
+    assert.equal(await source.evaluate((pre) => pre.textContent), `${code}\n`)
     assert.equal(await page.locator('form').count(), 1, 'the <form> in the source stays text')
 
     await example(page, 'ButtonForm').getByRole('button', { name: 'Copy the ButtonForm source' }).click()
@@ -100,6 +104,8 @@ describe('without JavaScript', () => {
 
     let form = example(page, 'ButtonForm')
     assert.ok(await form.getByText('This example runs with JavaScript.').isVisible())
+    assert.equal(await form.locator('[data-docs-source] pre').isVisible(), false)
+    await viewCodeToggle(page, 'ButtonForm').click()
     assert.ok(await form.locator('[data-docs-source] pre').isVisible())
     await assertExamplesStayStill(page, departures)
   })
@@ -123,6 +129,8 @@ describe('without JavaScript', () => {
     assert.equal(new URL(page.url()).hash, '#example-switch')
     let switchExample = page.locator('#example-switch').locator('..')
     assert.ok(await switchExample.getByText('This example runs with JavaScript.').isVisible())
+    assert.equal(await switchExample.locator('[data-docs-source] pre').isVisible(), false)
+    await viewCodeToggle(page, 'DirectionSwitch').click()
     assert.ok(await switchExample.locator('[data-docs-source] pre').isVisible())
   })
 })

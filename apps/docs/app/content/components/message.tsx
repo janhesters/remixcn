@@ -32,7 +32,7 @@ import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } 
       <A to="docs/components/message-scroller/">Message Scroller</A>.
     </P>
   ),
-  examples: { module: examples },
+  examples: { fill: true, module: examples },
   keyboard: [['Tab', 'Reaches the actions in a footer, such as Copy and feedback.']],
   accessibility: () => (
     <List>

@@ -18,7 +18,7 @@ export const page = componentPage({
       inside <Code>{'<kbd>'}</Code>.
     </P>
   ),
-  examples: { module: examples },
+  examples: { fill: ['KbdInControls'], module: examples },
   accessibility: () => (
     <List>
       <li>

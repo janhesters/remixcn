@@ -61,7 +61,12 @@ export const Visitors = clientEntry(import.meta.url, function Visitors() {
       </P>
     </>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['ChartTooltipExample', 'ChartRtlExample'],
+    fill: true,
+    module: examples,
+  },
   keyboard: [
     ['Tab', 'The chart is one tab stop once it runs. Focus shows the first row, or the last one inspected.'],
     ['Arrow keys', 'The previous or next row, stopping at the ends. Along a reversed axis they swap.'],
