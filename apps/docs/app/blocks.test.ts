@@ -79,6 +79,7 @@ describe("the site's blocks", () => {
       [
         ['sidebar', 16],
         ['login', 5],
+        ['dashboard', 1],
       ],
     )
   })

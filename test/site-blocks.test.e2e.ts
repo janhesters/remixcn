@@ -14,6 +14,7 @@ useSiteBuild()
 
 const sidebar = href('blocks/sidebar/')
 const login = href('blocks/login/')
+const dashboard = href('blocks/dashboard/')
 const sidebarBlocks = blockCategories.find((category) => category.name === 'sidebar')!.blocks
 
 function block(page: Page, name: string) {
@@ -26,6 +27,9 @@ function block(page: Page, name: string) {
  * of the frame's animation frames within the 5s action timeout, and in WebKit on
  * a busy CI runner the first click into the frame ran out of it
  * (https://github.com/janhesters/remixcn/actions/runs/46868940047/job/143417835745).
+ * The frame shares the page's main thread there, so a click on the page's own
+ * links while the Dashboard's frame hydrated ran out of it too, after WebKit got
+ * the click (https://github.com/janhesters/remixcn/actions/runs/47114054141/job/144280374999).
  * So the frame's load and two of its own animation frames come first, with their
  * own limits, and a frame that never draws fails here, saying so. The count rises
  * inside requestAnimationFrame callbacks, and the wait polls on a timer, since a
@@ -57,26 +61,25 @@ async function frameOf(page: Page, name: string) {
 }
 
 describe('the Blocks section', () => {
-  it('opens from the header on the Sidebar collection, which lists its blocks and links each category', async (t) => {
+  it('opens from the header on the featured Dashboard collection, which links each category', async (t) => {
     let { page, problems } = await open(t, home)
 
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Blocks' }).click()
     await waitForText(heading(page), 'Blocks')
     assert.equal(new URL(page.url()).pathname, href('blocks/'))
     let categories = page.getByRole('navigation', { name: 'Block categories' })
-    assert.equal(await categories.getByRole('link', { name: 'Sidebar' }).getAttribute('aria-current'), 'page')
+    assert.equal(await categories.getByRole('link', { name: 'Dashboard' }).getAttribute('aria-current'), 'page')
     let names = await page
       .locator('[data-docs-block]')
       .evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-block')))
-    assert.deepEqual(
-      names,
-      sidebarBlocks.map((entry) => entry.name),
-    )
-    assert.deepEqual(await categories.getByRole('link').allInnerTexts(), ['Sidebar', 'Login'])
+    assert.deepEqual(names, ['dashboard-01'])
+    assert.deepEqual(await categories.getByRole('link').allInnerTexts(), ['Sidebar', 'Login', 'Dashboard'])
+    await frameOf(page, 'dashboard-01')
 
     await categories.getByRole('link', { name: 'Sidebar' }).click()
     await waitForText(heading(page), 'Sidebar blocks')
     assert.equal(new URL(page.url()).pathname, sidebar)
+    assert.equal(await categories.getByRole('link', { name: 'Sidebar' }).getAttribute('aria-current'), 'page')
     for (let entry of sidebarBlocks) {
       assert.equal(await page.getByRole('heading', { level: 2, name: entry.title, exact: true }).count(), 1)
     }
@@ -91,6 +94,11 @@ describe('the Blocks section', () => {
         .evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-block'))),
       loginBlocks.map((entry) => entry.name),
     )
+
+    await page.getByRole('navigation', { name: 'Block categories' }).getByRole('link', { name: 'Dashboard' }).click()
+    await waitForText(heading(page), 'Dashboard blocks')
+    assert.equal(new URL(page.url()).pathname, dashboard)
+    assert.equal(await page.getByRole('heading', { level: 2, name: 'Dashboard 01', exact: true }).count(), 1)
     assert.deepEqual(problems, [])
   })
 
@@ -171,6 +179,40 @@ describe('the Blocks section', () => {
     await block(page, 'login-03').getByRole('button', { name: 'Copy the login-03 add command' }).click()
     assert.deepEqual(await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites), [
       'npx shadcn@latest add @remixcn/login-03',
+    ])
+    assert.deepEqual(posts, [])
+    assert.deepEqual(problems, [])
+  })
+
+  it('runs the dashboard in its frame: its chart, its table and a row reordered from the keyboard', async (t) => {
+    let { page, problems } = await open(t, dashboard)
+    let posts: string[] = []
+    page.on('request', (request) => {
+      if (request.method() !== 'GET') posts.push(`${request.method()} ${request.url()}`)
+    })
+    let { frame } = await frameOf(page, 'dashboard-01')
+    // The frame's chart card is narrower than 48rem, so it picks its range with a select.
+    let card = frame.locator('[data-slot="chart-area-interactive"]')
+    await card.getByRole('combobox', { name: 'Time range' }).click()
+    await frame.getByRole('option', { name: 'Last 7 days' }).click()
+    await card.locator('[data-slot="chart-table"] tbody tr:nth-child(9)').waitFor({ state: 'detached' })
+    assert.equal(await card.locator('[data-slot="chart-table"] tbody tr').count(), 8)
+
+    let table = frame.getByRole('table', { name: 'Document sections' })
+    await table.getByRole('checkbox', { name: 'Select Cover page' }).check()
+    await frame.getByText('1 of 68 row(s) selected.').waitFor()
+    await table.getByRole('button', { name: 'Reorder Cover page' }).press('Space')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('Space')
+    await frame.getByRole('status').getByText('Dropped Cover page in row 2 of 10.').waitFor({ state: 'attached' })
+    assert.deepEqual((await table.locator('tbody th[scope="row"]').allInnerTexts()).slice(0, 2), [
+      'Table of contents',
+      'Cover page',
+    ])
+
+    await block(page, 'dashboard-01').getByRole('button', { name: 'Copy the dashboard-01 add command' }).click()
+    assert.deepEqual(await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites), [
+      'npx shadcn@latest add @remixcn/dashboard-01',
     ])
     assert.deepEqual(posts, [])
     assert.deepEqual(problems, [])

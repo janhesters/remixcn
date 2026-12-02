@@ -370,7 +370,12 @@ describe('the site build', () => {
       }
     }
     let opening = read(staticFilePath(href('blocks/'), basePath))
-    assert.ok(opening.includes(`<iframe src="${allBlocks[0]!.preview}"`), 'blocks/ opens on the first category')
+    let featured = allBlocks.find((block) => block.name === 'dashboard-01')!
+    assert.ok(
+      opening.includes(`<iframe src="${featured.preview}"`),
+      'blocks/ opens on the featured Dashboard collection',
+    )
+    assert.ok(!opening.includes(`<iframe src="${allBlocks[0]!.preview}"`), 'blocks/ shows only the featured collection')
   })
 
   it('links each component page to its source, its registry payload and the upstream it adapts', () => {
