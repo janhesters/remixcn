@@ -1,10 +1,15 @@
 import {
   browserEntrySnippet,
+  buttonSnippet,
   componentsJson,
+  itemUrl,
   json,
   packageImports,
   registryUrl,
   relativeImportExample,
+  rewriteOption,
+  shadcnCommands,
+  shadcnComponentsJson,
   themeHrefSnippet,
   themeLinkSnippet,
   themePath,
@@ -14,8 +19,10 @@ import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
 
 const sections = {
   needs: { id: 'what-you-need', title: 'What you need' },
-  cli: { id: 'cli', title: 'Set up with the CLI' },
-  theme: { id: 'theme', title: 'Link the theme' },
+  shadcn: { id: 'shadcn', title: 'Add components with the shadcn CLI' },
+  url: { id: 'url', title: 'Add by URL' },
+  cli: { id: 'cli', title: 'Set up with the RemixCN CLI' },
+  theme: { id: 'theme', title: 'Link the theme and render Button' },
   entries: { id: 'client-entries', title: 'Start the browser runtime' },
   manual: { id: 'manual', title: 'Copy by hand' },
   registry: { id: 'components-json', title: 'components.json and the registry' },
@@ -25,9 +32,13 @@ const sections = {
 export const page: DocsPage = {
   path: 'docs/installation/',
   title: 'Installation',
-  summary: 'Set up a Remix 3 app for RemixCN with the CLI or by hand, link the theme, and start the browser runtime.',
+  summary:
+    'Add RemixCN components to a Remix 3 app with the shadcn CLI, the RemixCN CLI or by hand, link the theme, and start the browser runtime.',
   keywords: [
     'install',
+    'shadcn',
+    'npx shadcn add',
+    'url',
     'setup',
     'init',
     'add',
@@ -41,6 +52,8 @@ export const page: DocsPage = {
     'run',
     'registry',
     'overwrite',
+    'tsconfig',
+    'TS2877',
   ],
   sections: Object.values(sections),
   Content: () => () => (
@@ -58,7 +71,66 @@ export const page: DocsPage = {
           </li>
         </List>
       </Section>
+      <Section {...sections.shadcn}>
+        <P>
+          RemixCN serves its items in shadcn's registry format at <Code>{registryUrl}</Code>, so shadcn's own CLI copies
+          a component and every file it imports into your app. Set up three files once:
+        </P>
+        <P>
+          <strong>1. components.json</strong> in your app's root. shadcn's CLI needs its <Code>style</Code> and{' '}
+          <Code>tailwind</Code> settings even without Tailwind; RemixCN items set no Tailwind config or CSS variables,
+          so the empty values change nothing. The aliases say where files land, and <Code>registries</Code> maps{' '}
+          <Code>@remixcn</Code> to the URL template.
+        </P>
+        <Snippet title="components.json" code={json(shadcnComponentsJson)} label="components.json for shadcn" />
+        <P>
+          <strong>2. The #remixcn/ aliases</strong> in <Code>package.json</Code>. The installed files import each other
+          through them, and Node, TypeScript and Remix's asset server read them from here. Each points into a{' '}
+          <Code>public/</Code> directory, which the asset server serves to the browser.
+        </P>
+        <Snippet title="package.json" code={json({ imports: packageImports })} label="the import aliases for shadcn" />
+        <P>
+          <strong>3. tsconfig.json.</strong> Delete <Code>{`"${rewriteOption}": true`}</Code>. A <Code>remix new</Code>{' '}
+          app sets it, and TypeScript then reports error TS2877 for every <Code>#remixcn/</Code> import with a{' '}
+          <Code>.ts</Code> or <Code>.tsx</Code> extension. The app type-checks with <Code>noEmit</Code>, so the option
+          changes nothing else.
+        </P>
+        <P>Then add components:</P>
+        <Snippet title="Terminal" code={shadcnCommands.namespaced} label="the shadcn add command" />
+        <List>
+          <li>
+            The files are copied as they are: imports, client entries and styles stay what the registry serves. shadcn's
+            CLI leaves out the comments at the top of each TypeScript file, its license header among them. The license
+            texts install beside the files, in <Code>app/ui/public/lib/remixcn/</Code>; keep them.
+          </li>
+          <li>
+            Nothing is added to your dependencies. The components import only <Code>remix/component</Code> and each
+            other.
+          </li>
+          <li>
+            Use this <Code>components.json</Code> or the one <Code>remixcn init</Code> writes, not both: shadcn's CLI
+            refuses the <Code>version</Code> and <Code>css</Code> fields RemixCN's adds, and <Code>remixcn</Code> needs
+            them.
+          </li>
+        </List>
+      </Section>
+      <Section {...sections.url}>
+        <P>
+          Every item also installs from its URL, such as <Code>{itemUrl('button')}</Code>. Each component page links its
+          own.
+        </P>
+        <Snippet title="Terminal" code={shadcnCommands.url} label="the shadcn add command with a URL" />
+        <P>
+          The URL form needs the same <Code>components.json</Code>, aliases and <Code>tsconfig.json</Code> change as
+          above, but no <Code>registries</Code> entry: each item names the items it depends on by their URLs, so
+          shadcn's CLI finds them all without one.
+        </P>
+      </Section>
       <Section {...sections.cli}>
+        <P>
+          RemixCN's own CLI sets the app up for you and rewrites the copied imports to relative paths, so you don't
+          change <Code>tsconfig.json</Code>.
+        </P>
         <Snippet title="Terminal" code={'npx remixcn init\nnpx remixcn add button'} label="the setup commands" />
         <List ordered>
           <li>
@@ -89,6 +161,12 @@ export const page: DocsPage = {
         </P>
         <Snippet title="app/assets.ts" code={themeHrefSnippet} label="the theme URL" />
         <Snippet title="app/actions/document.tsx" code={themeLinkSnippet} label="the theme link" />
+        <P>
+          Then render a component from your own code. With the shadcn CLI, import it through its alias; after{' '}
+          <Code>remixcn add</Code>, import it by its relative path, such as{' '}
+          <Code>../ui/public/components/ui/button.tsx</Code>:
+        </P>
+        <Snippet title="app/actions/invoice-actions.tsx" code={buttonSnippet} label="Button in your code" />
         <P>
           The <A to="docs/theming/">Theming</A> page shows how to change tokens, switch between light and dark, and
           override a component's styles.
@@ -144,9 +222,11 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.registry}>
         <P>
-          <Code>init</Code> writes this <Code>components.json</Code> into a new app. It follows shadcn's format without
-          its Tailwind and React settings, and <Code>registries</Code> names where <Code>@remixcn</Code> items come
-          from: <Code>{registryUrl}</Code>.
+          <Code>remixcn init</Code> writes this <Code>components.json</Code> into a new app. It follows shadcn's format
+          without its Tailwind and React settings, and <Code>registries</Code> names where <Code>@remixcn</Code> items
+          come from: <Code>{registryUrl}</Code>. Set it to another URL template to install from a copy of the registry
+          that serves the same items; <Code>remixcn</Code> then loads every <Code>@remixcn</Code> item from there,
+          dependencies too.
         </P>
         <Snippet title="components.json" code={json(componentsJson)} label="components.json" />
         <P>
@@ -163,6 +243,16 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.trouble}>
         <List>
+          <li>
+            <strong>shadcn says "Invalid configuration found".</strong> <Code>components.json</Code> lacks one of its
+            settings, or holds a field it doesn't know, such as the <Code>version</Code> that <Code>remixcn init</Code>{' '}
+            writes. Use the shadcn <Code>components.json</Code> above.
+          </li>
+          <li>
+            <strong>TypeScript reports TS2877.</strong> <Code>tsconfig.json</Code> still sets{' '}
+            <Code>{rewriteOption}</Code>, so it refuses the extension on a <Code>#remixcn/</Code> import. Delete the
+            option, or import by relative paths, as <Code>remixcn add</Code> writes them.
+          </li>
           <li>
             <strong>Another Remix version.</strong> <Code>init</Code> and <Code>add</Code> refuse an app whose{' '}
             <Code>package.json</Code> lists no <Code>remix</Code>, or whose installed <Code>remix</Code>, or the version{' '}

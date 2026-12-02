@@ -1,6 +1,7 @@
 // The setup the installation guide shows, built from the installer's own
 // defaults, so the guide says what `remixcn init` writes. test/cli.test.ts
-// follows the manual steps with these same values.
+// follows the manual steps with these same values, and test/shadcn.test.e2e.ts
+// follows the shadcn CLI's steps.
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import {
   configSchemaUrl,
@@ -15,6 +16,39 @@ export const themePath = `${defaultDirectories.lib}/theme.css`
 
 /** The registry URL template `@remixcn` resolves through. */
 export const registryUrl = defaultRegistryUrl
+
+/** An item's payload URL on the registry, such as https://remixcn.com/r/button.json. */
+export const itemUrl = (name: string) => registryUrl.replaceAll('{name}', name)
+
+/**
+ * The components.json shadcn's CLI reads. It needs its own settings, Tailwind
+ * too, and refuses fields it doesn't know, such as the `version` and `css` that
+ * `remixcn init` writes. RemixCN items set no Tailwind config or CSS
+ * variables, so the empty Tailwind settings change nothing.
+ */
+export const shadcnComponentsJson = {
+  $schema: 'https://ui.shadcn.com/schema.json',
+  style: 'new-york',
+  rsc: false,
+  tsx: true,
+  tailwind: { config: '', css: '', baseColor: 'neutral', cssVariables: true },
+  aliases: {
+    components: defaultAliases.components,
+    utils: `${defaultAliases.lib}/utils`,
+    ui: defaultAliases.ui,
+    lib: defaultAliases.lib,
+  },
+  registries: { [defaultNamespace]: defaultRegistryUrl },
+}
+
+/** The shadcn commands that add Button: by its name in the @remixcn registry, or by its payload URL. */
+export const shadcnCommands = {
+  namespaced: 'npx shadcn@latest add @remixcn/button',
+  url: `npx shadcn@latest add ${itemUrl('button')}`,
+}
+
+/** The tsconfig.json option a `remix new` app sets, which reports the #remixcn/ imports shadcn's CLI keeps. */
+export const rewriteOption = 'rewriteRelativeImportExtensions'
 
 /** The components.json `remixcn init` writes into a new app. */
 export const componentsJson = {
@@ -71,6 +105,21 @@ let app = run({
 })
 
 await app.ready()`
+
+/** Rendering Button from your own code, through the alias shadcn's CLI keeps. */
+export const buttonSnippet = `// app/actions/invoice-actions.tsx
+import { Button } from '#remixcn/ui/button.tsx'
+
+export function InvoiceActions() {
+  return () => (
+    <form method="post" action="/invoices">
+      <Button type="submit">Save invoice</Button>
+      <Button type="reset" variant="outline">
+        Reset
+      </Button>
+    </form>
+  )
+}`
 
 /** How a copied file's alias import becomes relative: Toggle Group's import of the shared styles. */
 export const relativeImportExample = {
