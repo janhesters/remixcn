@@ -27,6 +27,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, accordion
   ),
   examples: {
     module: examples,
+    alignStart: true,
     // Base UI's order, for the demos it shows too.
     order: ['AccordionMultiple', 'AccordionWithDisabled', 'AccordionWithBorders'],
   },

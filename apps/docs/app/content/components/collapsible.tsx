@@ -20,7 +20,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeT
       document, and <Code>hiddenUntilFound</Code> lets find in page open it.
     </P>
   ),
-  examples: { module: examples },
+  examples: { module: examples, alignStart: true },
   keyboard: [
     ['Tab', 'Moves focus to the trigger.'],
     ['Enter, Space', 'Opens or closes the panel.'],

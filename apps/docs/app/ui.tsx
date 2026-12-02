@@ -128,7 +128,8 @@ const styles = {
   }),
   description: css(description),
   // A rounded panel about 290px tall, as Base UI's docs show their demos,
-  // with the example in its middle. A taller example makes it grow.
+  // with the example in its middle. A taller example makes it grow. An example
+  // that opens panels sits at its top instead, so it grows downward (#231).
   preview: css({
     position: 'relative',
     display: 'grid',
@@ -141,6 +142,7 @@ const styles = {
     border: '1px solid var(--border)',
     borderRadius: 'var(--radius-lg)',
     '@media (width < 40rem)': { padding: space(4) },
+    '&[data-align="start"]': { alignContent: 'start' },
   }),
   // The example takes the width it needs, up to the panel's. A field group or
   // an alert sizes itself by its container, so it has no width of its own to
@@ -150,6 +152,15 @@ const styles = {
     maxWidth: '100%',
     '&:has([data-slot="field-group"], [data-slot="checkbox-group"], [data-slot="alert"])': {
       minWidth: 'min(100%, 32rem)',
+    },
+    // At the top, the canvas takes the panel's width and centers the example
+    // in it, so an example sized as a share of its container, such as one of
+    // 100% up to 32rem, keeps its width when a panel's text shows.
+    ':where([data-align="start"]) > &': {
+      justifySelf: 'stretch',
+      display: 'grid',
+      gridTemplateColumns: 'minmax(0, 1fr)',
+      justifyItems: 'center',
     },
   }),
   fill: css({ justifySelf: 'stretch', minWidth: 0 }),
@@ -613,6 +624,18 @@ export interface ExampleProps {
   /** Fills the preview's width, as a progress bar or a table needs, instead of sitting in its middle. */
   fill?: boolean
   /**
+   * Puts the example at the top of its preview, at a width its content
+   * doesn't change, as shadcn's previews with align="start" do. A panel that
+   * opens then grows below its trigger, and the trigger stays where it was.
+   */
+  alignStart?: boolean
+  /**
+   * A width for an example that its own content sizes, such as a stack of
+   * markers, up to the preview's. A panel it opens then can't widen it and
+   * move its trigger sideways.
+   */
+  width?: string
+  /**
    * Another id the example answers to, such as `examples` on a page whose
    * lead is its only example, so a link to the page's Examples lands on it.
    */
@@ -777,7 +800,20 @@ function ExampleSource(handle: Handle<{ file: string; name: string }>) {
  */
 export function Example(handle: Handle<ExampleProps>) {
   return () => {
-    let { id, title, description, file, name, contained, lead = false, fill = false, anchor, children } = handle.props
+    let {
+      id,
+      title,
+      description,
+      file,
+      name,
+      contained,
+      lead = false,
+      fill = false,
+      alignStart = false,
+      width,
+      anchor,
+      children,
+    } = handle.props
 
     return (
       <section
@@ -797,12 +833,20 @@ export function Example(handle: Handle<ExampleProps>) {
           </h3>
         )}
         <p mix={lead ? styles.leadDescription : styles.description}>{description}</p>
-        <div data-docs-preview="" data-pending="" mix={styles.preview}>
+        <div data-docs-preview="" data-pending="" data-align={alignStart ? 'start' : undefined} mix={styles.preview}>
           <div
             data-docs-canvas=""
             data-docs-contained={contained === undefined ? undefined : ''}
             inert
-            mix={contained !== undefined ? css({ height: contained }) : fill ? styles.fill : styles.canvas}
+            mix={
+              contained !== undefined
+                ? css({ height: contained })
+                : width !== undefined
+                  ? css({ justifySelf: 'center', width: `min(100%, ${width})`, minWidth: 0 })
+                  : fill
+                    ? styles.fill
+                    : styles.canvas
+            }
           >
             {children}
           </div>

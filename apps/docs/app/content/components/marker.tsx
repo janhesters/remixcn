@@ -29,7 +29,12 @@ const shimmering = css(shimmer())
       <Code>markerVariants()</Code> on a native link or button for a marker that does something.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    module: examples,
+    alignStart: ['MarkerLinksAndButtons'],
+    // shadcn's demo is w-full max-w-sm, so the steps it opens can't widen it.
+    widths: { MarkerLinksAndButtons: '24rem' },
+  },
   keyboard: [['Tab', 'Reaches a marker that is a link or a button.']],
   accessibility: () => (
     <List>

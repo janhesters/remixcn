@@ -19,6 +19,7 @@ import { SourceList } from '#remixcn/components/sources.tsx'
   ),
   examples: {
     module: examples,
+    alignStart: true,
     only: ['SourcesDemo', 'SourcesExample'],
     titles: { SourcesDemo: 'Demo', SourcesExample: 'One reply’s sources' },
   },

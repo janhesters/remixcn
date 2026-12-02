@@ -61,6 +61,7 @@ export const page = componentPage({
       'TraceToolCalls',
     ],
     fill: true,
+    alignStart: ['TraceCollapsibleDemo', 'TraceOpen', 'TraceSources', 'TraceSteps', 'TraceCommit', 'TraceTurn'],
     module: examples,
   },
   keyboard: [

@@ -27,6 +27,7 @@ import { Trace } from '#remixcn/ui/trace.tsx'
   ),
   examples: {
     module: examples,
+    alignStart: true,
     only: ['StackTraceDemo', 'StackTraceFrames'],
     titles: { StackTraceDemo: 'Demo', StackTraceFrames: 'Frames' },
   },

@@ -33,6 +33,14 @@ import { Trace } from '#remixcn/ui/trace.tsx'
   ),
   examples: {
     module: examples,
+    // Every example that shows a panel, now or after its run; Empty has none.
+    alignStart: [
+      'ChainOfThoughtDemo',
+      'ChainOfThoughtFinished',
+      'ChainOfThoughtInProgress',
+      'ChainOfThoughtFailed',
+      'ChainOfThoughtCollapsed',
+    ],
     only: [
       'ChainOfThoughtDemo',
       'ChainOfThoughtFinished',

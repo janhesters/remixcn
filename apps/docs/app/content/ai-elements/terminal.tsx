@@ -30,6 +30,7 @@ import { Trace } from '#remixcn/ui/trace.tsx'
   ),
   examples: {
     module: examples,
+    alignStart: true,
     only: ['TerminalDemo', 'TerminalError', 'TerminalStates'],
     titles: { TerminalDemo: 'Demo', TerminalError: 'Exit code', TerminalStates: 'States' },
   },

@@ -26,6 +26,7 @@ let suites: TestSuiteResult[] = [
   ),
   examples: {
     module: examples,
+    alignStart: true,
     only: ['TestResultsDemo', 'TestResultsSuites', 'TestResultsStates'],
     titles: { TestResultsDemo: 'Demo', TestResultsSuites: 'Suites', TestResultsStates: 'States' },
   },

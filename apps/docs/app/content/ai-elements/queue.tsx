@@ -18,6 +18,7 @@ import { Queue } from '#remixcn/components/queue.tsx'
   ),
   examples: {
     module: examples,
+    alignStart: true,
     only: ['QueueDemo', 'QueueExample'],
     titles: { QueueDemo: 'Demo', QueueExample: 'With descriptions' },
   },
