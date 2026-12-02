@@ -174,7 +174,7 @@ describe('components.json', () => {
     assert.deepEqual(read?.value, config)
     assert.deepEqual(checkComponentsConfig(config), [])
     assert.deepEqual(registriesOf(config), {
-      '@remixcn': 'https://janhesters.github.io/remixcn/r/{name}.json',
+      '@remixcn': 'https://remixcn.com/r/{name}.json',
       '@acme': 'https://acme.example/r/{name}.json',
     })
     assert.equal(readComponentsConfig(remixApp()), undefined)

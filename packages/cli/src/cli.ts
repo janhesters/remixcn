@@ -141,6 +141,9 @@ build writes nothing, and the build replaces only an earlier build.
 Options:
   -c, --cwd <dir>      The directory to work in
   -o, --output <dir>   Where to write (default: dist/r)
+  --url <url>          Where the output is served, which each item's
+                       dependency URLs start with (default: r/ under the
+                       registry's homepage)
   --json               Print the result as JSON
 `,
   mcp: `Usage: remixcn mcp [options]
@@ -198,7 +201,7 @@ const commandOptions: Record<string, ParseArgsConfig['options']> = {
   list: { ...common, ...listing },
   search: { ...common, ...listing },
   view: { ...common },
-  build: { ...common, output: { type: 'string', short: 'o' } },
+  build: { ...common, output: { type: 'string', short: 'o' }, url: { type: 'string' } },
   mcp: { cwd: common.cwd, help: common.help },
   version: { ...common },
   help: { ...common },
@@ -392,7 +395,7 @@ async function runCommand(
         throw new CliError('USAGE', `${positionals[0]} is not a registry.json file`)
       let root = resolve(registryFile, '..')
       let out = resolve(cwd, (options.output as string | undefined) ?? join('dist', 'r'))
-      let names = buildRegistryFolder({ root, out, remix: buildRemix(root) })
+      let names = buildRegistryFolder({ root, out, remix: buildRemix(root), url: options.url as string | undefined })
       return print(
         `✓ Built ${plural(names.length, 'item')}: ${names.join(', ')}\n✓ ${out} holds registry.json and one <name>.json per item\n`,
         {

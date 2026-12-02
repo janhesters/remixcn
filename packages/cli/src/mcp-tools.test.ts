@@ -398,7 +398,7 @@ describe('the RemixCN MCP tools', () => {
           '**Description:** A button in the default and outline variants.',
           '**Type:** registry:ui',
           '**Add command:** `npx remixcn add button`',
-          '**Registry dependencies:** @remixcn/cx, @remixcn/theme',
+          '**Registry dependencies:** https://remixcn.com/r/cx.json, https://remixcn.com/r/theme.json',
           '**Remix:** 3.3.0',
           '**License:** MIT',
           `**Upstream:** ${button.meta.source}`,

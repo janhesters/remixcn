@@ -37,6 +37,8 @@ An item can be:
 - an item URL: `https://example.com/r/button.json`;
 - a path to an item's JSON file: `./button.json`.
 
+An item names its dependencies as `@namespace/name` or by URL. A dependency URL under `https://remixcn.com/r/` loads through the `@remixcn` entry of `components.json`, so a mirror you set there serves the dependencies too.
+
 Registries load over HTTPS. Plain `http://` works only for `localhost`, `127.0.0.1`, and `[::1]`, for local fixtures.
 
 | Option | Effect |
@@ -125,10 +127,12 @@ The tools have the names and arguments of shadcn's MCP server:
 ## Build a registry
 
 ```sh
-npx remixcn build [registry.json] --output dist/r
+npx remixcn build [registry.json] --output dist/r --url https://example.com/r/
 ```
 
 `build` checks a RemixCN-format `registry.json` and the `registry/catalog.json` next to it, then writes `registry.json` and one `<name>.json` per item. A failed build writes nothing, and it replaces only an earlier build.
+
+Each item names its dependencies by the URLs of their payloads, so shadcn's CLI installs an item from its URL with everything it needs. `--url` says where the output is served, ending in a slash. It defaults to `r/` under the registry's `homepage`.
 
 ## components.json
 
@@ -145,14 +149,14 @@ npx remixcn build [registry.json] --output dist/r
     "components": "#remixcn/components"
   },
   "registries": {
-    "@remixcn": "https://janhesters.github.io/remixcn/r/{name}.json"
+    "@remixcn": "https://remixcn.com/r/{name}.json"
   }
 }
 ```
 
 It follows shadcn's `components.json`, without the Tailwind and React-style settings shadcn's schema requires. `components.schema.json` in this package is the schema. The aliases resolve through `package.json` imports or `tsconfig.json` paths, such as `"ui": "~/ui/public/components/ui"` with `"paths": { "~/*": ["./app/*"] }`. Keep them under `app/**/public/` so the browser can load the files.
 
-shadcn's MCP server reads the `registries` map too, so `npx shadcn@latest mcp` also lists and searches RemixCN items. shadcn's `add` needs a Tailwind setup and keeps the `#remixcn/` imports, so use `remixcn add` in a Remix app.
+shadcn's MCP server reads the `registries` map too, so `npx shadcn@latest mcp` also lists and searches RemixCN items. shadcn's `add` installs RemixCN items too, with a `components.json` of its own: it needs its Tailwind settings, refuses `version` and `css`, and keeps the `#remixcn/` imports. The Installation guide at https://remixcn.com/docs/installation/ shows that setup.
 
 ## Exit codes
 

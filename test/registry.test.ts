@@ -54,13 +54,13 @@ function installPath(target: string) {
 async function install(registryUrl: string, name: string, app: string) {
   let payloads = new Map<string, Payload>()
 
-  async function collect(item: string) {
-    if (payloads.has(item)) return
-    let payload: Payload = await fetchJson(`${registryUrl}${item}.json`)
-    payloads.set(item, payload)
-    for (let dependency of payload.registryDependencies ?? []) await collect(dependency.replace(/^@remixcn\//, ''))
+  async function collect(url: string) {
+    let payload: Payload = await fetchJson(url)
+    if (payloads.has(payload.name)) return
+    payloads.set(payload.name, payload)
+    for (let dependency of payload.registryDependencies ?? []) await collect(dependency)
   }
-  await collect(name)
+  await collect(`${registryUrl}${name}.json`)
 
   for (let payload of payloads.values()) {
     for (let file of payload.files) {
@@ -134,12 +134,16 @@ describe('the built registry', () => {
   before(async () => {
     scratch = mkdtempSync(join(tmpdir(), 'remixcn-registry-'))
     out = join(scratch, 'site/r')
-    let build = spawnSync(process.execPath, ['scripts/build-registry.ts', fixture, '--out', out], {
-      cwd: root,
-      encoding: 'utf8',
-    })
-    assert.equal(build.status, 0, build.stderr)
     registry = await serveRegistry(out, '/remixcn/r/')
+    let build = spawnSync(
+      process.execPath,
+      ['scripts/build-registry.ts', fixture, '--out', out, '--url', registry.url],
+      {
+        cwd: root,
+        encoding: 'utf8',
+      },
+    )
+    assert.equal(build.status, 0, build.stderr)
   })
 
   after(async () => {
@@ -159,6 +163,10 @@ describe('the built registry', () => {
       let item = await fetchJson(`${registry.url}${name}.json`)
       assert.ok(registryItemSchema.safeParse(item).success, name)
       assert.equal(item.name, name)
+      for (let dependency of item.registryDependencies ?? []) {
+        assert.match(dependency, new RegExp(`^${registry.url}[a-z-]+\\.json$`), name)
+        assert.equal((await fetch(dependency)).status, 200, dependency)
+      }
     }
     assert.equal((await fetch(`${registry.url}../registry.json`)).status, 404)
   })

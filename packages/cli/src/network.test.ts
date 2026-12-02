@@ -38,7 +38,7 @@ async function rejection(promise: Promise<unknown>): Promise<CliError> {
 describe('checkRegistryUrl', () => {
   it('accepts HTTPS and loopback HTTP', () => {
     for (let url of [
-      'https://janhesters.github.io/remixcn/r/button.json',
+      'https://remixcn.com/r/button.json',
       'http://localhost:4000/r/button.json',
       'http://127.0.0.1:4000/r/button.json',
       'http://[::1]:4000/r/button.json',

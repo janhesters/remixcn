@@ -1,7 +1,7 @@
 {
   "name": "RemixCN fixture",
   "namespace": "@remixcn",
-  "homepage": "https://janhesters.github.io/remixcn/",
+  "homepage": "https://remixcn.com/",
   "upstream": {
     "shadcn": {
       "repository": "https://github.com/shadcn-ui/ui",
