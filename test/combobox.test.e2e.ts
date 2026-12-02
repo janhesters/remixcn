@@ -1,12 +1,17 @@
+import type { BrowserContext, BrowserContextOptions } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createComboboxExamples } from './fixtures/combobox/server.tsx'
 import { paintColors, toRgba } from './paint.ts'
+import { probe } from './phases.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#219).
+const it = probe('combobox')
 
 interface OpenOptions {
   // off: the browser runs no script. never: scripting is on, but the page's scripts never load.
@@ -22,12 +27,20 @@ async function open(t: TestContext, { javaScript = 'on', hold, colorScheme = 'li
   t.after(() => void examples.close())
 
   let server = await createTestServer(examples.fetch)
+  // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
+  // and server. So a context a test opens beside that page closes first: on Node 24.3.0 a connection
+  // it keeps open, even one that never sent a request, holds the server's close, and this file never
+  // reported in CI (#219).
+  let contexts: BrowserContext[] = []
+  t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = await t.serve(server)
-  if (javaScript === 'off') {
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    page = await context.newPage()
+  let browser = page.context().browser()!
+  let newContext = async (options: BrowserContextOptions = {}) => {
+    let context = await browser.newContext({ baseURL: server.baseUrl, ...options })
+    contexts.push(context)
+    return context
   }
+  if (javaScript === 'off') page = await (await newContext({ javaScriptEnabled: false })).newPage()
 
   let errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -50,7 +63,7 @@ async function open(t: TestContext, { javaScript = 'on', hold, colorScheme = 'li
     await page.goto('/', { waitUntil: hold ? 'commit' : 'domcontentloaded' })
     if (!hold) await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
   } else await page.goto('/')
-  return { page, server, errors }
+  return { page, newContext, errors }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -433,7 +446,7 @@ describe('Combobox examples', () => {
   })
 
   it('pass axe-core before hydration, after it, with lists open, and in the dark theme', async (t) => {
-    let { page: served, server } = await open(t)
+    let { page: served, newContext } = await open(t)
     assert.deepEqual(await findAccessibilityViolations(served), [])
 
     await input(served, 'Groups').click()
@@ -450,9 +463,7 @@ describe('Combobox examples', () => {
     await served.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
     assert.deepEqual(await findAccessibilityViolations(served), [], 'dark')
 
-    let context = await served.context().browser()!.newContext({ baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let page = await context.newPage()
+    let page = await (await newContext()).newPage()
     // Keep the module scripts from loading, so the page stays as the server rendered it.
     await page.route('**/assets/**', (route) =>
       route.request().url().endsWith('.css') ? route.continue() : route.abort(),
