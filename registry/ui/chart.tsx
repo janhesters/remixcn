@@ -2809,7 +2809,7 @@ const tooltipContentRule = css({
   gridTemplateColumns: 'minmax(0, 1fr)',
   alignItems: 'start',
   gap: space(1.5),
-  minWidth: '8rem',
+  minWidth: 'min(100%, 8rem)',
   maxWidth: '100%',
   paddingBlock: space(1.5),
   paddingInline: space(2.5),

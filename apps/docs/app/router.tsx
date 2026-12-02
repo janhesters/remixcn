@@ -10,9 +10,10 @@ import { createAssetServer } from 'remix/assets'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
+import { catalogFiles, entriesWithoutPages, llmsTxt, sitemap } from './catalog.ts'
 import { DocsDocument, NotFoundDocument } from './document.tsx'
 import type { SiteAssets } from './document.tsx'
-import { pages, searchEntries } from './pages.ts'
+import { navigationGroups, pages, searchEntries } from './pages.ts'
 import { createSearchIndex } from './search-index.ts'
 import { basePath, href, searchIndexUrl } from './site.ts'
 
@@ -41,7 +42,24 @@ function clientModules() {
   return [...listModules('apps/docs/app/public/', /\.tsx?$/), ...listModules('registry/examples/', /\.tsx$/)]
 }
 
+/** The machine-readable files, by their URL, with their type and their text. */
+function catalogResponses() {
+  let text = (body: string, type: string) => () =>
+    new Response(body, { headers: { 'Content-Type': `${type}; charset=utf-8` } })
+  return new Map([
+    [`${basePath}${catalogFiles.sitemap}`, text(sitemap(pages), 'application/xml')],
+    [`${basePath}${catalogFiles.llms}`, text(llmsTxt(pages, navigationGroups), 'text/plain')],
+  ])
+}
+
 export async function createDocsSite() {
+  let missing = entriesWithoutPages(pages)
+  if (missing.length > 0) {
+    throw new Error(
+      `These catalog entries have no component page: ${missing.join(', ')}. Add one to content/components.tsx.`,
+    )
+  }
+
   let assets = createAssetServer({
     rootDir: root,
     basePath: `${basePath}assets`,
@@ -82,6 +100,8 @@ export async function createDocsSite() {
   for (let page of pages) {
     router.get(href(page.path), (context) => context.render(<DocsDocument page={page} assets={site} />))
   }
+  let catalog = catalogResponses()
+  for (let [url, respond] of catalog) router.get(url, respond)
   router.get('*', (context) => {
     // A static host redirects a directory without its slash; so does this server.
     let withSlash = `${context.url.pathname}/`
@@ -95,8 +115,8 @@ export async function createDocsSite() {
     fetch: (request: Request) => router.fetch(request),
     /** The URL of every page, then the not-found page. */
     urls: [...pages.map((page) => href(page.path)), notFoundPath],
-    /** The URLs of the data files the pages load, such as the search's article index, written as they are. */
-    files: [searchIndexUrl],
+    /** The URLs of the data files the pages load and the machine-readable files, such as the search's article index and sitemap.xml, written as they are. */
+    files: [searchIndexUrl, ...catalog.keys()],
     /** The asset server, so the static build can follow each script's imports. */
     assets,
     close: () => assets.close(),

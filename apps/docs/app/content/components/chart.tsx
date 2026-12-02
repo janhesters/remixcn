@@ -1,0 +1,119 @@
+import * as examples from '../../../../../registry/examples/chart-example.tsx'
+import { componentPage } from '../../component-page.tsx'
+import { A, Code, List, P } from '../../ui.tsx'
+
+export const page = componentPage({
+  name: 'chart',
+  keywords: ['graph', 'bar', 'line', 'area', 'pie', 'radar', 'radial', 'svg', 'recharts', 'tooltip', 'legend'],
+  usage: `import { clientEntry } from 'remix/component'
+
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  XAxis,
+} from '#remixcn/ui/chart.tsx'
+import type { ChartConfig } from '#remixcn/ui/chart.tsx'
+
+const data = [
+  { month: 'January', desktop: 186, mobile: 80 },
+  { month: 'February', desktop: 305, mobile: 200 },
+]
+
+const config = {
+  month: { label: 'Month' },
+  desktop: { label: 'Desktop', color: 'var(--chart-1)' },
+  mobile: { label: 'Mobile', color: 'var(--chart-2)' },
+} satisfies ChartConfig
+
+export const Visitors = clientEntry(import.meta.url, function Visitors() {
+  return () => (
+    <ChartContainer config={config}>
+      <BarChart data={data} aria-label="Visitors per month">
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="month" tickLine={false} axisLine={false} />
+        <ChartTooltip content={<ChartTooltipContent />} />
+        <ChartLegend content={<ChartLegendContent />} />
+        <Bar dataKey="desktop" radius={4} />
+        <Bar dataKey="mobile" radius={4} />
+      </BarChart>
+    </ChartContainer>
+  )
+})`,
+  usageNotes: () => (
+    <>
+      <P>
+        You build a chart the way shadcn does: a <Code>ChartContainer</Code> with your config, a chart root such as{' '}
+        <Code>BarChart</Code>, <Code>LineChart</Code>, <Code>AreaChart</Code>, <Code>PieChart</Code>,{' '}
+        <Code>RadarChart</Code> or <Code>RadialBarChart</Code>, and parts such as <Code>CartesianGrid</Code>,{' '}
+        <Code>XAxis</Code>, <Code>Bar</Code>, <Code>ChartTooltip</Code> and <Code>ChartLegend</Code> as its children.
+        The parts are RemixCN's own native SVG, named after the Recharts components they replace.
+      </P>
+      <P>
+        The server draws the whole chart. In the browser, inside your client entry, it measures its box, draws at that
+        size, and the pointer or the arrow keys inspect each value. Wrap a chart in a{' '}
+        <A to="docs/components/card/">Card</A> and name it with <Code>aria-labelledby</Code>, as the examples do.
+      </P>
+    </>
+  ),
+  examples: { module: examples },
+  keyboard: [
+    ['Tab', 'The chart is one tab stop once it runs. Focus shows the first row, or the last one inspected.'],
+    ['Arrow keys', 'The previous or next row, stopping at the ends. Along a reversed axis they swap.'],
+    ['Home, End', 'The first or last row.'],
+    ['Escape', 'Hides the tooltip. A second Escape is the page’s.'],
+  ],
+  accessibility: () => (
+    <List>
+      <li>
+        Every chart describes its data in a text summary and a table that only assistive technology reads, so no value
+        relies on color or the pointer.
+      </li>
+      <li>
+        Once it runs, the chart has the role <Code>application</Code>, described by the summary and a keyboard hint.
+        Each keyboard move is said in a status, such as “February: Desktop 305, Mobile 200”; the pointer stays quiet.
+      </li>
+      <li>
+        The pointer can move onto the tooltip to read it up close, and Escape closes it, as WCAG 1.4.13 asks. Legend
+        labels come from the config, so every series is named in text.
+      </li>
+    </List>
+  ),
+  withoutJavaScript: () => (
+    <P>
+      The chart is an SVG image with the role <Code>img</Code>, named like the interactive one, at its container's
+      initial size and scaled to fit, with the same summary and table. Nothing can be inspected. A chart outside any
+      client entry stays that way.
+    </P>
+  ),
+  edgeCases: () => (
+    <List>
+      <li>
+        <Code>null</Code> or a missing field is no value: a line breaks there, a bar or slice isn't drawn, and the table
+        shows “–”. Without rows, the chart isn't focusable.
+      </li>
+      <li>
+        Rendering throws a <Code>ChartError</Code> that says what to fix, also on the server: data that isn't an array
+        of objects, a value that isn't a finite number, a negative value in a pie, two series with one key, or an unsafe
+        color. Check data you don't control with <Code>isChartKey()</Code>, <Code>isChartColor()</Code> and{' '}
+        <Code>Number.isFinite()</Code>.
+      </li>
+      <li>
+        New <Code>data</Code> redraws the chart in place. At 320px, also with text at 200%, the legend wraps and the
+        plot keeps its minimum height.
+      </li>
+    </List>
+  ),
+  replaces: [
+    [
+      'recharts',
+      'Chart’s own SVG parts with Recharts’ names, and `niceTicks`, `curvePath` and `sectorPath` to draw your own.',
+    ],
+  ],
+  related: ['card', 'table', 'tooltip'],
+})

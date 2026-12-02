@@ -9,7 +9,7 @@ import { text } from '../../test/html.ts'
 import { neighborsFor, pages, searchEntries } from './app/pages.ts'
 import type { SearchIndex } from './app/public/search-match.ts'
 import { basePath, canonicalUrl, homepage, href, repository, searchIndexUrl, seoPhrase, siteTitle } from './app/site.ts'
-import { buildSite } from './build.ts'
+import { buildSite, registryFolder, schemaFile } from './build.ts'
 import { findAssetUrls, staticFilePath } from './static.ts'
 
 let out = ''
@@ -83,13 +83,59 @@ describe('the site build', () => {
     assert.doesNotMatch(notFound, /rel="canonical"/)
   })
 
-  it('links only to pages and files the build holds', () => {
+  it('links only to pages and files the build holds, also by their URL on the homepage', () => {
+    let local = (url: string) => basePath + url.slice(homepage.length)
+    let onHomepage = new RegExp(`<a\\s[^>]*?\\bhref="(${homepage.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}[^"#]*)`, 'g')
     for (let file of files.filter((name) => name.endsWith('.html'))) {
       // Tags only: source shown as text has its < escaped, so it never opens one.
       let links = [...read(file).matchAll(/<(?:a|link)\s[^>]*?\bhref="(\/[^"#]*)/g)].map((match) => match[1]!)
       assert.ok(links.length > 0)
       for (let link of links) assert.ok(exists(link), `${file} links to ${link}, which the build doesn't hold`)
+      for (let [, link] of read(file).matchAll(onHomepage)) {
+        assert.ok(exists(local(link!)), `${file} links to ${link}, which the build doesn't hold`)
+      }
     }
+    for (let [, link] of read('llms.txt').matchAll(/\((https:[^)]*)\)/g)) {
+      if (link!.startsWith(homepage)) assert.ok(exists(local(link!)), `llms.txt links to ${link}`)
+    }
+  })
+
+  it('serves the registry, the components.json schema, the sitemap and llms.txt beside the pages', () => {
+    let index = JSON.parse(read(`${registryFolder}/registry.json`)) as { name: string; items: Array<{ name: string }> }
+    assert.equal(index.name, 'remixcn')
+    for (let { name } of index.items) {
+      let item = JSON.parse(read(`${registryFolder}/${name}.json`)) as {
+        name: string
+        files: Array<{ content: string }>
+      }
+      assert.equal(item.name, name)
+      assert.ok(
+        item.files.every((file) => file.content.length > 0),
+        name,
+      )
+    }
+    for (let page of pages.filter((candidate) => candidate.reference)) {
+      assert.ok(
+        index.items.some((item) => item.name === page.reference!.name),
+        `${page.title} has no registry item`,
+      )
+    }
+
+    let schema = readFileSync(new URL('../../packages/cli/components.schema.json', import.meta.url), 'utf8')
+    assert.equal(read(schemaFile), schema)
+
+    let sitemap = read('sitemap.xml')
+    for (let page of pages) assert.ok(sitemap.includes(`<loc>${canonicalUrl(page.path)}</loc>`), page.title)
+    assert.ok(read('llms.txt').startsWith('# RemixCN\n'))
+  })
+
+  it('contains the full-window Sidebar examples in their previews', () => {
+    let html = read('docs/components/sidebar/index.html')
+    let canvases = [...html.matchAll(/<div data-docs-canvas=""[^>]*>/g)].map(([tag]) => tag)
+    assert.ok(canvases.length > 0)
+    for (let canvas of canvases) assert.match(canvas, /\sdata-docs-contained=""/)
+    let button = read('docs/components/button/index.html')
+    assert.doesNotMatch(button, /data-docs-contained/)
   })
 
   it('holds every asset a page, a module or a stylesheet names, under names a static host serves as code', () => {

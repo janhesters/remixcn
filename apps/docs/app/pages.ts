@@ -47,7 +47,7 @@ export const pages: DocsPage[] = [
  * page but home appears once. Add AI Elements after Components, and in
  * Sections, once its pages ship.
  */
-const navigationGroups: Array<{ title: string; pages: DocsPage[] }> = [
+export const navigationGroups: Array<{ title: string; pages: DocsPage[] }> = [
   { title: 'Sections', pages: [introduction, components, installation, theming, cli, mcp, registry] },
   { title: 'Components', pages: componentPages },
   { title: 'Get Started', pages: [rtl, remixComponents, browserSupport, accessibility] },

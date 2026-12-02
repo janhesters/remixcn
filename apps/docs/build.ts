@@ -1,15 +1,28 @@
 // Writes the static site GitHub Pages serves at the root of remixcn.com: each page as
 // <path>/index.html, so a direct load of a nested page works without server
 // rewrites, 404.html, the stylesheets and every browser module the pages
-// load, the search's article index, and .nojekyll. It fetches them all from
-// the same router `bun run docs` serves, and fails on any page or asset that
-// doesn't answer.
+// load, the search's article index, sitemap.xml and llms.txt, the registry at
+// r/, the components.json schema at schema/components.json, and .nojekyll. It
+// fetches the pages, files and assets from the same router `bun run docs`
+// serves, builds the registry as `remixcn build` does, and fails on any page,
+// asset or registry problem before it writes a file.
 // Usage: node --import remix/node-tsx apps/docs/build.ts [--out dist/site]
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join, relative, resolve } from 'node:path'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { basename, dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
+import { buildRegistryFolder } from '../../packages/cli/src/build.ts'
 import { createDocsSite, notFoundPath } from './app/router.tsx'
 import { basePath } from './app/site.ts'
 import { findAssetUrls, rewriteAssetUrls, rewriteRelativeImports, staticAssetUrl, staticFilePath } from './static.ts'
@@ -17,10 +30,17 @@ import { findAssetUrls, rewriteAssetUrls, rewriteRelativeImports, staticAssetUrl
 /** Marks a site build. GitHub Pages then serves the files as they are, without Jekyll. */
 const marker = '.nojekyll'
 const assetPrefix = `${basePath}assets/`
+const root = fileURLToPath(new URL('../../', import.meta.url))
+
+/** Where the registry and the components.json schema land, as the URLs in components.json name them. */
+export const registryFolder = 'r'
+export const schemaFile = 'schema/components.json'
 
 export interface SiteBuild {
   pages: number
   assets: number
+  /** The registry items the site serves at r/. */
+  items: number
 }
 
 /** Builds the site into `out`. It replaces only an earlier site build, never a folder with other files. */
@@ -29,9 +49,21 @@ export async function buildSite(out: string): Promise<SiteBuild> {
     throw new Error(`${out} holds files that aren't a site build, so the build won't replace it`)
   }
 
-  let site = await createDocsSite()
+  // The registry builds first, beside the output, so a registry problem leaves the earlier site as it was.
+  mkdirSync(dirname(out), { recursive: true })
+  let registry = mkdtempSync(join(dirname(out), `.${basename(out)}-registry-`))
+  let site: Awaited<ReturnType<typeof createDocsSite>> | undefined
   try {
-    let get = (url: string) => site.fetch(new Request(new URL(url, 'http://localhost')))
+    let workspace = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+    let items = buildRegistryFolder({
+      root,
+      out: join(registry, registryFolder),
+      remix: workspace.devDependencies.remix,
+    })
+
+    site = await createDocsSite()
+    let docs = site
+    let get = (url: string) => docs.fetch(new Request(new URL(url, 'http://localhost')))
 
     let pages = new Map<string, string>()
     for (let url of site.urls) {
@@ -72,8 +104,8 @@ export async function buildSite(out: string): Promise<SiteBuild> {
       assets.set(url, text)
       findAssetUrls(text, assetPrefix).forEach(follow)
       if (type.includes('javascript')) {
-        let { filePath } = await site.assets.getAssetDetails(url)
-        if (filePath) (await site.assets.getPreloads(filePath)).forEach(follow)
+        let { filePath } = await docs.assets.getAssetDetails(url)
+        if (filePath) (await docs.assets.getPreloads(filePath)).forEach(follow)
       }
     }
 
@@ -96,11 +128,15 @@ export async function buildSite(out: string): Promise<SiteBuild> {
       mkdirSync(dirname(join(out, path)), { recursive: true })
       writeFileSync(join(out, path), body)
     }
+    renameSync(join(registry, registryFolder), join(out, registryFolder))
+    mkdirSync(dirname(join(out, schemaFile)), { recursive: true })
+    copyFileSync(join(root, 'packages/cli/components.schema.json'), join(out, schemaFile))
     writeFileSync(join(out, marker), '')
 
-    return { pages: pages.size, assets: assets.size }
+    return { pages: pages.size, assets: assets.size, items: items.length }
   } finally {
-    await site.close()
+    rmSync(registry, { recursive: true, force: true })
+    await site?.close()
   }
 }
 
@@ -109,9 +145,11 @@ if (import.meta.main) {
   let out = resolve(values.out ?? fileURLToPath(new URL('../../dist/site', import.meta.url)))
 
   try {
-    let { pages, assets } = await buildSite(out)
+    let { pages, assets, items } = await buildSite(out)
     let shown = relative(process.cwd(), out)
-    process.stdout.write(`✓ Built ${pages} pages and ${assets} assets into ${shown.startsWith('..') ? out : shown}\n`)
+    process.stdout.write(
+      `✓ Built ${pages} pages and files, ${assets} assets and ${items} registry items into ${shown.startsWith('..') ? out : shown}\n`,
+    )
     process.stdout.write(`  Run \`bun run preview:site\` to serve them under ${basePath}\n`)
   } catch (error) {
     process.stderr.write(`✗ ${error instanceof Error ? error.message : String(error)}\n`)
