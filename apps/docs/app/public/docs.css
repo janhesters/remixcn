@@ -305,13 +305,32 @@
     outline: none;
   }
 
+  /*
+   * The reading metrics of shadcn/ui's docs (#184): a 40rem column, and the
+   * sizes and spacing the parts in ui.tsx read from these properties. They
+   * grow a step on a narrow screen, as there. The theme's tokens stay as the
+   * registry ships them.
+   */
   [data-docs-page] {
+    --docs-body-size: var(--text-base);
+    --docs-body-leading: var(--text-base--line-height);
+    --docs-lead-size: var(--text-base);
+    --docs-h2-size: 1.171875rem;
+    --docs-flow: 1.171875rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: calc(var(--spacing) * 8);
+    gap: calc(var(--spacing) * 6);
     max-width: 72rem;
     margin-inline: auto;
     padding: calc(var(--spacing) * 8) calc(var(--spacing) * 6) calc(var(--spacing) * 16);
+  }
+
+  [data-docs-page] > header,
+  [data-docs-content],
+  [data-docs-pager] {
+    width: 100%;
+    max-width: 40rem;
+    margin-inline: auto;
   }
 
   /* A landing page's own sections, with more room between them. */
@@ -327,14 +346,14 @@
   [data-docs-content] {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: calc(var(--spacing) * 12);
+    gap: calc(var(--docs-h2-size) * 1.75);
   }
 
   /* The table of contents shows only beside the page, on a wide screen, as on shadcn/ui's site. */
   [data-docs-toc] {
     display: none;
     gap: calc(var(--spacing) * 2);
-    font-size: var(--text-sm);
+    font-size: 0.8rem;
     line-height: var(--text-sm--line-height);
   }
 
@@ -383,7 +402,6 @@
 
   /* Narrow screens leave out the search button and the breadcrumbs. Ctrl+K and ⌘K still open the search. */
   @media (width < 48rem) {
-    [data-docs-page],
     [data-docs-landing] {
       padding-inline: calc(var(--spacing) * 4);
     }
@@ -396,6 +414,18 @@
     [data-docs-search-separator],
     [data-docs-page] > header [data-slot="breadcrumb"] {
       display: none;
+    }
+  }
+
+  /* A narrow screen reads larger text with more room between lines and sections, as shadcn/ui's docs do. */
+  @media (width < 40rem) {
+    [data-docs-page] {
+      --docs-body-size: 1.18125rem;
+      --docs-body-leading: 1.75;
+      --docs-lead-size: 1.05rem;
+      --docs-h2-size: 1.4765625rem;
+      --docs-flow: 1.4765625rem;
+      padding-block-start: calc(var(--spacing) * 6);
     }
   }
 
@@ -429,7 +459,10 @@
     }
   }
 
-  /* Wider screens put the table of contents beside the page, where it stays in view. */
+  /*
+   * Wider screens put the table of contents at the window's end, where it
+   * stays in view, and center the reading column in the room it leaves.
+   */
   @media (width >= 80rem) {
     [data-docs-page] {
       grid-template-columns: minmax(0, 1fr) 14rem;
@@ -438,7 +471,9 @@
         "header toc"
         "content toc"
         "pager toc";
-      column-gap: calc(var(--spacing) * 12);
+      column-gap: calc(var(--spacing) * 14);
+      max-width: none;
+      padding-inline: calc(var(--spacing) * 8) calc(var(--spacing) * 10);
     }
 
     [data-docs-page] > header {

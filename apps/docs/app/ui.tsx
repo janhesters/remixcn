@@ -26,11 +26,15 @@ import { readExample } from './source.ts'
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` })
 
-// Restrained headings (C-977): smaller and lighter than the Typography recipe's.
-// A word longer than the line, as at 320px with large text, breaks.
+// Restrained headings (C-977) at the reading sizes of shadcn/ui's docs
+// (#184). Sizes and spacing read the custom properties docs.css sets on the
+// page, so they grow a step on a narrow screen, as there, and the registry's
+// theme keeps its own values. A word longer than the line, as at 320px with
+// large text, breaks.
 const heading = { margin: 0, overflowWrap: 'break-word', scrollMarginBlockStart: space(20) }
+const body = { fontSize: 'var(--docs-body-size)', lineHeight: 'var(--docs-body-leading)' }
 const styles = {
-  header: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) }),
+  header: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(2) }),
   // The title keeps its row while it has 12rem; with less, as at 320px with
   // large text, the actions move below it.
   titleRow: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: space(2) }),
@@ -40,7 +44,7 @@ const styles = {
     minWidth: 0,
     ...text('3xl'),
     fontWeight: 600,
-    letterSpacing: '-0.02em',
+    letterSpacing: '-0.025em',
     textWrap: 'balance',
   }),
   // Centered on the title's first line, at the end of its row.
@@ -61,22 +65,39 @@ const styles = {
     gap: space(2),
     '@media (width >= 40rem)': { display: 'flex' },
   }),
-  lead: css({ margin: 0, ...text('lg'), color: 'var(--muted-foreground)' }),
-  section: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) }),
+  lead: css({
+    margin: 0,
+    fontSize: 'var(--docs-lead-size)',
+    lineHeight: 'var(--text-base--line-height)',
+    color: 'var(--muted-foreground)',
+    '@media (width >= 40rem)': { maxWidth: '80%', textWrap: 'balance' },
+  }),
+  section: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--docs-flow)' }),
   h2: css({
     ...heading,
-    paddingBlockEnd: space(2),
-    borderBlockEnd: '1px solid var(--border)',
-    ...text('xl'),
+    fontSize: 'var(--docs-h2-size)',
+    lineHeight: 'var(--text-xl--line-height)',
     fontWeight: 600,
   }),
   h3: css({ ...heading, ...text('base'), fontWeight: 600 }),
-  p: css({ margin: 0, lineHeight: space(7), maxWidth: '72ch' }),
+  p: css({ margin: 0, ...body }),
   list: css({
     margin: 0,
     paddingInlineStart: space(6),
-    maxWidth: '72ch',
+    ...body,
     '& > li:not(:first-child)': { marginBlockStart: space(2) },
+  }),
+  // Regular weight, and a step smaller than the text around it.
+  code: css({
+    position: 'relative',
+    paddingInline: '0.3rem',
+    paddingBlock: '0.2rem',
+    borderRadius: 'var(--radius-sm)',
+    backgroundColor: 'var(--muted)',
+    fontFamily: 'var(--font-mono)',
+    fontSize: '0.85em',
+    fontWeight: 400,
+    overflowWrap: 'break-word',
   }),
   link: css({ '&:hover': { textDecorationThickness: '2px' } }),
   example: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) }),
@@ -274,7 +295,7 @@ export function List(handle: Handle<{ children?: RemixNode; ordered?: boolean }>
 }
 
 export function Code(handle: Handle<{ children?: RemixNode }>) {
-  return () => <code mix={typography.inlineCode}>{handle.props.children}</code>
+  return () => <code mix={styles.code}>{handle.props.children}</code>
 }
 
 /** A link to a page of the site (`to`, such as `docs/cli/`) or to another site (`href`). */
