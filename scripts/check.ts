@@ -1,5 +1,5 @@
 // Runs RemixCN's check lanes, or plans them for CI. Run it from the workspace root.
-// Usage: node scripts/check.ts [lane ...] [--project <name>] [--diagnostics <dir>]
+// Usage: node scripts/check.ts [lane ...] [--project <name>] [--diagnostics <dir>] [--deadline-minutes <n>]
 //        node scripts/check.ts --plan
 import { spawn } from 'node:child_process'
 import type { ChildProcess } from 'node:child_process'
@@ -11,7 +11,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 
-import { laneMatrix, lanes, planLanes, readPassCount, supportedNode } from './lanes.ts'
+import { laneArgs, laneMatrix, lanes, planLanes, readPassCount, supportedNode } from './lanes.ts'
 import type { Lane, LanePlan } from './lanes.ts'
 import { waitForExit } from './processes.ts'
 import { listWorkspaceFiles } from './workspace.ts'
@@ -29,8 +29,16 @@ const ownGroup = process.platform !== 'win32'
 
 let { values: options, positionals: requested } = parseArgs({
   allowPositionals: true,
-  options: { plan: { type: 'boolean' }, project: { type: 'string' }, diagnostics: { type: 'string' } },
+  options: {
+    plan: { type: 'boolean' },
+    project: { type: 'string' },
+    diagnostics: { type: 'string' },
+    'deadline-minutes': { type: 'string' },
+  },
 })
+
+/** The deadline CI gives each lane it runs, from the project's limits in the matrix, which replaces the lane's own. */
+let deadlineMinutes = options['deadline-minutes'] === undefined ? undefined : Number(options['deadline-minutes'])
 
 let { scripts = {} } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
   scripts?: Record<string, string>
@@ -162,9 +170,10 @@ let running: ChildProcess | undefined
 
 /** The lane's deadline in milliseconds, which REMIXCN_LANE_DEADLINE_MS shortens for check's own tests. */
 function deadlineOf(lane: Lane): number | undefined {
-  if (lane.deadlineMinutes === undefined) return undefined
+  let minutes = deadlineMinutes ?? lane.deadlineMinutes
+  if (minutes === undefined) return undefined
   let injected = Number(process.env.REMIXCN_LANE_DEADLINE_MS)
-  return injected > 0 ? injected : lane.deadlineMinutes * 60_000
+  return injected > 0 ? injected : Math.round(minutes * 60_000)
 }
 
 function describeDuration(ms: number) {
@@ -186,7 +195,7 @@ async function runLane(lane: Lane): Promise<string | undefined> {
   // Tests that keep their own records, such as phase logs, write them next to the lane's log.
   if (options.diagnostics) env.REMIXCN_DIAGNOSTICS = resolve(options.diagnostics)
 
-  let args = ['run', lane.script, ...(project ? ['--project', project] : [])]
+  let args = laneArgs(lane, project)
   // A lane in its own group reads nothing from the terminal, which would stop it there.
   let child = spawn('bun', args, { cwd: root, env, detached: ownGroup, stdio: ['ignore', 'pipe', 'pipe'] })
   running = child
@@ -291,6 +300,14 @@ async function runLanes() {
   let unknown = requested.filter((name) => !lanes.some((lane) => lane.name === name))
   if (unknown.length > 0) {
     process.stderr.write(`unknown lane "${unknown[0]}"; the lanes are ${lanes.map((lane) => lane.name).join(', ')}\n`)
+    process.exitCode = 1
+    return
+  }
+
+  if (deadlineMinutes !== undefined && !(Number.isFinite(deadlineMinutes) && deadlineMinutes > 0)) {
+    process.stderr.write(
+      `--deadline-minutes takes a positive number of minutes, not "${options['deadline-minutes']}"\n`,
+    )
     process.exitCode = 1
     return
   }

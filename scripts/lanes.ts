@@ -21,22 +21,53 @@ export interface Lane {
   /** Time limits that differ from `defaultLimits`, by Playwright project. */
   projectLimits?: Record<string, TimeLimits>
   /**
-   * How long the lane may run before check stops it and fails it, so a test
-   * that never settles fails the lane, and CI keeps its diagnostics, before the
-   * job's own limit cancels everything.
+   * How long the lane may run locally before check stops it and fails it, so a
+   * test that never settles fails the lane. CI passes each project's own
+   * `deadline` from `projectLimits` instead.
    */
   deadlineMinutes?: number
+  /**
+   * Test files that start before the others, so the longest file doesn't start
+   * last and hold the lane past its deadline. `glob` then names every test file
+   * of the lane, so the others still run, each once.
+   */
+  startFirst?: { files: string[]; glob: string }
 }
 
-/** A CI job's limits in minutes: the whole job, the browser install step, and the lane's own step. */
+/**
+ * A CI job's limits in minutes: the whole job, the browser install step, the
+ * lane's own step, and, for a browser lane, check's deadline for the lane.
+ */
 export interface TimeLimits {
   job: number
   install: number
   test: number
+  deadline?: number
 }
 
 /** The limits of every CI job without its own. The steps get the job's limit, so the job's limit decides. */
 export const defaultLimits: TimeLimits = { job: 20, install: 20, test: 20 }
+
+/** A slow Ubuntu mirror once took 16 min 27 s to install WebKit's system libraries (#92). */
+const browserInstallMinutes = 20
+/** The share a slower runner may add to the slowest passing lane on main. */
+const headroom = 1.25
+/** Time for check to stop an overdue lane and report it before the step's limit: it waits 12 s at most. */
+const cleanupMinutes = 1
+/** Time for checkout, Node, Bun, the packages and the browser cache, and for checking and uploading the diagnostics. */
+const setupMinutes = 5
+
+/**
+ * A browser lane's limits from its slowest passing lane step in seconds: check's
+ * deadline first, with a quarter more and rounded up to whole minutes, then the
+ * step's limit, which leaves check time to stop and report the lane, then the
+ * job's, which leaves time for the install, the setup and the diagnostics.
+ */
+export function measuredLimits(slowestSeconds: number): TimeLimits {
+  let deadline = Math.ceil((slowestSeconds * headroom) / 60)
+  let test = deadline + cleanupMinutes
+  return { job: setupMinutes + browserInstallMinutes + test, install: browserInstallMinutes, test, deadline }
+}
 
 export const lanes: Lane[] = [
   { name: 'format', script: 'check:format', checks: 'Prettier formatting' },
@@ -55,10 +86,8 @@ export const lanes: Lane[] = [
     checks: 'browser component tests',
     tests: { pattern: /\.test\.browser\.tsx?$/, label: '*.test.browser.{ts,tsx}' },
     perProject: true,
-    // A slow Ubuntu mirror kept WebKit's system libraries installing until the
-    // 20-minute job limit canceled the job, before the suite ran (#164, C-3539).
-    // Both steps keep 20 minutes, and five more cover checkout, tools and diagnostics.
-    projectLimits: { webkit: { job: 45, install: 20, test: 20 } },
+    // The slowest passing lane steps in five main runs (#196).
+    projectLimits: { chromium: measuredLimits(128), firefox: measuredLimits(144), webkit: measuredLimits(145) },
   },
   {
     name: 'e2e',
@@ -66,12 +95,12 @@ export const lanes: Lane[] = [
     checks: 'end-to-end tests against local servers',
     tests: { pattern: /\.test\.e2e\.tsx?$/, label: '*.test.e2e.{ts,tsx}' },
     perProject: true,
-    // A slow Ubuntu mirror once took 16 min 27 s to install WebKit's system
-    // libraries, and the passing suite took 5 min 45 s (#92).
-    projectLimits: { webkit: { job: 40, install: 20, test: 12 } },
-    // The default 20-minute step leaves time to check and upload the diagnostics.
-    // WebKit's own 12-minute step limit ends its lane first.
+    // The slowest passing lane steps in five main runs (#196).
+    projectLimits: { chromium: measuredLimits(514), firefox: measuredLimits(836), webkit: measuredLimits(664) },
     deadlineMinutes: 15,
+    // The site's two files are the longest, up to 214 and 160 s in Firefox on main, and in
+    // name order they start last, so the lane waits on them at its end (#198).
+    startFirst: { files: ['test/site.test.e2e.ts', 'test/site-content.test.e2e.ts'], glob: '**/*.test.e2e.{ts,tsx}' },
   },
   { name: 'components', script: 'check:components', checks: 'the catalog and browser-reachable imports' },
   { name: 'secrets', script: 'check:secrets', checks: 'no credentials in the repository' },
@@ -84,6 +113,12 @@ export interface LanePlan {
   lane: Lane
   built: boolean
   reason?: string
+}
+
+/** The arguments of `bun` that run a lane's script, in one Playwright project for a browser lane. */
+export function laneArgs(lane: Lane, project?: string): string[] {
+  let first = lane.startFirst ? [...lane.startFirst.files, lane.startFirst.glob] : []
+  return ['run', lane.script, ...(lane.perProject && project ? ['--project', project] : []), ...first]
 }
 
 /** Decides which lanes are built from the root package scripts and the workspace's files. */
@@ -120,10 +155,12 @@ export interface MatrixEntry {
   jobMinutes: number
   installMinutes: number
   testMinutes: number
+  deadlineMinutes?: number
 }
 
-function minutes({ job, install, test }: TimeLimits) {
-  return { jobMinutes: job, installMinutes: install, testMinutes: test }
+function minutes({ job, install, test, deadline }: TimeLimits) {
+  let limits = { jobMinutes: job, installMinutes: install, testMinutes: test }
+  return deadline === undefined ? limits : { ...limits, deadlineMinutes: deadline }
 }
 
 /** Lists the CI jobs for the built lanes. `nodes[0]` is the Node version a lane runs on by default. */

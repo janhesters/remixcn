@@ -135,7 +135,7 @@ describe('check', () => {
       assert.equal(status, 1)
       assert.match(
         stdout,
-        /^ {2}✗ e2e: ran past its deadline of 1 s; check stopped its process group and 3 processes: \d+ bun run test:e2e; /m,
+        /^ {2}✗ e2e: ran past its deadline of 1 s; check stopped its process group and 3 processes: \d+ bun run test:e2e[^;]*; /m,
       )
       assert.equal(pids.length, 2, stdout)
       for (let pid of pids) assert.ok(!isRunning(pid), `process ${pid} still runs`)
@@ -172,6 +172,33 @@ describe('check', () => {
       assert.ok(performance.now() - started < 20_000, 'finished soon after the deadline')
     },
   )
+
+  it(
+    "stops a lane at the deadline CI passes in place of the lane's own",
+    { skip: process.platform === 'win32', timeout: 60_000 },
+    (t) => {
+      let started = performance.now()
+
+      let { status, stdout } = runCheck('stuck', ['e2e', '--deadline-minutes', '0.02'])
+      let pids = (/^stuck (\d+) (\d+)$/m.exec(stdout) ?? []).slice(1).map(Number)
+      t.after(() => {
+        for (let pid of pids) if (pid > 0 && isRunning(pid)) process.kill(pid, 'SIGKILL')
+      })
+
+      assert.equal(status, 1, stdout)
+      assert.match(stdout, /^ {2}✗ e2e: ran past its deadline of 1\.2 s; check stopped its process group/m)
+      for (let pid of pids) assert.ok(!isRunning(pid), `process ${pid} still runs`)
+      assert.ok(performance.now() - started < 20_000, 'stopped soon after the deadline')
+    },
+  )
+
+  it('rejects a deadline that is not a positive number of minutes', () => {
+    let { status, output } = runCheck('empty', ['format', '--deadline-minutes', '0'])
+
+    assert.equal(status, 1)
+    assert.match(output, /--deadline-minutes takes a positive number of minutes, not "0"/)
+    assert.doesNotMatch(output, /formatted/)
+  })
 
   it(
     "passes a terminal's Ctrl+C on to the lane's process group",
