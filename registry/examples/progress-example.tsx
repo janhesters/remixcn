@@ -2,21 +2,29 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemTitle } from '#remixcn/ui/item.tsx'
 import { Progress, ProgressLabel, ProgressValue } from '#remixcn/ui/progress.tsx'
+import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
-const fieldStyles = css({
-  display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1fr)',
-  gap: space(1.5),
-  '& label': { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)', fontWeight: 500 },
+// shadcn's examples size the bar as a share of the preview (w-[60%]) or up to
+// 24rem wide (w-full max-w-sm), in the middle of it.
+const demoStyles = css({ width: '60%', marginInline: 'auto' })
+const narrow = { width: '100%', maxWidth: '24rem', marginInline: 'auto' }
+const narrowStyles = css(narrow)
+// shadcn's 16px gap sits between the bar and the slider's track. The slider's
+// 24px press band reaches past its track, so the gap leaves that overhang out.
+const controlledStyles = css({
+  ...narrow,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: `calc(${space(4)} - (24px - ${space(1)}) / 2)`,
 })
 // The bar's column is 8rem wide, and shrinks on a narrow screen.
 const barColumn = css({ flex: '0 1 8rem', minWidth: space(16) })
@@ -37,6 +45,66 @@ export function FileIcon(handle: Handle<IconProps>) {
   )
 }
 
+/** The bar fills from 13% to 66% half a second after it starts. */
+export const ProgressDemo = clientEntry(import.meta.url, function ProgressDemo(handle: Handle) {
+  let value = 13
+  handle.queueTask((signal) => {
+    let timer = setTimeout(() => {
+      value = 66
+      void handle.update()
+    }, 500)
+    signal.addEventListener('abort', () => clearTimeout(timer))
+  })
+
+  return () => <Progress value={value} aria-label="Example progress" mix={demoStyles} />
+})
+
+/** A visible label names the bar, and the value shows next to it. */
+export function ProgressWithLabel() {
+  return () => (
+    <Progress value={56} mix={narrowStyles}>
+      <ProgressLabel>Upload progress</ProgressLabel>
+      <ProgressValue />
+    </Progress>
+  )
+}
+
+/** A slider sets the value. The bar follows it, with the keyboard or a pointer. */
+export const ProgressControlled = clientEntry(import.meta.url, function ProgressControlled(handle: Handle) {
+  let value = 50
+
+  return () => (
+    <div mix={controlledStyles}>
+      <Progress value={value} aria-label="Monthly goal" />
+      <SliderRoot
+        aria-label="Set the progress"
+        value={value}
+        min={0}
+        max={100}
+        step={1}
+        mix={onSliderChange((event) => {
+          value = event.values[0]!
+          void handle.update()
+        })}
+      />
+    </div>
+  )
+})
+
+const arabicDigits = (value: number) => String(value).replace(/\d/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]!)
+
+/** Right-to-left text fills the bar from the right, with an Arabic label and Arabic digits. */
+export function ProgressRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={narrowStyles}>
+      <Progress value={56} locale="ar">
+        <ProgressLabel>تقدم الرفع</ProgressLabel>
+        <ProgressValue>{(_, value) => `${arabicDigits(value ?? 0)}%`}</ProgressValue>
+      </Progress>
+    </div>
+  )
+}
+
 /** From empty to complete. Each bar is named by aria-label, since it has no visible label. */
 export function ProgressValues() {
   return () => (
@@ -45,16 +113,6 @@ export function ProgressValues() {
         <Progress key={value} value={value} aria-label={`Example at ${value}%`} />
       ))}
     </div>
-  )
-}
-
-/** A visible label names the bar, and the value shows next to it. */
-export function ProgressWithLabel() {
-  return () => (
-    <Progress value={56}>
-      <ProgressLabel>Upload progress</ProgressLabel>
-      <ProgressValue />
-    </Progress>
   )
 }
 
@@ -82,47 +140,6 @@ export function ProgressFormatted() {
     </div>
   )
 }
-
-/**
- * A label of your own, as a component. It may render ProgressLabel anywhere
- * inside the bar, and still names it.
- */
-export function GoalLabel(handle: Handle<{ month: string }>) {
-  return () => <ProgressLabel>{handle.props.month} goal</ProgressLabel>
-}
-
-/** A range input sets the value. The bar follows it, with the keyboard or a pointer. */
-export const ProgressControlled = clientEntry(import.meta.url, function ProgressControlled(handle: Handle) {
-  let value = 50
-
-  return () => {
-    let input = `${handle.id}-input`
-
-    return (
-      <div mix={stackStyles}>
-        <Progress value={value}>
-          <GoalLabel month="Monthly" />
-          <ProgressValue />
-        </Progress>
-        <div mix={fieldStyles}>
-          <label for={input}>Set the progress</label>
-          <input
-            id={input}
-            type="range"
-            min="0"
-            max="100"
-            step="1"
-            defaultValue="50"
-            mix={on('input', (event) => {
-              value = Number(event.currentTarget.value)
-              void handle.update()
-            })}
-          />
-        </div>
-      </div>
-    )
-  }
-})
 
 const files = [
   { name: 'invoices-2026.csv', progress: 45, remaining: '2m 30s' },
