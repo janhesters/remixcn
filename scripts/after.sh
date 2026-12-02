@@ -13,8 +13,8 @@ rm -rf "$TMPDIR/parity/after" "$TMPDIR/parity/states-after"
 RESIZABLE_LEAD=ResizableNested RESIZABLE_EXTRAS=ResizableHorizontal,ResizableControlled,ResizableCollapsible \
   node "$S/compare.mjs" "$PW" "http://localhost:$PORT_USED/" "$TMPDIR/parity/after" after
 STATUS=$?
-node "$S/interact.mjs" "$PW" "http://localhost:$PORT_USED/" "$TMPDIR/parity/interact-after.json" "$TMPDIR/parity/states-after" || STATUS=1
+RESIZABLE_LEAD=ResizableNested node "$S/interact.mjs" "$PW" "http://localhost:$PORT_USED/" "$TMPDIR/parity/interact-after.json" "$TMPDIR/parity/states-after" || STATUS=1
 kill "$PREVIEW"
 wait "$PREVIEW" 2>/dev/null
-[ -n "$SKIP_BEFORE" ] || node "$S/interact.mjs" "$PW" "https://remixcn.com/" "$TMPDIR/parity/interact-before.json" "$TMPDIR/parity/states-before" || STATUS=1
+[ -n "$SKIP_BEFORE" ] || RESIZABLE_LEAD=ResizableHorizontal node "$S/interact.mjs" "$PW" "https://remixcn.com/" "$TMPDIR/parity/interact-before.json" "$TMPDIR/parity/states-before" || STATUS=1
 exit $STATUS

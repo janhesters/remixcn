@@ -12,7 +12,10 @@ const slug = (s) => s.replace(/[^a-z0-9]+/gi, '-').toLowerCase()
 const { chromium } = await import(pwPath)
 const sh = 'https://ui.shadcn.com/docs/components/base/'
 const shadcn = (page, index) => [`${sh}${page}`, (p) => p.locator('[data-slot=preview]').nth(index)]
-const remixcn = (page, name) => [`${remixBase}docs/components/${page}/`, (p) => p.locator(`[data-docs-example="${name}"] [data-docs-preview]`)]
+const remixcn = (page, name) => [`${remixBase}docs/components/${page}/`, (p) => p.locator(`[data-docs-example="${name}"] [data-docs-preview]`), name]
+// The published lead of RemixCN's Resizable page: ResizableHorizontal before #245, ResizableNested after it.
+const resizableLead = process.env.RESIZABLE_LEAD
+if (!resizableLead) throw new Error('Set RESIZABLE_LEAD to the RemixCN Resizable lead of the build under test')
 
 const cases = [
   ['carousel lead', 'carousel', shadcn('carousel', 0), remixcn('carousel', 'CarouselBasic')],
@@ -22,7 +25,9 @@ const cases = [
   ['carousel api', 'carouselApi', shadcn('carousel', 4), remixcn('carousel', 'CarouselWithApi')],
   ['carousel plugin', 'autoplay', shadcn('carousel', 5), remixcn('carousel', 'CarouselAutoplay')],
   ['carousel rtl', 'carousel', shadcn('carousel', 6), remixcn('carousel', 'CarouselRightToLeft')],
-  ['resizable lead', 'resizable', shadcn('resizable', 0), remixcn('resizable', process.env.RESIZABLE_LEAD ?? 'ResizableNested')],
+  ['resizable lead', 'resizable', shadcn('resizable', 0), remixcn('resizable', resizableLead)],
+  // Before #245, the nested demo wasn't the lead; it is compared on its own too.
+  ...(resizableLead === 'ResizableNested' ? [] : [['resizable nested (not the lead)', 'resizable', shadcn('resizable', 0), remixcn('resizable', 'ResizableNested')]]),
   ['resizable vertical', 'resizable', shadcn('resizable', 1), remixcn('resizable', 'ResizableVertical')],
   ['resizable handle', 'resizable', shadcn('resizable', 2), remixcn('resizable', 'ResizableWithHandle')],
   ['resizable rtl', 'resizable', shadcn('resizable', 3), remixcn('resizable', 'ResizableRightToLeft')],
@@ -264,10 +269,10 @@ const notCompared = [
 ]
 
 const b = await chromium.launch()
-const results = { started: new Date().toISOString(), browser: `chromium ${b.version()}`, remixBase, notCompared, cases: [] }
+const results = { started: new Date().toISOString(), browser: `chromium ${b.version()}`, remixBase, resizableLead, notCompared, cases: [] }
 for (const [label, kind, shadcnSide, remixcnSide, sizeNames = ['desktop']] of cases) {
   for (const size of sizeNames) {
-    const entry = { label, kind, size, states: {} }
+    const entry = { label, kind, size, remixcnExample: remixcnSide[2], states: {} }
     for (const [site, [url, root]] of [['shadcn', shadcnSide], ['remixcn', remixcnSide]]) {
       const [width, height] = sizes[size]
       const ctx = await b.newContext({ viewport: { width, height }, colorScheme: 'light' })
