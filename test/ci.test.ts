@@ -1,4 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import * as assert from 'remix/assert'
@@ -78,6 +81,38 @@ describe('CI', () => {
     assert.match(steps[mirror], /^ {8}if: matrix\.project$/m)
     assert.match(steps[mirror], /sudo sed -i -E "s#\$slow#https:\/\/archive\.ubuntu\.com\/ubuntu\/\\1#" "\$list"/)
     assert.doesNotMatch(lane, /allow-unauthenticated|AllowInsecureRepositories|trusted=yes/)
+  })
+
+  it("replaces only Ubuntu's us-west-2 mirror entry, and leaves a list without it as it was", () => {
+    let step = read('.github/workflows/ci.yml').split(
+      /^ {6}- name: Use Ubuntu's primary archive instead of the us-west-2 mirror\n/m,
+    )[1]!
+    let script = /^ {8}run: \|\n((?: {10}.*\n)+)/m
+      .exec(step)![1]!
+      .split('\n')
+      .map((line) => line.slice(10))
+      .join('\n')
+    assert.match(script, /^list=\/etc\/apt\/apt-mirrors\.txt$/m)
+    let local = script.replace(/^list=.*$/m, 'list="$1"').replaceAll('sudo ', '')
+
+    function runOn(list: string) {
+      let dir = mkdtempSync(join(tmpdir(), 'remixcn-mirrors-'))
+      try {
+        let file = join(dir, 'apt-mirrors.txt')
+        writeFileSync(file, list)
+        execFileSync('bash', ['-e', '-c', local, 'mirror-step', file], { stdio: 'pipe' })
+        return readFileSync(file, 'utf8')
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    }
+
+    let others = 'http://azure.archive.ubuntu.com/ubuntu/\tpriority:2\nhttps://archive.ubuntu.com/ubuntu/\tpriority:3\n'
+    assert.equal(
+      runOn(`http://us-west-2.ec2.archive.ubuntu.com/ubuntu/\tpriority:1\n${others}`),
+      `https://archive.ubuntu.com/ubuntu/\tpriority:1\n${others}`,
+    )
+    assert.equal(runOn(others), others)
   })
 
   it('uploads the diagnostics folder, whose name starts with a dot', () => {
