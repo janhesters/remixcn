@@ -1,0 +1,30 @@
+{
+  "batch": 235,
+  "ticket": "https://github.com/janhesters/remixcn/issues/235",
+  "rows": [
+    {
+      "name": "accordion",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "alert",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "alert-dialog",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "aspect-ratio",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

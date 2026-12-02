@@ -1,0 +1,30 @@
+{
+  "batch": 242,
+  "ticket": "https://github.com/janhesters/remixcn/issues/242",
+  "rows": [
+    {
+      "name": "button",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "button-group",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "toggle",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "toggle-group",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "batch": 246,
+  "ticket": "https://github.com/janhesters/remixcn/issues/246",
+  "rows": [
+    {
+      "name": "chart",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "progress",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "slider",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

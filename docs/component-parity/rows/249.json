@@ -1,0 +1,30 @@
+{
+  "batch": 249,
+  "ticket": "https://github.com/janhesters/remixcn/issues/249",
+  "rows": [
+    {
+      "name": "combobox",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "command",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "select",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "native-select",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

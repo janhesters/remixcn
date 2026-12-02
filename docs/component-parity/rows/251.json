@@ -1,0 +1,30 @@
+{
+  "batch": 251,
+  "ticket": "https://github.com/janhesters/remixcn/issues/251",
+  "rows": [
+    {
+      "name": "dialog",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "drawer",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "sheet",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "sidebar",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

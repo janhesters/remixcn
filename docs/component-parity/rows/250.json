@@ -1,0 +1,30 @@
+{
+  "batch": 250,
+  "ticket": "https://github.com/janhesters/remixcn/issues/250",
+  "rows": [
+    {
+      "name": "context-menu",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "dropdown-menu",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "menubar",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "navigation-menu",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}

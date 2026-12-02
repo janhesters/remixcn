@@ -1,0 +1,30 @@
+{
+  "batch": 252,
+  "ticket": "https://github.com/janhesters/remixcn/issues/252",
+  "rows": [
+    {
+      "name": "hover-card",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "popover",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "tooltip",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    },
+    {
+      "name": "toast",
+      "result": "not-started",
+      "summary": "",
+      "evidence": []
+    }
+  ]
+}
