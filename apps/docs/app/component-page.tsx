@@ -51,6 +51,19 @@ export interface ExamplesSpec {
    */
   fill?: true | string[]
   /**
+   * Examples that open panels, such as an accordion's, that sit at the top of
+   * their preview at a steady width, as shadcn's align="start" previews do,
+   * so a trigger stays where it was while its panel opens below it (#231):
+   * true for every example of the page, or their names.
+   */
+  alignStart?: true | string[]
+  /**
+   * Widths of examples that their own content sizes, by name, such as
+   * Marker's links and buttons at 24rem, as shadcn's demo is, so a panel they
+   * open can't widen them and move their trigger sideways (#231).
+   */
+  widths?: Record<string, string>
+  /**
    * The examples that match demos of the Base UI reference page, in the order
    * it shows them. They trade places among themselves, so each keeps its
    * heading and link, and the RemixCN examples between them stay where they are.
@@ -593,6 +606,10 @@ interface ResolvedExample {
   id: string
   /** Whether it fills its preview's width. */
   fill: boolean
+  /** Whether it sits at the top of its preview, at a steady width. */
+  alignStart: boolean
+  /** Its width in its preview, when its own content would size it. */
+  width?: string
   title: string
   description: string
   // A component or a client entry of the example module, rendered with its props.
@@ -623,6 +640,8 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
     ...Object.keys(spec.props ?? {}),
     ...(typeof spec.lead === 'string' ? [spec.lead] : []),
     ...(Array.isArray(spec.fill) ? spec.fill : []),
+    ...(Array.isArray(spec.alignStart) ? spec.alignStart : []),
+    ...Object.keys(spec.widths ?? {}),
     ...(spec.order ?? []),
   ]) {
     if (!parts.some((part) => part.name === name)) throw new Error(`${file} has no example ${name}`)
@@ -659,6 +678,8 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
       name: part.name,
       id: `example-${slug(title)}`,
       fill: spec.fill === true || (spec.fill?.includes(part.name) ?? false),
+      alignStart: spec.alignStart === true || (spec.alignStart?.includes(part.name) ?? false),
+      ...(spec.widths?.[part.name] === undefined ? {} : { width: spec.widths[part.name] }),
       title,
       description,
       Component: spec.module[part.name],
@@ -694,6 +715,8 @@ function ShownExample(
         name={example.name}
         lead={lead}
         fill={example.fill}
+        alignStart={example.alignStart}
+        {...(example.width === undefined ? {} : { width: example.width })}
         {...(anchor === undefined ? {} : { anchor })}
         {...(contained === undefined ? {} : { contained })}
       >

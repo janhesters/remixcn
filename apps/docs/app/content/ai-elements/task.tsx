@@ -24,6 +24,7 @@ export const Tasks = clientEntry(import.meta.url, function Tasks(handle: Handle<
   ),
   examples: {
     module: examples,
+    alignStart: true,
     only: ['TaskDemo', 'TaskExample'],
     titles: { TaskDemo: 'Demo', TaskExample: 'Each status' },
   },

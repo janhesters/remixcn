@@ -19,6 +19,7 @@ import { SubagentList } from '#remixcn/components/subagent.tsx'
   ),
   examples: {
     module: examples,
+    alignStart: true,
     only: ['SubagentDemo', 'SubagentExample'],
     titles: { SubagentDemo: 'Demo', SubagentExample: 'Each state' },
   },

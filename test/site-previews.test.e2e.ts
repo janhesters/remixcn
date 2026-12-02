@@ -3,7 +3,7 @@ import { describe } from 'remix/test'
 
 import { pages } from '../apps/docs/app/pages.ts'
 import { href } from '../apps/docs/app/site.ts'
-import { button, example, open, useSiteBuild, viewCode, viewCodeToggle } from './site.ts'
+import { button, example, open, useSiteBuild, viewCode, viewCodeToggle, visit } from './site.ts'
 import type { Page } from './site.ts'
 import { probe } from './phases.ts'
 
@@ -13,6 +13,10 @@ const it = probe('site-previews')
 useSiteBuild()
 
 const dialog = href('docs/components/dialog/')
+const accordion = href('docs/components/accordion/')
+const collapsible = href('docs/components/collapsible/')
+const reasoning = href('docs/ai-elements/reasoning/')
+const marker = href('docs/components/marker/')
 
 /** The ids more than one element on the page has. */
 function repeatedIds(page: Page) {
@@ -32,6 +36,34 @@ async function waitForCurrent(page: Page, hash: string) {
     hash,
     { timeout: 5_000 },
   )
+}
+
+/**
+ * Where a trigger sits on the page and how far the page scrolled. The tests
+ * run with reduced motion, so a panel opens and closes without a transition.
+ */
+async function place(page: Page, trigger: ReturnType<Page['locator']>) {
+  let box = (await trigger.boundingBox())!
+  let scrollY = await page.evaluate(() => window.scrollY)
+  return { x: Math.round(box.x), y: Math.round(box.y + scrollY), width: Math.round(box.width), scrollY }
+}
+
+/**
+ * Opens a disclosure with `act`, checks that its panel shows and that its
+ * trigger and the page stayed where they were, then closes it the same way.
+ */
+async function toggleInPlace(page: Page, trigger: ReturnType<Page['locator']>, act: () => Promise<void>, how: string) {
+  let start = await place(page, trigger)
+  await act()
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
+  let panel = page.locator(`[id="${await trigger.getAttribute('aria-controls')}"]`)
+  await panel.waitFor()
+  assert.ok((await panel.innerText()).trim().length > 0, `the panel shows its content, opened by ${how}`)
+  assert.deepEqual(await place(page, trigger), start, `the trigger and the page stay still, opened by ${how}`)
+  await act()
+  await panel.waitFor({ state: 'hidden' })
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+  assert.deepEqual(await place(page, trigger), start, `the trigger and the page stay still, closed by ${how}`)
 }
 
 describe('the lead preview', () => {
@@ -185,6 +217,42 @@ describe('the examples', () => {
     assert.ok(scrollWidth > clientWidth, 'a long line runs past the pane')
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
   })
+})
+
+describe('disclosure examples', () => {
+  // Regression: the preview centered its example and sized it to its content, so opening an Accordion panel moved its trigger up to 142px; https://github.com/janhesters/remixcn/issues/231
+  for (let width of [1280, 390]) {
+    it(`keep an Accordion trigger and the page still at ${width}px while its panel opens and closes, by pointer and keyboard`, async (t) => {
+      let { page, problems } = await open(t, accordion, { width })
+      for (let name of ['AccordionBasic', 'AccordionWithBorders']) {
+        let trigger = example(page, name).locator('[data-slot="accordion-trigger"]').first()
+        await trigger.scrollIntoViewIfNeeded()
+        await toggleInPlace(page, trigger, () => trigger.click(), 'pointer')
+        await trigger.focus()
+        await toggleInPlace(page, trigger, () => page.keyboard.press('Enter'), 'Enter')
+        await toggleInPlace(page, trigger, () => page.keyboard.press('Space'), 'Space')
+      }
+      assert.deepEqual(problems, [])
+    })
+  }
+
+  for (let width of [1280, 390]) {
+    it(`keep the triggers of Collapsible, Marker and an AI Elements pattern still at ${width}px while their panels open and close`, async (t) => {
+      let { page, problems } = await open(t, collapsible, { width })
+      for (let [path, name] of [
+        [collapsible, 'CollapsibleSettings'],
+        [collapsible, 'CollapsibleRecoveryKeys'],
+        [marker, 'MarkerLinksAndButtons'],
+        [reasoning, 'ReasoningCollapsed'],
+      ] as const) {
+        if (new URL(page.url()).pathname !== path) await visit(page, path)
+        let trigger = example(page, name).locator('button[aria-expanded]').first()
+        await trigger.scrollIntoViewIfNeeded()
+        await toggleInPlace(page, trigger, () => trigger.click(), `pointer in ${name}`)
+      }
+      assert.deepEqual(problems, [])
+    })
+  }
 })
 
 describe('without JavaScript', () => {

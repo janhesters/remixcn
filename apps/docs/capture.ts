@@ -1,8 +1,9 @@
 // Captures the static site in headless Chromium for UI reviews: the home page
 // whole on a wide and a narrow screen in both themes, its showcase after use,
 // a refused copy, the home page without JavaScript and at 320px with text at
-// 200%, then the Button page on a wide and a narrow screen in both themes, a
-// theme the reader picked, the search open, with article results in both
+// 200%, then the Button page on a wide and a narrow screen in both themes,
+// the Accordion lead with an item open in both themes and widths, a theme the
+// reader picked, the search open, with article results in both
 // themes and on a narrow screen through /, an example after a
 // form and a copy, the Dialog page without JavaScript, where its lead shows
 // its heading, a lead preview with its source open, the Dialog lead open, an
@@ -62,6 +63,7 @@ interface Shot {
 const button = href('docs/components/button/')
 const select = href('docs/components/select/')
 const dialog = href('docs/components/dialog/')
+const accordion = href('docs/components/accordion/')
 const dataTable = href('docs/components/data-table/')
 const calendar = href('docs/components/calendar/')
 const aiElements = href('docs/ai-elements/')
@@ -130,6 +132,12 @@ function installShots(): Shot[] {
       prepare: scrollTo('#installation'),
     },
   ]
+}
+
+/** Opens the first item of Accordion's lead example, which stays where it was while its panel opens (#231). */
+async function openAccordionItem(page: Page) {
+  await page.locator('[data-docs-lead] [data-slot="accordion-trigger"]').first().click()
+  await page.locator('[data-docs-lead] [data-slot="accordion-content"]').first().waitFor()
 }
 
 /** Opens an example's source with its View Code toggle. */
@@ -263,6 +271,15 @@ const shots: Shot[] = [
   { name: 'button-desktop-dark', path: button, width: desktop, colorScheme: 'dark' },
   { name: 'button-narrow-light', path: button, width: narrow, colorScheme: 'light' },
   { name: 'button-narrow-dark', path: button, width: narrow, colorScheme: 'dark' },
+  ...(['light', 'dark'] as const).flatMap((colorScheme) =>
+    [desktop, narrow].map((width) => ({
+      name: `accordion-open-${width === desktop ? 'desktop' : 'narrow'}-${colorScheme}`,
+      path: accordion,
+      width,
+      colorScheme,
+      prepare: openAccordionItem,
+    })),
+  ),
   {
     name: 'theme-dark-picked-on-light-system',
     path: button,

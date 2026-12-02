@@ -29,6 +29,7 @@ import { FileTree, FileTreeItems, folderPaths } from '#remixcn/components/file-t
   ),
   examples: {
     module: examples,
+    alignStart: true,
     only: ['FileTreeExample'],
     titles: { FileTreeExample: 'Changed files' },
   },

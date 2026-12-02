@@ -41,6 +41,8 @@ import { Trace } from '#remixcn/ui/trace.tsx'
   ),
   examples: {
     module: examples,
+    // Every example that shows a panel, now or after its run; Empty has none.
+    alignStart: ['PlanDemo', 'PlanInProgress', 'PlanFinished', 'PlanCollapsed', 'PlanWithActions'],
     only: ['PlanDemo', 'PlanInProgress', 'PlanFinished', 'PlanCollapsed', 'PlanEmpty', 'PlanWithActions'],
     titles: { PlanDemo: 'Demo' },
   },

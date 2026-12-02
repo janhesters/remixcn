@@ -29,6 +29,7 @@ import { Trace } from '#remixcn/ui/trace.tsx'
   ),
   examples: {
     module: examples,
+    alignStart: true,
     only: ['ToolDemo', 'ToolStates', 'ToolInputOutput'],
     titles: { ToolDemo: 'Demo', ToolStates: 'States', ToolInputOutput: 'Input and output' },
   },

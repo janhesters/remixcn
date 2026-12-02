@@ -26,6 +26,8 @@ import { Trace } from '#remixcn/ui/trace.tsx'
   ),
   examples: {
     module: examples,
+    // Every example that shows a panel, now or after its run; Empty has none.
+    alignStart: ['ReasoningDemo', 'ReasoningFinished', 'ReasoningInProgress', 'ReasoningCollapsed'],
     only: ['ReasoningDemo', 'ReasoningFinished', 'ReasoningInProgress', 'ReasoningCollapsed', 'ReasoningEmpty'],
     titles: { ReasoningDemo: 'Demo' },
   },
