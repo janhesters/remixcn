@@ -1,14 +1,66 @@
 import type { DocsPage } from '../page.ts'
-import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
+import { installedSources } from '../reference.ts'
+import { A, Callout, Code, FileSource, H3, List, P, ReferenceTable, Section, Snippet } from '../ui.tsx'
 
 const sections = {
   tokens: { id: 'tokens', title: 'Tokens' },
   schemes: { id: 'light-and-dark', title: 'Light and dark' },
+  radius: { id: 'radius-scale', title: 'Radius scale' },
   change: { id: 'change-a-token', title: 'Change a token' },
+  add: { id: 'add-a-token', title: 'Add a token' },
   layers: { id: 'layers', title: 'Cascade layers' },
   overrides: { id: 'override-a-style', title: 'Override a style' },
   keeper: { id: 'theme-keeper', title: "Keep the user's choice" },
+  css: { id: 'theme-css', title: 'The theme file' },
 }
+
+const warningTokens = `@layer app {
+  :root {
+    --warning: light-dark(oklch(0.84 0.16 84), oklch(0.41 0.11 46));
+    --warning-foreground: light-dark(oklch(0.28 0.07 46), oklch(0.99 0.02 95));
+  }
+}`
+
+const theme = installedSources(['theme']).find((file) => file.installsTo.endsWith('theme.css'))!
+
+// The radius tokens as theme.css declares them, so the scale shown can't drift from the file.
+const radiusScale = theme.code
+  .split('\n')
+  .filter((line) => /^\s*--radius[\w-]*:/.test(line))
+  .map((line) => line.trim())
+  .join('\n')
+
+const colorTokens: Array<[tokens: string, controls: string, usedBy: string]> = [
+  [
+    'background / foreground',
+    "The page's background and its text.",
+    'The page, and parts that sit on it, such as Tabs.',
+  ],
+  ['card / card-foreground', 'Raised surfaces and the content on them.', 'Card, Alert, Attachment.'],
+  [
+    'popover / popover-foreground',
+    'Surfaces that float above the page.',
+    'Popover, Dialog, Sheet, Dropdown Menu, Select, Command, Toast.',
+  ],
+  [
+    'primary / primary-foreground',
+    'The main action, and what is checked or selected.',
+    "Button's default variant, Checkbox, Switch, Slider, Progress.",
+  ],
+  ['secondary / secondary-foreground', 'A quieter action.', "Button's and Badge's secondary variants."],
+  [
+    'muted / muted-foreground',
+    'Subdued surfaces, and descriptions and hints.',
+    'Field descriptions, Empty, Code Block, Avatar fallbacks.',
+  ],
+  ['accent / accent-foreground', 'The highlighted item of a list or menu.', 'Dropdown Menu, Select, Combobox.'],
+  ['destructive', 'Errors and actions that delete.', "Invalid fields, Alert's and Button's destructive variants."],
+  ['border', 'Dividers and the borders of surfaces.', 'Card, Separator, Table, Accordion.'],
+  ['input', 'The borders of form controls.', 'Input, Textarea, Native Select, Checkbox.'],
+  ['ring', 'The focus ring.', 'Every focusable element, through theme.css.'],
+  ['chart-1 to chart-5', "A chart's series.", 'Chart.'],
+  ['sidebar-*', "The sidebar's own surface, text, accent, border and ring.", 'Sidebar.'],
+]
 
 export const page: DocsPage = {
   path: 'docs/theming/',
@@ -33,18 +85,53 @@ export const page: DocsPage = {
   sections: Object.values(sections),
   Content: () => () => (
     <>
+      <P>
+        RemixCN themes with CSS custom properties, its tokens. Components style themselves with Remix's{' '}
+        <Code>css()</Code> and read a token for every color, size and shadow, such as <Code>--primary</Code>. Set the
+        tokens in your CSS to change the look of your app without changing a component.
+      </P>
+      <Snippet
+        title="TSX"
+        code={`import { css } from 'remix/component'
+
+const banner = css({
+  backgroundColor: 'var(--primary)',
+  color: 'var(--primary-foreground)',
+})`}
+        label="a style that reads tokens"
+      />
+      <P>
+        Components never set a token, so a token you set on any element reaches every component inside it. The tokens
+        live in <Code>theme.css</Code>, which <Code>remixcn init</Code> installs and your document links first.
+      </P>
       <Section {...sections.tokens}>
         <P>
-          Components style themselves with Remix's <Code>css()</Code> and read the tokens of <Code>theme.css</Code>.
-          They never set a token, so a token you set on any element reaches every component inside it.
+          Colors come in pairs of a surface and its foreground. The surface token sets the background, and the{' '}
+          <Code>-foreground</Code> token the text and icons on it.
         </P>
+        <Callout label="Note">
+          The surface token leaves out a <Code>-background</Code> suffix: <Code>--primary</Code> pairs with{' '}
+          <Code>--primary-foreground</Code>.
+        </Callout>
+        <ReferenceTable
+          label="Color tokens"
+          columns={['Token', 'What it controls', 'Used by']}
+          rows={colorTokens.map(([tokens, controls, usedBy]) => [
+            <>
+              {tokens.split(' / ').map((token, index) => (
+                <>
+                  {index > 0 ? ' / ' : null}
+                  <Code>{token}</Code>
+                </>
+              ))}
+            </>,
+            controls,
+            usedBy,
+          ])}
+        />
+        <P>The names are shadcn's, in kebab case, so a shadcn theme's colors carry over one to one.</P>
+        <H3 id="type-space-and-motion">Type, space and motion</H3>
         <List>
-          <li>
-            Colors keep shadcn's names in kebab case: <Code>--background</Code>, <Code>--foreground</Code>,{' '}
-            <Code>--primary</Code>, <Code>--primary-foreground</Code>, <Code>--muted</Code>, <Code>--border</Code>,{' '}
-            <Code>--ring</Code>, <Code>--destructive</Code>, <Code>--chart-1</Code> to <Code>--chart-5</Code> and the{' '}
-            <Code>--sidebar-*</Code> colors.
-          </li>
           <li>
             Type, space, radius and shadow follow Tailwind's theme names, so a shadcn class translates one to one:{' '}
             <Code>text-sm</Code> is <Code>var(--text-sm)</Code>, <Code>p-4</Code> is{' '}
@@ -72,6 +159,22 @@ export const page: DocsPage = {
           label="the theme attribute"
         />
       </Section>
+      <Section {...sections.radius}>
+        <P>
+          <Code>--radius</Code> is the base radius. The other radii follow it, so components keep consistent corners
+          from one value:
+        </P>
+        <Snippet title="theme.css" code={radiusScale} label="the radius scale" />
+        <List>
+          <li>
+            <Code>--radius-lg</Code> is the base value.
+          </li>
+          <li>Smaller and larger radii step down and up from it.</li>
+          <li>
+            Changing <Code>--radius</Code> changes the whole scale.
+          </li>
+        </List>
+      </Section>
       <Section {...sections.change}>
         <P>
           Write a token in the same form, in your own stylesheet linked after the theme. Keep the{' '}
@@ -87,6 +190,21 @@ export const page: DocsPage = {
   }
 }`}
           label="the token override"
+        />
+      </Section>
+      <Section {...sections.add}>
+        <P>
+          A token is a custom property like any other. Define it with a <Code>light-dark()</Code> pair in{' '}
+          <Code>@layer app</Code>, and read it in a <Code>css()</Code> style:
+        </P>
+        <Snippet title="app/ui/public/app.css" code={warningTokens} label="a new token" />
+        <Snippet
+          title="TSX"
+          code={`const warning = css({
+  backgroundColor: 'var(--warning)',
+  color: 'var(--warning-foreground)',
+})`}
+          label="a style that reads the new token"
         />
       </Section>
       <Section {...sections.layers}>
@@ -140,6 +258,13 @@ const wide = css({ width: '100%' })
           follows a device change. The <A to="docs/components/dropdown-menu/">Dropdown Menu</A> page shows a theme
           picker.
         </P>
+      </Section>
+      <Section {...sections.css}>
+        <P>
+          This is the whole <Code>theme.css</Code>, as <Code>remixcn init</Code> installs it. Copy it into your app and
+          change the tokens you need.
+        </P>
+        <FileSource path={theme.installsTo} code={theme.code} />
       </Section>
     </>
   ),

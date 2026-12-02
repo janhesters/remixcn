@@ -1,11 +1,19 @@
+import type { RemixNode } from 'remix/component'
+
 import { exitCodes } from '../../../../packages/cli/src/errors.ts'
+import { remixcnCommands } from '../install.ts'
 import type { DocsPage } from '../page.ts'
+import { CommandTabs } from '../public/install-tabs.tsx'
 import { cliCommands, cliUsage, exitCodeTable, networkLimits } from '../tools.ts'
-import { A, Code, H3, List, P, ReferenceTable, Section, Snippet } from '../ui.tsx'
+import { A, Code, H3, Label, List, P, ReferenceTable, Rule, Section, Snippet } from '../ui.tsx'
 
 const sections = {
   start: { id: 'get-started', title: 'Get started' },
-  commands: { id: 'commands', title: 'Commands' },
+  commands: {
+    id: 'commands',
+    title: 'Commands',
+    subsections: cliCommands.map(({ name }) => ({ id: `command-${name}`, title: name })),
+  },
   items: { id: 'items', title: 'Naming items' },
   overwrite: { id: 'safe-overwrite', title: 'Safe overwrite' },
   network: { id: 'network', title: 'Network' },
@@ -30,6 +38,81 @@ export const overwriteCommands = [
   'npx remixcn add button --overwrite',
   'npx remixcn add button --yes --json',
 ]
+
+/** The `remixcn` lines of the shown commands that start with `npx remixcn <name>`, such as `list --type lib`. */
+const linesOf = (commands: string[], name: string) =>
+  commands
+    .filter((command) => command === `npx remixcn ${name}` || command.startsWith(`npx remixcn ${name} `))
+    .map((command) => command.slice('npx remixcn '.length))
+
+/** What each command is for, the command to run, and further forms, after shadcn's CLI guide. */
+const commandGuide: Record<
+  string,
+  { use: RemixNode; lines: string[]; more?: Array<{ say: RemixNode; lines: string[] }> }
+> = {
+  init: {
+    use: (
+      <>
+        Use <Code>init</Code> to set up an existing Remix 3 app: it writes <Code>components.json</Code>, maps the{' '}
+        <Code>#remixcn/</Code> aliases in <Code>package.json</Code>, and installs the theme with the license texts.
+      </>
+    ),
+    lines: linesOf(quickStart, 'init'),
+  },
+  add: {
+    use: (
+      <>
+        Use <Code>add</Code> to copy items into your app, with everything they depend on.
+      </>
+    ),
+    lines: ['add [items...]'],
+    more: [{ say: 'You can add several items at once, or every item:', lines: linesOf(quickStart, 'add') }],
+  },
+  list: {
+    use: (
+      <>
+        Use <Code>list</Code> to list the items of registries.
+      </>
+    ),
+    lines: linesOf(discoveryCommands, 'list').slice(0, 1),
+    more: [
+      { say: 'Filter them by type, and limit how many it lists:', lines: linesOf(discoveryCommands, 'list').slice(1) },
+    ],
+  },
+  search: {
+    use: (
+      <>
+        Use <Code>search</Code> to find items by their names, titles and descriptions.
+      </>
+    ),
+    lines: linesOf(discoveryCommands, 'search'),
+  },
+  view: {
+    use: (
+      <>
+        Use <Code>view</Code> to read items as the registry serves them, before you add them. It writes nothing.
+      </>
+    ),
+    lines: linesOf(discoveryCommands, 'view'),
+  },
+  build: {
+    use: (
+      <>
+        Use <Code>build</Code> to turn a <Code>registry.json</Code> into the JSON files a static host serves.{' '}
+        <A to="docs/registry/#build-a-registry">The registry guide</A> describes what it checks.
+      </>
+    ),
+    lines: ['build registry.json --output dist/r'],
+  },
+  mcp: {
+    use: (
+      <>
+        Use <Code>mcp</Code> to serve RemixCN's tools to an AI client. <A to="docs/mcp/">The MCP guide</A> sets it up.
+      </>
+    ),
+    lines: ['mcp'],
+  },
+}
 
 const conflict = JSON.stringify(
   {
@@ -122,10 +205,16 @@ export const page: DocsPage = {
     <>
       <Section {...sections.start}>
         <P>
-          <Code>remixcn</Code> needs Node 24.3 or later and runs with <Code>npx</Code>. It installs no npm package into
-          your app: the components need only <Code>remix</Code>, which the app already has.
+          <Code>remixcn</Code> needs Node 24.3 or later and runs with your package manager's runner, such as{' '}
+          <Code>npx</Code>. It installs no npm package into your app: the components need only <Code>remix</Code>, which
+          the app already has.
         </P>
-        <Snippet title="Terminal" code={quickStart.join('\n')} label="the setup commands" />
+        <CommandTabs
+          id="cli-start-command-tabs"
+          title="Setup commands"
+          label="the setup commands"
+          commands={remixcnCommands(quickStart.map((command) => command.slice('npx remixcn '.length)))}
+        />
         <P>
           <A to="docs/installation/">Installation</A> walks through the setup, and what to link in your app once{' '}
           <Code>init</Code> has run.
@@ -133,21 +222,39 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.commands}>
         <P>
-          This is what <Code>remixcn --help</Code> and <Code>remixcn help &lt;command&gt;</Code> print.
+          This is what <Code>remixcn --help</Code> prints. <Code>remixcn help &lt;command&gt;</Code> prints each
+          command's options, as below.
         </P>
         <Snippet title="remixcn --help" code={cliUsage} label="the help text" />
-        {cliCommands.map(({ name, help }) => (
-          <>
-            <H3 id={`command-${name}`}>{name}</H3>
-            <Snippet title={`remixcn help ${name}`} code={help} label={`the help of ${name}`} />
-          </>
-        ))}
-        <P>List, search and view items with these commands:</P>
-        <Snippet title="Terminal" code={discoveryCommands.join('\n')} label="the discovery commands" />
-        <P>
-          <A to="docs/registry/#build-a-registry">The registry guide</A> describes what <Code>build</Code> checks, and{' '}
-          <A to="docs/mcp/">the MCP guide</A> sets up <Code>mcp</Code>.
-        </P>
+        {cliCommands.map(({ name, help }) => {
+          let guide = commandGuide[name]!
+          return (
+            <>
+              <Rule />
+              <H3 id={`command-${name}`}>{name}</H3>
+              <P>{guide.use}</P>
+              <CommandTabs
+                id={`command-${name}-tabs`}
+                title={`The ${name} command`}
+                label={`the ${name} command`}
+                commands={remixcnCommands(guide.lines)}
+              />
+              {(guide.more ?? []).map((more, index) => (
+                <>
+                  <P>{more.say}</P>
+                  <CommandTabs
+                    id={`command-${name}-more-${index}`}
+                    title={`More ${name} commands`}
+                    label={`the ${name} commands`}
+                    commands={remixcnCommands(more.lines)}
+                  />
+                </>
+              ))}
+              <Label>Options</Label>
+              <Snippet title={`remixcn help ${name}`} code={help} label={`the help of ${name}`} />
+            </>
+          )
+        })}
       </Section>
       <Section {...sections.items}>
         <P>Every command that takes items reads them in these forms:</P>

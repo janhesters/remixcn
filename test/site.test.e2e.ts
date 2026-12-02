@@ -787,9 +787,10 @@ describe('the narrow layout', () => {
         assert.equal(await page.locator(hidden).isVisible(), false, `${hidden} hides`)
       }
       let title = await heading(page).boundingBox()
-      let firstSection = await page.locator('[data-docs-content] h2').first().boundingBox()
+      // A guide may lead with text, a note or cards before its first heading, as shadcn's do (#236).
+      let content = await page.locator('[data-docs-content] :is(h2, p, [data-docs-callout])').first().boundingBox()
       assert.ok(title!.y < 120, `the title starts at ${title!.y}px`)
-      assert.ok(firstSection!.y < 400, `the first section starts at ${firstSection!.y}px`)
+      assert.ok(content!.y < 400, `the content starts at ${content!.y}px`)
 
       await page.keyboard.press('Control+k')
       await searchReady(page)

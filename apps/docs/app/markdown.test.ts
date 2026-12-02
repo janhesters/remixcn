@@ -127,6 +127,39 @@ Ported from [shadcn/ui](https://github.com/shadcn-ui/ui).
     )
   })
 
+  it("quotes a guide's callout, lists its task cards as links with their descriptions, and keeps a question with its answer", () => {
+    let markdown = articleMarkdown(
+      `<div data-docs-page=""><h2 id="setup">Setup</h2>
+        <div data-slot="alert" role="note" data-docs-callout=""><div><p><strong>Note: </strong>Use <code>remix@3</code>.</p></div></div>
+        <ul role="list" aria-label="Setups" data-docs-cards="">
+          <li><a href="/docs/installation/#manual"><span data-docs-card-title="">Manual</span> <span data-docs-card-text="">Copy each file by hand.</span></a></li>
+          <li><a href="../registry/faq/"><span data-docs-card-title="">FAQ</span><span data-docs-card-text="">Errors, *answered*.</span></a></li>
+        </ul>
+        <details data-docs-question=""><summary><span>How do I update?</span><svg aria-hidden="true"></svg></summary>
+          <div><p>Run <code>add --dry-run</code>.</p><p>Then decide.</p></div></details>
+      </div>`,
+      info,
+    )
+    assert.ok(
+      markdown.endsWith(
+        `## Setup
+
+> **Note:** Use \`remix@3\`.
+
+- [Manual](https://remixcn.com/docs/installation/#manual): Copy each file by hand.
+- [FAQ](https://remixcn.com/docs/components/registry/faq/): Errors, \\*answered\\*.
+
+**How do I update?**
+
+Run \`add --dry-run\`.
+
+Then decide.
+`,
+      ),
+      markdown,
+    )
+  })
+
   it('writes only the front matter for a page without an article, such as the home page', () => {
     assert.equal(
       articleMarkdown('<main><div data-docs-landing=""><h1>RemixCN</h1></div></main>', info),
