@@ -109,10 +109,42 @@ jobs:
             echo "No us-west-2 mirror entry, so the mirror list stays as it is."
           fi
           if [ -f "$list" ]; then cat "$list"; fi
+      - name: Read the runner image
+        id: image
+        if: matrix.project
+        run: echo "version=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
+      # The Azure mirror sent WebKit's 137 MB of system libraries in 7 minutes
+      # (#219), so each browser's Ubuntu packages are cached, per runner image
+      # and Playwright version. GitHub doesn't sign caches, and APT takes a
+      # package in its archive folder by name and size alone, so only cached
+      # packages whose SHA-256 matches Ubuntu's signed index go there. APT keeps
+      # its own folder, so its downloads stay in its sandbox.
+      - name: Restore the browser's Ubuntu packages
+        id: apt-cache
+        if: matrix.project
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/apt-archives
+          key: apt-${{ steps.image.outputs.version }}-playwright-${{ steps.playwright.outputs.version }}-${{ matrix.project }}
+      - name: Hand APT the cached packages that match Ubuntu's signed index
+        if: matrix.project && steps.apt-cache.outputs.cache-hit == 'true'
+        run: |
+          sudo apt-get update
+          node scripts/apt-archives.ts ~/.cache/apt-archives > "$RUNNER_TEMP/verified-archives"
+          if [ -s "$RUNNER_TEMP/verified-archives" ]; then
+            xargs -d '\n' sudo install -m 0644 -o root -g root -t /var/cache/apt/archives < "$RUNNER_TEMP/verified-archives"
+          fi
       - name: Install the browser and its system libraries
         if: matrix.project
         timeout-minutes: ${{ matrix.installMinutes }}
         run: node_modules/.bin/playwright install --with-deps "$PROJECT"
+
+      - name: Keep APT's downloads for the cache
+        if: matrix.project && steps.apt-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/apt-archives
+          find /var/cache/apt/archives -maxdepth 1 -type f -name '*.deb' -exec cp -t ~/.cache/apt-archives {} +
+          echo "Kept $(find ~/.cache/apt-archives -name '*.deb' | wc -l) packages for the cache."
 
       - name: Run the lane
         timeout-minutes: ${{ matrix.testMinutes }}

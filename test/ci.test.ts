@@ -153,6 +153,31 @@ describe('CI', () => {
     assert.doesNotMatch(lane, /allow-unauthenticated|AllowInsecureRepositories|trusted=yes/)
   })
 
+  it("hands APT only cached Ubuntu packages that match its signed index, and keeps APT's own sandboxed folder", () => {
+    let lane = read('.github/workflows/ci.yml').split(/^ {2}lane:$/m)[1]
+    let steps = lane.split(/^ {6}- /m)
+    let at = (name: string) => steps.findIndex((step) => step.startsWith(`name: ${name}`))
+    let restore = at("Restore the browser's Ubuntu packages")
+    let verify = at("Hand APT the cached packages that match Ubuntu's signed index")
+    let install = at('Install the browser and its system libraries')
+    let keep = at("Keep APT's downloads for the cache")
+
+    assert.ok(
+      at('Read the runner image') < restore && restore < verify && verify < install && install < keep,
+      'the packages are checked before the install and kept after it',
+    )
+    assert.match(steps[restore], /^ {8}if: matrix\.project$/m)
+    assert.match(steps[restore], /^ {10}path: ~\/\.cache\/apt-archives$/m)
+    assert.match(
+      steps[restore],
+      /^ {10}key: apt-\$\{\{ steps\.image\.outputs\.version \}\}-playwright-\$\{\{ steps\.playwright\.outputs\.version \}\}-\$\{\{ matrix\.project \}\}$/m,
+    )
+    assert.match(steps[verify], /^ {8}if: matrix\.project && steps\.apt-cache\.outputs\.cache-hit == 'true'$/m)
+    assert.match(steps[verify], /sudo apt-get update\n\s+node scripts\/apt-archives\.ts ~\/\.cache\/apt-archives > /)
+    assert.match(steps[keep], /^ {8}if: matrix\.project && steps\.apt-cache\.outputs\.cache-hit != 'true'$/m)
+    assert.doesNotMatch(lane, /Dir::Cache|APT::Sandbox|apt\.conf\.d/)
+  })
+
   it("replaces only Ubuntu's us-west-2 mirror entry, and leaves a list without it as it was", () => {
     let step = read('.github/workflows/ci.yml').split(
       /^ {6}- name: Use Ubuntu's primary archive instead of the us-west-2 mirror\n/m,
