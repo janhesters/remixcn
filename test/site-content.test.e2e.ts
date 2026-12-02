@@ -309,6 +309,8 @@ describe('accessibility', () => {
     ['docs/cli/', { width: 1280, colorScheme: 'light' }],
     ['docs/mcp/', { width: 390, colorScheme: 'dark' }],
     ['docs/registry/', { width: 1280, colorScheme: 'dark' }],
+    ['docs/registry/examples/', { width: 390, colorScheme: 'light' }],
+    ['docs/registry/faq/', { width: 1280, colorScheme: 'light' }],
   ] as const) {
     it(`finds none on ${path} at ${options.width}px, ${options.colorScheme}`, async (t) => {
       let { page } = await open(t, href(path), options)

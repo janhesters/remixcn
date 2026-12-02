@@ -5,6 +5,7 @@ import { spawn, spawnSync } from 'node:child_process'
 import {
   copyFileSync,
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -13,6 +14,8 @@ import {
   symlinkSync,
   writeFileSync,
 } from 'node:fs'
+import { createServer } from 'node:net'
+import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -27,8 +30,30 @@ import { discoveryCommands, overwriteCommands, quickStart } from '../apps/docs/a
 import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
 import { packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
 import { componentReference } from '../apps/docs/app/reference.ts'
+import {
+  appImports,
+  buildCommand,
+  builtFiles,
+  builtItems,
+  cliSetup,
+  installCommands,
+  installedFiles,
+  remixcnCommand,
+  remixcnConfig,
+  renderCommand,
+  renderedButton,
+  renderFile,
+  renderScript,
+  serveCommand,
+  servedUrl,
+  serveScript,
+  shadcnConfig,
+  sourceFiles,
+  typecheckCommand,
+} from '../apps/docs/app/registry-example.ts'
 import { cliCommands, cliUsage, exitCodeTable, mcpSessions, mcpTools, sessionLines } from '../apps/docs/app/tools.ts'
 import { defaultDirectories } from '../packages/cli/src/init.ts'
+import { rewriteOption, shadcnComponentsJson } from '../apps/docs/app/install.ts'
 import { tsc } from '../scripts/typescript.ts'
 import { startMcp } from './mcp-client.ts'
 import { serveRegistry } from './static-server.ts'
@@ -74,6 +99,24 @@ function mcpSession(args: string[], cwd: string, messages: ReadonlyArray<{ id?: 
     })
     child.stdin.write(`${sessionLines(messages)}\n`)
   })
+}
+
+/** A port nothing listens on right now, for a server the test starts in another process. */
+function freePort(): Promise<number> {
+  return new Promise((resolve, reject) => {
+    let server = createServer()
+    server.on('error', reject)
+    server.listen(0, '127.0.0.1', () => {
+      let { port } = server.address() as AddressInfo
+      server.close(() => resolve(port))
+    })
+  })
+}
+
+/** The arguments a documented command passes after its program, such as `add @acme/button` after `npx remixcn`. */
+function argumentsOf(command: string, program: string) {
+  assert.ok(command.startsWith(`${program} `), command)
+  return command.slice(program.length + 1).split(' ')
 }
 
 describe('the packed remixcn executable', () => {
@@ -1478,6 +1521,164 @@ describe('the packed remixcn executable', () => {
         }
       } finally {
         await assets.close()
+      }
+    },
+  )
+
+  it(
+    'follows the Registry examples walkthrough: builds, serves and installs a component with its helper, which renders',
+    { timeout: 180_000 },
+    async () => {
+      let folder = join(scratch, 'walkthrough')
+      let registryFolder = join(folder, 'my-registry')
+      for (let file of [...sourceFiles, { path: 'serve.mjs', content: serveScript }]) {
+        mkdirSync(dirname(join(registryFolder, file.path)), { recursive: true })
+        writeFileSync(join(registryFolder, file.path), file.content)
+      }
+      let port = await freePort()
+      let origin = `http://127.0.0.1:${port}`
+      let source = (path: string) => sourceFiles.find((file) => file.path === path)!.content
+
+      let cloned = cliSetup.match(/^git clone (\S+)\nexport REMIXCN="\$PWD\/(remixcn\/\S+)"$/)
+      assert.ok(cloned, cliSetup)
+      assert.equal(cloned[1], 'https://github.com/janhesters/remixcn.git')
+      let fromSource = join(root, cloned[2]!.replace(/^remixcn\//, ''))
+      assert.ok(existsSync(fromSource), fromSource)
+      let walk = async (args: string[], cwd: string) => {
+        let result = await runNode([fromSource, ...args], cwd)
+        assert.equal(result.status, 0, `remixcn ${args.join(' ')}\n${result.stdout}${result.stderr}`)
+        return result
+      }
+
+      let built = await walk(argumentsOf(buildCommand(origin), remixcnCommand), registryFolder)
+      assert.match(built.stdout, new RegExp(`✓ Built ${builtItems.length} items: ${builtItems.join(', ')}\n`))
+      let expected = builtFiles(origin)
+      assert.deepEqual(readdirSync(join(registryFolder, 'dist/r')).sort(), [...expected.keys()].sort())
+      for (let [name, text] of expected) {
+        assert.equal(readFileSync(join(registryFolder, 'dist/r', name), 'utf8'), text, name)
+      }
+
+      let [node, script] = serveCommand.split(' ')
+      assert.equal(node, 'node')
+      let server = spawn(process.execPath, [script!], {
+        cwd: registryFolder,
+        env: { ...process.env, PORT: String(port) },
+        stdio: ['ignore', 'pipe', 'pipe'],
+      })
+      try {
+        await new Promise<void>((resolve, reject) => {
+          let output = ''
+          let timer = setTimeout(() => reject(new Error(`serve.mjs never started: ${output}`)), 10_000)
+          server.stdout.setEncoding('utf8').on('data', (chunk: string) => {
+            output += chunk
+            if (output.includes(`Serving ${servedUrl(origin)}`)) {
+              clearTimeout(timer)
+              resolve()
+            }
+          })
+          server.on('exit', (code) => reject(new Error(`serve.mjs exited with ${code}: ${output}`)))
+        })
+        assert.equal((await fetch(`${servedUrl(origin)}button.json`)).headers.get('content-type'), 'application/json')
+        assert.equal((await fetch(`${origin}/dist/r/button.json`)).status, 404)
+
+        let commands = installCommands(origin)
+        let typecheckArgs = argumentsOf(typecheckCommand, 'npx tsc')
+        let renderArgs = argumentsOf(renderCommand, 'node')
+        let button = new RegExp(
+          renderedButton
+            .split('…')
+            .map((part) => part.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'))
+            .join('[^"]+'),
+        )
+        let createApp = (name: string, config: object, withoutRewrite = false) => {
+          let app = join(folder, name)
+          cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })
+          symlinkSync(join(root, 'node_modules'), join(app, 'node_modules'), 'dir')
+          let pkg = JSON.parse(readFileSync(join(app, 'package.json'), 'utf8'))
+          writeFileSync(join(app, 'package.json'), JSON.stringify({ ...pkg, imports: appImports }, null, 2))
+          writeFileSync(join(app, 'components.json'), JSON.stringify(config, null, 2))
+          if (withoutRewrite) {
+            let tsconfig = readFileSync(join(app, 'tsconfig.json'), 'utf8')
+            assert.match(tsconfig, new RegExp(`"${rewriteOption}": true`))
+            writeFileSync(join(app, 'tsconfig.json'), tsconfig.replace(new RegExp(`\\s*"${rewriteOption}": true,`), ''))
+          }
+          return app
+        }
+        let installed = (app: string, path: string) => readFileSync(join(app, path), 'utf8')
+        let renders = async (app: string, installer: 'remixcn' | 'shadcn') => {
+          writeFileSync(join(app, renderFile), renderScript(installer))
+          let checked = spawnSync(process.execPath, [tsc, ...typecheckArgs, '-p', app], { encoding: 'utf8' })
+          assert.equal(checked.status, 0, checked.stdout + checked.stderr)
+          let rendered = await runNode(renderArgs, app)
+          assert.equal(rendered.status, 0, rendered.stderr)
+          assert.match(rendered.stdout, button)
+        }
+        let cx = installedFiles.find((file) => file.item === 'cx')!.path
+        let buttonFile = installedFiles.find((file) => file.item === 'button')!.path
+
+        let withRemixcn = createApp('with-remixcn', remixcnConfig(origin))
+        let added = await walk(
+          [...argumentsOf(commands.remixcn.namespaced, remixcnCommand), '--cwd', withRemixcn],
+          folder,
+        )
+        assert.match(added.stdout, new RegExp(`✓ Created ${installedFiles.length} files:`))
+        for (let file of installedFiles) {
+          let content = source(file.source)
+          let expectedContent =
+            file.item === 'button' ? content.replace("'#remixcn/lib/cx.ts'", "'../../lib/cx.ts'") : content
+          assert.equal(installed(withRemixcn, file.path), expectedContent, file.path)
+        }
+        let again = await walk([...argumentsOf(commands.remixcn.url, remixcnCommand), '--cwd', withRemixcn], folder)
+        assert.match(again.stdout, new RegExp(`Nothing to change: ${installedFiles.length} files already up to date`))
+        await renders(withRemixcn, 'remixcn')
+
+        let missing = await runNode([fromSource, 'add', '@acme/buton', '--cwd', withRemixcn], folder)
+        assert.equal(missing.status, 5, missing.stderr)
+        assert.match(missing.stderr, new RegExp(`Nothing at ${servedUrl(origin)}buton\\.json \\(404\\)`))
+
+        writeFileSync(join(withRemixcn, cx), `${source('registry/lib/cx.ts')}// mine\n`)
+        let conflict = await runNode([fromSource, 'add', '@acme/button', '--cwd', withRemixcn], folder)
+        assert.equal(conflict.status, 7, conflict.stderr)
+        assert.match(installed(withRemixcn, cx), /\/\/ mine\n$/)
+        await walk(['add', '@acme/button', '--overwrite', '--cwd', withRemixcn], folder)
+        assert.equal(installed(withRemixcn, cx), source('registry/lib/cx.ts'))
+
+        let withoutHeader = (content: string) => content.replace(/^(\/\/.*\n)+/, '')
+        let shadcnAdd = async (command: string, app: string, ...options: string[]) => {
+          let result = await runNode([shadcn, ...argumentsOf(command, 'npx shadcn@latest'), '--yes', ...options], app)
+          assert.equal(result.status, 0, result.stdout + result.stderr)
+          return result.stdout + result.stderr
+        }
+        for (let [name, command, config] of [
+          ['shadcn-namespaced', commands.shadcn.namespaced, shadcnConfig(origin)],
+          ['shadcn-url', commands.shadcn.url, shadcnComponentsJson],
+        ] as const) {
+          let app = createApp(name, config, true)
+          let packageJson = readFileSync(join(app, 'package.json'), 'utf8')
+          await shadcnAdd(command, app)
+          for (let file of installedFiles) {
+            let content = source(file.source)
+            assert.equal(
+              installed(app, file.path),
+              /\.tsx?$/.test(file.path) ? withoutHeader(content) : content,
+              file.path,
+            )
+          }
+          assert.match(installed(app, buttonFile), /from '#remixcn\/lib\/cx\.ts'/)
+          assert.equal(readFileSync(join(app, 'package.json'), 'utf8'), packageJson)
+          await renders(app, 'shadcn')
+        }
+
+        let withShadcn = join(folder, 'shadcn-namespaced')
+        let changed = `${withoutHeader(source('registry/lib/cx.ts'))}// mine\n`
+        writeFileSync(join(withShadcn, cx), changed)
+        let asked = await shadcnAdd(commands.shadcn.namespaced, withShadcn)
+        assert.match(asked, /The file cx\.ts already exists\. Would you like to overwrite\?/)
+        assert.equal(installed(withShadcn, cx), changed)
+        await shadcnAdd(commands.shadcn.namespaced, withShadcn, '--overwrite')
+        assert.equal(installed(withShadcn, cx), withoutHeader(source('registry/lib/cx.ts')))
+      } finally {
+        server.kill()
       }
     },
   )

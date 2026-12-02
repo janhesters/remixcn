@@ -55,6 +55,8 @@ describe('navigation', () => {
       'CLI',
       'MCP server',
       'Registry',
+      'Registry examples',
+      'Registry FAQ',
     ])
   })
 
@@ -106,6 +108,10 @@ describe('crumbsFor', () => {
     assert.deepEqual(crumbsFor('docs/ai-elements/plan/'), [
       { title: 'Docs', path: 'docs/' },
       { title: 'AI Elements', path: 'docs/ai-elements/' },
+    ])
+    assert.deepEqual(crumbsFor('docs/registry/faq/'), [
+      { title: 'Docs', path: 'docs/' },
+      { title: 'Registry', path: 'docs/registry/' },
     ])
     assert.deepEqual(crumbsFor('docs/'), [])
     assert.deepEqual(crumbsFor(''), [])
@@ -167,7 +173,8 @@ describe('neighborsFor', () => {
       assert.equal(previous?.href, sequence[index - 1])
       assert.equal(next?.href, sequence[index + 1])
     }
-    assert.deepEqual(neighborsFor(href('docs/registry/')).next?.href, href('docs/components/accordion/'))
+    assert.deepEqual(neighborsFor(href('docs/registry/')).next?.href, href('docs/registry/examples/'))
+    assert.deepEqual(neighborsFor(href('docs/registry/faq/')).next?.href, href('docs/components/accordion/'))
     assert.deepEqual(neighborsFor(href()), {})
   })
 })

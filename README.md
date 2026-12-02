@@ -45,6 +45,8 @@ Each item names its dependencies by their URLs, so the URL form needs no `regist
 
 shadcn drops the comments at the top of each TypeScript file, RemixCN's license header among them. The license texts still arrive as files, since shadcn copies them unchanged.
 
+To build a registry of your own, follow https://remixcn.com/docs/registry/examples/, a walkthrough the tests run with both installers. https://remixcn.com/docs/registry/faq/ answers questions about schemas, URLs, targets, license files and errors.
+
 `remixcn add` is the installer built for Remix apps. shadcn's MCP server reads the `registries` map that `remixcn init` writes too, so it lists, searches, and shows RemixCN items.
 
 ## Contributing
