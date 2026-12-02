@@ -138,6 +138,16 @@ function isFocused(locator: ReturnType<Page['locator']>) {
   return locator.evaluate((element) => element === document.activeElement)
 }
 
+/**
+ * Waits up to five seconds until the element holds focus. A choice in a popup
+ * gives focus back to the trigger in a timer after the popup closes, so a
+ * check made as it closes can run first on a slow runner.
+ */
+async function waitFocused(page: Page, locator: ReturnType<Page['locator']>) {
+  let element = await locator.elementHandle()
+  await page.waitForFunction((target) => target === document.activeElement, element, { timeout: 5000 })
+}
+
 describe('Combobox examples', () => {
   it('work as native selects without JavaScript: labels, required, submit and reset', async (t) => {
     let { page } = await open(t, { javaScript: 'off' })
@@ -415,7 +425,8 @@ describe('Combobox examples', () => {
     await page.keyboard.press('Enter')
     await waitOpen(page, 'In a popup', false)
     assert.equal(await trigger.innerText(), 'Japan')
-    assert.ok(await isFocused(trigger))
+    // Regression: WebKit checked focus before the close's timer gave it back; https://github.com/janhesters/remixcn/actions/runs/46948273558/job/143702862204
+    await waitFocused(page, trigger)
     assert.equal(await search.inputValue(), '')
   })
 
