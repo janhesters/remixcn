@@ -1,6 +1,7 @@
 // Every page of the site, and the navigation, breadcrumbs, search and
 // previous and next links the layout builds from them.
 import { page as accessibility } from './content/accessibility.tsx'
+import { aiElementPages, page as aiElements } from './content/ai-elements.tsx'
 import { page as browserSupport } from './content/browser-support.tsx'
 import { page as cli } from './content/cli.tsx'
 import { componentPages, page as components } from './content/components.tsx'
@@ -31,6 +32,8 @@ export const pages: DocsPage[] = [
   browserSupport,
   components,
   ...componentPages,
+  aiElements,
+  ...aiElementPages,
   registry,
   cli,
   mcp,
@@ -43,13 +46,14 @@ export const pages: DocsPage[] = [
  * The sidebar's and the Menu's groups, in shadcn/ui's order where RemixCN
  * has the pages (C-3558): the top sections, then the components, then the
  * getting-started guides: the right-to-left guide, which shadcn/ui keeps out of
- * its sections, and the ones only RemixCN has, then the project's pages. Every
- * page but home appears once. Add AI Elements after Components, and in
- * Sections, once its pages ship.
+ * its sections, and the ones only RemixCN has, then the project's pages. AI
+ * Elements' index sits in Sections beside Components, and its patterns follow
+ * the components. Every page but home appears once.
  */
 export const navigationGroups: Array<{ title: string; pages: DocsPage[] }> = [
-  { title: 'Sections', pages: [introduction, components, installation, theming, cli, mcp, registry] },
+  { title: 'Sections', pages: [introduction, components, aiElements, installation, theming, cli, mcp, registry] },
   { title: 'Components', pages: componentPages },
+  { title: 'AI Elements', pages: aiElementPages },
   { title: 'Get Started', pages: [rtl, remixComponents, browserSupport, accessibility] },
   { title: 'Project', pages: [contributing, licenses] },
 ]

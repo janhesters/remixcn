@@ -22,7 +22,9 @@ export interface CatalogEntry extends CatalogItem {
   exampleTarget?: string
 }
 
-const catalog = readJson<Omit<Catalog, 'entries'> & { entries: CatalogEntry[] }>('registry/catalog.json')
+const catalog = readJson<Omit<Catalog, 'entries' | 'patterns'> & { entries: CatalogEntry[]; patterns: CatalogEntry[] }>(
+  'registry/catalog.json',
+)
 const registry = readJson<{ items: RegistryItem[] }>('registry.json')
 
 /** A file `remixcn add` installs: where it comes from, and where it lands with `remixcn init`'s defaults. */
@@ -35,6 +37,8 @@ export interface InstalledFile {
 export interface ComponentReference {
   name: string
   title: string
+  /** A base entry or recipe of the catalog, or an AI Elements pattern. */
+  kind: 'entry' | 'pattern'
   /** The registry item's description, which the page uses as its summary. */
   description: string
   /** The file users copy, such as `registry/ui/checkbox.tsx`. */
@@ -98,7 +102,7 @@ export function entryOfImport(specifier: string): string {
   let directory = match && (match[1] === 'components' ? 'examples' : match[1])
   let entry =
     match &&
-    [...catalog.entries, ...catalog.helpers].find(
+    [...catalog.entries, ...catalog.patterns, ...catalog.helpers].find(
       (candidate) => candidate.target === `registry/${directory}/${match[2]}`,
     )
   if (!entry) throw new Error(`No catalog entry or helper ships ${specifier}`)
@@ -119,7 +123,8 @@ export function installNames(name: string, snippet: string): string[] {
 
 /** Everything a component page shows about the entry `name`. Throws for an entry that doesn't ship. */
 export function componentReference(name: string): ComponentReference {
-  let entry = catalog.entries.find((candidate) => candidate.name === name)
+  let pattern = catalog.patterns.find((candidate) => candidate.name === name)
+  let entry = pattern ?? catalog.entries.find((candidate) => candidate.name === name)
   if (!entry) throw new Error(`The catalog has no entry ${name}`)
   let item = registry.items.find((candidate) => candidate.name === name)
   if (!item) throw new Error(`registry.json doesn't ship ${name} yet`)
@@ -129,6 +134,7 @@ export function componentReference(name: string): ComponentReference {
   return {
     name,
     title: entry.title,
+    kind: pattern ? 'pattern' : 'entry',
     description: item.description ?? '',
     target: entry.target,
     ...(entry.exampleTarget && { exampleTarget: entry.exampleTarget }),
@@ -147,3 +153,11 @@ export function componentReference(name: string): ComponentReference {
 
 /** The names of every catalog entry, recipes too, but not the AI Elements patterns. */
 export const catalogNames: string[] = catalog.entries.map((entry) => entry.name)
+
+/** The install names of the AI Elements patterns, such as `ai-message`, in the catalog's order. */
+export const patternNames: string[] = catalog.patterns.map((pattern) => pattern.name)
+
+/** The page of a catalog entry or pattern, such as `docs/components/button/` or `docs/ai-elements/plan/`. */
+export function referencePath(name: string): string {
+  return patternNames.includes(name) ? `docs/ai-elements/${name}/` : `docs/components/${name}/`
+}

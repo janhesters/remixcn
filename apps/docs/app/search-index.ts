@@ -122,7 +122,9 @@ export function readArticle(html: string): IndexedSection[] {
       let name = opening.toLowerCase()
       let attributes = readAttributes(attributeSource)
       if (rawText.has(name)) {
-        let end = html.toLowerCase().indexOf(`</${name}`, tokenRe.lastIndex)
+        let closer = new RegExp(`</${name}`, 'gi')
+        closer.lastIndex = tokenRe.lastIndex
+        let end = closer.exec(html)?.index ?? -1
         tokenRe.lastIndex = end === -1 ? html.length : end
         if (end !== -1) tokenRe.lastIndex = html.indexOf('>', end) + 1 || html.length
         continue

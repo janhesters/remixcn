@@ -190,6 +190,10 @@ export const page: DocsPage = {
             </p>
           </Feature>
         </div>
+        <p mix={styles.intro}>
+          For chats and agents, the <A to="docs/ai-elements/">AI Elements</A> patterns, such as Chat, Tool and Plan, are
+          built from the same components and installed the same way.
+        </p>
       </LandingSection>
 
       <LandingSection

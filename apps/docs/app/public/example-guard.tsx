@@ -1,8 +1,12 @@
 // Keeps a component example on its page. The examples' forms and links point
 // at an app's routes, which a static site doesn't have, and Remix's runtime
 // would navigate the whole page in place, resetting every other example. The
-// guard catches every submit and link click in its own preview, says where
-// it would have gone, and leaves the other examples and the page alone. The
+// guard catches every submit and link click in its own preview that the
+// example left to the browser, says where it would have gone, and leaves the
+// other examples and the page alone. It listens as the event bubbles out of
+// the example, so the example's own handlers run first: a submit its callback
+// takes or a tap that opens a card is the example's, and the guard stays out
+// of it. Remix's runtime navigates only for an event nobody canceled. The
 // server renders the example inert, so nothing in it acts before the guard
 // listens; the guard lets go of it once it does. A Ctrl or ⌘ press inside
 // the preview stays the example's and the browser's, not the page's.
@@ -56,6 +60,7 @@ export const ExampleGuard = clientEntry(import.meta.url, function ExampleGuard(h
     preview.addEventListener(
       'submit',
       (event) => {
+        if (event.defaultPrevented) return
         let form = event.target as HTMLFormElement
         event.preventDefault()
         let submitter = (event as SubmitEvent).submitter
@@ -63,18 +68,19 @@ export const ExampleGuard = clientEntry(import.meta.url, function ExampleGuard(h
           `The example's form stayed on this page. It would send ${describeSubmission(new FormData(form, submitter))}.`,
         )
       },
-      { capture: true, signal },
+      { signal },
     )
 
     preview.addEventListener(
       'click',
       (event) => {
+        if (event.defaultPrevented) return
         let link = event.target instanceof Element ? event.target.closest('a[href]') : null
         if (!(link instanceof HTMLAnchorElement)) return
         event.preventDefault()
         say(`The example's link stayed on this page. It goes to ${link.getAttribute('href')}.`)
       },
-      { capture: true, signal },
+      { signal },
     )
 
     // An in-place navigation to a page with the same example brings the

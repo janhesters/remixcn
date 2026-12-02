@@ -11,7 +11,7 @@ import { readExportDescription, readModuleApi } from './api.ts'
 import type { BaseDoc, MemberDoc, ModuleApi, PartDoc, PropsDoc, ReexportDoc } from './api.ts'
 import { installCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
-import { componentReference, installedFiles, installNames, repositoryFile } from './reference.ts'
+import { componentReference, installedFiles, installNames, referencePath, repositoryFile } from './reference.ts'
 import type { ComponentReference, InstalledFile } from './reference.ts'
 import { A, Code, Example, List, P, ReferenceTable, Section, Snippet } from './ui.tsx'
 
@@ -22,6 +22,12 @@ export interface ExamplesSpec {
   exclude?: string[]
   /** Exports to show as examples whose names don't start with the component's, such as Form's `InvoiceForm`. */
   include?: string[]
+  /**
+   * The exports to show, in this order, for a file whose parts start with the
+   * component's name too, such as an AI Elements pattern's `PlanHeader` beside
+   * its `PlanDemo`. The other exports are its parts.
+   */
+  only?: string[]
   /** The props an example needs, such as the action of its form. */
   props?: Record<string, Record<string, unknown>>
   /** Headings that differ from the export's name without the component's. */
@@ -479,16 +485,31 @@ function Credits(handle: Handle<{ reference: ComponentReference }>) {
           The composition notes and the source and behavior map, with every upstream prop and what it became:{' '}
           <A href={repositoryFile(reference.notes)}>{reference.notes}</A>.
         </li>
-        <li>
-          Adapted from shadcn/ui's <A href={upstream.source}>{reference.title} source</A> and{' '}
-          <A href={upstream.docs}>docs</A>
-          {upstream.behavior ? (
-            <>
-              , with the behavior of <A href={upstream.behavior}>Base UI's {reference.title}</A>
-            </>
-          ) : null}
-          . shadcn/ui and Base UI are MIT licensed; <A to="docs/licenses/">Licenses and credits</A> lists their notices.
-        </li>
+        {reference.kind === 'pattern' ? (
+          <li>
+            Adapted from the <A href={upstream.docs}>{reference.title} page</A> of shadcn/ui's AI Elements, its{' '}
+            <A href={upstream.source}>source</A>
+            {upstream.example ? (
+              <>
+                {' '}
+                and its <A href={upstream.example}>demo</A>
+              </>
+            ) : null}
+            . shadcn/ui is MIT licensed; <A to="docs/licenses/">Licenses and credits</A> lists its notice.
+          </li>
+        ) : (
+          <li>
+            Adapted from shadcn/ui's <A href={upstream.source}>{reference.title} source</A> and{' '}
+            <A href={upstream.docs}>docs</A>
+            {upstream.behavior ? (
+              <>
+                , with the behavior of <A href={upstream.behavior}>Base UI's {reference.title}</A>
+              </>
+            ) : null}
+            . shadcn/ui and Base UI are MIT licensed; <A to="docs/licenses/">Licenses and credits</A> lists their
+            notices.
+          </li>
+        )}
       </List>
     )
   }
@@ -530,12 +551,20 @@ interface ResolvedExample {
  */
 function readExamples(reference: ComponentReference, file: string, spec: ExamplesSpec): ResolvedExample[] {
   let prefix = exportPrefix(reference.title)
-  let parts = readModuleApi(file).parts.filter(
-    (part) =>
-      spec.include?.includes(part.name) ||
-      (part.name.startsWith(prefix) && /^[A-Z]/.test(part.name.slice(prefix.length) || 'X')),
-  )
-  for (let name of [...(spec.exclude ?? []), ...(spec.include ?? []), ...Object.keys(spec.props ?? {})]) {
+  let exported = readModuleApi(file).parts
+  let parts = spec.only
+    ? spec.only.flatMap((name) => exported.filter((part) => part.name === name))
+    : exported.filter(
+        (part) =>
+          spec.include?.includes(part.name) ||
+          (part.name.startsWith(prefix) && /^[A-Z]/.test(part.name.slice(prefix.length) || 'X')),
+      )
+  for (let name of [
+    ...(spec.only ?? []),
+    ...(spec.exclude ?? []),
+    ...(spec.include ?? []),
+    ...Object.keys(spec.props ?? {}),
+  ]) {
     if (!parts.some((part) => part.name === name)) throw new Error(`${file} has no example ${name}`)
   }
   let shown = parts.filter((part) => !spec.exclude?.includes(part.name))
@@ -599,7 +628,7 @@ export function componentPage(content: ComponentPageContent): DocsPage {
   )
 
   return {
-    path: `docs/components/${content.name}/`,
+    path: referencePath(content.name),
     title: reference.title,
     summary: reference.description,
     keywords: [...new Set([content.name, ...(content.keywords ?? []), ...exportNames])],
@@ -681,7 +710,7 @@ export function componentPage(content: ComponentPageContent): DocsPage {
             <List>
               {related.map((entry) => (
                 <li key={entry.name}>
-                  <A to={`docs/components/${entry.name}/`}>{entry.title}</A>: {entry.description}
+                  <A to={referencePath(entry.name)}>{entry.title}</A>: {entry.description}
                 </li>
               ))}
             </List>

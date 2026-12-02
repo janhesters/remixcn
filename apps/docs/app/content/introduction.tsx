@@ -50,6 +50,7 @@ export const page: DocsPage = {
         <P>
           The docs put the components first (C-979). Each <A to="docs/components/">component page</A> shows its examples
           running, their source to copy, its API, keys and forms, and how to add it. The{' '}
+          <A to="docs/ai-elements/">AI Elements</A> patterns have pages of the same kind. The{' '}
           <A to="docs/registry/">registry</A>, the <A to="docs/cli/">command line</A> and the{' '}
           <A to="docs/mcp/">MCP server</A> have pages of their own.
         </P>
