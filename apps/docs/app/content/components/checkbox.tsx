@@ -25,6 +25,8 @@ export const page = componentPage({
     </P>
   ),
   examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['CheckboxInvalid', 'CheckboxWithDescription', 'CheckboxDisabled', 'CheckboxGroup'],
     module: examples,
     props: { CheckboxSelectAll: { people, selected: ['1', '3'] } },
     titles: { CheckboxSelectAll: 'Select all' },

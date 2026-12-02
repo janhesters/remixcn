@@ -39,6 +39,15 @@ import {
     </P>
   ),
   examples: {
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'DrawerSides',
+      'DrawerWithSwipeHandle',
+      'DrawerNested',
+      'DrawerNonModal',
+      'DrawerSnapPoints',
+      'DrawerResponsive',
+    ],
     module: examples,
     exclude: ['DrawerStartsOpen'],
     props: { DrawerWithForm: { action: '/payments' } },

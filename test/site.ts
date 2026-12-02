@@ -121,12 +121,30 @@ export async function open(
     if (!pathname.startsWith(href())) departures.push(`${request.method()} ${pathname}`)
   })
 
-  await page.goto(path)
-  if (javaScript && !block) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  if (javaScript && !block) await visit(page, path)
+  else await page.goto(path)
   return { page, problems, departures }
 }
 
 export type Page = Awaited<ReturnType<typeof open>>['page']
+
+/**
+ * Opens a page and waits until it hydrated every client entry, then for its load event, so every
+ * asset it asks for has answered before a test reads its problems. A component page hydrates each
+ * of its examples, and Chart's twelve took over the 5s action timeout in WebKit on a slow CI runner
+ * (https://github.com/janhesters/remixcn/actions/runs/46799276283). Firefox holds the load event
+ * until the entry's app.ready() settles, so the wait starts from the page's DOM.
+ */
+export async function visit(page: Page, path: string) {
+  await page.goto(path, { waitUntil: 'domcontentloaded' })
+  await hydrated(page)
+}
+
+/** Waits until the page in the window hydrated every client entry, then for its load event. */
+export async function hydrated(page: Page) {
+  await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+  await page.waitForLoadState('load')
+}
 
 /** The page's own heading, which comes before any heading an example renders, as Typography's do. */
 export function heading(page: Page) {
@@ -139,6 +157,17 @@ export function example(page: Page, name: string) {
 
 export function exampleStatus(page: Page, name: string) {
   return example(page, name).locator('[data-docs-example-status]')
+}
+
+/** An example's View Code toggle, which opens and closes its source. */
+export function viewCodeToggle(page: Page, name: string) {
+  return example(page, name).locator('summary[data-docs-code-toggle]')
+}
+
+/** Opens an example's source with View Code, and waits until it shows. */
+export async function viewCode(page: Page, name: string) {
+  await viewCodeToggle(page, name).click()
+  await example(page, name).locator('[data-docs-source]').waitFor()
 }
 
 export async function waitForText(locator: ReturnType<Page['locator']>, text: string | RegExp) {

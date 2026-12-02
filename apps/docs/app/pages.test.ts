@@ -12,10 +12,13 @@ describe('the pages', () => {
     for (let page of pages) href(page.path)
   })
 
-  it('have a summary each, and sections with unique ids', () => {
+  it('have a summary each, and sections with unique ids, also for the headings the outline lists inside them', () => {
     for (let page of pages) {
       assert.ok(page.summary.length > 20, `${page.title} needs a summary`)
-      let ids = page.sections.map((section) => section.id)
+      let ids = page.sections.flatMap((section) => [
+        section.id,
+        ...(section.subsections ?? []).map((subsection) => subsection.id),
+      ])
       assert.equal(new Set(ids).size, ids.length, `${page.title} repeats a section id`)
     }
   })

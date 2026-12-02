@@ -10,6 +10,7 @@
    * fixed parts, and the page beside the sidebar scrolls inside.
    */
   [data-docs-contained] {
+    justify-self: stretch;
     position: relative;
     contain: layout paint;
     overflow: hidden;
@@ -413,6 +414,18 @@
   [data-docs-toc] a:hover {
     color: var(--foreground);
     text-decoration: underline;
+  }
+
+  /* The headings inside a section, such as a page's examples, sit under it. */
+  [data-docs-toc] ul ul {
+    margin-block-start: calc(var(--spacing) * 1);
+    padding-inline-start: calc(var(--spacing) * 3);
+  }
+
+  /* The part of the page the reader is in, which the outline spy marks as they scroll. */
+  [data-docs-toc] a[aria-current] {
+    color: var(--foreground);
+    font-weight: 500;
   }
 
   /* The way on sits at the end of the row, also on the first page, which has no way back. */

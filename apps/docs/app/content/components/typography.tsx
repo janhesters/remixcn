@@ -18,6 +18,22 @@ import { typography } from '#remixcn/components/typography.tsx'
     </P>
   ),
   examples: {
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'TypographyH2',
+      'TypographyH3',
+      'TypographyH4',
+      'TypographyP',
+      'TypographyBlockquote',
+      'TypographyTable',
+      'TypographyList',
+      'TypographyInlineCode',
+      'TypographyLead',
+      'TypographyLarge',
+      'TypographySmall',
+      'TypographyMuted',
+    ],
+    fill: true,
     module: examples,
     descriptions: {
       TypographyH1: 'The page title, `typography.h1`.',

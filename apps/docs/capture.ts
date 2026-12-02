@@ -4,7 +4,10 @@
 // 200%, then the Button page on a wide and a narrow screen in both themes, a
 // theme the reader picked, the search open, with article results in both
 // themes and on a narrow screen through /, an example after a
-// form and a copy, the components page, the introduction at 320px with text
+// form and a copy, the Dialog page without JavaScript, where its lead shows
+// its heading, a lead preview with its source open, the Dialog lead open, an
+// example with View Code closed and the outline marking it, the components
+// page, the introduction at 320px with text
 // at 200%, and the narrow page and an example without JavaScript, then the
 // introduction, installation and Dialog pages on a wide and a narrow screen
 // in both themes, Dialog scrolled halfway with the header still on top, and
@@ -62,6 +65,13 @@ function scrollTo(selector: string) {
     await page.locator(selector).scrollIntoViewIfNeeded()
     await page.evaluate((target) => document.querySelector(target)?.scrollIntoView(), selector)
   }
+}
+
+/** Opens an example's source with its View Code toggle. */
+async function viewCode(page: Page, name: string) {
+  let example = page.locator(`[data-docs-example="${name}"]`)
+  await example.locator('summary[data-docs-code-toggle]').click()
+  await example.locator('[data-docs-source]').waitFor()
 }
 
 async function openMenu(page: Page) {
@@ -252,9 +262,83 @@ const shots: Shot[] = [
       await form.getByLabel('Billing email').fill('ops@acme.example')
       await form.getByRole('button', { name: 'Send reminder' }).click()
       await form.locator('[data-docs-example-status]').filter({ hasText: 'intent=send' }).waitFor()
+      await viewCode(page, 'ButtonForm')
       await form.getByRole('button', { name: 'Copy the ButtonForm source' }).click()
       await form.getByRole('status').filter({ hasText: 'Copied' }).waitFor()
       await page.evaluate(() => document.querySelector('#example-form')?.scrollIntoView())
+    },
+  },
+  {
+    name: 'dialog-without-javascript-desktop-light',
+    path: dialog,
+    width: desktop,
+    colorScheme: 'light',
+    javaScript: false,
+  },
+  {
+    name: 'button-code-open-desktop-light',
+    path: button,
+    width: desktop,
+    colorScheme: 'light',
+    async prepare(page) {
+      await viewCode(page, 'ButtonVariantsAndSizes')
+      await page.evaluate(() => document.querySelector('[data-docs-lead] [data-docs-code]')?.scrollIntoView())
+    },
+  },
+  {
+    name: 'button-code-open-narrow-dark',
+    path: button,
+    width: narrow,
+    colorScheme: 'dark',
+    async prepare(page) {
+      await viewCode(page, 'ButtonForm')
+      await page.evaluate(() =>
+        document.querySelector('[data-docs-example="ButtonForm"] [data-docs-code]')?.scrollIntoView(),
+      )
+    },
+  },
+  {
+    name: 'dialog-code-open-desktop-dark',
+    path: dialog,
+    width: desktop,
+    colorScheme: 'dark',
+    async prepare(page) {
+      await viewCode(page, 'DialogWithForm')
+      await page.evaluate(() => document.querySelector('[data-docs-lead] [data-docs-code]')?.scrollIntoView())
+    },
+  },
+  {
+    name: 'dialog-code-open-narrow-light',
+    path: dialog,
+    width: narrow,
+    colorScheme: 'light',
+    async prepare(page) {
+      await viewCode(page, 'DialogWithForm')
+      await page.evaluate(() => document.querySelector('[data-docs-lead] [data-docs-code]')?.scrollIntoView())
+    },
+  },
+  {
+    name: 'dialog-lead-open-desktop-light',
+    path: dialog,
+    width: desktop,
+    colorScheme: 'light',
+    async prepare(page) {
+      await page.locator('[data-docs-lead]').getByRole('button', { name: 'Edit customer' }).click()
+      await page.locator('[data-docs-lead]').getByRole('dialog').waitFor()
+    },
+  },
+  {
+    name: 'dialog-examples-outline-desktop-light',
+    path: dialog,
+    width: desktop,
+    colorScheme: 'light',
+    async prepare(page) {
+      await page
+        .getByRole('navigation', { name: 'On this page' })
+        .getByRole('link', { name: 'Controlled', exact: true })
+        .click()
+      await page.locator('[data-docs-toc] a[aria-current="location"][href="#example-controlled"]').waitFor()
+      await page.mouse.move(0, 0)
     },
   },
   { name: 'components-desktop-dark', path: href('docs/components/'), width: desktop, colorScheme: 'dark' },
@@ -360,6 +444,7 @@ const shots: Shot[] = [
     colorScheme: 'light',
     javaScript: false,
     async prepare(page) {
+      await page.locator('[data-docs-example="ButtonForm"] summary[data-docs-code-toggle]').click()
       await page.locator('[data-docs-example="ButtonForm"] [data-docs-source]').scrollIntoViewIfNeeded()
     },
   },

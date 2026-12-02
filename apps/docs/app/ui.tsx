@@ -19,7 +19,9 @@ import type { IconProps } from '../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../registry/lib/styles.ts'
 import { typography } from '../../../registry/examples/typography.tsx'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
+import { splitTokenLines } from '../../../registry/ui/code-block.tsx'
 import { ExampleGuard } from './public/example-guard.tsx'
+import { highlight } from './public/highlight.ts'
 import { SourcePane } from './public/source-pane.tsx'
 import { href } from './site.ts'
 import { readExample } from './source.ts'
@@ -34,6 +36,13 @@ const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `
 // large text, breaks.
 const heading = { margin: 0, overflowWrap: 'break-word', scrollMarginBlockStart: space(20) }
 const body = { fontSize: 'var(--docs-body-size)', lineHeight: 'var(--docs-body-leading)' }
+const h2 = {
+  ...heading,
+  fontSize: 'var(--docs-h2-size)',
+  lineHeight: 'var(--text-xl--line-height)',
+  fontWeight: 600,
+}
+const description = { margin: 0, ...text('sm'), color: 'var(--muted-foreground)', maxWidth: '72ch' }
 const styles = {
   header: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(2) }),
   // The title keeps its row while it has 12rem; with less, as at 320px with
@@ -74,12 +83,12 @@ const styles = {
     '@media (width >= 40rem)': { maxWidth: '80%', textWrap: 'balance' },
   }),
   section: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--docs-flow)' }),
-  h2: css({
-    ...heading,
-    fontSize: 'var(--docs-h2-size)',
-    lineHeight: 'var(--text-xl--line-height)',
-    fontWeight: 600,
-  }),
+  h2: css(h2),
+  // The lead example's heading and description are for screen readers while
+  // scripting runs its preview, as Base UI's docs show their first demo, and
+  // show without scripting, where the preview waits and View Code is the way in.
+  leadHeading: css({ ...h2, '@media (scripting: enabled)': visuallyHidden }),
+  leadDescription: css({ ...description, '@media (scripting: enabled)': visuallyHidden }),
   h3: css({ ...heading, ...text('base'), fontWeight: 600 }),
   p: css({ margin: 0, ...body }),
   list: css({
@@ -101,17 +110,104 @@ const styles = {
     overflowWrap: 'break-word',
   }),
   link: css({ '&:hover': { textDecorationThickness: '2px' } }),
-  example: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) }),
-  description: css({ margin: 0, ...text('sm'), color: 'var(--muted-foreground)', maxWidth: '72ch' }),
+  example: css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: space(3),
+    scrollMarginBlockStart: space(20),
+  }),
+  description: css(description),
+  // A rounded panel about 290px tall, as Base UI's docs show their demos,
+  // with the example in its middle. A taller example makes it grow.
   preview: css({
     position: 'relative',
     display: 'grid',
     gridTemplateColumns: 'minmax(0, 1fr)',
+    alignContent: 'center',
+    justifyItems: 'center',
     gap: space(4),
+    minHeight: '18rem',
     padding: space(6),
     border: '1px solid var(--border)',
     borderRadius: 'var(--radius-lg)',
     '@media (width < 40rem)': { padding: space(4) },
+  }),
+  // The example takes the width it needs, up to the panel's. A field group or
+  // an alert sizes itself by its container, so it has no width of its own to
+  // give: an example with one takes at least the width of a form.
+  canvas: css({
+    minWidth: 0,
+    maxWidth: '100%',
+    '&:has([data-slot="field-group"], [data-slot="checkbox-group"], [data-slot="alert"])': {
+      minWidth: 'min(100%, 32rem)',
+    },
+  }),
+  fill: css({ justifySelf: 'stretch', minWidth: 0 }),
+  // The source, closed behind View Code until the reader opens it, natively,
+  // so it opens by keyboard and without scripting too.
+  source: css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: space(2),
+    minWidth: 0,
+  }),
+  toggle: css({
+    position: 'relative',
+    display: 'grid',
+    justifyItems: 'center',
+    listStyle: 'none',
+    cursor: 'pointer',
+    borderRadius: 'var(--radius-lg)',
+    '&::-webkit-details-marker': { display: 'none' },
+    '&::marker': { content: '""' },
+    ':where(:not([open])) > &': {
+      overflow: 'hidden',
+      border: '1px solid var(--input)',
+      backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 15%, transparent))',
+    },
+    ':where([open]) > &': { justifyItems: 'end' },
+  }),
+  // The first lines, faded, under the closed toggle. Only the eye needs them:
+  // the toggle's name is its label, and the pane below holds the source.
+  peek: css({
+    display: 'block',
+    width: '100%',
+    height: '8rem',
+    margin: 0,
+    padding: space(4),
+    overflow: 'hidden',
+    fontFamily: 'var(--font-mono)',
+    ...text('sm'),
+    lineHeight: 1.625,
+    whiteSpace: 'pre',
+    maskImage: 'linear-gradient(to bottom, black 20%, transparent)',
+    ':where([open]) > summary > &': { display: 'none' },
+  }),
+  label: css({
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: space(1.5),
+    paddingBlock: space(1.5),
+    paddingInline: space(3),
+    border: '1px solid var(--border)',
+    borderRadius: 'var(--radius-md)',
+    backgroundColor: 'var(--background)',
+    color: 'var(--foreground)',
+    ...text('sm'),
+    fontWeight: 500,
+    boxShadow: 'var(--shadow-xs)',
+    ':where(summary:hover) > &': { backgroundColor: 'var(--accent)' },
+    ':where(:not([open])) > summary > &': {
+      position: 'absolute',
+      insetBlockEnd: space(4),
+    },
+  }),
+  showLabel: css({ ':where([open]) > summary > * > &': { display: 'none' } }),
+  hideLabel: css({ ':where(:not([open])) > summary > * > &': { display: 'none' } }),
+  // The toggle draws its focus ring around the label the reader sees.
+  focus: css({
+    '&:focus-visible': { outline: 'none' },
+    '&:focus-visible > [data-docs-code-label]': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
   }),
   // Shows at once without scripting, and after two seconds while the guard
   // still hasn't run, such as when its script never loads.
@@ -260,6 +356,8 @@ export function FooterPager(handle: Handle<NeighborProps>) {
 export interface SectionInfo {
   id: string
   title: string
+  /** Headings inside the section that the table of contents lists under it, such as a page's examples. */
+  subsections?: SectionInfo[]
 }
 
 /**
@@ -267,7 +365,9 @@ export interface SectionInfo {
  * search finds its heading and text, unless `unsearched` keeps it out, as for
  * the credits every component page repeats.
  */
-export function Section(handle: Handle<SectionInfo & { unsearched?: boolean; children?: RemixNode }>) {
+export function Section(
+  handle: Handle<Omit<SectionInfo, 'subsections'> & { unsearched?: boolean; children?: RemixNode }>,
+) {
   return () => (
     <section
       aria-labelledby={handle.props.id}
@@ -374,7 +474,68 @@ export interface ExampleProps {
    * height, and its page scrolls inside.
    */
   contained?: string
+  /**
+   * The page's lead example, which opens the page before its Installation,
+   * as Base UI's docs do. Its heading and description are there for screen
+   * readers while scripting runs, and show without it. Its heading keeps the
+   * id its link had before.
+   */
+  lead?: boolean
+  /** Fills the preview's width, as a progress bar or a table needs, instead of sitting in its middle. */
+  fill?: boolean
+  /**
+   * Another id the example answers to, such as `examples` on a page whose
+   * lead is its only example, so a link to the page's Examples lands on it.
+   */
+  anchor?: string
   children?: RemixNode
+}
+
+const peekLines = 6
+
+/** The first lines of the source, colored, for the closed View Code toggle. */
+function Peek(handle: Handle<{ code: string }>) {
+  return () => (
+    <pre aria-hidden="true" data-docs-code-peek="" mix={styles.peek}>
+      {splitTokenLines(highlight(handle.props.code))
+        .slice(0, peekLines)
+        .map((line, index) => (
+          <span key={index}>
+            {line.map((token, at) => (
+              <span key={at} style={token.color ? { color: token.color } : undefined}>
+                {token.text}
+              </span>
+            ))}
+            {'\n'}
+          </span>
+        ))}
+    </pre>
+  )
+}
+
+/**
+ * The example's source behind View Code, a native disclosure: it opens and
+ * closes by keyboard and pointer, also without scripting, and leaves the
+ * preview above it as it is.
+ */
+function ExampleSource(handle: Handle<{ file: string; name: string }>) {
+  return () => {
+    let { file, name } = handle.props
+    let code = readExample(file, name)
+    return (
+      <details data-docs-code="" mix={styles.source}>
+        <summary data-docs-code-toggle="" mix={[styles.toggle, styles.focus]}>
+          <Peek code={code} />
+          <span data-docs-code-label="" mix={styles.label}>
+            <span mix={styles.showLabel}>View Code</span>
+            <span mix={styles.hideLabel}>Hide Code</span>
+            <span mix={styles.hidden}> for {name}</span>
+          </span>
+        </summary>
+        <SourcePane title={name} code={code} label={`the ${name} source`} highlighted />
+      </details>
+    )
+  }
 }
 
 /**
@@ -387,27 +548,39 @@ export interface ExampleProps {
  */
 export function Example(handle: Handle<ExampleProps>) {
   return () => {
-    let { id, title, description, file, name, contained, children } = handle.props
+    let { id, title, description, file, name, contained, lead = false, fill = false, anchor, children } = handle.props
 
     return (
-      <section aria-labelledby={id} data-docs-example={name} mix={styles.example}>
-        <h3 id={id} mix={styles.h3}>
-          {title}
-        </h3>
-        <p mix={styles.description}>{description}</p>
+      <section
+        id={anchor}
+        aria-labelledby={id}
+        data-docs-example={name}
+        data-docs-lead={lead ? '' : undefined}
+        mix={styles.example}
+      >
+        {lead ? (
+          <h2 id={id} mix={styles.leadHeading}>
+            {title}
+          </h2>
+        ) : (
+          <h3 id={id} mix={styles.h3}>
+            {title}
+          </h3>
+        )}
+        <p mix={lead ? styles.leadDescription : styles.description}>{description}</p>
         <div data-docs-preview="" data-pending="" mix={styles.preview}>
           <div
             data-docs-canvas=""
             data-docs-contained={contained === undefined ? undefined : ''}
             inert
-            mix={contained === undefined ? undefined : css({ height: contained })}
+            mix={contained !== undefined ? css({ height: contained }) : fill ? styles.fill : styles.canvas}
           >
             {children}
           </div>
-          <p mix={styles.pendingNote}>This example runs with JavaScript. Its source is below.</p>
+          <p mix={styles.pendingNote}>This example runs with JavaScript. View Code shows its source.</p>
           <ExampleGuard />
         </div>
-        <SourcePane title={name} code={readExample(file, name)} label={`the ${name} source`} />
+        <ExampleSource file={file} name={name} />
       </section>
     )
   }

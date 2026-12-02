@@ -53,6 +53,7 @@ export const Invoices = clientEntry(
     </>
   ),
   examples: {
+    fill: true,
     module: examples,
     exclude: ['DataTable'],
     props: {

@@ -36,6 +36,25 @@ export interface ExamplesSpec {
   descriptions?: Record<string, string>
   /** For examples that fill the window in an app, such as a Sidebar layout: the height of the preview that contains them. */
   contained?: string
+  /**
+   * The example that opens the page, before its Installation, as Base UI's
+   * docs open theirs: the first one it shows unless this names another, such
+   * as the one that matches Base UI's demo. false keeps every example under
+   * Examples, for a page whose Base UI reference has no preview, as Direction's.
+   */
+  lead?: string | false
+  /**
+   * Examples that fill their preview's width, as a progress bar or a table
+   * needs, instead of sitting in its middle at their own width: true for every
+   * example of the page, or their names.
+   */
+  fill?: true | string[]
+  /**
+   * The examples that match demos of the Base UI reference page, in the order
+   * it shows them. They trade places among themselves, so each keeps its
+   * heading and link, and the RemixCN examples between them stay where they are.
+   */
+  order?: string[]
 }
 
 export interface ComponentPageContent {
@@ -536,6 +555,10 @@ function Replaces(handle: Handle<{ title: string; replaces: Array<[upstream: str
 
 interface ResolvedExample {
   name: string
+  /** Its heading's id, such as `example-with-icons`. */
+  id: string
+  /** Whether it fills its preview's width. */
+  fill: boolean
   title: string
   description: string
   // A component or a client entry of the example module, rendered with its props.
@@ -564,10 +587,23 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
     ...(spec.exclude ?? []),
     ...(spec.include ?? []),
     ...Object.keys(spec.props ?? {}),
+    ...(typeof spec.lead === 'string' ? [spec.lead] : []),
+    ...(Array.isArray(spec.fill) ? spec.fill : []),
+    ...(spec.order ?? []),
   ]) {
     if (!parts.some((part) => part.name === name)) throw new Error(`${file} has no example ${name}`)
   }
   let shown = parts.filter((part) => !spec.exclude?.includes(part.name))
+  if (typeof spec.lead === 'string' && !shown.some((part) => part.name === spec.lead)) {
+    throw new Error(`${reference.name}: the lead example ${spec.lead} is one the page leaves out`)
+  }
+  for (let name of spec.order ?? []) {
+    if (spec.order!.indexOf(name) !== spec.order!.lastIndexOf(name)) {
+      throw new Error(`${reference.name}: the order names ${name} twice`)
+    }
+    if (spec.exclude?.includes(name))
+      throw new Error(`${reference.name}: the order names ${name}, which the page leaves out`)
+  }
   if (shown.length === 0) {
     throw new Error(
       `${reference.name}: ${file} has no example to show. Name exports that don't start with ${prefix} in examples.include.`,
@@ -584,14 +620,53 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
     let description = spec.descriptions?.[part.name] ?? readExportDescription(file, part.name)
     if (description === '') throw new Error(`${reference.name}: ${part.name} needs a description`)
     if (typeof spec.module[part.name] !== 'function') throw new Error(`${file} doesn't export ${part.name}`)
+    let title = spec.titles?.[part.name] ?? exampleTitle(reference.title, part.name)
     return {
       name: part.name,
-      title: spec.titles?.[part.name] ?? exampleTitle(reference.title, part.name),
+      id: `example-${slug(title)}`,
+      fill: spec.fill === true || (spec.fill?.includes(part.name) ?? false),
+      title,
       description,
       Component: spec.module[part.name],
       props,
     }
   })
+}
+
+/**
+ * The examples in the page's order: the ones `order` names take the places
+ * they hold in the file among themselves, in its order, and the others stay.
+ */
+export function arrangeExamples<T extends { name: string }>(examples: T[], order: string[] = []): T[] {
+  let slots = examples.flatMap((example, index) => (order.includes(example.name) ? [index] : []))
+  let arranged = [...examples]
+  order.forEach((name, at) => {
+    arranged[slots[at]!] = examples.find((example) => example.name === name)!
+  })
+  return arranged
+}
+
+function ShownExample(
+  handle: Handle<{ example: ResolvedExample; file: string; contained?: string; lead?: boolean; anchor?: string }>,
+) {
+  return () => {
+    let { example, file, contained, lead = false, anchor } = handle.props
+    return (
+      <Example
+        id={example.id}
+        title={example.title}
+        description={docText(example.description)}
+        file={file}
+        name={example.name}
+        lead={lead}
+        fill={example.fill}
+        {...(anchor === undefined ? {} : { anchor })}
+        {...(contained === undefined ? {} : { contained })}
+      >
+        <example.Component {...example.props} />
+      </Example>
+    )
+  }
 }
 
 /** A component's reference page, from its catalog entry, its registry item, its source and `content`. */
@@ -609,11 +684,16 @@ export function componentPage(content: ComponentPageContent): DocsPage {
       ? { ...moduleApi, parts: moduleApi.parts.filter((part) => !shown.has(part.name)) }
       : moduleApi
   let related = (content.related ?? []).map(componentReference)
+  let leadName = content.examples.lead === false ? undefined : (content.examples.lead ?? examples[0]!.name)
+  let lead = examples.find((example) => example.name === leadName)
+  let below = arrangeExamples(examples, content.examples.order).filter((example) => example !== lead)
   let s = componentSections
   let sections = [
     s.installation,
     s.usage,
-    s.examples,
+    ...(below.length > 0
+      ? [{ ...s.examples, subsections: below.map((example) => ({ id: example.id, title: example.title })) }]
+      : []),
     s.api,
     s.accessibility,
     ...(content.forms ? [s.forms] : []),
@@ -636,6 +716,7 @@ export function componentPage(content: ComponentPageContent): DocsPage {
     reference: {
       name: content.name,
       examples: examples.map((example) => example.name),
+      ...(lead ? { lead: lead.name } : {}),
       exampleFile,
       usage: content.usage,
       installs,
@@ -645,6 +726,16 @@ export function componentPage(content: ComponentPageContent): DocsPage {
     },
     Content: () => () => (
       <>
+        {lead ? (
+          <ShownExample
+            example={lead}
+            file={exampleFile}
+            contained={content.examples.contained}
+            lead
+            // With no other example, the lead keeps the page's Examples link.
+            {...(below.length === 0 ? { anchor: s.examples.id } : {})}
+          />
+        ) : null}
         <Section {...s.installation}>
           <Installation reference={reference} installs={installs} files={files} />
         </Section>
@@ -657,22 +748,22 @@ export function componentPage(content: ComponentPageContent): DocsPage {
             <A to="docs/installation/#manual">Copy by hand</A> explains.
           </P>
         </Section>
-        <Section {...s.examples}>
-          <P>Each example runs on its own. Their forms and links stay on this page and say what they would send.</P>
-          {examples.map((example) => (
-            <Example
-              key={example.name}
-              id={`example-${slug(example.title)}`}
-              title={example.title}
-              description={docText(example.description)}
-              file={exampleFile}
-              name={example.name}
-              {...(content.examples.contained === undefined ? {} : { contained: content.examples.contained })}
-            >
-              <example.Component {...example.props} />
-            </Example>
-          ))}
-        </Section>
+        {below.length > 0 ? (
+          <Section {...s.examples}>
+            <P>
+              Each example runs on its own. Their forms and links stay on this page and say what they would send. View
+              Code shows an example's source.
+            </P>
+            {below.map((example) => (
+              <ShownExample
+                key={example.name}
+                example={example}
+                file={exampleFile}
+                contained={content.examples.contained}
+              />
+            ))}
+          </Section>
+        ) : null}
         <Section {...s.api}>
           <ApiReference api={api} reference={reference} />
         </Section>

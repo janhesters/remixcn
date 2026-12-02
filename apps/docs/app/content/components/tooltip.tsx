@@ -19,7 +19,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx
       stays focusable while disabled. A <Code>TooltipProvider</Code> is optional.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['TooltipSides', 'TooltipWithKeyboard', 'TooltipDisabled'],
+    module: examples,
+  },
   keyboard: [
     ['Tab', 'Focusing the trigger opens the tooltip at once.'],
     ['Escape', 'Closes it.'],

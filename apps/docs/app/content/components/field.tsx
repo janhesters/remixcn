@@ -39,6 +39,16 @@ let invalid = fieldErrorMessages(errors.email).length > 0
     </>
   ),
   examples: {
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'FieldTextareas',
+      'FieldNativeSelects',
+      'FieldSliders',
+      'FieldCheckboxes',
+      'FieldRadios',
+      'FieldSwitches',
+      'FieldResponsive',
+    ],
     module: examples,
     props: { FieldSignIn: { action: '/sign-in' }, FieldInvoiceForm: { action: '/invoices' } },
   },

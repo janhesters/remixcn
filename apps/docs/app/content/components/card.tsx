@@ -22,7 +22,13 @@ export const page = componentPage({
       and side edges; for content edge to edge, remove its padding and use <Code>var(--card-spacing)</Code> inside.
     </P>
   ),
-  examples: { module: examples, props: { CardWithForm: { action: '/invoices' } } },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['CardSizes', 'CardCustomSpacing', 'CardEdgeToEdge', 'CardWithImage'],
+    fill: true,
+    module: examples,
+    props: { CardWithForm: { action: '/invoices' } },
+  },
   accessibility: () => (
     <List>
       <li>

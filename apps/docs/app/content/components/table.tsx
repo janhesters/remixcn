@@ -47,7 +47,7 @@ export const page = componentPage({
       <A to="docs/components/data-table/">Data Table</A> recipe, which builds on these parts.
     </P>
   ),
-  examples: { module: examples },
+  examples: { fill: true, module: examples },
   keyboard: [
     ['Tab', 'Reaches the controls in cells, and a scrolling container you give a tab stop.'],
     ['Arrow keys', 'Scroll a focused container that is wider than its room.'],

@@ -36,7 +36,7 @@ export const page = componentPage({
       </P>
     </>
   ),
-  examples: { module: examples },
+  examples: { fill: true, module: examples },
   keyboard: [
     ['Arrow Left, Arrow Right', 'One snap back or on in a horizontal carousel, swapped in right-to-left text.'],
     ['Arrow Up, Arrow Down', 'One snap back or on in a vertical carousel.'],

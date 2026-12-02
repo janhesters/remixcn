@@ -3,9 +3,10 @@ import { readFileSync } from 'node:fs'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import * as dialogExamples from '../../../registry/examples/dialog-example.tsx'
 import * as formExamples from '../../../registry/examples/form.tsx'
 import { readModuleApi } from './api.ts'
-import { componentPage } from './component-page.tsx'
+import { arrangeExamples, componentPage } from './component-page.tsx'
 import { pages, searchEntries } from './pages.ts'
 import { catalogNames, componentReference, patternNames } from './reference.ts'
 import { href } from './site.ts'
@@ -115,6 +116,141 @@ describe('the component pages', () => {
       assert.ok(examples.length > 0, `${page.title} shows no example`)
       let module = (await import(new URL(exampleFile, root).href)) as Record<string, unknown>
       for (let name of examples) assert.equal(typeof module[name], 'function', `${exampleFile} exports no ${name}`)
+    }
+  })
+
+  it('open with a lead example before Installation, and list the others under Examples in the outline', () => {
+    for (let page of componentPages) {
+      let { examples, lead, name } = page.reference!
+      if (name === 'direction') {
+        assert.equal(lead, undefined, "Direction keeps Base UI's guide layout, without a preview")
+      } else {
+        assert.ok(lead && examples.includes(lead), `${name} opens with no example`)
+      }
+      let below = page.sections.find((section) => section.id === 'examples')
+      let others = examples.filter((example) => example !== lead)
+      assert.equal(below?.subsections?.length ?? 0, others.length, name)
+      // A lead with no other example keeps the Examples link on the page itself, see test/site-previews.test.e2e.ts.
+      if (others.length === 0) assert.equal(below, undefined, `${name} keeps an empty Examples section`)
+      for (let subsection of below?.subsections ?? []) assert.match(subsection.id, /^example-[a-z0-9-]+$/)
+    }
+    let button = componentPages.find((page) => page.reference!.name === 'button')!
+    assert.equal(button.reference!.lead, 'ButtonVariantsAndSizes')
+    assert.deepEqual(button.sections.find((section) => section.id === 'examples')!.subsections!.slice(0, 2), [
+      { id: 'example-icon-only', title: 'Icon only' },
+      { id: 'example-with-icons', title: 'With icons' },
+    ])
+  })
+
+  it('lead with the example a page names, and refuse one it leaves out', () => {
+    let dialog = {
+      name: 'dialog',
+      usage: "import { Dialog } from '#remixcn/ui/dialog.tsx'",
+      accessibility: () => null,
+      withoutJavaScript: () => null,
+    }
+    let examples = {
+      module: dialogExamples,
+      exclude: ['DialogStartsOpen'],
+      props: { DialogWithForm: { action: '/customers' } },
+    }
+
+    let page = componentPage({ ...dialog, examples: { ...examples, lead: 'DialogControlled' } })
+    assert.equal(page.reference!.lead, 'DialogControlled')
+    let below = page.sections.find((section) => section.id === 'examples')!.subsections!
+    assert.equal(below[0]!.id, 'example-with-form')
+    assert.ok(below.every((subsection) => subsection.id !== 'example-controlled'))
+    assert.throws(
+      () => componentPage({ ...dialog, examples: { ...examples, lead: 'DialogStartsOpen' } }),
+      /the lead example DialogStartsOpen is one the page leaves out/,
+    )
+  })
+
+  it("list the examples that match Base UI's demos in its order in the outline", () => {
+    // Each page's Base UI demos, in the order its pinned page shows them
+    // (apps/v4/content/docs/components/base/<name>.mdx at 96da9cc), by the
+    // RemixCN example's outline id, leaving out the lead and the demos with no
+    // RemixCN example.
+    let reference: Record<string, string[]> = {
+      button: ['icon-only', 'with-icons', 'loading', 'as-link'],
+      'button-group': ['vertical', 'sizes', 'nested', 'split', 'with-input'],
+      combobox: [
+        'multiple',
+        'with-clear',
+        'with-groups',
+        'with-custom-items',
+        'invalid',
+        'disabled',
+        'auto-highlight',
+        'in-popup',
+        'input-addon',
+        'right-to-left',
+      ],
+      dialog: ['custom-close-button', 'no-close-button', 'with-sticky-footer', 'scrollable-content'],
+      field: ['textareas', 'native-selects', 'sliders', 'checkboxes', 'radios', 'switches', 'responsive'],
+      input: ['with-description', 'disabled', 'invalid', 'with-button', 'form'],
+      'input-otp': [
+        'digits-only',
+        'with-separator',
+        'disabled',
+        'controlled',
+        'invalid',
+        'four-digits',
+        'alphanumeric',
+        'form',
+      ],
+      'radio-group': ['with-descriptions', 'grid', 'with-fieldset', 'disabled', 'invalid'],
+      select: ['item-aligned', 'with-groups', 'large-list', 'disabled', 'invalid', 'right-to-left'],
+      textarea: ['with-description', 'disabled', 'invalid'],
+    }
+    for (let [name, demos] of Object.entries(reference)) {
+      let page = componentPages.find((candidate) => candidate.reference!.name === name)!
+      let outline = page.sections.find((section) => section.id === 'examples')!.subsections!.map(({ id }) => id)
+      let ids = demos.map((demo) => `example-${demo}`)
+      assert.deepEqual(
+        outline.filter((id) => ids.includes(id)),
+        ids,
+        name,
+      )
+    }
+  })
+
+  it('put the examples Base UI shows in its order, and leave the others where they are', () => {
+    assert.deepEqual(
+      arrangeExamples(
+        ['A', 'x', 'B', 'C', 'y', 'D'].map((name) => ({ name })),
+        ['D', 'C', 'A', 'B'],
+      ).map(({ name }) => name),
+      ['D', 'x', 'C', 'A', 'y', 'B'],
+    )
+    let dialog = componentPages.find((page) => page.reference!.name === 'dialog')!
+    assert.deepEqual(
+      dialog.sections.find((section) => section.id === 'examples')!.subsections!.map(({ id }) => id),
+      [
+        'example-custom-close-button',
+        'example-no-close-button',
+        'example-with-sticky-footer',
+        'example-scrollable-content',
+        'example-with-choices',
+        'example-non-modal',
+        'example-controlled',
+      ],
+    )
+    for (let order of [['DialogNonModal', 'DialogNonModal'], ['DialogStartsOpen'], ['DialogMissing']]) {
+      assert.throws(() =>
+        componentPage({
+          name: 'dialog',
+          usage: "import { Dialog } from '#remixcn/ui/dialog.tsx'",
+          accessibility: () => null,
+          withoutJavaScript: () => null,
+          examples: {
+            module: dialogExamples,
+            exclude: ['DialogStartsOpen'],
+            order,
+            props: { DialogWithForm: { action: '/customers' } },
+          },
+        }),
+      )
     }
   })
 

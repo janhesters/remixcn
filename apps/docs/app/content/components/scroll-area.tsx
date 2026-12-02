@@ -22,6 +22,7 @@ import { ScrollArea, ScrollBar } from '#remixcn/ui/scroll-area.tsx'
     </P>
   ),
   examples: {
+    fill: true,
     module: examples,
     descriptions: {
       ScrollAreaVertical: 'A list of tags taller than its area, with the vertical scrollbar.',

@@ -20,6 +20,8 @@ import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
     </P>
   ),
   examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['ButtonGroupVertical', 'ButtonGroupSizes', 'ButtonGroupNested', 'ButtonGroupSplit', 'ButtonGroupWithInput'],
     module: examples,
     props: {
       ButtonGroupWithInput: { action: '/invoices/search' },

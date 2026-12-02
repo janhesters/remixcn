@@ -29,7 +29,12 @@ import {
       items, submenus, keys and events. Render it inside your client entry.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['ContextMenuWithGroups', 'ContextMenuWithIcons', 'ContextMenuSides'],
+    fill: ['ContextMenuSides'],
+    module: examples,
+  },
   keyboard: [
     ['Shift+F10, Context Menu key', 'Open the menu at the focused element inside the area.'],
     ['Arrow keys, Home, End, letters', 'Move between items, as in Dropdown Menu.'],

@@ -15,7 +15,12 @@ export const page = componentPage({
       render.
     </P>
   ),
-  examples: { module: examples, props: { InputForm: { action: '/invoices' } } },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['InputWithDescription', 'InputDisabled', 'InputInvalid', 'InputWithButton', 'InputForm'],
+    module: examples,
+    props: { InputForm: { action: '/invoices' } },
+  },
   keyboard: [['Tab', 'Moves focus to the input. Every other key is the browser’s own.']],
   accessibility: () => (
     <List>

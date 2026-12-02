@@ -42,7 +42,22 @@ const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
       <A to="docs/components/select/">Select</A>.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'ComboboxMultiple',
+      'ComboboxWithClear',
+      'ComboboxWithGroups',
+      'ComboboxWithCustomItems',
+      'ComboboxInvalid',
+      'ComboboxDisabled',
+      'ComboboxAutoHighlight',
+      'ComboboxInPopup',
+      'ComboboxInputAddon',
+      'ComboboxRtl',
+    ],
+    module: examples,
+  },
   keyboard: [
     ['Typing', 'Opens the list and filters it.'],
     ['Arrow Down, Arrow Up', 'Open the list, or move the highlight. With loopFocus, the highlight passes the input.'],

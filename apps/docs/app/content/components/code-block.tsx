@@ -38,6 +38,25 @@ export const page = componentPage({
     </>
   ),
   examples: {
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'CodeBlockWithHeader',
+      'CodeBlockWithActions',
+      'CodeBlockFloatingActions',
+      'CodeBlockLineNumbers',
+      'CodeBlockStartLine',
+      'CodeBlockWrap',
+      'CodeBlockHighlightedLines',
+      'CodeBlockDiff',
+      'CodeBlockHeight',
+      'CodeBlockShowMore',
+      'CodeBlockSmall',
+      'CodeBlockDestructive',
+      'CodeBlockRtl',
+      'CodeBlockHighlighted',
+      'CodeBlockStreaming',
+    ],
+    fill: true,
     module: examples,
     props: { CodeBlockInForm: { action: '/deployments' } },
     descriptions: {

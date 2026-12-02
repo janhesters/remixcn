@@ -47,7 +47,12 @@ import {
       </P>
     </>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['MessageScrollerOpeningPosition', 'MessageScrollerLoadHistory', 'MessageScrollerCommands'],
+    fill: true,
+    module: examples,
+  },
   keyboard: [
     ['Tab', 'Reaches the viewport, a labelled region with a focus ring, and the jump button when it shows.'],
     ['Arrow keys, Page Up, Page Down, Home, End', 'Scroll the focused viewport natively, and pause following.'],

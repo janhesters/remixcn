@@ -14,7 +14,11 @@ export const page = componentPage({
       break: the HTML parser drops a newline that starts a textarea.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['TextareaWithDescription', 'TextareaDisabled', 'TextareaInvalid'],
+    module: examples,
+  },
   accessibility: () => (
     <List>
       <li>

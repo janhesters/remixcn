@@ -27,6 +27,8 @@ export interface DocsPage {
   reference?: {
     name: string
     examples: string[]
+    /** The example that opens the page, before its Installation, if any. */
+    lead?: string
     exampleFile: string
     /** The usage snippet's code. */
     usage: string

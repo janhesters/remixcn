@@ -19,6 +19,16 @@ export const page = componentPage({
     </P>
   ),
   examples: {
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'RadioGroupWithDescriptions',
+      'RadioGroupGrid',
+      'RadioGroupWithFieldset',
+      'RadioGroupDisabled',
+      'RadioGroupInvalid',
+    ],
+
+    fill: ['RadioGroupGrid'],
     module: examples,
     props: { RadioGroupControlled: { initialValue: 'monthly' } },
     descriptions: {

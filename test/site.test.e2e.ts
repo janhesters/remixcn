@@ -17,6 +17,7 @@ import {
   searchReady,
   themeButton,
   useSiteBuild,
+  viewCode,
   waitForText,
 } from './site.ts'
 import type { Page } from './site.ts'
@@ -43,6 +44,7 @@ describe('the static site', () => {
     assert.equal(new URL(page.url()).pathname, button)
     assert.equal(await page.locator('#docs-navigation [aria-current="page"]').getAttribute('href'), button)
 
+    await viewCode(page, 'ButtonForm')
     let copy = example(page, 'ButtonForm').getByRole('button', { name: 'Copy the ButtonForm source' })
     await copy.click()
     await waitForText(example(page, 'ButtonForm').getByRole('status'), 'Copied the ButtonForm source')
@@ -483,10 +485,11 @@ describe('the narrow layout', () => {
             let style = getComputedStyle(element!)
             return [parseFloat(style.fontSize), parseFloat(style.lineHeight)]
           }
+          // The page's own sections, not the lead example before them.
           let content = document.querySelector('[data-docs-content]')!
           let h1 = document.querySelector('main h1')!
-          let h2 = content.querySelector(':scope > section > h2')!
-          let code = content.querySelector(':scope > section > :is(p, ul, ol) code')
+          let h2 = content.querySelector(':scope > section:not([data-docs-example]) > h2')!
+          let code = content.querySelector(':scope > section:not([data-docs-example]) > :is(p, ul, ol) code')
           let link = document.querySelector('[data-docs-toc] a')!
           let box = content.getBoundingClientRect()
           return {
@@ -494,7 +497,7 @@ describe('the narrow layout', () => {
             gutter: box.left,
             h1: [...size(h1), getComputedStyle(h1).fontWeight, getComputedStyle(h1).letterSpacing],
             lead: size(document.querySelector('main header > p')),
-            body: size(content.querySelector(':scope > section > p')),
+            body: size(content.querySelector(':scope > section:not([data-docs-example]) > p')),
             h2: size(h2),
             h2Rule: getComputedStyle(h2).borderBlockEndStyle,
             codeWeight: code && getComputedStyle(code).fontWeight,

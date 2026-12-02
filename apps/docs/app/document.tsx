@@ -14,6 +14,7 @@ import type { DocsPage } from './page.ts'
 import { crumbsFor, navigation, neighborsFor, searchEntries } from './pages.ts'
 import type { Neighbors } from './pages.ts'
 import { DocsChrome } from './public/chrome.tsx'
+import { OutlineSpy } from './public/outline-spy.tsx'
 import { canonicalUrl, href, pageTitle, repository, searchIndexUrl, seoPhrase, siteName } from './site.ts'
 import { A, FooterPager, PageHeader, TitlePager } from './ui.tsx'
 import type { SectionInfo } from './ui.tsx'
@@ -82,18 +83,29 @@ function Document(handle: Handle<DocumentProps>) {
   }
 }
 
+function OutlineList(handle: Handle<{ sections: SectionInfo[] }>) {
+  return () => (
+    <ul>
+      {handle.props.sections.map((section) => (
+        <li key={section.id}>
+          <a href={`#${section.id}`}>{section.title}</a>
+          {section.subsections && section.subsections.length > 0 ? (
+            <OutlineList sections={section.subsections} />
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** The page's outline: its sections, and the headings inside them, such as its examples. The spy marks the one in view. */
 function TableOfContents(handle: Handle<{ sections: SectionInfo[] }>) {
   return () =>
     handle.props.sections.length === 0 ? null : (
       <nav aria-labelledby="docs-toc-title" data-docs-toc="">
         <p id="docs-toc-title">On this page</p>
-        <ul>
-          {handle.props.sections.map((section) => (
-            <li key={section.id}>
-              <a href={`#${section.id}`}>{section.title}</a>
-            </li>
-          ))}
-        </ul>
+        <OutlineList sections={handle.props.sections} />
+        <OutlineSpy />
       </nav>
     )
 }

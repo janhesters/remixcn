@@ -18,6 +18,9 @@ export const page = componentPage({
     </P>
   ),
   examples: {
+    // Base UI's order, for the demos it shows too.
+    order: ['ButtonIconOnly', 'ButtonWithIcons', 'ButtonLoading', 'ButtonAsLink'],
+
     module: examples,
     props: { ButtonForm: { action: '/invoices/reminders', draftAction: '/invoices/drafts' } },
   },
