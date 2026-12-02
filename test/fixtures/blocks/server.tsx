@@ -2,7 +2,7 @@
 // the render middleware, which resolves its client entry, and the stylesheets
 // and browser modules through Remix's asset server. `/<block>` shows one,
 // such as `/sidebar-07`, and `/echo` lists what a form posted to it: each
-// field's name, with the email address and the password's length. Run `bun
+// field's name, with its value or, for a password, its length. Run `bun
 // run blocks-examples`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'
@@ -42,7 +42,7 @@ export async function createBlockExamples() {
   )
   router.post('/echo', async (context) => {
     let lines = [...(await context.request.formData())].map(([name, value]) =>
-      name === 'password' ? `password: ${String(value).length} characters` : `${name}: ${String(value)}`,
+      name.endsWith('password') ? `${name}: ${String(value).length} characters` : `${name}: ${String(value)}`,
     )
     return context.render(<Echo stylesheets={hrefs} lines={lines} />)
   })

@@ -1,7 +1,7 @@
 // Captures every block in headless Chromium for UI reviews: each on a wide
 // and a narrow window in both themes, and in the interaction that sets it
 // apart, such as a menu, a popover, a sheet, a collapsed sidebar, a
-// submitted login or a dashboard row's drawer. Run `bun run capture:blocks-examples`; it writes
+// submitted login or signup or a dashboard row's drawer. Run `bun run capture:blocks-examples`; it writes
 // docs/images/blocks/. Name categories or blocks after `--`, such as `-- login`,
 // to capture only those.
 import { mkdirSync } from 'node:fs'
@@ -47,6 +47,29 @@ function submitted(width: number, password = true): State {
       await page.getByLabel('Email', { exact: true }).press('Enter')
       await page.getByRole('status').getByText('Demo: nothing was sent.').waitFor()
       await page.getByRole('button', { name: 'Login', exact: true }).focus()
+    },
+  }
+}
+
+/** Fills each field a signup form has from the keyboard and submits it, so the demo says what it would send. */
+function signedUp(width: number): State {
+  return {
+    name: width === narrow ? 'submitted-narrow' : 'submitted',
+    width,
+    async prepare(page) {
+      let values: Array<[string, string]> = [
+        ['Full Name', 'Robin Reader'],
+        ['Email', 'reader@example.com'],
+        ['Password', 'a long secret'],
+        ['Confirm Password', 'a long secret'],
+      ]
+      for (let [label, value] of values) {
+        let field = page.getByLabel(label, { exact: true })
+        if (await field.count()) await field.fill(value)
+      }
+      await page.getByLabel('Email', { exact: true }).press('Enter')
+      await page.getByRole('status').getByText('Demo: nothing was sent.').waitFor()
+      await page.getByRole('button', { name: 'Create Account', exact: true }).focus()
     },
   }
 }
@@ -140,6 +163,18 @@ const states: Record<string, State> = {
   },
   'login-04': submitted(desktop),
   'login-05': submitted(narrow, false),
+  'signup-01': signedUp(desktop),
+  'signup-02': signedUp(narrow),
+  'signup-03': signedUp(desktop),
+  'signup-04': {
+    name: 'provider-pressed',
+    width: desktop,
+    async prepare(page) {
+      await page.getByRole('button', { name: 'Sign up with Apple' }).click()
+      await page.getByRole('status').getByText('Demo: nothing was sent.').waitFor()
+    },
+  },
+  'signup-05': signedUp(narrow),
   'dashboard-01': {
     name: 'row-drawer',
     width: desktop,
@@ -186,15 +221,23 @@ async function capture(
 
 try {
   for (let block of chosen) {
-    // A dashboard scrolls past its chart to its table, so its wide and narrow shots take the whole page.
-    let fullPage = block.category === 'dashboard'
+    // A dashboard scrolls past its chart to its table, and a signup form past the window, so their shots take the whole page.
+    let fullPage = block.category === 'dashboard' || block.category === 'signup'
     for (let colorScheme of ['light', 'dark'] as const) {
       await capture(`${block.name}-desktop-${colorScheme}`, `/${block.name}`, desktop, colorScheme, undefined, fullPage)
       await capture(`${block.name}-narrow-${colorScheme}`, `/${block.name}`, narrow, colorScheme, undefined, fullPage)
     }
     let state = states[block.name]
     if (!state) throw new Error(`${block.name} has no interactive state to capture`)
-    await capture(`${block.name}-${state.name}-light`, `/${block.name}`, state.width, 'light', state.prepare)
+    let wholeState = block.category === 'signup'
+    await capture(
+      `${block.name}-${state.name}-light`,
+      `/${block.name}`,
+      state.width,
+      'light',
+      state.prepare,
+      wholeState,
+    )
   }
 } finally {
   await browser.close()
