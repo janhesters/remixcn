@@ -1,11 +1,60 @@
 {
- "started": "2026-12-02T17:37:25.906Z",
+ "started": "2026-12-02T18:29:33.746Z",
  "browser": "chromium 156.0.8078.4",
  "remixBase": "http://localhost:4541/",
+ "notCompared": [
+  {
+   "case": "carousel loop, carousel invoices",
+   "reason": "RemixCN only: shadcn has no looping carousel or slides with links and fields on its page."
+  },
+  {
+   "case": "resizable ResizableHorizontal, ResizableControlled, ResizableCollapsible",
+   "reason": "RemixCN only: from shadcn's resizable-example.tsx, not on its docs page."
+  },
+  {
+   "case": "scroll-area both axes",
+   "reason": "RemixCN only: shadcn has no table that scrolls both ways on its page."
+  },
+  {
+   "case": "carousel plugin stop button",
+   "reason": "shadcn has no control that stops the rotation; RemixCN adds one for WCAG 2.2.2."
+  },
+  {
+   "case": "carousel touch and mouse drag",
+   "reason": "Not scripted here: Embla drags with its own pointer handling and RemixCN scrolls natively, so a synthetic drag measures the test, not the page. test/carousel.test.e2e.ts drives RemixCN's drag and touch."
+  },
+  {
+   "case": "scroll-area horizontal captions and scrollbar on screen",
+   "reason": "shadcn's docs preview is shorter than its demo and clips them; offsets and scrollbar boxes are measured inside the scroll area instead."
+  }
+ ],
  "cases": [
   {
    "label": "carousel lead",
    "kind": "carousel",
+   "size": "desktop",
+   "states": {
+    "start": {
+     "shadcn": "carousel-lead-desktop-start-shadcn.png",
+     "remixcn": "carousel-lead-desktop-start-remixcn.png"
+    },
+    "after-next-click": {
+     "shadcn": "carousel-lead-desktop-after-next-click-shadcn.png",
+     "remixcn": "carousel-lead-desktop-after-next-click-remixcn.png"
+    },
+    "after-arrow-right": {
+     "shadcn": "carousel-lead-desktop-after-arrow-right-shadcn.png",
+     "remixcn": "carousel-lead-desktop-after-arrow-right-remixcn.png"
+    },
+    "after-arrow-left": {
+     "shadcn": "carousel-lead-desktop-after-arrow-left-shadcn.png",
+     "remixcn": "carousel-lead-desktop-after-arrow-left-remixcn.png"
+    },
+    "at-end": {
+     "shadcn": "carousel-lead-desktop-at-end-shadcn.png",
+     "remixcn": "carousel-lead-desktop-at-end-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/carousel",
     "start": {
@@ -49,7 +98,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -335.56, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -335.89, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -60,7 +109,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -671.5, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -671.56, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -71,7 +120,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -336.5, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -336.44, 0)",
      "previousDisabled": false,
      "nextDisabled": false
     },
@@ -81,7 +130,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -1342.77, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -1343.9, 0)",
      "previousDisabled": false,
      "nextDisabled": true,
      "focus": "body"
@@ -172,8 +221,242 @@
    }
   },
   {
-   "label": "carousel orientation",
-   "kind": "carouselColumn",
+   "label": "carousel size",
+   "kind": "carousel",
+   "size": "desktop",
+   "states": {
+    "start": {
+     "shadcn": "carousel-size-desktop-start-shadcn.png",
+     "remixcn": "carousel-size-desktop-start-remixcn.png"
+    },
+    "after-next-click": {
+     "shadcn": "carousel-size-desktop-after-next-click-shadcn.png",
+     "remixcn": "carousel-size-desktop-after-next-click-remixcn.png"
+    },
+    "after-arrow-right": {
+     "shadcn": "carousel-size-desktop-after-arrow-right-shadcn.png",
+     "remixcn": "carousel-size-desktop-after-arrow-right-remixcn.png"
+    },
+    "after-arrow-left": {
+     "shadcn": "carousel-size-desktop-after-arrow-left-shadcn.png",
+     "remixcn": "carousel-size-desktop-after-arrow-left-remixcn.png"
+    },
+    "at-end": {
+     "shadcn": "carousel-size-desktop-at-end-shadcn.png",
+     "remixcn": "carousel-size-desktop-at-end-remixcn.png"
+    }
+   },
+   "shadcn": {
+    "url": "https://ui.shadcn.com/docs/components/base/carousel",
+    "start": {
+     "visible": [
+      "1",
+      "2",
+      "3"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, 0, 0)",
+     "previousDisabled": true,
+     "nextDisabled": false
+    },
+    "buttons": {
+     "previous": {
+      "x": 400,
+      "y": 418,
+      "w": 28,
+      "h": 28
+     },
+     "next": {
+      "x": 852,
+      "y": 418,
+      "w": 28,
+      "h": 28
+     },
+     "nextStyle": {
+      "borderRadius": "3.35544e+07px",
+      "backgroundColor": "lab(100 0 0)",
+      "boxShadow": "none",
+      "width": "28px",
+      "height": "28px"
+     }
+    },
+    "nextHover": {
+     "backgroundColor": "lab(96.52 -0.0000298023 0.0000119209)",
+     "cursor": "default"
+    },
+    "afterNextClick": {
+     "visible": [
+      "2",
+      "3",
+      "4"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -132.82, 0)",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowRight": {
+     "visible": [
+      "3",
+      "4",
+      "5"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -265.85, 0)",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "body"
+    },
+    "afterArrowLeft": {
+     "visible": [
+      "3",
+      "4",
+      "5"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -266, 0)",
+     "previousDisabled": false,
+     "nextDisabled": true
+    },
+    "atEnd": {
+     "visible": [
+      "3",
+      "4",
+      "5"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -266, 0)",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "body"
+    },
+    "tabFromEnd": "pre import * as React from \"react\""
+   },
+   "remixcn": {
+    "url": "http://localhost:4541/docs/components/carousel/",
+    "start": {
+     "visible": [
+      "1",
+      "2",
+      "3"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": true,
+     "nextDisabled": false
+    },
+    "buttons": {
+     "previous": {
+      "x": 400,
+      "y": 424,
+      "w": 32,
+      "h": 32
+     },
+     "next": {
+      "x": 848,
+      "y": 424,
+      "w": 32,
+      "h": 32
+     },
+     "nextStyle": {
+      "borderRadius": "9999px",
+      "backgroundColor": "oklch(1 0 0)",
+      "boxShadow": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+      "width": "32px",
+      "height": "32px"
+     }
+    },
+    "nextHover": {
+     "backgroundColor": "oklch(0.97 0 0)",
+     "cursor": "pointer"
+    },
+    "afterNextClick": {
+     "visible": [
+      "2",
+      "3",
+      "4"
+     ],
+     "scrollLeft": 133,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowRight": {
+     "visible": [
+      "3",
+      "4",
+      "5"
+     ],
+     "scrollLeft": 267,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowLeft": {
+     "visible": [
+      "2",
+      "3",
+      "4"
+     ],
+     "scrollLeft": 133,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": false
+    },
+    "atEnd": {
+     "visible": [
+      "3",
+      "4",
+      "5"
+     ],
+     "scrollLeft": 267,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "tabFromEnd": "summary /** Two slides in view, three "
+   }
+  },
+  {
+   "label": "carousel size",
+   "kind": "carousel",
+   "size": "mobile",
+   "states": {
+    "start": {
+     "shadcn": "carousel-size-mobile-start-shadcn.png",
+     "remixcn": "carousel-size-mobile-start-remixcn.png"
+    },
+    "after-next-click": {
+     "shadcn": "carousel-size-mobile-after-next-click-shadcn.png",
+     "remixcn": "carousel-size-mobile-after-next-click-remixcn.png"
+    },
+    "after-arrow-right": {
+     "shadcn": "carousel-size-mobile-after-arrow-right-shadcn.png",
+     "remixcn": "carousel-size-mobile-after-arrow-right-remixcn.png"
+    },
+    "after-arrow-left": {
+     "shadcn": "carousel-size-mobile-after-arrow-left-shadcn.png",
+     "remixcn": "carousel-size-mobile-after-arrow-left-remixcn.png"
+    },
+    "at-end": {
+     "shadcn": "carousel-size-mobile-at-end-shadcn.png",
+     "remixcn": "carousel-size-mobile-at-end-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/carousel",
     "start": {
@@ -183,9 +466,624 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, 0, 0)",
+     "previousDisabled": true,
+     "nextDisabled": false
+    },
+    "buttons": {
+     "previous": {
+      "x": 51,
+      "y": 436,
+      "w": 28,
+      "h": 28
+     },
+     "next": {
+      "x": 311,
+      "y": 436,
+      "w": 28,
+      "h": 28
+     },
+     "nextStyle": {
+      "borderRadius": "3.35544e+07px",
+      "backgroundColor": "lab(100 0 0)",
+      "boxShadow": "none",
+      "width": "28px",
+      "height": "28px"
+     }
+    },
+    "nextHover": {
+     "backgroundColor": "lab(96.52 -0.0000298023 0.0000119209)",
+     "cursor": "default"
+    },
+    "afterNextClick": {
+     "visible": [
+      "2",
+      "3"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -103.86, 0)",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowRight": {
+     "visible": [
+      "3",
+      "4"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -207.8, 0)",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowLeft": {
+     "visible": [
+      "2",
+      "3"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -104.2, 0)",
+     "previousDisabled": false,
+     "nextDisabled": false
+    },
+    "atEnd": {
+     "visible": [
+      "4",
+      "5"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -311.44, 0)",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "body"
+    },
+    "tabFromEnd": "pre import * as React from \"react\""
+   },
+   "remixcn": {
+    "url": "http://localhost:4541/docs/components/carousel/",
+    "start": {
+     "visible": [
+      "1",
+      "2"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
      "trackTransform": "none",
      "previousDisabled": true,
+     "nextDisabled": false
+    },
+    "buttons": {
+     "previous": {
+      "x": 51,
+      "y": 446,
+      "w": 32,
+      "h": 32
+     },
+     "next": {
+      "x": 307,
+      "y": 446,
+      "w": 32,
+      "h": 32
+     },
+     "nextStyle": {
+      "borderRadius": "9999px",
+      "backgroundColor": "oklch(1 0 0)",
+      "boxShadow": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+      "width": "32px",
+      "height": "32px"
+     }
+    },
+    "nextHover": {
+     "backgroundColor": "oklch(0.97 0 0)",
+     "cursor": "pointer"
+    },
+    "afterNextClick": {
+     "visible": [
+      "2",
+      "3"
+     ],
+     "scrollLeft": 104,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowRight": {
+     "visible": [
+      "3",
+      "4"
+     ],
+     "scrollLeft": 208,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowLeft": {
+     "visible": [
+      "2",
+      "3"
+     ],
+     "scrollLeft": 104,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": false
+    },
+    "atEnd": {
+     "visible": [
+      "4",
+      "5"
+     ],
+     "scrollLeft": 312,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "tabFromEnd": "summary /** Two slides in view, three "
+   }
+  },
+  {
+   "label": "carousel spacing",
+   "kind": "carousel",
+   "size": "desktop",
+   "states": {
+    "start": {
+     "shadcn": "carousel-spacing-desktop-start-shadcn.png",
+     "remixcn": "carousel-spacing-desktop-start-remixcn.png"
+    },
+    "after-next-click": {
+     "shadcn": "carousel-spacing-desktop-after-next-click-shadcn.png",
+     "remixcn": "carousel-spacing-desktop-after-next-click-remixcn.png"
+    },
+    "after-arrow-right": {
+     "shadcn": "carousel-spacing-desktop-after-arrow-right-shadcn.png",
+     "remixcn": "carousel-spacing-desktop-after-arrow-right-remixcn.png"
+    },
+    "after-arrow-left": {
+     "shadcn": "carousel-spacing-desktop-after-arrow-left-shadcn.png",
+     "remixcn": "carousel-spacing-desktop-after-arrow-left-remixcn.png"
+    },
+    "at-end": {
+     "shadcn": "carousel-spacing-desktop-at-end-shadcn.png",
+     "remixcn": "carousel-spacing-desktop-at-end-remixcn.png"
+    }
+   },
+   "shadcn": {
+    "url": "https://ui.shadcn.com/docs/components/base/carousel",
+    "start": {
+     "visible": [
+      "1",
+      "2",
+      "3"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, 0, 0)",
+     "previousDisabled": true,
+     "nextDisabled": false
+    },
+    "buttons": {
+     "previous": {
+      "x": 400,
+      "y": 418,
+      "w": 28,
+      "h": 28
+     },
+     "next": {
+      "x": 852,
+      "y": 418,
+      "w": 28,
+      "h": 28
+     },
+     "nextStyle": {
+      "borderRadius": "3.35544e+07px",
+      "backgroundColor": "lab(100 0 0)",
+      "boxShadow": "none",
+      "width": "28px",
+      "height": "28px"
+     }
+    },
+    "nextHover": {
+     "backgroundColor": "lab(96.52 -0.0000298023 0.0000119209)",
+     "cursor": "default"
+    },
+    "afterNextClick": {
+     "visible": [
+      "2",
+      "3",
+      "4"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -129.41, 0)",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowRight": {
+     "visible": [
+      "3",
+      "4",
+      "5"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -257.83, 0)",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "body"
+    },
+    "afterArrowLeft": {
+     "visible": [
+      "3",
+      "4",
+      "5"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -258, 0)",
+     "previousDisabled": false,
      "nextDisabled": true
+    },
+    "atEnd": {
+     "visible": [
+      "3",
+      "4",
+      "5"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -258, 0)",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "body"
+    },
+    "tabFromEnd": "pre import * as React from \"react\""
+   },
+   "remixcn": {
+    "url": "http://localhost:4541/docs/components/carousel/",
+    "start": {
+     "visible": [
+      "1",
+      "2",
+      "3"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": true,
+     "nextDisabled": false
+    },
+    "buttons": {
+     "previous": {
+      "x": 400,
+      "y": 424,
+      "w": 32,
+      "h": 32
+     },
+     "next": {
+      "x": 848,
+      "y": 424,
+      "w": 32,
+      "h": 32
+     },
+     "nextStyle": {
+      "borderRadius": "9999px",
+      "backgroundColor": "oklch(1 0 0)",
+      "boxShadow": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+      "width": "32px",
+      "height": "32px"
+     }
+    },
+    "nextHover": {
+     "backgroundColor": "oklch(0.97 0 0)",
+     "cursor": "pointer"
+    },
+    "afterNextClick": {
+     "visible": [
+      "2",
+      "3",
+      "4"
+     ],
+     "scrollLeft": 129,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowRight": {
+     "visible": [
+      "3",
+      "4",
+      "5"
+     ],
+     "scrollLeft": 259,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowLeft": {
+     "visible": [
+      "2",
+      "3",
+      "4"
+     ],
+     "scrollLeft": 129,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": false
+    },
+    "atEnd": {
+     "visible": [
+      "3",
+      "4",
+      "5"
+     ],
+     "scrollLeft": 259,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "tabFromEnd": "summary /** A smaller gap between slid"
+   }
+  },
+  {
+   "label": "carousel spacing",
+   "kind": "carousel",
+   "size": "mobile",
+   "states": {
+    "start": {
+     "shadcn": "carousel-spacing-mobile-start-shadcn.png",
+     "remixcn": "carousel-spacing-mobile-start-remixcn.png"
+    },
+    "after-next-click": {
+     "shadcn": "carousel-spacing-mobile-after-next-click-shadcn.png",
+     "remixcn": "carousel-spacing-mobile-after-next-click-remixcn.png"
+    },
+    "after-arrow-right": {
+     "shadcn": "carousel-spacing-mobile-after-arrow-right-shadcn.png",
+     "remixcn": "carousel-spacing-mobile-after-arrow-right-remixcn.png"
+    },
+    "after-arrow-left": {
+     "shadcn": "carousel-spacing-mobile-after-arrow-left-shadcn.png",
+     "remixcn": "carousel-spacing-mobile-after-arrow-left-remixcn.png"
+    },
+    "at-end": {
+     "shadcn": "carousel-spacing-mobile-at-end-shadcn.png",
+     "remixcn": "carousel-spacing-mobile-at-end-remixcn.png"
+    }
+   },
+   "shadcn": {
+    "url": "https://ui.shadcn.com/docs/components/base/carousel",
+    "start": {
+     "visible": [
+      "1",
+      "2"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, 0, 0)",
+     "previousDisabled": true,
+     "nextDisabled": false
+    },
+    "buttons": {
+     "previous": {
+      "x": 51,
+      "y": 436,
+      "w": 28,
+      "h": 28
+     },
+     "next": {
+      "x": 311,
+      "y": 436,
+      "w": 28,
+      "h": 28
+     },
+     "nextStyle": {
+      "borderRadius": "3.35544e+07px",
+      "backgroundColor": "lab(100 0 0)",
+      "boxShadow": "none",
+      "width": "28px",
+      "height": "28px"
+     }
+    },
+    "nextHover": {
+     "backgroundColor": "lab(96.52 -0.0000298023 0.0000119209)",
+     "cursor": "default"
+    },
+    "afterNextClick": {
+     "visible": [
+      "1",
+      "2",
+      "3"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -48.94, 0)",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowRight": {
+     "visible": [
+      "2",
+      "3",
+      "4"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -146.81, 0)",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowLeft": {
+     "visible": [
+      "1",
+      "2",
+      "3"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -49.19, 0)",
+     "previousDisabled": false,
+     "nextDisabled": false
+    },
+    "atEnd": {
+     "visible": [
+      "4",
+      "5"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, -293.82, 0)",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "body"
+    },
+    "tabFromEnd": "pre import * as React from \"react\""
+   },
+   "remixcn": {
+    "url": "http://localhost:4541/docs/components/carousel/",
+    "start": {
+     "visible": [
+      "1",
+      "2"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": true,
+     "nextDisabled": false
+    },
+    "buttons": {
+     "previous": {
+      "x": 51,
+      "y": 446,
+      "w": 32,
+      "h": 32
+     },
+     "next": {
+      "x": 307,
+      "y": 446,
+      "w": 32,
+      "h": 32
+     },
+     "nextStyle": {
+      "borderRadius": "9999px",
+      "backgroundColor": "oklch(1 0 0)",
+      "boxShadow": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+      "width": "32px",
+      "height": "32px"
+     }
+    },
+    "nextHover": {
+     "backgroundColor": "oklch(0.97 0 0)",
+     "cursor": "pointer"
+    },
+    "afterNextClick": {
+     "visible": [
+      "1",
+      "2",
+      "3"
+     ],
+     "scrollLeft": 49,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowRight": {
+     "visible": [
+      "2",
+      "3",
+      "4"
+     ],
+     "scrollLeft": 147,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": false,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "afterArrowLeft": {
+     "visible": [
+      "1",
+      "2",
+      "3"
+     ],
+     "scrollLeft": 49,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": false
+    },
+    "atEnd": {
+     "visible": [
+      "4",
+      "5"
+     ],
+     "scrollLeft": 294,
+     "scrollTop": 0,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": true,
+     "focus": "button[carousel-next] Next slide"
+    },
+    "tabFromEnd": "summary /** A smaller gap between slid"
+   }
+  },
+  {
+   "label": "carousel orientation",
+   "kind": "carouselColumn",
+   "size": "desktop",
+   "states": {
+    "start": {
+     "shadcn": "carousel-orientation-desktop-start-shadcn.png",
+     "remixcn": "carousel-orientation-desktop-start-remixcn.png"
+    },
+    "after-next-click": {
+     "shadcn": "carousel-orientation-desktop-after-next-click-shadcn.png",
+     "remixcn": "carousel-orientation-desktop-after-next-click-remixcn.png"
+    },
+    "after-arrow-down": {
+     "shadcn": "carousel-orientation-desktop-after-arrow-down-shadcn.png",
+     "remixcn": "carousel-orientation-desktop-after-arrow-down-remixcn.png"
+    },
+    "after-arrow-right": {
+     "shadcn": "carousel-orientation-desktop-after-arrow-right-shadcn.png",
+     "remixcn": "carousel-orientation-desktop-after-arrow-right-remixcn.png"
+    }
+   },
+   "shadcn": {
+    "url": "https://ui.shadcn.com/docs/components/base/carousel",
+    "start": {
+     "visible": [
+      "1",
+      "2"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, 0, 0)",
+     "previousDisabled": true,
+     "nextDisabled": false
     },
     "buttons": {
      "previous": {
@@ -208,7 +1106,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, 0, -135)",
+     "trackTransform": "matrix(1, 0, 0, 1, 0, -134.84)",
      "previousDisabled": false,
      "nextDisabled": false
     },
@@ -220,6 +1118,17 @@
      "scrollLeft": 0,
      "scrollTop": 0,
      "trackTransform": "matrix(1, 0, 0, 1, 0, -135)",
+     "previousDisabled": false,
+     "nextDisabled": false
+    },
+    "afterArrowRight": {
+     "visible": [
+      "3",
+      "4"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 0,
+     "trackTransform": "matrix(1, 0, 0, 1, 0, -269.77)",
      "previousDisabled": false,
      "nextDisabled": false
     }
@@ -272,12 +1181,30 @@
      "trackTransform": "none",
      "previousDisabled": false,
      "nextDisabled": false
+    },
+    "afterArrowRight": {
+     "visible": [
+      "3",
+      "4"
+     ],
+     "scrollLeft": 0,
+     "scrollTop": 274,
+     "trackTransform": "none",
+     "previousDisabled": false,
+     "nextDisabled": false
     }
    }
   },
   {
    "label": "carousel api",
    "kind": "carouselApi",
+   "size": "desktop",
+   "states": {
+    "after-next-twice": {
+     "shadcn": "carousel-api-desktop-after-next-twice-shadcn.png",
+     "remixcn": "carousel-api-desktop-after-next-twice-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/carousel",
     "start": "Slide 1 of 5",
@@ -296,6 +1223,21 @@
   {
    "label": "carousel plugin",
    "kind": "autoplay",
+   "size": "desktop",
+   "states": {
+    "after-4500ms-unhovered": {
+     "shadcn": "carousel-plugin-desktop-after-4500ms-unhovered-shadcn.png",
+     "remixcn": "carousel-plugin-desktop-after-4500ms-unhovered-remixcn.png"
+    },
+    "hovered-4500ms": {
+     "shadcn": "carousel-plugin-desktop-hovered-4500ms-shadcn.png",
+     "remixcn": "carousel-plugin-desktop-hovered-4500ms-remixcn.png"
+    },
+    "after-leaving-4500ms": {
+     "shadcn": "carousel-plugin-desktop-after-leaving-4500ms-shadcn.png",
+     "remixcn": "carousel-plugin-desktop-after-leaving-4500ms-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/carousel",
     "start": [
@@ -349,6 +1291,29 @@
   {
    "label": "carousel rtl",
    "kind": "carousel",
+   "size": "desktop",
+   "states": {
+    "start": {
+     "shadcn": "carousel-rtl-desktop-start-shadcn.png",
+     "remixcn": "carousel-rtl-desktop-start-remixcn.png"
+    },
+    "after-next-click": {
+     "shadcn": "carousel-rtl-desktop-after-next-click-shadcn.png",
+     "remixcn": "carousel-rtl-desktop-after-next-click-remixcn.png"
+    },
+    "after-arrow-right": {
+     "shadcn": "carousel-rtl-desktop-after-arrow-right-shadcn.png",
+     "remixcn": "carousel-rtl-desktop-after-arrow-right-remixcn.png"
+    },
+    "after-arrow-left": {
+     "shadcn": "carousel-rtl-desktop-after-arrow-left-shadcn.png",
+     "remixcn": "carousel-rtl-desktop-after-arrow-left-remixcn.png"
+    },
+    "at-end": {
+     "shadcn": "carousel-rtl-desktop-at-end-shadcn.png",
+     "remixcn": "carousel-rtl-desktop-at-end-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/carousel",
     "start": {
@@ -392,7 +1357,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, 335.73, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, 335.5, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -403,7 +1368,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, 671.56, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, 671.35, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -414,7 +1379,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, 336.65, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, 336.57, 0)",
      "previousDisabled": false,
      "nextDisabled": false
     },
@@ -424,7 +1389,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, 1342.42, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, 1342.41, 0)",
      "previousDisabled": false,
      "nextDisabled": true,
      "focus": "body"
@@ -517,6 +1482,53 @@
   {
    "label": "resizable lead",
    "kind": "resizable",
+   "size": "desktop",
+   "states": {
+    "start": {
+     "shadcn": "resizable-lead-desktop-start-shadcn.png",
+     "remixcn": "resizable-lead-desktop-start-remixcn.png"
+    },
+    "handle-1-after-arrowright": {
+     "shadcn": "resizable-lead-desktop-handle-1-after-arrowright-shadcn.png",
+     "remixcn": "resizable-lead-desktop-handle-1-after-arrowright-remixcn.png"
+    },
+    "handle-1-after-arrowleft-twice": {
+     "shadcn": "resizable-lead-desktop-handle-1-after-arrowleft-twice-shadcn.png",
+     "remixcn": "resizable-lead-desktop-handle-1-after-arrowleft-twice-remixcn.png"
+    },
+    "handle-1-after-home": {
+     "shadcn": "resizable-lead-desktop-handle-1-after-home-shadcn.png",
+     "remixcn": "resizable-lead-desktop-handle-1-after-home-remixcn.png"
+    },
+    "handle-1-after-end": {
+     "shadcn": "resizable-lead-desktop-handle-1-after-end-shadcn.png",
+     "remixcn": "resizable-lead-desktop-handle-1-after-end-remixcn.png"
+    },
+    "handle-1-after-drag-40px": {
+     "shadcn": "resizable-lead-desktop-handle-1-after-drag-40px-shadcn.png",
+     "remixcn": "resizable-lead-desktop-handle-1-after-drag-40px-remixcn.png"
+    },
+    "handle-2-after-arrowdown": {
+     "shadcn": "resizable-lead-desktop-handle-2-after-arrowdown-shadcn.png",
+     "remixcn": "resizable-lead-desktop-handle-2-after-arrowdown-remixcn.png"
+    },
+    "handle-2-after-arrowup-twice": {
+     "shadcn": "resizable-lead-desktop-handle-2-after-arrowup-twice-shadcn.png",
+     "remixcn": "resizable-lead-desktop-handle-2-after-arrowup-twice-remixcn.png"
+    },
+    "handle-2-after-home": {
+     "shadcn": "resizable-lead-desktop-handle-2-after-home-shadcn.png",
+     "remixcn": "resizable-lead-desktop-handle-2-after-home-remixcn.png"
+    },
+    "handle-2-after-end": {
+     "shadcn": "resizable-lead-desktop-handle-2-after-end-shadcn.png",
+     "remixcn": "resizable-lead-desktop-handle-2-after-end-remixcn.png"
+    },
+    "handle-2-after-drag-40px": {
+     "shadcn": "resizable-lead-desktop-handle-2-after-drag-40px-shadcn.png",
+     "remixcn": "resizable-lead-desktop-handle-2-after-drag-40px-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/resizable",
     "handles": [
@@ -576,87 +1588,281 @@
       178
      ]
     ],
+    "perHandle": [
+     {
+      "index": 0,
+      "orientation": "vertical",
+      "afterArrowRight": {
+       "valuenow": "55",
+       "sizes": [
+        [
+         210,
+         238
+        ],
+        [
+         171,
+         238
+        ],
+        [
+         171,
+         59
+        ],
+        [
+         171,
+         178
+        ]
+       ]
+      },
+      "afterArrowLeftTwice": {
+       "valuenow": "45",
+       "sizes": [
+        [
+         171,
+         238
+        ],
+        [
+         210,
+         238
+        ],
+        [
+         210,
+         59
+        ],
+        [
+         210,
+         178
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         0,
+         238
+        ],
+        [
+         381,
+         238
+        ],
+        [
+         381,
+         59
+        ],
+        [
+         381,
+         178
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         381,
+         238
+        ],
+        [
+         0,
+         238
+        ],
+        [
+         0,
+         59
+        ],
+        [
+         0,
+         178
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         381,
+         238
+        ],
+        [
+         0,
+         238
+        ],
+        [
+         0,
+         59
+        ],
+        [
+         0,
+         178
+        ]
+       ]
+      },
+      "tabFromHandle": "div[resizable-handle] ",
+      "hoverCursor": {
+       "cursor": "ew-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "60.471",
+       "sizes": [
+        [
+         230,
+         238
+        ],
+        [
+         151,
+         238
+        ],
+        [
+         151,
+         59
+        ],
+        [
+         151,
+         178
+        ]
+       ]
+      }
+     },
+     {
+      "index": 1,
+      "orientation": "horizontal",
+      "afterArrowDown": {
+       "valuenow": "30",
+       "sizes": [
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         71
+        ],
+        [
+         191,
+         166
+        ]
+       ]
+      },
+      "afterArrowUpTwice": {
+       "valuenow": "20",
+       "sizes": [
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         47
+        ],
+        [
+         191,
+         190
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         0
+        ],
+        [
+         191,
+         237
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         237
+        ],
+        [
+         191,
+         0
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         237
+        ],
+        [
+         191,
+         0
+        ]
+       ]
+      },
+      "tabFromHandle": "pre import {\n  ResizableHandle,\n  ",
+      "hoverCursor": {
+       "cursor": "ns-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "41.878",
+       "sizes": [
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         238
+        ],
+        [
+         191,
+         99
+        ],
+        [
+         191,
+         138
+        ]
+       ]
+      }
+     }
+    ],
     "focusRing": {
      "outlineStyle": "none",
      "outlineWidth": "1px",
      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, lab(66.128 -0.0000298023 0.0000119209) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
-    },
-    "afterArrowRight": {
-     "valuenow": "55",
-     "sizes": [
-      [
-       210,
-       238
-      ],
-      [
-       171,
-       238
-      ],
-      [
-       171,
-       59
-      ],
-      [
-       171,
-       178
-      ]
-     ]
-    },
-    "afterArrowLeftTwice": {
-     "valuenow": "45",
-     "sizes": [
-      [
-       171,
-       238
-      ],
-      [
-       210,
-       238
-      ],
-      [
-       210,
-       59
-      ],
-      [
-       210,
-       178
-      ]
-     ]
-    },
-    "afterHome": {
-     "valuenow": "0"
-    },
-    "afterEnd": {
-     "valuenow": "100"
-    },
-    "afterEnter": {
-     "valuenow": "100"
-    },
-    "tabFromHandle": "div[resizable-handle] ",
-    "hoverCursor": {
-     "cursor": "ew-resize"
-    },
-    "afterDrag40px": {
-     "valuenow": "60.471",
-     "sizes": [
-      [
-       230,
-       238
-      ],
-      [
-       151,
-       238
-      ],
-      [
-       151,
-       59
-      ],
-      [
-       151,
-       178
-      ]
-     ]
     }
    },
    "remixcn": {
@@ -718,93 +1924,314 @@
       149
      ]
     ],
+    "perHandle": [
+     {
+      "index": 0,
+      "orientation": "vertical",
+      "afterArrowRight": {
+       "valuenow": "55",
+       "sizes": [
+        [
+         210,
+         200
+        ],
+        [
+         171,
+         200
+        ],
+        [
+         171,
+         50
+        ],
+        [
+         171,
+         149
+        ]
+       ]
+      },
+      "afterArrowLeftTwice": {
+       "valuenow": "45",
+       "sizes": [
+        [
+         171,
+         200
+        ],
+        [
+         210,
+         200
+        ],
+        [
+         210,
+         50
+        ],
+        [
+         210,
+         149
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         0,
+         200
+        ],
+        [
+         381,
+         200
+        ],
+        [
+         381,
+         50
+        ],
+        [
+         381,
+         149
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         381,
+         200
+        ],
+        [
+         0,
+         200
+        ],
+        [
+         0,
+         50
+        ],
+        [
+         0,
+         149
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         381,
+         200
+        ],
+        [
+         0,
+         200
+        ],
+        [
+         0,
+         50
+        ],
+        [
+         0,
+         149
+        ]
+       ]
+      },
+      "tabFromHandle": "summary /** shadcn's lead demo: a vert",
+      "hoverCursor": {
+       "cursor": "col-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "60",
+       "sizes": [
+        [
+         231,
+         200
+        ],
+        [
+         151,
+         200
+        ],
+        [
+         151,
+         50
+        ],
+        [
+         151,
+         149
+        ]
+       ]
+      }
+     },
+     {
+      "index": 1,
+      "orientation": "horizontal",
+      "afterArrowDown": {
+       "valuenow": "30",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         60
+        ],
+        [
+         191,
+         139
+        ]
+       ]
+      },
+      "afterArrowUpTwice": {
+       "valuenow": "20",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         40
+        ],
+        [
+         191,
+         159
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         0
+        ],
+        [
+         191,
+         199
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         199
+        ],
+        [
+         191,
+         0
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         199
+        ],
+        [
+         191,
+         0
+        ]
+       ]
+      },
+      "tabFromHandle": "summary /** shadcn's lead demo: a vert",
+      "hoverCursor": {
+       "cursor": "row-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "45",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         90
+        ],
+        [
+         191,
+         109
+        ]
+       ]
+      }
+     }
+    ],
     "focusRing": {
      "outlineStyle": "solid",
      "outlineWidth": "2px",
      "outlineColor": "oklch(0.556 0 0)",
      "boxShadow": "none"
-    },
-    "afterArrowRight": {
-     "valuenow": "55",
-     "sizes": [
-      [
-       210,
-       200
-      ],
-      [
-       171,
-       200
-      ],
-      [
-       171,
-       50
-      ],
-      [
-       171,
-       149
-      ]
-     ]
-    },
-    "afterArrowLeftTwice": {
-     "valuenow": "45",
-     "sizes": [
-      [
-       171,
-       200
-      ],
-      [
-       210,
-       200
-      ],
-      [
-       210,
-       50
-      ],
-      [
-       210,
-       149
-      ]
-     ]
-    },
-    "afterHome": {
-     "valuenow": "0"
-    },
-    "afterEnd": {
-     "valuenow": "100"
-    },
-    "afterEnter": {
-     "valuenow": "100"
-    },
-    "tabFromHandle": "summary /** shadcn's lead demo: a vert",
-    "hoverCursor": {
-     "cursor": "col-resize"
-    },
-    "afterDrag40px": {
-     "valuenow": "60",
-     "sizes": [
-      [
-       231,
-       200
-      ],
-      [
-       151,
-       200
-      ],
-      [
-       151,
-       50
-      ],
-      [
-       151,
-       149
-      ]
-     ]
     }
    }
   },
   {
    "label": "resizable vertical",
    "kind": "resizable",
+   "size": "desktop",
+   "states": {
+    "start": {
+     "shadcn": "resizable-vertical-desktop-start-shadcn.png",
+     "remixcn": "resizable-vertical-desktop-start-remixcn.png"
+    },
+    "handle-1-after-arrowdown": {
+     "shadcn": "resizable-vertical-desktop-handle-1-after-arrowdown-shadcn.png",
+     "remixcn": "resizable-vertical-desktop-handle-1-after-arrowdown-remixcn.png"
+    },
+    "handle-1-after-arrowup-twice": {
+     "shadcn": "resizable-vertical-desktop-handle-1-after-arrowup-twice-shadcn.png",
+     "remixcn": "resizable-vertical-desktop-handle-1-after-arrowup-twice-remixcn.png"
+    },
+    "handle-1-after-home": {
+     "shadcn": "resizable-vertical-desktop-handle-1-after-home-shadcn.png",
+     "remixcn": "resizable-vertical-desktop-handle-1-after-home-remixcn.png"
+    },
+    "handle-1-after-end": {
+     "shadcn": "resizable-vertical-desktop-handle-1-after-end-shadcn.png",
+     "remixcn": "resizable-vertical-desktop-handle-1-after-end-remixcn.png"
+    },
+    "handle-1-after-drag-40px": {
+     "shadcn": "resizable-vertical-desktop-handle-1-after-drag-40px-shadcn.png",
+     "remixcn": "resizable-vertical-desktop-handle-1-after-drag-40px-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/resizable",
     "handles": [
@@ -839,63 +2266,99 @@
       154
      ]
     ],
+    "perHandle": [
+     {
+      "index": 0,
+      "orientation": "horizontal",
+      "afterArrowDown": {
+       "valuenow": "30",
+       "sizes": [
+        [
+         382,
+         62
+        ],
+        [
+         382,
+         144
+        ]
+       ]
+      },
+      "afterArrowUpTwice": {
+       "valuenow": "20",
+       "sizes": [
+        [
+         382,
+         41
+        ],
+        [
+         382,
+         164
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         382,
+         0
+        ],
+        [
+         382,
+         205
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         382,
+         205
+        ],
+        [
+         382,
+         0
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         382,
+         205
+        ],
+        [
+         382,
+         0
+        ]
+       ]
+      },
+      "tabFromHandle": "pre import {\n  ResizableHandle,\n  ",
+      "hoverCursor": {
+       "cursor": "ns-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "44.512",
+       "sizes": [
+        [
+         382,
+         91
+        ],
+        [
+         382,
+         114
+        ]
+       ]
+      }
+     }
+    ],
     "focusRing": {
      "outlineStyle": "none",
      "outlineWidth": "1px",
      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, lab(66.128 -0.0000298023 0.0000119209) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
-    },
-    "afterArrowDown": {
-     "valuenow": "30",
-     "sizes": [
-      [
-       382,
-       62
-      ],
-      [
-       382,
-       144
-      ]
-     ]
-    },
-    "afterArrowUpTwice": {
-     "valuenow": "20",
-     "sizes": [
-      [
-       382,
-       41
-      ],
-      [
-       382,
-       164
-      ]
-     ]
-    },
-    "afterHome": {
-     "valuenow": "0"
-    },
-    "afterEnd": {
-     "valuenow": "100"
-    },
-    "afterEnter": {
-     "valuenow": "100"
-    },
-    "tabFromHandle": "pre import {\n  ResizableHandle,\n  ",
-    "hoverCursor": {
-     "cursor": "ns-resize"
-    },
-    "afterDrag40px": {
-     "valuenow": "44.512",
-     "sizes": [
-      [
-       382,
-       91
-      ],
-      [
-       382,
-       114
-      ]
-     ]
     }
    },
    "remixcn": {
@@ -932,69 +2395,132 @@
       148
      ]
     ],
+    "perHandle": [
+     {
+      "index": 0,
+      "orientation": "horizontal",
+      "afterArrowDown": {
+       "valuenow": "30",
+       "sizes": [
+        [
+         382,
+         59
+        ],
+        [
+         382,
+         138
+        ]
+       ]
+      },
+      "afterArrowUpTwice": {
+       "valuenow": "20",
+       "sizes": [
+        [
+         382,
+         39
+        ],
+        [
+         382,
+         158
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         382,
+         0
+        ],
+        [
+         382,
+         197
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         382,
+         197
+        ],
+        [
+         382,
+         0
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         382,
+         197
+        ],
+        [
+         382,
+         0
+        ]
+       ]
+      },
+      "tabFromHandle": "summary export const ResizableVertical",
+      "hoverCursor": {
+       "cursor": "row-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "45",
+       "sizes": [
+        [
+         382,
+         89
+        ],
+        [
+         382,
+         108
+        ]
+       ]
+      }
+     }
+    ],
     "focusRing": {
      "outlineStyle": "solid",
      "outlineWidth": "2px",
      "outlineColor": "oklch(0.556 0 0)",
      "boxShadow": "none"
-    },
-    "afterArrowDown": {
-     "valuenow": "30",
-     "sizes": [
-      [
-       382,
-       59
-      ],
-      [
-       382,
-       138
-      ]
-     ]
-    },
-    "afterArrowUpTwice": {
-     "valuenow": "20",
-     "sizes": [
-      [
-       382,
-       39
-      ],
-      [
-       382,
-       158
-      ]
-     ]
-    },
-    "afterHome": {
-     "valuenow": "0"
-    },
-    "afterEnd": {
-     "valuenow": "100"
-    },
-    "afterEnter": {
-     "valuenow": "100"
-    },
-    "tabFromHandle": "summary export const ResizableVertical",
-    "hoverCursor": {
-     "cursor": "row-resize"
-    },
-    "afterDrag40px": {
-     "valuenow": "45",
-     "sizes": [
-      [
-       382,
-       89
-      ],
-      [
-       382,
-       108
-      ]
-     ]
     }
    }
   },
   {
    "label": "resizable handle",
    "kind": "resizable",
+   "size": "desktop",
+   "states": {
+    "start": {
+     "shadcn": "resizable-handle-desktop-start-shadcn.png",
+     "remixcn": "resizable-handle-desktop-start-remixcn.png"
+    },
+    "handle-1-after-arrowright": {
+     "shadcn": "resizable-handle-desktop-handle-1-after-arrowright-shadcn.png",
+     "remixcn": "resizable-handle-desktop-handle-1-after-arrowright-remixcn.png"
+    },
+    "handle-1-after-arrowleft-twice": {
+     "shadcn": "resizable-handle-desktop-handle-1-after-arrowleft-twice-shadcn.png",
+     "remixcn": "resizable-handle-desktop-handle-1-after-arrowleft-twice-remixcn.png"
+    },
+    "handle-1-after-home": {
+     "shadcn": "resizable-handle-desktop-handle-1-after-home-shadcn.png",
+     "remixcn": "resizable-handle-desktop-handle-1-after-home-remixcn.png"
+    },
+    "handle-1-after-end": {
+     "shadcn": "resizable-handle-desktop-handle-1-after-end-shadcn.png",
+     "remixcn": "resizable-handle-desktop-handle-1-after-end-remixcn.png"
+    },
+    "handle-1-after-drag-40px": {
+     "shadcn": "resizable-handle-desktop-handle-1-after-drag-40px-shadcn.png",
+     "remixcn": "resizable-handle-desktop-handle-1-after-drag-40px-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/resizable",
     "handles": [
@@ -1035,63 +2561,99 @@
       206
      ]
     ],
+    "perHandle": [
+     {
+      "index": 0,
+      "orientation": "vertical",
+      "afterArrowRight": {
+       "valuenow": "30",
+       "sizes": [
+        [
+         114,
+         206
+        ],
+        [
+         267,
+         206
+        ]
+       ]
+      },
+      "afterArrowLeftTwice": {
+       "valuenow": "20",
+       "sizes": [
+        [
+         76,
+         206
+        ],
+        [
+         305,
+         206
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         0,
+         206
+        ],
+        [
+         381,
+         206
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         381,
+         206
+        ],
+        [
+         0,
+         206
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         381,
+         206
+        ],
+        [
+         0,
+         206
+        ]
+       ]
+      },
+      "tabFromHandle": "pre import {\n  ResizableHandle,\n  ",
+      "hoverCursor": {
+       "cursor": "ew-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "35.499",
+       "sizes": [
+        [
+         135,
+         206
+        ],
+        [
+         246,
+         206
+        ]
+       ]
+      }
+     }
+    ],
     "focusRing": {
      "outlineStyle": "none",
      "outlineWidth": "1px",
      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, lab(66.128 -0.0000298023 0.0000119209) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
-    },
-    "afterArrowRight": {
-     "valuenow": "30",
-     "sizes": [
-      [
-       114,
-       206
-      ],
-      [
-       267,
-       206
-      ]
-     ]
-    },
-    "afterArrowLeftTwice": {
-     "valuenow": "20",
-     "sizes": [
-      [
-       76,
-       206
-      ],
-      [
-       305,
-       206
-      ]
-     ]
-    },
-    "afterHome": {
-     "valuenow": "0"
-    },
-    "afterEnd": {
-     "valuenow": "100"
-    },
-    "afterEnter": {
-     "valuenow": "100"
-    },
-    "tabFromHandle": "pre import {\n  ResizableHandle,\n  ",
-    "hoverCursor": {
-     "cursor": "ew-resize"
-    },
-    "afterDrag40px": {
-     "valuenow": "35.499",
-     "sizes": [
-      [
-       135,
-       206
-      ],
-      [
-       246,
-       206
-      ]
-     ]
     }
    },
    "remixcn": {
@@ -1134,69 +2696,152 @@
       198
      ]
     ],
+    "perHandle": [
+     {
+      "index": 0,
+      "orientation": "vertical",
+      "afterArrowRight": {
+       "valuenow": "30",
+       "sizes": [
+        [
+         114,
+         198
+        ],
+        [
+         267,
+         198
+        ]
+       ]
+      },
+      "afterArrowLeftTwice": {
+       "valuenow": "20",
+       "sizes": [
+        [
+         76,
+         198
+        ],
+        [
+         305,
+         198
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         0,
+         216
+        ],
+        [
+         381,
+         216
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         381,
+         216
+        ],
+        [
+         0,
+         216
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         381,
+         216
+        ],
+        [
+         0,
+         216
+        ]
+       ]
+      },
+      "tabFromHandle": "summary export const ResizableWithHand",
+      "hoverCursor": {
+       "cursor": "col-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "35",
+       "sizes": [
+        [
+         135,
+         198
+        ],
+        [
+         246,
+         198
+        ]
+       ]
+      }
+     }
+    ],
     "focusRing": {
      "outlineStyle": "solid",
      "outlineWidth": "2px",
      "outlineColor": "oklch(0.556 0 0)",
      "boxShadow": "none"
-    },
-    "afterArrowRight": {
-     "valuenow": "30",
-     "sizes": [
-      [
-       114,
-       198
-      ],
-      [
-       267,
-       198
-      ]
-     ]
-    },
-    "afterArrowLeftTwice": {
-     "valuenow": "20",
-     "sizes": [
-      [
-       76,
-       198
-      ],
-      [
-       305,
-       198
-      ]
-     ]
-    },
-    "afterHome": {
-     "valuenow": "0"
-    },
-    "afterEnd": {
-     "valuenow": "100"
-    },
-    "afterEnter": {
-     "valuenow": "100"
-    },
-    "tabFromHandle": "summary export const ResizableWithHand",
-    "hoverCursor": {
-     "cursor": "col-resize"
-    },
-    "afterDrag40px": {
-     "valuenow": "35",
-     "sizes": [
-      [
-       135,
-       198
-      ],
-      [
-       246,
-       198
-      ]
-     ]
     }
    }
   },
   {
    "label": "resizable rtl",
    "kind": "resizable",
+   "size": "desktop",
+   "states": {
+    "start": {
+     "shadcn": "resizable-rtl-desktop-start-shadcn.png",
+     "remixcn": "resizable-rtl-desktop-start-remixcn.png"
+    },
+    "handle-1-after-arrowright": {
+     "shadcn": "resizable-rtl-desktop-handle-1-after-arrowright-shadcn.png",
+     "remixcn": "resizable-rtl-desktop-handle-1-after-arrowright-remixcn.png"
+    },
+    "handle-1-after-arrowleft-twice": {
+     "shadcn": "resizable-rtl-desktop-handle-1-after-arrowleft-twice-shadcn.png",
+     "remixcn": "resizable-rtl-desktop-handle-1-after-arrowleft-twice-remixcn.png"
+    },
+    "handle-1-after-home": {
+     "shadcn": "resizable-rtl-desktop-handle-1-after-home-shadcn.png",
+     "remixcn": "resizable-rtl-desktop-handle-1-after-home-remixcn.png"
+    },
+    "handle-1-after-end": {
+     "shadcn": "resizable-rtl-desktop-handle-1-after-end-shadcn.png",
+     "remixcn": "resizable-rtl-desktop-handle-1-after-end-remixcn.png"
+    },
+    "handle-1-after-drag-40px": {
+     "shadcn": "resizable-rtl-desktop-handle-1-after-drag-40px-shadcn.png",
+     "remixcn": "resizable-rtl-desktop-handle-1-after-drag-40px-remixcn.png"
+    },
+    "handle-2-after-arrowdown": {
+     "shadcn": "resizable-rtl-desktop-handle-2-after-arrowdown-shadcn.png",
+     "remixcn": "resizable-rtl-desktop-handle-2-after-arrowdown-remixcn.png"
+    },
+    "handle-2-after-arrowup-twice": {
+     "shadcn": "resizable-rtl-desktop-handle-2-after-arrowup-twice-shadcn.png",
+     "remixcn": "resizable-rtl-desktop-handle-2-after-arrowup-twice-remixcn.png"
+    },
+    "handle-2-after-home": {
+     "shadcn": "resizable-rtl-desktop-handle-2-after-home-shadcn.png",
+     "remixcn": "resizable-rtl-desktop-handle-2-after-home-remixcn.png"
+    },
+    "handle-2-after-end": {
+     "shadcn": "resizable-rtl-desktop-handle-2-after-end-shadcn.png",
+     "remixcn": "resizable-rtl-desktop-handle-2-after-end-remixcn.png"
+    },
+    "handle-2-after-drag-40px": {
+     "shadcn": "resizable-rtl-desktop-handle-2-after-drag-40px-shadcn.png",
+     "remixcn": "resizable-rtl-desktop-handle-2-after-drag-40px-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/resizable",
     "handles": [
@@ -1256,87 +2901,281 @@
       154
      ]
     ],
+    "perHandle": [
+     {
+      "index": 0,
+      "orientation": "vertical",
+      "afterArrowRight": {
+       "valuenow": "55",
+       "sizes": [
+        [
+         171,
+         206
+        ],
+        [
+         210,
+         206
+        ],
+        [
+         210,
+         51
+        ],
+        [
+         210,
+         154
+        ]
+       ]
+      },
+      "afterArrowLeftTwice": {
+       "valuenow": "45",
+       "sizes": [
+        [
+         210,
+         206
+        ],
+        [
+         171,
+         206
+        ],
+        [
+         171,
+         51
+        ],
+        [
+         171,
+         154
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         381,
+         206
+        ],
+        [
+         0,
+         206
+        ],
+        [
+         0,
+         51
+        ],
+        [
+         0,
+         154
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         0,
+         206
+        ],
+        [
+         381,
+         206
+        ],
+        [
+         381,
+         51
+        ],
+        [
+         381,
+         154
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         0,
+         206
+        ],
+        [
+         381,
+         206
+        ],
+        [
+         381,
+         51
+        ],
+        [
+         381,
+         154
+        ]
+       ]
+      },
+      "tabFromHandle": "div[resizable-handle] ",
+      "hoverCursor": {
+       "cursor": "ew-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "60.471",
+       "sizes": [
+        [
+         151,
+         206
+        ],
+        [
+         230,
+         206
+        ],
+        [
+         230,
+         51
+        ],
+        [
+         230,
+         154
+        ]
+       ]
+      }
+     },
+     {
+      "index": 1,
+      "orientation": "horizontal",
+      "afterArrowDown": {
+       "valuenow": "30",
+       "sizes": [
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         62
+        ],
+        [
+         191,
+         144
+        ]
+       ]
+      },
+      "afterArrowUpTwice": {
+       "valuenow": "20",
+       "sizes": [
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         41
+        ],
+        [
+         191,
+         164
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         0
+        ],
+        [
+         191,
+         205
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         205
+        ],
+        [
+         191,
+         0
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         205
+        ],
+        [
+         191,
+         0
+        ]
+       ]
+      },
+      "tabFromHandle": "pre \"use client\"\n\nimport * as Reac",
+      "hoverCursor": {
+       "cursor": "ns-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "44.512",
+       "sizes": [
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         206
+        ],
+        [
+         191,
+         91
+        ],
+        [
+         191,
+         114
+        ]
+       ]
+      }
+     }
+    ],
     "focusRing": {
      "outlineStyle": "none",
      "outlineWidth": "1px",
      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, lab(66.128 -0.0000298023 0.0000119209) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
-    },
-    "afterArrowRight": {
-     "valuenow": "55",
-     "sizes": [
-      [
-       171,
-       206
-      ],
-      [
-       210,
-       206
-      ],
-      [
-       210,
-       51
-      ],
-      [
-       210,
-       154
-      ]
-     ]
-    },
-    "afterArrowLeftTwice": {
-     "valuenow": "45",
-     "sizes": [
-      [
-       210,
-       206
-      ],
-      [
-       171,
-       206
-      ],
-      [
-       171,
-       51
-      ],
-      [
-       171,
-       154
-      ]
-     ]
-    },
-    "afterHome": {
-     "valuenow": "0"
-    },
-    "afterEnd": {
-     "valuenow": "100"
-    },
-    "afterEnter": {
-     "valuenow": "100"
-    },
-    "tabFromHandle": "div[resizable-handle] ",
-    "hoverCursor": {
-     "cursor": "ew-resize"
-    },
-    "afterDrag40px": {
-     "valuenow": "60.471",
-     "sizes": [
-      [
-       151,
-       206
-      ],
-      [
-       230,
-       206
-      ],
-      [
-       230,
-       51
-      ],
-      [
-       230,
-       154
-      ]
-     ]
     }
    },
    "remixcn": {
@@ -1398,93 +3237,298 @@
       149
      ]
     ],
+    "perHandle": [
+     {
+      "index": 0,
+      "orientation": "vertical",
+      "afterArrowRight": {
+       "valuenow": "45",
+       "sizes": [
+        [
+         171,
+         200
+        ],
+        [
+         210,
+         200
+        ],
+        [
+         210,
+         50
+        ],
+        [
+         210,
+         149
+        ]
+       ]
+      },
+      "afterArrowLeftTwice": {
+       "valuenow": "55",
+       "sizes": [
+        [
+         210,
+         200
+        ],
+        [
+         171,
+         200
+        ],
+        [
+         171,
+         50
+        ],
+        [
+         171,
+         149
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         0,
+         200
+        ],
+        [
+         381,
+         200
+        ],
+        [
+         381,
+         50
+        ],
+        [
+         381,
+         149
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         381,
+         200
+        ],
+        [
+         0,
+         200
+        ],
+        [
+         0,
+         50
+        ],
+        [
+         0,
+         149
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         381,
+         200
+        ],
+        [
+         0,
+         200
+        ],
+        [
+         0,
+         50
+        ],
+        [
+         0,
+         149
+        ]
+       ]
+      },
+      "tabFromHandle": "summary /** The lead demo in Arabic, r",
+      "hoverCursor": {
+       "cursor": "col-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "40",
+       "sizes": [
+        [
+         151,
+         200
+        ],
+        [
+         231,
+         200
+        ],
+        [
+         231,
+         50
+        ],
+        [
+         231,
+         149
+        ]
+       ]
+      }
+     },
+     {
+      "index": 1,
+      "orientation": "horizontal",
+      "afterArrowDown": {
+       "valuenow": "30",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         60
+        ],
+        [
+         191,
+         139
+        ]
+       ]
+      },
+      "afterArrowUpTwice": {
+       "valuenow": "20",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         40
+        ],
+        [
+         191,
+         159
+        ]
+       ]
+      },
+      "afterHome": {
+       "valuenow": "0",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         0
+        ],
+        [
+         191,
+         199
+        ]
+       ]
+      },
+      "afterEnd": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         199
+        ],
+        [
+         191,
+         0
+        ]
+       ]
+      },
+      "afterEnter": {
+       "valuenow": "100",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         199
+        ],
+        [
+         191,
+         0
+        ]
+       ]
+      },
+      "tabFromHandle": "summary /** The lead demo in Arabic, r",
+      "hoverCursor": {
+       "cursor": "row-resize"
+      },
+      "afterDrag40px": {
+       "valuenow": "45",
+       "sizes": [
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         200
+        ],
+        [
+         191,
+         90
+        ],
+        [
+         191,
+         109
+        ]
+       ]
+      }
+     }
+    ],
     "focusRing": {
      "outlineStyle": "solid",
      "outlineWidth": "2px",
      "outlineColor": "oklch(0.556 0 0)",
      "boxShadow": "none"
-    },
-    "afterArrowRight": {
-     "valuenow": "45",
-     "sizes": [
-      [
-       171,
-       200
-      ],
-      [
-       210,
-       200
-      ],
-      [
-       210,
-       50
-      ],
-      [
-       210,
-       149
-      ]
-     ]
-    },
-    "afterArrowLeftTwice": {
-     "valuenow": "55",
-     "sizes": [
-      [
-       210,
-       200
-      ],
-      [
-       171,
-       200
-      ],
-      [
-       171,
-       50
-      ],
-      [
-       171,
-       149
-      ]
-     ]
-    },
-    "afterHome": {
-     "valuenow": "0"
-    },
-    "afterEnd": {
-     "valuenow": "100"
-    },
-    "afterEnter": {
-     "valuenow": "100"
-    },
-    "tabFromHandle": "summary /** The lead demo in Arabic, r",
-    "hoverCursor": {
-     "cursor": "col-resize"
-    },
-    "afterDrag40px": {
-     "valuenow": "40",
-     "sizes": [
-      [
-       151,
-       200
-      ],
-      [
-       231,
-       200
-      ],
-      [
-       231,
-       50
-      ],
-      [
-       231,
-       149
-      ]
-     ]
     }
    }
   },
   {
    "label": "scroll-area lead",
    "kind": "scrollArea",
+   "size": "desktop",
+   "states": {
+    "after-wheel-200": {
+     "shadcn": "scroll-area-lead-desktop-after-wheel-200-shadcn.png",
+     "remixcn": "scroll-area-lead-desktop-after-wheel-200-remixcn.png"
+    },
+    "after-end": {
+     "shadcn": "scroll-area-lead-desktop-after-end-shadcn.png",
+     "remixcn": "scroll-area-lead-desktop-after-end-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/scroll-area",
     "start": {
@@ -1546,7 +3590,7 @@
      "outlineStyle": "none",
      "outlineWidth": "1px",
      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
-     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.0875752) 0px 0px 0px 0.525451px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
     },
     "focus": "div[scroll-area-viewport] Tagsv1.2.0-beta.50v1.2.0-beta.",
     "afterPageDown": {
@@ -1624,7 +3668,7 @@
     "focusRing": {
      "outlineStyle": "solid",
      "outlineWidth": "2px",
-     "outlineColor": "oklab(0.489708 0 0)",
+     "outlineColor": "oklab(0.145 0 0)",
      "boxShadow": "none"
     },
     "focus": "div[scroll-area-viewport] Tags",
@@ -1647,6 +3691,17 @@
   {
    "label": "scroll-area horizontal",
    "kind": "scrollArea",
+   "size": "desktop",
+   "states": {
+    "after-wheel-200": {
+     "shadcn": "scroll-area-horizontal-desktop-after-wheel-200-shadcn.png",
+     "remixcn": "scroll-area-horizontal-desktop-after-wheel-200-remixcn.png"
+    },
+    "after-end": {
+     "shadcn": "scroll-area-horizontal-desktop-after-end-shadcn.png",
+     "remixcn": "scroll-area-horizontal-desktop-after-end-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/scroll-area",
     "start": {
@@ -1708,7 +3763,7 @@
      "outlineStyle": "none",
      "outlineWidth": "1px",
      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
-     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
     },
     "focus": "div[scroll-area-viewport] Photo by Ornella BinniPhoto by",
     "afterArrowRight": {
@@ -1822,7 +3877,7 @@
     "focusRing": {
      "outlineStyle": "solid",
      "outlineWidth": "2px",
-     "outlineColor": "oklab(0.426888 0 0)",
+     "outlineColor": "oklab(0.145 0 0)",
      "boxShadow": "none"
     },
     "focus": "div[scroll-area-viewport] Photos",
@@ -1845,6 +3900,17 @@
   {
    "label": "scroll-area rtl",
    "kind": "scrollArea",
+   "size": "desktop",
+   "states": {
+    "after-wheel-200": {
+     "shadcn": "scroll-area-rtl-desktop-after-wheel-200-shadcn.png",
+     "remixcn": "scroll-area-rtl-desktop-after-wheel-200-remixcn.png"
+    },
+    "after-end": {
+     "shadcn": "scroll-area-rtl-desktop-after-end-shadcn.png",
+     "remixcn": "scroll-area-rtl-desktop-after-end-remixcn.png"
+    }
+   },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/scroll-area",
     "start": {
@@ -1906,7 +3972,7 @@
      "outlineStyle": "none",
      "outlineWidth": "1px",
      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
-     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.0879521) 0px 0px 0px 0.527713px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
     },
     "focus": "div[scroll-area-viewport] العلاماتv1.2.0-beta.50v1.2.0-b",
     "afterPageDown": {
@@ -1984,7 +4050,7 @@
     "focusRing": {
      "outlineStyle": "solid",
      "outlineWidth": "2px",
-     "outlineColor": "oklab(0.326474 0 0)",
+     "outlineColor": "oklab(0.145 0 0)",
      "boxShadow": "none"
     },
     "focus": "div[scroll-area-viewport] العلامات",
@@ -2005,5 +4071,5 @@
    }
   }
  ],
- "finished": "2026-12-02T17:41:22.541Z"
+ "finished": "2026-12-02T18:35:03.021Z"
 }

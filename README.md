@@ -4,18 +4,19 @@ This branch is for review only. It holds screenshots of shadcn's site, so it nev
 
 ## What was captured
 
-- **When and how:** 2 December 2026 (UTC), headless Chromium 156.0.8078.4, fonts loaded, each preview scrolled into view. Screenshots use reduced motion; the scripted interactions run without it, so smooth scrolling and autoplay run.
+- **When and how:** 2 December 2026 (UTC), headless Chromium 156.0.8078.4, fonts loaded, each preview scrolled into view. Screenshots use reduced motion. The scripted interactions run without it, so smooth scrolling and autoplay run.
 - **Sizes and themes:** desktop 1280×800 and mobile 390×844, light and dark. Each site gets its own theme setting (`theme` on shadcn, `remixcn-theme` on RemixCN) and the matching color scheme.
 - **shadcn:** https://ui.shadcn.com/docs/components/base/carousel, https://ui.shadcn.com/docs/components/base/resizable and https://ui.shadcn.com/docs/components/base/scroll-area.
 - **Before:** https://remixcn.com/, built from main at `3e95df0`.
-- **After:** the PR's commit [`6b6d76d`](https://github.com/janhesters/remixcn/commit/6b6d76d87d7c300aa96653dff683156e63f174b2), built with `bun run build:site` and served with `apps/docs/preview.ts`, as `bun run preview:site` serves it, which is what the Pages workflow publishes. The times are in `after.json` and `interact-after.json`.
+- **After:** the PR's commit [`3b82e77`](https://github.com/janhesters/remixcn/commit/3b82e77dc28978b53189b233aa42efd46e8fd04d), built with `bun run build:site` and served with `apps/docs/preview.ts`, as `bun run preview:site` serves it, which is what the Pages workflow publishes. The PR's later commits change only the batch's rows file, which the site doesn't render. The times are in `after.json`, `interact-after.json` and `interact-before.json`.
 
 ## Files
 
 | File | Holds |
 | --- | --- |
-| `pairs-before/`, `pairs-after/` | One image per example: shadcn on the left, RemixCN on the right, one row per size and theme. An example only RemixCN has shows alone |
+| `pairs-before/`, `pairs-after/` | One image per example at rest: shadcn on the left, RemixCN on the right, one row per size and theme. An example only RemixCN has shows alone |
 | `measured-before.md`, `measured-after.md` | For each pair at desktop size: computed radius, padding, margin, font, colors, borders, shadows, gap and alignment of the first element of each kind; tag, role and `data-slot` counts; ARIA and state attributes; Tab order |
 | `before.json`, `after.json` | The raw measurements behind those tables |
-| `interact-before.json`, `interact-after.json` | The same scripted interactions on both sites: each carousel's Next, arrow keys, the end, focus and button styles; the API count; autoplay unhovered, hovered and after the pointer leaves; the vertical carousel's Up and Down; each resizable handle's arrow keys, Home, End, Enter and a 40px drag, with the panel sizes; each scroll area's wheel, keys, focus ring and scrollbar boxes |
-| `scripts/` | The scripts that made all of this: `compare.mjs` (screens and measurements), `analyze.mjs`, `compose.mjs`, `pair.mjs`, `interact.mjs`, and `after.sh`, which builds the PR's site, serves it and runs the after capture |
+| `interact-before.json`, `interact-after.json` | The same scripted interactions on both sites, in light at 1280×800, and also at 390×844 for Carousel Sizes and Spacing: each carousel's Next, arrow keys, last slide, focus and button styles; the API count; autoplay unhovered, hovered and after the pointer leaves; the vertical carousel's Down and Right; every Resizable handle, the nested divider too, with its arrows, Home, End, Enter and a 40px drag, with the panel sizes; each scroll area's wheel, keys, focus ring and scrollbar boxes. `notCompared` lists the cases that can't be compared, with the reason |
+| `state-pairs-before/`, `state-pairs-after/` | One image per interaction case and size: a row per changed state, such as `handle-2-after-drag-40px`, shadcn on the left and RemixCN on the right |
+| `scripts/` | The scripts that made all of this: `compare.mjs` (screens and measurements), `analyze.mjs`, `compose.mjs`, `pair.mjs`, `interact.mjs` (interactions and their states), `compose-states.mjs`, and `after.sh`, which builds the PR's site, serves it and runs the after capture, then the interactions on remixcn.com |
