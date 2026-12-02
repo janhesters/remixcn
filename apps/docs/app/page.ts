@@ -23,6 +23,11 @@ export interface DocsPage {
    * heading and summary, and it shows no breadcrumbs or table of contents.
    */
   landing?: boolean
+  /**
+   * A page whose content takes the whole width, such as a page of block
+   * previews: no table of contents, and no reading column.
+   */
+  wide?: boolean
   /** For a component page: its catalog entry, and the examples it shows from its example file. */
   reference?: {
     name: string

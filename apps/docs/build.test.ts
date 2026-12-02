@@ -6,6 +6,7 @@ import * as assert from 'remix/assert'
 import { afterAll, beforeAll, describe, it } from 'remix/test'
 
 import { text } from '../../test/html.ts'
+import { allBlocks, blockCategories } from './app/blocks.ts'
 import { neighborsFor, pages, searchEntries } from './app/pages.ts'
 import type { SearchIndex } from './app/public/search-match.ts'
 import {
@@ -185,7 +186,7 @@ describe('the site build', () => {
     )
   })
 
-  it('gives every page a header that links home, to the docs, the components and GitHub', () => {
+  it('gives every page a header that links home, to the docs, the components, the blocks and GitHub', () => {
     for (let page of pages) {
       let html = read(staticFilePath(href(page.path), basePath))
       let header = /<header data-docs-header[^>]*>([\s\S]*?)<\/header>/.exec(html)?.[1]
@@ -197,6 +198,7 @@ describe('the site build', () => {
         ['Home', href()],
         ['Docs', href('docs/')],
         ['Components', href('docs/components/')],
+        ['Blocks', href('blocks/')],
       ])
       assert.ok(links(header!).some(([text, link]) => text === 'GitHub' && link === repository))
     }
@@ -286,6 +288,31 @@ describe('the site build', () => {
       for (let preview of previews) assert.match(preview, /\sdata-pending=""/)
       assert.equal(html.match(/This example runs with JavaScript\./g)?.length, examples, page.title)
     }
+  })
+
+  it("writes each block's preview page, with the block, its theme and its script, and keeps it out of search engines", () => {
+    for (let block of allBlocks) {
+      assert.ok(exists(block.preview), `${block.preview} has no index.html`)
+      let html = read(staticFilePath(block.preview, basePath))
+      assert.match(html, /<meta name="robots" content="noindex"/)
+      assert.doesNotMatch(html, /rel="canonical"/)
+      assert.match(html, /<script type="module" src="\//)
+      assert.match(html, /localStorage\.getItem\("remixcn-theme"\)/, `${block.name} keeps the reader's theme`)
+      assert.match(html, /data-slot="sidebar/, `${block.name} renders its sidebar`)
+    }
+  })
+
+  it('frames every block on its category page, with its add command and the source of each of its files', () => {
+    for (let category of blockCategories) {
+      let html = read(staticFilePath(href(category.path), basePath))
+      for (let block of category.blocks) {
+        assert.match(html, new RegExp(`<iframe src="${block.preview}" title="${block.title} preview"`))
+        assert.ok(html.includes(block.command), `${block.name} lacks its add command`)
+        for (let file of block.files) assert.ok(html.includes(file.installsTo), `${file.path} lacks its source`)
+      }
+    }
+    let opening = read(staticFilePath(href('blocks/'), basePath))
+    assert.ok(opening.includes(`<iframe src="${allBlocks[0]!.preview}"`), 'blocks/ opens on the first category')
   })
 
   it('links each component page to its source, its registry payload and the upstream it adapts', () => {

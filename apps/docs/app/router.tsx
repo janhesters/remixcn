@@ -10,9 +10,10 @@ import { createAssetServer } from 'remix/assets'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
+import { allBlocks } from './blocks.ts'
 import { catalogFiles, entriesWithoutPages, llmsTxt, sitemap } from './catalog.ts'
-import { DocsDocument, NotFoundDocument } from './document.tsx'
-import type { SiteAssets } from './document.tsx'
+import { BlockViewDocument, DocsDocument, NotFoundDocument } from './document.tsx'
+import type { BlockPage, SiteAssets } from './document.tsx'
 import { articleMarkdown } from './markdown.ts'
 import { articles, navigationGroups, pages, searchEntries } from './pages.ts'
 import { createSearchIndex } from './search-index.ts'
@@ -34,13 +35,17 @@ function listModules(directory: string, pattern: RegExp) {
 }
 
 /**
- * Every module a page may hydrate: the site's own client entries and every
- * component example. Each page carries one import map for all of them, so a
+ * Every module a page may hydrate: the site's own client entries, every
+ * component example, and every block's files. Each page carries one import map for all of them, so a
  * page that Remix's runtime opens in place needs no new mappings, also in
  * browsers that support only one import map.
  */
 function clientModules() {
-  return [...listModules('apps/docs/app/public/', /\.tsx?$/), ...listModules('registry/examples/', /\.tsx$/)]
+  return [
+    ...listModules('apps/docs/app/public/', /\.tsx?$/),
+    ...listModules('registry/examples/', /\.tsx$/),
+    ...allBlocks.flatMap((block) => block.files.map((file) => file.path)),
+  ]
 }
 
 /** The machine-readable files, by their URL, with their type and their text. */
@@ -71,7 +76,13 @@ export async function createDocsSite() {
       registry: 'registry',
       npm: existsSync(join(root, 'node_modules/.bun')) ? 'node_modules/.bun' : 'node_modules',
     },
-    allowFiles: ['apps/docs/app/**/public/**', 'registry/ui/**', 'registry/lib/**', 'registry/examples/**'],
+    allowFiles: [
+      'apps/docs/app/**/public/**',
+      'registry/ui/**',
+      'registry/lib/**',
+      'registry/examples/**',
+      'registry/blocks/**',
+    ],
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
     watch: false,
@@ -116,10 +127,22 @@ export async function createDocsSite() {
   }
   let catalog = catalogResponses()
   for (let [url, respond] of catalog) router.get(url, respond)
+  let previews = await Promise.all(
+    allBlocks.map(async (block) => {
+      let module = await import(new URL(`../../../${block.files[0]!.path}`, import.meta.url).href)
+      return { url: block.preview, title: block.title, Page: module.Page as BlockPage }
+    }),
+  )
+  for (let preview of previews) {
+    router.get(preview.url, (context) =>
+      context.render(<BlockViewDocument title={preview.title} Page={preview.Page} assets={site} />),
+    )
+  }
+  let pageUrls = [...pages.map((page) => href(page.path)), ...previews.map((preview) => preview.url)]
   router.get('*', (context) => {
     // A static host redirects a directory without its slash; so does this server.
     let withSlash = `${context.url.pathname}/`
-    if (pages.some((page) => href(page.path) === withSlash)) {
+    if (pageUrls.includes(withSlash)) {
       return new Response(null, { status: 301, headers: { Location: withSlash } })
     }
     return context.render(<NotFoundDocument assets={site} />, { status: 404 })
@@ -127,8 +150,8 @@ export async function createDocsSite() {
 
   return {
     fetch: (request: Request) => router.fetch(request),
-    /** The URL of every page, then the not-found page. */
-    urls: [...pages.map((page) => href(page.path)), notFoundPath],
+    /** The URL of every page, the blocks' preview pages, then the not-found page. */
+    urls: [...pageUrls, notFoundPath],
     /** The URLs of the data files the pages load and the machine-readable files, such as the search's article index, sitemap.xml and each article's Markdown, written as they are. */
     files: [searchIndexUrl, ...catalog.keys(), ...articles.map((page) => markdownHref(page.path))],
     /** The asset server, so the static build can follow each script's imports. */

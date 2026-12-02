@@ -30,7 +30,7 @@ describe('navigation', () => {
   it("follows shadcn/ui's groups: the sections, the components, AI Elements, then the guides and the project only RemixCN has", () => {
     assert.deepEqual(
       navigation.map((group) => group.title),
-      ['Sections', 'Components', 'AI Elements', 'Get Started', 'Project'],
+      ['Sections', 'Components', 'AI Elements', 'Blocks', 'Get Started', 'Project'],
     )
   })
 
@@ -50,6 +50,7 @@ describe('navigation', () => {
       'Introduction',
       'Components',
       'AI Elements',
+      'Blocks',
       'Installation',
       'Theming',
       'CLI',
@@ -78,6 +79,14 @@ describe('navigation', () => {
     assert.deepEqual(
       patterns,
       patterns.toSorted((a, b) => a.localeCompare(b, 'en')),
+    )
+  })
+
+  it('lists each block category that ships under Blocks, apart from the components', () => {
+    assert.deepEqual(titles('Blocks'), ['Sidebar'])
+    assert.ok(!titles('Components').includes('Sidebar blocks'))
+    assert.ok(
+      !navigation.find((group) => group.title === 'Components')!.items.some((item) => item.href.includes('/blocks/')),
     )
   })
 
@@ -113,6 +122,7 @@ describe('crumbsFor', () => {
       { title: 'Docs', path: 'docs/' },
       { title: 'Registry', path: 'docs/registry/' },
     ])
+    assert.deepEqual(crumbsFor('blocks/sidebar/'), [{ title: 'Blocks', path: 'blocks/' }])
     assert.deepEqual(crumbsFor('docs/'), [])
     assert.deepEqual(crumbsFor(''), [])
   })

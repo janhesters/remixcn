@@ -367,6 +367,17 @@
     margin-inline: auto;
   }
 
+  /* A page of previews, such as the blocks, takes the whole width and has no table of contents. */
+  [data-docs-page][data-docs-wide] {
+    max-width: 90rem;
+  }
+
+  [data-docs-wide] > header,
+  [data-docs-wide] > [data-docs-content],
+  [data-docs-wide] > [data-docs-pager] {
+    max-width: none;
+  }
+
   /* A landing page's own sections, with more room between them. */
   [data-docs-landing] {
     display: grid;
@@ -601,6 +612,16 @@
       column-gap: calc(var(--spacing) * 14);
       max-width: none;
       padding-inline: calc(var(--spacing) * 8) calc(var(--spacing) * 10);
+    }
+
+    [data-docs-page][data-docs-wide] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "header"
+        "content"
+        "pager";
+      max-width: 90rem;
+      padding-inline: calc(var(--spacing) * 8);
     }
 
     [data-docs-page] > header {
