@@ -31,7 +31,8 @@
   "imports": {
     "#remixcn/ui/*": "./registry/ui/*",
     "#remixcn/lib/*": "./registry/lib/*",
-    "#remixcn/components/*": "./registry/examples/*"
+    "#remixcn/components/*": "./registry/examples/*",
+    "#remixcn/components/blocks/*": "./registry/blocks/*"
   },
   "scripts": {
     "check": "node scripts/check.ts",
@@ -124,7 +125,9 @@
     "combobox-examples": "node --import remix/node-tsx test/fixtures/combobox/server.tsx",
     "capture:combobox-examples": "node --import remix/node-tsx test/fixtures/combobox/capture.ts",
     "chart-examples": "node --import remix/node-tsx test/fixtures/chart/server.tsx",
-    "capture:chart-examples": "node --import remix/node-tsx test/fixtures/chart/capture.ts"
+    "capture:chart-examples": "node --import remix/node-tsx test/fixtures/chart/capture.ts",
+    "blocks-examples": "node --import remix/node-tsx test/fixtures/blocks/server.tsx",
+    "capture:blocks-examples": "node --import remix/node-tsx test/fixtures/blocks/capture.ts"
   },
   "engines": {
     "node": ">=24.3.0"
