@@ -29,9 +29,9 @@ const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const bordered = css({ border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' })
 const fitCard = css({ width: 'fit-content', maxWidth: '100%', marginInline: 'auto', paddingBlock: 0 })
 const flushContent = css({ paddingInline: 0 })
-const presetsStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2), borderTop: '1px solid var(--border)' })
-const presetStyles = css({ flex: '1 1 auto' })
-const timeFooterStyles = css({ borderTop: '1px solid var(--border)', backgroundColor: 'var(--card)' })
+const presetsStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2) })
+const presetStyles = css({ flex: '1 1 0%' })
+const timeFooterStyles = css({ backgroundColor: 'var(--card)' })
 // The clock addon says what the field is for, so the browser's own picker icon goes.
 const timeInputStyles = css({
   appearance: 'none',
@@ -265,7 +265,7 @@ export const CalendarWithTime = clientEntry(
             mix={css({ padding: 0 })}
           />
         </CardContent>
-        <CardFooter mix={timeFooterStyles}>
+        <CardFooter border mix={timeFooterStyles}>
           <FieldGroup>
             <Field>
               <FieldLabel for={from}>Start Time</FieldLabel>
@@ -327,7 +327,7 @@ export const CalendarWithPresets = clientEntry(
             mix={css({ padding: 0, '--cell-size': space(9.5) })}
           />
         </CardContent>
-        <CardFooter mix={presetsStyles}>
+        <CardFooter border mix={presetsStyles}>
           {presets.map((preset) => (
             <Button
               key={preset.days}

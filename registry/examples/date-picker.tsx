@@ -62,14 +62,17 @@ const rangeTriggerStyles = css({ paddingInline: space(2.5) })
 const flushPopover = css({ width: 'auto', padding: 0, overflow: 'hidden' })
 // Clearing needs the script; without it, select the text and delete it. The rule beats Button's display.
 const scriptOnly = css({ '@media (scripting: none)': { display: 'none !important' } })
+// A row, where FieldGroup stacks: the day takes the room the time leaves, and both wrap on a narrow screen.
 const rowStyles = css({
-  display: 'flex',
+  flexDirection: 'row',
   flexWrap: 'wrap',
   alignItems: 'flex-start',
-  gap: space(4),
-  width: 'min(100%, 20rem)',
-  '& > *': { flex: '1 1 8rem' },
+  gap: space(5),
+  width: '20rem',
+  maxWidth: '100%',
 })
+const dayFieldStyles = css({ flex: '1 1 8rem', width: 'auto' })
+const timeFieldStyles = css({ flex: '0 0 7rem', width: 'auto' })
 const timeInputStyles = css({
   appearance: 'none',
   backgroundColor: 'var(--background)',
@@ -474,7 +477,7 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
     let { today, locale = 'en-US', name } = handle.props
     return (
       <FieldGroup mix={rowStyles}>
-        <Field>
+        <Field mix={dayFieldStyles}>
           <FieldLabel id={id.label} for={id.trigger}>
             Date
           </FieldLabel>
@@ -517,7 +520,7 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
             </PopoverContent>
           </Popover>
         </Field>
-        <Field>
+        <Field mix={timeFieldStyles}>
           <FieldLabel for={timeId}>Time</FieldLabel>
           <Input
             type="time"
