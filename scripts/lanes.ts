@@ -1,5 +1,10 @@
 import { stripVTControlCharacters } from 'node:util'
 
+import { e2eSeconds } from './e2e-timings.ts'
+
+/** The Playwright projects CI runs every browser lane in. A plan without one of them fails. */
+export const ciProjects = ['chromium', 'firefox', 'webkit']
+
 /** The Node versions CI runs: the `engines` floor and the newest LTS release. */
 export const supportedNode = { oldest: '24.3.0', newest: '26.13.0' }
 
@@ -27,11 +32,20 @@ export interface Lane {
    */
   deadlineMinutes?: number
   /**
-   * Test files that start before the others, so the longest file doesn't start
-   * last and hold the lane past its deadline. `glob` then names every test file
-   * of the lane, so the others still run, each once.
+   * Splits the lane by whole test file into `count` CI jobs per Playwright
+   * project. `seconds` holds each file's recent CI time by project, which
+   * balances the shards and starts each shard's longest files first, so the
+   * longest file doesn't start last and hold the lane past its deadline. A run
+   * of the whole lane, as `bun run check e2e` does locally, passes every file
+   * in that order and then `glob`, which names every test file of the lane.
    */
-  startFirst?: { files: string[]; glob: string }
+  shards?: { count: number; glob: string; seconds: Record<string, Record<string, number>> }
+}
+
+/** One of a lane's CI jobs: the `index`th of `count`, from 1. */
+export interface Shard {
+  index: number
+  count: number
 }
 
 /**
@@ -95,21 +109,11 @@ export const lanes: Lane[] = [
     checks: 'end-to-end tests against local servers',
     tests: { pattern: /\.test\.e2e\.tsx?$/, label: '*.test.e2e.{ts,tsx}' },
     perProject: true,
-    // The slowest passing lane steps in five main runs (#196).
-    projectLimits: { chromium: measuredLimits(514), firefox: measuredLimits(836), webkit: measuredLimits(664) },
+    // Estimates of the slowest shard steps, above those that passed on the pull request that splits
+    // the lane, until passing runs measure them (#219).
+    projectLimits: { chromium: measuredLimits(300), firefox: measuredLimits(400), webkit: measuredLimits(420) },
     deadlineMinutes: 15,
-    // The site's two files are the longest, up to 214 and 160 s in Firefox on main, and in
-    // name order they start last, so the lane waits on them at its end (#198). The AI
-    // Elements file loads 22 pages and runs its demos, about 70 s in Chromium.
-    startFirst: {
-      files: [
-        'test/site.test.e2e.ts',
-        'test/site-content.test.e2e.ts',
-        'test/site-pages.test.e2e.ts',
-        'test/site-ai-elements.test.e2e.ts',
-      ],
-      glob: '**/*.test.e2e.{ts,tsx}',
-    },
+    shards: { count: 2, glob: '**/*.test.e2e.{ts,tsx}', seconds: e2eSeconds },
   },
   { name: 'components', script: 'check:components', checks: 'the catalog and browser-reachable imports' },
   { name: 'secrets', script: 'check:secrets', checks: 'no credentials in the repository' },
@@ -124,10 +128,80 @@ export interface LanePlan {
   reason?: string
 }
 
-/** The arguments of `bun` that run a lane's script, in one Playwright project for a browser lane. */
-export function laneArgs(lane: Lane, project?: string): string[] {
-  let first = lane.startFirst ? [...lane.startFirst.files, lane.startFirst.glob] : []
-  return ['run', lane.script, ...(lane.perProject && project ? ['--project', project] : []), ...first]
+/** The arguments of `bun` that run a lane's script, in one Playwright project for a browser lane, on the given test files. */
+export function laneArgs(lane: Lane, options: { project?: string; files?: string[] } = {}): string[] {
+  let project = lane.perProject ? options.project : undefined
+  return ['run', lane.script, ...(project ? ['--project', project] : []), ...(options.files ?? [])]
+}
+
+/** Reads a shard such as `1/2`: whole numbers, with the index from 1 to the count. */
+export function parseShard(value: string): Shard | undefined {
+  let match = /^([1-9]\d*)\/([1-9]\d*)$/.exec(value)
+  if (!match) return undefined
+  let [index, count] = [Number(match[1]), Number(match[2])]
+  return index <= count ? { index, count } : undefined
+}
+
+/** The lane's test files among the workspace's files, in name order. */
+export function testFiles(lane: Lane, files: string[]): string[] {
+  let { tests } = lane
+  return tests ? files.filter((file) => tests.pattern.test(file)).sort() : []
+}
+
+/** The seconds each file took in the project, or in every project the most any took. */
+export function fileSeconds(lane: Lane, project?: string): Record<string, number> {
+  let byProject = lane.shards?.seconds ?? {}
+  if (project !== undefined) return byProject[project] ?? {}
+  let most: Record<string, number> = {}
+  for (let times of Object.values(byProject)) {
+    for (let [file, seconds] of Object.entries(times)) most[file] = Math.max(most[file] ?? 0, seconds)
+  }
+  return most
+}
+
+function median(values: number[]) {
+  if (values.length === 0) return 1
+  let sorted = [...values].sort((a, b) => a - b)
+  let middle = Math.floor(sorted.length / 2)
+  return sorted.length % 2 === 1 ? sorted[middle]! : (sorted[middle - 1]! + sorted[middle]!) / 2
+}
+
+/**
+ * Splits files into `count` shards by whole file, the same way for the same
+ * files. The longest file goes first, each to the shard with the least time so
+ * far, the first on a tie. A file without a time counts as the median of the
+ * files that have one, and comes after them in name order. Each shard lists its
+ * files longest first, then by name, so the runner starts the longest first.
+ */
+export function splitFiles(files: string[], count: number, seconds: Record<string, number>): string[][] {
+  let typical = median(files.flatMap((file) => (file in seconds ? [seconds[file]!] : [])))
+  let weight = (file: string) => seconds[file] ?? typical
+  let byTime = (a: string, b: string) => weight(b) - weight(a) || (a < b ? -1 : a > b ? 1 : 0)
+  let unique = [...new Set(files)].sort()
+  let timed = unique.filter((file) => file in seconds).sort(byTime)
+  let untimed = unique.filter((file) => !(file in seconds))
+
+  let shards = Array.from({ length: count }, () => ({ files: [] as string[], seconds: 0 }))
+  for (let file of [...timed, ...untimed]) {
+    let lightest = shards.reduce((best, shard) => (shard.seconds < best.seconds ? shard : best))
+    lightest.files.push(file)
+    lightest.seconds += weight(file)
+  }
+  return shards.map((shard) => shard.files.sort(byTime))
+}
+
+/**
+ * The test files a run of the lane passes its script. A shard gets only its own
+ * files, longest first. A run of the whole lane gets every file longest first,
+ * then the lane's glob, so it runs every test file even where the workspace's
+ * list missed one. A lane without shards gets none, so its script finds them.
+ */
+export function laneFiles(lane: Lane, files: string[], options: { project?: string; shard?: Shard } = {}): string[] {
+  if (!lane.shards) return []
+  let seconds = fileSeconds(lane, lane.perProject ? options.project : undefined)
+  let tests = testFiles(lane, files)
+  if (options.shard) return splitFiles(tests, options.shard.count, seconds)[options.shard.index - 1] ?? []
+  return [...splitFiles(tests, 1, seconds)[0]!, lane.shards.glob]
 }
 
 /** Decides which lanes are built from the root package scripts and the workspace's files. */
@@ -161,6 +235,10 @@ export interface MatrixEntry {
   name: string
   node: string
   project?: string
+  /** The shard of a split lane, such as `1/2`, which check takes as `--shard`. */
+  shard?: string
+  /** What names the job's diagnostics, unique among the jobs. */
+  artifact: string
   jobMinutes: number
   installMinutes: number
   testMinutes: number
@@ -180,22 +258,40 @@ export function laneMatrix(plans: LanePlan[], options: { nodes: string[]; projec
     .filter((plan) => plan.built)
     .flatMap(({ lane }): MatrixEntry[] => {
       if (lane.perProject) {
-        return options.projects.map((project) => ({
-          lane: lane.name,
-          name: `${lane.name} (${project})`,
-          node: oldest,
-          project,
-          ...minutes(lane.projectLimits?.[project] ?? defaultLimits),
-        }))
+        return options.projects.flatMap((project) => {
+          let job = {
+            lane: lane.name,
+            node: oldest,
+            project,
+            ...minutes(lane.projectLimits?.[project] ?? defaultLimits),
+          }
+          if (!lane.shards) return [{ ...job, name: `${lane.name} (${project})`, artifact: `${lane.name}-${project}` }]
+          let { count } = lane.shards
+          return Array.from({ length: count }, (_, i) => ({
+            ...job,
+            name: `${lane.name} (${project}, shard ${i + 1}/${count})`,
+            shard: `${i + 1}/${count}`,
+            artifact: `${lane.name}-${project}-shard-${i + 1}-of-${count}`,
+          }))
+        })
       }
       if (lane.perNode) {
         return options.nodes.map((node) => ({
           lane: lane.name,
           name: `${lane.name} (Node ${node})`,
           node,
+          artifact: `${lane.name}-${node}`,
           ...minutes(defaultLimits),
         }))
       }
-      return [{ lane: lane.name, name: lane.name, node: oldest, ...minutes(defaultLimits) }]
+      return [
+        {
+          lane: lane.name,
+          name: lane.name,
+          node: oldest,
+          artifact: `${lane.name}-${oldest}`,
+          ...minutes(defaultLimits),
+        },
+      ]
     })
 }

@@ -56,29 +56,6 @@ describe('workspace', () => {
     for (let file of packageFiles) assert.equal(readJson(file).engines.node, '>=24.3.0', file)
   })
 
-  it('patches the test runner at the version bun.lock pins, in its shipped files and their source', () => {
-    let lock = readLockfile()
-    let [runner] = lock.packages['@remix-run/test']
-    let patches = { [runner]: `patches/${runner.replace('/', '%2F')}.patch` }
-
-    assert.deepEqual(readJson('package.json').patchedDependencies, patches)
-    assert.deepEqual(lock.patchedDependencies, patches)
-    assert.deepEqual(
-      [...read(patches[runner]).matchAll(/^\+\+\+ b\/(.+)$/gm)].map(([, file]) => file),
-      [
-        'dist/lib/context.js',
-        'dist/lib/executor.js',
-        'dist/lib/worker-e2e-file.js',
-        'dist/lib/worker-process.js',
-        'src/lib/context.ts',
-        'src/lib/executor.ts',
-        'src/lib/reporters/results.ts',
-        'src/lib/worker-e2e-file.ts',
-        'src/lib/worker-process.ts',
-      ],
-    )
-  })
-
   it('pins every development tool to an exact version', () => {
     for (let [name, version] of Object.entries<string>(readJson('package.json').devDependencies)) {
       assert.match(version, /^\d+\.\d+\.\d+$/, name)

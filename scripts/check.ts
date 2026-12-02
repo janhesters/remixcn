@@ -1,5 +1,5 @@
 // Runs RemixCN's check lanes, or plans them for CI. Run it from the workspace root.
-// Usage: node scripts/check.ts [lane ...] [--project <name>] [--diagnostics <dir>] [--deadline-minutes <n>]
+// Usage: node scripts/check.ts [lane ...] [--project <name>] [--shard <i>/<n>] [--diagnostics <dir>] [--deadline-minutes <n>]
 //        node scripts/check.ts --plan
 import { spawn } from 'node:child_process'
 import type { ChildProcess } from 'node:child_process'
@@ -11,8 +11,18 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 
-import { laneArgs, laneMatrix, lanes, planLanes, readPassCount, supportedNode } from './lanes.ts'
-import type { Lane, LanePlan } from './lanes.ts'
+import {
+  ciProjects,
+  laneArgs,
+  laneFiles,
+  laneMatrix,
+  lanes,
+  parseShard,
+  planLanes,
+  readPassCount,
+  supportedNode,
+} from './lanes.ts'
+import type { Lane, LanePlan, Shard } from './lanes.ts'
 import { waitForExit } from './processes.ts'
 import { listWorkspaceFiles } from './workspace.ts'
 
@@ -32,6 +42,7 @@ let { values: options, positionals: requested } = parseArgs({
   options: {
     plan: { type: 'boolean' },
     project: { type: 'string' },
+    shard: { type: 'string' },
     diagnostics: { type: 'string' },
     'deadline-minutes': { type: 'string' },
   },
@@ -43,7 +54,11 @@ let deadlineMinutes = options['deadline-minutes'] === undefined ? undefined : Nu
 let { scripts = {} } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
   scripts?: Record<string, string>
 }
-let plans = planLanes({ scripts, files: listWorkspaceFiles(root) })
+let workspaceFiles = listWorkspaceFiles(root)
+let plans = planLanes({ scripts, files: workspaceFiles })
+
+/** The shard CI runs, which only a lane with shards takes. */
+let shard: Shard | undefined = options.shard === undefined ? undefined : parseShard(options.shard)
 
 /** The Playwright projects the browser lanes run in, from the workspace's config, or remix test's default. */
 async function readProjects(): Promise<string[]> {
@@ -59,32 +74,83 @@ function notBuilt(plan: LanePlan) {
   return `not built yet, ${plan.reason}`
 }
 
+/** Each CI shard of every built lane that has shards, in each project, with the files it runs. */
+function planShards(projects: string[]) {
+  return plans
+    .filter((plan) => plan.built && plan.lane.shards)
+    .flatMap(({ lane }) =>
+      projects.flatMap((project) =>
+        Array.from({ length: lane.shards!.count }, (_, i) => {
+          let shard = { index: i + 1, count: lane.shards!.count }
+          let files = laneFiles(lane, workspaceFiles, { project, shard })
+          return { lane, project, shard: `${shard.index}/${shard.count}`, files }
+        }),
+      ),
+    )
+}
+
+/** What keeps the plan from listing every CI job: a lane that isn't built, a missing browser, or a shard without files. */
+function planProblems(projects: string[], shardFiles: ReturnType<typeof planShards>): string[] {
+  let unbuilt = plans.filter((plan) => !plan.built).map((plan) => `lane ${plan.lane.name} is ${notBuilt(plan)}`)
+  let missing = ciProjects
+    .filter((project) => !projects.includes(project))
+    .map((project) => `the Playwright config has no ${project} project`)
+  let empty = shardFiles
+    .filter(({ files }) => files.length === 0)
+    .map(({ lane, project, shard }) => `${lane.name} (${project}, shard ${shard}) has no test files`)
+  return [...unbuilt, ...missing, ...empty]
+}
+
 async function writePlan() {
-  let matrix = laneMatrix(plans, {
-    nodes: [supportedNode.oldest, supportedNode.newest],
-    projects: await readProjects(),
-  })
+  let projects = await readProjects()
+  let matrix = laneMatrix(plans, { nodes: [supportedNode.oldest, supportedNode.newest], projects })
+  let shardFiles = planShards(projects)
 
   for (let plan of plans) {
     process.stdout.write(
       `  ${plan.built ? '●' : '○'} ${plan.lane.name}: ${plan.built ? plan.lane.checks : notBuilt(plan)}\n`,
     )
   }
-
-  if (process.env.GITHUB_ACTIONS === 'true') {
-    for (let plan of plans.filter((plan) => !plan.built)) {
-      process.stdout.write(`::notice title=Lane ${plan.lane.name} is not built yet::${plan.reason}\n`)
-    }
+  for (let { lane, project, shard, files } of shardFiles) {
+    process.stdout.write(`  ${lane.name} (${project}, shard ${shard}): ${files.length} files: ${files.join(' ')}\n`)
   }
 
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify(matrix)}\n`)
+  // CI requires one check over every job, so a plan that leaves a job out fails instead of passing on less.
+  let problems = planProblems(projects, shardFiles)
+  for (let problem of problems) process.stderr.write(`The CI plan is incomplete: ${problem}\n`)
+  if (problems.length > 0) process.exitCode = 1
+
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    for (let problem of problems) process.stdout.write(`::error title=The CI plan is incomplete::${problem}\n`)
+  }
+
+  if (process.env.GITHUB_OUTPUT && problems.length === 0) {
+    appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify(matrix)}\n`)
+  }
 
   if (process.env.GITHUB_STEP_SUMMARY) {
     let rows = plans.map(
       (plan) => `| ${plan.lane.name} | ${plan.lane.checks} | ${plan.built ? 'runs' : notBuilt(plan)} |`,
     )
     let table = ['## Check lanes', '', '| Lane | Checks | Status |', '| --- | --- | --- |', ...rows, '']
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${table.join('\n')}\n`)
+    let shardRows = shardFiles.map(
+      ({ lane, project, shard, files }) =>
+        `| ${lane.name} (${project}, shard ${shard}) | ${files.length} | ${files.map((file) => `\`${file}\``).join(', ')} |`,
+    )
+    let shardTable =
+      shardRows.length > 0
+        ? [
+            '## Shards',
+            '',
+            '| Job | Files | Test files, in the order they start |',
+            '| --- | --- | --- |',
+            ...shardRows,
+            '',
+          ]
+        : []
+    let problemList =
+      problems.length > 0 ? ['## Incomplete plan', '', ...problems.map((problem) => `- ${problem}`), ''] : []
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${[...problemList, ...table, ...shardTable].join('\n')}\n`)
   }
 }
 
@@ -183,19 +249,23 @@ function describeDuration(ms: number) {
 async function runLane(lane: Lane): Promise<string | undefined> {
   let project = lane.perProject ? options.project : undefined
   let id = randomUUID()
+  let part = shard ? `-shard-${shard.index}-of-${shard.count}` : ''
   let log = options.diagnostics
-    ? join(options.diagnostics, `${lane.name}${project ? `-${project}` : ''}.log`)
+    ? join(options.diagnostics, `${lane.name}${project ? `-${project}` : ''}${part}.log`)
     : undefined
   if (log) writeFileSync(log, '')
 
-  process.stdout.write(`\n▸ ${lane.name}: ${lane.checks}\n`)
+  let files = laneFiles(lane, workspaceFiles, { project, shard })
+  process.stdout.write(`\n▸ ${lane.name}${shard ? ` (shard ${shard.index}/${shard.count})` : ''}: ${lane.checks}\n`)
+  // A shard without files would run the whole lane, or nothing, so it fails instead.
+  if (shard && files.length === 0) return `shard ${shard.index}/${shard.count} has no test files, so it proves nothing`
 
   let env: NodeJS.ProcessEnv = { ...process.env, [marker]: id }
   if (process.stdout.isTTY && !('NO_COLOR' in env)) env.FORCE_COLOR ??= '1'
   // Tests that keep their own records, such as phase logs, write them next to the lane's log.
   if (options.diagnostics) env.REMIXCN_DIAGNOSTICS = resolve(options.diagnostics)
 
-  let args = laneArgs(lane, project)
+  let args = laneArgs(lane, { project, files })
   // A lane in its own group reads nothing from the terminal, which would stop it there.
   let child = spawn('bun', args, { cwd: root, env, detached: ownGroup, stdio: ['ignore', 'pipe', 'pipe'] })
   running = child
@@ -312,15 +382,36 @@ async function runLanes() {
     return
   }
 
+  let selected = requested.length > 0 ? plans.filter((plan) => requested.includes(plan.lane.name)) : plans
+
+  if (options.shard !== undefined) {
+    let unsplit = selected.filter((plan) => !plan.lane.shards).map((plan) => plan.lane.name)
+    let problem = !shard
+      ? `--shard takes a shard and a count of whole numbers, such as 1/2, not "${options.shard}"`
+      : unsplit.length > 0
+        ? `--shard runs one shard of a split lane, and ${unsplit.join(', ')} has no shards; name the lane, such as e2e`
+        : undefined
+    if (problem) {
+      process.stderr.write(`${problem}\n`)
+      process.exitCode = 1
+      return
+    }
+  }
+
   if (options.diagnostics) mkdirSync(options.diagnostics, { recursive: true })
 
-  let selected = requested.length > 0 ? plans.filter((plan) => requested.includes(plan.lane.name)) : plans
   let results: string[] = []
   let failed = 0
 
   for (let plan of selected) {
     if (!plan.built) {
-      results.push(`  ○ ${plan.lane.name}: ${notBuilt(plan)}`)
+      // A requested shard that can't run proves nothing, so it fails instead of passing as not built.
+      if (shard) {
+        failed++
+        results.push(
+          `  ✗ ${plan.lane.name}: ${notBuilt(plan)}, so shard ${shard.index}/${shard.count} has no test files`,
+        )
+      } else results.push(`  ○ ${plan.lane.name}: ${notBuilt(plan)}`)
       continue
     }
     let problem = await runLane(plan.lane)
@@ -330,7 +421,7 @@ async function runLanes() {
     results.push(problem ? `  ✗ ${plan.lane.name}: ${problem}` : `  ✓ ${plan.lane.name}`)
   }
 
-  let unbuilt = selected.filter((plan) => !plan.built).length
+  let unbuilt = shard ? 0 : selected.filter((plan) => !plan.built).length
   let passed = selected.length - unbuilt - failed
   process.stdout.write(`\n${results.join('\n')}\n\n${passed} passed, ${failed} failed, ${unbuilt} not built yet\n`)
   if (failed > 0) process.exitCode = 1

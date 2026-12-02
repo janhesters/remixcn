@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -17,6 +17,29 @@ const workflowFiles = readdirSync(`${root}/.github/workflows`)
 
 function read(file: string) {
   return readFileSync(`${root}/${file}`, 'utf8')
+}
+
+/** One job of the CI workflow, from its key to the next job. */
+function job(key: string) {
+  let workflow = read('.github/workflows/ci.yml')
+  let start = workflow.indexOf(`\n  ${key}:\n`)
+  assert.ok(start >= 0, `job ${key}`)
+  let rest = workflow.slice(start + 1)
+  let end = rest.slice(1).search(/^ {2}\S/m)
+  return end === -1 ? rest : rest.slice(0, end + 1)
+}
+
+/** Runs the CI job's script, as GitHub runs it in bash, with the results of the plan and the lane matrix. */
+function gate(plan: string, lanes: string) {
+  let script = /^ {8}run: \|\n((?: {10}.*\n)+)/m
+    .exec(job('ci'))![1]!
+    .split('\n')
+    .map((line) => line.slice(10))
+    .join('\n')
+  return spawnSync('bash', ['-e', '-c', script], {
+    env: { ...process.env, PLAN: plan, LANES: lanes },
+    encoding: 'utf8',
+  })
 }
 
 function lines(pattern: RegExp) {
@@ -68,6 +91,53 @@ describe('CI', () => {
       lane,
       /- name: Run the lane\n(?: {8}.+\n)*? {8}run: bun run check .*\$\{DEADLINE:\+--deadline-minutes "\$DEADLINE"\}/,
     )
+  })
+
+  it("passes check a shard's place, and names each job's diagnostics with its shard", () => {
+    let lane = job('lane')
+
+    assert.match(lane, /^ {4}env:\n(?: {6}.+\n)* {6}SHARD: \$\{\{ matrix\.shard \}\}$/m)
+    assert.match(lane, /- name: Run the lane\n(?: {8}.+\n)*? {8}run: bun run check .*\$\{SHARD:\+--shard "\$SHARD"\}/)
+    assert.match(lane, /^ {10}name: diagnostics-\$\{\{ matrix\.artifact \}\}$/m)
+    assert.match(lane, /^ {6}fail-fast: false$/m)
+  })
+
+  it('runs every lane job, the e2e shards too, in one matrix after the plan, and nothing else but the CI job', () => {
+    let workflow = read('.github/workflows/ci.yml')
+
+    assert.deepEqual(
+      [...workflow.slice(workflow.indexOf('\njobs:\n')).matchAll(/^ {2}([\w-]+):$/gm)].map(([, key]) => key),
+      ['plan', 'lane', 'ci'],
+    )
+    assert.match(job('lane'), /^ {8}include: \$\{\{ fromJSON\(needs\.plan\.outputs\.matrix\) \}\}$/m)
+  })
+
+  it('reports one check named CI that waits for the plan and the whole lane matrix, whatever they end with', () => {
+    let ci = job('ci')
+
+    assert.match(ci, /^ {4}name: CI$/m)
+    assert.match(ci, /^ {4}needs: \[plan, lane\]$/m)
+    assert.match(ci, /^ {4}if: \$\{\{ always\(\) \}\}$/m)
+    assert.ok(ci.includes('PLAN: ${{ needs.plan.result }}\n'))
+    assert.ok(ci.includes('LANES: ${{ needs.lane.result }}\n'))
+  })
+
+  it('passes CI only when the plan and every lane job succeeded', () => {
+    assert.equal(gate('success', 'success').status, 0)
+    let cases = [
+      ['failure', 'skipped', 'a failed plan, which skips the lanes'],
+      ['cancelled', 'skipped', 'a canceled plan'],
+      ['skipped', 'skipped', 'a skipped plan'],
+      ['success', 'failure', 'a failed lane job, such as one shard'],
+      ['success', 'cancelled', 'a canceled lane job'],
+      ['success', 'skipped', 'skipped lane jobs'],
+      ['success', '', 'a missing result'],
+    ]
+    for (let [planResult, lanesResult, what] of cases) {
+      let { status, stdout } = gate(planResult!, lanesResult!)
+      assert.notEqual(status, 0, what)
+      assert.ok(stdout.includes(`The plan ended with: ${planResult}. The lane jobs ended with: ${lanesResult}.`), what)
+    }
   })
 
   it("skips Ubuntu's us-west-2 mirror before every browser install, keeping APT's other sources and signatures", () => {
