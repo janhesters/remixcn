@@ -1,11 +1,11 @@
-// The site's pages, keys, theme, header, sidebar and narrow layout, on the
-// static build as GitHub Pages serves it. test/site-content.test.e2e.ts drives
-// the examples, the component pages and the home page; test/site.ts holds
-// what both share.
+// The site's chrome, keys, theme, header, sidebar and narrow layout, on the
+// static build as GitHub Pages serves it. test/site-pages.test.e2e.ts loads
+// and reflows every page, test/site-content.test.e2e.ts drives the examples,
+// the component pages and the home page, and test/site.ts holds what they
+// share.
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { pages } from '../apps/docs/app/pages.ts'
 import { href } from '../apps/docs/app/site.ts'
 import {
   button,
@@ -24,21 +24,6 @@ import type { Page } from './site.ts'
 useSiteBuild()
 
 describe('the static site', () => {
-  for (let page of pages) {
-    let url = href(page.path)
-
-    it(`loads ${url} directly, with every module it asks for`, async (t) => {
-      let opened = await open(t, url)
-
-      assert.equal(await heading(opened.page).textContent(), page.title)
-      assert.deepEqual(opened.problems, [])
-      if (page.path !== '') {
-        let current = opened.page.locator('#docs-navigation [aria-current="page"]')
-        assert.equal(await current.getAttribute('href'), url)
-      }
-    })
-  }
-
   it('redirects a page without its slash, and shows the not-found page with the chrome for a missing one', async (t) => {
     let { page, problems } = await open(t, '/docs/components/button')
     assert.equal(new URL(page.url()).pathname, button)
@@ -577,18 +562,4 @@ describe('the narrow layout', () => {
       assert.notEqual(ring.color, ring.background)
     }
   })
-
-  for (let page of pages) {
-    let url = href(page.path)
-
-    it(`reflows ${url} to 320px without scrolling sideways, also with text at 200%`, async (t) => {
-      let opened = await open(t, url, { width: 320 })
-
-      for (let fontSize of ['', '32px']) {
-        await opened.page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
-        let width = await opened.page.evaluate(() => document.documentElement.scrollWidth)
-        assert.equal(width, 320, `${url} at ${fontSize || 'the default size'}`)
-      }
-    })
-  }
 })
