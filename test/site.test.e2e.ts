@@ -482,6 +482,102 @@ describe('the narrow layout', () => {
     })
   }
 
+  // The reading metrics of shadcn/ui's Base UI docs, measured on its Introduction, Installation and Dialog pages (#184).
+  const reading = {
+    1280: { column: 640, gutter: undefined, lead: [16, 24], body: [16, 24], h2: [18.75, 26.25] },
+    390: { column: 342, gutter: 24, lead: [16.8, 25.2], body: [18.9, 33.075], h2: [23.625, 33.075] },
+  } as const
+
+  for (let path of ['docs/', 'docs/installation/', 'docs/components/dialog/']) {
+    for (let [width, expected] of Object.entries(reading)) {
+      it(`reads ${href(path)} at the reference's sizes and spacing at ${width}px`, async (t) => {
+        let { page } = await open(t, href(path), { width: Number(width) })
+
+        let measured = await page.evaluate(() => {
+          let size = (element: Element | null) => {
+            let style = getComputedStyle(element!)
+            return [parseFloat(style.fontSize), parseFloat(style.lineHeight)]
+          }
+          let content = document.querySelector('[data-docs-content]')!
+          let h1 = document.querySelector('main h1')!
+          let h2 = content.querySelector(':scope > section > h2')!
+          let code = content.querySelector(':scope > section > :is(p, ul, ol) code')
+          let link = document.querySelector('[data-docs-toc] a')!
+          let box = content.getBoundingClientRect()
+          return {
+            column: box.width,
+            gutter: box.left,
+            h1: [...size(h1), getComputedStyle(h1).fontWeight, getComputedStyle(h1).letterSpacing],
+            lead: size(document.querySelector('main header > p')),
+            body: size(content.querySelector(':scope > section > p')),
+            h2: size(h2),
+            h2Rule: getComputedStyle(h2).borderBlockEndStyle,
+            codeWeight: code && getComputedStyle(code).fontWeight,
+            outline: parseFloat(getComputedStyle(link).fontSize),
+          }
+        })
+        let near = (actual: readonly number[], wanted: readonly number[], what: string) =>
+          wanted.forEach((value, index) =>
+            assert.ok(Math.abs(actual[index]! - value) < 0.05, `${what}: ${actual} instead of ${wanted}`),
+          )
+
+        assert.equal(Math.round(measured.column), expected.column)
+        if (expected.gutter !== undefined) assert.equal(Math.round(measured.gutter), expected.gutter)
+        assert.deepEqual(measured.h1, [30, 36, '600', '-0.75px'])
+        near(measured.lead, expected.lead, 'the description')
+        near(measured.body, expected.body, 'the body text')
+        near(measured.h2, expected.h2, 'a section heading')
+        assert.equal(measured.h2Rule, 'none')
+        if (measured.codeWeight !== null) assert.equal(measured.codeWeight, '400')
+        near([measured.outline], [12.8], 'the outline text')
+      })
+    }
+  }
+
+  it('keeps a long command in its own pane and the focus ring visible in both themes at 320px with text at 200%', async (t) => {
+    let { page } = await open(t, href('docs/installation/'), { width: 320 })
+    await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+
+    let panes = await page.locator('[data-docs-content] pre').evaluateAll((elements) =>
+      elements.map((element) => ({
+        scrolls: element.scrollWidth > element.clientWidth,
+        right: element.getBoundingClientRect().right,
+      })),
+    )
+    assert.ok(
+      panes.some((pane) => pane.scrolls),
+      'a long line scrolls inside its pane',
+    )
+    assert.ok(
+      panes.every((pane) => pane.right <= 320),
+      'every pane fits the window',
+    )
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+
+    for (let colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme })
+      await page.locator('#main-content').focus()
+      for (let press = 0; press < 10; press++) {
+        await page.keyboard.press('Tab')
+        if (await page.locator('[data-docs-content] :focus').count()) break
+      }
+      let ring = await page.locator(':focus').evaluate((element) => {
+        let style = getComputedStyle(element)
+        return {
+          inContent: element.closest('[data-docs-content]') !== null,
+          visible: element.matches(':focus-visible') && style.outlineStyle !== 'none' && style.outlineWidth === '2px',
+          color: style.outlineColor,
+          background: getComputedStyle(document.body).backgroundColor,
+        }
+      })
+      assert.ok(
+        ring.inContent && ring.visible,
+        `the first control in the content shows its focus ring in ${colorScheme}`,
+      )
+      assert.notEqual(ring.color, ring.background)
+    }
+  })
+
   for (let page of pages) {
     let url = href(page.path)
 

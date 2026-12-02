@@ -10,7 +10,8 @@
 // in both themes, Dialog scrolled halfway with the header still on top, and
 // the narrow Menu open, also without JavaScript, then the previous and next
 // links at the top and the end of a middle, the first and the last page, on a
-// wide and a narrow screen in both themes. It builds
+// wide and a narrow screen in both themes, and the installation page at 320px
+// with text at 200% and focus in its content in both themes. It builds
 // the site into dist/site first and reads it back as GitHub Pages would serve
 // it. Run `bun run capture:site`.
 import { mkdirSync } from 'node:fs'
@@ -66,6 +67,16 @@ async function scrollHalfway(page: Page) {
 /** Scrolls to the end of the page, where the article's named links to the previous and next pages sit. */
 async function scrollToEnd(page: Page) {
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+}
+
+/** Moves keyboard focus to the first control in the page's content, past the title's links, as Tab after the skip link does. */
+async function focusContent(page: Page) {
+  await page.locator('#main-content').focus()
+  for (let press = 0; press < 10; press++) {
+    await page.keyboard.press('Tab')
+    if (await page.locator('[data-docs-content] :focus').count()) break
+  }
+  await page.locator(':focus').scrollIntoViewIfNeeded()
 }
 
 /** Opens the search with its button, or with / on a narrow screen, which hides the button, and types into it. */
@@ -320,6 +331,15 @@ const shots: Shot[] = [
     colorScheme: 'dark',
     prepare: scrollTo('#components-json'),
   },
+  ...(['light', 'dark'] as const).map((colorScheme) => ({
+    name: `installation-320-text-200-focus-${colorScheme}`,
+    path: href('docs/installation/'),
+    width: 320,
+    height: 640,
+    colorScheme,
+    fontSize: '32px',
+    prepare: focusContent,
+  })),
   { name: 'theming-desktop-light', path: href('docs/theming/'), width: desktop, colorScheme: 'light' },
   { name: 'remix-components-narrow-light', path: href('docs/remix-components/'), width: narrow, colorScheme: 'light' },
   { name: 'browser-support-desktop-dark', path: href('docs/browser-support/'), width: desktop, colorScheme: 'dark' },
