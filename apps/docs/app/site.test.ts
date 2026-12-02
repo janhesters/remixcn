@@ -2,7 +2,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { seoPhrase as approvedPhrase } from '../../../scripts/contracts.ts'
-import { basePath, canonicalUrl, homepage, href, pageTitle, seoPhrase, siteTitle } from './site.ts'
+import { basePath, canonicalUrl, homepage, href, markdownHref, pageTitle, seoPhrase, siteTitle } from './site.ts'
 
 describe('the site identity', () => {
   it('keeps the approved phrase (C-976) and serves the site at the root of remixcn.com (R-1202)', () => {
@@ -36,5 +36,18 @@ describe('href', () => {
   it('makes canonical URLs on the approved homepage', () => {
     assert.equal(canonicalUrl(''), 'https://remixcn.com/')
     assert.equal(canonicalUrl('docs/cli/'), 'https://remixcn.com/docs/cli/')
+  })
+})
+
+describe('markdownHref', () => {
+  it("names an article's Markdown file after its path without the slash, as shadcn/ui's site does", () => {
+    assert.equal(markdownHref('docs/components/button/'), '/docs/components/button.md')
+    assert.equal(markdownHref('docs/'), '/docs.md')
+  })
+
+  it('refuses the home page, a fragment and a path that is no page path', () => {
+    assert.throws(() => markdownHref(''), /home page/)
+    assert.throws(() => markdownHref('docs/#install'), /fragment/)
+    assert.throws(() => markdownHref('docs'), /end in a slash/)
   })
 })

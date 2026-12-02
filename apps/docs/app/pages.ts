@@ -108,8 +108,11 @@ export function crumbsFor(path: string): Crumb[] {
     })
 }
 
-/** The URLs of the pages that read in sequence: every docs page, without home. */
-const articles = new Set(pages.filter((page) => !page.landing).map((page) => href(page.path)))
+/** The docs articles: every page but a landing page, such as home. Each reads in sequence and has a Markdown file. */
+export const articles: DocsPage[] = pages.filter((page) => !page.landing)
+
+/** The URLs of the pages that read in sequence. */
+const articleUrls = new Set(articles.map((page) => href(page.path)))
 
 export interface Neighbors {
   previous?: NavItem
@@ -122,7 +125,7 @@ export interface Neighbors {
  * repeats an earlier URL, or that has no published page, takes no place in
  * the sequence, and a page outside it, such as home, has no neighbors.
  */
-export function neighborsFor(url: string, groups: NavGroup[] = navigation, published = articles): Neighbors {
+export function neighborsFor(url: string, groups: NavGroup[] = navigation, published = articleUrls): Neighbors {
   let sequence = groups
     .flatMap((group) => group.items)
     .filter(

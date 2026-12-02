@@ -1,0 +1,195 @@
+import * as assert from 'remix/assert'
+import { describe, it } from 'remix/test'
+
+import { findElement, parseHtml, textContent } from './html.ts'
+import type { ElementNode } from './html.ts'
+import { articleMarkdown, fenceInfo } from './markdown.ts'
+import { articles } from './pages.ts'
+import { createDocsSite } from './router.tsx'
+import { canonicalUrl, href, markdownHref } from './site.ts'
+
+const info = {
+  title: 'Field',
+  description: 'Labels, hints and errors.',
+  url: 'https://remixcn.com/docs/components/field/',
+}
+
+const page = `<!doctype html><html><head><title>X</title><script>let a = '<h2 id="no">'</script></head><body>
+<header data-docs-header=""><a href="/">RemixCN</a></header>
+<main id="main-content"><div data-docs-page="">
+  <header><nav aria-label="breadcrumb"><a href="/docs/">Docs</a></nav>
+    <div data-docs-title-row=""><h1>Field &amp; Form</h1><div data-docs-title-actions=""><button>Copy Page</button><a href="/docs/x/" rel="next">Next</a></div></div>
+    <p>Labels, hints &lt;and&gt; errors.</p></header>
+  <nav data-docs-toc=""><p>On this page</p><a href="#usage">Usage</a></nav>
+  <div data-docs-content="">
+    <section aria-labelledby="usage"><h2 id="usage">Usage</h2>
+      <p>Wrap a <code>Field</code> around a <strong>control</strong>, as <a href="../installation/#manual">Copy by hand</a> and <a href="#api">the API</a> say. Use *stars* and [brackets].</p>
+      <ol><li>One <code>a\`b</code></li><li>Two<ul><li>Nested</li></ul></li></ol>
+      <div data-slot="code-block"><div data-slot="code-block-header"><div data-slot="code-block-title">Usage</div><button>Copy</button><span role="status"></span></div><pre><code>import { Field } from './field.tsx'
+
+&lt;Field /&gt; \`\`\`</code></pre></div>
+    </section>
+    <section aria-labelledby="examples"><h2 id="examples">Examples</h2>
+      <section data-docs-example="FieldDemo"><h3 id="example-demo">Demo</h3>
+        <p>A field with a hint.</p>
+        <div data-docs-preview=""><div data-docs-canvas="" inert><label>Email</label><input></div><p>This example runs with JavaScript.</p></div>
+      </section>
+    </section>
+    <section aria-labelledby="api"><h2 id="api">API reference</h2><h3 id="api-field"><code>Field</code></h3>
+      <div data-slot="table-container" role="region"><table><thead><tr><th scope="col">Prop</th><th scope="col">Description</th></tr></thead>
+      <tbody><tr><td><code>orientation?</code></td><td>Stacks <code>a | b</code> or<br>lines up.</td></tr></tbody></table></div>
+    </section>
+    <div role="tabpanel" hidden><p>Hidden panel text</p></div>
+    <section aria-labelledby="credits" data-docs-unsearched=""><h2 id="credits">Source and credits</h2><p>Ported from <a href="https://github.com/shadcn-ui/ui">shadcn/ui</a>.</p></section>
+  </div>
+  <nav aria-label="Previous and next pages" data-docs-pager=""><a href="/docs/x/">Next: X</a></nav>
+</div></main>
+<footer data-docs-footer=""><p>RemixCN is MIT licensed.</p></footer>
+</body></html>`
+
+describe('articleMarkdown', () => {
+  it("writes an article's title, summary, headings, text, lists, tables and code, without the chrome, live examples or hidden text", () => {
+    assert.equal(
+      articleMarkdown(page, info),
+      `---
+title: "Field"
+description: "Labels, hints and errors."
+url: "https://remixcn.com/docs/components/field/"
+---
+
+# Field & Form
+
+Labels, hints \\<and> errors.
+
+## Usage
+
+Wrap a \`Field\` around a **control**, as [Copy by hand](https://remixcn.com/docs/components/installation/#manual) and [the API](https://remixcn.com/docs/components/field/#api) say. Use \\*stars\\* and \\[brackets\\].
+
+1. One \`\`a\`b\`\`
+2. Two
+   - Nested
+
+\`\`\`\`tsx title="Usage"
+import { Field } from './field.tsx'
+
+<Field /> \`\`\`
+\`\`\`\`
+
+## Examples
+
+### Demo
+
+A field with a hint.
+
+## API reference
+
+### \`Field\`
+
+| Prop | Description |
+| --- | --- |
+| \`orientation?\` | Stacks \`a \\| b\` or lines up. |
+
+## Source and credits
+
+Ported from [shadcn/ui](https://github.com/shadcn-ui/ui).
+`,
+    )
+  })
+
+  it("keeps an example's source and drops the View Code toggle that shows it", () => {
+    let markdown = articleMarkdown(
+      `<div data-docs-page=""><section data-docs-example="FieldDemo"><h3 id="example-demo">Demo</h3>
+        <details data-docs-code=""><summary data-docs-code-toggle=""><pre aria-hidden="true">export function</pre><span><span>View Code</span><span>Hide Code</span><span> for FieldDemo</span></span></summary>
+        <div data-slot="code-block"><div data-slot="code-block-header"><div data-slot="code-block-title">FieldDemo</div></div><pre><code>export function FieldDemo() {}</code></pre></div></details>
+      </section></div>`,
+      info,
+    )
+    assert.ok(
+      markdown.endsWith('### Demo\n\n```tsx title="FieldDemo"\nexport function FieldDemo() {}\n```\n'),
+      markdown,
+    )
+  })
+
+  it('writes only the front matter for a page without an article, such as the home page', () => {
+    assert.equal(
+      articleMarkdown('<main><div data-docs-landing=""><h1>RemixCN</h1></div></main>', info),
+      `---
+title: "Field"
+description: "Labels, hints and errors."
+url: "https://remixcn.com/docs/components/field/"
+---
+`,
+    )
+  })
+
+  it('keeps a line break inside a paragraph as a hard break, and drops one that ends it', () => {
+    let markdown = articleMarkdown('<div data-docs-page=""><p>Last<br>line<br></p><p>Ends in \\</p></div>', info)
+    assert.ok(markdown.endsWith('\n\nLast\\\nline\n\nEnds in \\\\\n'), markdown)
+  })
+
+  it('escapes text that would start a heading, a list or a quote', () => {
+    let markdown = articleMarkdown('<div data-docs-page=""><p># 1</p><p>- no</p><p>2. no</p><p>&gt; no</p></div>', info)
+    assert.ok(markdown.endsWith('\\# 1\n\n\\- no\n\n2\\. no\n\n\\> no\n'), markdown)
+  })
+})
+
+describe('fenceInfo', () => {
+  it("names a code block's language from its title, and keeps the title", () => {
+    assert.equal(fenceInfo('Terminal'), 'bash')
+    assert.equal(fenceInfo('components.json'), 'json title="components.json"')
+    assert.equal(fenceInfo('Claude Code: .mcp.json'), 'json title="Claude Code: .mcp.json"')
+    assert.equal(fenceInfo('app/assets.ts'), 'ts title="app/assets.ts"')
+    assert.equal(fenceInfo('ButtonWithIcons'), 'tsx title="ButtonWithIcons"')
+    assert.equal(fenceInfo('remixcn --help'), 'text title="remixcn --help"')
+  })
+})
+
+describe('the Markdown files', () => {
+  it('serves each article as Markdown beside its page, and no file for an unknown path', async () => {
+    let site = await createDocsSite()
+    let get = (url: string) => site.fetch(new Request(new URL(url, 'http://localhost')))
+    try {
+      assert.ok(site.files.includes(markdownHref('docs/components/button/')))
+      assert.equal(site.files.filter((url) => url.endsWith('.md')).length, articles.length)
+
+      let response = await get('/docs/components/button.md')
+      assert.equal(response.status, 200)
+      assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8')
+      let button = await response.text()
+      assert.ok(button.startsWith('---\ntitle: "Button"\n'))
+      assert.ok(button.includes(`url: "${canonicalUrl('docs/components/button/')}"`))
+      assert.ok(button.includes('\n# Button\n'))
+      assert.ok(button.includes('\n```bash\nnpx remixcn add button\n```\n'))
+      assert.ok(button.includes('\n| Prop | Type | Description |\n| --- | --- | --- |\n'))
+      assert.ok(button.includes(`(${canonicalUrl('docs/installation/#manual')})`))
+      assert.ok(!button.includes('Copy Page') && !button.includes('Next:') && !button.includes('On this page'))
+
+      let installation = await (await get(markdownHref('docs/installation/'))).text()
+      let headings = installation.match(/^#{1,6} .*/gm) ?? []
+      let article = findElement(parseHtml(await (await get(href('docs/installation/'))).text()), (element) =>
+        element.attributes.has('data-docs-page'),
+      )!
+      let htmlHeadings: string[] = []
+      let collect = (element: ElementNode) => {
+        for (let child of element.children) {
+          if (child.type !== 'element') continue
+          let level = /^h([1-6])$/.exec(child.name)?.[1]
+          if (level) htmlHeadings.push(`${'#'.repeat(Number(level))} ${textContent(child).trim()}`)
+          else collect(child)
+        }
+      }
+      collect(article)
+      assert.ok(htmlHeadings.length > 5)
+      assert.deepEqual(
+        headings.map((heading) => heading.replace(/`/g, '')),
+        htmlHeadings,
+      )
+
+      assert.equal((await get('/docs/components/not-a-component.md')).status, 404)
+      assert.equal((await get('/docs/components/button/index.md')).status, 404)
+      assert.equal((await get('/index.md')).status, 404)
+    } finally {
+      await site.close()
+    }
+  })
+})

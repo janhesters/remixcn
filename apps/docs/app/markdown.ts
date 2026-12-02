@@ -1,0 +1,339 @@
+// Each docs article as Markdown, after shadcn/ui's `.md` pages: the file
+// View as Markdown opens and Copy Page copies. It's read from the HTML the
+// site renders for the article, so it says what the page says: the title and
+// summary, the headings in order, text, lists, links, tables and code, each
+// code block as a fence. The chrome, the outline, the title's actions, the
+// page links, live examples and hidden text stay out. Every link resolves
+// against the article's public URL, so the file reads the same wherever it's
+// pasted.
+import { findElement, parseHtml, textContent } from './html.ts'
+import type { ElementNode, HtmlNode } from './html.ts'
+
+export interface ArticleInfo {
+  title: string
+  description: string
+  /** The article's public URL, which its front matter names and its links resolve against. */
+  url: string
+}
+
+const inlineElements = new Set([
+  'a',
+  'abbr',
+  'b',
+  'bdi',
+  'bdo',
+  'br',
+  'cite',
+  'code',
+  'data',
+  'del',
+  'dfn',
+  'em',
+  'i',
+  'ins',
+  'kbd',
+  'label',
+  'mark',
+  'q',
+  's',
+  'samp',
+  'small',
+  'span',
+  'strong',
+  'sub',
+  'sup',
+  'time',
+  'u',
+  'var',
+])
+const skippedElements = new Set([
+  'nav',
+  'button',
+  'summary',
+  'svg',
+  'template',
+  'script',
+  'style',
+  'textarea',
+  'title',
+  'input',
+  'select',
+  'img',
+  'iframe',
+  'object',
+  'video',
+  'audio',
+  'canvas',
+])
+
+/** Parts that aren't the article's text: navigation, controls, live examples, the title's actions and hidden text. */
+function skipped(element: ElementNode) {
+  let { name, attributes } = element
+  return (
+    skippedElements.has(name) ||
+    attributes.has('hidden') ||
+    attributes.has('inert') ||
+    attributes.get('aria-hidden') === 'true' ||
+    attributes.get('role') === 'status' ||
+    attributes.has('data-docs-preview') ||
+    attributes.has('data-docs-title-actions')
+  )
+}
+
+const isElement = (node: HtmlNode): node is ElementNode => node.type === 'element'
+
+function isInline(node: HtmlNode): boolean {
+  return node.type === 'text' || (inlineElements.has(node.name) && node.children.every(isInline))
+}
+
+/** Backslash-escapes what Markdown would read as markup in plain text. */
+function escapeText(text: string) {
+  return text
+    .replace(/[\\`*[\]<]/g, '\\$&')
+    .replace(/(^|[^\p{L}\p{N}])_|_(?=[^\p{L}\p{N}]|$)/gu, (match) => match.replace('_', '\\_'))
+    .replace(/&(?=#?\w+;)/g, '\\&')
+}
+
+/** Escapes what would start a block at the beginning of a paragraph's line, such as a heading or a list. */
+function escapeLineStart(text: string) {
+  return text.replace(/^(#{1,6}(?=\s|$)|>|[-+*](?=\s)|=+\s*$)/, '\\$1').replace(/^(\d+)([.)])(?=\s)/, '$1\\$2')
+}
+
+/** A code span that holds any run of backticks. */
+function codeSpan(code: string) {
+  let longest = Math.max(0, ...[...code.matchAll(/`+/g)].map((run) => run[0].length))
+  let fence = '`'.repeat(longest + 1)
+  let padded = /^`|`$/.test(code) || (/^ .*[^ ].* $/.test(code) && code.length > 2) ? ` ${code} ` : code
+  return `${fence}${padded}${fence}`
+}
+
+/** A fenced code block that holds any run of backticks, with its language and title as the info string. */
+function codeFence(code: string, info: string) {
+  let longest = Math.max(2, ...[...code.matchAll(/`+/g)].map((run) => run[0].length))
+  let fence = '`'.repeat(longest + 1)
+  return `${fence}${info}\n${code.replace(/\n$/, '')}\n${fence}`
+}
+
+const languages: Array<[RegExp, string]> = [
+  [/\.json\b/i, 'json'],
+  [/\.tsx$/i, 'tsx'],
+  [/\.ts$/i, 'ts'],
+  [/\.css$/i, 'css'],
+  [/\.html?$/i, 'html'],
+  [/\.toml$/i, 'toml'],
+  [/\.ya?ml$/i, 'yaml'],
+  [/\.md$/i, 'md'],
+  // An example's export, such as ButtonWithIcons, and a usage snippet.
+  [/^[A-Z][A-Za-z0-9]*$/, 'tsx'],
+]
+
+/**
+ * The info string of a code block's fence, from its title: a terminal is
+ * bash, a file its extension's language, an example's export or a usage
+ * snippet TSX, and anything else, such as a command's output, text. The
+ * title follows, but for a terminal, whose title says nothing more.
+ */
+export function fenceInfo(title: string): string {
+  if (/^terminal$/i.test(title)) return 'bash'
+  let language = languages.find(([pattern]) => pattern.test(title))?.[1] ?? 'text'
+  return title === '' ? language : `${language} title=${JSON.stringify(title)}`
+}
+
+interface Context {
+  base: URL
+  /** Inside a table cell, where text stays on one line and `|` is escaped. */
+  cell?: boolean
+}
+
+function resolveLink(href: string, base: URL) {
+  try {
+    return new URL(href, base).href.replace(/[()\s]/g, (character) => encodeURIComponent(character))
+  } catch {
+    return href
+  }
+}
+
+function renderInline(nodes: HtmlNode[], context: Context): string {
+  let out = ''
+  for (let node of nodes) {
+    if (node.type === 'text') {
+      out += escapeText(node.text.replace(/\s+/g, ' '))
+      continue
+    }
+    if (skipped(node)) continue
+
+    switch (node.name) {
+      case 'br':
+        out += context.cell ? ' ' : '\\\n'
+        break
+      case 'code':
+      case 'kbd':
+      case 'samp': {
+        let code = textContent(node).replace(/\s+/g, ' ')
+        if (code.trim() !== '') out += codeSpan(code)
+        break
+      }
+      case 'strong':
+      case 'b':
+        out += wrap(renderInline(node.children, context), '**')
+        break
+      case 'em':
+      case 'i':
+        out += wrap(renderInline(node.children, context), '_')
+        break
+      case 'a': {
+        let label = renderInline(node.children, context).replace(/\s+/g, ' ').trim()
+        let target = node.attributes.get('href')
+        if (label === '') break
+        out += target === undefined ? label : `[${label}](${resolveLink(target, context.base)})`
+        break
+      }
+      default:
+        out += renderInline(node.children, context)
+    }
+  }
+  return out
+}
+
+/** Wraps text in a delimiter, keeping the spaces around it outside, so the delimiter still counts. */
+function wrap(text: string, delimiter: string) {
+  let match = /^(\s*)([\s\S]*?)(\s*)$/.exec(text)!
+  return match[2] === '' ? text : `${match[1]}${delimiter}${match[2]}${delimiter}${match[3]}`
+}
+
+function paragraph(nodes: HtmlNode[], context: Context) {
+  let text = renderInline(nodes, context)
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ ?\\\n ?/g, '\\\n')
+    .replace(/^(\\\n)+|(\\\n)+$/g, '')
+    .trim()
+  return text === '' ? [] : [escapeLineStart(text)]
+}
+
+function codeBlock(element: ElementNode) {
+  let title = findElement(element, (child) => child.attributes.get('data-slot') === 'code-block-title')
+  let code = findElement(element, (child) => child.name === 'code') ?? element
+  return codeFence(textContent(code), fenceInfo(title ? textContent(title).trim() : ''))
+}
+
+function list(element: ElementNode, context: Context) {
+  let ordered = element.name === 'ol'
+  let start = Number(element.attributes.get('start') ?? 1)
+  let items = element.children.filter(isElement).filter((child) => child.name === 'li' && !skipped(child))
+  let rendered = items.map((item, index) => {
+    let marker = ordered ? `${start + index}. ` : '- '
+    // A nested list follows its item's text on the next line; other blocks leave a blank line.
+    let text = renderBlocks(item.children, context).reduce(
+      (joined, block, at) => (at === 0 ? block : `${joined}${/^(-|\d+\.) /.test(block) ? '\n' : '\n\n'}${block}`),
+      '',
+    )
+    let indent = ' '.repeat(marker.length)
+    return `${marker}${text.replace(/\n(?=.)/g, `\n${indent}`)}`.trimEnd()
+  })
+  let loose = rendered.some((item) => item.includes('\n\n'))
+  return rendered.length === 0 ? [] : [rendered.join(loose ? '\n\n' : '\n')]
+}
+
+function table(element: ElementNode, context: Context) {
+  let rows: ElementNode[] = []
+  let collect = (node: ElementNode) => {
+    for (let child of node.children.filter(isElement)) {
+      if (skipped(child)) continue
+      if (child.name === 'tr') rows.push(child)
+      else if (child.name !== 'table') collect(child)
+    }
+  }
+  collect(element)
+  if (rows.length === 0) return []
+
+  let cells = rows.map((row) =>
+    row.children
+      .filter(isElement)
+      .filter((cell) => cell.name === 'th' || cell.name === 'td')
+      .map((cell) =>
+        renderInline(cell.children, { ...context, cell: true })
+          .replace(/\s+/g, ' ')
+          .trim()
+          .replace(/\|/g, '\\|'),
+      ),
+  )
+  let headed = rows[0]!.children.filter(isElement).every((cell) => cell.name === 'th')
+  let [header = [], ...body] = headed ? cells : [cells[0]!.map(() => ''), ...cells]
+  let width = Math.max(...cells.map((row) => row.length))
+  let line = (row: string[]) => `| ${Array.from({ length: width }, (_, index) => row[index] ?? '').join(' | ')} |`
+  return [[line(header), line(Array(width).fill('---')), ...body.map(line)].join('\n')]
+}
+
+function element(node: ElementNode, context: Context): string[] {
+  if (skipped(node)) return []
+  if (node.attributes.get('data-slot') === 'code-block') return [codeBlock(node)]
+
+  let heading = /^h([1-6])$/.exec(node.name)
+  if (heading) {
+    let text = renderInline(node.children, context).replace(/\s+/g, ' ').trim()
+    return text === '' ? [] : [`${'#'.repeat(Number(heading[1]))} ${text}`]
+  }
+
+  switch (node.name) {
+    case 'p':
+    case 'dt':
+    case 'dd':
+    case 'figcaption':
+      return paragraph(node.children, context)
+    case 'pre':
+      return [codeFence(textContent(node), '')]
+    case 'ul':
+    case 'ol':
+      return list(node, context)
+    case 'table':
+      return table(node, context)
+    case 'hr':
+      return ['---']
+    case 'blockquote':
+      return renderBlocks(node.children, context).map((block) => block.replace(/^/gm, '> ').replace(/^> $/gm, '>'))
+    default:
+      return renderBlocks(node.children, context)
+  }
+}
+
+/** The blocks of a run of nodes: each run of inline content becomes a paragraph, and each block element its own blocks. */
+function renderBlocks(nodes: HtmlNode[], context: Context): string[] {
+  let blocks: string[] = []
+  let run: HtmlNode[] = []
+  let flush = () => {
+    blocks.push(...paragraph(run, context))
+    run = []
+  }
+  for (let node of nodes) {
+    if (isInline(node)) {
+      run.push(node)
+      continue
+    }
+    flush()
+    blocks.push(...element(node as ElementNode, context))
+  }
+  flush()
+  return blocks
+}
+
+/** A YAML value on one line: a JSON string is a valid double-quoted YAML scalar. */
+const yaml = (text: string) => JSON.stringify(text.replace(/\s+/g, ' ').trim())
+
+/**
+ * The Markdown of an article the site rendered: front matter with its title,
+ * description and URL, then the article under `data-docs-page`, from its
+ * title and summary to its last section. A page without an article renders
+ * only its front matter.
+ */
+export function articleMarkdown(html: string, info: ArticleInfo): string {
+  let page = findElement(parseHtml(html), (element) => element.attributes.has('data-docs-page'))
+  let body = page ? renderBlocks(page.children, { base: new URL(info.url) }) : []
+  let front = [
+    '---',
+    `title: ${yaml(info.title)}`,
+    `description: ${yaml(info.description)}`,
+    `url: ${yaml(info.url)}`,
+    '---',
+  ]
+  return `${[front.join('\n'), ...body].join('\n\n')}\n`
+}

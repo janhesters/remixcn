@@ -25,6 +25,17 @@ export function href(path = ''): string {
   return `${basePath}${page}${fragment === undefined ? '' : `#${fragment}`}`
 }
 
+/**
+ * The URL of an article's Markdown file, after shadcn/ui's: the page's path
+ * without its slash, ending in `.md`, such as `/docs/components/button.md`
+ * for `docs/components/button/`. The home page has none.
+ */
+export function markdownHref(path: string): string {
+  if (path === '' || path.includes('#'))
+    throw new Error(`"${path}" is no article's path: the home page and fragments have no Markdown file`)
+  return `${href(path).slice(0, -1)}.md`
+}
+
 /** The absolute URL of a page on the approved homepage, for canonical and social tags. */
 export function canonicalUrl(path: string): string {
   return new URL(href(path), homepage).href

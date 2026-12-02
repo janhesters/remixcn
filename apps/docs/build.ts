@@ -1,8 +1,9 @@
 // Writes the static site GitHub Pages serves at the root of remixcn.com: each page as
 // <path>/index.html, so a direct load of a nested page works without server
 // rewrites, 404.html, the stylesheets and every browser module the pages
-// load, the search's article index, sitemap.xml and llms.txt, the registry at
-// r/, the components.json schema at schema/components.json, and .nojekyll. It
+// load, the search's article index, each article's Markdown file, sitemap.xml
+// and llms.txt, the registry at r/, the components.json schema at
+// schema/components.json, and .nojekyll. It
 // fetches the pages, files and assets from the same router `bun run docs`
 // serves, builds the registry as `remixcn build` does, and fails on any page,
 // asset or registry problem before it writes a file.
