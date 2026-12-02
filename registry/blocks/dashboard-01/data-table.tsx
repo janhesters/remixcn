@@ -1,0 +1,913 @@
+// RemixCN Dashboard 01: https://remixcn.com/
+// Copyright (c) 2026 Jan Hesters. MIT License.
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
+import { css, on, ref } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { ChevronDownIcon, CircleCheckIcon, LoaderIcon } from '#remixcn/lib/icons.tsx'
+import { transition, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { watchMobile } from '#remixcn/lib/use-mobile.ts'
+import { Badge } from '#remixcn/ui/badge.tsx'
+import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  dropdownMenuCheckedChangeType,
+} from '#remixcn/ui/dropdown-menu.tsx'
+import { Input } from '#remixcn/ui/input.tsx'
+import { Label } from '#remixcn/ui/label.tsx'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { toast } from '#remixcn/ui/sonner.tsx'
+import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
+
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  XAxis,
+} from '#remixcn/ui/chart.tsx'
+import type { ChartConfig } from '#remixcn/ui/chart.tsx'
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '#remixcn/ui/drawer.tsx'
+import { Separator } from '#remixcn/ui/separator.tsx'
+
+import { DataTable as Table } from '#remixcn/components/data-table.tsx'
+import type { DataTableColumn } from '#remixcn/components/data-table.tsx'
+
+import {
+  ColumnsIcon,
+  DotsVerticalIcon,
+  GripVerticalIcon,
+  PlusIcon,
+  TrendingUpIcon,
+} from '#remixcn/components/blocks/dashboard-01/icons.tsx'
+import type { Section } from '#remixcn/components/blocks/dashboard-01/data.tsx'
+
+// shadcn's dashboard table runs on TanStack Table and dnd-kit. Here it's
+// RemixCN's Data Table recipe: it selects and pages the rows and hides the
+// columns the Columns menu turns off. The rows' order is the block's own, so
+// a row's handle moves it with the pointer, or with the keyboard: Space picks
+// it up, the arrow keys move it, Space drops it and Escape puts it back.
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const large = '@media (width >= 64rem)'
+const wideMain = '@container dashboard-main (width >= 56rem)'
+
+const views = [
+  { value: 'outline', label: 'Outline' },
+  { value: 'past-performance', label: 'Past Performance', count: 3 },
+  { value: 'key-personnel', label: 'Key Personnel', count: 2 },
+  { value: 'focus-documents', label: 'Focus Documents' },
+]
+
+const viewLabels = Object.fromEntries(views.map((view) => [view.value, view.label]))
+
+const reviewers = ['Eddie Lake', 'Jamik Tashpulatov', 'Emily Whalen']
+const unassigned = 'Assign reviewer'
+
+/** Moves the row with `id` to the place of the row with `to`, before it when it moves up and after it when it moves down. */
+/** The rows with one row's fields changed, as a form saved them. */
+export function updateRow(rows: readonly Section[], id: number, changes: Partial<Omit<Section, 'id'>>): Section[] {
+  return rows.map((row) => (row.id === id ? { ...row, ...changes } : row))
+}
+
+/** The fields a form sent, trimmed, without the empty ones, so a blank field keeps its value. */
+export function readChanges(form: FormData, fields: ReadonlyArray<keyof Omit<Section, 'id'>>): Partial<Section> {
+  let changes: Partial<Section> = {}
+  for (let field of fields) {
+    let value = form.get(field)
+    if (typeof value === 'string' && value.trim()) changes[field] = value.trim()
+  }
+  return changes
+}
+
+export function moveRow(rows: readonly Section[], id: number, to: number): Section[] {
+  let from = rows.findIndex((row) => row.id === id)
+  let target = rows.findIndex((row) => row.id === to)
+  if (from < 0 || target < 0 || from === target) return [...rows]
+  let next = rows.filter((row) => row.id !== id)
+  next.splice(target, 0, rows[from]!)
+  return next
+}
+
+const styles = {
+  tabs: css({ gap: space(6), width: '100%' }),
+  // It wraps when larger text leaves no room, so the page never scrolls sideways.
+  bar: css({
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space(2),
+    paddingInline: space(4),
+    [large]: { paddingInline: space(6) },
+  }),
+  hidden: css(visuallyHidden),
+  viewSelect: css({ width: 'fit-content', [wideMain]: { display: 'none' } }),
+  viewTabs: css({
+    display: 'none',
+    [wideMain]: { display: 'inline-flex' },
+  }),
+  count: css({
+    minWidth: space(5),
+    height: space(5),
+    paddingInline: space(1),
+    borderRadius: '9999px',
+    backgroundColor: 'color-mix(in oklab, var(--muted-foreground) 30%, transparent)',
+  }),
+  actions: css({
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    gap: space(2),
+    marginInlineStart: 'auto',
+  }),
+  // The button keeps its name below 64rem, where only its icon shows.
+  addText: css({ [`@media (width < 64rem)`]: visuallyHidden }),
+  panel: css({
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: space(4),
+    paddingInline: space(4),
+    [large]: { paddingInline: space(6) },
+  }),
+  // The header row in the muted color, and the handle column as narrow as its handle.
+  table: css({
+    '& thead': { backgroundColor: 'var(--muted)' },
+    '& tbody td:first-child, & tbody td:nth-child(2)': { width: space(8) },
+    // A row the pointer drags, and the rows that make room for it.
+    '& tbody > tr[data-dragging]': { position: 'relative', zIndex: 10, opacity: 0.8 },
+    '& tbody > tr[data-shifting]:not([data-dragging])': transition('translate'),
+  }),
+  placeholder: css({
+    flex: '1 1 auto',
+    aspectRatio: '16 / 9',
+    width: '100%',
+    border: '1px dashed var(--border)',
+    borderRadius: 'var(--radius-lg)',
+    '@media (forced-colors: active)': { borderColor: 'CanvasText' },
+  }),
+  handle: css({
+    width: space(7),
+    height: space(7),
+    color: 'var(--muted-foreground)',
+    touchAction: 'none',
+    cursor: 'grab',
+    '&:hover': { backgroundColor: 'transparent' },
+    '&[aria-pressed="true"]': { color: 'var(--foreground)', backgroundColor: 'var(--muted)' },
+    '& svg': { width: '0.75rem', height: '0.75rem' },
+  }),
+  badge: css({ paddingInline: space(1.5), color: 'var(--muted-foreground)' }),
+  type: css({ width: space(32) }),
+  done: css({ '& svg': { fill: 'light-dark(oklch(0.723 0.219 149.579), oklch(0.792 0.209 151.711))' } }),
+  number: css({
+    width: space(16),
+    height: space(8),
+    marginInlineStart: 'auto',
+    textAlign: 'end',
+    borderColor: 'transparent',
+    backgroundColor: 'transparent',
+    boxShadow: 'none',
+    '&:hover': { backgroundColor: 'color-mix(in oklab, var(--input) 30%, transparent)' },
+    '&:focus-visible': { borderColor: 'var(--ring)', backgroundColor: 'var(--background)' },
+  }),
+  reviewer: css({ width: space(38) }),
+  menuButton: css({ display: 'flex', width: space(8), height: space(8), color: 'var(--muted-foreground)' }),
+  menu: css({ width: '8rem' }),
+}
+
+/** Says what an app would save: the block keeps its edits on the page and sends nothing. */
+function announceSave(header: string) {
+  toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
+    loading: `Saving ${header}`,
+    success: 'Done',
+    error: 'Error',
+  })
+}
+
+interface Drag {
+  id: number
+  row: HTMLTableRowElement
+  pointer: number
+  startY: number
+  /** The rows' middles when the drag started, the dragged one's included, in the page's order. */
+  middles: number[]
+  height: number
+  from: number
+  to: number
+  moved: boolean
+}
+
+/** The document's sections in tabs: the outline as a table whose rows you select, reorder and edit, and the other views. */
+export function DataTable(handle: Handle<{ data: Section[] }>) {
+  let rows = [...handle.props.data]
+  let hiddenColumns: string[] = []
+  let view = 'outline'
+  let root: HTMLElement | undefined
+  let announcement = ''
+  // The row the keyboard picked up, and the order to go back to on Escape.
+  let lifted: { id: number; order: Section[] } | null = null
+  let drag: Drag | null = null
+  // While a row moves, its handle loses focus for a moment: that's no drop.
+  let moving = false
+
+  // Both editors save here, so an edit stays through paging and shows when its drawer opens again.
+  // A saved number shows in its table field at once, also after a user typed there or the drawer saved it,
+  // since a re-render changes only an input's default value. A field the save didn't touch keeps what's typed.
+  function save(id: number, changes: Partial<Omit<Section, 'id'>>, submitted?: 'target' | 'limit') {
+    rows = updateRow(rows, id, changes)
+    let row = rows.find((entry) => entry.id === id)
+    for (let field of ['target', 'limit'] as const) {
+      let input = document.getElementById(`${handle.id}-${id}-${field}`)
+      if (row && input instanceof HTMLInputElement && (field in changes || field === submitted))
+        input.value = row[field]
+    }
+    void handle.update()
+    announceSave(headerOf(id))
+  }
+
+  // The rows that start without a reviewer keep their select once one is picked, so focus stays on it.
+  let assignable = new Set(handle.props.data.filter((row) => row.reviewer === unassigned).map((row) => row.id))
+
+  function headerOf(id: number) {
+    return rows.find((row) => row.id === id)?.header ?? ''
+  }
+
+  function pageRows() {
+    return [...(root?.querySelectorAll<HTMLTableRowElement>('tbody tr[data-row-id]') ?? [])]
+  }
+
+  function placeOf(id: number) {
+    let page = pageRows()
+    let index = page.findIndex((row) => row.getAttribute('data-row-id') === String(id))
+    return { index: index + 1, count: page.length }
+  }
+
+  async function say(text: string) {
+    // The same text twice in a row is said again.
+    announcement = announcement === text ? `${text} ` : text
+    await handle.update()
+  }
+
+  function handleOf(id: number) {
+    return root?.querySelector<HTMLButtonElement>(`tbody tr[data-row-id="${id}"] [data-drag-handle]`)
+  }
+
+  async function reorder(next: Section[], id: number) {
+    let focused = handleOf(id) === document.activeElement
+    rows = next
+    moving = true
+    try {
+      await handle.update()
+      // Moving a row moves its element, which drops focus: give it back to the handle.
+      if (focused) handleOf(id)?.focus()
+    } finally {
+      moving = false
+    }
+  }
+
+  async function pickUp(id: number) {
+    lifted = { id, order: rows }
+    let { index, count } = placeOf(id)
+    await say(
+      `Picked up ${headerOf(id)}. It is in row ${index} of ${count}. Move it with the arrow keys, then press Space to drop it, or Escape to cancel.`,
+    )
+  }
+
+  async function drop(id: number) {
+    lifted = null
+    let { index, count } = placeOf(id)
+    await say(`Dropped ${headerOf(id)} in row ${index} of ${count}.`)
+  }
+
+  async function cancel(id: number) {
+    let order = lifted?.order ?? rows
+    lifted = null
+    await reorder(order, id)
+    let { index, count } = placeOf(id)
+    await say(`Moving ${headerOf(id)} was cancelled. It is back in row ${index} of ${count}.`)
+  }
+
+  async function step(id: number, by: -1 | 1) {
+    let page = pageRows()
+    let index = page.findIndex((row) => row.getAttribute('data-row-id') === String(id))
+    let neighbor = page[index + by]?.getAttribute('data-row-id')
+    if (!neighbor) {
+      await say(`${headerOf(id)} is already in the ${by < 0 ? 'first' : 'last'} row of this page.`)
+      return
+    }
+    await reorder(moveRow(rows, id, Number(neighbor)), id)
+    let place = placeOf(id)
+    await say(`${headerOf(id)} moved to row ${place.index} of ${place.count}.`)
+  }
+
+  function onHandleKey(event: KeyboardEvent, id: number) {
+    let picked = lifted?.id === id
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault()
+      void (picked ? drop(id) : pickUp(id))
+    } else if (picked && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+      event.preventDefault()
+      void step(id, event.key === 'ArrowUp' ? -1 : 1)
+    } else if (picked && event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      void cancel(id)
+    }
+  }
+
+  // Moves the other rows out of the dragged row's way, as they'll sit once it drops.
+  function shift(current: Drag) {
+    for (let [index, row] of pageRows().entries()) {
+      if (row === current.row) continue
+      let offset =
+        current.to > current.from && index > current.from && index <= current.to
+          ? -current.height
+          : current.to < current.from && index >= current.to && index < current.from
+            ? current.height
+            : 0
+      row.setAttribute('data-shifting', '')
+      row.style.translate = offset ? `0 ${offset}px` : ''
+    }
+  }
+
+  function clearDrag() {
+    for (let row of pageRows()) {
+      row.removeAttribute('data-dragging')
+      row.removeAttribute('data-shifting')
+      row.style.translate = ''
+    }
+    drag = null
+  }
+
+  function onPointerDown(event: PointerEvent, id: number) {
+    if (event.button !== 0 || lifted) return
+    let button = event.currentTarget as HTMLElement
+    let row = button.closest('tr')
+    if (!row) return
+    let page = pageRows()
+    let rects = page.map((element) => element.getBoundingClientRect())
+    let from = page.indexOf(row)
+    button.setPointerCapture(event.pointerId)
+    drag = {
+      id,
+      row,
+      pointer: event.pointerId,
+      startY: event.clientY,
+      middles: rects.map((rect) => rect.top + rect.height / 2),
+      height: rects[from]!.height,
+      from,
+      to: from,
+      moved: false,
+    }
+  }
+
+  function onPointerMove(event: PointerEvent) {
+    let current = drag
+    if (!current || event.pointerId !== current.pointer) return
+    let first = current.middles[0]! - current.middles[current.from]!
+    let last = current.middles[current.middles.length - 1]! - current.middles[current.from]!
+    let dy = Math.min(Math.max(event.clientY - current.startY, first), last)
+    if (!current.moved && Math.abs(dy) < 4) return
+    current.moved = true
+    current.row.setAttribute('data-dragging', '')
+    current.row.style.translate = `0 ${dy}px`
+    let middle = current.middles[current.from]! + dy
+    // Dragged down, a row passes another once its middle reaches the other's, so the last slot is reachable too.
+    let to = current.middles.filter(
+      (value, index) => index !== current.from && (dy > 0 ? value <= middle : value < middle),
+    ).length
+    if (to !== current.to) {
+      current.to = to
+      shift(current)
+    }
+  }
+
+  async function onPointerUp(event: PointerEvent) {
+    let current = drag
+    if (!current || event.pointerId !== current.pointer) return
+    let page = pageRows()
+    let target = page[current.to]?.getAttribute('data-row-id')
+    clearDrag()
+    if (!current.moved || current.to === current.from || !target) return
+    await reorder(moveRow(rows, current.id, Number(target)), current.id)
+    let place = placeOf(current.id)
+    await say(`Dropped ${headerOf(current.id)} in row ${place.index} of ${place.count}.`)
+  }
+
+  function numberCell(field: 'target' | 'limit', label: string): DataTableColumn<Section> {
+    return {
+      id: field,
+      header: label,
+      value: (row) => row[field],
+      sortable: false,
+      align: 'end',
+      cell: (row, context) => (
+        <form
+          mix={on('submit', (event) => {
+            event.preventDefault()
+            save(row.id, readChanges(new FormData(event.currentTarget), [field]), field)
+          })}
+        >
+          <Label for={`${handle.id}-${row.id}-${field}`} mix={styles.hidden}>
+            {label} of {row.header}
+          </Label>
+          <Input
+            id={`${handle.id}-${row.id}-${field}`}
+            name={field}
+            inputMode="numeric"
+            defaultValue={row[field]}
+            disabled={!context.ready}
+            mix={styles.number}
+          />
+        </form>
+      ),
+    }
+  }
+
+  let columns: Array<DataTableColumn<Section>> = [
+    {
+      id: 'drag',
+      header: 'Reorder',
+      headerHidden: true,
+      sortable: false,
+      hideable: false,
+      cell: (row, context) => (
+        <Button
+          variant="ghost"
+          size="icon"
+          data-drag-handle=""
+          aria-label={`Reorder ${row.header}`}
+          aria-describedby={`${handle.id}-reorder-help`}
+          aria-pressed={lifted?.id === row.id ? 'true' : 'false'}
+          disabled={!context.ready}
+          mix={[
+            styles.handle,
+            on('keydown', (event) => onHandleKey(event, row.id)),
+            on('blur', () => {
+              if (lifted?.id === row.id && !moving) void drop(row.id)
+            }),
+            on('pointerdown', (event) => onPointerDown(event, row.id)),
+            on('pointermove', (event) => onPointerMove(event)),
+            on('pointerup', (event) => void onPointerUp(event)),
+            on('pointercancel', () => clearDrag()),
+            on('lostpointercapture', () => clearDrag()),
+          ]}
+        >
+          <GripVerticalIcon />
+        </Button>
+      ),
+    },
+    {
+      id: 'header',
+      header: 'Header',
+      value: (row) => row.header,
+      sortable: false,
+      hideable: false,
+      rowHeader: true,
+      cell: (row) => <TableCellViewer item={row} onSave={save} />,
+    },
+    {
+      id: 'type',
+      header: 'Section Type',
+      value: (row) => row.type,
+      sortable: false,
+      cell: (row) => (
+        <div mix={styles.type}>
+          <Badge variant="outline" mix={styles.badge}>
+            {row.type}
+          </Badge>
+        </div>
+      ),
+    },
+    {
+      id: 'status',
+      header: 'Status',
+      value: (row) => row.status,
+      sortable: false,
+      cell: (row) => (
+        <Badge variant="outline" mix={[styles.badge, row.status === 'Done' ? styles.done : undefined]}>
+          {row.status === 'Done' ? <CircleCheckIcon /> : <LoaderIcon />}
+          {row.status}
+        </Badge>
+      ),
+    },
+    numberCell('target', 'Target'),
+    numberCell('limit', 'Limit'),
+    {
+      id: 'reviewer',
+      header: 'Reviewer',
+      value: (row) => row.reviewer,
+      sortable: false,
+      cell: (row) =>
+        !assignable.has(row.id) ? (
+          row.reviewer
+        ) : (
+          <>
+            <Label for={`${handle.id}-${row.id}-reviewer`} mix={styles.hidden}>
+              Reviewer of {row.header}
+            </Label>
+            <Select
+              items={reviewers.map((name) => ({ value: name, label: name }))}
+              value={row.reviewer === unassigned ? null : row.reviewer}
+              onValueChange={(value) => {
+                if (value !== null && value !== row.reviewer) save(row.id, { reviewer: value })
+              }}
+            >
+              <SelectTrigger id={`${handle.id}-${row.id}-reviewer`} size="sm" mix={styles.reviewer}>
+                <SelectValue placeholder={unassigned} />
+              </SelectTrigger>
+              <SelectContent align="end">
+                <SelectGroup>
+                  {reviewers.map((name) => (
+                    <SelectItem key={name} value={name}>
+                      {name}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </>
+        ),
+    },
+    {
+      id: 'actions',
+      header: 'Actions',
+      headerHidden: true,
+      sortable: false,
+      hideable: false,
+      cell: (row, context) => (
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            disabled={!context.ready}
+            mix={[buttonVariants({ variant: 'ghost', size: 'icon' }), styles.menuButton]}
+          >
+            <DotsVerticalIcon />
+            <span mix={styles.hidden}>Open menu for {row.header}</span>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" aria-label={row.header} mix={styles.menu}>
+            <DropdownMenuItem>Edit</DropdownMenuItem>
+            <DropdownMenuItem>Make a copy</DropdownMenuItem>
+            <DropdownMenuItem>Favorite</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ),
+    },
+  ]
+
+  return () => {
+    let hidden = new Set(hiddenColumns)
+
+    return (
+      <Tabs
+        value={view}
+        mix={[
+          styles.tabs,
+          ref((element) => (root = element as HTMLElement)),
+          on(tabsChangeType, (event) => {
+            if (event.value === null) return
+            view = event.value
+            void handle.update()
+          }),
+        ]}
+      >
+        <div mix={styles.bar}>
+          <Label for={`${handle.id}-view`} mix={styles.hidden}>
+            View
+          </Label>
+          <Select
+            value={view}
+            items={viewLabels}
+            onValueChange={(value) => {
+              if (value === null) return
+              view = value
+              void handle.update()
+            }}
+          >
+            <SelectTrigger id={`${handle.id}-view`} size="sm" mix={styles.viewSelect}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {views.map((entry) => (
+                  <SelectItem key={entry.value} value={entry.value}>
+                    {entry.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <TabsList mix={styles.viewTabs}>
+            {views.map((entry) => (
+              <TabsTrigger key={entry.value} value={entry.value}>
+                {entry.label}
+                {entry.count ? (
+                  <Badge variant="secondary" mix={styles.count}>
+                    {entry.count}
+                  </Badge>
+                ) : null}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          <div mix={styles.actions}>
+            <DropdownMenu>
+              <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+                <ColumnsIcon data-icon="inline-start" />
+                Columns
+                <ChevronDownIcon data-icon="inline-end" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" aria-label="Columns" mix={styles.menu}>
+                {columns
+                  .filter((column) => column.hideable !== false)
+                  .map((column) => (
+                    <DropdownMenuCheckboxItem
+                      key={column.id}
+                      data-column={column.id}
+                      checked={!hidden.has(column.id)}
+                      mix={on(dropdownMenuCheckedChangeType, (event) => {
+                        hiddenColumns = event.checked
+                          ? hiddenColumns.filter((id) => id !== column.id)
+                          : [...hiddenColumns, column.id]
+                        void handle.update()
+                      })}
+                    >
+                      {column.header}
+                    </DropdownMenuCheckboxItem>
+                  ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <Button variant="outline" size="sm">
+              <PlusIcon data-icon="inline-start" />
+              <span mix={styles.addText}>Add Section</span>
+            </Button>
+          </div>
+        </div>
+        <TabsContent value="outline" mix={styles.panel}>
+          <p id={`${handle.id}-reorder-help`} mix={styles.hidden}>
+            Press Space to pick the row up, the arrow keys to move it, Space to drop it, or Escape to put it back.
+          </p>
+          <p role="status" mix={styles.hidden}>
+            {announcement}
+          </p>
+          <Table
+            rows={rows}
+            columns={columns}
+            getRowId={(row) => String(row.id)}
+            caption="Document sections"
+            pageHref={() => '#'}
+            selectable
+            state={{ hiddenColumns }}
+            mix={styles.table}
+          />
+        </TabsContent>
+        {views.slice(1).map((entry) => (
+          <TabsContent key={entry.value} value={entry.value} mix={styles.panel}>
+            <div mix={styles.placeholder} />
+          </TabsContent>
+        ))}
+      </Tabs>
+    )
+  }
+}
+
+// Sample data: the section's visitors in each month.
+const months = [
+  { month: 'January', desktop: 186, mobile: 80 },
+  { month: 'February', desktop: 305, mobile: 200 },
+  { month: 'March', desktop: 237, mobile: 120 },
+  { month: 'April', desktop: 73, mobile: 190 },
+  { month: 'May', desktop: 209, mobile: 130 },
+  { month: 'June', desktop: 214, mobile: 140 },
+]
+
+const monthsConfig = {
+  month: { label: 'Month' },
+  desktop: { label: 'Desktop', color: 'var(--primary)' },
+  mobile: { label: 'Mobile', color: 'var(--primary)' },
+} satisfies ChartConfig
+
+const statuses = ['Done', 'In Process', 'Not Started']
+
+const viewerStyles = {
+  trigger: css({
+    width: 'fit-content',
+    paddingInline: 0,
+    color: 'var(--foreground)',
+    textAlign: 'start',
+  }),
+  // The drawer sits in its row header's cell, so it sets the text the cell would pass on.
+  popup: css({ whiteSpace: 'normal', textAlign: 'start', fontWeight: 'normal' }),
+  header: css({ gap: space(1) }),
+  // The body scrolls, so the footer's buttons stay in view, and keeps a gap above them.
+  body: css({
+    display: 'flex',
+    flexDirection: 'column',
+    flex: '1 1 auto',
+    minHeight: 0,
+    overflowY: 'auto',
+    gap: space(4),
+    paddingInline: space(4),
+    paddingBlockEnd: space(4),
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+  }),
+  chart: css({ aspectRatio: '16 / 9', width: '100%' }),
+  trend: css({
+    display: 'flex',
+    alignItems: 'center',
+    gap: space(2),
+    margin: 0,
+    fontWeight: 500,
+    lineHeight: 1,
+    '& svg': { flexShrink: 0, width: '1rem', height: '1rem' },
+  }),
+  note: css({ margin: 0, color: 'var(--muted-foreground)' }),
+  summary: css({ display: 'grid', gap: space(2) }),
+  form: css({ display: 'flex', flexDirection: 'column', gap: space(4) }),
+  field: css({ display: 'flex', flexDirection: 'column', gap: space(3), minWidth: 0 }),
+  pair: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space(4) }),
+  full: css({ width: '100%' }),
+}
+
+/** A section's title, which opens a drawer with its visitors and a form to edit it. */
+function TableCellViewer(
+  handle: Handle<{ item: Section; onSave: (id: number, changes: Partial<Omit<Section, 'id'>>) => void }>,
+) {
+  let mobile = false
+  // The drawer's body renders while it's open, so ten closed drawers draw no charts.
+  let shown = false
+
+  handle.queueTask(() => {
+    mobile = watchMobile((next) => {
+      mobile = next
+      void handle.update()
+    }, handle.signal)
+    if (mobile) void handle.update()
+  })
+
+  return () => {
+    let { item, onSave } = handle.props
+    let id = (name: string) => `${handle.id}-${name}`
+    let types = [...new Set([item.type, 'Narrative', 'Technical content', 'Planning', 'Research', 'Legal'])]
+    let people = item.reviewer === unassigned ? reviewers : [...new Set([item.reviewer, ...reviewers])]
+
+    return (
+      <Drawer
+        swipeDirection={mobile ? 'down' : 'right'}
+        onOpenChange={(open) => {
+          if (open && !shown) {
+            shown = true
+            void handle.update()
+          }
+        }}
+        onOpenChangeComplete={(open) => {
+          if (!open) {
+            shown = false
+            void handle.update()
+          }
+        }}
+      >
+        <DrawerTrigger mix={[buttonVariants({ variant: 'link' }), viewerStyles.trigger]}>{item.header}</DrawerTrigger>
+        <DrawerContent mix={viewerStyles.popup}>
+          <DrawerHeader mix={viewerStyles.header}>
+            <DrawerTitle>{item.header}</DrawerTitle>
+            <DrawerDescription>Showing total visitors for the last 6 months</DrawerDescription>
+          </DrawerHeader>
+          {shown ? (
+            <div mix={viewerStyles.body}>
+              {mobile ? null : (
+                <>
+                  <ChartContainer config={monthsConfig} mix={viewerStyles.chart}>
+                    <AreaChart data={months} margin={{ left: 0, right: 10 }} aria-label={`Visitors of ${item.header}`}>
+                      <CartesianGrid vertical={false} />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} hide />
+                      <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                      <Area dataKey="mobile" type="natural" fillOpacity={0.6} stackId="a" />
+                      <Area dataKey="desktop" type="natural" fillOpacity={0.4} stackId="a" />
+                    </AreaChart>
+                  </ChartContainer>
+                  <Separator />
+                  <div mix={viewerStyles.summary}>
+                    <p mix={viewerStyles.trend}>
+                      Trending up by 5.2% this month <TrendingUpIcon />
+                    </p>
+                    <p mix={viewerStyles.note}>
+                      Showing total visitors for the last 6 months. This is just some random text to test the layout. It
+                      spans multiple lines and should wrap around.
+                    </p>
+                  </div>
+                  <Separator />
+                </>
+              )}
+              <form
+                id={id('form')}
+                mix={[
+                  viewerStyles.form,
+                  on('submit', (event) => {
+                    event.preventDefault()
+                    let fields = ['header', 'type', 'status', 'target', 'limit', 'reviewer'] as const
+                    onSave(item.id, readChanges(new FormData(event.currentTarget), fields))
+                  }),
+                ]}
+              >
+                <div mix={viewerStyles.field}>
+                  <Label for={id('header')}>Header</Label>
+                  <Input id={id('header')} name="header" defaultValue={item.header} />
+                </div>
+                <div mix={viewerStyles.pair}>
+                  <div mix={viewerStyles.field}>
+                    <Label for={id('type')}>Type</Label>
+                    <Select name="type" defaultValue={item.type}>
+                      <SelectTrigger id={id('type')} mix={viewerStyles.full}>
+                        <SelectValue placeholder="Select a type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectGroup>
+                          {types.map((type) => (
+                            <SelectItem key={type} value={type}>
+                              {type}
+                            </SelectItem>
+                          ))}
+                        </SelectGroup>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div mix={viewerStyles.field}>
+                    <Label for={id('status')}>Status</Label>
+                    <Select name="status" defaultValue={item.status}>
+                      <SelectTrigger id={id('status')} mix={viewerStyles.full}>
+                        <SelectValue placeholder="Select a status" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectGroup>
+                          {statuses.map((status) => (
+                            <SelectItem key={status} value={status}>
+                              {status}
+                            </SelectItem>
+                          ))}
+                        </SelectGroup>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div mix={viewerStyles.pair}>
+                  <div mix={viewerStyles.field}>
+                    <Label for={id('target')}>Target</Label>
+                    <Input id={id('target')} name="target" inputMode="numeric" defaultValue={item.target} />
+                  </div>
+                  <div mix={viewerStyles.field}>
+                    <Label for={id('limit')}>Limit</Label>
+                    <Input id={id('limit')} name="limit" inputMode="numeric" defaultValue={item.limit} />
+                  </div>
+                </div>
+                <div mix={viewerStyles.field}>
+                  <Label for={id('reviewer')}>Reviewer</Label>
+                  <Select name="reviewer" defaultValue={item.reviewer === unassigned ? null : item.reviewer}>
+                    <SelectTrigger id={id('reviewer')} mix={viewerStyles.full}>
+                      <SelectValue placeholder="Select a reviewer" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {people.map((name) => (
+                          <SelectItem key={name} value={name}>
+                            {name}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </form>
+            </div>
+          ) : null}
+          <DrawerFooter>
+            <Button type="submit" form={id('form')}>
+              Submit
+            </Button>
+            <DrawerClose mix={buttonVariants({ variant: 'outline' })}>Done</DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+    )
+  }
+}
