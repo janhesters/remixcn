@@ -123,11 +123,7 @@ describe('the component pages', () => {
   it('open with a lead example before Installation, and list the others under Examples in the outline', () => {
     for (let page of componentPages) {
       let { examples, lead, name } = page.reference!
-      if (name === 'direction') {
-        assert.equal(lead, undefined, "Direction keeps Base UI's guide layout, without a preview")
-      } else {
-        assert.ok(lead && examples.includes(lead), `${name} opens with no example`)
-      }
+      assert.ok(lead && examples.includes(lead), `${name} opens with no example`)
       let below = page.sections.find((section) => section.id === 'examples')
       let others = examples.filter((example) => example !== lead)
       assert.equal(below?.subsections?.length ?? 0, others.length, name)
@@ -135,6 +131,10 @@ describe('the component pages', () => {
       if (others.length === 0) assert.equal(below, undefined, `${name} keeps an empty Examples section`)
       for (let subsection of below?.subsections ?? []) assert.match(subsection.id, /^example-[a-z0-9-]+$/)
     }
+    let lead = (name: string) => componentPages.find((page) => page.reference!.name === name)!.reference!.lead
+    // Base UI's Calendar opens with its demo, and its Direction page with a login card in Arabic (#243).
+    assert.equal(lead('calendar'), 'CalendarDemo')
+    assert.equal(lead('direction'), 'DirectionDemo')
     let button = componentPages.find((page) => page.reference!.name === 'button')!
     assert.equal(button.reference!.lead, 'ButtonVariantsAndSizes')
     assert.deepEqual(button.sections.find((section) => section.id === 'examples')!.subsections!.slice(0, 2), [

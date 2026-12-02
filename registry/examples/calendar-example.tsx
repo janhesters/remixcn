@@ -53,10 +53,37 @@ function inThisMonth(today: CivilDate, day: number) {
   return toCivilDate({ year: y, month, day })
 }
 
+/** Today picked, with month and year dropdowns. */
+export const CalendarDemo = clientEntry(import.meta.url, function CalendarDemo(handle: Handle<CalendarExampleProps>) {
+  let today = handle.props.today ?? todayIn()
+  let date: CivilDate | null = today
+
+  return () => (
+    <Calendar
+      today={handle.props.today ?? today}
+      value={date}
+      onValueChange={(next) => {
+        date = next
+        void handle.update()
+      }}
+      captionLayout="dropdown"
+      mix={bordered}
+    />
+  )
+})
+
 /** One day, with the border shadcn's docs give it. */
 export const CalendarBasic = clientEntry(import.meta.url, function CalendarBasic(handle: Handle<CalendarExampleProps>) {
   return () => <Calendar today={handle.props.today} mix={bordered} />
 })
+
+/** Month and year dropdowns, to reach a month far away. */
+export const CalendarCaption = clientEntry(
+  import.meta.url,
+  function CalendarCaption(handle: Handle<CalendarExampleProps>) {
+    return () => <Calendar today={handle.props.today} captionLayout="dropdown" mix={bordered} />
+  },
+)
 
 /** One day the example controls, with month and year dropdowns. */
 export const CalendarSingle = clientEntry(
@@ -102,7 +129,7 @@ export const CalendarWeekNumbers = clientEntry(
   import.meta.url,
   function CalendarWeekNumbers(handle: Handle<CalendarExampleProps>) {
     let today = handle.props.today ?? todayIn()
-    let date: CivilDate | null = toCivilDate({ year: year(today), month: 2, day: 3 })
+    let date: CivilDate | null = toCivilDate({ year: year(today), month: 1, day: 12 })
 
     return () => (
       <Card mix={fitCard}>
@@ -128,9 +155,9 @@ export const CalendarBookedDates = clientEntry(
   import.meta.url,
   function CalendarBookedDates(handle: Handle<CalendarExampleProps>) {
     let today = handle.props.today ?? todayIn()
-    let date: CivilDate | null = toCivilDate({ year: year(today), month: 2, day: 3 })
+    let date: CivilDate | null = toCivilDate({ year: year(today), month: 1, day: 6 })
     let bookedDates = Array.from({ length: 15 }, (_, index) =>
-      addDays(toCivilDate({ year: year(today), month: 2, day: 12 }), index),
+      addDays(toCivilDate({ year: year(today), month: 1, day: 12 }), index),
     )
 
     return () => (
@@ -154,29 +181,25 @@ export const CalendarBookedDates = clientEntry(
   },
 )
 
-/** A range across two months, up to today. */
+/** A range across two months. */
 export const CalendarRange = clientEntry(import.meta.url, function CalendarRange(handle: Handle<CalendarExampleProps>) {
   let today = handle.props.today ?? todayIn()
   let from = toCivilDate({ year: year(today), month: 1, day: 12 })
   let range: DateRange | null = { from, to: addDays(from, 30) }
 
   return () => (
-    <Card mix={fitCard}>
-      <CardContent mix={flushContent}>
-        <Calendar
-          today={handle.props.today ?? today}
-          mode="range"
-          defaultMonth={from}
-          value={range}
-          onValueChange={(next) => {
-            range = next
-            void handle.update()
-          }}
-          numberOfMonths={2}
-          disabled={[{ after: today }, { before: '1900-01-01' }]}
-        />
-      </CardContent>
-    </Card>
+    <Calendar
+      today={handle.props.today ?? today}
+      mode="range"
+      defaultMonth={from}
+      value={range}
+      onValueChange={(next) => {
+        range = next
+        void handle.update()
+      }}
+      numberOfMonths={2}
+      mix={bordered}
+    />
   )
 })
 
@@ -245,7 +268,7 @@ export const CalendarWithTime = clientEntry(
         <CardFooter mix={timeFooterStyles}>
           <FieldGroup>
             <Field>
-              <FieldLabel for={from}>Start time</FieldLabel>
+              <FieldLabel for={from}>Start Time</FieldLabel>
               <InputGroup>
                 <InputGroupInput id={from} type="time" step={1} defaultValue="10:30:00" mix={timeInputStyles} />
                 <InputGroupAddon>
@@ -254,7 +277,7 @@ export const CalendarWithTime = clientEntry(
               </InputGroup>
             </Field>
             <Field>
-              <FieldLabel for={to}>End time</FieldLabel>
+              <FieldLabel for={to}>End Time</FieldLabel>
               <InputGroup>
                 <InputGroupInput id={to} type="time" step={1} defaultValue="12:30:00" mix={timeInputStyles} />
                 <InputGroupAddon>

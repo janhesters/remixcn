@@ -15,14 +15,83 @@ import {
   BreadcrumbSeparator,
 } from '#remixcn/ui/breadcrumb.tsx'
 import { Button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { DirectionProvider, getDirection } from '#remixcn/ui/direction.tsx'
 import type { Direction } from '#remixcn/ui/direction.tsx'
+import { Input } from '#remixcn/ui/input.tsx'
+import { Label } from '#remixcn/ui/label.tsx'
 import { Progress, ProgressLabel, ProgressValue } from '#remixcn/ui/progress.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
+
+const loginCardStyles = css({ width: '100%', maxWidth: '24rem' })
+const loginFieldsStyles = css({ display: 'flex', flexDirection: 'column', gap: space(6) })
+const loginFieldStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(2) })
+const passwordRowStyles = css({ display: 'flex', alignItems: 'center' })
+const forgotStyles = css({
+  marginInlineStart: 'auto',
+  display: 'inline-block',
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+  color: 'inherit',
+  textDecoration: 'none',
+  textUnderlineOffset: '4px',
+  '&:hover': { textDecoration: 'underline' },
+})
+const loginFooterStyles = css({ flexDirection: 'column', gap: space(2) })
+const fullWidth = css({ width: '100%' })
+
+/** A login card in Arabic. The provider turns the whole card right to left. */
+export function DirectionDemo(handle: Handle) {
+  return () => {
+    let form = `${handle.id}-form`
+    let email = `${handle.id}-email`
+    let password = `${handle.id}-password`
+
+    return (
+      <DirectionProvider direction="rtl" lang="ar">
+        <Card mix={loginCardStyles}>
+          <CardHeader>
+            <CardTitle level={3}>تسجيل الدخول إلى حسابك</CardTitle>
+            <CardDescription>أدخل بريدك الإلكتروني أدناه لتسجيل الدخول إلى حسابك</CardDescription>
+            <CardAction>
+              <Button variant="link">إنشاء حساب</Button>
+            </CardAction>
+          </CardHeader>
+          <CardContent>
+            <form id={form}>
+              <div mix={loginFieldsStyles}>
+                <div mix={loginFieldStyles}>
+                  <Label for={email}>البريد الإلكتروني</Label>
+                  <Input id={email} name="email" type="email" placeholder="m@example.com" required />
+                </div>
+                <div mix={loginFieldStyles}>
+                  <div mix={passwordRowStyles}>
+                    <Label for={password}>كلمة المرور</Label>
+                    <a href="#" mix={forgotStyles}>
+                      نسيت كلمة المرور؟
+                    </a>
+                  </div>
+                  <Input id={password} name="password" type="password" required />
+                </div>
+              </div>
+            </form>
+          </CardContent>
+          <CardFooter mix={loginFooterStyles}>
+            <Button type="submit" form={form} mix={fullWidth}>
+              تسجيل الدخول
+            </Button>
+            <Button variant="outline" mix={fullWidth}>
+              تسجيل الدخول باستخدام Google
+            </Button>
+          </CardFooter>
+        </Card>
+      </DirectionProvider>
+    )
+  }
+}
 
 const copy = {
   ltr: { title: 'Invoice INV-0042', due: 'Due 4 November', home: 'Home', invoices: 'Invoices', sent: 'Sent' },

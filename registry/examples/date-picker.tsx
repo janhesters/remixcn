@@ -57,6 +57,7 @@ const spreadTriggerStyles = css({
   textAlign: 'start',
   '&[data-empty]': { color: 'var(--muted-foreground)' },
 })
+const rangeTriggerStyles = css({ paddingInline: space(2.5) })
 const flushPopover = css({ width: 'auto', padding: 0, overflow: 'hidden' })
 // Clearing needs the script; without it, select the text and delete it. The rule beats Button's display.
 const scriptOnly = css({ '@media (scripting: none)': { display: 'none !important' } })
@@ -145,7 +146,7 @@ export const DatePickerBasic = clientEntry(import.meta.url, function DatePickerB
   return () => {
     let { today, locale = 'en-US', name } = handle.props
     return (
-      <Field mix={fieldWidth(15)}>
+      <Field mix={fieldWidth(11)}>
         <FieldLabel id={id.label} for={id.trigger}>
           Date
         </FieldLabel>
@@ -153,10 +154,8 @@ export const DatePickerBasic = clientEntry(import.meta.url, function DatePickerB
           <PopoverTrigger
             id={id.trigger}
             aria-labelledby={`${id.label} ${id.trigger}`}
-            data-empty={date ? undefined : ''}
             mix={[buttonVariants({ variant: 'outline' }), triggerStyles]}
           >
-            <CalendarIcon data-icon="inline-start" />
             {date ? longDate(date, locale) : <span>Pick a date</span>}
           </PopoverTrigger>
           <PopoverContent
@@ -196,16 +195,16 @@ export const DatePickerRange = clientEntry(import.meta.url, function DatePickerR
       ? formatCivilDateRange(range.from, range.to ?? range.from, locale, { dateStyle: 'medium' })
       : undefined
     return (
-      <Field mix={fieldWidth(16)}>
+      <Field mix={fieldWidth(15)}>
         <FieldLabel id={id.label} for={id.trigger}>
-          Stay
+          Date Picker Range
         </FieldLabel>
         <Popover>
           <PopoverTrigger
             id={id.trigger}
             aria-labelledby={`${id.label} ${id.trigger}`}
             data-empty={range ? undefined : ''}
-            mix={[buttonVariants({ variant: 'outline' }), triggerStyles]}
+            mix={[buttonVariants({ variant: 'outline' }), triggerStyles, rangeTriggerStyles]}
           >
             <CalendarIcon data-icon="inline-start" />
             {label ?? <span>Pick a date</span>}
@@ -303,7 +302,7 @@ export interface DatePickerInputProps extends DatePickerProps {
   defaultValue?: CivilDate
   /** Whether the form needs a day before it submits. */
   required?: boolean
-  /** The field's label (defaults to "Subscription date"). */
+  /** The field's label (defaults to "Subscription Date"). */
   label?: string
 }
 
@@ -367,14 +366,14 @@ export const DatePickerInput = clientEntry(
     })
 
     return () => {
-      let { today, locale = 'en-US', name, required, label = 'Subscription date', defaultValue } = handle.props
+      let { today, locale = 'en-US', name, required, label = 'Subscription Date', defaultValue } = handle.props
       let description =
         date && !invalid
           ? formatCivilDate(date, locale, { dateStyle: 'full' })
           : 'Year, month and day, such as 2026-06-01.'
 
       return (
-        <Field invalid={invalid} mix={fieldWidth(16)}>
+        <Field invalid={invalid} mix={fieldWidth(12)}>
           <FieldLabel for={inputId}>{label}</FieldLabel>
           <InputGroup>
             <InputGroupInput

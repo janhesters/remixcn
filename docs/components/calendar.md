@@ -188,7 +188,7 @@ The types `CalendarProps`, `CalendarSingleProps`, `CalendarMultipleProps`, `Cale
 | Classes in `style-vega.css`: `p-3`, `--cell-size` 2rem, `--cell-radius`, the dropdown border | Same measures and colors | Today also gets a heavier weight; picked days get edges in forced colors |
 | `rtl:**:[.rdp-button_next>svg]:rotate-180` | Chevrons mirror in right-to-left text | |
 | Examples: Single, Multiple, Week Numbers, Booked Dates, Range, Range Multiple Months, With Time, With Presets, Custom Days, In Card, In Popover | `CalendarSingle`, `CalendarMultiple`, `CalendarWeekNumbers`, `CalendarBookedDates`, `CalendarRange`, `CalendarRangeMultipleMonths`, `CalendarWithTime`, `CalendarWithPresets`, `CalendarCustomDays`, `CalendarInCard`, `CalendarInPopover` | Dates follow `today` instead of `new Date()` |
-| Docs: Basic, Month and Year Selector, RTL | `CalendarBasic`, `CalendarSingle`, `CalendarRtl` | |
+| Docs: the demo, Basic, Range, Month and Year Selector, Presets, Date and Time Picker, Booked dates, Custom Cell Size, Week Numbers, RTL | `CalendarDemo` (the lead), `CalendarBasic`, `CalendarRange`, `CalendarCaption`, `CalendarWithPresets`, `CalendarWithTime`, `CalendarBookedDates`, `CalendarCustomDays`, `CalendarWeekNumbers`, `CalendarRtl` | The page shows them in this order, with the dates and borders of the docs' examples |
 | Docs: Persian / Hijri / Jalali Calendar | Not ported | See above |
 | Docs: Selected Date (With TimeZone) | `today` and `todayIn()` | A civil date can't shift, so no zone is needed for the pick |
 | Example: Date Picker Simple, With Dropdowns, With Range | The Date Picker recipe | See [date-picker.md](date-picker.md) |
