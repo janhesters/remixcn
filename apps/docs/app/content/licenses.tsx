@@ -11,7 +11,6 @@ export const page: DocsPage = {
   path: 'docs/licenses/',
   title: 'Licenses and credits',
   summary: 'RemixCN is MIT licensed. It adapts shadcn/ui and Base UI and builds on Remix.',
-  group: 'Project',
   keywords: ['license', 'mit', 'credits', 'notices', 'shadcn', 'base ui', 'remix'],
   sections: Object.values(sections),
   Content: () => () => (

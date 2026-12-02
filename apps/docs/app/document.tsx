@@ -109,8 +109,9 @@ function Credits() {
   )
 }
 
-/** The header's links on every page: the docs and the component reference (C-979), then GitHub. */
+/** The header's links on every page: home, the docs and the component reference (C-979). GitHub follows them. */
 const headerLinks = [
+  { title: 'Home', href: href() },
   { title: 'Docs', href: href('docs/') },
   { title: 'Components', href: href('docs/components/') },
 ]
@@ -143,7 +144,6 @@ function Layout(handle: Handle<LayoutProps>) {
             navigation={navigation}
             links={headerLinks}
             search={searchEntries}
-            home={href()}
             repository={repository}
           />
           <div data-docs-body="">

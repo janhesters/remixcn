@@ -11,7 +11,6 @@ export const page: DocsPage = {
   path: 'docs/accessibility/',
   title: 'Accessibility',
   summary: 'What RemixCN checks for each component, and what it leaves to you.',
-  group: 'Project',
   keywords: ['a11y', 'wcag', 'keyboard', 'screen reader', 'contrast', 'focus'],
   sections: Object.values(sections),
   Content: () => () => (

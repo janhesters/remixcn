@@ -300,7 +300,7 @@ describe('keyboard', () => {
     assert.equal(await search.isVisible(), false)
   })
 
-  it('leaves Ctrl+K and Ctrl+B to an example and a text field', async (t) => {
+  it('leaves Ctrl+K to an example and a text field, and keeps the sidebar on Ctrl+B', async (t) => {
     let { page } = await open(t, button)
 
     await example(page, 'ButtonForm').getByLabel('Billing email').focus()
@@ -311,7 +311,7 @@ describe('keyboard', () => {
     await page.keyboard.press('Control+k')
     await page.keyboard.press('Control+b')
     assert.equal(await page.getByRole('dialog', { name: 'Search the docs' }).isVisible(), false)
-    assert.equal(await page.locator('[data-slot="sidebar"]').getAttribute('data-state'), 'expanded')
+    assert.ok(await page.locator('#docs-navigation').isVisible())
   })
 
   it('says when the search finds nothing, and closes with Escape back on its button', async (t) => {
@@ -329,55 +329,174 @@ describe('keyboard', () => {
   })
 })
 
+/** The scheme the page renders in: the color light-dark() picks on it. */
+function scheme(page: Page) {
+  return page.evaluate(() => {
+    let probe = document.createElement('span')
+    probe.style.color = 'light-dark(rgb(0, 0, 1), rgb(0, 0, 2))'
+    document.body.append(probe)
+    let color = getComputedStyle(probe).color
+    probe.remove()
+    return color === 'rgb(0, 0, 1)' ? 'light' : 'dark'
+  })
+}
+
+function themeButton(page: Page, next: 'light' | 'dark') {
+  return page.locator('[data-docs-header]').getByRole('button', { name: `Switch to ${next} theme` })
+}
+
 describe('the theme', () => {
-  it('follows the system until the reader picks one, and keeps the pick across pages and visits', async (t) => {
+  it('follows the device on a first visit, flips with the header button, and keeps the pick across pages and visits', async (t) => {
     let { page } = await open(t, button, { colorScheme: 'dark' })
-    // The color light-dark() picks on the page tells which scheme it renders in.
-    let scheme = () =>
-      page.evaluate(() => {
-        let probe = document.createElement('span')
-        probe.style.color = 'light-dark(rgb(0, 0, 1), rgb(0, 0, 2))'
-        document.body.append(probe)
-        let color = getComputedStyle(probe).color
-        probe.remove()
-        return color === 'rgb(0, 0, 1)' ? 'light' : 'dark'
-      })
 
-    assert.equal(await scheme(), 'dark')
-    assert.ok(await page.getByRole('radio', { name: 'System' }).isChecked())
+    assert.equal(await scheme(page), 'dark')
+    assert.equal(await page.getAttribute('html', 'data-theme'), null)
 
-    await page.getByRole('radio', { name: 'Light' }).check()
-    assert.equal(await scheme(), 'light')
+    await themeButton(page, 'light').click()
+    assert.equal(await scheme(page), 'light')
+    await themeButton(page, 'dark').waitFor()
 
     await page.locator('#docs-navigation').getByRole('link', { name: 'CLI' }).click()
     await waitForText(heading(page), 'CLI')
     assert.equal(await page.getAttribute('html', 'data-theme'), 'light')
-    assert.ok(await page.getByRole('radio', { name: 'Light' }).isChecked())
+    await themeButton(page, 'dark').waitFor()
 
     await page.reload()
     assert.equal(await page.getAttribute('html', 'data-theme'), 'light')
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-    assert.ok(await page.getByRole('radio', { name: 'Light' }).isChecked())
+    await themeButton(page, 'dark').click()
+    assert.equal(await page.getAttribute('html', 'data-theme'), 'dark')
+    assert.equal(await scheme(page), 'dark')
+  })
 
-    await page.getByRole('radio', { name: 'System' }).check()
+  it('keeps a saved System choice on the device, and flips from what the device shows now', async (t) => {
+    let { page } = await open(t, button, { colorScheme: 'light' })
+    await page.evaluate(() => localStorage.setItem('remixcn-theme', 'system'))
+    await page.reload()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+
     assert.equal(await page.getAttribute('html', 'data-theme'), null)
-    assert.equal(await scheme(), 'dark')
+    await themeButton(page, 'dark').waitFor()
+    await page.emulateMedia({ colorScheme: 'dark' })
+    assert.equal(await scheme(page), 'dark')
+    await themeButton(page, 'light').click()
+    assert.equal(await scheme(page), 'light')
+    assert.equal(await page.evaluate(() => localStorage.getItem('remixcn-theme')), 'light')
+  })
+})
+
+/** Whether the element's box lies inside the window and inside the box of `within`, if given. */
+function inView(locator: ReturnType<Page['locator']>, within?: string) {
+  return locator.evaluate((element, container) => {
+    let box = element.getBoundingClientRect()
+    let bounds = container
+      ? document.querySelector(container)!.getBoundingClientRect()
+      : { top: 0, bottom: window.innerHeight }
+    return (
+      box.height > 0 && box.top >= Math.max(bounds.top, 0) && box.bottom <= Math.min(bounds.bottom, window.innerHeight)
+    )
+  }, within)
+}
+
+async function headerBottom(page: Page) {
+  let box = await page.locator('[data-docs-header]').boundingBox()
+  return box!.y + box!.height
+}
+
+describe('the header and the sidebar', () => {
+  for (let path of ['docs/', 'docs/installation/', 'docs/components/dialog/']) {
+    for (let width of [1280, 390]) {
+      it(`keep ${href(path)} navigable at ${width}px while it scrolls`, async (t) => {
+        let { page } = await open(t, href(path), { width })
+        let current = page.locator('#docs-navigation [aria-current="page"]')
+        if (width === 1280) {
+          await page.waitForFunction(
+            () => {
+              let link = document.querySelector('#docs-navigation [aria-current="page"]')
+              let box = link?.getBoundingClientRect()
+              let sidebar = document.querySelector('[data-docs-sidebar-content]')!.getBoundingClientRect()
+              return box && box.top >= sidebar.top && box.bottom <= sidebar.bottom && box.bottom <= window.innerHeight
+            },
+            undefined,
+            { timeout: 5_000 },
+          )
+        }
+        assert.equal(await page.evaluate(() => window.scrollY), 0, 'the sidebar scrolls, not the page')
+
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2))
+        assert.ok((await page.evaluate(() => window.scrollY)) > 500)
+        let header = await page.locator('[data-docs-header]').boundingBox()
+        assert.equal(header!.y, 0)
+        if (width === 1280) {
+          assert.ok(await inView(current, '[data-docs-sidebar-content]'), 'the current page stays in view')
+          assert.ok(await page.getByRole('navigation', { name: 'Main' }).isVisible())
+        } else {
+          assert.ok(await page.getByRole('button', { name: 'Menu' }).isVisible())
+        }
+      })
+    }
+  }
+
+  it('land anchor links and skip links below the header', async (t) => {
+    let { page } = await open(t, href('docs/components/dialog/'))
+
+    await page.locator('[data-docs-toc]').getByRole('link', { name: 'API reference' }).click()
+    await page.waitForURL((url) => url.hash === '#api-reference')
+    let target = await page.locator('#api-reference').boundingBox()
+    assert.ok(target!.y >= (await headerBottom(page)), `the heading starts at ${target!.y}px, below the header`)
+    assert.ok(target!.y < 200)
+
+    await page.getByRole('link', { name: 'Skip to content' }).focus()
+    await page.keyboard.press('Enter')
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'main-content')
+    assert.ok((await page.locator('#main-content').boundingBox())!.y >= (await headerBottom(page)))
+
+    await page.getByRole('link', { name: 'Skip to navigation' }).focus()
+    await page.keyboard.press('Enter')
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'docs-navigation')
+    assert.ok((await page.locator('[data-docs-sidebar]').boundingBox())!.y >= (await headerBottom(page)))
   })
 })
 
 describe('the narrow layout', () => {
-  it('opens the navigation in a menu that marks the current page, and closes it on a link', async (t) => {
+  it('opens the Menu from the keyboard over the page, marks the current page, and closes it back on its button', async (t) => {
     let { page, problems } = await open(t, button, { width: 390 })
 
-    let trigger = page.getByRole('button', { name: 'Toggle Sidebar' })
-    await trigger.click()
-    let menu = page.getByRole('dialog', { name: 'Sidebar' })
+    let trigger = page.getByRole('button', { name: 'Menu' })
+    assert.equal(await page.locator('#docs-navigation').isVisible(), false)
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    let menu = page.getByRole('dialog', { name: 'Menu' })
     await menu.waitFor()
-    assert.equal(await menu.locator('[aria-current="page"]').getAttribute('href'), button)
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
+    assert.deepEqual(
+      await menu
+        .locator('[aria-current="page"]')
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+      [button],
+    )
+    assert.ok(await menu.evaluate((element) => element.contains(document.activeElement)), 'focus moves into the Menu')
+    let [header, box] = [await page.locator('[data-docs-header]').boundingBox(), await menu.boundingBox()]
+    assert.deepEqual(
+      [box?.x, box?.y, box?.width, box?.height],
+      [0, header!.y + header!.height, 390, 800 - (header!.y + header!.height)],
+    )
 
     await page.keyboard.press('Escape')
     await menu.waitFor({ state: 'hidden' })
-    assert.ok(await trigger.evaluate((element) => element === document.activeElement))
+    assert.ok(await isFocused(trigger))
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+
+    await page.keyboard.press('Space')
+    await menu.waitFor()
+    await page.keyboard.press('Shift+Tab')
+    // Firefox makes a scrolling box a tab stop of its own, so the Menu, which
+    // scrolls at this size, may sit between its first link and its button.
+    if (await isFocused(menu)) await page.keyboard.press('Shift+Tab')
+    assert.ok(await isFocused(trigger))
+    await page.keyboard.press('Enter')
+    await menu.waitFor({ state: 'hidden' })
+    assert.ok(await isFocused(trigger))
 
     await trigger.click()
     await menu.getByRole('link', { name: 'Registry' }).click()
@@ -385,6 +504,99 @@ describe('the narrow layout', () => {
     await menu.waitFor({ state: 'hidden' })
     assert.deepEqual(problems, [])
   })
+
+  it('reaches the same pages from the Menu as from the header and the sidebar of a wide screen', async (t) => {
+    let { page } = await open(t, button)
+    let visibleLinks = (selector: string) =>
+      page
+        .locator(selector)
+        .evaluateAll((links) =>
+          links.filter((link) => link.checkVisibility()).map((link) => link.getAttribute('href')!),
+        )
+    let wide = new Set([
+      ...(await visibleLinks('[data-docs-main-nav] a')),
+      ...(await visibleLinks('#docs-navigation a')),
+    ])
+
+    await page.setViewportSize({ width: 390, height: 800 })
+    assert.deepEqual(await visibleLinks('[data-docs-main-nav] a, #docs-navigation a'), [])
+    await page.getByRole('button', { name: 'Menu' }).click()
+    let narrow = new Set(await visibleLinks('#docs-menu a'))
+
+    assert.ok(wide.size > 50)
+    assert.deepEqual([...narrow].sort(), [...wide].sort())
+  })
+
+  it('closes the Menu for the search that Ctrl+K opens over it, so the search takes typing', async (t) => {
+    let { page, problems } = await open(t, href('docs/components/dialog/'), { width: 390 })
+
+    let trigger = page.getByRole('button', { name: 'Menu' })
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    let menu = page.getByRole('dialog', { name: 'Menu' })
+    await menu.waitFor()
+
+    await page.keyboard.press('Control+k')
+    let search = await searchReady(page)
+    await menu.waitFor({ state: 'hidden' })
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+    await page.keyboard.type('registry')
+    await waitForText(search.getByRole('option', { selected: true }), 'Registry')
+    await page.keyboard.press('Enter')
+
+    await waitForText(heading(page), 'Registry')
+    assert.equal(await search.isVisible(), false)
+    assert.equal(await menu.isVisible(), false)
+    assert.deepEqual(problems, [])
+  })
+
+  it('returns focus to the Menu button when Escape closes the search that Ctrl+K opened over the Menu', async (t) => {
+    let { page, problems } = await open(t, href('docs/components/dialog/'), { width: 390 })
+
+    let trigger = page.getByRole('button', { name: 'Menu' })
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    let menu = page.getByRole('dialog', { name: 'Menu' })
+    await menu.waitFor()
+    await page.waitForFunction(() => document.querySelector('#docs-menu')?.contains(document.activeElement), null, {
+      timeout: 5_000,
+    })
+
+    for (let shortcut of ['Control+k', 'Meta+k']) {
+      await page.keyboard.press(shortcut)
+      let search = await searchReady(page)
+      await page.keyboard.press('Escape')
+      await search.waitFor({ state: 'hidden' })
+      await page.waitForFunction(() => document.activeElement?.matches('[data-docs-menu-trigger]'), null, {
+        timeout: 5_000,
+      })
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+
+      await page.keyboard.press('Enter')
+      await menu.waitFor()
+      await page.waitForFunction(() => document.querySelector('#docs-menu')?.contains(document.activeElement), null, {
+        timeout: 5_000,
+      })
+    }
+    assert.deepEqual(problems, [])
+  })
+
+  for (let path of ['docs/', 'docs/installation/', 'docs/components/dialog/']) {
+    it(`starts ${href(path)} with its title and text at 390px, without an outline, breadcrumbs or search above`, async (t) => {
+      let { page } = await open(t, href(path), { width: 390 })
+
+      for (let hidden of ['[data-docs-toc]', '[data-slot="breadcrumb"]', '[data-docs-search-trigger]']) {
+        assert.equal(await page.locator(hidden).isVisible(), false, `${hidden} hides`)
+      }
+      let title = await heading(page).boundingBox()
+      let firstSection = await page.locator('[data-docs-content] h2').first().boundingBox()
+      assert.ok(title!.y < 120, `the title starts at ${title!.y}px`)
+      assert.ok(firstSection!.y < 400, `the first section starts at ${firstSection!.y}px`)
+
+      await page.keyboard.press('Control+k')
+      await searchReady(page)
+    })
+  }
 
   for (let page of pages) {
     let url = href(page.path)
@@ -454,10 +666,15 @@ describe('without JavaScript', () => {
       let { page } = await open(t, button, { width, javaScript: false })
 
       assert.equal(await page.getByRole('button', { name: /Search the docs/ }).isVisible(), false)
-      assert.equal(await page.getByRole('radiogroup', { name: 'Theme' }).isVisible(), false)
+      assert.equal(await page.locator('[data-docs-theme-toggle]').isVisible(), false)
       assert.equal(await page.getByText('npx remixcn add button').first().isVisible(), true)
 
-      await page.locator('#docs-navigation').getByRole('link', { name: 'CLI' }).click()
+      if (width === 390) {
+        await page.getByRole('button', { name: 'Menu' }).click()
+        await page.locator('#docs-menu').getByRole('link', { name: 'CLI' }).click()
+      } else {
+        await page.locator('#docs-navigation').getByRole('link', { name: 'CLI' }).click()
+      }
       await waitForText(heading(page), 'CLI')
       assert.equal(new URL(page.url()).pathname, href('docs/cli/'))
     })
@@ -484,7 +701,7 @@ describe('with the example guard blocked', () => {
 
 describe('the component pages', () => {
   const componentPages = pages.filter((page) => page.reference)
-  const guides = pages.filter((page) => page.group === 'Getting started')
+  const guides = pages.filter((page) => !page.reference && page.path !== '')
 
   it('fit 320px without scrolling sideways, every component page and guide', { timeout: 300_000 }, async (t) => {
     let { page } = await open(t, button, { width: 320 })
@@ -587,10 +804,11 @@ describe('accessibility', () => {
   it('finds none with the narrow menu and the search open', async (t) => {
     let { page } = await open(t, button, { width: 390 })
 
-    await page.getByRole('button', { name: 'Toggle Sidebar' }).click()
-    await page.getByRole('dialog', { name: 'Sidebar' }).waitFor()
+    await page.getByRole('button', { name: 'Menu' }).click()
+    await page.getByRole('dialog', { name: 'Menu' }).waitFor()
     assert.deepEqual(await findAccessibilityViolations(page), [])
     await page.keyboard.press('Escape')
+    await page.setViewportSize({ width: 768, height: 800 })
 
     await page.getByRole('button', { name: /Search the docs/ }).click()
     await page.getByRole('dialog', { name: 'Search the docs' }).waitFor()
@@ -656,7 +874,10 @@ describe('the home page', () => {
 
     assert.equal(await heading(page).textContent(), 'shadcn components for Remix V3')
     let nav = page.getByRole('navigation', { name: 'Main' })
-    assert.equal(await nav.getByRole('link', { name: 'GitHub' }).getAttribute('href'), repository)
+    assert.equal(
+      await page.locator('[data-docs-header]').getByRole('link', { name: 'GitHub' }).getAttribute('href'),
+      repository,
+    )
 
     await page.locator('main').getByRole('link', { name: 'Browse components' }).click()
     await waitForText(heading(page), 'Components')
@@ -670,7 +891,7 @@ describe('the home page', () => {
 
     await page.locator('#docs-navigation').getByRole('link', { name: 'Introduction' }).click()
     await waitForText(heading(page), 'Introduction')
-    await page.locator('[data-slot="sidebar"]').getByRole('link', { name: 'RemixCN' }).click()
+    await nav.getByRole('link', { name: 'Home' }).click()
     await waitForText(heading(page), 'shadcn components for Remix V3')
     await page.locator('main').getByRole('link', { name: 'Read the docs' }).click()
     await waitForText(heading(page), 'Introduction')
@@ -802,8 +1023,8 @@ describe('the home page', () => {
     assert.equal(await italic.getAttribute('aria-pressed'), 'true')
     assert.equal(await note.evaluate((element) => getComputedStyle(element).fontStyle), 'italic')
 
-    let sidebar = page.locator('[data-slot="sidebar"]')
-    assert.equal(await sidebar.getAttribute('data-state'), 'expanded')
+    let sidebar = page.locator('#docs-navigation')
+    assert.ok(await sidebar.isVisible())
     // Read after each press has gone everywhere, so a handler that stops it still shows a prevented default.
     await page.evaluate(() => {
       let presses: KeyboardEvent[] = []
@@ -828,7 +1049,7 @@ describe('the home page', () => {
       ),
       ['Control+b:false', 'Control+k:false', 'Control+i:false', 'Control+u:false', 'Meta+b:false', 'Meta+k:false'],
     )
-    assert.equal(await sidebar.getAttribute('data-state'), 'expanded')
+    assert.ok(await sidebar.isVisible())
     assert.equal(await page.getByRole('dialog', { name: 'Search the docs' }).isVisible(), false)
     assert.equal(await bold.getAttribute('aria-pressed'), 'false')
     assert.equal(await italic.getAttribute('aria-pressed'), 'true')
@@ -836,7 +1057,7 @@ describe('the home page', () => {
 
   it('keeps the showcase running when a page opens in place, the home page itself too', async (t) => {
     let { page, departures } = await open(t, home)
-    let brand = page.locator('[data-slot="sidebar"]').getByRole('link', { name: 'RemixCN' })
+    let brand = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home' })
 
     await brand.click()
     await page.waitForURL((url) => url.pathname === home)
@@ -863,7 +1084,7 @@ describe('the home page', () => {
     })
   }
 
-  it('follows the theme the reader picks, and the system again', async (t) => {
+  it('follows the device, then the theme the reader switches to', async (t) => {
     let { page } = await open(t, home, { colorScheme: 'dark' })
     let card = region(page, 'Invite a teammate')
     let colors = () =>
@@ -873,28 +1094,28 @@ describe('the home page', () => {
       })
 
     let dark = await colors()
-    await page.getByRole('radio', { name: 'Light' }).check()
+    await themeButton(page, 'light').click()
     let light = await colors()
     assert.notEqual(light, dark)
-    await page.getByRole('radio', { name: 'Dark' }).check()
-    assert.equal(await colors(), dark)
-    await page.getByRole('radio', { name: 'System' }).check()
+    await themeButton(page, 'dark').click()
     assert.equal(await colors(), dark)
   })
 
-  it('keeps GitHub in the narrow header, the docs and the components in the menu, and the hero links', async (t) => {
+  it('keeps the Menu, GitHub and the theme in the narrow header, home, the docs and the components in the Menu', async (t) => {
     let { page } = await open(t, home, { width: 390 })
-    let nav = page.getByRole('navigation', { name: 'Main' })
+    let header = page.locator('[data-docs-header]')
 
-    assert.ok(await nav.getByRole('link', { name: 'GitHub' }).isVisible())
-    assert.equal(await nav.getByRole('link', { name: 'Docs', exact: true }).isVisible(), false)
-    assert.equal(await nav.getByRole('link', { name: 'Components', exact: true }).isVisible(), false)
+    assert.ok(await header.getByRole('link', { name: 'GitHub' }).isVisible())
+    assert.ok(await themeButton(page, 'dark').isVisible())
+    assert.equal(await page.getByRole('navigation', { name: 'Main' }).isVisible(), false)
     assert.ok(await page.locator('main').getByRole('link', { name: 'Browse components' }).isVisible())
     assert.ok(await page.locator('main').getByRole('link', { name: 'Read the docs' }).isVisible())
 
-    await page.getByRole('button', { name: 'Toggle Sidebar' }).click()
-    let menu = page.getByRole('dialog', { name: 'Sidebar' })
-    await menu.getByRole('link', { name: 'All components' }).click()
+    await header.getByRole('button', { name: 'Menu' }).click()
+    let menu = page.getByRole('dialog', { name: 'Menu' })
+    let first = await menu.getByRole('link').evaluateAll((links) => links.slice(0, 3).map((link) => link.textContent))
+    assert.deepEqual(first, ['Home', 'Docs', 'Components'])
+    await menu.getByRole('link', { name: 'Components' }).first().click()
     await waitForText(heading(page), 'Components')
   })
 

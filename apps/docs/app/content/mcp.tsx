@@ -17,7 +17,6 @@ export const page: DocsPage = {
   path: 'docs/mcp/',
   title: 'MCP server',
   summary: 'remixcn mcp lets an AI client find RemixCN components and the command that installs them.',
-  group: 'Tools',
   keywords: ['mcp', 'ai', 'claude', 'cursor', 'codex', 'vs code', 'model context protocol'],
   sections: Object.values(sections),
   Content: () => () => (

@@ -12,7 +12,6 @@ export const page: DocsPage = {
   path: 'docs/contributing/',
   title: 'Contributing',
   summary: 'How to work on RemixCN: the workspace, its checks and the contracts every change keeps.',
-  group: 'Project',
   keywords: ['contribute', 'bun', 'checks', 'tests', 'testing', 'playwright', 'docs', 'AGENTS.md'],
   sections: Object.values(sections),
   Content: () => () => (

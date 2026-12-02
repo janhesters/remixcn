@@ -12,7 +12,6 @@ export const page: DocsPage = {
   path: 'docs/cli/',
   title: 'CLI',
   summary: 'remixcn sets up a Remix 3 app and copies components into it, with everything they depend on.',
-  group: 'Tools',
   keywords: ['command line', 'npx', 'init', 'add', 'remixcn'],
   sections: Object.values(sections),
   Content: () => () => (

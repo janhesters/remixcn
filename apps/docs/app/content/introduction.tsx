@@ -13,7 +13,6 @@ export const page: DocsPage = {
   title: 'Introduction',
   crumbTitle: 'Docs',
   summary: 'RemixCN ports the shadcn/ui components to Remix 3. You copy their source into your app and own it.',
-  group: 'Getting started',
   keywords: ['getting started', 'overview', 'source', 'copy', 'own'],
   sections: Object.values(sections),
   Content: () => () => (

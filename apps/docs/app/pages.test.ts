@@ -22,11 +22,16 @@ describe('the pages', () => {
 })
 
 describe('navigation', () => {
-  it('groups every page but home: getting started, components, tools, then the project', () => {
+  let titles = (group: string) => navigation.find((entry) => entry.title === group)!.items.map((item) => item.title)
+
+  it("follows shadcn/ui's groups: the sections, the components, then the guides and the project only RemixCN has", () => {
     assert.deepEqual(
       navigation.map((group) => group.title),
-      ['Getting started', 'Components', 'Tools', 'Project'],
+      ['Sections', 'Components', 'Get Started', 'Project'],
     )
+  })
+
+  it('links every page but home exactly once', () => {
     let linked = navigation.flatMap((group) => group.items.map((item) => item.href)).sort()
     assert.deepEqual(
       linked,
@@ -37,31 +42,35 @@ describe('navigation', () => {
     )
   })
 
-  it('lists the components overview first, then the components in alphabetical order', () => {
-    let [overview, ...components] = navigation.find((group) => group.title === 'Components')!.items
-    assert.equal(overview?.href, href('docs/components/'))
-    let titles = components.map((item) => item.title)
-    assert.ok(titles.includes('Button'))
+  it("lists the sections in shadcn/ui's order, as far as RemixCN has them", () => {
+    assert.deepEqual(titles('Sections'), [
+      'Introduction',
+      'Components',
+      'Installation',
+      'Theming',
+      'CLI',
+      'MCP server',
+      'Registry',
+    ])
+  })
+
+  it('lists the components in alphabetical order', () => {
+    let components = titles('Components')
+    assert.ok(components.includes('Button'))
     assert.deepEqual(
-      titles,
-      titles.toSorted((a, b) => a.localeCompare(b, 'en')),
+      components,
+      components.toSorted((a, b) => a.localeCompare(b, 'en')),
     )
   })
 
-  it('lists the introduction and the guides as getting started', () => {
-    let titles = navigation.find((entry) => entry.title === 'Getting started')!.items.map((item) => item.title)
-    assert.deepEqual(titles, ['Introduction', 'Installation', 'Theming', 'Remix components', 'Browser support'])
-  })
-
-  it('lists the registry, the CLI and MCP as tools, and contributing, accessibility and licenses as the project', () => {
-    let titles = (group: string) => navigation.find((entry) => entry.title === group)!.items.map((item) => item.title)
-    assert.deepEqual(titles('Tools'), ['Registry', 'CLI', 'MCP server'])
-    assert.deepEqual(titles('Project'), ['Contributing', 'Accessibility', 'Licenses and credits'])
+  it("keeps RemixCN's own guides under Get Started, and contributing and licenses under Project", () => {
+    assert.deepEqual(titles('Get Started'), ['Remix components', 'Browser support', 'Accessibility'])
+    assert.deepEqual(titles('Project'), ['Contributing', 'Licenses and credits'])
   })
 })
 
 describe('searchEntries', () => {
-  it('lists every page but home with its group and keywords', () => {
+  it('lists every page but home under its navigation group, with its keywords', () => {
     assert.equal(searchEntries.length, pages.length - 1)
     let button = searchEntries.find((entry) => entry.title === 'Button')
     assert.deepEqual(button && { href: button.href, group: button.group }, {

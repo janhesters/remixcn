@@ -13,7 +13,6 @@ import { page as mcp } from './content/mcp.tsx'
 import { page as registry } from './content/registry.tsx'
 import { page as remixComponents } from './content/remix-components.tsx'
 import { page as theming } from './content/theming.tsx'
-import { groups } from './page.ts'
 import type { DocsPage } from './page.ts'
 import type { NavGroup } from './public/chrome.tsx'
 import type { SearchEntry } from './public/search.tsx'
@@ -37,16 +36,34 @@ export const pages: DocsPage[] = [
   licenses,
 ]
 
-export const navigation: NavGroup[] = groups.map((title) => ({
-  title,
-  items: pages
-    .filter((page) => page.group === title)
-    .map((page) => ({ title: page.navTitle ?? page.title, href: href(page.path) })),
+/**
+ * The sidebar's and the Menu's groups, in shadcn/ui's order where RemixCN
+ * has the pages (C-3558): the top sections, then the components, then the
+ * getting-started guides only RemixCN has, then the project's pages. Every
+ * page but home appears once. Add AI Elements after Components, and in
+ * Sections, once its pages ship.
+ */
+const navigationGroups: Array<{ title: string; pages: DocsPage[] }> = [
+  { title: 'Sections', pages: [introduction, components, installation, theming, cli, mcp, registry] },
+  { title: 'Components', pages: componentPages },
+  { title: 'Get Started', pages: [remixComponents, browserSupport, accessibility] },
+  { title: 'Project', pages: [contributing, licenses] },
+]
+
+export const navigation: NavGroup[] = navigationGroups.map((group) => ({
+  title: group.title,
+  items: group.pages.map((page) => ({ title: page.navTitle ?? page.title, href: href(page.path) })),
 }))
 
-export const searchEntries: SearchEntry[] = pages
-  .filter((page) => page.group !== undefined)
-  .map((page) => ({ title: page.title, href: href(page.path), group: page.group!, keywords: page.keywords ?? [] }))
+/** Every page in the navigation, under its group, with the words it's found by. */
+export const searchEntries: SearchEntry[] = navigationGroups.flatMap((group) =>
+  group.pages.map((page) => ({
+    title: page.title,
+    href: href(page.path),
+    group: group.title,
+    keywords: page.keywords ?? [],
+  })),
+)
 
 /** The pages above a page, nearest last, such as Docs and Components above Button. */
 export function crumbsFor(path: string): Crumb[] {

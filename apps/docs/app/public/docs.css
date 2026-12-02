@@ -30,17 +30,23 @@
   }
 
   /*
-   * The sidebar spans the left column, and the header and the page share the
-   * right one. The chrome's provider adds no box of its own, so its sidebar
-   * and header take their places in this grid beside the server's page.
+   * The header stays at the top of the window, above the sidebar and the
+   * page, as on shadcn/ui's site. The layout is one flex container, so the
+   * sticky header and sidebar stay in view the whole way down; a grid would
+   * hold each of them in its own area. Anchors and skip links land below
+   * the header. The chrome's provider adds no box of its own, so its header
+   * and sidebar take their places beside the server's page.
    */
+  :root {
+    --docs-header-height: 4rem;
+    scroll-padding-block-start: calc(var(--docs-header-height) + calc(var(--spacing) * 4));
+  }
+
   [data-docs-layout] {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas:
-      "sidebar header"
-      "sidebar body";
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
     min-height: 100svh;
   }
 
@@ -48,17 +54,244 @@
     display: contents;
   }
 
-  [data-docs-layout] [data-slot="sidebar"]:not([data-mobile]) {
-    grid-area: sidebar;
-  }
-
+  /* Text at 200% on a narrow screen wraps the header's end onto a second row. */
   [data-docs-header] {
-    grid-area: header;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    display: flex;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    box-sizing: border-box;
+    min-height: var(--docs-header-height);
+    padding-inline: calc(var(--spacing) * 6);
+    background-color: var(--background);
   }
 
-  [data-docs-body] {
-    grid-area: body;
+  [data-docs-main-nav] {
+    display: none;
+    align-items: center;
+  }
+
+  [data-docs-header-end] {
     display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: calc(var(--spacing) * 2);
+    min-width: 0;
+  }
+
+  [data-docs-header] [data-slot="separator"] {
+    align-self: center;
+    height: calc(var(--spacing) * 4);
+  }
+
+  [data-docs-search-separator] {
+    margin-inline-start: calc(var(--spacing) * 2);
+  }
+
+  /* Only a script can apply a theme. */
+  @media (scripting: none) {
+    [data-docs-theme-toggle],
+    [data-docs-theme-separator] {
+      display: none;
+    }
+  }
+
+  /* The Menu button: two lines and its name, without a box of its own. */
+  [data-docs-menu-trigger] {
+    gap: calc(var(--spacing) * 2.5);
+    padding-inline: 0;
+    font-size: var(--text-lg);
+    line-height: 1;
+  }
+
+  [data-docs-menu-trigger]:hover,
+  [data-docs-menu-trigger][aria-expanded="true"] {
+    background-color: transparent;
+  }
+
+  [data-docs-menu-icon] {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  [data-docs-menu-icon] > span {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 1rem;
+    height: 0;
+    border-block-start: 2px solid currentColor;
+    transition:
+      top var(--duration-fast) var(--ease-out),
+      rotate var(--duration-fast) var(--ease-out);
+  }
+
+  [data-docs-menu-icon] > span:first-child {
+    top: 0.25rem;
+  }
+
+  [data-docs-menu-icon] > span:last-child {
+    top: 0.625rem;
+  }
+
+  [aria-expanded="true"] > [data-docs-menu-icon] > span {
+    top: 0.4rem;
+  }
+
+  [aria-expanded="true"] > [data-docs-menu-icon] > span:first-child {
+    rotate: -45deg;
+  }
+
+  [aria-expanded="true"] > [data-docs-menu-icon] > span:last-child {
+    rotate: 45deg;
+  }
+
+  /*
+   * The Menu covers the window below the header. Once it runs, it's placed
+   * against the header and takes the room below it; before that, and without
+   * scripting, the browser opens it natively, and these insets place it.
+   */
+  [data-docs-menu] {
+    inset-block: var(--docs-header-height) 0;
+    inset-inline: 0;
+    width: var(--available-width, auto);
+    max-width: none;
+    height: var(--available-height, auto);
+    max-height: none;
+    margin: 0;
+    padding: calc(var(--spacing) * 6);
+    border: 0;
+    border-radius: 0;
+    background-color: var(--background);
+    box-shadow: none;
+    overscroll-behavior: contain;
+  }
+
+  [data-docs-menu-nav] {
+    display: grid;
+    gap: calc(var(--spacing) * 8);
+  }
+
+  [data-docs-menu-nav] section {
+    display: grid;
+    gap: calc(var(--spacing) * 4);
+  }
+
+  [data-docs-menu-label] {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: 500;
+  }
+
+  [data-docs-menu-nav] ul {
+    display: grid;
+    gap: calc(var(--spacing) * 3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-docs-menu-nav] a {
+    color: var(--foreground);
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    font-weight: 500;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  [data-docs-menu-nav] a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  /*
+   * The sidebar sits under the header beside the page, without a background
+   * of its own, and stays in view while the page scrolls. Its links are as
+   * wide as their names, and the current one has the accent behind it.
+   */
+  [data-docs-sidebar] {
+    display: none;
+    position: sticky;
+    inset-block-start: calc(var(--docs-header-height) + calc(var(--spacing) * 2.5));
+    z-index: 30;
+    height: calc(100svh - 10rem);
+    background-color: transparent;
+    overflow: hidden;
+  }
+
+  /* A line at the sidebar's end that fades out at both ends. */
+  [data-docs-sidebar]::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--spacing) * 12) 0;
+    inset-inline-end: calc(var(--spacing) * 2);
+    width: 1px;
+    background: linear-gradient(to bottom, transparent 0%, var(--border) 10%, var(--border) 90%, transparent 100%);
+  }
+
+  [data-docs-sidebar-content] {
+    width: calc(var(--spacing) * 56);
+    padding-inline-start: calc(var(--spacing) * 2.5);
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 calc(var(--spacing) * 6),
+      #000 calc(100% - var(--spacing) * 6),
+      transparent
+    );
+  }
+
+  [data-docs-sidebar-content] > nav > :first-child {
+    padding-block-start: calc(var(--spacing) * 12);
+  }
+
+  [data-docs-sidebar] [data-slot="sidebar-group-label"] {
+    color: var(--muted-foreground);
+  }
+
+  [data-docs-sidebar] [data-slot="sidebar-menu"] {
+    gap: calc(var(--spacing) * 0.5);
+  }
+
+  [data-docs-sidebar] [data-slot="sidebar-menu-button"] {
+    width: fit-content;
+    max-width: 100%;
+    min-height: 30px;
+    padding-block: calc(var(--spacing) * 1);
+    border: 1px solid transparent;
+    font-size: 0.8rem;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+
+  [data-docs-sidebar] [data-slot="sidebar-menu-button"]:not(:hover, [data-active]) {
+    background-color: transparent;
+  }
+
+  [data-docs-sidebar] [data-slot="sidebar-menu-button"][data-active] {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* Its own row below the header, and beside the sidebar on a wide screen. */
+  [data-docs-body] {
+    display: flex;
+    flex: 1 1 100%;
+    align-self: stretch;
+    min-height: calc(100svh - var(--docs-header-height));
     flex-direction: column;
     min-width: 0;
   }
@@ -97,12 +330,10 @@
     gap: calc(var(--spacing) * 12);
   }
 
+  /* The table of contents shows only beside the page, on a wide screen, as on shadcn/ui's site. */
   [data-docs-toc] {
-    display: grid;
+    display: none;
     gap: calc(var(--spacing) * 2);
-    padding: calc(var(--spacing) * 4);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
     font-size: var(--text-sm);
     line-height: var(--text-sm--line-height);
   }
@@ -145,7 +376,55 @@
     margin: 0 auto;
   }
 
-  /* Wide screens put the table of contents beside the page, where it stays in view. */
+  /* Narrow screens leave out the search button and the breadcrumbs. Ctrl+K and ⌘K still open the search. */
+  @media (width < 48rem) {
+    [data-docs-page],
+    [data-docs-landing] {
+      padding-inline: calc(var(--spacing) * 4);
+    }
+
+    [data-docs-landing] {
+      gap: calc(var(--spacing) * 14);
+    }
+
+    [data-docs-header] [data-docs-search-trigger],
+    [data-docs-search-separator],
+    [data-docs-page] > header [data-slot="breadcrumb"] {
+      display: none;
+    }
+  }
+
+  /*
+   * Below 64rem, the navigation sits in the Menu, which a skip link can't
+   * open, and the Menu lists the header's links too.
+   */
+  @media (width < 64rem) {
+    [data-docs-skip-links] a[href="#docs-navigation"] {
+      display: none;
+    }
+  }
+
+  /* Wide screens show the sidebar beside the page and the header's links instead of the Menu. */
+  @media (width >= 64rem) {
+    [data-docs-sidebar] {
+      display: flex;
+      flex: 0 0 calc(var(--spacing) * 72);
+    }
+
+    [data-docs-body] {
+      flex-basis: 0%;
+    }
+
+    [data-docs-menu-trigger] {
+      display: none;
+    }
+
+    [data-docs-main-nav] {
+      display: flex;
+    }
+  }
+
+  /* Wider screens put the table of contents beside the page, where it stays in view. */
   @media (width >= 80rem) {
     [data-docs-page] {
       grid-template-columns: minmax(0, 1fr) 14rem;
@@ -165,44 +444,11 @@
     }
 
     [data-docs-toc] {
+      display: grid;
       grid-area: toc;
       align-self: start;
       position: sticky;
-      inset-block-start: calc(var(--spacing) * 8);
-      padding: 0;
-      border: 0;
-    }
-  }
-
-  /* Narrow screens stack the header, the sidebar while it shows in the page's flow, and the page. */
-  @media (width < 48rem) {
-    [data-docs-layout] {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto auto 1fr;
-      grid-template-areas:
-        "header"
-        "sidebar"
-        "body";
-    }
-
-    [data-docs-page],
-    [data-docs-landing] {
-      padding-inline: calc(var(--spacing) * 4);
-    }
-
-    [data-docs-landing] {
-      gap: calc(var(--spacing) * 14);
-    }
-  }
-
-  /*
-   * There, the navigation sits in the menu, which a skip link can't open, and
-   * the header keeps only GitHub: the menu lists the docs and the components.
-   */
-  @media (width < 48rem) and (scripting: enabled) {
-    [data-docs-skip-links] a[href="#docs-navigation"],
-    [data-docs-main-nav] [data-docs-in-menu] {
-      display: none;
+      inset-block-start: calc(var(--docs-header-height) + calc(var(--spacing) * 8));
     }
   }
 }

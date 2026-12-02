@@ -153,9 +153,7 @@ function ComponentList(_handle: Handle) {
 export const page: DocsPage = {
   path: 'docs/components/',
   title: 'Components',
-  navTitle: 'All components',
   summary: 'Every component with a reference page, in alphabetical order.',
-  group: 'Components',
   keywords: ['catalog', 'index', 'reference'],
   sections: Object.values(sections),
   Content: () => () => (
