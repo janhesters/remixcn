@@ -276,6 +276,11 @@ describe('the end-to-end shards', () => {
   let suite = testFiles(e2e, workspace)
   let shardsOf = (files: string[], project: string) =>
     [1, 2].map((index) => laneFiles(e2e, files, { project, shard: { index, count: 2 } }))
+  let longest = (project: string, count: number) =>
+    Object.entries(e2e.shards!.seconds[project]!)
+      .sort(([a, x], [b, y]) => y - x || (a < b ? -1 : 1))
+      .slice(0, count)
+      .map(([file]) => file)
 
   it('runs two shards per project', () => {
     assert.equal(e2e.shards?.count, 2)
@@ -300,11 +305,10 @@ describe('the end-to-end shards', () => {
     }
   })
 
-  it('start the longest site files first in their shards', () => {
+  it("start each project's two longest files first, one in each shard", () => {
     for (let project of projects) {
       let firsts = shardsOf(workspace, project).map((shard) => shard[0])
-      assert.ok(firsts.includes('test/site-content.test.e2e.ts'), `${project}: ${firsts}`)
-      assert.ok(firsts.includes('test/site-pages.test.e2e.ts'), `${project}: ${firsts}`)
+      assert.deepEqual(firsts.sort(), longest(project, 2).sort(), project)
     }
   })
 
@@ -313,7 +317,7 @@ describe('the end-to-end shards', () => {
 
     assert.equal(files.at(-1), '**/*.test.e2e.{ts,tsx}')
     assert.deepEqual(files.slice(0, -1).sort(), suite)
-    assert.equal(files[0], 'test/site-content.test.e2e.ts')
+    assert.equal(files[0], longest('firefox', 1)[0])
     assert.deepEqual(laneFiles(e2e, workspace), laneFiles(e2e, workspace, { project: undefined }))
   })
 

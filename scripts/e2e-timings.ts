@@ -3,9 +3,12 @@
  * CI job reported for it, rounded up, in main runs 46880842681, 46919174368,
  * 46941916514 and 46944780086, and PR #270's run 46953244215, whose site tests that
  * PR lengthened (#219, #229). These are file times on the runner's parallel workers.
- * `splitFiles()` in `lanes.ts` balances the shards with them and starts each shard's
- * longest files first. A file without a time, such as a new one, counts as its
- * project's median, so it still lands in a shard.
+ * `test/site-home.test.e2e.ts` holds the home page tests that
+ * `test/site-content.test.e2e.ts` ran in those runs, so the two split that file's time
+ * by their share of it in a local run (#228). `splitFiles()` in `lanes.ts` balances
+ * the shards with them and starts each shard's longest files first. A file without a
+ * time, such as a new one, counts as its project's median, so it still lands in a
+ * shard.
  */
 export const e2eSeconds: Record<string, Record<string, number>> = {
   chromium: {
@@ -49,7 +52,8 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'test/site-ai-elements.test.e2e.ts': 58,
     'test/site-blocks.test.e2e.ts': 16,
     'test/site-code.test.e2e.ts': 10,
-    'test/site-content.test.e2e.ts': 165,
+    'test/site-content.test.e2e.ts': 121,
+    'test/site-home.test.e2e.ts': 45,
     'test/site-install.test.e2e.ts': 7,
     'test/site-pages.test.e2e.ts': 88,
     'test/site-previews.test.e2e.ts': 9,
@@ -107,7 +111,8 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'test/site-ai-elements.test.e2e.ts': 125,
     'test/site-blocks.test.e2e.ts': 28,
     'test/site-code.test.e2e.ts': 31,
-    'test/site-content.test.e2e.ts': 299,
+    'test/site-content.test.e2e.ts': 216,
+    'test/site-home.test.e2e.ts': 84,
     'test/site-install.test.e2e.ts': 16,
     'test/site-pages.test.e2e.ts': 215,
     'test/site-previews.test.e2e.ts': 34,
@@ -165,7 +170,8 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'test/site-ai-elements.test.e2e.ts': 81,
     'test/site-blocks.test.e2e.ts': 37,
     'test/site-code.test.e2e.ts': 25,
-    'test/site-content.test.e2e.ts': 167,
+    'test/site-content.test.e2e.ts': 121,
+    'test/site-home.test.e2e.ts': 47,
     'test/site-install.test.e2e.ts': 18,
     'test/site-pages.test.e2e.ts': 182,
     'test/site-previews.test.e2e.ts': 24,
