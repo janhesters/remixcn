@@ -363,6 +363,11 @@
     text-decoration: underline;
   }
 
+  /* The way on sits at the end of the row, also on the first page, which has no way back. */
+  [data-docs-pager] > [rel="next"] {
+    margin-inline-start: auto;
+  }
+
   [data-docs-footer] {
     padding: calc(var(--spacing) * 6);
     border-block-start: 1px solid var(--border);
@@ -428,10 +433,11 @@
   @media (width >= 80rem) {
     [data-docs-page] {
       grid-template-columns: minmax(0, 1fr) 14rem;
-      grid-template-rows: auto 1fr;
+      grid-template-rows: auto 1fr auto;
       grid-template-areas:
         "header toc"
-        "content toc";
+        "content toc"
+        "pager toc";
       column-gap: calc(var(--spacing) * 12);
     }
 
@@ -441,6 +447,10 @@
 
     [data-docs-content] {
       grid-area: content;
+    }
+
+    [data-docs-pager] {
+      grid-area: pager;
     }
 
     [data-docs-toc] {

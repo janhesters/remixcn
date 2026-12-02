@@ -1,5 +1,5 @@
-// Every page of the site, and the navigation, breadcrumbs and search the
-// layout builds from them.
+// Every page of the site, and the navigation, breadcrumbs, search and
+// previous and next links the layout builds from them.
 import { page as accessibility } from './content/accessibility.tsx'
 import { page as browserSupport } from './content/browser-support.tsx'
 import { page as cli } from './content/cli.tsx'
@@ -14,7 +14,7 @@ import { page as registry } from './content/registry.tsx'
 import { page as remixComponents } from './content/remix-components.tsx'
 import { page as theming } from './content/theming.tsx'
 import type { DocsPage } from './page.ts'
-import type { NavGroup } from './public/chrome.tsx'
+import type { NavGroup, NavItem } from './public/chrome.tsx'
 import type { SearchEntry } from './public/search.tsx'
 import { href } from './site.ts'
 import type { Crumb } from './ui.tsx'
@@ -75,4 +75,32 @@ export function crumbsFor(path: string): Crumb[] {
       let found = pages.find((page) => page.path === ancestor)
       return found ? [{ title: found.crumbTitle ?? found.title, path: found.path }] : []
     })
+}
+
+/** The URLs of the pages that read in sequence: every docs page, without home. */
+const articles = new Set(pages.filter((page) => !page.landing).map((page) => href(page.path)))
+
+export interface Neighbors {
+  previous?: NavItem
+  next?: NavItem
+}
+
+/**
+ * The pages before and after a page in the sidebar's order, under their
+ * sidebar names, across the groups and without wrapping. An entry that
+ * repeats an earlier URL, or that has no published page, takes no place in
+ * the sequence, and a page outside it, such as home, has no neighbors.
+ */
+export function neighborsFor(url: string, groups: NavGroup[] = navigation, published = articles): Neighbors {
+  let sequence = groups
+    .flatMap((group) => group.items)
+    .filter(
+      (item, index, items) =>
+        published.has(item.href) && items.findIndex((other) => other.href === item.href) === index,
+    )
+  let index = sequence.findIndex((item) => item.href === url)
+  if (index === -1) return {}
+  let previous = sequence[index - 1]
+  let next = sequence[index + 1]
+  return { ...(previous && { previous }), ...(next && { next }) }
 }

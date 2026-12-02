@@ -1,6 +1,7 @@
 // The document every page renders: the head with its title, description,
 // canonical and social tags, the stylesheets and the browser entry, then the
-// skip links, the chrome, the page with its table of contents, and the credits.
+// skip links, the chrome, the page with its table of contents and its links to
+// the previous and next pages, and the credits.
 // A landing page, such as the home page, lays out its own content instead.
 import { unsafeHTML } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
@@ -10,10 +11,11 @@ import type { ImportMapData } from 'remix/component/server'
 import { themeScript } from '../../../registry/lib/theme-keeper.ts'
 
 import type { DocsPage } from './page.ts'
-import { crumbsFor, navigation, searchEntries } from './pages.ts'
+import { crumbsFor, navigation, neighborsFor, searchEntries } from './pages.ts'
+import type { Neighbors } from './pages.ts'
 import { DocsChrome } from './public/chrome.tsx'
 import { canonicalUrl, href, pageTitle, repository, seoPhrase, siteName } from './site.ts'
-import { A, PageHeader } from './ui.tsx'
+import { A, FooterPager, PageHeader, TitlePager } from './ui.tsx'
 import type { SectionInfo } from './ui.tsx'
 
 export interface ScriptEntry {
@@ -123,6 +125,8 @@ interface LayoutProps {
   summary: string
   crumbs: ReturnType<typeof crumbsFor>
   sections: SectionInfo[]
+  /** The pages before and after this one in the sidebar, linked beside the title and below the article. */
+  neighbors?: Neighbors
   /** Leaves the heading, the summary and the table of contents to the page's content. */
   landing?: boolean
   children?: RemixNode
@@ -130,7 +134,8 @@ interface LayoutProps {
 
 function Layout(handle: Handle<LayoutProps>) {
   return () => {
-    let { current = '', title, summary, crumbs, sections, landing = false, children } = handle.props
+    let { current = '', title, summary, crumbs, sections, neighbors = {}, landing = false, children } = handle.props
+    let paged = neighbors.previous !== undefined || neighbors.next !== undefined
 
     return (
       <>
@@ -152,9 +157,15 @@ function Layout(handle: Handle<LayoutProps>) {
                 <div data-docs-landing="">{children}</div>
               ) : (
                 <div data-docs-page="">
-                  <PageHeader crumbs={crumbs} title={title} summary={summary} />
+                  <PageHeader
+                    crumbs={crumbs}
+                    title={title}
+                    summary={summary}
+                    actions={paged ? <TitlePager {...neighbors} /> : undefined}
+                  />
                   <TableOfContents sections={sections} />
                   <div data-docs-content="">{children}</div>
+                  {paged ? <FooterPager {...neighbors} /> : null}
                 </div>
               )}
             </main>
@@ -185,6 +196,7 @@ export function DocsDocument(handle: Handle<{ page: DocsPage; assets: SiteAssets
           summary={page.summary}
           crumbs={crumbsFor(page.path)}
           sections={page.sections}
+          neighbors={page.landing ? undefined : neighborsFor(href(page.path))}
           landing={page.landing}
         >
           <Content />

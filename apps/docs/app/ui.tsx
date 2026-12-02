@@ -13,6 +13,10 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '../../../registry/ui/breadcrumb.tsx'
+import { buttonVariants } from '../../../registry/ui/button.tsx'
+import { Icon } from '../../../registry/lib/icons.tsx'
+import type { IconProps } from '../../../registry/lib/icons.tsx'
+import { visuallyHidden } from '../../../registry/lib/styles.ts'
 import { typography } from '../../../registry/examples/typography.tsx'
 import { ExampleGuard } from './public/example-guard.tsx'
 import { SourcePane } from './public/source-pane.tsx'
@@ -27,7 +31,36 @@ const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `
 const heading = { margin: 0, overflowWrap: 'break-word', scrollMarginBlockStart: space(20) }
 const styles = {
   header: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) }),
-  h1: css({ ...heading, ...text('3xl'), fontWeight: 600, letterSpacing: '-0.02em', textWrap: 'balance' }),
+  // The title keeps its row while it has 12rem; with less, as at 320px with
+  // large text, the actions move below it.
+  titleRow: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: space(2) }),
+  h1: css({
+    ...heading,
+    flex: '1 1 12rem',
+    minWidth: 0,
+    ...text('3xl'),
+    fontWeight: 600,
+    letterSpacing: '-0.02em',
+    textWrap: 'balance',
+  }),
+  // Centered on the title's first line, at the end of its row.
+  titleActions: css({
+    display: 'flex',
+    alignItems: 'center',
+    gap: space(2),
+    minHeight: `calc(var(--text-3xl) * var(--text-3xl--line-height))`,
+    marginInlineStart: 'auto',
+  }),
+  hidden: css(visuallyHidden),
+  // Shown from 40rem, as on shadcn/ui's site, where the title's arrows have
+  // room for named links below the article too.
+  pager: css({
+    display: 'none',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: space(2),
+    '@media (width >= 40rem)': { display: 'flex' },
+  }),
   lead: css({ margin: 0, ...text('lg'), color: 'var(--muted-foreground)' }),
   section: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) }),
   h2: css({
@@ -82,10 +115,14 @@ export interface Crumb {
   path: string
 }
 
-/** The page's place in the site, its title and its summary. */
-export function PageHeader(handle: Handle<{ crumbs: Crumb[]; title: string; summary: string }>) {
+/**
+ * The page's place in the site, its title and its summary. The title's
+ * actions, such as the links to the previous and next pages, sit at the end
+ * of its row.
+ */
+export function PageHeader(handle: Handle<{ crumbs: Crumb[]; title: string; summary: string; actions?: RemixNode }>) {
   return () => {
-    let { crumbs, title, summary } = handle.props
+    let { crumbs, title, summary, actions } = handle.props
 
     return (
       <header mix={styles.header}>
@@ -104,9 +141,96 @@ export function PageHeader(handle: Handle<{ crumbs: Crumb[]; title: string; summ
             </BreadcrumbList>
           </Breadcrumb>
         ) : null}
-        <h1 mix={styles.h1}>{title}</h1>
+        <div data-docs-title-row="" mix={styles.titleRow}>
+          <h1 mix={styles.h1}>{title}</h1>
+          {actions ? (
+            <div data-docs-title-actions="" mix={styles.titleActions}>
+              {actions}
+            </div>
+          ) : null}
+        </div>
         <p mix={styles.lead}>{summary}</p>
       </header>
+    )
+  }
+}
+
+function ArrowLeftIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M20 12H4" />
+      <path d="m10 6-6 6 6 6" />
+    </Icon>
+  )
+}
+
+function ArrowRightIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M4 12h16" />
+      <path d="m14 6 6 6-6 6" />
+    </Icon>
+  )
+}
+
+export interface PageLink {
+  title: string
+  href: string
+}
+
+export interface NeighborProps {
+  previous?: PageLink
+  next?: PageLink
+}
+
+/** Arrows to the previous and next pages, beside the title on every screen, each named by its page. */
+export function TitlePager(handle: Handle<NeighborProps>) {
+  return () => {
+    let { previous, next } = handle.props
+    let look = buttonVariants({ variant: 'secondary', size: 'icon-sm' })
+
+    return (
+      <>
+        {previous ? (
+          <a href={previous.href} rel="prev" mix={look}>
+            <ArrowLeftIcon />
+            <span mix={styles.hidden}>Previous: {previous.title}</span>
+          </a>
+        ) : null}
+        {next ? (
+          <a href={next.href} rel="next" mix={look}>
+            <span mix={styles.hidden}>Next: {next.title}</span>
+            <ArrowRightIcon />
+          </a>
+        ) : null}
+      </>
+    )
+  }
+}
+
+/** The previous and next pages by name, below the article on wider screens. */
+export function FooterPager(handle: Handle<NeighborProps>) {
+  return () => {
+    let { previous, next } = handle.props
+    let look = buttonVariants({ variant: 'secondary', size: 'sm' })
+
+    return (
+      <nav aria-label="Previous and next pages" data-docs-pager="" mix={styles.pager}>
+        {previous ? (
+          <a href={previous.href} rel="prev" mix={look}>
+            <ArrowLeftIcon data-icon="inline-start" />
+            <span mix={styles.hidden}>Previous: </span>
+            {previous.title}
+          </a>
+        ) : null}
+        {next ? (
+          <a href={next.href} rel="next" mix={look}>
+            <span mix={styles.hidden}>Next: </span>
+            {next.title}
+            <ArrowRightIcon data-icon="inline-end" />
+          </a>
+        ) : null}
+      </nav>
     )
   }
 }
