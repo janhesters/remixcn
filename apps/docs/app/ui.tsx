@@ -790,6 +790,62 @@ function ExampleSource(handle: Handle<{ file: string; name: string }>) {
   }
 }
 
+export interface ExamplePreviewProps {
+  /** Fills the preview's width instead of sitting in its middle. */
+  fill?: boolean
+  /** Puts the example at the top of its preview, at a width its content doesn't change. */
+  alignStart?: boolean
+  /** A width for an example that its own content sizes, up to the preview's. */
+  width?: string
+  /** The height of a preview that contains an example made to fill the window. */
+  contained?: string
+  /** Says what the note shows until the example runs, such as where its source is. */
+  note?: string
+  children?: RemixNode
+}
+
+/**
+ * An example running in its own preview, with its guard: inert until the
+ * guard runs, with a note that says it runs with JavaScript. The component
+ * pages show it above the example's source, and the Create editor's canvas
+ * shows it alone.
+ */
+export function ExamplePreview(handle: Handle<ExamplePreviewProps>) {
+  return () => {
+    let {
+      fill = false,
+      alignStart = false,
+      width,
+      contained,
+      note = 'This example runs with JavaScript. View Code shows its source.',
+      children,
+    } = handle.props
+
+    return (
+      <div data-docs-preview="" data-pending="" data-align={alignStart ? 'start' : undefined} mix={styles.preview}>
+        <div
+          data-docs-canvas=""
+          data-docs-contained={contained === undefined ? undefined : ''}
+          inert
+          mix={
+            contained !== undefined
+              ? css({ height: contained })
+              : width !== undefined
+                ? css({ justifySelf: 'center', width: `min(100%, ${width})`, minWidth: 0 })
+                : fill
+                  ? styles.fill
+                  : styles.canvas
+          }
+        >
+          {children}
+        </div>
+        <p mix={styles.pendingNote}>{note}</p>
+        <ExampleGuard />
+      </div>
+    )
+  }
+}
+
 /**
  * One example: the component running in its own preview, its guard, and its
  * source. Each example hydrates on its own, and the guard keeps its forms and
@@ -833,26 +889,14 @@ export function Example(handle: Handle<ExampleProps>) {
           </h3>
         )}
         <p mix={lead ? styles.leadDescription : styles.description}>{description}</p>
-        <div data-docs-preview="" data-pending="" data-align={alignStart ? 'start' : undefined} mix={styles.preview}>
-          <div
-            data-docs-canvas=""
-            data-docs-contained={contained === undefined ? undefined : ''}
-            inert
-            mix={
-              contained !== undefined
-                ? css({ height: contained })
-                : width !== undefined
-                  ? css({ justifySelf: 'center', width: `min(100%, ${width})`, minWidth: 0 })
-                  : fill
-                    ? styles.fill
-                    : styles.canvas
-            }
-          >
-            {children}
-          </div>
-          <p mix={styles.pendingNote}>This example runs with JavaScript. View Code shows its source.</p>
-          <ExampleGuard />
-        </div>
+        <ExamplePreview
+          fill={fill}
+          alignStart={alignStart}
+          {...(width === undefined ? {} : { width })}
+          {...(contained === undefined ? {} : { contained })}
+        >
+          {children}
+        </ExamplePreview>
         <ExampleSource file={file} name={name} />
       </section>
     )

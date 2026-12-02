@@ -518,6 +518,16 @@ function codeFields(code: string): { fields: Fields } | { failure: PresetResult 
   return { fields }
 }
 
+/**
+ * A code's choices as it holds them, before the checks and rules, or
+ * undefined when it isn't a code. The editor's shuffle reads upstream's
+ * curated codes with it and applies them with updatePreset().
+ */
+export function decodePresetCode(code: string): Partial<Record<PresetField, string>> | undefined {
+  let read = codeFields(code)
+  return 'failure' in read ? undefined : read.fields
+}
+
 /** Parses a preset code, such as `b0`, or shadcn's earlier `a0`. */
 export function parsePresetCode(code: string): PresetResult {
   let read = codeFields(code)
