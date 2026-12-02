@@ -26,7 +26,7 @@ const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
 
-const loginCardStyles = css({ width: '100%', maxWidth: '24rem' })
+const loginCardStyles = css({ width: '24rem', maxWidth: '100%' })
 const loginFieldsStyles = css({ display: 'flex', flexDirection: 'column', gap: space(6) })
 const loginFieldStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(2) })
 const passwordRowStyles = css({ display: 'flex', alignItems: 'center' })

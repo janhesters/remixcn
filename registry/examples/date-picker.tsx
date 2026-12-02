@@ -72,7 +72,8 @@ const rowStyles = css({
   maxWidth: '100%',
 })
 const dayFieldStyles = css({ flex: '1 1 8rem', width: 'auto' })
-const timeFieldStyles = css({ flex: '0 0 7rem', width: 'auto' })
+// Input writes 1rem text below 48rem and 0.875rem from there, so the time needs more room on a phone.
+const timeFieldStyles = css({ flex: '0 0 8rem', width: 'auto', '@media (min-width: 48rem)': { flexBasis: '7rem' } })
 const timeInputStyles = css({
   appearance: 'none',
   backgroundColor: 'var(--background)',

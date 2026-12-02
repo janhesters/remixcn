@@ -30,7 +30,8 @@ const bordered = css({ border: '1px solid var(--border)', borderRadius: 'var(--r
 const fitCard = css({ width: 'fit-content', maxWidth: '100%', marginInline: 'auto', paddingBlock: 0 })
 const flushContent = css({ paddingInline: 0 })
 const presetsStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2) })
-const presetStyles = css({ flex: '1 1 0%' })
+// Each button starts at its label's width and grows into its row, so the labels wrap between buttons, not inside them.
+const presetStyles = css({ flex: '1 1 auto' })
 const timeFooterStyles = css({ backgroundColor: 'var(--card)' })
 // The clock addon says what the field is for, so the browser's own picker icon goes.
 const timeInputStyles = css({
