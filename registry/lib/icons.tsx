@@ -1,9 +1,11 @@
 // RemixCN Icons: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import type { Handle, RemixNode } from 'remix/component'
 
-// Icons are inline SVG drawn for RemixCN, so no icon package or font loads.
+// Icons are inline SVG with Lucide's paths, the icons of shadcn's default
+// style, so no icon package or font loads.
 // Size and color come from SVG attributes, which any CSS rule overrides: a
 // component sizes its icons with its own css(), such as '& svg': { width: '1rem' }.
 
@@ -51,7 +53,7 @@ export function Icon(handle: Handle<IconProps & { children?: RemixNode }>) {
 export function CheckIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M5 12.5 9.5 17 19 7.5" />
+      <path d="M20 6 9 17l-5-5" />
     </Icon>
   )
 }
@@ -60,7 +62,7 @@ export function CheckIcon(handle: Handle<IconProps>) {
 export function ChevronDownIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M5.5 9.5 12 16l6.5-6.5" />
+      <path d="m6 9 6 6 6-6" />
     </Icon>
   )
 }
@@ -69,7 +71,7 @@ export function ChevronDownIcon(handle: Handle<IconProps>) {
 export function ChevronLeftIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M14.5 5.5 8 12l6.5 6.5" />
+      <path d="m15 18-6-6 6-6" />
     </Icon>
   )
 }
@@ -78,7 +80,7 @@ export function ChevronLeftIcon(handle: Handle<IconProps>) {
 export function ChevronRightIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M9.5 5.5 16 12l-6.5 6.5" />
+      <path d="m9 18 6-6-6-6" />
     </Icon>
   )
 }
@@ -87,7 +89,8 @@ export function ChevronRightIcon(handle: Handle<IconProps>) {
 export function XIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
     </Icon>
   )
 }
@@ -96,7 +99,7 @@ export function XIcon(handle: Handle<IconProps>) {
 export function MinusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M6 12h12" />
+      <path d="M5 12h14" />
     </Icon>
   )
 }
@@ -104,8 +107,9 @@ export function MinusIcon(handle: Handle<IconProps>) {
 export function CircleAlertIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7.5v5.5M12 16.5h.01" />
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" x2="12" y1="8" y2="12" />
+      <line x1="12" x2="12.01" y1="16" y2="16" />
     </Icon>
   )
 }
@@ -114,8 +118,8 @@ export function CircleAlertIcon(handle: Handle<IconProps>) {
 export function CopyIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2" />
-      <path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5" />
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
     </Icon>
   )
 }
@@ -124,7 +128,9 @@ export function CopyIcon(handle: Handle<IconProps>) {
 export function EllipsisIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M5 12h.01M12 12h.01M19 12h.01" />
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="19" cy="12" r="1" />
+      <circle cx="5" cy="12" r="1" />
     </Icon>
   )
 }
@@ -133,7 +139,8 @@ export function EllipsisIcon(handle: Handle<IconProps>) {
 export function ArrowDownIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M12 4.5v15M5.5 13l6.5 6.5 6.5-6.5" />
+      <path d="M12 5v14" />
+      <path d="m19 12-7 7-7-7" />
     </Icon>
   )
 }
@@ -142,8 +149,8 @@ export function ArrowDownIcon(handle: Handle<IconProps>) {
 export function SearchIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="m20 20-4.75-4.75" />
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
     </Icon>
   )
 }
@@ -151,8 +158,8 @@ export function SearchIcon(handle: Handle<IconProps>) {
 export function CircleCheckIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M8.5 12.5 11 15l4.5-5" />
+      <circle cx="12" cy="12" r="10" />
+      <path d="m9 12 2 2 4-4" />
     </Icon>
   )
 }
@@ -160,8 +167,9 @@ export function CircleCheckIcon(handle: Handle<IconProps>) {
 export function InfoIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 11v5.5M12 7.5h.01" />
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4" />
+      <path d="M12 8h.01" />
     </Icon>
   )
 }
@@ -169,8 +177,9 @@ export function InfoIcon(handle: Handle<IconProps>) {
 export function TriangleAlertIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M10.3 4.2 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z" />
-      <path d="M12 9.5v4M12 17h.01" />
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+      <path d="M12 9v4" />
+      <path d="M12 17h.01" />
     </Icon>
   )
 }
@@ -178,8 +187,9 @@ export function TriangleAlertIcon(handle: Handle<IconProps>) {
 export function OctagonXIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3Z" />
-      <path d="m9.5 9.5 5 5M14.5 9.5l-5 5" />
+      <path d="m15 9-6 6" />
+      <path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" />
+      <path d="m9 9 6 6" />
     </Icon>
   )
 }
@@ -188,7 +198,7 @@ export function OctagonXIcon(handle: Handle<IconProps>) {
 export function LoaderIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M12 3a9 9 0 1 0 9 9" />
+      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
     </Icon>
   )
 }
@@ -197,8 +207,10 @@ export function LoaderIcon(handle: Handle<IconProps>) {
 export function CalendarIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
-      <path d="M3.5 10h17M8 3v4M16 3v4" />
+      <path d="M8 2v4" />
+      <path d="M16 2v4" />
+      <rect width="18" height="18" x="3" y="4" rx="2" />
+      <path d="M3 10h18" />
     </Icon>
   )
 }
@@ -207,8 +219,8 @@ export function CalendarIcon(handle: Handle<IconProps>) {
 export function ClockIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
     </Icon>
   )
 }

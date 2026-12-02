@@ -1,6 +1,7 @@
 // RemixCN Dropdown Menu examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 
 // A theme picker, after shadcn's Radio Group example in
@@ -37,7 +38,14 @@ function SunIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label}>
       <circle cx="12" cy="12" r="4" />
-      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
     </Icon>
   )
 }
@@ -45,7 +53,7 @@ function SunIcon(handle: Handle<IconProps>) {
 function MoonIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label}>
-      <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
     </Icon>
   )
 }
@@ -53,8 +61,9 @@ function MoonIcon(handle: Handle<IconProps>) {
 function ScreenIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label}>
-      <rect x="3" y="4" width="18" height="12" rx="2" />
-      <path d="M8.5 20h7M12 16v4" />
+      <rect width="20" height="14" x="2" y="3" rx="2" />
+      <line x1="8" x2="16" y1="21" y2="21" />
+      <line x1="12" x2="12" y1="17" y2="21" />
     </Icon>
   )
 }

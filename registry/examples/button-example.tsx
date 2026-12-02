@@ -1,6 +1,7 @@
 // RemixCN Button examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
@@ -23,7 +24,8 @@ const hintStyles = css({
 export function ArrowRightIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5" />
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
     </Icon>
   )
 }
@@ -31,7 +33,8 @@ export function ArrowRightIcon(handle: Handle<IconProps>) {
 export function PlusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 4.5v15M4.5 12h15" />
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
     </Icon>
   )
 }
@@ -39,7 +42,9 @@ export function PlusIcon(handle: Handle<IconProps>) {
 export function TrashIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6" />
+      <path d="M3 6h18" />
+      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
     </Icon>
   )
 }
@@ -47,8 +52,9 @@ export function TrashIcon(handle: Handle<IconProps>) {
 export function SaveIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M5 4h11.5L20 7.5V20H4V4Z" />
-      <path d="M8 4v5h7V4M8 20v-6.5h8V20" />
+      <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+      <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+      <path d="M7 3v4a1 1 0 0 0 1 1h7" />
     </Icon>
   )
 }
@@ -57,7 +63,7 @@ export function SaveIcon(handle: Handle<IconProps>) {
 export function LoaderIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 3a9 9 0 1 0 9 9" />
+      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
     </Icon>
   )
 }

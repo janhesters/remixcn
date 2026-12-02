@@ -1,6 +1,7 @@
 // RemixCN Button Group examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
@@ -60,7 +61,8 @@ const onwardStyles = css({ '& svg': mirrorInRtl })
 function ArrowLeftIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M19.5 12h-15M11 5.5 4.5 12l6.5 6.5" />
+      <path d="m12 19-7-7 7-7" />
+      <path d="M19 12H5" />
     </Icon>
   )
 }
@@ -68,7 +70,8 @@ function ArrowLeftIcon(handle: Handle<IconProps>) {
 function ArrowRightIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5" />
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
     </Icon>
   )
 }
@@ -76,7 +79,8 @@ function ArrowRightIcon(handle: Handle<IconProps>) {
 function PlusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 4.5v15M4.5 12h15" />
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
     </Icon>
   )
 }
@@ -84,7 +88,7 @@ function PlusIcon(handle: Handle<IconProps>) {
 function MinusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4.5 12h15" />
+      <path d="M5 12h14" />
     </Icon>
   )
 }
@@ -92,8 +96,8 @@ function MinusIcon(handle: Handle<IconProps>) {
 function CopyIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M8.5 8.5h11v11h-11z" />
-      <path d="M15.5 8.5v-4h-11v11h4" />
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
     </Icon>
   )
 }
@@ -101,7 +105,9 @@ function CopyIcon(handle: Handle<IconProps>) {
 function ShareIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V20h14v-7.5" />
+      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+      <polyline points="16 6 12 2 8 6" />
+      <line x1="12" x2="12" y1="2" y2="15" />
     </Icon>
   )
 }
@@ -109,7 +115,9 @@ function ShareIcon(handle: Handle<IconProps>) {
 function TrashIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6" />
+      <path d="M3 6h18" />
+      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
     </Icon>
   )
 }
@@ -117,8 +125,8 @@ function TrashIcon(handle: Handle<IconProps>) {
 function SearchIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="10.5" cy="10.5" r="6" />
-      <path d="m15 15 5 5" />
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
     </Icon>
   )
 }
@@ -126,7 +134,7 @@ function SearchIcon(handle: Handle<IconProps>) {
 function ChevronDownIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="m6 9.5 6 6 6-6" />
+      <path d="m6 9 6 6 6-6" />
     </Icon>
   )
 }
@@ -134,7 +142,7 @@ function ChevronDownIcon(handle: Handle<IconProps>) {
 function HeartIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 19.5s-7.5-4.5-7.5-10A4 4 0 0 1 12 7a4 4 0 0 1 7.5 2.5c0 5.5-7.5 10-7.5 10Z" />
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
     </Icon>
   )
 }
