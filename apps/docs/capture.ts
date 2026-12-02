@@ -724,6 +724,13 @@ const shots: Shot[] = [
     colorScheme: 'dark',
     prepare: scrollTo('#components-json'),
   },
+  {
+    name: 'installation-configuration-narrow-light',
+    path: href('docs/installation/'),
+    width: narrow,
+    colorScheme: 'light',
+    prepare: scrollTo('#components-json'),
+  },
   ...(['light', 'dark'] as const).map((colorScheme) => ({
     name: `installation-320-text-200-focus-${colorScheme}`,
     path: href('docs/installation/'),

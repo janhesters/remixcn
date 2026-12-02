@@ -49,6 +49,8 @@ shadcn drops the comments at the top of each TypeScript file, RemixCN's license 
 
 To build a registry of your own, follow https://remixcn.com/docs/registry/examples/, a walkthrough the tests run with both installers. https://remixcn.com/docs/registry/faq/ answers questions about schemas, URLs, targets, license files and errors.
 
+`bun run build:site` writes the whole site as GitHub Pages serves it at https://remixcn.com/, with the registry under `r/` and the `components.json` schema at `schema/components.json`, and `bun run preview:site` serves that folder at http://localhost:4441/. A project that names another URL for `@remixcn` under `registries` in `components.json`, such as a mirror or that preview, installs from it, the dependencies too. The tests install Button and Dialog from the preview that way with the packed `remixcn`, and list the registry over its MCP server.
+
 `remixcn add` is the installer built for Remix apps. shadcn's MCP server reads the `registries` map that `remixcn init` writes too, so it lists, searches, and shows RemixCN items.
 
 ## Contributing

@@ -12,6 +12,7 @@ import type { Context, FileResult } from './add.ts'
 import { buildRegistryFolder } from './build.ts'
 import { registriesAt, search, view } from './discover.ts'
 import { CliError, exitCodes } from './errors.ts'
+import { homepage } from './homepage.ts'
 import { init, nextSteps } from './init.ts'
 import { legacyVersion, modernVersion, serveMcp } from './mcp.ts'
 import { remixcnServer } from './mcp-tools.ts'
@@ -33,7 +34,7 @@ export interface CliEnvironment {
   fs?: FileSystem
 }
 
-const docs = 'https://janhesters.github.io/remixcn/'
+const docs = homepage
 
 export const usage = `Usage: remixcn <command> [options]
 

@@ -158,7 +158,7 @@ describe('resolveAlias', () => {
 
 describe('components.json', () => {
   const config = {
-    $schema: 'https://janhesters.github.io/remixcn/schema/components.json',
+    $schema: 'https://remixcn.com/schema/components.json',
     version: 1,
     rsc: false,
     tsx: true,

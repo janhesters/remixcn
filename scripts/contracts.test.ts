@@ -329,6 +329,15 @@ describe('checkCatalog', () => {
     assert.deepEqual(checkCatalog(validCatalog()), [])
   })
 
+  it('requires the one public origin as its homepage, so headers, registry and site agree', () => {
+    let catalog = validCatalog()
+    catalog.homepage = 'https://janhesters.github.io/remixcn/'
+
+    assert.deepEqual(checkCatalog(catalog), [
+      "catalog: homepage must be https://remixcn.com/, the site's one public origin",
+    ])
+  })
+
   it('requires a source pinned to the upstream commit', () => {
     let catalog = validCatalog()
     catalog.entries[0].source = 'https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/bases/base/ui/button.tsx'

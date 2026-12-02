@@ -3,10 +3,12 @@
 // with basePath, the homepage's path, and the local preview serves the same
 // files under it.
 
+import { homepage } from '../../../packages/cli/src/homepage.ts'
+
 export const siteName = 'RemixCN'
 export const seoPhrase = 'shadcn components for Remix V3'
 export const siteTitle = `${siteName} - ${seoPhrase}`
-export const homepage = 'https://remixcn.com/'
+export { homepage }
 export const basePath = new URL(homepage).pathname
 export const repository = 'https://github.com/janhesters/remixcn'
 /** The article index the search loads when it opens, a static file under the base path. */
