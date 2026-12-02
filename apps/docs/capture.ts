@@ -27,6 +27,7 @@
 // a selected file in the File Tree, Prompt Input without JavaScript, AI
 // Message at 320px with text at 200%, and the search finding a pattern. Then
 // the Blocks section: the Sidebar collection on a wide and a narrow screen in
+// both themes, the Login collection with its guide and two of its blocks in
 // both themes, a block at a phone's width with its source open, a block's
 // preview page, and the collection without JavaScript. Last, Copy Page beside
 // the title in both themes, its menu open on a wide screen and its popover on
@@ -160,6 +161,7 @@ async function viewCode(page: Page, name: string) {
 }
 
 const blocks = href('blocks/sidebar/')
+const loginBlocks = href('blocks/login/')
 
 /** Scrolls to a block and waits until the page in its frame hydrated. */
 function showBlock(name: string) {
@@ -808,6 +810,23 @@ const shots: Shot[] = [
       await page.mouse.wheel(0, 120)
     },
   },
+  ...(['light', 'dark'] as const).flatMap((colorScheme) => [
+    { name: `blocks-login-desktop-${colorScheme}`, path: loginBlocks, width: desktop, colorScheme },
+    {
+      name: `blocks-login-04-desktop-${colorScheme}`,
+      path: loginBlocks,
+      width: desktop,
+      colorScheme,
+      prepare: showBlock('login-04'),
+    },
+    {
+      name: `blocks-login-01-narrow-${colorScheme}`,
+      path: loginBlocks,
+      width: narrow,
+      colorScheme,
+      prepare: showBlock('login-01'),
+    },
+  ]),
   {
     name: 'blocks-preview-page-sidebar-15-dark',
     path: href('blocks/view/sidebar-15/'),

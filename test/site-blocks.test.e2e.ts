@@ -5,7 +5,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { allBlocks } from '../apps/docs/app/blocks.ts'
+import { allBlocks, blockCategories } from '../apps/docs/app/blocks.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { heading, home, open, themeButton, useSiteBuild, waitForText } from './site.ts'
 import type { Page } from './site.ts'
@@ -13,6 +13,8 @@ import type { Page } from './site.ts'
 useSiteBuild()
 
 const sidebar = href('blocks/sidebar/')
+const login = href('blocks/login/')
+const sidebarBlocks = blockCategories.find((category) => category.name === 'sidebar')!.blocks
 
 function block(page: Page, name: string) {
   return page.locator(`[data-docs-block="${name}"]`)
@@ -55,7 +57,7 @@ async function frameOf(page: Page, name: string) {
 }
 
 describe('the Blocks section', () => {
-  it('opens from the header on the Sidebar collection, which lists every block and links its own page', async (t) => {
+  it('opens from the header on the Sidebar collection, which lists its blocks and links each category', async (t) => {
     let { page, problems } = await open(t, home)
 
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Blocks' }).click()
@@ -68,15 +70,27 @@ describe('the Blocks section', () => {
       .evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-block')))
     assert.deepEqual(
       names,
-      allBlocks.map((entry) => entry.name),
+      sidebarBlocks.map((entry) => entry.name),
     )
+    assert.deepEqual(await categories.getByRole('link').allInnerTexts(), ['Sidebar', 'Login'])
 
     await categories.getByRole('link', { name: 'Sidebar' }).click()
     await waitForText(heading(page), 'Sidebar blocks')
     assert.equal(new URL(page.url()).pathname, sidebar)
-    for (let entry of allBlocks) {
+    for (let entry of sidebarBlocks) {
       assert.equal(await page.getByRole('heading', { level: 2, name: entry.title, exact: true }).count(), 1)
     }
+
+    await page.getByRole('navigation', { name: 'Block categories' }).getByRole('link', { name: 'Login' }).click()
+    await waitForText(heading(page), 'Login blocks')
+    assert.equal(new URL(page.url()).pathname, login)
+    let loginBlocks = blockCategories.find((category) => category.name === 'login')!.blocks
+    assert.deepEqual(
+      await page
+        .locator('[data-docs-block]')
+        .evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-block'))),
+      loginBlocks.map((entry) => entry.name),
+    )
     assert.deepEqual(problems, [])
   })
 
@@ -86,7 +100,14 @@ describe('the Blocks section', () => {
       await page.goto(entry.preview)
       await page.locator('html[data-ready]').waitFor({ state: 'attached' })
       assert.equal(await page.title(), `${entry.title} preview - RemixCN - shadcn components for Remix V3`)
-      assert.ok(await page.locator('[data-slot="sidebar"]').first().isVisible(), `${entry.name} shows its sidebar`)
+      let shows =
+        entry.category === 'login'
+          ? page.getByRole('textbox', { name: 'Email' })
+          : page.locator('[data-slot="sidebar"]')
+      assert.ok(
+        await shows.first().isVisible(),
+        `${entry.name} shows its ${entry.category === 'login' ? 'form' : 'sidebar'}`,
+      )
     }
     assert.deepEqual(problems, [])
   })
@@ -123,6 +144,35 @@ describe('the Blocks section', () => {
     assert.deepEqual(await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites), [
       'npx shadcn@latest add @remixcn/sidebar-07',
     ])
+    assert.deepEqual(problems, [])
+  })
+
+  it('runs a login in its frame from the keyboard, sending nothing, and shows how to give it your routes', async (t) => {
+    let { page, problems } = await open(t, login)
+    let posts: string[] = []
+    page.on('request', (request) => {
+      if (request.method() !== 'GET') posts.push(`${request.method()} ${request.url()}`)
+    })
+    let routes = page.getByRole('region', { name: 'Your routes' })
+    assert.match(await routes.innerText(), /<LoginPage action="\/login" forgotPasswordHref="\/forgot-password"/)
+    assert.match(await routes.innerText(), /router\.post\('\/login'/)
+
+    let { frame } = await frameOf(page, 'login-03')
+    await frame.getByRole('textbox', { name: 'Email' }).fill('reader@example.com')
+    await frame.getByLabel('Password', { exact: true }).fill('a secret')
+    await frame.getByLabel('Password', { exact: true }).press('Enter')
+    await frame
+      .getByRole('status')
+      .getByText('Demo: nothing was sent. Your app would sign in reader@example.com here.')
+      .waitFor()
+    await frame.getByRole('button', { name: 'Login with Google' }).click()
+    await frame.getByRole('status').getByText('Your app would continue with Google here.').waitFor()
+
+    await block(page, 'login-03').getByRole('button', { name: 'Copy the login-03 add command' }).click()
+    assert.deepEqual(await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites), [
+      'npx shadcn@latest add @remixcn/login-03',
+    ])
+    assert.deepEqual(posts, [])
     assert.deepEqual(problems, [])
   })
 
