@@ -1,0 +1,688 @@
+{
+ "started": "2026-12-02T17:59:51.703Z",
+ "browser": "chromium 156.0.8078.4",
+ "remixBase": "http://localhost:4441/",
+ "phase": "after",
+ "cases": {
+  "calendarLead": {
+   "shadcn": {
+    "dayButton": {
+     "box": {
+      "x": 542,
+      "y": 383,
+      "w": 28,
+      "h": 28
+     },
+     "style": {
+      "borderRadius": "10px",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "lab(48.496 0 0)"
+     }
+    },
+    "hover": {
+     "backgroundColor": "lab(96.52 -0.0000298023 0.0000119209)",
+     "color": "lab(0 0 0)"
+    },
+    "selectedAtStart": [
+     "2"
+    ],
+    "gridLabel": "December 2026",
+    "tabStops": [
+     "button Go to the Previous Month",
+     "select Choose the Month",
+     "select Choose the Year",
+     "button Today, Wednesday, December 2nd, 2026, selected"
+    ],
+    "focusRing": {
+     "outline": "none 2px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+    },
+    "after ArrowRight": "button Today, Wednesday, December 2nd, 2026, selected",
+    "after ArrowDown": "button Today, Wednesday, December 2nd, 2026, selected",
+    "after PageDown": "button Today, Wednesday, December 2nd, 2026, selected",
+    "after Home": "button Today, Wednesday, December 2nd, 2026, selected",
+    "after End": "button Today, Wednesday, December 2nd, 2026, selected",
+    "selectedAfterEnter": []
+   },
+   "remixcn": {
+    "dayButton": {
+     "box": {
+      "x": 542,
+      "y": 368,
+      "w": 28,
+      "h": 28
+     },
+     "style": {
+      "borderRadius": "4px",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "oklch(0.54 0 0)"
+     }
+    },
+    "hover": {
+     "backgroundColor": "oklch(0.97 0 0)",
+     "color": "oklch(0.145 0 0)"
+    },
+    "selectedAtStart": [
+     "2"
+    ],
+    "gridLabel": "December 2026",
+    "tabStops": [
+     "button Previous month",
+     "button Next month",
+     "select Month",
+     "select Year",
+     "button Wednesday, December 2, 2026"
+    ],
+    "focusRing": {
+     "outline": "solid 2px",
+     "boxShadow": "none"
+    },
+    "after ArrowRight": "button Thursday, December 3, 2026",
+    "after ArrowDown": "button Thursday, December 10, 2026",
+    "after PageDown": "button Thursday, December 31, 2026",
+    "after Home": "button Sunday, December 27, 2026",
+    "after End": "button Thursday, December 31, 2026",
+    "selectedAfterEnter": [
+     "31"
+    ]
+   }
+  },
+  "calendarRange": {
+   "shadcn": {
+    "selectedAtStart": 31,
+    "gridLabels": [
+     "January 2026",
+     "February 2026"
+    ],
+    "afterFirstClick": 43,
+    "afterSecondClick": 7
+   },
+   "remixcn": {
+    "selectedAtStart": 31,
+    "gridLabels": [
+     "January 2026",
+     "February 2026"
+    ],
+    "afterFirstClick": 43,
+    "afterSecondClick": 7
+   }
+  },
+  "calendarCaption": {
+   "shadcn": {
+    "selects": [
+     {
+      "label": "Choose the Month",
+      "value": "11",
+      "options": 12,
+      "first": "Jan",
+      "last": "Dec",
+      "w": 45
+     },
+     {
+      "label": "Choose the Year",
+      "value": "2026",
+      "options": 101,
+      "first": "1926",
+      "last": "2026",
+      "w": 55
+     }
+    ],
+    "selectsVisible": [
+     "0",
+     "0"
+    ],
+    "dropdownBox": {
+     "x": 587,
+     "y": 312,
+     "w": 45,
+     "h": 20
+    },
+    "afterFirstMonth": "0",
+    "firstDayAfterMonth": "28"
+   },
+   "remixcn": {
+    "selects": [
+     {
+      "label": "Month",
+      "value": "12",
+      "options": 12,
+      "first": "Jan",
+      "last": "Dec",
+      "w": 43
+     },
+     {
+      "label": "Year",
+      "value": "2026",
+      "options": 101,
+      "first": "1926",
+      "last": "2026",
+      "w": 49
+     }
+    ],
+    "selectsVisible": [
+     "0",
+     "0"
+    ],
+    "dropdownBox": {
+     "x": 591,
+     "y": 321,
+     "w": 43,
+     "h": 24
+    },
+    "afterFirstMonth": "1",
+    "firstDayAfterMonth": "28"
+   }
+  },
+  "calendarPresets": {
+   "shadcn": {
+    "buttons": [
+     "Today",
+     "Tomorrow",
+     "In 3 days",
+     "In a week",
+     "In 2 weeks"
+    ],
+    "selectedAfterTwoWeeks": [
+     "16"
+    ],
+    "buttonBox": {
+     "x": 502,
+     "y": 587,
+     "w": 87,
+     "h": 28
+    }
+   },
+   "remixcn": {
+    "buttons": [
+     "Today",
+     "Tomorrow",
+     "In 3 days",
+     "In a week",
+     "In 2 weeks"
+    ],
+    "selectedAfterTwoWeeks": [
+     "16"
+    ],
+    "buttonBox": {
+     "x": 507,
+     "y": 595,
+     "w": 69,
+     "h": 32
+    }
+   }
+  },
+  "datePickerDemo": {
+   "shadcn": {
+    "trigger": {
+     "text": "Pick a date",
+     "box": {
+      "x": 534,
+      "y": 395,
+      "w": 212,
+      "h": 32
+     },
+     "haspopup": "dialog",
+     "expanded": "false",
+     "style": {
+      "color": "lab(48.496 0 0)",
+      "fontWeight": "400",
+      "justifyContent": "space-between",
+      "paddingLeft": "10px",
+      "paddingRight": "8px"
+     }
+    },
+    "scrollBefore": 0,
+    "open": {
+     "expanded": "true",
+     "focus": "button Go to the Previous Month",
+     "popupBox": {
+      "x": 534,
+      "y": 431,
+      "w": 212,
+      "h": 258
+     },
+     "gapBelowTrigger": 4,
+     "leftEdgeDelta": 0,
+     "role": "dialog",
+     "style": {
+      "borderRadius": "10px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+      "padding": "0px"
+     },
+     "scroll": 0,
+     "selects": 0
+    },
+    "escape": {
+     "expanded": "false",
+     "focus": "button Pick a date"
+    },
+    "pick": {
+     "text": "Pick a date",
+     "expanded": "true",
+     "focus": "button Go to the Previous Month"
+    },
+    "motion": [
+     {
+      "opacity": "0.575268",
+      "transform": "matrix3d(0.978763, 0, 0, 0, 0, 0.978763, 0, 0, 0, 0, 0.978763, 0, 0, -3.39786, 0, 1)",
+      "transition": "0.1s",
+      "animation": "enter 0.1s"
+     },
+     {
+      "opacity": "1",
+      "transform": "none",
+      "transition": "0.1s",
+      "animation": "enter 0.1s"
+     },
+     {
+      "opacity": "1",
+      "transform": "none",
+      "transition": "0.1s",
+      "animation": "enter 0.1s"
+     },
+     {
+      "opacity": "1",
+      "transform": "none",
+      "transition": "0.1s",
+      "animation": "enter 0.1s"
+     }
+    ]
+   },
+   "remixcn": {
+    "trigger": {
+     "text": "Pick a date",
+     "box": {
+      "x": 534,
+      "y": 390,
+      "w": 212,
+      "h": 36
+     },
+     "haspopup": "dialog",
+     "expanded": "false",
+     "style": {
+      "color": "oklch(0.54 0 0)",
+      "fontWeight": "400",
+      "justifyContent": "space-between",
+      "paddingLeft": "10px",
+      "paddingRight": "8px"
+     }
+    },
+    "scrollBefore": 0,
+    "open": {
+     "expanded": "true",
+     "focus": "button Wednesday, December 2, 2026",
+     "popupBox": {
+      "x": 534,
+      "y": 430,
+      "w": 214,
+      "h": 260
+     },
+     "gapBelowTrigger": 4,
+     "leftEdgeDelta": 0,
+     "role": "dialog",
+     "style": {
+      "borderRadius": "4px",
+      "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+      "padding": "0px"
+     },
+     "scroll": 0,
+     "selects": 0
+    },
+    "escape": {
+     "expanded": "false",
+     "focus": "button Pick a date"
+    },
+    "pick": {
+     "text": "December 3, 2026",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026"
+    },
+    "motion": [
+     {
+      "opacity": "0.934103",
+      "transform": "none",
+      "transition": "0.1s",
+      "animation": "none 0s"
+     },
+     {
+      "opacity": "1",
+      "transform": "none",
+      "transition": "0.1s",
+      "animation": "none 0s"
+     },
+     {
+      "opacity": "1",
+      "transform": "none",
+      "transition": "0.1s",
+      "animation": "none 0s"
+     },
+     {
+      "opacity": "1",
+      "transform": "none",
+      "transition": "0.1s",
+      "animation": "none 0s"
+     }
+    ]
+   }
+  },
+  "datePickerBasic": {
+   "shadcn": {
+    "trigger": {
+     "text": "Pick a date",
+     "box": {
+      "x": 552,
+      "y": 430,
+      "w": 176,
+      "h": 32
+     },
+     "haspopup": "dialog",
+     "expanded": "false",
+     "style": {
+      "color": "lab(0 0 0)",
+      "fontWeight": "400",
+      "justifyContent": "flex-start",
+      "paddingLeft": "10px",
+      "paddingRight": "10px"
+     }
+    },
+    "scrollBefore": 2118,
+    "open": {
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popupBox": {
+      "x": 552,
+      "y": 466,
+      "w": 212,
+      "h": 258
+     },
+     "gapBelowTrigger": 4,
+     "leftEdgeDelta": 0,
+     "role": "dialog",
+     "style": {
+      "borderRadius": "10px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+      "padding": "0px"
+     },
+     "scroll": 2118,
+     "selects": 0
+    },
+    "escape": {
+     "expanded": "false",
+     "focus": "button Pick a date"
+    },
+    "pick": {
+     "text": "Pick a date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month"
+    }
+   },
+   "remixcn": {
+    "trigger": {
+     "text": "Pick a date",
+     "box": {
+      "x": 552,
+      "y": 438,
+      "w": 176,
+      "h": 36
+     },
+     "haspopup": "dialog",
+     "expanded": "false",
+     "style": {
+      "color": "oklch(0.145 0 0)",
+      "fontWeight": "400",
+      "justifyContent": "flex-start",
+      "paddingLeft": "10px",
+      "paddingRight": "10px"
+     }
+    },
+    "scrollBefore": 1476,
+    "open": {
+     "expanded": "true",
+     "focus": "button Wednesday, December 2, 2026",
+     "popupBox": {
+      "x": 552,
+      "y": 478,
+      "w": 214,
+      "h": 260
+     },
+     "gapBelowTrigger": 4,
+     "leftEdgeDelta": 0,
+     "role": "dialog",
+     "style": {
+      "borderRadius": "4px",
+      "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+      "padding": "0px"
+     },
+     "scroll": 1476,
+     "selects": 0
+    },
+    "escape": {
+     "expanded": "false",
+     "focus": "button Pick a date"
+    },
+    "pick": {
+     "text": "December 3, 2026",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026"
+    }
+   }
+  },
+  "datePickerDob": {
+   "shadcn": {
+    "trigger": {
+     "text": "Select date",
+     "box": {
+      "x": 552,
+      "y": 429,
+      "w": 176,
+      "h": 32
+     },
+     "haspopup": "dialog",
+     "expanded": "false",
+     "style": {
+      "color": "lab(0 0 0)",
+      "fontWeight": "400",
+      "justifyContent": "flex-start",
+      "paddingLeft": "10px",
+      "paddingRight": "10px"
+     }
+    },
+    "scrollBefore": 3205,
+    "open": {
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popupBox": {
+      "x": 552,
+      "y": 465,
+      "w": 212,
+      "h": 258
+     },
+     "gapBelowTrigger": 4,
+     "leftEdgeDelta": 0,
+     "role": "dialog",
+     "style": {
+      "borderRadius": "10px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+      "padding": "0px"
+     },
+     "scroll": 3205,
+     "selects": 2
+    },
+    "escape": {
+     "expanded": "false",
+     "focus": "button Select date"
+    },
+    "pick": {
+     "text": "Select date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month"
+    }
+   },
+   "remixcn": {
+    "trigger": {
+     "text": "Select date",
+     "box": {
+      "x": 552,
+      "y": 437,
+      "w": 176,
+      "h": 36
+     },
+     "haspopup": "dialog",
+     "expanded": "false",
+     "style": {
+      "color": "oklch(0.145 0 0)",
+      "fontWeight": "400",
+      "justifyContent": "flex-start",
+      "paddingLeft": "10px",
+      "paddingRight": "10px"
+     }
+    },
+    "scrollBefore": 2546,
+    "open": {
+     "expanded": "true",
+     "focus": "button Wednesday, December 2, 2026",
+     "popupBox": {
+      "x": 552,
+      "y": 477,
+      "w": 214,
+      "h": 260
+     },
+     "gapBelowTrigger": 4,
+     "leftEdgeDelta": 0,
+     "role": "dialog",
+     "style": {
+      "borderRadius": "4px",
+      "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+      "padding": "0px"
+     },
+     "scroll": 2546,
+     "selects": 2
+    },
+    "escape": {
+     "expanded": "false",
+     "focus": "button Select date"
+    },
+    "pick": {
+     "text": "Dec 3, 2026",
+     "expanded": "false",
+     "focus": "button Dec 3, 2026"
+    }
+   }
+  },
+  "datePickerInput": {
+   "shadcn": {
+    "value": "June 01, 2025",
+    "placeholder": "June 01, 2025",
+    "box": {
+     "x": 545,
+     "y": 429,
+     "w": 163,
+     "h": 32
+    },
+    "afterArrowDown": {
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 528,
+      "y": 467,
+      "w": 212,
+      "h": 258
+     }
+    },
+    "afterEscape": "input "
+   },
+   "remixcn": {
+    "value": "2025-06-01",
+    "placeholder": "YYYY-MM-DD",
+    "box": {
+     "x": 545,
+     "y": 423,
+     "w": 130,
+     "h": 34
+    },
+    "afterArrowDown": {
+     "focus": "button Sunday, June 1, 2025",
+     "popup": {
+      "x": 525,
+      "y": 462,
+      "w": 214,
+      "h": 260
+     }
+    },
+    "afterEscape": "input "
+   }
+  },
+  "directionLead": {
+   "shadcn": {
+    "dir": "rtl",
+    "lang": "en",
+    "title": {
+     "textAlign": "start",
+     "fontSize": "16px",
+     "fontWeight": "500"
+    },
+    "titleTag": "div",
+    "cardBox": {
+     "x": 448,
+     "y": 254,
+     "w": 384,
+     "h": 357
+    },
+    "actionBox": {
+     "x": 464,
+     "y": 270,
+     "w": 94,
+     "h": 32
+    },
+    "forgotBox": {
+     "x": 464,
+     "y": 430,
+     "w": 110,
+     "h": 20
+    },
+    "buttons": [
+     "إنشاء حساب",
+     "تسجيل الدخول",
+     "تسجيل الدخول باستخدام Google"
+    ]
+   },
+   "remixcn": {
+    "dir": "rtl",
+    "lang": "ar",
+    "title": {
+     "textAlign": "start",
+     "fontSize": "16px",
+     "fontWeight": "500"
+    },
+    "titleTag": "h3",
+    "cardBox": {
+     "x": 448,
+     "y": 244,
+     "w": 384,
+     "h": 392
+    },
+    "actionBox": {
+     "x": 473,
+     "y": 269,
+     "w": 85,
+     "h": 36
+    },
+    "forgotBox": {
+     "x": 473,
+     "y": 443,
+     "w": 94,
+     "h": 20
+    },
+    "buttons": [
+     "إنشاء حساب",
+     "تسجيل الدخول",
+     "تسجيل الدخول باستخدام Google"
+    ]
+   }
+  }
+ },
+ "finished": "2026-12-02T18:01:47.875Z"
+}
