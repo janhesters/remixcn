@@ -1,8 +1,8 @@
 // The site's chrome, keys, theme, header, sidebar and narrow layout, on the
 // static build as GitHub Pages serves it. test/site-pages.test.e2e.ts loads
-// and reflows every page, test/site-content.test.e2e.ts drives the examples,
-// the component pages and the home page, and test/site.ts holds what they
-// share.
+// and reflows every page, test/site-content.test.e2e.ts drives the examples
+// and the component pages, test/site-home.test.e2e.ts the home page, and
+// test/site.ts holds what they share.
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
