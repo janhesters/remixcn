@@ -680,5 +680,19 @@
     [data-docs-command]:not([data-selected]) {
       display: none;
     }
+
+    /* Tabs that still don't run two seconds after the page shows hide, as their panels show. */
+    [data-docs-install-tabs]:not([data-docs-ready]) {
+      animation: remixcn-docs-install-tabs-pending 0s 2s forwards;
+    }
+  }
+
+  @keyframes remixcn-docs-install-tabs-pending {
+    to {
+      position: absolute;
+      visibility: hidden;
+      height: 0;
+      overflow: hidden;
+    }
   }
 }

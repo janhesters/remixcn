@@ -6,7 +6,8 @@ import { highlightColors } from '../apps/docs/app/public/highlight.ts'
 import type { Tone } from '../apps/docs/app/public/highlight.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
 import { href } from '../apps/docs/app/site.ts'
-import { button, open, useSiteBuild } from './site.ts'
+import { createHold } from './held-entry.ts'
+import { button, hydrated, open, useSiteBuild } from './site.ts'
 import type { Page } from './site.ts'
 
 useSiteBuild()
@@ -207,6 +208,46 @@ describe('the code colors', () => {
     await file.locator('[data-slot="code-block-code"] [data-tone]').first().waitFor()
     assert.ok(await wide(file), 'a long line of a Manual file runs past its pane')
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
+  })
+})
+
+describe('before the script runs', () => {
+  it('shows the Manual files as plain text two seconds in, and keeps the file a keyboard reader opened, and its focus, once the tabs run', async (t) => {
+    // Created before anything awaits, so its teardown settles the held entry even if the test fails first.
+    let hold = createHold(t)
+    let { page, problems } = await open(t, button, { hold, width: 390 })
+    let source = installedSources(['button']).find((file) => file.path === 'registry/ui/button.tsx')!
+    let file = page.locator(`[data-docs-file="${source.installsTo}"]`)
+    let code = file.locator('[data-slot="code-block-code"]')
+
+    await page.getByRole('heading', { level: 3, name: 'Manual' }).waitFor({ state: 'visible' })
+    assert.equal(await page.locator('html[data-ready]').count(), 0, 'the page has not hydrated yet')
+    assert.equal(await page.locator('[data-docs-install-tabs]').isVisible(), false, 'the tabs that do nothing yet hide')
+    await file.locator('summary').focus()
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('Tab')
+    assert.ok(await code.isVisible())
+    assert.equal(await code.textContent(), source.code)
+    assert.equal(await toneCount(code), 0)
+    let focused = await page.evaluate(() => {
+      document.activeElement?.setAttribute('data-test-focused', '')
+      return document.activeElement !== document.body
+    })
+    assert.ok(focused, 'Tab focuses something in the open file')
+
+    hold.release()
+    await hydrated(page)
+    await code.locator('[data-tone]').first().waitFor()
+    assert.equal(await page.getByRole('tab', { name: 'Manual' }).getAttribute('aria-selected'), 'true')
+    assert.ok(await code.isVisible(), 'the open file stays in view')
+    assert.equal(await code.textContent(), source.code)
+    assert.ok(
+      await page.evaluate(() => document.activeElement?.hasAttribute('data-test-focused') ?? false),
+      'focus stays where the reader left it',
+    )
+    await page.getByRole('tab', { name: 'Command' }).click()
+    assert.equal(await code.isVisible(), false, 'the tabs pick the panel from then on')
+    assert.deepEqual(problems, [])
   })
 })
 
