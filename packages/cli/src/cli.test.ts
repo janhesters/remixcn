@@ -1,6 +1,7 @@
 import * as fs from 'node:fs'
 import {
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -226,7 +227,7 @@ describe('remixcn init', () => {
     let requested: string[] = []
     let published = (async (input: string | URL | Request, init?: RequestInit) => {
       requested.push(String(input))
-      return fetch(String(input).replace('https://janhesters.github.io/remixcn/r/', registry.url), init)
+      return fetch(String(input).replace('https://remixcn.com/r/', registry.url), init)
     }) as typeof globalThis.fetch
 
     let result = await remixcn(['init', '--cwd', app], { fetch: published })
@@ -234,7 +235,7 @@ describe('remixcn init', () => {
     assert.equal(result.code, 0, result.stderr)
     assert.deepEqual(
       requested,
-      ['theme', 'licenses'].map((name) => `https://janhesters.github.io/remixcn/r/${name}.json`),
+      ['theme', 'licenses'].map((name) => `https://remixcn.com/r/${name}.json`),
     )
     assert.equal(
       read(app, 'components.json'),
@@ -250,7 +251,7 @@ describe('remixcn init', () => {
     "components": "#remixcn/components"
   },
   "registries": {
-    "@remixcn": "https://janhesters.github.io/remixcn/r/{name}.json"
+    "@remixcn": "https://remixcn.com/r/{name}.json"
   }
 }
 `,
@@ -775,5 +776,45 @@ describe('remixcn build', () => {
     assert.match(broken.stderr, /button: depends on @remixcn\/missing, which registry\.json does not list/)
     assert.equal(relative(workspace, join(workspace, 'public/r')), 'public/r')
     assert.equal(read(workspace, 'public/r/button.json'), read(scratch, 'r/button.json'))
+  })
+
+  it('builds for the URL the folder is served at, and add installs the whole graph from there', async () => {
+    let custom = await serveRegistry(join(scratch, 'custom/r'), '/custom/r/')
+    try {
+      let registryFile = join(fixture, 'registry.json')
+      let built = await remixcn(['build', registryFile, '--output', join(scratch, 'custom/r'), '--url', custom.url])
+      assert.equal(built.code, 0, built.stderr)
+      assert.deepEqual(
+        JSON.parse(read(scratch, 'custom/r/button.json')).registryDependencies,
+        ['cx', 'theme'].map((name) => `${custom.url}${name}.json`),
+      )
+
+      let app = await initializedApp()
+      let config = JSON.parse(read(app, 'components.json'))
+      writeFileSync(join(app, 'components.json'), JSON.stringify({ ...config, registries: {} }))
+      let requested: string[] = []
+      let fetchFromHere = (async (input: string | URL | Request, init?: RequestInit) => {
+        requested.push(String(input))
+        return fetch(input, init)
+      }) as typeof globalThis.fetch
+
+      let added = await remixcn(['add', `${custom.url}button.json`, '--cwd', app], { fetch: fetchFromHere })
+
+      assert.equal(added.code, 0, added.stderr)
+      assert.deepEqual(
+        requested.sort(),
+        ['button', 'cx', 'licenses', 'theme'].map((name) => `${custom.url}${name}.json`),
+      )
+      assert.match(read(app, `${ui}/button.tsx`), /from '\.\.\/\.\.\/lib\/cx\.ts'/)
+
+      for (let url of ['https://remixcn.com/r', 'http://example.com/r/']) {
+        let refused = await remixcn(['build', registryFile, '--output', join(scratch, 'refused/r'), '--url', url])
+        assert.equal(refused.code, 5, url)
+        assert.match(refused.stderr, url.startsWith('https') ? /ending in a slash/ : /HTTPS/)
+      }
+      assert.equal(existsSync(join(scratch, 'refused')), false)
+    } finally {
+      await custom.close()
+    }
   })
 })

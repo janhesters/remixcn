@@ -3,7 +3,9 @@
 // It checks everything first, so a failed build writes nothing. It runs the
 // build `remixcn build` runs, and adds the checks of the pinned development
 // tools: TypeScript reads the imports, and shadcn's schema checks input and output.
-// Usage: node scripts/build-registry.ts [workspace directory] [--out directory]
+// Usage: node scripts/build-registry.ts [workspace directory] [--out directory] [--url served URL]
+// --url names where the folder is served, by default r/ under the registry's
+// homepage; each item names its dependencies by their URLs under it.
 import { readFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -14,7 +16,10 @@ import { buildRegistryFolder } from '../packages/cli/src/build.ts'
 import { CliError } from '../packages/cli/src/errors.ts'
 import { readScriptImports } from './typescript.ts'
 
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { out: { type: 'string' } } })
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { out: { type: 'string' }, url: { type: 'string' } },
+})
 const root = resolve(positionals[0] ?? '.')
 const out = resolve(values.out ?? join(root, 'dist/r'))
 
@@ -37,6 +42,7 @@ try {
     root,
     out,
     remix: workspace.devDependencies.remix,
+    url: values.url,
     readScriptImports: (directory, files) =>
       readScriptImports(
         directory,

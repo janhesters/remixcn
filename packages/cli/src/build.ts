@@ -17,7 +17,8 @@ import {
 import { basename, dirname, join } from 'node:path'
 
 import { CliError } from './errors.ts'
-import { buildRegistry, checkRegistry, checkSourcePath } from './registry.ts'
+import { checkRegistryUrl } from './network.ts'
+import { buildRegistry, checkRegistry, checkSourcePath, defaultServedUrl } from './registry.ts'
 import type { Catalog, Registry, RegistrySource } from './registry.ts'
 import { allowsJsx, findCssImports, findScriptImports } from './source.ts'
 
@@ -27,6 +28,8 @@ export interface RegistryBuild {
   out: string
   /** The Remix version the items are written for, recorded in each item's meta. */
   remix: string
+  /** The URL `out` is served at, ending in a slash. Dependencies name their payloads under it. Defaults to r/ under the registry's homepage. */
+  url?: string
   /** Reads the imports of each TypeScript file. The default needs no compiler. */
   readScriptImports?: (root: string, files: Map<string, string>) => Map<string, string[]>
   /** Checks registry.json before anything else reads it. */
@@ -127,6 +130,16 @@ function checkOutputFolder(out: string) {
   return [`${out} holds ${others.join(' and ')}, not just a registry build, so the build won't replace it`]
 }
 
+/** The served URL must be one remixcn and shadcn fetch from, and name a folder. */
+function checkServedUrl(url: string): string | undefined {
+  if (!URL.canParse(url)) return `The registry URL ${url} is not an absolute URL`
+  let parsed = new URL(url)
+  if (!parsed.pathname.endsWith('/') || parsed.search !== '' || parsed.hash !== '') {
+    return `The registry URL ${url} must name the folder the build is served from, ending in a slash`
+  }
+  return checkRegistryUrl(new URL('registry.json', parsed).href)
+}
+
 /** Writes the output beside its folder first, then swaps it in, so readers never see half a build. */
 function writeOutput(out: string, output: Map<string, string>) {
   mkdirSync(dirname(out), { recursive: true })
@@ -196,7 +209,11 @@ export function buildRegistryFolder(build: RegistryBuild): string[] {
   let problems = checkRegistry(source)
   if (problems.length > 0) fail(problems.map((problem) => `registry.json: ${problem}`))
 
-  let output = buildRegistry(source, { remix: build.remix })
+  let url = build.url ?? defaultServedUrl(registry.homepage)
+  let urlProblem = checkServedUrl(url)
+  if (urlProblem) fail([urlProblem])
+
+  let output = buildRegistry(source, { remix: build.remix, url })
   let outputProblems = build.checkOutput?.(output) ?? []
   if (outputProblems.length > 0) fail(outputProblems)
 

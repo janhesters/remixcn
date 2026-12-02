@@ -6,7 +6,7 @@ import { isAbsolute, resolve } from 'node:path'
 import { CliError } from './errors.ts'
 import { checkRegistryUrl, readJsonFile } from './network.ts'
 import type { FetchJson } from './network.ts'
-import { majorVersion } from './project.ts'
+import { defaultNamespace, defaultRegistryUrl, majorVersion } from './project.ts'
 import { isSafeTarget, itemName, shippedTypes } from './registry.ts'
 
 export interface ItemFile {
@@ -70,6 +70,18 @@ function urlSource(url: string): Source {
 }
 
 /**
+ * The name of an item on RemixCN's own registry, by its URL there. A built
+ * payload names each dependency by such a URL, so shadcn's CLI finds the
+ * whole graph from one item URL.
+ */
+function defaultRegistryItem(url: string): string | undefined {
+  let [prefix = '', suffix = ''] = defaultRegistryUrl.split('{name}')
+  if (!url.startsWith(prefix) || !url.endsWith(suffix)) return undefined
+  let name = url.slice(prefix.length, url.length - suffix.length)
+  return itemName.test(name) ? name : undefined
+}
+
+/**
  * Reads one address: a name in @remixcn, @namespace/name in a configured
  * registry, an item URL, or a local item file. Registry items may name only
  * namespaced items and URLs, so a remote item never reads a local file.
@@ -77,7 +89,11 @@ function urlSource(url: string): Source {
 export function parseAddress(input: string, context: AddressContext): Source {
   let { dependencyOf } = context
 
-  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(input)) return urlSource(input)
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(input)) {
+    // A dependency on RemixCN's registry follows the @remixcn entry of components.json, which may name a mirror.
+    let name = dependencyOf === undefined ? undefined : defaultRegistryItem(input)
+    return name === undefined ? urlSource(input) : parseAddress(`${defaultNamespace}/${name}`, context)
+  }
 
   let namespaced = /^(@[^/]+)\/(.*)$/.exec(input)
   if (namespaced) {

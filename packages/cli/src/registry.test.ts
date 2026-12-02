@@ -5,7 +5,7 @@ import { registryItemSchema, registrySchema } from 'shadcn/schema'
 import { buildRegistry, checkRegistry, checkSourcePath, dependencyClosure } from './registry.ts'
 import type { CatalogItem, RegistryItem, RegistrySource } from './registry.ts'
 
-const homepage = 'https://janhesters.github.io/remixcn/'
+const homepage = 'https://remixcn.com/'
 const shadcnFile =
   'https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base'
 
@@ -508,7 +508,7 @@ describe('buildRegistry', () => {
       type: 'registry:ui',
       title: 'Button',
       description: 'A button.',
-      registryDependencies: ['@remixcn/cx', '@remixcn/theme'],
+      registryDependencies: ['https://remixcn.com/r/cx.json', 'https://remixcn.com/r/theme.json'],
       files: [
         {
           path: 'registry/ui/button.tsx',
@@ -517,7 +517,7 @@ describe('buildRegistry', () => {
           content: "import { cx } from '#remixcn/lib/cx.ts'\n\nexport function Button() {}\n",
         },
       ],
-      meta: { remix: '3.3.0', license: 'MIT', source: `${shadcnFile}/ui/button.tsx` },
+      meta: { remix: '3.3.0', license: 'MIT', homepage, source: `${shadcnFile}/ui/button.tsx` },
     })
     assert.deepEqual(index.items[0].files, [
       { path: 'registry/ui/button.tsx', type: 'registry:ui', target: '@ui/button.tsx' },
@@ -527,14 +527,33 @@ describe('buildRegistry', () => {
   it('credits RemixCN without an upstream source on items outside the catalog', () => {
     let licensesPayload = JSON.parse(buildRegistry(makeSource(), { remix }).get('licenses.json') ?? '')
 
-    assert.deepEqual(licensesPayload.meta, { remix: '3.3.0', license: 'MIT' })
+    assert.deepEqual(licensesPayload.meta, { remix: '3.3.0', license: 'MIT', homepage })
     assert.equal(licensesPayload.registryDependencies, undefined)
   })
 
   it("credits a pattern's upstream page", () => {
     let tool = JSON.parse(buildRegistry(withToolPattern(makeSource()), { remix }).get('tool.json') ?? '')
 
-    assert.deepEqual(tool.meta, { remix: '3.3.0', license: 'MIT', source: `${aiElementsPage}/tool.mdx` })
+    assert.deepEqual(tool.meta, { remix: '3.3.0', license: 'MIT', homepage, source: `${aiElementsPage}/tool.mdx` })
+  })
+
+  it('names each dependency by its payload URL where the build is served', () => {
+    let served = (url?: string) => {
+      let output = buildRegistry(makeSource(), { remix, url })
+      return ['registry.json', 'button.json'].map((name) => {
+        let value = JSON.parse(output.get(name) ?? '')
+        return (name === 'registry.json' ? value.items[0] : value).registryDependencies
+      })
+    }
+
+    assert.deepEqual(served('http://127.0.0.1:4000/mirror/r/'), [
+      ['http://127.0.0.1:4000/mirror/r/cx.json', 'http://127.0.0.1:4000/mirror/r/theme.json'],
+      ['http://127.0.0.1:4000/mirror/r/cx.json', 'http://127.0.0.1:4000/mirror/r/theme.json'],
+    ])
+    assert.deepEqual(served(), [
+      ['https://remixcn.com/r/cx.json', 'https://remixcn.com/r/theme.json'],
+      ['https://remixcn.com/r/cx.json', 'https://remixcn.com/r/theme.json'],
+    ])
   })
 
   it('normalizes newlines and drops a byte order mark', () => {

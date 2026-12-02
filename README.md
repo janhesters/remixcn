@@ -30,16 +30,22 @@ It installs no npm package, never replaces a file you changed without `--overwri
 
 The registry is at https://remixcn.com/r/registry.json, and each item at `https://remixcn.com/r/<name>.json`, such as https://remixcn.com/r/button.json. It follows the registry and registry-item schemas of shadcn 4.23.0. Items install only source files: no npm packages, since your app already has Remix 3. The registry is built and tested with `remix@3.3.0`. Every item also installs RemixCN's license and the license texts of the projects it adapts.
 
-`remixcn add` is the installer for Remix apps. shadcn's MCP server reads the `registries` map that `remixcn init` writes, so it lists, searches, and shows RemixCN items. shadcn's CLI can install them too. The tests check this setup with shadcn 4.23.0:
+Install items with shadcn's own CLI, by name or by URL:
 
-- In `components.json`, register `"@remixcn": "https://remixcn.com/r/{name}.json"` and set the aliases `ui` to `#remixcn/ui`, `lib` to `#remixcn/lib` and `components` to `#remixcn/components`.
+```sh
+npx shadcn@latest add @remixcn/button
+npx shadcn@latest add https://remixcn.com/r/button.json
+```
+
+Each item names its dependencies by their URLs, so the URL form needs no `registries` entry. The Installation guide at https://remixcn.com/docs/installation/ shows the setup the tests use with shadcn 4.23.0, in fresh copies of a Remix 3.3.0 app, for both forms and for every item at once:
+
+- In `components.json`, shadcn's own settings, `style`, `tailwind` with empty values, and `aliases.utils`, beside the aliases `ui` to `#remixcn/ui`, `lib` to `#remixcn/lib` and `components` to `#remixcn/components`, and `"@remixcn": "https://remixcn.com/r/{name}.json"` under `registries`. shadcn refuses the `version` and `css` fields that `remixcn init` writes, so an app uses one CLI's `components.json`.
 - In `package.json`, map `#remixcn/ui/*`, `#remixcn/lib/*` and `#remixcn/components/*` under `imports` to directories under `app/**/public/`, so the browser can load them.
-- For shadcn's `add`, also set the fields its schema requires and RemixCN doesn't use: `style`, `tailwind` and `aliases.utils`. `remixcn init` doesn't write them, since a Remix app needs no Tailwind.
+- In `tsconfig.json`, delete `rewriteRelativeImportExtensions`, which a `remix new` app sets. shadcn keeps the `#remixcn/...ts` imports, and TypeScript rejects them with that option (TS2877). `remixcn add` rewrites them to relative paths instead.
 
-Two of shadcn's install steps don't fit a Remix app:
+shadcn drops the comments at the top of each TypeScript file, RemixCN's license header among them. The license texts still arrive as files, since shadcn copies them unchanged.
 
-- **Imports.** shadcn keeps the `#remixcn/...ts` imports. The `tsconfig.json` of a `remix new` app sets `rewriteRelativeImportExtensions`, and TypeScript then rejects these imports (TS2877). The app compiles once you remove that option. `remixcn add` rewrites them to relative paths instead.
-- **License header.** shadcn drops the comment at the top of each TypeScript file, which holds RemixCN's license header. The license texts still arrive as files, since shadcn copies them unchanged.
+`remixcn add` is the installer built for Remix apps. shadcn's MCP server reads the `registries` map that `remixcn init` writes too, so it lists, searches, and shows RemixCN items.
 
 ## Contributing
 

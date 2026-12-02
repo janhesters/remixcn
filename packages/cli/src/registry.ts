@@ -401,19 +401,28 @@ function toJson(value: unknown) {
   return `${JSON.stringify(value, null, 2)}\n`
 }
 
+/** The URL a registry build is served at by default: r/ under its homepage, as the site serves it. */
+export function defaultServedUrl(homepage: string): string {
+  return new URL('r/', homepage).href
+}
+
 /**
  * Builds a registry that checkRegistry passed into its output files:
  * registry.json, the index, and <name>.json, each item with its files'
- * contents. Keys, items and dependencies come in a fixed order, so the same
- * source always gives the same bytes.
+ * contents. Each @remixcn dependency becomes the absolute URL of its sibling
+ * payload under `url`, where the folder is served, so a client that installs
+ * an item by its URL finds its whole graph without a namespace. Keys, items
+ * and dependencies come in a fixed order, so the same source always gives
+ * the same bytes.
  */
-export function buildRegistry(source: RegistrySource, options: { remix: string }): Map<string, string> {
+export function buildRegistry(source: RegistrySource, options: { remix: string; url?: string }): Map<string, string> {
   let { registry, catalog } = source
+  let url = options.url ?? defaultServedUrl(registry.homepage)
   let sources = new Map(catalogItems(catalog).map((entry) => [entry.name, entry.source]))
   let items = [...registry.items].sort((left, right) => (left.name < right.name ? -1 : 1))
 
   let payloads = items.map((item) => {
-    let dependencies = [...new Set(item.registryDependencies ?? [])].sort()
+    let dependencies = [...new Set(dependencyNames(item))].sort().map((name) => new URL(`${name}.json`, url).href)
     let upstream = sources.get(item.name)
     let shipsSource = (item.files ?? []).some((file) => file.path.startsWith('registry/'))
 
@@ -434,6 +443,7 @@ export function buildRegistry(source: RegistrySource, options: { remix: string }
       meta: {
         remix: options.remix,
         license: 'MIT',
+        homepage: registry.homepage,
         ...(shipsSource && upstream !== undefined && { source: upstream }),
       },
     }

@@ -11,7 +11,7 @@ export const supportedRemix = '3.3.0'
 export const configVersion = 1
 export const configSchemaUrl = 'https://janhesters.github.io/remixcn/schema/components.json'
 export const defaultNamespace = '@remixcn'
-export const defaultRegistryUrl = 'https://janhesters.github.io/remixcn/r/{name}.json'
+export const defaultRegistryUrl = 'https://remixcn.com/r/{name}.json'
 export const defaultAliases = { ui: '#remixcn/ui', lib: '#remixcn/lib', components: '#remixcn/components' }
 export const aliasNames = ['ui', 'lib', 'components'] as const
 

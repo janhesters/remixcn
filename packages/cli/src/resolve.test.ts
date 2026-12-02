@@ -9,7 +9,7 @@ import { CliError } from './errors.ts'
 import { checkItem, parseAddress, resolveItems } from './resolve.ts'
 
 const registries = {
-  '@remixcn': 'https://janhesters.github.io/remixcn/r/{name}.json',
+  '@remixcn': 'https://remixcn.com/r/{name}.json',
   '@acme': 'https://acme.example/r/{name}.json',
 }
 
@@ -45,7 +45,7 @@ function served(items: Record<string, unknown>) {
   return { fetchJson, requests }
 }
 
-const remixcn = (name: string) => `https://janhesters.github.io/remixcn/r/${name}.json`
+const remixcn = (name: string) => `https://remixcn.com/r/${name}.json`
 
 async function rejection(promise: Promise<unknown>): Promise<CliError> {
   try {
@@ -218,6 +218,29 @@ describe('resolveItems', () => {
     } finally {
       rmSync(directory, { recursive: true, force: true })
     }
+  })
+
+  it('follows dependency URLs, and the @remixcn registry of components.json for those on remixcn.com', async () => {
+    let mirror = { ...registries, '@remixcn': 'http://127.0.0.1:4000/mirror/r/{name}.json' }
+    let custom = (name: string) => `http://127.0.0.1:5000/custom/r/${name}.json`
+    let { fetchJson, requests } = served({
+      'http://127.0.0.1:4000/mirror/r/button.json': item('button', [remixcn('theme')]),
+      'http://127.0.0.1:4000/mirror/r/theme.json': item('theme', [remixcn('licenses')]),
+      'http://127.0.0.1:4000/mirror/r/licenses.json': item('licenses'),
+      [custom('card')]: item('card', [custom('cx')]),
+      [custom('cx')]: item('cx'),
+    })
+
+    let { items } = await resolveItems(['button', custom('card')], { registries: mirror, cwd: '/app', fetchJson })
+
+    assert.deepEqual(
+      items.map((entry) => entry.name),
+      ['licenses', 'theme', 'button', 'cx', 'card'],
+    )
+    assert.ok(
+      requests.every((url) => !url.startsWith('https://remixcn.com/')),
+      requests.join('\n'),
+    )
   })
 
   it('stops at a dependency cycle and names it', async () => {
