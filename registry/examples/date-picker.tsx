@@ -45,7 +45,8 @@ export interface DatePickerProps {
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const fieldWidth = (rem: number) => css({ width: `min(100%, ${rem}rem)` })
+// A fixed width that narrows with its container: min(100%, …) would shrink to the text in a box sized by its content.
+const fieldWidth = (rem: number) => css({ width: `${rem}rem`, maxWidth: '100%' })
 const triggerStyles = css({
   justifyContent: 'flex-start',
   fontWeight: 400,
