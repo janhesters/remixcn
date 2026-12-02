@@ -137,7 +137,7 @@ describe('navigation', () => {
   })
 
   it('lists each block category that ships under Blocks, apart from the components', () => {
-    assert.deepEqual(titles('Blocks'), ['Sidebar', 'Login'])
+    assert.deepEqual(titles('Blocks'), ['Sidebar', 'Login', 'Dashboard'])
     assert.ok(!titles('Components').includes('Sidebar blocks'))
     assert.ok(
       !navigation.find((group) => group.title === 'Components')!.items.some((item) => item.href.includes('/blocks/')),

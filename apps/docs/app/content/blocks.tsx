@@ -1,5 +1,6 @@
 // The Blocks section: whole layouts to copy, such as a page with its sidebar.
-// `blocks/` opens on the first category's collection, and each category has a
+// `blocks/` opens on the featured Dashboard collection, as shadcn's Blocks page
+// opens on its dashboard, and each category has a
 // page of its own, such as `blocks/sidebar/`. Each block shows running in a
 // frame of its own preview page, with its add command and every file's source.
 // The site's catalog of blocks in blocks.ts drives these pages and the
@@ -153,7 +154,7 @@ const guides: Record<string, CategoryGuide> = {
 }
 
 /**
- * A category's blocks. On `blocks/`, which repeats the first category's,
+ * A category's blocks. On `blocks/`, which repeats the featured category's,
  * the search leaves them to the category's own page.
  */
 function Collection(handle: Handle<{ category: SiteCategory; unsearched?: boolean }>) {
@@ -202,16 +203,17 @@ function categoryPage(category: SiteCategory): DocsPage {
 /** The page of each category that ships, such as `blocks/sidebar/`. */
 export const blockCategoryPages: DocsPage[] = blockCategories.map(categoryPage)
 
-const first = blockCategories[0]!
+/** The category `blocks/` opens on: Dashboard, as shadcn's Blocks page opens on its dashboard, else the first. */
+const featured = blockCategories.find((category) => category.name === 'dashboard') ?? blockCategories[0]!
 
-/** `blocks/`: the section's own page, which opens on the first category's collection. */
+/** `blocks/`: the section's own page, which opens on the featured category's collection. */
 export const page: DocsPage = {
-  ...categoryPage(first),
+  ...categoryPage(featured),
   path: 'blocks/',
   title: 'Blocks',
   navTitle: 'Blocks',
   crumbTitle: 'Blocks',
   summary: 'Whole layouts to copy into your Remix app, built from RemixCN components.',
   keywords: ['blocks', 'layouts', 'templates', 'examples'],
-  Content: () => () => <Collection category={first} unsearched />,
+  Content: () => () => <Collection category={featured} unsearched />,
 }

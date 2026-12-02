@@ -26,10 +26,11 @@
 // index in both themes and widths, the Chat page and its demo after a reply,
 // a selected file in the File Tree, Prompt Input without JavaScript, AI
 // Message at 320px with text at 200%, and the search finding a pattern. Then
-// the Blocks section: the Sidebar collection on a wide and a narrow screen in
-// both themes, the Login collection with its guide and two of its blocks in
-// both themes, a block at a phone's width with its source open, a block's
-// preview page, and the collection without JavaScript. Last, Copy Page beside
+// the Blocks section: its featured Dashboard collection, the Sidebar block on a
+// wide and a narrow screen in both themes, the Login collection with its guide
+// and two of its blocks in both themes, the Dashboard block on a wide and a
+// narrow screen in both themes, a block at a phone's width with its source
+// open, two blocks' preview pages, and the collection without JavaScript. Last, Copy Page beside
 // the title in both themes, its menu open on a wide screen and its popover on
 // a narrow one, a copy that worked and one the browser refused, and a
 // Markdown file as the browser shows it. The Create editor on a wide and a
@@ -162,6 +163,7 @@ async function viewCode(page: Page, name: string) {
 
 const blocks = href('blocks/sidebar/')
 const loginBlocks = href('blocks/login/')
+const dashboardBlocks = href('blocks/dashboard/')
 
 /** Scrolls to a block and waits until the page in its frame hydrated. */
 function showBlock(name: string) {
@@ -827,6 +829,28 @@ const shots: Shot[] = [
       prepare: showBlock('login-01'),
     },
   ]),
+  ...(['light', 'dark'] as const).flatMap((colorScheme) => [
+    {
+      name: `blocks-dashboard-01-desktop-${colorScheme}`,
+      path: dashboardBlocks,
+      width: desktop,
+      colorScheme,
+      prepare: showBlock('dashboard-01'),
+    },
+    {
+      name: `blocks-dashboard-01-narrow-${colorScheme}`,
+      path: dashboardBlocks,
+      width: narrow,
+      colorScheme,
+      prepare: showBlock('dashboard-01'),
+    },
+  ]),
+  {
+    name: 'blocks-preview-page-dashboard-01-light',
+    path: href('blocks/view/dashboard-01/'),
+    width: desktop,
+    colorScheme: 'light',
+  },
   {
     name: 'blocks-preview-page-sidebar-15-dark',
     path: href('blocks/view/sidebar-15/'),
