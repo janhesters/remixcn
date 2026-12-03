@@ -153,6 +153,16 @@ describe('phase records', () => {
     assert.ok(!records.includes('test end'), log)
   })
 
+  it("name a stuck test's last step outside its page while it still waits", runTimeout, async (t) => {
+    let stuck = 'step: open a CDP session start'
+    let { log } = await runFixture(t, 'stuck-step', (log) => log.includes(stuck))
+    let records = recordsOf(log, 'waits on a step outside its page that never settles')
+
+    assert.equal(records.at(-1), stuck, log)
+    assert.ok(records.indexOf('step: create a fixture start') < records.indexOf('step: create a fixture done'), log)
+    assert.ok(!records.includes('test end'), log)
+  })
+
   it('keep the pending operation apart from the watchdog that finds its page silent', runTimeout, async (t) => {
     let { status, output, log } = await runFixture(t, 'busy')
     let records = recordsOf(log, 'fails while its page is stuck in an evaluation')

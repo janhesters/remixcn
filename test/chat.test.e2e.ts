@@ -1,21 +1,29 @@
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createChatExamples } from './fixtures/chat/server.tsx'
+import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#327).
+const it = probe('chat')
 
 // Pages open with reduced motion, so smooth scrolls end at once. The
 // clipboard records what it was asked to write, and the page records any
 // dialog, which a script that ran from untrusted text would open. With
 // pausedClock, the demo's timers wait for the test's runFor.
 async function open(t: TestContext, { hydrate = true, pausedClock = false } = {}) {
-  let examples = await createChatExamples()
+  phase(t, 'open: start')
+  // First, so its teardown keeps a failed test's trace before the page closes.
+  let trace = traceOnFailure(t)
+  let examples = await step(t, 'create the chat examples', createChatExamples)
   t.after(() => void examples.close())
 
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+  let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
+  await step(t, 'start the trace', () => trace.start(page))
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.addInitScript(() => {
@@ -35,7 +43,11 @@ async function open(t: TestContext, { hydrate = true, pausedClock = false } = {}
   page.on('pageerror', (error) => errors.push(error.message))
   if (pausedClock) await page.clock.install()
   await page.goto('/', { waitUntil: 'domcontentloaded' })
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+  phase(t, 'open: navigated')
+  if (hydrate) {
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+    phase(t, 'open: hydrated')
+  }
   if (pausedClock) {
     // The transcripts' opening scroll runs on animation frames, before the clock stops.
     await page.clock.runFor(500)
@@ -330,9 +342,15 @@ describe('Chat examples', () => {
 
   it('reads as plain HTML without JavaScript, where the field posts its message', async (t) => {
     let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+    let context = await step(t, 'plain: browser.newContext({"javaScriptEnabled":false})', () =>
+      page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl }),
+    )
     t.after(() => context.close())
-    let plain = await context.newPage()
+    // A page without JavaScript never answers the watchdog's checks.
+    let plain = watchPage(t, await step(t, 'plain: context.newPage()', () => context.newPage()), {
+      label: 'plain',
+      watchdog: false,
+    })
     await plain.goto('/')
 
     let saved = example(plain, 'Saved thread')

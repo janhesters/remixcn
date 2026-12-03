@@ -100,7 +100,7 @@ function command() {
 }
 
 // Playwright objects whose operations are recorded, and whose results are followed.
-const followed = new Set(['Page', 'Frame', 'Locator', 'FrameLocator', 'Keyboard', 'Mouse', 'Touchscreen'])
+const followed = new Set(['Page', 'Frame', 'Locator', 'FrameLocator', 'Keyboard', 'Mouse', 'Touchscreen', 'Clock'])
 
 function describeArgument(value: unknown): string {
   if (typeof value === 'string') return JSON.stringify(value.length > 40 ? `${value.slice(0, 40)}…` : value)
@@ -124,6 +124,39 @@ function follow(t: TestContext, value: unknown, label: string): unknown {
 let actions = 0
 
 /**
+ * Records an operation's start as a phase of the running test and keeps it
+ * pending, and returns the function that records its end, or its error.
+ */
+function begin(t: TestContext, kind: string, name: string) {
+  let recorder = recorders.get(t)
+  let number = (actions += 1)
+  recorder?.pending.set(number, name)
+  phase(t, `${kind}: ${name} start`)
+  return (error?: { error: unknown }) => {
+    recorder?.pending.delete(number)
+    phase(t, `${kind}: ${name} ${error ? `failed: ${firstLine(error.error)}` : 'done'}`)
+  }
+}
+
+/**
+ * Records a step the test awaits outside a recorded page, such as creating a
+ * fixture, a server, a browser context or a CDP session: its start before it
+ * waits, then its end or its error. A test stuck on the step leaves its start
+ * as its last record.
+ */
+export async function step<T>(t: TestContext, name: string, run: () => Promise<T>): Promise<T> {
+  let end = begin(t, 'step', name)
+  try {
+    let result = await run()
+    end()
+    return result
+  } catch (error) {
+    end({ error })
+    throw error
+  }
+}
+
+/**
  * Wraps a Playwright page, frame, locator, keyboard, mouse or touchscreen, so
  * each operation that waits on the browser records its start, and its end or
  * its error, as a phase of the running test. A test stuck on an operation
@@ -140,19 +173,10 @@ export function recordActions<T extends object>(t: TestContext, target: T, label
         let call = `${label}.${key}(${args.map(describeArgument).join(', ')})`
         let result = method.apply(object, args)
         if (!(result instanceof Promise)) return follow(t, result, call)
-        let recorder = recorders.get(t)
-        let number = (actions += 1)
-        recorder?.pending.set(number, call)
-        phase(t, `action: ${call} start`)
+        let end = begin(t, 'action', call)
         result.then(
-          () => {
-            recorder?.pending.delete(number)
-            phase(t, `action: ${call} done`)
-          },
-          (error: unknown) => {
-            recorder?.pending.delete(number)
-            phase(t, `action: ${call} failed: ${firstLine(error)}`)
-          },
+          () => end(),
+          (error: unknown) => end({ error }),
         )
         return result.then((resolved) => follow(t, resolved, call))
       }
