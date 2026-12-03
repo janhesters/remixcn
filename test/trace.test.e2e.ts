@@ -1,36 +1,68 @@
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createTraceExamples } from './fixtures/trace/server.tsx'
 import { paintColors, toRgba } from './paint.ts'
+import { phase, probe, traceOnFailure, watchPage } from './phases.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#343).
+const it = probe('trace')
+
+/** Records a setup step's start before it waits, and its end, so a step that never ends is the last record. */
+async function step<T>(t: TestContext, name: string, run: () => Promise<T>) {
+  phase(t, `${name}: start`)
+  let result = await run()
+  phase(t, `${name}: done`)
+  return result
+}
 
 // Pages open with reduced motion, so panels move in 0s and running titles
 // don't shimmer. The motion tests opt back in.
 async function open(t: TestContext, { reducedMotion = 'reduce' as 'reduce' | 'no-preference', hydrate = true } = {}) {
-  let examples = await createTraceExamples()
+  phase(t, 'open: start')
+  // First, so its teardown keeps a failed test's trace before the page closes.
+  let trace = traceOnFailure(t)
+  // Before the no-JavaScript context's close, so its teardown keeps that context's trace too.
+  let staticTrace = traceOnFailure(t, { label: 'no JavaScript' })
+  let examples = await step(t, 'open: create the fixture', createTraceExamples)
   t.after(() => void examples.close())
 
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let server = await step(t, 'open: start the server', () => createTestServer(examples.fetch))
+  let page = watchPage(t, await step(t, "open: open the runner's page", () => t.serve(server)))
+  await step(t, 'open: start the trace', () => trace.start(page))
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
   await page.goto('/')
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server }
+  phase(t, 'open: navigated')
+  if (hydrate) {
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    phase(t, 'open: hydrated')
+  }
+
+  /** Opens the page again in a context of its own that runs no script. */
+  async function withoutJavaScript() {
+    phase(t, 'without JavaScript: start')
+    let context = await step(t, 'without JavaScript: open its context', () =>
+      page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl }),
+    )
+    t.after(() => context.close())
+    // A page without JavaScript never answers the watchdog's checks.
+    let staticPage = watchPage(t, await step(t, 'without JavaScript: open its page', () => context.newPage()), {
+      label: 'no JavaScript',
+      watchdog: false,
+    })
+    await step(t, 'without JavaScript: start its trace', () => staticTrace.start(staticPage))
+    await staticPage.goto('/')
+    phase(t, 'without JavaScript: navigated')
+    return staticPage
+  }
+  return { page, server, withoutJavaScript }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
-
-async function withoutJavaScript(t: TestContext, page: Page, baseURL: string) {
-  let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL })
-  t.after(() => context.close())
-  let staticPage = await context.newPage()
-  await staticPage.goto('/')
-  return staticPage
-}
 
 function example(page: Page, title: string) {
   return page.locator(`[data-example="${title}"]`).first()
@@ -297,12 +329,12 @@ describe('Trace examples', () => {
   })
 
   it('render the first state on the server, keep it through hydration, and do nothing without JavaScript', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
+    let { page, server, withoutJavaScript } = await open(t, { hydrate: false })
     let before = await states(page)
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     assert.deepEqual(await states(page), before)
 
-    let staticPage = await withoutJavaScript(t, page, server.baseUrl)
+    let staticPage = await withoutJavaScript()
     let turn = staticPage.locator('[data-example="Whole turn"]')
     let trigger = turn.getByRole('button', { name: /^Worked for/ })
     assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
