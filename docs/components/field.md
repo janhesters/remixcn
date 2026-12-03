@@ -57,7 +57,7 @@ A `<legend>` that names its FieldSet. Make it the fieldset's first child.
 
 ### `FieldGroup`
 
-A `<div>` that stacks fields. It is the container that responsive fields measure. A `data-slot="checkbox-group"` you pass tightens its gap, as in shadcn.
+A `<div>` that stacks fields. It is the container that responsive fields measure. A `data-slot="checkbox-group"` you pass tightens its gap, as in shadcn. Its contents render only once `theme.css` applies, through `content-visibility`, so a layout before the theme can't start their color transitions from untokened styles (#303).
 
 ### `Field`
 
@@ -137,7 +137,7 @@ Give each row an id when it is created, from a counter that never reuses one, as
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | `FieldSet`, `FieldLegend` with `variant` | Same | The fieldset's minimum width is 0 |
-| `FieldGroup` with `@container/field-group` | Same, `container-name: field-group` | A `data-slot="checkbox-group"` tightens the gap; a nested group gets gap 4 |
+| `FieldGroup` with `@container/field-group` | Same, `container-name: field-group` | A `data-slot="checkbox-group"` tightens the gap; a nested group gets gap 4. Its contents stay hidden until the theme applies (#303) |
 | `Field` with `role="group"`, `orientation`, `fieldVariants` | Same parts and orientations | Rows wrap when they can't fit, with 8rem floors, instead of overflowing. The `*:w-full` and `*:data-[slot=field-label]:flex-auto` child selectors move into each part's own rule (`fieldItem`), because Remix orders `css()` rules by where they first render |
 | `data-invalid`, `data-disabled` | `invalid` and `disabled` props, which write `"true"` | shadcn's attributes still work |
 | `FieldContent`, `FieldTitle` (`data-slot="field-label"`), `FieldDescription` | Same | Long words break |
