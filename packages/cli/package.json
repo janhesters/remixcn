@@ -1,6 +1,6 @@
 {
   "name": "remixcn",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "shadcn components for Remix V3: accessible, dependency-free UI components, a shadcn-style registry, CLI and MCP server",
   "keywords": [
@@ -36,7 +36,7 @@
   "bin": {
     "remixcn": "./dist/bin.js"
   },
-  "files": ["dist", "components.schema.json"],
+  "files": ["dist", "components.schema.json", "THIRD_PARTY_NOTICES.md"],
   "scripts": {
     "build": "tsc -p tsconfig.build.json"
   },

@@ -179,4 +179,4 @@ With `--json`, a failure prints `{ "error": { "code", "exitCode", "message", "de
 
 ## License
 
-MIT. See `LICENSE`. Installed items carry RemixCN's license and the license texts of shadcn/ui, Base UI, and Remix.
+MIT. See `LICENSE`. `THIRD_PARTY_NOTICES.md` holds the license texts of the projects RemixCN adapts, such as shadcn/ui, whose theme palettes the presets use. Installed items carry RemixCN's license and the license texts of shadcn/ui, Base UI, and Remix.

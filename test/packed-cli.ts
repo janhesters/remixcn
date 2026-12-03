@@ -45,7 +45,7 @@ export interface PackedCli {
 export function packCli(scratch: string): PackedCli {
   let pkg = join(scratch, 'package-source')
   mkdirSync(pkg)
-  for (let file of ['package.json', 'LICENSE', 'README.md', 'components.schema.json'])
+  for (let file of ['package.json', 'LICENSE', 'README.md', 'components.schema.json', 'THIRD_PARTY_NOTICES.md'])
     copyFileSync(join(cli, file), join(pkg, file))
   let build = spawnSync(
     process.execPath,

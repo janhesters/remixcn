@@ -53,11 +53,13 @@ let tests = readdirSync(join(cli, 'dist'), { recursive: true, encoding: 'utf8' }
 )
 if (tests.length > 0) problems.push(`packages/cli/dist must not ship tests (${tests.join(', ')})`)
 
-if (
-  !existsSync(join(cli, 'LICENSE')) ||
-  readFileSync(join(cli, 'LICENSE'), 'utf8') !== readFileSync(join(root, 'LICENSE'), 'utf8')
-) {
-  problems.push('packages/cli/LICENSE must be a copy of the root LICENSE, so the package ships it')
+for (let notice of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
+  if (
+    !existsSync(join(cli, notice)) ||
+    readFileSync(join(cli, notice), 'utf8') !== readFileSync(join(root, notice), 'utf8')
+  ) {
+    problems.push(`packages/cli/${notice} must be a copy of the root ${notice}, so the package ships it`)
+  }
 }
 
 if (problems.length > 0) fail(problems)
@@ -75,7 +77,9 @@ if (help.status !== 0 || !help.stdout.startsWith('Usage: remixcn ')) {
 }
 
 process.stdout.write(`✓ ${packageFiles.join(', ').replace(/, ([^,]+)$/, ' and $1')} carry the approved metadata\n`)
-process.stdout.write(`✓ ${pkg.name} has no runtime dependencies and ships the MIT license\n`)
+process.stdout.write(
+  `✓ ${pkg.name} has no runtime dependencies and ships the MIT license with the third-party notices\n`,
+)
 process.stdout.write('✓ packages/cli/src imports only Node built-ins and its own files\n')
 process.stdout.write(
   `✓ packages/cli/dist/bin.js runs as remixcn ${pkg.version} on Node ${process.versions.node} and prints its help\n`,

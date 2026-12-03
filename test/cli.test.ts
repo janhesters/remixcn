@@ -158,7 +158,7 @@ describe('the packed remixcn executable', () => {
     assert.ok(files.includes('dist/bin.js'), files.join('\n'))
     assert.deepEqual(
       files.filter((file) => !file.startsWith('dist/')),
-      ['LICENSE', 'README.md', 'components.schema.json', 'package.json'],
+      ['LICENSE', 'README.md', 'THIRD_PARTY_NOTICES.md', 'components.schema.json', 'package.json'],
     )
     assert.deepEqual(
       files.filter((file) => file.startsWith('dist/') && !file.endsWith('.js')),
@@ -175,7 +175,8 @@ describe('the packed remixcn executable', () => {
     assert.ok(manifest.keywords.includes('shadcn components for Remix V3'))
     for (let field of ['dependencies', 'peerDependencies', 'optionalDependencies'])
       assert.deepEqual(manifest[field] ?? {}, {}, field)
-    assert.equal(readFileSync(join(bin, '../../LICENSE'), 'utf8'), readFileSync(join(root, 'LICENSE'), 'utf8'))
+    for (let notice of ['LICENSE', 'THIRD_PARTY_NOTICES.md'])
+      assert.equal(readFileSync(join(bin, '../..', notice), 'utf8'), readFileSync(join(root, notice), 'utf8'), notice)
 
     let imports = readdirSync(join(bin, '..'))
       .filter((file) => file.endsWith('.js'))
