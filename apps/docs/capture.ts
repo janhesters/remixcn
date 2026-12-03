@@ -295,6 +295,16 @@ async function editorFrameReady(page: Page) {
   await page.waitForTimeout(300)
 }
 
+/** Closes the introduction, and waits until the frame's preset fonts loaded. */
+async function startEditorWithFonts(page: Page) {
+  await startEditor(page)
+  await page
+    .locator('iframe[data-create-frame]')
+    .contentFrame()
+    .locator('html')
+    .evaluate(() => document.fonts.ready.then(() => undefined))
+}
+
 /** Opens a picker and rests the pointer on a choice, which the preview shows. */
 function previewChoice(label: string, choice: string) {
   return async (page: Page) => {
@@ -419,6 +429,24 @@ const createShots: Shot[] = [
       prepare: startEditor,
     },
   ]),
+  // Preset fonts and icons (#381): each icon library but Lucide, a separate heading face and an inherited one.
+  ...(
+    [
+      // Figtree, Playfair Display headings, Phosphor and Blue; Outfit, Lora headings and Remix Icon;
+      // DM Sans, Instrument Serif headings and Tabler Icons; JetBrains Mono with an inherited heading and HugeIcons.
+      ['desktop-light', 'preview-02', 'b4rI0N5ur2'],
+      ['desktop-dark', 'sample', 'b4BlSFTwDg'],
+      ['narrow-light', 'sample', 'b8NWuUwBU0'],
+      ['narrow-dark', 'preview-02', 'bJRg'],
+    ] as const
+  ).map(([screen, item, preset]): Shot => ({
+    name: `create-presets-${screen}`,
+    path: `${create}?preset=${preset}&item=${item}`,
+    width: screen.startsWith('desktop') ? desktop : narrow,
+    height: 800,
+    colorScheme: screen.endsWith('dark') ? 'dark' : 'light',
+    prepare: startEditorWithFonts,
+  })),
   // The whole canvas alone, as wide as its grid: the default style in light, Lyra's square bars and narrower grid in dark.
   {
     name: 'create-canvas-01-wide-light',
