@@ -4,27 +4,65 @@
   "rows": [
     {
       "name": "dialog",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Every example of shadcn's page has its counterpart, in shadcn's order with its text, RTL added, and on #232's styles the dialog has shadcn's 384px width, padding, radius and footer band. The forms are 26px taller, from the Field and Input measures R-1228 kept, which the #410 sweep checks.",
+      "evidence": [
+        "rows/251-dialog-drawer-sheet-sidebar.md#dialog",
+        "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/interact-after.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ]
     },
     {
       "name": "drawer",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Every example has its counterpart, in shadcn's order with its text: the delivery time confirmed in a toast at the top center, four nested drawers and 31rem snap points, with the same steps and focus. RemixCN's drawer follows Nova on the edge where shadcn's page renders Rhea's floating one; Field's and Toast's measures wait for the #410 sweep.",
+      "evidence": [
+        "rows/251-dialog-drawer-sheet-sidebar.md#drawer",
+        "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/interact-after.json",
+        "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-states",
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/states/states.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ]
     },
     {
       "name": "sheet",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Every example has its counterpart, in shadcn's order with its text, RTL added from the left edge, and every sheet opens with shadcn's box on each edge at both sizes, with the same focus. The close button's corner and the field heights keep Sheet's and Input's Vega measures, which the #410 sweep checks.",
+      "evidence": [
+        "rows/251-dialog-drawer-sheet-sidebar.md#sheet",
+        "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/interact-after.json",
+        "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-states",
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/states/states.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ]
     },
     {
       "name": "sidebar",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "The page leads with shadcn's demo, the Sidebar 07 layout: it collapses to icons with the team switcher a 32px icon, opens as a sheet on a phone with its team menu, and its menus are shadcn's 224px and 192px. Its rows sit 4px apart, Sidebar's Vega measure, which the #410 sweep checks.",
+      "evidence": [
+        "rows/251-dialog-drawer-sheet-sidebar.md#sidebar",
+        "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/interact-after.json",
+        "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-states",
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/states/states.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ]
     }
   ]
 }
