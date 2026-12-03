@@ -8,9 +8,11 @@
 // measured. Scripted pointer and keyboard steps record the trigger's position
 // and the page's scroll before and after. A preview without the component's
 // root, such as shadcn's chart tooltip demo, keeps its rest screenshot and is
-// labeled "no root"; nothing that needs the root runs on it. It reaches
-// external sites, so no check lane runs it; capture.test.e2e.ts runs it on
-// local pages.
+// labeled "no root"; nothing that needs the root runs on it. Each rest
+// screenshot starts without focus, so an earlier example's focus walk can't
+// show in it. Every context the capture opens closes again, also when it
+// fails, so the caller's browser stays as it was. It reaches external sites,
+// so no check lane runs it; capture.test.e2e.ts runs it on local pages.
 //
 // Usage: bun run parity:capture <component> [--out <dir>] [--remixcn <origin> --ref <build>]
 // --remixcn points at another RemixCN origin, such as a local Pages preview
@@ -24,7 +26,7 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
 import { chromium } from 'playwright'
-import type { Browser, Locator, Page } from 'playwright'
+import type { Browser, BrowserContext, BrowserContextOptions, Locator, Page } from 'playwright'
 
 import { specs } from './specs.ts'
 import type { ComponentSpec, ExampleSpec, Locate } from './specs.ts'
@@ -38,6 +40,7 @@ const viewports = [
 ] as const
 const themes: Theme[] = ['light', 'dark']
 const sides: Side[] = ['shadcn', 'remixcn']
+const names: Record<Side, string> = { shadcn: 'shadcn', remixcn: 'RemixCN' }
 
 const styleProperties = [
   'width',
@@ -169,6 +172,33 @@ declare global {
   interface Window {
     __parity: Helpers
   }
+}
+
+/**
+ * Opens a context, runs `use` in it and closes it, also when `use` throws, so
+ * the caller's browser keeps only its own contexts. The error `use` threw is
+ * the one the caller gets, even when closing fails too.
+ */
+async function inContext<T>(
+  browser: Browser,
+  options: BrowserContextOptions,
+  use: (context: BrowserContext) => Promise<T>,
+): Promise<T> {
+  let context = await browser.newContext(options)
+  let result: T
+  try {
+    result = await use(context)
+  } catch (error) {
+    await context.close().catch(() => {})
+    throw error
+  }
+  await context.close()
+  return result
+}
+
+/** Drops the focus a page holds, such as where the previous example's keyboard steps left it. */
+async function clearFocus(page: Page) {
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
 }
 
 function mark(example: ExampleSpec) {
@@ -523,7 +553,7 @@ async function interact(page: Page, preview: Locator, spec: ComponentSpec, index
   if (!spec.trigger || !spec.panel) return { notApplicable: `${spec.name} has no trigger to open` }
   if (index === null) return { notApplicable: 'no trigger is enabled on both sites' }
   // An example may share its preview with one before it, as RemixCN's Basic does with the lead, so drop the focus its keys left.
-  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+  await clearFocus(page)
   await page.mouse.move(0, 0)
   let normalized = await closeAll(page, preview, spec)
   let picked = await markTrigger(preview, spec, index)
@@ -609,50 +639,50 @@ async function pair(
   shots: Partial<Record<Side, Buffer>>,
   blanks: Record<string, string[]>,
 ) {
-  let page = await browser.newPage({ deviceScaleFactor: 1 })
   let images = Object.fromEntries(
     sides.map((side) => [side, shots[side] ? `data:image/png;base64,${shots[side]!.toString('base64')}` : null]),
   )
-  let data = await page.evaluate(
-    async ({ caption, images, blanks }) => {
-      let load = (source: string | null) =>
-        source
-          ? new Promise<HTMLImageElement>((done) => {
-              let image = new Image()
-              image.onload = () => done(image)
-              image.src = source
-            })
-          : null
-      let [left, right] = await Promise.all([load(images.shadcn), load(images.remixcn)])
-      let gap = 16
-      let head = 52
-      let width = (image: HTMLImageElement | null) => image?.width ?? 320
-      let height = Math.max(left?.height ?? 120, right?.height ?? 120)
-      let canvas = document.createElement('canvas')
-      canvas.width = width(left) + gap + width(right)
-      canvas.height = head + height
-      let context = canvas.getContext('2d')!
-      context.fillStyle = '#ffffff'
-      context.fillRect(0, 0, canvas.width, canvas.height)
-      context.fillStyle = '#111111'
-      context.font = '600 15px sans-serif'
-      context.fillText(caption, 4, 18)
-      context.font = '13px sans-serif'
-      context.fillText('shadcn Base UI', 4, 42)
-      context.fillText('RemixCN', width(left) + gap + 4, 42)
-      let draw = (image: HTMLImageElement | null, x: number, text: string[]) => {
-        if (image) return context.drawImage(image, x, head)
-        context.strokeStyle = '#999999'
-        context.strokeRect(x + 0.5, head + 0.5, 319, 119)
-        text.forEach((line, index) => context.fillText(line, x + 12, head + 64 + index * 18, 296))
-      }
-      draw(left, 0, blanks.shadcn)
-      draw(right, width(left) + gap, blanks.remixcn)
-      return canvas.toDataURL('image/webp', 0.82)
-    },
-    { caption, images, blanks },
+  let data = await inContext(browser, { deviceScaleFactor: 1 }, async (context) =>
+    (await context.newPage()).evaluate(
+      async ({ caption, images, blanks }) => {
+        let load = (source: string | null) =>
+          source
+            ? new Promise<HTMLImageElement>((done) => {
+                let image = new Image()
+                image.onload = () => done(image)
+                image.src = source
+              })
+            : null
+        let [left, right] = await Promise.all([load(images.shadcn), load(images.remixcn)])
+        let gap = 16
+        let head = 52
+        let width = (image: HTMLImageElement | null) => image?.width ?? 320
+        let height = Math.max(left?.height ?? 120, right?.height ?? 120)
+        let canvas = document.createElement('canvas')
+        canvas.width = width(left) + gap + width(right)
+        canvas.height = head + height
+        let context = canvas.getContext('2d')!
+        context.fillStyle = '#ffffff'
+        context.fillRect(0, 0, canvas.width, canvas.height)
+        context.fillStyle = '#111111'
+        context.font = '600 15px sans-serif'
+        context.fillText(caption, 4, 18)
+        context.font = '13px sans-serif'
+        context.fillText('shadcn Base UI', 4, 42)
+        context.fillText('RemixCN', width(left) + gap + 4, 42)
+        let draw = (image: HTMLImageElement | null, x: number, text: string[]) => {
+          if (image) return context.drawImage(image, x, head)
+          context.strokeStyle = '#999999'
+          context.strokeRect(x + 0.5, head + 0.5, 319, 119)
+          text.forEach((line, index) => context.fillText(line, x + 12, head + 64 + index * 18, 296))
+        }
+        draw(left, 0, blanks.shadcn)
+        draw(right, width(left) + gap, blanks.remixcn)
+        return canvas.toDataURL('image/webp', 0.82)
+      },
+      { caption, images, blanks },
+    ),
   )
-  await page.close()
   return Buffer.from(data.split(',')[1], 'base64')
 }
 
@@ -718,11 +748,20 @@ type State = (typeof states)[number]
 
 /**
  * The first trigger enabled on every site that has the example, so both
- * open the same item. On one site alone, its first enabled trigger.
+ * open the same item. On one site alone, its first enabled trigger. Without
+ * triggers on either site, a preview that shows without the component's root
+ * gives the reason.
  */
-export function matchTrigger(triggers: Partial<Record<Side, Trigger[]>>): Matched {
+export function matchTrigger(
+  triggers: Partial<Record<Side, Trigger[]>>,
+  presence: Partial<Record<Side, Presence>> = {},
+): Matched {
   let lists = sides.filter((side) => triggers[side]).map((side) => [side, triggers[side]!] as const)
-  if (!lists.length) return { none: 'no counterpart on either site' }
+  if (!lists.length) {
+    let rootless = sides.filter((side) => presence[side] === 'rootless')
+    if (rootless.length) return { none: `no root on ${rootless.map((side) => names[side]).join(' and ')}` }
+    return { none: 'no counterpart on either site' }
+  }
   let count = Math.min(...lists.map(([, list]) => list.length))
   for (let index = 0; index < count; index++) {
     if (lists.every(([, list]) => list[index].enabled)) {
@@ -730,6 +769,13 @@ export function matchTrigger(triggers: Partial<Record<Side, Trigger[]>>): Matche
     }
   }
   return { none: 'no trigger at the same place is enabled on both sites' }
+}
+
+/** A page opened on one side, with each example's preview marked. */
+interface Opened {
+  page: Page
+  response: Awaited<ReturnType<Page['goto']>>
+  present: Map<string, Presence>
 }
 
 interface ExampleResult extends ExampleSpec {
@@ -820,7 +866,7 @@ async function run() {
 
 export interface CaptureOptions {
   spec: ComponentSpec
-  /** A Chromium browser the capture opens its pages in. It stays open. */
+  /** A Chromium browser the capture opens its pages in. It stays open, with only the contexts it had, also when the capture fails. */
   browser: Browser
   out: string
   /** The origin each spec path is resolved against. */
@@ -869,6 +915,7 @@ export async function capture({
       let combo = `${viewport.name}-${theme}`
       let shots = new Map(examples.map((example) => [example.id, {} as Record<State, Partial<Record<Side, Buffer>>>]))
       let triggers = new Map<string, Partial<Record<Side, Trigger[]>>>(examples.map((example) => [example.id, {}]))
+      let presences = new Map<string, Partial<Record<Side, Presence>>>(examples.map((example) => [example.id, {}]))
       for (let example of examples) {
         example.combos[combo] = {
           pairs: {},
@@ -888,92 +935,100 @@ export async function capture({
         states[state] ??= {}
         states[state][side] = png
       }
-      let open = async (side: Side) => {
-        let context = await browser.newContext({
-          viewport: { width: viewport.width, height: viewport.height },
-          colorScheme: theme,
-          reducedMotion: 'no-preference',
-          deviceScaleFactor: 1,
-        })
-        await context.addInitScript(installHelpers)
-        let page = await context.newPage()
-        let response = await page.goto(urls[side], { waitUntil: 'networkidle' })
-        await page.evaluate(() => document.fonts.ready)
-        await page.waitForFunction(
-          () => !document.querySelector('[data-docs-example] [inert], [data-docs-preview][inert]'),
+      // Each side and pass gets a fresh context, so the theme and storage start alike, and it closes when the visit ends or fails.
+      let visit = <T>(side: Side, use: (opened: Opened) => Promise<T>) =>
+        inContext(
+          browser,
+          {
+            viewport: { width: viewport.width, height: viewport.height },
+            colorScheme: theme,
+            reducedMotion: 'no-preference',
+            deviceScaleFactor: 1,
+          },
+          async (context) => {
+            await context.addInitScript(installHelpers)
+            let page = await context.newPage()
+            let response = await page.goto(urls[side], { waitUntil: 'networkidle' })
+            await page.evaluate(() => document.fonts.ready)
+            await page.waitForFunction(
+              () => !document.querySelector('[data-docs-example] [inert], [data-docs-preview][inert]'),
+            )
+            let present = new Map<string, Presence>()
+            for (let example of examples) {
+              let locate = example[side]
+              present.set(example.id, locate ? await locatePreview(page, locate, mark(example), spec.root) : 'missing')
+            }
+            return use({ page, response, present })
+          },
         )
-        let present = new Map<string, Presence>()
-        for (let example of examples) {
-          let locate = example[side]
-          present.set(example.id, locate ? await locatePreview(page, locate, mark(example), spec.root) : 'missing')
-        }
-        return { context, page, response, present }
-      }
 
       // The shipped defaults: each example as its page renders it.
       for (let side of sides) {
-        let { context, page, response, present } = await open(side)
-        let html = (await response?.text()) ?? ''
-        let headers = response?.headers() ?? {}
-        inputs.builds[side] =
-          html.match(/data-dpl-id="([^"]+)"/)?.[1] ?? headers['last-modified'] ?? headers.etag ?? 'unknown'
+        await visit(side, async ({ page, response, present }) => {
+          let html = (await response?.text()) ?? ''
+          let headers = response?.headers() ?? {}
+          inputs.builds[side] =
+            html.match(/data-dpl-id="([^"]+)"/)?.[1] ?? headers['last-modified'] ?? headers.etag ?? 'unknown'
 
-        for (let example of examples) {
-          let result = example.combos[combo]
-          let presence = present.get(example.id)
-          if (presence === 'missing') {
-            let missing: Missing = {
-              found: false,
-              reason: example[side] ? 'its preview is missing on the page' : 'no counterpart',
+          for (let example of examples) {
+            let result = example.combos[combo]
+            let presence = present.get(example.id)
+            presences.get(example.id)![side] = presence
+            if (presence === 'missing') {
+              let missing: Missing = {
+                found: false,
+                reason: example[side] ? 'its preview is missing on the page' : 'no counterpart',
+              }
+              result.behavior[side] = missing
+              example.viewports[viewport.name][side] = missing
+              continue
             }
-            result.behavior[side] = missing
-            example.viewports[viewport.name][side] = missing
-            continue
+            let preview = page.locator(`[${mark(example)}]`)
+            await preview.scrollIntoViewIfNeeded()
+            // The previous example's focus walk may end in this preview, which would then show a focus ring at rest.
+            await clearFocus(page)
+            await take(example, side, 'rest', preview)()
+            let luminance = await preview.evaluate((element) => window.__parity.luminance(element))
+            result.theme[side] = luminance > 0.5 ? 'light' : 'dark'
+            if (presence === 'rootless') {
+              result.behavior[side] = rootless(spec)
+              keepView(example.viewports[viewport.name], side, theme, rootless(spec))
+              continue
+            }
+            let measured = await measure(preview, spec)
+            result.styles[side] = measured.styles
+            triggers.get(example.id)![side] = await listTriggers(preview, spec)
+            let viewed: Viewed = {
+              structure: measured.structure ?? [],
+              accessibility: measured.accessibility,
+              focusOrder: await focusOrder(page, preview, spec),
+            }
+            keepView(example.viewports[viewport.name], side, theme, viewed)
           }
-          let preview = page.locator(`[${mark(example)}]`)
-          await preview.scrollIntoViewIfNeeded()
-          await take(example, side, 'rest', preview)()
-          let luminance = await preview.evaluate((element) => window.__parity.luminance(element))
-          result.theme[side] = luminance > 0.5 ? 'light' : 'dark'
-          if (presence === 'rootless') {
-            result.behavior[side] = rootless(spec)
-            keepView(example.viewports[viewport.name], side, theme, rootless(spec))
-            continue
-          }
-          let measured = await measure(preview, spec)
-          result.styles[side] = measured.styles
-          triggers.get(example.id)![side] = await listTriggers(preview, spec)
-          let viewed: Viewed = {
-            structure: measured.structure ?? [],
-            accessibility: measured.accessibility,
-            focusOrder: await focusOrder(page, preview, spec),
-          }
-          keepView(example.viewports[viewport.name], side, theme, viewed)
-        }
-        await context.close()
+        })
       }
 
       // The matched states: the same item, enabled on both sites, from every item closed.
       for (let example of examples) {
-        example.combos[combo].matched = matchTrigger(triggers.get(example.id)!)
+        example.combos[combo].matched = matchTrigger(triggers.get(example.id)!, presences.get(example.id))
       }
       for (let side of sides) {
-        let { context, page, present } = await open(side)
-        for (let example of examples) {
-          let presence = present.get(example.id)
-          if (presence === 'rootless') example.combos[combo].behavior[side] = rootless(spec)
-          if (presence !== 'found') continue
-          let preview = page.locator(`[${mark(example)}]`)
-          let matched = example.combos[combo].matched
-          example.combos[combo].behavior[side] = await interact(
-            page,
-            preview,
-            spec,
-            matched && 'index' in matched ? matched.index : null,
-            (state) => take(example, side, state, preview)(),
-          )
-        }
-        await context.close()
+        await visit(side, async ({ page, present }) => {
+          for (let example of examples) {
+            let presence = present.get(example.id)
+            if (presence === 'rootless') example.combos[combo].behavior[side] = rootless(spec)
+            if (presence !== 'found') continue
+            let preview = page.locator(`[${mark(example)}]`)
+            let matched = example.combos[combo].matched
+            example.combos[combo].behavior[side] = await interact(
+              page,
+              preview,
+              spec,
+              matched && 'index' in matched ? matched.index : null,
+              (state) => take(example, side, state, preview)(),
+            )
+          }
+        })
       }
 
       for (let example of examples) {
@@ -1018,7 +1073,6 @@ function isRootless(value: unknown): value is Rootless {
 export function summarize(capture: Capture) {
   let side = (value: Viewed | Missing | Rootless | undefined) =>
     value && !isMissing(value) && !isRootless(value) ? value : null
-  let names: Record<Side, string> = { shadcn: 'shadcn', remixcn: 'RemixCN' }
   let noRoot = (values: Partial<Record<Side, unknown>>) => {
     let lacking = sides.filter((name) => isRootless(values[name]))
     return lacking.length ? `no root on ${lacking.map((name) => names[name]).join(' and ')}` : null

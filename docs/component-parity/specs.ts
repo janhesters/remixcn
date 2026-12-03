@@ -2,7 +2,11 @@
 // inventory in the reference's order, and the parts it measures. A batch adds
 // its components here.
 
-/** Where an example's preview sits: the first match of `selector` after the heading with `heading` as its id, or on the page. */
+/**
+ * Where an example's preview sits: the first match of `selector` after the
+ * heading with `heading` as its id and before the next heading of the same or
+ * a higher level, or the first match on the page without `heading`.
+ */
 export interface Locate {
   selector: string
   heading?: string
