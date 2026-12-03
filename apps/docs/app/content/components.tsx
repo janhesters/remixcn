@@ -224,7 +224,7 @@ export function NameList(handle: Handle<{ pages: DocsPage[] }>) {
   )
 }
 
-/** Reference pages as a grid of cards, each with its title and summary. */
+/** Reference pages as a grid of cards, each with its title and what it does: its search description, or its summary. */
 export function PageGrid(handle: Handle<{ pages: DocsPage[] }>) {
   return () => (
     <ul mix={gridStyles}>
@@ -232,7 +232,7 @@ export function PageGrid(handle: Handle<{ pages: DocsPage[] }>) {
         <li key={component.path}>
           <a href={href(component.path)} mix={cardStyles}>
             <span mix={titleStyles}>{component.title}</span>
-            <span mix={summaryStyles}>{component.summary}</span>
+            <span mix={summaryStyles}>{component.seo?.description ?? component.summary}</span>
           </a>
         </li>
       ))}

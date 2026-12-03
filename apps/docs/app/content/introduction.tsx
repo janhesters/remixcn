@@ -8,6 +8,15 @@ const sections = {
   how: { id: 'how-it-works', title: 'How it works' },
   needs: { id: 'what-your-app-needs', title: 'What your app needs' },
   docs: { id: 'these-docs', title: 'These docs' },
+  faq: { id: 'faq', title: 'FAQ' },
+}
+
+/** The questions the docs landing answers, which a test reads in its HTML and its Markdown. */
+export const faq = {
+  what: 'What is RemixCN?',
+  frameworks: 'Does RemixCN work with React Router or Remix 2?',
+  shadcn: 'How does RemixCN relate to shadcn/ui?',
+  license: 'What license is RemixCN under?',
 }
 
 export const page: DocsPage = {
@@ -143,6 +152,39 @@ export const page: DocsPage = {
         <P>
           The <A to="docs/mcp/">MCP server</A> has a page of its own.
         </P>
+      </Section>
+      <Section {...sections.faq}>
+        <Question question={faq.what}>
+          <P>
+            RemixCN is a Remix V3 component library: shadcn/ui's components, ported to Remix 3 as source you copy into
+            your app and own. It comes with a registry in shadcn's format, a CLI that copies a component with every file
+            it imports, and an MCP server that lets AI clients find and add components.
+          </P>
+        </Question>
+        <Question question={faq.frameworks}>
+          <P>
+            No. Remix 3 is a new framework built on web standards, and it doesn't use React. The features of Remix 2
+            moved into React Router 7, the framework React apps that used Remix move to. RemixCN's components are Remix
+            3 components, built on <Code>remix/component</Code>, so they run in Remix 3 apps only. For a React Router
+            app, use shadcn/ui itself.
+          </P>
+        </Question>
+        <Question question={faq.shadcn}>
+          <P>
+            shadcn/ui is the React original: components you copy into a React app, with Base UI behavior and Tailwind
+            styles. RemixCN ports that catalog to Remix 3. It keeps shadcn's component names, parts, examples and theme
+            tokens, and rebuilds Base UI's behavior on Remix's components, events and <Code>css()</Code> styles, so it
+            adds no React, Base UI or Tailwind to your app. shadcn doesn't make RemixCN. Its registry uses shadcn's
+            format, so shadcn's CLI and MCP server install RemixCN items too.
+          </P>
+        </Question>
+        <Question question={faq.license}>
+          <P>
+            The MIT license, as are shadcn/ui, Base UI and Remix, whose code RemixCN adapts. Each installed file keeps
+            its license header, and the license texts install beside the files. The <A to="docs/licenses/">Licenses</A>{' '}
+            page has the full texts.
+          </P>
+        </Question>
       </Section>
     </>
   ),
