@@ -1,11 +1,16 @@
+import type { BrowserContextOptions } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createCodeBlockExamples } from './fixtures/code-block/server.tsx'
+import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#421).
+const it = probe('code-block')
 
 type Clipboard = 'resolve' | 'reject' | 'real'
 
@@ -21,11 +26,24 @@ async function open(
     clipboard = 'resolve' as Clipboard,
   } = {},
 ) {
-  let examples = await createCodeBlockExamples()
+  phase(t, 'open: start')
+  // First, so its teardown keeps a failed test's trace before the page closes.
+  let trace = traceOnFailure(t)
+  let examples = await step(t, 'create the code block examples', createCodeBlockExamples)
   t.after(() => void examples.close())
 
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+  let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
+  let browser = page.context().browser()!
+  /** Opens a page in a context of its own beside the runner's, recorded as `label`. */
+  let newPage = async (label: string, options: BrowserContextOptions, { watchdog = true } = {}) => {
+    let context = await step(t, `${label}: browser.newContext(${JSON.stringify(options)})`, () =>
+      browser.newContext({ baseURL: server.baseUrl, ...options }),
+    )
+    t.after(() => context.close())
+    return watchPage(t, await step(t, `${label}: context.newPage()`, () => context.newPage()), { label, watchdog })
+  }
+  await step(t, 'start the trace', () => trace.start(page))
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
   if (clipboard !== 'real') {
     await page.addInitScript((answer) => {
@@ -39,8 +57,12 @@ async function open(
   }
   if (clock) await page.clock.install()
   await page.goto('/')
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server }
+  phase(t, 'open: navigated')
+  if (hydrate) {
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    phase(t, 'open: hydrated')
+  }
+  return { page, newPage }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -193,10 +215,8 @@ describe('Code Block examples', () => {
   })
 
   it('always show floating actions on a touch screen', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ hasTouch: true, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let touch = await context.newPage()
+    let { newPage } = await open(t, { hydrate: false })
+    let touch = await newPage('touch', { hasTouch: true })
     await touch.goto('/')
 
     // Each engine decides what hasTouch emulates; check the rule wherever the media query matches.
@@ -235,10 +255,9 @@ describe('Code Block examples', () => {
   })
 
   it('show the code without JavaScript, with copy buttons disabled', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let static_ = await context.newPage()
+    let { newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.goto('/')
 
     let copies = static_.locator('[data-slot="code-block-copy-button"]')
