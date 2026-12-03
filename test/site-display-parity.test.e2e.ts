@@ -88,6 +88,27 @@ function names(page: Page) {
 }
 
 /**
+ * Waits until the element holds focus, checking once each animation frame for
+ * up to 5 seconds, and fails if it never does. The menu moves focus into
+ * itself on the frame after it opens (`registry/lib/focus-scope.ts`), so it can
+ * show before focus arrives, as it did in WebKit (#429).
+ */
+async function waitForFocus(locator: ReturnType<Page['locator']>) {
+  await locator.evaluate(
+    (element) =>
+      new Promise<void>((resolve, reject) => {
+        let started = performance.now()
+        let check = () => {
+          if (element === document.activeElement) resolve()
+          else if (performance.now() - started > 5_000) reject(new Error('It never took focus'))
+          else requestAnimationFrame(check)
+        }
+        check()
+      }),
+  )
+}
+
+/**
  * Opens an example's menu with the pointer and checks that each item holds its
  * text, then closes it with Escape and checks that focus went back to its
  * trigger. Opens it again with Enter, where focus moves into the menu.
@@ -109,7 +130,7 @@ async function checkMenu(page: Page, exampleName: string, triggerName: string | 
 
   await page.keyboard.press('Enter')
   await menu.waitFor()
-  assert.equal(await isFocused(menu.getByRole('menuitem').first()), true)
+  await waitForFocus(menu.getByRole('menuitem').first())
   await page.keyboard.press('Escape')
   await menu.waitFor({ state: 'hidden' })
   assert.equal(await isFocused(trigger), true)
