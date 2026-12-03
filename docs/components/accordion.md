@@ -41,12 +41,13 @@ Takes every prop of a `<div>`, and:
 | `defaultValue` | `string[]` | `[]` | The items open at first |
 | `multiple` | `boolean` | `false` | Lets several items be open. Without it, opening one closes the other, and only the first value counts |
 | `disabled` | `boolean` | `false` | Disables every trigger |
+| `orientation` | `'vertical'` or `'horizontal'` | `'vertical'` | How the items are laid out. The accordion marks it with `data-orientation`, which your styles can read. The keys stay the same |
 | `headingLevel` | `1` to `6` | `3` | The level of the headings around the triggers. Pick the one that fits your page's outline |
 | `keepMounted` | `boolean` | `false` | Keeps closed panels in the document, hidden |
 | `hiddenUntilFound` | `boolean` | `false` | Keeps closed panels with `hidden="until-found"`, so find in page opens them |
 | `id` | `string` | a generated id | Item ids derive from it and each item's value |
 
-It renders `data-slot="accordion"` and `data-disabled`.
+It renders `data-slot="accordion"`, `data-orientation` and `data-disabled`.
 
 ### `AccordionItem`
 
@@ -66,7 +67,7 @@ The panel: a `role="region"` named by its trigger through `aria-labelledby`. Tak
 
 ### Also exported
 
-`AccordionHeadingLevel` and the props types.
+`AccordionHeadingLevel`, `AccordionOrientation` and the props types.
 
 ## Composition
 
@@ -85,7 +86,8 @@ The panel: a `role="region"` named by its trigger through `aria-labelledby`. Tak
 | `value`, `defaultValue`, `multiple`, `disabled` | Same props | Values are strings. Single mode honors only the first value |
 | `onValueChange(value, details)` | `AccordionChangeEvent`, cancelable | One event replaces the root's `onValueChange` and the item's `onOpenChange` |
 | `keepMounted`, `hiddenUntilFound` | Same props, on the accordion and the panel | |
-| `loopFocus`, `orientation` | Not ported | Base UI deprecated both after the APG dropped arrow keys from accordions |
+| `orientation` | Same prop, rendered as `data-orientation` on the accordion | Base UI keeps it as state only: it no longer affects keyboard focus |
+| `loopFocus` | Not ported | Base UI deprecated it after the APG dropped arrow keys from accordions |
 | `AccordionItem` on `Accordion.Item` | `AccordionItem`, built on `Collapsible` | Base UI builds the item on its Collapsible too |
 | `Accordion.Header` (`<h3>`) | The heading inside `AccordionTrigger` | `headingLevel` replaces Base UI's `render` for another level |
 | `AccordionTrigger` on `Accordion.Trigger` | A native button | `render` and `nativeButton` aren't ported |
