@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import * as assert from 'remix/assert'
@@ -20,6 +22,7 @@ import {
   planLanes,
   readPassCount,
   shardCount,
+  siteBuildFiles,
   splitFiles,
   supportedNode,
   testFiles,
@@ -414,6 +417,31 @@ describe('splitFiles', () => {
   it('leaves a shard empty when there are fewer files than shards', () => {
     assert.deepEqual(splitFiles(['a.ts'], 2, seconds), [['a.ts'], []])
   })
+
+  it("keeps a pattern's files in one shard by their total time, first there and longest first", () => {
+    assert.deepEqual(splitFiles(['a.ts', 'b.ts', 'c.ts', 'd.ts'], 2, seconds, [/^[cd]/]), [
+      ['a.ts'],
+      ['c.ts', 'd.ts', 'b.ts'],
+    ])
+    assert.deepEqual(splitFiles(['a.ts', 'b.ts', 'c.ts', 'd.ts'], 2, seconds, [/^[bcd]/]), [
+      ['b.ts', 'c.ts', 'd.ts'],
+      ['a.ts'],
+    ])
+  })
+
+  it('splits files that share a setup the same way, whatever their order', () => {
+    let files = [...Object.keys(seconds), 'new.ts']
+    let together = [/^[cn]/]
+    assert.deepEqual(splitFiles(files, 2, seconds, together), splitFiles([...files].reverse(), 2, seconds, together))
+  })
+
+  it('gives a file two patterns name to the first', () => {
+    assert.deepEqual(splitFiles(['a.ts', 'b.ts', 'c.ts', 'd.ts'], 3, seconds, [/^[bc]/, /^[cd]/]), [
+      ['b.ts', 'c.ts'],
+      ['a.ts'],
+      ['d.ts'],
+    ])
+  })
 })
 
 describe('the end-to-end shards', () => {
@@ -458,10 +486,47 @@ describe('the end-to-end shards', () => {
     }
   })
 
-  it("start each project's longest files first, one in each shard", () => {
+  it("start each shard with its files that share a setup, then its longest files, by its project's times", () => {
     for (let project of projects) {
+      let seconds = e2e.shards!.seconds[project]!
+      let together = e2e.shards!.together?.[project] ?? []
+      let shares = (file: string) => together.some((pattern) => pattern.test(file))
+      let byTime = (a: string, b: string) => seconds[b]! - seconds[a]! || (a < b ? -1 : 1)
+      for (let shard of shardsOf(workspace, project)) {
+        let lead = shard.filter(shares)
+        let rest = shard.filter((file) => !shares(file))
+        assert.deepEqual(shard, [...[...lead].sort(byTime), ...[...rest].sort(byTime)], project)
+      }
+    }
+    for (let project of ['chromium', 'firefox']) {
       let firsts = shardsOf(workspace, project).map((shard) => shard[0])
       assert.deepEqual(firsts.sort(), longest(project, shardCount(e2e, project)).sort(), project)
+    }
+  })
+
+  it('name exactly the end-to-end files that share the site build', () => {
+    let users = suite.filter((file) => /\buseSiteBuild\(\)/.test(readFileSync(join(root, file), 'utf8')))
+    assert.ok(users.length > 2)
+    assert.deepEqual(
+      suite.filter((file) => siteBuildFiles.test(file)),
+      users,
+    )
+  })
+
+  it('run every WebKit file that shares the site build in one shard, starting with site-pages and site-content', () => {
+    let shards = shardsOf(workspace, 'webkit')
+    let site = suite.filter((file) => siteBuildFiles.test(file))
+    let holding = shards.filter((shard) => shard.some((file) => siteBuildFiles.test(file)))
+
+    assert.deepEqual(e2e.shards!.together, { webkit: [siteBuildFiles] })
+    assert.equal(holding.length, 1)
+    assert.deepEqual(holding[0]!.slice(0, site.length).sort(), site)
+    assert.deepEqual(holding[0]!.slice(0, 2), ['test/site-pages.test.e2e.ts', 'test/site-content.test.e2e.ts'])
+  })
+
+  it("split each project's files the same way, whatever the workspace's order", () => {
+    for (let project of projects) {
+      assert.deepEqual(shardsOf([...workspace].reverse(), project), shardsOf(workspace, project), project)
     }
   })
 

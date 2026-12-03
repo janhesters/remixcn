@@ -30,6 +30,17 @@ describe('the shared site build', () => {
     assert.deepEqual(readdirSync(folders[0]!), ['index.html'])
   })
 
+  it('records the build in the file that builds and the wait in the others', async (t) => {
+    let run = runFolder(t)
+    let recorded: string[] = []
+    let steps = { step: async <T>(label: string, work: () => T | Promise<T>) => (recorded.push(label), work()) }
+    let build = () => new Promise((resolve) => setTimeout(resolve, 300))
+
+    await Promise.all([sharedBuild(run, build, undefined, steps), sharedBuild(run, build, undefined, steps)])
+
+    assert.deepEqual(recorded, ["build of the run's site", "wait for another file's site build"])
+  })
+
   it('fails every waiting file with the error of the build that failed', async (t) => {
     let run = runFolder(t)
     let build = async () => {
