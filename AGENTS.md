@@ -306,7 +306,7 @@ The end-to-end runner has no deadlines of its own beyond a test's `timeout` and 
 - Project: RemixCN. Repository: `janhesters/remixcn`. npm package and executable: `remixcn`. Registry namespace: `@remixcn`. Private workspace packages use `@remixcn/<name>`.
 - Keep the exact phrase "shadcn components for Remix V3" in `README.md`, in each package description, and as a package keyword.
 - Other keywords include `shadcn`, `shadcn-ui`, `remix`, `remix-v3`, `registry`, `ui-components`, `accessibility`, and `design-system`.
-- Homepage: https://janhesters.github.io/remixcn/.
+- Homepage: https://remixcn.com/.
 
 `check:build` checks the metadata of the root package and every workspace package.
 

@@ -351,7 +351,7 @@ describe('remixcn add', () => {
       /✓ Created 2 files:\n {4}app\/ui\/public\/lib\/cx\.ts\n {4}app\/ui\/public\/components\/ui\/button\.tsx\n {2}3 files already up to date/,
     )
     let button = read(app, `${ui}/button.tsx`)
-    assert.match(button, /^\/\/ RemixCN Button: https:\/\/janhesters\.github\.io\/remixcn\/\n/)
+    assert.match(button, /^\/\/ RemixCN Button: https:\/\/remixcn\.com\/\n/)
     assert.match(button, /import \{ cx \} from '\.\.\/\.\.\/lib\/cx\.ts'/)
     assert.equal(read(app, `${lib}/cx.ts`), read(fixture, 'registry/lib/cx.ts'))
   })

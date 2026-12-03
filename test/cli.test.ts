@@ -212,7 +212,7 @@ describe('the packed remixcn executable', () => {
     }
 
     let button = readFileSync(join(app, 'app/ui/public/components/ui/button.tsx'), 'utf8')
-    assert.match(button, /^\/\/ RemixCN Button: https:\/\/janhesters\.github\.io\/remixcn\/\n/)
+    assert.match(button, /^\/\/ RemixCN Button: https:\/\/remixcn\.com\/\n/)
     assert.match(button, /import \{ cx \} from '\.\.\/\.\.\/lib\/cx\.ts'/)
     for (let [path, source] of [
       ['app/ui/public/lib/theme.css', 'registry/lib/theme.css'],
@@ -283,7 +283,7 @@ describe('the packed remixcn executable', () => {
       let copy = join(scratch, 'patterns-registry')
       cpSync(fixture, copy, { recursive: true })
       let header = (title: string) =>
-        `// RemixCN ${title}: https://janhesters.github.io/remixcn/\n// Copyright (c) 2026 Jan Hesters. MIT License.\n// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).\n// License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md\n`
+        `// RemixCN ${title}: https://remixcn.com/\n// Copyright (c) 2026 Jan Hesters. MIT License.\n// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).\n// License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md\n`
       mkdirSync(join(copy, 'registry/examples'))
       writeFileSync(
         join(copy, 'registry/examples/suggestion.tsx'),

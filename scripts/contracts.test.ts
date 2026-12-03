@@ -94,7 +94,7 @@ describe('checkSourceHeader', () => {
 
   it('accepts the installed-source header in line comments', () => {
     let source = [
-      '// RemixCN Button: https://janhesters.github.io/remixcn/',
+      '// RemixCN Button: https://remixcn.com/',
       '// Copyright (c) 2026 Jan Hesters. MIT License.',
       '// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).',
       `// ${license}`,
@@ -107,7 +107,7 @@ describe('checkSourceHeader', () => {
   it('accepts the same header as a CSS block comment', () => {
     let source = [
       '/*',
-      ' * RemixCN Theme: https://janhesters.github.io/remixcn/',
+      ' * RemixCN Theme: https://remixcn.com/',
       ' * Copyright (c) 2026 Jan Hesters. MIT License.',
       ` * ${license}`,
       ' */',
@@ -123,13 +123,13 @@ describe('checkSourceHeader', () => {
     ])
 
     let source = [
-      '// RemixCN Badge: https://janhesters.github.io/remixcn/',
+      '// RemixCN Badge: https://remixcn.com/',
       '// Copyright (c) 2025 Jan Hesters.',
       '// Adapted from shadcn/ui.',
     ].join('\n')
 
     assert.deepEqual(checkSourceHeader(source, 'Button'), [
-      'header must start with "RemixCN Button: https://janhesters.github.io/remixcn/"',
+      'header must start with "RemixCN Button: https://remixcn.com/"',
       'header must carry "Copyright (c) 2026 Jan Hesters. MIT License."',
       `header must end with "${license}"`,
     ])
@@ -197,7 +197,7 @@ function validCatalog(): Catalog {
   return {
     name: 'RemixCN',
     namespace: '@remixcn',
-    homepage: 'https://janhesters.github.io/remixcn/',
+    homepage: 'https://remixcn.com/',
     upstream: {
       shadcn: { repository: 'https://github.com/shadcn-ui/ui', commit: pin },
     },
@@ -782,7 +782,7 @@ function validPackage() {
     name: 'remixcn',
     description: `${seoPhrase}: accessible, dependency-free UI components`,
     keywords,
-    homepage: 'https://janhesters.github.io/remixcn/',
+    homepage: 'https://remixcn.com/',
     repository: { type: 'git', url: 'git+https://github.com/janhesters/remixcn.git' },
     license: 'MIT',
     engines: { node: '>=24.3.0' },
@@ -809,7 +809,7 @@ describe('checkPackageMetadata', () => {
     assert.deepEqual(checkPackageMetadata(pkg), [
       'remixcn: description must contain "shadcn components for Remix V3"',
       'remixcn: keywords miss "shadcn components for Remix V3", shadcn, shadcn-ui, remix-v3, registry, ui-components, accessibility, design-system',
-      'remixcn: homepage must be https://janhesters.github.io/remixcn/',
+      'remixcn: homepage must be https://remixcn.com/',
       'remixcn: license must be MIT',
     ])
   })

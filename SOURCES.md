@@ -216,7 +216,7 @@ Show this on the site:
 Every file in `registry/` starts with this header, and the installer keeps it. Name only the sources the file adapts.
 
 ```tsx
-// RemixCN Button: https://janhesters.github.io/remixcn/
+// RemixCN Button: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
@@ -224,4 +224,4 @@ Every file in `registry/` starts with this header, and the installer keeps it. N
 
 The registry's `licenses` item ships `LICENSE` and `THIRD_PARTY_NOTICES.md`, and every item that ships `registry/` source depends on it. So installing any item also installs the full license texts.
 
-A component's example file names `<title> examples`, such as `// RemixCN Button examples: https://janhesters.github.io/remixcn/`.
+A component's example file names `<title> examples`, such as `// RemixCN Button examples: https://remixcn.com/`.

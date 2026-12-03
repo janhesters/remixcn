@@ -2,7 +2,7 @@
 
 shadcn components for Remix V3. `remixcn` copies component source from a registry into your Remix 3 app. You own the code from then on, as with shadcn/ui. It needs Node 24.3 or later and installs no npm package: the components need only `remix`, which your app already has.
 
-Site: https://janhesters.github.io/remixcn/
+Site: https://remixcn.com/
 
 ## Set up an app
 
