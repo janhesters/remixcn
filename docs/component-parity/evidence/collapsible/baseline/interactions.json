@@ -1,0 +1,574 @@
+{
+ "urls": {
+  "shadcn": "https://ui.shadcn.com/docs/components/base/collapsible",
+  "remixcn": "https://remixcn.com/docs/components/collapsible/"
+ },
+ "desktop": {
+  "lead": {
+   "pairs": {
+    "opened": "interaction-pairs/lead-desktop-opened.webp"
+   },
+   "shadcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "lab(96.52 -0.0000298023 0.0000119209)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "oklch(0.97 0 0)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "matrix(0, 1, -1, 0, 0, 0), rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ]
+  },
+  "basic": {
+   "pairs": {
+    "opened": "interaction-pairs/basic-desktop-opened.webp"
+   },
+   "shadcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevron-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevron-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "lab(96.52 -0.0000298023 0.0000119209)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate 180deg",
+      "iconClass": "lucide-chevron-down",
+      "background": "rgb(245, 245, 245)"
+     }
+    }
+   ],
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "settings": {
+   "pairs": {
+    "opened": "interaction-pairs/settings-desktop-opened.webp"
+   },
+   "shadcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-maximize",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-maximize",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "lab(100 0 0)",
+      "lab(96.52 -0.0000298023 0.0000119209)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-minimize",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "oklch(1 0 0)",
+      "oklch(0.97 0 0)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ]
+  },
+  "file-tree": {
+   "pairs": {
+    "opened": "interaction-pairs/file-tree-desktop-opened.webp"
+   },
+   "shadcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevron-right",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevron-right",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "lab(96.52 -0.0000298023 0.0000119209)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevron-right",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "oklch(0.97 0 0)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "matrix(0, 1, -1, 0, 0, 0), rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ]
+  },
+  "rtl": {
+   "pairs": {
+    "opened": "interaction-pairs/rtl-desktop-opened.webp"
+   },
+   "shadcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "lab(96.52 -0.0000298023 0.0000119209)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ],
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "recovery-keys": {
+   "pairs": {
+    "opened": "interaction-pairs/recovery-keys-desktop-opened.webp"
+   },
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgb(255, 255, 255)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgb(255, 255, 255)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "oklch(0.97 0 0)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "matrix(0, 1, -1, 0, 0, 0), rotate none",
+      "iconClass": "drawn",
+      "background": "rgb(255, 255, 255)"
+     }
+    }
+   ]
+  }
+ },
+ "mobile": {
+  "lead": {
+   "pairs": {
+    "opened": "interaction-pairs/lead-mobile-opened.webp"
+   },
+   "shadcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "lab(96.52 -0.0000298023 0.0000119209)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "oklch(0.97 0 0)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "matrix(0, 1, -1, 0, 0, 0), rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ]
+  },
+  "basic": {
+   "pairs": {
+    "opened": "interaction-pairs/basic-mobile-opened.webp"
+   },
+   "shadcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevron-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevron-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "lab(96.52 -0.0000298023 0.0000119209)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate 180deg",
+      "iconClass": "lucide-chevron-down",
+      "background": "rgb(245, 245, 245)"
+     }
+    }
+   ],
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "settings": {
+   "pairs": {
+    "opened": "interaction-pairs/settings-mobile-opened.webp"
+   },
+   "shadcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-maximize",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-maximize",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "lab(100 0 0)",
+      "lab(96.52 -0.0000298023 0.0000119209)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-minimize",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "oklch(1 0 0)",
+      "oklch(0.97 0 0)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ]
+  },
+  "file-tree": {
+   "pairs": {
+    "opened": "interaction-pairs/file-tree-mobile-opened.webp"
+   },
+   "shadcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevron-right",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevron-right",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "lab(96.52 -0.0000298023 0.0000119209)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevron-right",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "oklch(0.97 0 0)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "matrix(0, 1, -1, 0, 0, 0), rotate none",
+      "iconClass": "drawn",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ]
+  },
+  "rtl": {
+   "pairs": {
+    "opened": "interaction-pairs/rtl-mobile-opened.webp"
+   },
+   "shadcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "lab(96.52 -0.0000298023 0.0000119209)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "none, rotate none",
+      "iconClass": "lucide-chevrons-up-down",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ],
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "recovery-keys": {
+   "pairs": {
+    "opened": "interaction-pairs/recovery-keys-mobile-opened.webp"
+   },
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": [
+    {
+     "step": "chevron and background",
+     "rest": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgb(255, 255, 255)"
+     },
+     "closed": {
+      "expanded": "false",
+      "icon": "none, rotate none",
+      "iconClass": "drawn",
+      "background": "rgb(255, 255, 255)"
+     },
+     "hoverBackground": [
+      "rgba(0, 0, 0, 0)",
+      "oklch(0.97 0 0)"
+     ],
+     "open": {
+      "expanded": "true",
+      "icon": "matrix(0, 1, -1, 0, 0, 0), rotate none",
+      "iconClass": "drawn",
+      "background": "rgb(255, 255, 255)"
+     }
+    }
+   ]
+  }
+ }
+}

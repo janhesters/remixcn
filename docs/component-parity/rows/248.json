@@ -4,21 +4,50 @@
   "rows": [
     {
       "name": "collapsible",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "RemixCN now has the reference's five examples, in its order, with its text, and its triggers stay put as they open. Button's size, radius and focus ring belong to the shared styles, which the sweep in #410 verifies, and the Card's padding to Card's row, #244.",
+      "evidence": [
+        "collapsible.md",
+        "evidence/collapsible/summary.md",
+        "evidence/collapsible/capture.json",
+        "evidence/collapsible/interactions.json",
+        "evidence/collapsible/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/244"
+      ]
     },
     {
       "name": "tabs",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "RemixCN now has the reference's six examples, in its order, with its text, and Nova's list and tab sizes. The radius and colors belong to the shared styles, which the sweep in #410 verifies, and the cards in the lead and RTL panels to Card's row, #244.",
+      "evidence": [
+        "tabs.md",
+        "evidence/tabs/summary.md",
+        "evidence/tabs/capture.json",
+        "evidence/tabs/interactions.json",
+        "evidence/tabs/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/244"
+      ]
     },
     {
       "name": "pagination",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "RemixCN now has the reference's RTL example and Nova's gaps, ellipsis and arrow padding. The links' size, radius and shadow come from Button's shared styles, which the sweep in #410 verifies.",
+      "evidence": [
+        "pagination.md",
+        "evidence/pagination/summary.md",
+        "evidence/pagination/capture.json",
+        "evidence/pagination/interactions.json",
+        "evidence/pagination/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ]
     }
   ]
 }

@@ -1,0 +1,4714 @@
+{
+ "urls": {
+  "shadcn": "https://ui.shadcn.com/docs/components/base/tabs",
+  "remixcn": "http://localhost:4461/docs/components/tabs/"
+ },
+ "desktop": {
+  "lead": {
+   "pairs": {
+    "hover": "interaction-pairs/lead-desktop-hover.webp",
+    "focus": "interaction-pairs/lead-desktop-focus.webp",
+    "keyboard-selected": "interaction-pairs/lead-desktop-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/lead-desktop-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "Overview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0 0 0 / 0.6)",
+     "colorAfter": "lab(0 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Overview",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Overview",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Analytics",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "AnalyticsTrack performance and user engagement metrics. Moni",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Analytics",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "AnalyticsTrack performance and user engagement metrics. Moni",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Settings",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Settings",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Settings",
+     "focused": "tabpanel \"SettingsManage your account preferences \"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "none",
+      "box-shadow": "none",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Settings",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Settings",
+     "focused": "tab \"Settings\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Overview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Overview",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Overview",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Analytics",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "AnalyticsTrack performance and user engagement metrics. Moni",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Analytics",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "AnalyticsTrack performance and user engagement metrics. Moni",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Settings",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Settings",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Settings",
+     "focused": "tabpanel \"SettingsManage your account preferences \"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "none",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Settings",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Settings",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    }
+   ]
+  },
+  "line": {
+   "pairs": {
+    "hover": "interaction-pairs/line-desktop-hover.webp",
+    "focus": "interaction-pairs/line-desktop-focus.webp",
+    "keyboard-selected": "interaction-pairs/line-desktop-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/line-desktop-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "Overview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0 0 0 / 0.6)",
+     "colorAfter": "lab(0 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Overview",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Overview",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Analytics",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Analytics",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Reports",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Reports",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Reports",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Reports",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Reports",
+     "focused": "tab \"Reports\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Overview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Overview",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Overview",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Analytics",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Analytics",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Reports",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Reports",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Reports",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Reports",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Reports",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ]
+  },
+  "vertical": {
+   "pairs": {
+    "hover": "interaction-pairs/vertical-desktop-hover.webp",
+    "focus": "interaction-pairs/vertical-desktop-focus.webp",
+    "keyboard-selected": "interaction-pairs/vertical-desktop-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/vertical-desktop-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "Account",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0 0 0 / 0.6)",
+     "colorAfter": "lab(0 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Account",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowDown",
+     "selected": "Account",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Account",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Account",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Notifications",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Notifications",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight in a vertical list",
+     "selected": "Notifications",
+     "focused": "tab \"Password\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Notifications",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Notifications",
+     "focused": "tab \"Password\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Notifications",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Account",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Account",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowDown",
+     "selected": "Account",
+     "focused": "tab \"Password\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Password",
+     "focused": "tab \"Password\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Password",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Notifications",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Notifications",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight in a vertical list",
+     "selected": "Notifications",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Notifications",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Notifications",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Notifications",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ]
+  },
+  "disabled": {
+   "pairs": {
+    "focus": "interaction-pairs/disabled-desktop-focus.webp",
+    "keyboard-selected": "interaction-pairs/disabled-desktop-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/disabled-desktop-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "skipped": "no unselected tab is enabled"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Home",
+     "focused": "tab \"Disabled\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Home",
+     "focused": "tab \"Disabled\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Home",
+     "focused": "tab \"Disabled\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Home",
+     "focused": "tab \"Disabled\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the disabled tab",
+     "cursor": "default",
+     "focusable": -1,
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "skipped": "no unselected tab is enabled"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the disabled tab",
+     "cursor": "not-allowed",
+     "focusable": -1,
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    }
+   ]
+  },
+  "icons": {
+   "pairs": {
+    "hover": "interaction-pairs/icons-desktop-hover.webp",
+    "focus": "interaction-pairs/icons-desktop-focus.webp",
+    "keyboard-selected": "interaction-pairs/icons-desktop-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/icons-desktop-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "Preview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0 0 0 / 0.6)",
+     "colorAfter": "lab(0 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Preview",
+     "focused": "tab \"Preview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Preview",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Code",
+     "focused": "tab \"Preview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Code",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Code",
+     "focused": "tab \"Preview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Preview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Preview",
+     "focused": "tab \"Preview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Preview",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Code",
+     "focused": "tab \"Preview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Code",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ]
+  },
+  "rtl": {
+   "pairs": {
+    "hover": "interaction-pairs/rtl-desktop-hover.webp",
+    "focus": "interaction-pairs/rtl-desktop-focus.webp",
+    "keyboard-selected": "interaction-pairs/rtl-desktop-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/rtl-desktop-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "نظرة عامة",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0 0 0 / 0.6)",
+     "colorAfter": "lab(0 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "نظرة عامة",
+     "focused": "tab \"نظرة عامة\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "ArrowLeft",
+     "selected": "نظرة عامة",
+     "focused": "tab \"التحليلات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "التحليلات",
+     "focused": "tab \"التحليلات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "التحليلاتتتبع مقاييس الأداء ومشاركة المستخدمين. راقب الاتجاه",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "التحليلات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "التحليلاتتتبع مقاييس الأداء ومشاركة المستخدمين. راقب الاتجاه",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "الإعدادات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "الإعدادات",
+     "focused": "tab \"نظرة عامة\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "الإعدادات",
+     "focused": "tabpanel \"الإعداداتإدارة تفضيلات حسابك وخياراته. ت\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "none",
+      "box-shadow": "none",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "الإعدادات",
+     "focused": "tab \"نظرة عامة\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "الإعدادات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "نظرة عامة",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "نظرة عامة",
+     "focused": "tab \"نظرة عامة\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "ArrowLeft",
+     "selected": "نظرة عامة",
+     "focused": "tab \"التحليلات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "التحليلات",
+     "focused": "tab \"التحليلات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "التحليلاتتتبع مقاييس الأداء ومشاركة المستخدمين. راقب الاتجاه",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "التحليلات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "التحليلاتتتبع مقاييس الأداء ومشاركة المستخدمين. راقب الاتجاه",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "الإعدادات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "الإعدادات",
+     "focused": "tab \"نظرة عامة\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "الإعدادات",
+     "focused": "tabpanel \"الإعداداتإدارة تفضيلات حسابك وخياراته. ت\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "none",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "الإعدادات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "الإعدادات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    }
+   ]
+  },
+  "basic": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "variants-alignment": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "icon-only": {
+   "pairs": {
+    "hover": "interaction-pairs/icon-only-desktop-hover.webp",
+    "focus": "interaction-pairs/icon-only-desktop-focus.webp",
+    "keyboard-selected": "interaction-pairs/icon-only-desktop-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/icon-only-desktop-pointer-selected.webp"
+   },
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ]
+  },
+  "multiple": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "with-content": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "line-with-content": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "automatic": {
+   "pairs": {
+    "hover": "interaction-pairs/automatic-desktop-hover.webp",
+    "focus": "interaction-pairs/automatic-desktop-focus.webp",
+    "keyboard-selected": "interaction-pairs/automatic-desktop-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/automatic-desktop-pointer-selected.webp"
+   },
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Open",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "12 open invoices, 4,830.00 EUR in total.",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Open",
+     "focused": "tab \"Open\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "12 open invoices, 4,830.00 EUR in total.",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Paid",
+     "focused": "tab \"Paid\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "38 invoices paid this month.",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Paid",
+     "focused": "tab \"Paid\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "38 invoices paid this month.",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Overdue",
+     "focused": "tab \"Overdue\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "3 invoices are overdue.",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Overdue",
+     "focused": "tab \"Overdue\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "3 invoices are overdue.",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Open",
+     "focused": "tab \"Open\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "12 open invoices, 4,830.00 EUR in total.",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Open",
+     "focused": "tabpanel \"12 open invoices, 4,830.00 EUR in total.\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(110, 111, 111)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "none",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "12 open invoices, 4,830.00 EUR in total.",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Open",
+     "focused": "tab \"Open\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "12 open invoices, 4,830.00 EUR in total.",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Overdue",
+     "focused": "tab \"Overdue\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "3 invoices are overdue.",
+     "url": ""
+    }
+   ]
+  },
+  "with-input-and-button": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  }
+ },
+ "mobile": {
+  "lead": {
+   "pairs": {
+    "hover": "interaction-pairs/lead-mobile-hover.webp",
+    "focus": "interaction-pairs/lead-mobile-focus.webp",
+    "keyboard-selected": "interaction-pairs/lead-mobile-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/lead-mobile-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "Overview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0 0 0 / 0.6)",
+     "colorAfter": "lab(0 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Overview",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Overview",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Analytics",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "AnalyticsTrack performance and user engagement metrics. Moni",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Analytics",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "AnalyticsTrack performance and user engagement metrics. Moni",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Settings",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Settings",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Settings",
+     "focused": "tabpanel \"SettingsManage your account preferences \"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "none",
+      "box-shadow": "none",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Settings",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Settings",
+     "focused": "tab \"Settings\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Overview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Overview",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Overview",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "OverviewView your key metrics and recent project activity. T",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Analytics",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "AnalyticsTrack performance and user engagement metrics. Moni",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Analytics",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "AnalyticsTrack performance and user engagement metrics. Moni",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Settings",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Settings",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Settings",
+     "focused": "tabpanel \"SettingsManage your account preferences \"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "none",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Settings",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Settings",
+     "focused": "tab \"Settings\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "SettingsManage your account preferences and options. Customi",
+     "url": ""
+    }
+   ]
+  },
+  "line": {
+   "pairs": {
+    "hover": "interaction-pairs/line-mobile-hover.webp",
+    "focus": "interaction-pairs/line-mobile-focus.webp",
+    "keyboard-selected": "interaction-pairs/line-mobile-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/line-mobile-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "Overview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0 0 0 / 0.6)",
+     "colorAfter": "lab(0 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Overview",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Overview",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Analytics",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Analytics",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Reports",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Reports",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Reports",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Reports",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Reports",
+     "focused": "tab \"Reports\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Overview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Overview",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Overview",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Analytics",
+     "focused": "tab \"Analytics\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Analytics",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Reports",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Reports",
+     "focused": "tab \"Overview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Reports",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Reports",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Reports",
+     "focused": "tab \"Reports\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ]
+  },
+  "vertical": {
+   "pairs": {
+    "hover": "interaction-pairs/vertical-mobile-hover.webp",
+    "focus": "interaction-pairs/vertical-mobile-focus.webp",
+    "keyboard-selected": "interaction-pairs/vertical-mobile-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/vertical-mobile-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "Account",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0 0 0 / 0.6)",
+     "colorAfter": "lab(0 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Account",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowDown",
+     "selected": "Account",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Account",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Account",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Notifications",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Notifications",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight in a vertical list",
+     "selected": "Notifications",
+     "focused": "tab \"Password\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Notifications",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Notifications",
+     "focused": "tab \"Password\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Notifications",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Account",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Account",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowDown",
+     "selected": "Account",
+     "focused": "tab \"Password\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Password",
+     "focused": "tab \"Password\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Password",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Notifications",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Notifications",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight in a vertical list",
+     "selected": "Notifications",
+     "focused": "tab \"Account\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Notifications",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Notifications",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Notifications",
+     "focused": "tab \"Notifications\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ]
+  },
+  "disabled": {
+   "pairs": {
+    "focus": "interaction-pairs/disabled-mobile-focus.webp",
+    "keyboard-selected": "interaction-pairs/disabled-mobile-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/disabled-mobile-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "skipped": "no unselected tab is enabled"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Home",
+     "focused": "tab \"Disabled\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Home",
+     "focused": "tab \"Disabled\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Home",
+     "focused": "tab \"Disabled\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Home",
+     "focused": "tab \"Disabled\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the disabled tab",
+     "cursor": "default",
+     "focusable": -1,
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "skipped": "no unselected tab is enabled"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Home",
+     "focused": "tab \"Home\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the disabled tab",
+     "cursor": "not-allowed",
+     "focusable": -1,
+     "selected": "Home",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    }
+   ]
+  },
+  "icons": {
+   "pairs": {
+    "hover": "interaction-pairs/icons-mobile-hover.webp",
+    "focus": "interaction-pairs/icons-mobile-focus.webp",
+    "keyboard-selected": "interaction-pairs/icons-mobile-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/icons-mobile-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "Preview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0 0 0 / 0.6)",
+     "colorAfter": "lab(0 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Preview",
+     "focused": "tab \"Preview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Preview",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Code",
+     "focused": "tab \"Preview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Code",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Code",
+     "focused": "tab \"Preview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Preview",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Preview",
+     "focused": "tab \"Preview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Preview",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Code",
+     "focused": "tab \"Preview\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Code",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Code",
+     "focused": "tab \"Code\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ]
+  },
+  "rtl": {
+   "pairs": {
+    "hover": "interaction-pairs/rtl-mobile-hover.webp",
+    "focus": "interaction-pairs/rtl-mobile-focus.webp",
+    "keyboard-selected": "interaction-pairs/rtl-mobile-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/rtl-mobile-pointer-selected.webp"
+   },
+   "shadcn": [
+    {
+     "step": "at rest",
+     "selected": "نظرة عامة",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0 0 0 / 0.6)",
+     "colorAfter": "lab(0 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "نظرة عامة",
+     "focused": "tab \"نظرة عامة\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "ArrowLeft",
+     "selected": "نظرة عامة",
+     "focused": "tab \"التحليلات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "التحليلات",
+     "focused": "tab \"التحليلات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "التحليلاتتتبع مقاييس الأداء ومشاركة المستخدمين. راقب الاتجاه",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "التحليلات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "التحليلاتتتبع مقاييس الأداء ومشاركة المستخدمين. راقب الاتجاه",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "الإعدادات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "الإعدادات",
+     "focused": "tab \"نظرة عامة\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "الإعدادات",
+     "focused": "tabpanel \"الإعداداتإدارة تفضيلات حسابك وخياراته. ت\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "none",
+      "box-shadow": "none",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "الإعدادات",
+     "focused": "tab \"نظرة عامة\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgb(161, 161, 161)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "rgb(161, 161, 161) solid 1px",
+      "outline-offset": "0px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "الإعدادات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(0, 0, 0)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "نظرة عامة",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "نظرة عامة",
+     "focused": "tab \"نظرة عامة\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "ArrowLeft",
+     "selected": "نظرة عامة",
+     "focused": "tab \"التحليلات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "نظرة عامةعرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع ا",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "التحليلات",
+     "focused": "tab \"التحليلات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "التحليلاتتتبع مقاييس الأداء ومشاركة المستخدمين. راقب الاتجاه",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "التحليلات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "التحليلاتتتبع مقاييس الأداء ومشاركة المستخدمين. راقب الاتجاه",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "الإعدادات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "الإعدادات",
+     "focused": "tab \"نظرة عامة\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "الإعدادات",
+     "focused": "tabpanel \"الإعداداتإدارة تفضيلات حسابك وخياراته. ت\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "none",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "الإعدادات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "الإعدادات",
+     "focused": "tab \"الإعدادات\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "الإعداداتإدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب ا",
+     "url": ""
+    }
+   ]
+  },
+  "basic": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "variants-alignment": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "icon-only": {
+   "pairs": {
+    "hover": "interaction-pairs/icon-only-mobile-hover.webp",
+    "focus": "interaction-pairs/icon-only-mobile-focus.webp",
+    "keyboard-selected": "interaction-pairs/icon-only-mobile-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/icon-only-mobile-pointer-selected.webp"
+   },
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgba(10, 10, 10, 0.6)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "",
+     "focused": "tab \"\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "none",
+     "url": ""
+    }
+   ]
+  },
+  "multiple": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "with-content": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "line-with-content": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  },
+  "automatic": {
+   "pairs": {
+    "hover": "interaction-pairs/automatic-mobile-hover.webp",
+    "focus": "interaction-pairs/automatic-mobile-focus.webp",
+    "keyboard-selected": "interaction-pairs/automatic-mobile-keyboard-selected.webp",
+    "pointer-selected": "interaction-pairs/automatic-mobile-pointer-selected.webp"
+   },
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": [
+    {
+     "step": "at rest",
+     "selected": "Open",
+     "focused": "outside",
+     "focusVisible": false,
+     "focusedStyles": null,
+     "panel": "12 open invoices, 4,830.00 EUR in total.",
+     "url": ""
+    },
+    {
+     "step": "hover an unselected tab",
+     "colorBefore": "oklab(0.145 0 0 / 0.6)",
+     "colorAfter": "oklch(0.145 0 0)"
+    },
+    {
+     "step": "Tab into the list",
+     "selected": "Open",
+     "focused": "tab \"Open\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "12 open invoices, 4,830.00 EUR in total.",
+     "url": ""
+    },
+    {
+     "step": "ArrowRight",
+     "selected": "Paid",
+     "focused": "tab \"Paid\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "38 invoices paid this month.",
+     "url": ""
+    },
+    {
+     "step": "Enter",
+     "selected": "Paid",
+     "focused": "tab \"Paid\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "38 invoices paid this month.",
+     "url": ""
+    },
+    {
+     "step": "End",
+     "selected": "Overdue",
+     "focused": "tab \"Overdue\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "3 invoices are overdue.",
+     "url": ""
+    },
+    {
+     "step": "Space",
+     "selected": "Overdue",
+     "focused": "tab \"Overdue\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "3 invoices are overdue.",
+     "url": ""
+    },
+    {
+     "step": "Home",
+     "selected": "Open",
+     "focused": "tab \"Open\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "12 open invoices, 4,830.00 EUR in total.",
+     "url": ""
+    },
+    {
+     "step": "Tab out of the list",
+     "selected": "Open",
+     "focused": "tabpanel \"12 open invoices, 4,830.00 EUR in total.\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(110, 111, 111)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top": "none",
+      "box-shadow": "none",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "12 open invoices, 4,830.00 EUR in total.",
+     "url": ""
+    },
+    {
+     "step": "Shift+Tab back to the list",
+     "selected": "Open",
+     "focused": "tab \"Open\"",
+     "focusVisible": true,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px"
+     },
+     "panel": "12 open invoices, 4,830.00 EUR in total.",
+     "url": ""
+    },
+    {
+     "step": "click the last enabled tab",
+     "selected": "Overdue",
+     "focused": "tab \"Overdue\"",
+     "focusVisible": false,
+     "focusedStyles": {
+      "color": "rgb(10, 10, 10)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top": "1px solid rgba(0, 0, 0, 0)",
+      "box-shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+      "outline": "none",
+      "outline-offset": "0px"
+     },
+     "panel": "3 invoices are overdue.",
+     "url": ""
+    }
+   ]
+  },
+  "with-input-and-button": {
+   "pairs": {},
+   "shadcn": {
+    "missing": "no counterpart"
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  }
+ }
+}
