@@ -9,6 +9,19 @@ import { CheckIcon, ChevronRightIcon, EllipsisIcon, Icon, SearchIcon } from '#re
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Avatar, AvatarFallback } from '#remixcn/ui/avatar.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuLinkItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  dropdownMenuTrigger,
+  dropdownMenuValueChangeType,
+} from '#remixcn/ui/dropdown-menu.tsx'
 import { Popover, PopoverContent, popoverTrigger } from '#remixcn/ui/popover.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
 import {
@@ -253,6 +266,660 @@ function PageBody(handle: Handle<{ children?: RemixNode }>) {
     </div>
   )
 }
+
+// The demo's own icons, drawn for RemixCN on Icon's 24 by 24 grid.
+
+function DemoAudioIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M3 11v2M7 7v10M11 4v16M15 8v8M19 10v4" />
+    </Icon>
+  )
+}
+
+function DemoBadgeIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M12 3.5 14.2 5l2.6-.1.9 2.5 2.1 1.6-.8 2.5.8 2.5-2.1 1.6-.9 2.5-2.6-.1L12 20.5 9.8 19l-2.6.1-.9-2.5-2.1-1.6.8-2.5-.8-2.5 2.1-1.6.9-2.5 2.6.1L12 3.5Z" />
+      <path d="m9 12 2 2 4-4" />
+    </Icon>
+  )
+}
+
+function DemoBellIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z" />
+      <path d="M10 20.5a2.2 2.2 0 0 0 4 0" />
+    </Icon>
+  )
+}
+
+function DemoBookIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M3.5 5.5c3-1 6-1 8.5 1v13c-2.5-2-5.5-2-8.5-1v-13Z" />
+      <path d="M20.5 5.5c-3-1-6-1-8.5 1v13c2.5-2 5.5-2 8.5-1v-13Z" />
+    </Icon>
+  )
+}
+
+function DemoCardIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <rect x="3" y="5.5" width="18" height="13" rx="2" />
+      <path d="M3 10h18M7 15h3" />
+    </Icon>
+  )
+}
+
+function DemoConsoleIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <rect x="3.5" y="4" width="17" height="16" rx="2" />
+      <path d="m7.5 9.5 3 2.5-3 2.5M12.5 15h4" />
+    </Icon>
+  )
+}
+
+function DemoFolderIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11Z" />
+    </Icon>
+  )
+}
+
+/** Points onward. Mirror it in right-to-left text. */
+function DemoForwardIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </Icon>
+  )
+}
+
+function DemoFrameIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M8 3v18M16 3v18M3 8h18M3 16h18" />
+    </Icon>
+  )
+}
+
+/** Rows of a gallery, the logo of a made-up company. */
+function DemoGalleryIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <rect x="4" y="9" width="16" height="6" rx="1.5" />
+      <path d="M6 4.5h12M6 19.5h12" />
+    </Icon>
+  )
+}
+
+/** Points out of a door. Mirror it in right-to-left text. */
+function DemoLogOutIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M9.5 20H5.5a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 5.5 4h4" />
+      <path d="M10 12h10M16 8l4 4-4 4" />
+    </Icon>
+  )
+}
+
+function DemoMapIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5-5.5 2.5v-13.5Z" />
+      <path d="M9 4v13.5M15 6.5V20" />
+    </Icon>
+  )
+}
+
+function DemoPieIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12V3.5Z" />
+      <path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15V3.8Z" />
+    </Icon>
+  )
+}
+
+function DemoPlusIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M12 5v14M5 12h14" />
+    </Icon>
+  )
+}
+
+function DemoRobotIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <rect x="4.5" y="8" width="15" height="11" rx="2" />
+      <path d="M12 8V4.5M9.5 13v1.5M14.5 13v1.5M2.5 13h2M19.5 13h2" />
+    </Icon>
+  )
+}
+
+function DemoSlidersIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+      <circle cx="15" cy="7" r="2" />
+      <circle cx="9" cy="17" r="2" />
+    </Icon>
+  )
+}
+
+function DemoSparkleIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M12 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5Z" />
+      <path d="M18.5 15.5v4M16.5 17.5h4" />
+    </Icon>
+  )
+}
+
+function DemoTerminalIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="m5 7 5 5-5 5M12.5 17.5H19" />
+    </Icon>
+  )
+}
+
+function DemoTrashIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1 13.5h10l1-13.5M10 10.5v6M14 10.5v6" />
+    </Icon>
+  )
+}
+
+/** Opens a list of choices. */
+function DemoUpDownIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
+      <path d="m7.5 9 4.5-4.5L16.5 9M7.5 15l4.5 4.5 4.5-4.5" />
+    </Icon>
+  )
+}
+
+interface DemoTeam {
+  name: string
+  logo: (handle: Handle<IconProps>) => () => RemixNode
+  plan: string
+}
+
+const square = {
+  display: 'flex',
+  flexShrink: 0,
+  alignItems: 'center',
+  justifyContent: 'center',
+  aspectRatio: '1',
+}
+
+// shadcn's demo sizes its team and account menus with Radix's trigger-width variable, which Base UI doesn't set, so they
+// take their 14rem minimum. These menus do the same while the window has room.
+const fittedMenu = css({ minWidth: 'min(calc(var(--spacing) * 56), var(--available-width, 100%))' })
+
+const teamStyles = {
+  trigger: css({
+    '&[aria-expanded="true"]': {
+      backgroundColor: 'var(--sidebar-accent)',
+      color: 'var(--sidebar-accent-foreground)',
+    },
+    '& > svg:last-child': { marginInlineStart: 'auto' },
+  }),
+  logo: css({
+    ...square,
+    width: 'calc(var(--spacing) * 8)',
+    borderRadius: 'var(--radius-lg)',
+    backgroundColor: 'var(--sidebar-primary)',
+    color: 'var(--sidebar-primary-foreground)',
+    '& > svg': { width: '1rem', height: '1rem' },
+  }),
+  team: css({
+    display: 'grid',
+    flex: '1 1 auto',
+    minWidth: 0,
+    textAlign: 'start',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 1.25,
+    '& > span': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+    '& > span:first-child': { fontWeight: 500 },
+    '& > span:last-child': { fontSize: 'var(--text-xs)' },
+  }),
+  heading: css({ color: 'var(--muted-foreground)', fontSize: 'var(--text-xs)' }),
+  option: css({ gap: 'calc(var(--spacing) * 2)', padding: 'calc(var(--spacing) * 2)' }),
+  mark: css({
+    ...square,
+    width: 'calc(var(--spacing) * 6)',
+    border: '1px solid var(--border)',
+    borderRadius: 'var(--radius-md)',
+  }),
+  add: css({ gap: 'calc(var(--spacing) * 2)', padding: 'calc(var(--spacing) * 2)' }),
+  addMark: css({
+    ...square,
+    width: 'calc(var(--spacing) * 6)',
+    border: '1px solid var(--border)',
+    borderRadius: 'var(--radius-md)',
+  }),
+  addText: css({ color: 'var(--muted-foreground)', fontWeight: 500 }),
+}
+
+/** The team you work in, as a button that opens a menu to switch to another one. */
+function DemoTeamSwitcher(handle: Handle<{ teams: DemoTeam[] }>) {
+  let active = handle.props.teams[0]?.name
+
+  return () => {
+    let sidebar = getSidebarContext(handle)
+    let { teams } = handle.props
+    let team = teams.find(({ name }) => name === active)
+    if (!team) return null
+
+    return (
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <DropdownMenu>
+            <SidebarMenuButton size="lg" mix={[teamStyles.trigger, dropdownMenuTrigger()]}>
+              <span mix={teamStyles.logo}>
+                <team.logo />
+              </span>
+              <span mix={teamStyles.team}>
+                <span>{team.name}</span>
+                <span>{team.plan}</span>
+              </span>
+              <DemoUpDownIcon />
+            </SidebarMenuButton>
+            <DropdownMenuContent
+              align="start"
+              side={sidebar.isMobile ? 'bottom' : 'inline-end'}
+              sideOffset={4}
+              mix={fittedMenu}
+            >
+              <DropdownMenuRadioGroup
+                value={team.name}
+                mix={on(dropdownMenuValueChangeType, (event) => {
+                  active = event.value
+                  void handle.update()
+                })}
+              >
+                <DropdownMenuLabel mix={teamStyles.heading}>Teams</DropdownMenuLabel>
+                {teams.map((option) => (
+                  <DropdownMenuRadioItem key={option.name} value={option.name} mix={teamStyles.option}>
+                    <span mix={teamStyles.mark}>
+                      <option.logo />
+                    </span>
+                    {option.name}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem mix={teamStyles.add}>
+                <span mix={teamStyles.addMark}>
+                  <DemoPlusIcon />
+                </span>
+                <span mix={teamStyles.addText}>Add team</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    )
+  }
+}
+
+interface DemoNavItem {
+  title: string
+  icon: (handle: Handle<IconProps>) => () => RemixNode
+  /** Whether its pages show from the start. */
+  isActive?: boolean
+  items: Array<{ title: string; url: string }>
+}
+
+const navMainStyles = {
+  // A native disclosure, so its pages open also before the script runs. The
+  // chevron points onward, and down while it's open.
+  section: css({
+    '& > summary': { listStyle: 'none', '&::-webkit-details-marker': { display: 'none' } },
+    '& > summary > svg:last-child': { marginInlineStart: 'auto', transition: 'rotate var(--duration-normal)' },
+    '& > summary > svg:last-child:dir(rtl)': { scale: '-1 1' },
+    '&[open] > summary > svg:last-child': { rotate: '90deg' },
+    '&[open] > summary > svg:last-child:dir(rtl)': { rotate: '-90deg' },
+  }),
+}
+
+/**
+ * The app's sections, each a disclosure of its pages. While the sidebar is
+ * collapsed to icons, a section's name shows in a tooltip.
+ */
+function DemoNavMain(handle: Handle<{ items: DemoNavItem[] }>) {
+  return () => {
+    let sidebar = getSidebarContext(handle)
+    let iconsOnly = sidebar.state === 'collapsed' && !sidebar.isMobile
+
+    return (
+      <SidebarGroup>
+        <SidebarGroupLabel id={`${handle.id}-platform`}>Platform</SidebarGroupLabel>
+        <SidebarMenu aria-labelledby={`${handle.id}-platform`}>
+          {handle.props.items.map((item) => (
+            <SidebarMenuItem key={item.title}>
+              <Tooltip disabled={!iconsOnly}>
+                <details open={item.isActive} mix={navMainStyles.section}>
+                  <summary mix={[sidebarMenuButtonVariants(), tooltipTrigger({ describe: false })]}>
+                    <item.icon />
+                    <span>{item.title}</span>
+                    <ChevronRightIcon />
+                  </summary>
+                  <SidebarMenuSub>
+                    {item.items.map((sub) => (
+                      <SidebarMenuSubItem key={sub.title}>
+                        <SidebarMenuSubButton href={sub.url}>
+                          <span>{sub.title}</span>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                </details>
+                <TooltipContent side="right" aria-hidden="true">
+                  {item.title}
+                </TooltipContent>
+              </Tooltip>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarGroup>
+    )
+  }
+}
+
+interface DemoProject {
+  name: string
+  url: string
+  icon: (handle: Handle<IconProps>) => () => RemixNode
+}
+
+const projectStyles = {
+  // Hidden while the sidebar is collapsed to icons, on a wide screen with scripting.
+  group: css({
+    '@media (width >= 48rem) and (scripting: enabled)': {
+      ':where([data-slot="sidebar"][data-collapsible="icon"]) &': { display: 'none' },
+    },
+  }),
+  action: css({ '&[aria-expanded="true"]': { backgroundColor: 'var(--muted)' } }),
+  item: css({ '& > svg:dir(rtl)': { scale: '-1 1' } }),
+  more: css({ color: 'color-mix(in oklab, var(--sidebar-foreground) 70%, transparent)' }),
+  // 12rem wide, as shadcn's demo's `w-48`, while the window has room.
+  menu: css({ width: 'min(calc(var(--spacing) * 48), var(--available-width, 100%))' }),
+}
+
+/** The projects, each with a menu of actions beside it. */
+function DemoNavProjects(handle: Handle<{ projects: DemoProject[] }>) {
+  return () => {
+    let sidebar = getSidebarContext(handle)
+
+    return (
+      <SidebarGroup mix={projectStyles.group}>
+        <SidebarGroupLabel id={`${handle.id}-projects`}>Projects</SidebarGroupLabel>
+        <SidebarMenu aria-labelledby={`${handle.id}-projects`}>
+          {handle.props.projects.map((project) => (
+            <SidebarMenuItem key={project.name}>
+              <SidebarMenuButton href={project.url}>
+                <project.icon />
+                <span>{project.name}</span>
+              </SidebarMenuButton>
+              <DropdownMenu>
+                <SidebarMenuAction showOnHover mix={[projectStyles.action, dropdownMenuTrigger()]}>
+                  <EllipsisIcon />
+                  <span mix={hidden}>More for {project.name}</span>
+                </SidebarMenuAction>
+                <DropdownMenuContent
+                  side={sidebar.isMobile ? 'bottom' : 'inline-end'}
+                  align={sidebar.isMobile ? 'end' : 'start'}
+                  aria-label={project.name}
+                  mix={projectStyles.menu}
+                >
+                  <DropdownMenuLinkItem href={project.url}>
+                    <DemoFolderIcon />
+                    <span>View Project</span>
+                  </DropdownMenuLinkItem>
+                  <DropdownMenuItem mix={projectStyles.item}>
+                    <DemoForwardIcon />
+                    <span>Share Project</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem variant="destructive">
+                    <DemoTrashIcon />
+                    <span>Delete Project</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </SidebarMenuItem>
+          ))}
+          <SidebarMenuItem>
+            <SidebarMenuButton mix={projectStyles.more}>
+              <EllipsisIcon />
+              <span>More</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarGroup>
+    )
+  }
+}
+
+interface DemoUser {
+  name: string
+  email: string
+  /** Shown in place of a photo, such as the person's initials. */
+  initials: string
+}
+
+const userStyles = {
+  trigger: css({
+    '&[aria-expanded="true"]': { backgroundColor: 'var(--muted)' },
+    '& > svg:last-child': { marginInlineStart: 'auto', width: '1rem', height: '1rem' },
+  }),
+  person: css({
+    display: 'grid',
+    flex: '1 1 auto',
+    minWidth: 0,
+    textAlign: 'start',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 1.25,
+    '& > span': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+    '& > span:first-child': { fontWeight: 500 },
+    '& > span:last-child': { fontSize: 'var(--text-xs)' },
+  }),
+  label: css({
+    display: 'flex',
+    alignItems: 'center',
+    gap: 'calc(var(--spacing) * 2)',
+    padding: 'calc(var(--spacing) * 1.5) calc(var(--spacing) * 1)',
+    color: 'inherit',
+    fontWeight: 400,
+  }),
+  avatar: css({ borderRadius: 'var(--radius-lg)', '& > *': { borderRadius: 'inherit' } }),
+  logOut: css({ '& > svg:dir(rtl)': { scale: '-1 1' } }),
+}
+
+/** The person signed in, as a button that opens a menu of their account. */
+function DemoNavUser(handle: Handle<{ user: DemoUser }>) {
+  return () => {
+    let sidebar = getSidebarContext(handle)
+    let { user } = handle.props
+
+    return (
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <DropdownMenu>
+            <SidebarMenuButton size="lg" mix={[userStyles.trigger, dropdownMenuTrigger()]}>
+              <Avatar mix={userStyles.avatar}>
+                <AvatarFallback>{user.initials}</AvatarFallback>
+              </Avatar>
+              <span mix={userStyles.person}>
+                <span>{user.name}</span>
+                <span>{user.email}</span>
+              </span>
+              <DemoUpDownIcon />
+            </SidebarMenuButton>
+            <DropdownMenuContent
+              side={sidebar.isMobile ? 'bottom' : 'inline-end'}
+              align="end"
+              sideOffset={4}
+              mix={fittedMenu}
+            >
+              <DropdownMenuGroup>
+                <DropdownMenuLabel mix={userStyles.label}>
+                  <Avatar mix={userStyles.avatar}>
+                    <AvatarFallback>{user.initials}</AvatarFallback>
+                  </Avatar>
+                  <span mix={userStyles.person}>
+                    <span>{user.name}</span>
+                    <span>{user.email}</span>
+                  </span>
+                </DropdownMenuLabel>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem>
+                  <DemoSparkleIcon />
+                  Upgrade to Pro
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem>
+                  <DemoBadgeIcon />
+                  Account
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <DemoCardIcon />
+                  Billing
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <DemoBellIcon />
+                  Notifications
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem mix={userStyles.logOut}>
+                <DemoLogOutIcon />
+                Log out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    )
+  }
+}
+
+const demoData = {
+  user: { name: 'shadcn', email: 'm@example.com', initials: 'CN' },
+  teams: [
+    { name: 'Acme Inc', logo: DemoGalleryIcon, plan: 'Enterprise' },
+    { name: 'Acme Corp.', logo: DemoAudioIcon, plan: 'Startup' },
+    { name: 'Evil Corp.', logo: DemoTerminalIcon, plan: 'Free' },
+  ],
+  navMain: [
+    {
+      title: 'Playground',
+      icon: DemoConsoleIcon,
+      isActive: true,
+      items: [
+        { title: 'History', url: '#' },
+        { title: 'Starred', url: '#' },
+        { title: 'Settings', url: '#' },
+      ],
+    },
+    {
+      title: 'Models',
+      icon: DemoRobotIcon,
+      items: [
+        { title: 'Genesis', url: '#' },
+        { title: 'Explorer', url: '#' },
+        { title: 'Quantum', url: '#' },
+      ],
+    },
+    {
+      title: 'Documentation',
+      icon: DemoBookIcon,
+      items: [
+        { title: 'Introduction', url: '#' },
+        { title: 'Get Started', url: '#' },
+        { title: 'Tutorials', url: '#' },
+        { title: 'Changelog', url: '#' },
+      ],
+    },
+    {
+      title: 'Settings',
+      icon: DemoSlidersIcon,
+      items: [
+        { title: 'General', url: '#' },
+        { title: 'Team', url: '#' },
+        { title: 'Billing', url: '#' },
+        { title: 'Limits', url: '#' },
+      ],
+    },
+  ],
+  projects: [
+    { name: 'Design Engineering', url: '#', icon: DemoFrameIcon },
+    { name: 'Sales & Marketing', url: '#', icon: DemoPieIcon },
+    { name: 'Travel', url: '#', icon: DemoMapIcon },
+  ],
+}
+
+// The demo's page bar: 64px tall, 48px once the sidebar collapses to icons.
+const demoStyles = {
+  header: css({
+    display: 'flex',
+    flexShrink: 0,
+    alignItems: 'center',
+    gap: space(2),
+    minHeight: space(16),
+    paddingInline: space(4),
+    transition: 'min-height var(--duration-normal) linear',
+    '@media (width >= 48rem) and (scripting: enabled)': {
+      ':where([data-slot="sidebar-wrapper"]:has(> [data-collapsible="icon"])) &': { minHeight: space(12) },
+    },
+  }),
+  trigger: css({ marginInlineStart: space(-1) }),
+}
+
+/**
+ * shadcn's sidebar demo: an app's sidebar that collapses to icons, whose
+ * names then show in tooltips. A team switcher, the sections with their
+ * pages, the projects with their actions, the account's menu, and the rail.
+ */
+export const SidebarDemo = clientEntry(import.meta.url, function SidebarDemo() {
+  return () => (
+    <SidebarProvider>
+      <Sidebar collapsible="icon">
+        <SidebarHeader>
+          <DemoTeamSwitcher teams={demoData.teams} />
+        </SidebarHeader>
+        <SidebarContent>
+          <nav aria-label="Main">
+            <DemoNavMain items={demoData.navMain} />
+            <DemoNavProjects projects={demoData.projects} />
+          </nav>
+        </SidebarContent>
+        <SidebarFooter>
+          <DemoNavUser user={demoData.user} />
+        </SidebarFooter>
+        <SidebarRail />
+      </Sidebar>
+      <SidebarInset>
+        <header mix={demoStyles.header}>
+          <SidebarTrigger mix={demoStyles.trigger} />
+        </header>
+      </SidebarInset>
+    </SidebarProvider>
+  )
+})
 
 const docs = [
   { title: 'Getting Started', items: ['Installation', 'Project Structure'] },

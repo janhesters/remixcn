@@ -104,7 +104,7 @@ async function touchDrag(page: Page, from: { x: number; y: number }, dx: number,
 describe('Drawer examples', () => {
   it('follow a mouse drag of the swipe handle, slide back after a short one, and close after a long one', async (t) => {
     let { page } = await open(t)
-    let trigger = await openFrom(page, 'Swipe handle', 'Down')
+    let trigger = await openFrom(page, 'Handles', 'Down')
     let handle = await center(page, '[data-slot="drawer-swipe-handle"]')
 
     await mouseDrag(page, handle, 0, 40, 40)
@@ -126,7 +126,7 @@ describe('Drawer examples', () => {
       ['Right', 1, 0],
       ['Left', -1, 0],
     ] as const) {
-      await openFrom(page, 'Swipe handle', name)
+      await openFrom(page, 'Handles', name)
       let handle = await center(page, '[data-slot="drawer-swipe-handle"]')
       let size = await openDrawer(page).evaluate((dialog) => [
         (dialog as HTMLElement).offsetWidth,
@@ -180,7 +180,7 @@ describe('Drawer examples', () => {
     if (!isChromium(page)) return // Touch input runs through Chromium's DevTools protocol only.
     // Tall enough that all 16 invoices fit at the full height.
     await page.setViewportSize({ width: 1280, height: 1500 })
-    await openFrom(page, 'Snap points', 'Open invoices')
+    await openFrom(page, 'Invoices', 'Open invoices')
     let drawer = openDrawer(page)
     let list = drawer.getByRole('list')
     let fits = () => list.evaluate((element) => element.scrollHeight <= element.clientHeight)
@@ -207,7 +207,7 @@ describe('Drawer examples', () => {
 
   it('move between snap points with the keyboard, and keep every item reachable at the peek', async (t) => {
     let { page } = await open(t)
-    let trigger = await openFrom(page, 'Snap points', 'Open invoices', { keyboard: true })
+    let trigger = await openFrom(page, 'Invoices', 'Open invoices', { keyboard: true })
     let drawer = openDrawer(page)
     assert.equal(await page.evaluate(() => document.activeElement?.localName), 'dialog', 'it focuses itself at once')
     let shown = () => drawer.evaluate((dialog) => Math.round(innerHeight - dialog.getBoundingClientRect().top))
@@ -239,7 +239,7 @@ describe('Drawer examples', () => {
 
   it('settle on the snap point a mouse drag ends closest to', async (t) => {
     let { page } = await open(t)
-    await openFrom(page, 'Snap points', 'Open invoices')
+    await openFrom(page, 'Invoices', 'Open invoices')
     let offset = await translation(page)
     assert.ok(offset > 100, `it starts at the peek: ${offset}`)
 
@@ -344,7 +344,7 @@ describe('Drawer examples', () => {
 
   it('work beside the page when not modal, and stay open on presses outside', async (t) => {
     let { page } = await open(t)
-    await openFrom(page, 'Not modal', 'Not modal')
+    await openFrom(page, 'Non modal', 'Non Modal')
     assert.equal(await openDrawer(page).evaluate((dialog) => dialog.matches(':modal')), false)
 
     await page.getByRole('heading', { name: 'Drawer', level: 1 }).click()
@@ -375,20 +375,20 @@ describe('Drawer examples', () => {
 
   it('show a dialog on a wide screen and a drawer on a narrow one in the responsive example', async (t) => {
     let { page } = await open(t)
-    await openFrom(page, 'Responsive', 'Edit contact')
+    await openFrom(page, 'Responsive', 'Edit Profile')
     assert.equal(await openDrawer(page).getAttribute('data-slot'), 'dialog-content')
     await page.keyboard.press('Escape')
     await closed(page)
 
     await page.setViewportSize({ width: 390, height: 720 })
     await page.waitForFunction(() => !matchMedia('(min-width: 48rem)').matches)
-    await openFrom(page, 'Responsive', 'Edit contact')
+    await openFrom(page, 'Responsive', 'Edit Profile')
     assert.equal(await openDrawer(page).getAttribute('data-slot'), 'drawer-popup')
   })
 
   it('stack nested drawers behind the frontmost, and close only the frontmost on Escape', async (t) => {
     let { page } = await open(t)
-    await openFrom(page, 'Nested', 'Down')
+    await openFrom(page, 'Nested edges', 'Down')
     await openDrawer(page).getByRole('button', { name: 'Open payment' }).click()
     await openDrawer(page).getByRole('button', { name: 'Open transfer' }).waitFor()
     await openDrawer(page).getByRole('button', { name: 'Open transfer' }).click()
@@ -424,11 +424,13 @@ describe('Drawer styles', () => {
     for (let colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
       for (let [title, name] of [
-        ['Demo', 'Pay invoice'],
-        ['Snap points', 'Open invoices'],
-        ['Swipe handle', 'Right'],
+        ['Parts', 'Pay invoice'],
+        ['Invoices', 'Open invoices'],
+        ['Handles', 'Right'],
         ['Scrollable content', 'Up'],
-        ['Demo', 'Footer'],
+        ['Parts', 'Footer'],
+        ['Demo', 'Open Drawer'],
+        ['Snap points', 'Open Snap Drawer'],
       ] as const) {
         await openFrom(page, title, name)
         assert.deepEqual(await findAccessibilityViolations(page), [], `${colorScheme}: ${title} › ${name}`)
@@ -440,7 +442,7 @@ describe('Drawer styles', () => {
 
   it('show the focus ring and the drawer edge, also in forced colors', async (t) => {
     let { page } = await open(t)
-    await openFrom(page, 'Swipe handle', 'Down', { keyboard: true })
+    await openFrom(page, 'Handles', 'Down', { keyboard: true })
     let close = openDrawer(page).getByRole('button', { name: 'Close' })
     await close.focus()
     await page.keyboard.press('Shift+Tab')
@@ -476,7 +478,7 @@ describe('Drawer styles', () => {
 
   it('slide with the motion tokens, and not at all for reduced motion', async (t) => {
     let { page } = await open(t, { reducedMotion: 'no-preference' })
-    await openFrom(page, 'Demo', 'Pay invoice')
+    await openFrom(page, 'Parts', 'Pay invoice')
     let durations = () => openDrawer(page).evaluate((dialog) => getComputedStyle(dialog).transitionDuration)
 
     assert.ok(
@@ -509,9 +511,10 @@ describe('Drawer styles', () => {
     for (let fontSize of ['', '32px']) {
       await page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
       for (let [title, name] of [
-        ['Demo', 'Pay invoice'],
-        ['Sides', 'Left'],
-        ['Snap points', 'Open invoices'],
+        ['Parts', 'Pay invoice'],
+        ['Edges', 'Left'],
+        ['Invoices', 'Open invoices'],
+        ['Demo', 'Open Drawer'],
         ['With form', 'Edit customer'],
       ] as const) {
         await openFrom(page, title, name)

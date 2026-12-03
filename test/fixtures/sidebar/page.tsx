@@ -11,6 +11,7 @@ import type { ImportMapData } from 'remix/component/server'
 
 import {
   SidebarControlled,
+  SidebarDemo,
   SidebarDocs,
   SidebarFloatingRight,
   SidebarIcons,
@@ -25,6 +26,10 @@ interface ScriptEntry {
 }
 
 export const examples = {
+  demo: {
+    title: 'Demo',
+    description: "shadcn's demo: a team switcher, sections, projects and the account, collapsing to icons.",
+  },
   docs: { title: 'Documentation', description: "shadcn's example: it slides off the screen, with a rail on its edge." },
   icons: { title: 'Collapses to icons', description: 'Labels show in tooltips; projects come and go.' },
   floating: {
@@ -88,6 +93,8 @@ function Example(handle: Handle<{ name: ExampleName; search: URLSearchParams }>)
     let defaultOpen = search.get('open') !== 'false'
 
     switch (name) {
+      case 'demo':
+        return <SidebarDemo />
       case 'docs':
         return <SidebarDocs current={current} version={search.get('version') ?? undefined} defaultOpen={defaultOpen} />
       case 'icons':

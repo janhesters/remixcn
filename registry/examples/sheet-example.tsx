@@ -5,8 +5,11 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { DirectionProvider } from '#remixcn/ui/direction.tsx'
+import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { Input } from '#remixcn/ui/input.tsx'
+import { Label } from '#remixcn/ui/label.tsx'
 import {
   Sheet,
   SheetClose,
@@ -25,43 +28,44 @@ import type { SheetSide } from '#remixcn/ui/sheet.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const outline = buttonVariants({ variant: 'outline' })
+// A form around a trigger keeps it centered where its container is wider, as the docs' preview of a field group is.
+const triggerForm = css({ display: 'flex', justifyContent: 'center' })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2) })
+// shadcn's grid flex-1 auto-rows-min gap-6 px-4, with a grid gap-3 per field.
 const fieldsStyles = css({
   display: 'grid',
+  flex: '1 1 auto',
+  gridAutoRows: 'min-content',
   gridTemplateColumns: 'minmax(0, 1fr)',
-  gap: space(4),
+  gap: space(6),
   paddingInline: space(4),
 })
-const fieldStyles = css({ display: 'grid', gap: space(2), fontWeight: 500 })
-const inputStyles = css(
-  mergeStyles(
-    {
-      height: space(9),
-      minWidth: 0,
-      paddingInline: space(2.5),
-      border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-md)',
-      backgroundColor: 'transparent',
-      boxShadow: 'var(--shadow-xs)',
-      fontSize: 'var(--text-sm)',
-      fontWeight: 400,
-    },
-    transition('border-color'),
-    invalidState,
-    disabledState,
-  ),
-)
+const fieldStyles = css({ display: 'grid', gap: space(3) })
+const paddedGroup = css({ paddingInline: space(4) })
 // A scroll region between the header and the footer. It shrinks in the
-// panel's column, so the header and the footer stay in view.
+// panel's column, so the header and the footer stay in view, and hides its
+// scroll bar, as shadcn's no-scrollbar does; it still scrolls by wheel, touch
+// and, since it takes focus, the keyboard.
 const scrollStyles = css({
   flex: '1 1 auto',
   minHeight: 0,
   overflowY: 'auto',
+  scrollbarWidth: 'none',
+  '&::-webkit-scrollbar': { display: 'none' },
   paddingInline: space(4),
-  '& p': { margin: `0 0 ${space(4)}` },
+  '& p': { margin: `0 0 ${space(2)}`, lineHeight: 1.625 },
 })
 const notesStyles = css({ paddingInline: space(4), '& p': { margin: `0 0 ${space(4)}` } })
-const shortSideStyles = css({ '&[data-side="top"], &[data-side="bottom"]': { maxHeight: '50vh' } })
+// Top and bottom sheets take half the screen at most. Each side gets a rule of its own, which first renders with its
+// sheet, so it comes after the sheet's own rule for that side and wins (see Layers and overrides in AGENTS.md).
+const shortSideStyles: Partial<Record<SheetSide, ReturnType<typeof css>>> = {
+  top: css({ '&[data-side="top"]': { maxHeight: '50vh' } }),
+  bottom: css({ '&[data-side="bottom"]': { maxHeight: '50vh' } }),
+}
+
+const lorem =
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
+const paragraphs = Array.from({ length: 10 }, (_, index) => index)
 
 const notes = [
   'INV-0042 was sent on 31 October to billing@acme.example.',
@@ -82,27 +86,21 @@ export const SheetWithForm = clientEntry(import.meta.url, function SheetWithForm
     return (
       <form action={handle.props.action} method="post">
         <Sheet>
-          <SheetTrigger mix={outline}>Edit customer</SheetTrigger>
+          <SheetTrigger mix={outline}>Open</SheetTrigger>
           <SheetContent>
             <SheetHeader>
-              <SheetTitle>Edit customer</SheetTitle>
-              <SheetDescription>Change the billing contact of Acme Labs. Save when you're done.</SheetDescription>
+              <SheetTitle>Edit profile</SheetTitle>
+              <SheetDescription>Make changes to your profile here. Click save when you're done.</SheetDescription>
             </SheetHeader>
             <div mix={fieldsStyles}>
-              <label for={`${id}-name`} mix={fieldStyles}>
-                Name
-                <input id={`${id}-name`} name="name" defaultValue="Acme Labs" mix={inputStyles} />
-              </label>
-              <label for={`${id}-email`} mix={fieldStyles}>
-                Billing email
-                <input
-                  id={`${id}-email`}
-                  name="email"
-                  type="email"
-                  defaultValue="billing@acme.example"
-                  mix={inputStyles}
-                />
-              </label>
+              <div mix={fieldStyles}>
+                <Label for={`${id}-name`}>Name</Label>
+                <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
+              </div>
+              <div mix={fieldStyles}>
+                <Label for={`${id}-username`}>Username</Label>
+                <Input id={`${id}-username`} name="username" defaultValue="@peduarte" />
+              </div>
             </div>
             <SheetFooter>
               <Button type="submit">Save changes</Button>
@@ -115,26 +113,6 @@ export const SheetWithForm = clientEntry(import.meta.url, function SheetWithForm
   }
 })
 
-/** No close button in the corner: the footer's button, Escape and a press outside close it. */
-export const SheetNoCloseButton = clientEntry(import.meta.url, function SheetNoCloseButton() {
-  return () => (
-    <Sheet>
-      <SheetTrigger mix={outline}>No close button</SheetTrigger>
-      <SheetContent showCloseButton={false}>
-        <SheetHeader>
-          <SheetTitle>Reminder schedule</SheetTitle>
-          <SheetDescription>
-            This sheet has no close button in the corner. Close it with the button below, Escape, or a press outside.
-          </SheetDescription>
-        </SheetHeader>
-        <SheetFooter>
-          <SheetClose mix={outline}>Done</SheetClose>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
-  )
-})
-
 const sides: SheetSide[] = ['top', 'right', 'bottom', 'left']
 const sideNames: Record<SheetSide, string> = { top: 'Top', right: 'Right', bottom: 'Bottom', left: 'Left' }
 
@@ -145,24 +123,83 @@ export const SheetSides = clientEntry(import.meta.url, function SheetSides() {
       {sides.map((side) => (
         <Sheet key={side}>
           <SheetTrigger mix={outline}>{sideNames[side]}</SheetTrigger>
-          <SheetContent side={side} mix={shortSideStyles}>
+          <SheetContent side={side} mix={shortSideStyles[side]}>
             <SheetHeader>
-              <SheetTitle>Invoice history</SheetTitle>
-              <SheetDescription>Everything that happened to INV-0042.</SheetDescription>
+              <SheetTitle>Edit profile</SheetTitle>
+              <SheetDescription>Make changes to your profile here. Click save when you're done.</SheetDescription>
             </SheetHeader>
-            <div mix={scrollStyles} tabIndex={0} role="region" aria-label="History">
-              {notes.map((note) => (
-                <p key={note}>{note}</p>
+            <div mix={scrollStyles} tabIndex={0} role="region" aria-label="Content">
+              {paragraphs.map((index) => (
+                <p key={index}>{lorem}</p>
               ))}
             </div>
             <SheetFooter>
-              <SheetClose mix={outline}>Close</SheetClose>
+              <Button type="submit">Save changes</Button>
+              <SheetClose mix={outline}>Cancel</SheetClose>
             </SheetFooter>
           </SheetContent>
         </Sheet>
       ))}
     </div>
   )
+})
+
+/** No close button in the corner: Escape and a press outside close it. */
+export const SheetNoCloseButton = clientEntry(import.meta.url, function SheetNoCloseButton() {
+  return () => (
+    <Sheet>
+      <SheetTrigger mix={outline}>Open Sheet</SheetTrigger>
+      <SheetContent showCloseButton={false}>
+        <SheetHeader>
+          <SheetTitle>No Close Button</SheetTitle>
+          <SheetDescription>
+            This sheet doesn't have a close button in the top-right corner. Click outside to close.
+          </SheetDescription>
+        </SheetHeader>
+      </SheetContent>
+    </Sheet>
+  )
+})
+
+/**
+ * The profile sheet in Arabic, right to left. It opens from the left, the
+ * end of a right-to-left line, and takes its direction and language from the
+ * provider around it. It stays inside the form, so Save sends the fields.
+ */
+export const SheetRtl = clientEntry(import.meta.url, function SheetRtl(handle: Handle) {
+  return () => {
+    let id = handle.id
+
+    return (
+      <DirectionProvider direction="rtl" lang="ar">
+        <form method="post" mix={triggerForm}>
+          <Sheet>
+            <SheetTrigger mix={outline}>فتح</SheetTrigger>
+            <SheetContent side="left">
+              <SheetHeader>
+                <SheetTitle>تعديل الملف الشخصي</SheetTitle>
+                <SheetDescription>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر حفظ عند الانتهاء.</SheetDescription>
+              </SheetHeader>
+              <FieldGroup mix={paddedGroup}>
+                <Field>
+                  <FieldLabel for={`${id}-name`}>الاسم</FieldLabel>
+                  <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
+                </Field>
+                <Field>
+                  <FieldLabel for={`${id}-username`}>اسم المستخدم</FieldLabel>
+                  <Input id={`${id}-username`} name="username" defaultValue="peduarte" />
+                </Field>
+              </FieldGroup>
+              <SheetFooter>
+                <Button type="submit">حفظ التغييرات</Button>
+                <SheetClose mix={outline}>إغلاق</SheetClose>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
+        </form>
+      </DirectionProvider>
+    )
+  }
 })
 
 /** Content longer than the screen, without a scroll region: the whole sheet scrolls, and its close button stays in the corner. */

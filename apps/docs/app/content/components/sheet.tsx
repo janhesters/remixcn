@@ -38,7 +38,7 @@ import {
   ),
   examples: {
     // Base UI's order, for the demos it shows too.
-    order: ['SheetSides', 'SheetNoCloseButton'],
+    order: ['SheetSides', 'SheetNoCloseButton', 'SheetRtl'],
     module: examples,
     props: { SheetWithForm: { action: '/profile' } },
   },

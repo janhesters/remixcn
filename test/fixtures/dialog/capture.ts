@@ -67,25 +67,25 @@ const shots: Shot[] = [
     name: 'dialog-desktop-light',
     width: desktop,
     colorScheme: 'light',
-    prepare: openFrom('dialog', 'With form', 'Edit customer'),
+    prepare: openFrom('dialog', 'With form', 'Open Dialog'),
   },
   {
     name: 'dialog-desktop-dark',
     width: desktop,
     colorScheme: 'dark',
-    prepare: openFrom('dialog', 'With form', 'Edit customer'),
+    prepare: openFrom('dialog', 'With form', 'Open Dialog'),
   },
   {
     name: 'dialog-narrow-light',
     width: narrow,
     colorScheme: 'light',
-    prepare: openFrom('dialog', 'With form', 'Edit customer'),
+    prepare: openFrom('dialog', 'With form', 'Open Dialog'),
   },
   {
     name: 'dialog-narrow-dark',
     width: narrow,
     colorScheme: 'dark',
-    prepare: openFrom('dialog', 'With form', 'Edit customer'),
+    prepare: openFrom('dialog', 'With form', 'Open Dialog'),
   },
   {
     name: 'alert-dialog-desktop-light',
@@ -116,7 +116,7 @@ const shots: Shot[] = [
     name: 'sheet-desktop-dark',
     width: desktop,
     colorScheme: 'dark',
-    prepare: openFrom('sheet', 'With form', 'Edit customer'),
+    prepare: openFrom('sheet', 'With form', 'Open'),
   },
   { name: 'sheet-narrow-light', width: narrow, colorScheme: 'light', prepare: openFrom('sheet', 'Sides', 'Bottom') },
   { name: 'sheet-narrow-dark', width: narrow, colorScheme: 'dark', prepare: openFrom('sheet', 'Sides', 'Left') },
@@ -146,7 +146,7 @@ const shots: Shot[] = [
     colorScheme: 'light',
     forcedColors: 'active',
     async prepare(page) {
-      await openFrom('dialog', 'With form', 'Edit customer', { keyboard: true })(page)
+      await openFrom('dialog', 'With form', 'Open Dialog', { keyboard: true })(page)
       for (let step = 0; step < 4; step++) await page.keyboard.press('Tab')
     },
   },
@@ -155,7 +155,7 @@ const shots: Shot[] = [
     width: narrow,
     colorScheme: 'light',
     fontSize: '32px',
-    prepare: openFrom('dialog', 'With form', 'Edit customer'),
+    prepare: openFrom('dialog', 'With form', 'Open Dialog'),
   },
   {
     name: 'rtl-dialog-light',

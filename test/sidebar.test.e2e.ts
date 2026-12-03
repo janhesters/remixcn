@@ -404,7 +404,7 @@ describe('Sidebar examples', () => {
     assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineWidth), '2px')
   })
 
-  for (let path of ['/docs', '/icons', '/floating', '/inset', '/controlled', '/settings']) {
+  for (let path of ['/demo', '/docs', '/icons', '/floating', '/inset', '/controlled', '/settings']) {
     it(`reflow ${path} to a 320px wide window without scrolling sideways, also with text at 200%`, async (t) => {
       let { page } = await open(t, path, { width: 320 })
 
@@ -439,7 +439,7 @@ describe('Sidebar examples', () => {
         assert.deepEqual(violations, [], `${label}: ${violations.join('\n')}`)
       }
 
-      for (let path of ['/docs', '/floating', '/inset', '/controlled', '/settings']) {
+      for (let path of ['/demo', '/docs', '/floating', '/inset', '/controlled', '/settings']) {
         await visit(page, path)
         await check(path)
       }

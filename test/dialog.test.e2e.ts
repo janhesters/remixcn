@@ -83,7 +83,7 @@ function focus(page: Page) {
 describe('Dialog examples', () => {
   it('keep Tab and Shift+Tab inside a modal dialog, then return focus to the trigger on Escape', async (t) => {
     let { page } = await open(t)
-    let trigger = await openFrom(page, 'dialog', 'With form', 'Edit customer', { keyboard: true })
+    let trigger = await openFrom(page, 'dialog', 'With form', 'Open Dialog', { keyboard: true })
     assert.deepEqual(await focus(page), { name: '', tag: 'input', inside: true })
 
     let forward: string[] = []
@@ -93,7 +93,7 @@ describe('Dialog examples', () => {
       assert.ok(inside, `Tab ${step + 1} left the dialog for ${tag} ${name}`)
       forward.push(name || tag)
     }
-    // Email, Cancel, Save changes and the corner Close, then around to the Name field, never to the browser's toolbar.
+    // Username, Cancel, Save changes and the corner Close, then around to the Name field, never to the browser's toolbar.
     assert.deepEqual(forward.slice(0, 6), ['input', 'Cancel', 'Save changes', 'Close', 'input', 'input'])
 
     let backward: string[] = []
@@ -138,7 +138,7 @@ describe('Dialog examples', () => {
   it('make the page behind inert and stop it from scrolling while modal', async (t) => {
     let { page } = await open(t)
     await page.setViewportSize({ width: 800, height: 500 })
-    await openFrom(page, 'dialog', 'With form', 'Edit customer')
+    await openFrom(page, 'dialog', 'With form', 'Open Dialog')
 
     await page.mouse.move(5, 5)
     await page.mouse.wheel(0, 400)
@@ -154,15 +154,12 @@ describe('Dialog examples', () => {
 
   it('submit the fields of a dialog with the form around it', async (t) => {
     let { page } = await open(t)
-    await openFrom(page, 'dialog', 'With form', 'Edit customer')
-    await openDialog(page).getByLabel('Name').fill('Acme Labs AG')
+    await openFrom(page, 'dialog', 'With form', 'Open Dialog')
+    await openDialog(page).getByLabel('Name', { exact: true }).fill('Acme Labs AG')
     await openDialog(page).getByRole('button', { name: 'Save changes' }).click()
 
     await page.locator('[data-echo="fields"]').waitFor()
-    assert.deepEqual(await page.locator('[data-echo="fields"] dd').allInnerTexts(), [
-      'Acme Labs AG',
-      'billing@acme.example',
-    ])
+    assert.deepEqual(await page.locator('[data-echo="fields"] dd').allInnerTexts(), ['Acme Labs AG', '@peduarte'])
   })
 
   it('open and close natively without JavaScript, with Escape and the close buttons, and still submit', async (t) => {
@@ -173,7 +170,7 @@ describe('Dialog examples', () => {
     await static_.goto('/')
     assert.equal(await static_.locator('dialog[open]').count(), 0)
 
-    let trigger = example(static_, 'dialog', 'With form').getByRole('button', { name: 'Edit customer' })
+    let trigger = example(static_, 'dialog', 'With form').getByRole('button', { name: 'Open Dialog' })
     await trigger.click()
     if (!(await hasInvokerCommands(page))) {
       // Without invoker commands, the trigger waits for the script, and nothing hidden becomes reachable.
@@ -191,7 +188,7 @@ describe('Dialog examples', () => {
     await trigger.click()
     await openDialog(static_).getByRole('button', { name: 'Save changes' }).click()
     await static_.locator('[data-echo="fields"]').waitFor()
-    assert.deepEqual(await static_.locator('[data-echo="fields"] dt').allInnerTexts(), ['name', 'email'])
+    assert.deepEqual(await static_.locator('[data-echo="fields"] dt').allInnerTexts(), ['name', 'username'])
   })
 
   it('run natively when the page renders them outside a client entry', async (t) => {
@@ -250,8 +247,8 @@ describe('Dialog examples', () => {
 
   it('reach long content in their own scroll region with the keyboard', async (t) => {
     let { page } = await open(t)
-    await openFrom(page, 'dialog', 'Scrollable content', 'Payment terms', { keyboard: true })
-    let region = openDialog(page).getByRole('region', { name: 'Terms' })
+    await openFrom(page, 'dialog', 'Scrollable content', 'Scrollable Content', { keyboard: true })
+    let region = openDialog(page).getByRole('region', { name: 'Content' })
 
     assert.equal(await region.evaluate((element) => element === document.activeElement), true)
     await page.keyboard.press('End')
@@ -396,7 +393,7 @@ describe('Sheet examples', () => {
           sheet: true,
           title: true,
           close: true,
-          name: 'Invoice history',
+          name: 'Edit profile',
         })
         await page.keyboard.press('Escape')
       }
@@ -424,7 +421,7 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
     for (let colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
       for (let [section, title, name] of [
-        ['dialog', 'With form', 'Edit customer'],
+        ['dialog', 'With form', 'Open Dialog'],
         ['alert-dialog', 'Destructive', 'Delete invoice'],
         ['alert-dialog', 'With media', 'With media'],
         ['sheet', 'Sides', 'Right'],
@@ -438,7 +435,7 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
 
   it('show the focus ring and the dialog edge, also in forced colors', async (t) => {
     let { page } = await open(t)
-    await openFrom(page, 'dialog', 'With form', 'Edit customer', { keyboard: true })
+    await openFrom(page, 'dialog', 'With form', 'Open Dialog', { keyboard: true })
     let close = openDialog(page).getByRole('button', { name: 'Close' })
     await close.focus()
     await page.keyboard.press('Shift+Tab')
@@ -456,7 +453,7 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
 
   it('fade and zoom with the motion tokens, and not at all for reduced motion', async (t) => {
     let { page } = await open(t, { reducedMotion: 'no-preference' })
-    await openFrom(page, 'dialog', 'With form', 'Edit customer')
+    await openFrom(page, 'dialog', 'With form', 'Open Dialog')
     let durations = () => openDialog(page).evaluate((e) => getComputedStyle(e).transitionDuration)
 
     assert.ok(
@@ -472,7 +469,7 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
 
   it('mirror the close button and the text in right-to-left text', async (t) => {
     let { page } = await open(t)
-    await page.locator('#direction ~ div [data-example]').first().getByRole('button', { name: 'Edit customer' }).click()
+    await page.locator('#direction ~ div [data-example]').first().getByRole('button', { name: 'Open Dialog' }).click()
     let { dialog, close } = await openDialog(page).evaluate((element) => ({
       dialog: element.getBoundingClientRect().toJSON(),
       close: element.querySelector(':scope > [data-slot="dialog-close"]')!.getBoundingClientRect().toJSON(),
@@ -487,7 +484,7 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
     for (let fontSize of ['', '32px']) {
       await page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
       for (let [section, title, name] of [
-        ['dialog', 'With form', 'Edit customer'],
+        ['dialog', 'With form', 'Open Dialog'],
         ['alert-dialog', 'Small with media', 'Small with media'],
         ['alert-dialog', 'Destructive', 'Delete invoice'],
         ['sheet', 'Sides', 'Left'],

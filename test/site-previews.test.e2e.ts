@@ -96,7 +96,7 @@ describe('the lead preview', () => {
   it("opens and closes Dialog's preview, keeps focus inside, returns it to the trigger, and leaves the other demos alone", async (t) => {
     let { page, departures } = await open(t, dialog)
     let lead = example(page, 'DialogWithForm')
-    let trigger = lead.getByRole('button', { name: 'Edit customer' })
+    let trigger = lead.getByRole('button', { name: 'Open Dialog' })
     let popup = lead.getByRole('dialog')
     let focused = (locator: typeof trigger) => locator.evaluate((element) => element === document.activeElement)
     let focusInside = () =>
@@ -193,7 +193,7 @@ describe('the examples', () => {
     assert.equal(await source.locator('pre[data-numbered]').count(), 1)
     assert.ok((await source.locator('[data-tone]').count()) > 20, 'the source is colored')
 
-    await lead.getByRole('button', { name: 'Edit customer' }).click()
+    await lead.getByRole('button', { name: 'Open Dialog' }).click()
     await lead.getByRole('dialog').waitFor()
     await page.keyboard.press('Escape')
     await lead.getByRole('dialog').waitFor({ state: 'hidden' })
