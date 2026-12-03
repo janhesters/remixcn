@@ -1,22 +1,34 @@
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createMenuExamples } from './fixtures/menus/server.tsx'
+import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#327).
+const it = probe('menus')
 
 // Pages open with reduced motion, so menus appear without a fade and every
 // read sees the final style.
 async function open(t: TestContext, { path = '/', hydrate = true, colorScheme = 'light' as 'light' | 'dark' } = {}) {
-  let examples = await createMenuExamples()
+  phase(t, 'open: start')
+  // First, so its teardown keeps a failed test's trace before the page closes.
+  let trace = traceOnFailure(t)
+  let examples = await step(t, 'create the menu examples', createMenuExamples)
   t.after(() => void examples.close())
 
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+  let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
+  await step(t, 'start the trace', () => trace.start(page))
   await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
   await page.goto(path)
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  phase(t, 'open: navigated')
+  if (hydrate) {
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    phase(t, 'open: hydrated')
+  }
   return { page, server }
 }
 
@@ -73,10 +85,13 @@ function focused(page: Page) {
 
 /** Opens the examples with their module scripts held back until `release()`, so the page waits before hydration. */
 async function holdScripts(t: TestContext) {
-  let examples = await createMenuExamples()
+  phase(t, 'open: start, with the scripts held')
+  let trace = traceOnFailure(t)
+  let examples = await step(t, 'create the menu examples', createMenuExamples)
   t.after(() => void examples.close())
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+  let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
+  await step(t, 'start the trace', () => trace.start(page))
   let release!: () => void
   let released = new Promise<void>((resolve) => (release = resolve))
   await page.route(
@@ -88,7 +103,14 @@ async function holdScripts(t: TestContext) {
   )
   // The module scripts wait, so the page never reaches DOMContentLoaded until they're released.
   await page.goto('/', { waitUntil: 'commit' })
-  return { page, release }
+  phase(t, 'open: navigated')
+  return {
+    page,
+    release() {
+      phase(t, 'scripts released')
+      release()
+    },
+  }
 }
 
 function frames(page: Page) {
@@ -328,9 +350,11 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
 
   it('open a context menu on a held touch, and follow a link on a tap', async (t) => {
     let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ hasTouch: true, baseURL: server.baseUrl })
+    let context = await step(t, 'touch: browser.newContext({"hasTouch":true})', () =>
+      page.context().browser()!.newContext({ hasTouch: true, baseURL: server.baseUrl }),
+    )
     t.after(() => context.close())
-    let touch = await context.newPage()
+    let touch = watchPage(t, await step(t, 'touch: context.newPage()', () => context.newPage()), { label: 'touch' })
     await touch.goto('/')
     await touch.locator('html[data-ready]').waitFor({ state: 'attached' })
 
@@ -343,20 +367,30 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let area = example(touch, 'context-basic').locator('[data-slot="context-menu-trigger"]')
     await area.scrollIntoViewIfNeeded()
     let areaBox = (await area.boundingBox())!
-    let cdp = await touch.context().newCDPSession(touch)
+    let cdp = await step(t, 'touch: newCDPSession()', () => touch.context().newCDPSession(touch))
     let point = { x: areaBox.x + 30, y: areaBox.y + 20 }
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] })
+    await step(t, 'touch: CDP Input.dispatchTouchEvent touchStart', () =>
+      cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] }),
+    )
     let content = '[data-example="context-basic"] [data-slot="context-menu-content"]'
     await waitOpen(touch, content)
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await step(t, 'touch: CDP Input.dispatchTouchEvent touchEnd', () =>
+      cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }),
+    )
     assert.ok(Math.abs((await box(touch, content)).left - point.x) <= 1)
   })
 
   it('open menus natively without JavaScript, where the links work', async (t) => {
     let { page, server } = await open(t)
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+    let context = await step(t, 'static: browser.newContext({"javaScriptEnabled":false})', () =>
+      page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl }),
+    )
     t.after(() => context.close())
-    let static_ = await context.newPage()
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = watchPage(t, await step(t, 'static: context.newPage()', () => context.newPage()), {
+      label: 'static',
+      watchdog: false,
+    })
     await static_.goto('/')
 
     for (let current of [static_, page]) {
