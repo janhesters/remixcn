@@ -181,9 +181,9 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     await plain.goto('/')
 
     assert.equal(await plain.locator('[data-example="attachment-untrusted"] img').count(), 0)
-    let harbor = plain.locator('[data-example="attachment-images"] img[data-slot="attachment-image"]').first()
-    assert.match((await harbor.getAttribute('src')) ?? '', /^data:image\/svg\+xml,/)
-    assert.equal(await harbor.getAttribute('alt'), 'Drawing of green hills under a pale blue sky')
+    let workspace = plain.locator('[data-example="attachment-images"] img[data-slot="attachment-image"]').first()
+    assert.match((await workspace.getAttribute('src')) ?? '', /^data:image\/svg\+xml,/)
+    assert.equal(await workspace.getAttribute('alt'), 'Workspace')
     // Buttons that never submit a form, also before JavaScript runs.
     for (let type of await plain
       .locator('[data-slot="attachment-action"], [data-slot="attachment-trigger"]')
@@ -221,23 +221,31 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     assert.equal(await focusedLabel(page), 'Remove sales-dashboard.pdf')
   })
 
+  it('hand focus to the next file when one leaves the scrollable group, and to the group once it is empty', async (t) => {
+    let { page } = await open(t)
+    let group = example(page, 'attachment-group')
+
+    await group.getByRole('button', { name: 'Remove workspace.png' }).click()
+    assert.equal(await focusedLabel(page), 'Remove customers.csv')
+    await page.keyboard.press('Enter')
+    assert.equal(await focusedLabel(page), 'Remove renderer.tsx')
+    await page.keyboard.press('Enter')
+    assert.equal(await focusedLabel(page), 'Remove briefing-notes.pdf')
+    await page.keyboard.press('Enter')
+    assert.equal(await group.locator('[data-slot="attachment"]').count(), 0)
+    assert.equal(await focusedLabel(page), 'Attached files')
+  })
+
   it('show the icon for a failed image, and follow a replaced one without stale results', async (t) => {
     let { page } = await open(t)
-    let missing = example(page, 'attachment-images').locator('[data-slot="attachment-image"]').nth(2)
     let picker = example(page, 'attachment-image-picker')
-
-    await page.waitForFunction((image) => image?.getAttribute('data-status') === 'error', await missing.elementHandle())
-    assert.equal(await missing.isHidden(), true)
-    assert.equal(
-      await example(page, 'attachment-images').locator('[data-slot="attachment-media"] svg').nth(2).isVisible(),
-      true,
-    )
 
     await picker.getByText('Preview: loaded.').waitFor()
     await picker.getByRole('button', { name: 'Use a broken link' }).click()
     await picker.getByText('Preview: error.').waitFor()
     await picker.getByText('Preview unavailable').waitFor()
     assert.equal(await picker.locator('[data-slot="attachment-image"]').isHidden(), true)
+    assert.equal(await picker.locator('[data-slot="attachment-media"] svg').isVisible(), true)
     await picker.getByRole('button', { name: 'Meadow' }).click()
     await picker.getByText('Preview: loaded.').waitFor()
     assert.equal(await picker.locator('[data-slot="attachment-image"]').isVisible(), true)
@@ -247,7 +255,9 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     let { page } = await open(t)
     let triggers = example(page, 'attachment-triggers')
     let link = triggers.getByRole('link', { name: 'Open contract-review.txt' })
-    let card = triggers.locator('[data-slot="attachment"]').first()
+    let card = triggers
+      .locator('[data-slot="attachment"]')
+      .filter({ has: page.getByRole('link', { name: 'Open contract-review.txt' }) })
 
     assert.equal(await link.getAttribute('href'), '/files/contract-review.txt')
     assert.equal(
@@ -302,8 +312,28 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     )
 
     await trigger.click()
-    await dialog.getByRole('button', { name: 'Done' }).click()
+    await dialog.getByRole('button', { name: 'Close' }).click()
     await dialog.waitFor({ state: 'hidden' })
+  })
+
+  it('open an image in a dialog from the card that shows it, and return focus to the card', async (t) => {
+    let { page } = await open(t)
+    let images = example(page, 'attachment-images')
+    let trigger = images.getByRole('button', { name: 'Open workspace.png' })
+
+    await focusWithKeyboard(page, trigger)
+    await page.keyboard.press('Enter')
+    let dialog = page.getByRole('dialog', { name: 'workspace.png' })
+    await dialog.waitFor()
+    let preview = dialog.getByRole('img', { name: 'Workspace' })
+    assert.ok(await preview.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0))
+    assert.ok(((await preview.boundingBox())?.width ?? 0) > 200, 'the dialog shows the image larger than the card')
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+    await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Open workspace.png')
+    // Remove stays its own control above the trigger.
+    await images.getByRole('button', { name: 'Remove desk-reference.jpg' }).click()
+    assert.equal(await page.getByRole('dialog').count(), 0)
   })
 
   it('cancel a simulated upload, retry it to the end, and stop every timer when it is removed', async (t) => {
@@ -401,6 +431,7 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     let reactions = example(page, 'bubble-reaction-buttons')
     let links = example(page, 'bubble-links-and-buttons')
     let more = example(page, 'bubble-show-more')
+    let toasts = page.locator('[data-slot="toast"]')
 
     await reactions.getByRole('button', { name: 'Thumbs up, 1 person' }).click()
     assert.equal(
@@ -410,18 +441,21 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
 
     await focusWithKeyboard(page, links.getByRole('button', { name: 'I forgot my password' }))
     await page.keyboard.press('Enter')
-    await links.getByRole('status').getByText('You picked: I forgot my password').waitFor()
-    assert.equal(await links.getByRole('link', { name: 'Read the export guide' }).getAttribute('href'), '#bubble-help')
+    await toasts.getByText('You clicked forgot password').waitFor()
+    await example(page, 'bubble-reactions').getByRole('button', { name: 'Yes, run it' }).click()
+    await toasts.getByText('You clicked yes, running command...').waitFor()
 
-    let content = more.locator('[data-slot="bubble-content"]')
+    let content = more.locator('[data-slot="bubble-content"]').last()
     let collapsed = (await content.boundingBox())!.height
-    await more.getByRole('button', { name: 'Show more' }).click()
+    let toggle = more.getByRole('button', { name: 'Show more' })
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false')
+    await toggle.click()
     assert.equal(await more.getByRole('button', { name: 'Show less' }).getAttribute('aria-expanded'), 'true')
     assert.ok((await content.boundingBox())!.height > collapsed * 1.5)
   })
 
-  it('announce a running status with a marker, shimmer only without reduced motion, and toggle steps from a marker button', async (t) => {
-    let { page } = await open(t, { clock: true, reducedMotion: 'no-preference' })
+  it('name a running status by its text, shimmer only without reduced motion, and act from a marker button', async (t) => {
+    let { page } = await open(t, { reducedMotion: 'no-preference' })
     let status = example(page, 'marker-status')
     let shimmering = example(page, 'marker-shimmer').locator('[data-slot="marker-content"]').first()
 
@@ -431,34 +465,31 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     assert.equal(await style(shimmering, 'animation-name'), 'none')
     assert.notEqual(await style(shimmering, '-webkit-text-fill-color'), 'rgba(0, 0, 0, 0)')
 
-    await status.getByRole('button', { name: 'Run again' }).click()
-    await status.getByRole('status').getByText('Searching the invoices…').waitFor()
-    assert.equal(await status.getByRole('button', { name: 'Run again' }).getAttribute('aria-disabled'), 'true')
-    await page.clock.runFor(1200)
-    await status.getByRole('status').getByText('Reading 4 files…').waitFor()
-    await page.clock.runFor(1200)
-    await status.getByRole('status').getByText('Explored 4 files').waitFor()
+    // The spinner is decorative, so each status is named by its text alone.
+    assert.deepEqual(await status.getByRole('status').allInnerTexts(), ['Compacting conversation', 'Running tests'])
+    assert.equal(await status.locator('[role="status"] [role="status"], [aria-label="Loading"]').count(), 0)
 
+    // apps/docs/app/content/components/conversation.test.ts checks where the link leads on its docs page.
     let links = example(page, 'marker-links-and-buttons')
-    let steps = links.getByRole('list')
-    assert.equal(await steps.isHidden(), true)
-    await links.getByRole('button', { name: 'Show the 3 steps' }).click()
-    assert.equal(await steps.isVisible(), true)
-    assert.equal(await links.getByRole('button', { name: 'Hide the 3 steps' }).getAttribute('aria-expanded'), 'true')
+    await focusWithKeyboard(page, links.getByRole('button', { name: 'Revert this change' }))
+    await page.keyboard.press('Enter')
+    await page.locator('[data-slot="toast"]').getByText('You clicked the revert button').waitFor()
   })
 
   it('copy a message and confirm it, toggle feedback per message, and retry a failed send', async (t) => {
     let { page } = await open(t, { clock: true })
     let actions = example(page, 'message-actions')
 
-    await actions.getByRole('button', { name: 'Copy reply' }).click()
+    await actions.getByRole('button', { name: 'Copy' }).click()
     await actions.getByRole('button', { name: 'Copied' }).waitFor()
     assert.deepEqual(await page.evaluate(() => (window as any).clipboardWrites), [
-      'The install failure comes from the workspace package. I can open the log line or retry the deployment.',
+      'The install failure is coming from the workspace package.',
     ])
+    await page.clock.runFor(2000)
+    await actions.getByRole('button', { name: 'Copy', exact: true }).waitFor()
 
-    let good = actions.getByRole('button', { name: 'Good response' })
-    let bad = actions.getByRole('button', { name: 'Bad response' })
+    let good = actions.getByRole('button', { name: 'Like', exact: true })
+    let bad = actions.getByRole('button', { name: 'Dislike' })
     await good.click()
     assert.deepEqual(
       [await good.getAttribute('aria-pressed'), await bad.getAttribute('aria-pressed')],
@@ -470,7 +501,7 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
       ['false', 'true'],
     )
     // Another instance of the same example keeps its own state.
-    let other = page.locator('[data-theme="dark"]').getByRole('button', { name: 'Bad response' })
+    let other = page.locator('[data-theme="dark"]').getByRole('button', { name: 'Dislike' })
     assert.equal(await other.getAttribute('aria-pressed'), 'false')
 
     let delivery = actions.getByRole('status').filter({ hasText: /send|Sending|Delivered/ })
@@ -485,7 +516,7 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     let { page } = await open(t, { clipboard: 'reject' })
     let actions = example(page, 'message-actions')
 
-    await actions.getByRole('button', { name: 'Copy message' }).click()
+    await actions.getByRole('button', { name: 'Copy' }).click()
     await actions.getByRole('button', { name: "Couldn't copy" }).waitFor()
     await actions.getByRole('status').getByText("Couldn't copy").waitFor()
   })

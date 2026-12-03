@@ -9,6 +9,7 @@ import type { ImportMapData } from 'remix/component/server'
 
 import {
   AttachmentComposer,
+  AttachmentDemo,
   AttachmentContentOnly,
   AttachmentFiles,
   AttachmentImagePicker,
@@ -23,17 +24,21 @@ import {
 } from '../../../registry/examples/attachment-example.tsx'
 import {
   BubbleAlignment,
+  BubbleDemo,
   BubbleGrouped,
   BubbleLinksAndButtons,
+  BubblePopover,
   BubbleReactionButtons,
   BubbleRtl,
   BubbleShowMore,
   BubbleSizes,
+  BubbleTooltip,
   BubbleVariants,
   BubbleWithReactions,
 } from '../../../registry/examples/bubble-example.tsx'
 import {
   MarkerBorder,
+  MarkerDemo,
   MarkerLinksAndButtons,
   MarkerRtl,
   MarkerSeparator,
@@ -46,6 +51,7 @@ import {
   MessageActions,
   MessageAttachment,
   MessageDefault,
+  MessageDemo,
   MessageGroupChat,
   MessageGroupExample,
   MessageHeaderFooter,
@@ -54,6 +60,7 @@ import {
   MessageUntrusted,
   MessageWithAvatar,
 } from '../../../registry/examples/message-example.tsx'
+import { Toaster } from '../../../registry/ui/sonner.tsx'
 
 interface ScriptEntry {
   href: string
@@ -208,6 +215,7 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
     return (
       <div data-theme={theme} mix={themePanelStyles}>
         <h3>{theme === 'light' ? 'Light' : 'Dark'}</h3>
+        <MessageDemo />
         <MessageHeaderFooter />
         <MessageActions />
         <BubbleVariants />
@@ -241,6 +249,9 @@ export function ConversationExamples(handle: Handle<{ stylesheets: string[]; scr
           description="Files and images with their details, states and actions."
         >
           <div mix={gridStyles}>
+            <Example id="attachment-demo" title="Demo">
+              <AttachmentDemo />
+            </Example>
             <Example id="attachment-files" title="Files" description="Remove moves focus to the next file.">
               <AttachmentFiles />
             </Example>
@@ -260,7 +271,11 @@ export function ConversationExamples(handle: Handle<{ stylesheets: string[]; scr
             <Example id="attachment-states-vertical" title="States, vertical" wide>
               <AttachmentStates orientation="vertical" />
             </Example>
-            <Example id="attachment-images" title="Images" description="A failed image shows its icon instead.">
+            <Example
+              id="attachment-images"
+              title="Images"
+              description="Each card opens its image in a dialog; Remove stays its own control."
+            >
               <AttachmentImages />
             </Example>
             <Example id="attachment-image-picker" title="Replace an image">
@@ -299,6 +314,9 @@ export function ConversationExamples(handle: Handle<{ stylesheets: string[]; scr
 
         <Section id="bubble" title="Bubble" description="Message surfaces, alignment, groups and reactions.">
           <div mix={gridStyles}>
+            <Example id="bubble-demo" title="Demo">
+              <BubbleDemo />
+            </Example>
             <Example id="bubble-variants" title="Variants">
               <BubbleVariants />
             </Example>
@@ -323,15 +341,24 @@ export function ConversationExamples(handle: Handle<{ stylesheets: string[]; scr
             <Example id="bubble-show-more" title="Show more">
               <BubbleShowMore />
             </Example>
+            <Example id="bubble-tooltip" title="Tooltip">
+              <BubbleTooltip />
+            </Example>
+            <Example id="bubble-popover" title="Popover">
+              <BubblePopover />
+            </Example>
           </div>
         </Section>
 
         <Section id="marker" title="Marker" description="Status lines, notes and labelled dividers.">
           <div mix={gridStyles}>
+            <Example id="marker-demo" title="Demo">
+              <MarkerDemo />
+            </Example>
             <Example id="marker-variants" title="Variants">
               <MarkerVariants />
             </Example>
-            <Example id="marker-status" title="Status" description="Announces each step.">
+            <Example id="marker-status" title="Status" description="Announces its text when it changes.">
               <MarkerStatus />
             </Example>
             <Example id="marker-shimmer" title="Shimmer" description="Still for reduced motion.">
@@ -354,6 +381,9 @@ export function ConversationExamples(handle: Handle<{ stylesheets: string[]; scr
 
         <Section id="message" title="Message" description="Rows with avatars, headers, footers and actions.">
           <div mix={gridStyles}>
+            <Example id="message-demo" title="Demo">
+              <MessageDemo />
+            </Example>
             <Example id="message-default" title="Message">
               <MessageDefault />
             </Example>
@@ -412,6 +442,7 @@ export function ConversationExamples(handle: Handle<{ stylesheets: string[]; scr
           </div>
         </Section>
       </main>
+      <Toaster />
     </Document>
   )
 }
