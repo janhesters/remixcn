@@ -29,16 +29,18 @@ let built: Promise<void> | undefined
  * up to eight times for one file, which kept WebKit's e2e step past its limit
  * on a slow CI runner (#168). The files of one test run share one build in the
  * run's folder, which test/setup.ts names (#219); a file run without it builds
- * its own and removes it when its process exits. The build gets three minutes,
+ * its own and removes it when its process exits. The build gets five minutes,
  * and a file that waits for another's build waits as long: it shares the
  * runner's four cores with the lane's other files, and there a build missed a
  * one-minute deadline (#193), and a build of 72 seconds on a busy machine kept
- * a waiting file past two minutes (#219). Each file logs how long it built or
+ * a waiting file past two minutes (#219). A build that took about two minutes
+ * in WebKit's e2e shard 2/3 took over three on a runner that ran every file of
+ * that shard 1.6 times slower (#214). Each file logs how long it built or
  * waited for the build as `[site-setup]` lines, since the runner's file times
  * leave out its hooks (#366).
  */
 export function useSiteBuild() {
-  beforeAll(() => (built ??= prepareSite()), { timeout: 180_000 })
+  beforeAll(() => (built ??= prepareSite()), { timeout: 300_000 })
 }
 
 async function prepareSite() {

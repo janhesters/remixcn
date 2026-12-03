@@ -7,7 +7,8 @@
 // server, through the registry URL a project names in components.json. The site
 // is a copy of the run's shared build, which apps/docs/build.test.ts reads too:
 // a build of its own beside that one kept this setup past its three minutes on
-// CI's four cores (#328). The site lane runs build:site's command itself.
+// CI's four cores (#328), and on a slow runner the shared build alone took
+// longer (#214). The site lane runs build:site's command itself.
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import * as http from 'node:http'
 import type { AddressInfo } from 'node:net'
@@ -53,12 +54,16 @@ const source: { homepage: string; items: SourceItem[] } = JSON.parse(readFileSyn
 const remix = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).devDependencies.remix
 
 /**
- * The setup's limit, three minutes (#328). The setup stops itself there and
- * releases its fixture, since the runner skips the after hooks of a suite whose
- * setup failed or ran out of time; the hook's own limit leaves it room to.
+ * The setup's limit, four minutes. Three kept a build of its own (#328), but
+ * main's shared build took up to 167 seconds of them, and 183 on a slow runner
+ * (#214); four stay inside the server lane's six-minute deadline in CI with
+ * room for the files that read the build after it. The setup stops itself
+ * there and releases its fixture, since the runner skips the after hooks of a
+ * suite whose setup failed or ran out of time; the hook's own limit leaves it
+ * room to.
  * REMIXCN_PAGES_SETUP_MS shortens it, for test/pages-registry-setup.test.ts only.
  */
-const setupLimit = Number(process.env.REMIXCN_PAGES_SETUP_MS) || 180_000
+const setupLimit = Number(process.env.REMIXCN_PAGES_SETUP_MS) || 240_000
 const releaseRoom = 10_000
 
 describe('the Pages artifact', () => {

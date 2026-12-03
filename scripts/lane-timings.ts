@@ -45,7 +45,16 @@ const siteShard = "the passing runs of #366's WebKit assignment alone, until 20 
  *
  * WebKit's shards got other files in #366, which runs every file that shares the
  * site build in shard 1/3. So their steps come from runs of those files alone:
- * run 47099630460 of #370 at 5307de2, where each of them passed.
+ * run 47099630460 of #370 at 5307de2, where each of them passed, and main's
+ * runs 47114659652, 47118944654, 47123211941 and 47126071717, from a608d8f to
+ * b91846a, which ran the same files in each shard. Shard 1/3 took up to 414
+ * seconds there, past the 385 that one step allowed, and ran out of its seven
+ * minutes on #214 (run 47127798753). #264 then added
+ * `test/site-canvas.test.e2e.ts`, which shares the site build, to shard 1/3,
+ * and moved three short files to the others. On main's run 47134252597 shard 1/3
+ * ran out of its seven minutes with five of its 13 files left, which took about
+ * three minutes side by side before. Until passing runs measure those files,
+ * these steps stand for them.
  */
 export const laneSteps: Record<string, StepSamples> = {
   format: { seconds: [14, 13, 19, 14, 15, 14, 14, 15, 15, 15, 20, 14, 15] },
@@ -69,7 +78,7 @@ export const laneSteps: Record<string, StepSamples> = {
   'e2e (firefox, shard 1/3)': { seconds: [342, 396, 288], estimate: newShards },
   'e2e (firefox, shard 2/3)': { seconds: [322, 308, 262], estimate: newShards },
   'e2e (firefox, shard 3/3)': { seconds: [243, 313, 237], estimate: newShards },
-  'e2e (webkit, shard 1/3)': { seconds: [257], estimate: siteShard },
-  'e2e (webkit, shard 2/3)': { seconds: [229], estimate: siteShard },
-  'e2e (webkit, shard 3/3)': { seconds: [271], estimate: siteShard },
+  'e2e (webkit, shard 1/3)': { seconds: [257, 265, 410, 285, 414], estimate: siteShard },
+  'e2e (webkit, shard 2/3)': { seconds: [229, 249, 236, 291, 191], estimate: siteShard },
+  'e2e (webkit, shard 3/3)': { seconds: [271, 231, 343, 304, 359], estimate: siteShard },
 }
