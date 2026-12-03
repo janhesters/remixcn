@@ -1,0 +1,16 @@
+# attachment: scripted steps
+
+Captured 2026-12-03T17:09:27.259Z with Chromium 156.0.8078.4, headless, by `node docs/component-parity/steps-254.ts attachment`. [steps.json](steps.json) holds every outcome.
+
+- shadcn: https://ui.shadcn.com/docs/components/base/attachment, deployment `dpl_FzaGdjxhdgDsTJ1CBcwht5vVXz84`
+- RemixCN: http://localhost:4472/docs/components/attachment/, 3d39a458
+
+Each example runs on a fresh page in both sites, its steps in order. Outcomes are read once the step settles, at 1280×800 in the light theme; the pairs show every size and theme. "Same" compares focus, what is open, toasts, statuses, the target's state, the URL fragment, the selected tab, each transcript's first visible row and whether it sits at its end, and which properties a new row animates. Pixel offsets and an entrance's first frame and timing are listed but not compared.
+
+| Example | Step | Same | shadcn | RemixCN | Pairs |
+| --- | --- | --- | --- | --- | --- |
+| Image | Enter on Open workspace.png | no | focus on a "Open workspace.png"; opened a tab at https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80; aria-label=Open workspace.png | focus on button "Close"; open: dialog-content "workspace.png"; aria-expanded=true aria-label=Open workspace.png | [desktop-light](steps/image-1-desktop-light.webp), [desktop-dark](steps/image-1-desktop-dark.webp), [mobile-light](steps/image-1-mobile-light.webp), [mobile-dark](steps/image-1-mobile-dark.webp) |
+| Image | Escape | no | focus on a "Open workspace.png"; aria-label=Open workspace.png | focus on button "Open workspace.png"; aria-expanded=false aria-label=Open workspace.png | [desktop-light](steps/image-2-desktop-light.webp), [desktop-dark](steps/image-2-desktop-dark.webp), [mobile-light](steps/image-2-mobile-light.webp), [mobile-dark](steps/image-2-mobile-dark.webp) |
+| Group | Enter on Remove workspace.png | no | focus on button "Remove workspace.png"; aria-label=Remove workspace.png | focus on button "Remove customers.csv" | [desktop-light](steps/group-1-desktop-light.webp), [desktop-dark](steps/group-1-desktop-dark.webp), [mobile-light](steps/group-1-mobile-light.webp), [mobile-dark](steps/group-1-mobile-dark.webp) |
+| Trigger | Enter on Preview research-summary.pdf | no | focus on button "Close" (outside the example); open: dialog "research-summary.pdf"; aria-expanded=true aria-label=Preview research-summary.pdf | focus on button "Close"; open: dialog-content "research-summary.pdf"; aria-expanded=true aria-label=Preview research-summary.pdf | [desktop-light](steps/trigger-1-desktop-light.webp), [desktop-dark](steps/trigger-1-desktop-dark.webp), [mobile-light](steps/trigger-1-mobile-light.webp), [mobile-dark](steps/trigger-1-mobile-dark.webp) |
+| Trigger | Escape | yes | focus on button "Preview research-summary.pdf"; aria-expanded=false aria-label=Preview research-summary.pdf | focus on button "Preview research-summary.pdf"; aria-expanded=false aria-label=Preview research-summary.pdf | [desktop-light](steps/trigger-2-desktop-light.webp), [desktop-dark](steps/trigger-2-desktop-dark.webp), [mobile-light](steps/trigger-2-mobile-light.webp), [mobile-dark](steps/trigger-2-mobile-dark.webp) |
