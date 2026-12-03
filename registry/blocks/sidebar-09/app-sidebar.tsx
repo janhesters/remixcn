@@ -160,14 +160,21 @@ const wide = '@media (width >= 48rem)'
 const styles = {
   // The two sidebars sit side by side inside the outer one, which clips the second while it's collapsed to icons.
   pair: css({ display: 'flex', flex: '1 1 auto', minHeight: 0, overflow: 'hidden' }),
+  // Wide, the first sidebar is a column as wide as an icon. In the narrow sheet it fills the sheet, with its labels,
+  // as shadcn's does.
   icons: css({
-    '--sidebar-width': 'calc(var(--sidebar-width-icon) + 1px)',
-    flexShrink: 0,
+    '--sidebar-width': 'auto',
+    flex: '1 1 auto',
     borderInlineEnd: '1px solid var(--sidebar-border)',
+    [wide]: { '--sidebar-width': 'calc(var(--sidebar-width-icon) + 1px)', flex: '0 0 auto', maxWidth: 'none' },
   }),
   // The column is as wide as an icon, so its rows are squares that clip their labels, as when a sidebar collapses to icons.
-  logo: css({ width: space(8), height: space(8), minHeight: 0, padding: 0, whiteSpace: 'nowrap' }),
-  folder: css({ width: space(8), height: space(8), minHeight: 0, padding: space(2), whiteSpace: 'nowrap' }),
+  logo: css({ [wide]: { width: space(8), height: space(8), minHeight: 0, padding: 0, whiteSpace: 'nowrap' } }),
+  folders: css({ paddingInline: space(1.5), [wide]: { paddingInline: 0 } }),
+  folder: css({
+    paddingInline: space(2.5),
+    [wide]: { width: space(8), height: space(8), minHeight: 0, padding: space(2), whiteSpace: 'nowrap' },
+  }),
   mark: css({
     display: 'flex',
     flexShrink: 0,
@@ -189,13 +196,26 @@ const styles = {
     lineHeight: 1.25,
     '& > span': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
     '& > span:first-child': { fontWeight: 500 },
-    '& > span:last-child': { fontSize: 'var(--text-xs)' },
+    // shadcn's text-xs keeps its own 16px line under the row's leading-tight.
+    '& > span:last-child': { fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' },
   }),
-  list: css({ display: 'none', flex: '1 1 0', minWidth: 0, [wide]: { display: 'flex' } }),
+  // It keeps its width while the sidebar collapses, so the outer one clips it rather than squeezing its text.
+  list: css({
+    display: 'none',
+    flex: '1 1 0',
+    minWidth: 'calc(var(--sidebar-width) - var(--sidebar-width-icon) - 2px)',
+    [wide]: { display: 'flex' },
+  }),
   listHeader: css({ gap: space(3.5), padding: space(4), borderBottom: '1px solid var(--sidebar-border)' }),
   titleRow: css({ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }),
   title: css({ margin: 0, color: 'var(--foreground)', fontSize: 'var(--text-base)', fontWeight: 500 }),
-  unreads: css({ display: 'flex', alignItems: 'center', gap: space(2), fontSize: 'var(--text-sm)' }),
+  unreads: css({
+    display: 'flex',
+    alignItems: 'center',
+    gap: space(2),
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+  }),
   mails: css({ paddingInline: 0 }),
   mail: css({
     display: 'flex',
@@ -213,13 +233,15 @@ const styles = {
     '&:hover': { backgroundColor: 'var(--sidebar-accent)', color: 'var(--sidebar-accent-foreground)' },
   }),
   from: css({ display: 'flex', alignItems: 'center', gap: space(2), width: '100%' }),
-  date: css({ marginInlineStart: 'auto', fontSize: 'var(--text-xs)' }),
+  date: css({ marginInlineStart: 'auto', fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' }),
   subject: css({ fontWeight: 500 }),
   teaser: css({
     display: '-webkit-box',
-    width: '100%',
+    width: '16.25rem',
+    maxWidth: '100%',
     overflow: 'hidden',
     fontSize: 'var(--text-xs)',
+    lineHeight: 'var(--text-xs--line-height)',
     whiteSpace: 'break-spaces',
     WebkitBoxOrient: 'vertical',
     WebkitLineClamp: 2,
@@ -266,7 +288,7 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
             </SidebarHeader>
             <SidebarContent>
               <SidebarGroup>
-                <SidebarGroupContent>
+                <SidebarGroupContent mix={styles.folders}>
                   <SidebarMenu aria-label="Folders">
                     {data.folders.map((folder) => (
                       <SidebarMenuItem key={folder.title}>
@@ -302,7 +324,8 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
             </SidebarFooter>
           </Sidebar>
 
-          <Sidebar collapsible="none" mix={styles.list}>
+          {/* Collapsed, the messages are out of view, so Tab skips them rather than scrolling them into the column of icons. */}
+          <Sidebar collapsible="none" inert={sidebar.state === 'collapsed' ? true : undefined} mix={styles.list}>
             <SidebarHeader mix={styles.listHeader}>
               <div mix={styles.titleRow}>
                 <h2 id="mail-folder" mix={styles.title}>

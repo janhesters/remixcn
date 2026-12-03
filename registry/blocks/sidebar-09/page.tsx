@@ -53,7 +53,7 @@ const rows = Array.from({ length: 24 }, (_, index) => index)
 /** Sidebar 09: collapsible nested sidebars. */
 export const Page = clientEntry(import.meta.url, function Page() {
   return () => (
-    <SidebarProvider style={{ '--sidebar-width': '22rem' }}>
+    <SidebarProvider style={{ '--sidebar-width': '21.875rem' }}>
       <AppSidebar />
       <SidebarInset>
         <header mix={styles.header}>

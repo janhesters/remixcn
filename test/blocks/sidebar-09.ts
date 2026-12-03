@@ -24,5 +24,39 @@ export default {
         assert.ok((await inbox.count()) > 0)
       },
     },
+    {
+      title:
+        "lays out Sidebar 09 as shadcn's does: its two columns, the messages a collapse clips, and the folders' rows in the sheet",
+      async run(t, { open, sidebar, trigger, waitForFocus }) {
+        let page = await open(t, '/sidebar-09')
+        let columns = `${sidebar} ${sidebar}`
+        let mail = page.getByRole('region', { name: 'Inbox' }).getByRole('link').first()
+        assert.equal((await page.locator(`${sidebar}[data-state]`).first().boundingBox())!.width, 350)
+        assert.deepEqual(
+          await page.locator(columns).evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().width)),
+          [49, 300],
+        )
+        assert.equal((await mail.boundingBox())!.height, 116)
+
+        await trigger(page).click()
+        await page.waitForFunction(() => document.querySelector('[data-state="collapsed"]'))
+        let messages = page.locator(columns).nth(1)
+        assert.equal((await messages.boundingBox())!.width, 300)
+        assert.equal(await messages.getAttribute('inert'), '')
+        await page.getByRole('button', { name: 'AM Alex Morgan alex@example.com' }).focus()
+        await page.keyboard.press('Tab')
+        await waitForFocus(trigger(page))
+
+        await page.setViewportSize({ width: 390, height: 720 })
+        await trigger(page).click()
+        let sheet = page.getByRole('dialog')
+        await sheet.waitFor()
+        let inbox = sheet.getByRole('button', { name: 'Inbox' })
+        assert.deepEqual(await inbox.evaluate((node) => [node.clientWidth, node.clientHeight]), [258, 32])
+        assert.ok(await sheet.getByText('Acme Inc').isVisible())
+        let account = sheet.getByRole('button', { name: 'AM Alex Morgan alex@example.com' })
+        assert.ok(await account.getByText('alex@example.com').isVisible())
+      },
+    },
   ],
 } satisfies SidebarBlockTests
