@@ -26,14 +26,16 @@ import { disabledState, focusRing, mergeStyles, mirrorInRtl, transition } from '
 
 // A button that opens a menu: actions, such as Edit and Delete, options that
 // turn on and off, such as the columns a table shows, and choices of which
-// one is chosen, such as a theme picker with Light, Dark and System. A click,
-// Enter, Space or an arrow key on the trigger opens it; the arrow keys, Home,
-// End and typed letters move between its items; Enter, Space or a click
-// activates one. An action, a choice and Escape close it and return focus to
-// the trigger, an option keeps it open, a press elsewhere closes it, and Tab
-// closes it and moves on from the trigger. A submenu opens on hover, a click,
-// Enter, Space and the arrow key that points at it, and the opposite arrow
-// closes it.
+// one is chosen, such as a theme picker with Light, Dark and System. A mouse
+// press, a tap, Enter, Space or an arrow key on the trigger opens it; the
+// arrow keys, Home, End and typed letters move between its items; Enter,
+// Space or a click activates one, and so does letting go of the press that
+// opened the menu over an item. A press let go elsewhere closes it, and a
+// quick click leaves it open. An action, a choice and Escape close it and
+// return focus to the trigger, an option keeps it open, a press elsewhere
+// closes it, and Tab closes it and moves on from the trigger. A submenu
+// opens on hover, a click, Enter, Space and the arrow key that points at it,
+// and the opposite arrow closes it.
 //
 // The menu is a native popover in the top layer, above everything and outside
 // any box that clips its overflow. Until the browser runs it, and on a page
@@ -231,6 +233,14 @@ export interface MenuApi extends MenuController {
   attachContent(element: HTMLElement, signal: AbortSignal): void
   /** Takes an id the trigger or content renders, for one the menu's render couldn't see. */
   adoptId(part: 'trigger' | 'content', id: string): void
+  /**
+   * Follows the mouse press that just opened the menu, or moved it, until it
+   * ends. Released over an item after the pointer moved or rested, it
+   * activates the item; released elsewhere, outside the menu and `keep`, it
+   * closes the menu. A quick press that stays put changes nothing. The menu
+   * closing, its removal and a canceled pointer end it.
+   */
+  trackPress(press: PointerEvent, keep: () => Element | null): void
 }
 
 const itemSelector = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]'
@@ -240,6 +250,50 @@ function getItems(content: Element | null): HTMLElement[] {
   if (!content) return []
   return [...content.querySelectorAll<HTMLElement>(itemSelector)].filter(
     (item) => item.closest('[role="menu"]') === content && isFocusableItem(item) && !isDisabledItem(item),
+  )
+}
+
+// A press released this far from where it began, or this long after, chose where it ended, as in Select.
+const pressSlop = 4
+const pressHold = 300
+
+/** Whether `event` happened inside the box of `element`, which may be inert and so not its target. */
+function withinBox(element: Element | null, event: MouseEvent) {
+  if (!element) return false
+  let rect = element.getBoundingClientRect()
+  return (
+    event.clientX >= rect.left &&
+    event.clientX <= rect.right &&
+    event.clientY >= rect.top &&
+    event.clientY <= rect.bottom
+  )
+}
+
+/**
+ * Runs an item the pointer was released over through its own click, so its
+ * choice, link, callbacks and closing happen as on any click. The browser
+ * sends its own click to where the press began and ended together, not to
+ * the item.
+ */
+function activateItem(item: HTMLElement, release: PointerEvent) {
+  item.focus({ preventScroll: true, focusVisible: false })
+  let { clientX, clientY, screenX, screenY, ctrlKey, shiftKey, altKey, metaKey } = release
+  item.dispatchEvent(
+    new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      view: item.ownerDocument.defaultView,
+      detail: 1,
+      clientX,
+      clientY,
+      screenX,
+      screenY,
+      ctrlKey,
+      shiftKey,
+      altKey,
+      metaKey,
+    }),
   )
 }
 
@@ -309,6 +363,31 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
   // Counts open and close requests, so an answer that comes late belongs to the latest one only.
   let requests = 0
   let wanted = () => (handle.props.open ?? uncontrolledOpen) && !refused
+  // The mouse press that opened the menu, while it lasts.
+  let press: AbortController | null = null
+  let endPress = () => {
+    press?.abort()
+    press = null
+  }
+
+  /** Activates the item a press ended on, or closes the menu when it ended elsewhere. */
+  function release(down: PointerEvent, up: PointerEvent, keep: () => Element | null) {
+    if (up.button !== down.button || !api.open) return
+    let moved = Math.hypot(up.clientX - down.clientX, up.clientY - down.clientY) > pressSlop
+    // Timed by the events' own time stamps: a busy page handles the release late.
+    if (!moved && up.timeStamp - down.timeStamp < pressHold) return
+    let content = api.content
+    let target = up.target instanceof Element ? up.target : null
+    if (content && target && content.contains(target)) {
+      // Submenus sit inside their menu's content. A submenu's trigger, a disabled item, a label or the gap keep it open.
+      let item = target.closest<HTMLElement>(itemSelector)
+      if (item && content.contains(item) && !isDisabledItem(item) && !triggerMenus.has(item)) activateItem(item, up)
+      return
+    }
+    let kept = keep()
+    if (kept && (kept.contains(target) || withinBox(kept, up))) return
+    api.setOpen(false, 'outside-press', { cause: up })
+  }
 
   /** Tells the content's listeners and the owner about a change, and returns whether they let it happen. */
   function notify(open: boolean, reason: DropdownMenuOpenChangeReason, cause?: Event, { always = false } = {}) {
@@ -447,10 +526,48 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
       found[part] = value
       update()
     },
+    trackPress(down, keep) {
+      endPress()
+      let target = down.target instanceof Node ? down.target : null
+      let document = (target instanceof Document ? target : target?.ownerDocument) ?? api.trigger?.ownerDocument
+      if (handle.signal.aborted || !document) return
+      let controller = new AbortController()
+      press = controller
+      let end = () => {
+        controller.abort()
+        if (press === controller) press = null
+      }
+      let options = { capture: true, signal: controller.signal }
+      let ours = (event: PointerEvent) => event.pointerId === down.pointerId
+      let held = down.button === 2 ? 2 : 1
+      document.addEventListener(
+        'pointerup',
+        (up) => {
+          if (!ours(up)) return
+          end()
+          release(down, up, keep)
+        },
+        options,
+      )
+      document.addEventListener('pointercancel', (event) => ours(event) && end(), options)
+      // The press selects no text and drags nothing, such as a link trigger, on its way to an item.
+      let hold = (event: Event) => event.preventDefault()
+      document.addEventListener('selectstart', hold, options)
+      document.addEventListener('dragstart', hold, options)
+      // A release outside the window never arrives here; the next move without the button ends the press.
+      document.addEventListener(
+        'pointermove',
+        (event) => {
+          if (ours(event) && (event.buttons & held) === 0) end()
+        },
+        options,
+      )
+    },
   }
   handle.context.set(api)
   // A menu that leaves while open tells its group it closed.
   handle.signal.addEventListener('abort', () => {
+    endPress()
     if (notified) api.group?.closed(api)
   })
 
@@ -490,6 +607,8 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
     if (api.open !== notified) {
       notified = api.open
       let now = api.open
+      // A press outlives no menu: one that opens again, such as from the keys, isn't its.
+      if (!now) endPress()
       handle.queueTask(() => (now ? api.group?.opened(api) : api.group?.closed(api)))
     }
     return handle.props.children
@@ -535,6 +654,33 @@ const triggerMixin = createMixin<HTMLElement>((handle, type) => {
 
   // Whether the pointer opened the menu by moving onto the trigger, as in a menubar with another menu open.
   let openedByHover = false
+  // Whether a mouse press already opened or closed the menu, so the click that ends it doesn't again.
+  let pressed = false
+
+  /** Opens the menu on a mouse press, before the release, so the press can go on to an item. */
+  function onPointerDown(api: MenuApi, event: PointerEvent) {
+    pressed = false
+    let trigger = event.currentTarget as HTMLElement
+    if (event.pointerType === 'touch' || event.button !== 0 || event.defaultPrevented || !api.running) return
+    if (api.disabled || isTriggerDisabled(trigger)) return
+    pressed = true
+    let document = trigger.ownerDocument
+    // The click that ends this press comes in the same task as its release.
+    document.addEventListener('pointerup', () => document.defaultView?.setTimeout(() => (pressed = false)), {
+      capture: true,
+      once: true,
+    })
+    // Unlike Select's, the press stays the browser's: its mousedown focuses the trigger as a mouse does, so the
+    // items the press passes draw no keyboard ring.
+    // A menu that opened as the pointer moved onto its trigger stays open, and the press goes on into it.
+    if (api.open && !openedByHover) {
+      api.setOpen(false, 'trigger-press', { cause: event })
+      return
+    }
+    openedByHover = false
+    if (!api.open && !api.setOpen(true, 'trigger-press', { cause: event, focus: 'menu' })) return
+    api.trackPress(event, () => api.trigger)
+  }
 
   return (hostProps: { id?: string }) => {
     let api = useMenu(handle, 'dropdownMenuTrigger()')
@@ -556,7 +702,13 @@ const triggerMixin = createMixin<HTMLElement>((handle, type) => {
         {...(api.disabled ? (native ? { disabled: true } : { 'aria-disabled': 'true' }) : {})}
         mix={[
           ref((node, signal) => api.attachTrigger(node, signal)),
+          on('pointerdown', (event) => onPointerDown(api, event)),
           on('click', (event) => {
+            // Enter and Space click without a pointer, and never end a press.
+            if (pressed && event.detail !== 0) {
+              pressed = false
+              return
+            }
             if (event.defaultPrevented || blocked(event)) return
             // The click that follows the pointer onto a trigger that opened on the way keeps its menu open.
             if (api.open && openedByHover && event.detail !== 0) {
@@ -713,7 +865,8 @@ const pointerFocus = createMixin<HTMLElement>((handle) => () => (
         if (event.pointerType === 'touch') return
         let item = ownItem(event.currentTarget as HTMLElement, event.target)
         if (!item || isDisabledItem(item) || item.ownerDocument.activeElement === item) return
-        item.focus({ preventScroll: true })
+        // A press held on its way to an item is the mouse's, which draws no keyboard ring.
+        item.focus({ preventScroll: true, focusVisible: event.buttons === 0 ? undefined : false })
       }),
       on('pointerout', (event) => {
         if (event.pointerType === 'touch') return

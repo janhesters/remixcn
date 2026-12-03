@@ -1174,3 +1174,140 @@ describe('DropdownMenu submenus, groups and links', () => {
     assert.equal(focused(), 'Invoice 3', 'the keys still work')
   })
 })
+
+/** A mouse pointer event of the press `pointerdown` began, at the center of `element` unless `at` says otherwise. */
+function mouse(type: string, element: Element, init: PointerEventInit = {}) {
+  let event = new PointerEvent(type, {
+    bubbles: true,
+    cancelable: true,
+    composed: true,
+    pointerId: 1,
+    isPrimary: true,
+    pointerType: 'mouse',
+    buttons: type === 'pointerup' || type === 'pointercancel' ? 0 : 1,
+    ...center(element),
+    ...init,
+  })
+  element.dispatchEvent(event)
+  return event
+}
+
+describe('Dropdown Menu on a mouse press', () => {
+  it('opens before the press ends, and runs the item the press ends on once', async (t) => {
+    let log: string[] = []
+    let { container } = mount(t, <Actions log={log} />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    mouse('pointerdown', trigger)
+    let select = new Event('selectstart', { bubbles: true, cancelable: true })
+    document.body.dispatchEvent(select)
+    assert.equal(select.defaultPrevented, true, 'the press selects no text on its way')
+    await settle()
+    assert.equal(isOpen(content), true, 'open while the button is still down')
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true')
+    assert.equal(document.activeElement, content)
+
+    let edit = menuItem(content, 'Edit')
+    mouse('pointermove', edit)
+    assert.equal(focused(), 'Edit', 'the item under the held pointer takes focus')
+    mouse('pointerup', edit)
+    await settle()
+    assert.deepEqual(log, ['Edit'])
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it('stays open after a quick click, and closes without a choice when the press ends outside', async (t) => {
+    let log: string[] = []
+    let { container } = mount(t, <Actions log={log} />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    press(trigger)
+    await settle()
+    assert.equal(isOpen(content), true, 'the click that ends a quick press keeps it open')
+    press(trigger)
+    await settle()
+    assert.equal(isOpen(content), false, 'a press on the trigger of an open menu closes it')
+
+    mouse('pointerdown', trigger)
+    await settle()
+    mouse('pointerup', document.body, { clientX: 700, clientY: 500 })
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.deepEqual(log, [])
+
+    mouse('pointerdown', trigger)
+    await settle()
+    mouse('pointerup', menuItem(content, 'Delete'))
+    await settle()
+    assert.deepEqual(log, ['Delete'], 'a later press chooses as the first did')
+  })
+
+  it('runs nothing for a canceled press or one the menu closed under, and chooses again afterwards', async (t) => {
+    let log: string[] = []
+    let { container } = mount(t, <Actions log={log} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let edit = () => menuItem(content, 'Edit')
+
+    mouse('pointerdown', trigger)
+    await settle()
+    mouse('pointercancel', trigger)
+    mouse('pointerup', edit())
+    await settle()
+    assert.deepEqual(log, [])
+    assert.equal(isOpen(content), true, 'a canceled press leaves the menu as it was')
+    key('Escape')
+    await settle()
+    assert.equal(isOpen(content), false)
+
+    mouse('pointerdown', trigger)
+    await settle()
+    key('Escape')
+    await settle()
+    key('ArrowDown', trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    mouse('pointerup', edit())
+    await settle()
+    assert.deepEqual(log, [], 'the press ended when Escape closed its menu')
+    key('Escape')
+    await settle()
+
+    // A press released outside the window never sends its release; a move without the button ends it.
+    mouse('pointerdown', trigger)
+    await settle()
+    mouse('pointermove', document.body, { clientX: 700, clientY: 500, buttons: 0 })
+    mouse('pointerup', edit())
+    await settle()
+    assert.deepEqual(log, [])
+    assert.equal(isOpen(content), true)
+    key('Escape')
+    await settle()
+
+    mouse('pointerdown', trigger)
+    await settle()
+    mouse('pointerup', edit())
+    await settle()
+    assert.deepEqual(log, ['Edit'])
+    assert.equal(isOpen(content), false)
+  })
+
+  it('leaves a touch to the tap, which opens the menu on its click', async (t) => {
+    let log: string[] = []
+    let { container } = mount(t, <Actions log={log} />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    let down = mouse('pointerdown', trigger, { pointerType: 'touch' })
+    assert.equal(down.defaultPrevented, false)
+    await settle()
+    assert.equal(isOpen(content), false)
+    mouse('pointerup', trigger, { pointerType: 'touch' })
+    trigger.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, ...center(trigger) }))
+    await settle()
+    assert.equal(isOpen(content), true)
+  })
+})

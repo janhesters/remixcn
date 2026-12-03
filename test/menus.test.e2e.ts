@@ -128,6 +128,45 @@ async function holdScripts(t: TestContext) {
   }
 }
 
+/** Records the activations of menu items: each click whose target is an item inside a menu. */
+async function countItemClicks(page: Page) {
+  await page.evaluate(() => {
+    let clicks: string[] = []
+    Object.assign(window, { itemClicks: clicks })
+    document.addEventListener(
+      'click',
+      (event) => {
+        let item = event.target instanceof Element ? event.target.closest('[role^="menuitem"]') : null
+        if (item?.closest('[role="menu"]')) clicks.push(item.textContent?.trim() ?? '')
+      },
+      true,
+    )
+  })
+}
+
+function itemClicks(page: Page) {
+  return page.evaluate(() => (window as unknown as { itemClicks: string[] }).itemClicks)
+}
+
+async function middle(locator: ReturnType<Page['locator']>) {
+  let found = await locator.boundingBox()
+  assert.ok(found, 'not shown')
+  return { x: found.x + found.width / 2, y: found.y + found.height / 2 }
+}
+
+async function pressOn(page: Page, at: { x: number; y: number }, button: 'left' | 'right' = 'left') {
+  await page.mouse.move(at.x, at.y)
+  await page.mouse.down({ button })
+}
+
+/** Moves the mouse in paced steps, as a hand does, since WebKit takes back-to-back moves as a flick. */
+async function glide(page: Page, from: { x: number; y: number }, to: { x: number; y: number }, steps = 8) {
+  for (let index = 1; index <= steps; index++) {
+    await page.mouse.move(from.x + ((to.x - from.x) * index) / steps, from.y + ((to.y - from.y) * index) / steps)
+    await page.waitForTimeout(16)
+  }
+}
+
 function frames(page: Page) {
   return page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 }
@@ -361,6 +400,155 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await page.keyboard.press('Escape')
     await waitFocused(page, 'Reports')
     assert.equal(await navigation.locator('a[href="#introduction"]').getAttribute('aria-current'), 'page')
+  })
+
+  it('open a dropdown and a menubar menu on a press, run the item it ends on once, and close it when it ends outside', async (t) => {
+    let { page } = await open(t)
+    await countItemClicks(page)
+    let parts = example(page, 'dropdown-parts')
+    let status = parts.getByRole('status')
+    let trigger = parts.getByRole('button', { name: 'Invoice INV-2041' })
+    let content = '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]'
+    let item = (name: string) => page.locator(content).getByRole('menuitem', { name, exact: true })
+    // In the middle of the window, so the menu below the trigger stays inside it.
+    await trigger.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    let from = await middle(trigger)
+
+    await pressOn(page, from)
+    await waitOpen(page, content)
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'true', 'open while the button is still down')
+    await glide(page, from, await middle(item('Void invoice')))
+    await waitFocused(page, 'Void invoice')
+    assert.equal(
+      await page.evaluate(() => document.activeElement?.matches(':focus-visible')),
+      false,
+      'the item under the held mouse draws no keyboard ring',
+    )
+    await page.mouse.up()
+    await waitOpen(page, content, false)
+    assert.equal(await status.textContent(), 'Last chosen: Void invoice')
+    assert.deepEqual(await itemClicks(page), ['Void invoice'], 'the item ran once')
+    await waitFocused(page, 'Invoice INV-2041')
+
+    await trigger.click()
+    await waitOpen(page, content)
+    await frames(page)
+    assert.equal(await isOpen(page, content), true, 'a quick click keeps it open')
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+
+    await pressOn(page, from)
+    await waitOpen(page, content)
+    await glide(page, from, await middle(item('Duplicate')))
+    await page.mouse.up()
+    await frames(page)
+    assert.equal(await isOpen(page, content), true, 'a disabled item keeps it open')
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+
+    await pressOn(page, from)
+    await waitOpen(page, content)
+    await glide(page, from, await middle(parts.locator('h3')))
+    await page.mouse.up()
+    await waitOpen(page, content, false)
+    assert.equal(await status.textContent(), 'Last chosen: Void invoice', 'ended outside, it chose nothing')
+
+    await pressOn(page, from)
+    await waitOpen(page, content)
+    await glide(
+      page,
+      from,
+      await middle(page.locator(content).getByRole('menuitemcheckbox', { name: 'Remind when overdue' })),
+    )
+    await page.mouse.up()
+    await page.waitForFunction(
+      (selector) =>
+        document.querySelector(`${selector} [role="menuitemcheckbox"]`)?.getAttribute('aria-checked') === 'false',
+      content,
+    )
+    assert.equal(await isOpen(page, content), true, 'an option keeps it open, as on a click')
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+
+    await pressOn(page, from)
+    await waitOpen(page, content)
+    await glide(page, from, await middle(item('Help center')))
+    await page.mouse.up()
+    await page.waitForFunction(() => location.hash === '#help')
+    assert.deepEqual(await itemClicks(page), ['Void invoice', 'Remind when overdue', 'Help center'])
+
+    let menubar = example(page, 'menubar-basic')
+    let edit = menubar.getByRole('menuitem', { name: 'Edit', exact: true })
+    await edit.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    let menubarContent = `[id="${await edit.getAttribute('aria-controls')}"]`
+    let editAt = await middle(edit)
+    await pressOn(page, editAt)
+    await waitOpen(page, menubarContent)
+    await glide(page, editAt, await middle(page.locator(menubarContent).getByRole('menuitem', { name: 'Redo ⇧⌘Z' })))
+    await page.mouse.up()
+    await waitOpen(page, menubarContent, false)
+    assert.equal(await menubar.getByRole('status').textContent(), 'Last chosen: Redo. Currency: EUR.')
+    assert.equal((await itemClicks(page)).at(-1), 'Redo ⇧⌘Z')
+    assert.equal((await itemClicks(page)).length, 4)
+  })
+
+  it('open a context menu on a right press, run the item it ends on once, and keep the browser menu away', async (t) => {
+    let { page } = await open(t)
+    await countItemClicks(page)
+    await page.evaluate(() => {
+      let events: MouseEvent[] = []
+      Object.assign(window, { contextMenuEvents: events })
+      window.addEventListener('contextmenu', (event) => events.push(event), true)
+    })
+    let rows = example(page, 'context-rows')
+    let status = rows.getByRole('status')
+    let row = rows.getByRole('row', { name: /INV-2042/ })
+    let content = '[data-example="context-rows"] tr:nth-child(2) [data-slot="context-menu-content"]'
+    let item = (name: string) => page.locator(content).getByRole('menuitem', { name, exact: true })
+    await row.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    let box_ = await row.boundingBox()
+    assert.ok(box_)
+    let from = { x: box_.x + 20, y: box_.y + box_.height / 2 }
+
+    await pressOn(page, from, 'right')
+    await waitOpen(page, content)
+    await glide(page, from, await middle(item('Send reminder')))
+    await page.mouse.up({ button: 'right' })
+    await waitOpen(page, content, false)
+    assert.equal(await status.textContent(), 'Last chosen: Send reminder: INV-2042')
+    assert.deepEqual(await itemClicks(page), ['Send reminder'], 'the item ran once')
+
+    await pressOn(page, from, 'right')
+    await waitOpen(page, content)
+    await glide(page, from, await middle(rows.locator('h3')))
+    await page.mouse.up({ button: 'right' })
+    await waitOpen(page, content, false)
+    assert.equal(await status.textContent(), 'Last chosen: Send reminder: INV-2042', 'ended outside, it chose nothing')
+
+    await page.mouse.click(from.x, from.y, { button: 'right' })
+    await waitOpen(page, content)
+    await frames(page)
+    assert.equal(await isOpen(page, content), true, 'an ordinary right click keeps it open')
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+
+    await pressOn(page, from, 'right')
+    await waitOpen(page, content)
+    await glide(page, from, await middle(item('Mark as paid')))
+    await page.mouse.up({ button: 'right' })
+    await waitOpen(page, content, false)
+    assert.equal(await status.textContent(), 'Last chosen: Mark as paid: INV-2042')
+    assert.deepEqual(await itemClicks(page), ['Send reminder', 'Mark as paid'])
+    let shown = await page.evaluate(() =>
+      (window as unknown as { contextMenuEvents: MouseEvent[] }).contextMenuEvents.map(
+        (event) => event.defaultPrevented,
+      ),
+    )
+    assert.deepEqual(
+      shown.filter((prevented) => !prevented),
+      [],
+      `the browser showed its menu for ${shown.length} context-menu events`,
+    )
   })
 
   it('open a context menu on a held touch, and follow a link on a tap', async (t) => {

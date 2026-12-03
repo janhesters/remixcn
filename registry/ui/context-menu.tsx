@@ -9,8 +9,10 @@ import type { AnchorPoint } from '#remixcn/lib/anchor-position.ts'
 import { MenuRoot, useMenu } from '#remixcn/ui/dropdown-menu.tsx'
 import type { DropdownMenuProps, MenuApi, MenuFocus } from '#remixcn/ui/dropdown-menu.tsx'
 
-// A context menu opens at the pointer on a right click inside its trigger
-// area, and at the focused element with the Context Menu key or Shift+F10.
+// A context menu opens at the pointer on a right press inside its trigger
+// area, before the button comes up, so letting go over an item runs it, as
+// a desktop's context menu does. The keys open it at the focused element:
+// the Context Menu key or Shift+F10.
 // On touch, a press held for half a second opens it; a press that moves or
 // scrolls the page doesn't, and a short tap still follows a link. Everything
 // else, from the keys to the submenus, is the Dropdown Menu's engine, so the
@@ -86,6 +88,10 @@ const triggerMixin = createMixin<HTMLElement>((handle) => {
   let press: { x: number; y: number; pointerId: number; timer: number; scroll: AbortController } | null = null
   let suppressClick = false
   let watching: AbortController | null = null
+  // The browser's context-menu event that follows a right press the menu took.
+  let swallowing: AbortController | null = null
+  // A right press both the area and the document hear, as before the area turns inert, opens the menu once.
+  let handled = new WeakSet<Event>()
 
   function openAt(event: Event, anchor: AnchorPoint, focus: MenuFocus) {
     if (api.open) api.reposition(anchor)
@@ -104,6 +110,63 @@ const triggerMixin = createMixin<HTMLElement>((handle) => {
     press = null
   }
 
+  function insideArea(event: MouseEvent) {
+    let rect = area?.getBoundingClientRect()
+    return Boolean(
+      rect &&
+      event.clientX >= rect.left &&
+      event.clientX <= rect.right &&
+      event.clientY >= rect.top &&
+      event.clientY <= rect.bottom,
+    )
+  }
+
+  /**
+   * Keeps the browser's own menu from the context-menu event that follows a
+   * right press the menu took: after the press on macOS and Linux, after the
+   * release on Windows. Ahead of every other listener, so nothing opens the
+   * menu again from it. The next press or key ends the wait for it.
+   */
+  function swallowContextMenu(view: Window) {
+    swallowing?.abort()
+    let controller = new AbortController()
+    swallowing = controller
+    let options = { capture: true, signal: controller.signal }
+    view.addEventListener(
+      'contextmenu',
+      (event) => {
+        controller.abort()
+        event.preventDefault()
+        event.stopPropagation()
+      },
+      options,
+    )
+    view.addEventListener('pointerdown', () => controller.abort(), options)
+    view.addEventListener('keydown', () => controller.abort(), options)
+  }
+
+  /** Opens the menu at a right mouse press, or moves it there, and follows the press to an item. */
+  function onRightPress(event: PointerEvent) {
+    if (handled.has(event)) return
+    handled.add(event)
+    let view = area?.ownerDocument.defaultView
+    if (!view) return
+    cancelPress()
+    swallowContextMenu(view)
+    openAt(event, { x: event.clientX, y: event.clientY }, 'menu')
+    api.trackPress(event, () => area)
+  }
+
+  function isRightPress(event: PointerEvent) {
+    return event.pointerType !== 'touch' && event.button === 2 && !event.defaultPrevented && !api.disabled
+  }
+
+  // While open, the area is inert, so its presses reach the document: a right press in it moves the menu there.
+  function onDocumentPointerDown(event: PointerEvent) {
+    if (!isRightPress(event) || insideMenu(event) || !insideArea(event)) return
+    onRightPress(event)
+  }
+
   // While open, the area is inert, so right clicks reach the document: one in
   // the area moves the menu, one elsewhere closes it and lets the browser show its own.
   function onDocumentContextMenu(event: MouseEvent) {
@@ -117,14 +180,7 @@ const triggerMixin = createMixin<HTMLElement>((handle) => {
       event.preventDefault()
       return
     }
-    let rect = area?.getBoundingClientRect()
-    let inside =
-      rect &&
-      event.clientX >= rect.left &&
-      event.clientX <= rect.right &&
-      event.clientY >= rect.top &&
-      event.clientY <= rect.bottom
-    if (inside) {
+    if (insideArea(event)) {
       event.preventDefault()
       api.reposition({ x: event.clientX, y: event.clientY })
     } else {
@@ -135,10 +191,9 @@ const triggerMixin = createMixin<HTMLElement>((handle) => {
   function watch(open: boolean) {
     if (open && !watching && area) {
       watching = new AbortController()
-      area.ownerDocument.addEventListener('contextmenu', onDocumentContextMenu, {
-        capture: true,
-        signal: watching.signal,
-      })
+      let options = { capture: true, signal: watching.signal }
+      area.ownerDocument.addEventListener('contextmenu', onDocumentContextMenu, options)
+      area.ownerDocument.addEventListener('pointerdown', onDocumentPointerDown, options)
     } else if (!open && watching) {
       watching.abort()
       watching = null
@@ -149,6 +204,8 @@ const triggerMixin = createMixin<HTMLElement>((handle) => {
     cancelPress()
     watching?.abort()
     watching = null
+    swallowing?.abort()
+    swallowing = null
   })
 
   return () => {
@@ -190,6 +247,7 @@ const triggerMixin = createMixin<HTMLElement>((handle) => {
             openAt(event, keyboardAnchor(target), 'first')
           }),
           on('pointerdown', (event) => {
+            if (isRightPress(event) && !insideMenu(event)) return onRightPress(event)
             let view = area?.ownerDocument.defaultView
             if (event.pointerType !== 'touch' || !event.isPrimary || api.disabled || !view || insideMenu(event)) return
             if (event.defaultPrevented) return
@@ -240,7 +298,7 @@ const triggerMixin = createMixin<HTMLElement>((handle) => {
   }
 })
 
-/** Makes any element the area whose right click opens the menu, such as a table row. */
+/** Makes any element the area whose right press opens the menu, such as a table row. */
 export function contextMenuTrigger(): MixinDescriptor<HTMLElement, []> {
   return triggerMixin()
 }
@@ -251,7 +309,7 @@ const triggerStyles = css({
   WebkitTouchCallout: 'none',
 })
 
-/** The area whose right click, long press, Context Menu key or Shift+F10 opens the menu. */
+/** The area whose right press, long press, Context Menu key or Shift+F10 opens the menu. */
 export function ContextMenuTrigger(handle: Handle<Props<'div'>>) {
   return () => {
     let { mix, ...props } = handle.props
