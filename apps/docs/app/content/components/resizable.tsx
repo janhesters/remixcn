@@ -46,7 +46,8 @@ import {
       ResizableHorizontal: 'Two panels side by side, split by a line you drag or move with the arrow keys.',
       ResizableVertical: 'Two panels stacked, split by a line you move up and down.',
       ResizableWithHandle: 'A handle with a grip on its line, `withHandle`.',
-      ResizableNested: 'A vertical group inside a panel of a horizontal one, for a two-way layout.',
+      ResizableNested:
+        'One panel beside two stacked ones: a vertical group inside a panel of a horizontal one, each line with a grip.',
     },
   },
   keyboard: [

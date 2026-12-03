@@ -3,9 +3,10 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 
-// Resizable examples, after shadcn's resizable-example.tsx and the demos on
-// its Resizable page. The handles need the browser, so each example is a
-// client entry. The server still renders every layout from its percentages.
+// Resizable examples, after the demos on shadcn's Resizable page, in its
+// order, then more from its resizable-example.tsx. The handles need the
+// browser, so each example is a client entry. The server still renders
+// every layout from its percentages.
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
@@ -28,6 +29,8 @@ const text = (size: 'xs' | 'sm' | 'base') => ({
 const styles = {
   /** The border and height shadcn's examples give a panel group: rounded-lg border min-h-[200px]. */
   group: css({ minHeight: '12.5rem', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }),
+  /** shadcn's max-w-sm on the groups of its page's demos, centered in the preview. */
+  narrow: css({ maxWidth: '24rem', marginInline: 'auto' }),
   /** A nested group's outer frame takes its height from the content. */
   nestedGroup: css({ border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }),
   /** Centers a panel's label, as shadcn's flex h-full items-center justify-center p-6. */
@@ -80,15 +83,26 @@ function Label(handle: Handle<{ children?: string }>) {
   )
 }
 
-export const ResizableHorizontal = clientEntry(import.meta.url, function ResizableHorizontal() {
+/** shadcn's lead demo: a vertical group inside a panel of a horizontal one, each handle with a grip. */
+export const ResizableNested = clientEntry(import.meta.url, function ResizableNested() {
   return () => (
-    <ResizablePanelGroup orientation="horizontal" mix={styles.group}>
-      <ResizablePanel id="horizontal-sidebar" defaultSize="25%">
-        <Label>Sidebar</Label>
+    <ResizablePanelGroup orientation="horizontal" mix={[styles.nestedGroup, styles.narrow]}>
+      <ResizablePanel id="nested-one" defaultSize="50%">
+        <div mix={[styles.panelContent, styles.tallPanelContent]}>
+          <span mix={styles.panelLabel}>One</span>
+        </div>
       </ResizablePanel>
-      <ResizableHandle aria-label="Resize the sidebar" />
-      <ResizablePanel id="horizontal-content" defaultSize="75%">
-        <Label>Content</Label>
+      <ResizableHandle withHandle aria-label="Resize one" />
+      <ResizablePanel id="nested-right" defaultSize="50%">
+        <ResizablePanelGroup orientation="vertical">
+          <ResizablePanel id="nested-two" defaultSize="25%">
+            <Label>Two</Label>
+          </ResizablePanel>
+          <ResizableHandle withHandle aria-label="Resize two" />
+          <ResizablePanel id="nested-three" defaultSize="75%">
+            <Label>Three</Label>
+          </ResizablePanel>
+        </ResizablePanelGroup>
       </ResizablePanel>
     </ResizablePanelGroup>
   )
@@ -96,7 +110,7 @@ export const ResizableHorizontal = clientEntry(import.meta.url, function Resizab
 
 export const ResizableVertical = clientEntry(import.meta.url, function ResizableVertical() {
   return () => (
-    <ResizablePanelGroup orientation="vertical" mix={styles.group}>
+    <ResizablePanelGroup orientation="vertical" mix={[styles.group, styles.narrow]}>
       <ResizablePanel id="vertical-header" defaultSize="25%">
         <Label>Header</Label>
       </ResizablePanel>
@@ -110,7 +124,7 @@ export const ResizableVertical = clientEntry(import.meta.url, function Resizable
 
 export const ResizableWithHandle = clientEntry(import.meta.url, function ResizableWithHandle() {
   return () => (
-    <ResizablePanelGroup orientation="horizontal" mix={styles.group}>
+    <ResizablePanelGroup orientation="horizontal" mix={[styles.group, styles.narrow]}>
       <ResizablePanel id="handle-sidebar" defaultSize="25%">
         <Label>Sidebar</Label>
       </ResizablePanel>
@@ -122,25 +136,42 @@ export const ResizableWithHandle = clientEntry(import.meta.url, function Resizab
   )
 })
 
-export const ResizableNested = clientEntry(import.meta.url, function ResizableNested() {
+/** The lead demo in Arabic, right to left: the first panel starts on the right, and the arrow keys swap. */
+export const ResizableRightToLeft = clientEntry(import.meta.url, function ResizableRightToLeft() {
   return () => (
-    <ResizablePanelGroup orientation="horizontal" mix={styles.nestedGroup}>
-      <ResizablePanel id="nested-one" defaultSize="50%">
-        <div mix={[styles.panelContent, styles.tallPanelContent]}>
-          <span mix={styles.panelLabel}>One</span>
-        </div>
+    <div dir="rtl" lang="ar">
+      <ResizablePanelGroup orientation="horizontal" mix={[styles.nestedGroup, styles.narrow]}>
+        <ResizablePanel id="rtl-one" defaultSize="50%">
+          <div mix={[styles.panelContent, styles.tallPanelContent]}>
+            <span mix={styles.panelLabel}>واحد</span>
+          </div>
+        </ResizablePanel>
+        <ResizableHandle withHandle aria-label="تغيير حجم واحد" />
+        <ResizablePanel id="rtl-right" defaultSize="50%">
+          <ResizablePanelGroup orientation="vertical">
+            <ResizablePanel id="rtl-two" defaultSize="25%">
+              <Label>اثنان</Label>
+            </ResizablePanel>
+            <ResizableHandle withHandle aria-label="تغيير حجم اثنان" />
+            <ResizablePanel id="rtl-three" defaultSize="75%">
+              <Label>ثلاثة</Label>
+            </ResizablePanel>
+          </ResizablePanelGroup>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  )
+})
+
+export const ResizableHorizontal = clientEntry(import.meta.url, function ResizableHorizontal() {
+  return () => (
+    <ResizablePanelGroup orientation="horizontal" mix={styles.group}>
+      <ResizablePanel id="horizontal-sidebar" defaultSize="25%">
+        <Label>Sidebar</Label>
       </ResizablePanel>
-      <ResizableHandle aria-label="Resize one" />
-      <ResizablePanel id="nested-right" defaultSize="50%">
-        <ResizablePanelGroup orientation="vertical">
-          <ResizablePanel id="nested-two" defaultSize="25%">
-            <Label>Two</Label>
-          </ResizablePanel>
-          <ResizableHandle aria-label="Resize two" />
-          <ResizablePanel id="nested-three" defaultSize="75%">
-            <Label>Three</Label>
-          </ResizablePanel>
-        </ResizablePanelGroup>
+      <ResizableHandle aria-label="Resize the sidebar" />
+      <ResizablePanel id="horizontal-content" defaultSize="75%">
+        <Label>Content</Label>
       </ResizablePanel>
     </ResizablePanelGroup>
   )
@@ -242,20 +273,5 @@ export const ResizableCollapsible = clientEntry(import.meta.url, function Resiza
         </ResizablePanel>
       </ResizablePanelGroup>
     </div>
-  )
-})
-
-/** The same group in Arabic text: the sidebar starts on the right. */
-export const ResizableRightToLeft = clientEntry(import.meta.url, function ResizableRightToLeft() {
-  return () => (
-    <ResizablePanelGroup orientation="horizontal" mix={styles.group}>
-      <ResizablePanel id="rtl-sidebar" defaultSize="30%">
-        <Label>الشريط الجانبي</Label>
-      </ResizablePanel>
-      <ResizableHandle withHandle aria-label="تغيير حجم الشريط الجانبي" />
-      <ResizablePanel id="rtl-content" defaultSize="70%">
-        <Label>المحتوى</Label>
-      </ResizablePanel>
-    </ResizablePanelGroup>
   )
 })
