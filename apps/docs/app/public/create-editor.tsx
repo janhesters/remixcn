@@ -103,13 +103,21 @@ import {
   undoHistory,
 } from './create-state.ts'
 import type { CreateItem, EditorCommand, EditorHistory, OpenOverlay } from './create-state.ts'
+import { GetCodeDialog } from './create-get-code-dialog.tsx'
+import type { GetCodeSetup } from './create-get-code.ts'
 import { nextScheme, resolveScheme } from './theme-toggle.ts'
 import type { Scheme } from './theme-toggle.ts'
 
 export interface CreateEditorProps {
   /** The canvases the item search lists, the style sample first. */
   items: CreateItem[]
+  /** How Get Code's commands reach Remix and remixcn. */
+  setup: GetCodeSetup
 }
+
+/** The header's Get Code button, the editor's one project action (C-3612), which opens Get Code. */
+export const getCodeAction = { name: 'get-code', label: 'Get Code' } as const
+const getCodeSelector = `[data-docs-app-action="${getCodeAction.name}"]`
 
 /** Where the editor remembers that its introduction was closed, as upstream's welcome dialog does. */
 export const welcomeStorageKey = 'remixcn-create-welcome'
@@ -600,7 +608,7 @@ const pickers: PickerSpec[] = [
   },
 ]
 
-type DialogName = 'none' | 'open-preset' | 'reset' | 'navigate' | 'welcome'
+type DialogName = 'none' | 'open-preset' | 'reset' | 'navigate' | 'welcome' | 'get-code'
 
 const isApple = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)
 
@@ -878,6 +886,19 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
       void handle.update()
     }
     window.addEventListener('popstate', onTraverse, { signal })
+
+    // The header's Get Code button sits in the site's chrome, beside this entry.
+    document.addEventListener(
+      'click',
+      (event) => {
+        let target = event.target instanceof Element ? event.target.closest(getCodeSelector) : null
+        if (!target || event.defaultPrevented) return
+        event.preventDefault()
+        clearPreview()
+        setDialog('get-code')
+      },
+      { signal },
+    )
     let navigation = (window as { navigation?: EventTarget }).navigation
     navigation?.addEventListener('currententrychange', onTraverse, { signal })
 
@@ -1088,6 +1109,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
       <div
         data-create-editor=""
         data-running={running ? '' : undefined}
+        data-docs-app-ready={running ? '' : undefined}
         data-preset={code}
         mix={[styles.editor, start]}
       >
@@ -1172,6 +1194,14 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
             </form>
           </DialogContent>
         </Dialog>
+
+        <GetCodeDialog
+          open={dialog === 'get-code'}
+          onOpenChange={(open) => setDialog(open ? 'get-code' : 'none')}
+          config={config}
+          setup={handle.props.setup}
+          returnFocus={() => document.querySelector<HTMLElement>(getCodeSelector)}
+        />
 
         <AlertDialog open={dialog === 'reset'} onOpenChange={(open) => setDialog(open ? 'reset' : 'none')}>
           <AlertDialogContent size="sm" data-create-reset="">

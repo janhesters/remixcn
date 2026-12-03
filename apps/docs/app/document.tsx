@@ -14,15 +14,16 @@ import { visuallyHidden } from '../../../registry/lib/styles.ts'
 import { themeScript } from '../../../registry/lib/theme-keeper.ts'
 
 import { blockToday } from './blocks.ts'
-import { createPath, createSummary, createTitle } from './create.tsx'
+import { createPath, createSummary, createTitle, getCodeSetup } from './create.tsx'
 import type { CreateCanvasPage } from './create.tsx'
 import type { DocsPage } from './page.ts'
 import { crumbsFor, navigation, neighborsFor, searchEntries } from './pages.ts'
 import type { Neighbors } from './pages.ts'
 import { DocsChrome } from './public/chrome.tsx'
+import type { DocsChromeProps } from './public/chrome.tsx'
 import { CopyPage } from './public/copy-page.tsx'
 import { CreateCanvas } from './public/create-canvas.tsx'
-import { CreateEditor } from './public/create-editor.tsx'
+import { CreateEditor, getCodeAction } from './public/create-editor.tsx'
 import type { CreateItem } from './public/create-state.ts'
 import { CreateSample } from './public/create-sample.tsx'
 import type { CopyPageProps } from './public/copy-page.tsx'
@@ -164,6 +165,8 @@ interface LayoutProps {
   wide?: boolean
   /** An app, such as the Create editor, that lays out the whole page below the header itself. */
   app?: boolean
+  /** The app's one project action in the header, such as Get Code. */
+  action?: DocsChromeProps['action']
   children?: RemixNode
 }
 
@@ -180,6 +183,7 @@ function Layout(handle: Handle<LayoutProps>) {
       landing = false,
       wide = false,
       app = false,
+      action,
       children,
     } = handle.props
     let paged = neighbors.previous !== undefined || neighbors.next !== undefined
@@ -210,6 +214,7 @@ function Layout(handle: Handle<LayoutProps>) {
             searchIndex={searchIndexUrl}
             repository={repository}
             sidebar={!landing}
+            action={action}
           />
           <div data-docs-body="">
             <main id="main-content" tabIndex={-1} data-docs-main="">
@@ -317,9 +322,17 @@ export function CreateDocument(handle: Handle<{ items: CreateItem[]; assets: Sit
       path={createPath}
       assets={handle.props.assets}
     >
-      <Layout current={href(createPath)} title={createTitle} summary={createSummary} crumbs={[]} sections={[]} app>
+      <Layout
+        current={href(createPath)}
+        title={createTitle}
+        summary={createSummary}
+        crumbs={[]}
+        sections={[]}
+        app
+        action={getCodeAction}
+      >
         <h1 mix={createStyles.heading}>{createTitle}</h1>
-        <CreateEditor items={handle.props.items} />
+        <CreateEditor items={handle.props.items} setup={getCodeSetup} />
       </Layout>
     </Document>
   )

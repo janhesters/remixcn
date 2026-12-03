@@ -5,6 +5,7 @@
 // the editor sends, so later canvases join the same way.
 import type { RemixNode } from 'remix/component'
 
+import { supportedRemix } from '../../../packages/cli/src/project.ts'
 import { allBlocks, blockToday } from './blocks.ts'
 import type { BlockPage } from './document.tsx'
 import { aiElementPages } from './content/ai-elements.tsx'
@@ -12,6 +13,8 @@ import { componentPages } from './content/components.tsx'
 import type { DocsPage } from './page.ts'
 import type { CreateItem } from './public/create-state.ts'
 import { defaultItem } from './public/create-state.ts'
+import type { GetCodeSetup } from './public/create-get-code.ts'
+import { cliSetup, remixcnCommand } from './registry-example.ts'
 import { href } from './site.ts'
 
 /** The editor's page path. */
@@ -21,6 +24,13 @@ export const createTitle = 'Create'
 
 export const createSummary =
   'Build your own RemixCN preset: pick a style, colors, fonts, radius and menus, watch them on the components, and share the preset as a code or a link.'
+
+/**
+ * How Get Code's commands reach Remix and remixcn: the Remix version
+ * remixcn supports, and remixcn run from a clone, as the Registry examples
+ * run it, since it isn't on npm yet.
+ */
+export const getCodeSetup: GetCodeSetup = { remixVersion: supportedRemix, cli: cliSetup, run: remixcnCommand }
 
 /** A canvas and what its preview page renders. */
 export interface CreateCanvasPage extends CreateItem {

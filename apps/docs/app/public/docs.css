@@ -127,6 +127,11 @@
     margin-inline-start: calc(var(--spacing) * 2);
   }
 
+  /* An app's project action, such as Get Code, shows once the app that answers it runs. */
+  body:not(:has([data-docs-app-ready])) :is([data-docs-app-action], [data-docs-action-separator]) {
+    display: none;
+  }
+
   /* Only a script can apply a theme. */
   @media (scripting: none) {
     [data-docs-theme-toggle],
