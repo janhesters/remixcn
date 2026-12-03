@@ -11,7 +11,7 @@ import { createTerminalExamples } from './fixtures/terminal/server.tsx'
 // don't shimmer. With clock, page timers run only inside runFor.
 async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
   let examples = await createTerminalExamples()
-  t.after(() => void examples.close())
+  t.after(() => examples.close())
 
   let server = await createTestServer(examples.fetch)
   // Cleanups run in the order they're registered, and the server's close waits for every request a context still
