@@ -154,6 +154,7 @@ const sections = {
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` })
 const gridStyles = css({
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 14rem), 1fr))',
@@ -180,9 +181,48 @@ const summaryStyles = css({
   lineHeight: 'var(--text-sm--line-height)',
   overflowWrap: 'anywhere',
 })
+// shadcn/ui's name index (components-list.tsx at the pinned commit): two
+// columns, three from 48rem, with the gaps widening at 48, 64 and 80rem.
+// The grid fills row by row, so the tab order reads as the eye does.
+const nameListStyles = css({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: space(4),
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+  '@media (width >= 48rem)': { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', columnGap: space(8) },
+  '@media (width >= 64rem)': { columnGap: space(16), rowGap: space(6) },
+  '@media (width >= 80rem)': { columnGap: space(20) },
+})
+const nameStyles = css({
+  ...text('lg'),
+  fontWeight: 500,
+  color: 'inherit',
+  textDecoration: 'none',
+  textUnderlineOffset: '4px',
+  overflowWrap: 'anywhere',
+  '&:hover': { textDecoration: 'underline' },
+  '@media (width >= 48rem)': text('base'),
+})
 
 const llmsUrl = new URL(catalogFiles.llms, homepage).href
 const sitemapUrl = new URL(catalogFiles.sitemap, homepage).href
+
+/** Reference pages as a list of their names, each a link, as shadcn/ui's Components index lists them. */
+export function NameList(handle: Handle<{ pages: DocsPage[] }>) {
+  return () => (
+    <ul mix={nameListStyles}>
+      {handle.props.pages.map((component) => (
+        <li key={component.path}>
+          <a href={href(component.path)} mix={nameStyles}>
+            {component.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 /** Reference pages as a grid of cards, each with its title and summary. */
 export function PageGrid(handle: Handle<{ pages: DocsPage[] }>) {
@@ -210,7 +250,7 @@ export const page: DocsPage = {
   Content: () => () => (
     <>
       <Section {...sections.components}>
-        <PageGrid pages={componentPages} />
+        <NameList pages={componentPages} />
       </Section>
       <Section {...sections.install}>
         <P>Add any component by its name. The command copies it with everything it needs into your app.</P>

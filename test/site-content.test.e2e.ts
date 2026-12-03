@@ -5,6 +5,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { componentPages } from '../apps/docs/app/content/components.tsx'
 import { pages } from '../apps/docs/app/pages.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { readExample } from '../apps/docs/app/source.ts'
@@ -23,6 +24,7 @@ import {
   viewCodeToggle,
   waitForText,
 } from './site.ts'
+import type { Page } from './site.ts'
 
 useSiteBuild()
 
@@ -289,6 +291,86 @@ describe('the component pages', () => {
   })
 })
 
+describe('the components index', () => {
+  const index = href('docs/components/')
+  const names = componentPages.map((component) => component.title)
+
+  function list(page: Page) {
+    return page.getByRole('region', { name: 'Components', exact: true }).getByRole('list')
+  }
+
+  /** Each name in the list with its link and its box, in the order the page holds them. */
+  function items(page: Page) {
+    return list(page).evaluate((ul) =>
+      [...ul.children].map((li) => {
+        let box = li.getBoundingClientRect()
+        let links = [...li.querySelectorAll('a')]
+        return {
+          text: li.textContent,
+          links: links.map((a) => a.getAttribute('href')),
+          top: Math.round(box.top),
+          left: Math.round(box.left),
+        }
+      }),
+    )
+  }
+
+  for (let [width, columns] of [
+    [1280, 3],
+    [390, 2],
+  ] as const) {
+    it(`lists every component by its name alone, ${columns} to a row at ${width}px, in reading order`, async (t) => {
+      let { page } = await open(t, index, { width })
+      let listed = await items(page)
+
+      assert.deepEqual(
+        listed.map(({ text, links }) => [text, links]),
+        componentPages.map((component) => [component.title, [href(component.path)]]),
+      )
+      let section = (await page.getByRole('region', { name: 'Components', exact: true }).textContent()) ?? ''
+      assert.deepEqual(
+        componentPages.filter((component) => section.includes(component.summary)).map(({ title }) => title),
+        [],
+        'no summary shows in the list',
+      )
+      assert.equal(new Set(listed.slice(0, columns + 1).map(({ left }) => left)).size, columns)
+      assert.equal(listed[columns]!.left, listed[0]!.left, 'the next row starts in the first column')
+      let byPosition = listed.toSorted((a, b) => a.top - b.top || a.left - b.left).map(({ text }) => text)
+      assert.deepEqual(byPosition, names, 'the rows read left to right, top to bottom, in the page order')
+    })
+  }
+
+  it('moves the keyboard through the names in reading order, each with a visible focus ring', async (t) => {
+    let { page } = await open(t, index, { width: 390, colorScheme: 'dark' })
+    let links = list(page).getByRole('link')
+
+    await links.first().focus()
+    await page.keyboard.press('Shift+Tab')
+    let focused: string[] = []
+    for (let step = 0; step < names.length; step++) {
+      await page.keyboard.press('Tab')
+      focused.push(await page.evaluate(() => document.activeElement?.textContent ?? ''))
+    }
+    assert.deepEqual(focused, names)
+    assert.deepEqual(
+      await links.last().evaluate((link) => {
+        let style = getComputedStyle(link)
+        return [link.matches(':focus-visible'), style.outlineStyle, style.outlineWidth]
+      }),
+      [true, 'solid', '2px'],
+    )
+  })
+
+  it('opens a component from the list without JavaScript, under the base path', async (t) => {
+    let { page } = await open(t, index, { width: 390, javaScript: false })
+
+    assert.equal((await items(page)).length, componentPages.length)
+    await list(page).getByRole('link', { name: 'Navigation Menu', exact: true }).click()
+    await waitForText(heading(page), 'Navigation Menu')
+    assert.equal(new URL(page.url()).pathname, href('docs/components/navigation-menu/'))
+  })
+})
+
 describe('accessibility', () => {
   for (let [label, options] of [
     ['wide and light', { width: 1280, colorScheme: 'light' }],
@@ -310,6 +392,7 @@ describe('accessibility', () => {
     ['docs/installation/', { width: 1280, colorScheme: 'dark' }],
     ['docs/remix-components/', { width: 390, colorScheme: 'light' }],
     ['docs/components/', { width: 1280, colorScheme: 'dark' }],
+    ['docs/components/', { width: 390, colorScheme: 'light' }],
     ['docs/components/data-table/', { width: 1280, colorScheme: 'light' }],
     ['docs/components/sidebar/', { width: 1280, colorScheme: 'dark' }],
     ['docs/components/calendar/', { width: 390, colorScheme: 'dark' }],
