@@ -2,13 +2,15 @@
  * Each end-to-end file's time in seconds by Playwright project: the longest a passing
  * CI job reported for it, rounded up, in main run 46980634142, the first with
  * `test/site-home.test.e2e.ts`, and PR #302's run 46996039564, whose AI Elements and
- * navigation tests that PR lengthened (#219, #237). These are file times on the
- * runner's parallel workers. `splitFiles()` in `lanes.ts` balances the shards with
+ * navigation tests that PR lengthened (#219, #237), and, for
+ * `docs/component-parity/capture.test.e2e.ts`, PR #333's run 47049420894. These are
+ * file times on the runner's parallel workers. `splitFiles()` in `lanes.ts` balances the shards with
  * them and starts each shard's longest files first. A file without a time, such as a
  * new one, counts as its project's median, so it still lands in a shard.
  */
 export const e2eSeconds: Record<string, Record<string, number>> = {
   chromium: {
+    'docs/component-parity/capture.test.e2e.ts': 56,
     'test/accessibility.test.e2e.ts': 3,
     'test/agent-work.test.e2e.ts': 30,
     'test/blocks.test.e2e.ts': 44,
@@ -68,6 +70,7 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'test/turn.test.e2e.ts': 14,
   },
   firefox: {
+    'docs/component-parity/capture.test.e2e.ts': 2,
     'test/accessibility.test.e2e.ts': 8,
     'test/agent-work.test.e2e.ts': 41,
     'test/blocks.test.e2e.ts': 91,
@@ -127,6 +130,7 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'test/turn.test.e2e.ts': 22,
   },
   webkit: {
+    'docs/component-parity/capture.test.e2e.ts': 1,
     'test/accessibility.test.e2e.ts': 3,
     'test/agent-work.test.e2e.ts': 37,
     'test/blocks.test.e2e.ts': 66,
