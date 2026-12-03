@@ -31,21 +31,24 @@ function block(page: Page, name: string) {
  * The frame shares the page's main thread there, so a click on the page's own
  * links while the Dashboard's frame hydrated ran out of it too, after WebKit got
  * the click (https://github.com/janhesters/remixcn/actions/runs/47114054141/job/144280374999).
- * So the frame's load and two of its own animation frames come first, with their
- * own limits, and a frame that never draws fails here, saying so. The count rises
+ * Scrolling the frame into view waits for it to hold still the same way, and in
+ * a busier WebKit shard the first scroll ran out of the 5s action timeout before
+ * the frame loaded (https://github.com/janhesters/remixcn/actions/runs/47175069143/job/144498909220).
+ * So the scrolls, the frame's load and two of its own animation frames come
+ * first, with their own limits, and a frame that never draws fails here, saying so. The count rises
  * inside requestAnimationFrame callbacks, and the wait polls on a timer, since a
  * predicate that is true at once returns before any frame draws
  * (https://github.com/janhesters/remixcn/pull/209#pullrequestreview-6150135084).
  */
 async function frameOf(page: Page, name: string) {
   let element = block(page, name).locator('iframe')
-  await element.scrollIntoViewIfNeeded()
+  await element.scrollIntoViewIfNeeded({ timeout: 30_000 })
   let frame = element.contentFrame()
   await frame.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
   let document = await (await element.elementHandle())!.contentFrame()
   assert.ok(document, `${name}'s frame has a document`)
   await document.waitForLoadState('load')
-  await element.scrollIntoViewIfNeeded()
+  await element.scrollIntoViewIfNeeded({ timeout: 30_000 })
   await document.evaluate(() => {
     let drawn = window as unknown as { framesDrawn: number }
     drawn.framesDrawn = 0
