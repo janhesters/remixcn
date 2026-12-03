@@ -2,19 +2,198 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
+
+// Label examples, after shadcn's Base UI label demos. They need no
+// JavaScript except the payment form, whose month and year are Selects.
+import { clientEntry, css, on } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { Button } from '#remixcn/ui/button.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
-import { Field } from '#remixcn/ui/field.tsx'
+import {
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+} from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import { Label } from '#remixcn/ui/label.tsx'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 import { Textarea } from '#remixcn/ui/textarea.tsx'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+
+const styles = {
+  row: css({ display: 'flex', gap: space(2), minWidth: 0 }),
+  form: css({ width: 'min(100%, 28rem)' }),
+  expiry: css({ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: space(4) }),
+  normalWeight: css({ fontWeight: 400 }),
+  fixedSize: css({ resize: 'none' }),
+  status: css({
+    margin: 0,
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    color: 'var(--muted-foreground)',
+    // Empty, it takes no room but stays a live region, so its message is announced.
+    '&:empty': { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)' },
+  }),
+}
 
 /** A checkbox before its label. A click on the label toggles it. */
 export function LabelWithCheckbox() {
   return () => (
-    <Field orientation="horizontal">
+    <div mix={styles.row}>
       <Checkbox id="label-demo-terms" name="terms" />
-      <Label for="label-demo-terms">Accept the payment terms</Label>
-    </Field>
+      <Label for="label-demo-terms">Accept terms and conditions</Label>
+    </div>
+  )
+}
+
+const months = [
+  { label: 'MM', value: null },
+  ...Array.from({ length: 12 }, (_, index) => {
+    let month = String(index + 1).padStart(2, '0')
+    return { label: month, value: month }
+  }),
+]
+
+const years = [
+  { label: 'YYYY', value: null },
+  ...['2024', '2025', '2026', '2027', '2028', '2029'].map((year) => ({ label: year, value: year })),
+]
+
+/**
+ * Labels in a whole form: FieldLabel names each input, select and textarea, and Label works the same way.
+ * The form takes its own submit and says that nothing was sent, without repeating a card detail. The card
+ * fields have no name, as upstream's, so no submission carries them, also when the script never runs.
+ */
+export const LabelInField = clientEntry(import.meta.url, function LabelInField(handle: Handle) {
+  let kept = false
+
+  return () => (
+    <form
+      mix={[
+        styles.form,
+        on('submit', (event) => {
+          event.preventDefault()
+          kept = true
+          void handle.update()
+        }),
+      ]}
+    >
+      <FieldGroup>
+        <FieldSet>
+          <FieldLegend>Payment Method</FieldLegend>
+          <FieldDescription>All transactions are secure and encrypted</FieldDescription>
+          <FieldGroup>
+            <Field>
+              <FieldLabel for="label-checkout-card-name">Name on Card</FieldLabel>
+              <Input id="label-checkout-card-name" placeholder="Evil Rabbit" required />
+            </Field>
+            <Field>
+              <FieldLabel for="label-checkout-card-number">Card Number</FieldLabel>
+              <Input
+                id="label-checkout-card-number"
+                placeholder="1234 5678 9012 3456"
+                required
+                aria-describedby="label-checkout-card-number-description"
+              />
+              <FieldDescription id="label-checkout-card-number-description">
+                Enter your 16-digit card number
+              </FieldDescription>
+            </Field>
+            <div mix={styles.expiry}>
+              <Field>
+                <FieldLabel for="label-checkout-exp-month">Month</FieldLabel>
+                <Select items={months}>
+                  <SelectTrigger id="label-checkout-exp-month">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {months.map((item) => (
+                        <SelectItem key={item.label} value={item.value}>
+                          {item.label}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field>
+                <FieldLabel for="label-checkout-exp-year">Year</FieldLabel>
+                <Select items={years}>
+                  <SelectTrigger id="label-checkout-exp-year">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {years.map((item) => (
+                        <SelectItem key={item.label} value={item.value}>
+                          {item.label}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field>
+                <FieldLabel for="label-checkout-cvv">CVV</FieldLabel>
+                <Input id="label-checkout-cvv" placeholder="123" required />
+              </Field>
+            </div>
+          </FieldGroup>
+        </FieldSet>
+        <FieldSeparator />
+        <FieldSet>
+          <FieldLegend>Billing Address</FieldLegend>
+          <FieldDescription>The billing address associated with your payment method</FieldDescription>
+          <FieldGroup>
+            <Field orientation="horizontal">
+              <Checkbox id="label-checkout-same-as-shipping" name="same-as-shipping" defaultChecked />
+              <FieldLabel for="label-checkout-same-as-shipping" mix={styles.normalWeight}>
+                Same as shipping address
+              </FieldLabel>
+            </Field>
+          </FieldGroup>
+        </FieldSet>
+        <FieldSet>
+          <FieldGroup>
+            <Field>
+              <FieldLabel for="label-checkout-comments">Comments</FieldLabel>
+              <Textarea
+                id="label-checkout-comments"
+                name="comments"
+                placeholder="Add any additional comments"
+                mix={styles.fixedSize}
+              />
+            </Field>
+          </FieldGroup>
+        </FieldSet>
+        <Field orientation="horizontal">
+          <Button type="submit">Submit</Button>
+          <Button variant="outline" type="button">
+            Cancel
+          </Button>
+        </Field>
+        <p role="status" mix={styles.status}>
+          {kept ? 'Nothing was sent. This example keeps the payment details on the page.' : ''}
+        </p>
+      </FieldGroup>
+    </form>
+  )
+})
+
+/** A checkbox and its label in right-to-left text, in Arabic. */
+export function LabelRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={styles.row}>
+      <Checkbox id="label-demo-terms-rtl" name="terms" />
+      <Label for="label-demo-terms-rtl">قبول الشروط والأحكام</Label>
+    </div>
   )
 }
 

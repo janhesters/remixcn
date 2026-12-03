@@ -2,12 +2,16 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
+
+// Field examples, after shadcn's Base UI field demos, then RemixCN's own
+// forms. They need no JavaScript except the payment forms, whose month and
+// year are Selects, the slider, whose text follows its thumbs, and the
+// invoice and recipient forms, which check their fields as you type.
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { CircleAlertIcon } from '#remixcn/lib/icons.tsx'
 import { Alert, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
-import { Badge } from '#remixcn/ui/badge.tsx'
 import { Button } from '#remixcn/ui/button.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import {
@@ -26,15 +30,39 @@ import {
 } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
-import { Slider } from '#remixcn/ui/slider.tsx'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 import { Textarea } from '#remixcn/ui/textarea.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const requiredStyles = css({ color: 'var(--destructive)' })
-const endStyles = css({ marginInlineStart: 'auto' })
+// Widths of shadcn's demos, which shrink with a narrow screen.
+const width = (rem: number) => css({ width: `min(100%, ${rem}rem)` })
+const styles = {
+  xs: width(20),
+  sm: width(24),
+  md: width(28),
+  lg: width(32),
+  fit: css({ width: 'fit-content', maxWidth: '100%' }),
+  twoColumns: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space(4) }),
+  threeColumns: css({ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: space(4) }),
+  gapSmall: css({ gap: space(3) }),
+  normalWeight: css({ fontWeight: 400 }),
+  fixedSize: css({ resize: 'none' }),
+  sliderSpace: css({ marginTop: space(2), width: '100%' }),
+  amount: css({ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }),
+  paddedBlock: css({ paddingBlock: space(6) }),
+  status: css({
+    margin: 0,
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    color: 'var(--muted-foreground)',
+    // Empty, it takes no room but stays a live region, so its message is announced.
+    '&:empty': { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)' },
+  }),
+}
 const columnsStyles = css({
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 10rem), 1fr))',
@@ -46,396 +74,563 @@ const formStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)',
 // Each FieldContent takes this itself: a rule on the group could lose to FieldContent's own.
 const contentWidthStyles = css({ minWidth: 'min(100%, 12rem)' })
 
-/** Labels, descriptions before or after the input, required, disabled and invalid inputs. */
+interface Choice {
+  label: string
+  value: string | null
+}
+
+const months: Choice[] = [
+  { label: 'MM', value: null },
+  ...Array.from({ length: 12 }, (_, index) => {
+    let month = String(index + 1).padStart(2, '0')
+    return { label: month, value: month }
+  }),
+]
+
+const years: Choice[] = [
+  { label: 'YYYY', value: null },
+  ...['2024', '2025', '2026', '2027', '2028', '2029'].map((year) => ({ label: year, value: year })),
+]
+
+interface PaymentText {
+  paymentMethod: string
+  secureTransactions: string
+  nameOnCard: string
+  cardNumber: string
+  cardNumberDescription: string
+  month: string
+  year: string
+  cvv: string
+  billingAddress: string
+  billingAddressDescription: string
+  sameAsShipping: string
+  comments: string
+  commentsPlaceholder: string
+  submit: string
+  cancel: string
+  kept: string
+}
+
+const english: PaymentText = {
+  paymentMethod: 'Payment Method',
+  secureTransactions: 'All transactions are secure and encrypted',
+  nameOnCard: 'Name on Card',
+  cardNumber: 'Card Number',
+  cardNumberDescription: 'Enter your 16-digit card number',
+  month: 'Month',
+  year: 'Year',
+  cvv: 'CVV',
+  billingAddress: 'Billing Address',
+  billingAddressDescription: 'The billing address associated with your payment method',
+  sameAsShipping: 'Same as shipping address',
+  comments: 'Comments',
+  commentsPlaceholder: 'Add any additional comments',
+  submit: 'Submit',
+  cancel: 'Cancel',
+  kept: 'Nothing was sent. This example keeps the payment details on the page.',
+}
+
+const arabic: PaymentText = {
+  paymentMethod: 'طريقة الدفع',
+  secureTransactions: 'جميع المعاملات آمنة ومشفرة',
+  nameOnCard: 'الاسم على البطاقة',
+  cardNumber: 'رقم البطاقة',
+  cardNumberDescription: 'أدخل رقم البطاقة المكون من 16 رقمًا',
+  month: 'الشهر',
+  year: 'السنة',
+  cvv: 'CVV',
+  billingAddress: 'عنوان الفوترة',
+  billingAddressDescription: 'عنوان الفوترة المرتبط بطريقة الدفع الخاصة بك',
+  sameAsShipping: 'نفس عنوان الشحن',
+  comments: 'تعليقات',
+  commentsPlaceholder: 'أضف أي تعليقات إضافية',
+  submit: 'إرسال',
+  cancel: 'إلغاء',
+  kept: 'لم يُرسل شيء. يحتفظ هذا المثال بتفاصيل الدفع في الصفحة.',
+}
+
+const arabicDigits = (text: string) => text.replace(/\d/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]!)
+// The list shows each month in Arabic digits; the trigger shows the item's label, as upstream's does.
+const monthInArabic = (month: Choice) => (month.value === null ? 'ش.ش' : arabicDigits(month.label))
+
+function PaymentSelect(handle: Handle<{ id: string; items: Choice[]; optionLabel?: (item: Choice) => string }>) {
+  return () => {
+    let { id, items, optionLabel = (item) => item.label } = handle.props
+    return (
+      <Select items={items}>
+        <SelectTrigger id={id}>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            {items.map((item) => (
+              <SelectItem key={item.label} value={item.value}>
+                {optionLabel(item)}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    )
+  }
+}
+
+// A demo: the form takes its own submit, says that nothing was sent, and never
+// repeats a card detail. The card fields have no name, as upstream's, so no
+// submission carries them, also when the script never runs. Your app sends
+// them to its own payment provider instead.
+function PaymentForm(handle: Handle<{ prefix: string; text: PaymentText; monthLabel?: (item: Choice) => string }>) {
+  let kept = false
+
+  return () => {
+    let { prefix, text, monthLabel } = handle.props
+    let id = (name: string) => `${prefix}-${name}`
+    return (
+      <form
+        mix={on('submit', (event) => {
+          event.preventDefault()
+          kept = true
+          void handle.update()
+        })}
+      >
+        <FieldGroup>
+          <FieldSet>
+            <FieldLegend>{text.paymentMethod}</FieldLegend>
+            <FieldDescription>{text.secureTransactions}</FieldDescription>
+            <FieldGroup>
+              <Field>
+                <FieldLabel for={id('card-name')}>{text.nameOnCard}</FieldLabel>
+                <Input id={id('card-name')} placeholder="Evil Rabbit" required />
+              </Field>
+              <Field>
+                <FieldLabel for={id('card-number')}>{text.cardNumber}</FieldLabel>
+                <Input
+                  id={id('card-number')}
+                  placeholder="1234 5678 9012 3456"
+                  required
+                  aria-describedby={id('card-number-description')}
+                />
+                <FieldDescription id={id('card-number-description')}>{text.cardNumberDescription}</FieldDescription>
+              </Field>
+              <div mix={styles.threeColumns}>
+                <Field>
+                  <FieldLabel for={id('exp-month')}>{text.month}</FieldLabel>
+                  <PaymentSelect id={id('exp-month')} items={months} optionLabel={monthLabel} />
+                </Field>
+                <Field>
+                  <FieldLabel for={id('exp-year')}>{text.year}</FieldLabel>
+                  <PaymentSelect id={id('exp-year')} items={years} />
+                </Field>
+                <Field>
+                  <FieldLabel for={id('cvv')}>{text.cvv}</FieldLabel>
+                  <Input id={id('cvv')} placeholder="123" required />
+                </Field>
+              </div>
+            </FieldGroup>
+          </FieldSet>
+          <FieldSeparator />
+          <FieldSet>
+            <FieldLegend>{text.billingAddress}</FieldLegend>
+            <FieldDescription>{text.billingAddressDescription}</FieldDescription>
+            <FieldGroup>
+              <Field orientation="horizontal">
+                <Checkbox id={id('same-as-shipping')} name="same-as-shipping" defaultChecked />
+                <FieldLabel for={id('same-as-shipping')} mix={styles.normalWeight}>
+                  {text.sameAsShipping}
+                </FieldLabel>
+              </Field>
+            </FieldGroup>
+          </FieldSet>
+          <FieldSet>
+            <FieldGroup>
+              <Field>
+                <FieldLabel for={id('comments')}>{text.comments}</FieldLabel>
+                <Textarea
+                  id={id('comments')}
+                  name="comments"
+                  placeholder={text.commentsPlaceholder}
+                  mix={styles.fixedSize}
+                />
+              </Field>
+            </FieldGroup>
+          </FieldSet>
+          <Field orientation="horizontal">
+            <Button type="submit">{text.submit}</Button>
+            <Button variant="outline" type="button">
+              {text.cancel}
+            </Button>
+          </Field>
+          <p role="status" mix={styles.status}>
+            {kept ? text.kept : ''}
+          </p>
+        </FieldGroup>
+      </form>
+    )
+  }
+}
+
+/**
+ * A payment form: field sets with legends, fields with labels and descriptions, a separator and a choice.
+ * It takes its own submit and says that nothing was sent, without repeating a card detail.
+ */
+export const FieldDemo = clientEntry(import.meta.url, function FieldDemo() {
+  return () => (
+    <div mix={styles.md}>
+      <PaymentForm prefix="field-checkout" text={english} />
+    </div>
+  )
+})
+
+/** Inputs with their labels, one description after the input and one before it. */
 export function FieldInputs() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="field-demo-basic">Company name</FieldLabel>
-        <Input id="field-demo-basic" name="company" placeholder="Acme Labs" autocomplete="organization" />
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-username">Username</FieldLabel>
-        <Input id="field-demo-username" name="username" aria-describedby="field-demo-username-hint" />
-        <FieldDescription id="field-demo-username-hint">Your teammates see it on shared invoices.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-email">Email address</FieldLabel>
-        <FieldDescription id="field-demo-email-hint">We never share your email.</FieldDescription>
-        <Input
-          id="field-demo-email"
-          name="email"
-          type="email"
-          placeholder="ada@example.com"
-          aria-describedby="field-demo-email-hint"
-        />
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-required">
-          VAT number
-          <span aria-hidden="true" mix={requiredStyles}>
-            *
-          </span>
-        </FieldLabel>
-        <Input id="field-demo-required" name="vat" required aria-describedby="field-demo-required-hint" />
-        <FieldDescription id="field-demo-required-hint">Required for invoices to companies.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-badge">
-          Reference
-          <Badge variant="secondary" mix={endStyles}>
-            Recommended
-          </Badge>
-        </FieldLabel>
-        <Input id="field-demo-badge" name="reference" placeholder="PO-1234" />
-      </Field>
-      <Field invalid>
-        <FieldLabel for="field-demo-invalid">IBAN</FieldLabel>
-        <Input
-          id="field-demo-invalid"
-          name="iban"
-          defaultValue="CH93 0076"
-          aria-invalid={true}
-          aria-describedby="field-demo-invalid-error"
-        />
-        <FieldError id="field-demo-invalid-error" errors={[{ message: 'Enter all 21 characters of a Swiss IBAN.' }]} />
-      </Field>
-      <Field disabled>
-        <FieldLabel for="field-demo-disabled">Workspace</FieldLabel>
-        <Input
-          id="field-demo-disabled"
-          name="workspace"
-          defaultValue="Acme Labs"
-          disabled
-          aria-describedby="field-demo-disabled-hint"
-        />
-        <FieldDescription id="field-demo-disabled-hint">Your administrator sets the workspace name.</FieldDescription>
-      </Field>
-    </FieldGroup>
+    <FieldSet mix={styles.xs}>
+      <FieldGroup>
+        <Field>
+          <FieldLabel for="field-username">Username</FieldLabel>
+          <Input
+            id="field-username"
+            name="username"
+            type="text"
+            placeholder="Max Leiter"
+            aria-describedby="field-username-description"
+          />
+          <FieldDescription id="field-username-description">
+            Choose a unique username for your account.
+          </FieldDescription>
+        </Field>
+        <Field>
+          <FieldLabel for="field-password">Password</FieldLabel>
+          <FieldDescription id="field-password-description">Must be at least 8 characters long.</FieldDescription>
+          <Input
+            id="field-password"
+            name="password"
+            type="password"
+            placeholder="••••••••"
+            aria-describedby="field-password-description"
+          />
+        </Field>
+      </FieldGroup>
+    </FieldSet>
   )
 }
 
-/** Textareas with a description before or after them, invalid and disabled. */
+/** A textarea with its label and description. */
 export function FieldTextareas() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="field-demo-comments">Comments</FieldLabel>
-        <Textarea
-          id="field-demo-comments"
-          name="comments"
-          placeholder="Share your thoughts…"
-          maxLength={500}
-          aria-describedby="field-demo-comments-hint"
-        />
-        <FieldDescription id="field-demo-comments-hint">Up to 500 characters.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-bio">About your company</FieldLabel>
-        <FieldDescription id="field-demo-bio-hint">A few sentences for your customers.</FieldDescription>
-        <Textarea id="field-demo-bio" name="bio" rows={4} aria-describedby="field-demo-bio-hint" />
-      </Field>
-      <Field invalid>
-        <FieldLabel for="field-demo-reason">Reason for the credit note</FieldLabel>
-        <Textarea id="field-demo-reason" name="reason" aria-invalid={true} aria-describedby="field-demo-reason-error" />
-        <FieldError id="field-demo-reason-error" errors={[{ message: 'Say why you credit this invoice.' }]} />
-      </Field>
-      <Field disabled>
-        <FieldLabel for="field-demo-terms-text">Standard terms</FieldLabel>
-        <Textarea id="field-demo-terms-text" name="terms" defaultValue="Payable within 30 days." disabled />
-      </Field>
-    </FieldGroup>
+    <FieldSet mix={styles.xs}>
+      <FieldGroup>
+        <Field>
+          <FieldLabel for="field-feedback">Feedback</FieldLabel>
+          <Textarea
+            id="field-feedback"
+            name="feedback"
+            placeholder="Your feedback helps us improve..."
+            rows={4}
+            aria-describedby="field-feedback-description"
+          />
+          <FieldDescription id="field-feedback-description">Share your thoughts about our service.</FieldDescription>
+        </Field>
+      </FieldGroup>
+    </FieldSet>
   )
 }
 
-/** Native selects with descriptions, option groups, an invalid and a disabled one. */
+const departments = [
+  { label: 'Engineering', value: 'engineering' },
+  { label: 'Design', value: 'design' },
+  { label: 'Marketing', value: 'marketing' },
+  { label: 'Sales', value: 'sales' },
+  { label: 'Customer Support', value: 'support' },
+  { label: 'Human Resources', value: 'hr' },
+  { label: 'Finance', value: 'finance' },
+  { label: 'Operations', value: 'operations' },
+]
+
+/** A native select with its label and description, which works before any script runs. */
 export function FieldNativeSelects() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="field-demo-country">Country</FieldLabel>
-        <NativeSelect
-          id="field-demo-country"
-          name="country"
-          autocomplete="country"
-          aria-describedby="field-demo-country-hint"
-        >
-          <NativeSelectOption value="">Select your country</NativeSelectOption>
-          <NativeSelectOption value="at">Austria</NativeSelectOption>
-          <NativeSelectOption value="de">Germany</NativeSelectOption>
-          <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
-        </NativeSelect>
-        <FieldDescription id="field-demo-country-hint">Where the company is registered.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-region">Sales region</FieldLabel>
-        <NativeSelect id="field-demo-region" name="region" defaultValue="emea">
-          <NativeSelectOptGroup label="Europe">
-            <NativeSelectOption value="emea">Europe, Middle East and Africa</NativeSelectOption>
-            <NativeSelectOption value="dach">Germany, Austria and Switzerland</NativeSelectOption>
-          </NativeSelectOptGroup>
-          <NativeSelectOptGroup label="Americas">
-            <NativeSelectOption value="na">North America</NativeSelectOption>
-            <NativeSelectOption value="latam">Latin America</NativeSelectOption>
-          </NativeSelectOptGroup>
-        </NativeSelect>
-      </Field>
-      <Field invalid>
-        <FieldLabel for="field-demo-plan">Plan</FieldLabel>
-        <NativeSelect
-          id="field-demo-plan"
-          name="plan"
-          required
-          aria-invalid={true}
-          aria-describedby="field-demo-plan-error"
-        >
-          <NativeSelectOption value="">Select a plan</NativeSelectOption>
-          <NativeSelectOption value="free">Free</NativeSelectOption>
-          <NativeSelectOption value="pro">Pro</NativeSelectOption>
-        </NativeSelect>
-        <FieldError id="field-demo-plan-error" errors={[{ message: 'Choose a plan to continue.' }]} />
-      </Field>
-      <Field disabled>
-        <FieldLabel for="field-demo-locale">Language</FieldLabel>
-        <NativeSelect id="field-demo-locale" name="locale" defaultValue="en" disabled>
-          <NativeSelectOption value="en">English</NativeSelectOption>
-          <NativeSelectOption value="de">German</NativeSelectOption>
-        </NativeSelect>
-      </Field>
-    </FieldGroup>
+    <Field mix={styles.xs}>
+      <FieldLabel for="field-department">Department</FieldLabel>
+      <NativeSelect id="field-department" name="department" aria-describedby="field-department-description">
+        <NativeSelectOption value="">Choose department</NativeSelectOption>
+        {departments.map((department) => (
+          <NativeSelectOption key={department.value} value={department.value}>
+            {department.label}
+          </NativeSelectOption>
+        ))}
+      </NativeSelect>
+      <FieldDescription id="field-department-description">Select your department or area of work.</FieldDescription>
+    </Field>
   )
 }
 
-/** Checkboxes: before or after their label, with a description, as a card, in a field set, invalid and disabled. */
+/** A range slider whose description shows the range it selects. */
+export const FieldSliders = clientEntry(import.meta.url, function FieldSliders(handle: Handle) {
+  let value = [200, 800]
+
+  return () => (
+    <Field mix={styles.xs}>
+      <FieldTitle id="field-price-title">Price Range</FieldTitle>
+      <FieldDescription id="field-price-description">
+        Set your budget range ($<span mix={styles.amount}>{value[0]}</span> -{' '}
+        <span mix={styles.amount}>{value[1]}</span>).
+      </FieldDescription>
+      <SliderRoot
+        name="price"
+        value={value}
+        min={0}
+        max={1000}
+        step={10}
+        largeStep={10}
+        aria-labelledby="field-price-title"
+        aria-describedby="field-price-description"
+        thumbLabels={['Minimum price', 'Maximum price']}
+        mix={[
+          styles.sliderSpace,
+          onSliderChange((event) => {
+            value = [...event.values]
+            void handle.update()
+          }),
+        ]}
+      />
+    </Field>
+  )
+})
+
+/** A field set whose legend and description introduce its fields, two of them side by side. */
+export function FieldFieldset() {
+  return () => (
+    <FieldSet mix={styles.sm}>
+      <FieldLegend>Address Information</FieldLegend>
+      <FieldDescription>We need your address to deliver your order.</FieldDescription>
+      <FieldGroup>
+        <Field>
+          <FieldLabel for="field-street">Street Address</FieldLabel>
+          <Input id="field-street" name="street" type="text" placeholder="123 Main St" />
+        </Field>
+        <div mix={styles.twoColumns}>
+          <Field>
+            <FieldLabel for="field-city">City</FieldLabel>
+            <Input id="field-city" name="city" type="text" placeholder="New York" />
+          </Field>
+          <Field>
+            <FieldLabel for="field-zip">Postal Code</FieldLabel>
+            <Input id="field-zip" name="zip" type="text" placeholder="90502" />
+          </Field>
+        </div>
+      </FieldGroup>
+    </FieldSet>
+  )
+}
+
+const desktopItems = [
+  { id: 'hard-disks', label: 'Hard disks' },
+  { id: 'external-disks', label: 'External disks' },
+  { id: 'cds-dvds', label: 'CDs, DVDs, and iPods' },
+  { id: 'connected-servers', label: 'Connected servers' },
+]
+
+/** Checkboxes in a field set, a separator, and a checkbox with a description. */
 export function FieldCheckboxes() {
   return () => (
-    <FieldGroup>
-      <Field orientation="horizontal">
-        <Checkbox id="field-demo-agree" name="agree" defaultChecked />
-        <FieldLabel for="field-demo-agree">I agree to the payment terms</FieldLabel>
-      </Field>
-      <Field orientation="horizontal">
-        <FieldLabel for="field-demo-copy">Send me a copy</FieldLabel>
-        <Checkbox id="field-demo-copy" name="copy" />
-      </Field>
-      <Field orientation="horizontal">
-        <Checkbox id="field-demo-newsletter" name="newsletter" aria-describedby="field-demo-newsletter-hint" />
-        <FieldContent>
-          <FieldLabel for="field-demo-newsletter">Product updates</FieldLabel>
-          <FieldDescription id="field-demo-newsletter-hint">One email a month about new features.</FieldDescription>
-        </FieldContent>
-      </Field>
-      <FieldLabel for="field-demo-autopay">
-        <Field orientation="horizontal">
-          <Checkbox
-            id="field-demo-autopay"
-            name="autopay"
-            aria-labelledby="field-demo-autopay-title"
-            aria-describedby="field-demo-autopay-hint"
-          />
-          <FieldContent>
-            <FieldTitle id="field-demo-autopay-title">Pay automatically</FieldTitle>
-            <FieldDescription id="field-demo-autopay-hint">
-              We charge the card on file on each due date.
-            </FieldDescription>
-          </FieldContent>
-        </Field>
-      </FieldLabel>
+    <FieldGroup mix={styles.xs}>
       <FieldSet>
-        <FieldLegend variant="label">Reminders</FieldLegend>
-        <FieldDescription>Choose when customers hear from you.</FieldDescription>
-        <FieldGroup data-slot="checkbox-group">
-          {[
-            ['before', 'Three days before the due date'],
-            ['due', 'On the due date'],
-            ['after', 'A week after the due date'],
-          ].map(([value, text]) => (
-            <Field key={value} orientation="horizontal">
-              <Checkbox id={`field-demo-reminder-${value}`} name="reminders" value={value} />
-              <FieldLabel for={`field-demo-reminder-${value}`}>{text}</FieldLabel>
+        <FieldLegend variant="label">Show these items on the desktop</FieldLegend>
+        <FieldDescription>Select the items you want to show on the desktop.</FieldDescription>
+        <FieldGroup mix={styles.gapSmall}>
+          {desktopItems.map((item) => (
+            <Field key={item.id} orientation="horizontal">
+              <Checkbox id={`field-finder-${item.id}`} name="desktop" value={item.id} />
+              <FieldLabel for={`field-finder-${item.id}`} mix={styles.normalWeight}>
+                {item.label}
+              </FieldLabel>
             </Field>
           ))}
         </FieldGroup>
       </FieldSet>
-      <Field orientation="horizontal" invalid>
+      <FieldSeparator />
+      <Field orientation="horizontal">
         <Checkbox
-          id="field-demo-consent"
-          name="consent"
-          required
-          aria-invalid="true"
-          aria-describedby="field-demo-consent-error"
+          id="field-finder-sync-folders"
+          name="sync-folders"
+          defaultChecked
+          aria-describedby="field-finder-sync-folders-description"
         />
         <FieldContent>
-          <FieldLabel for="field-demo-consent">I may send invoices by email</FieldLabel>
-          <FieldError id="field-demo-consent-error" errors={[{ message: 'Agree to receive invoices by email.' }]} />
+          <FieldLabel for="field-finder-sync-folders">Sync Desktop & Documents folders</FieldLabel>
+          <FieldDescription id="field-finder-sync-folders-description">
+            Your Desktop & Documents folders are being synced with iCloud Drive. You can access them from other devices.
+          </FieldDescription>
         </FieldContent>
-      </Field>
-      <Field orientation="horizontal" disabled>
-        <Checkbox id="field-demo-sms" name="sms" disabled />
-        <FieldLabel for="field-demo-sms">Text message reminders</FieldLabel>
       </Field>
     </FieldGroup>
   )
 }
 
-const plans = [
-  { value: 'free', title: 'Free', description: 'Ten invoices a month.' },
-  { value: 'pro', title: 'Pro', description: 'Unlimited invoices and reminders.' },
+const billing = [
+  { value: 'monthly', label: 'Monthly ($9.99/month)' },
+  { value: 'yearly', label: 'Yearly ($99.99/year)' },
+  { value: 'lifetime', label: 'Lifetime ($299.99)' },
 ]
 
-/** Radio groups in field sets: a plain group, choice cards, an invalid and a disabled group. */
+/** Radios in a field set, whose legend names the group. */
 export function FieldRadios() {
   return () => (
-    <FieldGroup>
+    <FieldSet mix={styles.xs}>
+      <FieldLegend variant="label">Subscription Plan</FieldLegend>
+      <FieldDescription id="field-plan-description">
+        Yearly and lifetime plans offer significant savings.
+      </FieldDescription>
+      <RadioGroup name="field-plan" defaultValue="monthly" aria-describedby="field-plan-description">
+        {billing.map((option) => (
+          <Field key={option.value} orientation="horizontal">
+            <RadioGroupItem value={option.value} id={`field-plan-${option.value}`} />
+            <FieldLabel for={`field-plan-${option.value}`} mix={styles.normalWeight}>
+              {option.label}
+            </FieldLabel>
+          </Field>
+        ))}
+      </RadioGroup>
+    </FieldSet>
+  )
+}
+
+/** A label and a switch in a row. */
+export function FieldSwitches() {
+  return () => (
+    <Field orientation="horizontal" mix={styles.fit}>
+      <FieldLabel for="field-2fa">Multi-factor authentication</FieldLabel>
+      <Switch id="field-2fa" name="2fa" />
+    </Field>
+  )
+}
+
+const environments = [
+  { value: 'kubernetes', title: 'Kubernetes', description: 'Run GPU workloads on a K8s cluster.' },
+  { value: 'vm', title: 'Virtual Machine', description: 'Access a cluster to run GPU workloads.' },
+]
+
+/** Radios in choice cards: the whole card is the label. */
+export function FieldChoiceCard() {
+  return () => (
+    <FieldGroup mix={styles.xs}>
       <FieldSet>
-        <FieldLegend variant="label">Billing cycle</FieldLegend>
-        <RadioGroup name="cycle" defaultValue="monthly">
-          {['Monthly', 'Yearly'].map((cycle) => (
-            <Field key={cycle} orientation="horizontal">
-              <RadioGroupItem id={`field-demo-cycle-${cycle}`} value={cycle.toLowerCase()} />
-              <FieldLabel for={`field-demo-cycle-${cycle}`}>{cycle}</FieldLabel>
-            </Field>
-          ))}
-        </RadioGroup>
-      </FieldSet>
-      <FieldSet>
-        <FieldLegend variant="label">Plan</FieldLegend>
-        <FieldDescription>You can change it at any time.</FieldDescription>
-        <RadioGroup name="plan-card" defaultValue="pro">
-          {plans.map((plan) => (
-            <FieldLabel key={plan.value} for={`field-demo-plan-${plan.value}`}>
+        <FieldLegend variant="label">Compute Environment</FieldLegend>
+        <FieldDescription id="field-compute-description">
+          Select the compute environment for your cluster.
+        </FieldDescription>
+        <RadioGroup name="compute" defaultValue="kubernetes" aria-describedby="field-compute-description">
+          {environments.map((environment) => (
+            <FieldLabel key={environment.value} for={`field-compute-${environment.value}`}>
               <Field orientation="horizontal">
-                <RadioGroupItem
-                  id={`field-demo-plan-${plan.value}`}
-                  value={plan.value}
-                  aria-labelledby={`field-demo-plan-${plan.value}-title`}
-                  aria-describedby={`field-demo-plan-${plan.value}-hint`}
-                />
                 <FieldContent>
-                  <FieldTitle id={`field-demo-plan-${plan.value}-title`}>{plan.title}</FieldTitle>
-                  <FieldDescription id={`field-demo-plan-${plan.value}-hint`}>{plan.description}</FieldDescription>
+                  <FieldTitle id={`field-compute-${environment.value}-title`}>{environment.title}</FieldTitle>
+                  <FieldDescription id={`field-compute-${environment.value}-description`}>
+                    {environment.description}
+                  </FieldDescription>
                 </FieldContent>
+                <RadioGroupItem
+                  value={environment.value}
+                  id={`field-compute-${environment.value}`}
+                  aria-labelledby={`field-compute-${environment.value}-title`}
+                  aria-describedby={`field-compute-${environment.value}-description`}
+                />
               </Field>
             </FieldLabel>
           ))}
         </RadioGroup>
       </FieldSet>
-      <FieldSet aria-describedby="field-demo-delivery-error">
-        <FieldLegend variant="label">Delivery</FieldLegend>
-        <RadioGroup name="delivery" required>
-          {['Email', 'Post'].map((way) => (
-            <Field key={way} orientation="horizontal" invalid>
-              <RadioGroupItem id={`field-demo-delivery-${way}`} value={way.toLowerCase()} aria-invalid="true" />
-              <FieldLabel for={`field-demo-delivery-${way}`}>{way}</FieldLabel>
-            </Field>
-          ))}
-        </RadioGroup>
-        <FieldError id="field-demo-delivery-error" errors={[{ message: 'Choose how invoices reach the customer.' }]} />
-      </FieldSet>
+    </FieldGroup>
+  )
+}
+
+/** Two field sets of checkboxes between a separator, each named by its legend. */
+export function FieldGroupExample() {
+  return () => (
+    <FieldGroup mix={styles.xs}>
       <FieldSet>
-        <FieldLegend variant="label">Archive</FieldLegend>
-        <RadioGroup name="archive" defaultValue="year" disabled>
-          {[
-            ['year', 'After a year'],
-            ['never', 'Never'],
-          ].map(([value, text]) => (
-            <Field key={value} orientation="horizontal" disabled>
-              <RadioGroupItem id={`field-demo-archive-${value}`} value={value} />
-              <FieldLabel for={`field-demo-archive-${value}`}>{text}</FieldLabel>
-            </Field>
-          ))}
-        </RadioGroup>
+        <FieldLegend variant="label">Responses</FieldLegend>
+        <FieldDescription>
+          Get notified when ChatGPT responds to requests that take time, like research or image generation.
+        </FieldDescription>
+        <FieldGroup data-slot="checkbox-group">
+          <Field orientation="horizontal" disabled>
+            <Checkbox id="field-push" name="push" defaultChecked disabled />
+            <FieldLabel for="field-push" mix={styles.normalWeight}>
+              Push notifications
+            </FieldLabel>
+          </Field>
+        </FieldGroup>
+      </FieldSet>
+      <FieldSeparator />
+      <FieldSet>
+        <FieldLegend variant="label">Tasks</FieldLegend>
+        <FieldDescription>
+          Get notified when tasks you've created have updates. <a href="#">Manage tasks</a>
+        </FieldDescription>
+        <FieldGroup data-slot="checkbox-group">
+          <Field orientation="horizontal">
+            <Checkbox id="field-push-tasks" name="push-tasks" />
+            <FieldLabel for="field-push-tasks" mix={styles.normalWeight}>
+              Push notifications
+            </FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Checkbox id="field-email-tasks" name="email-tasks" />
+            <FieldLabel for="field-email-tasks" mix={styles.normalWeight}>
+              Email notifications
+            </FieldLabel>
+          </Field>
+        </FieldGroup>
       </FieldSet>
     </FieldGroup>
   )
 }
 
-/** Switches: after or before their text, in a field of their own, invalid and disabled. */
-export function FieldSwitches() {
+/** The payment form in right-to-left text, in Arabic. Its submit stays on the page too. */
+export const FieldRtl = clientEntry(import.meta.url, function FieldRtl() {
   return () => (
-    <FieldGroup>
-      <Field orientation="horizontal">
-        <FieldContent>
-          <FieldLabel for="field-demo-pause">Pause reminders</FieldLabel>
-          <FieldDescription id="field-demo-pause-hint">
-            No reminders go out until you turn them back on.
-          </FieldDescription>
-        </FieldContent>
-        <Switch id="field-demo-pause" name="pause" aria-describedby="field-demo-pause-hint" />
-      </Field>
-      <Field orientation="horizontal">
-        <FieldLabel for="field-demo-dark">Dark invoices</FieldLabel>
-        <Switch id="field-demo-dark" name="dark" />
-      </Field>
-      <Field orientation="horizontal">
-        <Switch id="field-demo-receipts" name="receipts" defaultChecked aria-describedby="field-demo-receipts-hint" />
-        <FieldContent>
-          <FieldLabel for="field-demo-receipts">Payment receipts</FieldLabel>
-          <FieldDescription id="field-demo-receipts-hint">Email the customer when a payment arrives.</FieldDescription>
-        </FieldContent>
-      </Field>
-      <Field aria-labelledby="field-demo-portal-title">
-        <FieldTitle id="field-demo-portal-title">Customer portal</FieldTitle>
-        <FieldDescription>What customers see when they sign in.</FieldDescription>
-        <Field orientation="horizontal">
-          <Switch id="field-demo-portal-history" name="history" defaultChecked />
-          <FieldLabel for="field-demo-portal-history">Show past invoices</FieldLabel>
-        </Field>
-        <Field orientation="horizontal">
-          <Switch id="field-demo-portal-notes" name="notes" />
-          <FieldLabel for="field-demo-portal-notes">Show internal notes</FieldLabel>
-        </Field>
-      </Field>
-      <Field orientation="horizontal" invalid>
-        <FieldContent>
-          <FieldLabel for="field-demo-autocharge">Charge automatically</FieldLabel>
-          <FieldError id="field-demo-autocharge-error" errors={[{ message: 'Add a card before you turn this on.' }]} />
-        </FieldContent>
-        <Switch
-          id="field-demo-autocharge"
-          name="autocharge"
-          defaultChecked
-          aria-invalid="true"
-          aria-describedby="field-demo-autocharge-error"
-        />
-      </Field>
-      <Field orientation="horizontal" disabled>
-        <FieldContent>
-          <FieldLabel for="field-demo-sso">Single sign-on</FieldLabel>
-          <FieldDescription id="field-demo-sso-hint">Available on the Pro plan.</FieldDescription>
-        </FieldContent>
-        <Switch id="field-demo-sso" name="sso" disabled aria-describedby="field-demo-sso-hint" />
-      </Field>
-    </FieldGroup>
+    <div dir="rtl" lang="ar" mix={[styles.md, styles.paddedBlock]}>
+      <PaymentForm prefix="field-checkout-rtl" text={arabic} monthLabel={monthInArabic} />
+    </div>
   )
-}
+})
 
-/** Sliders that their labels name, with a description, invalid and disabled. */
-export function FieldSliders() {
+/** A profile form whose fields stack in a narrow group and put their parts in a row from 28rem. */
+export function FieldResponsive() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="field-demo-volume">Reminder volume</FieldLabel>
-        <Slider id="field-demo-volume" name="volume" defaultValue={50} max={100} step={1} />
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-quality">Scan quality</FieldLabel>
-        <FieldDescription id="field-demo-quality-hint">Higher quality makes larger files.</FieldDescription>
-        <Slider
-          id="field-demo-quality"
-          name="quality"
-          aria-describedby="field-demo-quality-hint"
-          defaultValue={300}
-          min={150}
-          max={600}
-          step={150}
-        />
-      </Field>
-      <Field disabled>
-        <FieldLabel for="field-demo-limit">Credit limit</FieldLabel>
-        <Slider id="field-demo-limit" name="limit" defaultValue={40} max={100} disabled />
-      </Field>
-    </FieldGroup>
+    <div mix={styles.lg}>
+      <form>
+        <FieldSet>
+          <FieldLegend>Profile</FieldLegend>
+          <FieldDescription>Fill in your profile information.</FieldDescription>
+          <FieldGroup>
+            <Field orientation="responsive">
+              <FieldContent>
+                <FieldLabel for="field-profile-name">Name</FieldLabel>
+                <FieldDescription id="field-profile-name-description">
+                  Provide your full name for identification
+                </FieldDescription>
+              </FieldContent>
+              <Input
+                id="field-profile-name"
+                name="name"
+                placeholder="Evil Rabbit"
+                required
+                aria-describedby="field-profile-name-description"
+              />
+            </Field>
+            <Field orientation="responsive">
+              <Button type="submit">Submit</Button>
+              <Button type="button" variant="outline">
+                Cancel
+              </Button>
+            </Field>
+          </FieldGroup>
+        </FieldSet>
+      </form>
+    </div>
   )
 }
 
@@ -473,29 +668,6 @@ export function FieldHorizontal() {
           <NativeSelectOption value="">Select a country</NativeSelectOption>
           <NativeSelectOption value="at">Austria</NativeSelectOption>
           <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
-        </NativeSelect>
-      </Field>
-    </FieldGroup>
-  )
-}
-
-/** Fields that stack in a narrow group and put their parts in a row from 28rem. */
-export function FieldResponsive() {
-  return () => (
-    <FieldGroup>
-      <Field orientation="responsive">
-        <FieldContent>
-          <FieldLabel for="field-demo-r-name">Display name</FieldLabel>
-          <FieldDescription id="field-demo-r-name-hint">Shown on the invoice header.</FieldDescription>
-        </FieldContent>
-        <Input id="field-demo-r-name" name="display-name" aria-describedby="field-demo-r-name-hint" />
-      </Field>
-      <Field orientation="responsive">
-        <FieldLabel for="field-demo-r-currency">Default currency</FieldLabel>
-        <NativeSelect id="field-demo-r-currency" name="currency" defaultValue="CHF">
-          <NativeSelectOption>CHF</NativeSelectOption>
-          <NativeSelectOption>EUR</NativeSelectOption>
-          <NativeSelectOption>USD</NativeSelectOption>
         </NativeSelect>
       </Field>
     </FieldGroup>

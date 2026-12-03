@@ -8,19 +8,23 @@ import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
 import {
-  FieldCheckboxes,
+  FieldDemo,
   FieldHorizontal,
-  FieldInputs,
   FieldInvoiceForm,
-  FieldNativeSelects,
-  FieldRadios,
   FieldRecipients,
   FieldResponsive,
+  FieldRtl,
   FieldSignIn,
+} from '../../../registry/examples/field-example.tsx'
+import {
+  FieldCheckboxes,
+  FieldInputs,
+  FieldNativeSelects,
+  FieldRadios,
   FieldSliders,
   FieldSwitches,
   FieldTextareas,
-} from '../../../registry/examples/field-example.tsx'
+} from './states.tsx'
 import {
   InputBasic,
   InputDisabled,
@@ -36,6 +40,7 @@ import {
 } from '../../../registry/examples/input-example.tsx'
 import {
   LabelDisabled,
+  LabelInField,
   LabelWithCheckbox,
   LabelWithInput,
   LabelWithTextarea,
@@ -483,6 +488,12 @@ export function FieldExamples(handle: Handle<{ stylesheets: string[]; script: Sc
               >
                 <FieldRecipients />
               </Example>
+              <Example id="field-payment" title="Payment" description="Its submit stays on the page." wide>
+                <FieldDemo />
+              </Example>
+              <Example id="field-payment-rtl" title="Payment, right to left" wide>
+                <FieldRtl />
+              </Example>
             </div>
           </Section>
 
@@ -557,6 +568,9 @@ export function FieldExamples(handle: Handle<{ stylesheets: string[]; script: Sc
               </Example>
               <Example id="label-textarea" title="With a textarea">
                 <LabelWithTextarea />
+              </Example>
+              <Example id="label-payment" title="In a payment form" description="Its submit stays on the page." wide>
+                <LabelInField />
               </Example>
             </div>
           </Section>

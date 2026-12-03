@@ -246,9 +246,11 @@ describe('the component pages', () => {
     // Each page's Base UI demos, in the order its pinned page shows them
     // (apps/v4/content/docs/components/base/<name>.mdx at 96da9cc), by the
     // RemixCN example's outline id, leaving out the lead and the demos with no
-    // RemixCN example.
+    // RemixCN example. A page a parity batch compared follows the live page of
+    // its capture instead (R-1229).
     let reference: Record<string, string[]> = {
       button: ['icon-only', 'with-icons', 'loading', 'as-link'],
+      checkbox: ['invalid', 'basic', 'with-description', 'disabled', 'group', 'select-all', 'rtl'],
       'button-group': ['vertical', 'sizes', 'nested', 'split', 'with-input'],
       combobox: [
         'multiple',
@@ -264,7 +266,20 @@ describe('the component pages', () => {
       ],
       dialog: ['custom-close-button', 'no-close-button', 'with-sticky-footer', 'scrollable-content', 'right-to-left'],
       drawer: ['sides', 'with-swipe-handle', 'nested', 'non-modal', 'snap-points', 'responsive'],
-      field: ['textareas', 'native-selects', 'sliders', 'checkboxes', 'radios', 'switches', 'responsive'],
+      field: [
+        'inputs',
+        'textareas',
+        'native-selects',
+        'sliders',
+        'fieldset',
+        'checkboxes',
+        'radios',
+        'switches',
+        'choice-card',
+        'field-group',
+        'rtl',
+        'responsive',
+      ],
       input: ['with-description', 'disabled', 'invalid', 'with-button', 'form'],
       'input-otp': [
         'digits-only',
@@ -277,8 +292,10 @@ describe('the component pages', () => {
         'form',
       ],
       sheet: ['sides', 'no-close-button', 'right-to-left'],
-      'radio-group': ['with-descriptions', 'grid', 'with-fieldset', 'disabled', 'invalid'],
+      label: ['label-in-field', 'rtl'],
+      'radio-group': ['with-descriptions', 'choice-card', 'with-fieldset', 'disabled', 'invalid', 'rtl'],
       select: ['item-aligned', 'with-groups', 'large-list', 'disabled', 'invalid', 'right-to-left'],
+      switch: ['with-description', 'choice-card', 'disabled', 'invalid', 'sizes', 'rtl'],
       textarea: ['with-description', 'disabled', 'invalid'],
     }
     for (let [name, demos] of Object.entries(reference)) {
