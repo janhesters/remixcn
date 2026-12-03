@@ -91,7 +91,7 @@ const base: Styles = mergeStyles(
     alignItems: 'center',
     width: '100%',
     border: '1px solid transparent',
-    borderRadius: 'var(--radius-md)',
+    borderRadius: 'var(--radius-lg)',
     color: 'inherit',
     fontSize: 'var(--text-sm)',
     lineHeight: 'var(--text-sm--line-height)',

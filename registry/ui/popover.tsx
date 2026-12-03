@@ -344,7 +344,7 @@ const contentStyles = css(
       // A border, not shadcn's ring, so forced colors keep the edge. Not every engine recolors it, so it's set there.
       border: '1px solid color-mix(in oklab, var(--foreground) 10%, transparent)',
       '@media (forced-colors: active)': { borderColor: 'CanvasText' },
-      borderRadius: 'var(--radius-md)',
+      borderRadius: 'var(--radius-lg)',
       backgroundColor: 'var(--popover)',
       color: 'var(--popover-foreground)',
       boxShadow: 'var(--shadow-md)',

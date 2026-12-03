@@ -424,7 +424,7 @@ describe('controls', () => {
     assert.ok(thumb.left - track.left < 3, `thumb ${thumb.left}, track ${track.left}`)
 
     let first = rtl.locator('[data-slot="toggle-group-item"]').first()
-    assert.equal(await computed(first, 'border-top-right-radius'), '4px')
+    assert.equal(await computed(first, 'border-top-right-radius'), '10px')
     assert.equal(await computed(first, 'border-top-left-radius'), '0px')
 
     await first.focus()

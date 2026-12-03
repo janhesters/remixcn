@@ -525,12 +525,12 @@ export const centeredDialogStyles: Styles = mergeStyles(
     maxHeight: 'calc(100% - 2rem)',
     overflowY: 'auto',
     overscrollBehavior: 'contain',
-    padding: space(6),
+    padding: space(4),
     border: '1px solid color-mix(in oklab, var(--foreground) 10%, transparent)',
     borderRadius: 'var(--radius-xl)',
     backgroundColor: 'var(--popover)',
     color: 'var(--popover-foreground)',
-    '&[open]': { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(6), scale: '1' },
+    '&[open]': { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4), scale: '1' },
   },
 )
 
@@ -538,11 +538,11 @@ const contentRule = css(
   mergeStyles(centeredDialogStyles, {
     fontSize: 'var(--text-sm)',
     lineHeight: 'var(--text-sm--line-height)',
-    '@media (min-width: 40rem)': { maxWidth: '28rem' },
+    '@media (min-width: 40rem)': { maxWidth: '24rem' },
   }),
 )
 
-const cornerCloseRule = css({ position: 'absolute', insetBlockStart: space(4), insetInlineEnd: space(4) })
+const cornerCloseRule = css({ position: 'absolute', insetBlockStart: space(2), insetInlineEnd: space(2) })
 const hiddenTextRule = css(visuallyHidden)
 
 /** The close button in the corner of DialogContent. Its name is "Close". */
@@ -602,13 +602,29 @@ export function DialogHeader(handle: Handle<Props<'div'>>) {
   }
 }
 
+/**
+ * The footer of a centered dialog: a muted band along its bottom edge, which
+ * reaches past the dialog's padding to its border, as in shadcn's default style.
+ */
+export const dialogFooterBandStyles: Styles = {
+  marginInline: space(-4),
+  marginBlockEnd: space(-4),
+  padding: space(4),
+  borderBlockStart: '1px solid var(--border)',
+  borderEndStartRadius: 'var(--radius-xl)',
+  borderEndEndRadius: 'var(--radius-xl)',
+  backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)',
+}
+
 // A column on a narrow screen, with the first action at the bottom, and a row at the end from 40rem.
-const footerRule = css({
-  display: 'flex',
-  flexDirection: 'column-reverse',
-  gap: space(2),
-  '@media (min-width: 40rem)': { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end' },
-})
+const footerRule = css(
+  mergeStyles(dialogFooterBandStyles, {
+    display: 'flex',
+    flexDirection: 'column-reverse',
+    gap: space(2),
+    '@media (min-width: 40rem)': { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end' },
+  }),
+)
 
 export interface DialogFooterProps extends Props<'div'> {
   /** Adds an outline Close button after the footer's own actions (defaults to `false`). */
@@ -629,7 +645,7 @@ export function DialogFooter(handle: Handle<DialogFooterProps>) {
   }
 }
 
-const titleRule = css({ margin: 0, fontSize: 'inherit', lineHeight: 1, fontWeight: 500 })
+const titleRule = css({ margin: 0, fontSize: 'var(--text-base)', lineHeight: 1, fontWeight: 500 })
 
 /** The dialog's name: an <h2> the dialog points to with aria-labelledby. */
 export function DialogTitle(handle: Handle<Omit<Props<'h2'>, 'id'>>) {

@@ -59,7 +59,7 @@ const groupRule = css(
       minWidth: 0,
       minHeight: space(9),
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-md)',
+      borderRadius: 'var(--radius-lg)',
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
       boxShadow: 'var(--shadow-xs)',
       // An addon above or below the control stacks the parts.
@@ -197,11 +197,11 @@ const buttonSizes: Record<InputGroupButtonSize, Styles> = {
   xs: {
     gap: space(1),
     paddingInline: space(1.5),
-    borderRadius: 'var(--radius-sm)',
+    borderRadius: 'calc(var(--radius) - 3px)',
     '& > svg': { width: '0.875rem', height: '0.875rem' },
   },
   sm: {},
-  'icon-xs': { borderRadius: 'var(--radius-sm)', padding: 0 },
+  'icon-xs': { borderRadius: 'calc(var(--radius) - 3px)', padding: 0 },
   'icon-sm': { padding: 0 },
 }
 

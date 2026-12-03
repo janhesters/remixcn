@@ -59,7 +59,7 @@ const base: Styles = mergeStyles(
     margin: 0,
     paddingBlock: space(1),
     border: '1px solid transparent',
-    borderRadius: 'var(--radius-md)',
+    borderRadius: 'var(--radius-lg)',
     backgroundColor: 'transparent',
     backgroundClip: 'padding-box',
     color: 'inherit',
@@ -93,7 +93,6 @@ const variants: Record<ButtonVariant, Styles> = {
   outline: {
     borderColor: 'light-dark(var(--border), var(--input))',
     backgroundColor: 'light-dark(var(--background), color-mix(in oklab, var(--input) 30%, transparent))',
-    boxShadow: 'var(--shadow-xs)',
     [hover]: {
       backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 50%, transparent))',
       color: 'var(--foreground)',
@@ -136,57 +135,54 @@ const variants: Record<ButtonVariant, Styles> = {
 }
 
 const sizes: Record<ButtonSize, Styles> = {
-  default: mergeStyles(
-    {
-      minHeight: space(9),
-      gap: space(1.5),
-      paddingInline: space(2.5),
-      [inGroup]: { borderRadius: 'var(--radius-md)' },
-    },
-    iconPadding(2),
-  ),
+  default: mergeStyles({ minHeight: space(8), gap: space(1.5), paddingInline: space(2.5) }, iconPadding(2)),
   xs: mergeStyles(
     {
       ...text('xs'),
       minHeight: space(6),
       gap: space(1),
+      paddingBlock: space(0.5),
       paddingInline: space(2),
-      borderRadius: 'min(var(--radius-md), 8px)',
-      [inGroup]: { borderRadius: 'var(--radius-md)' },
+      borderRadius: 'min(var(--radius-md), 10px)',
+      [inGroup]: { borderRadius: 'var(--radius-lg)' },
     },
     iconPadding(1.5),
     iconSize('0.75rem'),
   ),
   sm: mergeStyles(
     {
-      minHeight: space(8),
+      fontSize: '0.8rem',
+      lineHeight: 'calc(1.25 / 0.875)',
+      minHeight: space(7),
       gap: space(1),
+      paddingBlock: space(0.5),
       paddingInline: space(2.5),
-      borderRadius: 'min(var(--radius-md), 10px)',
-      [inGroup]: { borderRadius: 'var(--radius-md)' },
+      borderRadius: 'min(var(--radius-md), 12px)',
+      [inGroup]: { borderRadius: 'var(--radius-lg)' },
     },
     iconPadding(1.5),
+    iconSize('0.875rem'),
   ),
-  lg: mergeStyles({ minHeight: space(10), gap: space(1.5), paddingInline: space(2.5) }, iconPadding(2)),
-  icon: { width: space(9), height: space(9), paddingInline: 0 },
+  lg: mergeStyles({ minHeight: space(9), gap: space(1.5), paddingInline: space(2.5) }, iconPadding(2)),
+  icon: { width: space(8), height: space(8), paddingInline: 0 },
   'icon-xs': mergeStyles(
     {
       width: space(6),
       height: space(6),
       paddingInline: 0,
-      borderRadius: 'min(var(--radius-md), 8px)',
-      [inGroup]: { borderRadius: 'var(--radius-md)' },
+      borderRadius: 'min(var(--radius-md), 10px)',
+      [inGroup]: { borderRadius: 'var(--radius-lg)' },
     },
     iconSize('0.75rem'),
   ),
   'icon-sm': {
-    width: space(8),
-    height: space(8),
+    width: space(7),
+    height: space(7),
     paddingInline: 0,
-    borderRadius: 'min(var(--radius-md), 10px)',
-    [inGroup]: { borderRadius: 'var(--radius-md)' },
+    borderRadius: 'min(var(--radius-md), 12px)',
+    [inGroup]: { borderRadius: 'var(--radius-lg)' },
   },
-  'icon-lg': { width: space(10), height: space(10), paddingInline: 0 },
+  'icon-lg': { width: space(9), height: space(9), paddingInline: 0 },
 }
 
 // One css() rule per variant and size, so states and sizes merge inside it

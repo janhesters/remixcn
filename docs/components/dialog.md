@@ -134,7 +134,7 @@ The unstyled `<dialog>` that `DialogContent`, `AlertDialogContent` and `SheetCon
 | `Dialog.Close` | `DialogClose`, a native button | |
 | `DialogContent` `showCloseButton` | Same | The ghost `icon-sm` button with the hidden text "Close" |
 | `DialogFooter` `showCloseButton` | Same | An outline Close button |
-| `cn-dialog-*` classes in `style-vega.css` | The same measures in one `css()` rule per part | Tailwind classes become theme tokens, such as `p-6` to `calc(var(--spacing) * 6)`. `right-4` becomes `inset-inline-end`, so the close button mirrors in right-to-left text |
+| `cn-dialog-*` classes in `style-nova.css`, shadcn's default style (#232) | The same measures in one `css()` rule per part: `p-4`, `gap-4`, `sm:max-w-sm`, a `text-base` title, the close button at `top-2 right-2`, and a footer band in `--muted` at 50% with a top border | Tailwind classes become theme tokens, such as `p-4` to `calc(var(--spacing) * 4)`. `right-2` becomes `inset-inline-end`, so the close button mirrors in right-to-left text. Alert Dialog shares the surface and the footer band |
 | Docs: Demo, With Form | `DialogWithForm` | |
 | Docs: Scrollable Content | `DialogScrollableContent` | |
 | Docs: Sticky Footer | `DialogWithStickyFooter` | |

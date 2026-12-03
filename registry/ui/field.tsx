@@ -276,7 +276,7 @@ const fieldLabelRule = css(
         flexDirection: 'column',
         alignItems: 'stretch',
         border: '1px solid var(--border)',
-        borderRadius: 'var(--radius-md)',
+        borderRadius: 'var(--radius-lg)',
       },
       [`${cardSelector}:not(:has(:disabled)):hover`]: {
         backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)',

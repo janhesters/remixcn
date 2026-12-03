@@ -52,7 +52,13 @@ const pressedBar = 'inset 0 -2px 0 0 var(--foreground)'
 
 const sizeStyles: Record<ToggleSize, Styles> = {
   default: { height: '2.25rem', minWidth: '2.25rem', paddingInline: space(2.5) },
-  sm: { height: '2rem', minWidth: '2rem', paddingInline: space(2.5) },
+  sm: {
+    height: '2rem',
+    minWidth: '2rem',
+    paddingInline: space(2.5),
+    borderRadius: 'min(var(--radius-md), 12px)',
+    fontSize: '0.8rem',
+  },
   lg: { height: '2.5rem', minWidth: '2.5rem', paddingInline: space(2.5) },
 }
 
@@ -83,7 +89,7 @@ export function toggleStyles({
       borderWidth: '1px',
       borderStyle: 'solid',
       borderColor: 'transparent',
-      borderRadius: 'var(--radius-md)',
+      borderRadius: 'var(--radius-lg)',
       backgroundColor: 'transparent',
       fontSize: 'var(--text-sm)',
       lineHeight: 'var(--text-sm--line-height)',

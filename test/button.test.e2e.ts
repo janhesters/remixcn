@@ -275,6 +275,24 @@ describe('Button examples', () => {
       '0px',
     )
   })
+
+  it('round with the theme: --radius on the root scales every corner, and a radius token on an ancestor reaches the buttons inside', async (t) => {
+    let { page } = await open(t)
+    let variants = example(page, 'Variants and sizes')
+    let corner = (size: string) =>
+      variants
+        .locator(`[data-variant="default"][data-size="${size}"]`)
+        .first()
+        .evaluate((element) => getComputedStyle(element).borderTopLeftRadius)
+
+    assert.deepEqual([await corner('default'), await corner('sm')], ['10px', '8px'])
+
+    await page.evaluate(() => document.documentElement.style.setProperty('--radius', '1rem'))
+    assert.deepEqual([await corner('default'), await corner('sm')], ['16px', '12px'])
+
+    await variants.evaluate((element) => element.style.setProperty('--radius-lg', '25px'))
+    assert.equal(await corner('default'), '25px')
+  })
 })
 
 describe('Button Group examples', () => {
@@ -337,9 +355,9 @@ describe('Button Group examples', () => {
         }),
       )
 
-    assert.equal(first, '4px 0px 1px')
+    assert.equal(first, '10px 0px 1px')
     assert.equal(middle, '0px 0px 0px')
-    assert.equal(last, '0px 4px 0px')
+    assert.equal(last, '0px 10px 0px')
     assert.equal(await computed(page, '[data-example="Split"] [role="separator"]', 'border-left-style'), 'solid')
   })
 
@@ -353,7 +371,7 @@ describe('Button Group examples', () => {
         getComputedStyle(button).borderTopRightRadius,
         getComputedStyle(button).borderTopLeftRadius,
       ]),
-      ['4px', '0px'],
+      ['10px', '0px'],
     )
     assert.equal(
       await rtl

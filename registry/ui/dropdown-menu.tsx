@@ -819,11 +819,12 @@ function onDismiss(api: MenuApi, reason: DismissReason, event?: Event) {
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const textXs = { fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' }
+const textSm = { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' }
 
 const contentStyles = css(
   mergeStyles(
     {
-      ...textXs,
+      ...textSm,
       // A menu in a table cell, such as a row's actions, still starts its text at the start of the line, and wraps it.
       textAlign: 'start',
       whiteSpace: 'normal',
@@ -1077,18 +1078,18 @@ export function DropdownMenuRadioGroup(handle: Handle<DropdownMenuRadioGroupProp
 
 const itemBase = mergeStyles(
   {
-    ...textXs,
+    ...textSm,
     position: 'relative',
     display: 'flex',
     alignItems: 'center',
-    gap: space(2),
+    gap: space(1.5),
     boxSizing: 'border-box',
     width: '100%',
     minWidth: 0,
     minHeight: space(7),
     margin: 0,
-    paddingBlock: space(1.5),
-    paddingInlineStart: space(2),
+    paddingBlock: space(1),
+    paddingInlineStart: space(1.5),
     // Room for the check mark at the end.
     paddingInlineEnd: space(8),
     border: 0,
@@ -1104,13 +1105,13 @@ const itemBase = mergeStyles(
     outline: 'none',
     // The background marks the item under the pointer or focus, and the trigger of an open submenu, as in shadcn.
     '&:focus, &[data-popup-open]': { backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' },
-    '& svg': { flexShrink: 0, width: '0.875rem', height: '0.875rem', pointerEvents: 'none' },
+    '& svg': { flexShrink: 0, width: '1rem', height: '1rem', pointerEvents: 'none' },
     // An inset item lines its text up with the text of items that show a mark at the start.
-    '&[data-inset]': { paddingInlineStart: space(8) },
+    '&[data-inset]': { paddingInlineStart: space(7) },
     // A menubar's checkbox and radio items show their mark at the start, as in shadcn.
     '&:is([data-slot="menubar-checkbox-item"], [data-slot="menubar-radio-item"])': {
-      paddingInlineStart: space(8),
-      paddingInlineEnd: space(2),
+      paddingInlineStart: space(7),
+      paddingInlineEnd: space(1.5),
     },
   },
   // The background alone is too faint to find from the keyboard, so the shared ring marks keyboard focus too.
@@ -1207,7 +1208,7 @@ export interface DropdownMenuItemProps extends Props<'button'> {
 // An action has no mark at the end, so it keeps the same padding on both sides.
 const actionItemStyles = css(
   mergeStyles(itemBase, {
-    paddingInlineEnd: space(2),
+    paddingInlineEnd: space(1.5),
     '&[data-variant="destructive"]': {
       color: 'var(--destructive)',
       '&:focus': {
@@ -1390,12 +1391,12 @@ export function DropdownMenuGroup(handle: Handle<Props<'div'>, LabellingApi>) {
 
 const labelStyles = css({
   ...textXs,
-  paddingInline: space(2),
-  paddingBlock: space(1.5),
+  paddingInline: space(1.5),
+  paddingBlock: space(1),
   fontWeight: 500,
   color: 'var(--muted-foreground)',
   overflowWrap: 'break-word',
-  '&[data-inset]': { paddingInlineStart: space(8) },
+  '&[data-inset]': { paddingInlineStart: space(7) },
 })
 
 export interface DropdownMenuLabelProps extends Props<'div'> {

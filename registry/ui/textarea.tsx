@@ -23,7 +23,7 @@ const textareaRule = css(
       paddingInline: space(2.5),
       paddingBlock: space(2),
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-md)',
+      borderRadius: 'var(--radius-lg)',
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
       boxShadow: 'var(--shadow-xs)',
       fontSize: 'var(--text-base)',

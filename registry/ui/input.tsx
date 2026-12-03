@@ -60,7 +60,7 @@ const inputRule = css(
       paddingInline: space(2.5),
       paddingBlock: space(1),
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-md)',
+      borderRadius: 'var(--radius-lg)',
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
       boxShadow: 'var(--shadow-xs)',
       // 16px text keeps phones from zooming in on focus; wider screens use the smaller size.

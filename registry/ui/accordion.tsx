@@ -200,7 +200,7 @@ const triggerStyles = css(
       paddingBlock: space(4),
       paddingInline: 0,
       border: '1px solid transparent',
-      borderRadius: 'var(--radius-md)',
+      borderRadius: 'var(--radius-lg)',
       backgroundColor: 'transparent',
       color: 'inherit',
       fontSize: 'var(--text-sm)',

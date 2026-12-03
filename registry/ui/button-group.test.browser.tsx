@@ -14,7 +14,7 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from './button-gro
 function mount(t: TestContext, node: RemixNode, { dir = 'ltr' } = {}) {
   let container = document.createElement('div')
   container.dir = dir
-  container.style.setProperty('--radius-md', '6px')
+  container.style.setProperty('--radius-lg', '6px')
   container.style.setProperty('--spacing', '4px')
   container.style.setProperty('--input', 'rgb(128, 128, 128)')
   document.body.append(container)
