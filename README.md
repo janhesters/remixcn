@@ -2,7 +2,7 @@
 
 shadcn components for Remix V3: accessible, dependency-free UI components, a shadcn-style registry, CLI and MCP server
 
-RemixCN ports the shadcn/ui component catalog to Remix 3. You copy each component's source into your app and own it, as with shadcn/ui. The components need only `remix`, which your app already has: no React, Tailwind, or headless UI kit.
+RemixCN is shadcn/ui for Remix: a Remix V3 component library that ports the shadcn/ui catalog to accessible Remix 3 UI components. You copy each component's source into your app and own it, as with shadcn/ui, from a Remix 3 shadcn registry. The components need only `remix`, which your app already has: no React, Tailwind, or headless UI kit.
 
 Site: https://remixcn.com/, with the [docs](https://remixcn.com/docs/), the [components](https://remixcn.com/docs/components/) and the [blocks](https://remixcn.com/blocks/)
 

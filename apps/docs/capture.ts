@@ -44,8 +44,11 @@
 // screens in both themes, and Dialog's without JavaScript. It builds the site
 // into dist/site first and reads it back as GitHub Pages would serve it. Run
 // `bun run capture:site`, or name the shots, such as
-// `bun run capture:site dialog-install`, to capture only those.
-import { mkdirSync } from 'node:fs'
+// `bun run capture:site dialog-install`, to capture only those. Last, the
+// icon set on a light and a dark page, and the share images of home, Button
+// and the Sidebar collection, copied from the build as they are.
+import { copyFileSync, mkdirSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { chromium } from 'playwright'
@@ -71,6 +74,8 @@ interface Shot {
   refuseCopy?: boolean
   /** A touch screen, so taps are touch input. */
   touch?: boolean
+  /** A sheet of the site's own files instead of a page, as HTML that names them under the base URL. */
+  sheet?: (base: string) => string
   prepare?: (page: Page) => Promise<void>
 }
 
@@ -1185,6 +1190,50 @@ const shots: Shot[] = [
     javaScript: false,
   },
   ...createShots,
+  ...(['light', 'dark'] as const).map((colorScheme): Shot => ({
+    name: `icons-${colorScheme}`,
+    path: href(),
+    width: 1100,
+    height: 500,
+    colorScheme,
+    sheet: iconSheet,
+    fullPage: true,
+  })),
+]
+
+/**
+ * The icon set as the build serves it, on the scheme's background: the SVG
+ * favicon, which switches with the scheme, at four sizes, then each raster
+ * icon at its own size, labeled.
+ */
+function iconSheet(base: string) {
+  let figure = (file: string, size: number, label: string, shown = size) =>
+    `<figure><img src="${base}${file}" width="${shown}" height="${shown}" alt=""><figcaption>${label}</figcaption></figure>`
+  return `<!doctype html><html><head><meta name="color-scheme" content="light dark"><style>
+    body { margin: 0; padding: 24px; font: 13px/1.4 system-ui, sans-serif; background: Canvas; color: CanvasText; }
+    h1 { font-size: 15px; margin: 0 0 12px; }
+    section { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px; margin-block-end: 24px; }
+    figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+  </style></head><body>
+    <h1>favicon.svg, which follows the scheme</h1>
+    <section>${[16, 32, 64, 128].map((size) => figure('favicon.svg', size, `${size} px`)).join('')}</section>
+    <h1>Raster icons, the light version, at their own sizes (512 shown at 128)</h1>
+    <section>
+      ${figure('favicon-16x16.png', 16, 'favicon-16x16.png')}
+      ${figure('favicon-32x32.png', 32, 'favicon-32x32.png')}
+      ${figure('favicon.ico', 32, 'favicon.ico, 32 px')}
+      ${figure('apple-touch-icon.png', 180, 'apple-touch-icon.png, 180 px')}
+      ${figure('android-chrome-192x192.png', 192, 'android-chrome 192 px')}
+      ${figure('android-chrome-512x512.png', 512, 'android-chrome 512 px', 128)}
+    </section>
+  </body></html>`
+}
+
+/** Share images the build wrote, copied for review as they are: home, Button and the Sidebar collection. */
+const shareImages = [
+  { name: 'share-image-home', file: 'og/home.png' },
+  { name: 'share-image-button', file: 'og/docs/components/button.png' },
+  { name: 'share-image-blocks-sidebar', file: 'og/blocks/sidebar.png' },
 ]
 
 const output = fileURLToPath(new URL('../../docs/images/site/', import.meta.url))
@@ -1192,6 +1241,11 @@ const site = fileURLToPath(new URL('../../dist/site', import.meta.url))
 mkdirSync(output, { recursive: true })
 
 await buildSite(site)
+for (let image of shareImages) {
+  if (process.argv.length > 2 && !process.argv.slice(2).some((word) => image.name.startsWith(word))) continue
+  copyFileSync(join(site, image.file), `${output}${image.name}.png`)
+  process.stdout.write(`✓ docs/images/site/${image.name}.png\n`)
+}
 let server = await createTestServer(createStaticSite(site))
 let browser = await chromium.launch()
 
@@ -1218,8 +1272,9 @@ try {
       })
     }
     await page.emulateMedia({ colorScheme: shot.colorScheme, reducedMotion: 'reduce' })
-    await page.goto(new URL(shot.path, server.baseUrl).href)
-    if (javaScript) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    if (shot.sheet) await page.setContent(shot.sheet(new URL(shot.path, server.baseUrl).href), { waitUntil: 'load' })
+    else await page.goto(new URL(shot.path, server.baseUrl).href)
+    if (javaScript && !shot.sheet) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     if (shot.fontSize) await page.locator('html').evaluate((html, size) => (html.style.fontSize = size), shot.fontSize)
     await shot.prepare?.(page)
     if (shot.fullPage) {
