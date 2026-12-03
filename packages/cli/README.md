@@ -156,6 +156,8 @@ Each item names its dependencies by the URLs of their payloads, so shadcn's CLI 
 
 It follows shadcn's `components.json`, without the Tailwind and React-style settings shadcn's schema requires. `components.schema.json` in this package is the schema. The aliases resolve through `package.json` imports or `tsconfig.json` paths, such as `"ui": "~/ui/public/components/ui"` with `"paths": { "~/*": ["./app/*"] }`. Keep them under `app/**/public/` so the browser can load the files.
 
+An app set up by an earlier `remixcn init` names the schema at `https://janhesters.github.io/remixcn/schema/components.json`. Running `init` again moves it to the URL above and keeps every other setting, your `registries` too. Files installed back then start with a header naming that address; `init` and `add` refresh a file whose only difference is that header, without asking. A `$schema` you chose yourself, and a file you edited, stay conflicts that only `--overwrite` changes.
+
 shadcn's MCP server reads the `registries` map too, so `npx shadcn@latest mcp` also lists and searches RemixCN items. shadcn's `add` installs RemixCN items too, with a `components.json` of its own: it needs its Tailwind settings, refuses `version` and `css`, and keeps the `#remixcn/` imports. The Installation guide at https://remixcn.com/docs/installation/ shows that setup.
 
 ## Exit codes

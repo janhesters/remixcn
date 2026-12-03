@@ -23,6 +23,8 @@ import { serveRegistry } from '../../../test/static-server.ts'
 import { buildRegistryFolder } from './build.ts'
 import { run } from './cli.ts'
 import type { CliEnvironment } from './cli.ts'
+import { homepage } from './homepage.ts'
+import { configSchemaUrl } from './project.ts'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 const fixture = join(root, 'test/fixtures/registries/installable')
@@ -86,6 +88,26 @@ function snapshot(directory: string) {
 }
 
 const read = (app: string, path: string) => readFileSync(join(app, path), 'utf8')
+
+const earlierSite = 'https://janhesters.github.io/remixcn/'
+
+/**
+ * Turns an app this CLI set up into one an earlier remixcn init set up from the
+ * registry of its time: the schema URL and every installed header named the
+ * earlier site. Returns its components.json.
+ */
+function asEarlierInstall(app: string) {
+  let config = JSON.parse(read(app, 'components.json'))
+  config.$schema = `${earlierSite}schema/components.json`
+  writeFileSync(join(app, 'components.json'), JSON.stringify(config, null, 2))
+  for (let path of readdirSync(join(app, 'app/ui/public'), { recursive: true, encoding: 'utf8' })) {
+    let file = join(app, 'app/ui/public', path)
+    if (!statSync(file).isFile()) continue
+    let text = readFileSync(file, 'utf8')
+    if (text.includes(homepage)) writeFileSync(file, text.replace(homepage, earlierSite))
+  }
+  return config
+}
 const ui = 'app/ui/public/components/ui'
 const lib = 'app/ui/public/lib'
 
@@ -279,6 +301,54 @@ describe('remixcn init', () => {
     assert.equal(result.code, 0, result.stderr)
     assert.match(result.stdout, /Nothing to change: 4 files already up to date/)
     assert.deepEqual(snapshot(app), before)
+  })
+
+  it('upgrades an app an earlier init set up: its schema URL and the headers of its installed files', async () => {
+    let app = await initializedApp()
+    let current = snapshot(app)
+    let config = asEarlierInstall(app)
+
+    let result = await remixcn(['init', '--cwd', app])
+
+    assert.equal(result.code, 0, result.stderr)
+    assert.deepEqual(snapshot(app), current)
+    assert.deepEqual(JSON.parse(read(app, 'components.json')), { ...config, $schema: configSchemaUrl })
+  })
+
+  it('updates an installed file whose only change is the header naming the earlier site', async () => {
+    let app = await initializedApp()
+    assert.equal((await remixcn(['add', 'button', '--cwd', app])).code, 0)
+    let current = snapshot(app)
+    asEarlierInstall(app)
+
+    let result = await remixcn(['add', 'button', '--cwd', app])
+
+    assert.equal(result.code, 0, result.stderr)
+    let installed = (files: Record<string, unknown>) =>
+      Object.fromEntries(Object.entries(files).filter(([path]) => path !== 'components.json'))
+    assert.deepEqual(installed(snapshot(app)), installed(current))
+  })
+
+  it('still refuses to replace an installed file the user edited, also when its header names the earlier site', async () => {
+    let app = await initializedApp()
+    asEarlierInstall(app)
+    writeFileSync(join(app, `${lib}/theme.css`), `${read(app, `${lib}/theme.css`)}\n:root { --radius: 0; }\n`)
+    let before = snapshot(app)
+
+    let result = await remixcn(['init', '--cwd', app])
+
+    assert.equal(result.code, 7, result.stdout)
+    assert.match(result.stderr, /theme\.css/)
+    assert.deepEqual(snapshot(app), before)
+  })
+
+  it('still refuses a schema URL the user chose, without --overwrite', async () => {
+    let app = createApp({ $schema: 'https://example.com/my-components.json' })
+
+    let result = await remixcn(['init', '--cwd', app])
+
+    assert.equal(result.code, 7, result.stdout)
+    assert.match(result.stderr, /components\.json sets \$schema to "https:\/\/example\.com\/my-components\.json"/)
   })
 
   it('keeps unrelated settings and aliases that resolve through tsconfig paths', async () => {
