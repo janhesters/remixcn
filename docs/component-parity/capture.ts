@@ -70,7 +70,7 @@ const focusProperties = ['outline', 'outline-offset', 'box-shadow', 'border-top'
 const triggerTop = 200
 
 // Helpers the page's own functions share, installed before each page's scripts run.
-function installHelpers() {
+export function installHelpers() {
   let canvas = document.createElement('canvas')
   canvas.width = canvas.height = 1
   let context = canvas.getContext('2d', { willReadFrequently: true })!
@@ -213,7 +213,7 @@ function mark(example: ExampleSpec) {
 export type Presence = 'missing' | 'rootless' | 'found'
 
 /** Marks an example's preview, so a locator finds it, and says whether it holds the component's root. */
-async function locatePreview(page: Page, locate: Locate, attribute: string, root: string): Promise<Presence> {
+export async function locatePreview(page: Page, locate: Locate, attribute: string, root: string): Promise<Presence> {
   return page.evaluate(
     ({ selector, heading, attribute, root }) => {
       let anchor = heading ? document.getElementById(heading) : null
@@ -399,11 +399,12 @@ async function closeAll(page: Page, preview: Locator, spec: ComponentSpec) {
  */
 async function measureItem(preview: Locator, spec: ComponentSpec) {
   let measured = await preview.evaluate(
-    (element, { root, panel, trigger, properties }) => {
+    (element, { root, panel, trigger, wholeItem, properties }) => {
       let component = element.querySelector(root)!
       let marked = document.querySelector('[data-parity-trigger]')!
       let item: Element = marked
       while (item.parentElement && item.parentElement !== component) item = item.parentElement
+      if (wholeItem) item = component
       let shown = item.querySelector(panel)
       let icon = [...marked.querySelectorAll('svg')].find((svg) => svg.checkVisibility()) ?? null
       let styles = Object.fromEntries(
@@ -433,7 +434,13 @@ async function measureItem(preview: Locator, spec: ComponentSpec) {
         },
       }
     },
-    { root: spec.root, panel: spec.panel!, trigger: spec.trigger!, properties: styleProperties },
+    {
+      root: spec.root,
+      panel: spec.panel!,
+      trigger: spec.trigger!,
+      wholeItem: spec.wholeItem ?? false,
+      properties: styleProperties,
+    },
   )
   let accessibility = await preview.locator(spec.root).first().ariaSnapshot()
   return { ...measured, accessibility }
@@ -468,11 +475,12 @@ async function step(page: Page, preview: Locator, spec: ComponentSpec, name: str
   )
   await act()
   let after = await preview.evaluate(
-    async (element, { root, panel }) => {
+    async (element, { root, panel, wholeItem }) => {
       let component = element.querySelector(root)!
       let trigger = document.querySelector('[data-parity-trigger]')!
       let item: Element = trigger
       while (item.parentElement && item.parentElement !== component) item = item.parentElement
+      if (wholeItem) item = component
       let started = performance.now()
       let animations = new Set<string>()
       let tops: number[] = []
@@ -507,7 +515,7 @@ async function step(page: Page, preview: Locator, spec: ComponentSpec, name: str
         animations: [...animations],
       }
     },
-    { root: spec.root, panel: spec.panel! },
+    { root: spec.root, panel: spec.panel!, wholeItem: spec.wholeItem ?? false },
   )
   let round = (value: number) => Math.round(value * 10) / 10
   return {
@@ -1116,7 +1124,7 @@ export function summarize(capture: Capture) {
     '| --- | --- | --- | --- |',
     ...capture.examples.map(
       (example) =>
-        `| ${example.title} | ${example.shadcn ? (example.shadcn.heading ? `#${example.shadcn.heading}` : 'lead preview') : 'None'} | ${example.remixcn ? example.remixcn.selector.match(/"(\w+)"/)?.[1] : 'None'} | ${example.note ?? ''} |`,
+        `| ${example.title} | ${example.shadcn ? (example.shadcn.heading ? `#${example.shadcn.heading}` : 'lead preview') : 'None'} | ${example.remixcn ? (example.remixcn.selector.match(/"(\w+)"/)?.[1] ?? 'lead preview') : 'None'} | ${example.note ?? ''} |`,
     ),
     '',
     '## Structure, accessibility tree and focus order',
