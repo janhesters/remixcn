@@ -31,11 +31,16 @@ describe('every page', () => {
         .locator('#docs-navigation [aria-current="page"]')
         .evaluateAll((marked) => marked.map((link) => link.getAttribute('href')))
       if (unlisted.has(page.path)) assert.deepEqual(current, [], `${url} has no link in the sidebar`)
-      else if (page.path !== '')
+      else if (page.path !== '') {
+        assert.deepEqual(current, [url])
+        // The first link is the current page, and a repeat, as in Get Started, is current in its list (#230).
         assert.deepEqual(
-          current,
-          links(url).map(() => url),
+          await opened.page
+            .locator(`#docs-navigation a[href="${url}"]`)
+            .evaluateAll((marked) => marked.map((link) => link.getAttribute('aria-current'))),
+          links(url).map((_, index) => (index === 0 ? 'page' : 'true')),
         )
+      }
 
       await opened.page.setViewportSize({ width: 320, height: 800 })
       for (let fontSize of ['', '32px']) {

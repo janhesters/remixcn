@@ -33,6 +33,7 @@ import {
   SidebarProvider,
 } from '../../../../registry/ui/sidebar.tsx'
 
+import { currentStates } from './nav-current.ts'
 import { DocsSearch } from './search.tsx'
 import type { SearchEntry } from './search.tsx'
 import { nextScheme } from './theme-toggle.ts'
@@ -42,6 +43,17 @@ export interface NavItem {
   href: string
   /** A file that isn't a page, such as llms.txt, which the browser opens itself, not Remix's runtime in place. */
   document?: boolean
+  /** Marks a section's link, such as Components, which stays current on every page under it. */
+  section?: boolean
+}
+
+/** Each group's links with the state they mark the page on screen with, as currentStates() gives them across the groups. */
+function withStates(navigation: NavGroup[], current: string, after: NavItem[] = []) {
+  let states = currentStates([...navigation.flatMap((group) => group.items), ...after], current)
+  let next = 0
+  let take = (items: NavItem[]) => items.map((item) => ({ ...item, state: states[next++] }))
+  let groups = navigation.map((group) => ({ title: group.title, items: take(group.items) }))
+  return { groups, after: take(after) }
 }
 
 export interface NavGroup {
@@ -186,6 +198,8 @@ function DocsMenu(
     }
 
     let { current, navigation, links, header, open } = handle.props
+    // The groups come first, so Components in Sections is the index's current page, as in the sidebar.
+    let marked = withStates(navigation, current, links)
 
     return (
       <Popover open={open} modal>
@@ -216,16 +230,16 @@ function DocsMenu(
                 Menu
               </PopoverTitle>
               <ul>
-                {links.map((link) => (
+                {marked.after.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href} aria-current={link.href === current ? 'page' : undefined}>
+                    <a href={link.href} aria-current={link.state}>
                       {link.title}
                     </a>
                   </li>
                 ))}
               </ul>
             </section>
-            {navigation.map((group, index) => (
+            {marked.groups.map((group, index) => (
               <section key={group.title} aria-labelledby={`docs-menu-group-${index}`}>
                 <h2 id={`docs-menu-group-${index}`} data-docs-menu-label="">
                   {group.title}
@@ -233,11 +247,7 @@ function DocsMenu(
                 <ul>
                   {group.items.map((item) => (
                     <li key={item.href}>
-                      <a
-                        href={item.href}
-                        aria-current={item.href === current ? 'page' : undefined}
-                        data-rmx-document={item.document ? '' : undefined}
-                      >
+                      <a href={item.href} aria-current={item.state} data-rmx-document={item.document ? '' : undefined}>
                         {item.title}
                       </a>
                     </li>
@@ -293,7 +303,7 @@ function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigatio
       <Sidebar collapsible="none" data-docs-sidebar="">
         <SidebarContent data-docs-sidebar-content="" mix={ref((node) => (container = node))}>
           <nav id="docs-navigation" aria-label="Docs" tabIndex={-1}>
-            {navigation.map((group, index) => (
+            {withStates(navigation, current).groups.map((group, index) => (
               <SidebarGroup key={group.title}>
                 <SidebarGroupLabel id={`docs-nav-${index}`}>{group.title}</SidebarGroupLabel>
                 <SidebarGroupContent>
@@ -302,7 +312,8 @@ function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigatio
                       <SidebarMenuItem key={item.href}>
                         <SidebarMenuButton
                           href={item.href}
-                          isActive={item.href === current}
+                          isActive={item.state !== undefined}
+                          aria-current={item.state}
                           data-rmx-document={item.document ? '' : undefined}
                         >
                           {item.title}

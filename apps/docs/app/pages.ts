@@ -92,6 +92,15 @@ export const navigationGroups: PageGroup[] = [
   { title: 'Project', pages: [contributing, licenses] },
 ]
 
+/**
+ * The links of Sections stay current on every page under them, such as
+ * Components on Accordion's page, as shadcn/ui's do (#230). Introduction, the
+ * docs' root, is current only on its own page, since every article is under it.
+ */
+const sectionLinks = new Set<DocsPage>(
+  navigationGroups.find((group) => group.title === 'Sections')!.pages.filter((page) => page !== introduction),
+)
+
 const navItem = (page: DocsPage, title = page.navTitle ?? page.title): NavItem => ({ title, href: href(page.path) })
 
 const leadingItem = (link: LeadingLink): NavItem =>
@@ -99,9 +108,14 @@ const leadingItem = (link: LeadingLink): NavItem =>
     ? { title: link.title, href: `${basePath}${link.file}`, document: true }
     : navItem(link.page, link.title)
 
+const listedItem = (page: DocsPage): NavItem => ({
+  ...navItem(page),
+  ...(sectionLinks.has(page) ? { section: true } : {}),
+})
+
 export const navigation: NavGroup[] = navigationGroups.map((group) => ({
   title: group.title,
-  items: [...(group.leading ?? []).map(leadingItem), ...group.pages.map((page) => navItem(page))],
+  items: [...(group.leading ?? []).map(leadingItem), ...group.pages.map(listedItem)],
 }))
 
 const readsHere = (group: PageGroup): LeadingPage[] =>

@@ -364,6 +364,103 @@ describe("the header and Sections in shadcn/ui's order (#229)", () => {
   })
 })
 
+describe('the current page and its section (#230)', () => {
+  /** Each marked link of a navigation, with its state, such as `Components: true`. */
+  let marked = (locator: ReturnType<Page['locator']>) =>
+    locator
+      .locator('a[aria-current]')
+      .evaluateAll((links) => links.map((link) => `${link.textContent?.trim()}: ${link.getAttribute('aria-current')}`))
+
+  let highlight = (link: ReturnType<Page['locator']>) =>
+    link.evaluate((node) => {
+      let style = getComputedStyle(node)
+      return `${style.backgroundColor} ${style.textDecorationLine}`
+    })
+
+  // One visit per width, since required CI must stay under 10 minutes (#229).
+  it('marks Components with the component at 1280px, through fragments, the keyboard, another article and back', async (t) => {
+    let { page, problems } = await open(t, href('docs/components/accordion/'))
+    let sidebar = page.locator('#docs-navigation')
+    let components = sidebar.getByRole('list', { name: 'Sections' }).getByRole('link', { name: 'Components' })
+    let theming = sidebar.getByRole('list', { name: 'Sections' }).getByRole('link', { name: 'Theming', exact: true })
+
+    assert.deepEqual(await marked(sidebar), ['Components: true', 'Accordion: page'])
+    let accordion = sidebar.getByRole('link', { name: 'Accordion', exact: true })
+    assert.equal(await highlight(components), await highlight(accordion), 'the section shows as the page does')
+    assert.notEqual(await highlight(components), await highlight(theming))
+    assert.equal(await page.getByRole('navigation', { name: 'Main' }).locator('a[aria-current]').count(), 0)
+
+    await page.locator('[data-docs-toc]').getByRole('link', { name: 'API reference' }).click()
+    await page.waitForURL((url) => url.hash === '#api-reference')
+    assert.deepEqual(await marked(sidebar), ['Components: true', 'Accordion: page'])
+
+    await components.focus()
+    await page.keyboard.press('Enter')
+    await waitForText(heading(page), 'Components')
+    assert.deepEqual(await marked(sidebar), ['Components: page'])
+
+    await theming.click()
+    await waitForText(heading(page), 'Theming')
+    // Get Started links Theming again (#237), so that link is current in its list.
+    assert.deepEqual(await marked(sidebar), ['Theming: page', 'Theming: true'])
+    assert.notEqual(await highlight(components), await highlight(theming))
+
+    await page.goBack()
+    await waitForText(heading(page), 'Components')
+    await page.goBack()
+    await waitForText(heading(page), 'Accordion')
+    assert.deepEqual(await marked(sidebar), ['Components: true', 'Accordion: page'])
+    assert.deepEqual(problems, [])
+  })
+
+  it('marks Components with the component in the Menu at 390px, on another article and back', async (t) => {
+    let { page, problems } = await open(t, href('docs/components/alert/'), { width: 390 })
+    let trigger = page.getByRole('button', { name: 'Menu' })
+    let menu = page.getByRole('dialog', { name: 'Menu' })
+    let openMenu = async () => {
+      await trigger.click()
+      await menu.waitFor()
+      await menuTookFocus(page)
+    }
+
+    await openMenu()
+    assert.deepEqual(await marked(menu), ['Components: true', 'Alert: page'])
+    let sections = menu.getByRole('region', { name: 'Sections' })
+    assert.match(await highlight(sections.getByRole('link', { name: 'Components' })), /underline/)
+    assert.doesNotMatch(await highlight(sections.getByRole('link', { name: 'Theming' })), /underline/)
+    await sections.getByRole('link', { name: 'Theming' }).click()
+    await waitForText(heading(page), 'Theming')
+    await menu.waitFor({ state: 'hidden' })
+
+    await openMenu()
+    assert.deepEqual(await marked(menu), ['Theming: page', 'Theming: true'])
+    await page.keyboard.press('Escape')
+    await menu.waitFor({ state: 'hidden' })
+    assert.ok(await isFocused(trigger))
+
+    await page.goBack()
+    await waitForText(heading(page), 'Alert')
+    await openMenu()
+    assert.deepEqual(await marked(menu), ['Components: true', 'Alert: page'])
+
+    await sections.getByRole('link', { name: 'Components' }).click()
+    await waitForText(heading(page), 'Components')
+    await openMenu()
+    assert.deepEqual(
+      await marked(menu),
+      ['Components: true', 'Components: page'],
+      'the header link comes first and repeats it',
+    )
+    assert.deepEqual(problems, [])
+  })
+
+  it('marks them without JavaScript on a direct load', async (t) => {
+    let { page } = await open(t, href('docs/components/accordion/'), { javaScript: false })
+    assert.deepEqual(await marked(page.locator('#docs-navigation')), ['Components: true', 'Accordion: page'])
+    assert.deepEqual(await marked(page.locator('#docs-menu')), ['Components: true', 'Accordion: page'])
+  })
+})
+
 describe("the Typeset guide's rules for rendered HTML (#229)", () => {
   it('style the text around a Code Block and leave the Code Block as it was', async (t) => {
     let { page, problems } = await open(t, href('docs/components/code-block/'), { javaScript: false })

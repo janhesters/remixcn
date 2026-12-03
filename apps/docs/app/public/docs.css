@@ -241,7 +241,8 @@
     overflow-wrap: anywhere;
   }
 
-  [data-docs-menu-nav] a[aria-current="page"] {
+  /* The current page, and the section it's under, such as Components on Accordion's page. */
+  [data-docs-menu-nav] a[aria-current] {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.25em;
