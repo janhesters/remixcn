@@ -237,9 +237,9 @@ describe('laneMatrix', () => {
         'e2e (firefox, shard 1/3)': 396,
         'e2e (firefox, shard 2/3)': 322,
         'e2e (firefox, shard 3/3)': 313,
-        'e2e (webkit, shard 1/3)': 257,
-        'e2e (webkit, shard 2/3)': 229,
-        'e2e (webkit, shard 3/3)': 271,
+        'e2e (webkit, shard 1/3)': 414,
+        'e2e (webkit, shard 2/3)': 291,
+        'e2e (webkit, shard 3/3)': 359,
       })
       let small = { job: 7, install: 20, test: 2, deadline: 1 }
       assert.deepEqual(limits, {
@@ -262,9 +262,9 @@ describe('laneMatrix', () => {
         'e2e (firefox, shard 1/3)': { job: 36, install: 20, test: 11, deadline: 10 },
         'e2e (firefox, shard 2/3)': { job: 35, install: 20, test: 10, deadline: 9 },
         'e2e (firefox, shard 3/3)': { job: 34, install: 20, test: 9, deadline: 8 },
-        'e2e (webkit, shard 1/3)': { job: 33, install: 20, test: 8, deadline: 7 },
-        'e2e (webkit, shard 2/3)': { job: 32, install: 20, test: 7, deadline: 6 },
-        'e2e (webkit, shard 3/3)': { job: 33, install: 20, test: 8, deadline: 7 },
+        'e2e (webkit, shard 1/3)': { job: 37, install: 20, test: 12, deadline: 11 },
+        'e2e (webkit, shard 2/3)': { job: 34, install: 20, test: 9, deadline: 8 },
+        'e2e (webkit, shard 3/3)': { job: 35, install: 20, test: 10, deadline: 9 },
       })
     })
 

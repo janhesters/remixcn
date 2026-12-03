@@ -30,12 +30,14 @@ let out = ''
 let files: string[] = []
 
 /**
- * A site build gets three minutes, as in test/site.ts: the server lane runs its
- * files side by side on CI's four cores, and there a build took over a minute
- * (#219, PR #202). This file reads the run's shared build, which the Pages
- * artifact's tests read too, so the lane builds the site once for both (#328).
+ * A site build gets four minutes: the server lane runs its files side by side
+ * on CI's four cores, and there a build took over a minute (#219, PR #202),
+ * up to 167 seconds on main and 183 on a slow runner (#214). It stays under
+ * the five minutes of test/site.ts, since the server lane's deadline in CI is
+ * six. This file reads the run's shared build, which the Pages artifact's
+ * tests read too, so the lane builds the site once for both (#328).
  */
-const buildTimeout = 180_000
+const buildTimeout = 240_000
 
 beforeAll(
   async () => {
