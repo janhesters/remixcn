@@ -17,6 +17,7 @@ import { registryItemSchema, registrySchema } from 'shadcn/schema'
 
 import { createStaticSite } from '../apps/docs/preview.ts'
 import { itemUrl, registryUrl } from '../apps/docs/app/install.ts'
+import { createStepLog } from './timed-steps.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const homepage = 'https://remixcn.com/'
@@ -58,17 +59,25 @@ describe('the Pages artifact', () => {
 
   before(
     async () => {
-      scratch = mkdtempSync(join(tmpdir(), 'remixcn-pages-'))
-      site = join(scratch, 'site')
-      server = http.createServer(createRequestListener(createStaticSite(site, '/')))
-      await new Promise<void>((resolve) => server?.listen(0, '127.0.0.1', resolve))
-      origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`
+      let log = createStepLog('pages-setup')
+      await log.step('scratch folder and server', async () => {
+        scratch = mkdtempSync(join(tmpdir(), 'remixcn-pages-'))
+        site = join(scratch, 'site')
+        server = http.createServer(createRequestListener(createStaticSite(site, '/')))
+        await new Promise<void>((resolve) => server?.listen(0, '127.0.0.1', resolve))
+        origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`
+      })
 
       // .github/workflows/pages.yml runs build:site, then build:registry into its r/ folder.
-      run(['--import', 'remix/node-tsx', 'apps/docs/build.ts', '--out', site])
-      run(['scripts/build-registry.ts', '--out', join(site, 'r'), '--url', `${origin}r/`])
+      await log.step('site build', () => run(['--import', 'remix/node-tsx', 'apps/docs/build.ts', '--out', site]))
+      await log.step('registry build', () =>
+        run(['scripts/build-registry.ts', '--out', join(site, 'r'), '--url', `${origin}r/`]),
+      )
 
-      for (let { name } of source.items) payloads.set(name, await fetchJson(`${origin}r/${name}.json`))
+      await log.step(`fetch of ${source.items.length} registry items`, async () => {
+        for (let { name } of source.items) payloads.set(name, await fetchJson(`${origin}r/${name}.json`))
+      })
+      log.end()
     },
     { timeout: 180_000 },
   )
