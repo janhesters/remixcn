@@ -475,6 +475,50 @@ const createShots: Shot[] = [
     colorScheme: 'dark',
     prepare: startEditor,
   },
+  ...(['light', 'dark'] as const).flatMap((colorScheme): Shot[] => [
+    {
+      name: `create-canvas-02-desktop-${colorScheme}`,
+      path: `${createShared}&item=preview`,
+      width: desktop,
+      height: 800,
+      colorScheme,
+      prepare: startEditorWithFonts,
+    },
+    {
+      name: `create-canvas-02-narrow-${colorScheme}`,
+      path: `${createShared}&item=preview`,
+      width: narrow,
+      height: 844,
+      colorScheme,
+      prepare: startEditorWithFonts,
+    },
+    {
+      name: `create-canvas-02-cards-${colorScheme}`,
+      path: `${href('create/preview/preview/')}?preset=b1PzeM`,
+      width: 3000,
+      colorScheme,
+      fullPage: true,
+      async prepare(page) {
+        await page.locator('html[data-preset]').waitFor({ state: 'attached' })
+        await page.evaluate(() => document.fonts.ready.then(() => undefined))
+        await page.waitForTimeout(500)
+      },
+    },
+  ]),
+  {
+    name: 'create-canvas-02-dialog-desktop-dark',
+    path: `${createShared}&item=preview`,
+    width: desktop,
+    height: 800,
+    colorScheme: 'dark',
+    async prepare(page) {
+      await startEditorWithFonts(page)
+      let frame = page.locator('iframe[data-create-frame]').contentFrame()
+      await frame.getByRole('button', { name: 'Share Feedback' }).click()
+      await frame.getByRole('dialog', { name: 'Share Feedback' }).waitFor()
+      await page.waitForTimeout(300)
+    },
+  },
   {
     name: 'create-320-text-200-light',
     path: createShared,
