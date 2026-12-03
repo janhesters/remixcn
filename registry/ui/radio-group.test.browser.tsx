@@ -206,4 +206,24 @@ describe('Radio Group in the browser', () => {
       ],
     )
   })
+
+  it('keeps the default and a later choice of an uncontrolled group when its owner renders again', async (t) => {
+    let group = (label: string) => (
+      <RadioGroup defaultValue="bank" aria-label={label}>
+        <RadioGroupItem value="bank" />
+        <RadioGroupItem value="wallet" />
+      </RadioGroup>
+    )
+    let { root, act, container, cleanup } = render(group('Receiving method'))
+    t.after(cleanup)
+
+    root.render(group('Payout method'))
+    root.flush()
+    assert.deepEqual(checkedValues(container), ['bank'])
+
+    await act(() => (container.querySelectorAll('input')[1] as HTMLInputElement).click())
+    root.render(group('Receiving method'))
+    root.flush()
+    assert.deepEqual(checkedValues(container), ['wallet'])
+  })
 })

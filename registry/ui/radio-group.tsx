@@ -134,6 +134,12 @@ export function RadioGroupItem(handle: Handle<RadioGroupItemProps>) {
     let group = handle.context.get(RadioGroup) as RadioGroupContext | undefined
     let { value, mix, ...props } = handle.props
     let controlled = group?.value !== undefined
+    // Regression: an uncontrolled radio lost its default and its choice on every render after the first, since Remix clears `checked` when a render passes it as undefined; https://github.com/janhesters/remixcn/pull/352#pullrequestreview-6167296087
+    let checkedState = controlled
+      ? { checked: group?.value === value }
+      : group?.defaultValue === value
+        ? { defaultChecked: true }
+        : {}
 
     return (
       <span data-slot="radio-group-item-root" mix={itemRootStyles}>
@@ -144,8 +150,7 @@ export function RadioGroupItem(handle: Handle<RadioGroupItemProps>) {
           name={group?.name ?? props.name}
           value={value}
           form={group?.form ?? props.form}
-          checked={controlled ? group?.value === value : undefined}
-          defaultChecked={!controlled && group?.defaultValue === value ? true : undefined}
+          {...checkedState}
           disabled={group?.disabled || props.disabled}
           required={group?.required || props.required}
           mix={[itemStyles, mix]}
