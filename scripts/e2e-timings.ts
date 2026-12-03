@@ -10,6 +10,10 @@
  * each project. A median keeps a slow runner, or one pull request's change, from
  * setting a file's time. `docs/component-parity/capture.test.e2e.ts` came to main
  * after them, so it keeps the times of PR #333's run 47049420894 (#329).
+ * `test/site-canvas.test.e2e.ts` came after them too, so it keeps the median of
+ * PR #352's passing reports (#264): Chromium 15.2, 17.1 and 19.1 s, Firefox 30.0,
+ * 31.3 and 34.3 s from runs 47085671274, 47111229238 and 47118275133, and WebKit's
+ * one passing report, 93.6 s, from run 47085671274.
  *
  * WebKit's times come from the passing WebKit jobs of the 2/3/3 split alone
  * (#366): 41 jobs, 12 to 15 passing reports for each file, from runs 47067565878,
@@ -67,6 +71,7 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'test/sidebar.test.e2e.ts': 28,
     'test/site-ai-elements.test.e2e.ts': 51,
     'test/site-blocks.test.e2e.ts': 14,
+    'test/site-canvas.test.e2e.ts': 18,
     'test/site-code.test.e2e.ts': 13,
     'test/site-content.test.e2e.ts': 80,
     'test/site-create.test.e2e.ts': 27,
@@ -129,6 +134,7 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'test/sidebar.test.e2e.ts': 45,
     'test/site-ai-elements.test.e2e.ts': 92,
     'test/site-blocks.test.e2e.ts': 18,
+    'test/site-canvas.test.e2e.ts': 32,
     'test/site-code.test.e2e.ts': 20,
     'test/site-content.test.e2e.ts': 150,
     'test/site-create.test.e2e.ts': 57,
@@ -191,6 +197,7 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'test/sidebar.test.e2e.ts': 41,
     'test/site-ai-elements.test.e2e.ts': 106,
     'test/site-blocks.test.e2e.ts': 22,
+    'test/site-canvas.test.e2e.ts': 94,
     'test/site-code.test.e2e.ts': 19,
     'test/site-content.test.e2e.ts': 126,
     'test/site-create.test.e2e.ts': 60,

@@ -1,0 +1,994 @@
+// The last three columns of the Create editor's default canvas: the account,
+// card, transfer, artwork, payout, power, calendar, shades, stock, milestone,
+// links and notification cards of shadcn/ui's preview-02 block (MIT,
+// Copyright (c) 2023 shadcn), at the commit SOURCES.md pins, built from
+// RemixCN's components with invented names and figures. The calendar starts
+// on the `today` the page passes, never the clock. The artwork picker reads
+// only the chosen file's name, and nothing leaves the page.
+import { css, on } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import type { CivilDate } from '../../../../registry/lib/civil-date.ts'
+import { Badge } from '../../../../registry/ui/badge.tsx'
+import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { Calendar } from '../../../../registry/ui/calendar.tsx'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '../../../../registry/ui/card.tsx'
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  XAxis,
+} from '../../../../registry/ui/chart.tsx'
+import type { ChartConfig } from '../../../../registry/ui/chart.tsx'
+import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from '../../../../registry/ui/combobox.tsx'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '../../../../registry/ui/empty.tsx'
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  FieldTitle,
+} from '../../../../registry/ui/field.tsx'
+import { Input } from '../../../../registry/ui/input.tsx'
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+  itemVariants,
+} from '../../../../registry/ui/item.tsx'
+import { Label } from '../../../../registry/ui/label.tsx'
+import { Progress } from '../../../../registry/ui/progress.tsx'
+import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../../../registry/ui/select.tsx'
+import { Separator } from '../../../../registry/ui/separator.tsx'
+import { Skeleton } from '../../../../registry/ui/skeleton.tsx'
+import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
+import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
+import { AudioLinesIcon, CameraIcon, CirclePlusIcon, CloudIcon, ImageIcon } from './canvas-icons.tsx'
+import { barRadius, canvasStyles as s, DismissButton, space, SummaryRow, text } from './canvas-01-kit.tsx'
+import type { CanvasCardProps } from './canvas-01-kit.tsx'
+import { AlertIcon, ArrowRightIcon, CardIcon, GlobeIcon, LockIcon, MilestoneCard } from './showcase-cards.tsx'
+
+// The trend line carries the card's meaning, so it keeps the chart color's hue but reaches 3:1 against the card:
+// no lighter than L 0.6 in light themes and no darker in dark ones.
+const trendColor = 'light-dark(oklch(from var(--chart-1) min(l, 0.6) c h), oklch(from var(--chart-1) max(l, 0.6) c h))'
+
+const fitCell = (size: string) => `min(${size}, calc((100cqi - ${space(4)}) / 7))`
+
+const styles = {
+  // The chart's plot keeps a 6rem minimum by default; these charts are as tall as upstream's.
+  chart: (height: string) => css({ aspectRatio: 'auto', width: '100%', height, '--chart-min-height': '0px' }),
+  forgot: css({
+    ...text('xs'),
+    fontWeight: 500,
+    letterSpacing: '0.05em',
+    textTransform: 'uppercase',
+    color: 'var(--muted-foreground)',
+    textDecoration: 'none',
+    '&:hover': { color: 'var(--foreground)' },
+  }),
+  danger: css({ color: 'var(--destructive)' }),
+  dangerLink: css({ width: '100%', textDecoration: 'none', color: 'inherit' }),
+  pairTight: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space(3) }),
+  spanBoth: css({ gridColumn: 'span 2 / span 2' }),
+  small: css({ ...text('2xl'), fontVariantNumeric: 'tabular-nums' }),
+  between: css({ display: 'flex', flex: '1 1 auto', flexDirection: 'column', justifyContent: 'space-between' }),
+  payEarly: css({ marginBlockStart: space(3), width: '100%' }),
+  activityAxis: css({ fontSize: '0.625rem' }),
+  coverLabel: css({
+    ...text('xs'),
+    justifyContent: 'center',
+    fontWeight: 400,
+    letterSpacing: '0.05em',
+    textTransform: 'uppercase',
+    color: 'var(--muted-foreground)',
+  }),
+  dropZone: css({ aspectRatio: '1', padding: 0 }),
+  dropLabel: css({
+    display: 'flex',
+    width: '100%',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    cursor: 'pointer',
+    color: 'color-mix(in oklab, var(--muted-foreground) 50%, transparent)',
+    '& svg': { width: space(10), height: space(10) },
+  }),
+  visuallyHidden: css({
+    position: 'absolute',
+    width: '1px',
+    height: '1px',
+    overflow: 'hidden',
+    clipPath: 'inset(50%)',
+    whiteSpace: 'nowrap',
+  }),
+  // The file input is hidden, so the button that labels it shows the focus ring the keys give the input.
+  uploadButton: css({
+    width: '100%',
+    cursor: 'pointer',
+    ':where([data-canvas-cover-art-card]:has(#c01-cover-art:focus-visible)) &': {
+      outline: '2px solid var(--ring)',
+      outlineOffset: '2px',
+    },
+  }),
+  fileNote: css({ ...text('xs'), textAlign: 'center' }),
+  chosen: css({
+    margin: 0,
+    ...text('xs'),
+    textAlign: 'center',
+    color: 'var(--muted-foreground)',
+    overflowWrap: 'anywhere',
+  }),
+  skeletonTitle: css({ height: space(5), width: space(32) }),
+  skeletonLine: css({ height: space(4), width: space(48) }),
+  skeletonMedia: css({ height: space(32), width: '100%', borderRadius: 'var(--radius-lg)' }),
+  skeletonFull: css({ height: space(4), width: '100%' }),
+  skeletonThreeQuarters: css({ height: space(4), width: '75%' }),
+  skeletonHalf: css({ height: space(4), width: '50%' }),
+  skeletonButtons: css({ display: 'flex', gap: space(2) }),
+  skeletonButton: css({ height: space(9), flex: '1 1 0', borderRadius: 'var(--radius-md)' }),
+  methods: css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    alignItems: 'start',
+    gap: space(3),
+    '@media (width >= 48rem)': {
+      gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+      ':where([data-style="sera"]) &': { gridTemplateColumns: 'minmax(0, 1fr)' },
+    },
+  }),
+  methodField: css({ paddingBlockEnd: space(2.5) }),
+  facts: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space(4) }),
+  fact: css({ display: 'flex', flexDirection: 'column', gap: space(0.5) }),
+  factFigure: css({ ...text('lg'), fontWeight: 600, fontVariantNumeric: 'tabular-nums' }),
+  // Upstream colors the figure in --chart-1, which a light neutral chart color leaves below 4.5:1, so a swatch carries the color.
+  solar: css({
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: space(1.5),
+    '&::before': {
+      content: '""',
+      width: '0.5rem',
+      height: '0.5rem',
+      borderRadius: '9999px',
+      backgroundColor: 'var(--chart-1)',
+    },
+  }),
+  battery: css({ flexDirection: 'column', alignItems: 'flex-start', gap: space(1) }),
+  batteryRow: css({ display: 'flex', width: '100%', alignItems: 'center', gap: space(2) }),
+  emptyPadding: css({ padding: space(4) }),
+  trend: css({ '--c01-trend': trendColor }),
+  calendarFrame: css({ justifyContent: 'center', containerType: 'inline-size' }),
+  // Upstream's cell size, but never wider than a seventh of the frame less the calendar's padding, so the
+  // narrower columns of Lyra and Mira still show all seven days and both month buttons.
+  calendar: css({
+    width: '100%',
+    '--cell-size': fitCell(space(8)),
+    '@media (width >= 48rem)': {
+      '--cell-size': fitCell(space(10)),
+      ':where([data-style="sera"]) &': { '--cell-size': fitCell(space(9)) },
+    },
+  }),
+  shade: css({
+    display: 'flex',
+    height: space(32),
+    flexDirection: 'column',
+    overflow: 'hidden',
+    border: '1px solid var(--border)',
+    borderRadius: 'var(--radius-lg)',
+    backgroundColor: 'var(--muted)',
+  }),
+  shadeFabric: css({
+    backgroundColor: 'var(--muted-foreground)',
+    transition: 'height var(--duration-normal, 300ms) var(--ease-in-out, ease)',
+  }),
+  shadeRow: css({ display: 'flex', alignItems: 'center', gap: space(3) }),
+  fullGroup: css({ display: 'flex', width: '100%' }),
+  grow: css({ flex: '1 1 0' }),
+  footerEnd: css({
+    justifyContent: 'flex-end',
+    gap: space(2),
+    ':where([data-style="sera"]) &': { justifyContent: 'center' },
+  }),
+  growInSera: css({ ':where([data-style="sera"]) &': { flex: '1 1 0' } }),
+}
+
+/** An email and a password filled in, a link for a forgotten password, and a Danger Zone link. */
+export function AccountAccess() {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>Account Access</CardTitle>
+        <CardDescription>Update your credentials or re-authenticate.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <FieldGroup>
+          <Field>
+            <FieldLabel for="c01-email-address">Email Address</FieldLabel>
+            <Input id="c01-email-address" type="email" autocomplete="off" defaultValue="artist@studio.example" />
+          </Field>
+          <Field>
+            <div mix={s.spread}>
+              <FieldLabel for="c01-current-password">Current Password</FieldLabel>
+              <a href="#" mix={styles.forgot}>
+                Forgot?
+              </a>
+            </div>
+            <Input id="c01-current-password" type="password" autocomplete="off" defaultValue="demo-password" />
+          </Field>
+        </FieldGroup>
+      </CardContent>
+      <CardFooter mix={s.footerStackWide}>
+        <Button mix={s.full}>
+          <LockIcon data-icon="inline-start" />
+          Update Security
+        </Button>
+        <a href="#" mix={[itemVariants({ variant: 'muted' }), styles.dangerLink]}>
+          <ItemMedia variant="icon" mix={styles.danger}>
+            <AlertIcon />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Danger Zone</ItemTitle>
+            <ItemDescription mix={s.clamp}>Archive account and remove catalog</ItemDescription>
+          </ItemContent>
+          <span mix={s.onward}>
+            <ArrowRightIcon />
+          </span>
+        </a>
+      </CardFooter>
+    </Card>
+  )
+}
+
+const activity = [
+  { month: 'Jan', amount: 40 },
+  { month: 'Feb', amount: 55 },
+  { month: 'Mar', amount: 35 },
+  { month: 'Apr', amount: 60 },
+  { month: 'May', amount: 45 },
+  { month: 'Jun', amount: 50 },
+  { month: 'Jul', amount: 65 },
+  { month: 'Aug', amount: 40 },
+  { month: 'Sep', amount: 55 },
+  { month: 'Oct', amount: 70 },
+  { month: 'Nov', amount: 45 },
+  { month: 'Dec', amount: 80 },
+]
+
+const activityConfig = { amount: { label: 'Activity', color: 'var(--chart-2)' } } satisfies ChartConfig
+
+/** Three small cards: the balance, the next payment, and the year's activity in bars. */
+export function CardOverview() {
+  return () => (
+    <div mix={styles.pairTight}>
+      <Card>
+        <CardContent>
+          <CardDescription>Card Balance</CardDescription>
+          <CardTitle level={2} mix={styles.small}>
+            US$12.94
+          </CardTitle>
+          <CardDescription mix={s.tabular}>US$11,337.06 Available</CardDescription>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardContent mix={styles.between}>
+          <div mix={s.column2}>
+            <CardDescription>Payment Due</CardDescription>
+            <CardTitle level={2} mix={styles.small}>
+              1 Apr
+            </CardTitle>
+          </div>
+          <Button variant="outline" size="sm" mix={styles.payEarly}>
+            Pay Early
+          </Button>
+        </CardContent>
+      </Card>
+      <Card mix={styles.spanBoth}>
+        <CardContent mix={s.column2}>
+          <div mix={s.spread}>
+            <CardDescription id="c01-activity-title">Yearly Activity</CardDescription>
+            <Badge variant="secondary">+US$0.25 Daily Rewards</Badge>
+          </div>
+          <ChartContainer config={activityConfig} mix={[styles.chart('5rem'), styles.activityAxis]}>
+            <BarChart
+              data={activity}
+              margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
+              aria-labelledby="c01-activity-title"
+            >
+              <XAxis
+                dataKey="month"
+                tickLine={false}
+                tickMargin={4}
+                axisLine={false}
+                tickFormatter={(value) => String(value).slice(0, 1)}
+              />
+              <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+              <Bar dataKey="amount" radius={[3, 3, 0, 0]} />
+            </BarChart>
+          </ChartContainer>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+const fromAccounts = [
+  { label: 'Main Checking (··8402) — $12,450.00', value: 'checking' },
+  { label: 'Business (··7731) — $8,920.00', value: 'business' },
+]
+
+const toAccounts = [
+  { label: 'High Yield Savings (··1192) — $42,100.00', value: 'savings' },
+  { label: 'Investment (··3349) — $18,200.00', value: 'investment' },
+]
+
+function AccountSelect(handle: Handle<{ id: string; accounts: typeof fromAccounts; defaultValue: string }>) {
+  return () => (
+    <Select items={handle.props.accounts} defaultValue={handle.props.defaultValue}>
+      <SelectTrigger id={handle.props.id} mix={s.full}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          {handle.props.accounts.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  )
+}
+
+/** An amount, the accounts to move it between, and what the transfer costs. */
+export function TransferFunds() {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>Transfer Funds</CardTitle>
+        <CardDescription>Move money between your connected accounts.</CardDescription>
+        <CardAction>
+          <DismissButton label="Dismiss transfer funds" />
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <FieldGroup>
+          <Field>
+            <FieldLabel for="c01-transfer-amount">Amount to Transfer</FieldLabel>
+            <InputGroup>
+              <InputGroupAddon>
+                <InputGroupText>$</InputGroupText>
+              </InputGroupAddon>
+              <InputGroupInput id="c01-transfer-amount" defaultValue="1,200.00" autocomplete="off" />
+            </InputGroup>
+          </Field>
+          <Field>
+            <FieldLabel for="c01-from-account">From Account</FieldLabel>
+            <AccountSelect id="c01-from-account" accounts={fromAccounts} defaultValue="checking" />
+          </Field>
+          <Field>
+            <FieldLabel for="c01-to-account">To Account</FieldLabel>
+            <AccountSelect id="c01-to-account" accounts={toAccounts} defaultValue="savings" />
+          </Field>
+          <Item variant="muted" mix={s.stacked}>
+            <ItemContent mix={s.gap3}>
+              <SummaryRow label="Estimated arrival" value="Today, Apr 14" />
+              <Separator decorative />
+              <SummaryRow label="Transaction fee" value="$0.00" />
+              <Separator decorative />
+              <SummaryRow label="Total amount" value="$1,200.00" strong labelStrong />
+            </ItemContent>
+          </Item>
+        </FieldGroup>
+      </CardContent>
+      <CardFooter>
+        <Button mix={s.full}>Confirm Transfer</Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+/** A drop zone and a button, both labels of one file input, which names the image chosen and uploads nothing. */
+export function CoverArt(handle: Handle) {
+  let chosen = ''
+
+  return () => (
+    <Card data-canvas-cover-art-card="">
+      <CardContent mix={s.column3}>
+        <Label for="c01-cover-art" mix={styles.coverLabel}>
+          Cover Art
+        </Label>
+        <Item variant="outline" mix={styles.dropZone}>
+          <label for="c01-cover-art" mix={styles.dropLabel}>
+            <ImageIcon />
+            <span mix={styles.visuallyHidden}>Choose artwork</span>
+          </label>
+        </Item>
+        <input
+          id="c01-cover-art"
+          type="file"
+          accept="image/jpeg,image/png"
+          aria-describedby="c01-cover-art-hint"
+          mix={[
+            styles.visuallyHidden,
+            on('change', (event) => {
+              let file = (event.currentTarget as HTMLInputElement).files?.[0]
+              chosen = file ? `Chosen: ${file.name}. Nothing was uploaded.` : ''
+              void handle.update()
+            }),
+          ]}
+        />
+      </CardContent>
+      <CardFooter mix={s.footerStack}>
+        <label for="c01-cover-art" mix={[buttonVariants({ variant: 'secondary' }), styles.uploadButton]}>
+          Upload Artwork
+        </label>
+        <CardDescription id="c01-cover-art-hint" mix={styles.fileNote}>
+          Minimum 3000 × 3000px
+          <br />
+          JPEG or PNG only
+        </CardDescription>
+        <p role="status" data-canvas-cover-art="" mix={styles.chosen}>
+          {chosen}
+        </p>
+      </CardFooter>
+    </Card>
+  )
+}
+
+/** A card that waits for its content: skeletons of a title, a picture, three lines and two buttons. */
+export function LoadingCard() {
+  return () => (
+    <Card role="status" aria-busy="true" aria-label="Loading">
+      <CardHeader>
+        <Skeleton mix={styles.skeletonTitle} />
+        <Skeleton mix={styles.skeletonLine} />
+      </CardHeader>
+      <CardContent mix={s.column}>
+        <Skeleton mix={styles.skeletonMedia} />
+        <div mix={s.column2}>
+          <Skeleton mix={styles.skeletonFull} />
+          <Skeleton mix={styles.skeletonThreeQuarters} />
+          <Skeleton mix={styles.skeletonHalf} />
+        </div>
+        <div mix={styles.skeletonButtons}>
+          <Skeleton mix={styles.skeletonButton} />
+          <Skeleton mix={styles.skeletonButton} />
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+const methods = [
+  { value: 'bank', title: 'Bank Transfer', description: 'SWIFT / IBAN' },
+  { value: 'wallet', title: 'Digital Wallet', description: 'Instant Payout' },
+]
+
+/** An account holder, two receiving methods as choice cards, and an IBAN, whose Save stays disabled. */
+export function ReceivingMethod() {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardDescription>Payout Preferences</CardDescription>
+        <CardTitle level={2}>Receiving Method</CardTitle>
+        <CardAction>
+          <DismissButton label="Dismiss receiving method" />
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <FieldGroup>
+          <Field>
+            <FieldLabel for="c01-account-holder">Account Holder Name</FieldLabel>
+            <Input id="c01-account-holder" autocomplete="off" defaultValue="Synthetic Horizons Music LLC" />
+          </Field>
+          <FieldSet>
+            <FieldLegend variant="label">Receiving Method</FieldLegend>
+            <RadioGroup name="c01-receiving-method" defaultValue="bank" mix={styles.methods}>
+              {methods.map((method) => (
+                <FieldLabel key={method.value} for={`c01-method-${method.value}`}>
+                  <Field orientation="horizontal" mix={styles.methodField}>
+                    <RadioGroupItem
+                      id={`c01-method-${method.value}`}
+                      value={method.value}
+                      aria-labelledby={`c01-method-${method.value}-title`}
+                      aria-describedby={`c01-method-${method.value}-hint`}
+                    />
+                    <FieldContent>
+                      <FieldTitle id={`c01-method-${method.value}-title`}>{method.title}</FieldTitle>
+                      <FieldDescription id={`c01-method-${method.value}-hint`} mix={s.clamp}>
+                        {method.description}
+                      </FieldDescription>
+                    </FieldContent>
+                  </Field>
+                </FieldLabel>
+              ))}
+            </RadioGroup>
+          </FieldSet>
+          <Field>
+            <FieldLabel for="c01-iban">IBAN / Account Number</FieldLabel>
+            <Input id="c01-iban" autocomplete="off" placeholder="DE89 3704 0044 ...." />
+          </Field>
+        </FieldGroup>
+      </CardContent>
+      <CardFooter>
+        <Button disabled mix={s.full}>
+          Save Payout Settings
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+const usage = [
+  { hour: '6a', usage: 1.2 },
+  { hour: '8a', usage: 2.8 },
+  { hour: '10a', usage: 3.1 },
+  { hour: '12p', usage: 2.4 },
+  { hour: '2p', usage: 3.4 },
+  { hour: '4p', usage: 2.9 },
+  { hour: '6p', usage: 3.8 },
+  { hour: '8p', usage: 3.2 },
+]
+
+const usageConfig = { usage: { label: 'Usage (kW)', color: 'var(--chart-2)' } } satisfies ChartConfig
+
+/** A day's power use in bars, what the home uses and makes now, and the battery's level. */
+export function PowerUsage(handle: Handle<CanvasCardProps>) {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2} id="c01-power-title">
+          Power Usage
+        </CardTitle>
+        <CardDescription>Whole Home</CardDescription>
+      </CardHeader>
+      <CardContent mix={s.column}>
+        <ChartContainer config={usageConfig} mix={styles.chart('8.75rem')}>
+          <BarChart data={usage} margin={{ left: 0, right: 0, top: 4, bottom: 0 }} aria-labelledby="c01-power-title">
+            <XAxis dataKey="hour" tickLine={false} tickMargin={6} axisLine={false} />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+            <Bar dataKey="usage" radius={barRadius(handle.props.style, 4)} />
+          </BarChart>
+        </ChartContainer>
+        <Separator decorative />
+        <div mix={styles.facts}>
+          <div mix={styles.fact}>
+            <span mix={s.muted}>Currently Using</span>
+            <span mix={styles.factFigure}>3.4 kW</span>
+          </div>
+          <div mix={styles.fact}>
+            <span mix={s.muted}>Solar Gen</span>
+            <span mix={[styles.factFigure, styles.solar]}>+1.2 kW</span>
+          </div>
+        </div>
+      </CardContent>
+      <CardFooter mix={styles.battery}>
+        <span id="c01-battery" mix={s.muted}>
+          Battery Level
+        </span>
+        <div mix={styles.batteryRow}>
+          <Progress value={85} aria-labelledby="c01-battery" mix={s.grow} />
+          <span mix={s.amount}>85%</span>
+        </div>
+      </CardFooter>
+    </Card>
+  )
+}
+
+/** An empty payout method that asks to set one up. */
+export function EmptyConnectBank() {
+  return () => (
+    <Card>
+      <CardContent>
+        <Empty mix={styles.emptyPadding}>
+          <EmptyMedia variant="icon">
+            <CardIcon />
+          </EmptyMedia>
+          <EmptyHeader>
+            <EmptyTitle level={2}>Connect Bank</EmptyTitle>
+            <EmptyDescription>
+              Link your payout method to receive monthly royalty distributions automatically.
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button>Set Up Payouts</Button>
+          </EmptyContent>
+        </Empty>
+      </CardContent>
+    </Card>
+  )
+}
+
+const upcoming = [
+  { title: 'Streaming Subscription', date: 'Apr 15, 2024', amount: '$19.99' },
+  { title: 'Rent Payment', date: 'Apr 1, 2024', amount: '$2,400.00' },
+  { title: 'Auto Insurance', date: 'Apr 22, 2024', amount: '$186.00' },
+]
+
+/** A calendar that starts on today, and three payments due. Picking a day only moves the selection. */
+export function UpcomingPayments(handle: Handle<{ today: CivilDate }>) {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>Upcoming Payments</CardTitle>
+        <CardDescription>Select a date to view scheduled payments.</CardDescription>
+      </CardHeader>
+      <CardContent mix={s.column}>
+        <Item variant="outline" mix={styles.calendarFrame}>
+          <Calendar
+            mode="single"
+            today={handle.props.today}
+            defaultValue={handle.props.today}
+            aria-label="Payment calendar"
+            mix={styles.calendar}
+          />
+        </Item>
+        <ItemGroup mix={s.full}>
+          {upcoming.map((payment) => (
+            <Item key={payment.title} variant="muted">
+              <ItemContent>
+                <ItemTitle>{payment.title}</ItemTitle>
+                <ItemDescription>{payment.date}</ItemDescription>
+              </ItemContent>
+              <Badge variant="secondary">{payment.amount}</Badge>
+            </Item>
+          ))}
+        </ItemGroup>
+      </CardContent>
+    </Card>
+  )
+}
+
+type ShadePreset = 'open' | 'half' | 'closed'
+
+/** The toggle a shade's position reads as: open up to 10%, closed from 90%, half between. */
+export const shadePreset = (position: number): ShadePreset =>
+  position <= 10 ? 'open' : position >= 90 ? 'closed' : 'half'
+
+const presetPositions: Record<ShadePreset, number> = { open: 0, half: 50, closed: 100 }
+
+/** A roller shade whose fabric follows the slider, and three presets that set it and follow it. */
+export function RollerShades(handle: Handle) {
+  let position = 50
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>Living Room</CardTitle>
+        <CardDescription>Roller Shades</CardDescription>
+      </CardHeader>
+      <CardContent mix={s.column}>
+        <div mix={styles.shade} aria-hidden="true">
+          <div data-canvas-shade="" mix={styles.shadeFabric} style={{ height: `${position}%` }} />
+        </div>
+        <div mix={styles.shadeRow}>
+          <span aria-hidden="true" mix={s.overline}>
+            Open
+          </span>
+          <SliderRoot
+            aria-label="Shade position"
+            value={position}
+            max={100}
+            mix={[
+              s.grow,
+              onSliderChange((event) => {
+                position = event.values[0] ?? position
+                void handle.update()
+              }),
+            ]}
+          />
+          <span aria-hidden="true" mix={s.overline}>
+            Close
+          </span>
+        </div>
+      </CardContent>
+      <CardFooter>
+        <ToggleGroup
+          aria-label="Shade presets"
+          value={[shadePreset(position)]}
+          variant="outline"
+          spacing={1}
+          mix={[
+            styles.fullGroup,
+            on(toggleGroupChangeType, (event) => {
+              let next = event.value[0] as ShadePreset | undefined
+              if (!next) {
+                event.preventDefault()
+                return
+              }
+              position = presetPositions[next]
+              void handle.update()
+            }),
+          ]}
+        >
+          <ToggleGroupItem value="open" mix={styles.grow}>
+            Open
+          </ToggleGroupItem>
+          <ToggleGroupItem value="half" mix={styles.grow}>
+            Half
+          </ToggleGroupItem>
+          <ToggleGroupItem value="closed" mix={styles.grow}>
+            Closed
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </CardFooter>
+    </Card>
+  )
+}
+
+const tickers = ['NWX', 'NWD', 'FBK', 'CTS', 'ADV', 'TLS', 'WGI']
+
+const prices: Record<string, { month: string; price: number }[]> = {
+  NWX: [
+    { month: 'Jan', price: 412 },
+    { month: 'Feb', price: 438 },
+    { month: 'Mar', price: 395 },
+    { month: 'Apr', price: 450 },
+    { month: 'May', price: 420 },
+    { month: 'Jun', price: 462 },
+  ],
+  FBK: [
+    { month: 'Jan', price: 185 },
+    { month: 'Feb', price: 210 },
+    { month: 'Mar', price: 172 },
+    { month: 'Apr', price: 198 },
+    { month: 'May', price: 178 },
+    { month: 'Jun', price: 215 },
+  ],
+}
+
+const defaultPrices = [
+  { month: 'Jan', price: 100 },
+  { month: 'Feb', price: 118 },
+  { month: 'Mar', price: 95 },
+  { month: 'Apr', price: 125 },
+  { month: 'May', price: 108 },
+  { month: 'Jun', price: 130 },
+]
+
+/** The prices a ticker shows: its own, or the shared sample for the others, as upstream's card has it. */
+export const pricesOf = (ticker: string) => prices[ticker] ?? defaultPrices
+
+const priceConfig = { price: { label: 'Price', color: 'var(--c01-trend)' } } satisfies ChartConfig
+
+/** A ticker combobox and its six months of prices as an area under a monotone line. */
+export function StockPerformance(handle: Handle<CanvasCardProps>) {
+  let ticker = 'NWX'
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>Stock Performance</CardTitle>
+        <CardDescription>6-month price history.</CardDescription>
+      </CardHeader>
+      <CardContent mix={s.column}>
+        <FieldGroup>
+          <Field>
+            <FieldLabel for="c01-ticker-select">Ticker</FieldLabel>
+            <Combobox
+              items={tickers}
+              value={ticker}
+              onValueChange={(value) => {
+                if (value === null) return
+                ticker = value
+                void handle.update()
+              }}
+            >
+              <ComboboxInput id="c01-ticker-select" placeholder="Search ticker..." />
+              <ComboboxContent>
+                <ComboboxEmpty>No tickers found.</ComboboxEmpty>
+                <ComboboxList>
+                  {(item: string) => (
+                    <ComboboxItem key={item} value={item}>
+                      {item}
+                    </ComboboxItem>
+                  )}
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+          </Field>
+        </FieldGroup>
+        {handle.props.style === 'sera' ? null : <Separator decorative />}
+        <ChartContainer config={priceConfig} mix={[styles.chart('12.5rem'), styles.trend]}>
+          <AreaChart
+            data={pricesOf(ticker)}
+            margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
+            aria-label={`${ticker} price for the last 6 months`}
+          >
+            <CartesianGrid vertical={false} strokeDasharray="3 3" />
+            <XAxis dataKey="month" hide />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+            <Area dataKey="price" type="monotone" strokeWidth={2} fillOpacity={0.15} />
+          </AreaChart>
+        </ChartContainer>
+      </CardContent>
+    </Card>
+  )
+}
+
+/** An empty catalog that asks to check its releases. */
+export function EmptyExploreCatalog() {
+  return () => (
+    <Card>
+      <CardContent>
+        <Empty mix={styles.emptyPadding}>
+          <EmptyMedia variant="icon">
+            <AudioLinesIcon />
+          </EmptyMedia>
+          <EmptyHeader>
+            <EmptyTitle level={2}>Explore Catalog</EmptyTitle>
+            <EmptyDescription>Check your ISRC codes, metadata, and visual assets before going live.</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button>View Catalog</Button>
+          </EmptyContent>
+        </Empty>
+      </CardContent>
+    </Card>
+  )
+}
+
+/** The gallery's goal card, with upstream's target date. */
+export function NewMilestone() {
+  return () => <MilestoneCard id="c01" targetDate="Dec 2025" level={2} />
+}
+
+const socialFields = [
+  { id: 'streaming', label: 'Streaming Artist URL', icon: CirclePlusIcon, value: 'stream.example/artist/3j...2k' },
+  { id: 'photos', label: 'Photo Handle', icon: CameraIcon, value: '@horizons_music' },
+  { id: 'audio', label: 'Audio Profile URL', icon: CloudIcon, placeholder: 'audio.example/username' },
+  { id: 'website', label: 'Website', icon: GlobeIcon, placeholder: 'https://yoursite.example' },
+]
+
+/** Four links, each in an input group with its icon. */
+export function SocialLinks() {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>Social Links</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <FieldGroup>
+          {socialFields.map((field) => {
+            let FieldIcon = field.icon
+            return (
+              <Field key={field.id}>
+                <FieldLabel for={`c01-social-${field.id}`}>{field.label}</FieldLabel>
+                <InputGroup>
+                  <InputGroupAddon>
+                    <FieldIcon />
+                  </InputGroupAddon>
+                  <InputGroupInput
+                    id={`c01-social-${field.id}`}
+                    autocomplete="off"
+                    defaultValue={field.value}
+                    placeholder={field.placeholder}
+                  />
+                </InputGroup>
+              </Field>
+            )
+          })}
+        </FieldGroup>
+      </CardContent>
+      <CardFooter mix={styles.footerEnd}>
+        <Button variant="secondary" mix={styles.growInSera}>
+          Discard
+        </Button>
+        <Button mix={styles.growInSera}>Save Changes</Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+const notifications = [
+  { id: 'transactions', label: 'Transaction alerts', description: 'Deposits, withdrawals, and transfers.', on: true },
+  { id: 'security', label: 'Security alerts', description: 'Login attempts and account changes.', on: true },
+  { id: 'goals', label: 'Goal milestones', description: 'Updates at 25%, 50%, 75%, and 100%.', on: false },
+  { id: 'market', label: 'Market updates', description: 'Daily portfolio summary and price alerts.', on: false },
+]
+
+/** Whether Select all shows checked, mixed or clear for the boxes checked. */
+export function selectAllState(checked: Record<string, boolean>): 'all' | 'some' | 'none' {
+  let count = notifications.filter((item) => checked[item.id]).length
+  return count === notifications.length ? 'all' : count > 0 ? 'some' : 'none'
+}
+
+/** Four notification boxes and a Select all box that shows them all, some, or none, and sets them all. */
+export function NotificationSettings(handle: Handle) {
+  let checked: Record<string, boolean> = Object.fromEntries(notifications.map((item) => [item.id, item.on]))
+
+  return () => {
+    let state = selectAllState(checked)
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle level={2}>Notifications</CardTitle>
+          <CardDescription>Choose what you want to be notified about.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <FieldGroup>
+            <Field orientation="horizontal">
+              <Checkbox
+                id="c01-notify-all"
+                checked={state === 'all'}
+                indeterminate={state === 'some'}
+                mix={on('change', (event) => {
+                  let value = (event.currentTarget as HTMLInputElement).checked
+                  checked = Object.fromEntries(notifications.map((item) => [item.id, value]))
+                  void handle.update()
+                })}
+              />
+              <FieldContent>
+                <FieldLabel for="c01-notify-all">Select all</FieldLabel>
+              </FieldContent>
+            </Field>
+            {notifications.map((item) => (
+              <Field key={item.id} orientation="horizontal">
+                <Checkbox
+                  id={`c01-notify-${item.id}`}
+                  checked={checked[item.id] === true}
+                  aria-describedby={`c01-notify-${item.id}-hint`}
+                  mix={on('change', (event) => {
+                    checked = { ...checked, [item.id]: (event.currentTarget as HTMLInputElement).checked }
+                    void handle.update()
+                  })}
+                />
+                <FieldContent>
+                  <FieldLabel for={`c01-notify-${item.id}`}>{item.label}</FieldLabel>
+                  <FieldDescription id={`c01-notify-${item.id}-hint`}>{item.description}</FieldDescription>
+                </FieldContent>
+              </Field>
+            ))}
+          </FieldGroup>
+        </CardContent>
+        <CardFooter>
+          <Button mix={s.full}>Save Preferences</Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+}

@@ -22,11 +22,11 @@ import type { ResolvedPreset } from '../../../../packages/cli/src/preset-theme.t
 /** The canvas the editor opens without an item in its URL: the style sample. */
 export const defaultItem = 'sample'
 
-/** A canvas the editor can show: the style sample, a component's or pattern's examples, or a block. */
+/** A canvas the editor can show: the style sample, upstream's canvases of cards, a component's or pattern's examples, or a block. */
 export interface CreateItem {
   name: string
   title: string
-  group: 'Sample' | 'Components' | 'AI Elements' | 'Blocks'
+  group: 'Sample' | 'Canvases' | 'Components' | 'AI Elements' | 'Blocks'
   /** The page that renders it alone, which the editor's frame shows. */
   preview: string
 }

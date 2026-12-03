@@ -326,9 +326,9 @@ export function CreateDocument(handle: Handle<{ items: CreateItem[]; assets: Sit
 }
 
 /**
- * A canvas of the Create editor alone, in its frame: the style sample, a
- * component's or pattern's live examples, or a block, with the preview entry
- * that takes the editor's presets. Search engines skip it.
+ * A canvas of the Create editor alone, in its frame: the style sample, the
+ * default canvas of cards, a component's or pattern's live examples, or a
+ * block, with the preview entry that takes the editor's presets. Search engines skip it.
  */
 export function CreatePreviewDocument(handle: Handle<{ canvas: CreateCanvasPage; assets: SiteAssets }>) {
   return () => {
@@ -355,7 +355,7 @@ export function CreatePreviewDocument(handle: Handle<{ canvas: CreateCanvasPage;
         <body data-create-preview-page={canvas.name}>
           {canvas.group === 'Sample' ? (
             <CreateSample />
-          ) : canvas.group === 'Blocks' ? (
+          ) : canvas.group === 'Blocks' || canvas.group === 'Canvases' ? (
             canvas.render()
           ) : (
             <main mix={createStyles.examples}>
