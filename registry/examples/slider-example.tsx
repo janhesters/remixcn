@@ -11,7 +11,10 @@ import { onSliderChange, Slider, SliderRoot } from '#remixcn/ui/slider.tsx'
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const smallText = { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' }
 
-const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3), width: '100%' })
+// shadcn's examples center a slider at most 20rem wide (max-w-xs).
+const narrow = { width: '100%', maxWidth: '20rem', marginInline: 'auto' }
+const narrowStyles = css(narrow)
+const stackStyles = css({ ...narrow, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) })
 const headingRowStyles = css({
   display: 'flex',
   flexWrap: 'wrap',
@@ -21,7 +24,16 @@ const headingRowStyles = css({
 })
 const labelStyles = css({ ...smallText, fontWeight: 500 })
 const valueStyles = css({ ...smallText, color: 'var(--muted-foreground)', fontVariantNumeric: 'tabular-nums' })
-const verticalRowStyles = css({ display: 'flex', alignItems: 'center', gap: space(6), height: space(40) })
+const verticalRowStyles = css({
+  ...narrow,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  // shadcn's gap-6 sits between 4px tracks. Each slider here is a 24px press
+  // band around its track, so a 4px gap keeps the tracks as far apart.
+  gap: space(1),
+  height: space(40),
+})
 const formStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4), margin: 0 })
 const fieldsetStyles = css({ display: 'grid', gap: space(3), minWidth: 0, margin: 0, padding: 0, border: 0 })
 const legendStyles = css({ ...smallText, padding: 0, fontWeight: 500 })
@@ -46,33 +58,40 @@ const buttonStyles = css(
 
 /** One thumb from 0 to 100. */
 export function SliderBasic() {
-  return () => <Slider aria-label="Volume" defaultValue={50} max={100} step={1} />
+  return () => (
+    <div mix={narrowStyles}>
+      <Slider aria-label="Volume" defaultValue={75} max={100} step={1} />
+    </div>
+  )
 }
 
 /** Two thumbs, each with its own name. */
 export function SliderRange() {
   return () => (
-    <Slider
-      aria-label="Price range"
-      thumbLabels={['Minimum price', 'Maximum price']}
-      defaultValue={[25, 50]}
-      max={100}
-      step={5}
-    />
+    <div mix={narrowStyles}>
+      <Slider
+        aria-label="Price range"
+        thumbLabels={['Minimum price', 'Maximum price']}
+        defaultValue={[25, 50]}
+        max={100}
+        step={5}
+      />
+    </div>
   )
 }
 
-/** Three thumbs that keep a step apart. */
+/** Three thumbs on one track. A thumb dragged into another pushes it along. */
 export function SliderMultiple() {
   return () => (
-    <Slider
-      aria-label="Delivery windows"
-      thumbLabels={['First delivery', 'Second delivery', 'Last delivery']}
-      defaultValue={[10, 20, 70]}
-      max={100}
-      step={10}
-      minStepsBetweenValues={1}
-    />
+    <div mix={narrowStyles}>
+      <Slider
+        aria-label="Delivery windows"
+        thumbLabels={['First delivery', 'Second delivery', 'Last delivery']}
+        defaultValue={[10, 20, 70]}
+        max={100}
+        step={10}
+      />
+    </div>
   )
 }
 
@@ -88,13 +107,17 @@ export function SliderVertical() {
 
 /** A disabled slider leaves its form value out. */
 export function SliderDisabled() {
-  return () => <Slider aria-label="Volume" defaultValue={[50]} max={100} step={1} disabled />
+  return () => (
+    <div mix={narrowStyles}>
+      <Slider aria-label="Volume" defaultValue={[50]} max={100} step={1} disabled />
+    </div>
+  )
 }
 
 /** Right-to-left text puts min on the right. The arrows follow the direction. */
 export function SliderRtl() {
   return () => (
-    <div dir="rtl" lang="ar">
+    <div dir="rtl" lang="ar" mix={narrowStyles}>
       <Slider aria-label="مستوى الصوت" defaultValue={[75]} max={100} step={1} />
     </div>
   )

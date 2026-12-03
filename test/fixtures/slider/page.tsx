@@ -198,7 +198,10 @@ export function SliderExamples(handle: Handle<{ stylesheets: string[]; script: S
             <Example title="Range" description="Each thumb has its own name.">
               <SliderRange />
             </Example>
-            <Example title="Multiple thumbs" description="Thumbs stay a step apart and never cross.">
+            <Example
+              title="Multiple thumbs"
+              description="A dragged thumb pushes the others along, and thumbs never cross."
+            >
               <SliderMultiple />
             </Example>
             <Example title="Vertical">

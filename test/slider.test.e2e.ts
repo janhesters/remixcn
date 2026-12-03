@@ -40,14 +40,20 @@ function thumb(page: Page, title: string, name: string) {
   return example(page, title).getByRole('slider', { name, exact: true })
 }
 
-/** The screen position of a fraction of a slider's track, where a thumb's center sits. */
+/**
+ * The screen position of a fraction of a slider's track, where a thumb's
+ * center sits, in whole pixels: Firefox reports a pointer's position in whole
+ * pixels, and a step of a 0 to 100 slider is under 1.5px.
+ */
 async function spot(page: Page, title: string, fraction: number, index = 0) {
   let control = example(page, title).locator('[data-slot="slider-control"]').nth(index)
   await control.scrollIntoViewIfNeeded()
   let box = (await control.boundingBox())!
-  if (box.height > box.width)
-    return { x: box.x + box.width / 2, y: box.y + box.height - 8 - fraction * (box.height - 16) }
-  return { x: box.x + 8 + fraction * (box.width - 16), y: box.y + box.height / 2 }
+  let point =
+    box.height > box.width
+      ? { x: box.x + box.width / 2, y: box.y + box.height - 6 - fraction * (box.height - 12) }
+      : { x: box.x + 6 + fraction * (box.width - 12), y: box.y + box.height / 2 }
+  return { x: Math.round(point.x), y: Math.round(point.y) }
 }
 
 function engine(page: Page) {
@@ -68,7 +74,7 @@ describe('Slider examples', () => {
 
     assert.match(html, /<input[^>]*type="range"[^>]*data-slot="slider-thumb"/)
     assert.equal(await page.getByRole('slider').count(), 30)
-    assert.equal(await thumb(page, 'Basic', 'Volume').inputValue(), '50')
+    assert.equal(await thumb(page, 'Basic', 'Volume').inputValue(), '75')
 
     await thumb(page, 'Basic', 'Volume').focus()
     await page.keyboard.press('End')
@@ -130,10 +136,10 @@ describe('Slider examples', () => {
       )
     }
 
-    // A press beside the 16px thumb, on the band's edge, still moves it.
+    // A press beside the 12px thumb, on the band's edge, still moves it.
     let control = example(page, 'Basic').locator('[data-slot="slider-control"]')
     let band = (await control.boundingBox())!
-    await page.mouse.click(band.x + 8 + 0.8 * (band.width - 16), band.y + 1)
+    await page.mouse.click(band.x + 6 + 0.8 * (band.width - 12), band.y + 1)
     assert.equal(await thumb(page, 'Basic', 'Volume').inputValue(), '80')
   })
 
@@ -236,6 +242,66 @@ describe('Slider examples', () => {
     await page.getByRole('button', { name: 'Apply' }).click()
     await page.locator('[data-echo="fields"]').waitFor()
     assert.deepEqual(await page.locator('[data-echo="fields"] dd').allTextContents(), ['200', '250'])
+  })
+
+  it('submits and resets both values after a drag pushes the maximum, and a canceled push restores both', async (t) => {
+    let { page } = await open(t)
+    let summary = page.locator('[data-value="price"]')
+    let minimum = thumb(page, 'Form', 'Minimum price')
+    let maximum = thumb(page, 'Form', 'Maximum price')
+    let drag = async (from: number, to: number) => {
+      let start = await spot(page, 'Form', from)
+      let end = await spot(page, 'Form', to)
+      await page.mouse.move(start.x, start.y)
+      await page.mouse.down()
+      await page.mouse.move(end.x, end.y, { steps: 8 })
+      await page.mouse.up()
+    }
+
+    await drag(0.2, 0.9)
+    assert.deepEqual([await minimum.inputValue(), await maximum.inputValue()], ['900', '950'])
+    assert.equal(await summary.textContent(), 'Set your budget range ($900 – $950).')
+    assert.equal(await maximum.getAttribute('aria-valuetext'), '$950')
+
+    // Both thumbs still move from the keyboard after the push.
+    await maximum.focus()
+    await page.keyboard.press('Home')
+    await page.keyboard.press('End')
+    await minimum.focus()
+    await page.keyboard.press('ArrowRight')
+    assert.deepEqual([await minimum.inputValue(), await maximum.inputValue()], ['910', '1000'])
+
+    await page.getByRole('button', { name: 'Reset' }).click()
+    await page.waitForFunction(() =>
+      document.querySelector('[data-value="price"]')?.textContent?.includes('$200 – $800'),
+    )
+    assert.deepEqual([await minimum.inputValue(), await maximum.inputValue()], ['200', '800'])
+
+    if (engine(page) === 'chromium') {
+      // Only Chromium lets a test cancel a real touch, through CDP. The component tests cancel in every engine.
+      let session = await page.context().newCDPSession(page)
+      await session.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 })
+      let touch = (type: 'touchStart' | 'touchMove' | 'touchCancel', point?: { x: number; y: number }) =>
+        session.send('Input.dispatchTouchEvent', { type, touchPoints: point ? [point] : [] })
+      await page.evaluate(() => {
+        let log: string[] = ((window as any).commits = [])
+        document.addEventListener('remixcn:slider-commit', (event) => log.push(String((event as any).values)))
+        document.addEventListener('pointercancel', () => ((window as any).canceled = true), { capture: true })
+      })
+      await touch('touchStart', await spot(page, 'Form', 0.2))
+      await touch('touchMove', await spot(page, 'Form', 0.9))
+      assert.deepEqual([await minimum.inputValue(), await maximum.inputValue()], ['900', '950'])
+      await touch('touchCancel')
+      await page.waitForFunction(() => (window as any).canceled === true, undefined, { timeout: 5000 })
+      assert.deepEqual([await minimum.inputValue(), await maximum.inputValue()], ['200', '800'])
+      assert.deepEqual(await page.evaluate(() => (window as any).commits), [])
+      await session.send('Emulation.setTouchEmulationEnabled', { enabled: false })
+    }
+
+    await drag(0.2, 0.9)
+    await page.getByRole('button', { name: 'Apply' }).click()
+    await page.locator('[data-echo="fields"]').waitFor()
+    assert.deepEqual(await page.locator('[data-echo="fields"] dd').allTextContents(), ['900', '950'])
   })
 
   it('works as native range inputs without JavaScript', async (t) => {

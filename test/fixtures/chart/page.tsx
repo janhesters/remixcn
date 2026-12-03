@@ -271,7 +271,7 @@ export function ChartExamples(handle: Handle<{ stylesheets: string[]; script: Sc
           description="The categories run from right to left with reversed, and the config translates every label."
         >
           <div mix={gridStyles}>
-            <Example name="rtl">
+            <Example name="rtl" title="Right to left">
               <ChartRtlExample />
             </Example>
           </div>

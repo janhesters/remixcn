@@ -173,7 +173,7 @@ const trackRule = css({
   display: 'flex',
   alignItems: 'center',
   width: '100%',
-  height: space(1.5),
+  height: space(1),
   overflowX: 'hidden',
   borderRadius: '9999px',
   backgroundColor: 'var(--muted)',

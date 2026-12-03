@@ -674,6 +674,8 @@ export interface XAxisProps {
   tickFormatter?: (value: unknown, index: number) => string
   /** Which labels to draw when they don't all fit: every one after this many (a number), or as many as fit, keeping the last or the first. */
   interval?: number | 'preserveEnd' | 'preserveStart'
+  /** The least room between two drawn labels, in pixels (defaults to `4`). */
+  minTickGap?: number
   /** Runs the categories from right to left, for right-to-left text (defaults to `false`). */
   reversed?: boolean
   /** The height of the axis, in pixels (defaults to fit the labels). */
@@ -854,6 +856,7 @@ export function XAxis(handle: Handle<XAxisProps>) {
       categories.map((category) => category.x),
       labels.map((label) => textWidth(label, model.fontSize)),
       handle.props.interval ?? 'preserveEnd',
+      handle.props.minTickGap ?? 4,
     )
 
     return (
@@ -882,7 +885,7 @@ export function XAxis(handle: Handle<XAxisProps>) {
 }
 
 /** Which tick labels fit without overlapping: from the last (or first) category on, each that keeps clear of the one kept before. */
-function visibleTicks(positions: number[], widths: number[], interval: XAxisProps['interval']) {
+function visibleTicks(positions: number[], widths: number[], interval: XAxisProps['interval'], gap: number) {
   if (typeof interval === 'number') {
     let every = Math.max(0, Math.round(interval)) + 1
     return positions.map((_, index) => index % every === 0)
@@ -892,7 +895,7 @@ function visibleTicks(positions: number[], widths: number[], interval: XAxisProp
   let shown = positions.map(() => false)
   let kept: number | undefined
   for (let index of order) {
-    let room = kept === undefined ? 0 : (at(widths, index) + at(widths, kept)) / 2 + 4
+    let room = kept === undefined ? 0 : (at(widths, index) + at(widths, kept)) / 2 + gap
     if (kept === undefined || Math.abs(at(positions, index) - at(positions, kept)) >= room) {
       shown[index] = true
       kept = index
@@ -1932,7 +1935,6 @@ function layoutCartesian({ type, props, parts, config, format, size, activeIndex
       props.kind === 'line' ? props.stroke : (props.fill ?? props.stroke),
     )
     let slot = slots.indexOf(props.stackId ?? `#${props.dataKey}`)
-    let slotOrder = reversed ? slots.length - 1 - slot : slot
     return {
       key: props.dataKey,
       kind: props.kind,
@@ -1947,7 +1949,7 @@ function layoutCartesian({ type, props, parts, config, format, size, activeIndex
         if (!range || !category || props.kind !== 'bar') return null
         let [top, bottom] = [y(range[1]), y(range[0])]
         return {
-          x: category.start + gapAtSide + slotOrder * (barWidth + barGap),
+          x: category.start + gapAtSide + slot * (barWidth + barGap),
           y: Math.min(top, bottom),
           width: barWidth,
           height: Math.abs(bottom - top),
@@ -2865,7 +2867,9 @@ const tooltipRowRule = css({
   alignItems: 'center',
   columnGap: space(2),
   lineHeight: 1,
-  '&[data-nested]': { alignItems: 'end' },
+  // A lone item with its label nested keeps its value beside the name, as
+  // shadcn's does, and wraps the label instead.
+  '&[data-nested]': { alignItems: 'end', flexWrap: 'nowrap' },
 })
 
 const tooltipNameRule = css({
@@ -2876,6 +2880,7 @@ const tooltipNameRule = css({
 })
 
 const tooltipValueRule = css({
+  ':where([data-nested]) > &': { flexShrink: 0 },
   fontFamily: 'var(--font-mono)',
   fontWeight: 500,
   color: 'var(--foreground)',

@@ -4,21 +4,54 @@
   "rows": [
     {
       "name": "chart",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "After the fix, the page leads with the interactive bar chart and shows the five first-chart steps, the annotated tooltip and the right-to-left chart, and the scripted hovers, buttons and keys read what the reference's do. The chart colors and font, which #232 owns, and the docs preview's padding still differ.",
+      "evidence": [
+        "chart.md",
+        "evidence/chart/summary.md",
+        "evidence/chart/capture.json",
+        "evidence/chart/interactions.json",
+        "evidence/chart/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/232",
+        "https://github.com/janhesters/remixcn/pull/284#issuecomment-7353118903"
+      ],
+      "fix": ["https://github.com/janhesters/remixcn/pull/284"]
     },
     {
       "name": "progress",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "After the fix, the demo leads and fills from 13 to 66, then Label, Controlled with a slider and RTL follow at the reference's widths on Nova's 4px track. The colors, font and motion timing, which #232 owns, and the docs preview's padding still differ.",
+      "evidence": [
+        "progress.md",
+        "evidence/progress/summary.md",
+        "evidence/progress/capture.json",
+        "evidence/progress/interactions.json",
+        "evidence/progress/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/232",
+        "https://github.com/janhesters/remixcn/pull/284#issuecomment-7353118903"
+      ],
+      "fix": ["https://github.com/janhesters/remixcn/pull/284"]
     },
     {
       "name": "slider",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "After the fix, the seven examples are 320px wide on Nova's 4px track with a 12px thumb, and every scripted key and pointer step on the lead gives the reference's value. A dragged thumb pushes its neighbours as the reference's do (C-3624), so Range from [25, 50] with the lower thumb to 80 reads [80, 80] on both. The colors and font, which #232 owns, and the docs preview's padding still differ.",
+      "evidence": [
+        "slider.md",
+        "evidence/slider/summary.md",
+        "evidence/slider/capture.json",
+        "evidence/slider/interactions.json",
+        "evidence/slider/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/232",
+        "https://github.com/janhesters/remixcn/pull/284#issuecomment-7353118903"
+      ],
+      "fix": ["https://github.com/janhesters/remixcn/pull/284"]
     }
   ]
 }

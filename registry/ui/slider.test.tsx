@@ -7,6 +7,7 @@ import {
   getThumbBounds,
   moveSliderThumb,
   normalizeSliderValues,
+  pushSliderThumb,
   Slider,
   SliderError,
   SliderRoot,
@@ -164,6 +165,34 @@ describe('moveSliderThumb', () => {
 
     assert.equal(moveSliderThumb(values, 0, 28, range), values)
     assert.equal(moveSliderThumb(values, 1, 22, range), values)
+  })
+})
+
+describe('pushSliderThumb', () => {
+  let range = getSliderRange({ max: 100 })
+
+  it('pushes the neighbours in the direction of the move, as Base UI does by default', () => {
+    assert.deepEqual(pushSliderThumb([25, 50], 0, 80, range), [80, 80])
+    assert.deepEqual(pushSliderThumb([25, 50], 1, 10, range), [10, 10])
+  })
+
+  it('keeps a pushed thumb where it is when the moved thumb comes back', () => {
+    assert.deepEqual(pushSliderThumb([80, 80], 0, 30, range), [30, 80])
+  })
+
+  it('keeps the minimum steps between thumbs, pushing each one in turn, and stops at the ends', () => {
+    let spaced = getSliderRange({ max: 100, step: 10, minStepsBetweenValues: 1 })
+
+    assert.deepEqual(pushSliderThumb([20, 60], 0, 74, spaced), [70, 80])
+    assert.deepEqual(pushSliderThumb([10, 40, 70], 0, 95, spaced), [80, 90, 100])
+    assert.deepEqual(pushSliderThumb([10, 40, 70], 2, -20, spaced), [0, 10, 20])
+    assert.deepEqual(pushSliderThumb([10, 40, 70], 1, 64, spaced), [10, 60, 70])
+  })
+
+  it('returns the same array when nothing moves, so callers can skip the change', () => {
+    let values = [20, 30]
+
+    assert.equal(pushSliderThumb(values, 0, 20.2, range), values)
   })
 })
 

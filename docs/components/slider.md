@@ -53,6 +53,7 @@ export const Temperature = clientEntry(import.meta.url, function Temperature(han
 | `step` | `number` | `1` | Values are `min` plus whole steps. A `max` that isn't a step stops at the last step below it, as a native range input does |
 | `largeStep` | `number` | a tenth of the range, at least one step | How far Page Up, Page Down and Shift with an arrow key move a thumb |
 | `minStepsBetweenValues` | `number` | `0` | The whole steps two neighbouring thumbs keep between them |
+| `thumbCollisionBehavior` | `'push' \| 'none'` | `'push'` | What a thumb the pointer presses or drags does at its neighbour: `'push'` moves the neighbours along, `'none'` stops it there. Keys always stop at a neighbour. See [Values, order and reset](#values-order-and-reset) |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | A vertical slider fills the height of its container, at least 10rem |
 | `disabled` | `boolean` | `false` | Disables every thumb natively, so the form leaves the slider out. A disabled `<fieldset>` around the slider does the same |
 | `name` | `string` | | The form field name. Each thumb submits its own value under it |
@@ -97,11 +98,13 @@ let [minimum, maximum] = normalizeSliderValues(formData.getAll('price').map(Numb
 - **Order.** Values are always sorted from the lowest to the highest. The first thumb holds the lowest value, so its name, such as "Minimum price", stays right. An unsorted `value` or `defaultValue` is sorted.
 - **Snapping.** Every value snaps to the nearest step from `min`, and a value halfway between two steps takes the larger one, as a native range input does. Fractional steps stay exact: 0.1 + 0.2 is 0.3.
 - **Clamping.** Values outside `min` and `max` move to the nearest end. Neighbouring thumbs move apart to keep `minStepsBetweenValues`.
-- **No crossing.** A thumb moves between its neighbours, minus the minimum steps. Home and End move it to those bounds. A thumb pushed or dragged past a neighbour stops at it. So each thumb keeps its index, its name and its form value. A thumb whose neighbours narrow its bounds tells assistive technology with `aria-valuemin` and `aria-valuemax`, which follow as the neighbours move. Its native `min` and `max` stay those of the whole track, which place the thumb on it. Base UI's `push` and `swap` collision modes aren't ported, because they change which thumb holds which value.
+- **No crossing.** Thumbs never pass each other, so each thumb keeps its index, its name and its form value. A thumb whose neighbours narrow its bounds tells assistive technology with `aria-valuemin` and `aria-valuemax`, which follow as the neighbours move. Its native `min` and `max` stay those of the whole track, which place the thumb on it.
+- **Pushing (pointer).** With `thumbCollisionBehavior="push"`, the default as in Base UI, a thumb the pointer presses or drags into a neighbour moves that neighbour along, and the next one after it, each kept `minStepsBetweenValues` apart, until the last one reaches the end of the track. So a range at `[25, 50]` whose lower thumb is dragged to 80 reads `[80, 80]`. A pushed thumb stays where it was pushed when the drag turns back: dragging on to 30 gives `[30, 80]`. Each thumb that moved fires its own native `input` while the drag runs and `change` when it ends; the slider's change and commit events name the dragged thumb and carry every value. A canceled drag, such as a touch the page scrolls, returns every thumb to where the drag started and commits nothing. With `thumbCollisionBehavior="none"`, a dragged thumb stops at its neighbour. Base UI's `swap` isn't ported, because it changes which thumb holds which value.
+- **Keys and assistive technology** never push. A focused thumb moves between its neighbours, minus the minimum steps, and Home and End move it to those bounds, so after a push both thumbs can still be reached and moved apart from the keyboard. A value assistive technology sets stays inside the same bounds.
 - **Two thumbs on one value.** A press on them waits for the pointer to move: moving up takes the upper thumb, moving down the lower one, so thumbs at `max` never get stuck.
 - **Changed props.** The slider reads its props on every render. A new controlled `value` shows at once. A new `min`, `max` or `step` clamps and snaps the current values, also of an uncontrolled slider, without firing events. A controlled slider gets or loses thumbs with its value's length; the existing thumbs keep their inputs.
-- **Form values.** Each thumb submits its own value under `name`, so `formData.getAll(name)` lists them from the lowest to the highest. A disabled slider, also one in a disabled `<fieldset>`, submits nothing and takes no input.
-- **Reset.** A form reset returns the thumbs to `defaultValue`, or, for a controlled slider without one, to the value it first rendered. The slider then fires a change with reason `'reset'`, so a controlled owner can follow. An owner that ignores it keeps its value. A listener that cancels the reset with `preventDefault()` leaves the slider as it is. Without JavaScript the native reset does the same.
+- **Form values.** Each thumb submits its own value under `name`, so `formData.getAll(name)` lists them from the lowest to the highest, also the values a push set. A disabled slider, also one in a disabled `<fieldset>`, submits nothing and takes no input.
+- **Reset.** A form reset returns every thumb to `defaultValue`, also the thumbs a push moved, or, for a controlled slider without one, to the value it first rendered. The slider then fires a change with reason `'reset'`, so a controlled owner can follow. An owner that ignores it keeps its value. A listener that cancels the reset with `preventDefault()` leaves the slider as it is. Without JavaScript the native reset does the same.
 - **Assistive technology** may set a thumb's value and fire native `input` and `change` itself, for example a screen reader's swipe gesture. The slider keeps that value inside the thumb's bounds and reports it with reason `'input'`.
 
 ## Keyboard and pointer
@@ -135,7 +138,7 @@ When the slider hydrates, it takes over the values the user set before.
 
 - **Labels.** Name one thumb with `aria-label`, `aria-labelledby`, or `id` with `<label for>`. Name several thumbs with `thumbLabels`, and the group with `aria-label` or `aria-labelledby`, or put the slider in a `<fieldset>` with a `<legend>`.
 - **Value text.** Show the values next to the slider by listening for `SliderChangeEvent`, as the Controlled and Form examples do. Use `format` so screen readers hear the same text.
-- **Size.** A horizontal slider is as wide as its container. A vertical one is as tall as its container, at least 10rem. Set `--slider-thumb-size` on the root or an ancestor for larger thumbs; the default is 1rem. The control takes presses on a band at least 24px across, WCAG 2.2's minimum target size, so a slider takes 24px of height (or width, when vertical) around its 16px thumbs.
+- **Size.** A horizontal slider is as wide as its container. A vertical one is as tall as its container, at least 10rem. Set `--slider-thumb-size` on the root or an ancestor for larger thumbs; the default is 0.75rem. The control takes presses on a band at least 24px across, WCAG 2.2's minimum target size, so a slider takes 24px of height (or width, when vertical) around its 12px thumbs.
 - **Colors.** The track uses `--muted` and the thumb border and filled range `--primary`, so a `--primary` on an ancestor reaches them.
 - **Parts.** The root, control, track, range and thumbs carry `data-slot` (`slider`, `slider-control`, `slider-track`, `slider-range`, `slider-thumb`), and `data-orientation`, `data-disabled` and `data-dragging`. A thumb also has `data-index`. The root's `--slider-start` and `--slider-end` hold where the range starts and ends, from 0 to 1. Target them from a rule in `@layer app`.
 
@@ -152,7 +155,7 @@ When the slider hydrates, it takes over the values the user set before.
 | `value`, `defaultValue`, `min`, `max`, `step`, `largeStep`, `minStepsBetweenValues`, `orientation`, `disabled`, `name`, `form`, `format`, `locale` | Same props | `largeStep` defaults to a tenth of the range, at least one step, instead of 10, which is the same for 0 to 100 |
 | `onValueChange`, `onValueCommitted` | `SliderChangeEvent`, `SliderCommitEvent`, `onSliderChange()`, `onSliderCommit()`, and native `input` and `change` | Remix passes events, not callbacks, and a client entry's props must serialize. Reasons as Base UI's, plus `cancel` and `reset` |
 | `thumbAlignment="edge"` | Always edge-aligned | A native thumb stays inside its input. `center` isn't ported |
-| `thumbCollisionBehavior` | Thumbs stop at their neighbours | `push` and `swap` aren't ported; see Values |
+| `thumbCollisionBehavior` | `'push'` (default) or `'none'`, for the pointer only | Same as Base UI's. `swap` isn't ported; see Values |
 | Thumb `getAriaLabel`, `aria-label` per thumb | `thumbLabels` | Functions don't serialize |
 | Thumb `getAriaValueText`, `aria-valuetext` | `format` and `locale` | |
 | Thumb `index`, `inputRef`, `tabIndex`, per-thumb `disabled` | Not ported | shadcn's `Slider` renders the thumbs itself and doesn't expose them |
@@ -160,13 +163,13 @@ When the slider hydrates, it takes over the values the user set before.
 | `render`, `className` and `style` functions | Not ported | `class`, `style`, `data-*` and `SliderRoot`'s `mix` |
 | `Field.Root` states (`data-valid`, `data-touched`, …) | Not ported | Field is ported with its own ticket |
 | `cn-slider`: `data-vertical:min-h-40` | `min-height: calc(var(--spacing) * 40)` on a vertical control | |
-| `cn-slider-track`: `bg-muted rounded-full h-1.5` / `w-1.5` | Same | Draws its edge in forced colors |
+| Nova's `cn-slider-track`: `bg-muted rounded-full h-1` / `w-1` | Same | Draws its edge in forced colors |
 | `cn-slider-range`: `bg-primary` | Same | `Highlight` in forced colors |
-| `cn-slider-thumb`: `size-4 rounded-full border border-primary bg-white shadow-sm` | Same, on `::-webkit-slider-thumb` and `::-moz-range-thumb` | The control around them is at least 24px across, so each thumb's pointer target meets WCAG 2.2's 24px |
-| `hover:ring-4 focus-visible:ring-4 ring-ring/50` | A 4px halo on hover and while dragging, and the theme's 2px outline in `--ring` on keyboard focus | The outline stays visible in forced colors |
+| Nova's `cn-slider-thumb`: `size-3 rounded-full border border-ring bg-white`, with `after:-inset-2` for a 28px pointer target | Same, on `::-webkit-slider-thumb` and `::-moz-range-thumb` | The control around them is at least 24px across, so each thumb's pointer target meets WCAG 2.2's 24px |
+| `hover:ring-3 active:ring-3 focus-visible:ring-3 ring-ring/50` | A 3px halo on hover and while dragging, and the theme's 2px outline in `--ring` on keyboard focus, since the halo at 50% falls short of the 3:1 a focus indicator needs | The outline stays visible in forced colors |
 | `data-disabled:opacity-50`, `disabled:pointer-events-none` | Same, on the control | The thumbs dim once, not twice |
 | `touch-none` on the control | `touch-action: pan-y` (horizontal) or `pan-x` (vertical) | The page still scrolls across the slider. A scroll cancels the drag |
-| Docs: Basic, Range, Multiple Thumbs, Vertical, Controlled, Disabled, RTL | `SliderBasic`, `SliderRange`, `SliderMultiple`, `SliderVertical`, `SliderControlled`, `SliderDisabled`, `SliderRtl` | |
+| Docs: Basic, Range, Multiple Thumbs, Vertical, Controlled, Disabled, RTL | `SliderBasic`, `SliderRange`, `SliderMultiple`, `SliderVertical`, `SliderControlled`, `SliderDisabled`, `SliderRtl` | The docs' values, each centered at most 20rem wide (`mx-auto w-full max-w-xs`). Each slider is named with `aria-label` or `thumbLabels` |
 | `field-slider` (Price Range) | `SliderPriceForm` | A form with per-thumb values, reset and currency value text. Uses a `<fieldset>` until Field is ported |
 
 ## Accessibility checks
@@ -177,7 +180,7 @@ Automated (`bun run check`). The component and end-to-end tests run in Chromium,
 - Chromium's accessibility tree gives each thumb of a range the bounds its neighbours leave it, and updates them when a neighbour moves.
 - Arrows, Shift, Page Up, Page Down, Home and End move a thumb, with the arrows swapped in right-to-left text. Keys at an end don't scroll the page.
 - A press, a mouse drag past the end of the track, a tap, and a canceled touch behave as described above.
-- Thumbs never cross, by key, pointer or assistive technology, and keep their inputs and names.
+- Thumbs never cross, by key, pointer or assistive technology, and keep their inputs and names. A pointer drag pushes its neighbours by default, also several in turn and in both directions, keeps them on the way back, and a canceled one returns every thumb. With `'none'` it stops at its neighbour. Keys still stop at a neighbour after a push.
 - Forms get one value per thumb in order, reset works and a canceled reset changes nothing, a disabled slider or fieldset submits nothing and ignores keys and the pointer, and the form works without JavaScript.
 - The filled range and the thumb border are 3:1 or more against their surface in both themes.
 - The focus ring shows on the focused thumb, also in forced colors. The track and range stay visible in forced colors.
