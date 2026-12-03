@@ -68,6 +68,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarSeparator,
 } from '../../../../registry/ui/sidebar.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
 import { Textarea } from '../../../../registry/ui/textarea.tsx'
@@ -140,6 +141,9 @@ const styles = {
   sidebar: css({ width: '100%', backgroundColor: 'transparent' }),
   sidebarContent: css({ gap: 0, overflow: 'hidden' }),
   sidebarMenu: css({ gap: space(1) }),
+  groupTop: css({ paddingBlockEnd: space(1) }),
+  groupBottom: css({ paddingBlockStart: space(1) }),
+  navSeparator: css({ width: 'auto' }),
   rowButton: css({ width: '100%', textAlign: 'start', font: 'inherit', cursor: 'pointer' }),
   onward: css({
     display: 'inline-flex',
@@ -259,9 +263,11 @@ export const UiElements = clientEntry(import.meta.url, function UiElements() {
 
 type NavIcon = (handle: Handle<{ label?: string }>) => () => RemixNode
 
-interface NavSection {
+/** A group of a sidebar: its label, its rows and the row it starts on, if any. */
+export interface NavSection {
   label: string
   items: { title: string; icon: NavIcon }[]
+  current?: string
 }
 
 const navSections: NavSection[] = [
@@ -287,6 +293,7 @@ const navSections: NavSection[] = [
   },
   {
     label: 'Overview',
+    current: 'Analytics',
     items: [
       { title: 'Analytics', icon: ChartLineIcon },
       { title: 'Transactions', icon: TransferIcon },
@@ -297,6 +304,7 @@ const navSections: NavSection[] = [
   },
   {
     label: 'Account',
+    current: 'Billing',
     items: [
       { title: 'Profile', icon: UserIcon },
       { title: 'Billing', icon: CardIcon },
@@ -308,56 +316,82 @@ const navSections: NavSection[] = [
 ]
 
 /**
- * Four sidebars in cards, in the order the reference shows them on a wide
- * screen, two side by side where they fit. Each marks the row last pressed
- * as current, as an app's navigation would, and starts as the reference does.
+ * A sidebar in a card that doesn't collapse, with its groups between
+ * separators. Each group marks the row last pressed as current, as an app's
+ * navigation would. The gallery shows one group per card and Create's Canvas 01
+ * two, each with its own ids.
  */
-export const SidebarNav = clientEntry(import.meta.url, function SidebarNav(handle: Handle) {
-  let active: Record<string, string> = { Overview: 'Analytics', Account: 'Billing' }
+export function NavCard(handle: Handle<{ id: string; sections: NavSection[] }>) {
+  let current: Record<string, string | undefined> = {}
 
+  return () => {
+    let { id, sections } = handle.props
+    return (
+      <Card mix={styles.sidebarCard}>
+        <SidebarProvider keyboardShortcut={false} mix={styles.sidebarWrapper}>
+          <Sidebar collapsible="none" mix={styles.sidebar}>
+            <SidebarContent mix={styles.sidebarContent}>
+              {sections.map((section, index) => {
+                let labelId = sections.length === 1 ? id : `${id}-${index}`
+                let shown = current[section.label] ?? section.current
+                let spacing = sections.length === 1 ? undefined : index === 0 ? styles.groupTop : styles.groupBottom
+                return [
+                  index > 0 ? <SidebarSeparator key={`${section.label}-separator`} mix={styles.navSeparator} /> : null,
+                  <SidebarGroup key={section.label} mix={spacing}>
+                    <SidebarGroupLabel id={labelId}>{section.label}</SidebarGroupLabel>
+                    <SidebarGroupContent>
+                      <SidebarMenu aria-labelledby={labelId} mix={styles.sidebarMenu}>
+                        {section.items.map((item) => {
+                          let ItemIcon = item.icon
+                          let pressed = shown === item.title
+                          return (
+                            <SidebarMenuItem key={item.title}>
+                              <SidebarMenuButton
+                                isActive={pressed}
+                                aria-pressed={pressed ? 'true' : 'false'}
+                                mix={on('click', () => {
+                                  current = { ...current, [section.label]: item.title }
+                                  void handle.update()
+                                })}
+                              >
+                                <ItemIcon />
+                                <span>{item.title}</span>
+                              </SidebarMenuButton>
+                            </SidebarMenuItem>
+                          )
+                        })}
+                      </SidebarMenu>
+                    </SidebarGroupContent>
+                  </SidebarGroup>,
+                ]
+              })}
+            </SidebarContent>
+          </Sidebar>
+        </SidebarProvider>
+      </Card>
+    )
+  }
+}
+
+/** Four sidebars in cards, in the order the reference shows them on a wide screen, two side by side where they fit. */
+export const SidebarNav = clientEntry(import.meta.url, function SidebarNav() {
   return () => (
     <div mix={styles.sidebars}>
       {navSections.map((section, index) => (
-        <Card key={section.label} mix={styles.sidebarCard}>
-          <SidebarProvider keyboardShortcut={false} mix={styles.sidebarWrapper}>
-            <Sidebar collapsible="none" mix={styles.sidebar}>
-              <SidebarContent mix={styles.sidebarContent}>
-                <SidebarGroup>
-                  <SidebarGroupLabel id={`showcase-nav-${index}`}>{section.label}</SidebarGroupLabel>
-                  <SidebarGroupContent>
-                    <SidebarMenu aria-labelledby={`showcase-nav-${index}`} mix={styles.sidebarMenu}>
-                      {section.items.map((item) => {
-                        let ItemIcon = item.icon
-                        let current = active[section.label] === item.title
-                        return (
-                          <SidebarMenuItem key={item.title}>
-                            <SidebarMenuButton
-                              isActive={current}
-                              aria-pressed={current ? 'true' : 'false'}
-                              mix={on('click', () => {
-                                active = { ...active, [section.label]: item.title }
-                                void handle.update()
-                              })}
-                            >
-                              <ItemIcon />
-                              <span>{item.title}</span>
-                            </SidebarMenuButton>
-                          </SidebarMenuItem>
-                        )
-                      })}
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </SidebarGroup>
-              </SidebarContent>
-            </Sidebar>
-          </SidebarProvider>
-        </Card>
+        <NavCard key={section.label} id={`showcase-nav-${index}`} sections={[section]} />
       ))}
     </div>
   )
 })
 
-const paymentActions = [
+/** A row of a payments page, which says where it would lead. */
+export interface PaymentAction {
+  title: string
+  description: string
+  icon: NavIcon
+}
+
+const paymentActions: PaymentAction[] = [
   {
     title: 'Change transfer limit',
     description: 'Adjust how much you can send from your balance.',
@@ -369,9 +403,10 @@ const paymentActions = [
 
 /**
  * A breadcrumb with a menu in its middle, and the actions of a payments page,
- * each of which says where it would lead.
+ * each of which says where it would lead. The gallery and Create's Canvas 01
+ * share it, each with its own actions.
  */
-export const Payments = clientEntry(import.meta.url, function Payments(handle: Handle<{ home: string }>) {
+export function PaymentsCard(handle: Handle<{ home: string; actions: PaymentAction[] }>) {
   let message = ''
 
   return () => (
@@ -409,7 +444,7 @@ export const Payments = clientEntry(import.meta.url, function Payments(handle: H
       </CardHeader>
       <CardContent>
         <ItemGroup>
-          {paymentActions.map((action) => {
+          {handle.props.actions.map((action) => {
             let ActionIcon = action.icon
             return (
               <div key={action.title} role="listitem">
@@ -443,6 +478,11 @@ export const Payments = clientEntry(import.meta.url, function Payments(handle: H
       </CardContent>
     </Card>
   )
+}
+
+/** The gallery's payments card, whose Home leads to the site's home page. */
+export const Payments = clientEntry(import.meta.url, function Payments(handle: Handle<{ home: string }>) {
+  return () => <PaymentsCard home={handle.props.home} actions={paymentActions} />
 })
 
 /**
