@@ -12,7 +12,14 @@ import type { BaseDoc, MemberDoc, ModuleApi, PartDoc, PropsDoc, ReexportDoc } fr
 import { remixcnCommands } from './install.ts'
 import type { DocsPage } from './page.ts'
 import { CommandTabs } from './public/install-tabs.tsx'
-import { componentReference, installedSources, installNames, referencePath, repositoryFile } from './reference.ts'
+import {
+  componentReference,
+  installedSources,
+  installNames,
+  referenceSummary,
+  referencePath,
+  repositoryFile,
+} from './reference.ts'
 import type { ComponentReference, InstalledSource } from './reference.ts'
 import {
   A,
@@ -817,8 +824,8 @@ export function componentPage(content: ComponentPageContent): DocsPage {
   return {
     path: referencePath(content.name),
     title: reference.title,
-    summary: reference.description,
-    seo: { title: referenceSearchTitle(reference) },
+    summary: referenceSummary(reference),
+    seo: { title: referenceSearchTitle(reference), description: reference.description },
     keywords: [...new Set([content.name, ...(content.keywords ?? []), ...exportNames])],
     sections,
     reference: {

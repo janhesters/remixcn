@@ -158,7 +158,9 @@ describe('the installation controls', () => {
     })
 
     await page.goto(href('docs/'))
-    let question = page.locator('[data-docs-question]')
+    let question = page.locator('[data-docs-question]').filter({
+      has: page.locator('summary', { hasText: "How do I get upstream changes once I've changed a component?" }),
+    })
     assert.equal(await question.getByText('--dry-run').first().isVisible(), false, 'the answer starts closed')
     await question.locator('summary').focus()
     await page.keyboard.press('Enter')

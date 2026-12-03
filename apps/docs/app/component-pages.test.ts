@@ -9,7 +9,14 @@ import { readModuleApi } from './api.ts'
 import { arrangeExamples, componentPage } from './component-page.tsx'
 import { pages, searchEntries } from './pages.ts'
 import { remixcnCommands } from './install.ts'
-import { catalogNames, componentReference, installedFiles, installedSources, patternNames } from './reference.ts'
+import {
+  catalogNames,
+  componentReference,
+  installedFiles,
+  installedSources,
+  patternNames,
+  referenceSummary,
+} from './reference.ts'
 import { href } from './site.ts'
 
 const root = new URL('../../../', import.meta.url)
@@ -86,13 +93,49 @@ describe('the component pages', () => {
     )
   })
 
-  it("take their title from the catalog, apart from AI Message, which shows shadcn/ui's Message, and their summary from the registry item", () => {
+  it("take their title from the catalog, apart from AI Message, which shows shadcn/ui's Message, and open with where they come from, in one sentence with what the registry item's description says it does", () => {
     for (let page of componentPages) {
       let reference = componentReference(page.reference!.name)
       let item = registry.items.find((candidate) => candidate.name === reference.name)
       assert.equal(page.title, reference.name === 'ai-message' ? 'Message' : reference.title)
-      assert.equal(page.summary, item?.description, reference.name)
+      assert.equal(page.summary, referenceSummary({ ...reference, title: page.title }))
+      assert.ok(
+        page.summary.endsWith(item!.description!.replace(/^An AI Elements pattern: /, '').slice(1)),
+        reference.name,
+      )
+      assert.equal(page.seo?.description, item?.description, reference.name)
     }
+  })
+
+  it('say in their first sentence what each entry ports from shadcn/ui to Remix V3 and what it does, and call RemixCN-only entries RemixCN components', () => {
+    let firstSentence = (name: string) =>
+      /^.*?\.(?=\s|$)/.exec(componentPages.find((page) => page.reference!.name === name)!.summary)![0]
+    assert.equal(
+      firstSentence('dialog'),
+      "RemixCN's Dialog ports shadcn/ui's Dialog component to Remix V3, as source you copy into your app: a native dialog over a dimmed page, modal or not, controlled or not, with triggers, close buttons, a title, a description, a header and a footer.",
+    )
+    assert.ok(
+      firstSentence('data-table').startsWith(
+        "RemixCN's Data Table ports shadcn/ui's Data Table recipe to Remix V3, as source you copy into your app: a typed data table on Table",
+      ),
+    )
+    assert.ok(
+      firstSentence('aspect-ratio').endsWith(
+        'to Remix V3, as source you copy into your app: it keeps its content at a width-to-height ratio with the native aspect-ratio property.',
+      ),
+    )
+    assert.ok(firstSentence('sonner').includes("into your app: Sonner's Toaster and toast() names"))
+    assert.ok(
+      firstSentence('form').startsWith(
+        'Form is a RemixCN component for Remix V3, written for RemixCN rather than ported from a shadcn/ui component, as source you copy into your app: a native form that posts to your action',
+      ),
+    )
+    let message = componentPages.find((page) => page.reference!.name === 'ai-message')!
+    assert.ok(
+      message.summary.startsWith(
+        "RemixCN's Message ports the Message pattern of shadcn/ui's AI Elements to Remix V3, as source you copy into your app: one turn of a conversation",
+      ),
+    )
   })
 
   it('document every export of the component file, and nothing it lacks', async () => {

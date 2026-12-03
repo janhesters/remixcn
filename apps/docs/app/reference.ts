@@ -23,9 +23,13 @@ export interface CatalogEntry extends CatalogItem {
   exampleTarget?: string
 }
 
-const catalog = readJson<Omit<Catalog, 'entries' | 'patterns'> & { entries: CatalogEntry[]; patterns: CatalogEntry[] }>(
-  'registry/catalog.json',
-)
+const catalog = readJson<
+  Omit<Catalog, 'entries' | 'patterns'> & {
+    entries: CatalogEntry[]
+    patterns: CatalogEntry[]
+    reconciliation: { docsOnlyRecipes: string[]; companionRecipes: string[] }
+  }
+>('registry/catalog.json')
 const registry = readJson<{ items: RegistryItem[] }>('registry.json')
 
 /** A file `remixcn add` installs: where it comes from, and where it lands with `remixcn init`'s defaults. */
@@ -40,6 +44,12 @@ export interface ComponentReference {
   title: string
   /** A base entry or recipe of the catalog, or an AI Elements pattern. */
   kind: 'entry' | 'pattern'
+  /**
+   * What it ports: a shadcn/ui component, a recipe from shadcn/ui's docs, an
+   * AI Elements pattern, or nothing, for a RemixCN component of its own, such
+   * as Form, a companion to shadcn/ui's Forms guide.
+   */
+  origin: 'component' | 'recipe' | 'pattern' | 'remixcn'
   /** The registry item's description, which the page uses as its summary. */
   description: string
   /** The file users copy, such as `registry/ui/checkbox.tsx`. */
@@ -176,6 +186,13 @@ export function componentReference(name: string): ComponentReference {
     name,
     title: entry.title,
     kind: pattern ? 'pattern' : 'entry',
+    origin: pattern
+      ? 'pattern'
+      : catalog.reconciliation.companionRecipes.includes(name)
+        ? 'remixcn'
+        : catalog.reconciliation.docsOnlyRecipes.includes(name)
+          ? 'recipe'
+          : 'component',
     description: item.description ?? '',
     target: entry.target,
     ...(entry.exampleTarget && { exampleTarget: entry.exampleTarget }),
@@ -191,6 +208,34 @@ export function componentReference(name: string): ComponentReference {
     },
   }
 }
+
+/** Descriptions that start with what the entry does, such as `Keeps its content…`, which the opening joins with `it`. */
+const verbLed = new Set(['Keeps', 'Joins', 'Sets', 'Shows', 'Previews'])
+
+/**
+ * What a reference page opens with: one sentence that says where the entry
+ * comes from, how it reaches Remix V3 and what it does, from the registry
+ * item's description, which may go on in further sentences. A port names the
+ * shadcn/ui component, recipe or AI Elements pattern it ports; RemixCN's own
+ * entries say they're RemixCN's.
+ */
+export function referenceSummary(reference: Pick<ComponentReference, 'title' | 'origin' | 'description'>): string {
+  let { title } = reference
+  let origin = {
+    component: `RemixCN's ${title} ports shadcn/ui's ${title} component to Remix V3, as source you copy into your app`,
+    recipe: `RemixCN's ${title} ports shadcn/ui's ${title} recipe to Remix V3, as source you copy into your app`,
+    pattern: `RemixCN's ${title} ports the ${title} pattern of shadcn/ui's AI Elements to Remix V3, as source you copy into your app`,
+    remixcn: `${title} is a RemixCN component for Remix V3, written for RemixCN rather than ported from a shadcn/ui component, as source you copy into your app`,
+  }[reference.origin]
+  let what = reference.description.replace(/^An AI Elements pattern: /, '')
+  let first = /^[^\s']+/.exec(what)?.[0] ?? ''
+  if (verbLed.has(first)) what = `it ${what[0]!.toLowerCase()}${what.slice(1)}`
+  else if (!/^.[A-Z]/.test(what) && !properNames.has(first)) what = `${what[0]!.toLowerCase()}${what.slice(1)}`
+  return `${origin}: ${what}`
+}
+
+/** The titles of the catalog's entries and patterns, which keep their capital where a description starts with one, as Sonner's does. */
+const properNames = new Set([...catalog.entries, ...catalog.patterns].map((entry) => entry.title))
 
 /** The names of every catalog entry, recipes too, but not the AI Elements patterns. */
 export const catalogNames: string[] = catalog.entries.map((entry) => entry.name)
