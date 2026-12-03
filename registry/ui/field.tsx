@@ -114,6 +114,14 @@ const groupRule = css({
   // Responsive fields inside put their parts in a row once the group is 28rem wide.
   containerType: 'inline-size',
   containerName: 'field-group',
+  // Chromium styles a size container's children during layout. A layout
+  // before theme.css applies there gives them styles without the tokens, and
+  // the tokens' arrival then transitions their colors from black and
+  // transparent (#303). So the children stay unrendered until the theme
+  // applies: without it, var() takes the fallback, hidden. With it, --spacing
+  // is a length, which content-visibility can't take, so it's visible, its
+  // initial value.
+  contentVisibility: 'var(--spacing, hidden)',
   '&[data-slot="checkbox-group"]': { gap: space(3) },
   ':where([data-slot="field-group"]) > &': { gap: space(4) },
 })
