@@ -215,14 +215,20 @@ describe('Collapsible in the browser', () => {
     let panel = $('[data-slot="collapsible-content"]') as HTMLElement
 
     await act(() => trigger.click())
+    // No frame has run since the click, so the transition can't have ended.
+    // Holding it keeps the closing state in place however busy the worker is.
+    let [transition] = panel.getAnimations() as CSSTransition[]
+    assert.equal(transition?.transitionProperty, 'height')
+    transition.pause()
     await settle(act)
 
     assert.equal(trigger.getAttribute('aria-expanded'), 'false')
     assert.equal($('[data-slot="collapsible-content"]'), panel)
     assert.ok(panel.hasAttribute('data-ending-style'))
-    assert.ok(panel.getAnimations().length > 0, 'the height transitions')
+    assert.ok(panel.getAnimations().includes(transition), 'the height still transitions')
 
-    await new Promise((resolve) => setTimeout(resolve, 250))
+    transition.play()
+    await transition.finished
     await settle(act)
 
     assert.equal($('[data-slot="collapsible-content"]'), null)
