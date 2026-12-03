@@ -73,6 +73,10 @@ const data = {
         { title: 'Bundler', url: '#' },
       ],
     },
+    {
+      title: 'Community',
+      items: [{ title: 'Contribution Guide', url: '#' }],
+    },
   ],
 }
 
