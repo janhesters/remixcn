@@ -5,7 +5,17 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { href, searchIndexUrl } from '../apps/docs/app/site.ts'
-import { button, example, heading, isFocused, open, searchReady, useSiteBuild, waitForText } from './site.ts'
+import {
+  button,
+  example,
+  focusLeftDialogs,
+  heading,
+  isFocused,
+  open,
+  searchReady,
+  useSiteBuild,
+  waitForText,
+} from './site.ts'
 import type { Page } from './site.ts'
 
 useSiteBuild()
@@ -228,10 +238,7 @@ describe('the search', () => {
       await search.locator('[data-docs-search-result]').first().waitFor()
       await page.keyboard.press('Escape')
       await search.waitFor({ state: 'hidden' })
-      // The shortcut ignores keys from inside a dialog, so the next one waits for focus to leave it.
-      await page.waitForFunction(() => !document.activeElement?.closest('dialog, [role="dialog"]'), null, {
-        timeout: 5_000,
-      })
+      await focusLeftDialogs(page)
     }
 
     assert.deepEqual(

@@ -16,6 +16,7 @@ import {
   clickWithMouse,
   example,
   exampleStatus,
+  focusLeftDialogs,
   heading,
   open,
   searchReady,
@@ -204,6 +205,7 @@ describe('the component pages', () => {
       ['sortDataTableRows', 'Data Table', 'docs/components/data-table/'],
       ['get_add_command_for_items', 'MCP server', 'docs/mcp/'],
     ] as const) {
+      await focusLeftDialogs(page)
       await page.keyboard.press('Control+k')
       let search = await searchReady(page)
       await page.keyboard.type(query)

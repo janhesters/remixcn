@@ -188,6 +188,18 @@ export const button = href('docs/components/button/')
 export const home = href()
 
 /**
+ * Waits until focus has left every dialog. The search shortcut ignores keys
+ * from inside a dialog, and a dialog that just closed, such as the search after
+ * a chosen result, gives focus back late in WebKit on a busy runner, so a key
+ * pressed before that is lost.
+ */
+export async function focusLeftDialogs(page: Page) {
+  await page.waitForFunction(() => !document.activeElement?.closest('dialog, [role="dialog"]'), null, {
+    timeout: 5_000,
+  })
+}
+
+/**
  * Waits until the search dialog shows and its enabled field took focus on its
  * own, where typed keys go. The dialog focuses the field on its first frame,
  * which comes late on a busy machine; a key pressed before it lands on the

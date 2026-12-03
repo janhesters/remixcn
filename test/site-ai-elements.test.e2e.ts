@@ -9,6 +9,7 @@ import {
   clickWithMouse,
   example,
   exampleStatus,
+  focusLeftDialogs,
   heading,
   open,
   searchReady,
@@ -170,6 +171,7 @@ describe('the AI Elements section', () => {
       ['chain of thought', 'Chain of Thought', 'docs/ai-elements/chain-of-thought/'],
       ['toolView', 'Tool', 'docs/ai-elements/tool/'],
     ] as const) {
+      await focusLeftDialogs(page)
       await page.keyboard.press('Control+k')
       let search = await searchReady(page)
       await page.keyboard.type(query)
@@ -180,6 +182,7 @@ describe('the AI Elements section', () => {
     }
 
     // "message" finds the base Message first, an exact title in Components, and the Message pattern under AI Elements.
+    await focusLeftDialogs(page)
     await page.keyboard.press('Control+k')
     let search = await searchReady(page)
     await page.keyboard.type('message')
@@ -210,6 +213,7 @@ describe('the AI Elements section', () => {
     assert.equal(new URL(page.url()).pathname, message)
 
     // "AI Message", its install name in words, still finds the pattern first.
+    await focusLeftDialogs(page)
     await page.keyboard.press('Control+k')
     search = await searchReady(page)
     await page.keyboard.type('AI Message')
