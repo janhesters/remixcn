@@ -135,6 +135,30 @@ describe('the component pages', () => {
       if (others.length === 0) assert.equal(below, undefined, `${name} keeps an empty Examples section`)
       for (let subsection of below?.subsections ?? []) assert.match(subsection.id, /^example-[a-z0-9-]+$/)
     }
+    let lead = (name: string) => componentPages.find((page) => page.reference!.name === name)!.reference!.lead
+    // Base UI's Calendar opens with its demo (#243).
+    assert.equal(lead('calendar'), 'CalendarDemo')
+    let calendar = componentPages.find((page) => page.reference!.name === 'calendar')!
+    // Base UI's examples in its order, then RemixCN's own (#243).
+    assert.deepEqual(
+      calendar.sections.find((section) => section.id === 'examples')!.subsections!.map((subsection) => subsection.id),
+      [
+        'example-basic',
+        'example-range',
+        'example-month-and-year-selector',
+        'example-with-presets',
+        'example-with-time',
+        'example-booked-dates',
+        'example-custom-days',
+        'example-week-numbers',
+        'example-right-to-left',
+        'example-single',
+        'example-multiple',
+        'example-range-multiple-months',
+        'example-in-card',
+        'example-in-popover',
+      ],
+    )
     let button = componentPages.find((page) => page.reference!.name === 'button')!
     assert.equal(button.reference!.lead, 'ButtonVariantsAndSizes')
     assert.deepEqual(button.sections.find((section) => section.id === 'examples')!.subsections!.slice(0, 2), [

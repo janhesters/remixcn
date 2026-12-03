@@ -29,9 +29,10 @@ const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const bordered = css({ border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' })
 const fitCard = css({ width: 'fit-content', maxWidth: '100%', marginInline: 'auto', paddingBlock: 0 })
 const flushContent = css({ paddingInline: 0 })
-const presetsStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2), borderTop: '1px solid var(--border)' })
+const presetsStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2) })
+// Each button starts at its label's width and grows into its row, so the labels wrap between buttons, not inside them.
 const presetStyles = css({ flex: '1 1 auto' })
-const timeFooterStyles = css({ borderTop: '1px solid var(--border)', backgroundColor: 'var(--card)' })
+const timeFooterStyles = css({ backgroundColor: 'var(--card)' })
 // The clock addon says what the field is for, so the browser's own picker icon goes.
 const timeInputStyles = css({
   appearance: 'none',
@@ -53,219 +54,57 @@ function inThisMonth(today: CivilDate, day: number) {
   return toCivilDate({ year: y, month, day })
 }
 
+/** Today picked, with month and year dropdowns. */
+export const CalendarDemo = clientEntry(import.meta.url, function CalendarDemo(handle: Handle<CalendarExampleProps>) {
+  let today = handle.props.today ?? todayIn()
+  let date: CivilDate | null = today
+
+  return () => (
+    <Calendar
+      today={handle.props.today ?? today}
+      value={date}
+      onValueChange={(next) => {
+        date = next
+        void handle.update()
+      }}
+      captionLayout="dropdown"
+      mix={bordered}
+    />
+  )
+})
+
 /** One day, with the border shadcn's docs give it. */
 export const CalendarBasic = clientEntry(import.meta.url, function CalendarBasic(handle: Handle<CalendarExampleProps>) {
   return () => <Calendar today={handle.props.today} mix={bordered} />
 })
 
-/** One day the example controls, with month and year dropdowns. */
-export const CalendarSingle = clientEntry(
-  import.meta.url,
-  function CalendarSingle(handle: Handle<CalendarExampleProps>) {
-    let today = handle.props.today ?? todayIn()
-    let date: CivilDate | null = inThisMonth(today, 12)
-
-    return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
-          <Calendar
-            today={handle.props.today ?? today}
-            value={date}
-            onValueChange={(next) => {
-              date = next
-              void handle.update()
-            }}
-            captionLayout="dropdown"
-          />
-        </CardContent>
-      </Card>
-    )
-  },
-)
-
-/** Any number of days. */
-export const CalendarMultiple = clientEntry(
-  import.meta.url,
-  function CalendarMultiple(handle: Handle<CalendarExampleProps>) {
-    return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
-          <Calendar today={handle.props.today} mode="multiple" />
-        </CardContent>
-      </Card>
-    )
-  },
-)
-
-/** A column of week numbers. */
-export const CalendarWeekNumbers = clientEntry(
-  import.meta.url,
-  function CalendarWeekNumbers(handle: Handle<CalendarExampleProps>) {
-    let today = handle.props.today ?? todayIn()
-    let date: CivilDate | null = toCivilDate({ year: year(today), month: 2, day: 3 })
-
-    return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
-          <Calendar
-            today={handle.props.today ?? today}
-            defaultMonth={date ?? undefined}
-            value={date}
-            onValueChange={(next) => {
-              date = next
-              void handle.update()
-            }}
-            showWeekNumber
-          />
-        </CardContent>
-      </Card>
-    )
-  },
-)
-
-/** Booked days can't be picked and are struck through. */
-export const CalendarBookedDates = clientEntry(
-  import.meta.url,
-  function CalendarBookedDates(handle: Handle<CalendarExampleProps>) {
-    let today = handle.props.today ?? todayIn()
-    let date: CivilDate | null = toCivilDate({ year: year(today), month: 2, day: 3 })
-    let bookedDates = Array.from({ length: 15 }, (_, index) =>
-      addDays(toCivilDate({ year: year(today), month: 2, day: 12 }), index),
-    )
-
-    return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
-          <Calendar
-            today={handle.props.today ?? today}
-            defaultMonth={date ?? undefined}
-            value={date}
-            onValueChange={(next) => {
-              date = next
-              void handle.update()
-            }}
-            disabled={bookedDates}
-            modifiers={{ booked: bookedDates }}
-            modifierStyles={{ booked }}
-          />
-        </CardContent>
-      </Card>
-    )
-  },
-)
-
-/** A range across two months, up to today. */
+/** A range across two months. */
 export const CalendarRange = clientEntry(import.meta.url, function CalendarRange(handle: Handle<CalendarExampleProps>) {
   let today = handle.props.today ?? todayIn()
   let from = toCivilDate({ year: year(today), month: 1, day: 12 })
   let range: DateRange | null = { from, to: addDays(from, 30) }
 
   return () => (
-    <Card mix={fitCard}>
-      <CardContent mix={flushContent}>
-        <Calendar
-          today={handle.props.today ?? today}
-          mode="range"
-          defaultMonth={from}
-          value={range}
-          onValueChange={(next) => {
-            range = next
-            void handle.update()
-          }}
-          numberOfMonths={2}
-          disabled={[{ after: today }, { before: '1900-01-01' }]}
-        />
-      </CardContent>
-    </Card>
+    <Calendar
+      today={handle.props.today ?? today}
+      mode="range"
+      defaultMonth={from}
+      value={range}
+      onValueChange={(next) => {
+        range = next
+        void handle.update()
+      }}
+      numberOfMonths={2}
+      mix={bordered}
+    />
   )
 })
 
-const spanishLabels: Partial<CalendarLabels> = {
-  previousMonth: 'Mes anterior',
-  nextMonth: 'Mes siguiente',
-  month: 'Mes',
-  year: 'Año',
-  weekNumberHeader: 'Semana',
-  weekNumber: (week) => `Semana ${week}`,
-}
-
-/** A range across three months in Spanish, six weeks each. */
-export const CalendarRangeMultipleMonths = clientEntry(
+/** Month and year dropdowns, to reach a month far away. */
+export const CalendarCaption = clientEntry(
   import.meta.url,
-  function CalendarRangeMultipleMonths(handle: Handle<CalendarExampleProps>) {
-    let today = handle.props.today ?? todayIn()
-    let from = toCivilDate({ year: year(today), month: 4, day: 12 })
-    let range: DateRange | null = { from, to: addDays(from, 60) }
-
-    return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
-          <Calendar
-            today={handle.props.today ?? today}
-            mode="range"
-            defaultMonth={from}
-            value={range}
-            onValueChange={(next) => {
-              range = next
-              void handle.update()
-            }}
-            numberOfMonths={3}
-            locale="es"
-            labels={spanishLabels}
-            fixedWeeks
-          />
-        </CardContent>
-      </Card>
-    )
-  },
-)
-
-/** A day, and the times it starts and ends in native time fields. */
-export const CalendarWithTime = clientEntry(
-  import.meta.url,
-  function CalendarWithTime(handle: Handle<CalendarExampleProps>) {
-    let today = handle.props.today ?? todayIn()
-    let date: CivilDate | null = inThisMonth(today, 12)
-    let from = `${handle.id}-from`
-    let to = `${handle.id}-to`
-
-    return () => (
-      <Card size="sm" mix={css({ width: 'fit-content', maxWidth: '100%', marginInline: 'auto' })}>
-        <CardContent>
-          <Calendar
-            today={handle.props.today ?? today}
-            value={date}
-            onValueChange={(next) => {
-              date = next
-              void handle.update()
-            }}
-            mix={css({ padding: 0 })}
-          />
-        </CardContent>
-        <CardFooter mix={timeFooterStyles}>
-          <FieldGroup>
-            <Field>
-              <FieldLabel for={from}>Start time</FieldLabel>
-              <InputGroup>
-                <InputGroupInput id={from} type="time" step={1} defaultValue="10:30:00" mix={timeInputStyles} />
-                <InputGroupAddon>
-                  <ClockIcon />
-                </InputGroupAddon>
-              </InputGroup>
-            </Field>
-            <Field>
-              <FieldLabel for={to}>End time</FieldLabel>
-              <InputGroup>
-                <InputGroupInput id={to} type="time" step={1} defaultValue="12:30:00" mix={timeInputStyles} />
-                <InputGroupAddon>
-                  <ClockIcon />
-                </InputGroupAddon>
-              </InputGroup>
-            </Field>
-          </FieldGroup>
-        </CardFooter>
-      </Card>
-    )
+  function CalendarCaption(handle: Handle<CalendarExampleProps>) {
+    return () => <Calendar today={handle.props.today} captionLayout="dropdown" mix={bordered} />
   },
 )
 
@@ -304,7 +143,7 @@ export const CalendarWithPresets = clientEntry(
             mix={css({ padding: 0, '--cell-size': space(9.5) })}
           />
         </CardContent>
-        <CardFooter mix={presetsStyles}>
+        <CardFooter border mix={presetsStyles}>
           {presets.map((preset) => (
             <Button
               key={preset.days}
@@ -323,6 +162,86 @@ export const CalendarWithPresets = clientEntry(
             </Button>
           ))}
         </CardFooter>
+      </Card>
+    )
+  },
+)
+
+/** A day, and the times it starts and ends in native time fields. */
+export const CalendarWithTime = clientEntry(
+  import.meta.url,
+  function CalendarWithTime(handle: Handle<CalendarExampleProps>) {
+    let today = handle.props.today ?? todayIn()
+    let date: CivilDate | null = inThisMonth(today, 12)
+    let from = `${handle.id}-from`
+    let to = `${handle.id}-to`
+
+    return () => (
+      <Card size="sm" mix={css({ width: 'fit-content', maxWidth: '100%', marginInline: 'auto' })}>
+        <CardContent>
+          <Calendar
+            today={handle.props.today ?? today}
+            value={date}
+            onValueChange={(next) => {
+              date = next
+              void handle.update()
+            }}
+            mix={css({ padding: 0 })}
+          />
+        </CardContent>
+        <CardFooter border mix={timeFooterStyles}>
+          <FieldGroup>
+            <Field>
+              <FieldLabel for={from}>Start Time</FieldLabel>
+              <InputGroup>
+                <InputGroupInput id={from} type="time" step={1} defaultValue="10:30:00" mix={timeInputStyles} />
+                <InputGroupAddon>
+                  <ClockIcon />
+                </InputGroupAddon>
+              </InputGroup>
+            </Field>
+            <Field>
+              <FieldLabel for={to}>End Time</FieldLabel>
+              <InputGroup>
+                <InputGroupInput id={to} type="time" step={1} defaultValue="12:30:00" mix={timeInputStyles} />
+                <InputGroupAddon>
+                  <ClockIcon />
+                </InputGroupAddon>
+              </InputGroup>
+            </Field>
+          </FieldGroup>
+        </CardFooter>
+      </Card>
+    )
+  },
+)
+
+/** Booked days can't be picked and are struck through. */
+export const CalendarBookedDates = clientEntry(
+  import.meta.url,
+  function CalendarBookedDates(handle: Handle<CalendarExampleProps>) {
+    let today = handle.props.today ?? todayIn()
+    let date: CivilDate | null = toCivilDate({ year: year(today), month: 1, day: 6 })
+    let bookedDates = Array.from({ length: 15 }, (_, index) =>
+      addDays(toCivilDate({ year: year(today), month: 1, day: 12 }), index),
+    )
+
+    return () => (
+      <Card mix={fitCard}>
+        <CardContent mix={flushContent}>
+          <Calendar
+            today={handle.props.today ?? today}
+            defaultMonth={date ?? undefined}
+            value={date}
+            onValueChange={(next) => {
+              date = next
+              void handle.update()
+            }}
+            disabled={bookedDates}
+            modifiers={{ booked: bookedDates }}
+            modifierStyles={{ booked }}
+          />
+        </CardContent>
       </Card>
     )
   },
@@ -374,34 +293,28 @@ export const CalendarCustomDays = clientEntry(
   },
 )
 
-/** A calendar in a card, which it leaves its background to. */
-export const CalendarInCard = clientEntry(
+/** A column of week numbers. */
+export const CalendarWeekNumbers = clientEntry(
   import.meta.url,
-  function CalendarInCard(handle: Handle<CalendarExampleProps>) {
+  function CalendarWeekNumbers(handle: Handle<CalendarExampleProps>) {
+    let today = handle.props.today ?? todayIn()
+    let date: CivilDate | null = toCivilDate({ year: year(today), month: 1, day: 12 })
+
     return () => (
       <Card mix={fitCard}>
         <CardContent mix={flushContent}>
-          <Calendar today={handle.props.today} />
+          <Calendar
+            today={handle.props.today ?? today}
+            defaultMonth={date ?? undefined}
+            value={date}
+            onValueChange={(next) => {
+              date = next
+              void handle.update()
+            }}
+            showWeekNumber
+          />
         </CardContent>
       </Card>
-    )
-  },
-)
-
-/** A calendar in a popover. The Date Picker recipe builds on it. */
-export const CalendarInPopover = clientEntry(
-  import.meta.url,
-  function CalendarInPopover(handle: Handle<CalendarExampleProps>) {
-    return () => (
-      <Popover>
-        <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>
-          <CalendarIcon data-icon="inline-start" />
-          Open calendar
-        </PopoverTrigger>
-        <PopoverContent align="start" aria-label="Calendar" mix={flushPopover}>
-          <Calendar today={handle.props.today} />
-        </PopoverContent>
-      </Popover>
     )
   },
 )
@@ -442,7 +355,7 @@ export const CalendarRtl = clientEntry(
             date = next
             void handle.update()
           }}
-          locale={language === 'ar' ? 'ar-SA' : 'he-IL'}
+          locale={language === 'ar' ? 'ar-SA-u-nu-latn' : 'he-IL'}
           labels={rtlLabels[language]}
           dir="rtl"
           captionLayout="dropdown"
@@ -450,5 +363,116 @@ export const CalendarRtl = clientEntry(
         />
       )
     }
+  },
+)
+
+/** One day the example controls, with month and year dropdowns. */
+export const CalendarSingle = clientEntry(
+  import.meta.url,
+  function CalendarSingle(handle: Handle<CalendarExampleProps>) {
+    let today = handle.props.today ?? todayIn()
+    let date: CivilDate | null = inThisMonth(today, 12)
+
+    return () => (
+      <Card mix={fitCard}>
+        <CardContent mix={flushContent}>
+          <Calendar
+            today={handle.props.today ?? today}
+            value={date}
+            onValueChange={(next) => {
+              date = next
+              void handle.update()
+            }}
+            captionLayout="dropdown"
+          />
+        </CardContent>
+      </Card>
+    )
+  },
+)
+
+/** Any number of days. */
+export const CalendarMultiple = clientEntry(
+  import.meta.url,
+  function CalendarMultiple(handle: Handle<CalendarExampleProps>) {
+    return () => (
+      <Card mix={fitCard}>
+        <CardContent mix={flushContent}>
+          <Calendar today={handle.props.today} mode="multiple" />
+        </CardContent>
+      </Card>
+    )
+  },
+)
+
+const spanishLabels: Partial<CalendarLabels> = {
+  previousMonth: 'Mes anterior',
+  nextMonth: 'Mes siguiente',
+  month: 'Mes',
+  year: 'Año',
+  weekNumberHeader: 'Semana',
+  weekNumber: (week) => `Semana ${week}`,
+}
+
+/** A range across three months in Spanish, six weeks each. */
+export const CalendarRangeMultipleMonths = clientEntry(
+  import.meta.url,
+  function CalendarRangeMultipleMonths(handle: Handle<CalendarExampleProps>) {
+    let today = handle.props.today ?? todayIn()
+    let from = toCivilDate({ year: year(today), month: 4, day: 12 })
+    let range: DateRange | null = { from, to: addDays(from, 60) }
+
+    return () => (
+      <Card mix={fitCard}>
+        <CardContent mix={flushContent}>
+          <Calendar
+            today={handle.props.today ?? today}
+            mode="range"
+            defaultMonth={from}
+            value={range}
+            onValueChange={(next) => {
+              range = next
+              void handle.update()
+            }}
+            numberOfMonths={3}
+            locale="es"
+            labels={spanishLabels}
+            fixedWeeks
+          />
+        </CardContent>
+      </Card>
+    )
+  },
+)
+
+/** A calendar in a card, which it leaves its background to. */
+export const CalendarInCard = clientEntry(
+  import.meta.url,
+  function CalendarInCard(handle: Handle<CalendarExampleProps>) {
+    return () => (
+      <Card mix={fitCard}>
+        <CardContent mix={flushContent}>
+          <Calendar today={handle.props.today} />
+        </CardContent>
+      </Card>
+    )
+  },
+)
+
+/** A calendar in a popover. The Date Picker recipe builds on it. */
+export const CalendarInPopover = clientEntry(
+  import.meta.url,
+  function CalendarInPopover(handle: Handle<CalendarExampleProps>) {
+    return () => (
+      <Popover>
+        <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>
+          <CalendarIcon data-icon="inline-start" />
+          Open calendar
+        </PopoverTrigger>
+        <PopoverContent align="start" aria-label="Calendar" mix={flushPopover}>
+          <Calendar today={handle.props.today} />
+        </PopoverContent>
+      </Popover>
+    )
   },
 )
