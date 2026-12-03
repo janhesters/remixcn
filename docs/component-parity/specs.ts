@@ -43,6 +43,15 @@ const shadcnPreview = (heading?: string): Locate => ({ selector: '.preview', hea
 const remixcnPreview = (name: string): Locate => ({ selector: `[data-docs-example="${name}"] [data-docs-preview]` })
 /** The page's lead preview, whichever example leads it, so a baseline of an earlier site compares the lead it shipped. */
 const remixcnLead = (): Locate => ({ selector: '[data-docs-lead] [data-docs-preview]' })
+/**
+ * The examples' own root: the element that holds two or more of the given
+ * parts side by side, such as a row of badges, or else the outermost part,
+ * such as a lone avatar or a group.
+ */
+const holding = (...slots: string[]) => {
+  let part = `:is(${slots.map((slot) => `[data-slot="${slot}"]`).join(', ')})`
+  return `:has(> ${part} ~ ${part}), ${part}:not(${part} *)`
+}
 
 export const specs: ComponentSpec[] = [
   {
@@ -346,6 +355,221 @@ export const specs: ComponentSpec[] = [
         remixcn: remixcnPreview('MessageScrollerScrollable'),
       },
       { id: 'rtl', title: 'Right to left', remixcn: remixcnPreview('MessageScrollerRightToLeft') },
+    ],
+  },
+  {
+    name: 'avatar',
+    shadcnPath: '/docs/components/base/avatar',
+    remixcnPath: '/docs/components/avatar/',
+    root: holding('avatar', 'avatar-group', 'dropdown-menu-trigger'),
+    parts: {
+      row: ':scope',
+      avatar: '[data-slot="avatar"]',
+      image: '[data-slot="avatar-image"]',
+      fallback: '[data-slot="avatar-fallback"]',
+      badge: '[data-slot="avatar-badge"]',
+      count: '[data-slot="avatar-group-count"]',
+      icon: 'svg',
+    },
+    examples: [
+      { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('AvatarDemo') },
+      { id: 'basic', title: 'Basic', shadcn: shadcnPreview('basic'), remixcn: remixcnPreview('AvatarBasic') },
+      { id: 'badge', title: 'Badge', shadcn: shadcnPreview('badge'), remixcn: remixcnPreview('AvatarWithBadge') },
+      {
+        id: 'badge-with-icon',
+        title: 'Badge with Icon',
+        shadcn: shadcnPreview('badge-with-icon'),
+        remixcn: remixcnPreview('AvatarBadgeWithIcon'),
+      },
+      {
+        id: 'avatar-group',
+        title: 'Avatar Group',
+        shadcn: shadcnPreview('avatar-group'),
+        remixcn: remixcnPreview('AvatarGroupExample'),
+      },
+      {
+        id: 'avatar-group-count',
+        title: 'Avatar Group Count',
+        shadcn: shadcnPreview('avatar-group-count'),
+        remixcn: remixcnPreview('AvatarGroupCountExample'),
+      },
+      {
+        id: 'avatar-group-with-icon',
+        title: 'Avatar Group with Icon',
+        shadcn: shadcnPreview('avatar-group-with-icon'),
+        remixcn: remixcnPreview('AvatarGroupWithIcon'),
+      },
+      { id: 'sizes', title: 'Sizes', shadcn: shadcnPreview('sizes'), remixcn: remixcnPreview('AvatarSizes') },
+      {
+        id: 'dropdown',
+        title: 'Dropdown',
+        shadcn: shadcnPreview('dropdown'),
+        remixcn: remixcnPreview('AvatarDropdown'),
+      },
+      { id: 'rtl', title: 'RTL', shadcn: shadcnPreview('rtl'), remixcn: remixcnPreview('AvatarRtl') },
+      { id: 'fallbacks', title: 'Fallbacks', remixcn: remixcnPreview('AvatarFallbacks') },
+      { id: 'picker', title: 'Picker', remixcn: remixcnPreview('AvatarPicker') },
+    ],
+  },
+  {
+    name: 'badge',
+    shadcnPath: '/docs/components/base/badge',
+    remixcnPath: '/docs/components/badge/',
+    root: holding('badge'),
+    parts: { row: ':scope', badge: '[data-slot="badge"]', icon: '[data-slot="badge"] svg' },
+    examples: [
+      { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('BadgeDemo') },
+      {
+        id: 'variants',
+        title: 'Variants',
+        shadcn: shadcnPreview('variants'),
+        remixcn: remixcnPreview('BadgeVariants'),
+      },
+      {
+        id: 'with-icon',
+        title: 'With Icon',
+        shadcn: shadcnPreview('with-icon'),
+        remixcn: remixcnPreview('BadgeWithIcons'),
+      },
+      {
+        id: 'with-spinner',
+        title: 'With Spinner',
+        shadcn: shadcnPreview('with-spinner'),
+        remixcn: remixcnPreview('BadgeWithSpinner'),
+      },
+      { id: 'link', title: 'Link', shadcn: shadcnPreview('link'), remixcn: remixcnPreview('BadgeAsLink') },
+      {
+        id: 'custom-colors',
+        title: 'Custom Colors',
+        shadcn: shadcnPreview('custom-colors'),
+        remixcn: remixcnPreview('BadgeCustomColors'),
+      },
+      { id: 'rtl', title: 'RTL', shadcn: shadcnPreview('rtl'), remixcn: remixcnPreview('BadgeRtl') },
+      { id: 'long-text', title: 'Long text', remixcn: remixcnPreview('BadgeLongText') },
+      { id: 'invalid', title: 'Invalid', remixcn: remixcnPreview('BadgeInvalid') },
+    ],
+  },
+  {
+    name: 'breadcrumb',
+    shadcnPath: '/docs/components/base/breadcrumb',
+    remixcnPath: '/docs/components/breadcrumb/',
+    root: '[data-slot="breadcrumb"]',
+    parts: {
+      list: '[data-slot="breadcrumb-list"]',
+      item: '[data-slot="breadcrumb-item"]',
+      link: '[data-slot="breadcrumb-link"]',
+      separator: '[data-slot="breadcrumb-separator"]',
+      separatorIcon: '[data-slot="breadcrumb-separator"] svg',
+      ellipsis: '[data-slot="breadcrumb-ellipsis"]',
+      page: '[data-slot="breadcrumb-page"]',
+      button: 'button',
+    },
+    examples: [
+      { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('BreadcrumbDemo') },
+      { id: 'basic', title: 'Basic', shadcn: shadcnPreview('basic'), remixcn: remixcnPreview('BreadcrumbBasic') },
+      {
+        id: 'custom-separator',
+        title: 'Custom separator',
+        shadcn: shadcnPreview('custom-separator'),
+        remixcn: remixcnPreview('BreadcrumbCustomSeparator'),
+      },
+      {
+        id: 'dropdown',
+        title: 'Dropdown',
+        shadcn: shadcnPreview('dropdown'),
+        remixcn: remixcnPreview('BreadcrumbDropdown'),
+      },
+      {
+        id: 'collapsed',
+        title: 'Collapsed',
+        shadcn: shadcnPreview('collapsed'),
+        remixcn: remixcnPreview('BreadcrumbCollapsed'),
+      },
+      {
+        id: 'link-component',
+        title: 'Link component',
+        shadcn: shadcnPreview('link-component'),
+        remixcn: remixcnPreview('BreadcrumbWithLinkVariants'),
+      },
+      { id: 'rtl', title: 'RTL', shadcn: shadcnPreview('rtl'), remixcn: remixcnPreview('BreadcrumbRtl') },
+    ],
+  },
+  {
+    name: 'kbd',
+    shadcnPath: '/docs/components/base/kbd',
+    remixcnPath: '/docs/components/kbd/',
+    root: holding('kbd', 'kbd-group', 'button-group', 'button', 'input-group'),
+    parts: {
+      holder: ':scope',
+      group: '[data-slot="kbd-group"]',
+      kbd: '[data-slot="kbd"]',
+      icon: '[data-slot="kbd"] svg',
+    },
+    examples: [
+      { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('KbdDemo') },
+      { id: 'group', title: 'Group', shadcn: shadcnPreview('group'), remixcn: remixcnPreview('KbdCombinations') },
+      { id: 'button', title: 'Button', shadcn: shadcnPreview('button'), remixcn: remixcnPreview('KbdButton') },
+      { id: 'tooltip', title: 'Tooltip', shadcn: shadcnPreview('tooltip'), remixcn: remixcnPreview('KbdTooltip') },
+      {
+        id: 'input-group',
+        title: 'Input Group',
+        shadcn: shadcnPreview('input-group'),
+        remixcn: remixcnPreview('KbdInputGroup'),
+      },
+      { id: 'rtl', title: 'RTL', shadcn: shadcnPreview('rtl'), remixcn: remixcnPreview('KbdRtl') },
+      { id: 'basic', title: 'Basic', remixcn: remixcnPreview('KbdBasic') },
+      { id: 'with-icons', title: 'With icons', remixcn: remixcnPreview('KbdWithIcons') },
+      { id: 'in-controls', title: 'In controls', remixcn: remixcnPreview('KbdInControls') },
+      { id: 'with-samp', title: 'With samp', remixcn: remixcnPreview('KbdWithSamp') },
+    ],
+  },
+  {
+    name: 'item',
+    shadcnPath: '/docs/components/base/item',
+    remixcnPath: '/docs/components/item/',
+    root: holding('item', 'item-group', 'dropdown-menu-trigger'),
+    parts: {
+      holder: ':scope',
+      item: '[data-slot="item"]',
+      media: '[data-slot="item-media"]',
+      mediaIcon: '[data-slot="item-media"] svg',
+      content: '[data-slot="item-content"]',
+      title: '[data-slot="item-title"]',
+      description: '[data-slot="item-description"]',
+      actions: '[data-slot="item-actions"]',
+      button: '[data-slot="item-actions"] [data-slot="button"]',
+      header: '[data-slot="item-header"]',
+    },
+    examples: [
+      { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('ItemDemo') },
+      {
+        id: 'variant',
+        title: 'Variant',
+        shadcn: shadcnPreview('variant'),
+        remixcn: remixcnPreview('ItemVariantExample'),
+      },
+      { id: 'size', title: 'Size', shadcn: shadcnPreview('size'), remixcn: remixcnPreview('ItemSizeExample') },
+      { id: 'icon', title: 'Icon', shadcn: shadcnPreview('icon'), remixcn: remixcnPreview('ItemIcon') },
+      { id: 'avatar', title: 'Avatar', shadcn: shadcnPreview('avatar'), remixcn: remixcnPreview('ItemAvatar') },
+      { id: 'image', title: 'Image', shadcn: shadcnPreview('image'), remixcn: remixcnPreview('ItemImage') },
+      { id: 'group', title: 'Group', shadcn: shadcnPreview('group'), remixcn: remixcnPreview('ItemGroupWithActions') },
+      {
+        id: 'header',
+        title: 'Header',
+        shadcn: shadcnPreview('header'),
+        remixcn: remixcnPreview('ItemHeaderExample'),
+      },
+      { id: 'link', title: 'Link', shadcn: shadcnPreview('link'), remixcn: remixcnPreview('ItemLink') },
+      { id: 'dropdown', title: 'Dropdown', shadcn: shadcnPreview('dropdown'), remixcn: remixcnPreview('ItemDropdown') },
+      { id: 'rtl', title: 'RTL', shadcn: shadcnPreview('rtl'), remixcn: remixcnPreview('ItemRtl') },
+      { id: 'variants-and-sizes', title: 'Variants and sizes', remixcn: remixcnPreview('ItemVariantsAndSizes') },
+      { id: 'with-media', title: 'With media', remixcn: remixcnPreview('ItemWithMedia') },
+      { id: 'group-of-links', title: 'Group of links', remixcn: remixcnPreview('ItemGroupOfLinks') },
+      {
+        id: 'with-header-and-footer',
+        title: 'With header and footer',
+        remixcn: remixcnPreview('ItemWithHeaderAndFooter'),
+      },
     ],
   },
 ]
