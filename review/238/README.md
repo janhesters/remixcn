@@ -1,0 +1,1 @@
+DB-Eric III: Review images for janhesters/remixcn#238, the Blocks gallery. Each image shows, left to right, the public reference ui.shadcn.com/blocks, the live remixcn.com/blocks/ (current main), and this PR's build, captured headless in Chromium on 3 Dec 2026. Not for merging.
