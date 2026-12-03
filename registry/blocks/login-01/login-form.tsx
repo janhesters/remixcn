@@ -1,0 +1,139 @@
+// RemixCN Login 01: https://remixcn.com/
+// Copyright (c) 2026 Jan Hesters. MIT License.
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
+import { css, on } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
+import { Button } from '#remixcn/ui/button.tsx'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { Input } from '#remixcn/ui/input.tsx'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+
+const styles = {
+  root: css({ display: 'flex', flexDirection: 'column', gap: space(6) }),
+  labelRow: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: space(2) }),
+  recover: css({
+    marginInlineStart: 'auto',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    color: 'inherit',
+    textDecoration: 'none',
+    textUnderlineOffset: '4px',
+    '&:hover': { textDecoration: 'underline' },
+  }),
+  // A rule of its own: Field Description's start alignment beats an equal rule that rendered first.
+  signUp: css({ textAlign: 'center', textWrap: 'balance' }),
+  status: css({
+    margin: 0,
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    textAlign: 'center',
+    overflowWrap: 'anywhere',
+    '&:empty': visuallyHidden,
+  }),
+}
+
+export interface LoginFormProps {
+  /**
+   * Your sign-in route, such as `/login`. The form posts its `email` and
+   * `password` there, also before and without the script. Without it, the
+   * form is a demo: it says what it would send and sends nothing, and its
+   * Login button waits for the script.
+   */
+  action?: string
+  /** Your password recovery page. */
+  forgotPasswordHref?: string
+  /** Your sign-up page. */
+  signUpHref?: string
+}
+
+/**
+ * A login card: email and password, with a link to recover the password,
+ * Login, Login with Google and a link to sign up. Login with Google does
+ * nothing here: make it a link to your provider's sign-in route.
+ */
+export function LoginForm(handle: Handle<LoginFormProps>) {
+  let status = ''
+  let listening = false
+  handle.queueTask(() => {
+    listening = true
+    void handle.update()
+  })
+
+  function say(message: string) {
+    status = message
+    void handle.update()
+  }
+
+  return () => {
+    let { action, forgotPasswordHref = '#', signUpHref = '#' } = handle.props
+
+    return (
+      <div mix={styles.root}>
+        <Card>
+          <CardHeader>
+            <CardTitle level={1}>Login to your account</CardTitle>
+            <CardDescription>Enter your email below to login to your account</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form
+              method="post"
+              action={action}
+              mix={on('submit', (event) => {
+                if (handle.props.action) return
+                event.preventDefault()
+                let email = String(new FormData(event.currentTarget).get('email'))
+                say(`Demo: nothing was sent. Your app would sign in ${email} here.`)
+              })}
+            >
+              <FieldGroup>
+                <Field>
+                  <FieldLabel for="email">Email</FieldLabel>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="username"
+                    placeholder="m@example.com"
+                    required
+                  />
+                </Field>
+                <Field>
+                  <div mix={styles.labelRow}>
+                    <FieldLabel for="password">Password</FieldLabel>
+                    <a href={forgotPasswordHref} mix={styles.recover}>
+                      Forgot your password?
+                    </a>
+                  </div>
+                  <Input id="password" name="password" type="password" autocomplete="current-password" required />
+                </Field>
+                <Field>
+                  <Button type="submit" disabled={!action && !listening}>
+                    Login
+                  </Button>
+                  <Button
+                    variant="outline"
+                    type="button"
+                    mix={on('click', () => say('Demo: nothing was sent. Your app would continue with Google here.'))}
+                  >
+                    Login with Google
+                  </Button>
+                  <p role="status" mix={styles.status}>
+                    {status}
+                  </p>
+                  <FieldDescription mix={styles.signUp}>
+                    Don't have an account? <a href={signUpHref}>Sign up</a>
+                  </FieldDescription>
+                </Field>
+              </FieldGroup>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    )
+  }
+}

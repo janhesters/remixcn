@@ -1,0 +1,197 @@
+// RemixCN Login 04: https://remixcn.com/
+// Copyright (c) 2026 Jan Hesters. MIT License.
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
+import { css, on } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
+import { Button } from '#remixcn/ui/button.tsx'
+import { Card, CardContent } from '#remixcn/ui/card.tsx'
+import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
+import { Input } from '#remixcn/ui/input.tsx'
+
+import { AppleIcon, GoogleIcon, ImageIcon, MetaIcon } from '#remixcn/components/blocks/login-04/icons.tsx'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const medium = '@media (width >= 48rem)'
+
+const styles = {
+  root: css({ display: 'flex', flexDirection: 'column', gap: space(6) }),
+  card: css({ '--card-spacing': '0px' }),
+  content: css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    [medium]: { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+  }),
+  form: css({ padding: space(6), [medium]: { padding: space(8) } }),
+  intro: css({ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: space(2), textAlign: 'center' }),
+  title: css({
+    margin: 0,
+    fontSize: 'var(--text-2xl)',
+    lineHeight: 'var(--text-2xl--line-height)',
+    fontWeight: 700,
+    overflowWrap: 'anywhere',
+  }),
+  lead: css({ margin: 0, color: 'var(--muted-foreground)', textWrap: 'balance' }),
+  labelRow: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: space(2) }),
+  recover: css({
+    marginInlineStart: 'auto',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    color: 'inherit',
+    textDecoration: 'none',
+    textUnderlineOffset: '2px',
+    '&:hover': { textDecoration: 'underline' },
+  }),
+  providers: css({ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: space(4) }),
+  label: css(visuallyHidden),
+  // A rule of its own: Field Description's start alignment beats an equal rule that rendered first.
+  signUp: css({ textAlign: 'center', textWrap: 'balance' }),
+  terms: css({ paddingInline: space(6), textAlign: 'center' }),
+  cover: css({
+    display: 'none',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'var(--muted)',
+    color: 'var(--muted-foreground)',
+    '& svg': { width: space(16), height: space(16), strokeWidth: 1 },
+    [medium]: { display: 'flex' },
+  }),
+  status: css({
+    margin: 0,
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    textAlign: 'center',
+    overflowWrap: 'anywhere',
+    '&:empty': visuallyHidden,
+  }),
+}
+
+export interface LoginFormProps {
+  /**
+   * Your sign-in route, such as `/login`. The form posts its `email` and
+   * `password` there, also before and without the script. Without it, the
+   * form is a demo: it says what it would send and sends nothing, and its
+   * Login button waits for the script.
+   */
+  action?: string
+  /** Your password recovery page. */
+  forgotPasswordHref?: string
+  /** Your sign-up page. */
+  signUpHref?: string
+  /** Your terms of service. */
+  termsHref?: string
+  /** Your privacy policy. */
+  privacyHref?: string
+}
+
+/**
+ * A card with the login form beside a cover from 48rem: email and password,
+ * with a link to recover the password, Login, then Apple, Google and Meta as
+ * icon buttons, and the terms below it. The provider buttons do nothing
+ * here: make each a link to your provider's sign-in route. The cover is a
+ * drawn placeholder: put your own image there.
+ */
+export function LoginForm(handle: Handle<LoginFormProps>) {
+  let status = ''
+  let listening = false
+  handle.queueTask(() => {
+    listening = true
+    void handle.update()
+  })
+
+  function say(message: string) {
+    status = message
+    void handle.update()
+  }
+
+  let provider = (name: string) =>
+    on<HTMLButtonElement>('click', () => say(`Demo: nothing was sent. Your app would continue with ${name} here.`))
+
+  return () => {
+    let { action, forgotPasswordHref = '#', signUpHref = '#', termsHref = '#', privacyHref = '#' } = handle.props
+
+    return (
+      <div mix={styles.root}>
+        <Card mix={styles.card}>
+          <CardContent mix={styles.content}>
+            <form
+              method="post"
+              action={action}
+              mix={[
+                styles.form,
+                on('submit', (event) => {
+                  if (handle.props.action) return
+                  event.preventDefault()
+                  let email = String(new FormData(event.currentTarget).get('email'))
+                  say(`Demo: nothing was sent. Your app would sign in ${email} here.`)
+                }),
+              ]}
+            >
+              <FieldGroup>
+                <div mix={styles.intro}>
+                  <h1 mix={styles.title}>Welcome back</h1>
+                  <p mix={styles.lead}>Login to your Acme Inc account</p>
+                </div>
+                <Field>
+                  <FieldLabel for="email">Email</FieldLabel>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="username"
+                    placeholder="m@example.com"
+                    required
+                  />
+                </Field>
+                <Field>
+                  <div mix={styles.labelRow}>
+                    <FieldLabel for="password">Password</FieldLabel>
+                    <a href={forgotPasswordHref} mix={styles.recover}>
+                      Forgot your password?
+                    </a>
+                  </div>
+                  <Input id="password" name="password" type="password" autocomplete="current-password" required />
+                </Field>
+                <Field>
+                  <Button type="submit" disabled={!action && !listening}>
+                    Login
+                  </Button>
+                  <p role="status" mix={styles.status}>
+                    {status}
+                  </p>
+                </Field>
+                <FieldSeparator>Or continue with</FieldSeparator>
+                <Field mix={styles.providers}>
+                  <Button variant="outline" type="button" mix={provider('Apple')}>
+                    <AppleIcon />
+                    <span mix={styles.label}>Login with Apple</span>
+                  </Button>
+                  <Button variant="outline" type="button" mix={provider('Google')}>
+                    <GoogleIcon />
+                    <span mix={styles.label}>Login with Google</span>
+                  </Button>
+                  <Button variant="outline" type="button" mix={provider('Meta')}>
+                    <MetaIcon />
+                    <span mix={styles.label}>Login with Meta</span>
+                  </Button>
+                </Field>
+                <FieldDescription mix={styles.signUp}>
+                  Don't have an account? <a href={signUpHref}>Sign up</a>
+                </FieldDescription>
+              </FieldGroup>
+            </form>
+            <div aria-hidden="true" mix={styles.cover}>
+              <ImageIcon />
+            </div>
+          </CardContent>
+        </Card>
+        <FieldDescription mix={styles.terms}>
+          By clicking continue, you agree to our <a href={termsHref}>Terms of Service</a> and{' '}
+          <a href={privacyHref}>Privacy Policy</a>.
+        </FieldDescription>
+      </div>
+    )
+  }
+}
