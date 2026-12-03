@@ -1,0 +1,608 @@
+{
+  "baseline": {
+    "inputs": {
+      "capturedAt": "2026-12-02T22:18:59.726Z",
+      "browser": "Chromium 156.0.8078.4, headless",
+      "phase": "baseline",
+      "urls": {
+        "shadcn": "https://ui.shadcn.com",
+        "remixcn": "https://remixcn.com"
+      },
+      "remixcnBuild": "the deployed site",
+      "theme": "light, prefers-color-scheme",
+      "viewports": [
+        {
+          "name": "desktop",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "name": "mobile",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    "steps": {
+      "desktop": {
+        "spacing": {
+          "shadcn": {
+            "ran": "clicked 16px, 20px, 24px, 32px in order",
+            "steps": [
+              {
+                "option": "16px",
+                "cardPaddingTop": "16px",
+                "cardGap": "16px",
+                "headerPaddingInline": "16px",
+                "cardHeight": 357,
+                "pressed": [
+                  "16px"
+                ]
+              },
+              {
+                "option": "20px",
+                "cardPaddingTop": "20px",
+                "cardGap": "20px",
+                "headerPaddingInline": "20px",
+                "cardHeight": 377,
+                "pressed": [
+                  "20px"
+                ]
+              },
+              {
+                "option": "24px",
+                "cardPaddingTop": "24px",
+                "cardGap": "24px",
+                "headerPaddingInline": "24px",
+                "cardHeight": 397,
+                "pressed": [
+                  "24px"
+                ]
+              },
+              {
+                "option": "32px",
+                "cardPaddingTop": "32px",
+                "cardGap": "32px",
+                "headerPaddingInline": "32px",
+                "cardHeight": 437,
+                "pressed": [
+                  "32px"
+                ]
+              }
+            ]
+          },
+          "remixcn": {
+            "notApplicable": "no spacing picker in this build: RemixCN showed a fixed custom spacing"
+          },
+          "pairs": {
+            "32px": "baseline/interaction-pairs/spacing-desktop-32px.webp"
+          }
+        },
+        "linkHover": {
+          "shadcn": {
+            "ran": "hovered \"Forgot your password?\"",
+            "before": "none",
+            "after": "underline"
+          },
+          "remixcn": {
+            "notApplicable": "the lead card has no link"
+          },
+          "pairs": {
+            "hover": "baseline/interaction-pairs/link-hover-desktop.webp"
+          }
+        },
+        "edgeScroll": {
+          "shadcn": {
+            "ran": "wheel 200px down over the terms",
+            "focusable": false,
+            "before": {
+              "scrollTop": 0,
+              "cardTop": 265,
+              "pageScroll": 3501
+            },
+            "after": {
+              "scrollTop": 184,
+              "cardTop": 265,
+              "pageScroll": 3501
+            }
+          },
+          "remixcn": {
+            "notApplicable": "the edge-to-edge content doesn't scroll"
+          },
+          "pairs": {
+            "scrolled": "baseline/interaction-pairs/edge-scroll-desktop.webp"
+          }
+        }
+      },
+      "mobile": {
+        "spacing": {
+          "shadcn": {
+            "ran": "clicked 16px, 20px, 24px, 32px in order",
+            "steps": [
+              {
+                "option": "16px",
+                "cardPaddingTop": "16px",
+                "cardGap": "16px",
+                "headerPaddingInline": "16px",
+                "cardHeight": 399,
+                "pressed": [
+                  "16px"
+                ]
+              },
+              {
+                "option": "20px",
+                "cardPaddingTop": "20px",
+                "cardGap": "20px",
+                "headerPaddingInline": "20px",
+                "cardHeight": 439,
+                "pressed": [
+                  "20px"
+                ]
+              },
+              {
+                "option": "24px",
+                "cardPaddingTop": "24px",
+                "cardGap": "24px",
+                "headerPaddingInline": "24px",
+                "cardHeight": 459,
+                "pressed": [
+                  "24px"
+                ]
+              },
+              {
+                "option": "32px",
+                "cardPaddingTop": "32px",
+                "cardGap": "32px",
+                "headerPaddingInline": "32px",
+                "cardHeight": 499,
+                "pressed": [
+                  "32px"
+                ]
+              }
+            ]
+          },
+          "remixcn": {
+            "notApplicable": "no spacing picker in this build: RemixCN showed a fixed custom spacing"
+          },
+          "pairs": {
+            "32px": "baseline/interaction-pairs/spacing-mobile-32px.webp"
+          }
+        },
+        "linkHover": {
+          "shadcn": {
+            "ran": "hovered \"Forgot your password?\"",
+            "before": "none",
+            "after": "underline"
+          },
+          "remixcn": {
+            "notApplicable": "the lead card has no link"
+          },
+          "pairs": {
+            "hover": "baseline/interaction-pairs/link-hover-mobile.webp"
+          }
+        },
+        "edgeScroll": {
+          "shadcn": {
+            "ran": "wheel 200px down over the terms",
+            "focusable": false,
+            "before": {
+              "scrollTop": 0,
+              "cardTop": 273,
+              "pageScroll": 3903
+            },
+            "after": {
+              "scrollTop": 200,
+              "cardTop": 273,
+              "pageScroll": 3903
+            }
+          },
+          "remixcn": {
+            "notApplicable": "the edge-to-edge content doesn't scroll"
+          },
+          "pairs": {
+            "scrolled": "baseline/interaction-pairs/edge-scroll-mobile.webp"
+          }
+        }
+      }
+    }
+  },
+  "fix": {
+    "inputs": {
+      "capturedAt": "2026-12-03T20:03:57.901Z",
+      "browser": "Chromium 156.0.8078.4, headless",
+      "phase": "fix",
+      "urls": {
+        "shadcn": "https://ui.shadcn.com",
+        "remixcn": "http://localhost:45151"
+      },
+      "remixcnBuild": "86f0456651ff340c59d86abd94b11dbad0874149",
+      "theme": "light, prefers-color-scheme",
+      "viewports": [
+        {
+          "name": "desktop",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "name": "mobile",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    "steps": {
+      "desktop": {
+        "spacing": {
+          "shadcn": {
+            "ran": "clicked 16px, 20px, 24px, 32px in order",
+            "steps": [
+              {
+                "option": "16px",
+                "cardPaddingTop": "16px",
+                "cardGap": "16px",
+                "headerPaddingInline": "16px",
+                "cardHeight": 357,
+                "pressed": [
+                  "16px"
+                ]
+              },
+              {
+                "option": "20px",
+                "cardPaddingTop": "20px",
+                "cardGap": "20px",
+                "headerPaddingInline": "20px",
+                "cardHeight": 377,
+                "pressed": [
+                  "20px"
+                ]
+              },
+              {
+                "option": "24px",
+                "cardPaddingTop": "24px",
+                "cardGap": "24px",
+                "headerPaddingInline": "24px",
+                "cardHeight": 397,
+                "pressed": [
+                  "24px"
+                ]
+              },
+              {
+                "option": "32px",
+                "cardPaddingTop": "32px",
+                "cardGap": "32px",
+                "headerPaddingInline": "32px",
+                "cardHeight": 437,
+                "pressed": [
+                  "32px"
+                ]
+              }
+            ]
+          },
+          "remixcn": {
+            "ran": "clicked 16px, 20px, 24px, 32px in order",
+            "steps": [
+              {
+                "option": "16px",
+                "cardPaddingTop": "16px",
+                "cardGap": "16px",
+                "headerPaddingInline": "16px",
+                "cardHeight": 367,
+                "pressed": [
+                  "16px"
+                ]
+              },
+              {
+                "option": "20px",
+                "cardPaddingTop": "20px",
+                "cardGap": "20px",
+                "headerPaddingInline": "20px",
+                "cardHeight": 387,
+                "pressed": [
+                  "20px"
+                ]
+              },
+              {
+                "option": "24px",
+                "cardPaddingTop": "24px",
+                "cardGap": "24px",
+                "headerPaddingInline": "24px",
+                "cardHeight": 407,
+                "pressed": [
+                  "24px"
+                ]
+              },
+              {
+                "option": "32px",
+                "cardPaddingTop": "32px",
+                "cardGap": "32px",
+                "headerPaddingInline": "32px",
+                "cardHeight": 447,
+                "pressed": [
+                  "32px"
+                ]
+              }
+            ]
+          },
+          "pairs": {
+            "32px": "interaction-pairs/spacing-desktop-32px.webp"
+          }
+        },
+        "spacingKeyboard": {
+          "shadcn": {
+            "ran": "Tab through the preview, then Tab, ArrowRight and Space on the picker",
+            "order": [
+              "button \"16px\"",
+              "button \"Sign Up\"",
+              "input \"\"",
+              "a \"Forgot your password?\"",
+              "input \"\"",
+              "button \"Login\"",
+              "button \"Login with Google\""
+            ],
+            "first": "button \"16px\"",
+            "moved": "button \"20px\"",
+            "pressed": [
+              "20px"
+            ],
+            "cardPaddingTop": "20px"
+          },
+          "remixcn": {
+            "ran": "Tab through the preview, then Tab, ArrowRight and Space on the picker",
+            "order": [
+              "button \"16px\"",
+              "button \"Sign Up\"",
+              "input \"\"",
+              "a \"Forgot your password?\"",
+              "input \"\"",
+              "button \"Login\"",
+              "button \"Login with Google\""
+            ],
+            "first": "button \"16px\"",
+            "moved": "button \"20px\"",
+            "pressed": [
+              "20px"
+            ],
+            "cardPaddingTop": "20px"
+          },
+          "pairs": {
+            "keyboard": "interaction-pairs/spacing-keyboard-desktop.webp"
+          }
+        },
+        "linkHover": {
+          "shadcn": {
+            "ran": "hovered \"Forgot your password?\"",
+            "before": "none",
+            "after": "underline"
+          },
+          "remixcn": {
+            "ran": "hovered \"Forgot your password?\"",
+            "before": "none",
+            "after": "underline"
+          },
+          "pairs": {
+            "hover": "interaction-pairs/link-hover-desktop.webp"
+          }
+        },
+        "edgeScroll": {
+          "shadcn": {
+            "ran": "wheel 200px down over the terms",
+            "focusable": false,
+            "before": {
+              "scrollTop": 0,
+              "cardTop": 265,
+              "pageScroll": 3501
+            },
+            "after": {
+              "scrollTop": 184,
+              "cardTop": 265,
+              "pageScroll": 3501
+            }
+          },
+          "remixcn": {
+            "ran": "wheel 200px down over the terms",
+            "focusable": true,
+            "before": {
+              "scrollTop": 0,
+              "cardTop": 271,
+              "pageScroll": 2957
+            },
+            "after": {
+              "scrollTop": 162,
+              "cardTop": 271,
+              "pageScroll": 2957
+            }
+          },
+          "pairs": {
+            "scrolled": "interaction-pairs/edge-scroll-desktop.webp"
+          }
+        }
+      },
+      "mobile": {
+        "spacing": {
+          "shadcn": {
+            "ran": "clicked 16px, 20px, 24px, 32px in order",
+            "steps": [
+              {
+                "option": "16px",
+                "cardPaddingTop": "16px",
+                "cardGap": "16px",
+                "headerPaddingInline": "16px",
+                "cardHeight": 399,
+                "pressed": [
+                  "16px"
+                ]
+              },
+              {
+                "option": "20px",
+                "cardPaddingTop": "20px",
+                "cardGap": "20px",
+                "headerPaddingInline": "20px",
+                "cardHeight": 439,
+                "pressed": [
+                  "20px"
+                ]
+              },
+              {
+                "option": "24px",
+                "cardPaddingTop": "24px",
+                "cardGap": "24px",
+                "headerPaddingInline": "24px",
+                "cardHeight": 459,
+                "pressed": [
+                  "24px"
+                ]
+              },
+              {
+                "option": "32px",
+                "cardPaddingTop": "32px",
+                "cardGap": "32px",
+                "headerPaddingInline": "32px",
+                "cardHeight": 499,
+                "pressed": [
+                  "32px"
+                ]
+              }
+            ]
+          },
+          "remixcn": {
+            "ran": "clicked 16px, 20px, 24px, 32px in order",
+            "steps": [
+              {
+                "option": "16px",
+                "cardPaddingTop": "16px",
+                "cardGap": "16px",
+                "headerPaddingInline": "16px",
+                "cardHeight": 367,
+                "pressed": [
+                  "16px"
+                ]
+              },
+              {
+                "option": "20px",
+                "cardPaddingTop": "20px",
+                "cardGap": "20px",
+                "headerPaddingInline": "20px",
+                "cardHeight": 387,
+                "pressed": [
+                  "20px"
+                ]
+              },
+              {
+                "option": "24px",
+                "cardPaddingTop": "24px",
+                "cardGap": "24px",
+                "headerPaddingInline": "24px",
+                "cardHeight": 407,
+                "pressed": [
+                  "24px"
+                ]
+              },
+              {
+                "option": "32px",
+                "cardPaddingTop": "32px",
+                "cardGap": "32px",
+                "headerPaddingInline": "32px",
+                "cardHeight": 447,
+                "pressed": [
+                  "32px"
+                ]
+              }
+            ]
+          },
+          "pairs": {
+            "32px": "interaction-pairs/spacing-mobile-32px.webp"
+          }
+        },
+        "spacingKeyboard": {
+          "shadcn": {
+            "ran": "Tab through the preview, then Tab, ArrowRight and Space on the picker",
+            "order": [
+              "button \"16px\"",
+              "button \"Sign Up\"",
+              "input \"\"",
+              "a \"Forgot your password?\"",
+              "input \"\"",
+              "button \"Login\"",
+              "button \"Login with Google\""
+            ],
+            "first": "button \"16px\"",
+            "moved": "button \"20px\"",
+            "pressed": [
+              "20px"
+            ],
+            "cardPaddingTop": "20px"
+          },
+          "remixcn": {
+            "ran": "Tab through the preview, then Tab, ArrowRight and Space on the picker",
+            "order": [
+              "button \"16px\"",
+              "button \"Sign Up\"",
+              "input \"\"",
+              "a \"Forgot your password?\"",
+              "input \"\"",
+              "button \"Login\"",
+              "button \"Login with Google\""
+            ],
+            "first": "button \"16px\"",
+            "moved": "button \"20px\"",
+            "pressed": [
+              "20px"
+            ],
+            "cardPaddingTop": "20px"
+          },
+          "pairs": {
+            "keyboard": "interaction-pairs/spacing-keyboard-mobile.webp"
+          }
+        },
+        "linkHover": {
+          "shadcn": {
+            "ran": "hovered \"Forgot your password?\"",
+            "before": "none",
+            "after": "underline"
+          },
+          "remixcn": {
+            "ran": "hovered \"Forgot your password?\"",
+            "before": "none",
+            "after": "underline"
+          },
+          "pairs": {
+            "hover": "interaction-pairs/link-hover-mobile.webp"
+          }
+        },
+        "edgeScroll": {
+          "shadcn": {
+            "ran": "wheel 200px down over the terms",
+            "focusable": false,
+            "before": {
+              "scrollTop": 0,
+              "cardTop": 273,
+              "pageScroll": 3903
+            },
+            "after": {
+              "scrollTop": 200,
+              "cardTop": 273,
+              "pageScroll": 3903
+            }
+          },
+          "remixcn": {
+            "ran": "wheel 200px down over the terms",
+            "focusable": true,
+            "before": {
+              "scrollTop": 0,
+              "cardTop": 283,
+              "pageScroll": 3473
+            },
+            "after": {
+              "scrollTop": 200,
+              "cardTop": 283,
+              "pageScroll": 3473
+            }
+          },
+          "pairs": {
+            "scrolled": "interaction-pairs/edge-scroll-mobile.webp"
+          }
+        }
+      }
+    }
+  }
+}

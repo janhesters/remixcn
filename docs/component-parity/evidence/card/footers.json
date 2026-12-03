@@ -1,0 +1,509 @@
+{
+  "fix": {
+    "inputs": {
+      "capturedAt": "2026-12-03T21:51:45.359Z",
+      "browser": "Chromium 156.0.8078.4, headless",
+      "phase": "fix",
+      "urls": {
+        "shadcn": "https://ui.shadcn.com",
+        "remixcn": "http://localhost:45151"
+      },
+      "remixcnBuild": "226238fef1106deda1f9f4df620cdbfc1bb6c699",
+      "theme": "light, prefers-color-scheme",
+      "viewports": [
+        {
+          "name": "desktop",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "name": "mobile",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    "footers": {
+      "desktop": {
+        "shadcn": [
+          {
+            "preview": 0,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 1,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "12px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 2,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 3,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 4,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "normal"
+            }
+          },
+          {
+            "preview": 5,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          }
+        ],
+        "remixcn": [
+          {
+            "preview": 0,
+            "example": "CardDemo",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 1,
+            "example": "CardSmall",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "12px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 2,
+            "example": "CardSpacing",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 3,
+            "example": "CardEdgeToEdge",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 4,
+            "example": "CardImage",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 5,
+            "example": "CardRtl",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 6,
+            "example": "CardWithForm",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 7,
+            "example": "CardSizes",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 7,
+            "example": "CardSizes",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "12px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 8,
+            "example": "CardWithImage",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          }
+        ]
+      },
+      "mobile": {
+        "shadcn": [
+          {
+            "preview": 0,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 1,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "12px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 2,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 3,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 4,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "normal"
+            }
+          },
+          {
+            "preview": 5,
+            "example": null,
+            "attributes": [
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid lab(90.952 0 -0.0000119209)",
+              "backgroundColor": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          }
+        ],
+        "remixcn": [
+          {
+            "preview": 0,
+            "example": "CardDemo",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 1,
+            "example": "CardSmall",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "12px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 2,
+            "example": "CardSpacing",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 3,
+            "example": "CardEdgeToEdge",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 4,
+            "example": "CardImage",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 5,
+            "example": "CardRtl",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 6,
+            "example": "CardWithForm",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 7,
+            "example": "CardSizes",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 7,
+            "example": "CardSizes",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "12px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          },
+          {
+            "preview": 8,
+            "example": "CardWithImage",
+            "attributes": [
+              "data-border=\"\"",
+              "data-slot=\"card-footer\""
+            ],
+            "styles": {
+              "padding": "16px",
+              "borderTop": "1px solid oklch(0.922 0 0)",
+              "backgroundColor": "oklab(0.97 0 0 / 0.5)",
+              "display": "flex",
+              "gap": "8px"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
