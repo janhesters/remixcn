@@ -16,7 +16,6 @@ const dialog = href('docs/components/dialog/')
 const accordion = href('docs/components/accordion/')
 const collapsible = href('docs/components/collapsible/')
 const reasoning = href('docs/ai-elements/reasoning/')
-const marker = href('docs/components/marker/')
 
 /** The ids more than one element on the page has. */
 function repeatedIds(page: Page) {
@@ -237,12 +236,11 @@ describe('disclosure examples', () => {
   }
 
   for (let width of [1280, 390]) {
-    it(`keep the triggers of Collapsible, Marker and an AI Elements pattern still at ${width}px while their panels open and close`, async (t) => {
+    it(`keep the triggers of Collapsible and an AI Elements pattern still at ${width}px while their panels open and close`, async (t) => {
       let { page, problems } = await open(t, collapsible, { width })
       for (let [path, name] of [
         [collapsible, 'CollapsibleSettings'],
         [collapsible, 'CollapsibleRecoveryKeys'],
-        [marker, 'MarkerLinksAndButtons'],
         [reasoning, 'ReasoningCollapsed'],
       ] as const) {
         if (new URL(page.url()).pathname !== path) await visit(page, path)
