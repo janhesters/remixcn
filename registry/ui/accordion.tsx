@@ -17,6 +17,8 @@ import type {
 
 export type AccordionHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 
+export type AccordionOrientation = 'vertical' | 'horizontal'
+
 export const accordionChangeType = 'remixcn:accordion-change' as const
 
 /**
@@ -54,6 +56,8 @@ export interface AccordionProps extends Omit<Props<'div'>, 'defaultValue'> {
   multiple?: boolean
   /** Disables every item. */
   disabled?: boolean
+  /** How the items are laid out, which the accordion marks with `data-orientation`. */
+  orientation?: AccordionOrientation
   /** The level of the headings around the triggers. */
   headingLevel?: AccordionHeadingLevel
   /** Keeps closed panels in the document, hidden. */
@@ -122,6 +126,7 @@ export function Accordion(handle: Handle<AccordionProps, AccordionContext>) {
       defaultValue: _defaultValue,
       multiple: _multiple,
       disabled = false,
+      orientation = 'vertical',
       headingLevel = 3,
       keepMounted = false,
       hiddenUntilFound = false,
@@ -140,7 +145,13 @@ export function Accordion(handle: Handle<AccordionProps, AccordionContext>) {
     })
 
     return (
-      <div data-slot="accordion" {...props} data-disabled={disabled ? '' : undefined} mix={[accordionStyles, mix]} />
+      <div
+        data-slot="accordion"
+        {...props}
+        data-orientation={orientation}
+        data-disabled={disabled ? '' : undefined}
+        mix={[accordionStyles, mix]}
+      />
     )
   }
 }

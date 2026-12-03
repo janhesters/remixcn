@@ -6,8 +6,17 @@ import { describe, it } from 'remix/test'
 import { attributes, slots, slotTag, tags } from '../../test/html.ts'
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './accordion.tsx'
+import type { AccordionOrientation } from './accordion.tsx'
 
-function Faq(handle: Handle<{ defaultValue?: string[]; value?: string[]; multiple?: boolean; disabled?: boolean }>) {
+function Faq(
+  handle: Handle<{
+    defaultValue?: string[]
+    value?: string[]
+    multiple?: boolean
+    disabled?: boolean
+    orientation?: AccordionOrientation
+  }>,
+) {
   return () => (
     <Accordion {...handle.props}>
       <AccordionItem value="billing">
@@ -74,6 +83,16 @@ describe('Accordion', () => {
     assert.equal(slots(single, 'accordion-content').length, 1)
     assert.equal(attributes(single, 'slot:accordion-trigger').get('aria-expanded'), 'true')
     assert.equal(slots(multiple, 'accordion-content').length, 2)
+  })
+
+  it('marks its orientation, vertical by default, without changing the open items', async () => {
+    let vertical = await renderToString(<Faq defaultValue={['refunds']} />)
+    let horizontal = await renderToString(<Faq defaultValue={['refunds']} orientation="horizontal" />)
+    let open = (html: string) => slots(html, 'accordion-trigger').map((trigger) => trigger.get('aria-expanded'))
+
+    assert.equal(attributes(vertical, 'slot:accordion').get('data-orientation'), 'vertical')
+    assert.equal(attributes(horizontal, 'slot:accordion').get('data-orientation'), 'horizontal')
+    assert.deepEqual(open(horizontal), open(vertical))
   })
 
   it('disables an item, or every item, natively', async () => {
