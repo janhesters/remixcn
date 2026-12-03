@@ -1,8 +1,11 @@
-// One static site build that the end-to-end files of a test run share. The
-// runner's global setup, test/setup.ts, names the run's folder in the
-// environment. The first file to need the build claims it with an atomic
-// mkdir and builds it; the others wait until it says it's done or failed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+// One static site build that the files of a test run share: the end-to-end
+// files, and in the server lane the site build's own tests and the Pages
+// artifact's (#328). The runner's global setup, test/setup.ts, names the run's
+// folder in the environment. The first file to need the build claims it with
+// an atomic mkdir and builds it; the others wait until it says it's done or
+// failed.
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 
@@ -45,4 +48,19 @@ function claim(folder: string) {
     if ((error as NodeJS.ErrnoException).code === 'EEXIST') return false
     throw error
   }
+}
+
+/**
+ * Returns a finished site build for this file to read and never change: the
+ * run's shared one, or, in a file run without the run's folder, one of its own
+ * that's removed when its process exits.
+ */
+export async function siteBuild(build: (folder: string) => Promise<unknown>) {
+  let run = process.env[siteRunVariable]
+  if (run) return sharedBuild(run, build)
+
+  let site = mkdtempSync(join(tmpdir(), 'remixcn-site-'))
+  process.once('exit', () => rmSync(site, { recursive: true, force: true }))
+  await build(site)
+  return site
 }

@@ -3,9 +3,6 @@
 // The tests live in several files, such as test/site.test.e2e.ts,
 // test/site-content.test.e2e.ts and test/site-home.test.e2e.ts, so the e2e
 // lane runs them side by side.
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
 
 import type { BrowserContext } from 'playwright'
 import * as assert from 'remix/assert'
@@ -17,7 +14,7 @@ import { href } from '../apps/docs/app/site.ts'
 import { buildSite } from '../apps/docs/build.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
 import type { Hold } from './held-entry.ts'
-import { sharedBuild, siteRunVariable } from './site-run.ts'
+import { siteBuild } from './site-run.ts'
 
 let site = ''
 
@@ -42,15 +39,7 @@ export function useSiteBuild() {
 }
 
 async function prepareSite() {
-  let run = process.env[siteRunVariable]
-  if (run) {
-    site = await sharedBuild(run, buildSite)
-    return
-  }
-  site = mkdtempSync(join(tmpdir(), 'remixcn-site-'))
-  let folder = site
-  process.once('exit', () => rmSync(folder, { recursive: true, force: true }))
-  await buildSite(site)
+  site = await siteBuild(buildSite)
 }
 
 type Clipboard = 'resolve' | 'reject'

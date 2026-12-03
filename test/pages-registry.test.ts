@@ -1,9 +1,12 @@
 // Builds what the Pages workflow uploads, in its order: the static site, then
 // the registry into its r/ folder. It serves the folder at the root, as
 // GitHub Pages serves https://remixcn.com/, and checks the registry against
-// shadcn's schemas and the source manifest, registry.json.
-import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+// shadcn's schemas and the source manifest, registry.json. The site is a copy
+// of the run's shared build, which apps/docs/build.test.ts reads too: a build
+// of its own beside that one kept this setup past its three minutes on CI's
+// four cores (#328). The site lane runs build:site's command itself.
+import { execFile } from 'node:child_process'
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import * as http from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -15,8 +18,10 @@ import { createRequestListener } from 'remix/node-fetch-server'
 import { after, before, describe, it } from 'remix/test'
 import { registryItemSchema, registrySchema } from 'shadcn/schema'
 
+import { buildSite } from '../apps/docs/build.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
 import { itemUrl, registryUrl } from '../apps/docs/app/install.ts'
+import { siteBuild } from './site-run.ts'
 import { createStepLog } from './timed-steps.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -38,9 +43,14 @@ interface Payload extends SourceItem {
 const source: { homepage: string; items: SourceItem[] } = JSON.parse(readFileSync(join(root, 'registry.json'), 'utf8'))
 const remix = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).devDependencies.remix
 
-function run(args: string[]) {
-  let result = spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8' })
-  assert.equal(result.status, 0, result.stdout + result.stderr)
+/** Runs a workspace script with this Node, and fails with its output. `signal` stops it. */
+function run(args: string[], signal: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    execFile(process.execPath, args, { cwd: root, encoding: 'utf8', signal }, (error, stdout, stderr) => {
+      if (error) reject(new Error(`node ${args.join(' ')} failed: ${error.message}\n${stdout}${stderr}`))
+      else resolve()
+    })
+  })
 }
 
 describe('the Pages artifact', () => {
@@ -48,6 +58,7 @@ describe('the Pages artifact', () => {
   let site = ''
   let origin = ''
   let server: http.Server | undefined
+  let builds = new AbortController()
   let payloads = new Map<string, Payload>()
 
   async function fetchJson(url: string) {
@@ -69,9 +80,10 @@ describe('the Pages artifact', () => {
       })
 
       // .github/workflows/pages.yml runs build:site, then build:registry into its r/ folder.
-      await log.step('site build', () => run(['--import', 'remix/node-tsx', 'apps/docs/build.ts', '--out', site]))
+      let built = await log.step("the run's site build", () => siteBuild(buildSite))
+      await log.step('copy of the site', () => cpSync(built, site, { recursive: true }))
       await log.step('registry build', () =>
-        run(['scripts/build-registry.ts', '--out', join(site, 'r'), '--url', `${origin}r/`]),
+        run(['scripts/build-registry.ts', '--out', join(site, 'r'), '--url', `${origin}r/`], builds.signal),
       )
 
       await log.step(`fetch of ${source.items.length} registry items`, async () => {
@@ -83,6 +95,7 @@ describe('the Pages artifact', () => {
   )
 
   after(async () => {
+    builds.abort()
     await new Promise((resolve) => server?.close(resolve))
     rmSync(scratch, { recursive: true, force: true })
   })
