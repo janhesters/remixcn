@@ -6,8 +6,11 @@
 // enabled on both, so the closed, open and focused screenshot pairs compare
 // like with like, and the opened item's styles, structure and ARIA links are
 // measured. Scripted pointer and keyboard steps record the trigger's position
-// and the page's scroll before and after. It reaches external sites, so no
-// check lane runs it.
+// and the page's scroll before and after. A preview without the component's
+// root, such as shadcn's chart tooltip demo, keeps its rest screenshot and is
+// labeled "no root"; nothing that needs the root runs on it. It reaches
+// external sites, so no check lane runs it; capture.test.e2e.ts runs it on
+// local pages.
 //
 // Usage: bun run parity:capture <component> [--out <dir>] [--remixcn <origin> --ref <build>]
 // --remixcn points at another RemixCN origin, such as a local Pages preview
@@ -172,19 +175,38 @@ function mark(example: ExampleSpec) {
   return `data-parity-${example.id}`
 }
 
-/** Marks an example's preview, so a locator finds it. */
-async function locatePreview(page: Page, locate: Locate, attribute: string) {
+/**
+ * What a page shows for an example: no preview, a preview without the
+ * component's root, such as shadcn's chart tooltip demo, which draws tooltips
+ * without a chart, or a preview with it.
+ */
+export type Presence = 'missing' | 'rootless' | 'found'
+
+/** Marks an example's preview, so a locator finds it, and says whether it holds the component's root. */
+async function locatePreview(page: Page, locate: Locate, attribute: string, root: string): Promise<Presence> {
   return page.evaluate(
-    ({ selector, heading, attribute }) => {
+    ({ selector, heading, attribute, root }) => {
       let anchor = heading ? document.getElementById(heading) : null
-      if (heading && !anchor) return false
+      if (heading && !anchor) return 'missing'
+      // The example's section ends at the next heading of the same or a higher level, so a heading without a preview never takes the next example's.
+      let level = (element: Element) => Number(/^H([1-6])$/.exec(element.tagName)?.[1] ?? 7)
+      let end = anchor
+        ? [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].find(
+            (candidate) =>
+              anchor.compareDocumentPosition(candidate) & Node.DOCUMENT_POSITION_FOLLOWING &&
+              level(candidate) <= level(anchor),
+          )
+        : undefined
       let found = [...document.querySelectorAll(selector)].find(
-        (element) => !anchor || anchor.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING,
+        (element) =>
+          (!anchor || anchor.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+          (!end || end.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_PRECEDING),
       )
-      found?.setAttribute(attribute, '')
-      return Boolean(found)
+      if (!found) return 'missing'
+      found.setAttribute(attribute, '')
+      return found.querySelector(root) ? 'found' : 'rootless'
     },
-    { ...locate, attribute },
+    { ...locate, attribute, root },
   )
 }
 
@@ -581,13 +603,18 @@ async function interact(page: Page, preview: Locator, spec: ComponentSpec, index
 }
 
 /** Puts two screenshots side by side under a caption, as WebP. */
-async function pair(browser: Browser, caption: string, shots: Partial<Record<Side, Buffer>>) {
+async function pair(
+  browser: Browser,
+  caption: string,
+  shots: Partial<Record<Side, Buffer>>,
+  blanks: Record<string, string[]>,
+) {
   let page = await browser.newPage({ deviceScaleFactor: 1 })
   let images = Object.fromEntries(
     sides.map((side) => [side, shots[side] ? `data:image/png;base64,${shots[side]!.toString('base64')}` : null]),
   )
   let data = await page.evaluate(
-    async ({ caption, images }) => {
+    async ({ caption, images, blanks }) => {
       let load = (source: string | null) =>
         source
           ? new Promise<HTMLImageElement>((done) => {
@@ -613,17 +640,17 @@ async function pair(browser: Browser, caption: string, shots: Partial<Record<Sid
       context.font = '13px sans-serif'
       context.fillText('shadcn Base UI', 4, 42)
       context.fillText('RemixCN', width(left) + gap + 4, 42)
-      let draw = (image: HTMLImageElement | null, x: number) => {
+      let draw = (image: HTMLImageElement | null, x: number, text: string[]) => {
         if (image) return context.drawImage(image, x, head)
         context.strokeStyle = '#999999'
         context.strokeRect(x + 0.5, head + 0.5, 319, 119)
-        context.fillText('No counterpart', x + 12, head + 64)
+        text.forEach((line, index) => context.fillText(line, x + 12, head + 64 + index * 18, 296))
       }
-      draw(left, 0)
-      draw(right, width(left) + gap)
+      draw(left, 0, blanks.shadcn)
+      draw(right, width(left) + gap, blanks.remixcn)
       return canvas.toDataURL('image/webp', 0.82)
     },
-    { caption, images },
+    { caption, images, blanks },
   )
   await page.close()
   return Buffer.from(data.split(',')[1], 'base64')
@@ -653,6 +680,23 @@ function differences(
 interface Missing {
   found: false
   reason: string
+}
+
+/** A preview without the component's root: its rest screenshot is kept, and nothing that needs the root is measured. */
+interface Rootless {
+  found: true
+  root: false
+  reason: string
+  /** Whether the dark theme's preview lacked the root too. */
+  darkMatches?: boolean
+}
+
+function rootless(spec: ComponentSpec): Rootless {
+  return {
+    found: true,
+    root: false,
+    reason: `the preview has no ${spec.root}, so its styles, structure, accessibility tree, focus order and interactions aren't measured`,
+  }
 }
 
 interface Viewed {
@@ -689,7 +733,7 @@ export function matchTrigger(triggers: Partial<Record<Side, Trigger[]>>): Matche
 }
 
 interface ExampleResult extends ExampleSpec {
-  viewports: Record<string, Record<Side, Viewed | Missing>>
+  viewports: Record<string, Record<Side, Viewed | Missing | Rootless>>
   combos: Record<
     string,
     {
@@ -699,9 +743,49 @@ interface ExampleResult extends ExampleSpec {
       styles: Partial<Record<Side, Styles>>
       styleDifferences: { part: string; property: string; shadcn: string; remixcn: string }[] | null
       openStyleDifferences: { part: string; property: string; shadcn: string; remixcn: string }[] | null
-      behavior: Record<Side, Behavior | Missing>
+      behavior: Record<Side, Behavior | Missing | Rootless>
     }
   >
+}
+
+export interface Capture {
+  component: string
+  inputs: {
+    capturedAt: string
+    browser: string
+    urls: Record<Side, string>
+    builds: Record<string, string>
+    remixcnBuild: string
+    /** The component's root selector, which a preview must hold to be measured. */
+    root: string
+    [key: string]: unknown
+  }
+  examples: ExampleResult[]
+}
+
+/** Keeps the light theme's view of an example, and whether the dark theme's matched it. */
+function keepView(
+  records: Record<Side, Viewed | Missing | Rootless>,
+  side: Side,
+  theme: Theme,
+  view: Viewed | Rootless,
+) {
+  let light = records[side]
+  if (theme === 'light' || !light) {
+    records[side] = view
+    return
+  }
+  if (isMissing(light)) return
+  let signature = (value: Viewed | Rootless) =>
+    isRootless(value) ? 'rootless' : [value.structure, value.accessibility, value.focusOrder]
+  light.darkMatches = JSON.stringify(signature(light)) === JSON.stringify(signature(view))
+}
+
+/** The text a pair shows for a side without a screenshot. */
+function blank(spec: ComponentSpec, value: Behavior | Missing | Rootless | undefined) {
+  if (isMissing(value)) return value.reason === 'no counterpart' ? ['No counterpart'] : ['Preview missing']
+  if (isRootless(value)) return ['No component root:', spec.root]
+  return ['Not captured']
 }
 
 async function run() {
@@ -717,15 +801,52 @@ async function run() {
   })
   let spec = specs.find((candidate) => candidate.name === positionals[0])
   if (!spec) throw new Error(`Name a component: ${specs.map((candidate) => candidate.name).join(', ')}`)
-  let only = values.examples?.split(',')
   let out = resolve(values.out ?? join(tmpdir(), 'parity', spec.name))
+  let browser = await chromium.launch()
+  try {
+    await capture({
+      spec,
+      browser,
+      out,
+      origins: { shadcn: values.shadcn, remixcn: values.remixcn },
+      only: values.examples?.split(','),
+      ref: values.ref,
+    })
+  } finally {
+    await browser.close()
+  }
+  process.stdout.write(`Wrote ${out}\n`)
+}
+
+export interface CaptureOptions {
+  spec: ComponentSpec
+  /** A Chromium browser the capture opens its pages in. It stays open. */
+  browser: Browser
+  out: string
+  /** The origin each spec path is resolved against. */
+  origins: Record<Side, string>
+  /** Only these example ids, in the spec's order. */
+  only?: string[]
+  /** The commit the RemixCN origin serves. */
+  ref?: string
+  log?: (line: string) => void
+}
+
+/** Captures a component's examples on both sites, writes capture.json, summary.md, pairs/ and raw/ into `out`, and returns the capture. */
+export async function capture({
+  spec,
+  browser,
+  out,
+  origins,
+  only,
+  ref,
+  log = (line) => process.stdout.write(`${line}\n`),
+}: CaptureOptions): Promise<Capture> {
   for (let folder of ['pairs', 'raw']) mkdirSync(join(out, folder), { recursive: true })
   let urls: Record<Side, string> = {
-    shadcn: new URL(spec.shadcnPath, values.shadcn).href,
-    remixcn: new URL(spec.remixcnPath, values.remixcn).href,
+    shadcn: new URL(spec.shadcnPath, origins.shadcn).href,
+    remixcn: new URL(spec.remixcnPath, origins.remixcn).href,
   }
-
-  let browser = await chromium.launch()
   let inputs = {
     capturedAt: new Date().toISOString(),
     browser: `Chromium ${browser.version()}, headless, Playwright 1.64.1`,
@@ -736,7 +857,8 @@ async function run() {
     triggerTop,
     urls,
     builds: {} as Record<Side, string>,
-    remixcnBuild: values.ref ?? 'the deployed site',
+    remixcnBuild: ref ?? 'the deployed site',
+    root: spec.root,
   }
   let examples: ExampleResult[] = spec.examples
     .filter((example) => !only || only.includes(example.id))
@@ -755,9 +877,9 @@ async function run() {
           styles: {},
           styleDifferences: null,
           openStyleDifferences: null,
-          behavior: {} as Record<Side, Behavior | Missing>,
+          behavior: {} as Record<Side, Behavior | Missing | Rootless>,
         }
-        example.viewports[viewport.name] ??= {} as Record<Side, Viewed | Missing>
+        example.viewports[viewport.name] ??= {} as Record<Side, Viewed | Missing | Rootless>
       }
       let take = (example: ExampleSpec, side: Side, state: State, preview: Locator) => async () => {
         let png = await preview.screenshot({ animations: 'disabled' })
@@ -780,10 +902,10 @@ async function run() {
         await page.waitForFunction(
           () => !document.querySelector('[data-docs-example] [inert], [data-docs-preview][inert]'),
         )
-        let present = new Map<string, boolean>()
+        let present = new Map<string, Presence>()
         for (let example of examples) {
           let locate = example[side]
-          present.set(example.id, locate ? await locatePreview(page, locate, mark(example)) : false)
+          present.set(example.id, locate ? await locatePreview(page, locate, mark(example), spec.root) : 'missing')
         }
         return { context, page, response, present }
       }
@@ -798,7 +920,8 @@ async function run() {
 
         for (let example of examples) {
           let result = example.combos[combo]
-          if (!present.get(example.id)) {
+          let presence = present.get(example.id)
+          if (presence === 'missing') {
             let missing: Missing = {
               found: false,
               reason: example[side] ? 'its preview is missing on the page' : 'no counterpart',
@@ -812,6 +935,11 @@ async function run() {
           await take(example, side, 'rest', preview)()
           let luminance = await preview.evaluate((element) => window.__parity.luminance(element))
           result.theme[side] = luminance > 0.5 ? 'light' : 'dark'
+          if (presence === 'rootless') {
+            result.behavior[side] = rootless(spec)
+            keepView(example.viewports[viewport.name], side, theme, rootless(spec))
+            continue
+          }
           let measured = await measure(preview, spec)
           result.styles[side] = measured.styles
           triggers.get(example.id)![side] = await listTriggers(preview, spec)
@@ -820,13 +948,7 @@ async function run() {
             accessibility: measured.accessibility,
             focusOrder: await focusOrder(page, preview, spec),
           }
-          let light = example.viewports[viewport.name][side] as Viewed | undefined
-          if (theme === 'light' || !light) example.viewports[viewport.name][side] = viewed
-          else {
-            light.darkMatches =
-              JSON.stringify([light.structure, light.accessibility, light.focusOrder]) ===
-              JSON.stringify([viewed.structure, viewed.accessibility, viewed.focusOrder])
-          }
+          keepView(example.viewports[viewport.name], side, theme, viewed)
         }
         await context.close()
       }
@@ -838,7 +960,9 @@ async function run() {
       for (let side of sides) {
         let { context, page, present } = await open(side)
         for (let example of examples) {
-          if (!present.get(example.id)) continue
+          let presence = present.get(example.id)
+          if (presence === 'rootless') example.combos[combo].behavior[side] = rootless(spec)
+          if (presence !== 'found') continue
           let preview = page.locator(`[${mark(example)}]`)
           let matched = example.combos[combo].matched
           example.combos[combo].behavior[side] = await interact(
@@ -859,7 +983,8 @@ async function run() {
           if (!images || (!images.shadcn && !images.remixcn)) continue
           let file = `pairs/${example.id}-${combo}-${state}.webp`
           let caption = `${spec.name} · ${example.title} · ${state} · ${theme} · ${viewport.width}×${viewport.height}`
-          writeFileSync(join(out, file), await pair(browser, caption, images))
+          let blanks = Object.fromEntries(sides.map((side) => [side, blank(spec, result.behavior[side])]))
+          writeFileSync(join(out, file), await pair(browser, caption, images, blanks))
           result.pairs[state] = file
         }
         if (result.styles.shadcn && result.styles.remixcn) {
@@ -871,35 +996,35 @@ async function run() {
         })
         if (opened[0] && opened[1]) result.openStyleDifferences = differences(opened[0], opened[1])
       }
-      process.stdout.write(`${combo} done\n`)
+      log(`${combo} done`)
     }
   }
-  await browser.close()
 
-  let capture = { component: spec.name, inputs, examples }
-  writeFileSync(join(out, 'capture.json'), `${JSON.stringify(capture, null, 1)}\n`)
-  writeFileSync(join(out, 'summary.md'), summarize(capture))
-  process.stdout.write(`Wrote ${out}\n`)
+  let result: Capture = { component: spec.name, inputs, examples }
+  writeFileSync(join(out, 'capture.json'), `${JSON.stringify(result, null, 1)}\n`)
+  writeFileSync(join(out, 'summary.md'), summarize(result))
+  return result
 }
 
 function isMissing(value: unknown): value is Missing {
   return (value as Missing | undefined)?.found === false
 }
 
+function isRootless(value: unknown): value is Rootless {
+  return (value as Rootless | undefined)?.root === false
+}
+
 /** The capture's results as Markdown tables, for the component's evidence page. */
-export function summarize(capture: {
-  component: string
-  inputs: {
-    capturedAt: string
-    browser: string
-    urls: Record<Side, string>
-    builds: Record<string, string>
-    remixcnBuild: string
+export function summarize(capture: Capture) {
+  let side = (value: Viewed | Missing | Rootless | undefined) =>
+    value && !isMissing(value) && !isRootless(value) ? value : null
+  let names: Record<Side, string> = { shadcn: 'shadcn', remixcn: 'RemixCN' }
+  let noRoot = (values: Partial<Record<Side, unknown>>) => {
+    let lacking = sides.filter((name) => isRootless(values[name]))
+    return lacking.length ? `no root on ${lacking.map((name) => names[name]).join(' and ')}` : null
   }
-  examples: ExampleResult[]
-}) {
-  let side = (value: Viewed | Missing | undefined) => (value && !isMissing(value) ? value : null)
-  let shift = (behavior: Behavior | Missing | undefined, name: string) => {
+  let shift = (behavior: Behavior | Missing | Rootless | undefined, name: string) => {
+    if (isRootless(behavior)) return 'no root'
     if (!behavior || isMissing(behavior)) return 'n/a'
     if ('notApplicable' in behavior) return `n/a: ${behavior.notApplicable}`
     let found = behavior.steps.find((step) => step.step === name)
@@ -934,9 +1059,10 @@ export function summarize(capture: {
     for (let [viewport, value] of Object.entries(example.viewports)) {
       let left = side(value.shadcn)
       let right = side(value.remixcn)
+      let unmeasured = noRoot(value) ?? 'n/a'
       let same = (pick: (viewed: Viewed) => unknown) =>
-        left && right ? (JSON.stringify(pick(left)) === JSON.stringify(pick(right)) ? 'yes' : 'no') : 'n/a'
-      let dark = left && right ? (left.darkMatches && right.darkMatches ? 'yes' : 'no') : 'n/a'
+        left && right ? (JSON.stringify(pick(left)) === JSON.stringify(pick(right)) ? 'yes' : 'no') : unmeasured
+      let dark = left && right ? (left.darkMatches && right.darkMatches ? 'yes' : 'no') : unmeasured
       lines.push(
         `| ${example.title} | ${viewport} | ${same((viewed) => viewed.structure)} | ${same((viewed) => viewed.accessibility)} | ${same((viewed) => viewed.focusOrder)} | ${dark} |`,
       )
@@ -959,7 +1085,7 @@ export function summarize(capture: {
         .map(([state, file]) => `[${state}](${file})`)
         .join(', ')
       lines.push(
-        `| ${example.title} | ${combo} | ${pairs} | ${result.theme.shadcn ?? '-'} / ${result.theme.remixcn ?? '-'} | ${result.styleDifferences?.length ?? 'n/a'}, ${result.openStyleDifferences?.length ?? 'n/a'} | ${shift(result.behavior.shadcn, 'pointer open')} | ${shift(result.behavior.remixcn, 'pointer open')} | ${shift(result.behavior.shadcn, 'Enter')} | ${shift(result.behavior.remixcn, 'Enter')} |`,
+        `| ${example.title} | ${combo} | ${pairs} | ${result.theme.shadcn ?? '-'} / ${result.theme.remixcn ?? '-'} | ${result.styleDifferences?.length ?? noRoot(result.behavior) ?? 'n/a'}, ${result.openStyleDifferences?.length ?? noRoot(result.behavior) ?? 'n/a'} | ${shift(result.behavior.shadcn, 'pointer open')} | ${shift(result.behavior.remixcn, 'pointer open')} | ${shift(result.behavior.shadcn, 'Enter')} | ${shift(result.behavior.remixcn, 'Enter')} |`,
       )
     }
   }
@@ -976,6 +1102,7 @@ export function summarize(capture: {
     sides
       .map((name) => {
         let behavior = result.behavior[name]
+        if (isRootless(behavior)) return 'no root'
         if (!behavior || isMissing(behavior)) return '-'
         return 'notApplicable' in behavior && behavior.notApplicable ? 'n/a' : pick(behavior as Interacted)
       })
@@ -992,6 +1119,28 @@ export function summarize(capture: {
         `| ${example.title} | ${combo} | ${item} | ${both(result, (behavior) => String(behavior.normalized.stillOpen.length))} | ${both(result, (behavior) => String(behavior.open.relationships.panelsShown))} | ${both(result, (behavior) => describePanel(behavior.open.relationships))} | ${both(result, (behavior) => cell(focusRing(behavior.focus.styles)))} |`,
       )
     }
+  }
+  let unmeasured = capture.examples.flatMap((example) =>
+    Object.entries(example.combos).flatMap(([combo, result]) =>
+      sides
+        .filter((name) => isRootless(result.behavior[name]))
+        .map(
+          (name) =>
+            `| ${example.title} | ${combo} | ${names[name]} | ${result.pairs.rest ? `[rest](${result.pairs.rest})` : '-'} |`,
+        ),
+    ),
+  )
+  if (unmeasured.length) {
+    lines.push(
+      '',
+      "## Previews without the component's root",
+      '',
+      `These previews show on the page but don't hold the component's root, \`${cell(capture.inputs.root)}\`. Their rest screenshots are kept. Their styles, structure, accessibility tree, focus order and interactions need the root, so they aren't measured, and their cells above read "no root".`,
+      '',
+      '| Example | Combination | Site | Screenshot |',
+      '| --- | --- | --- | --- |',
+      ...unmeasured,
+    )
   }
   return `${lines.join('\n')}\n`
 }

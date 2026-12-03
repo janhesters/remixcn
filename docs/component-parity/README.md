@@ -48,6 +48,8 @@ A comparison covers the lead preview and every example of both pages, mapped by 
 - rendered tags, roles, ARIA, `data-slot` and state attributes, the accessibility tree, and the focus order;
 - scripted hover, pointer and keyboard open and close, with the animations that ran, the trigger's position and the page's scroll before and after, and the largest shift while it settles.
 
+A preview that shows without the component's root, such as shadcn's chart tooltip demo, which draws tooltips without a chart, keeps its rest screenshot and its theme. The capture labels it "no root" in `capture.json` and the summary, lists it under "Previews without the component's root", and measures nothing that needs the root, rather than borrowing another element; the examples after it are captured as usual. A preview the page lacks still reads as missing. [`capture.test.e2e.ts`](capture.test.e2e.ts) runs the capture on local pages with all three cases, in the e2e lane.
+
 The capture records its inputs: the date, both URLs and builds, the browser, viewports, themes and motion setting. The reference is the live, uncustomized Base UI docs view (#232's pin: Nova, Neutral, Lucide), in a fresh browser context. A baseline compares the public sites. A fix is checked against the submitted commit's Pages build, from `bun run build:site` and `bun run preview:site`, with `--remixcn http://localhost:4441 --ref <commit>`. External sites stay out of required CI. Jan's recordings and frames stay private.
 
 To add a component, add its examples to [`specs.ts`](specs.ts), run the capture, copy the retained files into `evidence/<component>/`, write its page, and update its row.
