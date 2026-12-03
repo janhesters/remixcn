@@ -1,8 +1,9 @@
 {
- "started": "2026-12-03T03:58:01.637Z",
- "finished": "2026-12-03T04:10:48.513Z",
+ "started": "2026-12-03T20:15:52.548Z",
+ "finished": "2026-12-03T20:25:45.871Z",
  "browser": "chromium 156.0.8078.4",
- "remixBase": "http://localhost:4791/",
+ "remixBase": "http://localhost:4561/",
+ "note": "Sheet and Drawer nested and snap point states on 760e8b1; the Drawer demo and Sidebar states on 87f345a",
  "results": [
   {
    "component": "sheet",
@@ -33,7 +34,7 @@
    },
    "remixcn": {
     "file": "sheet-side-top-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -83,7 +84,7 @@
    },
    "remixcn": {
     "file": "sheet-side-top-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -133,7 +134,7 @@
    },
    "remixcn": {
     "file": "sheet-side-top-mobile-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -183,7 +184,7 @@
    },
    "remixcn": {
     "file": "sheet-side-top-mobile-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -233,7 +234,7 @@
    },
    "remixcn": {
     "file": "sheet-side-right-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -283,7 +284,7 @@
    },
    "remixcn": {
     "file": "sheet-side-right-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -333,7 +334,7 @@
    },
    "remixcn": {
     "file": "sheet-side-right-mobile-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -383,7 +384,7 @@
    },
    "remixcn": {
     "file": "sheet-side-right-mobile-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -433,7 +434,7 @@
    },
    "remixcn": {
     "file": "sheet-side-bottom-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -483,7 +484,7 @@
    },
    "remixcn": {
     "file": "sheet-side-bottom-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -533,7 +534,7 @@
    },
    "remixcn": {
     "file": "sheet-side-bottom-mobile-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -583,7 +584,7 @@
    },
    "remixcn": {
     "file": "sheet-side-bottom-mobile-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -633,7 +634,7 @@
    },
    "remixcn": {
     "file": "sheet-side-left-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -683,7 +684,7 @@
    },
    "remixcn": {
     "file": "sheet-side-left-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -733,7 +734,7 @@
    },
    "remixcn": {
     "file": "sheet-side-left-mobile-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -783,7 +784,7 @@
    },
    "remixcn": {
     "file": "sheet-side-left-mobile-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sheet/",
+    "url": "http://localhost:4561/docs/components/sheet/",
     "recorded": {
      "dialogs": [
       {
@@ -826,7 +827,7 @@
    },
    "remixcn": {
     "file": "drawer-demo-delivery-time-confirmed-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "checkedBeforeConfirm": [
       "5:30 PM – 5:45 PMGood if you're heading home"
@@ -834,10 +835,10 @@
      "dialogsAfterConfirm": [
       {
        "name": "Delivery time confirmed",
-       "left": 880,
-       "top": 708,
-       "right": 16,
-       "bottom": 16,
+       "left": 448,
+       "top": 16,
+       "right": 448,
+       "bottom": 708,
        "width": 384,
        "height": 76
       }
@@ -871,7 +872,7 @@
    },
    "remixcn": {
     "file": "drawer-demo-delivery-time-confirmed-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "checkedBeforeConfirm": [
       "5:30 PM – 5:45 PMGood if you're heading home"
@@ -879,10 +880,10 @@
      "dialogsAfterConfirm": [
       {
        "name": "Delivery time confirmed",
-       "left": 880,
-       "top": 708,
-       "right": 16,
-       "bottom": 16,
+       "left": 448,
+       "top": 16,
+       "right": 448,
+       "bottom": 708,
        "width": 384,
        "height": 76
       }
@@ -916,7 +917,7 @@
    },
    "remixcn": {
     "file": "drawer-demo-delivery-time-confirmed-mobile-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "checkedBeforeConfirm": [
       "5:30 PM – 5:45 PMGood if you're heading home"
@@ -925,9 +926,9 @@
       {
        "name": "Delivery time confirmed",
        "left": 16,
-       "top": 752,
+       "top": 16,
        "right": 16,
-       "bottom": 16,
+       "bottom": 752,
        "width": 358,
        "height": 76
       }
@@ -961,7 +962,7 @@
    },
    "remixcn": {
     "file": "drawer-demo-delivery-time-confirmed-mobile-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "checkedBeforeConfirm": [
       "5:30 PM – 5:45 PMGood if you're heading home"
@@ -970,9 +971,9 @@
       {
        "name": "Delivery time confirmed",
        "left": 16,
-       "top": 752,
+       "top": 16,
        "right": 16,
-       "bottom": 16,
+       "bottom": 752,
        "width": 358,
        "height": 76
       }
@@ -1059,7 +1060,7 @@
    },
    "remixcn": {
     "file": "drawer-nested-four-drawers-open-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "triggers": [
       "Open Nested Drawer",
@@ -1201,7 +1202,7 @@
    },
    "remixcn": {
     "file": "drawer-nested-four-drawers-open-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "triggers": [
       "Open Nested Drawer",
@@ -1343,7 +1344,7 @@
    },
    "remixcn": {
     "file": "drawer-nested-four-drawers-open-mobile-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "triggers": [
       "Open Nested Drawer",
@@ -1485,7 +1486,7 @@
    },
    "remixcn": {
     "file": "drawer-nested-four-drawers-open-mobile-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "triggers": [
       "Open Nested Drawer",
@@ -1587,7 +1588,7 @@
    },
    "remixcn": {
     "file": "drawer-snap-points-dragged-to-full-height-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "dragFrom": 311,
      "dragBy": 400,
@@ -1649,7 +1650,7 @@
    },
    "remixcn": {
     "file": "drawer-snap-points-dragged-to-full-height-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "dragFrom": 311,
      "dragBy": 400,
@@ -1711,7 +1712,7 @@
    },
    "remixcn": {
     "file": "drawer-snap-points-dragged-to-full-height-mobile-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "dragFrom": 355,
      "dragBy": 400,
@@ -1773,7 +1774,7 @@
    },
    "remixcn": {
     "file": "drawer-snap-points-dragged-to-full-height-mobile-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/drawer/",
+    "url": "http://localhost:4561/docs/components/drawer/",
     "recorded": {
      "dragFrom": 355,
      "dragBy": 400,
@@ -1829,15 +1830,15 @@
    },
    "remixcn": {
     "file": "sidebar-demo-team-menu-open-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "menu": {
       "label": null,
       "box": {
        "left": 572,
        "top": 232,
-       "width": 239,
-       "height": 207
+       "width": 224,
+       "height": 203
       },
       "items": [
        "menuitemradio (checked): Acme Inc",
@@ -1879,15 +1880,15 @@
    },
    "remixcn": {
     "file": "sidebar-demo-team-menu-open-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "menu": {
       "label": null,
       "box": {
        "left": 572,
        "top": 232,
-       "width": 239,
-       "height": 207
+       "width": 224,
+       "height": 203
       },
       "items": [
        "menuitemradio (checked): Acme Inc",
@@ -1929,10 +1930,24 @@
    },
    "remixcn": {
     "file": "sidebar-demo-team-menu-open-mobile-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
-     "menu": null,
-     "focus": "button[sidebar-menu-button] Acme IncEnterprise"
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 8,
+       "top": 60,
+       "width": 224,
+       "height": 203
+      },
+      "items": [
+       "menuitemradio (checked): Acme Inc",
+       "menuitemradio: Acme Corp.",
+       "menuitemradio: Evil Corp.",
+       "menuitem: Add team"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] TeamsAcme IncAcme Corp.Evil Corp.Add tea"
     }
    }
   },
@@ -1965,10 +1980,24 @@
    },
    "remixcn": {
     "file": "sidebar-demo-team-menu-open-mobile-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
-     "menu": null,
-     "focus": "button[sidebar-menu-button] Acme IncEnterprise"
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 8,
+       "top": 60,
+       "width": 224,
+       "height": 203
+      },
+      "items": [
+       "menuitemradio (checked): Acme Inc",
+       "menuitemradio: Acme Corp.",
+       "menuitemradio: Evil Corp.",
+       "menuitem: Add team"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] TeamsAcme IncAcme Corp.Evil Corp.Add tea"
     }
    }
   },
@@ -1988,7 +2017,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-another-team-picked-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "menuOpen": false,
      "team": "Acme Corp.Startup",
@@ -2012,7 +2041,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-another-team-picked-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "menuOpen": false,
      "team": "Acme Corp.Startup",
@@ -2035,9 +2064,13 @@
     }
    },
    "remixcn": {
-    "url": "http://localhost:4791/docs/components/sidebar/",
-    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[role^=menuitem]').filter({ hasText: 'Acme Corp' }).visible().first()\n",
-    "attempt": 3
+    "file": "sidebar-demo-another-team-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4561/docs/components/sidebar/",
+    "recorded": {
+     "menuOpen": false,
+     "team": "Acme Corp.Startup",
+     "focus": "button[sidebar-menu-button] Acme Corp.Startup"
+    }
    }
   },
   {
@@ -2055,9 +2088,13 @@
     }
    },
    "remixcn": {
-    "url": "http://localhost:4791/docs/components/sidebar/",
-    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[role^=menuitem]').filter({ hasText: 'Acme Corp' }).visible().first()\n",
-    "attempt": 3
+    "file": "sidebar-demo-another-team-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4561/docs/components/sidebar/",
+    "recorded": {
+     "menuOpen": false,
+     "team": "Acme Corp.Startup",
+     "focus": "button[sidebar-menu-button] Acme Corp.Startup"
+    }
    }
   },
   {
@@ -2081,7 +2118,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-models-section-opened-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "visiblePages": [
       "Genesis",
@@ -2115,7 +2152,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-models-section-opened-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "visiblePages": [
       "Genesis",
@@ -2149,7 +2186,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-models-section-opened-mobile-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "visiblePages": [
       "Genesis",
@@ -2183,7 +2220,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-models-section-opened-mobile-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "visiblePages": [
       "Genesis",
@@ -2228,7 +2265,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-project-actions-on-hover-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "actionOpacity": {
       "before": "0",
@@ -2284,7 +2321,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-project-actions-on-hover-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "actionOpacity": {
       "before": "0",
@@ -2340,7 +2377,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-project-actions-on-hover-mobile-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "actionOpacity": {
       "before": "1",
@@ -2396,7 +2433,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-project-actions-on-hover-mobile-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "actionOpacity": {
       "before": "1",
@@ -2450,14 +2487,14 @@
    },
    "remixcn": {
     "file": "sidebar-demo-account-menu-open-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "menu": {
       "label": null,
       "box": {
        "left": 572,
        "top": 571,
-       "width": 239,
+       "width": 224,
        "height": 222
       },
       "items": [
@@ -2502,14 +2539,14 @@
    },
    "remixcn": {
     "file": "sidebar-demo-account-menu-open-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "menu": {
       "label": null,
       "box": {
        "left": 572,
        "top": 571,
-       "width": 239,
+       "width": 224,
        "height": 222
       },
       "items": [
@@ -2554,14 +2591,14 @@
    },
    "remixcn": {
     "file": "sidebar-demo-account-menu-open-mobile-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "menu": {
       "label": null,
       "box": {
-       "left": 8,
+       "left": 55,
        "top": 563,
-       "width": 271,
+       "width": 224,
        "height": 222
       },
       "items": [
@@ -2606,14 +2643,14 @@
    },
    "remixcn": {
     "file": "sidebar-demo-account-menu-open-mobile-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "menu": {
       "label": null,
       "box": {
-       "left": 8,
+       "left": 55,
        "top": 563,
-       "width": 271,
+       "width": 224,
        "height": 222
       },
       "items": [
@@ -2652,7 +2689,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-collapsed-playground-hovered-desktop-light-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "sectionBox": {
       "left": 329,
@@ -2662,7 +2699,7 @@
       {
        "text": "Playground",
        "left": 365,
-       "top": 330
+       "top": 282
       }
      ]
     }
@@ -2692,7 +2729,7 @@
    },
    "remixcn": {
     "file": "sidebar-demo-collapsed-playground-hovered-desktop-dark-remixcn.png",
-    "url": "http://localhost:4791/docs/components/sidebar/",
+    "url": "http://localhost:4561/docs/components/sidebar/",
     "recorded": {
      "sectionBox": {
       "left": 329,
@@ -2702,7 +2739,7 @@
       {
        "text": "Playground",
        "left": 365,
-       "top": 330
+       "top": 282
       }
      ]
     }

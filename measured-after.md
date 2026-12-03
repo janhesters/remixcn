@@ -1,19 +1,20 @@
-# Measured after
+# Dialog, Drawer, Sheet and Sidebar after #232 (round 3)
 
-- dialog: chromium 156.0.8078.4, RemixCN at http://localhost:4781/, phase after, 2026-12-03T02:55:46.463Z to 2026-12-03T03:01:18.516Z
-- drawer: chromium 156.0.8078.4, RemixCN at http://localhost:4781/, phase after, 2026-12-03T03:08:24.378Z to 2026-12-03T03:14:52.128Z
-- sheet,sidebar: chromium 156.0.8078.4, RemixCN at http://localhost:4781/, phase after, 2026-12-03T02:55:49.496Z to 2026-12-03T03:07:33.369Z
+- dialog: chromium 156.0.8078.4, RemixCN at http://localhost:4561/, phase after, 2026-12-03T19:50:49.702Z to 2026-12-03T19:56:40.542Z
+- drawer: chromium 156.0.8078.4, RemixCN at http://localhost:4561/, phase after, 2026-12-03T19:56:40.944Z to 2026-12-03T20:03:49.959Z
+- sheet: chromium 156.0.8078.4, RemixCN at http://localhost:4561/, phase after, 2026-12-03T20:36:21.743Z to stopped in its Sidebar part, after all 20 Sheet captures; after-sidebar.json holds Sidebar
+- sidebar: chromium 156.0.8078.4, RemixCN at http://localhost:4561/, phase after, 2026-12-03T20:51:52.754Z to 2026-12-03T21:00:18.986Z
 
 ## dialog — lead
 
 | View | Site | Trigger | Popup box | Focus on open | After Escape | Sidebar state |
 | --- | --- | --- | --- | --- | --- | --- |
 | desktop light | shadcn | Open Dialog | 448,248 384×305 | input[input] Pedro Duarte | closed; focus button[button] Open Dialog |  |
-| desktop light | remixcn | Open Dialog | 448,226 384×348 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] Open Dialog |  |
+| desktop light | remixcn | Open Dialog | 448,235 384×331 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] Open Dialog |  |
 | desktop dark | shadcn | Open Dialog | 448,248 384×305 | input[input] Pedro Duarte | closed; focus button[button] Open Dialog |  |
-| desktop dark | remixcn | Open Dialog | 448,226 384×348 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] Open Dialog |  |
+| desktop dark | remixcn | Open Dialog | 448,235 384×331 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] Open Dialog |  |
 | mobile light | shadcn | Open Dialog | 16,250 358×345 | input[input] Pedro Duarte | closed; focus button[button] Open Dialog |  |
-| mobile light | remixcn | Open Dialog | 16,226 358×392 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] Open Dialog |  |
+| mobile light | remixcn | Open Dialog | 16,237 358×371 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] Open Dialog |  |
 | mobile dark | shadcn | Open Dialog |  | input[input] Pedro Duarte | closed; focus button[button] Open Dialog |  |
 | mobile dark | remixcn | Open Dialog |  | input[input] Pedro Duarte | closed; focus button[dialog-trigger] Open Dialog |  |
 
@@ -34,22 +35,22 @@ Tab order inside the open popup, desktop light:
 | 11 | button[dialog-close] Close | input[input] @peduarte |
 | 12 | span  | button[dialog-close] Cancel |
 | 13 | — | button[button] Save changes |
-| 14 | a[button] Home | button[dialog-close] Close |
+| 14 | input[input] Pedro Duarte | button[dialog-close] Close |
 
 The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","role":"dialog","tabindex":"-1","data-slot":"dialog-content","aria-labelledby":"base-ui-_r_1_","aria-describedby":"base-ui-_r_2_"} | dialog {"data-slot":"dialog-content","aria-labelledby":"c43-title","aria-describedby":"c43-description","data-close-button":"","data-open":"","open":""} |
-| radius | 14px | 10px |
-| padding | 16px | 24px |
-| gap | 16px | 24px |
+| radius | 14px | 14px |
+| padding | 16px | 16px |
+| gap | 16px | 16px |
 | background | rgb(255 255 255) | rgb(255 255 255) |
 | border | none | top 1px solid rgb(10 10 10 / 0.10), right 1px solid rgb(10 10 10 / 0.10), bottom 1px solid rgb(10 10 10 / 0.10), left 1px solid rgb(10 10 10 / 0.10) |
 | shadow | rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px | none |
 | width | 384px | 384px |
 | maxWidth | 384px | 384px |
-| height | 305px | 348px |
+| height | 305px | 331px |
 | fontSize | 14px | 14px |
 
 ## dialog — custom close button
@@ -57,11 +58,11 @@ The popup itself, desktop light:
 | View | Site | Trigger | Popup box | Focus on open | After Escape | Sidebar state |
 | --- | --- | --- | --- | --- | --- | --- |
 | desktop light | shadcn | Share | 416,306 448×189 | input[input] https://ui.shadcn.com/docs/installation | closed; focus button[button] Share |  |
-| desktop light | remixcn | Share | 416,294 448×212 | input[input] https://remixcn.com/docs/installation/ | closed; focus button[dialog-trigger] Share |  |
+| desktop light | remixcn | Share | 416,303 448×195 | input[input] https://remixcn.com/docs/installation/ | closed; focus button[dialog-trigger] Share |  |
 | desktop dark | shadcn | Share | 416,306 448×189 | input[input] https://ui.shadcn.com/docs/installation | closed; focus button[button] Share |  |
-| desktop dark | remixcn | Share | 416,294 448×212 | input[input] https://remixcn.com/docs/installation/ | closed; focus button[dialog-trigger] Share |  |
+| desktop dark | remixcn | Share | 416,303 448×195 | input[input] https://remixcn.com/docs/installation/ | closed; focus button[dialog-trigger] Share |  |
 | mobile light | shadcn | Share | 16,328 358×189 | input[input] https://ui.shadcn.com/docs/installation | closed; focus button[button] Share |  |
-| mobile light | remixcn | Share | 16,306 358×232 | input[input] https://remixcn.com/docs/installation/ | closed; focus button[dialog-trigger] Share |  |
+| mobile light | remixcn | Share | 16,315 358×215 | input[input] https://remixcn.com/docs/installation/ | closed; focus button[dialog-trigger] Share |  |
 | mobile dark | shadcn | Share |  | input[input] https://ui.shadcn.com/docs/installation | closed; focus button[button] Share |  |
 | mobile dark | remixcn | Share |  | input[input] https://remixcn.com/docs/installation/ | closed; focus button[dialog-trigger] Share |  |
 
@@ -73,31 +74,31 @@ Tab order inside the open popup, desktop light:
 | 2 | button[dialog-close] Close | button[dialog-close] Close |
 | 3 | span  | input[input] https://remixcn.com/docs/installation/ |
 | 4 | — | button[dialog-close] Close |
-| 5 | a[button] Home | button[dialog-close] Close |
-| 6 | a[button] Docs | input[input] https://remixcn.com/docs/installation/ |
-| 7 | input[input] https://ui.shadcn.com/docs/installation | button[dialog-close] Close |
-| 8 | button[button] Close | button[dialog-close] Close |
-| 9 | button[dialog-close] Close | input[input] https://remixcn.com/docs/installation/ |
-| 10 | span  | button[dialog-close] Close |
-| 11 | — | button[dialog-close] Close |
-| 12 | a[button] Home | input[input] https://remixcn.com/docs/installation/ |
-| 13 | a[button] Docs | button[dialog-close] Close |
-| 14 | a[button] Components | button[dialog-close] Close |
+| 5 | input[input] https://ui.shadcn.com/docs/installation | button[dialog-close] Close |
+| 6 | button[button] Close | input[input] https://remixcn.com/docs/installation/ |
+| 7 | button[dialog-close] Close | button[dialog-close] Close |
+| 8 | span  | button[dialog-close] Close |
+| 9 | — | input[input] https://remixcn.com/docs/installation/ |
+| 10 | input[input] https://ui.shadcn.com/docs/installation | button[dialog-close] Close |
+| 11 | button[button] Close | button[dialog-close] Close |
+| 12 | button[dialog-close] Close | input[input] https://remixcn.com/docs/installation/ |
+| 13 | span  | button[dialog-close] Close |
+| 14 | — | button[dialog-close] Close |
 
 The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","role":"dialog","tabindex":"-1","data-slot":"dialog-content","aria-labelledby":"base-ui-_r_1_","aria-describedby":"base-ui-_r_2_"} | dialog {"data-slot":"dialog-content","aria-labelledby":"c64-title","aria-describedby":"c64-description","data-close-button":"","data-open":"","open":""} |
-| radius | 14px | 10px |
-| padding | 16px | 24px |
-| gap | 16px | 24px |
+| radius | 14px | 14px |
+| padding | 16px | 16px |
+| gap | 16px | 16px |
 | background | rgb(255 255 255) | rgb(255 255 255) |
 | border | none | top 1px solid rgb(10 10 10 / 0.10), right 1px solid rgb(10 10 10 / 0.10), bottom 1px solid rgb(10 10 10 / 0.10), left 1px solid rgb(10 10 10 / 0.10) |
 | shadow | rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px | none |
 | width | 448px | 448px |
 | maxWidth | 448px | 448px |
-| height | 189px | 212px |
+| height | 189px | 195px |
 | fontSize | 14px | 14px |
 
 ## dialog — no close button
@@ -105,11 +106,11 @@ The popup itself, desktop light:
 | View | Site | Trigger | Popup box | Focus on open | After Escape | Sidebar state |
 | --- | --- | --- | --- | --- | --- | --- |
 | desktop light | shadcn | No Close Button | 448,352 384×96 | div[role=dialog][dialog-content] No Close ButtonThis dialog doesn't have  | closed; focus button[button] No Close Button |  |
-| desktop light | remixcn | No Close Button | 416,354 448×92 | dialog[dialog-content] No Close ButtonThis dialog doesn't have  | closed; focus button[dialog-trigger] No Close Button |  |
+| desktop light | remixcn | No Close Button | 448,351 384×98 | dialog[dialog-content] No Close ButtonThis dialog doesn't have  | closed; focus button[dialog-trigger] No Close Button |  |
 | desktop dark | shadcn | No Close Button | 448,352 384×96 | div[role=dialog][dialog-content] No Close ButtonThis dialog doesn't have  | closed; focus button[button] No Close Button |  |
-| desktop dark | remixcn | No Close Button | 416,354 448×92 | dialog[dialog-content] No Close ButtonThis dialog doesn't have  | closed; focus button[dialog-trigger] No Close Button |  |
+| desktop dark | remixcn | No Close Button | 448,351 384×98 | dialog[dialog-content] No Close ButtonThis dialog doesn't have  | closed; focus button[dialog-trigger] No Close Button |  |
 | mobile light | shadcn | No Close Button | 16,374 358×96 | div[role=dialog][dialog-content] No Close ButtonThis dialog doesn't have  | closed; focus button[button] No Close Button |  |
-| mobile light | remixcn | No Close Button | 16,366 358×112 | dialog[dialog-content] No Close ButtonThis dialog doesn't have  | closed; focus button[dialog-trigger] No Close Button |  |
+| mobile light | remixcn | No Close Button | 16,373 358×98 | dialog[dialog-content] No Close ButtonThis dialog doesn't have  | closed; focus button[dialog-trigger] No Close Button |  |
 | mobile dark | shadcn | No Close Button |  | div[role=dialog][dialog-content] No Close ButtonThis dialog doesn't have  | closed; focus button[button] No Close Button |  |
 | mobile dark | remixcn | No Close Button |  | dialog[dialog-content] No Close ButtonThis dialog doesn't have  | closed; focus button[dialog-trigger] No Close Button |  |
 
@@ -136,16 +137,16 @@ The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
-| tag and attributes | div {"data-open":"","role":"dialog","tabindex":"-1","data-slot":"dialog-content","aria-labelledby":"base-ui-_r_1_","aria-describedby":"base-ui-_r_2_"} | dialog {"data-slot":"dialog-content","aria-labelledby":"c79-title","aria-describedby":"c79-description","data-open":"","open":""} |
-| radius | 14px | 10px |
-| padding | 16px | 24px |
-| gap | 16px | 24px |
+| tag and attributes | div {"data-open":"","role":"dialog","tabindex":"-1","data-slot":"dialog-content","aria-labelledby":"base-ui-_r_1_","aria-describedby":"base-ui-_r_2_"} | dialog {"data-slot":"dialog-content","aria-labelledby":"c143-title","aria-describedby":"c143-description","data-open":"","open":""} |
+| radius | 14px | 14px |
+| padding | 16px | 16px |
+| gap | 16px | 16px |
 | background | rgb(255 255 255) | rgb(255 255 255) |
 | border | none | top 1px solid rgb(10 10 10 / 0.10), right 1px solid rgb(10 10 10 / 0.10), bottom 1px solid rgb(10 10 10 / 0.10), left 1px solid rgb(10 10 10 / 0.10) |
 | shadow | rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px | none |
-| width | 384px | 448px |
-| maxWidth | 384px | 448px |
-| height | 96px | 92px |
+| width | 384px | 384px |
+| maxWidth | 384px | 384px |
+| height | 96px | 98px |
 | fontSize | 14px | 14px |
 
 ## dialog — sticky footer
@@ -153,11 +154,11 @@ The popup itself, desktop light:
 | View | Site | Trigger | Popup box | Focus on open | After Escape | Sidebar state |
 | --- | --- | --- | --- | --- | --- | --- |
 | desktop light | shadcn | Sticky Footer | 448,112 384×577 | button[button] Close | closed; focus button[button] Sticky Footer |  |
-| desktop light | remixcn | Sticky Footer | 416,102 448×596 | div[role=region] Content | closed; focus button[dialog-trigger] Sticky Footer |  |
+| desktop light | remixcn | Sticky Footer | 448,111 384×579 | div[role=region] Content | closed; focus button[dialog-trigger] Sticky Footer |  |
 | desktop dark | shadcn | Sticky Footer | 448,112 384×577 | button[button] Close | closed; focus button[button] Sticky Footer |  |
-| desktop dark | remixcn | Sticky Footer | 416,102 448×596 | div[role=region] Content | closed; focus button[dialog-trigger] Sticky Footer |  |
+| desktop dark | remixcn | Sticky Footer | 448,111 384×579 | div[role=region] Content | closed; focus button[dialog-trigger] Sticky Footer |  |
 | mobile light | shadcn | Sticky Footer | 16,123 358×599 | button[button] Close | closed; focus button[button] Sticky Footer |  |
-| mobile light | remixcn | Sticky Footer | 16,113 358×618 | div[role=region] Content | closed; focus button[dialog-trigger] Sticky Footer |  |
+| mobile light | remixcn | Sticky Footer | 16,122 358×601 | div[role=region] Content | closed; focus button[dialog-trigger] Sticky Footer |  |
 | mobile dark | shadcn | Sticky Footer |  | button[button] Close | closed; focus button[button] Sticky Footer |  |
 | mobile dark | remixcn | Sticky Footer |  | div[role=region] Content | closed; focus button[dialog-trigger] Sticky Footer |  |
 
@@ -166,34 +167,34 @@ Tab order inside the open popup, desktop light:
 | # | shadcn | RemixCN |
 | --- | --- | --- |
 | 1 | button[dialog-close] Close | button[dialog-close] Close |
-| 2 | button[button] Close | button[dialog-close] Close |
-| 3 | button[dialog-close] Close | div[role=region] Content |
-| 4 | span  | button[dialog-close] Close |
-| 5 | — | button[dialog-close] Close |
-| 6 | a[button] Home | div[role=region] Content |
-| 7 | a[button] Docs | button[dialog-close] Close |
-| 8 | a[button] Components | button[dialog-close] Close |
-| 9 | a[button] Blocks | div[role=region] Content |
-| 10 | a[button] Charts | button[dialog-close] Close |
-| 11 | a[button] Directory | button[dialog-close] Close |
-| 12 | a[button] Typeset | div[role=region] Content |
-| 13 | a[button] Create | button[dialog-close] Close |
-| 14 | button[dialog-trigger] Search documentation...Search... | button[dialog-close] Close |
+| 2 | span  | button[dialog-close] Close |
+| 3 | — | div[role=region] Content |
+| 4 | button[button] Close | button[dialog-close] Close |
+| 5 | button[dialog-close] Close | button[dialog-close] Close |
+| 6 | span  | div[role=region] Content |
+| 7 | — | button[dialog-close] Close |
+| 8 | button[button] Close | button[dialog-close] Close |
+| 9 | button[dialog-close] Close | div[role=region] Content |
+| 10 | button[button] Close | button[dialog-close] Close |
+| 11 | button[dialog-close] Close | button[dialog-close] Close |
+| 12 | span  | div[role=region] Content |
+| 13 | — | button[dialog-close] Close |
+| 14 | button[dialog-close] Close | button[dialog-close] Close |
 
 The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","role":"dialog","tabindex":"-1","data-slot":"dialog-content","aria-labelledby":"base-ui-_r_1_","aria-describedby":"base-ui-_r_2_"} | dialog {"data-slot":"dialog-content","aria-labelledby":"c86-title","aria-describedby":"c86-description","data-close-button":"","data-open":"","open":""} |
-| radius | 14px | 10px |
-| padding | 16px | 24px |
-| gap | 16px | 24px |
+| radius | 14px | 14px |
+| padding | 16px | 16px |
+| gap | 16px | 16px |
 | background | rgb(255 255 255) | rgb(255 255 255) |
 | border | none | top 1px solid rgb(10 10 10 / 0.10), right 1px solid rgb(10 10 10 / 0.10), bottom 1px solid rgb(10 10 10 / 0.10), left 1px solid rgb(10 10 10 / 0.10) |
 | shadow | rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px | none |
-| width | 384px | 448px |
-| maxWidth | 384px | 448px |
-| height | 577px | 596px |
+| width | 384px | 384px |
+| maxWidth | 384px | 384px |
+| height | 577px | 579px |
 | fontSize | 14px | 14px |
 
 ## dialog — scrollable content
@@ -201,11 +202,11 @@ The popup itself, desktop light:
 | View | Site | Trigger | Popup box | Focus on open | After Escape | Sidebar state |
 | --- | --- | --- | --- | --- | --- | --- |
 | desktop light | shadcn | Scrollable Content | 448,154 384×492 | button[dialog-close] Close | closed; focus button[button] Scrollable Content |  |
-| desktop light | remixcn | Scrollable Content | 416,142 448×516 | div[role=region] Content | closed; focus button[dialog-trigger] Scrollable Content |  |
+| desktop light | remixcn | Scrollable Content | 448,153 384×494 | div[role=region] Content | closed; focus button[dialog-trigger] Scrollable Content |  |
 | desktop dark | shadcn | Scrollable Content | 448,154 384×492 | button[dialog-close] Close | closed; focus button[button] Scrollable Content |  |
-| desktop dark | remixcn | Scrollable Content | 416,142 448×516 | div[role=region] Content | closed; focus button[dialog-trigger] Scrollable Content |  |
+| desktop dark | remixcn | Scrollable Content | 448,153 384×494 | div[role=region] Content | closed; focus button[dialog-trigger] Scrollable Content |  |
 | mobile light | shadcn | Scrollable Content | 16,165 358×514 | button[dialog-close] Close | closed; focus button[button] Scrollable Content |  |
-| mobile light | remixcn | Scrollable Content | 16,153 358×538 | div[role=region] Content | closed; focus button[dialog-trigger] Scrollable Content |  |
+| mobile light | remixcn | Scrollable Content | 16,164 358×516 | div[role=region] Content | closed; focus button[dialog-trigger] Scrollable Content |  |
 | mobile dark | shadcn | Scrollable Content |  | button[dialog-close] Close | closed; focus button[button] Scrollable Content |  |
 | mobile dark | remixcn | Scrollable Content |  | div[role=region] Content | closed; focus button[dialog-trigger] Scrollable Content |  |
 
@@ -214,34 +215,34 @@ Tab order inside the open popup, desktop light:
 | # | shadcn | RemixCN |
 | --- | --- | --- |
 | 1 | span  | button[dialog-close] Close |
-| 2 | — | div[role=region] Content |
-| 3 | a[button] Home | button[dialog-close] Close |
-| 4 | a[button] Docs | div[role=region] Content |
-| 5 | a[button] Components | button[dialog-close] Close |
-| 6 | a[button] Blocks | div[role=region] Content |
-| 7 | button[dialog-close] Close | button[dialog-close] Close |
-| 8 | span  | div[role=region] Content |
-| 9 | — | button[dialog-close] Close |
-| 10 | a[button] Home | div[role=region] Content |
-| 11 | a[button] Docs | button[dialog-close] Close |
-| 12 | a[button] Components | div[role=region] Content |
-| 13 | a[button] Blocks | button[dialog-close] Close |
-| 14 | a[button] Charts | div[role=region] Content |
+| 2 | span  | div[role=region] Content |
+| 3 | — | button[dialog-close] Close |
+| 4 | button[dialog-close] Close | div[role=region] Content |
+| 5 | span  | button[dialog-close] Close |
+| 6 | — | div[role=region] Content |
+| 7 | a[button] Home | button[dialog-close] Close |
+| 8 | a[button] Docs | div[role=region] Content |
+| 9 | a[button] Components | button[dialog-close] Close |
+| 10 | button[dialog-close] Close | div[role=region] Content |
+| 11 | span  | button[dialog-close] Close |
+| 12 | — | div[role=region] Content |
+| 13 | a[button] Home | button[dialog-close] Close |
+| 14 | a[button] Docs | div[role=region] Content |
 
 The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","role":"dialog","tabindex":"-1","data-slot":"dialog-content","aria-labelledby":"base-ui-_r_1_","aria-describedby":"base-ui-_r_2_"} | dialog {"data-slot":"dialog-content","aria-labelledby":"c99-title","aria-describedby":"c99-description","data-close-button":"","data-open":"","open":""} |
-| radius | 14px | 10px |
-| padding | 16px | 24px |
-| gap | 16px | 24px |
+| radius | 14px | 14px |
+| padding | 16px | 16px |
+| gap | 16px | 16px |
 | background | rgb(255 255 255) | rgb(255 255 255) |
 | border | none | top 1px solid rgb(10 10 10 / 0.10), right 1px solid rgb(10 10 10 / 0.10), bottom 1px solid rgb(10 10 10 / 0.10), left 1px solid rgb(10 10 10 / 0.10) |
 | shadow | rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px | none |
-| width | 384px | 448px |
-| maxWidth | 384px | 448px |
-| height | 492px | 516px |
+| width | 384px | 384px |
+| maxWidth | 384px | 384px |
+| height | 492px | 494px |
 | fontSize | 14px | 14px |
 
 ## dialog — rtl
@@ -249,11 +250,11 @@ The popup itself, desktop light:
 | View | Site | Trigger | Popup box | Focus on open | After Escape | Sidebar state |
 | --- | --- | --- | --- | --- | --- | --- |
 | desktop light | shadcn | فتح الحوار | 448,248 384×305 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] فتح الحوار |  |
-| desktop light | remixcn | فتح الحوار | 448,226 384×348 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] فتح الحوار |  |
+| desktop light | remixcn | فتح الحوار | 448,235 384×331 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] فتح الحوار |  |
 | desktop dark | shadcn | فتح الحوار | 448,248 384×305 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] فتح الحوار |  |
-| desktop dark | remixcn | فتح الحوار | 448,226 384×348 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] فتح الحوار |  |
+| desktop dark | remixcn | فتح الحوار | 448,235 384×331 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] فتح الحوار |  |
 | mobile light | shadcn | فتح الحوار | 16,250 358×345 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] فتح الحوار |  |
-| mobile light | remixcn | فتح الحوار | 16,226 358×392 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] فتح الحوار |  |
+| mobile light | remixcn | فتح الحوار | 16,237 358×371 | input[input] Pedro Duarte | closed; focus button[dialog-trigger] فتح الحوار |  |
 | mobile dark | shadcn | فتح الحوار |  | input[input] Pedro Duarte | closed; focus button[dialog-trigger] فتح الحوار |  |
 | mobile dark | remixcn | فتح الحوار |  | input[input] Pedro Duarte | closed; focus button[dialog-trigger] فتح الحوار |  |
 
@@ -267,29 +268,29 @@ Tab order inside the open popup, desktop light:
 | 4 | button[dialog-close] Close | button[dialog-close] Close |
 | 5 | span  | input[input] Pedro Duarte |
 | 6 | — | input[input] @peduarte |
-| 7 | a[button] Home | button[dialog-close] إلغاء |
-| 8 | input[input] Pedro Duarte | button[button] حفظ التغييرات |
-| 9 | input[input] @peduarte | button[dialog-close] Close |
-| 10 | button[dialog-close] إلغاء | input[input] Pedro Duarte |
-| 11 | button[button] حفظ التغييرات | input[input] @peduarte |
-| 12 | button[dialog-close] Close | button[dialog-close] إلغاء |
-| 13 | span  | button[button] حفظ التغييرات |
-| 14 | — | button[dialog-close] Close |
+| 7 | input[input] Pedro Duarte | button[dialog-close] إلغاء |
+| 8 | input[input] @peduarte | button[button] حفظ التغييرات |
+| 9 | button[dialog-close] إلغاء | button[dialog-close] Close |
+| 10 | button[button] حفظ التغييرات | input[input] Pedro Duarte |
+| 11 | button[dialog-close] Close | input[input] @peduarte |
+| 12 | span  | button[dialog-close] إلغاء |
+| 13 | input[input] Pedro Duarte | button[button] حفظ التغييرات |
+| 14 | input[input] @peduarte | button[dialog-close] Close |
 
 The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","role":"dialog","tabindex":"-1","data-slot":"dialog-content","dir":"rtl","data-lang":"ar","aria-labelledby":"base-ui-_r_1_","aria-describedby":"base-ui-_r_2_"} | dialog {"data-slot":"dialog-content","aria-labelledby":"c111-title","aria-describedby":"c111-description","data-close-button":"","data-open":"","open":""} |
-| radius | 14px | 10px |
-| padding | 16px | 24px |
-| gap | 16px | 24px |
+| radius | 14px | 14px |
+| padding | 16px | 16px |
+| gap | 16px | 16px |
 | background | rgb(255 255 255) | rgb(255 255 255) |
 | border | none | top 1px solid rgb(10 10 10 / 0.10), right 1px solid rgb(10 10 10 / 0.10), bottom 1px solid rgb(10 10 10 / 0.10), left 1px solid rgb(10 10 10 / 0.10) |
 | shadow | rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px | none |
 | width | 384px | 384px |
 | maxWidth | 384px | 384px |
-| height | 305px | 348px |
+| height | 305px | 331px |
 | fontSize | 14px | 14px |
 
 ## dialog — with choices (RemixCN extra)
@@ -297,11 +298,11 @@ The popup itself, desktop light:
 | View | Site | Trigger | Popup box | Focus on open | After Escape | Sidebar state |
 | --- | --- | --- | --- | --- | --- | --- |
 | desktop light | shadcn | no counterpart | | | | |
-| desktop light | remixcn | Reminder schedule | 416,260 448×280 | input biweekly | closed; focus button[dialog-trigger] Reminder schedule |  |
+| desktop light | remixcn | Reminder schedule | 448,269 384×263 | input biweekly | closed; focus button[dialog-trigger] Reminder schedule |  |
 | desktop dark | shadcn | no counterpart | | | | |
-| desktop dark | remixcn | Reminder schedule | 416,260 448×280 | input biweekly | closed; focus button[dialog-trigger] Reminder schedule |  |
+| desktop dark | remixcn | Reminder schedule | 448,269 384×263 | input biweekly | closed; focus button[dialog-trigger] Reminder schedule |  |
 | mobile light | shadcn | no counterpart | | | | |
-| mobile light | remixcn | Reminder schedule | 16,250 358×344 | input biweekly | closed; focus button[dialog-trigger] Reminder schedule |  |
+| mobile light | remixcn | Reminder schedule | 16,271 358×303 | input biweekly | closed; focus button[dialog-trigger] Reminder schedule |  |
 | mobile dark | shadcn | no counterpart | | | | |
 | mobile dark | remixcn | Reminder schedule |  | input biweekly | closed; focus button[dialog-trigger] Reminder schedule |  |
 
@@ -329,15 +330,15 @@ The popup itself, desktop light:
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | — | dialog {"data-slot":"dialog-content","aria-labelledby":"c132-title","aria-describedby":"c132-description","data-close-button":"","data-open":"","open":""} |
-| radius | — | 10px |
-| padding | — | 24px |
-| gap | — | 24px |
+| radius | — | 14px |
+| padding | — | 16px |
+| gap | — | 16px |
 | background | — | rgb(255 255 255) |
 | border | — | top 1px solid rgb(10 10 10 / 0.10), right 1px solid rgb(10 10 10 / 0.10), bottom 1px solid rgb(10 10 10 / 0.10), left 1px solid rgb(10 10 10 / 0.10) |
 | shadow | — | none |
-| width | — | 448px |
-| maxWidth | — | 448px |
-| height | — | 280px |
+| width | — | 384px |
+| maxWidth | — | 384px |
+| height | — | 263px |
 | fontSize | — | 14px |
 
 ## dialog — non modal (RemixCN extra)
@@ -345,11 +346,11 @@ The popup itself, desktop light:
 | View | Site | Trigger | Popup box | Focus on open | After Escape | Sidebar state |
 | --- | --- | --- | --- | --- | --- | --- |
 | desktop light | shadcn | no counterpart | | | | |
-| desktop light | remixcn | Keyboard shortcuts | 416,354 448×92 | button[dialog-close] Close | closed; focus a registry/ui/dialog.tsx |  |
+| desktop light | remixcn | Keyboard shortcuts | 448,351 384×98 | button[dialog-close] Close | closed; focus a registry/ui/dialog.tsx |  |
 | desktop dark | shadcn | no counterpart | | | | |
-| desktop dark | remixcn | Keyboard shortcuts | 416,354 448×92 | button[dialog-close] Close | closed; focus button[dialog-trigger] Keyboard shortcuts |  |
+| desktop dark | remixcn | Keyboard shortcuts | 448,351 384×98 | button[dialog-close] Close | closed; focus button[dialog-trigger] Keyboard shortcuts |  |
 | mobile light | shadcn | no counterpart | | | | |
-| mobile light | remixcn | Keyboard shortcuts | 16,366 358×112 | button[dialog-close] Close | closed; focus button[dialog-trigger] Keyboard shortcuts |  |
+| mobile light | remixcn | Keyboard shortcuts | 16,373 358×98 | button[dialog-close] Close | closed; focus button[dialog-trigger] Keyboard shortcuts |  |
 | mobile dark | shadcn | no counterpart | | | | |
 | mobile dark | remixcn | Keyboard shortcuts |  | button[dialog-close] Close | closed; focus button[dialog-trigger] Keyboard shortcuts |  |
 
@@ -377,15 +378,15 @@ The popup itself, desktop light:
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | — | dialog {"data-slot":"dialog-content","aria-labelledby":"c146-title","aria-describedby":"c146-description","data-close-button":"","data-open":"","open":""} |
-| radius | — | 10px |
-| padding | — | 24px |
-| gap | — | 24px |
+| radius | — | 14px |
+| padding | — | 16px |
+| gap | — | 16px |
 | background | — | rgb(255 255 255) |
 | border | — | top 1px solid rgb(10 10 10 / 0.10), right 1px solid rgb(10 10 10 / 0.10), bottom 1px solid rgb(10 10 10 / 0.10), left 1px solid rgb(10 10 10 / 0.10) |
 | shadow | — | none |
-| width | — | 448px |
-| maxWidth | — | 448px |
-| height | — | 92px |
+| width | — | 384px |
+| maxWidth | — | 384px |
+| height | — | 98px |
 | fontSize | — | 14px |
 
 ## dialog — controlled (RemixCN extra)
@@ -393,11 +394,11 @@ The popup itself, desktop light:
 | View | Site | Trigger | Popup box | Focus on open | After Escape | Sidebar state |
 | --- | --- | --- | --- | --- | --- | --- |
 | desktop light | shadcn | no counterpart | | | | |
-| desktop light | remixcn | Open from the list | 416,324 448×152 | button[dialog-close] Close | closed; focus button[dialog-trigger] Open from the list |  |
+| desktop light | remixcn | Open from the list | 448,329 384×143 | button[dialog-close] Close | closed; focus button[dialog-trigger] Open from the list |  |
 | desktop dark | shadcn | no counterpart | | | | |
-| desktop dark | remixcn | Open from the list | 416,324 448×152 | button[dialog-close] Close | closed; focus button[dialog-trigger] Open from the list |  |
+| desktop dark | remixcn | Open from the list | 448,329 384×143 | button[dialog-close] Close | closed; focus button[dialog-trigger] Open from the list |  |
 | mobile light | shadcn | no counterpart | | | | |
-| mobile light | remixcn | Open from the list | 16,346 358×152 | button[dialog-close] Close | closed; focus button[dialog-trigger] Open from the list |  |
+| mobile light | remixcn | Open from the list | 16,351 358×143 | button[dialog-close] Close | closed; focus button[dialog-trigger] Open from the list |  |
 | mobile dark | shadcn | no counterpart | | | | |
 | mobile dark | remixcn | Open from the list |  | button[dialog-close] Close | closed; focus button[dialog-trigger] Open from the list |  |
 
@@ -425,15 +426,15 @@ The popup itself, desktop light:
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | — | dialog {"data-slot":"dialog-content","aria-labelledby":"c157-title","aria-describedby":"c157-description","data-close-button":"","data-open":"","open":""} |
-| radius | — | 10px |
-| padding | — | 24px |
-| gap | — | 24px |
+| radius | — | 14px |
+| padding | — | 16px |
+| gap | — | 16px |
 | background | — | rgb(255 255 255) |
 | border | — | top 1px solid rgb(10 10 10 / 0.10), right 1px solid rgb(10 10 10 / 0.10), bottom 1px solid rgb(10 10 10 / 0.10), left 1px solid rgb(10 10 10 / 0.10) |
 | shadow | — | none |
-| width | — | 448px |
-| maxWidth | — | 448px |
-| height | — | 152px |
+| width | — | 384px |
+| maxWidth | — | 384px |
+| height | — | 143px |
 | fontSize | — | 14px |
 
 ## drawer — lead
@@ -445,7 +446,7 @@ The popup itself, desktop light:
 | desktop dark | shadcn | Open Drawer | 888,8 384×784 | div[role=dialog][drawer-popup] Pick a delivery timeWe'll prepare your o | closed; focus button[drawer-trigger] Open Drawer |  |
 | desktop dark | remixcn | Open Drawer | 896,0 384×800 | dialog[drawer-popup] Pick a delivery timeWe'll prepare your o | closed; focus button[drawer-trigger] Open Drawer |  |
 | mobile light | shadcn | Open Drawer | 8,211 374×625 | div[role=dialog][drawer-popup] Pick a delivery timeWe'll prepare your o | closed; focus button[drawer-trigger] Open Drawer |  |
-| mobile light | remixcn | Open Drawer | 0,259 390×585 | dialog[drawer-popup] Pick a delivery timeWe'll prepare your o | closed; focus button[drawer-trigger] Open Drawer |  |
+| mobile light | remixcn | Open Drawer | 0,263 390×581 | dialog[drawer-popup] Pick a delivery timeWe'll prepare your o | closed; focus button[drawer-trigger] Open Drawer |  |
 | mobile dark | shadcn | Open Drawer |  | div[role=dialog][drawer-popup] Pick a delivery timeWe'll prepare your o | closed; focus button[drawer-trigger] Open Drawer |  |
 | mobile dark | remixcn | Open Drawer |  | dialog[drawer-popup] Pick a delivery timeWe'll prepare your o | closed; focus button[drawer-trigger] Open Drawer |  |
 
@@ -458,22 +459,22 @@ Tab order inside the open popup, desktop light:
 | 3 | button[drawer-close] Cancel | button[drawer-close] Cancel |
 | 4 | span  | input[radio-group-item] asap |
 | 5 | — | button[button] Confirm Delivery Time |
-| 6 | a[button] Home | button[drawer-close] Cancel |
-| 7 | a[button] Docs | input[radio-group-item] asap |
-| 8 | a[button] Components | button[button] Confirm Delivery Time |
-| 9 | a[button] Blocks | button[drawer-close] Cancel |
-| 10 | span[role=radio][radio-group-item]  | input[radio-group-item] asap |
-| 11 | button[button] Confirm Delivery Time | button[button] Confirm Delivery Time |
-| 12 | button[drawer-close] Cancel | button[drawer-close] Cancel |
-| 13 | span  | input[radio-group-item] asap |
-| 14 | — | button[button] Confirm Delivery Time |
+| 6 | span[role=radio][radio-group-item]  | button[drawer-close] Cancel |
+| 7 | button[button] Confirm Delivery Time | input[radio-group-item] asap |
+| 8 | button[drawer-close] Cancel | button[button] Confirm Delivery Time |
+| 9 | span  | button[drawer-close] Cancel |
+| 10 | — | input[radio-group-item] asap |
+| 11 | a[button] Home | button[button] Confirm Delivery Time |
+| 12 | a[button] Docs | button[drawer-close] Cancel |
+| 13 | button[button] Confirm Delivery Time | input[radio-group-item] asap |
+| 14 | button[drawer-close] Cancel | button[button] Confirm Delivery Time |
 
 The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","data-swipe-direction":"right","role":"dialog","tabindex":"-1","data-slot":"drawer-popup","data-swipe-axis":"x","aria-labelledby":"base-ui-_r_3_","aria-describedby":"base-ui-_r_4_"} | dialog {"data-slot":"drawer-popup","aria-labelledby":"c44-title","aria-describedby":"c44-description","data-swipe-direction":"right","data-swipe-axis":"x","data-open":"","open":"","tabindex":"-1"} |
-| radius | 24px | 10px 0px 0px 10px |
+| radius | 24px | 14px 0px 0px 14px |
 | padding | 0px | 0px |
 | gap | normal | normal |
 | background | rgb(255 255 255) | rgb(255 255 255) |
@@ -507,21 +508,21 @@ Tab order inside the open popup, desktop light:
 | 4 | a[button] Home | button[drawer-close] Close |
 | 5 | a[button] Docs | button[drawer-close] Close |
 | 6 | a[button] Components | button[drawer-close] Close |
-| 7 | a[button] Blocks | button[drawer-close] Close |
-| 8 | span  | button[drawer-close] Close |
-| 9 | — | button[drawer-close] Close |
-| 10 | a[button] Home | button[drawer-close] Close |
-| 11 | a[button] Docs | button[drawer-close] Close |
-| 12 | a[button] Components | button[drawer-close] Close |
-| 13 | a[button] Blocks | button[drawer-close] Close |
-| 14 | button[button] Close | button[drawer-close] Close |
+| 7 | span  | button[drawer-close] Close |
+| 8 | — | button[drawer-close] Close |
+| 9 | a[button] Home | button[drawer-close] Close |
+| 10 | a[button] Docs | button[drawer-close] Close |
+| 11 | a[button] Components | button[drawer-close] Close |
+| 12 | button[button] Close | button[drawer-close] Close |
+| 13 | span  | button[drawer-close] Close |
+| 14 | — | button[drawer-close] Close |
 
 The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","data-swipe-direction":"left","role":"dialog","tabindex":"-1","data-slot":"drawer-popup","data-swipe-axis":"x","aria-labelledby":"base-ui-_r_3_","aria-describedby":"base-ui-_r_4_"} | dialog {"data-slot":"drawer-popup","aria-labelledby":"c94-title","aria-describedby":"c94-description","data-swipe-direction":"left","data-swipe-axis":"x","data-open":"","open":"","tabindex":"-1"} |
-| radius | 24px | 0px 10px 10px 0px |
+| radius | 24px | 0px 14px 14px 0px |
 | padding | 0px | 0px |
 | gap | normal | normal |
 | background | rgb(255 255 255) | rgb(255 255 255) |
@@ -552,24 +553,24 @@ Tab order inside the open popup, desktop light:
 | 1 | button[drawer-close] Close | button[drawer-close] Close |
 | 2 | span  | button[drawer-close] Close |
 | 3 | — | button[drawer-close] Close |
-| 4 | button[drawer-close] Close | button[drawer-close] Close |
-| 5 | span  | button[drawer-close] Close |
-| 6 | — | button[drawer-close] Close |
-| 7 | a[button] Home | button[drawer-close] Close |
-| 8 | a[button] Docs | button[drawer-close] Close |
-| 9 | a[button] Components | button[drawer-close] Close |
-| 10 | a[button] Blocks | button[drawer-close] Close |
-| 11 | button[drawer-close] Close | button[drawer-close] Close |
-| 12 | span  | button[drawer-close] Close |
-| 13 | — | button[drawer-close] Close |
-| 14 | a[button] Home | button[drawer-close] Close |
+| 4 | a[button] Home | button[drawer-close] Close |
+| 5 | a[button] Docs | button[drawer-close] Close |
+| 6 | a[button] Components | button[drawer-close] Close |
+| 7 | a[button] Blocks | button[drawer-close] Close |
+| 8 | a[button] Charts | button[drawer-close] Close |
+| 9 | button[drawer-close] Close | button[drawer-close] Close |
+| 10 | span  | button[drawer-close] Close |
+| 11 | — | button[drawer-close] Close |
+| 12 | a[button] Home | button[drawer-close] Close |
+| 13 | a[button] Docs | button[drawer-close] Close |
+| 14 | a[button] Components | button[drawer-close] Close |
 
 The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","data-swipe-direction":"down","role":"dialog","tabindex":"-1","data-slot":"drawer-popup","data-swipe-axis":"y","aria-labelledby":"base-ui-_r_3_","aria-describedby":"base-ui-_r_4_"} | dialog {"data-slot":"drawer-popup","aria-labelledby":"c106-title","aria-describedby":"c106-description","data-swipe-direction":"down","data-swipe-axis":"y","data-open":"","open":"","tabindex":"-1"} |
-| radius | 24px | 10px 10px 0px 0px |
+| radius | 24px | 14px 14px 0px 0px |
 | padding | 0px | 0px |
 | gap | normal | normal |
 | background | rgb(255 255 255) | rgb(255 255 255) |
@@ -589,7 +590,7 @@ The popup itself, desktop light:
 | desktop dark | shadcn | Open Drawer | 888,8 384×784 | div[role=dialog][drawer-popup] DrawerOpen another drawer from the same  | closed; focus button[drawer-trigger] Open Drawer |  |
 | desktop dark | remixcn | Open Drawer | 896,0 384×800 | dialog[drawer-popup] DrawerOpen another drawer from the same  | closed; focus button[drawer-trigger] Open Drawer |  |
 | mobile light | shadcn | Open Drawer | 8,449 374×387 | div[role=dialog][drawer-popup] DrawerOpen another drawer from the same  | closed; focus button[drawer-trigger] Open Drawer |  |
-| mobile light | remixcn | Open Drawer | 0,444 390×400 | dialog[drawer-popup] DrawerOpen another drawer from the same  | closed; focus button[drawer-trigger] Open Drawer |  |
+| mobile light | remixcn | Open Drawer | 0,448 390×396 | dialog[drawer-popup] DrawerOpen another drawer from the same  | closed; focus button[drawer-trigger] Open Drawer |  |
 | mobile dark | shadcn | Open Drawer |  | div[role=dialog][drawer-popup] DrawerOpen another drawer from the same  | closed; focus button[drawer-trigger] Open Drawer |  |
 | mobile dark | remixcn | Open Drawer |  | dialog[drawer-popup] DrawerOpen another drawer from the same  | closed; focus button[drawer-trigger] Open Drawer |  |
 
@@ -602,22 +603,22 @@ Tab order inside the open popup, desktop light:
 | 3 | span  | button[drawer-trigger] Open Nested Drawer |
 | 4 | — | button[drawer-close] Close |
 | 5 | a[button] Home | button[drawer-trigger] Open Nested Drawer |
-| 6 | a[button] Docs | button[drawer-close] Close |
-| 7 | a[button] Components | button[drawer-trigger] Open Nested Drawer |
-| 8 | a[button] Blocks | button[drawer-close] Close |
-| 9 | button[drawer-close] Close | button[drawer-trigger] Open Nested Drawer |
-| 10 | span  | button[drawer-close] Close |
-| 11 | — | button[drawer-trigger] Open Nested Drawer |
-| 12 | a[button] Home | button[drawer-close] Close |
-| 13 | a[button] Docs | button[drawer-trigger] Open Nested Drawer |
-| 14 | a[button] Components | button[drawer-close] Close |
+| 6 | button[drawer-trigger] Open Nested Drawer | button[drawer-close] Close |
+| 7 | button[drawer-close] Close | button[drawer-trigger] Open Nested Drawer |
+| 8 | span  | button[drawer-close] Close |
+| 9 | button[drawer-trigger] Open Nested Drawer | button[drawer-trigger] Open Nested Drawer |
+| 10 | button[drawer-close] Close | button[drawer-close] Close |
+| 11 | span  | button[drawer-trigger] Open Nested Drawer |
+| 12 | — | button[drawer-close] Close |
+| 13 | button[drawer-trigger] Open Nested Drawer | button[drawer-trigger] Open Nested Drawer |
+| 14 | button[drawer-close] Close | button[drawer-close] Close |
 
 The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","data-swipe-direction":"right","role":"dialog","tabindex":"-1","data-slot":"drawer-popup","data-swipe-axis":"x","aria-labelledby":"base-ui-_r_3_","aria-describedby":"base-ui-_r_4_"} | dialog {"data-slot":"drawer-popup","aria-labelledby":"c119-title","aria-describedby":"c119-description","data-swipe-direction":"right","data-swipe-axis":"x","data-open":"","open":"","tabindex":"-1"} |
-| radius | 24px | 10px 0px 0px 10px |
+| radius | 24px | 14px 0px 0px 14px |
 | padding | 0px | 0px |
 | gap | normal | normal |
 | background | rgb(255 255 255) | rgb(255 255 255) |
@@ -665,7 +666,7 @@ The popup itself, desktop light:
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","data-swipe-direction":"right","role":"dialog","tabindex":"-1","data-slot":"drawer-popup","data-swipe-axis":"x","aria-labelledby":"base-ui-_r_3_"} | dialog {"data-slot":"drawer-popup","aria-labelledby":"c171-title","aria-describedby":"c171-description","data-swipe-direction":"right","data-swipe-axis":"x","data-open":"","open":"","tabindex":"-1"} |
-| radius | 24px | 10px 0px 0px 10px |
+| radius | 24px | 14px 0px 0px 14px |
 | padding | 0px | 0px |
 | gap | normal | normal |
 | background | rgb(255 255 255) | rgb(255 255 255) |
@@ -696,24 +697,24 @@ Tab order inside the open popup, desktop light:
 | 1 | button[drawer-close] Close | button[drawer-snap-point-button] Peek |
 | 2 | span  | button[drawer-snap-point-button] Full height |
 | 3 | — | button[drawer-close] Close |
-| 4 | a[button] Home | button[drawer-snap-point-button] Peek |
-| 5 | button[drawer-close] Close | button[drawer-snap-point-button] Full height |
-| 6 | span  | button[drawer-close] Close |
-| 7 | — | button[drawer-snap-point-button] Peek |
-| 8 | a[button] Home | button[drawer-snap-point-button] Full height |
-| 9 | a[button] Docs | button[drawer-close] Close |
-| 10 | a[button] Components | button[drawer-snap-point-button] Peek |
-| 11 | a[button] Blocks | button[drawer-snap-point-button] Full height |
-| 12 | a[button] Charts | button[drawer-close] Close |
-| 13 | a[button] Directory | button[drawer-snap-point-button] Peek |
-| 14 | a[button] Typeset | button[drawer-snap-point-button] Full height |
+| 4 | button[drawer-close] Close | button[drawer-snap-point-button] Peek |
+| 5 | span  | button[drawer-snap-point-button] Full height |
+| 6 | — | button[drawer-close] Close |
+| 7 | a[button] Home | button[drawer-snap-point-button] Peek |
+| 8 | a[button] Docs | button[drawer-snap-point-button] Full height |
+| 9 | a[button] Components | button[drawer-close] Close |
+| 10 | a[button] Blocks | button[drawer-snap-point-button] Peek |
+| 11 | button[drawer-close] Close | button[drawer-snap-point-button] Full height |
+| 12 | span  | button[drawer-close] Close |
+| 13 | — | button[drawer-snap-point-button] Peek |
+| 14 | a[button] Home | button[drawer-snap-point-button] Full height |
 
 The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","data-swipe-direction":"down","role":"dialog","tabindex":"-1","data-slot":"drawer-popup","data-swipe-axis":"y","data-snap-points":"","aria-labelledby":"base-ui-_r_3_","aria-describedby":"base-ui-_r_4_"} | dialog {"data-slot":"drawer-popup","aria-labelledby":"c182-title","aria-describedby":"c182-description","data-swipe-direction":"down","data-swipe-axis":"y","data-snap-points":"","data-open":"","open":"","tabindex":"-1"} |
-| radius | 24px | 10px 10px 0px 0px |
+| radius | 24px | 14px 14px 0px 0px |
 | padding | 0px | 0px |
 | gap | normal | normal |
 | background | rgb(255 255 255) | rgb(255 255 255) |
@@ -729,9 +730,9 @@ The popup itself, desktop light:
 | View | Site | Trigger | Popup box | Focus on open | After Escape | Sidebar state |
 | --- | --- | --- | --- | --- | --- | --- |
 | desktop light | shadcn | Edit Profile | 428,235 425×330 | input[input] shadcn@example.com | closed; focus button[dialog-trigger] Edit Profile |  |
-| desktop light | remixcn | Edit Profile | 428,228 425×344 | input[input] shadcn@example.com | closed; focus button[dialog-trigger] Edit Profile |  |
+| desktop light | remixcn | Edit Profile | 428,241 425×318 | input[input] shadcn@example.com | closed; focus button[dialog-trigger] Edit Profile |  |
 | desktop dark | shadcn | Edit Profile | 428,235 425×330 | input[input] shadcn@example.com | closed; focus button[dialog-trigger] Edit Profile |  |
-| desktop dark | remixcn | Edit Profile | 428,228 425×344 | input[input] shadcn@example.com | closed; focus button[dialog-trigger] Edit Profile |  |
+| desktop dark | remixcn | Edit Profile | 428,241 425×318 | input[input] shadcn@example.com | closed; focus button[dialog-trigger] Edit Profile |  |
 | mobile light | shadcn | Edit Profile | 8,524 374×312 | div[role=dialog][drawer-popup] Edit profileMake changes to your profile | closed; focus button[drawer-trigger] Edit Profile |  |
 | mobile light | remixcn | Edit Profile | 0,525 390×319 | dialog[drawer-popup] Edit profileMake changes to your profile | closed; focus button[drawer-trigger] Edit Profile |  |
 | mobile dark | shadcn | Edit Profile |  | div[role=dialog][drawer-popup] Edit profileMake changes to your profile | closed; focus button[drawer-trigger] Edit Profile |  |
@@ -744,32 +745,32 @@ Tab order inside the open popup, desktop light:
 | 1 | input[input] @shadcn | input[input] @shadcn |
 | 2 | button[button] Save changes | button[button] Save changes |
 | 3 | button[dialog-close] Close | button[dialog-close] Close |
-| 4 | span  | input[input] shadcn@example.com |
-| 5 | — | input[input] @shadcn |
-| 6 | a[button] Home | button[button] Save changes |
-| 7 | a[button] Docs | button[dialog-close] Close |
-| 8 | a[button] Components | input[input] shadcn@example.com |
-| 9 | a[button] Blocks | input[input] @shadcn |
-| 10 | a[button] Charts | button[button] Save changes |
-| 11 | a[button] Directory | button[dialog-close] Close |
-| 12 | a[button] Typeset | input[input] shadcn@example.com |
-| 13 | a[button] Create | input[input] @shadcn |
-| 14 | button[dialog-trigger] Search documentation...Search... | button[button] Save changes |
+| 4 | input[input] shadcn@example.com | input[input] shadcn@example.com |
+| 5 | input[input] @shadcn | input[input] @shadcn |
+| 6 | button[button] Save changes | button[button] Save changes |
+| 7 | button[dialog-close] Close | button[dialog-close] Close |
+| 8 | span  | input[input] shadcn@example.com |
+| 9 | input[input] shadcn@example.com | input[input] @shadcn |
+| 10 | input[input] @shadcn | button[button] Save changes |
+| 11 | button[button] Save changes | button[dialog-close] Close |
+| 12 | button[dialog-close] Close | input[input] shadcn@example.com |
+| 13 | input[input] shadcn@example.com | input[input] @shadcn |
+| 14 | input[input] @shadcn | button[button] Save changes |
 
 The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | div {"data-open":"","role":"dialog","tabindex":"-1","data-slot":"dialog-content","aria-labelledby":"base-ui-_r_3_","aria-describedby":"base-ui-_r_4_"} | dialog {"data-slot":"dialog-content","aria-labelledby":"c211-title","aria-describedby":"c211-description","data-close-button":"","data-open":"","open":""} |
-| radius | 24px | 10px |
-| padding | 24px | 24px |
-| gap | 24px | 24px |
+| radius | 24px | 14px |
+| padding | 24px | 16px |
+| gap | 24px | 16px |
 | background | rgb(255 255 255) | rgb(255 255 255) |
 | border | none | top 1px solid rgb(10 10 10 / 0.10), right 1px solid rgb(10 10 10 / 0.10), bottom 1px solid rgb(10 10 10 / 0.10), left 1px solid rgb(10 10 10 / 0.10) |
 | shadow | rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.1) 0px 8px 10px -6px | none |
 | width | 425px | 425px |
 | maxWidth | 425px | 425px |
-| height | 330px | 344px |
+| height | 330px | 318px |
 | fontSize | 14px | 14px |
 
 ## drawer — scrollable content (RemixCN extra)
@@ -809,7 +810,7 @@ The popup itself, desktop light:
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | — | dialog {"data-slot":"drawer-popup","aria-labelledby":"c230-title","aria-describedby":"c230-description","data-swipe-direction":"up","data-swipe-axis":"y","data-open":"","open":"","tabindex":"-1"} |
-| radius | — | 0px 0px 10px 10px |
+| radius | — | 0px 0px 14px 14px |
 | padding | — | 0px |
 | gap | — | normal |
 | background | — | rgb(255 255 255) |
@@ -857,7 +858,7 @@ The popup itself, desktop light:
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | — | dialog {"data-slot":"drawer-popup","aria-labelledby":"c282-title","aria-describedby":"c282-description","data-swipe-direction":"down","data-swipe-axis":"y","data-open":"","open":"","tabindex":"-1"} |
-| radius | — | 10px 10px 0px 0px |
+| radius | — | 14px 14px 0px 0px |
 | padding | — | 0px |
 | gap | — | normal |
 | background | — | rgb(255 255 255) |
@@ -873,11 +874,11 @@ The popup itself, desktop light:
 | View | Site | Trigger | Popup box | Focus on open | After Escape | Sidebar state |
 | --- | --- | --- | --- | --- | --- | --- |
 | desktop light | shadcn | no counterpart | | | | |
-| desktop light | remixcn | Edit customer | 0,465 1280×335 | dialog[drawer-popup] Edit customerChange the billing contact  | closed; focus button[drawer-trigger] Edit customer |  |
+| desktop light | remixcn | Edit customer | 0,469 1280×331 | dialog[drawer-popup] Edit customerChange the billing contact  | closed; focus button[drawer-trigger] Edit customer |  |
 | desktop dark | shadcn | no counterpart | | | | |
-| desktop dark | remixcn | Edit customer | 0,465 1280×335 | dialog[drawer-popup] Edit customerChange the billing contact  | closed; focus button[drawer-trigger] Edit customer |  |
+| desktop dark | remixcn | Edit customer | 0,469 1280×331 | dialog[drawer-popup] Edit customerChange the billing contact  | closed; focus button[drawer-trigger] Edit customer |  |
 | mobile light | shadcn | no counterpart | | | | |
-| mobile light | remixcn | Edit customer | 0,493 390×351 | dialog[drawer-popup] Edit customerChange the billing contact  | closed; focus button[drawer-trigger] Edit customer |  |
+| mobile light | remixcn | Edit customer | 0,497 390×347 | dialog[drawer-popup] Edit customerChange the billing contact  | closed; focus button[drawer-trigger] Edit customer |  |
 | mobile dark | shadcn | no counterpart | | | | |
 | mobile dark | remixcn | Edit customer |  | dialog[drawer-popup] Edit customerChange the billing contact  | closed; focus button[drawer-trigger] Edit customer |  |
 
@@ -905,7 +906,7 @@ The popup itself, desktop light:
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
 | tag and attributes | — | dialog {"data-slot":"drawer-popup","aria-labelledby":"c333-title","aria-describedby":"c333-description","data-swipe-direction":"down","data-swipe-axis":"y","data-open":"","open":"","tabindex":"-1"} |
-| radius | — | 10px 10px 0px 0px |
+| radius | — | 14px 14px 0px 0px |
 | padding | — | 0px |
 | gap | — | normal |
 | background | — | rgb(255 255 255) |
@@ -913,7 +914,7 @@ The popup itself, desktop light:
 | shadow | — | none |
 | width | — | 1280px |
 | maxWidth | — | none |
-| height | — | 335px |
+| height | — | 331px |
 | fontSize | — | 14px |
 
 ## drawer — controlled (RemixCN extra)
@@ -952,8 +953,8 @@ The popup itself, desktop light:
 
 | Style | shadcn | RemixCN |
 | --- | --- | --- |
-| tag and attributes | — | dialog {"data-slot":"drawer-popup","aria-labelledby":"c346-title","aria-describedby":"c346-description","data-swipe-direction":"down","data-swipe-axis":"y","data-snap-points":"","data-open":"","open":"","tabindex":"-1"} |
-| radius | — | 10px 10px 0px 0px |
+| tag and attributes | — | dialog {"data-slot":"drawer-popup","aria-labelledby":"c149-title","aria-describedby":"c149-description","data-swipe-direction":"down","data-swipe-axis":"y","data-snap-points":"","data-open":"","open":"","tabindex":"-1"} |
+| radius | — | 14px 14px 0px 0px |
 | padding | — | 0px |
 | gap | — | normal |
 | background | — | rgb(255 255 255) |
@@ -987,14 +988,14 @@ Tab order inside the open popup, desktop light:
 | 4 | button[sheet-close] Close | button[sheet-close] Close |
 | 5 | span  | input[input] Pedro Duarte |
 | 6 | — | input[input] @peduarte |
-| 7 | input[input] Pedro Duarte | button[button] Save changes |
-| 8 | input[input] @peduarte | button[sheet-close] Close |
-| 9 | button[button] Save changes | button[sheet-close] Close |
-| 10 | button[button] Close | input[input] Pedro Duarte |
-| 11 | button[sheet-close] Close | input[input] @peduarte |
-| 12 | span  | button[button] Save changes |
-| 13 | — | button[sheet-close] Close |
-| 14 | input[input] Pedro Duarte | button[sheet-close] Close |
+| 7 | a[button] Home | button[button] Save changes |
+| 8 | a[button] Docs | button[sheet-close] Close |
+| 9 | a[button] Components | button[sheet-close] Close |
+| 10 | a[button] Blocks | input[input] Pedro Duarte |
+| 11 | input[input] Pedro Duarte | input[input] @peduarte |
+| 12 | input[input] @peduarte | button[button] Save changes |
+| 13 | button[button] Save changes | button[sheet-close] Close |
+| 14 | button[button] Close | button[sheet-close] Close |
 
 The popup itself, desktop light:
 
@@ -1039,10 +1040,10 @@ Tab order inside the open popup, desktop light:
 | 8 | a[button] Blocks | div[role=region] Content |
 | 9 | a[button] Charts | button[button] Save changes |
 | 10 | a[button] Directory | button[sheet-close] Cancel |
-| 11 | button[button] Cancel | button[sheet-close] Close |
-| 12 | button[sheet-close] Close | div[role=region] Content |
-| 13 | span  | button[button] Save changes |
-| 14 | — | button[sheet-close] Cancel |
+| 11 | a[button] Typeset | button[sheet-close] Close |
+| 12 | button[button] Save changes | div[role=region] Content |
+| 13 | button[button] Cancel | button[button] Save changes |
+| 14 | button[sheet-close] Close | button[sheet-close] Cancel |
 
 The popup itself, desktop light:
 
@@ -1131,14 +1132,14 @@ Tab order inside the open popup, desktop light:
 | 4 | button[sheet-close] Close | button[sheet-close] Close |
 | 5 | span  | input[input] Pedro Duarte |
 | 6 | — | input[input] peduarte |
-| 7 | input[input] peduarte | button[button] حفظ التغييرات |
-| 8 | button[button] حفظ التغييرات | button[sheet-close] إغلاق |
-| 9 | button[sheet-close] إغلاق | button[sheet-close] Close |
-| 10 | button[sheet-close] Close | input[input] Pedro Duarte |
-| 11 | span  | input[input] peduarte |
-| 12 | input[input] Pedro Duarte | button[button] حفظ التغييرات |
-| 13 | input[input] peduarte | button[sheet-close] إغلاق |
-| 14 | button[button] حفظ التغييرات | button[sheet-close] Close |
+| 7 | a[button] Home | button[button] حفظ التغييرات |
+| 8 | a[button] Docs | button[sheet-close] إغلاق |
+| 9 | input[input] Pedro Duarte | button[sheet-close] Close |
+| 10 | input[input] peduarte | input[input] Pedro Duarte |
+| 11 | button[button] حفظ التغييرات | input[input] peduarte |
+| 12 | button[sheet-close] إغلاق | button[button] حفظ التغييرات |
+| 13 | button[sheet-close] Close | button[sheet-close] إغلاق |
+| 14 | span  | button[sheet-close] Close |
 
 The popup itself, desktop light:
 

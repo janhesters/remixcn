@@ -1,7 +1,7 @@
 {
- "date": "2026-12-03T03:02:08.035Z",
+ "date": "2026-12-03T21:07:12.268Z",
  "browser": "chromium 156.0.8078.4",
- "remixBase": "http://localhost:4781/",
+ "remixBase": "http://localhost:4561/",
  "motion": "no-preference",
  "viewport": "1280x800 light",
  "results": [
@@ -109,39 +109,39 @@
     "escape": {
      "animations": [
       {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[button]",
        "duration": 150,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
       },
       {
        "kind": "CSSAnimation",
@@ -197,13 +197,6 @@
        "name": "outline-width",
        "target": "button[button]",
        "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[button]",
-       "duration": 145.29661335384506,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       }
      ],
@@ -281,11 +274,11 @@
      "largestShift": 0,
      "edge": {
       "left": 448,
-      "top": 226,
+      "top": 235,
       "right": 448,
-      "bottom": 226,
+      "bottom": 235,
       "width": 384,
-      "height": 348
+      "height": 331
      },
      "focus": "input[input] "
     },
@@ -360,7 +353,7 @@
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0,
+     "largestShift": 0.003,
      "open": false,
      "focus": "button[dialog-trigger] Open Dialog"
     },
@@ -426,6 +419,34 @@
        "target": "div[dialog-content]",
        "duration": 100,
        "easing": "linear"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-bottom-color",
+       "target": "input[input]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-left-color",
+       "target": "input[input]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-right-color",
+       "target": "input[input]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-top-color",
+       "target": "input[input]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       }
      ],
      "largestShift": 0,
@@ -447,39 +468,39 @@
     "escape": {
      "animations": [
       {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[button]",
        "duration": 150,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
       },
       {
        "kind": "CSSAnimation",
@@ -541,7 +562,7 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[button]",
-       "duration": 145.3241035307531,
+       "duration": 149.9999883160995,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       }
      ],
@@ -619,18 +640,18 @@
      "largestShift": 0,
      "edge": {
       "left": 416,
-      "top": 294,
+      "top": 303,
       "right": 416,
-      "bottom": 294,
+      "bottom": 303,
       "width": 448,
-      "height": 212
+      "height": 195
      },
      "focus": "input[input] "
     },
     "triggerMoved": 0,
     "scroll": [
-     1585,
-     1585
+     1577,
+     1577
     ],
     "escape": {
      "animations": [
@@ -698,11 +719,11 @@
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0,
+     "largestShift": 0.002,
      "open": false,
      "focus": "button[dialog-trigger] Share"
     },
-    "scrollAfterClose": 1585,
+    "scrollAfterClose": 1577,
     "outsidePress": {
      "open": false,
      "focus": "button[dialog-trigger] Share"
@@ -785,31 +806,31 @@
     "escape": {
      "animations": [
       {
+       "kind": "CSSTransition",
+       "name": "background-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "outline-width",
+       "target": "div[dialog-content]",
+       "duration": 100,
+       "easing": "ease"
+      },
+      {
        "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div[sidebar-content]",
-       "duration": 1,
+       "name": "exit",
+       "target": "div[dialog-overlay]",
+       "duration": 100,
        "easing": "linear"
       },
       {
        "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div",
-       "duration": 1,
+       "name": "exit",
+       "target": "div[dialog-content]",
+       "duration": 100,
        "easing": "linear"
       },
       {
@@ -825,6 +846,34 @@
        "target": "div[dialog-content]",
        "duration": 100,
        "easing": "ease"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
       },
       {
        "kind": "CSSAnimation",
@@ -884,9 +933,58 @@
       },
       {
        "kind": "CSSTransition",
+       "name": "border-bottom-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-left-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-right-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-top-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "box-shadow",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "outline-width",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[button]",
-       "duration": 148.93903893367596,
+       "duration": 145.33625536530968,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "background-color",
+       "target": "button[button]",
+       "duration": 145.33625536530968,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       }
      ],
@@ -935,19 +1033,19 @@
      ],
      "largestShift": 0,
      "edge": {
-      "left": 416,
-      "top": 354,
-      "right": 416,
-      "bottom": 354,
-      "width": 448,
-      "height": 92
+      "left": 448,
+      "top": 351,
+      "right": 448,
+      "bottom": 351,
+      "width": 384,
+      "height": 98
      },
      "focus": "dialog[dialog-content] No Close ButtonThis dialog doesn't have "
     },
     "triggerMoved": 0,
     "scroll": [
-     2110,
-     2110
+     2102,
+     2102
     ],
     "escape": {
      "animations": [
@@ -991,7 +1089,7 @@
      "open": false,
      "focus": "button[dialog-trigger] No Close Button"
     },
-    "scrollAfterClose": 2110,
+    "scrollAfterClose": 2102,
     "outsidePress": {
      "open": false,
      "focus": "button[dialog-trigger] No Close Button"
@@ -1074,6 +1172,34 @@
     "escape": {
      "animations": [
       {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[button]",
@@ -1121,34 +1247,6 @@
        "target": "button[button]",
        "duration": 150,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
       },
       {
        "kind": "CSSAnimation",
@@ -1210,7 +1308,7 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[button]",
-       "duration": 138.1305893862046,
+       "duration": 145.33999053446325,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       }
      ],
@@ -1259,19 +1357,19 @@
      ],
      "largestShift": 0,
      "edge": {
-      "left": 416,
-      "top": 102,
-      "right": 416,
-      "bottom": 102,
-      "width": 448,
-      "height": 596
+      "left": 448,
+      "top": 111,
+      "right": 448,
+      "bottom": 111,
+      "width": 384,
+      "height": 579
      },
      "focus": "div Content"
     },
     "triggerMoved": 0,
     "scroll": [
-     2635,
-     2635
+     2627,
+     2627
     ],
     "escape": {
      "animations": [
@@ -1311,11 +1409,11 @@
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0,
+     "largestShift": 0.005,
      "open": false,
      "focus": "button[dialog-trigger] Sticky Footer"
     },
-    "scrollAfterClose": 2635,
+    "scrollAfterClose": 2627,
     "outsidePress": {
      "open": false,
      "focus": "button[dialog-trigger] Sticky Footer"
@@ -1398,34 +1496,6 @@
     "escape": {
      "animations": [
       {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[button]",
@@ -1476,66 +1546,31 @@
       },
       {
        "kind": "CSSAnimation",
-       "name": "exit",
-       "target": "div[dialog-overlay]",
-       "duration": 100,
+       "name": "scroll-fade-reveal-t",
+       "target": "div[sidebar-content]",
+       "duration": 1,
        "easing": "linear"
       },
       {
        "kind": "CSSAnimation",
-       "name": "exit",
-       "target": "div[dialog-content]",
-       "duration": 100,
+       "name": "scroll-fade-reveal-b",
+       "target": "div[sidebar-content]",
+       "duration": 1,
        "easing": "linear"
       },
       {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[button]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
       },
       {
-       "kind": "CSSTransition",
-       "name": "border-bottom-color",
-       "target": "button[dialog-close]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-left-color",
-       "target": "button[dialog-close]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-right-color",
-       "target": "button[dialog-close]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-top-color",
-       "target": "button[dialog-close]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "box-shadow",
-       "target": "button[dialog-close]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "outline-width",
-       "target": "button[dialog-close]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
       },
       {
        "kind": "CSSAnimation",
@@ -1595,58 +1630,9 @@
       },
       {
        "kind": "CSSTransition",
-       "name": "border-bottom-color",
-       "target": "button[button]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-left-color",
-       "target": "button[button]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-right-color",
-       "target": "button[button]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-top-color",
-       "target": "button[button]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "box-shadow",
-       "target": "button[button]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "outline-width",
-       "target": "button[button]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[button]",
-       "duration": 138.1271772032373,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[button]",
-       "duration": 138.1271772032373,
+       "duration": 145.3247272178713,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       }
      ],
@@ -1695,19 +1681,19 @@
      ],
      "largestShift": 0,
      "edge": {
-      "left": 416,
-      "top": 142,
-      "right": 416,
-      "bottom": 142,
-      "width": 448,
-      "height": 516
+      "left": 448,
+      "top": 153,
+      "right": 448,
+      "bottom": 153,
+      "width": 384,
+      "height": 494
      },
      "focus": "div Content"
     },
     "triggerMoved": 0,
     "scroll": [
-     3160,
-     3160
+     3152,
+     3152
     ],
     "escape": {
      "animations": [
@@ -1751,7 +1737,7 @@
      "open": false,
      "focus": "button[dialog-trigger] Scrollable Content"
     },
-    "scrollAfterClose": 3160,
+    "scrollAfterClose": 3152,
     "outsidePress": {
      "open": false,
      "focus": "button[dialog-trigger] Scrollable Content"
@@ -1956,7 +1942,7 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[dialog-trigger]",
-       "duration": 145.3194247209518,
+       "duration": 145.3172402661107,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       }
      ],
@@ -2034,18 +2020,18 @@
      "largestShift": 0,
      "edge": {
       "left": 448,
-      "top": 226,
+      "top": 235,
       "right": 448,
-      "bottom": 226,
+      "bottom": 235,
       "width": 384,
-      "height": 348
+      "height": 331
      },
      "focus": "input[input] "
     },
     "triggerMoved": 0,
     "scroll": [
-     3704,
-     3704
+     3696,
+     3696
     ],
     "escape": {
      "animations": [
@@ -2111,13 +2097,76 @@
        "target": "input[input]",
        "duration": 100,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "display",
+       "target": "dialog[dialog-content]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "opacity",
+       "target": "dialog[dialog-content]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "overlay",
+       "target": "dialog[dialog-content]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "scale",
+       "target": "dialog[dialog-content]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "opacity",
+       "target": "dialog[dialog-content]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-bottom-color",
+       "target": "input[input]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-left-color",
+       "target": "input[input]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-right-color",
+       "target": "input[input]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-top-color",
+       "target": "input[input]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0,
+     "largestShift": 0.003,
      "open": false,
      "focus": "button[dialog-trigger] فتح الحوار"
     },
-    "scrollAfterClose": 3704,
+    "scrollAfterClose": 3696,
     "outsidePress": {
      "open": false,
      "focus": "button[dialog-trigger] فتح الحوار"
@@ -2165,19 +2214,19 @@
      ],
      "largestShift": 0,
      "edge": {
-      "left": 416,
-      "top": 260,
-      "right": 416,
-      "bottom": 260,
-      "width": 448,
-      "height": 280
+      "left": 448,
+      "top": 269,
+      "right": 448,
+      "bottom": 269,
+      "width": 384,
+      "height": 263
      },
      "focus": "input "
     },
     "triggerMoved": 0,
     "scroll": [
-     4269,
-     4269
+     4261,
+     4261
     ],
     "escape": {
      "animations": [
@@ -2215,48 +2264,13 @@
        "target": "dialog[dialog-content]",
        "duration": 100,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "display",
-       "target": "dialog[dialog-content]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[dialog-content]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "overlay",
-       "target": "dialog[dialog-content]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "scale",
-       "target": "dialog[dialog-content]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[dialog-content]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0,
+     "largestShift": 0.002,
      "open": false,
      "focus": "button[dialog-trigger] Reminder schedule"
     },
-    "scrollAfterClose": 4269,
+    "scrollAfterClose": 4261,
     "outsidePress": {
      "open": false,
      "focus": "button[dialog-trigger] Reminder schedule"
@@ -2297,22 +2311,43 @@
      ],
      "largestShift": 0,
      "edge": {
-      "left": 416,
-      "top": 354,
-      "right": 416,
-      "bottom": 354,
-      "width": 448,
-      "height": 92
+      "left": 448,
+      "top": 351,
+      "right": 448,
+      "bottom": 351,
+      "width": 384,
+      "height": 98
      },
      "focus": "button[dialog-close] Close"
     },
     "triggerMoved": 0,
     "scroll": [
-     4814,
-     4814
+     4806,
+     4806
     ],
     "escape": {
      "animations": [
+      {
+       "kind": "CSSTransition",
+       "name": "display",
+       "target": "dialog[dialog-content]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "opacity",
+       "target": "dialog[dialog-content]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "scale",
+       "target": "dialog[dialog-content]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
       {
        "kind": "CSSTransition",
        "name": "display",
@@ -2339,7 +2374,7 @@
      "open": false,
      "focus": "button[dialog-trigger] Keyboard shortcuts"
     },
-    "scrollAfterClose": 4814,
+    "scrollAfterClose": 4806,
     "outsidePress": {
      "open": false,
      "focus": "button[dialog-trigger] Keyboard shortcuts"
@@ -2394,19 +2429,19 @@
      ],
      "largestShift": 0,
      "edge": {
-      "left": 416,
-      "top": 324,
-      "right": 416,
-      "bottom": 324,
-      "width": 448,
-      "height": 152
+      "left": 448,
+      "top": 329,
+      "right": 448,
+      "bottom": 329,
+      "width": 384,
+      "height": 143
      },
      "focus": "button[dialog-close] Close"
     },
     "triggerMoved": 0,
     "scroll": [
-     5359,
-     5359
+     5351,
+     5351
     ],
     "escape": {
      "animations": [
@@ -2453,11 +2488,11 @@
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0,
+     "largestShift": 0.001,
      "open": false,
      "focus": "button[dialog-trigger] Open from the list"
     },
-    "scrollAfterClose": 5359,
+    "scrollAfterClose": 5351,
     "outsidePress": {
      "open": false,
      "focus": "button[dialog-trigger] Open from the list"
@@ -2576,6 +2611,13 @@
      "animations": [
       {
        "kind": "CSSTransition",
+       "name": "background-color",
+       "target": "button[drawer-trigger]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
        "name": "opacity",
        "target": "div[drawer-overlay]",
        "duration": 400,
@@ -2671,13 +2713,6 @@
        "target": "div",
        "duration": 1,
        "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[drawer-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       },
       {
        "kind": "CSSTransition",
@@ -2914,13 +2949,6 @@
      "animations": [
       {
        "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[button]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
        "name": "opacity",
        "target": "div[drawer-overlay]",
        "duration": 400,
@@ -3002,6 +3030,13 @@
        "target": "div",
        "duration": 1,
        "easing": "linear"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "background-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       },
       {
        "kind": "CSSTransition",
@@ -3088,8 +3123,8 @@
     },
     "triggerMoved": 0,
     "scroll": [
-     1606,
-     1606
+     1598,
+     1598
     ],
     "escape": {
      "animations": [
@@ -3133,7 +3168,7 @@
      "open": false,
      "focus": "button[drawer-trigger] Open Left Drawer"
     },
-    "scrollAfterClose": 1606,
+    "scrollAfterClose": 1598,
     "outsidePress": {
      "open": true,
      "focus": "dialog[drawer-popup] Move GoalSet your daily activity goal.Cl"
@@ -3412,46 +3447,11 @@
     },
     "triggerMoved": 0,
     "scroll": [
-     2131,
-     2131
+     2123,
+     2123
     ],
     "escape": {
      "animations": [
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[drawer-trigger]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "display",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "overlay",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "translate",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
       {
        "kind": "CSSTransition",
        "name": "background-color",
@@ -3492,7 +3492,7 @@
      "open": false,
      "focus": "button[drawer-trigger] Open Drawer"
     },
-    "scrollAfterClose": 2131,
+    "scrollAfterClose": 2123,
     "outsidePress": {
      "open": false,
      "focus": "button[drawer-trigger] Open Drawer"
@@ -3848,11 +3848,46 @@
     },
     "triggerMoved": 0,
     "scroll": [
-     2695,
-     2695
+     2687,
+     2687
     ],
     "escape": {
      "animations": [
+      {
+       "kind": "CSSTransition",
+       "name": "background-color",
+       "target": "button[drawer-trigger]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "display",
+       "target": "dialog[drawer-popup]",
+       "duration": 400,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "overlay",
+       "target": "dialog[drawer-popup]",
+       "duration": 400,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "translate",
+       "target": "dialog[drawer-popup]",
+       "duration": 400,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "opacity",
+       "target": "dialog[drawer-popup]",
+       "duration": 400,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
       {
        "kind": "CSSTransition",
        "name": "background-color",
@@ -3893,7 +3928,7 @@
      "open": false,
      "focus": "button[drawer-trigger] Open Drawer"
     },
-    "scrollAfterClose": 2695,
+    "scrollAfterClose": 2687,
     "outsidePress": {
      "open": false,
      "focus": "button[drawer-trigger] Open Drawer"
@@ -4221,8 +4256,8 @@
     },
     "triggerMoved": 0,
     "scroll": [
-     3220,
-     3220
+     3212,
+     3212
     ],
     "escape": {
      "animations": [
@@ -4245,7 +4280,7 @@
      "open": false,
      "focus": "button[drawer-trigger] Non Modal"
     },
-    "scrollAfterClose": 3220,
+    "scrollAfterClose": 3212,
     "outsidePress": {
      "open": true,
      "focus": null
@@ -4384,34 +4419,6 @@
        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
       },
       {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[drawer-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "div[drawer-overlay]",
-       "duration": 400,
-       "easing": "cubic-bezier(0.32, 0.72, 0, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "div[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "transform",
-       "target": "div[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
-      },
-      {
        "kind": "CSSAnimation",
        "name": "scroll-fade-reveal-t",
        "target": "div[sidebar-content]",
@@ -4469,6 +4476,13 @@
       },
       {
        "kind": "CSSTransition",
+       "name": "background-color",
+       "target": "button[drawer-trigger]",
+       "duration": 125.55779662335826,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
        "name": "border-bottom-color",
        "target": "button[drawer-trigger]",
        "duration": 150,
@@ -4505,62 +4519,6 @@
       {
        "kind": "CSSTransition",
        "name": "outline-width",
-       "target": "button[drawer-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-bottom-color",
-       "target": "button[drawer-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-left-color",
-       "target": "button[drawer-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-right-color",
-       "target": "button[drawer-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-top-color",
-       "target": "button[drawer-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "box-shadow",
-       "target": "button[drawer-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "outline-width",
-       "target": "button[drawer-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[drawer-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
        "target": "button[drawer-trigger]",
        "duration": 150,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
@@ -4614,13 +4572,6 @@
        "target": "button[drawer-snap-point-button]",
        "duration": 100,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[drawer-snap-point-button]",
-       "duration": 83.89321143557916,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
      "largestShift": 0,
@@ -4636,39 +4587,11 @@
     },
     "triggerMoved": 0,
     "scroll": [
-     3765,
-     3765
+     3757,
+     3757
     ],
     "escape": {
      "animations": [
-      {
-       "kind": "CSSTransition",
-       "name": "display",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "overlay",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "translate",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
       {
        "kind": "CSSTransition",
        "name": "display",
@@ -4702,7 +4625,7 @@
      "open": false,
      "focus": "button[drawer-trigger] Open Snap Drawer"
     },
-    "scrollAfterClose": 3765,
+    "scrollAfterClose": 3757,
     "outsidePress": {
      "open": false,
      "focus": "button[drawer-trigger] Open Snap Drawer"
@@ -4820,67 +4743,67 @@
     "escape": {
      "animations": [
       {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-s",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-e",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-s",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-e",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[dialog-trigger]",
        "duration": 150,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-s",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-e",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-s",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-e",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
       },
       {
        "kind": "CSSAnimation",
@@ -4942,7 +4865,7 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[dialog-trigger]",
-       "duration": 145.31162017928236,
+       "duration": 138.14650384430428,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       }
      ],
@@ -5020,18 +4943,18 @@
      "largestShift": 0,
      "edge": {
       "left": 428,
-      "top": 228,
+      "top": 241,
       "right": 428,
-      "bottom": 228,
+      "bottom": 241,
       "width": 425,
-      "height": 344
+      "height": 318
      },
      "focus": "input[input] "
     },
     "triggerMoved": 0,
     "scroll": [
-     4330,
-     4330
+     4322,
+     4322
     ],
     "escape": {
      "animations": [
@@ -5099,11 +5022,11 @@
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0.003,
+     "largestShift": 0.002,
      "open": false,
      "focus": "button[dialog-trigger] Edit Profile"
     },
-    "scrollAfterClose": 4330,
+    "scrollAfterClose": 4322,
     "outsidePress": {
      "open": false,
      "focus": "button[dialog-trigger] Edit Profile"
@@ -5155,39 +5078,11 @@
     },
     "triggerMoved": 0,
     "scroll": [
-     4854,
-     4854
+     4846,
+     4846
     ],
     "escape": {
      "animations": [
-      {
-       "kind": "CSSTransition",
-       "name": "display",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "overlay",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "translate",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
       {
        "kind": "CSSTransition",
        "name": "display",
@@ -5221,7 +5116,7 @@
      "open": false,
      "focus": "button[drawer-trigger] Up"
     },
-    "scrollAfterClose": 4854,
+    "scrollAfterClose": 4846,
     "outsidePress": {
      "open": true,
      "focus": "dialog[drawer-popup] Invoice historyEverything that happened "
@@ -5273,8 +5168,8 @@
     },
     "triggerMoved": 0,
     "scroll": [
-     5399,
-     5399
+     5391,
+     5391
     ],
     "escape": {
      "animations": [
@@ -5311,7 +5206,7 @@
      "open": false,
      "focus": "button[drawer-trigger] Down"
     },
-    "scrollAfterClose": 5399,
+    "scrollAfterClose": 5391,
     "outsidePress": {
      "open": false,
      "focus": "button[drawer-trigger] Down"
@@ -5353,49 +5248,21 @@
      "largestShift": 0,
      "edge": {
       "left": 0,
-      "top": 465,
+      "top": 469,
       "right": 0,
       "bottom": 0,
       "width": 1280,
-      "height": 335
+      "height": 331
      },
      "focus": "dialog[drawer-popup] Edit customerChange the billing contact "
     },
     "triggerMoved": 0,
     "scroll": [
-     5944,
-     5944
+     5936,
+     5936
     ],
     "escape": {
      "animations": [
-      {
-       "kind": "CSSTransition",
-       "name": "display",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "overlay",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "translate",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[drawer-popup]",
-       "duration": 400,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
       {
        "kind": "CSSTransition",
        "name": "display",
@@ -5429,7 +5296,7 @@
      "open": false,
      "focus": "button[drawer-trigger] Edit customer"
     },
-    "scrollAfterClose": 5944,
+    "scrollAfterClose": 5936,
     "outsidePress": {
      "open": false,
      "focus": "button[drawer-trigger] Edit customer"
@@ -5488,8 +5355,8 @@
     },
     "triggerMoved": 12,
     "scroll": [
-     6489,
-     6489
+     6481,
+     6481
     ],
     "escape": {
      "animations": [
@@ -5526,7 +5393,7 @@
      "open": false,
      "focus": "button[drawer-trigger] Open controlled drawer"
     },
-    "scrollAfterClose": 6489,
+    "scrollAfterClose": 6481,
     "outsidePress": {
      "open": false,
      "focus": "button[drawer-trigger] Open controlled drawer"
@@ -5644,6 +5511,34 @@
     "escape": {
      "animations": [
       {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[button]",
@@ -5670,34 +5565,6 @@
        "target": "div[sheet-content]",
        "duration": 200,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
       },
       {
        "kind": "CSSTransition",
@@ -5838,69 +5705,6 @@
     ],
     "escape": {
      "animations": [
-      {
-       "kind": "CSSTransition",
-       "name": "display",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "overlay",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "translate",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[sheet-content]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-bottom-color",
-       "target": "input[input]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-left-color",
-       "target": "input[input]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-right-color",
-       "target": "input[input]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-top-color",
-       "target": "input[input]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
       {
        "kind": "CSSTransition",
        "name": "display",
@@ -6059,6 +5863,34 @@
     "escape": {
      "animations": [
       {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div[sidebar-content]",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-t",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSAnimation",
+       "name": "scroll-fade-reveal-b",
+       "target": "div",
+       "duration": 1,
+       "easing": "linear"
+      },
+      {
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[button]",
@@ -6197,34 +6029,6 @@
        "target": "button[button]",
        "duration": 150,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div[sidebar-content]",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-t",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSAnimation",
-       "name": "scroll-fade-reveal-b",
-       "target": "div",
-       "duration": 1,
-       "easing": "linear"
       },
       {
        "kind": "CSSTransition",
@@ -6381,46 +6185,11 @@
     },
     "triggerMoved": 0,
     "scroll": [
-     1557,
-     1557
+     1549,
+     1549
     ],
     "escape": {
      "animations": [
-      {
-       "kind": "CSSTransition",
-       "name": "display",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "overlay",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "translate",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[sheet-content]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
       {
        "kind": "CSSTransition",
        "name": "display",
@@ -6461,7 +6230,7 @@
      "open": false,
      "focus": "button[sheet-trigger] Top"
     },
-    "scrollAfterClose": 1557,
+    "scrollAfterClose": 1549,
     "outsidePress": {
      "open": true,
      "focus": "dialog[sheet-content] Edit profileMake changes to your profile"
@@ -6579,6 +6348,34 @@
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       },
       {
+       "kind": "CSSTransition",
+       "name": "background-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "opacity",
+       "target": "div[sheet-overlay]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "opacity",
+       "target": "div[sheet-content]",
+       "duration": 200,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "translate",
+       "target": "div[sheet-content]",
+       "duration": 200,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
        "kind": "CSSAnimation",
        "name": "scroll-fade-reveal-t",
        "target": "div[sidebar-content]",
@@ -6650,6 +6447,55 @@
       },
       {
        "kind": "CSSTransition",
+       "name": "border-bottom-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-left-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-right-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "border-top-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "box-shadow",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "outline-width",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "background-color",
+       "target": "button[button]",
+       "duration": 150,
+       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[button]",
        "duration": 150,
@@ -6712,46 +6558,11 @@
     },
     "triggerMoved": 0,
     "scroll": [
-     2082,
-     2082
+     2074,
+     2074
     ],
     "escape": {
      "animations": [
-      {
-       "kind": "CSSTransition",
-       "name": "display",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "overlay",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "translate",
-       "target": "dialog[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "dialog[sheet-content]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
       {
        "kind": "CSSTransition",
        "name": "display",
@@ -6792,7 +6603,7 @@
      "open": false,
      "focus": "button[sheet-trigger] Open Sheet"
     },
-    "scrollAfterClose": 2082,
+    "scrollAfterClose": 2074,
     "outsidePress": {
      "open": false,
      "focus": "button[sheet-trigger] Open Sheet"
@@ -6938,34 +6749,6 @@
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       },
       {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[sheet-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "div[sheet-overlay]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "div[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "translate",
-       "target": "div[sheet-content]",
-       "duration": 200,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
        "kind": "CSSAnimation",
        "name": "scroll-fade-reveal-t",
        "target": "div[sidebar-content]",
@@ -7031,55 +6814,6 @@
       {
        "kind": "CSSTransition",
        "name": "outline-width",
-       "target": "button[sheet-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-bottom-color",
-       "target": "button[sheet-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-left-color",
-       "target": "button[sheet-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-right-color",
-       "target": "button[sheet-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "border-top-color",
-       "target": "button[sheet-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "box-shadow",
-       "target": "button[sheet-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "outline-width",
-       "target": "button[sheet-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
        "target": "button[sheet-trigger]",
        "duration": 150,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
@@ -7176,8 +6910,8 @@
     },
     "triggerMoved": 0,
     "scroll": [
-     2647,
-     2647
+     2639,
+     2639
     ],
     "escape": {
      "animations": [
@@ -7249,7 +6983,7 @@
      "open": false,
      "focus": "button[sheet-trigger] فتح"
     },
-    "scrollAfterClose": 2647,
+    "scrollAfterClose": 2639,
     "outsidePress": {
      "open": true,
      "focus": "dialog[sheet-content] تعديل الملف الشخصيقم بإجراء تغييرات على "
@@ -7308,8 +7042,8 @@
     },
     "triggerMoved": 0,
     "scroll": [
-     3191,
-     3191
+     3183,
+     3183
     ],
     "escape": {
      "animations": [
@@ -7353,7 +7087,7 @@
      "open": false,
      "focus": "button[sheet-trigger] Long content"
     },
-    "scrollAfterClose": 3191,
+    "scrollAfterClose": 3183,
     "outsidePress": {
      "open": false,
      "focus": "button[sheet-trigger] Long content"
@@ -7532,18 +7266,18 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 26.222173527539205,
+       "duration": 26.34521246761675,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       },
       {
        "kind": "CSSTransition",
        "name": "color",
        "target": "button[sidebar-trigger]",
-       "duration": 26.222173527539205,
+       "duration": 26.34521246761675,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0.013,
+     "largestShift": 0.074,
      "edge": null,
      "focus": "button[sidebar-trigger] Toggle Sidebar"
     },
@@ -7717,195 +7451,20 @@
       },
       {
        "kind": "CSSTransition",
-       "name": "width",
-       "target": "div[sidebar-gap]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "div[sidebar-container]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "height",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-left",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-right",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "margin-top",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "button[collapsible-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "button[collapsible-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "button[collapsible-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "button[collapsible-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "height",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-left",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-right",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "button[dropdown-menu-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "height",
-       "target": "header",
-       "duration": 150,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 150,
+       "duration": 26.26852289474713,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       },
       {
        "kind": "CSSTransition",
        "name": "color",
        "target": "button[sidebar-trigger]",
-       "duration": 150,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[sidebar-trigger]",
-       "duration": 26.322998892763575,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "color",
-       "target": "button[sidebar-trigger]",
-       "duration": 26.322998892763575,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[sidebar-trigger]",
-       "duration": 26.322998892763575,
-       "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "color",
-       "target": "button[sidebar-trigger]",
-       "duration": 26.322998892763575,
+       "duration": 26.26852289474713,
        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0.017
+     "largestShift": 0.035
     }
    },
    "remixcn": {
@@ -8161,11 +7720,11 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 68.54919383039872,
+       "duration": 83.92086890957877,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0.019,
+     "largestShift": 0.021,
      "edge": null,
      "focus": "button[sidebar-trigger] Toggle Sidebar"
     },
@@ -8425,7 +7984,7 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 68.49171830636874,
+       "duration": 93.38565553689641,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       },
       {
@@ -8443,7 +8002,7 @@
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0.111
+     "largestShift": 0.156
     }
    }
   },
@@ -8566,18 +8125,18 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 68.44107582251748,
+       "duration": 93.43916841572518,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0.042,
+     "largestShift": 0.046,
      "edge": null,
      "focus": "button[sidebar-trigger] Toggle Sidebar"
     },
     "triggerMoved": 256,
     "scroll": [
-     2204,
-     2204
+     2196,
+     2196
     ],
     "reopen": {
      "animations": [
@@ -8688,93 +8247,9 @@
       },
       {
        "kind": "CSSTransition",
-       "name": "width",
-       "target": "div[sidebar-gap]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "translate",
-       "target": "div[sidebar-container]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "visibility",
-       "target": "div[sidebar-inner]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "visibility",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "visibility",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "visibility",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "visibility",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "translate",
-       "target": "button[sidebar-rail]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[sidebar-trigger]",
-       "duration": 68.61347452785269,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[sidebar-trigger]",
-       "duration": 68.61347452785269,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "color",
-       "target": "button[sidebar-menu-button]",
-       "duration": 100,
+       "duration": 83.92377846549786,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       },
       {
@@ -9181,18 +8656,18 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 68.52276453429045,
+       "duration": 93.43874468456387,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0.046,
+     "largestShift": 0.055,
      "edge": null,
      "focus": "button[sidebar-trigger] Toggle Sidebar"
     },
     "triggerMoved": 208,
     "scroll": [
-     3059,
-     3059
+     3051,
+     3051
     ],
     "reopen": {
      "animations": [
@@ -9569,359 +9044,9 @@
       },
       {
        "kind": "CSSTransition",
-       "name": "width",
-       "target": "div[sidebar-gap]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "div[sidebar-container]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-left",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-right",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "margin-top",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "visibility",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-right",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "summary[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "summary[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "summary[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "margin-top",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "opacity",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "visibility",
-       "target": "div[sidebar-group-label]",
-       "duration": 200,
-       "easing": "linear"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-right",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-right",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-right",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-bottom",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-left",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-right",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "padding-top",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "width",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[sidebar-trigger]",
-       "duration": 68.5043695856614,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "button[sidebar-trigger]",
-       "duration": 68.5043695856614,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "background-color",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
-       "easing": "cubic-bezier(0, 0, 0.2, 1)"
-      },
-      {
-       "kind": "CSSTransition",
-       "name": "color",
-       "target": "a[sidebar-menu-button]",
-       "duration": 100,
+       "duration": 93.40904508366543,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       },
       {
@@ -9939,7 +9064,7 @@
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0.065
+     "largestShift": 0.153
     }
    }
   },
@@ -10122,14 +9247,14 @@
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0.043,
+     "largestShift": 0.045,
      "edge": null,
      "focus": "button[sidebar-trigger] Toggle Sidebar"
     },
     "triggerMoved": 0,
     "scroll": [
-     3874,
-     3874
+     3866,
+     3866
     ],
     "reopen": {
      "animations": [
@@ -10295,7 +9420,7 @@
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
-     "largestShift": 0.043
+     "largestShift": 0.045
     }
    }
   },
@@ -10390,7 +9515,7 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 83.97609282558999,
+       "duration": 83.90049280197293,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
@@ -10400,8 +9525,8 @@
     },
     "triggerMoved": 248,
     "scroll": [
-     4689,
-     4689
+     4681,
+     4681
     ],
     "reopen": {
      "animations": [
@@ -10484,9 +9609,65 @@
       },
       {
        "kind": "CSSTransition",
+       "name": "width",
+       "target": "div[sidebar-gap]",
+       "duration": 200,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "translate",
+       "target": "div[sidebar-container]",
+       "duration": 200,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "visibility",
+       "target": "div[sidebar-inner]",
+       "duration": 200,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "visibility",
+       "target": "div[sidebar-group-label]",
+       "duration": 200,
+       "easing": "linear"
+      },
+      {
+       "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 83.93977489518757,
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "background-color",
+       "target": "button[sidebar-trigger]",
+       "duration": 83.91359359338836,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "background-color",
+       "target": "button[sidebar-trigger]",
+       "duration": 83.91359359338836,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "background-color",
+       "target": "a[sidebar-menu-button]",
+       "duration": 100,
+       "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      {
+       "kind": "CSSTransition",
+       "name": "color",
+       "target": "a[sidebar-menu-button]",
+       "duration": 100,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       },
       {
@@ -10620,7 +9801,7 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 68.54115169677503,
+       "duration": 68.47215904519057,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
@@ -10630,8 +9811,8 @@
     },
     "triggerMoved": 320,
     "scroll": [
-     5544,
-     5544
+     5536,
+     5536
     ],
     "reopen": {
      "animations": [
@@ -10737,7 +9918,7 @@
        "kind": "CSSTransition",
        "name": "background-color",
        "target": "button[sidebar-trigger]",
-       "duration": 68.48366560662923,
+       "duration": 68.42840587193001,
        "easing": "cubic-bezier(0, 0, 0.2, 1)"
       }
      ],
