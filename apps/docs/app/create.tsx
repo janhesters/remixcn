@@ -1,7 +1,7 @@
 // The Create editor's pages (#263): the editor at `create/`, and a preview
 // page for each canvas its frame shows, at `create/preview/<name>/`: the style
-// sample, each component's and AI Elements pattern's live examples, and each
-// block. Every canvas renders the same preview entry, which takes the presets
+// sample, the default canvas of cards (#264), each component's and AI
+// Elements pattern's live examples, and each block. Every canvas renders the same preview entry, which takes the presets
 // the editor sends, so later canvases join the same way.
 import type { RemixNode } from 'remix/component'
 
@@ -10,6 +10,7 @@ import type { BlockPage } from './document.tsx'
 import { aiElementPages } from './content/ai-elements.tsx'
 import { componentPages } from './content/components.tsx'
 import type { DocsPage } from './page.ts'
+import { canvasName, DefaultCanvas } from './public/canvas-01.tsx'
 import type { CreateItem } from './public/create-state.ts'
 import { defaultItem } from './public/create-state.ts'
 import { href } from './site.ts'
@@ -43,9 +44,10 @@ function examplesCanvas(page: DocsPage, group: CreateItem['group']): CreateCanva
   }
 }
 
-/** Every canvas, the style sample first, then the components, the AI Elements patterns and the blocks, each in the site's order. */
+/** Every canvas, the style sample first, then the default canvas of cards, the components, the AI Elements patterns and the blocks, each in the site's order. */
 export async function createCanvases(): Promise<CreateCanvasPage[]> {
   let samplePath = `${createPath}preview/${defaultItem}/`
+  let canvasPath = `${createPath}preview/${canvasName}/`
   let blocks = await Promise.all(
     allBlocks.map(async (block): Promise<CreateCanvasPage> => {
       let module = await import(new URL(`../../../${block.files[0]!.path}`, import.meta.url).href)
@@ -70,6 +72,14 @@ export async function createCanvases(): Promise<CreateCanvasPage[]> {
       previewPath: samplePath,
       // The preview document renders the sample, which needs no server part.
       render: () => null,
+    },
+    {
+      name: canvasName,
+      title: 'Canvas 01',
+      group: 'Canvases',
+      preview: href(canvasPath),
+      previewPath: canvasPath,
+      render: () => <DefaultCanvas today={blockToday} />,
     },
     ...componentPages.map((page) => examplesCanvas(page, 'Components')),
     ...aiElementPages.map((page) => examplesCanvas(page, 'AI Elements')),

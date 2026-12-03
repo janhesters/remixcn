@@ -1,0 +1,777 @@
+// The first two columns of the Create editor's default canvas: the finance
+// and home cards of shadcn/ui's preview-02 block (MIT, Copyright (c) 2023
+// shadcn), at the commit SOURCES.md pins, built from RemixCN's components
+// with invented names and figures. A card keeps upstream's controls live,
+// such as its sliders, selects, switches and scenes, and its other buttons do
+// nothing, as upstream's do. Nothing leaves the page.
+import { css, on } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { Badge } from '../../../../registry/ui/badge.tsx'
+import { Button } from '../../../../registry/ui/button.tsx'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '../../../../registry/ui/card.tsx'
+import {
+  Bar,
+  BarChart,
+  ChartCenterLabel,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  Pie,
+  PieChart,
+  XAxis,
+} from '../../../../registry/ui/chart.tsx'
+import type { ChartConfig } from '../../../../registry/ui/chart.tsx'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '../../../../registry/ui/empty.tsx'
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+} from '../../../../registry/ui/field.tsx'
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from '../../../../registry/ui/item.tsx'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../../../registry/ui/select.tsx'
+import { Separator } from '../../../../registry/ui/separator.tsx'
+import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
+import { Spinner } from '../../../../registry/ui/spinner.tsx'
+import { Switch } from '../../../../registry/ui/switch.tsx'
+import { Textarea } from '../../../../registry/ui/textarea.tsx'
+import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
+import { PlusIcon, SunIcon, ThermometerIcon, TimerIcon, VolumeIcon } from './canvas-icons.tsx'
+import { barRadius, canvasStyles as s, DismissButton, space, SummaryRow, text } from './canvas-01-kit.tsx'
+import type { CanvasCardProps } from './canvas-01-kit.tsx'
+
+const styles = {
+  // The chart's plot keeps a 6rem minimum by default; these charts are as tall as upstream's.
+  chart: (height: string) => css({ aspectRatio: 'auto', width: '100%', height, '--chart-min-height': '0px' }),
+  tooltipWide: css({ minWidth: '10rem' }),
+  pairWide: css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: space(3),
+    width: '100%',
+    '@media (width >= 48rem)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+  }),
+  plan: css({ ...text('lg'), fontWeight: 600 }),
+  miniChart: css({
+    display: 'none',
+    aspectRatio: 'auto',
+    width: space(24),
+    height: space(8),
+    '--chart-min-height': '0px',
+    '@media (width >= 48rem)': { display: 'block' },
+  }),
+  miniAmount: css({
+    display: 'none',
+    ...text('sm'),
+    fontWeight: 600,
+    fontVariantNumeric: 'tabular-nums',
+    '@media (width >= 48rem)': { display: 'block' },
+  }),
+  // Upstream's item content may shrink to nothing, so the chart and the amount stay on its row.
+  holdingContent: css({ minWidth: 0, flexBasis: '0%' }),
+  emptyPadding: css({ padding: space(4) }),
+  flush: css({ padding: 0 }),
+  qrContent: css({ display: 'flex', justifyContent: 'center', paddingBlockStart: space(6) }),
+  qrFrame: css({
+    padding: space(4),
+    border: '1px solid var(--border)',
+    borderRadius: 'var(--radius-xl)',
+    backgroundColor: 'white',
+  }),
+  qr: css({ display: 'block', width: space(40), height: space(40), color: 'black' }),
+  relaxed: css({ marginBlockStart: space(3), ...text('sm'), lineHeight: 1.625 }),
+  figure: css({ ...text('2xl'), fontWeight: 600, fontVariantNumeric: 'tabular-nums' }),
+  notes: css({ minHeight: '6.25rem' }),
+  // Tailwind's text-5xl, which the theme has no token for.
+  balance: css({ fontSize: '3rem', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }),
+  pending: css({
+    width: space(2),
+    height: space(2),
+    borderRadius: '9999px',
+    backgroundColor: 'oklch(0.795 0.184 86.047)',
+  }),
+  separatorTight: css({ marginBlock: `calc(var(--spacing) * -4)` }),
+  donut: css({ marginInline: 'auto', aspectRatio: '1', maxHeight: '13.75rem' }),
+  facts: css({ flexDirection: 'column', gap: 0 }),
+  fact: css({
+    display: 'flex',
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingBlock: space(3),
+  }),
+  scenes: css({ flexWrap: 'wrap' }),
+  sliderRow: css({ flexDirection: 'row', alignItems: 'center', gap: space(3) }),
+  noShrink: css({ flexShrink: 0 }),
+  sliderSlot: css({ flex: '1 1 0', minWidth: 0 }),
+  visuallyHidden: css({
+    position: 'absolute',
+    width: '1px',
+    height: '1px',
+    overflow: 'hidden',
+    clipPath: 'inset(50%)',
+    whiteSpace: 'nowrap',
+  }),
+}
+
+const contributions = [
+  { month: 'Dec', amount: 800 },
+  { month: 'Jan', amount: 1100 },
+  { month: 'Feb', amount: 900 },
+  { month: 'Mar', amount: 1300 },
+  { month: 'Apr', amount: 750 },
+  { month: 'May', amount: 1400 },
+]
+
+const contributionConfig = { amount: { label: 'Contribution', color: 'var(--chart-2)' } } satisfies ChartConfig
+
+/** Six months of contributions in a bar chart, with the next one and the savings plan below. */
+export function ContributionHistory(handle: Handle<CanvasCardProps>) {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2} id="c01-contribution-title">
+          Contribution History
+        </CardTitle>
+        <CardDescription>Last 6 months of activity</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ChartContainer config={contributionConfig} mix={styles.chart('12.5rem')}>
+          <BarChart
+            data={contributions}
+            margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
+            aria-labelledby="c01-contribution-title"
+          >
+            <XAxis dataKey="month" tickLine={false} tickMargin={8} axisLine={false} />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel mix={styles.tooltipWide} />} />
+            <Bar dataKey="amount" radius={barRadius(handle.props.style, 6)} />
+          </BarChart>
+        </ChartContainer>
+      </CardContent>
+      <CardContent>
+        <div mix={styles.pairWide}>
+          {[
+            { label: 'Upcoming', value: 'May 25, 2024', note: '$1,000 scheduled' },
+            { label: 'Auto-Save Plan', value: 'Accelerated', note: 'Recurring weekly' },
+          ].map((fact) => (
+            <Item key={fact.label} variant="muted" mix={s.stacked}>
+              <ItemContent mix={s.gap1}>
+                <ItemDescription mix={s.overline}>{fact.label}</ItemDescription>
+                <span mix={[s.headingFont, styles.plan]}>{fact.value}</span>
+                <span mix={s.muted}>{fact.note}</span>
+              </ItemContent>
+            </Item>
+          ))}
+        </div>
+      </CardContent>
+      <CardFooter>
+        <Button mix={s.full}>View Full Report</Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+/** An empty catalog that asks for the first release. */
+export function EmptyDistributeTrack() {
+  return () => (
+    <Card>
+      <CardContent>
+        <Empty mix={styles.emptyPadding}>
+          <EmptyMedia variant="icon">
+            <PlusIcon />
+          </EmptyMedia>
+          <EmptyHeader>
+            <EmptyTitle level={2}>Distribute Track</EmptyTitle>
+            <EmptyDescription>
+              Upload your first master to start reaching listeners on every major streaming service.
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button>Create Release</Button>
+          </EmptyContent>
+        </Empty>
+      </CardContent>
+    </Card>
+  )
+}
+
+// A QR code of https://example.com/connect/jd-4829, a reserved fixture
+// domain, from qrencode at level M without a margin, as upstream's card
+// draws https://ledger.app/connect/jd-4829 with react-qr-code at level M.
+const qrCells = [
+  '11111110100011110010001111111',
+  '10000010110001110101001000001',
+  '10111010100101100010101011101',
+  '10111010011000111101101011101',
+  '10111010100001010011001011101',
+  '10000010001001100000101000001',
+  '11111110101010101010101111111',
+  '00000000000010100010100000000',
+  '10011111100001100101010010111',
+  '01100100101110111011010110110',
+  '00001110100100110100010010100',
+  '10100101001000111101101001001',
+  '11100111000111110000101100001',
+  '01011001110010010010101111111',
+  '10101010011110111111100110101',
+  '11010101001001101000001010101',
+  '01100111100010001001100101000',
+  '10111100001110011101100010110',
+  '11110110011101111101001111001',
+  '11011101010011001010010001100',
+  '11011111110011010110111111110',
+  '00000000100111011110100011000',
+  '11111110100111011001101011000',
+  '10000010111011000101100010010',
+  '10111010101011001001111111011',
+  '10111010110110110110000100001',
+  '10111010000100111111010110111',
+  '10000010011110100010010111101',
+  '11111110101001010001111010000',
+]
+
+/** The fixture link the QR code holds. */
+const qrValue = 'https://example.com/connect/jd-4829'
+
+const qrSize = qrCells.length
+const qrPath = qrCells
+  .flatMap((row, y) => [...row].map((cell, x) => (cell === '1' ? `M${x} ${y}h1v1h-1z` : '')))
+  .join('')
+
+/** A QR code that links a phone, with the steps to scan it. */
+export function QrConnect() {
+  return () => (
+    <Card>
+      <CardContent mix={styles.qrContent}>
+        <div mix={styles.qrFrame}>
+          <svg
+            viewBox={`0 0 ${qrSize} ${qrSize}`}
+            role="img"
+            aria-label={`QR code of ${qrValue}`}
+            shape-rendering="crispEdges"
+            data-canvas-qr={qrValue}
+            mix={styles.qr}
+          >
+            <rect width={qrSize} height={qrSize} fill="white" />
+            <path d={qrPath} fill="currentColor" />
+          </svg>
+        </div>
+      </CardContent>
+      <CardHeader mix={s.centered}>
+        <CardTitle level={2}>Scan to connect your mobile device</CardTitle>
+        <CardDescription>Open the companion mobile app and scan this code to link your device.</CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <Button variant="secondary" mix={s.full}>
+          Got it
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+const holdings = [
+  {
+    name: 'Northwind Dividend NWD',
+    shares: '450 Shares',
+    amount: '$1,842.10',
+    data: [
+      { q: 'Q1', value: 380 },
+      { q: 'Q2', value: 420 },
+      { q: 'Q3', value: 390 },
+      { q: 'Q4', value: 652 },
+    ],
+  },
+  {
+    name: 'Contoso 500 CFI',
+    shares: '112 Shares',
+    amount: '$928.40',
+    data: [
+      { q: 'Q1', value: 180 },
+      { q: 'Q2', value: 210 },
+      { q: 'Q3', value: 320 },
+      { q: 'Q4', value: 218 },
+    ],
+  },
+  {
+    name: 'Fabrikam FBK',
+    shares: '85 Shares',
+    amount: '$340.00',
+    data: [
+      { q: 'Q1', value: 60 },
+      { q: 'Q2', value: 70 },
+      { q: 'Q3', value: 120 },
+      { q: 'Q4', value: 90 },
+    ],
+  },
+  {
+    name: 'Harbor Realty',
+    shares: '320 Shares',
+    amount: '$1,139.50',
+    data: [
+      { q: 'Q1', value: 240 },
+      { q: 'Q2', value: 260 },
+      { q: 'Q3', value: 280 },
+      { q: 'Q4', value: 360 },
+    ],
+  },
+]
+
+const dividendConfig = { value: { label: 'Dividend', color: 'var(--chart-2)' } } satisfies ChartConfig
+
+/** Four holdings, each with its quarters in a small bar chart and its total, from 48rem wide. */
+export function DividendIncome(handle: Handle<CanvasCardProps>) {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>Q2 Dividend Income</CardTitle>
+        <CardDescription>Quarterly dividend payouts across your portfolio holdings.</CardDescription>
+        <CardAction>
+          <DismissButton label="Dismiss dividend income" />
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <ItemGroup>
+          {holdings.map((holding) => (
+            <Item key={holding.name} variant="muted">
+              <ItemContent mix={styles.holdingContent}>
+                <ItemTitle>{holding.name}</ItemTitle>
+                <ItemDescription>{holding.shares}</ItemDescription>
+              </ItemContent>
+              <ChartContainer config={dividendConfig} mix={styles.miniChart}>
+                <BarChart
+                  data={holding.data}
+                  margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+                  aria-label={`${holding.name} dividends by quarter`}
+                >
+                  <XAxis dataKey="q" hide />
+                  <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+                  <Bar dataKey="value" radius={barRadius(handle.props.style, 3)} />
+                </BarChart>
+              </ChartContainer>
+              <span mix={styles.miniAmount}>{holding.amount}</span>
+            </Item>
+          ))}
+        </ItemGroup>
+      </CardContent>
+    </Card>
+  )
+}
+
+/** A short article with a link that stays on the page. */
+export function IndexInvesting() {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>Dollar-Cost Averaging</CardTitle>
+        <CardDescription>A strategy for building wealth over time.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <CardDescription mix={styles.relaxed}>
+          <a href="#" mix={s.link}>
+            Over time
+          </a>
+          , this smooths out the average cost of your investments. When prices drop, your fixed amount buys more shares.
+          When prices rise, you buy fewer. The result is a lower average cost per share compared to lump-sum investing
+          during volatile periods.
+        </CardDescription>
+      </CardContent>
+    </Card>
+  )
+}
+
+/** A loading state: a spinner and what it waits for. */
+export function SyncingState() {
+  return () => (
+    <Card>
+      <CardContent mix={styles.flush}>
+        <Empty mix={styles.emptyPadding}>
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <Spinner />
+            </EmptyMedia>
+            <EmptyTitle level={2}>Syncing your accounts</EmptyTitle>
+            <EmptyDescription>
+              We're pulling in your latest transactions. This usually takes a few seconds.
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button variant="outline">Cancel</Button>
+          </EmptyContent>
+        </Empty>
+      </CardContent>
+    </Card>
+  )
+}
+
+const currencies = [
+  { label: 'USD — United States Dollar', value: 'usd' },
+  { label: 'EUR — Euro', value: 'eur' },
+  { label: 'GBP — British Pound', value: 'gbp' },
+  { label: 'JPY — Japanese Yen', value: 'jpy' },
+]
+
+/** A Select of the currencies, as the payout and preference cards offer them. */
+function CurrencySelect(handle: Handle<{ id: string }>) {
+  return () => (
+    <Select items={currencies} defaultValue="usd">
+      <SelectTrigger id={handle.props.id} mix={s.full}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          {currencies.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  )
+}
+
+/** A currency, a minimum payout on a slider whose amount follows it, and notes. */
+export function PayoutThreshold(handle: Handle) {
+  let amount = 2500
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>Payout Threshold</CardTitle>
+        <CardDescription>Set the minimum balance required before a payout is triggered.</CardDescription>
+        <CardAction>
+          <DismissButton label="Dismiss payout threshold" />
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <FieldGroup>
+          <Field>
+            <FieldLabel for="c01-preferred-currency">Preferred Currency</FieldLabel>
+            <CurrencySelect id="c01-preferred-currency" />
+          </Field>
+          <Field>
+            <div mix={s.baseline}>
+              <FieldLabel for="c01-min-payout">Minimum Payout Amount</FieldLabel>
+              <span data-canvas-payout="" mix={styles.figure}>
+                ${amount.toFixed(2)}
+              </span>
+            </div>
+            <SliderRoot
+              id="c01-min-payout"
+              value={amount}
+              min={50}
+              max={10000}
+              step={50}
+              format={{ style: 'currency', currency: 'USD' }}
+              locale="en-US"
+              mix={onSliderChange((event) => {
+                amount = event.values[0] ?? amount
+                void handle.update()
+              })}
+            />
+            <div mix={s.spread}>
+              <FieldDescription>$50 (MIN)</FieldDescription>
+              <FieldDescription>$10,000 (MAX)</FieldDescription>
+            </div>
+          </Field>
+          <Field>
+            <FieldLabel for="c01-payout-notes">Notes</FieldLabel>
+            <Textarea
+              id="c01-payout-notes"
+              placeholder="Add any notes for this payout configuration..."
+              mix={styles.notes}
+            />
+          </Field>
+        </FieldGroup>
+      </CardContent>
+      <CardFooter>
+        <Button mix={s.full}>Save Threshold</Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+/** A balance that waits for a bank: every figure is zero until payouts are set up. */
+export function ClaimableBalance() {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardDescription>Claimable Balance</CardDescription>
+        <CardTitle level={2} mix={styles.balance}>
+          $0.00
+        </CardTitle>
+        <Badge variant="outline">
+          <span aria-hidden="true" mix={styles.pending} />
+          Pending Setup
+        </Badge>
+      </CardHeader>
+      <CardContent mix={s.fillDown}>
+        <Item variant="muted" mix={s.stacked}>
+          <ItemContent mix={s.gap3}>
+            <SummaryRow label="Net Royalties" value="$0.00" />
+            <SummaryRow label="Processing Fee" value="-$0.00" />
+            <Separator decorative />
+            <SummaryRow label="Total Ready to Claim" value="$0.00 USD" strong />
+          </ItemContent>
+        </Item>
+      </CardContent>
+      <CardFooter>
+        <CardDescription>
+          Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the
+          15th of each month.
+        </CardDescription>
+      </CardFooter>
+    </Card>
+  )
+}
+
+/** A default currency and two switches, both on, between separators. */
+export function Preferences(handle: Handle<CanvasCardProps>) {
+  return () => {
+    let separated = handle.props.style !== 'sera'
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle level={2}>Preferences</CardTitle>
+          <CardDescription>Manage your account settings and notifications.</CardDescription>
+          <CardAction>
+            <DismissButton label="Dismiss preferences" />
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <FieldGroup>
+            <Field>
+              <FieldLabel for="c01-default-currency">Default Currency</FieldLabel>
+              <CurrencySelect id="c01-default-currency" />
+            </Field>
+            {separated ? <FieldSeparator mix={styles.separatorTight} /> : null}
+            <Field orientation="horizontal">
+              <FieldContent>
+                <FieldLabel for="c01-public-statistics">Public Statistics</FieldLabel>
+                <FieldDescription>Allow others to see your total stream count and listening activity</FieldDescription>
+              </FieldContent>
+              <Switch id="c01-public-statistics" defaultChecked />
+            </Field>
+            {separated ? <FieldSeparator mix={styles.separatorTight} /> : null}
+            <Field orientation="horizontal">
+              <FieldContent>
+                <FieldLabel for="c01-email-notifications">Email Notifications</FieldLabel>
+                <FieldDescription>Monthly royalty reports and distribution updates</FieldDescription>
+              </FieldContent>
+              <Switch id="c01-email-notifications" defaultChecked />
+            </Field>
+          </FieldGroup>
+        </CardContent>
+        <CardFooter>
+          <Button variant="outline">Reset</Button>
+          <Button mix={s.pushEnd}>Save Preferences</Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+}
+
+const savings = [
+  { name: 'saved', value: 24000, fill: 'var(--color-saved)' },
+  { name: 'remaining', value: 6000, fill: 'var(--color-remaining)' },
+]
+
+const savingsConfig = {
+  saved: { label: 'Saved', color: 'var(--chart-2)' },
+  remaining: { label: 'Remaining', color: 'var(--chart-1)' },
+} satisfies ChartConfig
+
+/** A donut of saved against remaining, from twelve o'clock clockwise, with the total in its center. */
+export function SavingsProgress() {
+  return () => (
+    <Card>
+      <CardContent>
+        <ChartContainer config={savingsConfig} mix={styles.donut}>
+          <PieChart aria-label="Savings progress: $24,000 saved of $30,000">
+            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+            <Pie
+              data={savings}
+              dataKey="value"
+              nameKey="name"
+              innerRadius={70}
+              outerRadius={95}
+              strokeWidth={0}
+              startAngle={90}
+              endAngle={-270}
+            />
+            <ChartCenterLabel value="$24,000" caption="80% of $30,000" />
+          </PieChart>
+        </ChartContainer>
+      </CardContent>
+      <CardFooter mix={styles.facts}>
+        <div mix={styles.fact}>
+          <span mix={s.muted}>Projected Finish</span>
+          <span mix={s.strong}>October 2024</span>
+        </div>
+        <Separator decorative />
+        <div mix={styles.fact}>
+          <span mix={s.muted}>Monthly Average</span>
+          <span mix={s.strong}>$1,250</span>
+        </div>
+        <Separator decorative />
+        <div mix={styles.fact}>
+          <span mix={s.muted}>Top Contributor</span>
+          <span mix={s.strong}>Auto-Transfer</span>
+        </div>
+      </CardFooter>
+    </Card>
+  )
+}
+
+type Scene = 'cooking' | 'dining' | 'nightlight' | 'focus'
+type Light = 'brightness' | 'colorTemp' | 'volume' | 'fade'
+
+/** Each scene's levels, as upstream's card sets them. */
+const scenes: Record<Scene, Record<Light, number>> = {
+  cooking: { brightness: 90, colorTemp: 70, volume: 30, fade: 0 },
+  dining: { brightness: 50, colorTemp: 40, volume: 20, fade: 60 },
+  nightlight: { brightness: 15, colorTemp: 20, volume: 0, fade: 80 },
+  focus: { brightness: 100, colorTemp: 85, volume: 0, fade: 0 },
+}
+
+const sceneLabels: Record<Scene, string> = {
+  cooking: 'Cooking',
+  dining: 'Dining',
+  nightlight: 'Nightlight',
+  focus: 'Focus',
+}
+
+const lights: { key: Light; title: string; icon: typeof SunIcon }[] = [
+  { key: 'brightness', title: 'Brightness', icon: SunIcon },
+  { key: 'colorTemp', title: 'Color Temp', icon: ThermometerIcon },
+  { key: 'volume', title: 'Volume', icon: VolumeIcon },
+  { key: 'fade', title: 'Fade', icon: TimerIcon },
+]
+
+/**
+ * A lamp: its switch turns every control on or off, a scene sets all four
+ * levels, and each slider moves its own level.
+ */
+export function KitchenIsland(handle: Handle) {
+  let enabled = true
+  let scene: Scene = 'cooking'
+  let levels: Record<Light, number> = { ...scenes.cooking }
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>Kitchen Island</CardTitle>
+        <CardDescription>Color Ambient</CardDescription>
+        <CardAction>
+          <Switch
+            aria-label="Kitchen Island lights"
+            checked={enabled}
+            mix={on('change', (event) => {
+              enabled = (event.currentTarget as HTMLInputElement).checked
+              void handle.update()
+            })}
+          />
+        </CardAction>
+      </CardHeader>
+      <CardContent mix={s.column}>
+        <div mix={s.column2}>
+          <span id="c01-scenes" mix={styles.visuallyHidden}>
+            Scenes
+          </span>
+          <ToggleGroup
+            aria-labelledby="c01-scenes"
+            value={[scene]}
+            variant="outline"
+            spacing={1}
+            mix={[
+              styles.scenes,
+              on(toggleGroupChangeType, (event) => {
+                let next = event.value[0] as Scene | undefined
+                // A scene stays chosen: pressing it again keeps it, as upstream's card does.
+                if (!next) {
+                  event.preventDefault()
+                  return
+                }
+                scene = next
+                levels = { ...scenes[next] }
+                void handle.update()
+              }),
+            ]}
+          >
+            {(Object.keys(sceneLabels) as Scene[]).map((value) => (
+              <ToggleGroupItem key={value} value={value} disabled={!enabled}>
+                {sceneLabels[value]}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
+        <ItemGroup>
+          {lights.map((light) => {
+            let LightIcon = light.icon
+            return (
+              <Item key={light.key} size="sm" variant="outline">
+                <ItemMedia variant="icon">
+                  <LightIcon />
+                </ItemMedia>
+                <ItemContent mix={styles.sliderRow}>
+                  <ItemTitle id={`c01-light-${light.key}`} mix={styles.noShrink}>
+                    {light.title}
+                  </ItemTitle>
+                </ItemContent>
+                <ItemActions mix={styles.sliderSlot}>
+                  <SliderRoot
+                    aria-labelledby={`c01-light-${light.key}`}
+                    value={levels[light.key]}
+                    max={100}
+                    disabled={!enabled}
+                    mix={[
+                      s.full,
+                      onSliderChange((event) => {
+                        levels = { ...levels, [light.key]: event.values[0] ?? levels[light.key] }
+                        void handle.update()
+                      }),
+                    ]}
+                  />
+                </ItemActions>
+              </Item>
+            )
+          })}
+        </ItemGroup>
+      </CardContent>
+    </Card>
+  )
+}

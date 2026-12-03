@@ -34,7 +34,8 @@
 // Markdown file as the browser shows it. The Create editor on a wide and a
 // narrow screen in both themes, its introduction, a picker previewing a
 // choice, a picker opened by touch on a phone, the item search, Open Preset
-// refusing a code, the reset's confirmation, a component canvas and a block
+// refusing a code, the reset's confirmation, Canvas 01 in the editor on both
+// screens in both themes and alone at its grid's width, a component canvas and a block
 // canvas, and the editor at 320px with text at 200%. The installation guide's setup,
 // Dialog's Installation and its Manual panel with a file open show on both
 // screens in both themes, and Dialog's without JavaScript. It builds the site
@@ -393,6 +394,39 @@ const createShots: Shot[] = [
     height: 800,
     colorScheme: 'light',
     prepare: startEditor,
+  },
+  ...(['light', 'dark'] as const).flatMap((colorScheme): Shot[] => [
+    {
+      name: `create-canvas-01-desktop-${colorScheme}`,
+      path: `${create}?item=preview-02`,
+      width: desktop,
+      height: 800,
+      colorScheme,
+      prepare: startEditor,
+    },
+    {
+      name: `create-canvas-01-narrow-${colorScheme}`,
+      path: `${create}?item=preview-02`,
+      width: narrow,
+      height: 800,
+      colorScheme,
+      prepare: startEditor,
+    },
+  ]),
+  // The whole canvas alone, as wide as its grid: the default style in light, Lyra's square bars and narrower grid in dark.
+  {
+    name: 'create-canvas-01-wide-light',
+    path: href('create/preview/preview-02/'),
+    width: 3100,
+    colorScheme: 'light',
+    fullPage: true,
+  },
+  {
+    name: 'create-canvas-01-wide-lyra-dark',
+    path: `${href('create/preview/preview-02/')}?preset=buFywLo`,
+    width: 3100,
+    colorScheme: 'dark',
+    fullPage: true,
   },
   {
     name: 'create-canvas-block-desktop-dark',

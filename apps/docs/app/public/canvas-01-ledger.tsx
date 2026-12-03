@@ -1,0 +1,569 @@
+// The wide third column of the Create editor's default canvas: the savings,
+// transactions, navigation, questions, payments, door and holdings cards of
+// shadcn/ui's preview-02 block (MIT, Copyright (c) 2023 shadcn), at the commit
+// SOURCES.md pins, built from RemixCN's components with invented names and
+// figures. Menus, tabs, the accordion and the toggles run; links stay on the
+// page through the canvas's guard.
+import { css } from 'remix/component'
+
+import { EllipsisIcon, SearchIcon } from '../../../../registry/lib/icons.tsx'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../../../registry/ui/accordion.tsx'
+import { Badge } from '../../../../registry/ui/badge.tsx'
+import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '../../../../registry/ui/card.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../../../../registry/ui/dropdown-menu.tsx'
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '../../../../registry/ui/field.tsx'
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemFooter,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from '../../../../registry/ui/item.tsx'
+import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
+import { Progress } from '../../../../registry/ui/progress.tsx'
+import { Table, TableBody, TableCell, TableRow } from '../../../../registry/ui/table.tsx'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
+import { ToggleGroup, ToggleGroupItem } from '../../../../registry/ui/toggle-group.tsx'
+import {
+  CarIcon,
+  CoffeeIcon,
+  DashboardIcon,
+  FileChartIcon,
+  GaugeIcon,
+  MessageSquareIcon,
+  RefreshIcon,
+  ShoppingCartIcon,
+  TvIcon,
+} from './canvas-icons.tsx'
+import {
+  BankIcon,
+  BellIcon,
+  BookIcon,
+  BrushIcon,
+  CalendarIcon,
+  CardIcon,
+  FileIcon,
+  LockIcon,
+  PieIcon,
+  PulseIcon,
+  QuestionIcon,
+  RepeatIcon,
+  ShieldIcon,
+  TargetIcon,
+  TransferIcon,
+  TrendIcon,
+  UserIcon,
+  WalletIcon,
+} from './showcase-cards.tsx'
+import { NavCard, PaymentsCard } from './showcase.tsx'
+import type { NavSection, PaymentAction } from './showcase.tsx'
+import { canvasStyles as s, space, SummaryRow, text } from './canvas-01-kit.tsx'
+
+const styles = {
+  pairStretch: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--gap)' }),
+  figure: css({ ...text('3xl'), fontWeight: 600, fontVariantNumeric: 'tabular-nums' }),
+  growContent: css({ display: 'flex', flex: '1 1 auto', flexDirection: 'column', gap: space(3) }),
+  grow: css({ flex: '1 1 auto' }),
+  tileCell: css({ width: space(10) }),
+  menuCell: css({ width: space(8) }),
+  tile: css({
+    display: 'flex',
+    width: space(10),
+    height: space(10),
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 'var(--radius-lg)',
+    backgroundColor: 'var(--muted)',
+    '& svg': { width: '1rem', height: '1rem', flexShrink: 0 },
+  }),
+  merchant: css({ display: 'flex', flexDirection: 'column' }),
+  merchantName: css({ fontWeight: 500 }),
+  when: css({ ...text('sm'), color: 'var(--muted-foreground)' }),
+  end: css({ textAlign: 'end' }),
+  income: css({ color: 'light-dark(oklch(0.508 0.118 165.612), oklch(0.765 0.177 163.223))' }),
+  // A rule of their own, not the shared width: 100% another card renders first, so they come after the tabs' own rules.
+  fullTabs: css({ display: 'flex', width: '100%' }),
+  tab: css({ flex: '1 1 0', minWidth: 0 }),
+  navPair: css({
+    display: 'grid',
+    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+    alignItems: 'start',
+    gap: space(6),
+  }),
+  locked: css({
+    display: 'flex',
+    alignItems: 'center',
+    gap: space(1.5),
+    ...text('sm'),
+    color: 'var(--muted-foreground)',
+    '& svg': { width: '1rem', height: '1rem' },
+  }),
+  camera: css({
+    position: 'relative',
+    display: 'flex',
+    aspectRatio: '16 / 9',
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    borderRadius: 'var(--radius-lg)',
+    backgroundColor: 'var(--muted)',
+    backgroundImage:
+      'repeating-linear-gradient(45deg, transparent, transparent 10px, var(--border) 10px, var(--border) 11px)',
+  }),
+  live: css({ position: 'absolute', insetBlockStart: space(2), insetInlineEnd: space(2) }),
+  toolbar: css({ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space(3) }),
+  search: css({ maxWidth: '24rem' }),
+  ticker: css({
+    display: 'flex',
+    width: space(12),
+    height: space(12),
+    alignItems: 'center',
+    justifyContent: 'center',
+    border: '1px solid var(--border)',
+    borderRadius: 'var(--radius-lg)',
+    ...text('sm'),
+    fontWeight: 600,
+  }),
+  holdingNote: css({ ...text('xs'), letterSpacing: '0.05em', textTransform: 'uppercase' }),
+  holdingEnd: css({ display: 'flex', flexShrink: 0, alignItems: 'center', gap: space(6) }),
+  value: css({ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: space(0.5) }),
+  valueLabel: css({
+    ...text('xs'),
+    letterSpacing: '0.05em',
+    textTransform: 'uppercase',
+    color: 'var(--muted-foreground)',
+  }),
+  valueFigure: css({ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }),
+}
+
+const targets = [
+  { name: 'Retirement', goal: '$420,000', value: 65, saved: '$273,000' },
+  { name: 'Real Estate', goal: '$85,000', value: 32, saved: '$27,200' },
+]
+
+/** Two cards side by side: the year's savings goals, and an order form for an investment. */
+export function SavingsTargets() {
+  return () => (
+    <div data-canvas-pair="" mix={styles.pairStretch}>
+      <Card>
+        <CardHeader>
+          <CardTitle level={2}>Savings Targets</CardTitle>
+          <CardDescription>Active milestones for 2024</CardDescription>
+          <CardAction>
+            <Button variant="outline" size="sm">
+              New Goal
+            </Button>
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <ItemGroup mix={s.gap3}>
+            {targets.map((target) => (
+              <Item key={target.name} variant="muted" mix={s.stacked}>
+                <ItemContent mix={s.gap3}>
+                  <ItemDescription mix={[s.headingFont, s.overline]}>{target.name}</ItemDescription>
+                  <span mix={styles.figure}>{target.goal}</span>
+                  <Progress value={target.value} aria-label={`${target.name} savings progress`} />
+                </ItemContent>
+                <ItemFooter>
+                  <span mix={s.muted}>{target.value}% achieved</span>
+                  <span mix={s.amount}>{target.saved}</span>
+                </ItemFooter>
+              </Item>
+            ))}
+          </ItemGroup>
+        </CardContent>
+        <CardFooter>
+          <CardDescription mix={s.centered}>You have not met your targets for this year.</CardDescription>
+        </CardFooter>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle level={2}>Buy Investment</CardTitle>
+        </CardHeader>
+        <CardContent mix={styles.growContent}>
+          <FieldGroup mix={styles.grow}>
+            <Field>
+              <FieldLabel for="c01-invest-amount">Amount to Invest</FieldLabel>
+              <InputGroup>
+                <InputGroupAddon>
+                  <InputGroupText>$</InputGroupText>
+                </InputGroupAddon>
+                <InputGroupInput id="c01-invest-amount" defaultValue="1,000.00" autocomplete="off" />
+              </InputGroup>
+            </Field>
+            <Field>
+              <FieldLabel for="c01-invest-type">Order Type</FieldLabel>
+              <NativeSelect id="c01-invest-type" defaultValue="market">
+                <NativeSelectOption value="market">Market Order</NativeSelectOption>
+                <NativeSelectOption value="limit">Limit Order</NativeSelectOption>
+                <NativeSelectOption value="stop">Stop Order</NativeSelectOption>
+              </NativeSelect>
+              <FieldDescription>Market orders execute at the current price.</FieldDescription>
+            </Field>
+            <div mix={s.column2}>
+              <SummaryRow label="Estimated Shares" value="1.95" strong />
+              <SummaryRow label="Buying Power" value="$12,450.00" strong />
+            </div>
+          </FieldGroup>
+        </CardContent>
+        <CardFooter mix={[s.footerStack, s.gap3]}>
+          <Button mix={s.full}>Review Order</Button>
+          <CardDescription mix={s.centered}>
+            Trades are typically executed within minutes during market hours.
+          </CardDescription>
+        </CardFooter>
+      </Card>
+    </div>
+  )
+}
+
+const transactions = [
+  { name: 'Corner Coffee Co.', category: 'Food & Drink', when: 'Today, 10:24 AM', amount: '-$6.50', icon: CoffeeIcon },
+  { name: 'Green Basket Market', category: 'Groceries', when: 'Yesterday', amount: '-$142.30', icon: ShoppingCartIcon },
+  { name: 'Client Payout', category: 'Income', when: 'Oct 12', amount: '+$4,200.00', icon: WalletIcon, income: true },
+  { name: 'Metro Rides', category: 'Transport', when: 'Oct 11', amount: '-$24.10', icon: CarIcon },
+  { name: 'Streaming Subscription', category: 'Entertainment', when: 'Oct 10', amount: '-$19.99', icon: TvIcon },
+]
+
+/** Five transactions in a table, each with a menu of what to do with it. */
+export function RecentTransactions() {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2} id="c01-transactions-title">
+          Recent Transactions
+        </CardTitle>
+        <CardDescription>Your latest account activity.</CardDescription>
+        <CardAction>
+          <Button variant="outline" size="sm">
+            View All
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <Table aria-labelledby="c01-transactions-title">
+          <TableBody>
+            {transactions.map((row) => {
+              let RowIcon = row.icon
+              return (
+                <TableRow key={row.name}>
+                  <TableCell mix={styles.tileCell}>
+                    <div mix={styles.tile}>
+                      <RowIcon />
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <div mix={styles.merchant}>
+                      <span mix={styles.merchantName}>{row.name}</span>
+                      <span mix={s.muted}>{row.category}</span>
+                    </div>
+                  </TableCell>
+                  <TableCell mix={styles.when}>{row.when}</TableCell>
+                  <TableCell mix={styles.end}>
+                    <span mix={[s.strong, row.income ? styles.income : undefined]}>{row.amount}</span>
+                  </TableCell>
+                  <TableCell mix={styles.menuCell}>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger
+                        aria-label={`Actions for ${row.name}`}
+                        mix={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                      >
+                        <EllipsisIcon />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem>View details</DropdownMenuItem>
+                        <DropdownMenuItem>Add note</DropdownMenuItem>
+                        <DropdownMenuItem>Categorize</DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem>Dispute</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
+  )
+}
+
+const navCards: NavSection[][] = [
+  [
+    {
+      label: 'Overview',
+      current: 'Dashboard',
+      items: [
+        { title: 'Dashboard', icon: DashboardIcon },
+        { title: 'Transactions', icon: TransferIcon },
+        { title: 'Investments', icon: TrendIcon },
+        { title: 'Accounts', icon: BankIcon },
+        { title: 'Spending', icon: PieIcon },
+      ],
+    },
+    {
+      label: 'Planning',
+      items: [
+        { title: 'Goals', icon: TargetIcon },
+        { title: 'Budget', icon: WalletIcon },
+        { title: 'Reports', icon: FileChartIcon },
+        { title: 'Documents', icon: FileIcon },
+      ],
+    },
+  ],
+  [
+    {
+      label: 'Account',
+      current: 'Billing',
+      items: [
+        { title: 'Profile', icon: UserIcon },
+        { title: 'Billing', icon: CardIcon },
+        { title: 'Notifications', icon: BellIcon },
+        { title: 'Security', icon: ShieldIcon },
+        { title: 'Appearance', icon: BrushIcon },
+      ],
+    },
+    {
+      label: 'Support',
+      items: [
+        { title: 'Help Center', icon: QuestionIcon },
+        { title: 'Contact Us', icon: MessageSquareIcon },
+        { title: 'Documentation', icon: BookIcon },
+        { title: 'Status', icon: PulseIcon },
+      ],
+    },
+  ],
+]
+
+/** Two of the gallery's sidebar cards side by side, each with two groups between a separator. */
+export function SidebarNav() {
+  return () => (
+    <div mix={styles.navPair}>
+      {navCards.map((sections, index) => (
+        <NavCard key={sections[0]!.label} id={`c01-nav-${index}`} sections={sections} />
+      ))}
+    </div>
+  )
+}
+
+type Question = { q: string; a: string }
+
+const questionTabs: { value: string; label: string; questions: Question[] }[] = [
+  {
+    value: 'general',
+    label: 'General',
+    questions: [
+      {
+        q: 'How secure is my financial data?',
+        a: 'We use bank-level AES-256 encryption, SOC 2 Type II certified infrastructure, and never store your credentials. All connections use read-only access tokens.',
+      },
+      {
+        q: 'How do I connect my bank or investment accounts?',
+        a: 'Go to Settings > Linked Accounts and search for your institution. We support over 12,000 banks and brokerages through our data partners.',
+      },
+      {
+        q: 'Can I export my data for tax purposes?',
+        a: 'Yes. Navigate to Reports > Tax Export to download a CSV or PDF summary of your transactions, dividends, and capital gains for any tax year.',
+      },
+    ],
+  },
+  {
+    value: 'billing',
+    label: 'Billing',
+    questions: [
+      {
+        q: 'What is the difference between Basic and Pro pricing tiers?',
+        a: 'Basic includes budgeting, goal tracking, and up to 3 linked accounts. Pro adds unlimited accounts, dividend tracking, portfolio analysis, and priority support.',
+      },
+      {
+        q: 'How do I cancel my subscription?',
+        a: 'Go to Settings > Billing > Manage Plan and click Cancel. Your access continues until the end of your current billing period.',
+      },
+      {
+        q: 'Do you offer a free trial?',
+        a: 'Yes. All new accounts start with a 14-day Pro trial. No credit card required.',
+      },
+    ],
+  },
+  {
+    value: 'goals',
+    label: 'Goals',
+    questions: [
+      {
+        q: 'How do I set up a custom financial goal?',
+        a: "Click New Goal from the Savings Targets card. Choose a category, set a target amount and date, and we'll calculate the monthly contribution needed.",
+      },
+      {
+        q: 'Can I track multiple goals at once?',
+        a: 'Yes. Pro accounts can track unlimited goals. Basic accounts support up to 3 active goals.',
+      },
+      {
+        q: 'How are monthly contributions calculated?',
+        a: 'We divide the remaining amount by the number of months until your target date, adjusted for your current savings rate and any auto-transfer schedules.',
+      },
+    ],
+  },
+]
+
+/** Three tabs of questions, each an accordion whose first answer starts open. */
+export function Faq() {
+  return () => (
+    <Card>
+      <CardContent>
+        <Tabs defaultValue="general">
+          <TabsList mix={styles.fullTabs}>
+            {questionTabs.map((tab) => (
+              <TabsTrigger key={tab.value} value={tab.value} mix={styles.tab}>
+                {tab.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {questionTabs.map((tab) => (
+            <TabsContent key={tab.value} value={tab.value}>
+              <Accordion defaultValue={['0']} headingLevel={3}>
+                {tab.questions.map((item, index) => (
+                  <AccordionItem key={item.q} value={String(index)}>
+                    <AccordionTrigger>{item.q}</AccordionTrigger>
+                    <AccordionContent>{item.a}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </TabsContent>
+          ))}
+        </Tabs>
+      </CardContent>
+      <CardFooter>
+        <Button variant="outline" mix={s.full}>
+          Contact Support
+        </Button>
+        <Button variant="link" mix={s.full}>
+          Learn More
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+const paymentActions: PaymentAction[] = [
+  { title: 'Change transfer limit', description: 'Adjust how much you can send from your balance.', icon: GaugeIcon },
+  { title: 'Scheduled transfers', description: 'Set up a transfer to send at a later date.', icon: CalendarIcon },
+  { title: 'Direct Debits', description: 'Set up and manage regular payments.', icon: RepeatIcon },
+  { title: 'Recurring card payments', description: 'Manage your repeated card transactions.', icon: RefreshIcon },
+]
+
+/** The gallery's payments card with upstream's four actions, whose Home stays on the page. */
+export function Payments() {
+  return () => <PaymentsCard home="#" actions={paymentActions} />
+}
+
+/** A door lock's state and a striped camera placeholder marked Live. */
+export function FrontDoor() {
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle level={2}>Front Door</CardTitle>
+        <CardDescription>Smart Lock Pro</CardDescription>
+        <CardAction>
+          <div mix={styles.locked}>
+            Locked
+            <LockIcon />
+          </div>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <div role="img" aria-label="Front door camera" mix={styles.camera}>
+          <Badge variant="destructive" mix={styles.live}>
+            Live
+          </Badge>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+const catalog = [
+  {
+    ticker: 'NWX',
+    name: 'Northwind Total Market ETF',
+    type: 'ETF',
+    added: 'Jan 2021',
+    shares: '112',
+    value: '$48,230.40',
+  },
+  {
+    ticker: 'NWD',
+    name: 'Northwind Dividend Growth',
+    type: 'ETF',
+    added: 'Mar 2022',
+    shares: '450',
+    value: '$26,033.79',
+  },
+  { ticker: 'FBK', name: 'Fabrikam Inc.', type: 'Stock', added: 'Nov 2020', shares: '85', value: '$18,488.90' },
+  { ticker: 'HRB', name: 'Harbor Realty Trust', type: 'REIT', added: 'Jun 2023', shares: '320', value: '$15,136.59' },
+]
+
+/** A search field and a filter over four holdings. Both stay as they are, as upstream's card does. */
+export function ReleaseCatalog() {
+  return () => (
+    <Card aria-label="Holdings">
+      <CardHeader>
+        <div mix={styles.toolbar}>
+          <InputGroup mix={styles.search}>
+            <InputGroupAddon>
+              <SearchIcon />
+            </InputGroupAddon>
+            <InputGroupInput aria-label="Search holdings" placeholder="Search holdings or tickers..." />
+          </InputGroup>
+          <ToggleGroup aria-label="Holding type" defaultValue={['etfs']} variant="outline" spacing={1}>
+            <ToggleGroupItem value="stocks">Stocks</ToggleGroupItem>
+            <ToggleGroupItem value="etfs">ETFs</ToggleGroupItem>
+            <ToggleGroupItem value="reits">REITs</ToggleGroupItem>
+          </ToggleGroup>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <ItemGroup>
+          {catalog.map((holding) => (
+            <Item key={holding.ticker} variant="muted">
+              <ItemMedia>
+                <div mix={styles.ticker}>{holding.ticker}</div>
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle>{holding.name}</ItemTitle>
+                <ItemDescription mix={styles.holdingNote}>
+                  {holding.shares} Shares · {holding.added}
+                </ItemDescription>
+              </ItemContent>
+              <div mix={styles.holdingEnd}>
+                <Badge variant="outline">{holding.type}</Badge>
+                <div mix={styles.value}>
+                  <span mix={styles.valueLabel}>Value</span>
+                  <span mix={styles.valueFigure}>{holding.value}</span>
+                </div>
+              </div>
+            </Item>
+          ))}
+        </ItemGroup>
+      </CardContent>
+    </Card>
+  )
+}
