@@ -12,6 +12,7 @@ import {
   dataTableChangeType,
   DataTableControlled,
   DataTableDemo,
+  DataTableRtl,
   DataTableServer,
   defaultDataTableState,
   paymentColumns,
@@ -114,8 +115,8 @@ function fakeClipboard(t: TestContext) {
   }
 }
 
-async function openActions(container: HTMLElement, email: string) {
-  let trigger = container.querySelector<HTMLButtonElement>(`button[aria-label="Actions for ${email}"]`)!
+async function openActions(container: HTMLElement, email: string, prefix = 'Actions for') {
+  let trigger = container.querySelector<HTMLButtonElement>(`button[aria-label="${prefix} ${email}"]`)!
   trigger.focus()
   trigger.click()
   await frames()
@@ -530,6 +531,43 @@ describe('Data Table in the browser', () => {
     assert.equal(text(container, 'data-table-action'), 'Showing payment 5kma53ae.')
     assert.equal(isOpen(content), false)
     assert.equal(document.activeElement, trigger)
+  })
+
+  it('gives each Arabic row its actions in Arabic, opened from the keyboard and closed with Escape', async (t) => {
+    let { container } = mount(t, <DataTableRtl />)
+    await frames()
+    let triggers = [...container.querySelectorAll<HTMLButtonElement>('tbody button[aria-haspopup]')]
+    assert.deepEqual(
+      triggers.map((trigger) => trigger.getAttribute('aria-label')),
+      payments.map((payment) => `إجراءات ${payment.email}`),
+    )
+
+    let trigger = triggers[0]
+    assert.equal(trigger.disabled, false)
+    trigger.focus()
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }))
+    await frames()
+    let content = menuOf(trigger)
+    assert.ok(isOpen(content))
+    assert.equal(content.querySelector('[role="group"] > div')?.textContent, 'الإجراءات')
+    assert.deepEqual(
+      [...content.querySelectorAll('[role="menuitem"]')].map((item) => item.textContent?.trim()),
+      ['نسخ معرف الدفع', 'عرض العميل', 'عرض تفاصيل الدفع'],
+    )
+    assert.equal(document.activeElement, menuItem(content, 'نسخ معرف الدفع'))
+
+    document.activeElement!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+    )
+    await frames()
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+
+    await openActions(container, payments[1].email, 'إجراءات')
+    menuItem(menuOf(triggers[1]), 'عرض العميل').click()
+    await frames()
+    assert.equal(text(container, 'data-table-action'), `عرض العميل ${payments[1].email}.`)
+    assert.equal(document.activeElement, triggers[1])
   })
 
   for (let [name, Example] of [

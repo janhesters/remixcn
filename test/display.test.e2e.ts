@@ -490,7 +490,13 @@ describe('Display and feedback styles', () => {
           leadMargin: lead.marginBlockStart,
           leadSize: lead.fontSize,
           leadColor: lead.color,
-          mutedColor: style(article.querySelector(':scope > p:last-child')).color,
+          mutedColor: (() => {
+            let probe = article.appendChild(document.createElement('span'))
+            probe.style.color = 'var(--muted-foreground)'
+            let color = getComputedStyle(probe).color
+            probe.remove()
+            return color
+          })(),
           paragraphMargin: style(article.querySelector('h2 + p')).marginBlockStart,
         }
       })

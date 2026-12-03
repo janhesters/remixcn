@@ -2,7 +2,7 @@
 
 A Table with a text filter, sortable headers, a checkbox per row, the rows per page and page links, in plain TypeScript. There is no TanStack Table: the state is a small object, the logic is a set of pure functions you can test and reuse, and the `DataTable` part renders them with the registry's own components. You copy the recipe and change it.
 
-- Source: `registry/examples/data-table.tsx`, a recipe. Needs `registry/ui/table.tsx`, `badge.tsx`, `button.tsx`, `checkbox.tsx`, `input.tsx`, `label.tsx`, `native-select.tsx`, `pagination.tsx` and `spinner.tsx`, and `registry/lib/theme.css`, `styles.ts` and `icons.tsx`.
+- Source: `registry/examples/data-table.tsx`, a recipe. Needs `registry/ui/table.tsx`, `button.tsx`, `checkbox.tsx`, `input.tsx`, `label.tsx`, `native-select.tsx`, `pagination.tsx` and `spinner.tsx`, and `registry/lib/theme.css`, `styles.ts` and `icons.tsx`.
 - Run the examples with `bun run table-examples`.
 - Upstream: shadcn/ui's [Data Table docs](https://ui.shadcn.com/docs/components/base/data-table) and their [source](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/components/base/data-table.mdx), which build on `@tanstack/react-table`.
 
@@ -83,6 +83,7 @@ export const Invoices = clientEntry(import.meta.url, function Invoices(handle: H
 | `locale` | `string` | `'en-US'` | The locale text sorts and matches in |
 | `labels` | `Partial<DataTableLabels>` | English | Every text the table writes, for another language |
 | `columnsMenu` | `boolean` | `false` | Adds the Columns menu, which shows and hides the hideable columns |
+| `columnsMenuWidth` | `'8rem' \| '10rem' \| '11rem'` | `'11rem'` | The Columns menu's least width: 11rem as shadcn's demo, 8rem as its RTL example |
 | `toolbar` | `RemixNode` | | Controls of yours after the filter and the Columns menu |
 | `mix` | `MixValue<HTMLDivElement>` | | Mixins for the root, such as `on(dataTableChangeType, …)` |
 
@@ -124,9 +125,9 @@ Also exported: `DataTableProps`, `DataTableValue`, `DataTableSort`, `DataTableSo
 | `DataTableDemo` | shadcn's payments: an email filter, the Columns menu, a sortable email column, an amount, selection, row actions and pages. Copy payment ID writes to the clipboard and says whether the browser allowed it; the other actions say what they would show. Takes `rows` and `defaultState` |
 | `DataTableControlled` | The same payments with every part of the state in the example's hands. It shows the state, removes a payment from its row actions or the selected rows the filter shows, and restores them; focus moves on when Remove or Restore turns itself off |
 | `DataTableServer` | Server results from a made-up server that answers each change after a wait: loading, the page from the server, the count of selected rows that match, late answers dropped, and an error when the filter is "fail" |
-| `PaymentActions`, `paymentActionsColumn`, `PaymentAction`, `PaymentActionResult` | shadcn's row actions: a ghost button with an ellipsis, named by the payment's email, and a menu with a labeled group, a separator, and actions bound to the payment's id. Copy payment ID writes the id to the clipboard and closes the menu only once the browser confirms. When it refuses, the menu stays open with focus on Copy, an error right after it says so and describes it, and `onAction` gets `'denied'`. The error sits in the menu because the page outside an open menu is inert (C-3522). A menu owns only its choices, so the error takes no role: the group around Copy is an assertive live region that announces it. Both payment examples use it |
+| `PaymentActions`, `paymentActionsColumn`, `PaymentAction`, `PaymentActionResult`, `PaymentActionLabels`, `defaultPaymentActionLabels` | shadcn's row actions: a ghost button with an ellipsis, named by the payment's email, and a menu with a labeled group, a separator, and actions bound to the payment's id. Copy payment ID writes the id to the clipboard and closes the menu only once the browser confirms. When it refuses, the menu stays open with focus on Copy, an error right after it says so and describes it, and `onAction` gets `'denied'`. `labels` replaces its words, as the Arabic example does, and `width` its least width: 11rem, as shadcn's demo, or 10rem, as its RTL example. The error sits in the menu because the page outside an open menu is inert (C-3522). A menu owns only its choices, so the error takes no role: the group around Copy is an assertive live region that announces it. The payment examples use it |
 | `DataTableStates` | The loading, error and empty states |
-| `DataTableRtl` | The payments in Arabic, right to left |
+| `DataTableRtl` | The payments in Arabic, right to left, with the Columns menu and each row's actions in Arabic, as shadcn's RTL example |
 | `Payment`, `payments`, `paymentColumns`, `queryPayments` | The invented payments, their columns, and the query the made-up server answers |
 
 ## Source and behavior map
@@ -134,7 +135,7 @@ Also exported: `DataTableProps`, `DataTableValue`, `DataTableSort`, `DataTableSo
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | `useReactTable` from `@tanstack/react-table` | `dataTableModel` and the `with…` functions | Plain TypeScript; no table library |
-| `ColumnDef` with `accessorKey`, `header`, `cell` | `DataTableColumn` with `value`, `header`, `cell` | `header` is text, so it names the sort button |
+| `ColumnDef` with `accessorKey`, `header`, `cell` | `DataTableColumn` with `value`, `header`, `cell` | `header` is text, so it names the sort button. The status shows as plain text, as in shadcn's demo |
 | `getSortedRowModel`, `SortingState` | `sortDataTableRows`, `state.sort` | One column at a time; stable, with empty values last |
 | `getFilteredRowModel`, `ColumnFiltersState` | `filterDataTableRows`, `state.filters` | Text filters by column |
 | `getPaginationRowModel`, `table.previousPage()`, `nextPage()` | `state.page`, `state.pageSize`, Previous and Next links | Real links, so pages work without JavaScript |
@@ -142,7 +143,7 @@ Also exported: `DataTableProps`, `DataTableValue`, `DataTableSort`, `DataTableSo
 | `table.getIsAllPageRowsSelected()`, `getIsSomePageRowsSelected()` | `dataTablePageSelection`, the page's checkbox | Selects only the current page; mixed while some rows are |
 | "N of M row(s) selected." | Same, and how many selected rows the filter hides | |
 | `manualPagination`, `manualSorting`, `manualFiltering` | `rowCount` and `status` | The table never fetches |
-| The sort button with `ArrowUpDown` | A ghost Button with `aria-sort` on its header | The icon shows the direction |
+| The sort button with `ArrowUpDown` | A ghost Button with `aria-sort` on its header | RemixCN's own up-and-down arrow until the column is sorted, then an arrow that shows the direction. Amount sorts too |
 | The rows-per-page Select | A NativeSelect with a Label | Works before the script runs and in forms |
 | `VisibilityState` | `state.hiddenColumns`, `withDataTableColumnVisible`, `hideable` | |
 | The Columns menu of `DropdownMenuCheckboxItem`s | `columnsMenu` | Offers only hideable columns, reads the live state, and stays open between toggles |

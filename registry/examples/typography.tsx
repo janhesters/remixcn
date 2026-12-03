@@ -54,7 +54,7 @@ export const typography = {
     marginInline: `${space(6)} 0`,
     padding: 0,
     listStyleType: 'disc',
-    '& > li:not(:first-child)': { marginBlockStart: space(2) },
+    '& > li': { marginBlockStart: space(2) },
   }),
   inlineCode: css({
     position: 'relative',
@@ -65,6 +65,8 @@ export const typography = {
     fontFamily: 'var(--font-mono)',
     ...text('sm'),
     fontWeight: 600,
+    // A long name, such as a package path, breaks at 320px with text at 200% rather than widen the page.
+    overflowWrap: 'anywhere',
   }),
   // A wide table scrolls sideways inside this region instead of the page.
   // Give it tabindex="0", role="region" and a name, so a keyboard can scroll it.
@@ -88,27 +90,28 @@ export const typography = {
 // typography.lead and typography.p first renders on the page.
 const articleLead = css({ ...lead, '&:not(:first-child)': { marginBlockStart: space(6) } })
 
+const centered = css({ textAlign: 'center' })
+
 export function TypographyH1() {
-  return () => <h1 mix={typography.h1}>Billing that gets out of the way</h1>
+  return () => <h1 mix={[typography.h1, centered]}>Taxing Laughter: The Joke Tax Chronicles</h1>
 }
 
 export function TypographyH2() {
-  return () => <h2 mix={typography.h2}>Payment terms</h2>
+  return () => <h2 mix={typography.h2}>The People of the Kingdom</h2>
 }
 
 export function TypographyH3() {
-  return () => <h3 mix={typography.h3}>Late fees</h3>
+  return () => <h3 mix={typography.h3}>The Joke Tax</h3>
 }
 
 export function TypographyH4() {
-  return () => <h4 mix={typography.h4}>Partial payments</h4>
+  return () => <h4 mix={typography.h4}>People stopped telling jokes</h4>
 }
 
 export function TypographyP() {
   return () => (
     <p mix={typography.p}>
-      Every invoice starts as a draft. Once you send it, Acme Labs gets an email with a link to pay, and you see the
-      moment they open it.
+      The king, seeing how much happier his subjects were, realized the error of his ways and repealed the joke tax.
     </p>
   )
 }
@@ -116,7 +119,7 @@ export function TypographyP() {
 export function TypographyBlockquote() {
   return () => (
     <blockquote mix={typography.blockquote}>
-      “We stopped chasing payments the week we switched. Reminders go out on their own now.”
+      "After all," he said, "everyone enjoys a good joke, so it's only fair that they should pay for the privilege."
     </blockquote>
   )
 }
@@ -124,75 +127,76 @@ export function TypographyBlockquote() {
 export function TypographyList() {
   return () => (
     <ul mix={typography.list}>
-      <li>First reminder: 3 days after the due date</li>
-      <li>Second reminder: 10 days after the due date</li>
-      <li>Final notice: 30 days after the due date</li>
+      <li>1st level of puns: 5 gold coins</li>
+      <li>2nd level of jokes: 10 gold coins</li>
+      <li>3rd level of one-liners : 20 gold coins</li>
     </ul>
   )
 }
 
 export function TypographyInlineCode() {
-  return () => (
-    <p mix={typography.p}>
-      Numbers follow the pattern <code mix={typography.inlineCode}>INV-YYYY-0001</code>.
-    </p>
-  )
+  return () => <code mix={typography.inlineCode}>remix/component</code>
 }
 
 export function TypographyLead() {
-  return () => <p mix={typography.lead}>Send invoices, collect payments and follow up, without leaving your inbox.</p>
+  return () => (
+    <p mix={typography.lead}>A modal dialog that interrupts the user with important content and expects a response.</p>
+  )
 }
 
 export function TypographyLarge() {
-  return () => <div mix={typography.large}>Mark this invoice as paid?</div>
+  return () => <div mix={typography.large}>Are you absolutely sure?</div>
 }
 
 export function TypographySmall() {
-  return () => <small mix={typography.small}>Billing email</small>
+  return () => <small mix={typography.small}>Email address</small>
 }
 
 export function TypographyMuted() {
-  return () => <p mix={typography.muted}>We send receipts to this address.</p>
+  return () => <p mix={typography.muted}>Enter your email address.</p>
 }
 
-const fees = [
-  { days: 'Up to 14 days', fee: 'None', share: '62%' },
-  { days: '15 to 30 days', fee: '€15.00', share: '27%' },
-  { days: 'More than 30 days', fee: '€40.00', share: '11%' },
-]
+interface TreasuryText {
+  name: string
+  treasury: string
+  happiness: string
+  rows: Array<[string, string]>
+}
 
-/** A table with a caption, column headers and numbers aligned to the end, in a region that scrolls on a narrow screen. */
-export function TypographyTable(handle: Handle) {
+const treasury: TreasuryText = {
+  name: "The king's treasury and his people's happiness",
+  treasury: "King's Treasury",
+  happiness: "People's happiness",
+  rows: [
+    ['Empty', 'Overflowing'],
+    ['Modest', 'Satisfied'],
+    ['Full', 'Ecstatic'],
+  ],
+}
+
+// A wide table scrolls in its own region, named for screen readers, which the keyboard can reach.
+function TreasuryTable(handle: Handle<{ text: TreasuryText }>) {
   return () => {
-    let caption = `${handle.id}-caption`
-
+    let { text } = handle.props
     return (
-      <div role="region" aria-labelledby={caption} tabIndex={0} mix={typography.tableRegion}>
-        <table mix={typography.table}>
-          <caption id={caption}>Late fees by days overdue</caption>
+      <div role="region" aria-label={text.name} tabIndex={0} mix={typography.tableRegion}>
+        {/* shadcn's table has no caption, so the table carries the name too, for readers who move by table. */}
+        <table aria-label={text.name} mix={typography.table}>
           <thead>
             <tr mix={typography.tr}>
               <th scope="col" mix={typography.th}>
-                Days overdue
+                {text.treasury}
               </th>
-              <th scope="col" data-align="end" mix={typography.th}>
-                Late fee
-              </th>
-              <th scope="col" data-align="end" mix={typography.th}>
-                Share of invoices
+              <th scope="col" mix={typography.th}>
+                {text.happiness}
               </th>
             </tr>
           </thead>
           <tbody>
-            {fees.map((row) => (
-              <tr key={row.days} mix={typography.tr}>
-                <td mix={typography.td}>{row.days}</td>
-                <td data-align="end" mix={typography.td}>
-                  {row.fee}
-                </td>
-                <td data-align="end" mix={typography.td}>
-                  {row.share}
-                </td>
+            {text.rows.map(([king, people]) => (
+              <tr key={king} mix={typography.tr}>
+                <td mix={typography.td}>{king}</td>
+                <td mix={typography.td}>{people}</td>
               </tr>
             ))}
           </tbody>
@@ -202,37 +206,148 @@ export function TypographyTable(handle: Handle) {
   }
 }
 
-/** A page of long-form text that uses every style. */
+/** A table with column headers, in a region that scrolls on a narrow screen. */
+export function TypographyTable() {
+  return () => <TreasuryTable text={treasury} />
+}
+
+interface ArticleText {
+  title: string
+  lead: string
+  plan: string
+  thought: string
+  link: string
+  taxJokes: string
+  quote: string
+  jokeTax: string
+  notAmused: string
+  levels: [string, string, string]
+  stopped: string
+  revolt: string
+  sneaking: string
+  discovered: string
+  rebellion: string
+  uplifted: string
+  treasury: TreasuryText
+  realized: string
+  moral: string
+}
+
+const english: ArticleText = {
+  title: 'Taxing Laughter: The Joke Tax Chronicles',
+  lead: 'Once upon a time, in a far-off land, there was a very lazy king who spent all day lounging on his throne. One day, his advisors came to him with a problem: the kingdom was running out of money.',
+  plan: "The King's Plan",
+  thought: 'The king thought long and hard, and finally came up with',
+  link: 'a brilliant plan',
+  taxJokes: ': he would tax the jokes in the kingdom.',
+  quote:
+    '"After all," he said, "everyone enjoys a good joke, so it\'s only fair that they should pay for the privilege."',
+  jokeTax: 'The Joke Tax',
+  notAmused: "The king's subjects were not amused. They grumbled and complained, but the king was firm:",
+  levels: [
+    '1st level of puns: 5 gold coins',
+    '2nd level of jokes: 10 gold coins',
+    '3rd level of one-liners : 20 gold coins',
+  ],
+  stopped:
+    "As a result, people stopped telling jokes, and the kingdom fell into a gloom. But there was one person who refused to let the king's foolishness get him down: a court jester named Jokester.",
+  revolt: "Jokester's Revolt",
+  sneaking:
+    "Jokester began sneaking into the castle in the middle of the night and leaving jokes all over the place: under the king's pillow, in his soup, even in the royal toilet. The king was furious, but he couldn't seem to stop Jokester.",
+  discovered:
+    "And then, one day, the people of the kingdom discovered that the jokes left by Jokester were so funny that they couldn't help but laugh. And once they started laughing, they couldn't stop.",
+  rebellion: "The People's Rebellion",
+  uplifted:
+    'The people of the kingdom, feeling uplifted by the laughter, started to tell jokes and puns again, and soon the entire kingdom was in on the joke.',
+  treasury,
+  realized:
+    'The king, seeing how much happier his subjects were, realized the error of his ways and repealed the joke tax. Jokester was declared a hero, and the kingdom lived happily ever after.',
+  moral: 'The moral of the story is: never underestimate the power of a good laugh and always be careful of bad ideas.',
+}
+
+const arabic: ArticleText = {
+  title: 'فرض الضرائب على الضحك: سجلات ضريبة النكتة',
+  lead: 'في قديم الزمان، في أرض بعيدة، كان هناك ملك كسول جداً يقضي يومه كله مستلقياً على عرشه. في أحد الأيام، جاءه مستشاروه بمشكلة: المملكة كانت تنفد من المال.',
+  plan: 'خطة الملك',
+  thought: 'فكر الملك طويلاً وبجد، وأخيراً توصل إلى',
+  link: 'خطة عبقرية',
+  taxJokes: ': سيفرض ضريبة على النكات في المملكة.',
+  quote: '"في النهاية،" قال، "الجميع يستمتع بنكتة جيدة، لذا من العدل أن يدفعوا مقابل هذا الامتياز."',
+  jokeTax: 'ضريبة النكتة',
+  notAmused: 'لم يكن رعايا الملك سعداء. تذمروا واشتكوا، لكن الملك كان حازماً:',
+  levels: [
+    'المستوى الأول من التورية: 5 قطع ذهبية',
+    'المستوى الثاني من النكات: 10 قطع ذهبية',
+    'المستوى الثالث من النكات القصيرة: 20 قطعة ذهبية',
+  ],
+  stopped:
+    'نتيجة لذلك، توقف الناس عن رواية النكات، وغرقت المملكة في الكآبة. لكن كان هناك شخص واحد رفض أن تحبطه حماقة الملك: مهرج البلاط المسمى المازح.',
+  revolt: 'ثورة المازح',
+  sneaking:
+    'بدأ المازح يتسلل إلى القلعة في منتصف الليل ويترك النكات في كل مكان: تحت وسادة الملك، في حسائه، حتى في المرحاض الملكي. كان الملك غاضباً، لكنه لم يستطع إيقاف المازح.',
+  discovered:
+    'وبعد ذلك، في يوم من الأيام، اكتشف سكان المملكة أن النكات التي تركها المازح كانت مضحكة جداً لدرجة أنهم لم يستطيعوا منع أنفسهم من الضحك. وبمجرد أن بدأوا بالضحك، لم يستطيعوا التوقف.',
+  rebellion: 'ثورة الشعب',
+  uplifted:
+    'شعر سكان المملكة بالبهجة من الضحك، وبدأوا في رواية النكات والتورية مرة أخرى، وسرعان ما أصبحت المملكة بأكملها جزءاً من النكتة.',
+  treasury: {
+    name: 'خزينة الملك وسعادة شعبه',
+    treasury: 'خزينة الملك',
+    happiness: 'سعادة الشعب',
+    rows: [
+      ['فارغة', 'فائضة'],
+      ['متواضعة', 'راضٍ'],
+      ['ممتلئة', 'منتشٍ'],
+    ],
+  },
+  realized:
+    'الملك، عندما رأى مدى سعادة رعاياه، أدرك خطأ طرقه وألغى ضريبة النكتة. أُعلن المازح بطلاً، وعاشت المملكة في سعادة دائمة.',
+  moral: 'مغزى القصة هو: لا تستهن أبداً بقوة الضحك الجيد وكن دائماً حذراً من الأفكار السيئة.',
+}
+
+function Article(handle: Handle<{ text: ArticleText; dir?: 'rtl'; lang?: string }>) {
+  return () => {
+    let { text: t, dir, lang } = handle.props
+    return (
+      <article dir={dir} lang={lang}>
+        <h1 mix={typography.h1}>{t.title}</h1>
+        <p mix={articleLead}>{t.lead}</p>
+        <h2 mix={typography.h2}>{t.plan}</h2>
+        <p mix={typography.p}>
+          {t.thought}{' '}
+          <a href="#" mix={typography.link}>
+            {t.link}
+          </a>
+          {t.taxJokes}
+        </p>
+        <blockquote mix={typography.blockquote}>{t.quote}</blockquote>
+        <h3 mix={typography.h3}>{t.jokeTax}</h3>
+        <p mix={typography.p}>{t.notAmused}</p>
+        <ul mix={typography.list}>
+          {t.levels.map((level) => (
+            <li key={level}>{level}</li>
+          ))}
+        </ul>
+        <p mix={typography.p}>{t.stopped}</p>
+        <h3 mix={typography.h3}>{t.revolt}</h3>
+        <p mix={typography.p}>{t.sneaking}</p>
+        <p mix={typography.p}>{t.discovered}</p>
+        <h3 mix={typography.h3}>{t.rebellion}</h3>
+        <p mix={typography.p}>{t.uplifted}</p>
+        <TreasuryTable text={t.treasury} />
+        <p mix={typography.p}>{t.realized}</p>
+        <p mix={typography.p}>{t.moral}</p>
+      </article>
+    )
+  }
+}
+
+/** A page of long-form text that uses the heading, paragraph, link, quote, list and table styles. */
 export function TypographyDemo() {
-  return () => (
-    <article>
-      <h1 mix={typography.h1}>Getting paid on time</h1>
-      <p mix={articleLead}>
-        A short guide to invoices, reminders and late fees, for teams that would rather do the work than chase it.
-      </p>
-      <h2 mix={typography.h2}>Sending an invoice</h2>
-      <p mix={typography.p}>
-        Every invoice starts as a draft. When you send it, the customer gets{' '}
-        <a href="#payment-link" mix={typography.link}>
-          a link to pay
-        </a>{' '}
-        and you see the moment they open it. Numbers follow the pattern{' '}
-        <code mix={typography.inlineCode}>INV-YYYY-0001</code>.
-      </p>
-      <blockquote mix={typography.blockquote}>
-        “We stopped chasing payments the week we switched. Reminders go out on their own now.”
-      </blockquote>
-      <h3 mix={typography.h3}>Reminders</h3>
-      <p mix={typography.p}>Reminders go out on a schedule you set once:</p>
-      <ul mix={typography.list}>
-        <li>First reminder: 3 days after the due date</li>
-        <li>Second reminder: 10 days after the due date</li>
-        <li>Final notice: 30 days after the due date</li>
-      </ul>
-      <h3 mix={typography.h3}>Late fees</h3>
-      <p mix={typography.p}>A late fee joins the invoice when the final notice goes out.</p>
-      <TypographyTable />
-      <p mix={typography.muted}>Fees are examples. Check what your contracts allow.</p>
-    </article>
-  )
+  return () => <Article text={english} />
+}
+
+/** The same page in Arabic, right to left: the quote's border and the list's indent move to the right. */
+export function TypographyRtl() {
+  return () => <Article text={arabic} dir="rtl" lang="ar" />
 }

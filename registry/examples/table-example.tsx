@@ -36,14 +36,30 @@ const compactInput = css({ width: '5rem', minHeight: 'calc(var(--spacing) * 8)' 
 const compactSelect = css({ width: '10rem' })
 
 const invoices = [
-  { invoice: 'INV001', status: 'Paid', method: 'Credit card', amount: '$250.00' },
+  { invoice: 'INV001', status: 'Paid', method: 'Credit Card', amount: '$250.00' },
   { invoice: 'INV002', status: 'Pending', method: 'PayPal', amount: '$150.00' },
-  { invoice: 'INV003', status: 'Unpaid', method: 'Bank transfer', amount: '$350.00' },
-  { invoice: 'INV004', status: 'Paid', method: 'Credit card', amount: '$450.00' },
+  { invoice: 'INV003', status: 'Unpaid', method: 'Bank Transfer', amount: '$350.00' },
+  { invoice: 'INV004', status: 'Paid', method: 'Credit Card', amount: '$450.00' },
   { invoice: 'INV005', status: 'Paid', method: 'PayPal', amount: '$550.00' },
-  { invoice: 'INV006', status: 'Pending', method: 'Bank transfer', amount: '$200.00' },
-  { invoice: 'INV007', status: 'Unpaid', method: 'Credit card', amount: '$300.00' },
+  { invoice: 'INV006', status: 'Pending', method: 'Bank Transfer', amount: '$200.00' },
+  { invoice: 'INV007', status: 'Unpaid', method: 'Credit Card', amount: '$300.00' },
 ]
+
+type Invoice = (typeof invoices)[number]
+
+// shadcn's demos print $2,500.00 under every list of invoices. These totals add up.
+function InvoiceFooter(handle: Handle<{ total: string }>) {
+  return () => (
+    <TableFooter>
+      <TableRow>
+        <TableHead scope="row" colSpan={3}>
+          Total
+        </TableHead>
+        <TableCell mix={numeric}>{handle.props.total}</TableCell>
+      </TableRow>
+    </TableFooter>
+  )
+}
 
 function InvoiceHeader() {
   return () => (
@@ -62,10 +78,10 @@ function InvoiceHeader() {
   )
 }
 
-function InvoiceRows() {
+function InvoiceRows(handle: Handle<{ rows: readonly Invoice[] }>) {
   return () => (
     <TableBody>
-      {invoices.map((invoice) => (
+      {handle.props.rows.map((invoice) => (
         <TableRow key={invoice.invoice}>
           <TableHead scope="row" mix={[strong, firstColumn]}>
             {invoice.invoice}
@@ -80,9 +96,10 @@ function InvoiceRows() {
 }
 
 /**
- * Invoices with a caption below them, as on shadcn's Table page. In a narrow
- * column the four columns may not fit, so the container that may scroll is a
- * region named by the caption, with a tab stop, and keyboard users can scroll it.
+ * Seven invoices with their total in the footer and a caption below them, as
+ * on shadcn's Table page. In a narrow column the four columns may not fit, so
+ * the container that may scroll is a region named by the caption, with a tab
+ * stop, and keyboard users can scroll it.
  */
 export function TableDemo(handle: Handle) {
   return () => {
@@ -91,13 +108,16 @@ export function TableDemo(handle: Handle) {
       <Table containerProps={{ role: 'region', 'aria-labelledby': caption, tabIndex: 0 }}>
         <TableCaption id={caption}>A list of your recent invoices.</TableCaption>
         <InvoiceHeader />
-        <InvoiceRows />
+        <InvoiceRows rows={invoices} />
+        <InvoiceFooter total="$2,250.00" />
       </Table>
     )
   }
 }
 
-/** The invoices with a total in the footer, in a region that may scroll as in `TableDemo`. */
+const firstThree = invoices.slice(0, 3)
+
+/** The first three invoices with their total in the footer, in a region that may scroll as in `TableDemo`. */
 export function TableWithFooter(handle: Handle) {
   return () => {
     let caption = `${handle.id}-caption`
@@ -105,15 +125,8 @@ export function TableWithFooter(handle: Handle) {
       <Table containerProps={{ role: 'region', 'aria-labelledby': caption, tabIndex: 0 }}>
         <TableCaption id={caption}>A list of your recent invoices.</TableCaption>
         <InvoiceHeader />
-        <InvoiceRows />
-        <TableFooter>
-          <TableRow>
-            <TableHead scope="row" colSpan={3}>
-              Total
-            </TableHead>
-            <TableCell mix={numeric}>$2,250.00</TableCell>
-          </TableRow>
-        </TableFooter>
+        <InvoiceRows rows={firstThree} />
+        <InvoiceFooter total="$750.00" />
       </Table>
     )
   }
@@ -495,45 +508,59 @@ export function TableScrolling(handle: Handle) {
   }
 }
 
-/** The invoices in Arabic, right to left: the columns and the end alignment follow the text direction. */
-export function TableRtl() {
-  return () => (
-    <Table containerProps={{ dir: 'rtl', lang: 'ar' }}>
-      <TableCaption>قائمة بفواتيرك الأخيرة.</TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead scope="col">الفاتورة</TableHead>
-          <TableHead scope="col">الحالة</TableHead>
-          <TableHead scope="col">طريقة الدفع</TableHead>
-          <TableHead scope="col" mix={endAligned}>
-            المبلغ
-          </TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {[
-          ['INV001', 'مدفوعة', 'بطاقة ائتمان', '$250.00'],
-          ['INV002', 'معلقة', 'PayPal', '$150.00'],
-          ['INV003', 'غير مدفوعة', 'تحويل بنكي', '$350.00'],
-        ].map(([invoice, status, method, amount]) => (
-          <TableRow key={invoice}>
-            <TableHead scope="row" mix={strong}>
-              {invoice}
+const arabic: Record<string, string> = {
+  Paid: 'مدفوع',
+  Pending: 'قيد الانتظار',
+  Unpaid: 'غير مدفوع',
+  'Credit Card': 'بطاقة ائتمانية',
+  PayPal: 'PayPal',
+  'Bank Transfer': 'تحويل بنكي',
+}
+
+/**
+ * The invoices in Arabic, right to left: the columns and the end alignment
+ * follow the text direction. Arabic words run wide, so the table may scroll
+ * in its region, which its caption names and the keyboard can reach.
+ */
+export function TableRtl(handle: Handle) {
+  return () => {
+    let caption = `${handle.id}-caption`
+    return (
+      <Table containerProps={{ dir: 'rtl', lang: 'ar', role: 'region', 'aria-labelledby': caption, tabIndex: 0 }}>
+        <TableCaption id={caption}>قائمة بفواتيرك الأخيرة.</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead scope="col" mix={firstColumn}>
+              الفاتورة
             </TableHead>
-            <TableCell>{status}</TableCell>
-            <TableCell>{method}</TableCell>
-            <TableCell mix={numeric}>{amount}</TableCell>
+            <TableHead scope="col">الحالة</TableHead>
+            <TableHead scope="col">الطريقة</TableHead>
+            <TableHead scope="col" mix={endAligned}>
+              المبلغ
+            </TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-      <TableFooter>
-        <TableRow>
-          <TableHead scope="row" colSpan={3}>
-            المجموع
-          </TableHead>
-          <TableCell mix={numeric}>$750.00</TableCell>
-        </TableRow>
-      </TableFooter>
-    </Table>
-  )
+        </TableHeader>
+        <TableBody>
+          {invoices.map((invoice) => (
+            <TableRow key={invoice.invoice}>
+              <TableHead scope="row" mix={[strong, firstColumn]}>
+                {invoice.invoice}
+              </TableHead>
+              <TableCell>{arabic[invoice.status]}</TableCell>
+              <TableCell>{arabic[invoice.method]}</TableCell>
+              <TableCell mix={numeric}>{invoice.amount}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+        <TableFooter>
+          <TableRow>
+            <TableHead scope="row" colSpan={3}>
+              المجموع
+            </TableHead>
+            <TableCell mix={numeric}>$2,250.00</TableCell>
+          </TableRow>
+        </TableFooter>
+      </Table>
+    )
+  }
 }

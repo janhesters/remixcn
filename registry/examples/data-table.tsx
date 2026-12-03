@@ -8,8 +8,6 @@ import type { Handle, MixValue, RemixNode } from 'remix/component'
 import { ArrowDownIcon, ChevronDownIcon, CircleAlertIcon, EllipsisIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Badge } from '#remixcn/ui/badge.tsx'
-import type { BadgeVariant } from '#remixcn/ui/badge.tsx'
 import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import {
@@ -487,6 +485,8 @@ export interface DataTableProps<Row> {
   labels?: Partial<DataTableLabels>
   /** Adds a Columns menu to the toolbar that shows and hides each column you didn't mark `hideable: false`. */
   columnsMenu?: boolean
+  /** The Columns menu's least width. Defaults to `'11rem'`, as shadcn's demo. */
+  columnsMenuWidth?: '8rem' | '10rem' | '11rem'
   /** Controls of your own for the toolbar, after the filter and the Columns menu. */
   toolbar?: RemixNode
   /** Mixins for the root, such as `on(dataTableChangeType, …)`. */
@@ -557,6 +557,11 @@ const styles = {
   }),
 }
 
+// shadcn's demo gives both menus `w-44`, its right-to-left example the row menu `w-40` and the Columns menu
+// the menu's own `min-w-32`. A minimum keeps longer labels whole, and never more than the window has.
+const menuWidthOf = (width: string) => css({ minWidth: `min(${width}, var(--available-width, calc(100% - 10px)))` })
+const menuWidths = { '8rem': menuWidthOf('8rem'), '10rem': menuWidthOf('10rem'), '11rem': menuWidthOf('11rem') }
+
 function ArrowUpIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
@@ -565,10 +570,11 @@ function ArrowUpIcon(handle: Handle<IconProps>) {
   )
 }
 
-function ChevronsUpDownIcon(handle: Handle<IconProps>) {
+// An arrow up beside an arrow down: the column isn't sorted yet.
+function ArrowUpDownIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="m7 15 5 5 5-5M7 9l5-5 5 5" />
+      <path d="M7.5 19.5v-15M3.5 8.5l4-4 4 4M16.5 4.5v15M12.5 15.5l4 4 4-4" />
     </Icon>
   )
 }
@@ -659,6 +665,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
       pageHref = (page: number) => `?page=${page + 1}`,
       locale = 'en-US',
       columnsMenu = false,
+      columnsMenuWidth = '11rem',
       toolbar,
       mix,
     } = handle.props
@@ -815,7 +822,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                   {labels.columns}
                   <ChevronDownIcon data-icon="inline-end" />
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" aria-label={labels.columns}>
+                <DropdownMenuContent align="end" aria-label={labels.columns} mix={menuWidths[columnsMenuWidth]}>
                   {columns
                     .filter((column) => column.hideable !== false)
                     .map((column) => (
@@ -904,7 +911,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                         ) : sorted === 'descending' ? (
                           <ArrowDownIcon data-icon="inline-end" />
                         ) : (
-                          <ChevronsUpDownIcon data-icon="inline-end" />
+                          <ArrowUpDownIcon data-icon="inline-end" />
                         )}
                       </Button>
                     ) : column.headerHidden ? (
@@ -1014,12 +1021,6 @@ const statusLabels: Record<Payment['status'], string> = {
   success: 'Success',
   failed: 'Failed',
 }
-const statusBadges: Record<Payment['status'], BadgeVariant> = {
-  pending: 'outline',
-  processing: 'secondary',
-  success: 'secondary',
-  failed: 'destructive',
-}
 
 const amountText = css({ fontWeight: 500, fontVariantNumeric: 'tabular-nums' })
 const lowercase = css({ textTransform: 'lowercase' })
@@ -1036,7 +1037,6 @@ export function paymentColumns(locale = 'en-US'): Array<DataTableColumn<Payment>
       header: 'Status',
       value: (payment) => statusLabels[payment.status],
       sortable: false,
-      cell: (payment) => <Badge variant={statusBadges[payment.status]}>{statusLabels[payment.status]}</Badge>,
     },
     {
       id: 'email',
@@ -1068,6 +1068,29 @@ export type PaymentAction = 'copy' | 'customer' | 'details' | 'remove'
 /** How an action ended: `'denied'` when the browser refused to copy. */
 export type PaymentActionResult = 'done' | 'denied'
 
+/** The words of a payment's row actions, so the menu can speak the table's language. */
+export interface PaymentActionLabels {
+  /** The menu button's name, which names its payment, such as `Actions for ken99@example.com`. */
+  trigger: (payment: Payment) => string
+  actions: string
+  copy: string
+  customer: string
+  details: string
+  remove: string
+  /** What the menu says when the browser refuses to copy. */
+  copyDenied: (id: string) => string
+}
+
+export const defaultPaymentActionLabels: PaymentActionLabels = {
+  trigger: (payment) => `Actions for ${payment.email}`,
+  actions: 'Actions',
+  copy: 'Copy payment ID',
+  customer: 'View customer',
+  details: 'View payment details',
+  remove: 'Remove payment',
+  copyDenied: (id) => `Couldn’t copy payment ID ${id}: the browser didn’t allow it.`,
+}
+
 export interface PaymentActionsProps {
   payment: Payment
   /** Whether the table runs, from the cell's context. Until then the menu's button is off. */
@@ -1076,6 +1099,10 @@ export interface PaymentActionsProps {
   onAction: (action: PaymentAction, id: string, result: PaymentActionResult) => void
   /** Adds an action that removes the payment. */
   removable?: boolean
+  /** Replaces some or all of the menu's words. */
+  labels?: Partial<PaymentActionLabels>
+  /** The menu's least width: shadcn's demo menus are 11rem wide, its right-to-left one 10rem. */
+  width?: '8rem' | '10rem' | '11rem'
 }
 
 const menuLabelStyles = css({
@@ -1093,7 +1120,6 @@ const menuSeparatorStyles = css({
   borderTop: '1px solid var(--border)',
   '@media (forced-colors: active)': { borderTopColor: 'CanvasText' },
 })
-const rowActionsTrigger = css({ marginBlock: `calc(var(--spacing) * -1)` })
 const menuErrorStyles = css({
   ...smallText,
   display: 'flex',
@@ -1135,13 +1161,14 @@ export function PaymentActions(handle: Handle<PaymentActionsProps>) {
     )
     if (handle.signal.aborted) return
     if (written) open = false
-    else copyError = `Couldn’t copy payment ID ${id}: the browser didn’t allow it.`
+    else copyError = { ...defaultPaymentActionLabels, ...handle.props.labels }.copyDenied(id)
     await handle.update()
     handle.props.onAction('copy', id, written ? 'done' : 'denied')
   }
 
   return () => {
-    let { payment, ready, onAction, removable = false } = handle.props
+    let { payment, ready, onAction, removable = false, width = '11rem' } = handle.props
+    let labels = { ...defaultPaymentActionLabels, ...handle.props.labels }
     let labelId = `${handle.id}-label`
     let errorId = `${handle.id}-copy-error`
     let run = (action: PaymentAction) =>
@@ -1150,24 +1177,27 @@ export function PaymentActions(handle: Handle<PaymentActionsProps>) {
     return (
       <DropdownMenu open={open}>
         <DropdownMenuTrigger
-          aria-label={`Actions for ${payment.email}`}
+          aria-label={labels.trigger(payment)}
           disabled={!ready}
-          mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' }), rowActionsTrigger]}
+          mix={buttonVariants({ variant: 'ghost', size: 'icon-xs' })}
         >
           <EllipsisIcon />
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          mix={on(dropdownMenuOpenChangeType, (event) => {
-            open = event.open
-            if (!open) copyError = ''
-            void handle.update()
-          })}
+          mix={[
+            menuWidths[width],
+            on(dropdownMenuOpenChangeType, (event) => {
+              open = event.open
+              if (!open) copyError = ''
+              void handle.update()
+            }),
+          ]}
         >
           {/* A menu owns only its choices, so the error inside takes no role, and the group announces it. */}
           <div role="group" aria-labelledby={labelId} aria-live="assertive">
             <div id={labelId} mix={menuLabelStyles}>
-              Actions
+              {labels.actions}
             </div>
             <DropdownMenuItem
               aria-describedby={copyError ? errorId : undefined}
@@ -1177,7 +1207,7 @@ export function PaymentActions(handle: Handle<PaymentActionsProps>) {
                 void copy(payment.id)
               })}
             >
-              Copy payment ID
+              {labels.copy}
             </DropdownMenuItem>
             {copyError ? (
               <div
@@ -1191,11 +1221,11 @@ export function PaymentActions(handle: Handle<PaymentActionsProps>) {
             ) : null}
           </div>
           <hr mix={menuSeparatorStyles} />
-          <DropdownMenuItem mix={run('customer')}>View customer</DropdownMenuItem>
-          <DropdownMenuItem mix={run('details')}>View payment details</DropdownMenuItem>
+          <DropdownMenuItem mix={run('customer')}>{labels.customer}</DropdownMenuItem>
+          <DropdownMenuItem mix={run('details')}>{labels.details}</DropdownMenuItem>
           {removable ? (
             <DropdownMenuItem variant="destructive" mix={run('remove')}>
-              Remove payment
+              {labels.remove}
             </DropdownMenuItem>
           ) : null}
         </DropdownMenuContent>
@@ -1207,7 +1237,7 @@ export function PaymentActions(handle: Handle<PaymentActionsProps>) {
 /** A last column of row actions: not sortable, not hideable, and its header only for screen readers. */
 export function paymentActionsColumn(
   onAction: PaymentActionsProps['onAction'],
-  options: { removable?: boolean } = {},
+  options: Pick<PaymentActionsProps, 'removable' | 'labels' | 'width'> = {},
 ): DataTableColumn<Payment> {
   return {
     id: 'actions',
@@ -1216,9 +1246,7 @@ export function paymentActionsColumn(
     hideable: false,
     sortable: false,
     align: 'end',
-    cell: (payment, { ready }) => (
-      <PaymentActions payment={payment} ready={ready} onAction={onAction} removable={options.removable} />
-    ),
+    cell: (payment, { ready }) => <PaymentActions payment={payment} ready={ready} onAction={onAction} {...options} />,
   }
 }
 
@@ -1558,24 +1586,60 @@ const arabicStatus: Record<Payment['status'], string> = {
 // browser would differ. Naming the numbering system makes them agree.
 const arabic = 'ar-u-nu-latn'
 
-/** The demo in Arabic, right to left, as shadcn's RTL example. */
+// shadcn's RTL example's words, with the payment in the button's name as in the demo.
+const arabicActionLabels: PaymentActionLabels = {
+  trigger: (payment) => `إجراءات ${payment.email}`,
+  actions: 'الإجراءات',
+  copy: 'نسخ معرف الدفع',
+  customer: 'عرض العميل',
+  details: 'عرض تفاصيل الدفع',
+  remove: 'إزالة الدفعة',
+  copyDenied: (id) => `تعذّر نسخ معرف الدفع ${id}: لم يسمح المتصفح بذلك.`,
+}
+
+/** What an action did, in Arabic, for the status line under the example. */
+function describeActionInArabic(
+  action: PaymentAction,
+  payment: Payment | undefined,
+  id: string,
+  result: PaymentActionResult,
+) {
+  if (result === 'denied') return arabicActionLabels.copyDenied(id)
+  if (action === 'customer') return `عرض العميل ${payment?.email ?? id}.`
+  if (action === 'details') return `عرض الدفعة ${id}.`
+  if (action === 'remove') return `أُزيلت الدفعة ${id}.`
+  return `نُسخ معرف الدفع ${id}.`
+}
+
+/** The demo in Arabic, right to left, as shadcn's RTL example, with the same row actions in Arabic. */
 export const DataTableRtl = clientEntry(import.meta.url, function DataTableRtl(handle: Handle<DataTableExampleProps>) {
-  let columns: Array<DataTableColumn<Payment>> = paymentColumns(arabic).map((column) => {
-    if (column.id === 'status') {
-      return {
-        ...column,
-        header: 'الحالة',
-        value: (payment: Payment) => arabicStatus[payment.status],
-        cell: (payment: Payment) => (
-          <Badge variant={statusBadges[payment.status]}>{arabicStatus[payment.status]}</Badge>
-        ),
+  let message = ''
+  let columns: Array<DataTableColumn<Payment>> = [
+    ...paymentColumns(arabic).map((column) => {
+      if (column.id === 'status') {
+        return {
+          ...column,
+          header: 'الحالة',
+          value: (payment: Payment) => arabicStatus[payment.status],
+        }
       }
-    }
-    return { ...column, header: column.id === 'email' ? 'البريد الإلكتروني' : 'المبلغ' }
-  })
+      return { ...column, header: column.id === 'email' ? 'البريد الإلكتروني' : 'المبلغ' }
+    }),
+    {
+      ...paymentActionsColumn(
+        (action, id, result) => {
+          let payment = (handle.props.rows ?? payments).find((row) => row.id === id)
+          message = describeActionInArabic(action, payment, id, result)
+          void handle.update()
+        },
+        { labels: arabicActionLabels, width: '10rem' },
+      ),
+      header: 'الإجراءات',
+    },
+  ]
 
   return () => (
-    <div dir="rtl" lang="ar">
+    <div dir="rtl" lang="ar" mix={stackStyles}>
       <DataTable
         caption="المدفوعات"
         rows={handle.props.rows ?? payments}
@@ -1583,10 +1647,15 @@ export const DataTableRtl = clientEntry(import.meta.url, function DataTableRtl(h
         getRowId={(payment) => payment.id}
         selectable
         filterColumn="email"
+        columnsMenu
+        columnsMenuWidth="8rem"
         locale={arabic}
         defaultState={handle.props.defaultState}
         labels={arabicLabels}
       />
+      <p data-slot="data-table-action" role="status" mix={statusLine}>
+        {message}
+      </p>
     </div>
   )
 })

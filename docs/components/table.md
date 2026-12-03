@@ -57,7 +57,7 @@ Each part renders its native element with a `data-slot`, passes every prop on, a
 | `TableBody` | `<tbody data-slot="table-body">` | |
 | `TableFooter` | `<tfoot data-slot="table-footer">` | A top border, a muted background at 50%, and medium weight |
 | `TableRow` | `<tr data-slot="table-row">` | A bottom border, except on the last row of the body and the footer; a muted background on hover, while a control in it has `aria-expanded="true"`, and with `data-state="selected"` |
-| `TableHead` | `<th data-slot="table-head">` | 2.5rem tall, `text-start`, no wrapping, medium weight |
+| `TableHead` | `<th data-slot="table-head">` | 2.5rem tall, `text-start`, no wrapping, medium weight. A row header in the body or footer takes a cell's 0.5rem block padding instead of the height, so its row is as tall as shadcn's, where that cell is a `TableCell` |
 | `TableCell` | `<td data-slot="table-cell">` | 0.5rem padding, no wrapping |
 | `TableCaption` | `<caption data-slot="table-caption">` | Muted text, 1rem above it |
 
@@ -92,7 +92,7 @@ Also exported: `TableProps`.
 | `[&:has([role=checkbox])]:pr-0` | `padding-inline-end: 0` on a cell that holds only a checkbox | A logical property, so it mirrors in right-to-left text |
 | `text-left` on the head | `text-align: start` | Mirrors in right-to-left text |
 | Border colors | `var(--border)`, `CanvasText` in forced colors | Not every engine forces border colors |
-| Examples: Demo, Footer, Simple, With Badges, With Select, With Input, RTL | `TableDemo`, `TableWithFooter`, `TableSimple`, `TableWithBadges`, `TableWithSelect`, `TableWithInput`, `TableRtl` | Invented invoices; Select becomes a NativeSelect and each field is named by its row, so they submit with a form without JavaScript. Demo, Footer and Simple put their tables in a named region with a tab stop, since they may not fit a narrow column, and a container that scrolls needs a way in for the keyboard |
+| Examples: Demo, Footer, Simple, With Badges, With Select, With Input, RTL | `TableDemo`, `TableWithFooter`, `TableSimple`, `TableWithBadges`, `TableWithSelect`, `TableWithInput`, `TableRtl` | shadcn's invoices: Demo shows all seven with the total, Footer the first three, RTL all seven in shadcn's Arabic. The totals add up, where shadcn's show $2,500.00 for each; the invoice numbers are row headers, and amounts align to the end, so they mirror in right-to-left text; Select becomes a NativeSelect and each field is named by its row, so they submit with a form without JavaScript. Demo, Footer, Simple and RTL put their tables in a region their caption names, with a tab stop, since they may not fit a narrow column, and a container that scrolls needs a way in for the keyboard |
 | Example: With Actions | `TableWithActions` | Invented products with a Dropdown Menu of Edit, Duplicate and Delete per row, each bound to the product's id, in a client entry. Edit is off for an archived product. The menus' buttons stay off until the script runs, and a note says so. Once Delete takes the last product, a "No products." row shows and takes focus |
 | — | `TableScrolling` | A twelve-month table that scrolls in a named, focusable region |
 
