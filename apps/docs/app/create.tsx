@@ -1,6 +1,6 @@
 // The Create editor's pages (#263): the editor at `create/`, and a preview
 // page for each canvas its frame shows, at `create/preview/<name>/`: the style
-// sample, the default canvas of cards (#264), each component's and AI
+// sample, the two canvases of cards (#264, #265), each component's and AI
 // Elements pattern's live examples, and each block. Every canvas renders the same preview entry, which takes the presets
 // the editor sends, so later canvases join the same way.
 import { readFileSync } from 'node:fs'
@@ -17,6 +17,7 @@ import { componentPages } from './content/components.tsx'
 import { standalonePageMetadata } from './metadata.ts'
 import type { DocsPage } from './page.ts'
 import { canvasName, DefaultCanvas } from './public/canvas-01.tsx'
+import { AlternateCanvas, alternateCanvasName, alternateCanvasTitle } from './public/create-alternate.tsx'
 import type { CreateItem } from './public/create-state.ts'
 import { defaultItem } from './public/create-state.ts'
 import { basePath, href } from './site.ts'
@@ -103,7 +104,7 @@ function examplesCanvas(page: DocsPage, group: CreateItem['group']): CreateCanva
   }
 }
 
-/** Every canvas, the style sample first, then the default canvas of cards, the components, the AI Elements patterns and the blocks, each in the site's order. */
+/** Every canvas, the style sample first, then the two canvases of cards, the components, the AI Elements patterns and the blocks, each in the site's order. */
 export async function createCanvases(): Promise<CreateCanvasPage[]> {
   let samplePath = `${createPath}preview/${defaultItem}/`
   let canvasPath = `${createPath}preview/${canvasName}/`
@@ -139,6 +140,14 @@ export async function createCanvases(): Promise<CreateCanvasPage[]> {
       preview: href(canvasPath),
       previewPath: canvasPath,
       render: () => <DefaultCanvas today={blockToday} />,
+    },
+    {
+      name: alternateCanvasName,
+      title: alternateCanvasTitle,
+      group: 'Canvases',
+      preview: href(`${createPath}preview/${alternateCanvasName}/`),
+      previewPath: `${createPath}preview/${alternateCanvasName}/`,
+      render: () => <AlternateCanvas />,
     },
     ...componentPages.map((page) => examplesCanvas(page, 'Components')),
     ...aiElementPages.map((page) => examplesCanvas(page, 'AI Elements')),

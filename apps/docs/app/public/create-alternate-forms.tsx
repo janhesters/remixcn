@@ -1,0 +1,688 @@
+// The alternate canvas's form cards, after the Invoice, Shipping Address,
+// Report Bug, Feedback Form, Book Appointment, GitHub Profile and
+// Contributions & Activity cards of shadcn/create's preview block (MIT,
+// Copyright (c) 2023 shadcn; SOURCES.md names the files). Each form keeps
+// what it gets on the card: a submit says what an app would send, and
+// nothing leaves the frame.
+import { clientEntry, css, on, ref } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { Alert, AlertDescription, AlertTitle } from '../../../../registry/ui/alert.tsx'
+import { Badge } from '../../../../registry/ui/badge.tsx'
+import { Button } from '../../../../registry/ui/button.tsx'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '../../../../registry/ui/card.tsx'
+import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from '../../../../registry/ui/field.tsx'
+import { Input } from '../../../../registry/ui/input.tsx'
+import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../../../registry/ui/select.tsx'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../../registry/ui/table.tsx'
+import { Textarea } from '../../../../registry/ui/textarea.tsx'
+import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
+import { keptOnCard, underSera } from './create-alternate-preset.ts'
+import { Status } from './showcase-cards.tsx'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+
+const styles = {
+  full: css({ width: '100%' }),
+  pushEnd: css({ marginInlineStart: 'auto' }),
+  pair: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space(3) }),
+  pairGroup: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }),
+  numeric: css({ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }),
+  steps: css({ minHeight: space(24), resize: 'none' }),
+  normal: css({ fontWeight: 400 }),
+  wrap: css({ whiteSpace: 'normal' }),
+  stack: css({ display: 'flex', flexDirection: 'column', gap: space(4) }),
+  bugActions: css({ justifyContent: 'flex-end', [underSera]: { justifyContent: 'center' } }),
+  seraGrow: css({ [underSera]: { flex: '1 1 0' } }),
+  seraFull: css({ [underSera]: { width: '100%' } }),
+  profile: css({ width: '100%', maxWidth: '28rem', marginInline: 'auto' }),
+  link: css({ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '4px' }),
+  hiddenLegend: css({
+    position: 'absolute',
+    width: '1px',
+    height: '1px',
+    overflow: 'hidden',
+    clipPath: 'inset(50%)',
+    whiteSpace: 'nowrap',
+  }),
+}
+
+/** Keeps a form's submit on the card: it says what an app would send. */
+function keepSubmit(say: (form: HTMLFormElement) => string, handle: Handle, set: (message: string) => void) {
+  return on<HTMLFormElement>('submit', (event) => {
+    event.preventDefault()
+    set(say(event.currentTarget as HTMLFormElement))
+    void handle.update()
+  })
+}
+
+const invoiceItems = [
+  { item: 'Design System License', qty: 1, unitPrice: 499 },
+  { item: 'Priority Support', qty: 12, unitPrice: 99 },
+  { item: 'Custom Components', qty: 3, unitPrice: 250 },
+]
+
+const subtotal = invoiceItems.reduce((sum, row) => sum + row.qty * row.unitPrice, 0)
+const tax = 0
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 })
+
+/** An open invoice: its three lines with the subtotal, tax and total due, Download PDF and Pay Now. */
+export const Invoice = clientEntry(import.meta.url, function Invoice(handle: Handle) {
+  let message = ''
+  let say = (text: string) =>
+    on<HTMLElement>('click', () => {
+      message = text
+      void handle.update()
+    })
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle>Invoice #INV-2847</CardTitle>
+        <CardDescription>Due March 30, 2026</CardDescription>
+        <CardAction>
+          <Badge variant="secondary">Pending</Badge>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <Table
+          aria-label="Invoice #INV-2847"
+          containerProps={{ role: 'region', 'aria-label': 'Invoice #INV-2847 items', tabIndex: 0 }}
+        >
+          <TableHeader>
+            <TableRow>
+              <TableHead>Item</TableHead>
+              <TableHead mix={styles.numeric}>Qty</TableHead>
+              <TableHead mix={styles.numeric}>Rate</TableHead>
+              <TableHead mix={styles.numeric}>Amount</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {invoiceItems.map((row) => (
+              <TableRow key={row.item}>
+                <TableCell mix={styles.wrap}>{row.item}</TableCell>
+                <TableCell mix={styles.numeric}>{row.qty}</TableCell>
+                <TableCell mix={styles.numeric}>{currency.format(row.unitPrice)}</TableCell>
+                <TableCell mix={styles.numeric}>{currency.format(row.qty * row.unitPrice)}</TableCell>
+              </TableRow>
+            ))}
+            {[
+              { label: 'Subtotal', value: subtotal },
+              { label: 'Tax', value: tax },
+              { label: 'Total Due', value: subtotal + tax },
+            ].map((row) => (
+              <TableRow key={row.label}>
+                <TableHead scope="row" colSpan={3} mix={[styles.numeric, styles.normal]}>
+                  {row.label}
+                </TableHead>
+                <TableCell mix={styles.numeric}>{currency.format(row.value)}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        <Status message={message} />
+      </CardContent>
+      <CardFooter>
+        <Button variant="outline" size="sm" mix={say('The PDF downloads in an app. This preview downloads nothing.')}>
+          Download PDF
+        </Button>
+        <Button size="sm" mix={[styles.pushEnd, say('Payment happens in an app. This preview charges nothing.')]}>
+          Pay Now
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+})
+
+const states = [
+  { label: 'California', value: 'CA' },
+  { label: 'New York', value: 'NY' },
+  { label: 'Texas', value: 'TX' },
+]
+
+const countries = [
+  { label: 'United States', value: 'US' },
+  { label: 'Canada', value: 'CA' },
+  { label: 'United Kingdom', value: 'UK' },
+]
+
+/** A shipping address with a state and a country to choose, Save as default, Cancel and Save Address. */
+export const ShippingAddress = clientEntry(import.meta.url, function ShippingAddress(handle: Handle) {
+  let message = ''
+  let form: HTMLFormElement | undefined
+
+  return () => {
+    let id = handle.id
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Shipping Address</CardTitle>
+          <CardDescription>Where should we deliver?</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form
+            id={`${id}-form`}
+            method={keptOnCard}
+            mix={[
+              ref((node) => void (form = node as HTMLFormElement)),
+              keepSubmit(
+                (form) => {
+                  let data = new FormData(form)
+                  let city = String(data.get('city') ?? '').trim() || 'the city'
+                  let state = states.find((entry) => entry.value === data.get('state'))?.label ?? 'the state'
+                  return `An app would save the address in ${city}, ${state}. This preview saves nothing.`
+                },
+                handle,
+                (text) => void (message = text),
+              ),
+              on('reset', () => {
+                message = 'The address is back to where it started.'
+                void handle.update()
+              }),
+            ]}
+          >
+            <FieldGroup>
+              <Field>
+                <FieldLabel for={`${id}-street`}>Street address</FieldLabel>
+                <Input id={`${id}-street`} name="street" autocomplete="off" placeholder="123 Main Street" />
+              </Field>
+              <Field>
+                <FieldLabel for={`${id}-apt`}>Apt / Suite</FieldLabel>
+                <Input id={`${id}-apt`} name="apt" autocomplete="off" placeholder="Apt 4B" />
+              </Field>
+              <FieldGroup mix={styles.pairGroup}>
+                <Field>
+                  <FieldLabel for={`${id}-city`}>City</FieldLabel>
+                  <Input id={`${id}-city`} name="city" autocomplete="off" placeholder="San Francisco" />
+                </Field>
+                <Field>
+                  <FieldLabel for={`${id}-state`}>State</FieldLabel>
+                  <Select name="state" defaultValue="CA">
+                    <SelectTrigger id={`${id}-state`} mix={styles.full}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {states.map((entry) => (
+                          <SelectItem key={entry.value} value={entry.value}>
+                            {entry.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </Field>
+              </FieldGroup>
+              <FieldGroup mix={styles.pairGroup}>
+                <Field>
+                  <FieldLabel for={`${id}-zip`}>ZIP Code</FieldLabel>
+                  <Input id={`${id}-zip`} name="zip" autocomplete="off" inputMode="numeric" placeholder="94102" />
+                </Field>
+                <Field>
+                  <FieldLabel for={`${id}-country`}>Country</FieldLabel>
+                  <Select name="country" defaultValue="US">
+                    <SelectTrigger id={`${id}-country`} mix={styles.full}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {countries.map((entry) => (
+                          <SelectItem key={entry.value} value={entry.value}>
+                            {entry.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </Field>
+              </FieldGroup>
+              <Field orientation="horizontal">
+                <Checkbox id={`${id}-default`} name="default" defaultChecked />
+                <FieldLabel for={`${id}-default`} mix={styles.normal}>
+                  Save as default address
+                </FieldLabel>
+              </Field>
+            </FieldGroup>
+          </form>
+          <Status message={message} />
+        </CardContent>
+        <CardFooter>
+          <Button variant="outline" size="sm" mix={on<HTMLElement>('click', () => form?.reset())}>
+            Cancel
+          </Button>
+          <Button type="submit" form={`${id}-form`} size="sm" mix={styles.pushEnd}>
+            Save Address
+          </Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+})
+
+const severities = [
+  { label: 'Critical', value: 'critical' },
+  { label: 'High', value: 'high' },
+  { label: 'Medium', value: 'medium' },
+  { label: 'Low', value: 'low' },
+]
+
+const areas = [
+  { label: 'Dashboard', value: 'dashboard' },
+  { label: 'Auth', value: 'auth' },
+  { label: 'API', value: 'api' },
+  { label: 'Billing', value: 'billing' },
+]
+
+/**
+ * A bug report: a title, a severity and a component to choose, the steps,
+ * Attach File, which opens the browser's picker and names the files, and
+ * Submit Bug, which says what an app would file.
+ */
+export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle: Handle) {
+  let message = ''
+  let picker: HTMLInputElement | undefined
+  let attached: string[] = []
+
+  return () => {
+    let id = handle.id
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Report Bug</CardTitle>
+          <CardDescription>Help us fix issues faster.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form
+            id={`${id}-form`}
+            method={keptOnCard}
+            mix={keepSubmit(
+              (form) => {
+                let data = new FormData(form)
+                let title = String(data.get('title') ?? '').trim()
+                let severity = severities.find((entry) => entry.value === data.get('severity'))?.label ?? 'Medium'
+                let files = attached.length
+                  ? ` with ${attached.length} ${attached.length === 1 ? 'file' : 'files'}`
+                  : ''
+                return title
+                  ? `An app would file “${title}” as ${severity}${files}. This preview files nothing.`
+                  : 'Give the bug a title first.'
+              },
+              handle,
+              (text) => void (message = text),
+            )}
+          >
+            <FieldGroup>
+              <Field>
+                <FieldLabel for={`${id}-title`}>Title</FieldLabel>
+                <Input
+                  id={`${id}-title`}
+                  name="title"
+                  autocomplete="off"
+                  placeholder="Brief description of the issue"
+                />
+              </Field>
+              <div mix={styles.pair}>
+                <Field>
+                  <FieldLabel for={`${id}-severity`}>Severity</FieldLabel>
+                  <Select name="severity" defaultValue="medium">
+                    <SelectTrigger id={`${id}-severity`} mix={styles.full}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {severities.map((entry) => (
+                          <SelectItem key={entry.value} value={entry.value}>
+                            {entry.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </Field>
+                <Field>
+                  <FieldLabel for={`${id}-component`}>Component</FieldLabel>
+                  <Select name="component" defaultValue="dashboard">
+                    <SelectTrigger id={`${id}-component`} mix={styles.full}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {areas.map((entry) => (
+                          <SelectItem key={entry.value} value={entry.value}>
+                            {entry.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </Field>
+              </div>
+              <Field>
+                <FieldLabel for={`${id}-steps`}>Steps to reproduce</FieldLabel>
+                <Textarea
+                  id={`${id}-steps`}
+                  name="steps"
+                  placeholder={'1. Go to\n2. Click on\n3. Observe...'}
+                  mix={styles.steps}
+                />
+              </Field>
+            </FieldGroup>
+            <input
+              type="file"
+              multiple
+              hidden
+              tabIndex={-1}
+              mix={[
+                ref((node) => void (picker = node as HTMLInputElement)),
+                on('change', (event) => {
+                  attached = [...(event.currentTarget.files ?? [])].map((file) => file.name)
+                  message = attached.length ? `Attached: ${attached.join(', ')}.` : 'No file attached.'
+                  event.currentTarget.value = ''
+                  void handle.update()
+                }),
+              ]}
+            />
+          </form>
+          <Status message={message} />
+        </CardContent>
+        <CardFooter>
+          <Field orientation="horizontal" mix={styles.bugActions}>
+            <Button variant="outline" mix={[styles.seraGrow, on<HTMLElement>('click', () => picker?.click())]}>
+              Attach File
+            </Button>
+            <Button type="submit" form={`${id}-form`} mix={styles.seraGrow}>
+              Submit Bug
+            </Button>
+          </Field>
+        </CardFooter>
+      </Card>
+    )
+  }
+})
+
+const topics = [
+  { value: 'ai', label: 'AI' },
+  { value: 'accounts-and-access-controls', label: 'Accounts and Access Controls' },
+  { value: 'billing', label: 'Billing' },
+  { value: 'cdn', label: 'CDN (Firewall, Caching)' },
+  { value: 'ci-cd', label: 'CI/CD (Builds, Deployments, Environment Variables)' },
+  { value: 'dashboard-interface', label: 'Dashboard Interface (Navigation, UI Issues)' },
+  { value: 'domains', label: 'Domains' },
+  { value: 'frameworks', label: 'Frameworks' },
+  { value: 'marketplace-and-integrations', label: 'Marketplace and Integrations' },
+  { value: 'observability', label: 'Observability (Observability, Logs, Monitoring)' },
+  { value: 'storage', label: 'Storage' },
+]
+
+/** A topic among eleven and the feedback, with Submit outside the form. */
+export const FeedbackForm = clientEntry(import.meta.url, function FeedbackForm(handle: Handle) {
+  let message = ''
+
+  return () => {
+    let id = handle.id
+    return (
+      <Card>
+        <CardContent>
+          <form
+            id={`${id}-form`}
+            method={keptOnCard}
+            mix={keepSubmit(
+              (form) => {
+                let topic = topics.find((entry) => entry.value === new FormData(form).get('topic'))
+                return topic
+                  ? `An app would send your feedback about ${topic.label}. This preview sends nothing.`
+                  : 'Choose a topic first.'
+              },
+              handle,
+              (text) => void (message = text),
+            )}
+          >
+            <FieldGroup>
+              <Field>
+                <FieldLabel for={`${id}-topic`}>Topic</FieldLabel>
+                <NativeSelect id={`${id}-topic`} name="topic">
+                  <NativeSelectOption value="">Select a topic</NativeSelectOption>
+                  {topics.map((topic) => (
+                    <NativeSelectOption key={topic.value} value={topic.value}>
+                      {topic.label}
+                    </NativeSelectOption>
+                  ))}
+                </NativeSelect>
+              </Field>
+              <Field>
+                <FieldLabel for={`${id}-feedback`}>Feedback</FieldLabel>
+                <Textarea id={`${id}-feedback`} name="feedback" placeholder="Your feedback helps us improve..." />
+              </Field>
+            </FieldGroup>
+          </form>
+          <Status message={message} />
+        </CardContent>
+        <CardFooter>
+          <Button type="submit" form={`${id}-form`} mix={styles.seraFull}>
+            Submit
+          </Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+})
+
+const times = ['9:00 AM', '10:30 AM', '11:00 AM', '1:30 PM']
+
+/** Four times on one day, the first picked, a note for new patients, and Book Appointment. */
+export const BookAppointment = clientEntry(import.meta.url, function BookAppointment(handle: Handle) {
+  let picked = ['slot-0']
+  let message = ''
+
+  return () => {
+    let label = `${handle.id}-day`
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Book Appointment</CardTitle>
+          <CardDescription>Dr. Sarah Chen · Cardiology</CardDescription>
+        </CardHeader>
+        <CardContent mix={styles.stack}>
+          <FieldGroup>
+            <Field>
+              <FieldLabel id={label}>Available on March 18, 2026</FieldLabel>
+              <ToggleGroup
+                spacing={2}
+                value={picked}
+                aria-labelledby={label}
+                mix={on(toggleGroupChangeType, (event) => {
+                  picked = event.value
+                  void handle.update()
+                })}
+              >
+                {times.map((time, index) => (
+                  <ToggleGroupItem key={time} value={`slot-${index}`}>
+                    {time}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </Field>
+          </FieldGroup>
+          <Alert>
+            <AlertTitle>New patient?</AlertTitle>
+            <AlertDescription>Please arrive 15 minutes early.</AlertDescription>
+          </Alert>
+          <Status message={message} />
+        </CardContent>
+        <CardFooter>
+          <Button
+            mix={[
+              styles.full,
+              on<HTMLElement>('click', () => {
+                let slot = times[Number(picked[0]?.replace('slot-', ''))]
+                message = slot
+                  ? `An app would book March 18, 2026 at ${slot}. This preview books nothing.`
+                  : 'Pick a time first.'
+                void handle.update()
+              }),
+            ]}
+          >
+            Book Appointment
+          </Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+})
+
+/** A profile's name, public email and bio, with Save Profile outside the form. */
+export const GithubProfile = clientEntry(import.meta.url, function GithubProfile(handle: Handle) {
+  let message = ''
+
+  return () => {
+    let id = handle.id
+    return (
+      <Card mix={styles.profile}>
+        <CardHeader>
+          <CardTitle>Profile</CardTitle>
+          <CardDescription>Manage your profile information.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form
+            id={`${id}-form`}
+            method={keptOnCard}
+            mix={keepSubmit(
+              (form) => {
+                let email = String(new FormData(form).get('email') ?? '')
+                return `An app would save the profile with ${email} as its public email. This preview saves nothing.`
+              },
+              handle,
+              (text) => void (message = text),
+            )}
+          >
+            <FieldGroup>
+              <Field>
+                <FieldLabel for={`${id}-name`}>Name</FieldLabel>
+                <Input id={`${id}-name`} name="name" autocomplete="off" placeholder="acme" />
+                <FieldDescription>
+                  Your name may appear around the site where you contribute or are mentioned. You can remove it at any
+                  time.
+                </FieldDescription>
+              </Field>
+              <Field>
+                <FieldLabel for={`${id}-email`}>Public Email</FieldLabel>
+                <NativeSelect id={`${id}-email`} name="email">
+                  <NativeSelectOption value="m@example.com">m@example.com</NativeSelectOption>
+                  <NativeSelectOption value="m@example.org">m@example.org</NativeSelectOption>
+                </NativeSelect>
+                <FieldDescription>
+                  You can manage verified email addresses in your{' '}
+                  <a
+                    href="#email-settings"
+                    mix={[
+                      styles.link,
+                      on<HTMLElement>('click', (event) => {
+                        event.preventDefault()
+                        message = 'Email settings open in an app. This preview links nowhere.'
+                        void handle.update()
+                      }),
+                    ]}
+                  >
+                    email settings
+                  </a>
+                  .
+                </FieldDescription>
+              </Field>
+              <Field>
+                <FieldLabel for={`${id}-bio`}>Bio</FieldLabel>
+                <Textarea id={`${id}-bio`} name="bio" placeholder="Tell us a little bit about yourself" />
+                <FieldDescription>You can @mention other users and organizations to link to them.</FieldDescription>
+              </Field>
+            </FieldGroup>
+          </form>
+          <Status message={message} />
+        </CardContent>
+        <CardFooter>
+          <Button type="submit" form={`${id}-form`} mix={styles.seraFull}>
+            Save Profile
+          </Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+})
+
+/** One setting, a private profile, with Save Changes outside the form. */
+export const ContributionsActivity = clientEntry(import.meta.url, function ContributionsActivity(handle: Handle) {
+  let message = ''
+
+  return () => {
+    let id = handle.id
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Contributions & Activity</CardTitle>
+          <CardDescription>Manage your contributions and activity visibility.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form
+            id={`${id}-form`}
+            method={keptOnCard}
+            mix={keepSubmit(
+              (form) =>
+                new FormData(form).has('private')
+                  ? 'An app would make the profile private. This preview saves nothing.'
+                  : 'An app would keep the profile public. This preview saves nothing.',
+              handle,
+              (text) => void (message = text),
+            )}
+          >
+            <FieldGroup>
+              <FieldSet>
+                <FieldLegend mix={styles.hiddenLegend}>Contributions & activity</FieldLegend>
+                <FieldGroup>
+                  <Field orientation="horizontal">
+                    <Checkbox id={`${id}-private`} name="private" />
+                    <FieldContent>
+                      <FieldLabel for={`${id}-private`}>Make profile private and hide activity</FieldLabel>
+                      <FieldDescription>
+                        Enabling this will hide your contributions and activity from your profile and from social
+                        features like followers, stars, feeds, leaderboards and releases.
+                      </FieldDescription>
+                    </FieldContent>
+                  </Field>
+                </FieldGroup>
+              </FieldSet>
+            </FieldGroup>
+          </form>
+          <Status message={message} />
+        </CardContent>
+        <CardFooter>
+          <Button type="submit" form={`${id}-form`} mix={styles.seraFull}>
+            Save Changes
+          </Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+})

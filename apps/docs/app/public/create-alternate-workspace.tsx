@@ -1,0 +1,1101 @@
+// The alternate canvas's workspace cards, after the Codespaces, Environment
+// Variables, Invite Team, Activate Agent Dialog, Observability, Skeleton
+// Loading, No Team Members, Contributors, File Upload, Usage, Shortcuts,
+// Anomaly Alert and Not Found cards of shadcn/create's preview block (MIT,
+// Copyright (c) 2023 shadcn; SOURCES.md names the files). Their names,
+// addresses, people and images are invented, and each action says on the
+// card what it would do: nothing leaves the frame, and a copy button copies
+// only the card's own example text.
+import { clientEntry, css, on, ref } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
+
+import { portrait } from '../../../../registry/examples/avatar-example.tsx'
+import { visuallyHidden } from '../../../../registry/lib/styles.ts'
+import { Alert, AlertDescription } from '../../../../registry/ui/alert.tsx'
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '../../../../registry/ui/avatar.tsx'
+import { Badge } from '../../../../registry/ui/badge.tsx'
+import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../../../../registry/ui/dropdown-menu.tsx'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '../../../../registry/ui/empty.tsx'
+import { Field, FieldDescription, FieldLabel } from '../../../../registry/ui/field.tsx'
+import { Input } from '../../../../registry/ui/input.tsx'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '../../../../registry/ui/input-group.tsx'
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemHeader,
+  ItemMedia,
+  ItemSeparator,
+  ItemTitle,
+} from '../../../../registry/ui/item.tsx'
+import { Kbd } from '../../../../registry/ui/kbd.tsx'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../../../registry/ui/select.tsx'
+import { Separator } from '../../../../registry/ui/separator.tsx'
+import { Skeleton } from '../../../../registry/ui/skeleton.tsx'
+import { Spinner } from '../../../../registry/ui/spinner.tsx'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../../../../registry/ui/tooltip.tsx'
+import {
+  CheckIcon,
+  CircleCheckIcon,
+  CopyIcon,
+  DownloadIcon,
+  InfoIcon,
+  ContainerIcon,
+  MoreIcon,
+  MonitorIcon,
+  PlusIcon,
+  SearchIcon,
+  ServerIcon,
+  ShareIcon,
+  UploadCloudIcon,
+  ZapIcon,
+} from './create-alternate-icons.tsx'
+import { keptOnCard, underSera } from './create-alternate-preset.ts'
+import { Status } from './showcase-cards.tsx'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` })
+
+const styles = {
+  hidden: css(visuallyHidden),
+  // A colored preset's --primary is checked only as a 3:1 boundary, so the link takes the card's text color, 4.5:1 in every preset.
+  homeLink: css({ color: 'var(--card-foreground)' }),
+  full: css({ width: '100%' }),
+  stack: css({ display: 'flex', flexDirection: 'column', gap: space(4) }),
+  stack2: css({ display: 'flex', flexDirection: 'column', gap: space(2) }),
+  stack3: css({ display: 'flex', flexDirection: 'column', gap: space(3) }),
+  row: css({ display: 'flex', alignItems: 'center', gap: space(2) }),
+  pushEnd: css({ marginInlineStart: 'auto' }),
+  grow: css({ flex: '1 1 0', minWidth: 0 }),
+  header: css({ paddingInline: space(1), paddingBlockStart: space(2) }),
+  bleed: css({ marginInline: `calc(var(--spacing) * -2)`, marginBlock: space(2), width: 'auto' }),
+  emptyPadded: css({ padding: space(4) }),
+  smallLink: css({
+    ...text('xs'),
+    color: 'var(--muted-foreground)',
+    textDecoration: 'underline',
+    textUnderlineOffset: '4px',
+  }),
+  footnote: css({ margin: 0, padding: space(1.5), ...text('xs'), color: 'var(--muted-foreground)' }),
+  strong: css({ fontWeight: 500 }),
+  lineTabs: css({ justifyContent: 'flex-start', width: '100%', borderBlockEnd: '1px solid var(--border)' }),
+  remotes: css({
+    padding: space(2),
+    border: '1px solid var(--border)',
+    borderRadius: 'var(--radius-md)',
+    backgroundColor: 'color-mix(in oklab, var(--muted) 30%, transparent)',
+  }),
+  tightField: css({ gap: space(2) }),
+  hiddenLabel: css({
+    position: 'absolute',
+    width: '1px',
+    height: '1px',
+    overflow: 'hidden',
+    clipPath: 'inset(50%)',
+    whiteSpace: 'nowrap',
+  }),
+  menuWidth: css({ width: space(56) }),
+  openWith: css({ display: 'flex', flexDirection: 'column' }),
+  startAligned: css({ justifyContent: 'flex-start', gap: space(1.5) }),
+  variable: css({
+    display: 'flex',
+    alignItems: 'center',
+    gap: space(2),
+    paddingInline: space(2.5),
+    paddingBlock: space(2),
+    borderRadius: 'var(--radius-md)',
+    boxShadow: '0 0 0 1px var(--border)',
+    fontFamily: 'var(--font-mono)',
+    ...text('xs'),
+  }),
+  variableValue: css({ marginInlineStart: 'auto', color: 'var(--muted-foreground)', overflowWrap: 'anywhere' }),
+  role: css({ width: space(24), flexShrink: 0 }),
+  inlineLink: css({ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '4px' }),
+  feature: css({ paddingInline: 0 }),
+  featureIcon: css({
+    alignSelf: 'flex-start',
+    color: 'var(--primary)',
+    '& svg': { width: '1.25rem', height: '1.25rem' },
+  }),
+  featureText: css({
+    display: 'inline',
+    lineHeight: 1.625,
+    fontWeight: 400,
+    color: 'var(--muted-foreground)',
+    '& strong': { fontWeight: 500, color: 'var(--foreground)' },
+  }),
+  credit: css({ backgroundColor: 'var(--chart-1)', color: 'var(--chart-5)' }),
+  agentFooter: css({ justifyContent: 'flex-end', gap: space(2) }),
+  agentCancel: css({ [underSera]: { display: 'none' } }),
+  agentEnable: css({ [underSera]: { width: '100%' } }),
+  photoCard: css({ position: 'relative', width: '100%', maxWidth: '28rem', overflow: 'hidden', paddingBlockStart: 0 }),
+  photoTint: css({
+    position: 'absolute',
+    inset: 0,
+    zIndex: 3,
+    aspectRatio: '16 / 9',
+    backgroundColor: 'var(--primary)',
+    opacity: 0.5,
+    mixBlendMode: 'color',
+    pointerEvents: 'none',
+  }),
+  photo: css({
+    position: 'relative',
+    zIndex: 2,
+    display: 'block',
+    width: '100%',
+    aspectRatio: '16 / 9',
+    objectFit: 'cover',
+    filter: 'brightness(0.6) grayscale(1)',
+  }),
+  skeletonHead: css({ display: 'flex', alignItems: 'center', gap: space(3) }),
+  skeletonLines: css({ display: 'flex', flex: '1 1 0', flexDirection: 'column', gap: space(2) }),
+  circle: css({ width: space(10), height: space(10), borderRadius: '9999px' }),
+  line: (height: number, width: string) => css({ height: space(height), width }),
+  tallEmpty: (height: number) => css({ height: space(height) }),
+  bordered: css({ border: '1px solid var(--border)' }),
+  grayscale: css({ filter: 'grayscale(1)' }),
+  people: css({ display: 'flex', flexWrap: 'wrap', gap: space(2), margin: 0, padding: 0, listStyle: 'none' }),
+  textLink: css({ ...text('sm'), color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '4px' }),
+  usageCard: css({ width: '100%', maxWidth: '24rem', gap: space(4) }),
+  usageTitle: css({ paddingInline: space(1), ...text('sm') }),
+  usageGroup: css({ gap: 0 }),
+  usageItem: css({ paddingInline: 0 }),
+  gauge: css({ color: 'var(--primary)', '& svg': { transform: 'rotate(-90deg)' } }),
+  usageName: css({ display: 'inline-block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }),
+  usageValue: css({
+    fontFamily: 'var(--font-mono)',
+    ...text('xs'),
+    fontWeight: 500,
+    color: 'var(--muted-foreground)',
+    fontVariantNumeric: 'tabular-nums',
+  }),
+  shortcutsTitle: css({ margin: 0, ...text('sm'), fontWeight: 500 }),
+  shortcuts: css({ gap: space(2), color: 'var(--muted-foreground)' }),
+  shortcut: css({ border: 0, padding: 0 }),
+  shortcutLabel: css({ fontWeight: 400 }),
+  keys: css({ display: 'flex', gap: space(1) }),
+  search: css({ width: '75%' }),
+}
+
+/** Says on the card what a demo action would do, and returns the mixin that says it on a click. */
+function sayer(handle: Handle) {
+  let message = ''
+  let say = (text: string) => {
+    message = text
+    void handle.update()
+  }
+  return {
+    message: () => message,
+    say,
+    on: (text: string) =>
+      on<HTMLElement>('click', (event) => {
+        if (event.currentTarget instanceof HTMLAnchorElement) event.preventDefault()
+        say(text)
+      }),
+  }
+}
+
+/**
+ * A read-only field of example text with a copy button, which copies only
+ * that text and says whether the browser let it.
+ */
+function CopyField(
+  handle: Handle<{ id: string; label: string; value: string; hideLabel?: boolean; description?: RemixNode }>,
+) {
+  let state: 'idle' | 'copied' | 'failed' = 'idle'
+
+  return () => {
+    let { id, label, value, hideLabel, description } = handle.props
+    return (
+      <Field mix={hideLabel ? styles.tightField : undefined}>
+        <FieldLabel for={id} mix={hideLabel ? styles.hiddenLabel : undefined}>
+          {label}
+        </FieldLabel>
+        <InputGroup>
+          <InputGroupInput id={id} readOnly defaultValue={value} />
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton
+              size="icon-xs"
+              aria-label={state === 'copied' ? `Copied ${label}` : `Copy ${label}`}
+              mix={on('click', async (_event, signal) => {
+                try {
+                  await navigator.clipboard.writeText(value)
+                  state = 'copied'
+                } catch {
+                  state = 'failed'
+                }
+                if (!signal.aborted) void handle.update()
+              })}
+            >
+              {state === 'copied' ? <CheckIcon /> : <CopyIcon />}
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+        <FieldDescription role="status">
+          {state === 'copied'
+            ? 'Copied to the clipboard.'
+            : state === 'failed'
+              ? 'The browser refused the clipboard. Select the text and copy it yourself.'
+              : description}
+        </FieldDescription>
+      </Field>
+    )
+  }
+}
+
+const remotes = [
+  {
+    value: 'https',
+    tab: 'HTTPS',
+    label: 'HTTPS URL',
+    text: 'https://git.example.com/acme/ui.git',
+    description: 'Clone using the web URL.',
+  },
+  {
+    value: 'ssh',
+    tab: 'SSH',
+    label: 'SSH URL',
+    text: 'git@git.example.com:acme/ui.git',
+    description: 'Use a password-protected SSH key.',
+  },
+  {
+    value: 'cli',
+    tab: 'CLI',
+    label: 'CLI Command',
+    text: 'acme repo clone acme/ui',
+    description: 'Work fast with the command line.',
+  },
+]
+
+/**
+ * Codespaces and Local tabs: an empty list of codespaces whose Create button
+ * spins for two seconds, and the remotes to clone, each with a copy button.
+ */
+export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCard(handle: Handle) {
+  let creating = false
+  let say = sayer(handle)
+
+  return () => {
+    let id = handle.id
+    return (
+      <Card>
+        <CardContent>
+          <Tabs defaultValue="codespaces">
+            <TabsList mix={styles.full}>
+              <TabsTrigger value="codespaces">Codespaces</TabsTrigger>
+              <TabsTrigger value="local">Local</TabsTrigger>
+            </TabsList>
+            <TabsContent value="codespaces">
+              <Item size="sm" mix={styles.header}>
+                <ItemContent>
+                  <ItemTitle>Codespaces</ItemTitle>
+                  <ItemDescription>Your workspaces in the cloud</ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                  <Tooltip>
+                    <TooltipTrigger
+                      aria-label="New codespace"
+                      mix={[
+                        buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+                        say.on('A codespace on main starts in an app. This preview starts nothing.'),
+                      ]}
+                    >
+                      <PlusIcon />
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom">Create a codespace on main</TooltipContent>
+                  </Tooltip>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger
+                      aria-label="Codespace options"
+                      mix={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                    >
+                      <MoreIcon />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" mix={styles.menuWidth}>
+                      <DropdownMenuGroup>
+                        <DropdownMenuItem>
+                          <PlusIcon />
+                          New with options...
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                          <ContainerIcon />
+                          Configure container
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                          <ZapIcon />
+                          Set up prebuilds
+                        </DropdownMenuItem>
+                      </DropdownMenuGroup>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuGroup>
+                        <DropdownMenuItem>
+                          <ServerIcon />
+                          Manage codespaces
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                          <ShareIcon />
+                          Share deep link
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                          <InfoIcon />
+                          What are codespaces?
+                        </DropdownMenuItem>
+                      </DropdownMenuGroup>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </ItemActions>
+              </Item>
+              <Separator mix={styles.bleed} />
+              <Empty mix={styles.emptyPadded}>
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <ServerIcon />
+                  </EmptyMedia>
+                  <EmptyTitle>No codespaces</EmptyTitle>
+                  <EmptyDescription>You don't have any codespaces with this repository checked out</EmptyDescription>
+                </EmptyHeader>
+                <EmptyContent>
+                  <Button
+                    size="sm"
+                    disabled={creating}
+                    focusableWhenDisabled
+                    mix={on('click', async (_event, signal) => {
+                      creating = true
+                      void handle.update()
+                      await new Promise((resolve) => setTimeout(resolve, 2000))
+                      if (signal.aborted) return
+                      creating = false
+                      void handle.update()
+                    })}
+                  >
+                    {creating ? <Spinner decorative data-icon="inline-start" /> : null}
+                    {creating ? 'Creating Codespace…' : 'Create Codespace'}
+                  </Button>
+                  <a
+                    href="#learn-more"
+                    mix={[
+                      styles.smallLink,
+                      say.on('Codespaces are explained in an app’s docs. This preview links nowhere.'),
+                    ]}
+                  >
+                    Learn more about codespaces
+                  </a>
+                </EmptyContent>
+              </Empty>
+              <Separator mix={styles.bleed} />
+              <p mix={styles.footnote}>
+                Codespace usage for this repository is paid for by <span mix={styles.strong}>acme</span>.
+              </p>
+            </TabsContent>
+            <TabsContent value="local">
+              <Tabs defaultValue="https">
+                <TabsList variant="line" mix={styles.lineTabs}>
+                  {remotes.map((remote) => (
+                    <TabsTrigger key={remote.value} value={remote.value}>
+                      {remote.tab}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+                <div mix={styles.remotes}>
+                  {remotes.map((remote) => (
+                    <TabsContent key={remote.value} value={remote.value}>
+                      <CopyField
+                        id={`${id}-${remote.value}`}
+                        label={remote.label}
+                        value={remote.text}
+                        hideLabel
+                        description={remote.description}
+                      />
+                    </TabsContent>
+                  ))}
+                </div>
+              </Tabs>
+              <Separator mix={styles.bleed} />
+              <div mix={styles.openWith}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  mix={[
+                    styles.startAligned,
+                    say.on('The desktop app opens the repository in an app. This preview opens nothing.'),
+                  ]}
+                >
+                  <MonitorIcon data-icon="inline-start" />
+                  Open with Desktop
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  mix={[styles.startAligned, say.on('The ZIP downloads in an app. This preview downloads nothing.')]}
+                >
+                  <DownloadIcon data-icon="inline-start" />
+                  Download ZIP
+                </Button>
+              </div>
+            </TabsContent>
+          </Tabs>
+          <Status message={say.message()} />
+        </CardContent>
+      </Card>
+    )
+  }
+})
+
+const variables = [
+  { key: 'DATABASE_URL', masked: true },
+  { key: 'PUBLIC_API_URL', masked: false },
+  { key: 'PAYMENTS_SECRET', masked: true },
+]
+
+/** Three of a project's eight production variables, two of them masked, with Edit and Deploy. */
+export const EnvironmentVariables = clientEntry(import.meta.url, function EnvironmentVariables(handle: Handle) {
+  let say = sayer(handle)
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle>Environment Variables</CardTitle>
+        <CardDescription>Production · 8 variables</CardDescription>
+      </CardHeader>
+      <CardContent mix={styles.stack2}>
+        {variables.map((variable) => (
+          <div key={variable.key} mix={styles.variable}>
+            <span mix={styles.strong}>{variable.key}</span>
+            <span mix={styles.variableValue}>
+              {variable.masked ? (
+                <>
+                  <span aria-hidden="true">••••••••</span>
+                  <span mix={styles.hiddenLabel}>hidden</span>
+                </>
+              ) : (
+                'https://api.example.com'
+              )}
+            </span>
+          </div>
+        ))}
+        <Status message={say.message()} />
+      </CardContent>
+      <CardFooter>
+        <Button
+          variant="outline"
+          mix={say.on('The variables open for editing in an app. This preview changes nothing.')}
+        >
+          Edit
+        </Button>
+        <Button mix={[styles.pushEnd, say.on('Production deploys in an app. This preview deploys nothing.')]}>
+          Deploy
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+})
+
+const roles = [
+  { label: 'Admin', value: 'admin' },
+  { label: 'Editor', value: 'editor' },
+  { label: 'Viewer', value: 'viewer' },
+]
+
+/** Two invites, each an address and a role, Add another, the invite link to copy, and Send Invites. */
+export const InviteTeam = clientEntry(import.meta.url, function InviteTeam(handle: Handle) {
+  let invites = [
+    { key: 1, email: 'alex@example.com', role: 'editor' },
+    { key: 2, email: 'sam@example.com', role: 'viewer' },
+  ]
+  let next = 3
+  let message = ''
+  let added: HTMLInputElement | undefined
+  let fields = new Map<number, HTMLInputElement>()
+
+  return () => {
+    let id = handle.id
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Invite Team</CardTitle>
+          <CardDescription>Add members to your workspace</CardDescription>
+        </CardHeader>
+        <CardContent mix={styles.stack}>
+          <div mix={styles.stack3}>
+            {invites.map((invite, index) => (
+              <div key={invite.key} mix={styles.row}>
+                <Input
+                  type="email"
+                  aria-label={`Email ${index + 1}`}
+                  autocomplete="off"
+                  defaultValue={invite.email}
+                  placeholder="name@example.com"
+                  mix={[styles.grow, ref((node) => void fields.set(invite.key, node as HTMLInputElement))]}
+                />
+                <Select defaultValue={invite.role}>
+                  <SelectTrigger aria-label={`Role ${index + 1}`} mix={styles.role}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent alignItemWithTrigger={false} align="end">
+                    <SelectGroup>
+                      {roles.map((role) => (
+                        <SelectItem key={role.value} value={role.value}>
+                          {role.label}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </div>
+            ))}
+          </div>
+          <Button
+            variant="outline"
+            mix={on<HTMLElement>('click', async () => {
+              let key = next++
+              invites = [...invites, { key, email: '', role: 'viewer' }]
+              await handle.update()
+              added = fields.get(key)
+              added?.focus()
+            })}
+          >
+            <PlusIcon data-icon="inline-start" />
+            Add another
+          </Button>
+          <Separator />
+          <CopyField id={`${id}-link`} label="Or share invite link" value="https://app.example.com/invite/x8f2k" />
+          <Status message={message} />
+        </CardContent>
+        <CardFooter>
+          <Button
+            mix={[
+              styles.full,
+              on<HTMLElement>('click', () => {
+                let count = [...fields.values()].filter((field) => field.isConnected && field.value.trim()).length
+                message = `${count} ${count === 1 ? 'invite' : 'invites'} would go out from an app. This preview sends nothing.`
+                void handle.update()
+              }),
+            ]}
+          >
+            Send Invites
+          </Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+})
+
+const agentFeatures: { id: string; content: RemixNode }[] = [
+  {
+    id: 'code-reviews',
+    content: (
+      <>
+        <strong>Code reviews</strong> with full codebase context to catch <strong>hard-to-find</strong> bugs.
+      </>
+    ),
+  },
+  {
+    id: 'code-suggestions',
+    content: (
+      <>
+        <strong>Code suggestions</strong> validated in sandboxes before you merge.
+      </>
+    ),
+  },
+  {
+    id: 'root-cause',
+    content: (
+      <>
+        <strong>Root-cause analysis</strong> for production issues with deployment context.{' '}
+        <Badge variant="secondary" mix={styles.credit}>
+          Requires Observability Plus
+        </Badge>
+      </>
+    ),
+  },
+]
+
+/** A card laid out as a dialog that offers an agent: its terms, three features, a credit note, Cancel and Enable. */
+export const ActivateAgentDialog = clientEntry(import.meta.url, function ActivateAgentDialog(handle: Handle) {
+  let say = sayer(handle)
+  let terms = say.on('The terms open in an app. This preview links nowhere.')
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle>Ship faster & safer with Acme Agent</CardTitle>
+        <CardDescription>
+          Your use is subject to Acme's{' '}
+          <a href="#terms" mix={[styles.inlineLink, terms]}>
+            Public Beta Agreement
+          </a>{' '}
+          and{' '}
+          <a href="#ai-terms" mix={[styles.inlineLink, terms]}>
+            AI Product Terms
+          </a>
+          .
+        </CardDescription>
+      </CardHeader>
+      <CardContent mix={styles.stack}>
+        <ItemGroup mix={css({ gap: 0 })}>
+          {agentFeatures.map((feature) => (
+            <Item key={feature.id} size="xs" mix={styles.feature}>
+              <ItemMedia variant="icon" mix={styles.featureIcon}>
+                <CircleCheckIcon />
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle mix={styles.featureText}>{feature.content}</ItemTitle>
+              </ItemContent>
+            </Item>
+          ))}
+        </ItemGroup>
+        <Alert>
+          <AlertDescription>
+            Pro teams get $100 in Acme Agent trial credit for 2 weeks after activation.
+          </AlertDescription>
+        </Alert>
+        <Status message={say.message()} />
+      </CardContent>
+      <CardFooter mix={styles.agentFooter}>
+        <Button variant="outline" mix={[styles.agentCancel, say.on('The agent stays off.')]}>
+          Cancel
+        </Button>
+        <Button
+          mix={[
+            styles.agentEnable,
+            say.on('The agent and its credits turn on in an app. This preview charges nothing.'),
+          ]}
+        >
+          Enable with $100 credits
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+})
+
+// An invented picture for the observability notice: hills under a sky, drawn here.
+const observabilityImage = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ca3af"/><stop offset="1" stop-color="#e5e7eb"/></linearGradient></defs><rect width="640" height="360" fill="url(#s)"/><circle cx="470" cy="110" r="46" fill="#f9fafb"/><path d="M0 250 120 170l90 60 110-90 140 110 90-50 90 60v140H0Z" fill="#6b7280"/><path d="M0 300 140 240l120 50 130-70 130 80 120-40v140H0Z" fill="#374151"/></svg>',
+)}`
+
+/** A notice with a picture under the primary color, its message, Create Query and a Warning badge. */
+export const ObservabilityCard = clientEntry(import.meta.url, function ObservabilityCard(handle: Handle) {
+  let say = sayer(handle)
+
+  return () => (
+    <Card mix={styles.photoCard}>
+      <div aria-hidden="true" mix={styles.photoTint} />
+      <img src={observabilityImage} alt="Gray hills under a pale sky" mix={styles.photo} />
+      <CardHeader>
+        <CardTitle>Observability Plus is replacing Monitoring</CardTitle>
+        <CardDescription>
+          Switch to the improved way to explore your data, with natural language. Monitoring will no longer be available
+          on the Pro plan in November, 2025
+        </CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <Button mix={say.on('A query opens in an app. This preview queries nothing.')}>
+          Create Query <PlusIcon data-icon="inline-end" />
+        </Button>
+        <Badge variant="secondary" mix={styles.pushEnd}>
+          Warning
+        </Badge>
+      </CardFooter>
+      <CardContent>
+        <Status message={say.message()} />
+      </CardContent>
+    </Card>
+  )
+})
+
+/** A card's loading state: an avatar, two lines of a title, three of text, and two buttons. */
+export function SkeletonLoading() {
+  return () => (
+    <Card aria-busy="true">
+      <CardContent mix={styles.stack}>
+        <span mix={styles.hidden}>Loading</span>
+        <div mix={styles.skeletonHead}>
+          <Skeleton mix={styles.circle} />
+          <div mix={styles.skeletonLines}>
+            <Skeleton mix={styles.line(4, '75%')} />
+            <Skeleton mix={styles.line(3, '50%')} />
+          </div>
+        </div>
+        <div mix={styles.stack2}>
+          <Skeleton mix={styles.line(3, '100%')} />
+          <Skeleton mix={styles.line(3, '100%')} />
+          <Skeleton mix={styles.line(3, '80%')} />
+        </div>
+        <div mix={styles.row}>
+          <Skeleton mix={styles.line(8, space(20))} />
+          <Skeleton mix={styles.line(8, space(20))} />
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+const team = [
+  { name: 'Mira Okafor', initials: 'MO', photo: portrait('#4f46e5') },
+  { name: 'Tobias Lind', initials: 'TL', photo: portrait('#0f766e') },
+  { name: 'Ines Varga', initials: 'IV', photo: portrait('#b45309') },
+]
+
+/** An empty team with three invented portraits and Invite Members. */
+export const NoTeamMembers = clientEntry(import.meta.url, function NoTeamMembers(handle: Handle) {
+  let say = sayer(handle)
+
+  return () => (
+    <Card>
+      <CardContent>
+        <Empty mix={[styles.tallEmpty(56), styles.bordered]}>
+          <EmptyHeader>
+            <EmptyMedia>
+              <AvatarGroup mix={styles.grayscale}>
+                {team.map((person) => (
+                  <Avatar key={person.initials} size="lg">
+                    <AvatarImage src={person.photo} alt={person.name} />
+                    <AvatarFallback>{person.initials}</AvatarFallback>
+                  </Avatar>
+                ))}
+              </AvatarGroup>
+            </EmptyMedia>
+            <EmptyTitle>No Team Members</EmptyTitle>
+            <EmptyDescription>Invite your team to collaborate on this project.</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button size="sm" mix={say.on('Invitations go out from an app. This preview invites no one.')}>
+              Invite Members
+            </Button>
+            <Status message={say.message()} />
+          </EmptyContent>
+        </Empty>
+      </CardContent>
+    </Card>
+  )
+})
+
+const contributorColors = ['#4f46e5', '#0f766e', '#b45309', '#be123c', '#7c3aed', '#0369a1', '#15803d', '#a16207']
+
+const contributors = [
+  'Mira Okafor',
+  'Tobias Lind',
+  'Ines Varga',
+  'Kofi Mensah',
+  'Lena Brandt',
+  'Ravi Iyer',
+  'Sofia Moreau',
+  'Jonas Keller',
+  'Amara Nwosu',
+  'Pavel Novak',
+  'Yuki Sato',
+  'Elena Ruiz',
+  'Noah Becker',
+  'Hana Kim',
+  'Omar Haddad',
+  'Clara Weiss',
+].map((name, index) => ({
+  name,
+  initial: name.charAt(0),
+  // Every third person shows the fallback initial, as an avatar whose picture never arrived.
+  photo: index % 3 === 2 ? undefined : portrait(contributorColors[index % contributorColors.length]!),
+}))
+
+/** Sixteen of 312 contributors as avatars, some with only an initial, and a link to the rest. */
+export const Contributors = clientEntry(import.meta.url, function Contributors(handle: Handle) {
+  let say = sayer(handle)
+
+  return () => (
+    <Card mix={css({ maxWidth: '24rem' })}>
+      <CardHeader>
+        <CardTitle>
+          Contributors <Badge variant="secondary">312</Badge>
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <ul aria-label="Contributors" mix={styles.people}>
+          {contributors.map((person) => (
+            <li key={person.name}>
+              <Avatar mix={styles.grayscale}>
+                {person.photo ? <AvatarImage src={person.photo} alt={person.name} /> : null}
+                <AvatarFallback aria-label={person.name}>{person.initial}</AvatarFallback>
+              </Avatar>
+            </li>
+          ))}
+        </ul>
+        <Status message={say.message()} />
+      </CardContent>
+      <CardFooter>
+        <a
+          href="#contributors"
+          mix={[styles.textLink, say.on('The full list opens in an app. This preview links nowhere.')]}
+        >
+          + 810 contributors
+        </a>
+      </CardFooter>
+    </Card>
+  )
+})
+
+/**
+ * An empty upload area. Browse Files opens the browser's own picker, and the
+ * card names the files chosen; nothing is read or uploaded.
+ */
+export const FileUpload = clientEntry(import.meta.url, function FileUpload(handle: Handle) {
+  let picker: HTMLInputElement | undefined
+  let message = ''
+
+  return () => (
+    <Card>
+      <CardHeader>
+        <CardTitle>File Upload</CardTitle>
+        <CardDescription>Drag and drop or browse</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Empty mix={styles.bordered}>
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <UploadCloudIcon />
+            </EmptyMedia>
+            <EmptyTitle>Upload files</EmptyTitle>
+            <EmptyDescription>PNG, JPG, PDF up to 10MB</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <input
+              type="file"
+              multiple
+              accept=".png,.jpg,.jpeg,.pdf"
+              hidden
+              tabIndex={-1}
+              mix={[
+                ref((node) => void (picker = node as HTMLInputElement)),
+                on('change', (event) => {
+                  let names = [...(event.currentTarget.files ?? [])].map((file) => file.name)
+                  message = names.length
+                    ? `Chosen: ${names.join(', ')}. This preview uploads nothing.`
+                    : 'No file chosen.'
+                  event.currentTarget.value = ''
+                  void handle.update()
+                }),
+              ]}
+            />
+            <Button mix={on<HTMLElement>('click', () => picker?.click())}>Browse Files</Button>
+            <Status message={message} />
+          </EmptyContent>
+        </Empty>
+      </CardContent>
+    </Card>
+  )
+})
+
+const usage = [
+  { name: 'Edge Requests', value: '$1.83K', percentage: 67.34 },
+  { name: 'Fast Data Transfer', value: '$952.51', percentage: 52.18 },
+  { name: 'Monitoring data points', value: '$901.20', percentage: 89.42 },
+  { name: 'Web Analytics Events', value: '$603.71', percentage: 45.67 },
+  { name: 'ISR Writes', value: '524.52K / 2M', percentage: 26.23 },
+  { name: 'Function Duration', value: '5.11 GB Hrs / 1K GB Hrs', percentage: 5.11 },
+]
+
+const gaugeRadius = 42.5
+const gaugeLength = 2 * Math.PI * gaugeRadius
+
+/** A 16px ring filled to a share, as upstream draws it. */
+function CircularGauge(handle: Handle<{ percentage: number }>) {
+  return () => {
+    let share = Math.min(Math.max(handle.props.percentage, 0), 100)
+    let filled = (share / 100) * gaugeLength
+    return (
+      <svg aria-hidden="true" fill="none" width="16" height="16" viewBox="0 0 100 100">
+        <circle
+          cx="50"
+          cy="50"
+          r={gaugeRadius}
+          stroke="currentColor"
+          stroke-width="12"
+          stroke-linecap="round"
+          opacity="0.2"
+          style={{ strokeDasharray: `${gaugeLength} ${gaugeLength}` }}
+        />
+        <circle
+          cx="50"
+          cy="50"
+          r={gaugeRadius}
+          stroke="currentColor"
+          stroke-width="12"
+          stroke-linecap="round"
+          style={{ strokeDasharray: `${filled} ${gaugeLength}` }}
+        />
+      </svg>
+    )
+  }
+}
+
+/** Six resources of a billing cycle, each with a gauge of its share and its amount. */
+export function UsageCard() {
+  return () => (
+    <Card mix={styles.usageCard}>
+      <CardHeader>
+        <CardTitle mix={styles.usageTitle}>5 days remaining in cycle</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <ItemGroup mix={styles.usageGroup}>
+          {usage.map((entry) => (
+            <Item key={entry.name} size="xs" role="listitem" mix={styles.usageItem}>
+              <ItemMedia variant="icon" mix={styles.gauge}>
+                <CircularGauge percentage={entry.percentage} />
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle mix={styles.usageName}>
+                  {entry.name}
+                  <span mix={styles.hiddenLabel}>, {Math.round(entry.percentage)}% used</span>
+                </ItemTitle>
+              </ItemContent>
+              <ItemActions>
+                <span mix={styles.usageValue}>{entry.value}</span>
+              </ItemActions>
+            </Item>
+          ))}
+        </ItemGroup>
+      </CardContent>
+    </Card>
+  )
+}
+
+const shortcuts = [
+  { label: 'Search', keys: ['⌘', 'K'] },
+  { label: 'Quick Actions', keys: ['⌘', 'J'] },
+  { label: 'New File', keys: ['⌘', 'N'] },
+  { label: 'Save', keys: ['⌘', 'S'] },
+  { label: 'Toggle Sidebar', keys: ['⌘', 'B'] },
+]
+
+/** Five shortcuts with their keys. None of them is bound. */
+export function Shortcuts() {
+  return () => (
+    <Card>
+      <CardContent mix={styles.stack3}>
+        <p mix={styles.shortcutsTitle}>Shortcuts</p>
+        <ItemGroup data-size="xs" mix={styles.shortcuts}>
+          {shortcuts.flatMap(({ label, keys }, index) => [
+            index > 0 ? <ItemSeparator key={`${label}-separator`} /> : null,
+            <Item key={label} size="xs" role="listitem" mix={styles.shortcut}>
+              <ItemHeader>
+                <ItemTitle mix={styles.shortcutLabel}>{label}</ItemTitle>
+                <ItemActions>
+                  <span mix={styles.keys}>
+                    {keys.map((key) => (
+                      <Kbd key={key}>{key}</Kbd>
+                    ))}
+                  </span>
+                </ItemActions>
+              </ItemHeader>
+            </Item>,
+          ])}
+        </ItemGroup>
+      </CardContent>
+    </Card>
+  )
+}
+
+/** An empty state that offers an upgrade. */
+export const AnomalyAlert = clientEntry(import.meta.url, function AnomalyAlert(handle: Handle) {
+  let say = sayer(handle)
+
+  return () => (
+    <Card>
+      <CardContent>
+        <Empty mix={styles.tallEmpty(48)}>
+          <EmptyHeader>
+            <EmptyTitle>Get alerted for anomalies</EmptyTitle>
+            <EmptyDescription>Automatically monitor your projects for anomalies and get notified.</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button mix={say.on('The upgrade happens in an app. This preview charges nothing.')}>
+              Upgrade to Observability Plus
+            </Button>
+            <Status message={say.message()} />
+          </EmptyContent>
+        </Empty>
+      </CardContent>
+    </Card>
+  )
+})
+
+/** A not-found page: a search field with its key, which searches nothing, and a link home. */
+export const NotFound = clientEntry(import.meta.url, function NotFound(handle: Handle) {
+  let say = sayer(handle)
+
+  return () => (
+    <Card>
+      <CardContent>
+        <Empty mix={styles.tallEmpty(72)}>
+          <EmptyHeader>
+            <EmptyTitle>404 - Not Found</EmptyTitle>
+            <EmptyDescription>
+              The page you're looking for doesn't exist. Try searching for what you need below.
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <form
+              role="search"
+              method={keptOnCard}
+              mix={[
+                styles.search,
+                on<HTMLFormElement>('submit', (event) => {
+                  event.preventDefault()
+                  let query = String(new FormData(event.currentTarget).get('q') ?? '').trim()
+                  say.say(query ? `An app would search its pages for “${query}”.` : 'Type what you’re looking for.')
+                }),
+              ]}
+            >
+              <InputGroup>
+                <InputGroupInput
+                  name="q"
+                  aria-label="Search pages"
+                  autocomplete="off"
+                  placeholder="Try searching for pages..."
+                />
+                <InputGroupAddon>
+                  <SearchIcon />
+                </InputGroupAddon>
+                <InputGroupAddon align="inline-end">
+                  <Kbd>/</Kbd>
+                </InputGroupAddon>
+              </InputGroup>
+            </form>
+            <Button
+              variant="link"
+              mix={[styles.homeLink, say.on('The homepage opens in an app. This preview stays here.')]}
+            >
+              Go to homepage
+            </Button>
+            <Status message={say.message()} />
+          </EmptyContent>
+        </Empty>
+      </CardContent>
+    </Card>
+  )
+})
