@@ -33,14 +33,18 @@ export interface User {
   initials: string
 }
 
+const wide = '@media (width >= 48rem)'
+
 const styles = {
-  // In the column of icons, the button is the avatar alone.
+  // In the column of icons, the button is the avatar alone. In the narrow sheet it's a whole row, as shadcn's is.
   trigger: css({
-    width: 'calc(var(--spacing) * 8)',
-    height: 'calc(var(--spacing) * 8)',
-    minHeight: 0,
-    padding: 0,
-    whiteSpace: 'nowrap',
+    [wide]: {
+      width: 'calc(var(--spacing) * 8)',
+      height: 'calc(var(--spacing) * 8)',
+      minHeight: 0,
+      padding: 0,
+      whiteSpace: 'nowrap',
+    },
     '&[aria-expanded="true"]': {
       backgroundColor: 'var(--sidebar-accent)',
       color: 'var(--sidebar-accent-foreground)',
@@ -56,7 +60,8 @@ const styles = {
     lineHeight: 1.25,
     '& > span': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
     '& > span:first-child': { fontWeight: 500 },
-    '& > span:last-child': { fontSize: 'var(--text-xs)' },
+    // shadcn's text-xs keeps its own 16px line under the row's leading-tight.
+    '& > span:last-child': { fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' },
   }),
   label: css({
     display: 'flex',
@@ -68,6 +73,8 @@ const styles = {
   }),
   logOut: css({ '& > svg:dir(rtl)': { scale: '-1 1' } }),
   avatar: css({ borderRadius: 'var(--radius-lg)' }),
+  // A rule of its own, so it comes after the fallback's round one, which the avatar's would render before.
+  fallback: css({ borderRadius: 'inherit' }),
   menu: css({ minWidth: '14rem', borderRadius: 'var(--radius-lg)' }),
 }
 
@@ -83,7 +90,7 @@ export function NavUser(handle: Handle<{ user: User }>) {
           <DropdownMenu>
             <SidebarMenuButton size="lg" mix={[styles.trigger, dropdownMenuTrigger()]}>
               <Avatar mix={styles.avatar}>
-                <AvatarFallback mix={styles.avatar}>{user.initials}</AvatarFallback>
+                <AvatarFallback mix={styles.fallback}>{user.initials}</AvatarFallback>
               </Avatar>
               <span mix={styles.person}>
                 <span>{user.name}</span>
@@ -100,7 +107,7 @@ export function NavUser(handle: Handle<{ user: User }>) {
               <DropdownMenuGroup>
                 <DropdownMenuLabel mix={styles.label}>
                   <Avatar mix={styles.avatar}>
-                    <AvatarFallback mix={styles.avatar}>{user.initials}</AvatarFallback>
+                    <AvatarFallback mix={styles.fallback}>{user.initials}</AvatarFallback>
                   </Avatar>
                   <span mix={styles.person}>
                     <span>{user.name}</span>
