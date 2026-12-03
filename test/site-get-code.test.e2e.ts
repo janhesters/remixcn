@@ -262,7 +262,8 @@ describe('Get Code in the Create editor', () => {
     assert.deepEqual(problems, [])
 
     for (let colorScheme of ['light', 'dark'] as const) {
-      let opened = await openEditor(t, `${create}?preset=${blueCode}`, { colorScheme })
+      // The default preset, as the editor's own axe-core check uses: the frame's canvas belongs to its own checks.
+      let opened = await openEditor(t, create, { colorScheme })
       await openGetCode(opened.page)
       for (let tab of ['New Project', 'Existing Project', 'Theme Tokens']) {
         await dialog(opened.page).getByRole('tab', { name: tab }).click()
