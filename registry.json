@@ -263,7 +263,7 @@
       "type": "registry:ui",
       "title": "Empty",
       "description": "Shows that there is nothing here yet, with media, a title, a description and actions.",
-      "registryDependencies": ["@remixcn/theme"],
+      "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
       "files": [{ "path": "registry/ui/empty.tsx", "type": "registry:ui", "target": "@ui/empty.tsx" }]
     },
     {
@@ -352,6 +352,7 @@
       "registryDependencies": [
         "@remixcn/composite",
         "@remixcn/dropdown-menu",
+        "@remixcn/styles",
         "@remixcn/theme"
       ],
       "files": [

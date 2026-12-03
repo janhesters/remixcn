@@ -5,7 +5,7 @@
 import { attrs, css } from 'remix/component'
 import type { Handle, MixValue, Props } from 'remix/component'
 
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { Separator } from '#remixcn/ui/separator.tsx'
 import type { SeparatorProps } from '#remixcn/ui/separator.tsx'
@@ -91,7 +91,7 @@ const base: Styles = mergeStyles(
     alignItems: 'center',
     width: '100%',
     border: '1px solid transparent',
-    borderRadius: 'var(--radius-lg)',
+    borderRadius: keptRadius('md', 'var(--radius-lg)'),
     color: 'inherit',
     fontSize: 'var(--text-sm)',
     lineHeight: 'var(--text-sm--line-height)',

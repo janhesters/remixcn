@@ -111,6 +111,16 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     }
   })
 
+  it("round a popover with Nova's 10px, and keep an app's --radius-md from before R-1228", async (t) => {
+    let { page } = await open(t)
+    let content = page.locator('[data-example="open-popover"] [data-slot="popover-content"]')
+    let corner = () => content.evaluate((element) => getComputedStyle(element).borderTopLeftRadius)
+
+    assert.equal(await corner(), '10px')
+    await example(page, 'open-popover').evaluate((element) => element.style.setProperty('--radius-md', '25px'))
+    assert.equal(await corner(), '25px')
+  })
+
   it('open a popover from the keyboard with focus inside, keep what you typed, and return focus on Escape', async (t) => {
     let { page } = await open(t)
     let form = example(page, 'popover-form')

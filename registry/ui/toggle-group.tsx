@@ -6,7 +6,7 @@ import { css, on, ref } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
 import { rovingFocus } from '#remixcn/lib/composite.ts'
-import { mergeStyles } from '#remixcn/lib/styles.ts'
+import { keptRadius, mergeStyles } from '#remixcn/lib/styles.ts'
 import { toggleStyles } from '#remixcn/ui/toggle.tsx'
 import type { ToggleSize, ToggleVariant } from '#remixcn/ui/toggle.tsx'
 
@@ -82,7 +82,7 @@ const groupStyles = css({
   width: 'fit-content',
   maxWidth: '100%',
   gap: 'calc(var(--spacing) * var(--gap))',
-  borderRadius: 'var(--radius-lg)',
+  borderRadius: keptRadius('md', 'var(--radius-lg)'),
   '&[data-orientation="vertical"]': { flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'stretch' },
   '&[data-spacing="0"][data-variant="outline"]': { boxShadow: 'var(--shadow-xs)' },
 })
@@ -172,7 +172,7 @@ export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupContext>
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const radius = 'var(--radius-lg)'
+const radius = keptRadius('md', 'var(--radius-lg)')
 
 // With spacing 0 the items join into one bar: only the outer corners stay
 // round, and outline items share their borders. Logical corners and borders

@@ -6,7 +6,7 @@ import { css } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
 import { ariaStates } from '#remixcn/lib/aria.ts'
-import { disabledState, fieldItem, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { disabledState, fieldItem, invalidState, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -23,7 +23,7 @@ const textareaRule = css(
       paddingInline: space(2.5),
       paddingBlock: space(2),
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
       boxShadow: 'var(--shadow-xs)',
       fontSize: 'var(--text-base)',

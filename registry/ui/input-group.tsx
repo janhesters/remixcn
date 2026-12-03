@@ -5,7 +5,7 @@
 import { css, on } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
-import { buttonGroupItem, fieldItem, focusRing, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { buttonGroupItem, fieldItem, focusRing, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { Button } from '#remixcn/ui/button.tsx'
 import type { ButtonProps, ButtonSize, ButtonVariant } from '#remixcn/ui/button.tsx'
@@ -59,7 +59,7 @@ const groupRule = css(
       minWidth: 0,
       minHeight: space(9),
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
       boxShadow: 'var(--shadow-xs)',
       // An addon above or below the control stacks the parts.
@@ -197,11 +197,11 @@ const buttonSizes: Record<InputGroupButtonSize, Styles> = {
   xs: {
     gap: space(1),
     paddingInline: space(1.5),
-    borderRadius: 'calc(var(--radius) - 3px)',
+    borderRadius: keptRadius('sm', 'calc(var(--radius) - 3px)'),
     '& > svg': { width: '0.875rem', height: '0.875rem' },
   },
   sm: {},
-  'icon-xs': { borderRadius: 'calc(var(--radius) - 3px)', padding: 0 },
+  'icon-xs': { borderRadius: keptRadius('sm', 'calc(var(--radius) - 3px)'), padding: 0 },
   'icon-sm': { padding: 0 },
 }
 

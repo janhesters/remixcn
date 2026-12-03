@@ -11,7 +11,7 @@ import { focusScope } from '#remixcn/lib/focus-scope.ts'
 import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 // A popover is a non-modal dialog next to its trigger. A click on the
 // trigger opens it and moves focus inside; Escape, a press elsewhere, Tab
@@ -344,7 +344,7 @@ const contentStyles = css(
       // A border, not shadcn's ring, so forced colors keep the edge. Not every engine recolors it, so it's set there.
       border: '1px solid color-mix(in oklab, var(--foreground) 10%, transparent)',
       '@media (forced-colors: active)': { borderColor: 'CanvasText' },
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'var(--popover)',
       color: 'var(--popover-foreground)',
       boxShadow: 'var(--shadow-md)',

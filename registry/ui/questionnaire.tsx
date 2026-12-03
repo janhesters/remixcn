@@ -6,7 +6,7 @@ import { css, on, ref } from 'remix/component'
 import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { CheckIcon, CircleAlertIcon } from '#remixcn/lib/icons.tsx'
-import { focusRing, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { focusRing, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { Button } from '#remixcn/ui/button.tsx'
 import type { ButtonSize, ButtonVariant } from '#remixcn/ui/button.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
@@ -1622,7 +1622,7 @@ const choiceRule = css(
       paddingBlock: space(3.5),
       paddingInline: space(4),
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 20%, transparent))',
       boxShadow: 'var(--shadow-xs)',
       textAlign: 'start',

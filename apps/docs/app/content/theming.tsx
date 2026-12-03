@@ -141,9 +141,27 @@ const banner = css({
           </li>
           <li>
             Set <Code>--radius</Code> on <Code>:root</Code> to round everything more or less: <Code>--radius-sm</Code>{' '}
-            to <Code>--radius-4xl</Code> scale with it, as in shadcn's theme. Each component reads the radius its shadcn
-            class names, so Button, inputs and menus read <Code>--radius-lg</Code>, and a dialog{' '}
-            <Code>--radius-xl</Code>. To change one part of a page, set that token on an element around it.
+            to <Code>--radius-4xl</Code> scale with it, as in shadcn's theme. To change one part of a page, set a radius
+            token on an element around it.
+          </li>
+          <li>
+            Each component reads the radius its shadcn class names. Buttons, inputs, selects, toggles, popovers and
+            menus read <Code>--radius-lg</Code>; small buttons and selects cap <Code>--radius-md</Code> at 10 or 12px.
+            Menu, select and combobox rows, Menubar triggers and Navigation Menu links read <Code>--radius-md</Code>,
+            Empty and dialogs <Code>--radius-xl</Code>, and toasts <Code>--radius-2xl</Code>.
+          </li>
+          <li>
+            Overrides you set before RemixCN took shadcn's default look keep working. A part that read another token
+            then follows it once you set it: Button, Input, Select, Toggle, Popover and the other parts that moved to{' '}
+            <Code>--radius-lg</Code> follow <Code>--radius-md</Code>; select and combobox rows, Menubar triggers and
+            Navigation Menu links follow <Code>--radius-sm</Code>; Empty follows <Code>--radius-lg</Code>, and toasts{' '}
+            <Code>--radius-xl</Code>. Set the radii, never the <Code>--theme-radius-*</Code> values the theme keeps to
+            tell your override from its own.
+          </li>
+          <li>
+            A value equal to the theme's own counts as the stock value, so the part keeps its new corner. With the
+            default <Code>--radius</Code>, <Code>--radius-md: 8px</Code> is the theme's value, and the default Button
+            keeps its 10px corner; <Code>--radius-md: 6px</Code> gives it 6px.
           </li>
           <li>
             Fonts are system stacks, <Code>--font-sans</Code> and <Code>--font-mono</Code>. Nothing loads a web font.

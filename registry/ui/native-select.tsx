@@ -7,7 +7,7 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { ariaStates } from '#remixcn/lib/aria.ts'
 import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
-import { fieldItem, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { fieldItem, invalidState, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 export type NativeSelectSize = 'sm' | 'default'
 
@@ -77,13 +77,13 @@ const selectRule = css(
       paddingInlineEnd: space(8),
       appearance: 'none',
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
       boxShadow: 'var(--shadow-xs)',
       fontSize: 'var(--text-sm)',
       lineHeight: 'var(--text-sm--line-height)',
       userSelect: 'none',
-      '&[data-size="sm"]': { minHeight: space(8), borderRadius: 'min(var(--radius-md), 10px)' },
+      '&[data-size="sm"]': { minHeight: space(8), borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)') },
       '&[multiple]': { paddingInlineEnd: space(2.5) },
       '&:hover:not(:disabled)': {
         backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 50%, transparent))',

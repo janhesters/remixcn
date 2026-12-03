@@ -6,7 +6,7 @@ import { css, Fragment } from 'remix/component'
 import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { CircleAlertIcon } from '#remixcn/lib/icons.tsx'
-import { fieldRowBasis, focusRing, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { fieldRowBasis, focusRing, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { Label } from '#remixcn/ui/label.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
 
@@ -276,7 +276,7 @@ const fieldLabelRule = css(
         flexDirection: 'column',
         alignItems: 'stretch',
         border: '1px solid var(--border)',
-        borderRadius: 'var(--radius-lg)',
+        borderRadius: keptRadius('md', 'var(--radius-lg)'),
       },
       [`${cardSelector}:not(:has(:disabled)):hover`]: {
         backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)',

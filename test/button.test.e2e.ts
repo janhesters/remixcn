@@ -276,22 +276,44 @@ describe('Button examples', () => {
     )
   })
 
-  it('round with the theme: --radius on the root scales every corner, and a radius token on an ancestor reaches the buttons inside', async (t) => {
+  it("round with the theme: --radius on the root scales every corner, and an app's --radius-md still reaches the buttons", async (t) => {
     let { page } = await open(t)
     let variants = example(page, 'Variants and sizes')
-    let corner = (size: string) =>
-      variants
-        .locator(`[data-variant="default"][data-size="${size}"]`)
-        .first()
-        .evaluate((element) => getComputedStyle(element).borderTopLeftRadius)
+    let corners = () =>
+      Promise.all(
+        ['default', 'sm', 'xs'].map((size) =>
+          variants
+            .locator(`[data-variant="default"][data-size="${size}"]`)
+            .first()
+            .evaluate((element) => getComputedStyle(element).borderTopLeftRadius),
+        ),
+      )
 
-    assert.deepEqual([await corner('default'), await corner('sm')], ['10px', '8px'])
+    assert.deepEqual(await corners(), ['10px', '8px', '8px'])
+
+    // Before R-1228 every button read --radius-md, and the small ones capped it at 10px and 8px.
+    await variants.evaluate((element) => element.style.setProperty('--radius-md', '25px'))
+    assert.deepEqual(await corners(), ['25px', '10px', '8px'])
+    await variants.evaluate((element) => element.style.removeProperty('--radius-md'))
+
+    await page.evaluate(() => document.documentElement.style.setProperty('--radius-md', '3px'))
+    assert.deepEqual(await corners(), ['3px', '3px', '3px'])
+    await page.evaluate(() => document.documentElement.style.removeProperty('--radius-md'))
+
+    // An app's 8px equals the theme's --radius-md, so the buttons keep their stock corners (C-3755).
+    await page.evaluate(() => document.documentElement.style.setProperty('--radius-md', '8px'))
+    assert.deepEqual(await corners(), ['10px', '8px', '8px'])
+    await page.evaluate(() => document.documentElement.style.removeProperty('--radius-md'))
+
+    await variants.evaluate((element) => element.style.setProperty('--radius-md', '8px'))
+    assert.deepEqual(await corners(), ['10px', '8px', '8px'])
+    await variants.evaluate((element) => element.style.removeProperty('--radius-md'))
 
     await page.evaluate(() => document.documentElement.style.setProperty('--radius', '1rem'))
-    assert.deepEqual([await corner('default'), await corner('sm')], ['16px', '12px'])
+    assert.deepEqual(await corners(), ['16px', '12px', '10px'])
 
     await variants.evaluate((element) => element.style.setProperty('--radius-lg', '25px'))
-    assert.equal(await corner('default'), '25px')
+    assert.equal((await corners())[0], '25px')
   })
 })
 

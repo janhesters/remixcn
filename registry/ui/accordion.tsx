@@ -6,7 +6,7 @@ import { css, on } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
 import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
-import { disabledState, mergeStyles } from '#remixcn/lib/styles.ts'
+import { disabledState, keptRadius, mergeStyles } from '#remixcn/lib/styles.ts'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import type {
   CollapsibleContentProps,
@@ -200,7 +200,7 @@ const triggerStyles = css(
       paddingBlock: space(4),
       paddingInline: 0,
       border: '1px solid transparent',
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'transparent',
       color: 'inherit',
       fontSize: 'var(--text-sm)',

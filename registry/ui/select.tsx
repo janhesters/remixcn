@@ -19,7 +19,7 @@ import { getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import { CheckIcon, ChevronDownIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
-import { buttonGroupItem, fieldItem, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { buttonGroupItem, fieldItem, invalidState, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 // A select: a button that shows the chosen value and opens a list of items,
 // as Base UI draws it for shadcn/ui, without Base UI.
@@ -905,14 +905,14 @@ const triggerRule = css(
       paddingInlineStart: space(2.5),
       paddingInlineEnd: space(2),
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
       boxShadow: 'var(--shadow-xs)',
       color: 'inherit',
       fontFamily: 'inherit',
       textAlign: 'start',
       userSelect: 'none',
-      '&[data-size="sm"]': { minHeight: space(8), borderRadius: 'min(var(--radius-md), 10px)' },
+      '&[data-size="sm"]': { minHeight: space(8), borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)') },
       '&[data-placeholder]': { color: 'var(--muted-foreground)' },
       // shadcn's 50% tint drops the dark placeholder below 4.5:1; 40% keeps it.
       '&:hover:not(:disabled)': {
@@ -1481,7 +1481,7 @@ const contentRule = css(
       // A border, not shadcn's ring, so forced colors keep the edge. Not every engine recolors it, so it's set there.
       border: '1px solid color-mix(in oklab, var(--foreground) 10%, transparent)',
       '@media (forced-colors: active)': { borderColor: 'CanvasText' },
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'var(--popover)',
       color: 'var(--popover-foreground)',
       boxShadow: 'var(--shadow-md)',
@@ -1791,7 +1791,7 @@ const itemRule = css({
   paddingBlock: space(1.5),
   paddingInlineStart: space(2),
   paddingInlineEnd: space(8),
-  borderRadius: 'var(--radius-md)',
+  borderRadius: keptRadius('sm', 'var(--radius-md)'),
   cursor: 'default',
   userSelect: 'none',
   outline: 'none',
@@ -2066,13 +2066,13 @@ const nativeSelectRule = css(
       paddingInlineEnd: space(8),
       appearance: 'none',
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
       boxShadow: 'var(--shadow-xs)',
       color: 'inherit',
       fontFamily: 'inherit',
       ...textSm,
-      '&[data-size="sm"]': { minHeight: space(8), borderRadius: 'min(var(--radius-md), 10px)' },
+      '&[data-size="sm"]': { minHeight: space(8), borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)') },
       '&[multiple]': { paddingInlineEnd: space(2.5) },
       '&:focus-visible': { borderColor: 'var(--ring)' },
       // The wrapper dims a disabled select; Chromium dims it itself too.

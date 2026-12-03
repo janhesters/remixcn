@@ -5,7 +5,14 @@
 import { attrs, css, on } from 'remix/component'
 import type { Handle, MixValue, Props } from 'remix/component'
 
-import { buttonGroupItem, disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import {
+  buttonGroupItem,
+  disabledState,
+  invalidState,
+  keptRadius,
+  mergeStyles,
+  transition,
+} from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
 export const buttonVariantNames = ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link'] as const
@@ -59,7 +66,7 @@ const base: Styles = mergeStyles(
     margin: 0,
     paddingBlock: space(1),
     border: '1px solid transparent',
-    borderRadius: 'var(--radius-lg)',
+    borderRadius: keptRadius('md', 'var(--radius-lg)'),
     backgroundColor: 'transparent',
     backgroundClip: 'padding-box',
     color: 'inherit',
@@ -143,8 +150,8 @@ const sizes: Record<ButtonSize, Styles> = {
       gap: space(1),
       paddingBlock: space(0.5),
       paddingInline: space(2),
-      borderRadius: 'min(var(--radius-md), 10px)',
-      [inGroup]: { borderRadius: 'var(--radius-lg)' },
+      borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)', 'min(var(--radius-md), 8px)'),
+      [inGroup]: { borderRadius: keptRadius('md', 'var(--radius-lg)') },
     },
     iconPadding(1.5),
     iconSize('0.75rem'),
@@ -157,8 +164,8 @@ const sizes: Record<ButtonSize, Styles> = {
       gap: space(1),
       paddingBlock: space(0.5),
       paddingInline: space(2.5),
-      borderRadius: 'min(var(--radius-md), 12px)',
-      [inGroup]: { borderRadius: 'var(--radius-lg)' },
+      borderRadius: keptRadius('md', 'min(var(--radius-md), 12px)', 'min(var(--radius-md), 10px)'),
+      [inGroup]: { borderRadius: keptRadius('md', 'var(--radius-lg)') },
     },
     iconPadding(1.5),
     iconSize('0.875rem'),
@@ -170,8 +177,8 @@ const sizes: Record<ButtonSize, Styles> = {
       width: space(6),
       height: space(6),
       paddingInline: 0,
-      borderRadius: 'min(var(--radius-md), 10px)',
-      [inGroup]: { borderRadius: 'var(--radius-lg)' },
+      borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)', 'min(var(--radius-md), 8px)'),
+      [inGroup]: { borderRadius: keptRadius('md', 'var(--radius-lg)') },
     },
     iconSize('0.75rem'),
   ),
@@ -179,8 +186,8 @@ const sizes: Record<ButtonSize, Styles> = {
     width: space(7),
     height: space(7),
     paddingInline: 0,
-    borderRadius: 'min(var(--radius-md), 12px)',
-    [inGroup]: { borderRadius: 'var(--radius-lg)' },
+    borderRadius: keptRadius('md', 'min(var(--radius-md), 12px)', 'min(var(--radius-md), 10px)'),
+    [inGroup]: { borderRadius: keptRadius('md', 'var(--radius-lg)') },
   },
   'icon-lg': { width: space(9), height: space(9), paddingInline: 0 },
 }
