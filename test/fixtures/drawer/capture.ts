@@ -55,24 +55,24 @@ const shots: Shot[] = [
   { name: 'page-desktop-dark', width: desktop, colorScheme: 'dark', fullPage: true },
   { name: 'page-narrow-light', width: narrow, colorScheme: 'light', fullPage: true },
   { name: 'page-narrow-dark', width: narrow, colorScheme: 'dark', fullPage: true },
-  { name: 'drawer-desktop-light', width: desktop, colorScheme: 'light', prepare: openFrom('Demo', 'Pay invoice') },
+  { name: 'drawer-desktop-light', width: desktop, colorScheme: 'light', prepare: openFrom('Demo', 'Open Drawer') },
   { name: 'drawer-desktop-dark', width: desktop, colorScheme: 'dark', prepare: openFrom('With form', 'Edit customer') },
   { name: 'drawer-narrow-light', width: narrow, colorScheme: 'light', prepare: openFrom('With form', 'Edit customer') },
-  { name: 'drawer-narrow-dark', width: narrow, colorScheme: 'dark', prepare: openFrom('Demo', 'Pay invoice') },
+  { name: 'drawer-narrow-dark', width: narrow, colorScheme: 'dark', prepare: openFrom('Demo', 'Open Drawer') },
   {
     name: 'right-handle-desktop-light',
     width: desktop,
     colorScheme: 'light',
-    prepare: openFrom('Swipe handle', 'Right'),
+    prepare: openFrom('Handles', 'Right'),
   },
-  { name: 'left-narrow-dark', width: narrow, colorScheme: 'dark', prepare: openFrom('Swipe handle', 'Left') },
+  { name: 'left-narrow-dark', width: narrow, colorScheme: 'dark', prepare: openFrom('Handles', 'Left') },
   { name: 'up-desktop-dark', width: desktop, colorScheme: 'dark', prepare: openFrom('Scrollable content', 'Up') },
   {
     name: 'dragging-narrow-light',
     width: narrow,
     colorScheme: 'light',
     async prepare(page) {
-      await openFrom('Swipe handle', 'Down')(page)
+      await openFrom('Handles', 'Down')(page)
       let handle = await handleCenter(page)
       await page.mouse.move(handle.x, handle.y)
       await page.mouse.down()
@@ -83,14 +83,14 @@ const shots: Shot[] = [
     name: 'snap-peek-narrow-light',
     width: narrow,
     colorScheme: 'light',
-    prepare: openFrom('Snap points', 'Open invoices'),
+    prepare: openFrom('Invoices', 'Open invoices'),
   },
   {
     name: 'snap-full-narrow-dark',
     width: narrow,
     colorScheme: 'dark',
     async prepare(page) {
-      await openFrom('Snap points', 'Open invoices')(page)
+      await openFrom('Invoices', 'Open invoices')(page)
       await page.locator('dialog[open]').getByRole('button', { name: 'Full height' }).click()
       await page.waitForFunction(() => document.querySelector('dialog[open]')?.hasAttribute('data-expanded'))
     },
@@ -99,14 +99,14 @@ const shots: Shot[] = [
     name: 'snap-peek-desktop-dark',
     width: desktop,
     colorScheme: 'dark',
-    prepare: openFrom('Snap points', 'Open invoices'),
+    prepare: openFrom('Invoices', 'Open invoices'),
   },
   {
     name: 'nested-desktop-dark',
     width: desktop,
     colorScheme: 'dark',
     async prepare(page) {
-      await openFrom('Nested', 'Down')(page)
+      await openFrom('Nested edges', 'Down')(page)
       await page.locator('dialog[open]').last().getByRole('button', { name: 'Open payment' }).click()
       await page.locator('dialog[open]').last().getByRole('button', { name: 'Open transfer' }).click()
       await page.waitForFunction(() => document.querySelectorAll('dialog[open]').length === 3)
@@ -117,16 +117,28 @@ const shots: Shot[] = [
     width: narrow,
     colorScheme: 'light',
     async prepare(page) {
-      await openFrom('Nested', 'Right')(page)
+      await openFrom('Nested edges', 'Right')(page)
       await page.locator('dialog[open]').last().getByRole('button', { name: 'Open payment' }).click()
       await page.waitForFunction(() => document.querySelectorAll('dialog[open]').length === 2)
+    },
+  },
+  {
+    name: 'nested-four-desktop-light',
+    width: desktop,
+    colorScheme: 'light',
+    async prepare(page) {
+      await openFrom('Nested', 'Open Drawer')(page)
+      for (let name of ['Open Nested Drawer', 'Open Third Drawer', 'Open Fourth Drawer']) {
+        await page.locator('dialog[open]').last().getByRole('button', { name }).click()
+      }
+      await page.waitForFunction(() => document.querySelectorAll('dialog[open]').length === 4)
     },
   },
   {
     name: 'not-modal-desktop-light',
     width: desktop,
     colorScheme: 'light',
-    prepare: openFrom('Not modal', 'Not modal'),
+    prepare: openFrom('Non modal', 'Non Modal'),
   },
   {
     name: 'drawer-focus-forced-colors',
@@ -134,7 +146,7 @@ const shots: Shot[] = [
     colorScheme: 'light',
     forcedColors: 'active',
     async prepare(page) {
-      await openFrom('Swipe handle', 'Down', { keyboard: true })(page)
+      await openFrom('Handles', 'Down', { keyboard: true })(page)
       await page.keyboard.press('Tab')
     },
   },
@@ -155,7 +167,7 @@ const shots: Shot[] = [
     name: 'rtl-snap-narrow-dark',
     width: narrow,
     colorScheme: 'dark',
-    prepare: openFrom('نقاط', 'Open invoices', { section: 'direction' }),
+    prepare: openFrom('نقاط', 'Open Snap Drawer', { section: 'direction' }),
   },
 ]
 

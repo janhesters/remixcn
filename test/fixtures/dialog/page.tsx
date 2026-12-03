@@ -21,6 +21,7 @@ import {
   DialogCustomCloseButton,
   DialogNoCloseButton,
   DialogNonModal,
+  DialogRtl,
   DialogScrollableContent,
   DialogStartsOpen,
   DialogWithChoices,
@@ -30,6 +31,7 @@ import {
 import {
   SheetLongContent,
   SheetNoCloseButton,
+  SheetRtl,
   SheetSides,
   SheetWithForm,
 } from '../../../registry/examples/sheet-example.tsx'
@@ -233,6 +235,9 @@ export function DialogExamples(handle: Handle<{ stylesheets: string[]; script: S
             <Example title="Custom close button">
               <DialogCustomCloseButton />
             </Example>
+            <Example title="RTL" description="The form dialog in Arabic, right to left.">
+              <DialogRtl />
+            </Example>
             <Example title="With choices" description="A native radio group first. Tab still stays inside.">
               <DialogWithChoices />
             </Example>
@@ -306,6 +311,9 @@ export function DialogExamples(handle: Handle<{ stylesheets: string[]; script: S
             </Example>
             <Example title="Long content" description="The whole sheet scrolls; the close button stays.">
               <SheetLongContent />
+            </Example>
+            <Example title="RTL" description="The profile sheet in Arabic, from the left.">
+              <SheetRtl />
             </Example>
           </div>
         </Section>

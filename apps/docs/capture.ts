@@ -687,7 +687,7 @@ const shots: Shot[] = [
     width: desktop,
     colorScheme: 'light',
     async prepare(page) {
-      await page.locator('[data-docs-lead]').getByRole('button', { name: 'Edit customer' }).click()
+      await page.locator('[data-docs-lead]').getByRole('button', { name: 'Open Dialog' }).click()
       await page.locator('[data-docs-lead]').getByRole('dialog').waitFor()
     },
   },

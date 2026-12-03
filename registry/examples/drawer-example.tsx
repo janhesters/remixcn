@@ -2,17 +2,17 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css } from 'remix/component'
+import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { watchMobile } from '#remixcn/lib/use-mobile.ts'
+import { Badge } from '#remixcn/ui/badge.tsx'
 import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -30,6 +30,11 @@ import {
   DrawerTrigger,
 } from '#remixcn/ui/drawer.tsx'
 import type { DrawerSnapPoint, DrawerSnapPointChangeReason, DrawerSwipeDirection } from '#remixcn/ui/drawer.tsx'
+import { Field, FieldContent, FieldDescription, FieldLabel, FieldTitle } from '#remixcn/ui/field.tsx'
+import { Input } from '#remixcn/ui/input.tsx'
+import { Label } from '#remixcn/ui/label.tsx'
+import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
+import { toast } from '#remixcn/ui/sonner.tsx'
 
 // Every example handles events, so each is a client entry: its drawer parts
 // run in the browser inside it. Before the browser runs them, triggers and
@@ -38,20 +43,40 @@ import type { DrawerSnapPoint, DrawerSnapPointChangeReason, DrawerSwipeDirection
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const outline = buttonVariants({ variant: 'outline' })
+const secondary = buttonVariants({ variant: 'secondary' })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
-const bodyStyles = css({ padding: space(4) })
-// A stand-in for content: a muted block, as tall as shadcn's on a vertical drawer, and filling a side drawer.
-const placeholderStyles = css({
-  height: '20rem',
-  borderRadius: 'var(--radius-lg)',
-  backgroundColor: 'var(--muted)',
-  ':where([data-swipe-axis="x"]) &': { height: '100%', minHeight: '8rem' },
-})
+// The content between the header and the footer, as shadcn's flex-1 p-4.
 const growStyles = css({ flex: '1 1 auto', minHeight: 0, padding: space(4) })
-const edgeStyles = css({
-  height: '20rem',
-  backgroundColor: 'light-dark(oklch(0.9 0.05 250), oklch(0.35 0.06 250))',
+// A stand-in for content: a muted block, 20rem tall in a vertical drawer, and filling a side drawer.
+const blockStyles = css({
+  borderRadius: 'calc(var(--radius) + 0.5rem)',
+  backgroundColor: 'var(--muted)',
+  ':where([data-swipe-axis="y"]) &': { width: '100%', height: '20rem' },
+  ':where([data-swipe-axis="x"]) &': { width: '100%', height: '100%' },
 })
+// The left drawer's block fills its content, as shadcn's size-full.
+const fillStyles = css({
+  width: '100%',
+  height: '100%',
+  borderRadius: 'calc(var(--radius) + 0.5rem)',
+  backgroundColor: 'var(--muted)',
+})
+// The nested drawers' blocks: square corners, a 16:9 block in a vertical drawer.
+const nestedBlockStyles = css({
+  backgroundColor: 'var(--muted)',
+  ':where([data-swipe-axis="y"]) &': { width: '100%', aspectRatio: '16 / 9' },
+  ':where([data-swipe-axis="x"]) &': { width: '100%', height: '100%' },
+})
+// The choices scroll between the header and the footer.
+const choicesStyles = css({
+  flex: '1 1 auto',
+  minHeight: 0,
+  overflowY: 'auto',
+  overscrollBehavior: 'contain',
+  padding: space(4),
+})
+const choiceGroupStyles = css({ gap: space(2) })
+const choiceTitleStyles = css({ display: 'flex', alignItems: 'center', gap: space(2) })
 // A scroll region between the header and the footer: it shrinks in the drawer's column, so both stay in view.
 const scrollStyles = css({
   flex: '1 1 auto',
@@ -81,28 +106,6 @@ const inputStyles = css(
     disabledState,
   ),
 )
-// The list scrolls on its own, so the header and its snap buttons stay in view.
-const listStyles = css({
-  display: 'grid',
-  alignContent: 'start',
-  gap: space(2),
-  flex: '1 1 auto',
-  minHeight: 0,
-  overflowY: 'auto',
-  overscrollBehavior: 'contain',
-  margin: 0,
-  padding: space(4),
-  listStyle: 'none',
-  '& li': {
-    display: 'flex',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    gap: space(2),
-    padding: space(3),
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-lg)',
-  },
-})
 const snapButtonsStyles = css({ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: space(2) })
 const statusStyles = css({
   margin: 0,
@@ -132,139 +135,359 @@ const notes = [
   'Statements list every open invoice, credit note and payment of the past 12 months.',
 ]
 
-const invoices = Array.from({ length: 16 }, (_, index) => ({
-  number: `INV-${String(43 + index).padStart(4, '0')}`,
-  amount: `CHF ${(180 + index * 75).toLocaleString('en-US')}.00`,
-}))
-
-function Placeholder() {
-  return () => <div mix={placeholderStyles} />
+/**
+ * Follows whether the screen is narrower than 48rem, as shadcn's useIsMobile
+ * does: false on the server and until the browser runs the entry, then the
+ * real answer, again each time the screen crosses the breakpoint.
+ */
+function followMobile(handle: Handle<any>, onChange: (mobile: boolean) => void) {
+  handle.queueTask(() => {
+    onChange(watchMobile((mobile) => onChange(mobile), handle.signal))
+  })
 }
 
-function PayHeader() {
-  return () => (
-    <DrawerHeader>
-      <DrawerTitle>Pay INV-0042</DrawerTitle>
-      <DrawerDescription>CHF 1,250.00 to Acme Labs, due on 30 November.</DrawerDescription>
-    </DrawerHeader>
-  )
-}
+const deliveryTimes = [
+  {
+    value: 'asap',
+    label: 'Standard delivery',
+    description: '25–35 min · Driver assigned now',
+    badge: 'Fastest',
+  },
+  { value: '5-00', label: '5:00 PM – 5:15 PM', description: 'Prep starts at 4:45 PM' },
+  { value: '5-30', label: '5:30 PM – 5:45 PM', description: "Good if you're heading home" },
+  { value: '6-00', label: '6:00 PM – 6:15 PM', description: 'Most popular · High demand' },
+  { value: '6-30', label: '6:30 PM – 6:45 PM', description: 'Last slot before kitchen closes' },
+]
 
-function PayFooter() {
-  return () => (
-    <DrawerFooter>
-      <Button>Pay now</Button>
-      <DrawerClose mix={outline}>Cancel</DrawerClose>
-    </DrawerFooter>
-  )
-}
+/**
+ * The demo: a delivery time to pick from choice cards. The drawer slides in
+ * from the right on a wide screen, and up from the bottom with a swipe handle
+ * on a narrow one. Confirm closes it and says what you picked in a toast, from
+ * the page's Toaster.
+ */
+export const DrawerDemo = clientEntry(import.meta.url, function DrawerDemo(handle: Handle) {
+  let open = false
+  let mobile = false
+  let deliveryTime = 'asap'
+  followMobile(handle, (next) => {
+    mobile = next
+    void handle.update()
+  })
 
-function PayBody() {
-  return () => (
-    <div mix={bodyStyles}>
-      <Placeholder />
-    </div>
-  )
-}
+  function confirm() {
+    let selected = deliveryTimes.find((time) => time.value === deliveryTime)
+    if (!selected) return
+    open = false
+    void handle.update()
+    toast('Delivery time confirmed', { description: selected.label })
+  }
 
-/** The demo: a header, content and a footer, and the same drawer with only some of them. */
-export const DrawerDemo = clientEntry(import.meta.url, function DrawerDemo() {
-  return () => (
-    <div mix={rowStyles}>
-      <Drawer>
-        <DrawerTrigger mix={outline}>Pay invoice</DrawerTrigger>
+  return () => {
+    let id = handle.id
+
+    return (
+      <Drawer
+        open={open}
+        onOpenChange={(next) => {
+          open = next
+          void handle.update()
+        }}
+        showSwipeHandle={mobile}
+        swipeDirection={mobile ? 'down' : 'right'}
+      >
+        <DrawerTrigger mix={secondary}>Open Drawer</DrawerTrigger>
         <DrawerContent>
-          <PayHeader />
-          <PayBody />
-          <PayFooter />
+          <DrawerHeader>
+            <DrawerTitle>Pick a delivery time</DrawerTitle>
+            <DrawerDescription>We'll prepare your order as soon as possible.</DrawerDescription>
+          </DrawerHeader>
+          <div mix={choicesStyles}>
+            <RadioGroup
+              name="delivery-time"
+              value={deliveryTime}
+              aria-label="Delivery time"
+              mix={[
+                choiceGroupStyles,
+                on('change', (event) => {
+                  let target = event.target as HTMLInputElement
+                  if (target.type !== 'radio') return
+                  deliveryTime = target.value
+                  void handle.update()
+                }),
+              ]}
+            >
+              {deliveryTimes.map((time) => (
+                <FieldLabel key={time.value} for={`${id}-${time.value}`}>
+                  <Field orientation="horizontal">
+                    <FieldContent>
+                      <FieldTitle id={`${id}-${time.value}-title`} mix={choiceTitleStyles}>
+                        {time.label}
+                        {time.badge ? <Badge variant="secondary">{time.badge}</Badge> : null}
+                      </FieldTitle>
+                      <FieldDescription id={`${id}-${time.value}-hint`}>{time.description}</FieldDescription>
+                    </FieldContent>
+                    <RadioGroupItem
+                      value={time.value}
+                      id={`${id}-${time.value}`}
+                      aria-labelledby={`${id}-${time.value}-title`}
+                      aria-describedby={`${id}-${time.value}-hint`}
+                    />
+                  </Field>
+                </FieldLabel>
+              ))}
+            </RadioGroup>
+          </div>
+          <DrawerFooter>
+            <Button mix={on('click', confirm)}>Confirm Delivery Time</Button>
+            <DrawerClose mix={outline}>Cancel</DrawerClose>
+          </DrawerFooter>
         </DrawerContent>
       </Drawer>
-      <Drawer>
-        <DrawerTrigger mix={outline}>Header</DrawerTrigger>
-        <DrawerContent>
-          <PayHeader />
-          <PayBody />
-        </DrawerContent>
-      </Drawer>
-      <Drawer>
-        <DrawerTrigger mix={outline}>Footer</DrawerTrigger>
-        <DrawerContent aria-label="Pay INV-0042">
-          <PayBody />
-          <PayFooter />
-        </DrawerContent>
-      </Drawer>
-      <Drawer>
-        <DrawerTrigger mix={outline}>Edge to edge</DrawerTrigger>
-        <DrawerContent aria-label="Invoice preview">
-          <div mix={edgeStyles} />
-        </DrawerContent>
-      </Drawer>
-    </div>
+    )
+  }
+})
+
+/** A drawer on the left edge, which a swipe toward the left closes. swipeDirection picks the edge. */
+export const DrawerSides = clientEntry(import.meta.url, function DrawerSides() {
+  return () => (
+    <Drawer swipeDirection="left">
+      <DrawerTrigger mix={secondary}>Open Left Drawer</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Move Goal</DrawerTitle>
+          <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+        </DrawerHeader>
+        <div mix={growStyles}>
+          <div mix={fillStyles} />
+        </div>
+        <DrawerFooter>
+          <DrawerClose mix={buttonVariants()}>Close</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   )
 })
 
-function SideDrawer(
-  handle: Handle<{ direction: DrawerSwipeDirection; showSwipeHandle?: boolean; children?: RemixNode }>,
-) {
+/** The swipe handle: the bar a mouse or a pen drags the drawer by. */
+export const DrawerWithSwipeHandle = clientEntry(import.meta.url, function DrawerWithSwipeHandle() {
+  return () => (
+    <Drawer showSwipeHandle>
+      <DrawerTrigger mix={secondary}>Open Drawer</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Drawer</DrawerTitle>
+          <DrawerDescription>Drawer with a swipe handle.</DrawerDescription>
+        </DrawerHeader>
+        <div mix={growStyles}>
+          <div mix={blockStyles} />
+        </div>
+        <DrawerFooter>
+          <DrawerClose mix={buttonVariants()}>Close</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+})
+
+const nestedLevels = [
+  { title: 'Drawer', description: 'Open another drawer from the same direction.', next: 'Open Nested Drawer' },
+  {
+    title: 'Nested Drawer',
+    description: 'The parent drawer stays mounted behind this one.',
+    next: 'Open Third Drawer',
+  },
+  { title: 'Third Drawer', description: 'Two drawers are stacked behind this one.', next: 'Open Fourth Drawer' },
+  { title: 'Fourth Drawer', description: 'This is the frontmost drawer in the stack.' },
+]
+
+function NestedLevel(handle: Handle<{ mobile: boolean; depth: number }>) {
   return () => {
-    let { direction, showSwipeHandle, children } = handle.props
+    let { mobile, depth } = handle.props
+    let level = nestedLevels[depth]!
     return (
-      <Drawer swipeDirection={direction} showSwipeHandle={showSwipeHandle}>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>{level.title}</DrawerTitle>
+          <DrawerDescription>{level.description}</DrawerDescription>
+        </DrawerHeader>
+        <div mix={growStyles}>
+          <div mix={nestedBlockStyles} />
+        </div>
+        <DrawerFooter>
+          {level.next ? (
+            <Drawer showSwipeHandle={mobile} swipeDirection={mobile ? 'down' : 'right'}>
+              <DrawerTrigger mix={outline}>{level.next}</DrawerTrigger>
+              <NestedLevel mobile={mobile} depth={depth + 1} />
+            </Drawer>
+          ) : null}
+          <DrawerClose mix={outline}>Close</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    )
+  }
+}
+
+/**
+ * Drawers opened from inside each other, from the same edge: the right on a
+ * wide screen, the bottom on a narrow one. The ones behind stay mounted,
+ * shrink and peek out behind the frontmost.
+ */
+export const DrawerNested = clientEntry(import.meta.url, function DrawerNested(handle: Handle) {
+  let mobile = false
+  followMobile(handle, (next) => {
+    mobile = next
+    void handle.update()
+  })
+
+  return () => (
+    <Drawer showSwipeHandle={mobile} swipeDirection={mobile ? 'down' : 'right'}>
+      <DrawerTrigger mix={secondary}>Open Drawer</DrawerTrigger>
+      <NestedLevel mobile={mobile} depth={0} />
+    </Drawer>
+  )
+})
+
+/** A drawer beside the page: the page stays usable, and a press outside doesn't close it. */
+export const DrawerNonModal = clientEntry(import.meta.url, function DrawerNonModal() {
+  return () => (
+    <Drawer modal={false} disablePointerDismissal swipeDirection="right">
+      <DrawerTrigger mix={outline}>Non Modal</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Non Modal Drawer</DrawerTitle>
+        </DrawerHeader>
+        <div mix={growStyles}>
+          <div mix={blockStyles} />
+        </div>
+        <DrawerFooter>
+          <DrawerClose mix={buttonVariants()}>Close</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+})
+
+const snapPoints: DrawerSnapPoint[] = ['31rem', 1]
+
+/**
+ * Snap points: the drawer opens at a 31rem peek and drags up to its full
+ * height. Its two buttons move it there from the keyboard too, so no point
+ * needs a drag.
+ */
+export const DrawerSnapPoints = clientEntry(import.meta.url, function DrawerSnapPoints() {
+  return () => (
+    <Drawer snapPoints={snapPoints} showSwipeHandle>
+      <DrawerTrigger mix={outline}>Open Snap Drawer</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Snap points</DrawerTitle>
+          <DrawerDescription>
+            Drag the drawer to snap between a compact peek and a near full-height view.
+          </DrawerDescription>
+          <div mix={snapButtonsStyles}>
+            <DrawerSnapPointButton snapPoint="31rem" mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+              Peek
+            </DrawerSnapPointButton>
+            <DrawerSnapPointButton snapPoint={1} mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+              Full height
+            </DrawerSnapPointButton>
+          </div>
+        </DrawerHeader>
+        <div mix={growStyles}>
+          <div mix={blockStyles} />
+        </div>
+        <DrawerFooter>
+          <DrawerClose mix={buttonVariants()}>Close</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+})
+
+const profileFormStyles = css({ display: 'grid', alignItems: 'start', gap: space(6) })
+const profileDrawerForm = css({ padding: space(4) })
+const profileFieldStyles = css({ display: 'grid', gap: space(3) })
+const startHeader = css({ textAlign: 'start' })
+// shadcn's sm:max-w-[425px].
+const profileDialog = css({ '@media (min-width: 40rem)': { maxWidth: '425px' } })
+
+function ProfileForm(handle: Handle<{ padded?: boolean }>) {
+  return () => {
+    let id = handle.id
+    return (
+      <form method="post" mix={[profileFormStyles, handle.props.padded ? profileDrawerForm : undefined]}>
+        <div mix={profileFieldStyles}>
+          <Label for={`${id}-email`}>Email</Label>
+          <Input type="email" id={`${id}-email`} name="email" defaultValue="shadcn@example.com" />
+        </div>
+        <div mix={profileFieldStyles}>
+          <Label for={`${id}-username`}>Username</Label>
+          <Input id={`${id}-username`} name="username" defaultValue="@shadcn" />
+        </div>
+        <Button type="submit">Save changes</Button>
+      </form>
+    )
+  }
+}
+
+// shadcn's md breakpoint, 768px.
+const wideQuery = '(min-width: 48rem)'
+
+/**
+ * A Dialog on a wide screen and a Drawer on a narrow one, as in shadcn's
+ * responsive example. The server can't know the width, so it renders the
+ * Drawer, and the Dialog takes over once the browser runs this entry on a
+ * wide screen.
+ */
+export const DrawerResponsive = clientEntry(import.meta.url, function DrawerResponsive(handle: Handle) {
+  let wide = false
+  handle.queueTask(() => {
+    let query = matchMedia(wideQuery)
+    let sync = () => {
+      wide = query.matches
+      void handle.update()
+    }
+    query.addEventListener('change', sync, { signal: handle.signal })
+    sync()
+  })
+
+  return () =>
+    wide ? (
+      <Dialog>
+        <DialogTrigger mix={outline}>Edit Profile</DialogTrigger>
+        <DialogContent mix={profileDialog}>
+          <DialogHeader>
+            <DialogTitle>Edit profile</DialogTitle>
+            <DialogDescription>Make changes to your profile here. Click save when you're done.</DialogDescription>
+          </DialogHeader>
+          <ProfileForm />
+        </DialogContent>
+      </Dialog>
+    ) : (
+      <Drawer>
+        <DrawerTrigger mix={outline}>Edit Profile</DrawerTrigger>
+        <DrawerContent>
+          <DrawerHeader mix={startHeader}>
+            <DrawerTitle>Edit profile</DrawerTitle>
+            <DrawerDescription>Make changes to your profile here. Click save when you're done.</DrawerDescription>
+          </DrawerHeader>
+          <ProfileForm padded />
+        </DrawerContent>
+      </Drawer>
+    )
+})
+
+function SideDrawer(handle: Handle<{ direction: DrawerSwipeDirection; children?: RemixNode }>) {
+  return () => {
+    let { direction, children } = handle.props
+    return (
+      <Drawer swipeDirection={direction}>
         <DrawerTrigger mix={outline}>{directionNames[direction]}</DrawerTrigger>
         {children}
       </Drawer>
     )
   }
 }
-
-/** A drawer on each edge, which a swipe toward that edge closes. */
-export const DrawerSides = clientEntry(import.meta.url, function DrawerSides() {
-  return () => (
-    <div mix={rowStyles}>
-      {directions.map((direction) => (
-        <SideDrawer key={direction} direction={direction}>
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle>Payment goal</DrawerTitle>
-              <DrawerDescription>Set how much you want to collect this month.</DrawerDescription>
-            </DrawerHeader>
-            <div mix={growStyles}>
-              <Placeholder />
-            </div>
-            <DrawerFooter>
-              <Button>Save goal</Button>
-              <DrawerClose mix={outline}>Cancel</DrawerClose>
-            </DrawerFooter>
-          </DrawerContent>
-        </SideDrawer>
-      ))}
-    </div>
-  )
-})
-
-/** The swipe handle on each edge: the bar a mouse or a pen drags the drawer by. */
-export const DrawerWithSwipeHandle = clientEntry(import.meta.url, function DrawerWithSwipeHandle() {
-  return () => (
-    <div mix={rowStyles}>
-      {directions.map((direction) => (
-        <SideDrawer key={direction} direction={direction} showSwipeHandle>
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle>Drawer</DrawerTitle>
-              <DrawerDescription>Drag it by its handle, or swipe it on a touch screen.</DrawerDescription>
-            </DrawerHeader>
-            <div mix={growStyles}>
-              <Placeholder />
-            </div>
-            <DrawerFooter>
-              <DrawerClose mix={outline}>Close</DrawerClose>
-            </DrawerFooter>
-          </DrawerContent>
-        </SideDrawer>
-      ))}
-    </div>
-  )
-})
 
 /** Long content in a scroll region of its own, between a header and a footer that stay in view. */
 export const DrawerScrollableContent = clientEntry(import.meta.url, function DrawerScrollableContent() {
@@ -320,109 +543,7 @@ export const DrawerCustomSize = clientEntry(import.meta.url, function DrawerCust
   )
 })
 
-const snapPoints: DrawerSnapPoint[] = ['20rem', 1]
-
-/**
- * Snap points: the drawer opens at a 20rem peek and drags up to its full
- * height. Its buttons do the same from the keyboard, and the list scrolls
- * inside the part that shows at either point.
- */
-export const DrawerSnapPoints = clientEntry(import.meta.url, function DrawerSnapPoints() {
-  return () => (
-    <Drawer snapPoints={snapPoints} showSwipeHandle>
-      <DrawerTrigger mix={outline}>Open invoices</DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>Open invoices</DrawerTitle>
-          <DrawerDescription>Drag the drawer between a peek and its full height.</DrawerDescription>
-          <div mix={snapButtonsStyles}>
-            <DrawerSnapPointButton snapPoint="20rem" mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
-              Peek
-            </DrawerSnapPointButton>
-            <DrawerSnapPointButton snapPoint={1} mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
-              Full height
-            </DrawerSnapPointButton>
-          </div>
-        </DrawerHeader>
-        <ul mix={listStyles}>
-          {invoices.map((invoice) => (
-            <li key={invoice.number}>
-              <a href={`#${invoice.number}`}>{invoice.number}</a>
-              <span>{invoice.amount}</span>
-            </li>
-          ))}
-        </ul>
-      </DrawerContent>
-    </Drawer>
-  )
-})
-
-function NestedLevel(handle: Handle<{ direction: DrawerSwipeDirection; depth: number }>) {
-  let titles = ['Invoice INV-0042', 'Payment of CHF 600.00', 'Bank transfer']
-  let descriptions = [
-    'Open the payments made to it.',
-    'Open the transfer it came with.',
-    'The frontmost drawer in the stack.',
-  ]
-
-  return () => {
-    let { direction, depth } = handle.props
-    return (
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>{titles[depth]}</DrawerTitle>
-          <DrawerDescription>{descriptions[depth]}</DrawerDescription>
-        </DrawerHeader>
-        <div mix={growStyles}>
-          <Placeholder />
-        </div>
-        <DrawerFooter>
-          {depth < 2 ? (
-            <Drawer swipeDirection={direction} showSwipeHandle>
-              <DrawerTrigger mix={buttonVariants()}>{depth === 0 ? 'Open payment' : 'Open transfer'}</DrawerTrigger>
-              <NestedLevel direction={direction} depth={depth + 1} />
-            </Drawer>
-          ) : null}
-          <DrawerClose mix={outline}>Close</DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
-    )
-  }
-}
-
-/** Drawers opened from inside each other. The ones behind stay mounted, shrink and peek out behind the frontmost. */
-export const DrawerNested = clientEntry(import.meta.url, function DrawerNested() {
-  return () => (
-    <div mix={rowStyles}>
-      {directions.map((direction) => (
-        <SideDrawer key={direction} direction={direction} showSwipeHandle>
-          <NestedLevel direction={direction} depth={0} />
-        </SideDrawer>
-      ))}
-    </div>
-  )
-})
-
-/** A drawer beside the page: the page stays usable, and a press outside doesn't close it. */
-export const DrawerNonModal = clientEntry(import.meta.url, function DrawerNonModal() {
-  return () => (
-    <Drawer modal={false} disablePointerDismissal swipeDirection="right" showSwipeHandle>
-      <DrawerTrigger mix={outline}>Not modal</DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>Reminder schedule</DrawerTitle>
-          <DrawerDescription>The page stays usable beside this drawer.</DrawerDescription>
-        </DrawerHeader>
-        <div mix={growStyles}>
-          <Placeholder />
-        </div>
-        <DrawerFooter>
-          <DrawerClose mix={outline}>Close</DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
-  )
-})
+const controlledSnapPoints: DrawerSnapPoint[] = ['20rem', 1]
 
 /** A form in a drawer. The drawer stays where you render it, so its fields submit with the form around it. */
 export const DrawerWithForm = clientEntry(import.meta.url, function DrawerWithForm(handle: Handle<{ action: string }>) {
@@ -483,7 +604,7 @@ export const DrawerControlled = clientEntry(import.meta.url, function DrawerCont
           reason = details.reason
           void handle.update()
         }}
-        snapPoints={snapPoints}
+        snapPoints={controlledSnapPoints}
         snapPoint={snapPoint}
         onSnapPointChange={(next, details) => {
           snapPoint = next
@@ -541,78 +662,4 @@ export const DrawerStartsOpen = clientEntry(import.meta.url, function DrawerStar
       </DrawerContent>
     </Drawer>
   )
-})
-
-function ProfileFields(handle: Handle<{ padded?: boolean }>) {
-  return () => {
-    let id = handle.id
-    return (
-      <div mix={handle.props.padded ? fieldsStyles : dialogFieldsStyles}>
-        <label for={`${id}-email`} mix={fieldStyles}>
-          Billing email
-          <input id={`${id}-email`} type="email" defaultValue="billing@acme.example" mix={inputStyles} />
-        </label>
-        <label for={`${id}-contact`} mix={fieldStyles}>
-          Contact
-          <input id={`${id}-contact`} defaultValue="Mira Keller" mix={inputStyles} />
-        </label>
-      </div>
-    )
-  }
-}
-
-const dialogFieldsStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
-// shadcn's md breakpoint, 768px.
-const wideQuery = '(min-width: 48rem)'
-
-/**
- * A Dialog on a wide screen and a Drawer on a narrow one, as in shadcn's
- * responsive example. The server can't know the width, so it renders the
- * Drawer, and the Dialog takes over once the browser runs this entry on a
- * wide screen.
- */
-export const DrawerResponsive = clientEntry(import.meta.url, function DrawerResponsive(handle: Handle) {
-  let wide = false
-  handle.queueTask(() => {
-    let query = matchMedia(wideQuery)
-    let sync = () => {
-      wide = query.matches
-      void handle.update()
-    }
-    query.addEventListener('change', sync, { signal: handle.signal })
-    sync()
-  })
-
-  return () =>
-    wide ? (
-      <Dialog>
-        <DialogTrigger mix={outline}>Edit contact</DialogTrigger>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Edit contact</DialogTitle>
-            <DialogDescription>Change who gets the invoices of Acme Labs.</DialogDescription>
-          </DialogHeader>
-          <ProfileFields />
-          <DialogFooter>
-            <DialogClose mix={outline}>Cancel</DialogClose>
-            <Button>Save changes</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    ) : (
-      <Drawer>
-        <DrawerTrigger mix={outline}>Edit contact</DrawerTrigger>
-        <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>Edit contact</DrawerTitle>
-            <DrawerDescription>Change who gets the invoices of Acme Labs.</DrawerDescription>
-          </DrawerHeader>
-          <ProfileFields padded />
-          <DrawerFooter>
-            <Button>Save changes</Button>
-            <DrawerClose mix={outline}>Cancel</DrawerClose>
-          </DrawerFooter>
-        </DrawerContent>
-      </Drawer>
-    )
 })

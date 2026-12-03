@@ -1,4 +1,5 @@
 import * as examples from '../../../../../registry/examples/drawer-example.tsx'
+import { Toaster } from '../../../../../registry/ui/sonner.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { Code, List, P } from '../../ui.tsx'
 
@@ -77,4 +78,5 @@ import {
       and snap point buttons stay disabled until it runs.
     </P>
   ),
+  extras: () => <Toaster position="top-center" />,
 })

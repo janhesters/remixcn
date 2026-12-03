@@ -2,11 +2,10 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CopyIcon } from '#remixcn/lib/icons.tsx'
-import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
@@ -19,6 +18,10 @@ import {
   DialogTrigger,
 } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
+import { DirectionProvider } from '#remixcn/ui/direction.tsx'
+import { Field, FieldGroup } from '#remixcn/ui/field.tsx'
+import { Input } from '#remixcn/ui/input.tsx'
+import { Label } from '#remixcn/ui/label.tsx'
 
 // Every example handles events, so each is a client entry: its dialog parts
 // run in the browser inside it. Before the browser runs them, triggers and
@@ -28,39 +31,26 @@ import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const outline = buttonVariants({ variant: 'outline' })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
-const fieldsStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
-const fieldStyles = css({
-  display: 'grid',
-  gap: space(2),
-  fontSize: 'var(--text-sm)',
-  lineHeight: 'var(--text-sm--line-height)',
-  fontWeight: 500,
-})
-const inputStyles = css(
-  mergeStyles(
-    {
-      height: space(9),
-      minWidth: 0,
-      paddingInline: space(2.5),
-      border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-md)',
-      backgroundColor: 'transparent',
-      boxShadow: 'var(--shadow-xs)',
-      fontSize: 'var(--text-sm)',
-      fontWeight: 400,
-    },
-    transition('border-color'),
-    invalidState,
-    disabledState,
-  ),
-)
+const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
+// shadcn's sm:max-w-sm and sm:max-w-md on DialogContent.
+// A form around a trigger keeps it centered where its container is wider, as the docs' preview of a field group is.
+const triggerForm = css({ display: 'flex', justifyContent: 'center' })
+const smallDialog = css({ '@media (min-width: 40rem)': { maxWidth: '24rem' } })
+const mediumDialog = css({ '@media (min-width: 40rem)': { maxWidth: '28rem' } })
+const hiddenLabel = css(visuallyHidden)
+const linkRowStyles = css({ display: 'flex', alignItems: 'center', gap: space(2) })
+const linkFieldStyles = css({ display: 'grid', flex: '1 1 0%', gap: space(2), minWidth: 0 })
+// shadcn's sm:justify-start on the footer.
+const startFooter = css({ '@media (min-width: 40rem)': { justifyContent: 'flex-start' } })
 // A scroll region inside the dialog, so its header and footer stay in place.
+// It hides its scroll bar, as shadcn's no-scrollbar does, and still scrolls by
+// wheel, touch and, since it takes focus, the keyboard.
 const scrollStyles = css({
   maxHeight: '50vh',
   overflowY: 'auto',
-  marginInline: space(-6),
-  paddingInline: space(6),
-  '& p': { margin: `0 0 ${space(4)}` },
+  scrollbarWidth: 'none',
+  '&::-webkit-scrollbar': { display: 'none' },
+  '& p': { margin: `0 0 ${space(4)}`, lineHeight: 1.5 },
 })
 const statusStyles = css({
   margin: 0,
@@ -69,16 +59,9 @@ const statusStyles = css({
   lineHeight: 'var(--text-sm--line-height)',
 })
 
-const terms = [
-  'Invoices are due 30 days after they are sent, unless the invoice names another date.',
-  'A reminder goes out 3 days before the due date, and again 7 days after it.',
-  'Late invoices may carry a fee of 2% of the open amount for every month they stay open.',
-  'Credit notes cancel all or part of an invoice and appear on the next statement.',
-  'Payments clear within 2 business days. A payment without a reference waits for a match.',
-  'Disputed invoices stop their reminders until the dispute is closed.',
-  'Statements list every open invoice, credit note and payment of the past 12 months.',
-  'Archived invoices stay searchable for 10 years, as the law asks.',
-]
+const lorem =
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
+const paragraphs = Array.from({ length: 10 }, (_, index) => index)
 
 /**
  * A form inside the dialog. The dialog stays where you render it in the
@@ -90,30 +73,24 @@ export const DialogWithForm = clientEntry(import.meta.url, function DialogWithFo
     let id = handle.id
 
     return (
-      <form action={handle.props.action} method="post">
+      <form action={handle.props.action} method="post" mix={triggerForm}>
         <Dialog>
-          <DialogTrigger mix={outline}>Edit customer</DialogTrigger>
-          <DialogContent>
+          <DialogTrigger mix={outline}>Open Dialog</DialogTrigger>
+          <DialogContent mix={smallDialog}>
             <DialogHeader>
-              <DialogTitle>Edit customer</DialogTitle>
-              <DialogDescription>Change the billing contact of Acme Labs. Save when you're done.</DialogDescription>
+              <DialogTitle>Edit profile</DialogTitle>
+              <DialogDescription>Make changes to your profile here. Click save when you're done.</DialogDescription>
             </DialogHeader>
-            <div mix={fieldsStyles}>
-              <label for={`${id}-name`} mix={fieldStyles}>
-                Name
-                <input id={`${id}-name`} name="name" defaultValue="Acme Labs" mix={inputStyles} />
-              </label>
-              <label for={`${id}-email`} mix={fieldStyles}>
-                Billing email
-                <input
-                  id={`${id}-email`}
-                  name="email"
-                  type="email"
-                  defaultValue="billing@acme.example"
-                  mix={inputStyles}
-                />
-              </label>
-            </div>
+            <FieldGroup>
+              <Field>
+                <Label for={`${id}-name`}>Name</Label>
+                <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
+              </Field>
+              <Field>
+                <Label for={`${id}-username`}>Username</Label>
+                <Input id={`${id}-username`} name="username" defaultValue="@peduarte" />
+              </Field>
+            </FieldGroup>
             <DialogFooter>
               <DialogClose mix={outline}>Cancel</DialogClose>
               <Button type="submit">Save changes</Button>
@@ -125,39 +102,66 @@ export const DialogWithForm = clientEntry(import.meta.url, function DialogWithFo
   }
 })
 
-/** Long content in a scroll region of its own, so the title stays in view. */
-export const DialogScrollableContent = clientEntry(import.meta.url, function DialogScrollableContent() {
+/** Your own close button in the footer, below a link to copy. */
+export const DialogCustomCloseButton = clientEntry(import.meta.url, function DialogCustomCloseButton(handle: Handle) {
+  return () => {
+    let link = `${handle.id}-link`
+
+    return (
+      <Dialog>
+        <DialogTrigger mix={outline}>Share</DialogTrigger>
+        <DialogContent mix={mediumDialog}>
+          <DialogHeader>
+            <DialogTitle>Share link</DialogTitle>
+            <DialogDescription>Anyone who has this link will be able to view this.</DialogDescription>
+          </DialogHeader>
+          <div mix={linkRowStyles}>
+            <div mix={linkFieldStyles}>
+              <Label for={link} mix={hiddenLabel}>
+                Link
+              </Label>
+              <Input id={link} defaultValue="https://remixcn.com/docs/installation/" readOnly />
+            </div>
+          </div>
+          <DialogFooter mix={startFooter}>
+            <DialogClose mix={buttonVariants()}>Close</DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    )
+  }
+})
+
+/** No close button in the corner: Escape and a press outside close it. */
+export const DialogNoCloseButton = clientEntry(import.meta.url, function DialogNoCloseButton() {
   return () => (
     <Dialog>
-      <DialogTrigger mix={outline}>Payment terms</DialogTrigger>
-      <DialogContent>
+      <DialogTrigger mix={outline}>No Close Button</DialogTrigger>
+      <DialogContent showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>Payment terms</DialogTitle>
-          <DialogDescription>The terms every invoice follows.</DialogDescription>
+          <DialogTitle>No Close Button</DialogTitle>
+          <DialogDescription>This dialog doesn't have a close button in the top-right corner.</DialogDescription>
         </DialogHeader>
-        <div mix={scrollStyles} tabIndex={0} role="region" aria-label="Terms">
-          {terms.map((term) => (
-            <p key={term}>{term}</p>
-          ))}
-        </div>
       </DialogContent>
     </Dialog>
   )
 })
 
-/** The same long content with a footer that stays below it. */
+/** Long content with a footer that stays in view while the content scrolls. */
 export const DialogWithStickyFooter = clientEntry(import.meta.url, function DialogWithStickyFooter() {
   return () => (
     <Dialog>
-      <DialogTrigger mix={outline}>Terms with footer</DialogTrigger>
+      <DialogTrigger mix={outline}>Sticky Footer</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Payment terms</DialogTitle>
-          <DialogDescription>Read them, then close the dialog below.</DialogDescription>
+          <DialogTitle>Sticky Footer</DialogTitle>
+          <DialogDescription>
+            This dialog has a sticky footer that stays visible while the content scrolls.
+          </DialogDescription>
         </DialogHeader>
-        <div mix={scrollStyles} tabIndex={0} role="region" aria-label="Terms">
-          {terms.map((term) => (
-            <p key={term}>{term}</p>
+        <div mix={scrollStyles} tabIndex={0} role="region" aria-label="Content">
+          {paragraphs.map((index) => (
+            <p key={index}>{lorem}</p>
           ))}
         </div>
         <DialogFooter showCloseButton />
@@ -166,65 +170,62 @@ export const DialogWithStickyFooter = clientEntry(import.meta.url, function Dial
   )
 })
 
-/** No close button in the corner: the footer's button, Escape and a press outside close it. */
-export const DialogNoCloseButton = clientEntry(import.meta.url, function DialogNoCloseButton() {
+/** Long content in a scroll region of its own, so the title stays in view. */
+export const DialogScrollableContent = clientEntry(import.meta.url, function DialogScrollableContent() {
   return () => (
     <Dialog>
-      <DialogTrigger mix={outline}>No close button</DialogTrigger>
-      <DialogContent showCloseButton={false}>
+      <DialogTrigger mix={outline}>Scrollable Content</DialogTrigger>
+      <DialogContent>
         <DialogHeader>
-          <DialogTitle>Reminder sent</DialogTitle>
-          <DialogDescription>Acme Labs got a reminder for INV-0042. The next one goes out in 7 days.</DialogDescription>
+          <DialogTitle>Scrollable Content</DialogTitle>
+          <DialogDescription>This is a dialog with scrollable content.</DialogDescription>
         </DialogHeader>
-        <DialogFooter>
-          <DialogClose mix={outline}>Close</DialogClose>
-        </DialogFooter>
+        <div mix={scrollStyles} tabIndex={0} role="region" aria-label="Content">
+          {paragraphs.map((index) => (
+            <p key={index}>{lorem}</p>
+          ))}
+        </div>
       </DialogContent>
     </Dialog>
   )
 })
 
-/** Your own close button in the footer, next to a field to copy from. */
-export const DialogCustomCloseButton = clientEntry(import.meta.url, function DialogCustomCloseButton(handle: Handle) {
-  let copied = false
-
+/**
+ * The form dialog in Arabic, right to left. The dialog stays where you render
+ * it, so it takes its direction and language from the provider around it.
+ */
+export const DialogRtl = clientEntry(import.meta.url, function DialogRtl(handle: Handle) {
   return () => {
-    let link = `${handle.id}-link`
+    let id = handle.id
 
     return (
-      <Dialog
-        onOpenChange={(open) => {
-          if (open) copied = false
-        }}
-      >
-        <DialogTrigger mix={outline}>Share invoice</DialogTrigger>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Share link</DialogTitle>
-            <DialogDescription>Anyone with the link can view INV-0042.</DialogDescription>
-          </DialogHeader>
-          <div mix={rowStyles}>
-            <label for={link} mix={fieldStyles} style={{ flex: '1 1 12rem' }}>
-              Link
-              <input id={link} readOnly value="https://billing.example/i/INV-0042" mix={inputStyles} />
-            </label>
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Copy link"
-              mix={on('click', () => void ((copied = true), handle.update()))}
-            >
-              <CopyIcon />
-            </Button>
-          </div>
-          <p role="status" mix={statusStyles}>
-            {copied ? 'Link copied.' : ''}
-          </p>
-          <DialogFooter>
-            <DialogClose mix={buttonVariants({ variant: 'secondary' })}>Close</DialogClose>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <DirectionProvider direction="rtl" lang="ar">
+        <form method="post" mix={triggerForm}>
+          <Dialog>
+            <DialogTrigger mix={outline}>فتح الحوار</DialogTrigger>
+            <DialogContent mix={smallDialog}>
+              <DialogHeader>
+                <DialogTitle>تعديل الملف الشخصي</DialogTitle>
+                <DialogDescription>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر فوق حفظ عند الانتهاء.</DialogDescription>
+              </DialogHeader>
+              <FieldGroup>
+                <Field>
+                  <Label for={`${id}-name`}>الاسم</Label>
+                  <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
+                </Field>
+                <Field>
+                  <Label for={`${id}-username`}>اسم المستخدم</Label>
+                  <Input id={`${id}-username`} name="username" defaultValue="@peduarte" />
+                </Field>
+              </FieldGroup>
+              <DialogFooter>
+                <DialogClose mix={outline}>إلغاء</DialogClose>
+                <Button type="submit">حفظ التغييرات</Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        </form>
+      </DirectionProvider>
     )
   }
 })
@@ -304,7 +305,7 @@ export const DialogControlled = clientEntry(import.meta.url, function DialogCont
   let reason: DialogChangeReason | 'none yet' = 'none yet'
 
   return () => (
-    <div mix={fieldsStyles}>
+    <div mix={stackStyles}>
       <Dialog
         open={open}
         onOpenChange={(next, details) => {

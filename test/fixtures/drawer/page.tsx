@@ -21,7 +21,9 @@ import {
   DrawerWithForm,
   DrawerWithSwipeHandle,
 } from '../../../registry/examples/drawer-example.tsx'
+import { Toaster } from '../../../registry/ui/sonner.tsx'
 import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { DrawerEdges, DrawerHandles, DrawerInvoices, DrawerNestedEdges, DrawerParts } from './islands.tsx'
 import {
   Drawer,
   DrawerClose,
@@ -211,16 +213,27 @@ export function DrawerExamples(handle: Handle<{ stylesheets: string[]; script: S
           <div mix={gridStyles}>
             <Example
               title="Demo"
-              description="A header, content and a footer, and drawers with only some of them."
-              wide
+              description="A delivery time to pick, which a toast confirms. Right on a wide screen, bottom on a narrow one."
             >
               <DrawerDemo />
             </Example>
-            <Example title="Sides" description="A swipe toward its edge closes each one." wide>
+            <Example title="Position" description="A drawer on the left edge.">
               <DrawerSides />
             </Example>
-            <Example title="Swipe handle" description="The bar a mouse or a pen drags the drawer by." wide>
+            <Example title="Swipe handle" description="The bar a mouse or a pen drags the drawer by.">
               <DrawerWithSwipeHandle />
+            </Example>
+            <Example title="Nested" description="Four drawers from the same edge, stacked behind the frontmost.">
+              <DrawerNested />
+            </Example>
+            <Example title="Non modal" description="The page stays usable beside it.">
+              <DrawerNonModal />
+            </Example>
+            <Example title="Snap points" description="A peek and the full height, by drag or with its buttons.">
+              <DrawerSnapPoints />
+            </Example>
+            <Example title="Responsive" description="A Dialog on a wide screen, a Drawer on a narrow one.">
+              <DrawerResponsive />
             </Example>
             <Example title="Scrollable content" description="Long content in a scroll region of its own." wide>
               <DrawerScrollableContent />
@@ -228,27 +241,30 @@ export function DrawerExamples(handle: Handle<{ stylesheets: string[]; script: S
             <Example title="Custom size" wide>
               <DrawerCustomSize />
             </Example>
-            <Example title="Snap points" description="A peek and the full height, by drag or with its buttons.">
-              <DrawerSnapPoints />
-            </Example>
-            <Example title="Not modal" description="The page stays usable beside it.">
-              <DrawerNonModal />
-            </Example>
             <Example title="With form" description="The fields submit with the form around the drawer.">
               <DrawerWithForm action="/echo" />
             </Example>
-            <Example
-              title="Nested"
-              description="Drawers opened from inside each other stack behind the frontmost."
-              wide
-            >
-              <DrawerNested />
-            </Example>
-            <Example title="Responsive" description="A Dialog on a wide screen, a Drawer on a narrow one.">
-              <DrawerResponsive />
-            </Example>
             <Example title="Controlled" description="The owner keeps the open state and the snap point." wide>
               <DrawerControlled />
+            </Example>
+            <Example
+              title="Parts"
+              description="A header, content and a footer, and drawers with only some of them."
+              wide
+            >
+              <DrawerParts />
+            </Example>
+            <Example title="Edges" description="A drawer on each edge, which a swipe toward that edge closes." wide>
+              <DrawerEdges />
+            </Example>
+            <Example title="Handles" description="A swipe handle on each edge." wide>
+              <DrawerHandles />
+            </Example>
+            <Example title="Invoices" description="A list that scrolls inside a 20rem peek.">
+              <DrawerInvoices />
+            </Example>
+            <Example title="Nested edges" description="Three drawers nested on each edge." wide>
+              <DrawerNestedEdges />
             </Example>
             <Example
               title="Server only"
@@ -289,7 +305,7 @@ export function DrawerExamples(handle: Handle<{ stylesheets: string[]; script: S
         >
           <div dir="rtl" lang="ar" mix={gridStyles}>
             <Example title="درج" wide>
-              <DrawerSides />
+              <DrawerEdges />
             </Example>
             <Example title="نقاط">
               <DrawerSnapPoints />
@@ -297,6 +313,7 @@ export function DrawerExamples(handle: Handle<{ stylesheets: string[]; script: S
           </div>
         </Section>
       </main>
+      <Toaster />
     </Document>
   )
 }
