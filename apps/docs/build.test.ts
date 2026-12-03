@@ -1,11 +1,12 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import * as assert from 'remix/assert'
-import { afterAll, beforeAll, describe, it } from 'remix/test'
+import { beforeAll, describe, it } from 'remix/test'
 
 import { text } from '../../test/html.ts'
+import { siteBuild } from '../../test/site-run.ts'
 import { allBlocks, blockCategories } from './app/blocks.ts'
 import { createCanvases } from './app/create.tsx'
 import { navigation, neighborsFor, pages, searchEntries } from './app/pages.ts'
@@ -31,20 +32,18 @@ let files: string[] = []
 /**
  * A site build gets three minutes, as in test/site.ts: the server lane runs its
  * files side by side on CI's four cores, and there a build took over a minute
- * (#219, PR #202).
+ * (#219, PR #202). This file reads the run's shared build, which the Pages
+ * artifact's tests read too, so the lane builds the site once for both (#328).
  */
 const buildTimeout = 180_000
 
 beforeAll(
   async () => {
-    out = mkdtempSync(join(tmpdir(), 'remixcn-site-'))
-    await buildSite(out)
+    out = await siteBuild(buildSite)
     files = readdirSync(out, { recursive: true, encoding: 'utf8' }).filter((file) => file.includes('.'))
   },
   { timeout: buildTimeout },
 )
-
-afterAll(() => rmSync(out, { recursive: true, force: true }))
 
 function read(file: string) {
   return readFileSync(join(out, file), 'utf8')
@@ -440,6 +439,7 @@ describe('the site build', () => {
 
   it('replaces an earlier build, but no folder with other files', { timeout: buildTimeout }, async () => {
     let other = mkdtempSync(join(tmpdir(), 'remixcn-other-'))
+    let earlier = mkdtempSync(join(tmpdir(), 'remixcn-earlier-'))
     try {
       mkdirSync(join(other, 'notes'))
       writeFileSync(join(other, 'notes', 'todo.txt'), 'Keep me\n')
@@ -447,11 +447,15 @@ describe('the site build', () => {
       await assert.rejects(buildSite(other), /holds files that aren't a site build/)
       assert.equal(readFileSync(join(other, 'notes', 'todo.txt'), 'utf8'), 'Keep me\n')
 
-      writeFileSync(join(out, 'stale.html'), '<p>Old</p>\n')
-      await buildSite(out)
-      assert.equal(existsSync(join(out, 'stale.html')), false)
+      // A copy, since the other files of the run read the shared build.
+      cpSync(out, earlier, { recursive: true })
+      writeFileSync(join(earlier, 'stale.html'), '<p>Old</p>\n')
+      await buildSite(earlier)
+      assert.equal(existsSync(join(earlier, 'stale.html')), false)
+      assert.ok(existsSync(join(earlier, 'index.html')))
     } finally {
       rmSync(other, { recursive: true, force: true })
+      rmSync(earlier, { recursive: true, force: true })
     }
   })
 })
