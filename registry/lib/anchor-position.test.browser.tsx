@@ -29,6 +29,39 @@ function setup(t: TestContext, anchorStyle: string) {
 }
 
 /**
+ * Puts a dialog inside a small wrapper that clips its overflow, as a docs
+ * preview does around a Sidebar's sheet. The anchor sits in a scroll container
+ * inside the dialog, outside the wrapper's box, and the floating element is
+ * a manual popover inside the dialog.
+ */
+function setupDialog(t: TestContext) {
+  let wrapper = document.createElement('div')
+  wrapper.style.cssText = 'position: fixed; left: 0; top: 0; width: 50px; height: 50px; overflow: hidden'
+  let dialog = document.createElement('dialog')
+  dialog.style.cssText =
+    'position: absolute; inset: auto; left: 100px; top: 100px; margin: 0; padding: 0; border: 0; width: 200px; height: 150px'
+  let scroller = document.createElement('div')
+  scroller.style.cssText = 'height: 100px; overflow: auto'
+  let anchor = document.createElement('button')
+  anchor.textContent = 'Anchor'
+  anchor.style.cssText = 'display: block; margin-top: 10px; width: 40px; height: 20px; padding: 0; border: 0'
+  scroller.append(anchor, Object.assign(document.createElement('div'), { style: 'height: 400px' }))
+  let floating = document.createElement('div')
+  floating.popover = 'manual'
+  floating.style.cssText = 'width: 100px; height: 50px; padding: 0; border: 0'
+  dialog.append(scroller, floating)
+  wrapper.append(dialog)
+  document.body.append(wrapper)
+  t.after(() => {
+    if (dialog.open) dialog.close()
+    wrapper.remove()
+  })
+  // Showing a dialog focuses the anchor, which scrolls the wrapper to it.
+  let unscroll = () => wrapper.scrollTo(0, 0)
+  return { anchor, dialog, floating, scroller, unscroll }
+}
+
+/**
  * Gives the visual viewport the size and offsets a pinch zoom would, and fires
  * its resize event. Browser tests can't zoom the page itself.
  */
@@ -297,6 +330,66 @@ for (let strategy of ['auto', 'measure'] as const) {
       pinchZoom(t, { width: 400, height: 300, offsetLeft: 400 })
       await nextFrame()
       assert.equal(floating.hasAttribute('data-anchor-hidden'), true, 'the anchor left the visible part')
+    })
+
+    it('shows a popup whose anchor sits in a modal dialog, which a wrapper outside it can’t clip', async (t) => {
+      let { anchor, dialog, floating, scroller, unscroll } = setupDialog(t)
+      dialog.showModal()
+      floating.showPopover()
+      unscroll()
+      assert.deepEqual(box(anchor), { left: 100, top: 110, right: 140, bottom: 130 })
+      start(t, floating, anchor, { strategy, align: 'start' })
+      await nextFrame()
+      assert.equal(floating.hasAttribute('data-anchor-hidden'), false)
+      assert.equal(getComputedStyle(floating).visibility, 'visible')
+      assert.deepEqual(box(floating), { left: 100, top: 130, right: 200, bottom: 180 })
+
+      scroller.scrollTop = 60
+      await nextFrame()
+      assert.equal(floating.hasAttribute('data-anchor-hidden'), true)
+      assert.equal(getComputedStyle(floating).visibility, 'hidden')
+
+      scroller.scrollTop = 0
+      dialog.style.overflow = 'auto'
+      dialog.style.height = '20px'
+      dialog.append(Object.assign(document.createElement('div'), { style: 'height: 400px' }))
+      dialog.scrollTop = 60
+      await nextFrame()
+      assert.equal(floating.hasAttribute('data-anchor-hidden'), true, 'the scrolling dialog clips its anchor')
+
+      dialog.scrollTop = 0
+      await nextFrame()
+      assert.equal(floating.hasAttribute('data-anchor-hidden'), false)
+    })
+
+    it('keeps the clipping of wrappers around a dialog or popover outside the top layer', async (t) => {
+      let { anchor, dialog, floating, unscroll } = setupDialog(t)
+      dialog.show()
+      floating.showPopover()
+      unscroll()
+      assert.deepEqual(box(anchor), { left: 100, top: 110, right: 140, bottom: 130 })
+      let stop = start(t, floating, anchor, { strategy })
+      await nextFrame()
+      assert.equal(floating.hasAttribute('data-anchor-hidden'), true, 'a nonmodal dialog stays clipped')
+      stop()
+
+      dialog.close()
+      dialog.popover = 'manual'
+      dialog.style.display = 'block'
+      if (!floating.matches(':popover-open')) floating.showPopover()
+      unscroll()
+      stop = start(t, floating, anchor, { strategy })
+      await nextFrame()
+      assert.equal(dialog.matches(':popover-open, :modal'), false)
+      assert.equal(floating.hasAttribute('data-anchor-hidden'), true, 'a closed popover stays clipped')
+      stop()
+
+      dialog.showPopover()
+      if (!floating.matches(':popover-open')) floating.showPopover()
+      unscroll()
+      start(t, floating, anchor, { strategy })
+      await nextFrame()
+      assert.equal(floating.hasAttribute('data-anchor-hidden'), false, 'an open popover escapes the wrapper')
     })
 
     it('marks a detached anchor hidden', async (t) => {

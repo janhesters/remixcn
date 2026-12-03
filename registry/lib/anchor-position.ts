@@ -331,17 +331,38 @@ function clipsOverflow(element: Element) {
   return overflowX !== 'visible' || overflowY !== 'visible'
 }
 
-/** Whether any part of the anchor shows inside the viewport and every scroll container around it. */
+function matchesSelector(element: Element, selector: string) {
+  try {
+    return element.matches(selector)
+  } catch {
+    return false
+  }
+}
+
+/** Whether the browser shows the element in its top layer now: a modal dialog, an open popover or a fullscreen element. */
+function isInTopLayer(element: Element) {
+  return [':modal', ':popover-open', ':fullscreen'].some((selector) => matchesSelector(element, selector))
+}
+
+/**
+ * Whether any part of the anchor shows inside the viewport and every scroll
+ * container around it. The browser lifts a top-layer element out of its
+ * ancestors' boxes, so the search for clipping ends at the nearest one that
+ * holds the anchor, after its own clipping.
+ */
 function isAnchorVisible(anchor: Element, rect: Rect) {
   if (!anchor.isConnected || (rect.width === 0 && rect.height === 0 && !anchor.getClientRects().length)) return false
 
   let visible = getViewport(anchor.ownerDocument)
-  for (
-    let parent = anchor.parentElement;
-    parent && parent !== anchor.ownerDocument.documentElement;
-    parent = parent.parentElement
-  ) {
-    if (clipsOverflow(parent)) visible = intersect(visible, parent.getBoundingClientRect())
+  if (!isInTopLayer(anchor)) {
+    for (
+      let parent = anchor.parentElement;
+      parent && parent !== anchor.ownerDocument.documentElement;
+      parent = parent.parentElement
+    ) {
+      if (clipsOverflow(parent)) visible = intersect(visible, parent.getBoundingClientRect())
+      if (isInTopLayer(parent)) break
+    }
   }
 
   let shown = intersect(visible, rect)
