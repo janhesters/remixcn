@@ -377,6 +377,8 @@ function navigationStyles(side: 'previous' | 'next') {
   return css({
     position: 'absolute',
     touchAction: 'manipulation',
+    // Round, as shadcn's cn-carousel-previous and cn-carousel-next.
+    borderRadius: '9999px',
     '&[data-orientation="horizontal"]': { [inline]: space(-12), insetBlockStart: '50%', translate: '0 -50%' },
     '&[data-orientation="vertical"]': { [block]: space(-12), left: '50%', translate: '-50% 0', rotate: '90deg' },
     // The chevrons point the way the slides move. In a column they turn with the button instead.

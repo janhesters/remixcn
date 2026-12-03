@@ -149,8 +149,8 @@ Upstream: `apps/v4/registry/bases/base/ui/carousel.tsx`, its examples in `apps/v
 | `Carousel` with `role="region"`, `aria-roledescription="carousel"` and `data-slot` | The same, plus a required name and the live region |
 | `CarouselContent`: an `overflow-hidden` viewport with Embla's ref, around a flex row | A native scroll container with `scroll-snap-type: x mandatory` or `y mandatory`, focusable, around the same row (`data-slot="carousel-track"`), which takes the props |
 | `CarouselItem` with `role="group"`, `aria-roledescription="slide"`, `basis-full` | The same, named by its position, with `scroll-snap-align` from `align` |
-| `CarouselPrevious`, `CarouselNext` on Button, outline `icon-sm`, `absolute -left-12`, `rotate-90` in a column, disabled at the ends | The same parts and look, with logical insets, `translate` and `rotate`. They keep focus at the ends with Button's `focusableWhenDisabled` |
-| `hidden sm:inline-flex` on the buttons in the examples | The examples move them below the slides in a narrow container instead, so they stay usable |
+| `CarouselPrevious`, `CarouselNext` on Button, outline `icon-sm`, round (`.cn-carousel-previous` and `.cn-carousel-next` in `style-nova.css`), `absolute -left-12`, `rotate-90` in a column, disabled at the ends | The same parts and look, with logical insets, `translate` and `rotate`. They keep focus at the ends with Button's `focusableWhenDisabled` |
+| Buttons beside the slides in every example | The examples move them below the slides in a narrow container, such as on a phone with large text, so they stay usable |
 | `IconPlaceholder` chevrons, `cn-rtl-flip` | `ChevronLeftIcon` and `ChevronRightIcon` from `icons.tsx`, mirrored in right-to-left text in a row |
 | `onKeyDownCapture`: Left and Right only, also from inputs | A bubbling listener: Left and Right, swapped in right-to-left text, or Up and Down in a column; never from fields or widgets that use the arrows |
 | `orientation` | The same prop. Embla's `axis` follows it |
@@ -166,7 +166,7 @@ Upstream: `apps/v4/registry/bases/base/ui/carousel.tsx`, its examples in `apps/v
 | `useCarousel()` | `handle.context.get(Carousel)` in a part's render |
 | `plugins` with Embla Autoplay (`delay`, `stopOnInteraction`, `stopOnMouseEnter`, `stopOnFocusIn`, `play`, `stop`, `reset`) | The `autoplay` prop with `delay`, `CarouselAutoplayToggle`, and `play()` and `pause()`. It pauses on hover, focus, a hidden page and reduced motion, and a change you make starts the delay over |
 | Other Embla plugins: Fade, Class Names, Auto Height, Auto Scroll, Wheel Gestures | Not ported. `data-selected` replaces Class Names, and wheels and trackpads scroll natively. Fade, Auto Height and Auto Scroll have no native equivalent here |
-| Examples: Basic, Multiple, With Gap; demos: Sizes, Spacing, Orientation, API, Plugin, RTL | `CarouselBasic`, `CarouselSizes`, `CarouselSpacing`, `CarouselVertical`, `CarouselWithApi` (with a slide picker), `CarouselAutoplay`, `CarouselRightToLeft`, plus `CarouselLoop` and `CarouselInvoices` with links and fields. Number cards replace shadcn's Card, which isn't ported yet |
+| The page's demos, in order: Demo, Sizes, Spacing, Orientation, API, Plugin, RTL | `CarouselBasic` (the lead), `CarouselSizes`, `CarouselSpacing`, `CarouselVertical`, `CarouselWithApi`, `CarouselAutoplay`, `CarouselRightToLeft`, at the demos' widths, slides per view and number sizes, each number on Card and CardContent. Then `CarouselLoop` and `CarouselInvoices` with links and fields. `CarouselAutoplay` adds a toggle that stops and starts it, since content that moves on its own needs one (WCAG 2.2.2) |
 
 ## Accessibility checks
 
