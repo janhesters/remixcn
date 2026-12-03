@@ -102,9 +102,16 @@ const styleProperties = [
 /** Each example's elements in document order, each as its tag and its computed `properties`, keyed by its example. */
 function examplesStyles(page: Page): Promise<Record<string, string[]>> {
   return page.evaluate((properties) => {
+    // A transition still running from the first style, before the theme
+    // applied, would read as its start: settle it at its end, the style the
+    // element has. Animations stop at their first frame, so both pages match.
     for (let animation of document.getAnimations()) {
-      animation.pause()
-      animation.currentTime = 0
+      if (animation instanceof CSSTransition) {
+        animation.finish()
+      } else {
+        animation.pause()
+        animation.currentTime = 0
+      }
     }
     let styles: Record<string, string[]> = {}
     for (let section of document.querySelectorAll<HTMLElement>('section[data-example]')) {
