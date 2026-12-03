@@ -15,9 +15,16 @@ export const page = componentPage({
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
-    order: ['TextareaWithDescription', 'TextareaDisabled', 'TextareaInvalid'],
+    // Base UI's lead and order: its demo, then Field, Disabled, Invalid, Button and RTL, at its 20rem. RemixCN's own examples follow.
+    lead: 'TextareaBasic',
+    order: ['TextareaField', 'TextareaDisabled', 'TextareaInvalid', 'TextareaButton', 'TextareaRtl'],
     module: examples,
+    titles: { TextareaRtl: 'RTL' },
+    widths: Object.fromEntries(
+      ['TextareaBasic', 'TextareaField', 'TextareaDisabled', 'TextareaInvalid', 'TextareaButton', 'TextareaRtl'].map(
+        (name) => [name, '20rem'],
+      ),
+    ),
   },
   accessibility: () => (
     <List>

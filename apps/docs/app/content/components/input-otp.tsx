@@ -28,7 +28,9 @@ export const page = componentPage({
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
+    // Base UI's lead and order: its demo, then Pattern, Separator, Disabled, Controlled, Invalid, Four Digits,
+    // Alphanumeric, Form and RTL. RemixCN's own examples follow.
+    lead: 'InputOTPDemo',
     order: [
       'InputOTPDigitsOnly',
       'InputOTPWithSeparator',
@@ -38,8 +40,11 @@ export const page = componentPage({
       'InputOTPFourDigits',
       'InputOTPAlphanumeric',
       'InputOTPForm',
+      'InputOTPRtl',
     ],
     module: examples,
+    titles: { InputOTPRtl: 'RTL' },
+    widths: { InputOTPForm: '21rem', InputOTPRtl: '20rem' },
     props: { InputOTPForm: { action: '/verify' } },
   },
   keyboard: [

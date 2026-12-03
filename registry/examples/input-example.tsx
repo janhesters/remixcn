@@ -2,43 +2,328 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { InfoIcon } from '#remixcn/lib/icons.tsx'
+import { Badge } from '#remixcn/ui/badge.tsx'
 import { Button } from '#remixcn/ui/button.tsx'
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import type { InputType } from '#remixcn/ui/input.tsx'
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '#remixcn/ui/input-group.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: space(2), width: '100%' })
 const growStyles = css({ flex: '1 1 12rem' })
-const columnsStyles = css({
+const formStyles = css({ width: '100%', margin: 0 })
+// Two columns while each has 8rem, then one, so the grid reflows at 320px with text at 200%.
+const twoColumnStyles = css({
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 12rem), 1fr))',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 8rem), 1fr))',
   gap: space(4),
 })
-const formStyles = css({ width: '100%', margin: 0 })
+const requiredMarkStyles = css({ color: 'var(--destructive)' })
+const badgeEndStyles = css({ marginInlineStart: 'auto' })
+// The group fills the field, as shadcn's does, and its input takes the room its button leaves.
+const fullGroupStyles = css({ width: '100%' })
+const groupInputStyles = css({ flexBasis: 0 })
 
-/** An email input. */
-export function InputBasic() {
-  return () => <Input type="email" name="email" aria-label="Email" placeholder="Email" autocomplete="email" />
+/** An API key in a password input, with its label and description. */
+export function InputDemo() {
+  return () => (
+    <Field>
+      <FieldLabel for="input-demo-api-key">API Key</FieldLabel>
+      <Input
+        id="input-demo-api-key"
+        name="api-key"
+        type="password"
+        placeholder="sk-..."
+        autocomplete="off"
+        aria-describedby="input-demo-api-key-hint"
+      />
+      <FieldDescription id="input-demo-api-key-hint">Your API key is encrypted and stored securely.</FieldDescription>
+    </Field>
+  )
 }
 
-/** An invalid input names its error message. */
+/** A text input on its own. Without a visible label, aria-label names it. */
+export function InputBasic() {
+  return () => <Input name="text" aria-label="Text" placeholder="Enter text" />
+}
+
+/** A label, the input and a description, as a field lays them out. */
+export function InputField() {
+  return () => (
+    <Field>
+      <FieldLabel for="input-field-username">Username</FieldLabel>
+      <Input
+        id="input-field-username"
+        name="username"
+        type="text"
+        placeholder="Enter your username"
+        autocomplete="username"
+        aria-describedby="input-field-username-hint"
+      />
+      <FieldDescription id="input-field-username-hint">Choose a unique username for your account.</FieldDescription>
+    </Field>
+  )
+}
+
+/** Fields stacked in a group, with the buttons of their form. */
+export function InputFieldGroup(handle: Handle<{ action: string }>) {
+  return () => (
+    <form action={handle.props.action} method="get" mix={formStyles}>
+      <FieldGroup>
+        <Field>
+          <FieldLabel for="fieldgroup-name">Name</FieldLabel>
+          <Input id="fieldgroup-name" name="name" placeholder="Jordan Lee" autocomplete="name" />
+        </Field>
+        <Field>
+          <FieldLabel for="fieldgroup-email">Email</FieldLabel>
+          <Input
+            id="fieldgroup-email"
+            name="email"
+            type="email"
+            placeholder="name@example.com"
+            autocomplete="email"
+            aria-describedby="fieldgroup-email-hint"
+          />
+          <FieldDescription id="fieldgroup-email-hint">We'll send updates to this address.</FieldDescription>
+        </Field>
+        <Field orientation="horizontal">
+          <Button type="reset" variant="outline">
+            Reset
+          </Button>
+          <Button type="submit">Submit</Button>
+        </Field>
+      </FieldGroup>
+    </form>
+  )
+}
+
+/** A disabled input dims, is skipped by the keyboard and sends nothing. */
+export function InputDisabled() {
+  return () => (
+    <Field disabled>
+      <FieldLabel for="input-demo-disabled">Email</FieldLabel>
+      <Input
+        id="input-demo-disabled"
+        name="email"
+        type="email"
+        placeholder="Email"
+        disabled
+        aria-describedby="input-demo-disabled-hint"
+      />
+      <FieldDescription id="input-demo-disabled-hint">This field is currently disabled.</FieldDescription>
+    </Field>
+  )
+}
+
+/** An invalid input in its invalid field, with a description that says what's wrong. */
 export function InputInvalid() {
   return () => (
     <Field invalid>
-      <FieldLabel for="input-demo-iban">IBAN</FieldLabel>
+      <FieldLabel for="input-invalid">Invalid Input</FieldLabel>
       <Input
-        id="input-demo-iban"
-        name="iban"
-        defaultValue="CH93 0076 2011"
+        id="input-invalid"
+        name="invalid"
+        placeholder="Error"
         aria-invalid={true}
-        aria-describedby="input-demo-iban-error"
+        aria-describedby="input-invalid-hint"
       />
-      <FieldError id="input-demo-iban-error" errors={[{ message: 'Enter all 21 characters of a Swiss IBAN.' }]} />
+      <FieldDescription id="input-invalid-hint">This field contains validation errors.</FieldDescription>
+    </Field>
+  )
+}
+
+/** A file input, whose button opens the system's file picker. */
+export function InputFile() {
+  return () => (
+    <Field>
+      <FieldLabel for="input-file-picture">Picture</FieldLabel>
+      <Input id="input-file-picture" name="picture" type="file" aria-describedby="input-file-picture-hint" />
+      <FieldDescription id="input-file-picture-hint">Select a picture to upload.</FieldDescription>
+    </Field>
+  )
+}
+
+/** A search input and its button in one row. */
+export function InputInline() {
+  return () => (
+    <Field orientation="horizontal">
+      <Input type="search" name="q" aria-label="Search" placeholder="Search..." />
+      <Button>Search</Button>
+    </Field>
+  )
+}
+
+/** Two fields side by side, which stack when the room runs out. */
+export function InputGrid() {
+  return () => (
+    <FieldGroup mix={twoColumnStyles}>
+      <Field>
+        <FieldLabel for="input-grid-first-name">First Name</FieldLabel>
+        <Input id="input-grid-first-name" name="first-name" placeholder="Jordan" autocomplete="given-name" />
+      </Field>
+      <Field>
+        <FieldLabel for="input-grid-last-name">Last Name</FieldLabel>
+        <Input id="input-grid-last-name" name="last-name" placeholder="Lee" autocomplete="family-name" />
+      </Field>
+    </FieldGroup>
+  )
+}
+
+/** A required input. The asterisk shows it, and the required attribute tells assistive technology. */
+export function InputRequired() {
+  return () => (
+    <Field>
+      <FieldLabel for="input-required">
+        Required Field{' '}
+        <span aria-hidden="true" mix={requiredMarkStyles}>
+          *
+        </span>
+      </FieldLabel>
+      <Input
+        id="input-required"
+        name="required"
+        placeholder="This field is required"
+        required
+        aria-describedby="input-required-hint"
+      />
+      <FieldDescription id="input-required-hint">This field must be filled out.</FieldDescription>
+    </Field>
+  )
+}
+
+/** A badge at the end of the label. */
+export function InputBadge() {
+  return () => (
+    <Field>
+      <FieldLabel for="input-badge">
+        Webhook URL{' '}
+        <Badge variant="secondary" mix={badgeEndStyles}>
+          Beta
+        </Badge>
+      </FieldLabel>
+      <Input id="input-badge" name="webhook" type="url" placeholder="https://api.example.com/webhook" />
+    </Field>
+  )
+}
+
+/** An input group in a field: a prefix before the input and an icon after it. */
+export const InputInputGroup = clientEntry(import.meta.url, function InputInputGroup() {
+  return () => (
+    <Field>
+      <FieldLabel for="input-group-url">Website URL</FieldLabel>
+      <InputGroup>
+        <InputGroupInput id="input-group-url" name="website" placeholder="example.com" />
+        <InputGroupAddon>
+          <InputGroupText>https://</InputGroupText>
+        </InputGroupAddon>
+        <InputGroupAddon align="inline-end">
+          <InfoIcon />
+        </InputGroupAddon>
+      </InputGroup>
+    </Field>
+  )
+})
+
+/** An input joined to its button in a button group. */
+export function InputButtonGroup() {
+  return () => (
+    <Field>
+      <FieldLabel for="input-button-group">Search</FieldLabel>
+      <ButtonGroup mix={fullGroupStyles}>
+        <Input id="input-button-group" name="q" placeholder="Type to search..." mix={groupInputStyles} />
+        <Button variant="outline">Search</Button>
+      </ButtonGroup>
+    </Field>
+  )
+}
+
+const countries = [
+  { label: 'United States', value: 'us' },
+  { label: 'United Kingdom', value: 'uk' },
+  { label: 'Canada', value: 'ca' },
+]
+
+/** A contact form that sends its fields to action. The browser checks the required name. */
+export const InputForm = clientEntry(import.meta.url, function InputForm(handle: Handle<{ action: string }>) {
+  return () => (
+    <form action={handle.props.action} method="get" mix={formStyles}>
+      <FieldGroup>
+        <Field>
+          <FieldLabel for="form-name">Name</FieldLabel>
+          <Input id="form-name" name="name" type="text" placeholder="Evil Rabbit" autocomplete="name" required />
+        </Field>
+        <Field>
+          <FieldLabel for="form-email">Email</FieldLabel>
+          <Input
+            id="form-email"
+            name="email"
+            type="email"
+            placeholder="john@example.com"
+            autocomplete="email"
+            aria-describedby="form-email-hint"
+          />
+          <FieldDescription id="form-email-hint">We'll never share your email with anyone.</FieldDescription>
+        </Field>
+        <div mix={twoColumnStyles}>
+          <Field>
+            <FieldLabel for="form-phone">Phone</FieldLabel>
+            <Input id="form-phone" name="phone" type="tel" placeholder="+1 (555) 123-4567" autocomplete="tel" />
+          </Field>
+          <Field>
+            <FieldLabel for="form-country">Country</FieldLabel>
+            <Select name="country" items={countries} defaultValue="us" autocomplete="country">
+              <SelectTrigger id="form-country">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {countries.map((country) => (
+                    <SelectItem key={country.value} value={country.value}>
+                      {country.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
+        </div>
+        <Field>
+          <FieldLabel for="form-address">Address</FieldLabel>
+          <Input id="form-address" name="address" type="text" placeholder="123 Main St" autocomplete="street-address" />
+        </Field>
+        <Field orientation="horizontal">
+          <Button type="reset" variant="outline">
+            Cancel
+          </Button>
+          <Button type="submit">Submit</Button>
+        </Field>
+      </FieldGroup>
+    </form>
+  )
+})
+
+/** The demo in Arabic, right to left. */
+export function InputRtl() {
+  return () => (
+    <Field dir="rtl" lang="ar">
+      <FieldLabel for="input-rtl-api-key">مفتاح API</FieldLabel>
+      <Input
+        id="input-rtl-api-key"
+        name="api-key"
+        type="password"
+        placeholder="sk-..."
+        autocomplete="off"
+        aria-describedby="input-rtl-api-key-hint"
+      />
+      <FieldDescription id="input-rtl-api-key-hint">مفتاح API الخاص بك مشفر ومخزن بأمان.</FieldDescription>
     </Field>
   )
 }
@@ -66,16 +351,6 @@ export function InputWithDescription() {
         aria-describedby="input-demo-username-hint"
       />
       <FieldDescription id="input-demo-username-hint">Your teammates see it on shared invoices.</FieldDescription>
-    </Field>
-  )
-}
-
-/** A disabled input dims, is skipped by the keyboard and sends nothing. */
-export function InputDisabled() {
-  return () => (
-    <Field disabled>
-      <FieldLabel for="input-demo-disabled">Email</FieldLabel>
-      <Input id="input-demo-disabled" name="email" type="email" placeholder="Email" disabled />
     </Field>
   )
 }
@@ -165,56 +440,5 @@ export function InputWithNativeSelect() {
       </NativeSelect>
       <Input type="tel" name="phone" aria-label="Phone number" placeholder="44 123 45 67" mix={growStyles} />
     </div>
-  )
-}
-
-/** A contact form that sends its fields to action. Reset clears them. */
-export function InputForm(handle: Handle<{ action: string }>) {
-  return () => (
-    <form action={handle.props.action} method="get" mix={formStyles}>
-      <FieldGroup>
-        <Field>
-          <FieldLabel for="input-form-name">Name</FieldLabel>
-          <Input id="input-form-name" name="name" placeholder="Ada Lovelace" autocomplete="name" required />
-        </Field>
-        <Field>
-          <FieldLabel for="input-form-email">Email</FieldLabel>
-          <Input
-            id="input-form-email"
-            name="email"
-            type="email"
-            placeholder="ada@example.com"
-            autocomplete="email"
-            aria-describedby="input-form-email-hint"
-            required
-          />
-          <FieldDescription id="input-form-email-hint">We never share your email.</FieldDescription>
-        </Field>
-        <div mix={columnsStyles}>
-          <Field>
-            <FieldLabel for="input-form-phone">Phone</FieldLabel>
-            <Input id="input-form-phone" name="phone" type="tel" placeholder="+41 44 123 45 67" autocomplete="tel" />
-          </Field>
-          <Field>
-            <FieldLabel for="input-form-country">Country</FieldLabel>
-            <NativeSelect id="input-form-country" name="country" defaultValue="ch" autocomplete="country">
-              <NativeSelectOption value="at">Austria</NativeSelectOption>
-              <NativeSelectOption value="de">Germany</NativeSelectOption>
-              <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
-            </NativeSelect>
-          </Field>
-        </div>
-        <Field>
-          <FieldLabel for="input-form-address">Address</FieldLabel>
-          <Input id="input-form-address" name="address" placeholder="Bahnhofstrasse 1" autocomplete="street-address" />
-        </Field>
-        <Field orientation="horizontal">
-          <Button type="reset" variant="outline">
-            Reset
-          </Button>
-          <Button type="submit">Submit</Button>
-        </Field>
-      </FieldGroup>
-    </form>
   )
 }

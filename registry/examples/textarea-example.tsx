@@ -2,27 +2,86 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { Field, FieldDescription, FieldError, FieldLabel } from '#remixcn/ui/field.tsx'
+import { css } from 'remix/component'
+
+import { Button } from '#remixcn/ui/button.tsx'
+import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Textarea } from '#remixcn/ui/textarea.tsx'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', width: '100%', gap: space(2) })
 
 /** A textarea that grows with its text where the browser supports it. */
 export function TextareaBasic() {
   return () => <Textarea name="message" aria-label="Message" placeholder="Type your message here." />
 }
 
-/** An invalid textarea names its error message. */
+/** A label, a description and the textarea, as a field lays them out. */
+export function TextareaField() {
+  return () => (
+    <Field>
+      <FieldLabel for="textarea-message">Message</FieldLabel>
+      <FieldDescription id="textarea-message-hint">Enter your message below.</FieldDescription>
+      <Textarea
+        id="textarea-message"
+        name="message"
+        placeholder="Type your message here."
+        aria-describedby="textarea-message-hint"
+      />
+    </Field>
+  )
+}
+
+/** A disabled textarea is skipped by the keyboard and left out of the form. */
+export function TextareaDisabled() {
+  return () => (
+    <Field disabled>
+      <FieldLabel for="textarea-demo-disabled">Message</FieldLabel>
+      <Textarea id="textarea-demo-disabled" name="message" placeholder="Type your message here." disabled />
+    </Field>
+  )
+}
+
+/** An invalid textarea in its invalid field, with a description that says what's wrong. */
 export function TextareaInvalid() {
   return () => (
     <Field invalid>
-      <FieldLabel for="textarea-demo-reason">Reason for the credit note</FieldLabel>
+      <FieldLabel for="textarea-invalid">Message</FieldLabel>
       <Textarea
-        id="textarea-demo-reason"
-        name="reason"
-        aria-invalid={true}
-        aria-describedby="textarea-demo-reason-error"
+        id="textarea-invalid"
+        name="message"
         placeholder="Type your message here."
+        aria-invalid={true}
+        aria-describedby="textarea-invalid-hint"
       />
-      <FieldError id="textarea-demo-reason-error" errors={[{ message: 'Say why you credit this invoice.' }]} />
+      <FieldDescription id="textarea-invalid-hint">Please enter a valid message.</FieldDescription>
+    </Field>
+  )
+}
+
+/** A textarea with its button below it. */
+export function TextareaButton() {
+  return () => (
+    <div mix={stackStyles}>
+      <Textarea name="message" aria-label="Message" placeholder="Type your message here." />
+      <Button>Send message</Button>
+    </div>
+  )
+}
+
+/** A field in Arabic, right to left. */
+export function TextareaRtl() {
+  return () => (
+    <Field dir="rtl" lang="ar">
+      <FieldLabel for="textarea-rtl-feedback">التعليقات</FieldLabel>
+      <Textarea
+        id="textarea-rtl-feedback"
+        name="feedback"
+        placeholder="تعليقاتك تساعدنا على التحسين..."
+        rows={4}
+        aria-describedby="textarea-rtl-feedback-hint"
+      />
+      <FieldDescription id="textarea-rtl-feedback-hint">شاركنا أفكارك حول خدمتنا.</FieldDescription>
     </Field>
   )
 }
@@ -51,16 +110,6 @@ export function TextareaWithDescription() {
         aria-describedby="textarea-demo-note-hint"
       />
       <FieldDescription id="textarea-demo-note-hint">Up to 500 characters, printed under the total.</FieldDescription>
-    </Field>
-  )
-}
-
-/** A disabled textarea is skipped by the keyboard and left out of the form. */
-export function TextareaDisabled() {
-  return () => (
-    <Field disabled>
-      <FieldLabel for="textarea-demo-disabled">Message</FieldLabel>
-      <Textarea id="textarea-demo-disabled" name="message" placeholder="Type your message here." disabled />
     </Field>
   )
 }

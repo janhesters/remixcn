@@ -19,6 +19,7 @@ const root = fileURLToPath(new URL('../../..', import.meta.url))
 const stylesheets = ['registry/lib/theme.css', 'test/fixtures/input-group/app.css']
 const entry = 'test/fixtures/input-group/entry.ts'
 const islands = 'test/fixtures/input-group/islands.tsx'
+const otpStates = 'test/fixtures/input-group/otp-states.tsx'
 
 async function fieldsOf(request: Request) {
   let data = request.method === 'GET' ? new URL(request.url).searchParams : await request.formData()
@@ -30,7 +31,7 @@ export async function createInputGroupExamples() {
     rootDir: root,
     basePath: '/assets',
     mounts: { registry: 'registry', fixture: 'test/fixtures/input-group', npm: 'node_modules' },
-    allowFiles: [...stylesheets, entry, islands, 'registry/**'],
+    allowFiles: [...stylesheets, entry, islands, otpStates, 'registry/**'],
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
     watch: false,

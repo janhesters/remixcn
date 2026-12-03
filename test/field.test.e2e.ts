@@ -459,7 +459,11 @@ describe('Field examples', () => {
     assert.equal(new URL(page.url()).pathname, '/')
     await form.getByLabel('Name').fill('Ada Lovelace')
     await form.getByLabel('Email').fill('ada@example.com')
-    await form.getByLabel('Country').selectOption('de')
+    let country = form.locator('[data-slot="select-trigger"]')
+    await country.waitFor()
+    assert.equal(await form.getByLabel('Country').evaluate((element) => element.tagName), 'BUTTON')
+    await country.click()
+    await page.getByRole('option', { name: 'United Kingdom' }).click()
     await form.getByRole('button', { name: 'Submit' }).click()
     await page.waitForURL(/\/echo\?/)
 
@@ -467,7 +471,7 @@ describe('Field examples', () => {
       'name=Ada Lovelace',
       'email=ada@example.com',
       'phone=',
-      'country=de',
+      'country=uk',
       'address=',
     ])
   })

@@ -1,0 +1,58 @@
+import type { RemixNode } from 'remix/component'
+import { render } from 'remix/component/test'
+import * as assert from 'remix/assert'
+import { describe, it } from 'remix/test'
+import type { TestContext } from 'remix/test'
+
+import { InputGroupButtons, InputGroupDropdown } from './input-group-example.tsx'
+
+function mount(t: TestContext, node: RemixNode) {
+  let container = document.createElement('div')
+  container.style.setProperty('--spacing', '0.25rem')
+  document.body.append(container)
+
+  let result = render(node, { container })
+  t.after(result.cleanup)
+  return container
+}
+
+function nextFrame() {
+  return new Promise((resolve) => requestAnimationFrame(resolve))
+}
+
+function shownPopups(container: HTMLElement) {
+  return [...container.querySelectorAll<HTMLElement>('[popover]')].filter((popup) => popup.checkVisibility())
+}
+
+describe('Input Group examples', () => {
+  // Regression: the Button example's notice showed over the page before its trigger opened it; https://github.com/janhesters/remixcn/issues/253
+  it('keep the Button example notice closed until its trigger opens it', async (t) => {
+    let container = mount(t, <InputGroupButtons />)
+    await nextFrame()
+
+    assert.equal(container.querySelectorAll('[popover]').length, 1)
+    assert.deepEqual(shownPopups(container), [])
+
+    container.querySelector<HTMLButtonElement>('button[aria-label="Connection"]')!.click()
+    await nextFrame()
+
+    let [notice] = shownPopups(container)
+    assert.ok(notice, 'the notice opens')
+    assert.match(notice.textContent ?? '', /Your connection is not secure\./)
+  })
+
+  it('keep the Dropdown example menus closed until a trigger opens one', async (t) => {
+    let container = mount(t, <InputGroupDropdown />)
+    await nextFrame()
+
+    assert.equal(container.querySelectorAll('[popover]').length, 2)
+    assert.deepEqual(shownPopups(container), [])
+
+    container.querySelector<HTMLButtonElement>('button[aria-label="More"]')!.click()
+    await nextFrame()
+
+    let shown = shownPopups(container)
+    assert.equal(shown.length, 1)
+    assert.match(shown[0].textContent ?? '', /Copy path/)
+  })
+})

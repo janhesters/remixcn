@@ -476,38 +476,38 @@ describe('Input OTP', () => {
 
   it('steps through the slots with the arrow keys, replaces the selected character and deletes with Backspace', async (t) => {
     let { page } = await open(t)
-    let input = page.locator('#input-otp-demo-pairs')
+    let input = page.locator('#input-otp-filled-pairs')
 
     await input.focus()
-    assert.deepEqual(await selection(page, 'input-otp-demo-pairs'), [5, 6])
+    assert.deepEqual(await selection(page, 'input-otp-filled-pairs'), [5, 6])
 
     await page.keyboard.press('ArrowLeft')
     await page.keyboard.press('ArrowLeft')
-    assert.deepEqual(await selection(page, 'input-otp-demo-pairs'), [3, 4])
-    assert.equal(await marks(page, 'input-otp-demo-pairs'), '- - - on - -')
+    assert.deepEqual(await selection(page, 'input-otp-filled-pairs'), [3, 4])
+    assert.equal(await marks(page, 'input-otp-filled-pairs'), '- - - on - -')
 
     await page.keyboard.type('9')
     assert.equal(await input.inputValue(), '123956')
-    assert.deepEqual(await selection(page, 'input-otp-demo-pairs'), [4, 5])
+    assert.deepEqual(await selection(page, 'input-otp-filled-pairs'), [4, 5])
 
     await page.keyboard.press('Backspace')
     assert.equal(await input.inputValue(), '12396')
-    assert.equal(await slots(page, 'input-otp-demo-pairs'), '1|2|3|9|6|')
+    assert.equal(await slots(page, 'input-otp-filled-pairs'), '1|2|3|9|6|')
 
     await page.keyboard.press('End')
-    assert.equal(await marks(page, 'input-otp-demo-pairs'), '- - - - - caret')
+    assert.equal(await marks(page, 'input-otp-filled-pairs'), '- - - - - caret')
     await page.keyboard.press('Backspace')
     assert.equal(await input.inputValue(), '1239')
 
     await page.keyboard.press('ControlOrMeta+A')
-    assert.equal(await marks(page, 'input-otp-demo-pairs'), 'on on on on - -')
+    assert.equal(await marks(page, 'input-otp-filled-pairs'), 'on on on on - -')
     await page.keyboard.type('0')
     assert.equal(await input.inputValue(), '0')
   })
 
   it('selects the character of a pressed slot', async (t) => {
     let { page } = await open(t)
-    let slot = page.locator('[data-slot="input-otp"]:has(> #input-otp-demo-pairs) [data-slot="input-otp-slot"]')
+    let slot = page.locator('[data-slot="input-otp"]:has(> #input-otp-filled-pairs) [data-slot="input-otp-slot"]')
 
     // The clear input lies over the slots and takes the press, as it does for a user.
     await slot.nth(2).scrollIntoViewIfNeeded()
@@ -520,12 +520,12 @@ describe('Input OTP', () => {
         let input = element as HTMLInputElement
         return input.selectionStart === 2 && input.selectionEnd === 3
       },
-      await page.locator('#input-otp-demo-pairs').elementHandle(),
+      await page.locator('#input-otp-filled-pairs').elementHandle(),
       { timeout: 5000 },
     )
-    assert.deepEqual(await selection(page, 'input-otp-demo-pairs'), [2, 3])
+    assert.deepEqual(await selection(page, 'input-otp-filled-pairs'), [2, 3])
     await page.keyboard.type('0')
-    assert.equal(await page.locator('#input-otp-demo-pairs').inputValue(), '120456')
+    assert.equal(await page.locator('#input-otp-filled-pairs').inputValue(), '120456')
   })
 
   it('pastes a code without the characters its pattern refuses, capped at the length', async (t) => {
@@ -608,11 +608,28 @@ describe('Input OTP', () => {
 
   it('sends the code with its leading zeroes once it is complete', async (t) => {
     let { page } = await open(t)
-    let code = page.locator('#input-otp-demo-form-code')
+    let code = page.locator('#input-otp-auto-code')
 
     await code.click()
     await page.keyboard.type('007123')
 
+    assert.deepEqual(await received(page), ['code=007123'])
+  })
+
+  it("sends the Form example's complete code only with Verify, as the reference does", async (t) => {
+    let { page } = await open(t)
+    await page.evaluate(() => {
+      let submits = { count: 0 }
+      Object.assign(window, { submits })
+      document.addEventListener('submit', () => submits.count++, true)
+    })
+
+    await page.locator('#input-otp-demo-form-code').click()
+    await page.keyboard.type('007123')
+    assert.equal(await page.evaluate(() => (window as unknown as { submits: { count: number } }).submits.count), 0)
+    assert.equal(new URL(page.url()).pathname, '/')
+
+    await example(page, 'input-otp-form').getByRole('button', { name: 'Verify' }).click()
     assert.deepEqual(await received(page), ['code=007123'])
   })
 
@@ -639,10 +656,14 @@ describe('Input OTP', () => {
     await page.keyboard.type('042')
     assert.equal(await controlled.getByText('You entered: 042').count(), 1)
 
-    await controlled.getByRole('button', { name: 'Clear' }).click()
-    assert.equal(await page.locator('#input-otp-demo-controlled').inputValue(), '')
-    assert.equal(await slots(page, 'input-otp-demo-controlled'), '|||||')
-    assert.equal(await controlled.getByText('Enter your one-time password.').count(), 1)
+    let clearable = example(page, 'input-otp-clearable')
+    await page.locator('#input-otp-clearable').click()
+    await page.keyboard.type('042')
+    assert.equal(await clearable.getByText('You entered: 042').count(), 1)
+    await clearable.getByRole('button', { name: 'Clear' }).click()
+    assert.equal(await page.locator('#input-otp-clearable').inputValue(), '')
+    assert.equal(await slots(page, 'input-otp-clearable'), '|||||')
+    assert.equal(await clearable.getByText('Enter your one-time password.').count(), 1)
   })
 
   it('keeps codes apart, masks a PIN, and leaves a disabled code alone', async (t) => {

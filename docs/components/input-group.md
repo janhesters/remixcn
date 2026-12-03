@@ -90,15 +90,14 @@ A `<span data-slot="input-group-text">` for a prefix, a unit or a count.
 | `InputGroupInput`, `InputGroupTextarea`: `rounded-none border-0 bg-transparent shadow-none ring-0`, `flex-1`, `resize-none` | Same, with the outline moved to the group and a minimum width of 4rem for the input | |
 | `in-data-[slot=combobox-content]` rules | Not ported here | They belong to Combobox, which isn't ported yet |
 | `[.border-b]:pb-2`, `[.border-t]:pt-2` | Your own `css()` on the addon | Remix has no class names to react to; the code editor example sets its border and padding |
-| Example: Basic | `InputGroupBasic` | |
-| Example: With Addons; docs: Inline start, Inline end, Block start, Block end, Icon, Text | `InputGroupWithAddons` | |
-| Example: With Buttons; docs: Button | `InputGroupWithButtons`, `InputGroupCopyLink` | Copy uses the browser's clipboard and says whether it worked, in place of a toast |
-| Example: With Tooltip, Dropdown, Popover; docs: Dropdown | Not ported here; its Button Group part is `InputGroupInButtonGroup` | They wait for Tooltip, Dropdown Menu and Popover. `InputGroupCustomControl` shows a native select instead |
-| Example: With Kbd; docs: Kbd, Spinner | `InputGroupWithKbd` | |
+| Docs (#253): the demo, inline-start, inline-end, block-start, block-end, Icon, Text, Button, Kbd, Dropdown, Spinner, Textarea, Custom Input, RTL | `InputGroupDemo`, `InputGroupInlineStart`, `InputGroupInlineEnd`, `InputGroupBlockStart`, `InputGroupBlockEnd`, `InputGroupIcon`, `InputGroupTextAddons`, `InputGroupButtons`, `InputGroupKbd`, `InputGroupDropdown`, `InputGroupSpinner`, `InputGroupCodeEditor`, `InputGroupCustom`, `InputGroupRtl` | In shadcn's order. Button's info button opens a Popover and its star says it's pressed; Dropdown opens Dropdown Menus; Custom Input is a native textarea with `field-sizing` in place of a third-party autosize one. The text before a button takes the free room instead of the button's `ml-auto`, which could lose to Button's own rule |
+| Example: Basic | `InputGroupBasic` | RemixCN's own, after shadcn's, as are the rows below |
+| Example: With Addons | `InputGroupWithAddons` | |
+| Example: With Buttons | `InputGroupWithButtons`, `InputGroupCopyLink` | Copy uses the browser's clipboard and says whether it worked, in place of a toast |
+| Example: With Tooltip, Dropdown, Popover | Its Button Group part is `InputGroupInButtonGroup` | `InputGroupCustomControl` shows a native select |
+| Example: With Kbd | `InputGroupWithKbd` | |
 | Example: In Card | `InputGroupInCard` | A form that sends its fields |
-| Example: Textarea; docs: Textarea | `InputGroupTextareas` | |
-| Docs: Custom Input | `InputGroupCustomControl` | A native select in place of a third-party autosize textarea; Textarea already grows with its text |
-| Docs: RTL | The fixture's right-to-left panel | |
+| Example: Textarea | `InputGroupTextareas` | |
 | — | `InputGroupSearchForm`, `InputGroupCounter` | A search form with submit and reset buttons, and a live count with an error past the limit |
 
 ## Accessibility checks

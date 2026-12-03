@@ -16,10 +16,53 @@ export const page = componentPage({
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
-    order: ['InputWithDescription', 'InputDisabled', 'InputInvalid', 'InputWithButton', 'InputForm'],
+    // Base UI's lead and order: its demo, then Basic to RTL, at its 20rem, and its form at 24rem. RemixCN's own examples follow.
+    lead: 'InputDemo',
+    order: [
+      'InputBasic',
+      'InputField',
+      'InputFieldGroup',
+      'InputDisabled',
+      'InputInvalid',
+      'InputFile',
+      'InputInline',
+      'InputGrid',
+      'InputRequired',
+      'InputBadge',
+      'InputInputGroup',
+      'InputButtonGroup',
+      'InputForm',
+      'InputRtl',
+    ],
     module: examples,
-    props: { InputForm: { action: '/invoices' } },
+    titles: {
+      InputFieldGroup: 'Field Group',
+      InputInputGroup: 'Input Group',
+      InputButtonGroup: 'Button Group',
+      InputRtl: 'RTL',
+    },
+    widths: {
+      ...Object.fromEntries(
+        [
+          'InputDemo',
+          'InputBasic',
+          'InputField',
+          'InputFieldGroup',
+          'InputDisabled',
+          'InputInvalid',
+          'InputFile',
+          'InputInline',
+          'InputRequired',
+          'InputBadge',
+          'InputInputGroup',
+          'InputButtonGroup',
+          'InputRtl',
+        ].map((name) => [name, '20rem']),
+      ),
+      InputGrid: '24rem',
+      InputForm: '24rem',
+    },
+    props: { InputFieldGroup: { action: '/subscribe' }, InputForm: { action: '/contacts' } },
   },
   keyboard: [['Tab', 'Moves focus to the input. Every other key is the browser’s own.']],
   accessibility: () => (
