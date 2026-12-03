@@ -1,6 +1,7 @@
 // The document every page renders: the head with its title, description,
-// canonical, social and share image tags, icons, theme colors and structured
-// data from metadata.ts, the stylesheets and the browser entry, then the
+// canonical, Markdown alternate, llms.txt link, social and share image tags,
+// icons, theme colors and structured data from metadata.ts, the stylesheets
+// and the browser entry, then the
 // skip links, the chrome, the page with its title's actions, Copy Page and the
 // links to the previous and next pages, its table of contents and the
 // credits.
@@ -16,6 +17,7 @@ import { visuallyHidden } from '../../../registry/lib/styles.ts'
 import { themeScript } from '../../../registry/lib/theme-keeper.ts'
 
 import { blockToday } from './blocks.ts'
+import { catalogFiles } from './catalog.ts'
 import type { SiteBlock } from './blocks.ts'
 import { iconLinks } from './brand.ts'
 import { createMetadata, createPath, createSummary, createTitle } from './create.tsx'
@@ -41,7 +43,7 @@ import { CreateSample } from './public/create-sample.tsx'
 import type { CopyPageProps } from './public/copy-page.tsx'
 import { OutlineSpy } from './public/outline-spy.tsx'
 import { themeColors, themeColorScript } from './public/theme-color.ts'
-import { canonicalUrl, homepage, href, markdownHref, repository, searchIndexUrl, siteName } from './site.ts'
+import { basePath, canonicalUrl, homepage, href, markdownHref, repository, searchIndexUrl, siteName } from './site.ts'
 import { A, FooterPager, PageHeader, TitlePager } from './ui.tsx'
 import type { SectionInfo } from './ui.tsx'
 
@@ -79,6 +81,8 @@ function PageHead(handle: Handle<{ metadata: PageMetadata }>) {
         <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
         {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+        <link rel="alternate" type="text/markdown" href={metadata.markdown} />
+        {canonical ? <link rel="describedby" href={`${basePath}${catalogFiles.llms}`} /> : null}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={siteName} />
         <meta property="og:title" content={metadata.title} />

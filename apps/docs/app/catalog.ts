@@ -1,23 +1,42 @@
-// The site's machine-readable files, built from the same page list as the
-// navigation: robots.txt and sitemap.xml for search engines, with the date of
-// each page's latest significant edit from sitemap-dates.json, and llms.txt, the index the llmstxt.org convention gives language models,
-// with each component's page and registry payload. The static build writes
-// them beside the pages, with the registry at r/ and the components.json
-// schema at schema/components.json.
+// The site's machine-readable files, built from the same route inventory as
+// the pages: robots.txt and sitemap.xml for search engines and AI crawlers,
+// with the date of each page's latest significant edit from
+// sitemap-dates.json, llms.txt, the index the llmstxt.org convention gives
+// language models, which links every page's and preview's Markdown twin and
+// each component's registry payload, and llms-full.txt, the docs' Markdown
+// twins in one file. The static build writes them beside the pages, with the
+// registry at r/ and the components.json schema at schema/components.json.
+import type { PageMetadata } from './metadata.ts'
 import type { DocsPage } from './page.ts'
 import { catalogNames, componentReference, patternNames } from './reference.ts'
-import { canonicalUrl, homepage, seoPhrase, siteName } from './site.ts'
+import { canonicalUrl, homepage, publicUrl, seoPhrase, siteName } from './site.ts'
 
 /** The files, by their path under the site's base path. */
 export const catalogFiles = {
   robots: 'robots.txt',
   sitemap: 'sitemap.xml',
   llms: 'llms.txt',
+  llmsFull: 'llms-full.txt',
 } as const
+
+/** What kind of HTML page a route is: a page of the page model, the Create editor, a block's or a canvas's preview, or the not-found page. */
+export type RouteKind = 'page' | 'create' | 'block-preview' | 'canvas-preview' | 'not-found'
+
+/** An HTML page the site emits, by its URL, with what its head says about it, and the page model's page for a page. */
+export interface SiteRoute {
+  url: string
+  kind: RouteKind
+  metadata: PageMetadata
+  page?: DocsPage
+  /** For a preview: Markdown lines its twin adds after its heading, such as the page that documents what it shows. */
+  notes?: string[]
+}
 
 /** The registry index and an item's payload, as the site serves them. */
 export const registryIndexUrl = new URL('r/registry.json', homepage).href
 export const componentsSchemaUrl = new URL('schema/components.json', homepage).href
+/** The URL of each item's payload, with the item's name for `{name}`, as components.json maps `@remixcn`. */
+export const itemUrlTemplate = `${new URL('r/', homepage).href}{name}.json`
 
 function escapeXml(text: string): string {
   return text.replace(/[<>&'"]/g, (character) => `&#${character.charCodeAt(0)};`)
@@ -71,11 +90,32 @@ ${urls.join('\n')}
 `
 }
 
-/** robots.txt: every crawler may read every page, and the sitemap lists the ones to index. */
-export function robotsTxt(): string {
-  return `User-agent: *
-Allow: /
+/**
+ * The AI crawlers robots.txt names, each allowed the whole site in a group of
+ * its own: OpenAI's, Anthropic's and Perplexity's crawlers and the agents
+ * that fetch a page a person asked about, and the tokens Google and Apple read
+ * for AI training.
+ */
+export const aiCrawlers = [
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Google-Extended',
+  'Applebot-Extended',
+] as const
 
+/**
+ * robots.txt: every crawler may read every page, the AI crawlers by name too,
+ * and the sitemap lists the ones to index. robots.txt has no record for
+ * llms.txt, so a comment names it.
+ */
+export function robotsTxt(): string {
+  let groups = ['*', ...aiCrawlers].map((agent) => `User-agent: ${agent}\nAllow: /\n`)
+  return `${groups.join('\n')}
+# The docs for language models: ${new URL(catalogFiles.llms, homepage).href}
 Sitemap: ${new URL(catalogFiles.sitemap, homepage).href}
 `
 }
@@ -128,31 +168,112 @@ export interface LeadingFile {
   file: string
 }
 
-/** The llms.txt index: the project, each navigation group's pages, listed or unlisted, with their summaries, and the registry. */
-export function llmsTxt(pages: readonly DocsPage[], groups: readonly PageGroup[]): string {
-  let home = pages.find((page) => page.path === '')
-  let sections = groups.map((group) => {
-    let items = [...group.pages, ...(group.unlisted ?? [])].map((page) => {
-      let entry = `- [${page.title}](${canonicalUrl(page.path)}): ${line(page.summary)}`
-      return page.reference ? `${entry} Registry item: ${componentReference(page.reference.name).payload}` : entry
-    })
-    return `## ${group.title}\n\n${items.join('\n')}`
-  })
+/** A title without the site's name its document title adds, such as `Sidebar 07 block preview`. */
+function routeTitle(route: SiteRoute): string {
+  return route.page?.title ?? route.metadata.title.replace(new RegExp(` - ${siteName}$`), '')
+}
+
+/** One page's line in llms.txt: its title linking its Markdown twin, its description, and a component's registry payload. */
+function indexEntry(route: SiteRoute, label?: string): string {
+  let description = line(route.metadata.description)
+  if (description === '') throw new Error(`${route.url} has no description for llms.txt`)
+  let entry = `- [${routeTitle(route)}](${publicUrl(route.metadata.markdown)}): ${label ? `${label} ` : ''}${description}`
+  let reference = route.page?.reference
+  return reference ? `${entry} Registry item: ${componentReference(reference.name).payload}` : entry
+}
+
+/** The pages the AI installation section of llms.txt lists, ahead of the navigation's groups. */
+export const aiInstallPages = ['docs/mcp/', 'docs/installation/']
+
+/**
+ * The llms.txt index, from the site's route inventory: the project, how an
+ * assistant installs a component, then every page and preview once, each
+ * title linking its Markdown twin with a one-line description: home and the
+ * Create editor, each navigation group's pages, listed or unlisted, the
+ * blocks' previews and the Create editor's. The not-found page stays out.
+ * A page the index can't place fails, so a page that ships enters it.
+ */
+export function llmsTxt(routes: readonly SiteRoute[], groups: readonly PageGroup[]): string {
+  let byPath = new Map(routes.flatMap((route) => (route.page ? [[route.page.path, route] as const] : [])))
+  let placed = new Set<SiteRoute>()
+  let take = (route: SiteRoute | undefined, label?: string) => {
+    if (!route || placed.has(route)) return []
+    placed.add(route)
+    return [indexEntry(route, label)]
+  }
+  let section = (title: string, entries: string[]) =>
+    entries.length === 0 ? [] : [`## ${title}\n\n${entries.join('\n')}`]
+
+  let install = [
+    ...aiInstallPages.flatMap((path) => take(byPath.get(path))),
+    `- [Registry index](${registryIndexUrl}): Every item in shadcn's registry format, as \`@remixcn/<name>\`. Each item's payload is at ${itemUrlTemplate}, and [components.json's schema](${componentsSchemaUrl}) describes the project settings.`,
+    `- [Full docs](${new URL(catalogFiles.llmsFull, homepage).href}): The Markdown of the docs landing and every docs, component and AI Elements page, in one file.`,
+  ]
+  let site = routes
+    .filter((route) => route.kind === 'create' || route.page?.path === '')
+    .flatMap((route) => take(route))
+  let navigation = groups.flatMap((group) =>
+    section(
+      group.title,
+      [...group.pages, ...(group.unlisted ?? [])].flatMap((page) => take(byPath.get(page.path))),
+    ),
+  )
+  let previews = (kind: RouteKind) =>
+    routes.filter((route) => route.kind === kind).flatMap((route) => take(route, 'Preview:'))
+  let sections = [
+    ...section('Install with an AI assistant', install),
+    ...section('Site', site),
+    ...navigation,
+    ...section('Block previews', previews('block-preview')),
+    ...section('Create previews', previews('canvas-preview')),
+  ]
+  let unplaced = routes.filter((route) => route.kind !== 'not-found' && !placed.has(route))
+  if (unplaced.length > 0) {
+    throw new Error(
+      `llms.txt has no place for ${unplaced.map((route) => route.url).join(', ')}: add it to a navigation group`,
+    )
+  }
 
   return `# ${siteName}
 
-> ${seoPhrase}. ${line(home?.summary ?? '')}
+> ${seoPhrase}: ${siteName} is a Remix V3 component library whose source you copy into your app and own, with a shadcn registry, a CLI and an MCP server.
 
-RemixCN components are source you copy into a Remix 3 app and own. They need only \`remix\`: no React, Tailwind or other runtime package. Install them with \`npx remixcn add <name>\`, or serve them to an AI client with \`npx remixcn mcp\`.
+${siteName} components are source you copy into a Remix 3 app and own. They need only \`remix\`: no React, Tailwind or other runtime package. Install them with \`npx remixcn add <name>\` or shadcn's CLI, or let an AI client find and add them through an MCP server: the MCP guide below walks through it. Each link opens a page's Markdown.
 
 ${sections.join('\n\n')}
-
-## Registry
-
-- [Registry index](${registryIndexUrl}): every item in shadcn's registry format, as \`@remixcn/<name>\`.
-- Item payloads: ${new URL('r/{name}.json', homepage).href}
-- [components.json schema](${componentsSchemaUrl})
 `
+}
+
+/** llms-full.txt's limit: 4 MiB. The docs' Markdown came to 3.46 MiB when it was set, so it catches a page repeated by mistake, as each Manual's shared files once did. */
+export const llmsFullLimit = 4 * 1024 * 1024
+
+/** The pages llms-full.txt joins: the docs landing and every docs, component and AI Elements page, in the page model's order. */
+export function llmsFullRoutes(routes: readonly SiteRoute[]): SiteRoute[] {
+  return routes.filter((route) => route.kind === 'page' && route.page!.path.startsWith('docs/'))
+}
+
+/**
+ * llms-full.txt: a short heading, then the exact Markdown twin of each page
+ * `llmsFullRoutes` names, in order, each starting with front matter whose url
+ * is the page's canonical URL. It checks the whole UTF-8 text, and fails with
+ * its size above `limit`, never cutting it.
+ */
+export function llmsFullTxt(twins: ReadonlyArray<{ url: string; markdown: string }>, limit = llmsFullLimit): string {
+  let text = `# ${siteName} docs in full
+
+> ${seoPhrase}: the Markdown of every ${siteName} docs page, one after another. Each page starts with front matter whose url is the page it comes from.
+
+${twins.map((twin) => twin.markdown).join('\n')}`
+  let bytes = new TextEncoder().encode(text)
+  if (new TextDecoder('utf-8', { fatal: true }).decode(bytes) !== text) {
+    throw new Error(`${catalogFiles.llmsFull} holds text that isn't valid UTF-8`)
+  }
+  if (bytes.byteLength > limit) {
+    throw new Error(
+      `${catalogFiles.llmsFull} is ${bytes.byteLength} bytes, over its limit of ${limit} bytes (${+(limit / 1024 / 1024).toFixed(3)} MiB); nothing was cut or written`,
+    )
+  }
+  return text
 }
 
 /** The catalog entries and AI Elements patterns without a reference page. The build fails while any is missing. */

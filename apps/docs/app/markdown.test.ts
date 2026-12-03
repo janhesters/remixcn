@@ -3,10 +3,11 @@ import { describe, it } from 'remix/test'
 
 import { findElement, parseHtml, textContent } from './html.ts'
 import type { ElementNode } from './html.ts'
-import { articleMarkdown, fenceInfo } from './markdown.ts'
+import { articleMarkdown, fenceInfo, pageMarkdown } from './markdown.ts'
 import { articles } from './pages.ts'
 import { createDocsSite } from './router.tsx'
-import { canonicalUrl, href, markdownHref } from './site.ts'
+import { manualItems } from './reference.ts'
+import { canonicalUrl, href, manualHref, markdownAliases, markdownHref, publicUrl } from './site.ts'
 
 const info = {
   title: 'Field',
@@ -160,6 +161,26 @@ Then decide.
     )
   })
 
+  it("keeps a preview's examples, their navigation and their controls' labels, which an article leaves out, without the note for a page without scripting", () => {
+    let html = `<body><main><h1>Button</h1><h2>Variants</h2><div data-docs-preview=""><div data-docs-canvas="" inert=""><div><button type="button">Send</button><button type="button">Outline</button></div><details><summary>More</summary><p>Hidden help</p></details><nav aria-label="breadcrumb"><ol><li><a href="#home">Home</a></li><li aria-hidden="true">/</li><li><span aria-current="page">Breadcrumb</span></li></ol></nav><nav hidden=""><a href="#gone">Gone</a></nav><ul><li><a href="#first-invoice"><div><strong>Your first invoice</strong><span>Write it in a minute.</span></div></a></li></ul><p><label>Name</label><label>Billing email</label></p></div><p data-docs-pending-note="">This example runs with JavaScript.</p></div></main></body>`
+    let info = { title: 'Button', description: 'A preview.', url: 'https://remixcn.com/create/preview/button/' }
+    let preview = pageMarkdown(html, info, 'body', { demos: true })
+    assert.ok(preview.includes('\n## Variants\n\nSend Outline\n\nMore\n\nHidden help\n'), preview)
+    assert.ok(
+      preview.includes('\n1. [Home](https://remixcn.com/create/preview/button/#home)\n2. Breadcrumb\n'),
+      preview,
+    )
+    assert.ok(
+      preview.includes(
+        '\n- [**Your first invoice** Write it in a minute.](https://remixcn.com/create/preview/button/#first-invoice)\n\nName Billing email\n',
+      ),
+      preview,
+    )
+    assert.ok(!preview.includes('runs with JavaScript') && !preview.includes('Gone'), preview)
+    let article = pageMarkdown(html, info, 'body')
+    assert.ok(!article.includes('Send') && !article.includes('More') && !article.includes('Home'), article)
+  })
+
   it('writes only the front matter for a page without an article, such as the home page', () => {
     assert.equal(
       articleMarkdown('<main><div data-docs-landing=""><h1>RemixCN</h1></div></main>', info),
@@ -202,12 +223,21 @@ describe('fenceInfo', () => {
 })
 
 describe('the Markdown files', () => {
-  it('serves each article as Markdown beside its page, and no file for an unknown path', async () => {
+  it("serves a Markdown twin beside every page, preview and the not-found page, the docs alias, each item's files to copy, and no file for an unknown path", async () => {
     let site = await createDocsSite()
     let get = (url: string) => site.fetch(new Request(new URL(url, 'http://localhost')))
     try {
       assert.ok(site.files.includes(markdownHref('docs/components/button/')))
-      assert.equal(site.files.filter((url) => url.endsWith('.md')).length, articles.length)
+      assert.deepEqual(
+        site.files.filter((url) => url.endsWith('.md')),
+        [
+          ...site.routes.map((route) => route.metadata.markdown),
+          ...markdownAliases.map((alias) => alias.url),
+          ...manualItems.map((item) => manualHref(item.name)),
+        ],
+      )
+      assert.equal(new Set(site.routes.map((route) => route.metadata.markdown)).size, site.routes.length)
+      assert.ok(articles.every((page) => site.files.includes(markdownHref(page.path))))
 
       let response = await get('/docs/components/button.md')
       assert.equal(response.status, 200)
@@ -276,7 +306,35 @@ describe('the Markdown files', () => {
 
       assert.equal((await get('/docs/components/not-a-component.md')).status, 404)
       assert.equal((await get('/docs/components/button/index.md')).status, 404)
-      assert.equal((await get('/index.md')).status, 404)
+      assert.equal((await get('/docs/components/index.md')).status, 404)
+
+      // Home's and the docs landing's twins are their folders' index.md, and the docs' earlier URL serves the same bytes.
+      let home = await get('/index.md')
+      assert.equal(home.headers.get('content-type'), 'text/markdown; charset=utf-8')
+      assert.match(
+        await home.text(),
+        /^---\ntitle: "shadcn components for Remix V3"\n[\s\S]*\n# shadcn components for Remix V3\n/,
+      )
+      let docs = await (await get('/docs/index.md')).text()
+      assert.equal(await (await get('/docs.md')).text(), docs)
+      assert.ok(docs.includes('\n# Introduction\n'))
+
+      // A preview twin reads the block it shows and says where it's documented.
+      let preview = await (await get(markdownHref('blocks/view/login-01/'))).text()
+      assert.ok(preview.startsWith('---\ntitle: "Login 01 block preview - RemixCN"\n'), preview)
+      assert.ok(preview.includes('\n# Login to your account\n'), preview)
+      let sidebar = await (await get(markdownHref('blocks/view/sidebar-07/'))).text()
+      assert.ok(
+        sidebar.includes('\n# Sidebar 07 block preview - RemixCN\n'),
+        'a block without a heading of its own takes its title',
+      )
+      assert.ok(preview.includes(`(${publicUrl(markdownHref('blocks/login/'))})`), preview)
+      assert.ok(preview.includes('npx shadcn@latest add @remixcn/login-01'), preview)
+      assert.match(preview, /Password/)
+
+      let notFound = await (await get('/404.md')).text()
+      assert.ok(notFound.includes('\n# Page not found\n'))
+      assert.ok(notFound.includes(`[Browse the components](${canonicalUrl('docs/components/')})`))
     } finally {
       await site.close()
     }

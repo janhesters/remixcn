@@ -936,12 +936,21 @@ const fileStyles = {
   path: css({ margin: 0, ...text('sm'), fontWeight: 500, overflowWrap: 'anywhere' }),
 }
 
-/** A file to copy by hand: the path it goes to, and its source behind View Code. */
-export function FileSource(handle: Handle<{ path: string; code: string }>) {
+/**
+ * A file to copy by hand: the path it goes to, and its source behind View Code.
+ * A file another item ships names that item and the Markdown file that holds
+ * its files to copy, which the page's Markdown twin links instead of repeating it.
+ */
+export function FileSource(handle: Handle<{ path: string; code: string; shared?: { item: string; href: string } }>) {
   return () => {
-    let { path, code } = handle.props
+    let { path, code, shared } = handle.props
     return (
-      <div data-docs-file={path} mix={fileStyles.file}>
+      <div
+        data-docs-file={path}
+        data-docs-file-item={shared?.item}
+        data-docs-file-copy={shared?.href}
+        mix={fileStyles.file}
+      >
         <p mix={fileStyles.path}>
           <Code>{path}</Code>
         </p>
@@ -1016,7 +1025,9 @@ export function ExamplePreview(handle: Handle<ExamplePreviewProps>) {
         >
           {children}
         </div>
-        <p mix={styles.pendingNote}>{note}</p>
+        <p data-docs-pending-note="" mix={styles.pendingNote}>
+          {note}
+        </p>
         <ExampleGuard />
       </div>
     )

@@ -28,14 +28,43 @@ export function href(path = ''): string {
 }
 
 /**
- * The URL of an article's Markdown file, after shadcn/ui's: the page's path
+ * The URL of a page's Markdown twin, after shadcn/ui's: the page's path
  * without its slash, ending in `.md`, such as `/docs/components/button.md`
- * for `docs/components/button/`. The home page has none.
+ * for `docs/components/button/`. Home and the docs landing are folders' own
+ * files, `/index.md` and `/docs/index.md`; `/docs.md`, the docs landing's
+ * earlier URL, stays as an alias with the same content (`markdownAliases`).
  */
 export function markdownHref(path: string): string {
-  if (path === '' || path.includes('#'))
-    throw new Error(`"${path}" is no article's path: the home page and fragments have no Markdown file`)
-  return `${href(path).slice(0, -1)}.md`
+  if (path.includes('#')) throw new Error(`"${path}" is no page's path: a fragment has no Markdown file`)
+  let url = href(path)
+  if (path === '' || path === docsLandingPath) return `${url}index.md`
+  return `${url.slice(0, -1)}.md`
+}
+
+/** The docs landing, the Introduction, whose Markdown twin is `/docs/index.md`. */
+export const docsLandingPath = 'docs/'
+
+/** Earlier Markdown URLs that keep serving the same bytes as a page's twin, by the page's path. */
+export const markdownAliases: ReadonlyArray<{ path: string; url: string }> = [
+  { path: docsLandingPath, url: `${basePath}docs.md` },
+]
+
+/** The Markdown twin of the page a static host shows for an address the site doesn't have. */
+export const notFoundMarkdownHref = `${basePath}404.md`
+
+/**
+ * The Markdown file that holds an item's own files as a Manual shows them,
+ * ready to copy with their relative imports, such as `/manual/styles.md`.
+ * A page's Markdown twin links it for a file another item ships.
+ */
+export function manualHref(item: string): string {
+  return `${basePath}manual/${item}.md`
+}
+
+/** The public URL of a URL path under the base path, such as a preview page or a Markdown file. */
+export function publicUrl(url: string): string {
+  if (!url.startsWith(basePath)) throw new Error(`${url} is outside ${basePath}`)
+  return new URL(url, homepage).href
 }
 
 /** The absolute URL of a page on the approved homepage, for canonical and social tags. */

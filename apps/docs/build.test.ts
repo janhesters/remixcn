@@ -9,10 +9,12 @@ import { text } from '../../test/html.ts'
 import { siteBuild } from '../../test/site-run.ts'
 import { allBlocks, blockCategories, featuredBlocks } from './app/blocks.ts'
 import { rasterIcons } from './app/brand.ts'
-import { isSitemapDate } from './app/catalog.ts'
+import { aiCrawlers, isSitemapDate, llmsFullLimit } from './app/catalog.ts'
 import { createCanvases } from './app/create.tsx'
 import { shareImageLayout } from './app/images.ts'
 import { docsPageMetadata, licenseUrl } from './app/metadata.ts'
+import { faq } from './app/content/introduction.tsx'
+import { referenceSummary, componentReference, manualSources } from './app/reference.ts'
 import { readPngText } from './app/png-text.ts'
 import { themeColors } from './app/public/theme-color.ts'
 import { navigation, neighborsFor, pages, searchEntries } from './app/pages.ts'
@@ -23,7 +25,9 @@ import {
   canonicalUrl,
   homepage,
   href,
+  markdownAliases,
   markdownHref,
+  publicUrl,
   repository,
   searchIndexUrl,
   siteTitle,
@@ -416,6 +420,221 @@ describe('the site build', () => {
     }
   })
 
+  it('gives every HTML file one Markdown alternate, a twin read from that page with its title, URL and text, and links llms.txt from the indexed pages', () => {
+    let twins = new Set<string>()
+    for (let file of htmlFiles()) {
+      let html = read(file)
+      let alternates = all(html, /<link rel="alternate" type="text\/markdown" href="([^"]*)"/g)
+      assert.equal(alternates.length, 1, `${file}: one Markdown alternate`)
+      let twin = alternates[0]!
+      assert.ok(twin.endsWith('.md') && exists(twin), `${file}: ${twin} is a file`)
+      assert.ok(!twins.has(twin), `${file} shares its twin ${twin}`)
+      twins.add(twin)
+
+      let markdown = read(staticFilePath(twin, basePath))
+      let front = /^---\ntitle: (".*")\ndescription: (".*")\nurl: (".*")\n---\n\n/.exec(markdown)
+      assert.ok(front, `${twin} starts with its front matter`)
+      let canonical = attribute(html, /<link rel="canonical" href="([^"]*)"/)
+      let url = JSON.parse(front[3]!) as string
+      assert.equal(
+        url,
+        canonical ?? publicUrl(file === '404.html' ? '/404.html' : `${basePath}${pagePath(file)}`),
+        twin,
+      )
+      let title = decode(attribute(html, /<title>([^<]*)<\/title>/))!
+      let heading = decode(attribute(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.replace(/<[^>]*>/g, ''))?.trim()
+      let named = JSON.parse(front[1]!) as string
+      assert.ok(
+        title.startsWith(named) || named === heading,
+        `${twin}: ${named} names its page, as its title or heading does`,
+      )
+      assert.ok(markdown.slice(front[0].length).trim().length > 0, `${twin} has a body`)
+
+      let describedBy = all(html, /<link rel="describedby" href="([^"]*)"/g)
+      assert.deepEqual(describedBy, noindex(html) ? [] : [`${basePath}llms.txt`], file)
+    }
+    assert.equal(twins.size, htmlFiles().length)
+
+    // Home, the docs, Button, Dialog, an AI Elements pattern, a block collection, a raw block preview and the not-found page.
+    let body = (url: string) => read(staticFilePath(url, basePath)).replace(/^---\n[\s\S]*?\n---\n\n/, '')
+    assert.ok(body('/index.md').startsWith('[AI Elements for chat and agents]'))
+    assert.ok(body('/index.md').includes('\n# shadcn components for Remix V3\n'))
+    assert.ok(body('/index.md').includes(`[Get Started](${canonicalUrl('docs/installation/')})`))
+    assert.ok(body('/docs/index.md').startsWith('# Introduction\n'))
+    for (let name of ['button', 'dialog']) {
+      let page = pages.find((candidate) => candidate.reference?.name === name)!
+      let text = body(markdownHref(page.path))
+      assert.ok(text.startsWith(`# ${page.title}\n\n${referenceSummary(componentReference(name))}\n`), name)
+      assert.ok(text.includes(`\n\`\`\`bash\nnpx remixcn add ${name}\n\`\`\`\n`), name)
+      assert.ok(text.includes(`\n## API reference\n`), name)
+    }
+    let plan = body('/docs/ai-elements/plan.md')
+    assert.ok(
+      plan.startsWith(
+        "# Plan\n\nRemixCN's Plan ports the Plan pattern of shadcn/ui's AI Elements to Remix V3, as source you copy into your app: a plan on Trace",
+      ),
+    )
+    assert.ok(plan.includes('npx remixcn add plan'))
+    let sidebar = body('/blocks/sidebar.md')
+    assert.ok(sidebar.includes('\n# Building Blocks for the Web\n') && sidebar.includes('\n## Sidebar 07\n'), sidebar)
+    assert.ok(sidebar.includes('npx shadcn@latest add @remixcn/sidebar-07'))
+    let preview = body(markdownHref(allBlocks.find((block) => block.name === 'login-01')!.previewPath))
+    assert.ok(preview.includes('Login to your account') && preview.includes('Password'), preview)
+    assert.ok(preview.includes(`(${publicUrl(markdownHref('blocks/login/'))})`))
+    assert.ok(body('/404.md').startsWith('# Page not found\n'))
+
+    // A file another item ships, such as Button's theme, links that item's files to copy, which hold it as the Manual does; the component's own file stays whole.
+    let button = body('/docs/components/button.md')
+    assert.ok(
+      button.includes(
+        '`app/ui/public/lib/theme.css`: copy it from [the files of `@remixcn/theme`](https://remixcn.com/manual/theme.md)',
+      ),
+    )
+    let styles = read(staticFilePath('/manual/styles.md', basePath))
+    for (let file of manualSources('styles')) {
+      assert.ok(
+        styles.includes(`\n\`${file.installsTo}\`\n\n\`\`\`ts title="${file.installsTo}"\n${file.code}`),
+        file.installsTo,
+      )
+    }
+    assert.ok(!styles.includes('#remixcn/'), 'the files to copy import by relative paths')
+    let buttonPreview = body('/create/preview/button.md')
+    assert.ok(
+      buttonPreview.includes('\n## Variants and sizes\n\nSend Outline Secondary Ghost Destructive Link\n'),
+      buttonPreview,
+    )
+    assert.ok(buttonPreview.includes('\n## Disabled\n\nSend Schedule Delete\n'), buttonPreview)
+    assert.ok(!buttonPreview.includes('runs with JavaScript'), 'the note for a page without scripting stays out')
+    let navigationPreview = body('/create/preview/navigation-menu.md')
+    assert.ok(
+      navigationPreview.includes(
+        '\n- Getting started\n  - [**Introduction** How billing works, from the first quote to the paid invoice.](https://remixcn.com/create/preview/navigation-menu/#introduction)\n',
+      ),
+      navigationPreview,
+    )
+    assert.ok(
+      navigationPreview.includes(
+        '[**Your first invoice** Write an invoice and send it in under a minute.](https://remixcn.com/create/preview/navigation-menu/#first-invoice)',
+      ),
+      navigationPreview,
+    )
+    let breadcrumbPreview = body('/create/preview/breadcrumb.md')
+    assert.ok(
+      breadcrumbPreview.includes(
+        '\n## Basic\n\n1. [Home](https://remixcn.com/create/preview/breadcrumb/#home)\n2. [Components](https://remixcn.com/create/preview/breadcrumb/#components)\n3. Breadcrumb\n',
+      ),
+      breadcrumbPreview,
+    )
+    let paginationPreview = body('/create/preview/pagination.md')
+    assert.ok(
+      paginationPreview.includes(
+        '\n- [1](https://remixcn.com/create/preview/pagination/?page=1)\n- [2](https://remixcn.com/create/preview/pagination/?page=2)\n- [3](https://remixcn.com/create/preview/pagination/?page=3)\n',
+      ),
+      paginationPreview,
+    )
+    assert.ok(button.includes('\n```tsx title="app/ui/public/components/ui/button.tsx"\n// RemixCN Button: '))
+    assert.ok(!button.includes('Permission is hereby granted'), 'the license texts stay on their own page')
+  })
+
+  it('keeps the docs alias, the established Markdown URLs, the not-found status and the previews out of search', () => {
+    for (let alias of markdownAliases) {
+      assert.deepEqual(
+        readFileSync(join(out, staticFilePath(alias.url, basePath))),
+        readFileSync(join(out, staticFilePath(markdownHref(alias.path), basePath))),
+        alias.url,
+      )
+    }
+    for (let url of ['/docs.md', '/docs/components/button.md', '/docs/installation.md', '/blocks.md', '/docs/mcp.md']) {
+      assert.ok(exists(url), url)
+    }
+    let llms = read('llms.txt')
+    assert.ok(!llms.includes('404'), 'llms.txt leaves out the not-found page')
+    assert.ok(!locations(read('sitemap.xml')).some((url) => /404|\.md$/.test(url)))
+    for (let block of allBlocks) {
+      let html = read(staticFilePath(block.preview, basePath))
+      assert.ok(noindex(html), `${block.preview} keeps noindex`)
+      assert.ok(
+        llms.includes(`(${publicUrl(markdownHref(block.previewPath))}): Preview: `),
+        `${block.name} is a preview in llms.txt`,
+      )
+    }
+  })
+
+  it('lists every page and preview in llms.txt once, by its Markdown twin, under the two phrases, with the AI installation links', () => {
+    let llms = read('llms.txt')
+    assert.ok(llms.startsWith('# RemixCN\n\n> '))
+    let quote = llms.split('\n').filter((line) => line.startsWith('> '))
+    assert.equal(quote.length, 1)
+    assert.ok(quote[0]!.includes('shadcn components for Remix V3') && quote[0]!.includes('Remix V3 component library'))
+
+    let entries = llms.split('\n').filter((line) => line.startsWith('- ['))
+    let linked = entries.map((line) => /^- \[[^\]]+\]\((https:[^)]+)\)/.exec(line)![1]!)
+    for (let file of htmlFiles().filter((name) => name !== '404.html')) {
+      let twin = publicUrl(attribute(read(file), /<link rel="alternate" type="text\/markdown" href="([^"]*)"/)!)
+      let lines = entries.filter((_, index) => linked[index] === twin)
+      assert.equal(lines.length, 1, `${twin} is listed once`)
+      assert.match(lines[0]!, /\): \S.*$/, `${twin} has a description`)
+    }
+    for (let url of [
+      publicUrl(markdownHref('docs/installation/')),
+      publicUrl(markdownHref('docs/mcp/')),
+      `${homepage}r/registry.json`,
+      `${homepage}llms-full.txt`,
+      `${homepage}schema/components.json`,
+    ]) {
+      assert.ok(llms.includes(`(${url})`), url)
+      assert.ok(exists(basePath + url.slice(homepage.length)), url)
+    }
+    assert.ok(llms.includes(`${homepage}r/{name}.json`))
+  })
+
+  it('joins the docs twins into llms-full.txt, each once and in order, under its limit', () => {
+    let full = read('llms-full.txt')
+    let size = readFileSync(join(out, 'llms-full.txt')).byteLength
+    assert.ok(size <= llmsFullLimit, `${size} bytes`)
+    let docs = pages.filter((page) => page.path.startsWith('docs/'))
+    assert.ok(docs.length > 100)
+    let at = -1
+    for (let page of docs) {
+      let twin = read(staticFilePath(markdownHref(page.path), basePath))
+      let found = full.indexOf(twin)
+      assert.ok(found > at, `${page.path} comes once, in order`)
+      assert.equal(full.indexOf(twin, found + 1), -1, `${page.path} comes once`)
+      assert.equal(
+        full.split(`\nurl: ${JSON.stringify(canonicalUrl(page.path))}\n`).length,
+        2,
+        `${page.path} names its URL once`,
+      )
+      at = found
+    }
+    for (let page of pages.filter((candidate) => !candidate.path.startsWith('docs/'))) {
+      assert.ok(!full.includes(`\nurl: ${JSON.stringify(canonicalUrl(page.path))}\n`), `${page.path} stays out`)
+    }
+  })
+
+  it('allows every crawler and the AI crawlers by name in robots.txt, and names the sitemap and llms.txt', () => {
+    let robots = read('robots.txt')
+    for (let agent of ['*', ...aiCrawlers]) assert.ok(robots.includes(`User-agent: ${agent}\nAllow: /\n`), agent)
+    assert.equal(aiCrawlers.length, 8)
+    assert.ok(robots.includes(`Sitemap: ${homepage}sitemap.xml\n`))
+    assert.match(robots, new RegExp(`^# .*${homepage.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}llms\\.txt$`, 'm'))
+  })
+
+  it('answers the four FAQ questions on the docs landing, in its HTML and its Markdown', () => {
+    let html = read('docs/index.html')
+    let markdown = read('docs/index.md')
+    for (let question of Object.values(faq)) {
+      assert.ok(
+        html.includes(`<span>${question.replace(/'/g, '&#39;')}</span>`) || html.includes(`<span>${question}</span>`),
+        question,
+      )
+      let at = markdown.indexOf(`**${question}**\n\n`)
+      assert.ok(at > 0, question)
+      assert.ok(markdown.slice(at).split('\n\n')[1]!.length > 40, `${question} has an answer`)
+    }
+    assert.ok(markdown.includes(`[Licenses](${canonicalUrl('docs/licenses/')})`))
+  })
+
   it('serves the registry, the components.json schema, the sitemap and llms.txt beside the pages', () => {
     let index = JSON.parse(read(`${registryFolder}/registry.json`)) as { name: string; items: Array<{ name: string }> }
     assert.equal(index.name, 'remixcn')
@@ -527,7 +746,7 @@ describe('the site build', () => {
         assert.equal(blocks, nav.includes('data-docs-menu-nav') ? 1 : 0, `${href(page.path)} lists Blocks again`)
       }
     }
-    assert.ok(read('llms.txt').includes(`(${canonicalUrl('docs/mcp/')})`))
+    assert.ok(read('llms.txt').includes(`(${publicUrl(markdownHref('docs/mcp/'))})`))
   })
 
   it('holds every page and Markdown file the RemixCN skill sends an assistant to', () => {
@@ -747,25 +966,42 @@ describe('the site build', () => {
     assert.ok(menubar.includes(`href="${href('docs/components/dropdown-menu/#api-dropdownmenusubcontent')}"`))
   })
 
-  it('replaces an earlier build, but no folder with other files', { timeout: buildTimeout }, async () => {
-    let other = mkdtempSync(join(tmpdir(), 'remixcn-other-'))
-    let earlier = mkdtempSync(join(tmpdir(), 'remixcn-earlier-'))
-    try {
-      mkdirSync(join(other, 'notes'))
-      writeFileSync(join(other, 'notes', 'todo.txt'), 'Keep me\n')
+  it(
+    'replaces an earlier build, but no folder with other files, and nothing when llms-full.txt is over its limit',
+    { timeout: buildTimeout + 60_000 },
+    async () => {
+      let other = mkdtempSync(join(tmpdir(), 'remixcn-other-'))
+      let earlier = mkdtempSync(join(tmpdir(), 'remixcn-earlier-'))
+      try {
+        mkdirSync(join(other, 'notes'))
+        writeFileSync(join(other, 'notes', 'todo.txt'), 'Keep me\n')
 
-      await assert.rejects(buildSite(other), /holds files that aren't a site build/)
-      assert.equal(readFileSync(join(other, 'notes', 'todo.txt'), 'utf8'), 'Keep me\n')
+        await assert.rejects(buildSite(other), /holds files that aren't a site build/)
+        assert.equal(readFileSync(join(other, 'notes', 'todo.txt'), 'utf8'), 'Keep me\n')
 
-      // A copy, since the other files of the run read the shared build.
-      cpSync(out, earlier, { recursive: true })
-      writeFileSync(join(earlier, 'stale.html'), '<p>Old</p>\n')
-      await buildSite(earlier)
-      assert.equal(existsSync(join(earlier, 'stale.html')), false)
-      assert.ok(existsSync(join(earlier, 'index.html')))
-    } finally {
-      rmSync(other, { recursive: true, force: true })
-      rmSync(earlier, { recursive: true, force: true })
-    }
-  })
+        // A copy, since the other files of the run read the shared build.
+        cpSync(out, earlier, { recursive: true })
+        writeFileSync(join(earlier, 'stale.html'), '<p>Old</p>\n')
+        let bundle = readFileSync(join(earlier, 'llms-full.txt'))
+
+        // llms-full.txt over its limit fails the build with its size, and leaves the earlier build as it was.
+        await assert.rejects(
+          buildSite(earlier, { llmsFullLimit: 1024 }),
+          new RegExp(`llms-full\\.txt is ${bundle.byteLength} bytes, over its limit of 1024 bytes`),
+        )
+        assert.ok(existsSync(join(earlier, 'stale.html')))
+        assert.deepEqual(readFileSync(join(earlier, 'llms-full.txt')), bundle)
+
+        await buildSite(earlier)
+        assert.equal(existsSync(join(earlier, 'stale.html')), false)
+        assert.ok(existsSync(join(earlier, 'index.html')))
+        // A second build from the same source writes the same index and bundle.
+        assert.deepEqual(readFileSync(join(earlier, 'llms-full.txt')), bundle)
+        assert.equal(readFileSync(join(earlier, 'llms.txt'), 'utf8'), read('llms.txt'))
+      } finally {
+        rmSync(other, { recursive: true, force: true })
+        rmSync(earlier, { recursive: true, force: true })
+      }
+    },
+  )
 })

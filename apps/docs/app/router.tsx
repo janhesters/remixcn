@@ -10,11 +10,29 @@ import { createAssetServer } from 'remix/assets'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
-import { allBlocks } from './blocks.ts'
+import { allBlocks, blockCategories } from './blocks.ts'
+import type { SiteBlock } from './blocks.ts'
 import { adaptiveMarkSvg, brandFiles, rasterIcons, rootFileUrl, webManifest } from './brand.ts'
-import { catalogFiles, entriesWithoutPages, llmsTxt, robotsTxt, sitemap } from './catalog.ts'
-import type { PageDates } from './catalog.ts'
-import { createCanvases, createItems, createMetadata, createNoticesUrl, createPath, presetNotices } from './create.tsx'
+import {
+  catalogFiles,
+  entriesWithoutPages,
+  llmsFullLimit,
+  llmsFullRoutes,
+  llmsFullTxt,
+  llmsTxt,
+  robotsTxt,
+  sitemap,
+} from './catalog.ts'
+import type { PageDates, SiteRoute } from './catalog.ts'
+import {
+  createCanvases,
+  createItems,
+  createMetadata,
+  createNoticesUrl,
+  createPath,
+  createTitle,
+  presetNotices,
+} from './create.tsx'
 import {
   BlockViewDocument,
   CreateDocument,
@@ -25,12 +43,13 @@ import {
 } from './document.tsx'
 import type { BlockPage, SiteAssets } from './document.tsx'
 import { renderIcon, renderShareImage } from './images.ts'
-import { articleMarkdown } from './markdown.ts'
+import { manualItems, manualSources } from './reference.ts'
+import { manualMarkdown, pageMarkdown } from './markdown.ts'
+import type { MarkdownRoot } from './markdown.ts'
 import { blockPreviewMetadata, canvasPreviewMetadata, docsPageMetadata, notFoundMetadata } from './metadata.ts'
-import type { PageMetadata } from './metadata.ts'
-import { articles, navigationGroups, pages, searchEntries } from './pages.ts'
+import { navigationGroups, pages, searchEntries } from './pages.ts'
 import { createSearchIndex } from './search-index.ts'
-import { basePath, canonicalUrl, href, markdownHref, searchIndexUrl } from './site.ts'
+import { basePath, href, manualHref, markdownAliases, markdownHref, publicUrl, searchIndexUrl } from './site.ts'
 import pageDates from './sitemap-dates.json' with { type: 'json' }
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
@@ -64,22 +83,24 @@ function clientModules() {
   ]
 }
 
-type Respond = () => Response
+type Respond = () => Response | Promise<Response>
 
 const respond =
   (body: string | Uint8Array<ArrayBuffer>, type: string): Respond =>
   () =>
     new Response(body, { headers: { 'Content-Type': type } })
 
-/** The machine-readable files, by their URL, with their type and their text: robots.txt and the sitemap of the indexed pages, and llms.txt. */
+const textType = 'text/plain; charset=utf-8'
+const markdownType = 'text/markdown; charset=utf-8'
+
+/** robots.txt and the sitemap of the indexed pages, by their URL, with their type and their text. */
 function catalogResponses(indexed: readonly string[]) {
   return new Map<string, Respond>([
-    [`${basePath}${catalogFiles.robots}`, respond(robotsTxt(), 'text/plain; charset=utf-8')],
+    [`${basePath}${catalogFiles.robots}`, respond(robotsTxt(), textType)],
     [
       `${basePath}${catalogFiles.sitemap}`,
       respond(sitemap(indexed, pageDates as PageDates), 'application/xml; charset=utf-8'),
     ],
-    [`${basePath}${catalogFiles.llms}`, respond(llmsTxt(pages, navigationGroups), 'text/plain; charset=utf-8')],
   ])
 }
 
@@ -104,9 +125,45 @@ function brandResponses() {
 }
 
 /** An HTML page the site emits, by its URL, with what its head says about it. */
-export interface HtmlRoute {
-  url: string
-  metadata: PageMetadata
+export type HtmlRoute = SiteRoute
+
+/** Where a route's Markdown twin reads its text from. */
+function markdownRoot(route: SiteRoute): MarkdownRoot {
+  if (route.kind === 'create') return 'main'
+  if (route.kind === 'block-preview' || route.kind === 'canvas-preview') return 'body'
+  return route.page?.landing ? 'landing' : 'article'
+}
+
+/** A Markdown link to the twin of the page at `path`, under its title. */
+function twinLink(path: string) {
+  let title = path === createPath ? createTitle : pages.find((candidate) => candidate.path === path)?.title
+  if (title === undefined) throw new Error(`No page has the path ${path}`)
+  return `[${title}](${publicUrl(markdownHref(path))})`
+}
+
+/** What a block's preview twin adds: the command that adds the block, and the collection page that shows its source. */
+function blockNotes(block: SiteBlock): string[] {
+  let category = blockCategories.find((candidate) => candidate.name === block.category)!
+  return [
+    `A live preview of the ${block.title} block. Add it with \`${block.command}\`. ${twinLink(category.path)} shows its source and the other ${category.title} blocks.`,
+  ]
+}
+
+/** What a canvas's preview twin adds: the page that documents what it shows. */
+function canvasNotes(canvas: { name: string; group: string }): string[] {
+  let block = allBlocks.find((candidate) => candidate.name === canvas.name)
+  let documentation =
+    canvas.group === 'Blocks' && block
+      ? blockCategories.find((category) => category.name === block.category)!.path
+      : canvas.group === 'Components' || canvas.group === 'AI Elements'
+        ? pages.find((page) => page.reference?.name === canvas.name)!.path
+        : createPath
+  return [`A live preview in the Create editor. ${twinLink(documentation)} documents what it shows.`]
+}
+
+export interface DocsSiteOptions {
+  /** llms-full.txt's limit in bytes, which only a test lowers. */
+  llmsFullLimit?: number
 }
 
 /** Each page's share image, by its URL, drawn from the title and description its head carries. Two pages never share one. */
@@ -124,7 +181,7 @@ function shareImageResponses(routes: readonly HtmlRoute[]) {
   return responses
 }
 
-export async function createDocsSite() {
+export async function createDocsSite(options: DocsSiteOptions = {}) {
   let missing = entriesWithoutPages(pages)
   if (missing.length > 0) {
     throw new Error(
@@ -181,9 +238,9 @@ export async function createDocsSite() {
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
   )
   // The HTML this router renders for a page, which the search index and the Markdown files read.
-  let renderPage = async (url: string) => {
+  let renderPage = async (url: string, status = 200) => {
     let response = await router.fetch(new Request(new URL(url, 'http://localhost')))
-    if (response.status !== 200) throw new Error(`${url} answered ${response.status}, not 200`)
+    if (response.status !== status) throw new Error(`${url} answered ${response.status}, not ${status}`)
     return response.text()
   }
   // Read once, from the pages this router renders, the first time anyone asks.
@@ -195,17 +252,6 @@ export async function createDocsSite() {
     searchIndex ??= createSearchIndex(searchEntries, renderPage).then((index) => JSON.stringify(index))
     return new Response(await searchIndex, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
   })
-  // Each article's Markdown, read from its page as the router renders it now.
-  for (let page of articles) {
-    router.get(markdownHref(page.path), async () => {
-      let markdown = articleMarkdown(await renderPage(href(page.path)), {
-        title: page.title,
-        description: page.summary,
-        url: canonicalUrl(page.path),
-      })
-      return new Response(markdown, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } })
-    })
-  }
   for (let page of pages) {
     router.get(href(page.path), (context) => context.render(<DocsDocument page={page} assets={site} />))
   }
@@ -227,15 +273,85 @@ export async function createDocsSite() {
     router.get(canvas.preview, (context) => context.render(<CreatePreviewDocument canvas={canvas} assets={site} />))
   }
   // Every HTML page the site emits, with its metadata: the pages, the blocks' previews, the Create editor and its canvases, then the not-found page.
-  let routes: HtmlRoute[] = [
-    ...pages.map((page) => ({ url: href(page.path), metadata: docsPageMetadata(page) })),
-    ...previews.map((preview) => ({ url: preview.url, metadata: blockPreviewMetadata(preview.block) })),
-    { url: href(createPath), metadata: createMetadata },
-    ...canvases.map((canvas) => ({ url: canvas.preview, metadata: canvasPreviewMetadata(canvas) })),
-    { url: notFoundPath, metadata: notFoundMetadata(notFoundSummary) },
+  let routes: SiteRoute[] = [
+    ...pages.map((page) => ({ url: href(page.path), kind: 'page' as const, metadata: docsPageMetadata(page), page })),
+    ...previews.map((preview) => ({
+      url: preview.url,
+      kind: 'block-preview' as const,
+      metadata: blockPreviewMetadata(preview.block),
+      notes: blockNotes(preview.block),
+    })),
+    { url: href(createPath), kind: 'create', metadata: createMetadata },
+    ...canvases.map((canvas) => ({
+      url: canvas.preview,
+      kind: 'canvas-preview' as const,
+      metadata: canvasPreviewMetadata(canvas),
+      notes: canvasNotes(canvas),
+    })),
+    { url: notFoundPath, kind: 'not-found', metadata: notFoundMetadata(notFoundSummary) },
   ]
+  // Each page's Markdown twin, read once from the HTML this router renders for it: the file its head links, Copy Page copies and llms-full.txt joins.
+  let twins = new Map<SiteRoute, Promise<string>>()
+  let twin = (route: SiteRoute) => {
+    let markdown = twins.get(route)
+    if (!markdown) {
+      markdown = renderPage(route.url, route.kind === 'not-found' ? 404 : 200).then((html) =>
+        pageMarkdown(
+          html,
+          {
+            title: route.page?.title ?? route.metadata.title,
+            description: route.page?.summary ?? route.metadata.description,
+            url: route.metadata.url,
+          },
+          markdownRoot(route),
+          { notes: route.notes, demos: route.kind === 'block-preview' || route.kind === 'canvas-preview' },
+        ),
+      )
+      twins.set(route, markdown)
+    }
+    return markdown
+  }
+  let markdownFiles = new Map<string, Respond>()
+  let markdownResponse = (route: SiteRoute) => async () =>
+    new Response(await twin(route), { headers: { 'Content-Type': markdownType } })
+  for (let route of routes) markdownFiles.set(route.metadata.markdown, markdownResponse(route))
+  for (let alias of markdownAliases) {
+    let route = routes.find((candidate) => candidate.page?.path === alias.path)!
+    markdownFiles.set(alias.url, markdownResponse(route))
+  }
+  // Each item's own files, ready to copy, which a Manual's twin links for a file another item ships.
+  for (let item of manualItems) {
+    let url = manualHref(item.name)
+    markdownFiles.set(
+      url,
+      respond(manualMarkdown({ ...item, url: publicUrl(url) }, manualSources(item.name)), markdownType),
+    )
+  }
+  let llms = llmsTxt(routes, navigationGroups)
+  let llmsFull = async () => {
+    try {
+      let bundled = await Promise.all(
+        llmsFullRoutes(routes).map(async (route) => ({ url: route.metadata.url, markdown: await twin(route) })),
+      )
+      return new Response(llmsFullTxt(bundled, options.llmsFullLimit ?? llmsFullLimit), {
+        headers: { 'Content-Type': textType },
+      })
+    } catch (error) {
+      return new Response(error instanceof Error ? error.message : String(error), {
+        status: 500,
+        headers: { 'Content-Type': textType },
+      })
+    }
+  }
   let indexed = routes.flatMap((route) => (route.metadata.path === undefined ? [] : [route.metadata.path]))
-  let files = new Map([...catalogResponses(indexed), ...brandResponses(), ...shareImageResponses(routes)])
+  let files = new Map<string, Respond>([
+    [`${basePath}${catalogFiles.llmsFull}`, llmsFull],
+    [`${basePath}${catalogFiles.llms}`, respond(llms, textType)],
+    ...catalogResponses(indexed),
+    ...markdownFiles,
+    ...brandResponses(),
+    ...shareImageResponses(routes),
+  ])
   for (let [url, answer] of files) router.get(url, answer)
   let pageUrls = routes.map((route) => route.url).filter((url) => url !== notFoundPath)
   router.get('*', (context) => {
@@ -253,8 +369,8 @@ export async function createDocsSite() {
     urls: routes.map((route) => route.url),
     /** Every HTML page with its metadata, which the share images and the sitemap are made from. */
     routes,
-    /** The URLs of the data files the pages load and the machine-readable files, such as the search's article index, robots.txt, sitemap.xml, each article's Markdown, the icons, the manifest and the share images, written as they are. */
-    files: [searchIndexUrl, createNoticesUrl, ...files.keys(), ...articles.map((page) => markdownHref(page.path))],
+    /** The URLs of the machine-readable files and the data files the pages load, written as they are: llms-full.txt first, which checks its size before anything else is fetched, llms.txt, robots.txt, sitemap.xml, each page's Markdown twin and its alias, each item's files to copy, the icons, the manifest, the share images, the search's article index and the Create editor's notices. */
+    files: [...files.keys(), searchIndexUrl, createNoticesUrl],
     /** The asset server, so the static build can follow each script's imports. */
     assets,
     close: () => assets.close(),

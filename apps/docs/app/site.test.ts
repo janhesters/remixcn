@@ -2,7 +2,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { seoPhrase as approvedPhrase } from '../../../scripts/contracts.ts'
-import { basePath, canonicalUrl, homepage, href, markdownHref, seoPhrase, siteTitle } from './site.ts'
+import { basePath, canonicalUrl, homepage, href, markdownAliases, markdownHref, seoPhrase, siteTitle } from './site.ts'
 
 describe('the site identity', () => {
   it('keeps the approved phrase (C-976) and serves the site at the root of remixcn.com (R-1202)', () => {
@@ -35,13 +35,18 @@ describe('href', () => {
 })
 
 describe('markdownHref', () => {
-  it("names an article's Markdown file after its path without the slash, as shadcn/ui's site does", () => {
+  it("names a page's Markdown file after its path without the slash, as shadcn/ui's site does", () => {
     assert.equal(markdownHref('docs/components/button/'), '/docs/components/button.md')
-    assert.equal(markdownHref('docs/'), '/docs.md')
+    assert.equal(markdownHref('blocks/view/sidebar-07/'), '/blocks/view/sidebar-07.md')
   })
 
-  it('refuses the home page, a fragment and a path that is no page path', () => {
-    assert.throws(() => markdownHref(''), /home page/)
+  it("names home's and the docs landing's Markdown files as their folders' index.md, and keeps /docs.md as an alias", () => {
+    assert.equal(markdownHref(''), '/index.md')
+    assert.equal(markdownHref('docs/'), '/docs/index.md')
+    assert.deepEqual(markdownAliases, [{ path: 'docs/', url: '/docs.md' }])
+  })
+
+  it('refuses a fragment and a path that is no page path', () => {
     assert.throws(() => markdownHref('docs/#install'), /fragment/)
     assert.throws(() => markdownHref('docs'), /end in a slash/)
   })

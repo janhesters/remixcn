@@ -14,6 +14,7 @@ import {
   componentReference,
   installedFiles,
   installedSources,
+  manualSources,
   patternNames,
   referenceSummary,
 } from './reference.ts'
@@ -136,6 +137,16 @@ describe('the component pages', () => {
         "RemixCN's Message ports the Message pattern of shadcn/ui's AI Elements to Remix V3, as source you copy into your app: one turn of a conversation",
       ),
     )
+  })
+
+  it("show a file another item ships exactly as that item's files to copy have it", () => {
+    for (let page of componentPages) {
+      let name = page.reference!.name
+      for (let file of installedSources([name]).filter((candidate) => candidate.item !== name)) {
+        let copy = manualSources(file.item).find((candidate) => candidate.installsTo === file.installsTo)
+        assert.equal(copy?.code, file.code, `${name}: ${file.installsTo}`)
+      }
+    }
   })
 
   it('document every export of the component file, and nothing it lacks', async () => {
