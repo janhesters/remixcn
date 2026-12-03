@@ -7,7 +7,7 @@ import type { Tone } from '../apps/docs/app/public/highlight.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { createHold } from './held-entry.ts'
-import { button, hydrated, open, useSiteBuild } from './site.ts'
+import { button, hydrated, open, useSiteBuild, visit } from './site.ts'
 import type { Page } from './site.ts'
 
 useSiteBuild()
@@ -200,7 +200,7 @@ describe('the code colors', () => {
     assert.ok(await wide(pane(page, /^registry\/ui\/button\.tsx$/)), 'a long line runs past the pane')
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
 
-    await page.goto(dialog)
+    await visit(page, dialog)
     await page.getByRole('tab', { name: 'Manual' }).click()
     let source = installedSources(['dialog']).find((file) => file.path === 'registry/ui/dialog.tsx')!
     let file = page.locator(`[data-docs-file="${source.installsTo}"]`)
