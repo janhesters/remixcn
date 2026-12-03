@@ -39,7 +39,6 @@ const boxStyles = css(
       border: '1px solid var(--input)',
       borderRadius: 'var(--radius-md)',
       backgroundColor: 'light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent))',
-      boxShadow: 'var(--shadow-xs)',
       '&:is(:checked, :indeterminate)': { backgroundColor: 'var(--primary)', borderColor: 'var(--primary)' },
     },
     invalidState,

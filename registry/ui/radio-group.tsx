@@ -5,7 +5,7 @@
 import { css, on } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
-import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { disabledState, invalidState, mergeStyles } from '#remixcn/lib/styles.ts'
 
 export interface RadioGroupProps extends Omit<Props<'div'>, 'role'> {
   /** The form field name of every radio. Without one, the radios share a generated name and still form one group. */
@@ -104,12 +104,10 @@ const itemStyles = css(
       border: '1px solid var(--input)',
       borderRadius: '9999px',
       backgroundColor: 'light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent))',
-      boxShadow: 'var(--shadow-xs)',
       '&:checked': { backgroundColor: 'var(--primary)', borderColor: 'var(--primary)' },
     },
     invalidState,
     disabledState,
-    transition('background-color', 'border-color'),
     // Forced colors draw the system's own radio.
     { '@media (forced-colors: active)': { appearance: 'auto' } },
   ),
