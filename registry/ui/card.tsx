@@ -9,7 +9,7 @@ export type CardSize = 'default' | 'sm'
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 
 export interface CardProps extends Props<'div'> {
-  /** The spacing: 1.5rem around and between the parts, or 1rem when small. */
+  /** The spacing: 1rem around and between the parts, or 0.75rem when small. */
   size?: CardSize
 }
 
@@ -19,7 +19,12 @@ export interface CardTitleProps extends Props<'div'> {
 }
 
 export interface CardEdgeProps extends Props<'div'> {
-  /** Draws a line between this part and the content, with the card's spacing on both sides. */
+  /**
+   * On the header, draws a line between it and the content, with the card's
+   * spacing on both sides. The footer always draws its line and carries
+   * `data-border`, so there it changes nothing, and source written for the
+   * earlier footer keeps working.
+   */
   border?: boolean
 }
 
@@ -29,7 +34,7 @@ const cardSpacing = 'var(--card-spacing)'
 // --card-spacing sets the padding and gaps. The parts read it, so a caller
 // can change it on the card, and each part reacts in its own rule.
 const cardRule = css({
-  '--card-spacing': space(6),
+  '--card-spacing': space(4),
   display: 'flex',
   flexDirection: 'column',
   gap: cardSpacing,
@@ -41,10 +46,11 @@ const cardRule = css({
   borderRadius: 'var(--radius-xl)',
   backgroundColor: 'var(--card)',
   color: 'var(--card-foreground)',
-  boxShadow: 'var(--shadow-xs)',
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
-  '&[data-size="sm"]': { '--card-spacing': space(4) },
+  '&[data-size="sm"]': { '--card-spacing': space(3) },
+  // The footer reaches the card's bottom edge.
+  '&:has(> [data-slot="card-footer"])': { paddingBlockEnd: 0 },
   // An image that starts the card reaches its top edge.
   '&:has(> img:first-child)': { paddingBlockStart: 0 },
   '& > img': { display: 'block', width: '100%' },
@@ -66,6 +72,8 @@ const headerRule = css({
   alignItems: 'start',
   gap: space(1),
   paddingInline: cardSpacing,
+  borderStartStartRadius: 'var(--radius-xl)',
+  borderStartEndRadius: 'var(--radius-xl)',
   containerType: 'inline-size',
   containerName: 'card-header',
   '&:has([data-slot="card-action"])': { gridTemplateColumns: 'minmax(0, 1fr) auto' },
@@ -85,13 +93,10 @@ export function CardHeader(handle: Handle<CardEdgeProps>) {
 const titleRule = css({
   margin: 0,
   fontSize: 'var(--text-base)',
-  lineHeight: 1.5,
+  lineHeight: 1.375,
   fontWeight: 500,
   overflowWrap: 'anywhere',
-  ':where([data-slot="card"][data-size="sm"]) &': {
-    fontSize: 'var(--text-sm)',
-    lineHeight: 'var(--text-sm--line-height)',
-  },
+  ':where([data-slot="card"][data-size="sm"]) &': { fontSize: 'var(--text-sm)' },
 })
 
 /** The card's title. It is a div, as in shadcn, unless you give it a heading level. */
@@ -147,15 +152,18 @@ const footerRule = css({
   flexWrap: 'wrap',
   alignItems: 'center',
   gap: space(2),
-  paddingInline: cardSpacing,
-  '&[data-border]': { paddingBlockStart: cardSpacing, borderBlockStart: '1px solid var(--border)' },
+  padding: cardSpacing,
+  borderBlockStart: '1px solid var(--border)',
+  backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)',
 })
 
-/** Holds the card's actions or a summary, after the content. */
+/** Holds the card's actions or a summary on a muted band along its bottom edge, after the content. */
 export function CardFooter(handle: Handle<CardEdgeProps>) {
   return () => {
-    let { border, mix, ...props } = handle.props
+    let { border: _border, mix, ...props } = handle.props
 
-    return <div data-slot="card-footer" data-border={border ? '' : undefined} {...props} mix={[footerRule, mix]} />
+    // Every footer draws its line, so each carries data-border, as a bordered
+    // footer did before, and styles written for that attribute keep matching.
+    return <div data-slot="card-footer" data-border="" {...props} mix={[footerRule, mix]} />
   }
 }

@@ -62,8 +62,7 @@ const names = [
   'message-scroller-rtl',
 ]
 
-// The transcript's padding, the card's spacing, and the peek of the row before a new turn.
-const padding = 24
+// The peek of the row before a new turn.
 const peek = 64
 
 function example(page: Page, name: string) {
@@ -89,6 +88,14 @@ function atEnd(locator: Locator) {
 // How far the view sits above the end of its transcript.
 function fromEnd(locator: Locator) {
   return locator.evaluate((element) => element.scrollHeight - element.clientHeight - element.scrollTop)
+}
+
+// The transcript's top padding, which the card's spacing sets, so a row's
+// place follows the card wherever its spacing changes.
+async function padding(page: Page, name: string) {
+  return parseFloat(
+    await computed(viewport(page, name).locator('[data-slot="message-scroller-content"]'), 'padding-top'),
+  )
 }
 
 // A row's top inside the visible part of its viewport.
@@ -179,7 +186,10 @@ describe('Message Scroller examples', () => {
     assert.ok(await atEnd(viewport(page, 'message-scroller-commands')))
     // The last question sits below the content's padding, with the peek of the reply before it in view.
     assert.ok(
-      near(await rowTop(page, 'message-scroller-opening', 'open-3'), padding + peek),
+      near(
+        await rowTop(page, 'message-scroller-opening', 'open-3'),
+        (await padding(page, 'message-scroller-opening')) + peek,
+      ),
       'the last question opens below the peek',
     )
     assert.equal(await scrollTop(viewport(page, 'message-scroller-scrollable')), 0)
@@ -204,7 +214,11 @@ describe('Message Scroller examples', () => {
     await opening.getByRole('tab', { name: 'last-anchor' }).click()
     await until(
       page,
-      async () => near(await rowTop(page, 'message-scroller-opening', 'open-3'), padding + peek),
+      async () =>
+        near(
+          await rowTop(page, 'message-scroller-opening', 'open-3'),
+          (await padding(page, 'message-scroller-opening')) + peek,
+        ),
       'it opens at the last question',
     )
   })
@@ -243,7 +257,10 @@ describe('Message Scroller examples', () => {
     assert.equal(await send.getAttribute('aria-disabled'), 'true')
     // The new question starts near the top, with the peek of the reply before it.
     assert.ok(
-      near(await rowTop(page, 'message-scroller-streaming', 'chat-2-user'), padding + peek),
+      near(
+        await rowTop(page, 'message-scroller-streaming', 'chat-2-user'),
+        (await padding(page, 'message-scroller-streaming')) + peek,
+      ),
       'the new question starts below the peek',
     )
     assert.equal(await endButton(page, 'message-scroller-streaming').getAttribute('data-active'), 'false')
@@ -361,7 +378,11 @@ describe('Message Scroller examples', () => {
     ])
     await until(
       page,
-      async () => near(await rowTop(page, 'message-scroller-anchoring', 'anchor-2-assistant'), padding + peek),
+      async () =>
+        near(
+          await rowTop(page, 'message-scroller-anchoring', 'anchor-2-assistant'),
+          (await padding(page, 'message-scroller-anchoring')) + peek,
+        ),
       'the latest assistant message settles near the top',
     )
     // Picking the other role starts over.
@@ -372,7 +393,11 @@ describe('Message Scroller examples', () => {
     await group.getByRole('button', { name: 'Add Rocky' }).click()
     await until(
       page,
-      async () => near(await rowTop(page, 'message-scroller-group-chat', 'group-4'), padding + peek),
+      async () =>
+        near(
+          await rowTop(page, 'message-scroller-group-chat', 'group-4'),
+          (await padding(page, 'message-scroller-group-chat')) + peek,
+        ),
       'the marker starts the turn near the top',
     )
     await group.getByRole('button', { name: 'Send Message as Rocky' }).click()
@@ -391,7 +416,11 @@ describe('Message Scroller examples', () => {
     await until(
       page,
       // The example's scrollMargin of 24px comes on top of the peek.
-      async () => near(await rowTop(page, 'message-scroller-previous-context', 'chat-2-user'), padding + 24 + 128),
+      async () =>
+        near(
+          await rowTop(page, 'message-scroller-previous-context', 'chat-2-user'),
+          (await padding(page, 'message-scroller-previous-context')) + 24 + 128,
+        ),
       'the new turn keeps 128px of the reply before it',
     )
   })
@@ -425,7 +454,11 @@ describe('Message Scroller examples', () => {
     await page.getByRole('menuitem', { name: 'Can you turn that into an experiment?' }).click()
     await until(
       page,
-      async () => near(await rowTop(page, 'message-scroller-commands', 'command-experiment'), padding),
+      async () =>
+        near(
+          await rowTop(page, 'message-scroller-commands', 'command-experiment'),
+          await padding(page, 'message-scroller-commands'),
+        ),
       'the jump lands',
     )
 
@@ -454,7 +487,11 @@ describe('Message Scroller examples', () => {
     await outline.click()
     await until(
       page,
-      async () => near(await rowTop(page, 'message-scroller-visibility', 'vis-actions'), padding + 12),
+      async () =>
+        near(
+          await rowTop(page, 'message-scroller-visibility', 'vis-actions'),
+          (await padding(page, 'message-scroller-visibility')) + 12,
+        ),
       'the jump lands below the scroll margin',
     )
   })
@@ -473,7 +510,11 @@ describe('Message Scroller examples', () => {
     await page.keyboard.press('Enter')
     await until(
       page,
-      async () => near(await rowTop(page, 'message-scroller-visibility', 'vis-actions'), padding + 12),
+      async () =>
+        near(
+          await rowTop(page, 'message-scroller-visibility', 'vis-actions'),
+          (await padding(page, 'message-scroller-visibility')) + 12,
+        ),
       'the jump lands below the scroll margin',
     )
     await until(

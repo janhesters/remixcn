@@ -31,8 +31,7 @@ const emptyRule = css({
   gap: space(4),
   width: '100%',
   minWidth: 0,
-  // shadcn pads 3rem. The padding shrinks with the container, so a narrow screen keeps room for the text.
-  padding: `clamp(${space(4)}, 8%, ${space(12)})`,
+  padding: space(6),
   // Dashed and ready to show: give it a border width to draw it.
   borderWidth: 0,
   borderStyle: 'dashed',
@@ -76,12 +75,12 @@ const mediaRule = css({
   marginBlockEnd: space(2),
   '& svg': { flexShrink: 0, pointerEvents: 'none' },
   '&[data-variant="icon"]': {
-    width: space(10),
-    height: space(10),
+    width: space(8),
+    height: space(8),
     borderRadius: 'var(--radius-lg)',
     backgroundColor: 'var(--muted)',
     color: 'var(--foreground)',
-    '& svg': { width: '1.5rem', height: '1.5rem' },
+    '& svg': { width: '1rem', height: '1rem' },
     // Forced colors drop the tile's background, so a border keeps its shape.
     '@media (forced-colors: active)': { border: '1px solid' },
   },
@@ -137,7 +136,7 @@ const contentRule = css({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
-  gap: space(4),
+  gap: space(2.5),
   width: '100%',
   maxWidth: 'min(100%, 24rem)',
   minWidth: 0,
