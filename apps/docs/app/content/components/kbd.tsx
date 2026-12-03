@@ -18,7 +18,12 @@ export const page = componentPage({
       inside <Code>{'<kbd>'}</Code>.
     </P>
   ),
-  examples: { fill: ['KbdInControls'], module: examples },
+  examples: {
+    fill: ['KbdInControls'],
+    module: examples,
+    // Base UI's order, for the demos it shows too.
+    order: ['KbdCombinations', 'KbdButton', 'KbdTooltip', 'KbdInputGroup', 'KbdRtl'],
+  },
   accessibility: () => (
     <List>
       <li>

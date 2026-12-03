@@ -15,7 +15,11 @@ export const page = componentPage({
       padding on that side. Long text wraps when the badge would be wider than its container.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    module: examples,
+    // Base UI's order, for the demos it shows too.
+    order: ['BadgeVariants', 'BadgeWithIcons', 'BadgeWithSpinner', 'BadgeAsLink', 'BadgeCustomColors', 'BadgeRtl'],
+  },
   keyboard: [['Tab, Enter', 'Reach and follow a badge that is a link. Other badges take no focus.']],
   accessibility: () => (
     <List>

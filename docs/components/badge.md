@@ -43,7 +43,7 @@ Returns the mixins that give any element a badge's look, `data-slot` and `data-v
 | `focus-visible:ring-[3px]` | The theme's 2px outline and a `--ring` border | Stays visible in forced colors |
 | `aria-invalid:border-destructive` | `invalidState` | |
 | Destructive `text-destructive` on its tint | Mixed with 25% `--foreground` | As in Button, to reach 4.5:1 |
-| Docs: Variants, With Icon, With Spinner, Link, Custom Colors, RTL | `BadgeVariants`, `BadgeWithIcons`, `BadgeWithSpinner`, `BadgeAsLink`, `BadgeCustomColors`, the Right to left section | |
+| Docs: Demo, Variants, With Icon, With Spinner, Link, Custom Colors, RTL | `BadgeDemo`, `BadgeVariants`, `BadgeWithIcons`, `BadgeWithSpinner`, `BadgeAsLink`, `BadgeCustomColors`, `BadgeRtl`, in that order | |
 | Example: Long Text | `BadgeLongText` | |
 | — | `BadgeInvalid` | |
 

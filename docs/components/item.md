@@ -58,8 +58,7 @@ Every part takes its native element's props and `mix`. `itemVariantNames` and `i
 | `ItemContent` `flex-1` | Also a minimum of 8rem | So a narrow row wraps instead of squeezing the text |
 | Media `translate-y-0.5 self-start` with a description | Same | |
 | `in-data-[slot=dropdown-menu-content]:p-0` for `xs` | Same | |
-| Docs: Variant, Size, Icon, Avatar, Image, Group, Header, Link, RTL | `ItemVariantsAndSizes`, `ItemWithMedia`, `ItemGroupOfLinks`, `ItemGroupWithActions`, `ItemWithHeaderAndFooter`, the Right to left section | |
-| Docs: Dropdown | Waits for Dropdown Menu | |
+| Docs: Demo, Variant, Size, Icon, Avatar, Image, Group, Header, Link, Dropdown, RTL | `ItemDemo`, `ItemVariantExample`, `ItemSizeExample`, `ItemIcon`, `ItemAvatar`, `ItemImage`, `ItemGroupWithActions`, `ItemHeaderExample`, `ItemLink`, `ItemDropdown`, `ItemRtl`, in that order | Invented people and drawn images replace the photos. The Dropdown uses RemixCN's Dropdown Menu |
 
 ## Accessibility checks
 

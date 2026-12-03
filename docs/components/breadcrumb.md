@@ -41,7 +41,7 @@ Each part takes its native element's props and `mix`, and renders shadcn's `data
 
 ## Composition
 
-- **Collapsed levels.** Put `BreadcrumbEllipsis` in a button named for what it does, such as "Show 2 hidden levels". The Collapsed example shows the levels in place and moves focus to the first one. A menu of the levels waits for Dropdown Menu.
+- **Collapsed levels.** Put `BreadcrumbEllipsis` in a button named for what it does, such as "Show 2 hidden levels". The Collapsed example shows the levels in place and moves focus to the first one. The Dropdown and Demo examples put the levels in a Dropdown Menu instead.
 - **Router links.** Links are native, so they work with Remix navigation and without JavaScript. Add your own mixins with `mix`.
 
 ## Source and behavior map
@@ -54,8 +54,7 @@ Each part takes its native element's props and `mix`, and renders shadcn's `data
 | `BreadcrumbSeparator` with a chevron and `cn-rtl-flip` | Same, with RemixCN's chevron and `mirrorInRtl` | |
 | `BreadcrumbEllipsis` with a hidden "More" | The dots, hidden | shadcn's "More" sits inside `aria-hidden`, so no one hears it. RemixCN leaves it out and asks the control around the dots for a name |
 | Nova's `gap-1.5` list and `gap-1` item, a color-only hover | Same | |
-| Docs: Basic, Custom separator, Collapsed, Link component, RTL | `BreadcrumbBasic`, `BreadcrumbCustomSeparator`, `BreadcrumbCollapsed`, `BreadcrumbWithLinkVariants`, the Right to left section | |
-| Docs: Dropdown | Waits for Dropdown Menu | |
+| Docs: Demo, Basic, Custom separator, Dropdown, Collapsed, Link component, RTL | `BreadcrumbDemo`, `BreadcrumbBasic`, `BreadcrumbCustomSeparator`, `BreadcrumbDropdown`, `BreadcrumbCollapsed`, `BreadcrumbWithLinkVariants`, `BreadcrumbRtl` | Collapsed keeps a button that shows the hidden level in place, so it works without a menu |
 
 ## Accessibility checks
 

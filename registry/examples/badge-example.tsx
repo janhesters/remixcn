@@ -5,14 +5,21 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CheckIcon, CircleAlertIcon, Icon } from '#remixcn/lib/icons.tsx'
+import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl } from '#remixcn/lib/styles.ts'
-import { Badge, badgeVariantNames, badgeVariants } from '#remixcn/ui/badge.tsx'
+import { Badge, badgeVariants } from '#remixcn/ui/badge.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
+const centeredStyles = css({
+  display: 'flex',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
+  gap: space(2),
+  width: '100%',
+})
 
 export function ArrowUpRightIcon(handle: Handle<IconProps>) {
   return () => (
@@ -22,36 +29,59 @@ export function ArrowUpRightIcon(handle: Handle<IconProps>) {
   )
 }
 
-const label = (variant: string) => variant[0].toUpperCase() + variant.slice(1)
-
-/** Every variant. */
-export function BadgeVariants() {
+export function VerifiedIcon(handle: Handle<IconProps>) {
   return () => (
-    <div mix={rowStyles}>
-      {badgeVariantNames.map((variant) => (
-        <Badge key={variant} variant={variant}>
-          {label(variant)}
-        </Badge>
-      ))}
+    <Icon {...handle.props}>
+      <path d="M12 2.8 14.3 4.6 17.2 4.4 18.1 7.2 20.5 8.9 19.6 11.6 20.5 14.4 18.1 16 17.2 18.8 14.3 18.6 12 20.4 9.7 18.6 6.8 18.8 5.9 16 3.5 14.4 4.4 11.6 3.5 8.9 5.9 7.2 6.8 4.4 9.7 4.6Z" />
+      <path d="m8.8 11.8 2.2 2.2 4.2-4.4" />
+    </Icon>
+  )
+}
+
+export function BookmarkIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M6.5 3.5h11v17L12 16.5l-5.5 4Z" />
+    </Icon>
+  )
+}
+
+/** The four main variants side by side. */
+export function BadgeDemo() {
+  return () => (
+    <div mix={centeredStyles}>
+      <Badge>Badge</Badge>
+      <Badge variant="secondary">Secondary</Badge>
+      <Badge variant="destructive">Destructive</Badge>
+      <Badge variant="outline">Outline</Badge>
     </div>
   )
 }
 
-/** Icons before or after the text. data-icon tightens the padding on that side. */
+/** Default, secondary, destructive, outline and ghost. */
+export function BadgeVariants() {
+  return () => (
+    <div mix={rowStyles}>
+      <Badge>Default</Badge>
+      <Badge variant="secondary">Secondary</Badge>
+      <Badge variant="destructive">Destructive</Badge>
+      <Badge variant="outline">Outline</Badge>
+      <Badge variant="ghost">Ghost</Badge>
+    </div>
+  )
+}
+
+/** An icon before or after the text. data-icon tightens the padding on that side. */
 export function BadgeWithIcons() {
   return () => (
     <div mix={rowStyles}>
       <Badge variant="secondary">
-        <CheckIcon data-icon="inline-start" />
-        Paid
-      </Badge>
-      <Badge variant="destructive">
-        <CircleAlertIcon data-icon="inline-start" />
-        Overdue
+        <VerifiedIcon data-icon="inline-start" />
+        Verified
       </Badge>
       <Badge variant="outline">
-        Exported
-        <CheckIcon data-icon="inline-end" />
+        Bookmark
+        <BookmarkIcon data-icon="inline-end" />
       </Badge>
     </div>
   )
@@ -61,12 +91,12 @@ export function BadgeWithIcons() {
 export function BadgeWithSpinner() {
   return () => (
     <div mix={rowStyles}>
-      <Badge variant="secondary">
+      <Badge variant="destructive">
         <Spinner decorative data-icon="inline-start" />
-        Syncing
+        Deleting
       </Badge>
-      <Badge variant="outline">
-        Sending
+      <Badge variant="secondary">
+        Generating
         <Spinner decorative data-icon="inline-end" />
       </Badge>
     </div>
@@ -75,20 +105,73 @@ export function BadgeWithSpinner() {
 
 const onwardStyles = css({ '& svg': mirrorInRtl })
 
-/** Native links with badgeVariants(). Only links react to the pointer. */
+/** A native link with badgeVariants(). Only a badge that is a link reacts to the pointer. */
 export function BadgeAsLink() {
   return () => (
+    <a href="#link" mix={[badgeVariants(), onwardStyles]}>
+      Open Link <ArrowUpRightIcon data-icon="inline-end" />
+    </a>
+  )
+}
+
+// Tailwind's 50 and 700 shades in the light theme, 950 and 300 in the dark one, as shadcn's example uses them.
+const colors = [
+  {
+    name: 'Blue',
+    background: 'light-dark(oklch(0.97 0.014 254.604), oklch(0.282 0.091 267.935))',
+    color: 'light-dark(oklch(0.488 0.243 264.376), oklch(0.809 0.105 251.813))',
+  },
+  {
+    name: 'Green',
+    background: 'light-dark(oklch(0.982 0.018 155.826), oklch(0.266 0.065 152.934))',
+    color: 'light-dark(oklch(0.527 0.154 150.069), oklch(0.871 0.15 154.449))',
+  },
+  {
+    name: 'Sky',
+    background: 'light-dark(oklch(0.977 0.013 236.62), oklch(0.293 0.066 243.157))',
+    color: 'light-dark(oklch(0.5 0.134 242.749), oklch(0.828 0.111 230.318))',
+  },
+  {
+    name: 'Purple',
+    background: 'light-dark(oklch(0.977 0.014 308.299), oklch(0.291 0.149 302.717))',
+    color: 'light-dark(oklch(0.496 0.265 301.924), oklch(0.827 0.119 306.383))',
+  },
+  {
+    name: 'Red',
+    background: 'light-dark(oklch(0.971 0.013 17.38), oklch(0.258 0.092 26.042))',
+    color: 'light-dark(oklch(0.505 0.213 27.518), oklch(0.808 0.114 19.571))',
+  },
+]
+
+/** Your own colors with a css() you pass with mix, one pair for each theme. */
+export function BadgeCustomColors() {
+  return () => (
     <div mix={rowStyles}>
-      <a href="#overdue" mix={[badgeVariants({ variant: 'destructive' }), onwardStyles]}>
-        3 overdue
-        <ArrowUpRightIcon data-icon="inline-end" />
-      </a>
-      <a href="#drafts" mix={badgeVariants({ variant: 'outline' })}>
-        Drafts
-      </a>
-      <a href="#terms" mix={badgeVariants({ variant: 'link' })}>
-        Payment terms
-      </a>
+      {colors.map(({ name, background, color }) => (
+        <Badge key={name} mix={css({ backgroundColor: background, color })}>
+          {name}
+        </Badge>
+      ))}
+    </div>
+  )
+}
+
+/** The demo's variants and icons in Arabic, right to left. */
+export function BadgeRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={centeredStyles}>
+      <Badge>شارة</Badge>
+      <Badge variant="secondary">ثانوي</Badge>
+      <Badge variant="destructive">مدمر</Badge>
+      <Badge variant="outline">مخطط</Badge>
+      <Badge variant="secondary">
+        <VerifiedIcon data-icon="inline-start" />
+        متحقق
+      </Badge>
+      <Badge variant="outline">
+        إشارة مرجعية
+        <BookmarkIcon data-icon="inline-end" />
+      </Badge>
     </div>
   )
 }
@@ -109,25 +192,6 @@ export function BadgeInvalid() {
       <Badge variant="outline" aria-invalid="true">
         Missing tax ID
       </Badge>
-    </div>
-  )
-}
-
-const colors = [
-  { name: 'Blue', background: 'oklch(0.49 0.2 262)' },
-  { name: 'Green', background: 'oklch(0.45 0.12 150)' },
-  { name: 'Purple', background: 'oklch(0.5 0.22 300)' },
-]
-
-/** Your own colors with a css() you pass with mix. */
-export function BadgeCustomColors() {
-  return () => (
-    <div mix={rowStyles}>
-      {colors.map(({ name, background }) => (
-        <Badge key={name} mix={css({ backgroundColor: background, color: 'oklch(0.985 0 0)' })}>
-          {name}
-        </Badge>
-      ))}
     </div>
   )
 }

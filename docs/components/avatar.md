@@ -56,8 +56,7 @@ A `<span>` dot in the end corner, such as a presence status. It says nothing to 
 | `AvatarBadge`, `AvatarGroup`, `AvatarGroupCount` | Same | Positioned with logical properties, so the badge sits in the end corner in right-to-left text |
 | Root `after:` border with `mix-blend-darken` | A border in `--foreground` at 10% | Follows `data-theme`, which a blend mode keyed to `dark:` can't |
 | Group `-space-x-2` and `ring-2 ring-background` | The avatar's own rule reacts to the group | |
-| Docs: Basic, Badge, Badge with Icon, Avatar Group, Group Count, Group with Icon, Sizes, RTL | `AvatarSizes`, `AvatarWithBadge`, `AvatarGroupExample`, the fixture's Right to left section | |
-| Docs: Dropdown | Waits for Dropdown Menu | |
+| Docs: Demo, Basic, Badge, Badge with Icon, Avatar Group, Group Count, Group with Icon, Sizes, Dropdown, RTL | `AvatarDemo`, `AvatarBasic`, `AvatarWithBadge`, `AvatarBadgeWithIcon`, `AvatarGroupExample`, `AvatarGroupCountExample`, `AvatarGroupWithIcon`, `AvatarSizes`, `AvatarDropdown`, `AvatarRtl`, in that order | Invented people with drawn portraits replace the photos. A badge and a count carry a name, and the Dropdown uses RemixCN's Dropdown Menu |
 | — | `AvatarFallbacks`, `AvatarPicker` | A failed image, no image, a delayed fallback, and a changing source |
 
 ## Accessibility checks
