@@ -39,7 +39,7 @@ Returns the mixins that give any element a badge's look, `data-slot` and `data-v
 | Six variants | Same names and colors | |
 | `[a]:hover` colors | Same | Ghost's hover applies only to links too, so a plain badge never looks clickable |
 | `whitespace-nowrap overflow-hidden` | Wraps only when it would overflow | So no text is cut off on a narrow screen or with large text |
-| `has-data-[icon=…]` padding, `[&>svg]:size-3` | Same | |
+| `has-data-[icon=…]` padding, `[&>svg]:size-3!` | Same, with `!important`, so a Spinner takes 12px too | |
 | `focus-visible:ring-[3px]` | The theme's 2px outline and a `--ring` border | Stays visible in forced colors |
 | `aria-invalid:border-destructive` | `invalidState` | |
 | Destructive `text-destructive` on its tint | Mixed with 25% `--foreground` | As in Button, to reach 4.5:1 |

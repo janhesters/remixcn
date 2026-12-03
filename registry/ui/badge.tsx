@@ -35,9 +35,11 @@ const base: Styles = mergeStyles(
     // past its container instead, and wraps only then, so no text is lost on a
     // narrow screen or with large text.
     maxWidth: '100%',
+    // shadcn's h-5: 20px on one line. A minimum height with no block padding
+    // keeps that height and lets long text wrap.
     minHeight: space(5),
     paddingInline: space(2),
-    paddingBlock: space(0.5),
+    paddingBlock: 0,
     border: '1px solid transparent',
     borderRadius: '999px',
     fontSize: 'var(--text-xs)',
@@ -45,7 +47,8 @@ const base: Styles = mergeStyles(
     fontWeight: 500,
     textDecoration: 'none',
     overflowWrap: 'anywhere',
-    '& > svg': { flexShrink: 0, pointerEvents: 'none', width: '0.75rem', height: '0.75rem' },
+    // Important, as shadcn's size-3!, so an icon with its own size, such as a spinner, takes the badge's.
+    '& > svg': { flexShrink: 0, pointerEvents: 'none', width: '0.75rem !important', height: '0.75rem !important' },
     '&:has(> [data-icon="inline-start"])': { paddingInlineStart: space(1.5) },
     '&:has(> [data-icon="inline-end"])': { paddingInlineEnd: space(1.5) },
     '&:focus-visible': { borderColor: 'var(--ring)' },

@@ -29,9 +29,9 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `Breadcrumb` | `<nav aria-label="breadcrumb">` | Pass `aria-label` to name it otherwise, such as when a page has two |
-| `BreadcrumbList` | `<ol>` | Wraps on a narrow screen; the gap grows from 40rem |
+| `BreadcrumbList` | `<ol>` | Wraps on a narrow screen |
 | `BreadcrumbItem` | `<li>` | |
-| `BreadcrumbLink` | `<a>` | Every native link prop. Underlines on hover |
+| `BreadcrumbLink` | `<a>` | Every native link prop. Takes the foreground color on hover |
 | `breadcrumbLinkVariants()` | Mixins | The link look and `data-slot` for another element, such as a button that opens a menu |
 | `BreadcrumbPage` | `<span role="link" aria-disabled="true" aria-current="page">` | As in shadcn: announced as the current page |
 | `BreadcrumbSeparator` | `<li role="presentation" aria-hidden="true">` | A chevron that mirrors in right-to-left text, or your own children, such as `/` |
@@ -53,7 +53,7 @@ Each part takes its native element's props and `mix`, and renders shadcn's `data
 | `BreadcrumbPage` | Same attributes | |
 | `BreadcrumbSeparator` with a chevron and `cn-rtl-flip` | Same, with RemixCN's chevron and `mirrorInRtl` | |
 | `BreadcrumbEllipsis` with a hidden "More" | The dots, hidden | shadcn's "More" sits inside `aria-hidden`, so no one hears it. RemixCN leaves it out and asks the control around the dots for a name |
-| `sm:gap-2.5` | `@media (min-width: 40rem)` | |
+| Nova's `gap-1.5` list and `gap-1` item, a color-only hover | Same | |
 | Docs: Basic, Custom separator, Collapsed, Link component, RTL | `BreadcrumbBasic`, `BreadcrumbCustomSeparator`, `BreadcrumbCollapsed`, `BreadcrumbWithLinkVariants`, the Right to left section | |
 | Docs: Dropdown | Waits for Dropdown Menu | |
 

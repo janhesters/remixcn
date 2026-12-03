@@ -30,7 +30,6 @@ const listRule = css({
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
   overflowWrap: 'break-word',
-  '@media (min-width: 40rem)': { gap: space(2.5) },
 })
 
 /** The ordered list of levels, which wraps on a narrow screen. */
@@ -42,7 +41,7 @@ export function BreadcrumbList(handle: Handle<Props<'ol'>>) {
   }
 }
 
-const itemRule = css({ display: 'inline-flex', alignItems: 'center', gap: space(1.5), minWidth: 0 })
+const itemRule = css({ display: 'inline-flex', alignItems: 'center', gap: space(1), minWidth: 0 })
 
 /** One level of the trail. */
 export function BreadcrumbItem(handle: Handle<Props<'li'>>) {
@@ -64,7 +63,7 @@ const linkRule = css(
       font: 'inherit',
       textDecoration: 'none',
       cursor: 'pointer',
-      '&:hover': { color: 'var(--foreground)', textDecoration: 'underline', textUnderlineOffset: '3px' },
+      '&:hover': { color: 'var(--foreground)' },
     },
     transition('color'),
   ),
