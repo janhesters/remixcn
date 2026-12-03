@@ -8,7 +8,18 @@
 import type { SiteBlock } from './blocks.ts'
 import type { DocsPage } from './page.ts'
 import { crumbsFor } from './pages.ts'
-import { canonicalUrl, homepage, repository, siteName, siteTitle } from './site.ts'
+import {
+  basePath,
+  canonicalUrl,
+  homepage,
+  href,
+  markdownHref,
+  notFoundMarkdownHref,
+  publicUrl,
+  repository,
+  siteName,
+  siteTitle,
+} from './site.ts'
 
 /** A page's share image, which shows the page's document title and description. */
 export interface ShareImage {
@@ -24,6 +35,10 @@ export interface PageMetadata {
   description: string
   /** The page path of its canonical URL, or undefined for a page search engines skip, such as a preview. */
   path?: string
+  /** The page's public URL: its canonical URL, or a preview's or the not-found page's own. */
+  url: string
+  /** The URL of its Markdown twin, which its head links as its alternate, such as `/docs/components/button.md`. */
+  markdown: string
   image: ShareImage
   /** Structured data for search engines, each object one JSON-LD script. */
   structuredData: object[]
@@ -111,6 +126,8 @@ export function docsPageMetadata(page: DocsPage): PageMetadata {
     title,
     description,
     path: page.path,
+    url: canonicalUrl(page.path),
+    markdown: markdownHref(page.path),
     image: shareImage(shareImageFile(page.path), title),
     structuredData: home ? [projectStructuredData(description)] : [breadcrumbStructuredData(breadcrumbTrail(page))],
   }
@@ -128,6 +145,8 @@ export function standalonePageMetadata(page: {
     title,
     description: page.summary,
     path: page.path,
+    url: canonicalUrl(page.path),
+    markdown: markdownHref(page.path),
     image: shareImage(shareImageFile(page.path), title),
     structuredData: [breadcrumbStructuredData(breadcrumbTrail({ path: page.path, title: page.title }))],
   }
@@ -140,6 +159,8 @@ export function blockPreviewMetadata(block: Pick<SiteBlock, 'title' | 'descripti
   return {
     title,
     description,
+    url: publicUrl(href(block.previewPath)),
+    markdown: markdownHref(block.previewPath),
     image: shareImage(shareImageFile(block.previewPath), title),
     structuredData: [],
   }
@@ -156,6 +177,8 @@ export function canvasPreviewMetadata(canvas: { title: string; group: string; pr
   return {
     title,
     description,
+    url: publicUrl(href(canvas.previewPath)),
+    markdown: markdownHref(canvas.previewPath),
     image: shareImage(shareImageFile(canvas.previewPath), title),
     structuredData: [],
   }
@@ -167,6 +190,8 @@ export function notFoundMetadata(summary: string): PageMetadata {
   return {
     title,
     description: summary,
+    url: publicUrl(`${basePath}404.html`),
+    markdown: notFoundMarkdownHref,
     image: shareImage(notFoundImageFile, title),
     structuredData: [],
   }

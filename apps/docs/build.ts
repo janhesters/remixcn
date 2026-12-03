@@ -1,9 +1,9 @@
 // Writes the static site GitHub Pages serves at the root of remixcn.com: each page as
 // <path>/index.html, so a direct load of a nested page works without server
 // rewrites, 404.html, the stylesheets and every browser module the pages
-// load, the search's article index, each article's Markdown file, sitemap.xml
-// and llms.txt, the registry at r/, the components.json schema at
-// schema/components.json, and .nojekyll. It
+// load, the search's article index, each page's Markdown twin, sitemap.xml,
+// robots.txt, llms.txt and llms-full.txt, the registry at r/, the
+// components.json schema at schema/components.json, and .nojekyll. It
 // fetches the pages, files and assets from the same router `bun run docs`
 // serves, builds the registry as `remixcn build` does, and fails on any page,
 // asset or registry problem before it writes a file.
@@ -25,6 +25,7 @@ import { parseArgs } from 'node:util'
 
 import { buildRegistryFolder } from '../../packages/cli/src/build.ts'
 import { createDocsSite, notFoundPath } from './app/router.tsx'
+import type { DocsSiteOptions } from './app/router.tsx'
 import { basePath } from './app/site.ts'
 import { findAssetUrls, rewriteAssetUrls, rewriteRelativeImports, staticAssetUrl, staticFilePath } from './static.ts'
 
@@ -44,8 +45,13 @@ export interface SiteBuild {
   items: number
 }
 
-/** Builds the site into `out`. It replaces only an earlier site build, never a folder with other files. */
-export async function buildSite(out: string): Promise<SiteBuild> {
+/**
+ * Builds the site into `out`. It replaces only an earlier site build, never a
+ * folder with other files, and only once every page and file is fetched, so a
+ * failed check, such as llms-full.txt over its limit, leaves the earlier build
+ * as it was.
+ */
+export async function buildSite(out: string, options: DocsSiteOptions = {}): Promise<SiteBuild> {
   if (existsSync(out) && readdirSync(out).length > 0 && !existsSync(join(out, marker))) {
     throw new Error(`${out} holds files that aren't a site build, so the build won't replace it`)
   }
@@ -62,9 +68,19 @@ export async function buildSite(out: string): Promise<SiteBuild> {
       remix: workspace.devDependencies.remix,
     })
 
-    site = await createDocsSite()
+    site = await createDocsSite(options)
     let docs = site
     let get = (url: string) => docs.fetch(new Request(new URL(url, 'http://localhost')))
+
+    // The files first: llms-full.txt checks its size before the pages are fetched.
+    let data = new Map<string, Uint8Array>()
+    for (let url of site.files) {
+      let response = await get(url)
+      if (response.status !== 200) {
+        throw new Error(`${url} answered ${response.status}, not 200: ${(await response.text()).slice(0, 500)}`)
+      }
+      data.set(url, new Uint8Array(await response.arrayBuffer()))
+    }
 
     let pages = new Map<string, string>()
     for (let url of site.urls) {
@@ -72,13 +88,6 @@ export async function buildSite(out: string): Promise<SiteBuild> {
       let expected = url === notFoundPath ? 404 : 200
       if (response.status !== expected) throw new Error(`${url} answered ${response.status}, not ${expected}`)
       pages.set(url, await response.text())
-    }
-
-    let data = new Map<string, Uint8Array>()
-    for (let url of site.files) {
-      let response = await get(url)
-      if (response.status !== 200) throw new Error(`${url} answered ${response.status}, not 200`)
-      data.set(url, new Uint8Array(await response.arrayBuffer()))
     }
 
     // Follows every asset the pages name, and every asset those name in turn, fetching each once:

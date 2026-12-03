@@ -1,5 +1,5 @@
-// Each docs article as Markdown, after shadcn/ui's `.md` pages: the file
-// View as Markdown opens and Copy Page copies. It's read from the HTML the
+// Each page as Markdown, after shadcn/ui's `.md` pages: the file View as
+// Markdown opens, Copy Page copies and the head links as the page's alternate. It's read from the HTML the
 // site renders for the article, so it says what the page says: the title and
 // summary, the headings in order, text, lists, links, tables and code, each
 // code block as a fence. The chrome, the outline, the title's actions, the
@@ -67,25 +67,61 @@ const skippedElements = new Set([
   'canvas',
 ])
 
-/** Parts that aren't the article's text: navigation, controls, live examples and a block's viewer, the title's actions and hidden text. */
-function skipped(element: ElementNode) {
+/** What a preview shows that an article leaves to its own live examples: its controls' labels, read inline. */
+const demoElements = new Set(['button', 'summary'])
+/** What a preview's twin keeps that an article's skips: its examples' controls and their navigation. */
+const demoKept = new Set([...demoElements, 'nav'])
+
+/**
+ * Parts that aren't the article's text: navigation, controls, live examples
+ * and a block's viewer, the title's actions and hidden text. A preview's twin,
+ * `demos`, keeps its examples, their navigation, such as a breadcrumb's or a
+ * pagination's links, and its buttons' and disclosures' labels, which are what
+ * it shows, and still skips what's hidden.
+ */
+function skipped(element: ElementNode, context?: Pick<Context, 'demos'>) {
   let { name, attributes } = element
+  let demos = context?.demos === true
   return (
-    skippedElements.has(name) ||
+    (skippedElements.has(name) && !(demos && demoKept.has(name))) ||
     attributes.has('hidden') ||
-    attributes.has('inert') ||
+    (attributes.has('inert') && !demos) ||
     attributes.get('aria-hidden') === 'true' ||
     attributes.get('role') === 'status' ||
-    attributes.has('data-docs-preview') ||
+    (attributes.has('data-docs-preview') && !demos) ||
     attributes.has('data-docs-block-viewer') ||
+    attributes.has('data-docs-pending-note') ||
     attributes.has('data-docs-title-actions')
   )
 }
 
 const isElement = (node: HtmlNode): node is ElementNode => node.type === 'element'
 
-function isInline(node: HtmlNode): boolean {
-  return node.type === 'text' || (inlineElements.has(node.name) && node.children.every(isInline))
+/**
+ * Text, or an inline element whose children are inline too; a part the twin
+ * skips, such as a link's icon, counts as neither. In a preview's twin, a link
+ * around a card's lines, such as a navigation menu's title and description,
+ * reads inline too, so it keeps its link.
+ */
+function isInline(node: HtmlNode, context?: Context): boolean {
+  if (node.type === 'text') return true
+  let demos = context?.demos === true
+  let inlineChild = (child: HtmlNode): boolean =>
+    isInline(child, context) ||
+    (isElement(child) && skipped(child, context)) ||
+    (demos && node.name === 'a' && isElement(child) && cardLines(child, context))
+  return (inlineElements.has(node.name) || (demos && demoElements.has(node.name))) && node.children.every(inlineChild)
+}
+
+/** A block inside a preview's link that holds only inline text, such as a card's title and description. */
+function cardLines(element: ElementNode, context?: Context): boolean {
+  return (
+    (element.name === 'div' || element.name === 'p') &&
+    element.children.every(
+      (child) =>
+        isInline(child, context) || (isElement(child) && (skipped(child, context) || cardLines(child, context))),
+    )
+  )
 }
 
 /** Backslash-escapes what Markdown would read as markup in plain text. */
@@ -110,7 +146,7 @@ function codeSpan(code: string) {
 }
 
 /** A fenced code block that holds any run of backticks, with its language and title as the info string. */
-function codeFence(code: string, info: string) {
+export function codeFence(code: string, info: string) {
   let longest = Math.max(2, ...[...code.matchAll(/`+/g)].map((run) => run[0].length))
   let fence = '`'.repeat(longest + 1)
   return `${fence}${info}\n${code.replace(/\n$/, '')}\n${fence}`
@@ -132,6 +168,8 @@ interface Context {
   base: URL
   /** Inside a table cell, where text stays on one line and `|` is escaped. */
   cell?: boolean
+  /** A preview's twin, which keeps its live examples and their controls' labels. */
+  demos?: boolean
 }
 
 function resolveLink(href: string, base: URL) {
@@ -144,12 +182,17 @@ function resolveLink(href: string, base: URL) {
 
 function renderInline(nodes: HtmlNode[], context: Context): string {
   let out = ''
+  let afterElement = false
   for (let node of nodes) {
     if (node.type === 'text') {
       out += escapeText(node.text.replace(/\s+/g, ' '))
+      afterElement = false
       continue
     }
-    if (skipped(node)) continue
+    if (skipped(node, context)) continue
+    // A preview's parts that touch in its markup, such as two labels or a card's title and description, stay apart as words.
+    if (context.demos && afterElement && /\S$/.test(out)) out += ' '
+    afterElement = true
 
     switch (node.name) {
       case 'br':
@@ -170,10 +213,19 @@ function renderInline(nodes: HtmlNode[], context: Context): string {
       case 'i':
         out += wrap(renderInline(node.children, context), '_')
         break
+      case 'button':
+      case 'summary': {
+        // A preview's controls, side by side on the page, stay apart as words.
+        let label = renderInline(node.children, context).replace(/\s+/g, ' ').trim()
+        if (label !== '') out += `${/[^\s]$/.test(out) ? ' ' : ''}${label} `
+        break
+      }
       case 'a': {
         let label = renderInline(node.children, context).replace(/\s+/g, ' ').trim()
         let target = node.attributes.get('href')
         if (label === '') break
+        // Links the page lays out side by side, such as a pair of actions, stay apart.
+        if (out.endsWith(')')) out += ' '
         out += target === undefined ? label : `[${label}](${resolveLink(target, context.base)})`
         break
       }
@@ -222,16 +274,18 @@ function commands(element: ElementNode) {
 function list(element: ElementNode, context: Context) {
   let ordered = element.name === 'ol'
   let start = Number(element.attributes.get('start') ?? 1)
-  let items = element.children.filter(isElement).filter((child) => child.name === 'li' && !skipped(child))
-  let rendered = items.map((item, index) => {
+  let items = element.children.filter(isElement).filter((child) => child.name === 'li' && !skipped(child, context))
+  // An item with no text, such as one that holds only a control, leaves no empty marker.
+  let rendered = items.flatMap((item, index) => {
     let marker = ordered ? `${start + index}. ` : '- '
     // A nested list follows its item's text on the next line; other blocks leave a blank line.
     let text = renderBlocks(item.children, context).reduce(
       (joined, block, at) => (at === 0 ? block : `${joined}${/^(-|\d+\.) /.test(block) ? '\n' : '\n\n'}${block}`),
       '',
     )
+    if (text.trim() === '') return []
     let indent = ' '.repeat(marker.length)
-    return `${marker}${text.replace(/\n(?=.)/g, `\n${indent}`)}`.trimEnd()
+    return [`${marker}${text.replace(/\n(?=.)/g, `\n${indent}`)}`.trimEnd()]
   })
   let loose = rendered.some((item) => item.includes('\n\n'))
   return rendered.length === 0 ? [] : [rendered.join(loose ? '\n\n' : '\n')]
@@ -241,7 +295,7 @@ function table(element: ElementNode, context: Context) {
   let rows: ElementNode[] = []
   let collect = (node: ElementNode) => {
     for (let child of node.children.filter(isElement)) {
-      if (skipped(child)) continue
+      if (skipped(child, context)) continue
       if (child.name === 'tr') rows.push(child)
       else if (child.name !== 'table') collect(child)
     }
@@ -277,7 +331,7 @@ function cards(element: ElementNode, context: Context) {
   let links: ElementNode[] = []
   let collect = (node: ElementNode) => {
     for (let child of node.children.filter(isElement)) {
-      if (skipped(child)) continue
+      if (skipped(child, context)) continue
       if (child.name === 'a') links.push(child)
       else collect(child)
     }
@@ -298,7 +352,7 @@ function cards(element: ElementNode, context: Context) {
 }
 
 function element(node: ElementNode, context: Context): string[] {
-  if (skipped(node)) return []
+  if (skipped(node, context)) return []
   if (node.attributes.has('data-docs-commands')) return commands(node)
   if (node.attributes.has('data-docs-callout')) return quote(renderBlocks(node.children, context))
   if (node.attributes.has('data-docs-cards')) return cards(node, context)
@@ -309,6 +363,14 @@ function element(node: ElementNode, context: Context): string[] {
     return [...(question === '' ? [] : [`**${question}**`]), ...(answer ? renderBlocks(answer.children, context) : [])]
   }
   if (node.attributes.get('data-slot') === 'code-block') return [codeBlock(node)]
+  // A file another item ships, such as a shared helper under a component's Manual, links the Markdown file that holds it ready to copy, instead of repeating it.
+  let shared = node.attributes.get('data-docs-file-item')
+  let copy = node.attributes.get('data-docs-file-copy')
+  if (shared && copy && node.attributes.has('data-docs-file')) {
+    return [
+      `${codeSpan(node.attributes.get('data-docs-file')!)}: copy it from [the files of ${codeSpan(`@remixcn/${shared}`)}](${resolveLink(copy, context.base)}), where it reads exactly as this page's Manual has it.`,
+    ]
+  }
 
   let heading = /^h([1-6])$/.exec(node.name)
   if (heading) {
@@ -347,7 +409,7 @@ function renderBlocks(nodes: HtmlNode[], context: Context): string[] {
     run = []
   }
   for (let node of nodes) {
-    if (isInline(node)) {
+    if (isInline(node, context)) {
       run.push(node)
       continue
     }
@@ -361,15 +423,38 @@ function renderBlocks(nodes: HtmlNode[], context: Context): string[] {
 /** A YAML value on one line: a JSON string is a valid double-quoted YAML scalar. */
 const yaml = (text: string) => JSON.stringify(text.replace(/\s+/g, ' ').trim())
 
+/** Where a page's text starts: an article's from its title, a landing page's own layout, an app's main region, or a preview's whole body. */
+export type MarkdownRoot = 'article' | 'landing' | 'main' | 'body'
+
+const roots: Record<MarkdownRoot, (element: ElementNode) => boolean> = {
+  article: (element) => element.attributes.has('data-docs-page'),
+  landing: (element) => element.attributes.has('data-docs-landing'),
+  main: (element) => element.name === 'main',
+  body: (element) => element.name === 'body',
+}
+
 /**
- * The Markdown of an article the site rendered: front matter with its title,
- * description and URL, then the article under `data-docs-page`, from its
- * title and summary to its last section. A page without an article renders
- * only its front matter.
+ * The Markdown twin of a page the site rendered: front matter with its title,
+ * description and URL, then the text under `root`. A page that shows no main
+ * heading, such as a block's preview, starts with its title as the heading
+ * and its description. `notes`, Markdown of their own, follow the heading,
+ * such as where a preview's source is documented. `demos` keeps the live
+ * examples and their controls' labels, for a preview, whose examples are what
+ * it shows. A page without that root renders only its front matter and notes.
  */
-export function articleMarkdown(html: string, info: ArticleInfo): string {
-  let page = findElement(parseHtml(html), (element) => element.attributes.has('data-docs-page'))
-  let body = page ? renderBlocks(page.children, { base: new URL(info.url) }) : []
+export function pageMarkdown(
+  html: string,
+  info: ArticleInfo,
+  root: MarkdownRoot,
+  { notes = [], demos = false }: { notes?: readonly string[] | undefined; demos?: boolean } = {},
+): string {
+  let found = findElement(parseHtml(html), roots[root])
+  let body = found ? renderBlocks(found.children, { base: new URL(info.url), demos }) : []
+  let titled = found !== undefined && findElement(found, (element) => element.name === 'h1') !== undefined
+  let heading =
+    !found || titled
+      ? []
+      : [`# ${escapeText(info.title.replace(/\s+/g, ' ').trim())}`, ...paragraphText(info.description)]
   let front = [
     '---',
     `title: ${yaml(info.title)}`,
@@ -377,5 +462,48 @@ export function articleMarkdown(html: string, info: ArticleInfo): string {
     `url: ${yaml(info.url)}`,
     '---',
   ]
-  return `${[front.join('\n'), ...body].join('\n\n')}\n`
+  // Notes follow the page's own main heading where it has one.
+  let at = heading.length > 0 ? 0 : body.findIndex((block) => block.startsWith('# ')) + 1
+  let blocks = [...heading, ...body.slice(0, at), ...notes, ...body.slice(at)]
+  return `${[front.join('\n'), ...blocks].join('\n\n')}\n`
+}
+
+/** Plain text as one paragraph, escaped as the page's own text is. */
+function paragraphText(text: string) {
+  let line = escapeLineStart(escapeText(text.replace(/\s+/g, ' ').trim()))
+  return line === '' ? [] : [line]
+}
+
+/**
+ * The Markdown of an article the site rendered: front matter with its title,
+ * description and URL, then the article under `data-docs-page`, from its
+ * title and summary to its last section. A page without an article renders
+ * only its front matter.
+ */
+export function articleMarkdown(html: string, info: ArticleInfo): string {
+  return pageMarkdown(html, info, 'article')
+}
+
+/**
+ * The Markdown file of an item's own files, as a Manual shows them: each at
+ * the path `remixcn add` writes it to with `remixcn init`'s defaults, with its
+ * relative imports, as a fence a reader copies whole.
+ */
+export function manualMarkdown(
+  item: { name: string; title: string; url: string },
+  files: ReadonlyArray<{ installsTo: string; code: string }>,
+): string {
+  let front = [
+    '---',
+    `title: ${yaml(`${item.title} files to copy`)}`,
+    `description: ${yaml(`The files remixcn add ${item.name} writes, ready to copy into a Remix 3 app by hand.`)}`,
+    `url: ${yaml(item.url)}`,
+    '---',
+  ]
+  let blocks = [
+    `# ${escapeText(item.title)} files to copy`,
+    `The files ${codeSpan(`remixcn add ${item.name}`)} writes for ${codeSpan(`@remixcn/${item.name}`)}, at the paths of ${codeSpan('remixcn init')}'s defaults, exactly as every component's Manual has them. Their code imports only ${codeSpan('remix/component')} and other installed files, by relative paths, so copy each to the path above it.`,
+    ...files.flatMap((file) => [codeSpan(file.installsTo), codeFence(file.code, fenceInfo(file.installsTo))]),
+  ]
+  return `${[front.join('\n'), ...blocks].join('\n\n')}\n`
 }

@@ -21,6 +21,7 @@ import {
   repositoryFile,
 } from './reference.ts'
 import type { ComponentReference, InstalledSource } from './reference.ts'
+import { manualHref } from './site.ts'
 import {
   A,
   Code,
@@ -538,7 +539,14 @@ function Installation(
                   writes them. Skip a file you copied for another component already: it's the same file.
                 </P>
                 {sources.map((file) => (
-                  <FileSource key={file.path} path={file.installsTo} code={file.code} />
+                  <FileSource
+                    key={file.path}
+                    path={file.installsTo}
+                    code={file.code}
+                    {...(file.item === reference.name
+                      ? {}
+                      : { shared: { item: file.item, href: manualHref(file.item) } })}
+                  />
                 ))}
                 <P>
                   If you put a file somewhere else, update the relative imports that reach it. Keep each file's license

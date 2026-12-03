@@ -9,11 +9,11 @@
 // a build of its own beside that one kept this setup past its three minutes on
 // CI's four cores (#328), and on a slow runner the shared build alone took
 // longer (#214). The site lane runs build:site's command itself.
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import * as http from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { Client } from '@modelcontextprotocol/client'
@@ -25,10 +25,13 @@ import { registryItemSchema, registrySchema } from 'shadcn/schema'
 
 import { buildSite } from '../apps/docs/build.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
-import { itemUrl, registryUrl } from '../apps/docs/app/install.ts'
+import { aiCrawlers } from '../apps/docs/app/catalog.ts'
+import { itemUrl, packageImports, registryUrl, rewriteOption, shadcnComponentsJson } from '../apps/docs/app/install.ts'
+import { mcpWalkthrough } from '../apps/docs/app/tools.ts'
 import { homepage as siteHomepage } from '../apps/docs/app/site.ts'
 import { defaultDirectories } from '../packages/cli/src/init.ts'
 import { configSchemaUrl, defaultRegistryUrl } from '../packages/cli/src/project.ts'
+import { startMcp } from './mcp-client.ts'
 import { createConsumerApp, packCli, runNode as runCli, typecheckApp } from './packed-cli.ts'
 import { runNode } from './run-node.ts'
 import { siteBuild } from './site-run.ts'
@@ -36,6 +39,26 @@ import { createStepLog } from './timed-steps.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const homepage = 'https://remixcn.com/'
+const shadcn = join(root, 'node_modules/shadcn/dist/index.js')
+
+/** A server render of Dialog from `from`, which a test writes into an app and runs there. */
+function dialogRender(from: string) {
+  return `import { renderToString } from 'remix/component/server'
+
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '${from}'
+
+process.stdout.write(
+  await renderToString(
+    <Dialog>
+      <DialogTrigger>Delete invoice</DialogTrigger>
+      <DialogContent>
+        <DialogTitle>Delete INV-2026-0001?</DialogTitle>
+      </DialogContent>
+    </Dialog>,
+  ),
+)
+`
+}
 
 interface SourceItem {
   name: string
@@ -342,7 +365,19 @@ describe('the Pages artifact', () => {
     assert.match(robots.headers.get('content-type') ?? '', /^text\/plain/)
     let text = await robots.text()
     assert.match(text, /^User-agent: \*\nAllow: \/\n/)
+    let groups = text
+      .split('\n\n')
+      .map((group) => group.trim().split('\n'))
+      .filter((lines) => lines[0]!.startsWith('User-agent: '))
+    for (let agent of ['*', ...aiCrawlers]) {
+      let group = groups.filter((lines) => lines[0] === `User-agent: ${agent}`)
+      assert.deepEqual(group, [[`User-agent: ${agent}`, 'Allow: /']], agent)
+    }
+    assert.equal(aiCrawlers.length, 8)
     assert.ok(text.includes(`Sitemap: ${homepage}sitemap.xml\n`), text)
+    let llms = /^# .*?(https:\/\/\S+\/llms\.txt)$/m.exec(text)?.[1]
+    assert.equal(llms, `${homepage}llms.txt`)
+    assert.equal((await fetch(local(llms!))).status, 200)
     let sitemap = await fetch(local(text.match(/^Sitemap: (\S+)$/m)![1]!))
     assert.equal(sitemap.status, 200)
     assert.match(sitemap.headers.get('content-type') ?? '', /^application\/xml/)
@@ -362,6 +397,163 @@ describe('the Pages artifact', () => {
       assert.match(response.headers.get('content-type') ?? '', type, url)
     }
   })
+
+  it('serves llms.txt, llms-full.txt and the Markdown twins with their types, and links each twin from its page', async () => {
+    let text = async (path: string, type: RegExp) => {
+      let response = await fetch(`${origin}${path}`)
+      assert.equal(response.status, 200, path)
+      assert.match(response.headers.get('content-type') ?? '', type, path)
+      return response.text()
+    }
+    let llms = await text('llms.txt', /^text\/plain/)
+    assert.ok(llms.startsWith('# RemixCN\n'))
+    assert.ok(llms.includes(`(${homepage}llms-full.txt)`))
+    let full = await text('llms-full.txt', /^text\/plain/)
+    assert.ok(full.includes(`\nurl: "${homepage}docs/components/dialog/"\n`))
+
+    for (let [page, twin] of [
+      ['', 'index.md'],
+      ['docs/', 'docs/index.md'],
+      ['docs/components/dialog/', 'docs/components/dialog.md'],
+      ['docs/ai-elements/chat/', 'docs/ai-elements/chat.md'],
+      ['blocks/login/', 'blocks/login.md'],
+      ['blocks/view/login-01/', 'blocks/view/login-01.md'],
+      ['docs/missing/', '404.md'],
+    ]) {
+      let html = await (await fetch(`${origin}${page}`)).text()
+      assert.ok(html.includes(`<link rel="alternate" type="text/markdown" href="/${twin}"`), `${page} links ${twin}`)
+      let markdown = await text(twin, /^text\/markdown/)
+      assert.ok(markdown.startsWith('---\ntitle: '), twin)
+      assert.ok(llms.includes(`(${homepage}${twin})`) === (twin !== '404.md'), `llms.txt and ${twin}`)
+    }
+    assert.equal(await text('docs.md', /^text\/markdown/), await text('docs/index.md', /^text\/markdown/))
+  })
+
+  it(
+    "follows Dialog's Markdown Manual in a clean app: its own files, and each file another item ships from that item's files to copy",
+    { timeout: 120_000 },
+    async () => {
+      /** The files a Markdown file shows to copy, by path: a code span with the path, then a fence titled with it. */
+      let filesIn = (markdown: string) =>
+        new Map(
+          [...markdown.matchAll(/^`([^`\n]+)`\n\n(`{3,})[^\n]* title="\1"\n([\s\S]*?)\n\2$/gm)].map(
+            (match) => [match[1]!, `${match[3]!}\n`] as const,
+          ),
+        )
+      let markdown = await (await fetch(`${origin}docs/components/dialog.md`)).text()
+      let manual = markdown.slice(
+        markdown.indexOf('\n### Manual\n'),
+        markdown.indexOf('\n## ', markdown.indexOf('\n### Manual\n')),
+      )
+      assert.ok(manual.includes('by relative paths'), manual.slice(0, 400))
+      let files = filesIn(manual)
+      for (let [, path, url] of manual.matchAll(/^`([^`\n]+)`: copy it from \[[^\]]*\]\(([^)\s]+)\)/gm)) {
+        let response = await fetch(local(url!))
+        assert.equal(response.status, 200, url)
+        assert.match(response.headers.get('content-type') ?? '', /^text\/markdown/, url)
+        let code = filesIn(await response.text()).get(path!)
+        assert.ok(code, `${url} holds ${path}`)
+        files.set(path!, code)
+      }
+      assert.ok(
+        files.has('app/ui/public/components/ui/dialog.tsx') && files.has('app/ui/public/components/ui/button.tsx'),
+      )
+      assert.ok(files.has('app/ui/public/lib/remixcn/LICENSE') && files.has('app/ui/public/lib/theme.css'))
+
+      let app = join(scratch, 'markdown-manual')
+      cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })
+      symlinkSync(join(root, 'node_modules'), join(app, 'node_modules'), 'dir')
+      for (let [path, code] of files) {
+        assert.ok(!code.includes("'#remixcn/"), `${path} imports by relative paths`)
+        mkdirSync(dirname(join(app, path)), { recursive: true })
+        writeFileSync(join(app, path), code)
+      }
+      writeFileSync(join(app, 'app/render.tsx'), dialogRender('./ui/public/components/ui/dialog.tsx'))
+      let typecheck = typecheckApp(app)
+      assert.equal(typecheck.status, 0, typecheck.stdout + typecheck.stderr)
+      let rendered = await runCli(['--import', 'remix/node-tsx', 'app/render.tsx'], app)
+      assert.equal(rendered.status, 0, rendered.stderr)
+      assert.match(rendered.stdout, /<dialog\b[^>]*>[\s\S]*Delete INV-2026-0001\?/)
+    },
+  )
+
+  it(
+    "follows the MCP guide in two clean apps: finds Dialog, gets its add command and runs it, with remixcn's server and with shadcn's",
+    { timeout: 240_000 },
+    async () => {
+      let packing = join(scratch, 'mcp-cli')
+      mkdirSync(packing)
+      let { bin } = packCli(packing)
+
+      // RemixCN's server, in an app remixcn init set up with the registry URL components.json names.
+      let app = createConsumerApp(join(scratch, 'mcp-remixcn'), `${origin}r/`)
+      let init = await runCli([bin, 'init', '--cwd', app], app)
+      assert.equal(init.status, 0, init.stdout + init.stderr)
+      let client = new Client(
+        { name: 'remixcn-guide-test', version: '1.0.0' },
+        { versionNegotiation: { mode: 'auto' } },
+      )
+      await client.connect(
+        new StdioClientTransport({ command: process.execPath, args: [bin, 'mcp'], cwd: app, stderr: 'pipe' }),
+      )
+      let command = ''
+      try {
+        let call = async ({ name, arguments: args }: { name: string; arguments: Record<string, unknown> }) => {
+          let result = await client.callTool({ name, arguments: args })
+          assert.equal(result.isError, false, JSON.stringify(result))
+          return (result.content as Array<{ text: string }>)[0]!.text
+        }
+        assert.match(await call(mcpWalkthrough.search), /- dialog \(registry:ui\) - A native dialog/)
+        assert.match(await call(mcpWalkthrough.view), /export function Dialog\(/)
+        command = await call(mcpWalkthrough.add)
+      } finally {
+        await client.close()
+      }
+      assert.equal(command, mcpWalkthrough.commands.remixcn)
+      let added = await runCli([bin, ...command.replace(/^npx remixcn /, '').split(' '), '--cwd', app], app)
+      assert.equal(added.status, 0, added.stdout + added.stderr)
+      writeFileSync(join(app, 'app/render.tsx'), dialogRender('./ui/public/components/ui/dialog.tsx'))
+      let typecheck = typecheckApp(app)
+      assert.equal(typecheck.status, 0, typecheck.stdout + typecheck.stderr)
+      let rendered = await runCli(['--import', 'remix/node-tsx', 'app/render.tsx'], app)
+      assert.equal(rendered.status, 0, rendered.stderr)
+      assert.match(rendered.stdout, /<dialog\b[^>]*>[\s\S]*Delete INV-2026-0001\?/)
+
+      // shadcn's server and CLI, in an app with the Installation guide's shadcn settings, naming the preview as @remixcn.
+      let other = createConsumerApp(join(scratch, 'mcp-shadcn'), `${origin}r/`)
+      let { registries: _registries, ...settings } = shadcnComponentsJson
+      writeFileSync(
+        join(other, 'components.json'),
+        JSON.stringify({ ...settings, registries: { '@remixcn': `${origin}r/{name}.json` } }, null, 2),
+      )
+      let pkg = JSON.parse(readFileSync(join(other, 'package.json'), 'utf8'))
+      writeFileSync(join(other, 'package.json'), JSON.stringify({ ...pkg, imports: packageImports }, null, 2))
+      let tsconfig = JSON.parse(readFileSync(join(other, 'tsconfig.json'), 'utf8'))
+      delete tsconfig.compilerOptions[rewriteOption]
+      writeFileSync(join(other, 'tsconfig.json'), JSON.stringify(tsconfig, null, 2))
+      assert.equal(shadcnComponentsJson.registries['@remixcn'], `${homepage}r/{name}.json`)
+
+      let mcp = startMcp(shadcn, other)
+      let shadcnCommand = ''
+      try {
+        await mcp.initialize()
+        assert.match(await mcp.callTool(mcpWalkthrough.search.name, mcpWalkthrough.search.arguments), /dialog/)
+        shadcnCommand = await mcp.callTool(mcpWalkthrough.add.name, mcpWalkthrough.add.arguments)
+      } finally {
+        mcp.close()
+      }
+      assert.ok(shadcnCommand.includes(mcpWalkthrough.commands.shadcn), shadcnCommand)
+      let args = mcpWalkthrough.commands.shadcn.replace(/^npx shadcn@latest /, '').split(' ')
+      let installed = await runCli([shadcn, ...args, '--yes'], other)
+      assert.equal(installed.status, 0, installed.stdout + installed.stderr)
+      writeFileSync(join(other, 'app/render.tsx'), dialogRender('#remixcn/ui/dialog.tsx'))
+      let checked = typecheckApp(other)
+      assert.equal(checked.status, 0, checked.stdout + checked.stderr)
+      let shown = await runCli(['--import', 'remix/node-tsx', 'app/render.tsx'], other)
+      assert.equal(shown.status, 0, shown.stderr)
+      assert.match(shown.stdout, /<dialog\b[^>]*>[\s\S]*Delete INV-2026-0001\?/)
+    },
+  )
 
   it(
     'installs from the local preview with the packed executable and lists it over MCP, through the registry URL components.json names',

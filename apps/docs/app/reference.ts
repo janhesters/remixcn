@@ -172,6 +172,25 @@ export function installNames(name: string, snippet: string): string[] {
   return [name, ...new Set(extra)]
 }
 
+/** The items whose own files a Manual may show: every item but the blocks, which no Manual lists. */
+export const manualItems: ReadonlyArray<{ name: string; title: string }> = registry.items
+  .filter((item) => item.type !== 'registry:block')
+  .map((item) => ({ name: item.name, title: item.title ?? item.name }))
+
+/**
+ * An item's own files, as every Manual that lists them shows them: where
+ * `remixcn add` writes them with `remixcn init`'s defaults, with relative
+ * imports. Where a file lands doesn't depend on the item that asks for it.
+ */
+export function manualSources(name: string): InstalledSource[] {
+  return installedSources([name]).filter((file) => file.item === name)
+}
+
+/** The registry payload of an item, such as https://remixcn.com/r/styles.json. */
+export function payloadUrl(name: string): string {
+  return new URL(`r/${name}.json`, homepage).href
+}
+
 /** Everything a component page shows about the entry `name`. Throws for an entry that doesn't ship. */
 export function componentReference(name: string): ComponentReference {
   let pattern = catalog.patterns.find((candidate) => candidate.name === name)
@@ -198,7 +217,7 @@ export function componentReference(name: string): ComponentReference {
     ...(entry.exampleTarget && { exampleTarget: entry.exampleTarget }),
     dependencies: (item.registryDependencies ?? []).map((dependency) => dependency.replace(/^@remixcn\//, '')),
     files,
-    payload: new URL(`r/${name}.json`, homepage).href,
+    payload: payloadUrl(name),
     notes: `docs/components/${sharedNotes[name] ?? name}.md`,
     upstream: {
       source: entry.source,
