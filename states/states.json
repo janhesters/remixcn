@@ -1,0 +1,2636 @@
+{
+ "started": "2026-12-03T00:16:46.067Z",
+ "finished": "2026-12-03T00:32:07.070Z",
+ "browser": "chromium 156.0.8078.4",
+ "remixBase": "http://localhost:4917/",
+ "results": [
+  {
+   "component": "calendar",
+   "example": "demo: a day picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-demo-a-day-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-demo-a-day-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "demo: a day picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-demo-a-day-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-demo-a-day-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "demo: a day picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-demo-a-day-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-demo-a-day-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "demo: a day picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-demo-a-day-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-demo-a-day-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "demo: keyboard focus",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-demo-keyboard-focus-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "stops": [
+      "button Go to the Previous Month",
+      "select Choose the Month",
+      "select Choose the Year",
+      "button Today, Thursday, December 3rd, 2026, selected"
+     ],
+     "focus": "button Today, Thursday, December 3rd, 2026, selected"
+    }
+   },
+   "remixcn": {
+    "file": "calendar-demo-keyboard-focus-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "stops": [
+      "button Previous month",
+      "button Next month",
+      "select Month",
+      "select Year",
+      "button Thursday, December 3, 2026"
+     ],
+     "focus": "button Thursday, December 3, 2026"
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "demo: keyboard focus",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-demo-keyboard-focus-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "stops": [
+      "button Go to the Previous Month",
+      "select Choose the Month",
+      "select Choose the Year",
+      "button Today, Thursday, December 3rd, 2026, selected"
+     ],
+     "focus": "button Today, Thursday, December 3rd, 2026, selected"
+    }
+   },
+   "remixcn": {
+    "file": "calendar-demo-keyboard-focus-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "stops": [
+      "button Previous month",
+      "button Next month",
+      "select Month",
+      "select Year",
+      "button Thursday, December 3, 2026"
+     ],
+     "focus": "button Thursday, December 3, 2026"
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "demo: keyboard focus",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-demo-keyboard-focus-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "stops": [
+      "button Go to the Previous Month",
+      "select Choose the Month",
+      "select Choose the Year",
+      "button Today, Thursday, December 3rd, 2026, selected"
+     ],
+     "focus": "button Today, Thursday, December 3rd, 2026, selected"
+    }
+   },
+   "remixcn": {
+    "file": "calendar-demo-keyboard-focus-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "stops": [
+      "button Previous month",
+      "button Next month",
+      "select Month",
+      "select Year",
+      "button Thursday, December 3, 2026"
+     ],
+     "focus": "button Thursday, December 3, 2026"
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "demo: keyboard focus",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-demo-keyboard-focus-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "stops": [
+      "button Go to the Previous Month",
+      "select Choose the Month",
+      "select Choose the Year",
+      "button Today, Thursday, December 3rd, 2026, selected"
+     ],
+     "focus": "button Today, Thursday, December 3rd, 2026, selected"
+    }
+   },
+   "remixcn": {
+    "file": "calendar-demo-keyboard-focus-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "stops": [
+      "button Previous month",
+      "button Next month",
+      "select Month",
+      "select Year",
+      "button Thursday, December 3, 2026"
+     ],
+     "focus": "button Thursday, December 3, 2026"
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "range: two clicks",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-range-two-clicks-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "pickedAfterFirst": 43,
+     "pickedAfterSecond": 7
+    }
+   },
+   "remixcn": {
+    "file": "calendar-range-two-clicks-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "pickedAfterFirst": 43,
+     "pickedAfterSecond": 7
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "range: two clicks",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-range-two-clicks-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "pickedAfterFirst": 43,
+     "pickedAfterSecond": 7
+    }
+   },
+   "remixcn": {
+    "file": "calendar-range-two-clicks-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "pickedAfterFirst": 43,
+     "pickedAfterSecond": 7
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "range: two clicks",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-range-two-clicks-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "pickedAfterFirst": 43,
+     "pickedAfterSecond": 7
+    }
+   },
+   "remixcn": {
+    "file": "calendar-range-two-clicks-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "pickedAfterFirst": 43,
+     "pickedAfterSecond": 7
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "range: two clicks",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-range-two-clicks-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "pickedAfterFirst": 43,
+     "pickedAfterSecond": 7
+    }
+   },
+   "remixcn": {
+    "file": "calendar-range-two-clicks-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "pickedAfterFirst": 43,
+     "pickedAfterSecond": 7
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "month and year selector: January picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-month-and-year-selector-january-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "month": "Jan",
+     "firstDay": "28"
+    }
+   },
+   "remixcn": {
+    "file": "calendar-month-and-year-selector-january-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "month": "Jan",
+     "firstDay": "28"
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "month and year selector: January picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-month-and-year-selector-january-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "month": "Jan",
+     "firstDay": "28"
+    }
+   },
+   "remixcn": {
+    "file": "calendar-month-and-year-selector-january-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "month": "Jan",
+     "firstDay": "28"
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "month and year selector: January picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-month-and-year-selector-january-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "month": "Jan",
+     "firstDay": "28"
+    }
+   },
+   "remixcn": {
+    "file": "calendar-month-and-year-selector-january-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "month": "Jan",
+     "firstDay": "28"
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "month and year selector: January picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-month-and-year-selector-january-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "month": "Jan",
+     "firstDay": "28"
+    }
+   },
+   "remixcn": {
+    "file": "calendar-month-and-year-selector-january-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "month": "Jan",
+     "firstDay": "28"
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "presets: in 2 weeks",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-presets-in-2-weeks-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "17"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-presets-in-2-weeks-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "17"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "presets: in 2 weeks",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-presets-in-2-weeks-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "17"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-presets-in-2-weeks-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "17"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "presets: in 2 weeks",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-presets-in-2-weeks-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "17"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-presets-in-2-weeks-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "17"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "presets: in 2 weeks",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-presets-in-2-weeks-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "17"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-presets-in-2-weeks-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "17"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "date and time: a day picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-date-and-time-a-day-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "15"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-date-and-time-a-day-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "15"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "date and time: a day picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-date-and-time-a-day-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "15"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-date-and-time-a-day-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "15"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "date and time: a day picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-date-and-time-a-day-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "15"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-date-and-time-a-day-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "15"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "date and time: a day picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-date-and-time-a-day-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "15"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-date-and-time-a-day-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "15"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "custom days: a day picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-custom-days-a-day-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "8$100",
+      "9$100",
+      "10$100"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-custom-days-a-day-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "8 $100",
+      "9 $100",
+      "10 $100"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "custom days: a day picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-custom-days-a-day-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "8$100",
+      "9$100",
+      "10$100"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-custom-days-a-day-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "8 $100",
+      "9 $100",
+      "10 $100"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "custom days: a day picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-custom-days-a-day-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "8$100",
+      "9$100",
+      "10$100"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-custom-days-a-day-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "8 $100",
+      "9 $100",
+      "10 $100"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "custom days: a day picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-custom-days-a-day-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "8$100",
+      "9$100",
+      "10$100"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-custom-days-a-day-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "8 $100",
+      "9 $100",
+      "10 $100"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "week numbers: a day picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-week-numbers-a-day-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "8"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-week-numbers-a-day-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "8"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "week numbers: a day picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-week-numbers-a-day-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "8"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-week-numbers-a-day-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "8"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "week numbers: a day picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-week-numbers-a-day-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "8"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-week-numbers-a-day-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "8"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "week numbers: a day picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-week-numbers-a-day-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "8"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-week-numbers-a-day-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "8"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "rtl: a day picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-rtl-a-day-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-rtl-a-day-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "rtl: a day picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-rtl-a-day-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-rtl-a-day-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "rtl: a day picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "calendar-rtl-a-day-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-rtl-a-day-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   }
+  },
+  {
+   "component": "calendar",
+   "example": "rtl: a day picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "calendar-rtl-a-day-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/calendar",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "calendar-rtl-a-day-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/calendar/",
+    "recorded": {
+     "picked": [
+      "10"
+     ]
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "demo: open",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-demo-open-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 534,
+      "y": 236,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-demo-open-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 534,
+      "y": 238,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "demo: open",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-demo-open-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 534,
+      "y": 236,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-demo-open-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 534,
+      "y": 238,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "demo: open",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-demo-open-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 89,
+      "y": 236,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-demo-open-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 89,
+      "y": 238,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "demo: open",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-demo-open-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 89,
+      "y": 236,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-demo-open-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 89,
+      "y": 238,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "demo: a day picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-demo-a-day-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "true",
+     "focus": "div December 2026SuMoTuWeThFrSa293012345678910111213141516171819",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-demo-a-day-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "December 10, 2026",
+     "expanded": "true",
+     "focus": "button Thursday, December 10, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "demo: a day picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-demo-a-day-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "true",
+     "focus": "div December 2026SuMoTuWeThFrSa293012345678910111213141516171819",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-demo-a-day-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "December 10, 2026",
+     "expanded": "true",
+     "focus": "button Thursday, December 10, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "demo: a day picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-demo-a-day-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "true",
+     "focus": "div December 2026SuMoTuWeThFrSa293012345678910111213141516171819",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-demo-a-day-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "December 10, 2026",
+     "expanded": "true",
+     "focus": "button Thursday, December 10, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "demo: a day picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-demo-a-day-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "true",
+     "focus": "div December 2026SuMoTuWeThFrSa293012345678910111213141516171819",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-demo-a-day-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "December 10, 2026",
+     "expanded": "true",
+     "focus": "button Thursday, December 10, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "basic: open",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-basic-open-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 552,
+      "y": 250,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-basic-open-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 552,
+      "y": 254,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "basic: open",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-basic-open-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 552,
+      "y": 250,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-basic-open-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 552,
+      "y": 254,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "basic: open",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-basic-open-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 107,
+      "y": 249,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-basic-open-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 107,
+      "y": 253,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "basic: open",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-basic-open-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 107,
+      "y": 249,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-basic-open-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Pick a date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 107,
+      "y": 253,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "basic: a day picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-basic-a-day-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "false",
+     "focus": "div December 2026SuMoTuWeThFrSa293012345678910111213141516171819",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-basic-a-day-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "December 10, 2026",
+     "expanded": "true",
+     "focus": "button Thursday, December 10, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "basic: a day picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-basic-a-day-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "false",
+     "focus": "div December 2026SuMoTuWeThFrSa293012345678910111213141516171819",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-basic-a-day-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "December 10, 2026",
+     "expanded": "true",
+     "focus": "button Thursday, December 10, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "basic: a day picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-basic-a-day-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "false",
+     "focus": "div December 2026SuMoTuWeThFrSa293012345678910111213141516171819",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-basic-a-day-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "December 10, 2026",
+     "expanded": "true",
+     "focus": "button Thursday, December 10, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "basic: a day picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-basic-a-day-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "false",
+     "focus": "div December 2026SuMoTuWeThFrSa293012345678910111213141516171819",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-basic-a-day-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "December 10, 2026",
+     "expanded": "true",
+     "focus": "button Thursday, December 10, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "range: open",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-range-open-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Jan 20, 2026 - Feb 09, 2026",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 520,
+      "y": 250,
+      "w": 424,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-range-open-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Jan 20 – Feb 9, 2026",
+     "expanded": "true",
+     "focus": "button Tuesday, January 20, 2026",
+     "popup": {
+      "x": 520,
+      "y": 254,
+      "w": 426,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "range: open",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-range-open-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Jan 20, 2026 - Feb 09, 2026",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 520,
+      "y": 250,
+      "w": 424,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-range-open-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Jan 20 – Feb 9, 2026",
+     "expanded": "true",
+     "focus": "button Tuesday, January 20, 2026",
+     "popup": {
+      "x": 520,
+      "y": 254,
+      "w": 426,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "range: open",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-range-open-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Jan 20, 2026 - Feb 09, 2026",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 75,
+      "y": 250,
+      "w": 212,
+      "h": 481
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-range-open-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Jan 20 – Feb 9, 2026",
+     "expanded": "true",
+     "focus": "button Tuesday, January 20, 2026",
+     "popup": {
+      "x": 75,
+      "y": 254,
+      "w": 214,
+      "h": 483
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "range: open",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-range-open-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Jan 20, 2026 - Feb 09, 2026",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 75,
+      "y": 250,
+      "w": 212,
+      "h": 481
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-range-open-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Jan 20 – Feb 9, 2026",
+     "expanded": "true",
+     "focus": "button Tuesday, January 20, 2026",
+     "popup": {
+      "x": 75,
+      "y": 254,
+      "w": 214,
+      "h": 483
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "range: two days picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-range-two-days-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Jan 08, 2026 - Jan 12, 2026",
+     "expanded": "false",
+     "focus": "div January 2026SuMoTuWeThFrSa2829303112345678910111213141516171",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-range-two-days-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Jan 8 – 12, 2026",
+     "expanded": "true",
+     "focus": "button Monday, January 12, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "range: two days picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-range-two-days-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Jan 08, 2026 - Jan 12, 2026",
+     "expanded": "false",
+     "focus": "div January 2026SuMoTuWeThFrSa2829303112345678910111213141516171",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-range-two-days-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Jan 8 – 12, 2026",
+     "expanded": "true",
+     "focus": "button Monday, January 12, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "range: two days picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-range-two-days-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Jan 08, 2026 - Jan 12, 2026",
+     "expanded": "false",
+     "focus": "div January 2026SuMoTuWeThFrSa2829303112345678910111213141516171",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-range-two-days-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Jan 8 – 12, 2026",
+     "expanded": "true",
+     "focus": "button Monday, January 12, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "range: two days picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-range-two-days-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Jan 08, 2026 - Jan 12, 2026",
+     "expanded": "false",
+     "focus": "div January 2026SuMoTuWeThFrSa2829303112345678910111213141516171",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-range-two-days-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Jan 8 – 12, 2026",
+     "expanded": "true",
+     "focus": "button Monday, January 12, 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "date of birth: open",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-date-of-birth-open-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 552,
+      "y": 249,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-date-of-birth-open-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 552,
+      "y": 253,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "date of birth: open",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-date-of-birth-open-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 552,
+      "y": 249,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-date-of-birth-open-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 552,
+      "y": 253,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "date of birth: open",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-date-of-birth-open-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 107,
+      "y": 250,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-date-of-birth-open-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 107,
+      "y": 253,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "date of birth: open",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-date-of-birth-open-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 107,
+      "y": 250,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-date-of-birth-open-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 107,
+      "y": 253,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "date of birth: a day picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-date-of-birth-a-day-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "12/10/2026",
+     "expanded": "false",
+     "focus": "button 12/10/2026",
+     "popupOpen": false
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-date-of-birth-a-day-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Dec 10, 2026",
+     "expanded": "false",
+     "focus": "button Dec 10, 2026",
+     "popupOpen": false
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "date of birth: a day picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-date-of-birth-a-day-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "12/10/2026",
+     "expanded": "false",
+     "focus": "button 12/10/2026",
+     "popupOpen": false
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-date-of-birth-a-day-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Dec 10, 2026",
+     "expanded": "false",
+     "focus": "button Dec 10, 2026",
+     "popupOpen": false
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "date of birth: a day picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-date-of-birth-a-day-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "12/10/2026",
+     "expanded": "false",
+     "focus": "button 12/10/2026",
+     "popupOpen": false
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-date-of-birth-a-day-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Dec 10, 2026",
+     "expanded": "false",
+     "focus": "button Dec 10, 2026",
+     "popupOpen": false
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "date of birth: a day picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-date-of-birth-a-day-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "12/10/2026",
+     "expanded": "false",
+     "focus": "button 12/10/2026",
+     "popupOpen": false
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-date-of-birth-a-day-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Dec 10, 2026",
+     "expanded": "false",
+     "focus": "button Dec 10, 2026",
+     "popupOpen": false
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "time: open",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-time-open-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 480,
+      "y": 249,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-time-open-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 480,
+      "y": 254,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "time: open",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-time-open-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 480,
+      "y": 249,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-time-open-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 480,
+      "y": 254,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "time: open",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-time-open-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 65,
+      "y": 250,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-time-open-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 41,
+      "y": 254,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "time: open",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-time-open-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "false",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 65,
+      "y": 250,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-time-open-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Select date",
+     "expanded": "true",
+     "focus": "button Thursday, December 3, 2026",
+     "popup": {
+      "x": 41,
+      "y": 254,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "time: a day picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-time-a-day-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "false",
+     "focus": "button December 10th, 2026",
+     "popupOpen": false
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-time-a-day-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Dec 10, 2026",
+     "expanded": "false",
+     "focus": "button Dec 10, 2026",
+     "popupOpen": false
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "time: a day picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-time-a-day-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "false",
+     "focus": "button December 10th, 2026",
+     "popupOpen": false
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-time-a-day-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Dec 10, 2026",
+     "expanded": "false",
+     "focus": "button Dec 10, 2026",
+     "popupOpen": false
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "time: a day picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-time-a-day-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "false",
+     "focus": "button December 10th, 2026",
+     "popupOpen": false
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-time-a-day-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Dec 10, 2026",
+     "expanded": "false",
+     "focus": "button Dec 10, 2026",
+     "popupOpen": false
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "time: a day picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-time-a-day-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "December 10th, 2026",
+     "expanded": "false",
+     "focus": "button December 10th, 2026",
+     "popupOpen": false
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-time-a-day-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "Dec 10, 2026",
+     "expanded": "false",
+     "focus": "button Dec 10, 2026",
+     "popupOpen": false
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "rtl: open",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-rtl-open-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "اختر تاريخًا",
+     "expanded": "true",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 534,
+      "y": 367,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-rtl-open-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "اختر تاريخًا",
+     "expanded": "true",
+     "focus": "button الخميس، 3 ديسمبر 2026",
+     "popup": {
+      "x": 532,
+      "y": 238,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "rtl: open",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-rtl-open-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "اختر تاريخًا",
+     "expanded": "true",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 534,
+      "y": 367,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-rtl-open-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "اختر تاريخًا",
+     "expanded": "true",
+     "focus": "button الخميس، 3 ديسمبر 2026",
+     "popup": {
+      "x": 532,
+      "y": 238,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "rtl: open",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-rtl-open-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "اختر تاريخًا",
+     "expanded": "true",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 89,
+      "y": 443,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-rtl-open-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "اختر تاريخًا",
+     "expanded": "true",
+     "focus": "button الخميس، 3 ديسمبر 2026",
+     "popup": {
+      "x": 87,
+      "y": 238,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "rtl: open",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-rtl-open-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "اختر تاريخًا",
+     "expanded": "true",
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 89,
+      "y": 443,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-rtl-open-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "اختر تاريخًا",
+     "expanded": "true",
+     "focus": "button الخميس، 3 ديسمبر 2026",
+     "popup": {
+      "x": 87,
+      "y": 238,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "rtl: a day picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-rtl-a-day-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "ديسمبر 10, 2026",
+     "expanded": "true",
+     "focus": "div ديسمبر 2026أحداثنينثلاثاءأربعاءخميسجمعةسبت293012345678910111",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-rtl-a-day-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "10 ديسمبر 2026",
+     "expanded": "true",
+     "focus": "button الخميس، 10 ديسمبر 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "rtl: a day picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-rtl-a-day-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "ديسمبر 10, 2026",
+     "expanded": "true",
+     "focus": "div ديسمبر 2026أحداثنينثلاثاءأربعاءخميسجمعةسبت293012345678910111",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-rtl-a-day-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "10 ديسمبر 2026",
+     "expanded": "true",
+     "focus": "button الخميس، 10 ديسمبر 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "rtl: a day picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-rtl-a-day-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "ديسمبر 10, 2026",
+     "expanded": "true",
+     "focus": "div ديسمبر 2026أحداثنينثلاثاءأربعاءخميسجمعةسبت293012345678910111",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-rtl-a-day-picked-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "10 ديسمبر 2026",
+     "expanded": "true",
+     "focus": "button الخميس، 10 ديسمبر 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "rtl: a day picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-rtl-a-day-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "trigger": "ديسمبر 10, 2026",
+     "expanded": "true",
+     "focus": "div ديسمبر 2026أحداثنينثلاثاءأربعاءخميسجمعةسبت293012345678910111",
+     "popupOpen": true
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-rtl-a-day-picked-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "trigger": "10 ديسمبر 2026",
+     "expanded": "true",
+     "focus": "button الخميس، 10 ديسمبر 2026",
+     "popupOpen": true
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "input: arrow down",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-input-arrow-down-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 528,
+      "y": 251,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-input-arrow-down-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "focus": "button Sunday, June 1, 2025",
+     "popup": {
+      "x": 525,
+      "y": 238,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "input: arrow down",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-input-arrow-down-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 528,
+      "y": 251,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-input-arrow-down-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "focus": "button Sunday, June 1, 2025",
+     "popup": {
+      "x": 525,
+      "y": 238,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "input: arrow down",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "date-picker-input-arrow-down-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 83,
+      "y": 251,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-input-arrow-down-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "focus": "button Sunday, June 1, 2025",
+     "popup": {
+      "x": 80,
+      "y": 237,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "date-picker",
+   "example": "input: arrow down",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "date-picker-input-arrow-down-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+    "recorded": {
+     "focus": "button Go to the Previous Month",
+     "popup": {
+      "x": 83,
+      "y": 251,
+      "w": 212,
+      "h": 258
+     }
+    }
+   },
+   "remixcn": {
+    "file": "date-picker-input-arrow-down-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/date-picker/",
+    "recorded": {
+     "focus": "button Sunday, June 1, 2025",
+     "popup": {
+      "x": 80,
+      "y": 237,
+      "w": 214,
+      "h": 260
+     }
+    }
+   }
+  },
+  {
+   "component": "direction",
+   "example": "demo: signed in",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "direction-demo-signed-in-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/direction",
+    "recorded": {
+     "statuses": [],
+     "passwordInPageText": false,
+     "requestsWithPassword": 0,
+     "urlChanged": false
+    }
+   },
+   "remixcn": {
+    "file": "direction-demo-signed-in-desktop-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/direction/",
+    "recorded": {
+     "statuses": [
+      "هذا مثال، فلم يُرسَل شيء."
+     ],
+     "passwordInPageText": false,
+     "requestsWithPassword": 0,
+     "urlChanged": false
+    }
+   }
+  },
+  {
+   "component": "direction",
+   "example": "demo: signed in",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "direction-demo-signed-in-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/direction",
+    "recorded": {
+     "statuses": [],
+     "passwordInPageText": false,
+     "requestsWithPassword": 0,
+     "urlChanged": false
+    }
+   },
+   "remixcn": {
+    "file": "direction-demo-signed-in-desktop-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/direction/",
+    "recorded": {
+     "statuses": [
+      "هذا مثال، فلم يُرسَل شيء."
+     ],
+     "passwordInPageText": false,
+     "requestsWithPassword": 0,
+     "urlChanged": false
+    }
+   }
+  },
+  {
+   "component": "direction",
+   "example": "demo: signed in",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "direction-demo-signed-in-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/direction",
+    "recorded": {
+     "statuses": [],
+     "passwordInPageText": false,
+     "requestsWithPassword": 0,
+     "urlChanged": false
+    }
+   },
+   "remixcn": {
+    "file": "direction-demo-signed-in-mobile-light-remixcn.png",
+    "url": "http://localhost:4917/docs/components/direction/",
+    "recorded": {
+     "statuses": [
+      "هذا مثال، فلم يُرسَل شيء."
+     ],
+     "passwordInPageText": false,
+     "requestsWithPassword": 0,
+     "urlChanged": false
+    }
+   }
+  },
+  {
+   "component": "direction",
+   "example": "demo: signed in",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "direction-demo-signed-in-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/direction",
+    "recorded": {
+     "statuses": [],
+     "passwordInPageText": false,
+     "requestsWithPassword": 0,
+     "urlChanged": false
+    }
+   },
+   "remixcn": {
+    "file": "direction-demo-signed-in-mobile-dark-remixcn.png",
+    "url": "http://localhost:4917/docs/components/direction/",
+    "recorded": {
+     "statuses": [
+      "هذا مثال، فلم يُرسَل شيء."
+     ],
+     "passwordInPageText": false,
+     "requestsWithPassword": 0,
+     "urlChanged": false
+    }
+   }
+  }
+ ]
+}

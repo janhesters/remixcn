@@ -1,6 +1,6 @@
 # Measured differences
 
-Run: 2026-12-02T17:49:11.153Z to 2026-12-02T17:59:50.912Z, chromium 156.0.8078.4, RemixCN at http://localhost:4441/. Desktop 1280×800. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.
+Run: 2026-12-03T00:16:44.364Z to 2026-12-03T00:28:37.228Z, chromium 156.0.8078.4, RemixCN at http://localhost:4917/. Desktop 1280×800. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.
 
 ## calendar: demo (lead) (light)
 
@@ -80,7 +80,7 @@ Structure (count of each tag, role and data-slot):
 
 ARIA, roles and state only on shadcn: `nav aria-label=…`, `span aria-live=polite`, `span role=status`, `table aria-multiselectable=false`, `th aria-label=…`. Only on RemixCN: `button aria-current=date`, `svg aria-hidden=true`, `tbody role=rowgroup`, `tr role=row`.
 
-Tab order. shadcn: `button Go to the Previous Month` → `select Choose the Month` → `select Choose the Year` → `button Today, Wednesday, December 2nd, 2026, se`. RemixCN: `button Previous month` → `button Next month` → `select Month` → `select Year` → `button Wednesday, December 2, 2026`.
+Tab order. shadcn: `button Go to the Previous Month` → `select Choose the Month` → `select Choose the Year` → `button Today, Thursday, December 3rd, 2026, sel`. RemixCN: `button Previous month` → `button Next month` → `select Month` → `select Year` → `button Thursday, December 3, 2026`.
 
 ## calendar: demo (lead) (dark)
 
@@ -198,7 +198,7 @@ Structure (count of each tag, role and data-slot):
 
 ARIA, roles and state only on shadcn: `nav aria-label=…`, `span role=status`, `table aria-multiselectable=false`, `th aria-label=…`. Only on RemixCN: `button aria-current=date`, `svg aria-hidden=true`, `tbody role=rowgroup`, `tr role=row`.
 
-Tab order. shadcn: `button Go to the Previous Month` → `button Go to the Next Month` → `button Today, Wednesday, December 2nd, 2026`. RemixCN: `button Previous month` → `button Next month` → `button Wednesday, December 2, 2026`.
+Tab order. shadcn: `button Go to the Previous Month` → `button Go to the Next Month` → `button Today, Thursday, December 3rd, 2026`. RemixCN: `button Previous month` → `button Next month` → `button Thursday, December 3, 2026`.
 
 ## calendar: basic (dark)
 
@@ -418,7 +418,7 @@ Structure (count of each tag, role and data-slot):
 
 ARIA, roles and state only on shadcn: `nav aria-label=…`, `span aria-live=polite`, `span role=status`, `table aria-multiselectable=false`, `th aria-label=…`. Only on RemixCN: `button aria-current=date`, `svg aria-hidden=true`, `tbody role=rowgroup`, `tr role=row`.
 
-Tab order. shadcn: `button Go to the Previous Month` → `select Choose the Month` → `select Choose the Year` → `button Today, Wednesday, December 2nd, 2026`. RemixCN: `button Previous month` → `button Next month` → `select Month` → `select Year` → `button Wednesday, December 2, 2026`.
+Tab order. shadcn: `button Go to the Previous Month` → `select Choose the Month` → `select Choose the Year` → `button Today, Thursday, December 3rd, 2026`. RemixCN: `button Previous month` → `button Next month` → `select Month` → `select Year` → `button Thursday, December 3, 2026`.
 
 ## calendar: month and year selector (dark)
 
@@ -544,7 +544,7 @@ Structure (count of each tag, role and data-slot):
 
 ARIA, roles and state only on shadcn: `nav aria-label=…`, `span role=status`, `table aria-multiselectable=false`, `th aria-label=…`. Only on RemixCN: `button aria-current=date`, `svg aria-hidden=true`, `tbody role=rowgroup`, `tr role=row`.
 
-Tab order. shadcn: `button Go to the Previous Month` → `button Go to the Next Month` → `button Today, Wednesday, December 2nd, 2026` → `button Today` → `button Tomorrow` → `button In 3 days` → `button In a week` → `button In 2 weeks`. RemixCN: `button Previous month` → `button Next month` → `button Wednesday, December 2, 2026` → `button Today` → `button Tomorrow` → `button In 3 days` → `button In a week` → `button In 2 weeks`.
+Tab order. shadcn: `button Go to the Previous Month` → `button Go to the Next Month` → `button Today, Thursday, December 3rd, 2026` → `button Today` → `button Tomorrow` → `button In 3 days` → `button In a week` → `button In 2 weeks`. RemixCN: `button Previous month` → `button Next month` → `button Thursday, December 3, 2026` → `button Today` → `button Tomorrow` → `button In 3 days` → `button In a week` → `button In 2 weeks`.
 
 ## calendar: presets (dark)
 
@@ -1170,7 +1170,7 @@ Structure (count of each tag, role and data-slot):
 
 ARIA, roles and state only on shadcn: `nav aria-label=…`, `span aria-live=polite`, `span role=status`, `table aria-multiselectable=false`, `th aria-label=…`. Only on RemixCN: `button aria-current=date`, `svg aria-hidden=true`, `tbody role=rowgroup`, `tr role=row`.
 
-Tab order. shadcn: `button Go to the Previous Month` → `select Choose the Month` → `select Choose the Year` → `button Today, الأربعاء, ديسمبر 2, 2026, selecte`. RemixCN: `button الشهر السابق` → `button الشهر التالي` → `select الشهر` → `select السنة` → `button الأربعاء، ٢ ديسمبر ٢٠٢٦`.
+Tab order. shadcn: `button Go to the Previous Month` → `select Choose the Month` → `select Choose the Year` → `button Today, الخميس, ديسمبر 3, 2026, selected`. RemixCN: `button الشهر السابق` → `button الشهر التالي` → `select الشهر` → `select السنة` → `button الخميس، 3 ديسمبر 2026`.
 
 ## calendar: rtl (dark)
 
@@ -1306,7 +1306,7 @@ Structure (count of each tag, role and data-slot):
 | `tr[data-slot=calendar-weekdays]` | 0 | 1 |
 | `tr[role=row][data-slot=calendar-week]` | 0 | 5 |
 
-ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=h979b9980-content`, `button aria-current=date`, `button aria-label=…`, `span aria-live=polite`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
+ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=h60ded488-content`, `button aria-current=date`, `button aria-label=…`, `span aria-live=polite`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
 
 Tab order. shadcn: `button Pick a date`. RemixCN: `button Pick a date`.
 
@@ -1404,7 +1404,7 @@ Structure (count of each tag, role and data-slot):
 | `tr[data-slot=calendar-weekdays]` | 0 | 1 |
 | `tr[role=row][data-slot=calendar-week]` | 0 | 5 |
 
-ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=hd5a49d1a-content`, `button aria-current=date`, `button aria-label=…`, `button aria-labelledby=…`, `span aria-live=polite`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
+ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=h543d1aa5-content`, `button aria-current=date`, `button aria-label=…`, `button aria-labelledby=…`, `span aria-live=polite`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
 
 Tab order. shadcn: `button Pick a date`. RemixCN: `button Pick a date`.
 
@@ -1504,7 +1504,7 @@ Structure (count of each tag, role and data-slot):
 | `tr[data-slot=calendar-weekdays]` | 0 | 2 |
 | `tr[role=row][data-slot=calendar-week]` | 0 | 9 |
 
-ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=h60ac39ec-content`, `button aria-label=…`, `button aria-labelledby=…`, `span aria-live=polite`, `svg aria-hidden=true`, `table aria-label=…`, `table aria-multiselectable=true`, `table role=grid`, `tbody role=rowgroup`, `td aria-selected=true`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
+ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=h5ff724d4-content`, `button aria-label=…`, `button aria-labelledby=…`, `span aria-live=polite`, `svg aria-hidden=true`, `table aria-label=…`, `table aria-multiselectable=true`, `table role=grid`, `tbody role=rowgroup`, `td aria-selected=true`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
 
 Tab order. shadcn: `button Jan 20, 2026 - Feb 09, 2026`. RemixCN: `button Jan 20 – Feb 9, 2026`.
 
@@ -1609,7 +1609,7 @@ Structure (count of each tag, role and data-slot):
 | `tr[data-slot=calendar-weekdays]` | 0 | 1 |
 | `tr[role=row][data-slot=calendar-week]` | 0 | 5 |
 
-ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=hfd2573db-content`, `button aria-current=date`, `button aria-disabled=true`, `button aria-label=…`, `button aria-labelledby=…`, `select aria-label=…`, `span aria-hidden=true`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
+ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=ha68bde27-content`, `button aria-current=date`, `button aria-disabled=true`, `button aria-label=…`, `button aria-labelledby=…`, `select aria-label=…`, `span aria-hidden=true`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
 
 Tab order. shadcn: `button Select date`. RemixCN: `button Select date`.
 
@@ -1729,7 +1729,7 @@ Structure (count of each tag, role and data-slot):
 | `tr[data-slot=calendar-weekdays]` | 0 | 1 |
 | `tr[role=row][data-slot=calendar-week]` | 0 | 5 |
 
-ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=h47a04b69-content`, `input aria-describedby=h47a04b69-hint`, `span aria-live=polite`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td aria-selected=true`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
+ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=h5ba9569d-content`, `input aria-describedby=h5ba9569d-hint`, `span aria-live=polite`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td aria-selected=true`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
 
 Tab order. shadcn: `input June 01, 2025` → `button Select date`. RemixCN: `input YYYY-MM-DD` → `button Clear date` → `button Choose a date`.
 
@@ -1782,7 +1782,7 @@ Tab order. shadcn: `input June 01, 2025` → `button Select date`. RemixCN: `inp
 
 | Element and property | shadcn | RemixCN |
 | --- | --- | --- |
-| field-group margin | 0px 119px | 0px |
+| field-group margin | 0px 119px | 0px 96px |
 | field-group fontSize | 15px | 16px |
 | field-group lineHeight | 26.25px | 24px |
 | field-group color | rgb(0 0 0) | rgb(10 10 10) |
@@ -1855,7 +1855,7 @@ Structure (count of each tag, role and data-slot):
 | `tr[data-slot=calendar-weekdays]` | 0 | 1 |
 | `tr[role=row][data-slot=calendar-week]` | 0 | 5 |
 
-ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=h16ddb513-content`, `button aria-current=date`, `button aria-disabled=true`, `button aria-label=…`, `button aria-labelledby=…`, `select aria-label=…`, `span aria-hidden=true`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
+ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=hf76161fa-content`, `button aria-current=date`, `button aria-disabled=true`, `button aria-label=…`, `button aria-labelledby=…`, `select aria-label=…`, `span aria-hidden=true`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
 
 Tab order. shadcn: `button Select date` → `input` → `input` → `input` → `input`. RemixCN: `button Select date` → `input` → `input` → `input` → `input`.
 
@@ -1865,7 +1865,7 @@ Tab order. shadcn: `button Select date` → `input` → `input` → `input` → 
 
 | Element and property | shadcn | RemixCN |
 | --- | --- | --- |
-| field-group margin | 0px 119px | 0px |
+| field-group margin | 0px 119px | 0px 96px |
 | field-group fontSize | 15px | 16px |
 | field-group lineHeight | 26.25px | 24px |
 | field fontSize | 15px | 16px |
@@ -1969,7 +1969,7 @@ Structure (count of each tag, role and data-slot):
 | `tr[data-slot=calendar-weekdays]` | 0 | 1 |
 | `tr[role=row][data-slot=calendar-week]` | 0 | 5 |
 
-ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=hcb9fabfb-content`, `button aria-current=date`, `button aria-label=…`, `div dir=rtl`, `span aria-live=polite`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
+ARIA, roles and state only on shadcn: none. Only on RemixCN: `button aria-controls=h174f591d-content`, `button aria-current=date`, `button aria-label=…`, `div dir=rtl`, `span aria-live=polite`, `svg aria-hidden=true`, `table aria-label=…`, `table role=grid`, `tbody role=rowgroup`, `td role=gridcell`, `th scope=col`, `thead aria-hidden=true`, `tr role=row`.
 
 Tab order. shadcn: `button اختر تاريخًا`. RemixCN: `button اختر تاريخًا`.
 
@@ -2017,7 +2017,7 @@ Tab order. shadcn: `button اختر تاريخًا`. RemixCN: `button اختر �
 | card border | none | top 1px solid rgb(10 10 10 / 0.10), right 1px solid rgb(10 10 10 / 0.10), bottom 1px solid rgb(10 10 10 / 0.10), left 1px solid rgb(10 10 10 / 0.10) |
 | card shadow | rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px | rgba(0, 0, 0, 0.05) 0px 1px 2px 0px |
 | card gap | 16px | 24px |
-| card size | 384×357 | 384×392 |
+| card size | 384×357 | 384×428 |
 | card-header radius | 14px 14px 0px 0px | 0px |
 | card-header padding | 0px 16px | 0px 24px |
 | card-header color | rgb(0 0 0) | rgb(10 10 10) |
@@ -2045,6 +2045,7 @@ Tab order. shadcn: `button اختر تاريخًا`. RemixCN: `button اختر �
 | card-footer background | rgb(245 245 245 / 0.50) | transparent |
 | card-footer border | top 1px solid rgb(229 229 229) | none |
 | direction | absent | present |
+| p | absent | present |
 
 Structure (count of each tag, role and data-slot):
 
@@ -2064,8 +2065,9 @@ Structure (count of each tag, role and data-slot):
 | `h3[data-slot=card-title]` | 0 | 1 |
 | `input[data-slot=input]` | 2 | 2 |
 | `label[data-slot=label]` | 2 | 2 |
+| `p[role=status]` | 0 | 1 |
 
-ARIA, roles and state only on shadcn: none. Only on RemixCN: none.
+ARIA, roles and state only on shadcn: none. Only on RemixCN: `p role=status`.
 
 Tab order. shadcn: `button إنشاء حساب` → `input m@example.com` → `a نسيت كلمة المرور؟` → `input` → `button تسجيل الدخول` → `button تسجيل الدخول باستخدام Google`. RemixCN: `button إنشاء حساب` → `input m@example.com` → `a نسيت كلمة المرور؟` → `input` → `button تسجيل الدخول` → `button تسجيل الدخول باستخدام Google`.
 
@@ -2080,7 +2082,7 @@ Tab order. shadcn: `button إنشاء حساب` → `input m@example.com` → `a
 | card border | none | top 1px solid rgb(245 245 245 / 0.10), right 1px solid rgb(245 245 245 / 0.10), bottom 1px solid rgb(245 245 245 / 0.10), left 1px solid rgb(245 245 245 / 0.10) |
 | card shadow | rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px | rgba(0, 0, 0, 0.05) 0px 1px 2px 0px |
 | card gap | 16px | 24px |
-| card size | 384×357 | 384×392 |
+| card size | 384×357 | 384×428 |
 | card-header radius | 14px 14px 0px 0px | 0px |
 | card-header padding | 0px 16px | 0px 24px |
 | card-title lineHeight | 22px | 24px |
@@ -2099,6 +2101,7 @@ Tab order. shadcn: `button إنشاء حساب` → `input m@example.com` → `a
 | card-footer background | rgb(38 38 38 / 0.50) | transparent |
 | card-footer border | top 1px solid rgb(245 255 255 / 0.10) | none |
 | direction | absent | present |
+| p | absent | present |
 
 ## direction: nested (RemixCN extra) (light)
 

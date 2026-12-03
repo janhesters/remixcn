@@ -20,6 +20,10 @@ const cases = {
   datePickerDob: { shadcn: shAt('date-picker', 3), remixcn: rxAt('date-picker', 'DatePickerDateOfBirth'), run: pickerOpenClose },
   datePickerInput: { shadcn: shAt('date-picker', 4), remixcn: rxAt('date-picker', 'DatePickerInput'), run: pickerArrowDown },
   directionLead: { shadcn: shAt('direction', 0), remixcn: after ? rxAt('direction', 'DirectionDemo') : null, run: directionCard },
+  datePickerRange: { shadcn: shAt('date-picker', 2), remixcn: rxAt('date-picker', 'DatePickerRange'), run: pickerOpenClose },
+  datePickerTime: { shadcn: shAt('date-picker', 5), remixcn: rxAt('date-picker', 'DatePickerTime'), run: pickerTime },
+  datePickerRtl: { shadcn: shAt('date-picker', 7), remixcn: rxAt('date-picker', 'DatePickerRtl'), run: pickerRtl },
+  directionSubmit: { shadcn: shAt('direction', 0), remixcn: after ? rxAt('direction', 'DirectionDemo') : null, run: directionSubmit },
 }
 
 const active = (p) =>
@@ -179,6 +183,52 @@ async function directionCard(p, r) {
     forgotBox: await box(r.getByRole('link').first()),
     buttons: await r.getByRole('button').allTextContents(),
   }
+}
+
+async function pickerTime(p, r) {
+  const time = r.locator('input[type=time]').first()
+  const field = { type: await time.getAttribute('type'), value: await time.inputValue(), step: await time.getAttribute('step'), box: await box(time) }
+  const out = await pickerOpenClose(p, r)
+  await time.focus()
+  out.timeFocus = await active(p)
+  await p.keyboard.press('ArrowUp')
+  out.time = { ...field, afterArrowUp: await time.inputValue() }
+  return out
+}
+
+// In right-to-left text, Arrow Left moves to the next day.
+async function pickerRtl(p, r) {
+  const trigger = r.locator('button').first()
+  const out = { dir: await trigger.evaluate((e) => getComputedStyle(e).direction), trigger: (await trigger.textContent()).trim() }
+  await trigger.click()
+  await p.waitForTimeout(500)
+  const pop = popup(p)
+  out.open = { expanded: await trigger.getAttribute('aria-expanded'), focus: await active(p), popupBox: await box(pop), triggerBox: await box(trigger) }
+  await p.keyboard.press('ArrowLeft')
+  out.afterArrowLeft = await active(p)
+  await p.keyboard.press('Escape')
+  await p.waitForTimeout(400)
+  out.escape = { expanded: await trigger.getAttribute('aria-expanded'), focus: await active(p) }
+  return out
+}
+
+// A synthetic password, typed and submitted: where does it show, and does it leave the page?
+async function directionSubmit(p, r) {
+  const password = 'synthetic-password-243'
+  const requests = []
+  p.on('request', (request) => requests.push(`${request.url()} ${request.postData() ?? ''}`))
+  const before = p.url()
+  await r.locator('input[type=email]').fill('reader@example.com')
+  await r.locator('input[type=password]').fill(password)
+  const login = r.getByRole('button', { name: 'تسجيل الدخول', exact: true })
+  const out = { loginInsideForm: await login.evaluate((e) => Boolean(e.form)), formMethod: await r.locator('form').first().evaluate((f) => f.method) }
+  await login.click()
+  await p.waitForTimeout(800)
+  out.statuses = await p.locator('[role=status]').evaluateAll((els) => els.map((e) => e.textContent.trim()).filter(Boolean))
+  out.passwordInPageText = (await p.evaluate(() => document.body.innerText)).includes(password)
+  out.requestsWithPassword = requests.filter((r) => r.includes(password)).length
+  out.urlChanged = p.url() !== before
+  return out
 }
 
 async function motion(b, url, root) {
