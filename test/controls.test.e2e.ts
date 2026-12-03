@@ -66,7 +66,7 @@ async function states(page: Page) {
     rows: await checkbox
       .getByRole('checkbox', { name: /^Select / })
       .evaluateAll((inputs) => inputs.map((input) => (input as HTMLInputElement).checked)),
-    comfortable: await radios.getByRole('radio', { name: 'Comfortable' }).isChecked(),
+    comfortable: await radios.getByRole('radio', { name: 'Comfortable' }).first().isChecked(),
     bluetooth: await switches.getByRole('switch', { name: 'Bluetooth' }).isChecked(),
     airplane: await switches.getByRole('switch', { name: 'Airplane mode' }).isChecked(),
     bold: await toggles.getByRole('button', { name: 'Bold', exact: true }).first().getAttribute('aria-pressed'),
@@ -124,7 +124,7 @@ describe('controls', () => {
 
   it('checks boxes and switches from their labels and with Space', async (t) => {
     let page = await open(t)
-    let terms = section(page, 'checkbox').getByRole('checkbox', { name: 'Accept terms and conditions' }).first()
+    let terms = example(page, 'Basic').getByRole('checkbox', { name: 'Accept terms and conditions' })
     let airplane = page.getByRole('switch', { name: 'Airplane mode' })
 
     await example(page, 'Basic').getByText('Accept terms and conditions').click()
@@ -174,9 +174,9 @@ describe('controls', () => {
 
     // Tab leaves the group at once: it holds one tab stop.
     await page.keyboard.press('Tab')
-    assert.equal(await page.evaluate(() => (document.activeElement as HTMLInputElement).name), 'plan')
+    assert.equal(await page.evaluate(() => (document.activeElement as HTMLInputElement).name), 'density-described')
 
-    // In a group with nothing selected, Space selects the focused radio.
+    // Space selects the focused radio.
     let notify = page.getByRole('radio', { name: 'SMS only' })
     await notify.focus()
     await page.keyboard.press('Space')
@@ -238,15 +238,18 @@ describe('controls', () => {
     let page = await open(t)
     let table = page.getByRole('table')
     let selectAll = table.getByRole('checkbox', { name: 'Select all' })
-    let status = example(page, 'Select all').getByRole('status')
+    let rows = () =>
+      table
+        .getByRole('checkbox', { name: /^Select (?!all)/ })
+        .evaluateAll((inputs) => inputs.filter((input) => (input as HTMLInputElement).checked).length)
 
     await selectAll.click()
     assert.match(await table.ariaSnapshot(), /checkbox "Select all" \[checked\]/)
-    assert.equal(await status.innerText(), '4 of 4 selected')
+    assert.equal(await rows(), 4)
 
     await selectAll.click()
     assert.equal(await selectAll.isChecked(), false)
-    assert.equal(await status.innerText(), '0 of 4 selected')
+    assert.equal(await rows(), 0)
 
     await table.getByRole('checkbox', { name: 'Select Priya Patel' }).click()
     assert.match(await table.ariaSnapshot(), /checkbox "Select all" \[checked=mixed\]/)
@@ -348,7 +351,7 @@ describe('controls', () => {
     let page = await open(t)
     let controls = [
       section(page, 'checkbox').getByRole('checkbox', { name: 'Accept terms and conditions' }).first(),
-      page.getByRole('radio', { name: 'Comfortable' }),
+      section(page, 'radio-group').getByRole('radio', { name: 'Comfortable' }).first(),
       page.getByRole('switch', { name: 'Bluetooth' }),
       section(page, 'toggle').getByRole('button', { name: 'Bold', exact: true }).first(),
     ]

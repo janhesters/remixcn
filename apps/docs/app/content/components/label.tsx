@@ -15,7 +15,12 @@ export const page = componentPage({
       <Code>FieldLabel</Code>, which adds the field's layout.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    module: examples,
+    // Base UI's order, for the demos it shows too: With checkbox leads, and the others follow them.
+    order: ['LabelInField', 'LabelRtl'],
+    titles: { LabelInField: 'Label in Field', LabelRtl: 'RTL' },
+  },
   accessibility: () => (
     <List>
       <li>The label's text names its control, and a click on it focuses or toggles the control.</li>

@@ -19,27 +19,20 @@ export const page = componentPage({
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
+    // Base UI's order, for the demos it shows too: Basic leads, and Grid and Controlled follow them.
     order: [
       'RadioGroupWithDescriptions',
-      'RadioGroupGrid',
+      'RadioGroupChoiceCard',
       'RadioGroupWithFieldset',
       'RadioGroupDisabled',
       'RadioGroupInvalid',
+      'RadioGroupRtl',
     ],
-
     fill: ['RadioGroupGrid'],
     module: examples,
     props: { RadioGroupControlled: { initialValue: 'monthly' } },
-    descriptions: {
-      RadioGroupBasic: 'Three radios with their labels, one checked from the start.',
-      RadioGroupWithDescriptions: 'Radios with a description each, which the radio points at.',
-      RadioGroupWithFieldset: 'A group in a fieldset, whose legend names it.',
-      RadioGroupGrid: 'Radios in a grid of cards: the whole card is the label.',
-      RadioGroupDisabled: 'A disabled group, with a description that says why.',
-      RadioGroupInvalid: 'An invalid group with its error message.',
-      RadioGroupControlled: 'A group its owner controls, which shows the current value.',
-    },
+    titles: { RadioGroupRtl: 'RTL' },
+    descriptions: { RadioGroupControlled: 'A group its owner controls, which shows the current value.' },
   },
   keyboard: [
     ['Tab', 'Moves focus into the group, to the checked radio, and out again.'],

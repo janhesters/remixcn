@@ -18,16 +18,12 @@ export const page = componentPage({
     </P>
   ),
   examples: {
+    // Base UI's order, for the demos it shows too: Basic leads, and With label and Controlled follow them.
+    order: ['SwitchWithDescription', 'SwitchChoiceCard', 'SwitchDisabled', 'SwitchInvalid', 'SwitchSizes', 'SwitchRtl'],
     module: examples,
     props: { SwitchControlled: { initiallyOn: true } },
-    descriptions: {
-      SwitchBasic: 'A switch with its label.',
-      SwitchWithDescription: 'A switch in a card with a title and a description it points at.',
-      SwitchWithLabel: 'A switch that starts on, named by its label.',
-      SwitchDisabled: 'A disabled switch, which the form leaves out.',
-      SwitchSizes: 'The small and the default size.',
-      SwitchControlled: 'A switch its owner controls, which shows the current state.',
-    },
+    titles: { SwitchRtl: 'RTL' },
+    descriptions: { SwitchControlled: 'A switch its owner controls, which shows the current state.' },
   },
   keyboard: [
     ['Tab', 'Moves focus to the switch.'],

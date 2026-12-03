@@ -39,16 +39,22 @@ let invalid = fieldErrorMessages(errors.email).length > 0
     </>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
+    // The live reference's order (#247); RemixCN's own forms follow.
     order: [
+      'FieldInputs',
       'FieldTextareas',
       'FieldNativeSelects',
       'FieldSliders',
+      'FieldFieldset',
       'FieldCheckboxes',
       'FieldRadios',
       'FieldSwitches',
+      'FieldChoiceCard',
+      'FieldGroupExample',
+      'FieldRtl',
       'FieldResponsive',
     ],
+    titles: { FieldGroupExample: 'Field group', FieldRtl: 'RTL' },
     module: examples,
     props: { FieldSignIn: { action: '/sign-in' }, FieldInvoiceForm: { action: '/invoices' } },
   },

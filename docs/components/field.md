@@ -145,9 +145,8 @@ Give each row an id when it is created, from a counter that never reuses one, as
 | `FieldSeparator` with an absolute line behind text on `bg-background` | A flex row: the Separator line, the text, and a decorative line after it | No background, so it fits any surface |
 | `FieldError` with `errors`, `useMemo`, a `Map` dedupe | `fieldErrorMessages()`, computed each render | Messages are trimmed and blank ones dropped. One message isn't wrapped in a list. An icon starts the message, so the error doesn't rely on color |
 | — | `describedBy()` | Keeps `aria-describedby` free of missing ids |
-| Example: Input, Textarea, Native Select, Checkbox, Radio, Switch, Slider, Horizontal Fields | `FieldInputs`, `FieldTextareas`, `FieldNativeSelects`, `FieldCheckboxes`, `FieldRadios`, `FieldSwitches`, `FieldSliders`, `FieldHorizontal` | With RemixCN's Checkbox, Radio Group, Switch and Slider |
-| Example: Select, OTP Input Fields | Not ported here | They wait for the Select and Input OTP ports |
-| — | `FieldResponsive`, `FieldSignIn`, `FieldInvoiceForm`, `FieldRecipients` | Responsive rows, the separator, server and browser validation with a form-level error, and changing fields |
+| Examples at shadcn commit `c1ead5c`, in the live page's order (#247): Demo, Input, Textarea, Select, Slider, Fieldset, Checkbox, Radio, Switch, Choice Card, Field Group, RTL, Responsive Layout | `FieldDemo`, `FieldInputs`, `FieldTextareas`, `FieldNativeSelects`, `FieldSliders`, `FieldFieldset`, `FieldCheckboxes`, `FieldRadios`, `FieldSwitches`, `FieldChoiceCard`, `FieldGroupExample`, `FieldRtl`, `FieldResponsive` | Same content. Select is a Native Select, so the example works before any script runs; the demo and RTL forms use Select as upstream. Field Group's titles are legends, so they name their field sets. Each description has an id its control points at, and choice cards name their radio by its title. RTL shows Arabic only, without upstream's language picker |
+| — | `FieldHorizontal`, `FieldSignIn`, `FieldInvoiceForm`, `FieldRecipients` | Labels beside their controls, the separator, server and browser validation with a form-level error, and changing fields. The states the browser tests check, such as required, invalid and disabled controls, live in `test/fixtures/field/states.tsx` |
 
 ## Accessibility checks
 

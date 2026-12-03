@@ -264,26 +264,32 @@ export function ControlsPage(handle: Handle<{ stylesheets: string[]; script: Scr
               description="A native checkbox, with a mixed state for partial selections."
             >
               <div mix={gridStyles}>
+                <Example title="Demo">
+                  <checkbox.CheckboxDemo />
+                </Example>
+                <Example title="Invalid">
+                  <checkbox.CheckboxInvalid />
+                </Example>
                 <Example title="Basic">
                   <checkbox.CheckboxBasic />
                 </Example>
                 <Example title="With description">
                   <checkbox.CheckboxWithDescription />
                 </Example>
-                <Example title="Invalid">
-                  <checkbox.CheckboxInvalid />
-                </Example>
                 <Example title="Disabled">
                   <checkbox.CheckboxDisabled />
-                </Example>
-                <Example title="With title">
-                  <checkbox.CheckboxWithTitle />
                 </Example>
                 <Example title="Group">
                   <checkbox.CheckboxGroup />
                 </Example>
                 <Example title="Select all">
                   <checkbox.CheckboxSelectAll people={people} selected={['1', '3']} />
+                </Example>
+                <Example title="RTL">
+                  <checkbox.CheckboxRtl />
+                </Example>
+                <Example title="With title">
+                  <checkbox.CheckboxWithTitle />
                 </Example>
               </div>
             </Section>
@@ -300,17 +306,23 @@ export function ControlsPage(handle: Handle<{ stylesheets: string[]; script: Scr
                 <Example title="With descriptions">
                   <radioGroup.RadioGroupWithDescriptions />
                 </Example>
+                <Example title="Choice card">
+                  <radioGroup.RadioGroupChoiceCard />
+                </Example>
                 <Example title="With fieldset">
                   <radioGroup.RadioGroupWithFieldset />
-                </Example>
-                <Example title="Grid">
-                  <radioGroup.RadioGroupGrid />
                 </Example>
                 <Example title="Disabled">
                   <radioGroup.RadioGroupDisabled />
                 </Example>
                 <Example title="Invalid">
                   <radioGroup.RadioGroupInvalid />
+                </Example>
+                <Example title="RTL">
+                  <radioGroup.RadioGroupRtl />
+                </Example>
+                <Example title="Grid">
+                  <radioGroup.RadioGroupGrid />
                 </Example>
                 <Example title="Controlled">
                   <radioGroup.RadioGroupControlled initialValue="monthly" />
@@ -326,14 +338,23 @@ export function ControlsPage(handle: Handle<{ stylesheets: string[]; script: Scr
                 <Example title="With description">
                   <switches.SwitchWithDescription />
                 </Example>
-                <Example title="With label">
-                  <switches.SwitchWithLabel />
+                <Example title="Choice card">
+                  <switches.SwitchChoiceCard />
                 </Example>
                 <Example title="Disabled">
                   <switches.SwitchDisabled />
                 </Example>
+                <Example title="Invalid">
+                  <switches.SwitchInvalid />
+                </Example>
                 <Example title="Sizes">
                   <switches.SwitchSizes />
+                </Example>
+                <Example title="RTL">
+                  <switches.SwitchRtl />
+                </Example>
+                <Example title="With label">
+                  <switches.SwitchWithLabel />
                 </Example>
                 <Example title="Controlled">
                   <switches.SwitchControlled initiallyOn />

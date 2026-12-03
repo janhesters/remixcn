@@ -187,7 +187,7 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 
 ### Examples
 
-The examples follow shadcn's, with three changes. They use plain `<label>`, `<fieldset>` and `<table>` markup where shadcn uses Field, Label and Table, which other tickets port. Toggle's "With button" rows and Toggle Group's "With input and select" are left out, since Button, Input and Select land with other tickets. And each example shows its state beyond color: checks, dots, thumbs, the pressed bar, and in "Formatting", "Select all" and "Filter" the result itself.
+Checkbox, Radio Group and Switch follow the live shadcn Base UI pages' demos in their order, composed of Field, Label and Table as upstream's are (#247): each page's lead, then Checkbox's Invalid, Basic, Description, Disabled, Group, Table and RTL, Radio Group's Description, Choice Card, Fieldset, Disabled, Invalid and RTL, and Switch's Description, Choice Card, Disabled, Invalid, Size and RTL. Existing examples keep their export names and links, and RemixCN's own examples follow the reference's. Three things differ on purpose: an invalid example shows its error message, so color isn't the only sign; a choice card's control takes its title as its name with `aria-labelledby`, not the whole card's text; and the Table's header box shows the mixed state over a partial selection. [`docs/component-parity/`](../component-parity/README.md) holds the comparison. Toggle's "With button" rows and Toggle Group's "With input and select" are left out, since Button, Input and Select land with other tickets. And each example shows its state beyond color: checks, dots, thumbs, the pressed bar, and in "Formatting", "Select all" and "Filter" the result itself.
 
 ## Accessibility checks
 

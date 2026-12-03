@@ -3,93 +3,83 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 
-// Radio Group examples, after shadcn's radio-group-example.tsx. They need no
-// JavaScript except "Controlled", which shows its value as it changes.
+// Radio Group examples, after shadcn's Base UI radio group demos. They need
+// no JavaScript except the controlled group, which shows its owner's value.
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CircleAlertIcon } from '#remixcn/lib/icons.tsx'
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  FieldTitle,
+} from '#remixcn/ui/field.tsx'
+import { Label } from '#remixcn/ui/label.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
 
-// Layout for the examples, the way an app would lay out its own forms. The
-// controls bring their own look; these rules only place labels and text.
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const text = (size: 'sm') => ({
-  fontSize: `var(--text-${size})`,
-  lineHeight: `var(--text-${size}--line-height)`,
-})
 
 const styles = {
-  // A control beside its label.
-  row: css({ display: 'flex', alignItems: 'center', gap: space(2), minWidth: 0 }),
-  stack: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) }),
-  label: css({ ...text('sm'), fontWeight: 500, userSelect: 'none', overflowWrap: 'anywhere' }),
-  plainLabel: css({ ...text('sm'), userSelect: 'none', overflowWrap: 'anywhere' }),
-  // Long words may break, so large text still fits a narrow screen.
-  description: css({ ...text('sm'), margin: 0, color: 'var(--muted-foreground)', overflowWrap: 'anywhere' }),
-  // A label and its description in one column that may shrink below the longest word.
-  fieldText: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(1), minWidth: 0 }),
-  error: css({
-    ...text('sm'),
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: space(1.5),
+  // The group is as wide as its widest choice, as shadcn's w-fit.
+  fit: css({ width: 'fit-content', maxWidth: '100%' }),
+  // Widths of shadcn's demos, which shrink with a narrow screen.
+  small: css({ width: 'min(100%, 20rem)' }),
+  wide: css({ width: 'min(100%, 24rem)' }),
+  row: css({ display: 'flex', alignItems: 'center', gap: space(3), minWidth: 0 }),
+  normalWeight: css({ fontWeight: 400 }),
+  status: css({
     margin: 0,
-    color: 'var(--destructive)',
-    '& svg': { flexShrink: 0, width: '1rem', height: '1rem', marginBlockStart: '0.125rem' },
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    color: 'var(--muted-foreground)',
   }),
-  fieldset: css({
-    display: 'grid',
-    gridTemplateColumns: 'minmax(0, 1fr)',
-    gap: space(3),
-    minWidth: 0,
-    margin: 0,
-    padding: 0,
-    border: 0,
-    '& legend': { ...text('sm'), fontWeight: 500, padding: 0, marginBlockEnd: space(3) },
+  grid: css({
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 7rem), 1fr))',
+    gap: space(2),
   }),
-  // A label that wraps a whole choice, with a border that follows its control.
-  choiceCard: css({
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: space(3),
-    padding: space(3),
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-lg)',
-    '&:has(input:checked)': {
-      borderColor: 'var(--primary)',
-      backgroundColor: 'color-mix(in oklch, var(--primary) 5%, transparent)',
-    },
-    '&:has(input:disabled)': { opacity: 0.6 },
-  }),
-  status: css({ ...text('sm'), margin: 0, color: 'var(--muted-foreground)' }),
 }
 
-function Choice(handle: Handle<{ id: string; value: string; label: string; invalid?: boolean; describedBy?: string }>) {
-  return () => {
-    let { id, value, label, invalid, describedBy } = handle.props
-    return (
-      <div mix={styles.row}>
-        <RadioGroupItem
-          id={id}
-          value={value}
-          aria-invalid={invalid ? 'true' : undefined}
-          aria-describedby={describedBy}
-        />
-        <label for={id} mix={styles.plainLabel}>
-          {label}
-        </label>
-      </div>
-    )
-  }
-}
+const densities = [
+  { value: 'default', label: 'Default', description: 'Standard spacing for most use cases.' },
+  { value: 'comfortable', label: 'Comfortable', description: 'More space between elements.' },
+  { value: 'compact', label: 'Compact', description: 'Minimal spacing for dense layouts.' },
+]
 
+/** Three radios with their labels, one selected from the start. */
 export function RadioGroupBasic() {
   return () => (
-    <RadioGroup name="density" defaultValue="comfortable" aria-label="Density">
-      <Choice id="density-default" value="default" label="Default" />
-      <Choice id="density-comfortable" value="comfortable" label="Comfortable" />
-      <Choice id="density-compact" value="compact" label="Compact" />
+    <RadioGroup name="density" defaultValue="comfortable" aria-label="Density" mix={styles.fit}>
+      {densities.map((density, index) => (
+        <div key={density.value} mix={styles.row}>
+          <RadioGroupItem value={density.value} id={`r${index + 1}`} />
+          <Label for={`r${index + 1}`}>{density.label}</Label>
+        </div>
+      ))}
+    </RadioGroup>
+  )
+}
+
+/** Radios with a description each, which the radio points at. */
+export function RadioGroupWithDescriptions() {
+  return () => (
+    <RadioGroup name="density-described" defaultValue="comfortable" aria-label="Spacing" mix={styles.fit}>
+      {densities.map((density, index) => (
+        <Field key={density.value} orientation="horizontal">
+          <RadioGroupItem
+            value={density.value}
+            id={`desc-r${index + 1}`}
+            aria-describedby={`desc-r${index + 1}-description`}
+          />
+          <FieldContent>
+            <FieldLabel for={`desc-r${index + 1}`}>{density.label}</FieldLabel>
+            <FieldDescription id={`desc-r${index + 1}-description`}>{density.description}</FieldDescription>
+          </FieldContent>
+        </Field>
+      ))}
     </RadioGroup>
   )
 }
@@ -100,93 +90,156 @@ const plans = [
   { value: 'enterprise', title: 'Enterprise', description: 'For large teams and enterprises.' },
 ]
 
-export function RadioGroupWithDescriptions() {
+/** Radios in choice cards: the whole card is the label. */
+export function RadioGroupChoiceCard() {
   return () => (
-    <RadioGroup name="plan" defaultValue="plus" aria-label="Plan">
+    <RadioGroup name="plan" defaultValue="plus" aria-label="Plan" mix={styles.wide}>
       {plans.map((plan) => (
-        <label key={plan.value} mix={styles.choiceCard}>
-          <RadioGroupItem value={plan.value} aria-describedby={`plan-${plan.value}-description`} />
-          <span mix={styles.fieldText}>
-            <span mix={styles.label}>{plan.title}</span>
-            <span id={`plan-${plan.value}-description`} mix={styles.description}>
-              {plan.description}
-            </span>
-          </span>
-        </label>
+        <FieldLabel key={plan.value} for={`${plan.value}-plan`}>
+          <Field orientation="horizontal">
+            <FieldContent>
+              <FieldTitle id={`${plan.value}-plan-title`}>{plan.title}</FieldTitle>
+              <FieldDescription id={`${plan.value}-plan-description`}>{plan.description}</FieldDescription>
+            </FieldContent>
+            <RadioGroupItem
+              value={plan.value}
+              id={`${plan.value}-plan`}
+              aria-labelledby={`${plan.value}-plan-title`}
+              aria-describedby={`${plan.value}-plan-description`}
+            />
+          </Field>
+        </FieldLabel>
       ))}
     </RadioGroup>
   )
 }
 
+const billing = [
+  { value: 'monthly', label: 'Monthly ($9.99/month)' },
+  { value: 'yearly', label: 'Yearly ($99.99/year)' },
+  { value: 'lifetime', label: 'Lifetime ($299.99)' },
+]
+
+/** A group in a fieldset, whose legend names it and whose description it points at. */
 export function RadioGroupWithFieldset() {
   return () => (
-    <fieldset mix={styles.fieldset}>
-      <legend>Battery level</legend>
-      <p id="battery-description" mix={styles.description}>
-        Choose your preferred battery level.
-      </p>
-      <RadioGroup name="battery" defaultValue="medium" aria-describedby="battery-description">
-        <Choice id="battery-high" value="high" label="High" />
-        <Choice id="battery-medium" value="medium" label="Medium" />
-        <Choice id="battery-low" value="low" label="Low" />
+    <FieldSet mix={styles.small}>
+      <FieldLegend variant="label">Subscription Plan</FieldLegend>
+      <FieldDescription id="subscription-plan-description">
+        Yearly and lifetime plans offer significant savings.
+      </FieldDescription>
+      <RadioGroup name="subscription" defaultValue="monthly" aria-describedby="subscription-plan-description">
+        {billing.map((option) => (
+          <Field key={option.value} orientation="horizontal">
+            <RadioGroupItem value={option.value} id={`plan-${option.value}`} />
+            <FieldLabel for={`plan-${option.value}`} mix={styles.normalWeight}>
+              {option.label}
+            </FieldLabel>
+          </Field>
+        ))}
       </RadioGroup>
-    </fieldset>
+    </FieldSet>
   )
 }
 
-const gridStyles = css({
-  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 7rem), 1fr))',
-  gap: 'calc(var(--spacing) * 2)',
-})
-
-export function RadioGroupGrid() {
+/** A group with one disabled radio, which the keyboard and the pointer skip. */
+export function RadioGroupDisabled() {
   return () => (
-    <RadioGroup name="size" defaultValue="medium" aria-label="Size" mix={gridStyles}>
-      {['Small', 'Medium', 'Large', 'X-Large'].map((size) => (
-        <label key={size} mix={styles.choiceCard}>
-          <RadioGroupItem value={size.toLowerCase()} />
-          <span mix={styles.label}>{size}</span>
-        </label>
+    <RadioGroup name="disabled-options" defaultValue="option2" aria-label="Options" mix={styles.fit}>
+      <Field orientation="horizontal" disabled>
+        <RadioGroupItem value="option1" id="disabled-1" disabled />
+        <FieldLabel for="disabled-1" mix={styles.normalWeight}>
+          Disabled
+        </FieldLabel>
+      </Field>
+      <Field orientation="horizontal">
+        <RadioGroupItem value="option2" id="disabled-2" />
+        <FieldLabel for="disabled-2" mix={styles.normalWeight}>
+          Option 2
+        </FieldLabel>
+      </Field>
+      <Field orientation="horizontal">
+        <RadioGroupItem value="option3" id="disabled-3" />
+        <FieldLabel for="disabled-3" mix={styles.normalWeight}>
+          Option 3
+        </FieldLabel>
+      </Field>
+    </RadioGroup>
+  )
+}
+
+const channels = [
+  { value: 'email', label: 'Email only' },
+  { value: 'sms', label: 'SMS only' },
+  { value: 'both', label: 'Both Email & SMS' },
+]
+
+/** An invalid group in invalid fields, with its error message, so color isn't the only sign. */
+export function RadioGroupInvalid() {
+  return () => (
+    <FieldSet mix={styles.small}>
+      <FieldLegend variant="label">Notification Preferences</FieldLegend>
+      <FieldDescription id="notify-description">Choose how you want to receive notifications.</FieldDescription>
+      <RadioGroup name="notify" defaultValue="email" required aria-describedby="notify-description notify-error">
+        {channels.map((channel) => (
+          <Field key={channel.value} orientation="horizontal" invalid>
+            <RadioGroupItem
+              value={channel.value}
+              id={`invalid-${channel.value}`}
+              aria-invalid="true"
+              aria-describedby="notify-error"
+            />
+            <FieldLabel for={`invalid-${channel.value}`} mix={styles.normalWeight}>
+              {channel.label}
+            </FieldLabel>
+          </Field>
+        ))}
+      </RadioGroup>
+      <FieldError id="notify-error">Email can't reach you yet. Confirm your address or choose SMS.</FieldError>
+    </FieldSet>
+  )
+}
+
+const densitiesInArabic = [
+  { value: 'default', label: 'افتراضي', description: 'تباعد قياسي لمعظم حالات الاستخدام.' },
+  { value: 'comfortable', label: 'مريح', description: 'مساحة أكبر بين العناصر.' },
+  { value: 'compact', label: 'مضغوط', description: 'تباعد أدنى للتخطيطات الكثيفة.' },
+]
+
+/** The described radios in right-to-left text, in Arabic. */
+export function RadioGroupRtl() {
+  return () => (
+    <RadioGroup name="density-rtl" defaultValue="comfortable" dir="rtl" lang="ar" aria-label="الكثافة" mix={styles.fit}>
+      {densitiesInArabic.map((density, index) => (
+        <Field key={density.value} orientation="horizontal">
+          <RadioGroupItem
+            value={density.value}
+            id={`r${index + 1}-rtl`}
+            aria-describedby={`r${index + 1}-rtl-description`}
+          />
+          <FieldContent>
+            <FieldLabel for={`r${index + 1}-rtl`}>{density.label}</FieldLabel>
+            <FieldDescription id={`r${index + 1}-rtl-description`}>{density.description}</FieldDescription>
+          </FieldContent>
+        </Field>
       ))}
     </RadioGroup>
   )
 }
 
-export function RadioGroupDisabled() {
+/** Radios in a grid of choice cards: the whole card is the label. */
+export function RadioGroupGrid() {
   return () => (
-    <div mix={styles.stack}>
-      <RadioGroup
-        name="disabled-options"
-        defaultValue="option2"
-        disabled
-        aria-label="Options"
-        aria-describedby="disabled-options-hint"
-      >
-        <Choice id="disabled-1" value="option1" label="Disabled" />
-        <Choice id="disabled-2" value="option2" label="Option 2" />
-        <Choice id="disabled-3" value="option3" label="Option 3" />
-      </RadioGroup>
-      <p id="disabled-options-hint" mix={styles.description}>
-        Disabled: your workspace sets this option.
-      </p>
-    </div>
-  )
-}
-
-export function RadioGroupInvalid() {
-  return () => (
-    <fieldset mix={styles.fieldset}>
-      <legend>Notification preferences</legend>
-      <RadioGroup name="notify" required aria-invalid="true" aria-describedby="notify-error">
-        <Choice id="notify-email" value="email" label="Email only" invalid describedBy="notify-error" />
-        <Choice id="notify-sms" value="sms" label="SMS only" invalid describedBy="notify-error" />
-        <Choice id="notify-both" value="both" label="Both email and SMS" invalid describedBy="notify-error" />
-      </RadioGroup>
-      <p id="notify-error" mix={styles.error}>
-        <CircleAlertIcon />
-        <span>Choose how you want to receive notifications.</span>
-      </p>
-    </fieldset>
+    <RadioGroup name="size" defaultValue="medium" aria-label="Size" mix={styles.grid}>
+      {['Small', 'Medium', 'Large', 'X-Large'].map((size) => (
+        <FieldLabel key={size}>
+          <Field orientation="horizontal">
+            <RadioGroupItem value={size.toLowerCase()} aria-labelledby={`size-${size.toLowerCase()}-title`} />
+            <FieldTitle id={`size-${size.toLowerCase()}-title`}>{size}</FieldTitle>
+          </Field>
+        </FieldLabel>
+      ))}
+    </RadioGroup>
   )
 }
 
@@ -197,7 +250,7 @@ export const RadioGroupControlled = clientEntry(
     let value = handle.props.initialValue
 
     return () => (
-      <div mix={styles.stack}>
+      <FieldSet>
         <RadioGroup
           name="billing"
           value={value}
@@ -207,13 +260,23 @@ export const RadioGroupControlled = clientEntry(
             void handle.update()
           })}
         >
-          <Choice id="billing-monthly" value="monthly" label="Monthly" />
-          <Choice id="billing-yearly" value="yearly" label="Yearly, two months free" />
+          <Field orientation="horizontal">
+            <RadioGroupItem value="monthly" id="billing-monthly" />
+            <FieldLabel for="billing-monthly" mix={styles.normalWeight}>
+              Monthly
+            </FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <RadioGroupItem value="yearly" id="billing-yearly" />
+            <FieldLabel for="billing-yearly" mix={styles.normalWeight}>
+              Yearly, two months free
+            </FieldLabel>
+          </Field>
         </RadioGroup>
         <p role="status" mix={styles.status}>
           Billing: {value}
         </p>
-      </div>
+      </FieldSet>
     )
   },
 )

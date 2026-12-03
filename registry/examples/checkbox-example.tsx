@@ -3,180 +3,178 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 
-// Checkbox examples, after shadcn's checkbox-example.tsx. They need no
+// Checkbox examples, after shadcn's Base UI checkbox demos. They need no
 // JavaScript except "Select all", whose mixed state only the browser can show.
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CircleAlertIcon } from '#remixcn/lib/icons.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  FieldTitle,
+} from '#remixcn/ui/field.tsx'
+import { Label } from '#remixcn/ui/label.tsx'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '#remixcn/ui/table.tsx'
 
-// Layout for the examples, the way an app would lay out its own forms. The
-// controls bring their own look; these rules only place labels and text.
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const text = (size: 'sm') => ({
-  fontSize: `var(--text-${size})`,
-  lineHeight: `var(--text-${size}--line-height)`,
-})
-
+// Widths of shadcn's demos, which shrink with a narrow screen.
+const width = (rem: number) => css({ width: `min(100%, ${rem}rem)`, marginInline: 'auto' })
 const styles = {
-  // A control beside its label.
-  row: css({ display: 'flex', alignItems: 'center', gap: space(2), minWidth: 0 }),
-  // A control beside a label and a description, aligned with the label's first line.
-  rowStart: css({ display: 'flex', alignItems: 'flex-start', gap: space(3), minWidth: 0 }),
-  stack: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) }),
-  label: css({ ...text('sm'), fontWeight: 500, userSelect: 'none', overflowWrap: 'anywhere' }),
-  plainLabel: css({ ...text('sm'), userSelect: 'none', overflowWrap: 'anywhere' }),
-  // Long words may break, so large text still fits a narrow screen.
-  description: css({ ...text('sm'), margin: 0, color: 'var(--muted-foreground)', overflowWrap: 'anywhere' }),
-  // A label and its description in one column that may shrink below the longest word.
-  fieldText: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(1), minWidth: 0 }),
-  error: css({
-    ...text('sm'),
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: space(1.5),
-    margin: 0,
-    color: 'var(--destructive)',
-    '& svg': { flexShrink: 0, width: '1rem', height: '1rem', marginBlockStart: '0.125rem' },
-  }),
-  fieldset: css({
-    display: 'grid',
-    gridTemplateColumns: 'minmax(0, 1fr)',
-    gap: space(3),
-    minWidth: 0,
-    margin: 0,
-    padding: 0,
-    border: 0,
-    '& legend': { ...text('sm'), fontWeight: 500, padding: 0, marginBlockEnd: space(3) },
-  }),
-  // A label that wraps a whole choice, with a border that follows its control.
-  choiceCard: css({
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: space(3),
-    padding: space(3),
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-lg)',
-    '&:has(input:checked)': {
-      borderColor: 'var(--primary)',
-      backgroundColor: 'color-mix(in oklch, var(--primary) 5%, transparent)',
-    },
-    '&:has(input:disabled)': { opacity: 0.6 },
-  }),
-  status: css({ ...text('sm'), margin: 0, color: 'var(--muted-foreground)' }),
-  table: css({
-    ...text('sm'),
-    width: '100%',
-    borderCollapse: 'collapse',
-    '& th, & td': {
-      paddingBlock: space(2),
-      paddingInline: space(2),
-      textAlign: 'start',
-      borderBlockEnd: '1px solid var(--border)',
-    },
-    '& th': { fontWeight: 500, color: 'var(--muted-foreground)' },
-    '& td:nth-child(3)': { overflowWrap: 'anywhere' },
-    '& tr:has(input:checked) td': { backgroundColor: 'var(--muted)' },
-  }),
-  tableScroll: css({ maxWidth: '100%', overflowX: 'auto' }),
+  narrow: width(14),
+  medium: width(18),
+  wide: width(24),
+  gapSmall: css({ gap: 'calc(var(--spacing) * 3)' }),
+  normalWeight: css({ fontWeight: 400 }),
+  selectColumn: css({ width: 'calc(var(--spacing) * 8)' }),
+  name: css({ fontWeight: 500 }),
 }
 
-export function CheckboxBasic() {
+/** A checkbox with its label, one with a description, a disabled one and a choice card. */
+export function CheckboxDemo() {
   return () => (
-    <div mix={styles.row}>
-      <Checkbox id="terms" name="terms" />
-      <label for="terms" mix={styles.label}>
-        Accept terms and conditions
-      </label>
-    </div>
+    <FieldGroup mix={styles.wide}>
+      <Field orientation="horizontal">
+        <Checkbox id="terms-checkbox" name="terms-checkbox" />
+        <Label for="terms-checkbox">Accept terms and conditions</Label>
+      </Field>
+      <Field orientation="horizontal">
+        <Checkbox
+          id="terms-checkbox-2"
+          name="terms-checkbox-2"
+          defaultChecked
+          aria-describedby="terms-checkbox-2-description"
+        />
+        <FieldContent>
+          <FieldLabel for="terms-checkbox-2">Accept terms and conditions</FieldLabel>
+          <FieldDescription id="terms-checkbox-2-description">
+            By clicking this checkbox, you agree to the terms.
+          </FieldDescription>
+        </FieldContent>
+      </Field>
+      <Field orientation="horizontal" disabled>
+        <Checkbox id="toggle-checkbox" name="toggle-checkbox" disabled />
+        <FieldLabel for="toggle-checkbox">Enable notifications</FieldLabel>
+      </Field>
+      <FieldLabel>
+        <Field orientation="horizontal">
+          <Checkbox
+            id="toggle-checkbox-2"
+            name="toggle-checkbox-2"
+            aria-labelledby="toggle-checkbox-2-title"
+            aria-describedby="toggle-checkbox-2-description"
+          />
+          <FieldContent>
+            <FieldTitle id="toggle-checkbox-2-title">Enable notifications</FieldTitle>
+            <FieldDescription id="toggle-checkbox-2-description">
+              You can enable or disable notifications at any time.
+            </FieldDescription>
+          </FieldContent>
+        </Field>
+      </FieldLabel>
+    </FieldGroup>
   )
 }
 
-export function CheckboxWithDescription() {
-  return () => (
-    <div mix={styles.rowStart}>
-      <Checkbox id="terms-2" defaultChecked aria-describedby="terms-2-description" />
-      <div mix={styles.fieldText}>
-        <label for="terms-2" mix={styles.label}>
-          Accept terms and conditions
-        </label>
-        <p id="terms-2-description" mix={styles.description}>
-          By clicking this checkbox, you agree to the terms and conditions.
-        </p>
-      </div>
-    </div>
-  )
-}
-
+/** An invalid checkbox in an invalid field, with its error message, so color isn't the only sign. */
 export function CheckboxInvalid() {
   return () => (
-    <div mix={styles.fieldText}>
-      <div mix={styles.row}>
-        <Checkbox id="terms-3" required aria-invalid="true" aria-describedby="terms-3-error" />
-        <label for="terms-3" mix={styles.label}>
-          Accept terms and conditions
-        </label>
-      </div>
-      <p id="terms-3-error" mix={styles.error}>
-        <CircleAlertIcon />
-        <span>Accept the terms to continue.</span>
-      </p>
-    </div>
+    <FieldGroup mix={styles.narrow}>
+      <Field orientation="horizontal" invalid>
+        <Checkbox
+          id="terms-checkbox-invalid"
+          name="terms-checkbox-invalid"
+          required
+          aria-invalid="true"
+          aria-describedby="terms-checkbox-invalid-error"
+        />
+        <FieldLabel for="terms-checkbox-invalid">Accept terms and conditions</FieldLabel>
+      </Field>
+      <FieldError id="terms-checkbox-invalid-error">Accept the terms to continue.</FieldError>
+    </FieldGroup>
   )
 }
 
+/** A checkbox with its label. */
+export function CheckboxBasic() {
+  return () => (
+    <FieldGroup mix={styles.narrow}>
+      <Field orientation="horizontal">
+        <Checkbox id="terms-checkbox-basic" name="terms-checkbox-basic" />
+        <FieldLabel for="terms-checkbox-basic">Accept terms and conditions</FieldLabel>
+      </Field>
+    </FieldGroup>
+  )
+}
+
+/** A label with a description the checkbox points at. */
+export function CheckboxWithDescription() {
+  return () => (
+    <FieldGroup mix={styles.medium}>
+      <Field orientation="horizontal">
+        <Checkbox
+          id="terms-checkbox-desc"
+          name="terms-checkbox-desc"
+          defaultChecked
+          aria-describedby="terms-checkbox-desc-description"
+        />
+        <FieldContent>
+          <FieldLabel for="terms-checkbox-desc">Accept terms and conditions</FieldLabel>
+          <FieldDescription id="terms-checkbox-desc-description">
+            By clicking this checkbox, you agree to the terms and conditions.
+          </FieldDescription>
+        </FieldContent>
+      </Field>
+    </FieldGroup>
+  )
+}
+
+/** A disabled checkbox in a disabled field, which the form leaves out. */
 export function CheckboxDisabled() {
   return () => (
-    <div mix={styles.row}>
-      <Checkbox id="notifications-disabled" disabled />
-      <label for="notifications-disabled" mix={styles.label}>
-        Enable notifications
-      </label>
-    </div>
+    <FieldGroup mix={styles.narrow}>
+      <Field orientation="horizontal" disabled>
+        <Checkbox id="toggle-checkbox-disabled" name="toggle-checkbox-disabled" disabled />
+        <FieldLabel for="toggle-checkbox-disabled">Enable notifications</FieldLabel>
+      </Field>
+    </FieldGroup>
   )
 }
 
-export function CheckboxWithTitle() {
-  return () => (
-    <div mix={styles.stack}>
-      <label mix={styles.choiceCard}>
-        <Checkbox defaultChecked aria-describedby="notifications-card-description" />
-        <span mix={styles.fieldText}>
-          <span mix={styles.label}>Enable notifications</span>
-          <span id="notifications-card-description" mix={styles.description}>
-            You can enable or disable notifications at any time.
-          </span>
-        </span>
-      </label>
-      <label mix={styles.choiceCard}>
-        <Checkbox disabled aria-describedby="notifications-card-disabled-description" />
-        <span mix={styles.fieldText}>
-          <span mix={styles.label}>Enable notifications</span>
-          <span id="notifications-card-disabled-description" mix={styles.description}>
-            Disabled: your workspace manages notifications.
-          </span>
-        </span>
-      </label>
-    </div>
-  )
-}
+const desktopItems = [
+  { id: 'hard-disks', label: 'Hard disks', checked: true },
+  { id: 'external-disks', label: 'External disks', checked: true },
+  { id: 'cds-dvds', label: 'CDs, DVDs, and iPods', checked: false },
+  { id: 'connected-servers', label: 'Connected servers', checked: false },
+]
 
-const desktopItems = ['Hard disks', 'External disks', 'CDs, DVDs, and iPods', 'Connected servers']
-
+/** Several checkboxes in a fieldset, with its legend and description. */
 export function CheckboxGroup() {
   return () => (
-    <fieldset mix={styles.fieldset}>
-      <legend>Show these items on the desktop:</legend>
-      {desktopItems.map((item, index) => (
-        <div key={item} mix={styles.row}>
-          <Checkbox id={`desktop-${index}`} name="desktop" value={item} defaultChecked={index < 2} />
-          <label for={`desktop-${index}`} mix={styles.plainLabel}>
-            {item}
-          </label>
-        </div>
-      ))}
-    </fieldset>
+    <FieldSet>
+      <FieldLegend variant="label">Show these items on the desktop:</FieldLegend>
+      <FieldDescription>Select the items you want to show on the desktop.</FieldDescription>
+      <FieldGroup mix={styles.gapSmall}>
+        {desktopItems.map((item) => (
+          <Field key={item.id} orientation="horizontal">
+            <Checkbox
+              id={`finder-pref-${item.id}`}
+              name="desktop"
+              value={item.id}
+              defaultChecked={item.checked || undefined}
+            />
+            <FieldLabel for={`finder-pref-${item.id}`} mix={styles.normalWeight}>
+              {item.label}
+            </FieldLabel>
+          </Field>
+        ))}
+      </FieldGroup>
+    </FieldSet>
   )
 }
 
@@ -188,8 +186,9 @@ interface Person {
 }
 
 /**
- * "Select all" over a table: checked when every row is, mixed when some are.
- * The rows are native checkboxes, so the selection submits without this island.
+ * Checkboxes in a table, with one in the header that selects every row:
+ * checked when every row is, and mixed when some are. The rows are native
+ * checkboxes, so the selection submits without this island.
  */
 export const CheckboxSelectAll = clientEntry(
   import.meta.url,
@@ -210,54 +209,136 @@ export const CheckboxSelectAll = clientEntry(
       let some = !all && people.some((person) => selected.has(person.id))
 
       return (
-        <div mix={styles.stack}>
-          <div mix={styles.tableScroll}>
-            <table mix={styles.table}>
-              <thead>
-                <tr>
-                  <th scope="col">
-                    <Checkbox
-                      aria-label="Select all"
-                      checked={all}
-                      indeterminate={some}
-                      mix={on('change', (event) =>
-                        select(
-                          people.map((person) => person.id),
-                          event.currentTarget.checked,
-                        ),
-                      )}
-                    />
-                  </th>
-                  <th scope="col">Name</th>
-                  <th scope="col">Email</th>
-                  <th scope="col">Role</th>
-                </tr>
-              </thead>
-              <tbody>
-                {people.map((person) => (
-                  <tr key={person.id}>
-                    <td>
-                      <Checkbox
-                        name="people"
-                        value={person.id}
-                        aria-label={`Select ${person.name}`}
-                        checked={selected.has(person.id)}
-                        mix={on('change', (event) => select([person.id], event.currentTarget.checked))}
-                      />
-                    </td>
-                    <td>{person.name}</td>
-                    <td>{person.email}</td>
-                    <td>{person.role}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p role="status" mix={styles.status}>
-            {selected.size} of {people.length} selected
-          </p>
-        </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead mix={styles.selectColumn}>
+                <Checkbox
+                  id="select-all-checkbox"
+                  name="select-all-checkbox"
+                  aria-label="Select all"
+                  checked={all}
+                  indeterminate={some}
+                  mix={on('change', (event) =>
+                    select(
+                      people.map((person) => person.id),
+                      event.currentTarget.checked,
+                    ),
+                  )}
+                />
+              </TableHead>
+              <TableHead>Name</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead>Role</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {people.map((person) => (
+              <TableRow key={person.id} data-state={selected.has(person.id) ? 'selected' : undefined}>
+                <TableCell>
+                  <Checkbox
+                    id={`row-${person.id}-checkbox`}
+                    name="people"
+                    value={person.id}
+                    aria-label={`Select ${person.name}`}
+                    checked={selected.has(person.id)}
+                    mix={on('change', (event) => select([person.id], event.currentTarget.checked))}
+                  />
+                </TableCell>
+                <TableCell mix={styles.name}>{person.name}</TableCell>
+                <TableCell>{person.email}</TableCell>
+                <TableCell>{person.role}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       )
     }
   },
 )
+
+/** The demo's checkboxes in right-to-left text, in Arabic. */
+export function CheckboxRtl() {
+  return () => (
+    <FieldGroup dir="rtl" lang="ar" mix={styles.wide}>
+      <Field orientation="horizontal">
+        <Checkbox id="terms-checkbox-rtl" name="terms-checkbox" />
+        <Label for="terms-checkbox-rtl">قبول الشروط والأحكام</Label>
+      </Field>
+      <Field orientation="horizontal">
+        <Checkbox
+          id="terms-checkbox-2-rtl"
+          name="terms-checkbox-2"
+          defaultChecked
+          aria-describedby="terms-checkbox-2-rtl-description"
+        />
+        <FieldContent>
+          <FieldLabel for="terms-checkbox-2-rtl">قبول الشروط والأحكام</FieldLabel>
+          <FieldDescription id="terms-checkbox-2-rtl-description">
+            بالنقر على هذا المربع، فإنك توافق على الشروط.
+          </FieldDescription>
+        </FieldContent>
+      </Field>
+      <Field orientation="horizontal" disabled>
+        <Checkbox id="toggle-checkbox-rtl" name="toggle-checkbox" disabled />
+        <FieldLabel for="toggle-checkbox-rtl">تفعيل الإشعارات</FieldLabel>
+      </Field>
+      <FieldLabel>
+        <Field orientation="horizontal">
+          <Checkbox
+            id="toggle-checkbox-2-rtl"
+            name="toggle-checkbox-2"
+            aria-labelledby="toggle-checkbox-2-rtl-title"
+            aria-describedby="toggle-checkbox-2-rtl-description"
+          />
+          <FieldContent>
+            <FieldTitle id="toggle-checkbox-2-rtl-title">تفعيل الإشعارات</FieldTitle>
+            <FieldDescription id="toggle-checkbox-2-rtl-description">
+              يمكنك تفعيل أو إلغاء تفعيل الإشعارات في أي وقت.
+            </FieldDescription>
+          </FieldContent>
+        </Field>
+      </FieldLabel>
+    </FieldGroup>
+  )
+}
+
+/** Checkboxes with a title and a description each, in choice cards: the whole card is the label. */
+export function CheckboxWithTitle() {
+  return () => (
+    <FieldGroup mix={styles.wide}>
+      <FieldLabel>
+        <Field orientation="horizontal">
+          <Checkbox
+            name="notifications-card"
+            defaultChecked
+            aria-labelledby="notifications-card-title"
+            aria-describedby="notifications-card-description"
+          />
+          <FieldContent>
+            <FieldTitle id="notifications-card-title">Enable notifications</FieldTitle>
+            <FieldDescription id="notifications-card-description">
+              You can enable or disable notifications at any time.
+            </FieldDescription>
+          </FieldContent>
+        </Field>
+      </FieldLabel>
+      <FieldLabel>
+        <Field orientation="horizontal" disabled>
+          <Checkbox
+            name="notifications-card-disabled"
+            disabled
+            aria-labelledby="notifications-card-disabled-title"
+            aria-describedby="notifications-card-disabled-description"
+          />
+          <FieldContent>
+            <FieldTitle id="notifications-card-disabled-title">Enable notifications</FieldTitle>
+            <FieldDescription id="notifications-card-disabled-description">
+              Disabled: your workspace manages notifications.
+            </FieldDescription>
+          </FieldContent>
+        </Field>
+      </FieldLabel>
+    </FieldGroup>
+  )
+}

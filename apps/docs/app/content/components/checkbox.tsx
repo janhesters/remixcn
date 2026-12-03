@@ -3,9 +3,10 @@ import { componentPage } from '../../component-page.tsx'
 import { Code, List, P } from '../../ui.tsx'
 
 const people = [
-  { id: '1', name: 'Ada Brandt', email: 'ada@example.com', role: 'Admin' },
-  { id: '2', name: 'Ben Ortiz', email: 'ben@example.com', role: 'Editor' },
-  { id: '3', name: 'Chiara Rossi', email: 'chiara@example.com', role: 'Viewer' },
+  { id: '1', name: 'Sarah Chen', email: 'sarah.chen@example.com', role: 'Admin' },
+  { id: '2', name: 'Marcus Rodriguez', email: 'marcus.rodriguez@example.com', role: 'User' },
+  { id: '3', name: 'Priya Patel', email: 'priya.patel@example.com', role: 'User' },
+  { id: '4', name: 'David Kim', email: 'david.kim@example.com', role: 'Editor' },
 ]
 
 export const page = componentPage({
@@ -25,19 +26,20 @@ export const page = componentPage({
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
-    order: ['CheckboxInvalid', 'CheckboxWithDescription', 'CheckboxDisabled', 'CheckboxGroup'],
+    // Base UI's order, for the demos it shows too: Demo leads, and With title follows them.
+    order: [
+      'CheckboxInvalid',
+      'CheckboxBasic',
+      'CheckboxWithDescription',
+      'CheckboxDisabled',
+      'CheckboxGroup',
+      'CheckboxSelectAll',
+      'CheckboxRtl',
+    ],
     module: examples,
-    props: { CheckboxSelectAll: { people, selected: ['1', '3'] } },
-    titles: { CheckboxSelectAll: 'Select all' },
-    descriptions: {
-      CheckboxBasic: 'A checkbox with its label.',
-      CheckboxWithDescription: 'A label with a description the checkbox points at.',
-      CheckboxInvalid: 'An invalid checkbox with its error message, marked by more than color.',
-      CheckboxDisabled: 'A disabled checkbox, which the form leaves out.',
-      CheckboxWithTitle: 'Checkboxes with a title and a description each, in bordered cards.',
-      CheckboxGroup: 'Several checkboxes in a fieldset with its legend.',
-    },
+    fill: ['CheckboxSelectAll'],
+    props: { CheckboxSelectAll: { people, selected: ['1'] } },
+    titles: { CheckboxSelectAll: 'Select all', CheckboxRtl: 'RTL' },
   },
   keyboard: [
     ['Tab', 'Moves focus to the checkbox.'],

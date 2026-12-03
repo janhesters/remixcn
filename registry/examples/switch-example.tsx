@@ -3,118 +3,166 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 
-// Switch examples, after shadcn's switch-example.tsx. They need no JavaScript
-// except "Controlled", which shows its state as it changes.
+// Switch examples, after shadcn's Base UI switch demos. They need no
+// JavaScript except the controlled switch, which shows its owner's state.
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldTitle,
+} from '#remixcn/ui/field.tsx'
+import { Label } from '#remixcn/ui/label.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 
-// Layout for the examples, the way an app would lay out its own forms. The
-// controls bring their own look; these rules only place labels and text.
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const text = (size: 'sm') => ({
-  fontSize: `var(--text-${size})`,
-  lineHeight: `var(--text-${size}--line-height)`,
-})
 
 const styles = {
-  // A control beside its label.
   row: css({ display: 'flex', alignItems: 'center', gap: space(2), minWidth: 0 }),
-  stack: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) }),
-  label: css({ ...text('sm'), fontWeight: 500, userSelect: 'none', overflowWrap: 'anywhere' }),
-  // Long words may break, so large text still fits a narrow screen.
-  description: css({ ...text('sm'), margin: 0, color: 'var(--muted-foreground)', overflowWrap: 'anywhere' }),
-  // A label and its description in one column that may shrink below the longest word.
-  fieldText: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(1), minWidth: 0 }),
-  // A label that wraps a whole choice, with a border that follows its control.
-  choiceCard: css({
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: space(3),
-    padding: space(3),
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-lg)',
-    '&:has(input:checked)': {
-      borderColor: 'var(--primary)',
-      backgroundColor: 'color-mix(in oklch, var(--primary) 5%, transparent)',
-    },
-    '&:has(input:disabled)': { opacity: 0.6 },
+  // Widths of shadcn's demos, which shrink with a narrow screen.
+  wide: css({ width: 'min(100%, 24rem)' }),
+  narrow: css({ width: 'min(100%, 10rem)' }),
+  fit: css({ width: 'fit-content', maxWidth: '100%' }),
+  status: css({
+    margin: 0,
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    color: 'var(--muted-foreground)',
   }),
-  status: css({ ...text('sm'), margin: 0, color: 'var(--muted-foreground)' }),
 }
 
+/** A switch with its label. */
 export function SwitchBasic() {
   return () => (
     <div mix={styles.row}>
       <Switch id="airplane-mode" name="airplane" />
-      <label for="airplane-mode" mix={styles.label}>
-        Airplane mode
-      </label>
+      <Label for="airplane-mode">Airplane Mode</Label>
     </div>
   )
 }
 
+/** A label and a description before the switch, which it points at. */
 export function SwitchWithDescription() {
   return () => (
-    <label mix={styles.choiceCard}>
-      <span mix={styles.fieldText}>
-        <span mix={styles.label}>Share across devices</span>
-        <span id="focus-mode-description" mix={styles.description}>
+    <Field orientation="horizontal" mix={styles.wide}>
+      <FieldContent>
+        <FieldLabel for="switch-focus-mode">Share across devices</FieldLabel>
+        <FieldDescription id="switch-focus-mode-description">
           Focus is shared across devices, and turns off when you leave the app.
-        </span>
-      </span>
-      <Switch name="focus" aria-describedby="focus-mode-description" />
-    </label>
+        </FieldDescription>
+      </FieldContent>
+      <Switch id="switch-focus-mode" name="focus" aria-describedby="switch-focus-mode-description" />
+    </Field>
   )
 }
 
-export function SwitchWithLabel() {
+/** Switches in choice cards: the whole card is the label. */
+export function SwitchChoiceCard() {
   return () => (
-    <div mix={styles.row}>
-      <Switch id="bluetooth" defaultChecked />
-      <label for="bluetooth" mix={styles.label}>
-        Bluetooth
-      </label>
-    </div>
+    <FieldGroup mix={styles.wide}>
+      <FieldLabel for="switch-share">
+        <Field orientation="horizontal">
+          <FieldContent>
+            <FieldTitle id="switch-share-title">Share across devices</FieldTitle>
+            <FieldDescription id="switch-share-description">
+              Focus is shared across devices, and turns off when you leave the app.
+            </FieldDescription>
+          </FieldContent>
+          <Switch
+            id="switch-share"
+            name="share"
+            aria-labelledby="switch-share-title"
+            aria-describedby="switch-share-description"
+          />
+        </Field>
+      </FieldLabel>
+      <FieldLabel for="switch-notifications">
+        <Field orientation="horizontal">
+          <FieldContent>
+            <FieldTitle id="switch-notifications-title">Enable notifications</FieldTitle>
+            <FieldDescription id="switch-notifications-description">
+              Receive notifications when focus mode is enabled or disabled.
+            </FieldDescription>
+          </FieldContent>
+          <Switch
+            id="switch-notifications"
+            name="notifications"
+            defaultChecked
+            aria-labelledby="switch-notifications-title"
+            aria-describedby="switch-notifications-description"
+          />
+        </Field>
+      </FieldLabel>
+    </FieldGroup>
   )
 }
 
+/** A disabled switch in a disabled field, which the form leaves out. */
 export function SwitchDisabled() {
   return () => (
-    <div mix={styles.stack}>
-      <div mix={styles.row}>
-        <Switch id="switch-disabled-unchecked" disabled />
-        <label for="switch-disabled-unchecked" mix={styles.label}>
-          Disabled (off)
-        </label>
-      </div>
-      <div mix={styles.row}>
-        <Switch id="switch-disabled-checked" defaultChecked disabled />
-        <label for="switch-disabled-checked" mix={styles.label}>
-          Disabled (on)
-        </label>
-      </div>
-    </div>
+    <Field orientation="horizontal" disabled mix={styles.fit}>
+      <Switch id="switch-disabled-unchecked" disabled />
+      <FieldLabel for="switch-disabled-unchecked">Disabled</FieldLabel>
+    </Field>
   )
 }
 
+/** An invalid switch in an invalid field, with its error message, so color isn't the only sign. */
+export function SwitchInvalid() {
+  return () => (
+    <Field orientation="horizontal" invalid mix={styles.wide}>
+      <FieldContent>
+        <FieldLabel for="switch-terms">Accept terms and conditions</FieldLabel>
+        <FieldError id="switch-terms-error">You must accept the terms and conditions to continue.</FieldError>
+      </FieldContent>
+      <Switch id="switch-terms" name="terms" required aria-invalid="true" aria-describedby="switch-terms-error" />
+    </Field>
+  )
+}
+
+/** The small and the default size. */
 export function SwitchSizes() {
   return () => (
-    <div mix={styles.stack}>
-      <div mix={styles.row}>
+    <FieldGroup mix={styles.narrow}>
+      <Field orientation="horizontal">
         <Switch id="switch-size-sm" size="sm" />
-        <label for="switch-size-sm" mix={styles.label}>
-          Small
-        </label>
-      </div>
-      <div mix={styles.row}>
-        <Switch id="switch-size-default" />
-        <label for="switch-size-default" mix={styles.label}>
-          Default
-        </label>
-      </div>
-    </div>
+        <FieldLabel for="switch-size-sm">Small</FieldLabel>
+      </Field>
+      <Field orientation="horizontal">
+        <Switch id="switch-size-default" size="default" />
+        <FieldLabel for="switch-size-default">Default</FieldLabel>
+      </Field>
+    </FieldGroup>
+  )
+}
+
+/** The described switch in right-to-left text, in Arabic. */
+export function SwitchRtl() {
+  return () => (
+    <Field orientation="horizontal" dir="rtl" lang="ar" mix={styles.wide}>
+      <FieldContent>
+        <FieldLabel for="switch-focus-mode-rtl">المشاركة عبر الأجهزة</FieldLabel>
+        <FieldDescription id="switch-focus-mode-rtl-description">
+          يتم مشاركة التركيز عبر الأجهزة، ويتم إيقاف تشغيله عند مغادرة التطبيق.
+        </FieldDescription>
+      </FieldContent>
+      <Switch id="switch-focus-mode-rtl" name="focus" aria-describedby="switch-focus-mode-rtl-description" />
+    </Field>
+  )
+}
+
+/** A switch that starts on, before its label. */
+export function SwitchWithLabel() {
+  return () => (
+    <Field orientation="horizontal" mix={styles.fit}>
+      <Switch id="bluetooth" defaultChecked />
+      <FieldLabel for="bluetooth">Bluetooth</FieldLabel>
+    </Field>
   )
 }
 
@@ -125,8 +173,8 @@ export const SwitchControlled = clientEntry(
     let enabled = handle.props.initiallyOn
 
     return () => (
-      <div mix={styles.stack}>
-        <div mix={styles.row}>
+      <FieldGroup mix={styles.wide}>
+        <Field orientation="horizontal">
           <Switch
             id="autopay-controlled"
             checked={enabled}
@@ -135,14 +183,12 @@ export const SwitchControlled = clientEntry(
               void handle.update()
             })}
           />
-          <label for="autopay-controlled" mix={styles.label}>
-            Pay invoices automatically
-          </label>
-        </div>
+          <FieldLabel for="autopay-controlled">Pay invoices automatically</FieldLabel>
+        </Field>
         <p role="status" mix={styles.status}>
           Automatic payment is {enabled ? 'on' : 'off'}.
         </p>
-      </div>
+      </FieldGroup>
     )
   },
 )

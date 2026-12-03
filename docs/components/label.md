@@ -35,7 +35,8 @@ It dims to half opacity right after a disabled control, around one, inside a dis
 | `<label>` with `flex items-center gap-2 text-sm leading-none font-medium select-none` | Same | Long words break |
 | `peer-disabled:opacity-50 cursor-not-allowed` | Right after a disabled control, or around one | Tailwind's `peer` class becomes the `+` and `:has()` selectors |
 | `group-data-[disabled=true]:opacity-50 pointer-events-none` | Inside a `Field` with `data-disabled="true"` | Also inside a disabled `<fieldset>` |
-| Docs: With Checkbox, With Input, Disabled, With Textarea | `LabelWithCheckbox`, `LabelWithInput`, `LabelDisabled`, `LabelWithTextarea` | With RemixCN's Checkbox |
+| Examples at shadcn commit `c1ead5c`, in the live page's order (#247): Demo, Label in Field, RTL | `LabelWithCheckbox`, `LabelInField`, `LabelRtl` | Same content. Label in Field is a client entry, since its month and year are Selects. RTL shows Arabic only, without upstream's language picker |
+| — | `LabelWithInput`, `LabelDisabled`, `LabelWithTextarea` | A label above an input, a disabled field and a textarea |
 
 ## Accessibility checks
 
