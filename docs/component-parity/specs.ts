@@ -1,6 +1,7 @@
 // What the capture compares for each component: its two pages, its example
 // inventory in the reference's order, and the parts it measures. A batch adds
 // its components here.
+import { batch253 } from './batches/253/specs.ts'
 
 /**
  * Where an example's preview sits: the first match of `selector` after the
@@ -729,6 +730,7 @@ export const specs: ComponentSpec[] = [
       { id: 'in-field', title: 'In field', remixcn: remixcnPreview('SpinnerInField') },
     ],
   },
+  ...batch253,
 ]
 
 // Batch #248: Collapsible, Tabs and Pagination. Tabs and Pagination open no
