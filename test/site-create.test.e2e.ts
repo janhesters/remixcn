@@ -170,7 +170,7 @@ describe('the Create editor', () => {
     await menu.getByRole('menuitemradio', { name: 'Green' }).click()
     let green = encodePreset(preset({ theme: 'green' }))
     await until(async () => urlPreset(page), green, 'a choice goes into the URL')
-    assert.equal(await framePreset(page), green)
+    await until(() => framePreset(page), green, 'committing Green shows it in the frame')
     await page.keyboard.press('Escape')
     await until(() => framePreset(page), green, 'the chosen preset stays once the picker closes')
   })
