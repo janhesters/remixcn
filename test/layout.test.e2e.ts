@@ -268,7 +268,7 @@ describe('Resizable and Scroll Area examples', () => {
 
     await separator.focus()
     await page.keyboard.press('ArrowLeft')
-    assert.equal(await separator.getAttribute('aria-valuenow'), '35')
+    assert.equal(await separator.getAttribute('aria-valuenow'), '55')
 
     let area = viewport(page, 'rtl-scroll-area')
     let bar = example(page, 'rtl-scroll-area').locator('[data-slot="scroll-area-scrollbar"]').first()

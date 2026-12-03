@@ -122,6 +122,7 @@ Upstream: `apps/v4/registry/bases/base/ui/resizable.tsx`, its example and the `c
 | `onResize` on a panel | Not ported. Read `event.layout[id]` from the group's change event |
 | `collapsedThreshold`, `groupResizeBehavior`, `disabled` on a panel, `disableCursor`, `resizeTargetMinimumSize`, `resizePreviewMode` | Not ported. A panel keeps its share in percent when the group resizes, and bounds in pixels refit. Disable the handles next to a panel to fix its size |
 | Server rendering with a layout shift for percentages | Percentages render exactly on the server. Handles turn on after hydration |
+| The page's demos, in order: Demo, Vertical, Handle, RTL, each `max-w-sm` | `ResizableNested` (the lead: One beside Two over Three, a grip on each line), `ResizableVertical`, `ResizableWithHandle` and `ResizableRightToLeft` (the lead demo in Arabic, with its own `dir="rtl"`), each 24rem wide at most. Then `ResizableHorizontal`, `ResizableControlled` and `ResizableCollapsible` from `resizable-example.tsx` |
 
 ## Accessibility checks
 

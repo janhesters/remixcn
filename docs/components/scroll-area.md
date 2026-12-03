@@ -61,6 +61,7 @@ Upstream: `apps/v4/registry/bases/base/ui/scroll-area.tsx`, its example and the 
 | Viewport `tabIndex` 0 when it overflows, -1 when it doesn't | The same. The server renders 0, since it can't measure |
 | `data-has-overflow-*`, `data-overflow-*-start` and `-end`, `data-scrolling`, `data-hovering`, the overflow and corner CSS variables, `MIN_THUMB_SIZE` of 16px | The same names and values. `data-scrolling` marks every scroll, not only those a user starts |
 | `overflowEdgeThreshold`, `keepMounted`, `render`, the thumb shrinking on Safari's overscroll bounce | Not ported. The scrollbars stay in the document and CSS hides them when their axis doesn't overflow |
+| The page's demos, in order: Demo, Horizontal, RTL | `ScrollAreaVertical` (the lead, 50 tags), `ScrollAreaHorizontal` (three 300 by 400 pictures in a 24rem strip, its padding inside the viewport), `ScrollAreaRightToLeft` (the same tags under an Arabic title, with its own `dir="rtl"`). Then `ScrollAreaBothAxes`. The pictures are invented gradients, not upstream's Unsplash photos |
 
 ## Accessibility checks
 

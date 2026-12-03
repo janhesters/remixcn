@@ -3,10 +3,10 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 
-// Scroll Area examples, after shadcn's scroll-area-example.tsx and the demos
-// on its Scroll Area page, with invented data. The scrollbars need the
-// browser, so each example is a client entry. Without it, the content still
-// scrolls with the system's scrollbars.
+// Scroll Area examples, after the demos on shadcn's Scroll Area page, in its
+// order, and shadcn's scroll-area-example.tsx, with invented data. The
+// scrollbars need the browser, so each example is a client entry. Without
+// it, the content still scrolls with the system's scrollbars.
 import { clientEntry, css, Fragment } from 'remix/component'
 
 import { ScrollArea, ScrollBar } from '#remixcn/ui/scroll-area.tsx'
@@ -36,22 +36,22 @@ const styles = {
     border: 0,
     borderBlockStart: '1px solid var(--border)',
   }),
-  /** shadcn's w-full max-w-96 rounded-md border p-4 for the photo strip. */
+  /** shadcn's w-96 rounded-md border whitespace-nowrap for the photo strip, narrower on a narrow screen. */
   photosArea: css({
-    width: '100%',
-    maxWidth: '24rem',
+    width: 'min(100%, 24rem)',
     marginInline: 'auto',
-    padding: space(4),
     border: '1px solid var(--border)',
     borderRadius: 'var(--radius-md)',
+    whiteSpace: 'nowrap',
   }),
-  photoStrip: css({ display: 'flex', gap: space(4) }),
+  /** flex w-max space-x-4 p-4: the padding sits inside the viewport, so the scrollbar runs along the border. */
+  photoStrip: css({ display: 'flex', width: 'max-content', gap: space(4), padding: space(4) }),
   figure: css({ flexShrink: 0, margin: 0 }),
-  // Invented photos: gray gradients in place of upstream's Unsplash pictures.
+  // Invented photos at the size of upstream's 300 by 400 pictures: gray gradients in place of its Unsplash photos.
   photo: css({
-    width: '9rem',
+    width: '18.75rem',
     aspectRatio: '3 / 4',
-    border: '1px solid var(--border)',
+    overflow: 'hidden',
     borderRadius: 'var(--radius-md)',
     backgroundColor: 'var(--muted)',
     backgroundImage: 'linear-gradient(160deg, var(--muted) 0%, var(--chart-1) 55%, var(--chart-3) 100%)',
@@ -96,7 +96,7 @@ export const ScrollAreaVertical = clientEntry(import.meta.url, function ScrollAr
   )
 })
 
-const works = ['Mira Okafor', 'Jonas Lindqvist', 'Amara Reyes', 'Tomás Ferreira']
+const works = ['Mira Okafor', 'Jonas Lindqvist', 'Amara Reyes']
 
 export const ScrollAreaHorizontal = clientEntry(import.meta.url, function ScrollAreaHorizontal() {
   return () => (
@@ -113,6 +113,25 @@ export const ScrollAreaHorizontal = clientEntry(import.meta.url, function Scroll
       </div>
       <ScrollBar orientation="horizontal" />
     </ScrollArea>
+  )
+})
+
+/** The tag list with an Arabic title, right to left: the scrollbar sits on the left. shadcn's RTL demo. */
+export const ScrollAreaRightToLeft = clientEntry(import.meta.url, function ScrollAreaRightToLeft() {
+  return () => (
+    <div dir="rtl" lang="ar">
+      <ScrollArea aria-label="العلامات" mix={styles.tagsArea}>
+        <div mix={styles.tags}>
+          <h4 mix={styles.tagsTitle}>العلامات</h4>
+          {tags.map((tag) => (
+            <Fragment key={tag}>
+              <div>{tag}</div>
+              <hr mix={styles.divider} />
+            </Fragment>
+          ))}
+        </div>
+      </ScrollArea>
+    </div>
   )
 })
 
@@ -156,25 +175,6 @@ export const ScrollAreaBothAxes = clientEntry(import.meta.url, function ScrollAr
         </tbody>
       </table>
       <ScrollBar orientation="horizontal" />
-    </ScrollArea>
-  )
-})
-
-const arabicTags = Array.from({ length: 30 }, (_, index) => `الإصدار ${30 - index}`)
-
-/** Arabic tags: the vertical scrollbar sits on the left, the horizontal thumb starts on the right. */
-export const ScrollAreaRightToLeft = clientEntry(import.meta.url, function ScrollAreaRightToLeft() {
-  return () => (
-    <ScrollArea aria-label="الوسوم" mix={styles.tagsArea}>
-      <div mix={styles.tags}>
-        <h4 mix={styles.tagsTitle}>الوسوم</h4>
-        {arabicTags.map((tag) => (
-          <Fragment key={tag}>
-            <div>{tag}</div>
-            <hr mix={styles.divider} />
-          </Fragment>
-        ))}
-      </div>
     </ScrollArea>
   )
 })
