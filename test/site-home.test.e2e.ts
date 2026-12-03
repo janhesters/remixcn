@@ -459,6 +459,7 @@ describe('the home page', () => {
     await card(page, 'account-access').getByRole('alert').nth(1).waitFor()
     await card(page, 'payout-threshold').getByRole('button', { name: 'Save Threshold' }).click()
     await waitForText(status(card(page, 'payout-threshold')), 'Saved')
-    assert.deepEqual(await findAccessibilityViolations(page), [])
+    let violations = await findAccessibilityViolations(page)
+    assert.deepEqual(violations, [], violations.join('\n'))
   })
 })
