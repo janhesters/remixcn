@@ -24,9 +24,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '#remix
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
-    order: ['TabsLine', 'TabsVertical', 'TabsDisabled', 'TabsWithIcons'],
     module: examples,
+    // The demo sits at shadcn's 25rem, so a longer card doesn't widen it or move its tabs.
+    widths: { TabsDemo: '25rem', TabsRtl: '24rem' },
+    // The examples #248 removed keep their published links, on the closest example left.
+    anchors: {
+      TabsDemo: ['example-basic', 'example-multiple', 'example-with-content', 'example-with-input-and-button'],
+      TabsLine: ['example-variants-alignment', 'example-line-with-content'],
+    },
   },
   keyboard: [
     ['Tab', 'Enters the list at the selected tab, and leaves it with the next Tab.'],

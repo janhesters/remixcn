@@ -61,7 +61,7 @@ const contentStyles = css({
   flexWrap: 'wrap',
   alignItems: 'center',
   justifyContent: 'center',
-  gap: space(1),
+  gap: space(0.5),
   margin: 0,
   padding: 0,
   listStyle: 'none',
@@ -104,7 +104,9 @@ export function PaginationLink(handle: Handle<PaginationLinkProps>) {
 }
 
 // The arrow points the way the pages go, so it mirrors in right-to-left text.
-const directionStyles = css({ '& svg': mirrorInRtl })
+// The side with the arrow is tighter, as Nova's pl-1.5 and pr-1.5 make it.
+const previousStyles = css({ '& svg': mirrorInRtl, paddingInlineStart: space(1.5) })
+const nextStyles = css({ '& svg': mirrorInRtl, paddingInlineEnd: space(1.5) })
 
 // shadcn hides the text below 640px. Visually hidden text keeps naming the link there.
 const textStyles = css({ '@media (max-width: 39.99rem)': visuallyHidden })
@@ -119,7 +121,7 @@ export function PaginationPrevious(handle: Handle<PaginationPreviousProps>) {
         aria-label={text === undefined ? 'Go to previous page' : undefined}
         size="default"
         {...props}
-        mix={[directionStyles, mix]}
+        mix={[previousStyles, mix]}
       >
         <ChevronLeftIcon data-icon="inline-start" />
         <span data-slot="pagination-previous-text" mix={textStyles}>
@@ -140,7 +142,7 @@ export function PaginationNext(handle: Handle<PaginationNextProps>) {
         aria-label={text === undefined ? 'Go to next page' : undefined}
         size="default"
         {...props}
-        mix={[directionStyles, mix]}
+        mix={[nextStyles, mix]}
       >
         <span data-slot="pagination-next-text" mix={textStyles}>
           {text ?? 'Next'}
@@ -155,8 +157,8 @@ const ellipsisStyles = css({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  width: space(9),
-  height: space(9),
+  width: space(8),
+  height: space(8),
   '& svg': { width: '1rem', height: '1rem' },
 })
 

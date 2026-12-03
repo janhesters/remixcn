@@ -89,10 +89,10 @@ A `<span>` with three dots, which screen readers hear as "More pages". It render
 | `hidden sm:block` on the text | Visually hidden below 640px | The text keeps naming the link on a narrow screen |
 | `cn-rtl-flip` | `mirrorInRtl` | |
 | `PaginationEllipsis` with `aria-hidden` around "More pages" | "More pages" stays readable, the icon is hidden | shadcn's `aria-hidden` also hides its screen reader text |
-| Pagination classes in `style-vega.css` | Same measures | `gap-1`, a `size-9` ellipsis, and the tighter padding beside the arrows, which Button's `data-icon` padding gives |
+| Pagination classes in `style-nova.css` | Same measures | `gap-0.5`, a `size-8` ellipsis, and `ps-1.5` before the previous arrow and `pe-1.5` after the next one (#248) |
 | Docs: Basic, Simple | `PaginationBasic`, `PaginationSimple` | Links to `?page=N`. Basic turns off Previous and Next at the ends |
-| Docs: With Select | `PaginationWithRows` | Label and Native Select in a GET form take the place of Field and Select, so rows per page work without JavaScript |
-| Docs: RTL | The fixture's Direction section | |
+| Docs: Icons Only | `PaginationWithRows` | Label and Native Select in a GET form take the place of Field and Select, so rows per page work without JavaScript |
+| Docs: RTL | `PaginationRtl` | Arabic labels and digits. The visible text names each link, where shadcn's keeps the English `aria-label` |
 
 ### Where it looks different from shadcn
 

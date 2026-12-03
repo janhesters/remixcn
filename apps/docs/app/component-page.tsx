@@ -81,6 +81,12 @@ export interface ExamplesSpec {
    * heading and link, and the RemixCN examples between them stay where they are.
    */
   order?: string[]
+  /**
+   * Earlier example ids that still answer, by example name, such as
+   * `example-with-content` for the demo that took its place, so a published
+   * link lands on the closest example after one is removed (#248).
+   */
+  anchors?: Record<string, string[]>
 }
 
 export interface ComponentPageContent {
@@ -629,6 +635,8 @@ interface ResolvedExample {
   alignStart: boolean
   /** Its width in its preview, when its own content would size it. */
   width?: string
+  /** Earlier ids it answers to. */
+  anchors: string[]
   title: string
   description: string
   // A component or a client entry of the example module, rendered with its props.
@@ -662,6 +670,7 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
     ...(Array.isArray(spec.alignStart) ? spec.alignStart : []),
     ...Object.keys(spec.widths ?? {}),
     ...(spec.order ?? []),
+    ...Object.keys(spec.anchors ?? {}),
   ]) {
     if (!parts.some((part) => part.name === name)) throw new Error(`${file} has no example ${name}`)
   }
@@ -681,7 +690,7 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
       `${reference.name}: ${file} has no example to show. Name exports that don't start with ${prefix} in examples.include.`,
     )
   }
-  return shown.map((part) => {
+  let resolved = shown.map((part) => {
     let props = spec.props?.[part.name] ?? {}
     let missing = part.props.members.filter(
       (member) => !member.optional && member.name !== 'children' && !(member.name in props),
@@ -699,12 +708,21 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
       fill: spec.fill === true || (spec.fill?.includes(part.name) ?? false),
       alignStart: spec.alignStart === true || (spec.alignStart?.includes(part.name) ?? false),
       ...(spec.widths?.[part.name] === undefined ? {} : { width: spec.widths[part.name] }),
+      anchors: spec.anchors?.[part.name] ?? [],
       title,
       description,
       Component: spec.module[part.name],
       props,
     }
   })
+  let ids = resolved.map((example) => example.id)
+  let earlier = resolved.flatMap((example) => example.anchors)
+  for (let id of earlier) {
+    if (ids.includes(id) || earlier.indexOf(id) !== earlier.lastIndexOf(id)) {
+      throw new Error(`${reference.name}: the earlier id ${id} names another example too`)
+    }
+  }
+  return resolved
 }
 
 /**
@@ -737,6 +755,7 @@ function ShownExample(
         alignStart={example.alignStart}
         {...(example.width === undefined ? {} : { width: example.width })}
         {...(anchor === undefined ? {} : { anchor })}
+        {...(example.anchors.length === 0 ? {} : { anchors: example.anchors })}
         {...(contained === undefined ? {} : { contained })}
       >
         <example.Component {...example.props} />

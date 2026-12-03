@@ -33,12 +33,16 @@ export interface PageProps {
 
 const pageHref = (page: number) => `?page=${page}`
 
+const pageWindow = (page: number, pages: number) => {
+  let first = Math.max(1, Math.min(page - 1, pages - 2))
+  return [first, first + 1, first + 2].filter((number) => number <= pages)
+}
+
 /** Previous, three pages around the current one, an ellipsis and Next. Previous and Next turn off at the ends. */
 export function PaginationBasic(handle: Handle<PageProps>) {
   return () => {
     let { page = 2, pages = 10, href = pageHref } = handle.props
-    let first = Math.max(1, Math.min(page - 1, pages - 2))
-    let shown = [first, first + 1, first + 2].filter((number) => number <= pages)
+    let shown = pageWindow(page, pages)
 
     return (
       <Pagination>
@@ -137,6 +141,41 @@ export function PaginationWithRows(handle: Handle<PageProps & { rows?: number }>
           </PaginationContent>
         </Pagination>
       </div>
+    )
+  }
+}
+
+const arabicDigits = (value: number) => String(value).replace(/\d/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]!)
+
+/** Basic in Arabic, right to left: Previous sits on the right, and the arrows point the way the pages go. */
+export function PaginationRtl(handle: Handle<PageProps>) {
+  return () => {
+    let { page = 2, pages = 10, href = pageHref } = handle.props
+    let shown = pageWindow(page, pages)
+
+    return (
+      <Pagination dir="rtl" lang="ar" aria-label="الصفحات">
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationPrevious href={href(page - 1)} disabled={page <= 1} text="السابق" />
+          </PaginationItem>
+          {shown.map((number) => (
+            <PaginationItem key={number}>
+              <PaginationLink href={href(number)} isActive={number === page}>
+                {arabicDigits(number)}
+              </PaginationLink>
+            </PaginationItem>
+          ))}
+          {shown.at(-1)! < pages ? (
+            <PaginationItem>
+              <PaginationEllipsis />
+            </PaginationItem>
+          ) : null}
+          <PaginationItem>
+            <PaginationNext href={href(page + 1)} disabled={page >= pages} text="التالي" />
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
     )
   }
 }

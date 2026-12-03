@@ -7,14 +7,10 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
-import type { TabsListVariant } from '#remixcn/ui/tabs.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: space(4) })
-// Beside vertical tabs, the box takes the room left and moves below them when there is too little.
-const besideTabs = css({ flex: '1 1 10rem', minWidth: 0 })
 const panelBox = css({
   padding: space(6),
   border: '1px solid var(--border)',
@@ -65,70 +61,154 @@ export function SettingsIcon(handle: Handle<IconProps>) {
   )
 }
 
-/** Two tabs, the first selected. */
-export const TabsBasic = clientEntry(import.meta.url, function TabsBasic() {
-  return () => (
-    <Tabs defaultValue="invoices">
-      <TabsList aria-label="Documents">
-        <TabsTrigger value="invoices">Invoices</TabsTrigger>
-        <TabsTrigger value="quotes">Quotes</TabsTrigger>
-      </TabsList>
-    </Tabs>
-  )
+interface Section {
+  value: string
+  label: string
+  title: string
+  description: string
+  content: string
+}
+
+const sections: Section[] = [
+  {
+    value: 'overview',
+    label: 'Overview',
+    title: 'Overview',
+    description: 'View your key metrics and recent project activity. Track progress across all your active projects.',
+    content: 'You have 12 active projects and 3 pending tasks.',
+  },
+  {
+    value: 'analytics',
+    label: 'Analytics',
+    title: 'Analytics',
+    description: 'Track performance and user engagement metrics. Monitor trends and identify growth opportunities.',
+    content: 'Page views are up 25% compared to last month.',
+  },
+  {
+    value: 'reports',
+    label: 'Reports',
+    title: 'Reports',
+    description: 'Generate and download your detailed reports. Export data in multiple formats for analysis.',
+    content: 'You have 5 reports ready and available to export.',
+  },
+  {
+    value: 'settings',
+    label: 'Settings',
+    title: 'Settings',
+    description: 'Manage your account preferences and options. Customize your experience to fit your needs.',
+    content: 'Configure notifications, security, and themes.',
+  },
+]
+
+const arabicSections: Section[] = [
+  {
+    value: 'overview',
+    label: 'نظرة عامة',
+    title: 'نظرة عامة',
+    description: 'عرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع التقدم عبر جميع مشاريعك النشطة.',
+    content: 'لديك ١٢ مشروعًا نشطًا و٣ مهام معلقة.',
+  },
+  {
+    value: 'analytics',
+    label: 'التحليلات',
+    title: 'التحليلات',
+    description: 'تتبع مقاييس الأداء ومشاركة المستخدمين. راقب الاتجاهات وحدد فرص النمو.',
+    content: 'زادت مشاهدات الصفحة بنسبة ٢٥٪ مقارنة بالشهر الماضي.',
+  },
+  {
+    value: 'reports',
+    label: 'التقارير',
+    title: 'التقارير',
+    description: 'إنشاء وتنزيل تقاريرك التفصيلية. تصدير البيانات بتنسيقات متعددة للتحليل.',
+    content: 'لديك ٥ تقارير جاهزة ومتاحة للتصدير.',
+  },
+  {
+    value: 'settings',
+    label: 'الإعدادات',
+    title: 'الإعدادات',
+    description: 'إدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب احتياجاتك.',
+    content: 'تكوين الإشعارات والأمان والسمات.',
+  },
+]
+
+const demoWidth = css({ width: '100%', maxWidth: '25rem' })
+const rtlWidth = css({ width: '100%', maxWidth: '24rem' })
+const cardText = css({
+  color: 'var(--muted-foreground)',
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+})
+
+function SectionTabs(handle: Handle<{ sections: Section[]; label: string; dir?: 'rtl'; lang?: string }>) {
+  return () => {
+    let { sections, label, dir, lang } = handle.props
+    return (
+      <Tabs defaultValue="overview" dir={dir} lang={lang} mix={dir ? rtlWidth : demoWidth}>
+        <TabsList aria-label={label}>
+          {sections.map((section) => (
+            <TabsTrigger key={section.value} value={section.value}>
+              {section.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        {sections.map((section) => (
+          <TabsContent key={section.value} value={section.value}>
+            <Card>
+              <CardHeader>
+                <CardTitle>{section.title}</CardTitle>
+                <CardDescription>{section.description}</CardDescription>
+              </CardHeader>
+              <CardContent mix={cardText}>{section.content}</CardContent>
+            </Card>
+          </TabsContent>
+        ))}
+      </Tabs>
+    )
+  }
+}
+
+/** Four tabs, each with a card of its own below the list. */
+export const TabsDemo = clientEntry(import.meta.url, function TabsDemo() {
+  return () => <SectionTabs sections={sections} label="Project" />
 })
 
 /** The line variant underlines the selected tab. */
 export const TabsLine = clientEntry(import.meta.url, function TabsLine() {
   return () => (
     <Tabs defaultValue="overview">
-      <TabsList variant="line" aria-label="Report">
+      <TabsList variant="line" aria-label="Project">
         <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="aging">Aging</TabsTrigger>
-        <TabsTrigger value="exports">Exports</TabsTrigger>
+        <TabsTrigger value="analytics">Analytics</TabsTrigger>
+        <TabsTrigger value="reports">Reports</TabsTrigger>
       </TabsList>
     </Tabs>
   )
 })
 
-/** Both variants side by side, so their tabs line up. */
-export const TabsVariantsAlignment = clientEntry(import.meta.url, function TabsVariantsAlignment() {
-  let variants: TabsListVariant[] = ['default', 'line']
+/** Tabs in a column. Up and down move between them. */
+export const TabsVertical = clientEntry(import.meta.url, function TabsVertical() {
   return () => (
-    <div mix={rowStyles}>
-      {variants.map((variant) => (
-        <Tabs key={variant} defaultValue="overview">
-          <TabsList variant={variant} aria-label={`Report, ${variant} variant`}>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="aging">Aging</TabsTrigger>
-          </TabsList>
-        </Tabs>
-      ))}
-    </div>
+    <Tabs defaultValue="account" orientation="vertical">
+      <TabsList aria-label="Settings">
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="password">Password</TabsTrigger>
+        <TabsTrigger value="notifications">Notifications</TabsTrigger>
+      </TabsList>
+    </Tabs>
   )
 })
 
 /** A disabled tab can't be selected, and the arrow keys skip it. */
 export const TabsDisabled = clientEntry(import.meta.url, function TabsDisabled() {
   return () => (
-    <div mix={rowStyles}>
-      <Tabs defaultValue="invoices">
-        <TabsList aria-label="Documents">
-          <TabsTrigger value="invoices">Invoices</TabsTrigger>
-          <TabsTrigger value="archive" disabled>
-            Archive
-          </TabsTrigger>
-        </TabsList>
-      </Tabs>
-      <Tabs defaultValue="overview">
-        <TabsList variant="line" aria-label="Report sections">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="aging">Aging</TabsTrigger>
-          <TabsTrigger value="exports" disabled>
-            Exports
-          </TabsTrigger>
-        </TabsList>
-      </Tabs>
-    </div>
+    <Tabs defaultValue="home">
+      <TabsList aria-label="Pages">
+        <TabsTrigger value="home">Home</TabsTrigger>
+        <TabsTrigger value="settings" disabled>
+          Disabled
+        </TabsTrigger>
+      </TabsList>
+    </Tabs>
   )
 })
 
@@ -136,13 +216,13 @@ export const TabsDisabled = clientEntry(import.meta.url, function TabsDisabled()
 export const TabsWithIcons = clientEntry(import.meta.url, function TabsWithIcons() {
   return () => (
     <Tabs defaultValue="preview">
-      <TabsList aria-label="Invoice view">
+      <TabsList aria-label="View">
         <TabsTrigger value="preview">
-          <WindowIcon data-icon="inline-start" />
+          <WindowIcon />
           Preview
         </TabsTrigger>
         <TabsTrigger value="code">
-          <CodeIcon data-icon="inline-start" />
+          <CodeIcon />
           Code
         </TabsTrigger>
       </TabsList>
@@ -150,7 +230,12 @@ export const TabsWithIcons = clientEntry(import.meta.url, function TabsWithIcons
   )
 })
 
-/** Icon-only tabs, each named with aria-label. shadcn's example leaves them unnamed. */
+/** The demo in Arabic, right to left: the arrow keys follow the text's direction. */
+export const TabsRtl = clientEntry(import.meta.url, function TabsRtl() {
+  return () => <SectionTabs sections={arabicSections} label="المشروع" dir="rtl" lang="ar" />
+})
+
+/** Icon-only tabs, each named with aria-label. */
 export const TabsIconOnly = clientEntry(import.meta.url, function TabsIconOnly() {
   return () => (
     <Tabs defaultValue="home">
@@ -169,67 +254,6 @@ export const TabsIconOnly = clientEntry(import.meta.url, function TabsIconOnly()
   )
 })
 
-/** Four tabs in a row. */
-export const TabsMultiple = clientEntry(import.meta.url, function TabsMultiple() {
-  return () => (
-    <Tabs defaultValue="overview">
-      <TabsList aria-label="Customer">
-        <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="invoices">Invoices</TabsTrigger>
-        <TabsTrigger value="payments">Payments</TabsTrigger>
-        <TabsTrigger value="notes">Notes</TabsTrigger>
-      </TabsList>
-    </Tabs>
-  )
-})
-
-const settings = [
-  { value: 'account', label: 'Account', text: 'Change your company name, address and tax number.' },
-  { value: 'password', label: 'Password', text: 'Update your password to keep your account secure.' },
-  { value: 'alerts', label: 'Alerts', text: 'Choose which payment alerts you get, and where.' },
-]
-
-function SettingsTabs(
-  handle: Handle<{ variant?: TabsListVariant; orientation?: 'horizontal' | 'vertical'; disabled?: string }>,
-) {
-  return () => {
-    let { variant, orientation, disabled } = handle.props
-    return (
-      <Tabs defaultValue="account" orientation={orientation}>
-        <TabsList variant={variant} aria-label="Settings">
-          {settings.map((item) => (
-            <TabsTrigger key={item.value} value={item.value} disabled={item.value === disabled}>
-              {item.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-        <div mix={[panelBox, orientation === 'vertical' ? besideTabs : null]}>
-          {settings.map((item) => (
-            <TabsContent key={item.value} value={item.value}>
-              {item.text}
-            </TabsContent>
-          ))}
-        </div>
-      </Tabs>
-    )
-  }
-}
-
-/** Each tab shows its own panel. */
-export const TabsWithContent = clientEntry(import.meta.url, function TabsWithContent() {
-  return () => <SettingsTabs />
-})
-
-/** The line variant with panels. */
-export const TabsLineWithContent = clientEntry(import.meta.url, function TabsLineWithContent() {
-  return () => <SettingsTabs variant="line" />
-})
-
-/** Tabs in a column beside their panels. Up and down move between them. */
-export const TabsVertical = clientEntry(import.meta.url, function TabsVertical() {
-  return () => <SettingsTabs orientation="vertical" />
-})
-
 /**
  * Selects a tab as soon as the arrow keys reach it. The default waits for
  * Enter or Space, which suits panels that take a while to show.
@@ -246,48 +270,6 @@ export const TabsAutomatic = clientEntry(import.meta.url, function TabsAutomatic
         <TabsContent value="open">12 open invoices, 4,830.00 EUR in total.</TabsContent>
         <TabsContent value="paid">38 invoices paid this month.</TabsContent>
         <TabsContent value="overdue">3 invoices are overdue.</TabsContent>
-      </div>
-    </Tabs>
-  )
-})
-
-const toolbarStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(4) })
-const actionsStyles = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  gap: space(2),
-  marginInlineStart: 'auto',
-  maxWidth: '100%',
-})
-const searchStyles = css({
-  flex: '1 1 11rem',
-  width: '11rem',
-  minWidth: 0,
-  minHeight: space(9),
-  paddingInline: space(2.5),
-  border: '1px solid var(--input)',
-  borderRadius: 'var(--radius-md)',
-  backgroundColor: 'transparent',
-})
-
-/** Tabs beside a search field and a button. The tabs stay one tab stop. */
-export const TabsWithInputAndButton = clientEntry(import.meta.url, function TabsWithInputAndButton() {
-  return () => (
-    <Tabs defaultValue="overview">
-      <div mix={toolbarStyles}>
-        <TabsList aria-label="Customers">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="activity">Activity</TabsTrigger>
-        </TabsList>
-        <div mix={actionsStyles}>
-          <input type="search" aria-label="Search customers" placeholder="Search…" mix={searchStyles} />
-          <Button>New customer</Button>
-        </div>
-      </div>
-      <div mix={panelBox}>
-        <TabsContent value="overview">48 customers, 6 added this month.</TabsContent>
-        <TabsContent value="activity">Acme Ltd paid INV-0042 today.</TabsContent>
       </div>
     </Tabs>
   )
