@@ -520,7 +520,7 @@ export function getCalendarFocusTarget(root: ParentNode): HTMLElement | null {
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const cell = 'var(--cell-size, calc(var(--spacing) * 8))'
+const cell = 'var(--cell-size, calc(var(--spacing) * 7))'
 const cellRadius = 'var(--cell-radius, var(--radius-md))'
 const textSm: Styles = { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' }
 const small: Styles = { fontSize: '0.8rem', fontWeight: 400, color: 'var(--muted-foreground)' }
@@ -538,7 +538,7 @@ const rootStyles = css({
   // A month is a grid that needs both dimensions: on a narrow screen with
   // large text, the calendar scrolls sideways inside itself, never the page.
   overflowX: 'auto',
-  padding: space(3),
+  padding: space(2),
   backgroundColor: 'var(--background)',
   color: 'var(--foreground)',
   ':where([data-slot="card-content"], [data-slot="popover-content"]) &': { backgroundColor: 'transparent' },
@@ -611,13 +611,12 @@ const dropdownsStyles = css({
   gap: space(1.5),
   fontWeight: 500,
 })
+// Borderless, as shadcn's docs draw it. Forced colors keep a border, so the select still reads as a control.
 const dropdownRootStyles = css({
   position: 'relative',
-  border: '1px solid var(--input)',
   borderRadius: cellRadius,
-  boxShadow: 'var(--shadow-xs)',
   '&:has(select:focus-visible)': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
-  '@media (forced-colors: active)': { borderColor: 'CanvasText' },
+  '@media (forced-colors: active)': { border: '1px solid CanvasText' },
 })
 const dropdownStyles = css(
   mergeStyles(
@@ -640,9 +639,8 @@ const dropdownLabelStyles = css({
   display: 'flex',
   alignItems: 'center',
   gap: space(1),
-  height: space(8),
-  paddingInlineStart: space(2),
-  paddingInlineEnd: space(1),
+  // 24px tall, so the select it covers meets WCAG 2.2's target size; shadcn's line box is 20px.
+  height: space(6),
   borderRadius: cellRadius,
   whiteSpace: 'nowrap',
   userSelect: 'none',
@@ -1118,6 +1116,9 @@ export function Calendar(handle: Handle<CalendarProps>) {
     let unavailable = (date: CivilDate) => isDisabled(date) || isHidden(date)
     let modifierNames = Object.keys(modifiers).filter((key) => /^[a-z][a-z0-9-]*$/.test(key))
 
+    let beyondNavigation = (date: CivilDate) =>
+      Boolean((navStart && date < navStart) || (navEnd && date > endOfMonth(navEnd)))
+
     let dayOf = (date: CivilDate, month: CivilDate): CalendarDay => {
       let outside = startOfMonth(date) !== month
       let selected = isSelected(date)
@@ -1129,7 +1130,8 @@ export function Calendar(handle: Handle<CalendarProps>) {
         today: date === today,
         selected,
         disabled: isDisabled(date),
-        hidden: isHidden(date) || (outside && !showOutsideDays),
+        // react-day-picker 9 leaves the days before and after the months navigation reaches blank.
+        hidden: isHidden(date) || (outside && (!showOutsideDays || beyondNavigation(date))),
         rangeStart: rangeEnds && date === range!.from,
         rangeEnd: rangeEnds && date === (range!.to ?? range!.from),
         rangeMiddle: rangeEnds && date !== range!.from && date !== (range!.to ?? range!.from),

@@ -43,9 +43,13 @@ export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Han
   ),
   examples: {
     module: examples,
-    // Base UI's order, for the demos it shows too.
+    // Base UI's page: its demo leads, then its examples in its order.
+    lead: 'CalendarDemo',
     order: [
+      'CalendarDemo',
+      'CalendarBasic',
       'CalendarRange',
+      'CalendarCaption',
       'CalendarWithPresets',
       'CalendarWithTime',
       'CalendarBookedDates',
@@ -53,6 +57,7 @@ export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Han
       'CalendarWeekNumbers',
       'CalendarRtl',
     ],
+    titles: { CalendarCaption: 'Month and year selector' },
   },
   keyboard: [
     ['Arrow keys', 'A day or a week, into the next month. In right-to-left text Left moves forward.'],

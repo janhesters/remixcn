@@ -317,6 +317,18 @@ describe('Calendar on the server', () => {
     assert.equal(dayButtons(html).length, 30)
   })
 
+  it('hides outside days past the months navigation reaches, as react-day-picker 9 does', async () => {
+    // With dropdowns and no endMonth, December 2026 is the last month, so January's days stay blank.
+    let html = await render({ today: '2026-12-02', captionLayout: 'dropdown' })
+    assert.equal(cell(html, '2027-01-01', true).has('data-hidden'), true)
+    assert.equal(cell(html, '2027-01-02', true).has('data-hidden'), true)
+    assert.equal(cell(html, '2026-11-29', true).has('data-hidden'), false)
+    let bounded = await render({ today: '2026-12-02', startMonth: '2026-12-01', endMonth: '2026-12-01' })
+    assert.equal(cell(bounded, '2026-11-29', true).has('data-hidden'), true)
+    assert.equal(cell(bounded, '2027-01-02', true).has('data-hidden'), true)
+    assert.equal(cell(await render({ today: '2026-12-02' }), '2027-01-02', true).has('data-hidden'), false)
+  })
+
   it('shows six weeks with fixedWeeks', async () => {
     let html = await render({ fixedWeeks: true })
     assert.equal(days(html).length, 42)

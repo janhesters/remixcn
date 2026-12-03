@@ -274,7 +274,7 @@ export function CalendarExamples(handle: Handle<{ stylesheets: string[]; script:
               <Example title="In a popover" name="calendar-in-popover">
                 <CalendarInPopover today={today} />
               </Example>
-              <Example title="Range" name="calendar-range" description="Two months, up to today." wide>
+              <Example title="Range" name="calendar-range" description="Two months." wide>
                 <CalendarRange today={today} />
               </Example>
               <Example
