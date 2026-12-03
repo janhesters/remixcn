@@ -12,8 +12,16 @@ export interface DocsPage {
   navTitle?: string
   /** A shorter name in the breadcrumbs of the pages below it, such as "Docs". */
   crumbTitle?: string
-  /** One or two sentences under the heading, in the description meta tag and the social tags. */
+  /** One or two sentences under the heading, and the page's description for search and link previews unless `seo` says another. */
   summary: string
+  /**
+   * What search results and link previews show, where it differs from what
+   * the page and its navigation show readers who are already on the site:
+   * `title` names the subject for someone searching, such as "Button
+   * component for Remix V3", and `description` replaces the summary. The
+   * document title adds RemixCN to a title without it.
+   */
+  seo?: { title?: string; description?: string }
   /** Other words the search finds the page by. */
   keywords?: string[]
   /** The page's sections in order. Each renders its heading with `<Section>`, and the table of contents links to them. */

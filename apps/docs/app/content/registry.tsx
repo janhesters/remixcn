@@ -42,6 +42,7 @@ export const page: DocsPage = {
   title: 'Registry',
   summary:
     "RemixCN serves its components as a registry in shadcn's format: an index and one JSON file per item, which @remixcn resolves to.",
+  seo: { title: 'The Remix 3 shadcn registry' },
   keywords: ['registry.json', 'shadcn', 'components.json', '@remixcn', 'namespace', 'schema', 'build', 'registries'],
   sections: Object.values(sections),
   Content: () => () => (

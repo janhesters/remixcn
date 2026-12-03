@@ -8,7 +8,13 @@ import { beforeAll, describe, it } from 'remix/test'
 import { text } from '../../test/html.ts'
 import { siteBuild } from '../../test/site-run.ts'
 import { allBlocks, blockCategories } from './app/blocks.ts'
+import { rasterIcons } from './app/brand.ts'
+import { isSitemapDate } from './app/catalog.ts'
 import { createCanvases } from './app/create.tsx'
+import { shareImageLayout } from './app/images.ts'
+import { docsPageMetadata, licenseUrl } from './app/metadata.ts'
+import { readPngText } from './app/png-text.ts'
+import { themeColors } from './app/public/theme-color.ts'
 import { navigation, neighborsFor, pages, searchEntries } from './app/pages.ts'
 import type { SearchIndex } from './app/public/search-match.ts'
 import { skillText } from './app/skill.ts'
@@ -20,7 +26,6 @@ import {
   markdownHref,
   repository,
   searchIndexUrl,
-  seoPhrase,
   siteTitle,
 } from './app/site.ts'
 import { buildSite, registryFolder, schemaFile } from './build.ts'
@@ -55,6 +60,68 @@ function attribute(html: string, selector: RegExp) {
   return selector.exec(html)?.[1]
 }
 
+function decode(text: string | undefined) {
+  return text
+    ?.replace(/&#(\d+);/g, (_, code: string) => String.fromCharCode(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, code: string) => String.fromCharCode(parseInt(code, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+}
+
+function all(html: string, pattern: RegExp) {
+  return [...html.matchAll(pattern)].map((match) => match[1]!)
+}
+
+/** Every HTML file of the build: the pages, the previews, the Create editor and its canvases, and 404.html. */
+function htmlFiles() {
+  return files.filter((file) => file.endsWith('.html'))
+}
+
+/** The page path of an `index.html`, such as `docs/` for `docs/index.html`. */
+function pagePath(file: string) {
+  return file.slice(0, -'index.html'.length)
+}
+
+function noindex(html: string) {
+  return /<meta name="robots" content="noindex"/.test(html)
+}
+
+function pngSize(bytes: Uint8Array) {
+  let view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  assert.equal(view.getUint32(0), 0x89504e47, 'a PNG')
+  return [view.getUint32(16), view.getUint32(20)]
+}
+
+function locations(sitemap: string) {
+  return all(sitemap, /<loc>([^<]*)<\/loc>/g)
+}
+
+/** What keeps a sitemap from listing exactly the canonicals, each once with one real date. */
+function sitemapMismatches(canonicals: readonly string[], sitemap: string) {
+  let entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => ({
+    url: all(entry!, /<loc>([^<]*)<\/loc>/g),
+    dates: all(entry!, /<lastmod>([^<]*)<\/lastmod>/g),
+  }))
+  let listed = entries.flatMap((entry) => entry.url)
+  return [
+    ...canonicals.filter((url) => !listed.includes(url)).map((url) => `${url} is missing`),
+    ...[...new Set(listed)]
+      .filter((url) => listed.filter((other) => other === url).length > 1)
+      .map((url) => `${url} is listed ${listed.filter((other) => other === url).length} times`),
+    ...listed.filter((url) => !canonicals.includes(url)).map((url) => `${url} is no indexed page`),
+    ...entries
+      .filter((entry) => entry.url.length !== 1 || entry.dates.length !== 1 || !isSitemapDate(entry.dates[0]))
+      .map((entry) => `${entry.url.join(', ')} has the date ${entry.dates.join(', ')}`),
+  ]
+}
+
+/** The JSON-LD scripts of a page. */
+function structuredData(html: string): Array<Record<string, unknown>> {
+  return all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).map((json) => JSON.parse(json))
+}
+
 function exists(url: string) {
   try {
     return existsSync(join(out, staticFilePath(url, basePath)))
@@ -79,29 +146,257 @@ describe('the site build', () => {
     )
   })
 
-  it('titles and describes every page with the approved phrase, and links it on the approved homepage', () => {
+  it('titles and describes every page from its metadata, and links it on the approved homepage', () => {
     for (let page of pages) {
       let html = read(staticFilePath(href(page.path), basePath))
-      let title = attribute(html, /<title>([^<]*)<\/title>/)
+      let metadata = docsPageMetadata(page)
       let canonical = canonicalUrl(page.path)
 
-      assert.equal(title, page.path === '' ? siteTitle : `${page.title} - ${siteTitle}`)
+      assert.equal(decode(attribute(html, /<title>([^<]*)<\/title>/)), metadata.title)
+      assert.equal(decode(attribute(html, /<meta name="description" content="([^"]*)"/)), metadata.description)
       assert.ok(canonical.startsWith(homepage))
       assert.equal(attribute(html, /<link rel="canonical" href="([^"]*)"/), canonical)
       assert.equal(attribute(html, /<meta property="og:url" content="([^"]*)"/), canonical)
-      assert.equal(attribute(html, /<meta property="og:title" content="([^"]*)"/), title)
-      assert.equal(attribute(html, /<meta name="twitter:title" content="([^"]*)"/), title)
-      for (let tag of [
-        /<meta name="description" content="([^"]*)"/,
-        /<meta property="og:description" content="([^"]*)"/,
-      ]) {
-        assert.ok(attribute(html, tag)?.includes(seoPhrase), `${href(page.path)}: ${tag} lacks the phrase`)
-      }
     }
+    assert.equal(decode(attribute(read('index.html'), /<title>([^<]*)<\/title>/)), siteTitle)
 
     let notFound = read('404.html')
     assert.match(notFound, /<meta name="robots" content="noindex"/)
     assert.doesNotMatch(notFound, /rel="canonical"/)
+  })
+
+  it('gives each indexed page one title, one description and one canonical of its own, and lists exactly those canonicals in the sitemap', () => {
+    let canonicals: string[] = []
+    let titles = new Map<string, string>()
+    let descriptions = new Map<string, string>()
+    for (let file of htmlFiles()) {
+      let html = read(file)
+      if (noindex(html)) {
+        assert.doesNotMatch(html, /rel="canonical"/, file)
+        continue
+      }
+      let title = all(html, /<title>([^<]*)<\/title>/g)
+      let description = all(html, /<meta name="description" content="([^"]*)"/g)
+      let canonical = all(html, /<link rel="canonical" href="([^"]*)"/g)
+      assert.equal(title.length, 1, `${file}: one title`)
+      assert.equal(description.length, 1, `${file}: one description`)
+      assert.ok(description[0]!.trim().length > 0, `${file}: a description`)
+      assert.deepEqual(canonical, [canonicalUrl(pagePath(file))], `${file}: its own canonical`)
+      assert.ok(canonical[0]!.startsWith('https://'), `${file}: an HTTPS canonical`)
+      assert.equal(titles.get(title[0]!), undefined, `${file} has the title of ${titles.get(title[0]!)}`)
+      assert.equal(
+        descriptions.get(description[0]!),
+        undefined,
+        `${file} has the description of ${descriptions.get(description[0]!)}`,
+      )
+      titles.set(title[0]!, file)
+      descriptions.set(description[0]!, file)
+      canonicals.push(canonical[0]!)
+    }
+    assert.ok(canonicals.length > pages.length - 1, `${canonicals.length} indexed pages`)
+    assert.deepEqual(sitemapMismatches(canonicals, read('sitemap.xml')), [])
+
+    // The check catches a page the sitemap leaves out, one it lists twice, one that isn't indexed, and a bad date.
+    let sitemap = read('sitemap.xml')
+    let button = `<url><loc>${canonicalUrl('docs/components/button/')}</loc><lastmod>`
+    let entry = new RegExp(`${button.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}[^<]*</lastmod></url>\n`)
+    let [buttonEntry] = entry.exec(sitemap)!
+    assert.deepEqual(sitemapMismatches(canonicals, sitemap.replace(buttonEntry, '')), [
+      `${canonicalUrl('docs/components/button/')} is missing`,
+    ])
+    assert.deepEqual(sitemapMismatches(canonicals, sitemap.replace(buttonEntry, buttonEntry + buttonEntry)), [
+      `${canonicalUrl('docs/components/button/')} is listed 2 times`,
+    ])
+    let preview = canonicalUrl(allBlocks[0]!.previewPath)
+    assert.deepEqual(
+      sitemapMismatches(
+        canonicals,
+        sitemap.replace('</urlset>', `  <url><loc>${preview}</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>`),
+      ),
+      [`${preview} is no indexed page`],
+    )
+    assert.deepEqual(
+      sitemapMismatches(canonicals, sitemap.replace(/<lastmod>[^<]*<\/lastmod>/, '<lastmod>2026-02-30</lastmod>')),
+      [`${canonicalUrl('')} has the date 2026-02-30`],
+    )
+  })
+
+  it('indexes the Blocks home and every collection under its own title, and keeps each block demo and Create canvas out of search', async () => {
+    let sitemap = locations(read('sitemap.xml'))
+    let collections = [
+      { path: 'blocks/', title: 'Blocks' },
+      ...blockCategories.map((category) => ({ path: category.path, title: category.title })),
+    ]
+    let seen = new Set<string>()
+    for (let { path } of collections) {
+      let html = read(staticFilePath(href(path), basePath))
+      assert.ok(!noindex(html), `${path} allows indexing`)
+      let title = decode(attribute(html, /<title>([^<]*)<\/title>/))!
+      let description = decode(attribute(html, /<meta name="description" content="([^"]*)"/))!
+      assert.ok(!seen.has(title) && !seen.has(description), `${path} has a title and description of its own`)
+      seen.add(title).add(description)
+      assert.equal(sitemap.filter((url) => url === canonicalUrl(path)).length, 1, `${path} in the sitemap once`)
+    }
+    let canvases = await createCanvases()
+    for (let url of [...allBlocks.map((block) => block.preview), ...canvases.map((canvas) => canvas.preview)]) {
+      let html = read(staticFilePath(url, basePath))
+      assert.ok(noindex(html), `${url} keeps noindex`)
+      assert.ok(!sitemap.includes(new URL(url, homepage).href), `${url} stays out of the sitemap`)
+    }
+    assert.ok(!sitemap.some((url) => /404|\.(xml|txt|json|md|png)$/.test(url)), 'only pages are in the sitemap')
+  })
+
+  it('gives every HTML file a share image of its own, 1200 by 630, with page-specific alt text and the large card', () => {
+    let images = new Map<string, string>()
+    let alts = new Map<string, string>()
+    for (let file of htmlFiles()) {
+      let html = read(file)
+      let ogImage = all(html, /<meta property="og:image" content="([^"]*)"/g)
+      let twitterImage = all(html, /<meta name="twitter:image" content="([^"]*)"/g)
+      assert.equal(ogImage.length, 1, `${file}: one og:image`)
+      assert.deepEqual(twitterImage, ogImage, `${file}: the same twitter:image`)
+      assert.ok(ogImage[0]!.startsWith(`${homepage}og/`) && ogImage[0]!.endsWith('.png'), `${file}: ${ogImage[0]}`)
+      assert.equal(images.get(ogImage[0]!), undefined, `${file} shares its image with ${images.get(ogImage[0]!)}`)
+      images.set(ogImage[0]!, file)
+
+      let imageFile = staticFilePath(basePath + ogImage[0]!.slice(homepage.length), basePath)
+      let png = readFileSync(join(out, imageFile))
+      assert.deepEqual(pngSize(png), [1200, 630], imageFile)
+      let shown = readPngText(png)
+      let documentTitle = decode(attribute(html, /<title>([^<]*)<\/title>/))!
+      let documentDescription = decode(attribute(html, /<meta name="description" content="([^"]*)"/))!
+      assert.deepEqual(
+        shown,
+        { Title: documentTitle, Description: documentDescription },
+        `${imageFile} is drawn from the title and description of ${file}`,
+      )
+      assert.ok(
+        !shareImageLayout({ title: shown.Title!, description: shown.Description! }).title.lines.some((line) =>
+          line.endsWith('…'),
+        ),
+        `${imageFile} shows the whole title`,
+      )
+
+      let ogAlt = all(html, /<meta property="og:image:alt" content="([^"]*)"/g)
+      let twitterAlt = all(html, /<meta name="twitter:image:alt" content="([^"]*)"/g)
+      assert.equal(ogAlt.length, 1, `${file}: one og:image:alt`)
+      assert.deepEqual(twitterAlt, ogAlt, `${file}: the same twitter:image:alt`)
+      assert.equal(alts.get(ogAlt[0]!), undefined, `${file} has the alt text of ${alts.get(ogAlt[0]!)}`)
+      alts.set(ogAlt[0]!, file)
+      assert.ok(decode(ogAlt[0]!)!.startsWith(`${documentTitle}: `), `${file}: the alt text names ${documentTitle}`)
+
+      assert.deepEqual(all(html, /<meta name="twitter:card" content="([^"]*)"/g), ['summary_large_image'], file)
+      let title = attribute(html, /<title>([^<]*)<\/title>/)
+      let description = attribute(html, /<meta name="description" content="([^"]*)"/)
+      assert.equal(attribute(html, /<meta property="og:title" content="([^"]*)"/), title, file)
+      assert.equal(attribute(html, /<meta name="twitter:title" content="([^"]*)"/), title, file)
+      assert.equal(attribute(html, /<meta property="og:description" content="([^"]*)"/), description, file)
+      assert.equal(attribute(html, /<meta name="twitter:description" content="([^"]*)"/), description, file)
+    }
+    for (let page of pages) {
+      let html = read(staticFilePath(href(page.path), basePath))
+      let { image } = docsPageMetadata(page)
+      assert.equal(decode(attribute(html, /<meta property="og:image:alt" content="([^"]*)"/)), image.alt)
+    }
+    assert.ok(images.has(`${homepage}og/home.png`) && images.has(`${homepage}og/404.png`))
+    assert.equal(images.size, htmlFiles().length)
+  })
+
+  it('links the icons and the manifest from every page, and holds each, drawn at its size, at the root', () => {
+    for (let file of htmlFiles()) {
+      let html = read(file)
+      let links = [...html.matchAll(/<link rel="([^"]*icon[^"]*|manifest)" href="([^"]*)"/g)].map(([, rel, link]) => [
+        rel,
+        link,
+      ])
+      assert.deepEqual(
+        links,
+        [
+          ['icon', '/favicon.ico'],
+          ['shortcut icon', '/favicon-16x16.png'],
+          ['icon', '/favicon-32x32.png'],
+          ['icon', '/favicon.svg'],
+          ['apple-touch-icon', '/apple-touch-icon.png'],
+          ['manifest', '/site.webmanifest'],
+        ],
+        file,
+      )
+      let colors = [
+        ...html.matchAll(/<meta name="theme-color" media="\(prefers-color-scheme: (light|dark)\)" content="([^"]*)"/g),
+      ].map(([, scheme, color]) => [scheme, color])
+      assert.deepEqual(
+        colors,
+        [
+          ['light', themeColors.light],
+          ['dark', themeColors.dark],
+        ],
+        file,
+      )
+    }
+
+    for (let icon of rasterIcons) {
+      let bytes = readFileSync(join(out, icon.file))
+      assert.deepEqual(pngSize(icon.format === 'ico' ? bytes.subarray(22) : bytes), [icon.size, icon.size], icon.file)
+    }
+    let svg = read('favicon.svg')
+    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"[^>]*viewBox="0 0 32 32"/)
+    assert.match(svg, /prefers-color-scheme: dark/)
+    assert.doesNotMatch(svg, /<text|<image/)
+
+    let manifest = JSON.parse(read('site.webmanifest')) as {
+      name: string
+      icons: Array<{ src: string; sizes: string; type: string }>
+    }
+    assert.equal(manifest.name, 'RemixCN')
+    assert.deepEqual(
+      manifest.icons.map((icon) => icon.sizes),
+      ['192x192', '512x512'],
+    )
+    for (let icon of manifest.icons) {
+      assert.ok(exists(icon.src), `the manifest names ${icon.src}`)
+      assert.equal(icon.type, 'image/png')
+      let size = Number(icon.sizes.split('x')[0])
+      assert.deepEqual(pngSize(readFileSync(join(out, staticFilePath(icon.src, basePath)))), [size, size], icon.src)
+    }
+  })
+
+  it('describes home as the project and the docs by their trail, in structured data the server renders', () => {
+    let home = structuredData(read('index.html'))
+    assert.equal(home.length, 1)
+    assert.equal(home[0]!['@type'], 'SoftwareSourceCode')
+    assert.equal(home[0]!.name, 'RemixCN')
+    assert.equal(
+      home[0]!.description,
+      decode(attribute(read('index.html'), /<meta name="description" content="([^"]*)"/)),
+    )
+    assert.equal(home[0]!.codeRepository, repository)
+    assert.equal(home[0]!.license, licenseUrl)
+    assert.equal(licenseUrl, 'https://github.com/janhesters/remixcn/blob/main/LICENSE')
+    assert.match(readFileSync(new URL('../../LICENSE', import.meta.url), 'utf8'), /^MIT License/)
+
+    let trail = (file: string) => {
+      let [list] = structuredData(read(file)).filter((data) => data['@type'] === 'BreadcrumbList')
+      return (list!.itemListElement as Array<{ position: number; name: string; item: string }>).map((item) => [
+        item.position,
+        item.name,
+        item.item,
+      ])
+    }
+    assert.deepEqual(trail('docs/index.html'), [
+      [1, 'Home', canonicalUrl('')],
+      [2, 'Docs', canonicalUrl('docs/')],
+    ])
+    assert.deepEqual(trail('docs/components/button/index.html'), [
+      [1, 'Home', canonicalUrl('')],
+      [2, 'Docs', canonicalUrl('docs/')],
+      [3, 'Components', canonicalUrl('docs/components/')],
+      [4, 'Button', canonicalUrl('docs/components/button/')],
+    ])
+    assert.deepEqual(trail('blocks/sidebar/index.html'), [
+      [1, 'Home', canonicalUrl('')],
+      [2, 'Blocks', canonicalUrl('blocks/')],
+      [3, 'Sidebar', canonicalUrl('blocks/sidebar/')],
+    ])
   })
 
   it('links only to pages and files the build holds, also by their URL on the homepage', () => {

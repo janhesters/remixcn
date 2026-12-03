@@ -68,6 +68,7 @@ export const page: DocsPage = {
   navTitle: 'Theming',
   summary:
     'Change the tokens every component reads, switch between light and dark, and override a style with cascade layers.',
+  seo: { title: 'Theming Remix 3 UI components: tokens, dark mode and overrides' },
   keywords: [
     'theme',
     'tokens',

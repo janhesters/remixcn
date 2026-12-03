@@ -11,20 +11,27 @@ import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
 import { allBlocks } from './blocks.ts'
-import { catalogFiles, entriesWithoutPages, llmsTxt, sitemap } from './catalog.ts'
-import { createCanvases, createItems, createNoticesUrl, createPath, presetNotices } from './create.tsx'
+import { adaptiveMarkSvg, brandFiles, rasterIcons, rootFileUrl, webManifest } from './brand.ts'
+import { catalogFiles, entriesWithoutPages, llmsTxt, robotsTxt, sitemap } from './catalog.ts'
+import type { PageDates } from './catalog.ts'
+import { createCanvases, createItems, createMetadata, createNoticesUrl, createPath, presetNotices } from './create.tsx'
 import {
   BlockViewDocument,
   CreateDocument,
   CreatePreviewDocument,
   DocsDocument,
   NotFoundDocument,
+  notFoundSummary,
 } from './document.tsx'
 import type { BlockPage, SiteAssets } from './document.tsx'
+import { renderIcon, renderShareImage } from './images.ts'
 import { articleMarkdown } from './markdown.ts'
+import { blockPreviewMetadata, canvasPreviewMetadata, docsPageMetadata, notFoundMetadata } from './metadata.ts'
+import type { PageMetadata } from './metadata.ts'
 import { articles, navigationGroups, pages, searchEntries } from './pages.ts'
 import { createSearchIndex } from './search-index.ts'
 import { basePath, canonicalUrl, href, markdownHref, searchIndexUrl } from './site.ts'
+import pageDates from './sitemap-dates.json' with { type: 'json' }
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 
@@ -57,14 +64,64 @@ function clientModules() {
   ]
 }
 
-/** The machine-readable files, by their URL, with their type and their text. */
-function catalogResponses() {
-  let text = (body: string, type: string) => () =>
-    new Response(body, { headers: { 'Content-Type': `${type}; charset=utf-8` } })
-  return new Map([
-    [`${basePath}${catalogFiles.sitemap}`, text(sitemap(pages), 'application/xml')],
-    [`${basePath}${catalogFiles.llms}`, text(llmsTxt(pages, navigationGroups), 'text/plain')],
+type Respond = () => Response
+
+const respond =
+  (body: string | Uint8Array<ArrayBuffer>, type: string): Respond =>
+  () =>
+    new Response(body, { headers: { 'Content-Type': type } })
+
+/** The machine-readable files, by their URL, with their type and their text: robots.txt and the sitemap of the indexed pages, and llms.txt. */
+function catalogResponses(indexed: readonly string[]) {
+  return new Map<string, Respond>([
+    [`${basePath}${catalogFiles.robots}`, respond(robotsTxt(), 'text/plain; charset=utf-8')],
+    [
+      `${basePath}${catalogFiles.sitemap}`,
+      respond(sitemap(indexed, pageDates as PageDates), 'application/xml; charset=utf-8'),
+    ],
+    [`${basePath}${catalogFiles.llms}`, respond(llmsTxt(pages, navigationGroups), 'text/plain; charset=utf-8')],
   ])
+}
+
+/** The icons and the web app manifest at the site's root, drawn from the mark. */
+function brandResponses() {
+  let home = pages.find((page) => page.path === '')!
+  let responses = new Map<string, Respond>([
+    [rootFileUrl(brandFiles.svgIcon), respond(adaptiveMarkSvg, 'image/svg+xml')],
+    [
+      rootFileUrl(brandFiles.manifest),
+      respond(webManifest(docsPageMetadata(home).description), 'application/manifest+json'),
+    ],
+  ])
+  for (let icon of rasterIcons) {
+    let bytes: Uint8Array<ArrayBuffer> | undefined
+    responses.set(rootFileUrl(icon.file), () => {
+      bytes ??= renderIcon(icon)
+      return new Response(bytes, { headers: { 'Content-Type': icon.format === 'ico' ? 'image/x-icon' : 'image/png' } })
+    })
+  }
+  return responses
+}
+
+/** An HTML page the site emits, by its URL, with what its head says about it. */
+export interface HtmlRoute {
+  url: string
+  metadata: PageMetadata
+}
+
+/** Each page's share image, by its URL, drawn from the title and description its head carries. Two pages never share one. */
+function shareImageResponses(routes: readonly HtmlRoute[]) {
+  let responses = new Map<string, Respond>()
+  for (let { url, metadata } of routes) {
+    let imageUrl = `${basePath}${metadata.image.file}`
+    if (responses.has(imageUrl)) throw new Error(`${url} has the share image ${imageUrl} of another page`)
+    let bytes: Uint8Array<ArrayBuffer> | undefined
+    responses.set(imageUrl, () => {
+      bytes ??= renderShareImage({ title: metadata.title, description: metadata.description })
+      return new Response(bytes, { headers: { 'Content-Type': 'image/png' } })
+    })
+  }
+  return responses
 }
 
 export async function createDocsSite() {
@@ -152,17 +209,15 @@ export async function createDocsSite() {
   for (let page of pages) {
     router.get(href(page.path), (context) => context.render(<DocsDocument page={page} assets={site} />))
   }
-  let catalog = catalogResponses()
-  for (let [url, respond] of catalog) router.get(url, respond)
   let previews = await Promise.all(
     allBlocks.map(async (block) => {
       let module = await import(new URL(`../../../${block.files[0]!.path}`, import.meta.url).href)
-      return { url: block.preview, title: block.title, Page: module.Page as BlockPage }
+      return { url: block.preview, block, Page: module.Page as BlockPage }
     }),
   )
   for (let preview of previews) {
     router.get(preview.url, (context) =>
-      context.render(<BlockViewDocument title={preview.title} Page={preview.Page} assets={site} />),
+      context.render(<BlockViewDocument block={preview.block} Page={preview.Page} assets={site} />),
     )
   }
   let canvases = await createCanvases()
@@ -171,12 +226,18 @@ export async function createDocsSite() {
   for (let canvas of canvases) {
     router.get(canvas.preview, (context) => context.render(<CreatePreviewDocument canvas={canvas} assets={site} />))
   }
-  let pageUrls = [
-    ...pages.map((page) => href(page.path)),
-    ...previews.map((preview) => preview.url),
-    href(createPath),
-    ...canvases.map((canvas) => canvas.preview),
+  // Every HTML page the site emits, with its metadata: the pages, the blocks' previews, the Create editor and its canvases, then the not-found page.
+  let routes: HtmlRoute[] = [
+    ...pages.map((page) => ({ url: href(page.path), metadata: docsPageMetadata(page) })),
+    ...previews.map((preview) => ({ url: preview.url, metadata: blockPreviewMetadata(preview.block) })),
+    { url: href(createPath), metadata: createMetadata },
+    ...canvases.map((canvas) => ({ url: canvas.preview, metadata: canvasPreviewMetadata(canvas) })),
+    { url: notFoundPath, metadata: notFoundMetadata(notFoundSummary) },
   ]
+  let indexed = routes.flatMap((route) => (route.metadata.path === undefined ? [] : [route.metadata.path]))
+  let files = new Map([...catalogResponses(indexed), ...brandResponses(), ...shareImageResponses(routes)])
+  for (let [url, answer] of files) router.get(url, answer)
+  let pageUrls = routes.map((route) => route.url).filter((url) => url !== notFoundPath)
   router.get('*', (context) => {
     // A static host redirects a directory without its slash; so does this server.
     let withSlash = `${context.url.pathname}/`
@@ -189,9 +250,11 @@ export async function createDocsSite() {
   return {
     fetch: (request: Request) => router.fetch(request),
     /** The URL of every page, the blocks' preview pages, the Create editor and its canvases, then the not-found page. */
-    urls: [...pageUrls, notFoundPath],
-    /** The URLs of the data files the pages load and the machine-readable files, such as the search's article index, sitemap.xml and each article's Markdown, written as they are. */
-    files: [searchIndexUrl, createNoticesUrl, ...catalog.keys(), ...articles.map((page) => markdownHref(page.path))],
+    urls: routes.map((route) => route.url),
+    /** Every HTML page with its metadata, which the share images and the sitemap are made from. */
+    routes,
+    /** The URLs of the data files the pages load and the machine-readable files, such as the search's article index, robots.txt, sitemap.xml, each article's Markdown, the icons, the manifest and the share images, written as they are. */
+    files: [searchIndexUrl, createNoticesUrl, ...files.keys(), ...articles.map((page) => markdownHref(page.path))],
     /** The asset server, so the static build can follow each script's imports. */
     assets,
     close: () => assets.close(),

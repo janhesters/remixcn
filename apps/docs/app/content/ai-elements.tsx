@@ -140,6 +140,11 @@ export const page: DocsPage = {
   path: 'docs/ai-elements/',
   title: 'AI Elements',
   summary: "Patterns for agentic interfaces, built from RemixCN's components.",
+  seo: {
+    title: 'AI Elements for Remix V3: chat and agent UI patterns',
+    description:
+      "Remix 3 UI patterns for chat and agent interfaces, after shadcn/ui's AI Elements: messages, reasoning, tool calls, sources, plans and prompt input, built from RemixCN components.",
+  },
   keywords: ['introduction', 'ai', 'agent', 'chat', 'llm', 'patterns', 'ai sdk', 'index'],
   sections: Object.values(sections),
   Content: () => () => (

@@ -14,6 +14,7 @@ import { allBlocks, blockToday } from './blocks.ts'
 import type { BlockPage } from './document.tsx'
 import { aiElementPages } from './content/ai-elements.tsx'
 import { componentPages } from './content/components.tsx'
+import { standalonePageMetadata } from './metadata.ts'
 import type { DocsPage } from './page.ts'
 import { canvasName, DefaultCanvas } from './public/canvas-01.tsx'
 import type { CreateItem } from './public/create-state.ts'
@@ -72,6 +73,14 @@ export function presetNotices(root: string): string {
     ...icons.flatMap((text) => [text, '']),
   ].join('\n')
 }
+
+/** What search results and link previews say about the editor. */
+export const createMetadata = standalonePageMetadata({
+  path: createPath,
+  title: createTitle,
+  seoTitle: 'Create a RemixCN theme preset',
+  summary: createSummary,
+})
 
 /** A canvas and what its preview page renders. */
 export interface CreateCanvasPage extends CreateItem {

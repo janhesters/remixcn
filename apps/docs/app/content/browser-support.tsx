@@ -14,6 +14,7 @@ export const page: DocsPage = {
   navTitle: 'Browser support',
   summary:
     'The Remix and Node versions RemixCN supports, the browsers it is tested in, and what works before scripts run.',
+  seo: { title: 'RemixCN browser, Remix and Node support' },
   keywords: [
     'browsers',
     'chromium',

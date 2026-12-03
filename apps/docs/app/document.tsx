@@ -1,5 +1,6 @@
 // The document every page renders: the head with its title, description,
-// canonical and social tags, the stylesheets and the browser entry, then the
+// canonical, social and share image tags, icons, theme colors and structured
+// data from metadata.ts, the stylesheets and the browser entry, then the
 // skip links, the chrome, the page with its title's actions, Copy Page and the
 // links to the previous and next pages, its table of contents and the
 // credits.
@@ -14,8 +15,19 @@ import { visuallyHidden } from '../../../registry/lib/styles.ts'
 import { themeScript } from '../../../registry/lib/theme-keeper.ts'
 
 import { blockToday } from './blocks.ts'
-import { createPath, createSummary, createTitle } from './create.tsx'
+import type { SiteBlock } from './blocks.ts'
+import { iconLinks } from './brand.ts'
+import { createMetadata, createPath, createSummary, createTitle } from './create.tsx'
 import type { CreateCanvasPage } from './create.tsx'
+import {
+  blockPreviewMetadata,
+  canvasPreviewMetadata,
+  docsPageMetadata,
+  notFoundMetadata,
+  shareImageDimensions,
+  structuredDataScript,
+} from './metadata.ts'
+import type { PageMetadata } from './metadata.ts'
 import type { DocsPage } from './page.ts'
 import { crumbsFor, navigation, neighborsFor, searchEntries } from './pages.ts'
 import type { Neighbors } from './pages.ts'
@@ -27,7 +39,8 @@ import type { CreateItem } from './public/create-state.ts'
 import { CreateSample } from './public/create-sample.tsx'
 import type { CopyPageProps } from './public/copy-page.tsx'
 import { OutlineSpy } from './public/outline-spy.tsx'
-import { canonicalUrl, href, markdownHref, pageTitle, repository, searchIndexUrl, seoPhrase, siteName } from './site.ts'
+import { themeColors, themeColorScript } from './public/theme-color.ts'
+import { canonicalUrl, homepage, href, markdownHref, repository, searchIndexUrl, siteName } from './site.ts'
 import { A, FooterPager, PageHeader, TitlePager } from './ui.tsx'
 import type { SectionInfo } from './ui.tsx'
 
@@ -50,43 +63,72 @@ export interface SiteAssets {
   script: ScriptEntry
 }
 
-/** The description meta tag: the page's summary, and the approved phrase on every page. */
-export function describePage(page: Pick<DocsPage, 'summary'>): string {
-  return page.summary.includes(seoPhrase) ? page.summary : `${page.summary} ${siteName}: ${seoPhrase}.`
+/** The head's tags every page shares: what search engines and link previews read, the icons and the browser's theme colors, then the theme keeper's bootstrap. */
+function PageHead(handle: Handle<{ metadata: PageMetadata }>) {
+  return () => {
+    let { metadata } = handle.props
+    let canonical = metadata.path === undefined ? undefined : canonicalUrl(metadata.path)
+    let image = new URL(metadata.image.file, homepage).href
+
+    return (
+      <>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+        {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:title" content={metadata.title} />
+        <meta property="og:description" content={metadata.description} />
+        {canonical ? <meta property="og:url" content={canonical} /> : null}
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content={String(shareImageDimensions.width)} />
+        <meta property="og:image:height" content={String(shareImageDimensions.height)} />
+        <meta property="og:image:alt" content={metadata.image.alt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metadata.title} />
+        <meta name="twitter:description" content={metadata.description} />
+        <meta name="twitter:image" content={image} />
+        <meta name="twitter:image:alt" content={metadata.image.alt} />
+        {iconLinks.map((link) => (
+          <link key={`${link.rel} ${link.href}`} {...link} />
+        ))}
+        {(['light', 'dark'] as const).map((scheme) => (
+          <meta
+            key={scheme}
+            name="theme-color"
+            media={`(prefers-color-scheme: ${scheme})`}
+            content={themeColors[scheme]}
+            data-scheme={scheme}
+          />
+        ))}
+        {metadata.structuredData.map((data, index) => (
+          <script key={index} type="application/ld+json" innerHTML={unsafeHTML(structuredDataScript(data))} />
+        ))}
+        <script innerHTML={unsafeHTML(themeScript)} />
+        <script innerHTML={unsafeHTML(themeColorScript)} />
+      </>
+    )
+  }
 }
 
 interface DocumentProps {
-  title: string
-  description: string
-  /** The page's path for its canonical URL, or undefined for a page no one should index. */
-  path?: string
+  metadata: PageMetadata
   assets: SiteAssets
   children?: RemixNode
 }
 
 function Document(handle: Handle<DocumentProps>) {
   return () => {
-    let { title, description, path, assets, children } = handle.props
-    let canonical = path === undefined ? undefined : canonicalUrl(path)
+    let { metadata, assets, children } = handle.props
 
     return (
       <html lang="en">
         <head>
-          <meta charset="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <meta name="color-scheme" content="light dark" />
-          <title>{title}</title>
-          <meta name="description" content={description} />
-          {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
-          <meta property="og:type" content="website" />
-          <meta property="og:site_name" content={siteName} />
-          <meta property="og:title" content={title} />
-          <meta property="og:description" content={description} />
-          {canonical ? <meta property="og:url" content={canonical} /> : null}
-          <meta name="twitter:card" content="summary" />
-          <meta name="twitter:title" content={title} />
-          <meta name="twitter:description" content={description} />
-          <script innerHTML={unsafeHTML(themeScript)} />
+          <PageHead metadata={metadata} />
           {assets.stylesheets.map((stylesheet) => (
             <link key={stylesheet} rel="stylesheet" href={stylesheet} />
           ))}
@@ -245,12 +287,7 @@ export function DocsDocument(handle: Handle<{ page: DocsPage; assets: SiteAssets
     let { Content } = page
 
     return (
-      <Document
-        title={pageTitle(page.path === '' ? undefined : page.title)}
-        description={describePage(page)}
-        path={page.path}
-        assets={assets}
-      >
+      <Document metadata={docsPageMetadata(page)} assets={assets}>
         <Layout
           current={href(page.path)}
           title={page.title}
@@ -270,19 +307,20 @@ export function DocsDocument(handle: Handle<{ page: DocsPage; assets: SiteAssets
 }
 
 /** A block's preview page: the block alone, as an app would render it, in the reader's theme. Search engines skip it. */
-export function BlockViewDocument(handle: Handle<{ title: string; Page: BlockPage; assets: SiteAssets }>) {
+export function BlockViewDocument(
+  handle: Handle<{
+    block: Pick<SiteBlock, 'title' | 'description' | 'previewPath'>
+    Page: BlockPage
+    assets: SiteAssets
+  }>,
+) {
   return () => {
-    let { title, Page, assets } = handle.props
+    let { block, Page, assets } = handle.props
 
     return (
       <html lang="en">
         <head>
-          <meta charset="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <meta name="color-scheme" content="light dark" />
-          <title>{pageTitle(`${title} preview`)}</title>
-          <meta name="robots" content="noindex" />
-          <script innerHTML={unsafeHTML(themeScript)} />
+          <PageHead metadata={blockPreviewMetadata(block)} />
           <link rel="stylesheet" href={assets.stylesheets[0]} />
           <ImportMap value={assets.script.importMap} />
           {assets.script.preloads.map((preload) => (
@@ -315,12 +353,7 @@ const createStyles = {
 /** The Create editor (#263): the site's header, then the customizer and its preview, which fill the window. */
 export function CreateDocument(handle: Handle<{ items: CreateItem[]; assets: SiteAssets }>) {
   return () => (
-    <Document
-      title={pageTitle(createTitle)}
-      description={describePage({ summary: createSummary })}
-      path={createPath}
-      assets={handle.props.assets}
-    >
+    <Document metadata={createMetadata} assets={handle.props.assets}>
       <Layout current={href(createPath)} title={createTitle} summary={createSummary} crumbs={[]} sections={[]} app>
         <h1 mix={createStyles.heading}>{createTitle}</h1>
         <CreateEditor items={handle.props.items} />
@@ -341,12 +374,7 @@ export function CreatePreviewDocument(handle: Handle<{ canvas: CreateCanvasPage;
     return (
       <html lang="en">
         <head>
-          <meta charset="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <meta name="color-scheme" content="light dark" />
-          <title>{pageTitle(`${canvas.title} preview`)}</title>
-          <meta name="robots" content="noindex" />
-          <script innerHTML={unsafeHTML(themeScript)} />
+          <PageHead metadata={canvasPreviewMetadata(canvas)} />
           {assets.stylesheets.map((stylesheet) => (
             <link key={stylesheet} rel="stylesheet" href={stylesheet} />
           ))}
@@ -376,17 +404,16 @@ export function CreatePreviewDocument(handle: Handle<{ canvas: CreateCanvasPage;
   }
 }
 
+/** What the not-found page says under its title. */
+export const notFoundSummary = 'There is no page at this address. Search the docs, or start from the components.'
+
 /** The page a static host shows for a URL the site doesn't have. */
 export function NotFoundDocument(handle: Handle<{ assets: SiteAssets }>) {
   return () => {
-    let summary = 'There is no page at this address. Search the docs, or start from the components.'
+    let summary = notFoundSummary
 
     return (
-      <Document
-        title={pageTitle('Page not found')}
-        description={describePage({ summary })}
-        assets={handle.props.assets}
-      >
+      <Document metadata={notFoundMetadata(summary)} assets={handle.props.assets}>
         <Layout title="Page not found" summary={summary} crumbs={[]} sections={[]}>
           <p>
             <A to="docs/components/">Browse the components</A> or <A to="">go to the home page</A>.

@@ -16,6 +16,7 @@ export const page: DocsPage = {
   title: 'MCP server',
   summary:
     'remixcn mcp lets an AI client find RemixCN components, read their source and get the command that installs them, with seven read-only tools.',
+  seo: { title: 'RemixCN MCP server for AI clients' },
   keywords: [
     'mcp',
     'ai',

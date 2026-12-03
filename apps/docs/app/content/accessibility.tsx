@@ -11,6 +11,11 @@ export const page: DocsPage = {
   path: 'docs/accessibility/',
   title: 'Accessibility',
   summary: 'What RemixCN checks for each component, and what it leaves to you.',
+  seo: {
+    title: 'Accessibility of RemixCN components',
+    description:
+      'What RemixCN checks for each Remix 3 UI component: roles, keyboard use, visible focus, WCAG 2.2 AA contrast in both themes, reduced motion and forced colors, and what it leaves to you.',
+  },
   keywords: ['a11y', 'wcag', 'keyboard', 'screen reader', 'contrast', 'focus'],
   sections: Object.values(sections),
   Content: () => () => (

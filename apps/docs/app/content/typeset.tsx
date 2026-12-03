@@ -119,6 +119,7 @@ export const page: DocsPage = {
   title: 'Typeset',
   summary:
     "Style headings, paragraphs, lists, quotes, code and tables in long-form text with the theme's type scale and the Typography recipe.",
+  seo: { title: 'Typeset: typography for Remix 3 articles' },
   keywords: ['typeset', 'typography', 'prose', 'markdown', 'type scale', 'fonts', 'text', 'font-size', 'line height'],
   sections: Object.values(sections),
   Content: () => () => (
