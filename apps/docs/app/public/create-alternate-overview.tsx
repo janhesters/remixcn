@@ -1,0 +1,505 @@
+// The alternate canvas's cards that show the preset itself, after the Style
+// Overview, Typography Specimen, Icon Preview Grid and UI Elements cards of
+// shadcn/create's preview block (MIT, Copyright (c) 2023 shadcn; SOURCES.md
+// names the files). They read the style and fonts from the preset the frame
+// shows, and every action stays in the frame.
+import { clientEntry, css, on } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { visuallyHidden } from '../../../../registry/lib/styles.ts'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '../../../../registry/ui/alert-dialog.tsx'
+import { Badge } from '../../../../registry/ui/badge.tsx'
+import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { ButtonGroup } from '../../../../registry/ui/button-group.tsx'
+import { Card, CardContent, CardFooter } from '../../../../registry/ui/card.tsx'
+import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '../../../../registry/ui/dialog.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../../../../registry/ui/dropdown-menu.tsx'
+import { Field, FieldGroup, FieldLabel } from '../../../../registry/ui/field.tsx'
+import { Input } from '../../../../registry/ui/input.tsx'
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '../../../../registry/ui/item.tsx'
+import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../../../registry/ui/select.tsx'
+import { Slider } from '../../../../registry/ui/slider.tsx'
+import { Switch } from '../../../../registry/ui/switch.tsx'
+import { Textarea } from '../../../../registry/ui/textarea.tsx'
+import { ChevronUpIcon, SearchIcon, previewIcons } from './create-alternate-icons.tsx'
+import {
+  followPreset,
+  keptOnCard,
+  presetLabels,
+  underLyraMira,
+  underLyraMiraSera,
+  underSera,
+} from './create-alternate-preset.ts'
+import { Status } from './showcase-cards.tsx'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` })
+const compact = underLyraMira
+
+const styles = {
+  overview: css({ display: 'flex', flexDirection: 'column', gap: space(6), [compact]: { gap: space(4) } }),
+  titles: css({ display: 'flex', flexDirection: 'column', gap: space(1) }),
+  styleTitle: css({
+    margin: 0,
+    fontFamily: 'var(--font-heading, var(--font-sans))',
+    ...text('2xl'),
+    fontWeight: 500,
+    [underLyraMiraSera]: text('lg'),
+    [underSera]: { fontWeight: 600, letterSpacing: '0.025em', textTransform: 'uppercase' },
+  }),
+  pangram: css({
+    margin: 0,
+    ...text('base'),
+    color: 'var(--muted-foreground)',
+    overflow: 'hidden',
+    display: '-webkit-box',
+    WebkitLineClamp: 2,
+    WebkitBoxOrient: 'vertical',
+    [underLyraMiraSera]: text('sm'),
+  }),
+  swatches: css({
+    display: 'grid',
+    gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+    gap: space(3),
+    margin: 0,
+    padding: 0,
+    listStyle: 'none',
+  }),
+  swatch: css({ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: space(2) }),
+  chip: css({
+    position: 'relative',
+    width: '100%',
+    aspectRatio: '1',
+    borderRadius: 'var(--radius-lg)',
+    backgroundColor: 'var(--swatch)',
+    '&::after': {
+      content: '""',
+      position: 'absolute',
+      inset: 0,
+      borderRadius: 'inherit',
+      border: '1px solid var(--border)',
+      mixBlendMode: 'darken',
+    },
+    '@media (prefers-color-scheme: dark)': { '&::after': { mixBlendMode: 'lighten' } },
+    [underSera]: { borderRadius: 0 },
+  }),
+  swatchName: css({
+    ...visuallyHidden,
+    '@media (width >= 48rem)': {
+      position: 'static',
+      width: 'auto',
+      height: 'auto',
+      clipPath: 'none',
+      whiteSpace: 'nowrap',
+      maxWidth: space(14),
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '0.6rem',
+      [compact]: { maxWidth: space(10) },
+    },
+  }),
+  specimen: css({ display: 'flex', flexDirection: 'column', gap: space(2) }),
+  fonts: css({
+    margin: 0,
+    ...text('xs'),
+    fontWeight: 500,
+    textTransform: 'uppercase',
+    color: 'var(--muted-foreground)',
+  }),
+  specimenHeading: css({
+    margin: 0,
+    fontFamily: 'var(--font-heading, var(--font-sans))',
+    ...text('2xl'),
+    fontWeight: 500,
+    [underSera]: { ...text('lg'), fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' },
+  }),
+  body: css({ margin: 0, ...text('sm'), lineHeight: 1.625, color: 'var(--muted-foreground)' }),
+  full: css({ width: '100%' }),
+  pair: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space(3) }),
+  message: css({ minHeight: space(24), resize: 'none' }),
+  grid: css({
+    display: 'grid',
+    gridTemplateColumns: 'repeat(8, minmax(0, 1fr))',
+    placeItems: 'center',
+    gap: space(4),
+    margin: 0,
+    padding: 0,
+    listStyle: 'none',
+  }),
+  iconCell: css({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: space(8),
+    height: space(8),
+    borderRadius: 'var(--radius-md)',
+    boxShadow: '0 0 0 1px var(--border)',
+    '& svg': { width: '1rem', height: '1rem' },
+    [underSera]: { borderRadius: 0 },
+  }),
+  elements: css({ display: 'flex', flexDirection: 'column', gap: space(6) }),
+  stack: css({ display: 'flex', flexDirection: 'column', gap: space(4) }),
+  wrap: css({ display: 'flex', flexWrap: 'wrap', gap: space(2) }),
+  row: css({ display: 'flex', alignItems: 'center', gap: space(2) }),
+  rowWide: css({ display: 'flex', alignItems: 'center', gap: space(4) }),
+  choices: css({ display: 'flex', gap: space(3), width: 'fit-content', marginInlineStart: 'auto' }),
+  pushEnd: css({ marginInlineStart: 'auto' }),
+  noResize: css({ resize: 'none' }),
+  wideActions: css({ display: 'none', '@media (width >= 48rem)': { display: 'flex' } }),
+  wideLabel: css({
+    display: 'none',
+    '@media (width >= 48rem)': { display: 'inline' },
+    [underSera]: { display: 'none' },
+  }),
+  narrowLabel: css({ '@media (width >= 48rem)': { display: 'none' }, [underSera]: { display: 'inline' } }),
+  groupLabel: css({ [underSera]: { display: 'none' } }),
+  groupShort: css({ display: 'none', [underSera]: { display: 'inline' } }),
+}
+
+const swatchTokens = [
+  '--background',
+  '--foreground',
+  '--primary',
+  '--secondary',
+  '--muted',
+  '--accent',
+  '--border',
+  '--chart-1',
+  '--chart-2',
+  '--chart-3',
+  '--chart-4',
+  '--chart-5',
+]
+
+/** The style's title and the heading font, a pangram, and twelve of the preset's colors. */
+export const StyleOverview = clientEntry(import.meta.url, function StyleOverview(handle: Handle) {
+  let shown = followPreset(handle)
+
+  return () => {
+    let labels = presetLabels(shown.preset())
+    return (
+      <Card data-create-style-overview="" mix={shown.follow}>
+        <CardContent mix={styles.overview}>
+          <div mix={styles.titles}>
+            <p data-create-style-title="" mix={styles.styleTitle}>
+              {labels.style} - {labels.heading ?? labels.body}
+            </p>
+            <p mix={styles.pangram}>
+              Designers love packing quirky glyphs into test phrases. This is a preview of the typography styles.
+            </p>
+          </div>
+          <ul aria-label="Colors" mix={styles.swatches}>
+            {swatchTokens.map((token) => (
+              <li key={token} mix={styles.swatch}>
+                <span aria-hidden="true" mix={styles.chip} style={{ '--swatch': `var(${token})` }} />
+                <span mix={styles.swatchName}>{token}</span>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
+    )
+  }
+})
+
+const categories = [
+  { label: 'General', value: 'general' },
+  { label: 'Bug Report', value: 'bug' },
+  { label: 'Feature Request', value: 'feature' },
+  { label: 'Improvement', value: 'improvement' },
+]
+
+/**
+ * The heading and body fonts with a heading and two paragraphs in them, and a
+ * Share Feedback dialog whose Submit closes it and says what it would send.
+ */
+export const TypographySpecimen = clientEntry(import.meta.url, function TypographySpecimen(handle: Handle) {
+  let shown = followPreset(handle)
+  let open = false
+  let message = ''
+
+  return () => {
+    let labels = presetLabels(shown.preset())
+    let id = handle.id
+    return (
+      <Card data-create-typography-specimen="" mix={shown.follow}>
+        <CardContent mix={styles.specimen}>
+          <p data-create-font-labels="" mix={styles.fonts}>
+            {labels.heading ?? 'Inherit'} - {labels.body}
+          </p>
+          <p mix={styles.specimenHeading}>Designing with rhythm and hierarchy.</p>
+          <p mix={styles.body}>
+            A strong body style keeps long-form content readable and balances the visual weight of headings.
+          </p>
+          <p mix={styles.body}>Thoughtful spacing and cadence help paragraphs scan quickly without feeling dense.</p>
+          <Status message={message} />
+        </CardContent>
+        <CardFooter>
+          <Dialog
+            open={open}
+            onOpenChange={(next) => {
+              open = next
+              void handle.update()
+            }}
+          >
+            <DialogTrigger mix={[buttonVariants({ variant: 'outline' }), styles.full]}>Share Feedback</DialogTrigger>
+            <DialogContent>
+              <form
+                method={keptOnCard}
+                mix={on<HTMLFormElement>('submit', (event) => {
+                  event.preventDefault()
+                  let data = new FormData(event.currentTarget)
+                  let category = categories.find((entry) => entry.value === data.get('category'))?.label ?? 'General'
+                  message = `Feedback in ${category} stays in this preview. Nothing was sent.`
+                  open = false
+                  void handle.update()
+                })}
+              >
+                <DialogHeader>
+                  <DialogTitle>Share Feedback</DialogTitle>
+                  <DialogDescription>Let us know how we can improve your experience.</DialogDescription>
+                </DialogHeader>
+                <FieldGroup>
+                  <div mix={styles.pair}>
+                    <Field>
+                      <FieldLabel for={`${id}-name`}>Name</FieldLabel>
+                      <Input id={`${id}-name`} name="name" autocomplete="off" placeholder="Your name" />
+                    </Field>
+                    <Field>
+                      <FieldLabel for={`${id}-email`}>Email</FieldLabel>
+                      <Input
+                        id={`${id}-email`}
+                        name="email"
+                        type="email"
+                        autocomplete="off"
+                        placeholder="you@example.com"
+                      />
+                    </Field>
+                  </div>
+                  <Field>
+                    <FieldLabel for={`${id}-category`}>Category</FieldLabel>
+                    <Select name="category" defaultValue="general">
+                      <SelectTrigger id={`${id}-category`} mix={styles.full}>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectGroup>
+                          {categories.map((entry) => (
+                            <SelectItem key={entry.value} value={entry.value}>
+                              {entry.label}
+                            </SelectItem>
+                          ))}
+                        </SelectGroup>
+                      </SelectContent>
+                    </Select>
+                  </Field>
+                  <Field>
+                    <FieldLabel for={`${id}-message`}>Message</FieldLabel>
+                    <Textarea
+                      id={`${id}-message`}
+                      name="message"
+                      placeholder="Tell us what's on your mind..."
+                      mix={styles.message}
+                    />
+                  </Field>
+                </FieldGroup>
+                <DialogFooter>
+                  <DialogClose mix={buttonVariants({ variant: 'outline' })}>Cancel</DialogClose>
+                  <Button type="submit">Submit</Button>
+                </DialogFooter>
+              </form>
+            </DialogContent>
+          </Dialog>
+        </CardFooter>
+      </Card>
+    )
+  }
+})
+
+/** Sixteen icons, each in a square, drawn by the canvas for every icon library. */
+export const IconPreviewGrid = clientEntry(import.meta.url, function IconPreviewGrid(handle: Handle) {
+  let shown = followPreset(handle)
+
+  return () => (
+    <Card data-create-icon-grid="" data-icon-library={shown.preset().iconLibrary} mix={shown.follow}>
+      <CardContent>
+        <ul aria-label="Icons" mix={styles.grid}>
+          {previewIcons.map(({ name, Icon }) => (
+            <li key={name} mix={styles.iconCell}>
+              <Icon label={name} />
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
+  )
+})
+
+/**
+ * Buttons, a setting row, a slider, a field and a message, badges and
+ * choices, an alert dialog and a button group with its menu above it, as the
+ * canvas's own UI Elements card shows them.
+ */
+export const UiElements = clientEntry(import.meta.url, function UiElements(handle: Handle) {
+  let message = ''
+  let say = (text: string) => () => {
+    message = text
+    void handle.update()
+  }
+
+  return () => (
+    <Card mix={styles.full}>
+      <CardContent mix={styles.elements}>
+        <div mix={styles.stack}>
+          <div mix={styles.wrap}>
+            <Button>Button</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="ghost">Ghost</Button>
+          </div>
+          <Item variant="outline">
+            <ItemContent>
+              <ItemTitle>Two-factor authentication</ItemTitle>
+              <ItemDescription>Verify via email or phone number.</ItemDescription>
+            </ItemContent>
+            <ItemActions mix={styles.wideActions}>
+              <Button
+                size="sm"
+                variant="secondary"
+                mix={on('click', say('Two-factor authentication turns on in an app. This preview changes nothing.'))}
+              >
+                Enable
+              </Button>
+            </ItemActions>
+          </Item>
+        </div>
+        <Slider aria-label="Slider" defaultValue={500} min={0} max={1000} step={10} />
+        <FieldGroup>
+          <Field>
+            <InputGroup>
+              <InputGroupInput aria-label="Name" autocomplete="off" placeholder="Name" />
+              <InputGroupAddon align="inline-end">
+                <InputGroupText>
+                  <SearchIcon />
+                </InputGroupText>
+              </InputGroupAddon>
+            </InputGroup>
+          </Field>
+          <Field>
+            <Textarea aria-label="Message" placeholder="Message" mix={styles.noResize} />
+          </Field>
+        </FieldGroup>
+        <div mix={styles.row}>
+          <div mix={styles.row}>
+            <Badge>Badge</Badge>
+            <Badge variant="secondary">Secondary</Badge>
+            <Badge variant="outline">Outline</Badge>
+          </div>
+          <RadioGroup defaultValue="apple" aria-label="Fruit" mix={styles.choices}>
+            <RadioGroupItem value="apple" aria-label="Apple" />
+            <RadioGroupItem value="banana" aria-label="Banana" />
+          </RadioGroup>
+          <div mix={styles.row}>
+            <Checkbox defaultChecked aria-label="Email alerts" />
+            <Checkbox aria-label="Text alerts" />
+          </div>
+        </div>
+        <div mix={styles.rowWide}>
+          <AlertDialog>
+            <AlertDialogTrigger mix={buttonVariants({ variant: 'outline' })}>
+              <span mix={styles.wideLabel}>Alert Dialog</span>
+              <span mix={styles.narrowLabel}>Dialog</span>
+            </AlertDialogTrigger>
+            <AlertDialogContent size="sm">
+              <AlertDialogHeader>
+                <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Do you want to allow the USB accessory to connect to this device and your data?
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Don't allow</AlertDialogCancel>
+                <AlertDialogAction mix={on('click', say('The accessory may connect. This preview connects nothing.'))}>
+                  Allow
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          <ButtonGroup>
+            <Button variant="outline">
+              <span mix={styles.groupLabel}>Button Group</span>
+              <span mix={styles.groupShort}>Group</span>
+            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label="Conversation actions"
+                mix={buttonVariants({ variant: 'outline', size: 'icon' })}
+              >
+                <ChevronUpIcon />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" side="top">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+                  <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
+                  <DropdownMenuItem>Mark as Read</DropdownMenuItem>
+                  <DropdownMenuItem>Block User</DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Conversation</DropdownMenuLabel>
+                  <DropdownMenuItem>Share Conversation</DropdownMenuItem>
+                  <DropdownMenuItem>Copy Conversation</DropdownMenuItem>
+                  <DropdownMenuItem>Report Conversation</DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuItem variant="destructive">Delete Conversation</DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </ButtonGroup>
+          <Switch defaultChecked aria-label="Notifications" mix={styles.pushEnd} />
+        </div>
+        <Status message={message} />
+      </CardContent>
+    </Card>
+  )
+})
