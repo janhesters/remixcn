@@ -1,0 +1,2712 @@
+{
+ "started": "2026-12-03T03:58:01.637Z",
+ "finished": "2026-12-03T04:10:48.513Z",
+ "browser": "chromium 156.0.8078.4",
+ "remixBase": "http://localhost:4791/",
+ "results": [
+  {
+   "component": "sheet",
+   "example": "side: top",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "sheet-side-top-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 400,
+       "width": 1280,
+       "height": 400
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] top"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-top-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 400,
+       "width": 1280,
+       "height": 400
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Top"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: top",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sheet-side-top-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 400,
+       "width": 1280,
+       "height": 400
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] top"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-top-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 400,
+       "width": 1280,
+       "height": 400
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Top"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: top",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "sheet-side-top-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 422,
+       "width": 390,
+       "height": 422
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] top"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-top-mobile-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 422,
+       "width": 390,
+       "height": 422
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Top"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: top",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sheet-side-top-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 422,
+       "width": 390,
+       "height": 422
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] top"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-top-mobile-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 422,
+       "width": 390,
+       "height": 422
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Top"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: right",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "sheet-side-right-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 896,
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "width": 384,
+       "height": 800
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] right"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-right-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 896,
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "width": 384,
+       "height": 800
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Right"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: right",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sheet-side-right-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 896,
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "width": 384,
+       "height": 800
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] right"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-right-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 896,
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "width": 384,
+       "height": 800
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Right"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: right",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "sheet-side-right-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 98,
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "width": 293,
+       "height": 844
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] right"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-right-mobile-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 98,
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "width": 293,
+       "height": 844
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Right"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: right",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sheet-side-right-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 98,
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "width": 293,
+       "height": 844
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] right"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-right-mobile-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 98,
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "width": 293,
+       "height": 844
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Right"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: bottom",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "sheet-side-bottom-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 400,
+       "right": 0,
+       "bottom": 0,
+       "width": 1280,
+       "height": 400
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] bottom"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-bottom-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 400,
+       "right": 0,
+       "bottom": 0,
+       "width": 1280,
+       "height": 400
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Bottom"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: bottom",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sheet-side-bottom-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 400,
+       "right": 0,
+       "bottom": 0,
+       "width": 1280,
+       "height": 400
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] bottom"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-bottom-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 400,
+       "right": 0,
+       "bottom": 0,
+       "width": 1280,
+       "height": 400
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Bottom"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: bottom",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "sheet-side-bottom-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 422,
+       "right": 0,
+       "bottom": 0,
+       "width": 390,
+       "height": 422
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] bottom"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-bottom-mobile-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 422,
+       "right": 0,
+       "bottom": 0,
+       "width": 390,
+       "height": 422
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Bottom"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: bottom",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sheet-side-bottom-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 422,
+       "right": 0,
+       "bottom": 0,
+       "width": 390,
+       "height": 422
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] bottom"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-bottom-mobile-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 422,
+       "right": 0,
+       "bottom": 0,
+       "width": 390,
+       "height": 422
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Bottom"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: left",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "sheet-side-left-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 896,
+       "bottom": 0,
+       "width": 384,
+       "height": 800
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] left"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-left-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 896,
+       "bottom": 0,
+       "width": 384,
+       "height": 800
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Left"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: left",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sheet-side-left-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 896,
+       "bottom": 0,
+       "width": 384,
+       "height": 800
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] left"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-left-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 896,
+       "bottom": 0,
+       "width": 384,
+       "height": 800
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Left"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: left",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "sheet-side-left-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 98,
+       "bottom": 0,
+       "width": 293,
+       "height": 844
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] left"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-left-mobile-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 98,
+       "bottom": 0,
+       "width": 293,
+       "height": 844
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Left"
+     }
+    }
+   }
+  },
+  {
+   "component": "sheet",
+   "example": "side: left",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sheet-side-left-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/sheet",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 98,
+       "bottom": 0,
+       "width": 293,
+       "height": 844
+      }
+     ],
+     "focusOnOpen": "button[button] Save changes",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[button] left"
+     }
+    }
+   },
+   "remixcn": {
+    "file": "sheet-side-left-mobile-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sheet/",
+    "recorded": {
+     "dialogs": [
+      {
+       "name": "Edit profile",
+       "left": 0,
+       "top": 0,
+       "right": 98,
+       "bottom": 0,
+       "width": 293,
+       "height": 844
+      }
+     ],
+     "focusOnOpen": "div Content",
+     "afterEscape": {
+      "dialogs": 0,
+      "focus": "button[sheet-trigger] Left"
+     }
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "demo: delivery time confirmed",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "drawer-demo-delivery-time-confirmed-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "checkedBeforeConfirm": [
+      "5:30 PM – 5:45 PMGood if you're heading home",
+      "5:30 PM – 5:45 PMGood if you're heading home"
+     ],
+     "dialogsAfterConfirm": [],
+     "toasts": [
+      "Delivery time confirmed5:30 PM – 5:45 PM"
+     ],
+     "focus": "button[drawer-trigger] Open Drawer"
+    }
+   },
+   "remixcn": {
+    "file": "drawer-demo-delivery-time-confirmed-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "checkedBeforeConfirm": [
+      "5:30 PM – 5:45 PMGood if you're heading home"
+     ],
+     "dialogsAfterConfirm": [
+      {
+       "name": "Delivery time confirmed",
+       "left": 880,
+       "top": 708,
+       "right": 16,
+       "bottom": 16,
+       "width": 384,
+       "height": 76
+      }
+     ],
+     "toasts": [
+      "Delivery time confirmed5:30 PM – 5:45 PM"
+     ],
+     "focus": "button[drawer-trigger] Open Drawer"
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "demo: delivery time confirmed",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "drawer-demo-delivery-time-confirmed-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "checkedBeforeConfirm": [
+      "5:30 PM – 5:45 PMGood if you're heading home",
+      "5:30 PM – 5:45 PMGood if you're heading home"
+     ],
+     "dialogsAfterConfirm": [],
+     "toasts": [
+      "Delivery time confirmed5:30 PM – 5:45 PM"
+     ],
+     "focus": "button[drawer-trigger] Open Drawer"
+    }
+   },
+   "remixcn": {
+    "file": "drawer-demo-delivery-time-confirmed-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "checkedBeforeConfirm": [
+      "5:30 PM – 5:45 PMGood if you're heading home"
+     ],
+     "dialogsAfterConfirm": [
+      {
+       "name": "Delivery time confirmed",
+       "left": 880,
+       "top": 708,
+       "right": 16,
+       "bottom": 16,
+       "width": 384,
+       "height": 76
+      }
+     ],
+     "toasts": [
+      "Delivery time confirmed5:30 PM – 5:45 PM"
+     ],
+     "focus": "button[drawer-trigger] Open Drawer"
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "demo: delivery time confirmed",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "drawer-demo-delivery-time-confirmed-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "checkedBeforeConfirm": [
+      "5:30 PM – 5:45 PMGood if you're heading home",
+      "5:30 PM – 5:45 PMGood if you're heading home"
+     ],
+     "dialogsAfterConfirm": [],
+     "toasts": [
+      "Delivery time confirmed5:30 PM – 5:45 PM"
+     ],
+     "focus": "button[drawer-trigger] Open Drawer"
+    }
+   },
+   "remixcn": {
+    "file": "drawer-demo-delivery-time-confirmed-mobile-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "checkedBeforeConfirm": [
+      "5:30 PM – 5:45 PMGood if you're heading home"
+     ],
+     "dialogsAfterConfirm": [
+      {
+       "name": "Delivery time confirmed",
+       "left": 16,
+       "top": 752,
+       "right": 16,
+       "bottom": 16,
+       "width": 358,
+       "height": 76
+      }
+     ],
+     "toasts": [
+      "Delivery time confirmed5:30 PM – 5:45 PM"
+     ],
+     "focus": "button[drawer-trigger] Open Drawer"
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "demo: delivery time confirmed",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "drawer-demo-delivery-time-confirmed-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "checkedBeforeConfirm": [
+      "5:30 PM – 5:45 PMGood if you're heading home",
+      "5:30 PM – 5:45 PMGood if you're heading home"
+     ],
+     "dialogsAfterConfirm": [],
+     "toasts": [
+      "Delivery time confirmed5:30 PM – 5:45 PM"
+     ],
+     "focus": "button[drawer-trigger] Open Drawer"
+    }
+   },
+   "remixcn": {
+    "file": "drawer-demo-delivery-time-confirmed-mobile-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "checkedBeforeConfirm": [
+      "5:30 PM – 5:45 PMGood if you're heading home"
+     ],
+     "dialogsAfterConfirm": [
+      {
+       "name": "Delivery time confirmed",
+       "left": 16,
+       "top": 752,
+       "right": 16,
+       "bottom": 16,
+       "width": 358,
+       "height": 76
+      }
+     ],
+     "toasts": [
+      "Delivery time confirmed5:30 PM – 5:45 PM"
+     ],
+     "focus": "button[drawer-trigger] Open Drawer"
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "nested: four drawers open",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "drawer-nested-four-drawers-open-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "triggers": [
+      "Open Nested Drawer",
+      "Open Third Drawer",
+      "Open Fourth Drawer"
+     ],
+     "dialogs": [
+      {
+       "name": "Drawer",
+       "left": 840,
+       "top": 67,
+       "right": 114,
+       "bottom": 67,
+       "width": 326,
+       "height": 666
+      },
+      {
+       "name": "Nested Drawer",
+       "left": 856,
+       "top": 47,
+       "right": 78,
+       "bottom": 47,
+       "width": 346,
+       "height": 706
+      },
+      {
+       "name": "Third Drawer",
+       "left": 872,
+       "top": 28,
+       "right": 43,
+       "bottom": 28,
+       "width": 365,
+       "height": 745
+      },
+      {
+       "name": "Fourth Drawer",
+       "left": 888,
+       "top": 8,
+       "right": 8,
+       "bottom": 8,
+       "width": 384,
+       "height": 784
+      }
+     ],
+     "focusOnOpen": "div[drawer-popup] Fourth DrawerThis is the frontmost drawe",
+     "escapes": [
+      {
+       "open": 3,
+       "focus": "button[drawer-trigger] Open Fourth Drawer"
+      },
+      {
+       "open": 2,
+       "focus": "button[drawer-trigger] Open Third Drawer"
+      },
+      {
+       "open": 1,
+       "focus": "button[drawer-trigger] Open Nested Drawer"
+      },
+      {
+       "open": 0,
+       "focus": "button[drawer-trigger] Open Drawer"
+      }
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "drawer-nested-four-drawers-open-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "triggers": [
+      "Open Nested Drawer",
+      "Open Third Drawer",
+      "Open Fourth Drawer"
+     ],
+     "dialogs": [
+      {
+       "name": "Drawer",
+       "left": 848,
+       "top": 60,
+       "right": 106,
+       "bottom": 60,
+       "width": 326,
+       "height": 680
+      },
+      {
+       "name": "Nested Drawer",
+       "left": 864,
+       "top": 40,
+       "right": 70,
+       "bottom": 40,
+       "width": 346,
+       "height": 720
+      },
+      {
+       "name": "Third Drawer",
+       "left": 880,
+       "top": 20,
+       "right": 35,
+       "bottom": 20,
+       "width": 365,
+       "height": 760
+      },
+      {
+       "name": "Fourth Drawer",
+       "left": 896,
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "width": 384,
+       "height": 800
+      }
+     ],
+     "focusOnOpen": "dialog[drawer-popup] Fourth DrawerThis is the frontmost drawe",
+     "escapes": [
+      {
+       "open": 3,
+       "focus": "button[drawer-trigger] Open Fourth Drawer"
+      },
+      {
+       "open": 2,
+       "focus": "button[drawer-trigger] Open Third Drawer"
+      },
+      {
+       "open": 1,
+       "focus": "button[drawer-trigger] Open Nested Drawer"
+      },
+      {
+       "open": 0,
+       "focus": "button[drawer-trigger] Open Drawer"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "nested: four drawers open",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "drawer-nested-four-drawers-open-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "triggers": [
+      "Open Nested Drawer",
+      "Open Third Drawer",
+      "Open Fourth Drawer"
+     ],
+     "dialogs": [
+      {
+       "name": "Drawer",
+       "left": 840,
+       "top": 67,
+       "right": 114,
+       "bottom": 67,
+       "width": 326,
+       "height": 666
+      },
+      {
+       "name": "Nested Drawer",
+       "left": 856,
+       "top": 47,
+       "right": 78,
+       "bottom": 47,
+       "width": 346,
+       "height": 706
+      },
+      {
+       "name": "Third Drawer",
+       "left": 872,
+       "top": 28,
+       "right": 43,
+       "bottom": 28,
+       "width": 365,
+       "height": 745
+      },
+      {
+       "name": "Fourth Drawer",
+       "left": 888,
+       "top": 8,
+       "right": 8,
+       "bottom": 8,
+       "width": 384,
+       "height": 784
+      }
+     ],
+     "focusOnOpen": "div[drawer-popup] Fourth DrawerThis is the frontmost drawe",
+     "escapes": [
+      {
+       "open": 3,
+       "focus": "button[drawer-trigger] Open Fourth Drawer"
+      },
+      {
+       "open": 2,
+       "focus": "button[drawer-trigger] Open Third Drawer"
+      },
+      {
+       "open": 1,
+       "focus": "button[drawer-trigger] Open Nested Drawer"
+      },
+      {
+       "open": 0,
+       "focus": "button[drawer-trigger] Open Drawer"
+      }
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "drawer-nested-four-drawers-open-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "triggers": [
+      "Open Nested Drawer",
+      "Open Third Drawer",
+      "Open Fourth Drawer"
+     ],
+     "dialogs": [
+      {
+       "name": "Drawer",
+       "left": 848,
+       "top": 60,
+       "right": 106,
+       "bottom": 60,
+       "width": 326,
+       "height": 680
+      },
+      {
+       "name": "Nested Drawer",
+       "left": 864,
+       "top": 40,
+       "right": 70,
+       "bottom": 40,
+       "width": 346,
+       "height": 720
+      },
+      {
+       "name": "Third Drawer",
+       "left": 880,
+       "top": 20,
+       "right": 35,
+       "bottom": 20,
+       "width": 365,
+       "height": 760
+      },
+      {
+       "name": "Fourth Drawer",
+       "left": 896,
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "width": 384,
+       "height": 800
+      }
+     ],
+     "focusOnOpen": "dialog[drawer-popup] Fourth DrawerThis is the frontmost drawe",
+     "escapes": [
+      {
+       "open": 3,
+       "focus": "button[drawer-trigger] Open Fourth Drawer"
+      },
+      {
+       "open": 2,
+       "focus": "button[drawer-trigger] Open Third Drawer"
+      },
+      {
+       "open": 1,
+       "focus": "button[drawer-trigger] Open Nested Drawer"
+      },
+      {
+       "open": 0,
+       "focus": "button[drawer-trigger] Open Drawer"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "nested: four drawers open",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "drawer-nested-four-drawers-open-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "triggers": [
+      "Open Nested Drawer",
+      "Open Third Drawer",
+      "Open Fourth Drawer"
+     ],
+     "dialogs": [
+      {
+       "name": "Drawer",
+       "left": 36,
+       "top": 441,
+       "right": 36,
+       "bottom": 108,
+       "width": 318,
+       "height": 295
+      },
+      {
+       "name": "Nested Drawer",
+       "left": 27,
+       "top": 457,
+       "right": 27,
+       "bottom": 75,
+       "width": 337,
+       "height": 312
+      },
+      {
+       "name": "Third Drawer",
+       "left": 17,
+       "top": 473,
+       "right": 17,
+       "bottom": 41,
+       "width": 355,
+       "height": 330
+      },
+      {
+       "name": "Fourth Drawer",
+       "left": 8,
+       "top": 489,
+       "right": 8,
+       "bottom": 8,
+       "width": 374,
+       "height": 347
+      }
+     ],
+     "focusOnOpen": "div[drawer-popup] Fourth DrawerThis is the frontmost drawe",
+     "escapes": [
+      {
+       "open": 3,
+       "focus": "button[drawer-trigger] Open Fourth Drawer"
+      },
+      {
+       "open": 2,
+       "focus": "button[drawer-trigger] Open Third Drawer"
+      },
+      {
+       "open": 1,
+       "focus": "button[drawer-trigger] Open Nested Drawer"
+      },
+      {
+       "open": 0,
+       "focus": "button[drawer-trigger] Open Drawer"
+      }
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "drawer-nested-four-drawers-open-mobile-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "triggers": [
+      "Open Nested Drawer",
+      "Open Third Drawer",
+      "Open Fourth Drawer"
+     ],
+     "dialogs": [
+      {
+       "name": "Drawer",
+       "left": 29,
+       "top": 440,
+       "right": 29,
+       "bottom": 101,
+       "width": 332,
+       "height": 303
+      },
+      {
+       "name": "Nested Drawer",
+       "left": 20,
+       "top": 456,
+       "right": 20,
+       "bottom": 68,
+       "width": 351,
+       "height": 320
+      },
+      {
+       "name": "Third Drawer",
+       "left": 10,
+       "top": 472,
+       "right": 10,
+       "bottom": 34,
+       "width": 371,
+       "height": 338
+      },
+      {
+       "name": "Fourth Drawer",
+       "left": 0,
+       "top": 488,
+       "right": 0,
+       "bottom": 0,
+       "width": 390,
+       "height": 356
+      }
+     ],
+     "focusOnOpen": "dialog[drawer-popup] Fourth DrawerThis is the frontmost drawe",
+     "escapes": [
+      {
+       "open": 3,
+       "focus": "button[drawer-trigger] Open Fourth Drawer"
+      },
+      {
+       "open": 2,
+       "focus": "button[drawer-trigger] Open Third Drawer"
+      },
+      {
+       "open": 1,
+       "focus": "button[drawer-trigger] Open Nested Drawer"
+      },
+      {
+       "open": 0,
+       "focus": "button[drawer-trigger] Open Drawer"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "nested: four drawers open",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "drawer-nested-four-drawers-open-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "triggers": [
+      "Open Nested Drawer",
+      "Open Third Drawer",
+      "Open Fourth Drawer"
+     ],
+     "dialogs": [
+      {
+       "name": "Drawer",
+       "left": 36,
+       "top": 441,
+       "right": 36,
+       "bottom": 108,
+       "width": 318,
+       "height": 295
+      },
+      {
+       "name": "Nested Drawer",
+       "left": 27,
+       "top": 457,
+       "right": 27,
+       "bottom": 75,
+       "width": 337,
+       "height": 312
+      },
+      {
+       "name": "Third Drawer",
+       "left": 17,
+       "top": 473,
+       "right": 17,
+       "bottom": 41,
+       "width": 355,
+       "height": 330
+      },
+      {
+       "name": "Fourth Drawer",
+       "left": 8,
+       "top": 489,
+       "right": 8,
+       "bottom": 8,
+       "width": 374,
+       "height": 347
+      }
+     ],
+     "focusOnOpen": "div[drawer-popup] Fourth DrawerThis is the frontmost drawe",
+     "escapes": [
+      {
+       "open": 3,
+       "focus": "button[drawer-trigger] Open Fourth Drawer"
+      },
+      {
+       "open": 2,
+       "focus": "button[drawer-trigger] Open Third Drawer"
+      },
+      {
+       "open": 1,
+       "focus": "button[drawer-trigger] Open Nested Drawer"
+      },
+      {
+       "open": 0,
+       "focus": "button[drawer-trigger] Open Drawer"
+      }
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "drawer-nested-four-drawers-open-mobile-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "triggers": [
+      "Open Nested Drawer",
+      "Open Third Drawer",
+      "Open Fourth Drawer"
+     ],
+     "dialogs": [
+      {
+       "name": "Drawer",
+       "left": 29,
+       "top": 440,
+       "right": 29,
+       "bottom": 101,
+       "width": 332,
+       "height": 303
+      },
+      {
+       "name": "Nested Drawer",
+       "left": 20,
+       "top": 456,
+       "right": 20,
+       "bottom": 68,
+       "width": 351,
+       "height": 320
+      },
+      {
+       "name": "Third Drawer",
+       "left": 10,
+       "top": 472,
+       "right": 10,
+       "bottom": 34,
+       "width": 371,
+       "height": 338
+      },
+      {
+       "name": "Fourth Drawer",
+       "left": 0,
+       "top": 488,
+       "right": 0,
+       "bottom": 0,
+       "width": 390,
+       "height": 356
+      }
+     ],
+     "focusOnOpen": "dialog[drawer-popup] Fourth DrawerThis is the frontmost drawe",
+     "escapes": [
+      {
+       "open": 3,
+       "focus": "button[drawer-trigger] Open Fourth Drawer"
+      },
+      {
+       "open": 2,
+       "focus": "button[drawer-trigger] Open Third Drawer"
+      },
+      {
+       "open": 1,
+       "focus": "button[drawer-trigger] Open Nested Drawer"
+      },
+      {
+       "open": 0,
+       "focus": "button[drawer-trigger] Open Drawer"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "snap points: dragged to full height",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "drawer-snap-points-dragged-to-full-height-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "dragFrom": 303,
+     "dragBy": 400,
+     "before": {
+      "name": "Snap points",
+      "left": 8,
+      "top": 296,
+      "right": 8,
+      "bottom": -200,
+      "width": 1264,
+      "height": 704
+     },
+     "after": {
+      "name": "Snap points",
+      "left": 8,
+      "top": 88,
+      "right": 8,
+      "bottom": 8,
+      "width": 1264,
+      "height": 704
+     },
+     "expanded": true,
+     "focus": "div[drawer-popup] Snap pointsDrag the drawer to snap betwe"
+    }
+   },
+   "remixcn": {
+    "file": "drawer-snap-points-dragged-to-full-height-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "dragFrom": 311,
+     "dragBy": 400,
+     "before": {
+      "name": "Snap points",
+      "left": 0,
+      "top": 304,
+      "right": 0,
+      "bottom": -208,
+      "width": 1280,
+      "height": 704
+     },
+     "after": {
+      "name": "Snap points",
+      "left": 0,
+      "top": 96,
+      "right": 0,
+      "bottom": 0,
+      "width": 1280,
+      "height": 704
+     },
+     "expanded": true,
+     "focus": "dialog[drawer-popup] Snap pointsDrag the drawer to snap betwe"
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "snap points: dragged to full height",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "drawer-snap-points-dragged-to-full-height-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "dragFrom": 303,
+     "dragBy": 400,
+     "before": {
+      "name": "Snap points",
+      "left": 8,
+      "top": 296,
+      "right": 8,
+      "bottom": -200,
+      "width": 1264,
+      "height": 704
+     },
+     "after": {
+      "name": "Snap points",
+      "left": 8,
+      "top": 88,
+      "right": 8,
+      "bottom": 8,
+      "width": 1264,
+      "height": 704
+     },
+     "expanded": true,
+     "focus": "div[drawer-popup] Snap pointsDrag the drawer to snap betwe"
+    }
+   },
+   "remixcn": {
+    "file": "drawer-snap-points-dragged-to-full-height-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "dragFrom": 311,
+     "dragBy": 400,
+     "before": {
+      "name": "Snap points",
+      "left": 0,
+      "top": 304,
+      "right": 0,
+      "bottom": -208,
+      "width": 1280,
+      "height": 704
+     },
+     "after": {
+      "name": "Snap points",
+      "left": 0,
+      "top": 96,
+      "right": 0,
+      "bottom": 0,
+      "width": 1280,
+      "height": 704
+     },
+     "expanded": true,
+     "focus": "dialog[drawer-popup] Snap pointsDrag the drawer to snap betwe"
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "snap points: dragged to full height",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "drawer-snap-points-dragged-to-full-height-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "dragFrom": 347,
+     "dragBy": 400,
+     "before": {
+      "name": "Snap points",
+      "left": 8,
+      "top": 340,
+      "right": 8,
+      "bottom": -244,
+      "width": 374,
+      "height": 748
+     },
+     "after": {
+      "name": "Snap points",
+      "left": 8,
+      "top": 88,
+      "right": 8,
+      "bottom": 8,
+      "width": 374,
+      "height": 748
+     },
+     "expanded": true,
+     "focus": "div[drawer-popup] Snap pointsDrag the drawer to snap betwe"
+    }
+   },
+   "remixcn": {
+    "file": "drawer-snap-points-dragged-to-full-height-mobile-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "dragFrom": 355,
+     "dragBy": 400,
+     "before": {
+      "name": "Snap points",
+      "left": 0,
+      "top": 348,
+      "right": 0,
+      "bottom": -252,
+      "width": 390,
+      "height": 748
+     },
+     "after": {
+      "name": "Snap points",
+      "left": 0,
+      "top": 96,
+      "right": 0,
+      "bottom": 0,
+      "width": 390,
+      "height": 748
+     },
+     "expanded": true,
+     "focus": "dialog[drawer-popup] Snap pointsDrag the drawer to snap betwe"
+    }
+   }
+  },
+  {
+   "component": "drawer",
+   "example": "snap points: dragged to full height",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "drawer-snap-points-dragged-to-full-height-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/docs/components/base/drawer",
+    "recorded": {
+     "dragFrom": 347,
+     "dragBy": 400,
+     "before": {
+      "name": "Snap points",
+      "left": 8,
+      "top": 340,
+      "right": 8,
+      "bottom": -244,
+      "width": 374,
+      "height": 748
+     },
+     "after": {
+      "name": "Snap points",
+      "left": 8,
+      "top": 88,
+      "right": 8,
+      "bottom": 8,
+      "width": 374,
+      "height": 748
+     },
+     "expanded": true,
+     "focus": "div[drawer-popup] Snap pointsDrag the drawer to snap betwe"
+    }
+   },
+   "remixcn": {
+    "file": "drawer-snap-points-dragged-to-full-height-mobile-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/drawer/",
+    "recorded": {
+     "dragFrom": 355,
+     "dragBy": 400,
+     "before": {
+      "name": "Snap points",
+      "left": 0,
+      "top": 348,
+      "right": 0,
+      "bottom": -252,
+      "width": 390,
+      "height": 748
+     },
+     "after": {
+      "name": "Snap points",
+      "left": 0,
+      "top": 96,
+      "right": 0,
+      "bottom": 0,
+      "width": 390,
+      "height": 748
+     },
+     "expanded": true,
+     "focus": "dialog[drawer-popup] Snap pointsDrag the drawer to snap betwe"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: team menu open",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "sidebar-demo-team-menu-open-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 251,
+       "top": 8,
+       "width": 224,
+       "height": 201
+      },
+      "items": [
+       "menuitem: Acme Inc⌘1",
+       "menuitem: Acme Corp.⌘2",
+       "menuitem: Evil Corp.⌘3",
+       "menuitem: Add team"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] TeamsAcme Inc⌘1Acme Corp.⌘2Evil Corp.⌘3A"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-team-menu-open-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 572,
+       "top": 232,
+       "width": 239,
+       "height": 207
+      },
+      "items": [
+       "menuitemradio (checked): Acme Inc",
+       "menuitemradio: Acme Corp.",
+       "menuitemradio: Evil Corp.",
+       "menuitem: Add team"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] TeamsAcme IncAcme Corp.Evil Corp.Add tea"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: team menu open",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sidebar-demo-team-menu-open-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 251,
+       "top": 8,
+       "width": 224,
+       "height": 201
+      },
+      "items": [
+       "menuitem: Acme Inc⌘1",
+       "menuitem: Acme Corp.⌘2",
+       "menuitem: Evil Corp.⌘3",
+       "menuitem: Add team"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] TeamsAcme Inc⌘1Acme Corp.⌘2Evil Corp.⌘3A"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-team-menu-open-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 572,
+       "top": 232,
+       "width": 239,
+       "height": 207
+      },
+      "items": [
+       "menuitemradio (checked): Acme Inc",
+       "menuitemradio: Acme Corp.",
+       "menuitemradio: Evil Corp.",
+       "menuitem: Add team"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] TeamsAcme IncAcme Corp.Evil Corp.Add tea"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: team menu open",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "sidebar-demo-team-menu-open-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 8,
+       "top": 60,
+       "width": 224,
+       "height": 201
+      },
+      "items": [
+       "menuitem: Acme Inc⌘1",
+       "menuitem: Acme Corp.⌘2",
+       "menuitem: Evil Corp.⌘3",
+       "menuitem: Add team"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] TeamsAcme Inc⌘1Acme Corp.⌘2Evil Corp.⌘3A"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-team-menu-open-mobile-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "menu": null,
+     "focus": "button[sidebar-menu-button] Acme IncEnterprise"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: team menu open",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sidebar-demo-team-menu-open-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 8,
+       "top": 60,
+       "width": 224,
+       "height": 201
+      },
+      "items": [
+       "menuitem: Acme Inc⌘1",
+       "menuitem: Acme Corp.⌘2",
+       "menuitem: Evil Corp.⌘3",
+       "menuitem: Add team"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] TeamsAcme Inc⌘1Acme Corp.⌘2Evil Corp.⌘3A"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-team-menu-open-mobile-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "menu": null,
+     "focus": "button[sidebar-menu-button] Acme IncEnterprise"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: another team picked",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "sidebar-demo-another-team-picked-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menuOpen": false,
+     "team": "Acme Corp.Startup",
+     "focus": "button[dropdown-menu-trigger] Acme Corp.Startup"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-another-team-picked-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "menuOpen": false,
+     "team": "Acme Corp.Startup",
+     "focus": "button[sidebar-menu-button] Acme Corp.Startup"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: another team picked",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sidebar-demo-another-team-picked-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menuOpen": false,
+     "team": "Acme Corp.Startup",
+     "focus": "button[dropdown-menu-trigger] Acme Corp.Startup"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-another-team-picked-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "menuOpen": false,
+     "team": "Acme Corp.Startup",
+     "focus": "button[sidebar-menu-button] Acme Corp.Startup"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: another team picked",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "sidebar-demo-another-team-picked-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menuOpen": false,
+     "team": "Acme Corp.Startup",
+     "focus": "button[dropdown-menu-trigger] Acme Corp.Startup"
+    }
+   },
+   "remixcn": {
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[role^=menuitem]').filter({ hasText: 'Acme Corp' }).visible().first()\n",
+    "attempt": 3
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: another team picked",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sidebar-demo-another-team-picked-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menuOpen": false,
+     "team": "Acme Corp.Startup",
+     "focus": "button[dropdown-menu-trigger] Acme Corp.Startup"
+    }
+   },
+   "remixcn": {
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[role^=menuitem]').filter({ hasText: 'Acme Corp' }).visible().first()\n",
+    "attempt": 3
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: models section opened",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "sidebar-demo-models-section-opened-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "visiblePages": [
+      "Genesis",
+      "Explorer",
+      "Quantum"
+     ],
+     "expanded": "true",
+     "open": null,
+     "focus": "button[collapsible-trigger] Models"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-models-section-opened-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "visiblePages": [
+      "Genesis",
+      "Explorer",
+      "Quantum"
+     ],
+     "expanded": null,
+     "open": true,
+     "focus": "summary[sidebar-menu-button] Models"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: models section opened",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sidebar-demo-models-section-opened-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "visiblePages": [
+      "Genesis",
+      "Explorer",
+      "Quantum"
+     ],
+     "expanded": "true",
+     "open": null,
+     "focus": "button[collapsible-trigger] Models"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-models-section-opened-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "visiblePages": [
+      "Genesis",
+      "Explorer",
+      "Quantum"
+     ],
+     "expanded": null,
+     "open": true,
+     "focus": "summary[sidebar-menu-button] Models"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: models section opened",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "sidebar-demo-models-section-opened-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "visiblePages": [
+      "Genesis",
+      "Explorer",
+      "Quantum"
+     ],
+     "expanded": "true",
+     "open": null,
+     "focus": "button[collapsible-trigger] Models"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-models-section-opened-mobile-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "visiblePages": [
+      "Genesis",
+      "Explorer",
+      "Quantum"
+     ],
+     "expanded": null,
+     "open": true,
+     "focus": "summary[sidebar-menu-button] Models"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: models section opened",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sidebar-demo-models-section-opened-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "visiblePages": [
+      "Genesis",
+      "Explorer",
+      "Quantum"
+     ],
+     "expanded": "true",
+     "open": null,
+     "focus": "button[collapsible-trigger] Models"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-models-section-opened-mobile-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "visiblePages": [
+      "Genesis",
+      "Explorer",
+      "Quantum"
+     ],
+     "expanded": null,
+     "open": true,
+     "focus": "summary[sidebar-menu-button] Models"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: project actions on hover",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "sidebar-demo-project-actions-on-hover-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "actionOpacity": {
+      "before": "0",
+      "hovered": "1"
+     },
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 247,
+       "top": 382,
+       "width": 192,
+       "height": 101
+      },
+      "items": [
+       "menuitem: View Project",
+       "menuitem: Share Project",
+       "menuitem: Delete Project"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] View ProjectShare ProjectDelete Project"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-project-actions-on-hover-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "actionOpacity": {
+      "before": "0",
+      "hovered": "1"
+     },
+     "menu": {
+      "label": "Design Engineering",
+      "box": {
+       "left": 568,
+       "top": 616,
+       "width": 192,
+       "height": 103
+      },
+      "items": [
+       "menuitem: View Project",
+       "menuitem: Share Project",
+       "menuitem: Delete Project"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] Design Engineering"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: project actions on hover",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sidebar-demo-project-actions-on-hover-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "actionOpacity": {
+      "before": "0",
+      "hovered": "1"
+     },
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 247,
+       "top": 382,
+       "width": 192,
+       "height": 101
+      },
+      "items": [
+       "menuitem: View Project",
+       "menuitem: Share Project",
+       "menuitem: Delete Project"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] View ProjectShare ProjectDelete Project"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-project-actions-on-hover-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "actionOpacity": {
+      "before": "0",
+      "hovered": "1"
+     },
+     "menu": {
+      "label": "Design Engineering",
+      "box": {
+       "left": 568,
+       "top": 616,
+       "width": 192,
+       "height": 103
+      },
+      "items": [
+       "menuitem: View Project",
+       "menuitem: Share Project",
+       "menuitem: Delete Project"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] Design Engineering"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: project actions on hover",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "sidebar-demo-project-actions-on-hover-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "actionOpacity": {
+      "before": "1",
+      "hovered": "1"
+     },
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 88,
+       "top": 406,
+       "width": 192,
+       "height": 101
+      },
+      "items": [
+       "menuitem: View Project",
+       "menuitem: Share Project",
+       "menuitem: Delete Project"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] View ProjectShare ProjectDelete Project"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-project-actions-on-hover-mobile-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "actionOpacity": {
+      "before": "1",
+      "hovered": "1"
+     },
+     "menu": {
+      "label": "Design Engineering",
+      "box": {
+       "left": 83,
+       "top": 420,
+       "width": 192,
+       "height": 103
+      },
+      "items": [
+       "menuitem: View Project",
+       "menuitem: Share Project",
+       "menuitem: Delete Project"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] Design Engineering"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: project actions on hover",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sidebar-demo-project-actions-on-hover-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "actionOpacity": {
+      "before": "1",
+      "hovered": "1"
+     },
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 88,
+       "top": 406,
+       "width": 192,
+       "height": 101
+      },
+      "items": [
+       "menuitem: View Project",
+       "menuitem: Share Project",
+       "menuitem: Delete Project"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] View ProjectShare ProjectDelete Project"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-project-actions-on-hover-mobile-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "actionOpacity": {
+      "before": "1",
+      "hovered": "1"
+     },
+     "menu": {
+      "label": "Design Engineering",
+      "box": {
+       "left": 83,
+       "top": 420,
+       "width": 192,
+       "height": 103
+      },
+      "items": [
+       "menuitem: View Project",
+       "menuitem: Share Project",
+       "menuitem: Delete Project"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] Design Engineering"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: account menu open",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "sidebar-demo-account-menu-open-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 251,
+       "top": 572,
+       "width": 224,
+       "height": 221
+      },
+      "items": [
+       "menuitem: Upgrade to Pro",
+       "menuitem: Account",
+       "menuitem: Billing",
+       "menuitem: Notifications",
+       "menuitem: Log out"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] shadcnm@example.comUpgrade to ProAccount"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-account-menu-open-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 572,
+       "top": 571,
+       "width": 239,
+       "height": 222
+      },
+      "items": [
+       "menuitem: Upgrade to Pro",
+       "menuitem: Account",
+       "menuitem: Billing",
+       "menuitem: Notifications",
+       "menuitem: Log out"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] CNshadcnm@example.comUpgrade to ProAccou"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: account menu open",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sidebar-demo-account-menu-open-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 251,
+       "top": 572,
+       "width": 224,
+       "height": 221
+      },
+      "items": [
+       "menuitem: Upgrade to Pro",
+       "menuitem: Account",
+       "menuitem: Billing",
+       "menuitem: Notifications",
+       "menuitem: Log out"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] shadcnm@example.comUpgrade to ProAccount"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-account-menu-open-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 572,
+       "top": 571,
+       "width": 239,
+       "height": 222
+      },
+      "items": [
+       "menuitem: Upgrade to Pro",
+       "menuitem: Account",
+       "menuitem: Billing",
+       "menuitem: Notifications",
+       "menuitem: Log out"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] CNshadcnm@example.comUpgrade to ProAccou"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: account menu open",
+   "size": "mobile",
+   "theme": "light",
+   "shadcn": {
+    "file": "sidebar-demo-account-menu-open-mobile-light-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 60,
+       "top": 564,
+       "width": 224,
+       "height": 221
+      },
+      "items": [
+       "menuitem: Upgrade to Pro",
+       "menuitem: Account",
+       "menuitem: Billing",
+       "menuitem: Notifications",
+       "menuitem: Log out"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] shadcnm@example.comUpgrade to ProAccount"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-account-menu-open-mobile-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 8,
+       "top": 563,
+       "width": 271,
+       "height": 222
+      },
+      "items": [
+       "menuitem: Upgrade to Pro",
+       "menuitem: Account",
+       "menuitem: Billing",
+       "menuitem: Notifications",
+       "menuitem: Log out"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] CNshadcnm@example.comUpgrade to ProAccou"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: account menu open",
+   "size": "mobile",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sidebar-demo-account-menu-open-mobile-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 60,
+       "top": 564,
+       "width": 224,
+       "height": 221
+      },
+      "items": [
+       "menuitem: Upgrade to Pro",
+       "menuitem: Account",
+       "menuitem: Billing",
+       "menuitem: Notifications",
+       "menuitem: Log out"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] shadcnm@example.comUpgrade to ProAccount"
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-account-menu-open-mobile-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "menu": {
+      "label": null,
+      "box": {
+       "left": 8,
+       "top": 563,
+       "width": 271,
+       "height": 222
+      },
+      "items": [
+       "menuitem: Upgrade to Pro",
+       "menuitem: Account",
+       "menuitem: Billing",
+       "menuitem: Notifications",
+       "menuitem: Log out"
+      ]
+     },
+     "focus": "div[dropdown-menu-content] CNshadcnm@example.comUpgrade to ProAccou"
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: collapsed, Playground hovered",
+   "size": "desktop",
+   "theme": "light",
+   "shadcn": {
+    "file": "sidebar-demo-collapsed-playground-hovered-desktop-light-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "sectionBox": {
+      "left": 8,
+      "width": 32
+     },
+     "tooltips": [
+      {
+       "text": "Playground",
+       "left": 44,
+       "top": 58
+      }
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-collapsed-playground-hovered-desktop-light-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "sectionBox": {
+      "left": 329,
+      "width": 32
+     },
+     "tooltips": [
+      {
+       "text": "Playground",
+       "left": 365,
+       "top": 330
+      }
+     ]
+    }
+   }
+  },
+  {
+   "component": "sidebar",
+   "example": "demo: collapsed, Playground hovered",
+   "size": "desktop",
+   "theme": "dark",
+   "shadcn": {
+    "file": "sidebar-demo-collapsed-playground-hovered-desktop-dark-shadcn.png",
+    "url": "https://ui.shadcn.com/view/base-nova/sidebar-demo",
+    "recorded": {
+     "sectionBox": {
+      "left": 8,
+      "width": 32
+     },
+     "tooltips": [
+      {
+       "text": "Playground",
+       "left": 44,
+       "top": 58
+      }
+     ]
+    }
+   },
+   "remixcn": {
+    "file": "sidebar-demo-collapsed-playground-hovered-desktop-dark-remixcn.png",
+    "url": "http://localhost:4791/docs/components/sidebar/",
+    "recorded": {
+     "sectionBox": {
+      "left": 329,
+      "width": 32
+     },
+     "tooltips": [
+      {
+       "text": "Playground",
+       "left": 365,
+       "top": 330
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

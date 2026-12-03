@@ -11,6 +11,13 @@ A review-only branch, so shadcn's screens stay off main. The page that explains 
   Escape left, the Tab order inside the popup and the popup's own styles, from the runs in `runs/`.
 - `interact-after.json`: the same scripted steps on both sites with motion on, at 1280×800 in light: the trigger's
   place and the page's scroll, the animations that ran, the layout shift, Escape, and a press outside.
+- `pairs-states/`: the changed states, the same steps on both sites, one image per state. Rows are desktop 1280×800
+  and mobile 390×844, in light and dark, with shadcn on the left and RemixCN on the right, each the whole window after
+  the steps. `states/states.json` records what each step changed: Sheet's Side on each of its four edges, Drawer's
+  delivery time picked and confirmed with its toast, the four nested drawers and Escape back through them, the snap
+  point drawer dragged by its handle to its full height, and the Sidebar demo's team menu, a team picked, a section
+  opened, a project's actions on hover with their menu, the account menu, and the collapsed sidebar's tooltip.
+  `scripts/states.mjs` runs them and `scripts/compose-states.mjs` lays them out. They ran on round 2's build.
 - `runs/`: the raw capture runs: computed styles, tags, roles, ARIA, data-slot and state attributes of each
   preview and popup.
 - `scripts/`: the scripts that made them. `compare.mjs` captures, `compose.mjs` lays out the pairs, `analyze.mjs`
