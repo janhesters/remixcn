@@ -1,6 +1,6 @@
 # Measured differences
 
-Run: 2026-12-02T18:37:25.434Z to 2026-12-02T18:44:23.570Z, chromium 156.0.8078.4, RemixCN at http://localhost:4760/. Desktop 1280×800. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.
+Run: 2026-12-03T16:52:30.965Z to 2026-12-03T17:00:10.055Z, chromium 156.0.8078.4, RemixCN at http://localhost:4761/. Desktop 1280×800. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.
 
 ## table: demo (lead) (light)
 
