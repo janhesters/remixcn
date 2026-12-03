@@ -3,8 +3,13 @@
 // sample, the default canvas of cards (#264), each component's and AI
 // Elements pattern's live examples, and each block. Every canvas renders the same preview entry, which takes the presets
 // the editor sends, so later canvases join the same way.
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
 import type { RemixNode } from 'remix/component'
 
+import { presetFontFaces } from '../../../packages/cli/src/preset-fonts.ts'
+import { presetIconLibraries } from '../../../packages/cli/src/preset-icons.ts'
 import { allBlocks, blockToday } from './blocks.ts'
 import type { BlockPage } from './document.tsx'
 import { aiElementPages } from './content/ai-elements.tsx'
@@ -13,7 +18,7 @@ import type { DocsPage } from './page.ts'
 import { canvasName, DefaultCanvas } from './public/canvas-01.tsx'
 import type { CreateItem } from './public/create-state.ts'
 import { defaultItem } from './public/create-state.ts'
-import { href } from './site.ts'
+import { basePath, href } from './site.ts'
 
 /** The editor's page path. */
 export const createPath = 'create/'
@@ -22,6 +27,51 @@ export const createTitle = 'Create'
 
 export const createSummary =
   'Build your own RemixCN preset: pick a style, colors, fonts, radius and menus, watch them on the components, and share the preset as a code or a link.'
+
+/** Where the static site serves the license and notice texts of the fonts and icons Create's previews load. */
+export const createNoticesUrl = `${basePath}${createPath}third-party-notices.txt`
+
+/**
+ * The license and notice texts of every preset font and icon library, each
+ * under the release it comes from, read from the files beside the fonts and
+ * icons in registry/presets/, as THIRD_PARTY_NOTICES.md quotes them.
+ */
+export function presetNotices(root: string): string {
+  let read = (file: string) => readFileSync(join(root, file), 'utf8').trimEnd()
+  let fonts = presetFontFaces.map((face) =>
+    [
+      `## ${face.family}: ${face.package}@${face.version}, ${face.license}`,
+      '',
+      `${face.attribution}`,
+      `Unmodified file: ${face.file}`,
+      '',
+      read(face.notice),
+    ].join('\n'),
+  )
+  let icons = Object.values(presetIconLibraries).map((library) =>
+    [
+      `## ${library.package}@${library.version}, ${library.license}`,
+      '',
+      'RemixCN stores the drawings of the icons Create shows as SVG element data, with the paint its',
+      'renderer sets, and draws them inside its own Icon. It changes no path or shape.',
+      '',
+      library.notices.map(read).join('\n\n'),
+    ].join('\n'),
+  )
+  return [
+    "# Create's preset fonts and icons",
+    '',
+    "RemixCN's Create editor previews these fonts and icons, and an install with a preset copies the ones it names.",
+    "Every other RemixCN page and install uses system fonts and RemixCN's own icons. SOURCES.md lists each file.",
+    '',
+    '# Fonts',
+    '',
+    ...fonts.flatMap((text) => [text, '']),
+    '# Icons',
+    '',
+    ...icons.flatMap((text) => [text, '']),
+  ].join('\n')
+}
 
 /** A canvas and what its preview page renders. */
 export interface CreateCanvasPage extends CreateItem {

@@ -12,7 +12,7 @@ import { createRouter } from 'remix/router'
 
 import { allBlocks } from './blocks.ts'
 import { catalogFiles, entriesWithoutPages, llmsTxt, sitemap } from './catalog.ts'
-import { createCanvases, createItems, createPath } from './create.tsx'
+import { createCanvases, createItems, createNoticesUrl, createPath, presetNotices } from './create.tsx'
 import {
   BlockViewDocument,
   CreateDocument,
@@ -30,6 +30,8 @@ const root = fileURLToPath(new URL('../../../', import.meta.url))
 
 // theme.css comes first, so its @layer statement orders the layers.
 const stylesheets = ['registry/lib/theme.css', 'apps/docs/app/public/docs.css']
+// Only Create's preview documents load it, so no other page names a preset font.
+const createStylesheet = 'apps/docs/app/public/create-assets.css'
 const entry = 'apps/docs/app/public/entry.ts'
 
 /** The URL of the page a static host shows for a path the site doesn't have. */
@@ -95,7 +97,14 @@ export async function createDocsSite() {
       'packages/cli/src/preset-theme.ts',
       'packages/cli/src/preset-palettes.ts',
       'packages/cli/src/color.ts',
+      // The preset fonts and icons Create shares with the installer (C-3684, C-3685): data, and the font files.
+      'packages/cli/src/preset-fonts.ts',
+      'packages/cli/src/preset-font-faces.ts',
+      'packages/cli/src/preset-icons.ts',
+      'packages/cli/src/preset-icon-glyphs.ts',
+      'registry/presets/fonts/**/*.woff2',
     ],
+    files: { extensions: ['.woff2'] },
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
     watch: false,
@@ -104,6 +113,8 @@ export async function createDocsSite() {
   let script = await assets.getScriptEntry(entry)
   let site: SiteAssets = {
     stylesheets: await Promise.all(stylesheets.map((file) => assets.getHref(file))),
+    createStylesheet: await assets.getHref(createStylesheet),
+    createNotices: createNoticesUrl,
     script: { ...script, importMap: await assets.getImportMap([entry, ...clientModules()]) },
   }
 
@@ -120,6 +131,9 @@ export async function createDocsSite() {
   }
   // Read once, from the pages this router renders, the first time anyone asks.
   let searchIndex: Promise<string> | undefined
+  router.get(createNoticesUrl, () => {
+    return new Response(presetNotices(root), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
+  })
   router.get(searchIndexUrl, async () => {
     searchIndex ??= createSearchIndex(searchEntries, renderPage).then((index) => JSON.stringify(index))
     return new Response(await searchIndex, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
@@ -177,7 +191,7 @@ export async function createDocsSite() {
     /** The URL of every page, the blocks' preview pages, the Create editor and its canvases, then the not-found page. */
     urls: [...pageUrls, notFoundPath],
     /** The URLs of the data files the pages load and the machine-readable files, such as the search's article index, sitemap.xml and each article's Markdown, written as they are. */
-    files: [searchIndexUrl, ...catalog.keys(), ...articles.map((page) => markdownHref(page.path))],
+    files: [searchIndexUrl, createNoticesUrl, ...catalog.keys(), ...articles.map((page) => markdownHref(page.path))],
     /** The asset server, so the static build can follow each script's imports. */
     assets,
     close: () => assets.close(),

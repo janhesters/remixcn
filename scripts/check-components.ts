@@ -1,7 +1,9 @@
 // Checks registry and docs browser source against RemixCN's contracts.
 // Usage: node scripts/check-components.ts [workspace directory]
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, posix } from 'node:path'
+
+import { presetFontFaces } from '../packages/cli/src/preset-fonts.ts'
 
 import {
   catalogItems,
@@ -24,6 +26,21 @@ const root = process.argv[2] ?? '.'
 const sourceExtension = /\.(tsx?|css)$/
 const testFile = /\.test(\.browser|\.e2e)?\.tsx?$/
 
+// Create's preview sheet is the one browser-reachable file that may load fonts:
+// the preset fonts' local faces, which packages/cli/src/preset-fonts.ts maps (C-3685).
+const createStylesheet = 'apps/docs/app/public/create-assets.css'
+
+function checkCreateFaces(css: string): string[] {
+  let mapped = new Set(presetFontFaces.map((face) => face.file))
+  let problems: string[] = []
+  for (let [, url] of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
+    let file = posix.normalize(posix.join(posix.dirname(createStylesheet), url!))
+    if (!mapped.has(file)) problems.push(`${url} isn't a preset font file packages/cli/src/preset-fonts.ts maps`)
+    else if (!existsSync(join(root, file))) problems.push(`${url} names a preset font file that doesn't exist`)
+  }
+  return problems
+}
+
 function listSource(directory: string): string[] {
   if (!existsSync(join(root, directory))) return []
 
@@ -44,7 +61,9 @@ function checkSource(file: string, imports: Map<string, string[]>, allowRelative
         (directive) => `${directive} is a Tailwind directive, which browser-reachable source must not use`,
       ),
     )
-    if (findFontFaces(css) > 0) {
+    if (file === createStylesheet) {
+      problems.push(...checkCreateFaces(css))
+    } else if (findFontFaces(css) > 0) {
       problems.push('@font-face loads a font file; browser-reachable source uses system fonts')
     }
   } else {

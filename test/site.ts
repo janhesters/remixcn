@@ -61,6 +61,13 @@ interface OpenOptions {
   block?: string
   /** Holds the page's entry module, and with it hydration, until its release(). The page is read once it commits. */
   hold?: Hold
+  /**
+   * Gets the URL of every font file the page and its frames ask for, from the first load on. Routing
+   * them turns off the browser's cache, so each load asks again, as no engine's own records promise:
+   * Firefox fires no request event for a file its cache answers, and WebKit's resource timing can
+   * list none for a face that loaded (#381).
+   */
+  fonts?: string[]
 }
 
 export async function open(
@@ -75,6 +82,7 @@ export async function open(
     reducedMotion = 'reduce',
     block,
     hold,
+    fonts,
   }: OpenOptions = {},
 ) {
   let server = await createTestServer(createStaticSite(site))
@@ -97,6 +105,12 @@ export async function open(
 
   if (block) await page.route(block, (route) => route.abort())
   if (hold) await hold.attach(page, '**/entry.ts*')
+  if (fonts) {
+    await page.route(/\.(woff2?|ttf|otf)(\?|$)/, (route) => {
+      fonts.push(route.request().url())
+      return route.continue()
+    })
+  }
 
   // Requests that fail and errors the page throws, apart from a 404 page itself.
   let problems: string[] = []

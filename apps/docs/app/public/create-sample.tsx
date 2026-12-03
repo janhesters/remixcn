@@ -3,6 +3,8 @@
 // land. The theme, base color, chart color, radius, fonts and menu choices
 // reach it through the tokens the frame sets, and it names the style and the
 // icon library, which RemixCN's single component base stores in the preset.
+// Its icons are drawn by the preset's icon library, and its text in the
+// preset's local fonts, through create-assets.css.
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
@@ -27,6 +29,12 @@ import {
 import { Field, FieldDescription, FieldLabel } from '../../../../registry/ui/field.tsx'
 import { Input } from '../../../../registry/ui/input.tsx'
 import { presetAppliedType } from './create-canvas.tsx'
+import { presetIcon } from './preset-icon.tsx'
+
+const PlusIcon = presetIcon('plus')
+const ChevronDownIcon = presetIcon('chevron-down')
+const SearchIcon = presetIcon('search')
+const SettingsIcon = presetIcon('settings')
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -125,10 +133,22 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
               <FieldDescription>The preset applies to every component you add.</FieldDescription>
             </Field>
             <div mix={styles.row}>
-              <Button>Create project</Button>
-              <Button variant="secondary">Preview</Button>
+              <Button>
+                <PlusIcon data-icon="inline-start" />
+                Create project
+              </Button>
+              <Button variant="secondary">
+                <SearchIcon data-icon="inline-start" />
+                Preview
+              </Button>
+              <Button variant="ghost" size="icon" aria-label="Project settings">
+                <SettingsIcon />
+              </Button>
               <DropdownMenu>
-                <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>Options</DropdownMenuTrigger>
+                <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>
+                  Options
+                  <ChevronDownIcon data-icon="inline-end" />
+                </DropdownMenuTrigger>
                 <DropdownMenuContent mix={styles.menu}>
                   <DropdownMenuGroup>
                     <DropdownMenuLabel>Project</DropdownMenuLabel>

@@ -86,10 +86,22 @@ import { Separator } from '../../../../registry/ui/separator.tsx'
 import { Skeleton } from '../../../../registry/ui/skeleton.tsx'
 import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
-import { AudioLinesIcon, CameraIcon, CirclePlusIcon, CloudIcon, ImageIcon } from './canvas-icons.tsx'
 import { barRadius, canvasStyles as s, DismissButton, space, SummaryRow, text } from './canvas-01-kit.tsx'
 import type { CanvasCardProps } from './canvas-01-kit.tsx'
-import { AlertIcon, ArrowRightIcon, CardIcon, GlobeIcon, LockIcon, MilestoneCard } from './showcase-cards.tsx'
+import { presetIcon } from './preset-icon.tsx'
+import { MilestoneCard } from './showcase-cards.tsx'
+
+// The icons upstream's cards name, drawn by the preset's icon library.
+const AudioLinesIcon = presetIcon('audio-lines')
+const CameraIcon = presetIcon('camera')
+const CirclePlusIcon = presetIcon('circle-plus')
+const CloudIcon = presetIcon('cloud')
+const ImageIcon = presetIcon('image')
+const AlertIcon = presetIcon('alert-circle')
+const ArrowRightIcon = presetIcon('arrow-right-item')
+const CardIcon = presetIcon('credit-card')
+const GlobeIcon = presetIcon('globe')
+const LockIcon = presetIcon('lock-keyhole')
 
 // The trend line carries the card's meaning, so it keeps the chart color's hue but reaches 3:1 against the card:
 // no lighter than L 0.6 in light themes and no darker in dark ones.

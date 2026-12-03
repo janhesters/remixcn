@@ -69,9 +69,16 @@ import { Spinner } from '../../../../registry/ui/spinner.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
 import { Textarea } from '../../../../registry/ui/textarea.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
-import { PlusIcon, SunIcon, ThermometerIcon, TimerIcon, VolumeIcon } from './canvas-icons.tsx'
 import { barRadius, canvasStyles as s, DismissButton, space, SummaryRow, text } from './canvas-01-kit.tsx'
 import type { CanvasCardProps } from './canvas-01-kit.tsx'
+import { presetIcon } from './preset-icon.tsx'
+
+// The icons upstream's cards name, drawn by the preset's icon library.
+const PlusIcon = presetIcon('add')
+const SunIcon = presetIcon('sun')
+const ThermometerIcon = presetIcon('thermometer')
+const VolumeIcon = presetIcon('volume')
+const TimerIcon = presetIcon('timer')
 
 const styles = {
   // The chart's plot keeps a 6rem minimum by default; these charts are as tall as upstream's.

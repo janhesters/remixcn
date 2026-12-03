@@ -10,6 +10,7 @@ import {
   updatePreset,
 } from '../../../../packages/cli/src/preset.ts'
 import type { PresetConfig, PresetField } from '../../../../packages/cli/src/preset.ts'
+import { presetFontStack, systemFontStacks } from '../../../../packages/cli/src/preset-fonts.ts'
 import { resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
 import {
   canRedo,
@@ -212,18 +213,20 @@ describe('the preview stylesheet', () => {
       sheet.includes(`--primary: light-dark(${resolved.tokens.light.primary}, ${resolved.tokens.dark.primary});`),
     )
     assert.ok(sheet.includes(`--radius: ${resolved.tokens.shared.radius};`))
-    assert.ok(sheet.includes(`--font-sans: ${resolved.fonts.body.family};`))
+    assert.ok(sheet.includes(`--font-sans: ${presetFontStack('inter')};`))
+    assert.ok(sheet.includes(`--font-heading: 'Playfair Display Variable', ${systemFontStacks.serif};`))
     assert.ok(sheet.includes('@layer base'))
     assert.ok(sheet.includes('color-scheme: dark'))
     assert.ok(sheet.includes('backdrop-filter'))
     assert.ok(!presetStyleSheet(resolvePreset(defaultPreset)).includes('color-scheme: dark'))
   })
 
-  it('sets an inherited heading in the body’s own stack, also a monospace one', () => {
+  it('sets an inherited heading in the body’s own local face and system stack, also a monospace one', () => {
     let resolved = resolvePreset(preset({ font: 'jetbrains-mono', fontHeading: 'inherit' }))
     let sheet = presetStyleSheet(resolved)
+    let stack = `'JetBrains Mono Variable', ${systemFontStacks.mono}`
 
-    assert.ok(sheet.includes(`--font-sans: ${resolved.fonts.body.family};`))
-    assert.ok(sheet.includes(`--font-heading: ${resolved.fonts.body.family};`), 'not the theme’s own --font-mono')
+    assert.ok(sheet.includes(`--font-sans: ${stack};`))
+    assert.ok(sheet.includes(`--font-heading: ${stack};`), 'not the theme’s own --font-mono')
   })
 })
