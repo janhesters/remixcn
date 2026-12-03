@@ -42,7 +42,7 @@ Every part takes its native element's props and `mix`. `bubbleVariantNames` list
 - **Meaning beyond color.** The variants tell people apart by color. Say who wrote a message in text nearby, such as in a `MessageHeader`, and say a failure in the text of a destructive bubble.
 - **Reactions.** Name a row of emoji once, with `role="img"` and an `aria-label` such as "Reactions: thumbs up and 3 more". Make interactive reactions buttons, each with its own name and `aria-pressed`. The row overlaps the bubble, so leave room above or below it.
 - **Links and buttons.** Use `bubbleContentVariants()` on a native element, so the whole bubble is one control named by its text, with the theme's focus ring.
-- **Show more.** Collapsible isn't ported yet. The Show more example clamps the content with `css()` and toggles it with a Button that has `aria-expanded` and `aria-controls`.
+- **Show more.** As shadcn's, the Show more example shows the first 180 characters and toggles the rest with a link Button. Collapsible renders no panel there, so the Button carries `aria-expanded` and `aria-controls` itself.
 
 ## Source and behavior map
 
@@ -58,11 +58,10 @@ Every part takes its native element's props and `mix`. `bubbleVariantNames` list
 | Tinted `oklch(from var(--primary) …)` with `dark:` | The same colors through `light-dark()` | Follows `data-theme` |
 | Reactions `left-3`/`right-3`, `ring-3 ring-card` | Logical insets, a 3px `--card` shadow and a transparent border | Mirrors in right-to-left text; keeps a frame in forced colors |
 | `wrap-break-word` | `overflow-wrap: anywhere` | So a long link fits a narrow screen |
-| Docs: Variants, Alignment, Group, Links and Buttons, Reactions, Show more | `BubbleVariants`, `BubbleSizes`, `BubbleAlignment`, `BubbleGrouped`, `BubbleLinksAndButtons`, `BubbleWithReactions`, `BubbleReactionButtons`, `BubbleShowMore` | Plus `BubbleRtl` |
-| Docs: Tooltip, Popover | Wait for Tooltip and Popover | |
+| Docs: the demo, Variants, Alignment, Bubble Group, Links and Buttons, Reactions, Show More, Tooltip, Popover, in that order and with the same text | `BubbleDemo`, `BubbleVariants`, `BubbleAlignment`, `BubbleGrouped`, `BubbleLinksAndButtons`, `BubbleWithReactions`, `BubbleShowMore`, `BubbleTooltip`, `BubblePopover` (#254) | Plus `BubbleSizes`, `BubbleReactionButtons` and `BubbleRtl`. The ghost bubble's Markdown is plain paragraphs, since RemixCN has no Markdown runtime. The read receipt's icon button is named Read, and its tooltip describes it. `toast()` is Sonner's, in the page's Toaster |
 
 ## Accessibility checks
 
-Automated: text escapes on the server; reaction toggles report `aria-pressed`; a button bubble works with Enter; Show more reports `aria-expanded`; text reaches 4.5:1 in every variant in both themes; frames stay in forced colors; reactions mirror in right-to-left text; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
+Automated: text escapes on the server; reaction toggles report `aria-pressed`; a button bubble works with Enter and shows its toast; Show more reports `aria-expanded`; text reaches 4.5:1 in every variant in both themes; frames stay in forced colors; reactions mirror in right-to-left text; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
 
 Manual gaps: how screen readers read a reaction row named with `role="img"` was not checked with a screen reader.

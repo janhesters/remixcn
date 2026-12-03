@@ -5,36 +5,56 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Icon } from '#remixcn/lib/icons.tsx'
+import { CheckIcon, ChevronDownIcon, Icon, InfoIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions, bubbleContentVariants } from '#remixcn/ui/bubble.tsx'
-import type { BubbleVariant } from '#remixcn/ui/bubble.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '#remixcn/ui/popover.tsx'
+import { toast } from '#remixcn/ui/sonner.tsx'
+import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const stackStyles = css({ display: 'flex', flexDirection: 'column', gap: space(3), minWidth: 0 })
-// Reactions overlap the bubble edge, so rows with reactions leave room for them.
-const roomyStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: space(8),
-  paddingBlock: space(4),
-  minWidth: 0,
+// shadcn's frame: a column up to 24rem wide, with room above and below.
+const column = (gap: number) =>
+  css({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: space(gap),
+    width: '100%',
+    maxWidth: '24rem',
+    marginInline: 'auto',
+    minWidth: 0,
+    paddingBlock: space(12),
+  })
+const columnStyles = column(8)
+const roomyColumnStyles = column(12)
+const tightColumnStyles = column(4)
+const paragraphStyles = css({ margin: 0, '& + &': { marginBlockStart: space(4) } })
+const codeStyles = css({
+  paddingInline: space(1),
+  paddingBlock: space(0.5),
+  borderRadius: 'var(--radius-sm)',
+  backgroundColor: 'var(--muted)',
+  fontFamily: 'var(--font-mono)',
+  fontSize: '0.875em',
 })
-const hintStyles = css({
-  margin: 0,
+const preLineStyles = css({ whiteSpace: 'pre-line' })
+const moreStyles = css({
+  gap: space(1),
+  height: 'auto',
+  padding: 0,
   color: 'var(--muted-foreground)',
-  fontSize: 'var(--text-sm)',
-  lineHeight: 'var(--text-sm--line-height)',
+  '&[aria-expanded="true"] svg': { rotate: '180deg' },
 })
-const clampedStyles = css({
-  display: '-webkit-box',
-  WebkitBoxOrient: 'vertical',
-  // A string, since css() would add px to a number.
-  WebkitLineClamp: '3',
-  overflow: 'hidden',
-})
-const chevronStyles = css({ alignSelf: 'flex-start', '&[aria-expanded="true"] svg': { rotate: '180deg' } })
+const errorTriggerStyles = css({ '&[aria-expanded="true"]': { color: 'var(--destructive)' } })
+const smallTextStyles = css({ fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' })
 // The arrow points onward, so it mirrors in right-to-left text.
 const linkStyles = css({
   display: 'inline-flex',
@@ -53,14 +73,6 @@ export function ThumbsUpIcon(handle: Handle<IconProps>) {
   )
 }
 
-export function ChevronDownIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <path d="m5.5 9.5 6.5 6.5 6.5-6.5" />
-    </Icon>
-  )
-}
-
 export function ArrowRightIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
@@ -69,115 +81,329 @@ export function ArrowRightIcon(handle: Handle<IconProps>) {
   )
 }
 
-const variantText: Record<BubbleVariant, string> = {
-  default: 'Default: a strong bubble, usually for the current user.',
-  secondary: 'Secondary: the standard neutral bubble.',
-  muted: 'Muted: quieter supporting content.',
-  tinted: 'Tinted: a subtle bubble tinted with the primary color.',
-  outline: 'Outline: a bordered bubble for rich content.',
-  ghost: 'Ghost: unframed text, such as an assistant reply, which may span the whole row.',
-  destructive: 'Destructive: Failed to send. The text says so, not only the red.',
+/** A short thread: bubbles on both sides, a group from one sender, and reactions. */
+export function BubbleDemo() {
+  return () => (
+    <div mix={columnStyles}>
+      <Bubble align="end">
+        <BubbleContent>Hey there! what's up?</BubbleContent>
+      </Bubble>
+      <BubbleGroup>
+        <Bubble variant="muted">
+          <BubbleContent>Hey! Want to see chat bubbles?</BubbleContent>
+        </Bubble>
+        <Bubble variant="muted">
+          <BubbleContent>I can group messages, switch sides, and keep the whole thread easy to scan.</BubbleContent>
+          <BubbleReactions role="img" aria-label="Reaction: thumbs up">
+            <span>👍</span>
+          </BubbleReactions>
+        </Bubble>
+      </BubbleGroup>
+      <Bubble align="end">
+        <BubbleContent>Sure. Hit me with your best demo.</BubbleContent>
+      </Bubble>
+      <Bubble variant="muted">
+        <BubbleContent>Yes. You are reading a demo that is demoing itself. Very meta. Very on-brand.</BubbleContent>
+        <BubbleReactions role="img" aria-label="Reactions: thumbs up, fire, eyes, and 2 more">
+          <span>👍</span>
+          <span>🔥</span>
+          <span>👀</span>
+          <span>+2</span>
+        </BubbleReactions>
+      </Bubble>
+    </div>
+  )
 }
 
 /** The seven looks. Each says what it's for in its text, so color isn't the only sign. */
 export function BubbleVariants() {
   return () => (
-    <BubbleGroup>
-      {(Object.keys(variantText) as BubbleVariant[]).map((variant) => (
-        <Bubble key={variant} variant={variant}>
-          <BubbleContent>{variantText[variant]}</BubbleContent>
-        </Bubble>
-      ))}
-    </BubbleGroup>
-  )
-}
-
-/** Short and long bubbles: each sizes to its text, up to 80% of the row, and long words break. */
-export function BubbleSizes() {
-  return () => (
-    <BubbleGroup>
-      <Bubble variant="secondary">
-        <BubbleContent>Hi!</BubbleContent>
-      </Bubble>
-      <Bubble variant="secondary">
-        <BubbleContent>
-          The export finished. Every invoice from March is in the archive, and the totals match the ledger.
-        </BubbleContent>
+    <div mix={roomyColumnStyles}>
+      <Bubble>
+        <BubbleContent>This is the default primary bubble.</BubbleContent>
       </Bubble>
       <Bubble variant="secondary" align="end">
-        <BubbleContent>https://example.test/exports/2026-03/invoices-and-credit-notes-final.zip</BubbleContent>
+        <BubbleContent>This is the secondary variant.</BubbleContent>
       </Bubble>
-    </BubbleGroup>
+      <Bubble variant="muted">
+        <BubbleContent>This one is muted. It uses a lower emphasis color for the chat bubble.</BubbleContent>
+        <BubbleReactions role="img" aria-label="Reaction: thumbs up">
+          <span>👍</span>
+        </BubbleReactions>
+      </Bubble>
+      <Bubble variant="tinted" align="end">
+        <BubbleContent>This one is tinted. The tint is a softer color derived from the primary color.</BubbleContent>
+      </Bubble>
+      <Bubble variant="outline">
+        <BubbleContent>We can also use an outlined variant.</BubbleContent>
+      </Bubble>
+      <Bubble variant="destructive" align="end">
+        <BubbleContent>Or a destructive variant with a reaction.</BubbleContent>
+        <BubbleReactions role="img" aria-label="Reaction: fire">
+          <span>🔥</span>
+        </BubbleReactions>
+      </Bubble>
+      <Bubble variant="ghost">
+        <BubbleContent>
+          <p mix={paragraphStyles}>
+            Ghost bubbles work for assistant text, <strong>markdown</strong>, and other content that should not be
+            framed.
+          </p>
+          <p mix={paragraphStyles}>
+            This is perfect for assistant messages that should not have a frame and can take the full width of the
+            container. You can also render <code mix={codeStyles}>code</code> in it.
+          </p>
+          <p mix={paragraphStyles}>Ghost bubbles are full width and can take the full width of the container.</p>
+        </BubbleContent>
+      </Bubble>
+    </div>
   )
 }
 
 /** Start bubbles for the other person and end bubbles for you. */
 export function BubbleAlignment() {
   return () => (
-    <BubbleGroup>
-      <Bubble variant="secondary">
-        <BubbleContent>Can you check why the March export is missing two invoices?</BubbleContent>
+    <div mix={columnStyles}>
+      <Bubble variant="muted">
+        <BubbleContent>This bubble is aligned to the start. This is the default alignment.</BubbleContent>
       </Bubble>
       <Bubble align="end">
-        <BubbleContent>On it. I'll rerun the export with the archived ones included.</BubbleContent>
+        <BubbleContent>This bubble is aligned to the end. Use this for user messages.</BubbleContent>
       </Bubble>
-    </BubbleGroup>
-  )
-}
-
-/** Consecutive bubbles from one sender share a group. */
-export function BubbleGrouped() {
-  return () => (
-    <div mix={stackStyles}>
-      <BubbleGroup>
-        <Bubble variant="secondary">
-          <BubbleContent>I reran the export.</BubbleContent>
-        </Bubble>
-        <Bubble variant="secondary">
-          <BubbleContent>Both invoices are in it now.</BubbleContent>
-        </Bubble>
-      </BubbleGroup>
-      <BubbleGroup>
-        <Bubble align="end">
-          <BubbleContent>Thanks!</BubbleContent>
-        </Bubble>
-        <Bubble align="end">
-          <BubbleContent>I'll send it to accounting.</BubbleContent>
-        </Bubble>
-      </BubbleGroup>
     </div>
   )
 }
 
-/** Reactions on each edge and end. A row of emoji is one image with a name that says what they are. */
-export function BubbleWithReactions() {
+/** Consecutive bubbles from one sender share a group, which keeps them close together. */
+export function BubbleGrouped() {
   return () => (
-    <div mix={roomyStyles}>
-      <Bubble variant="secondary">
-        <BubbleContent>The release is live in every region.</BubbleContent>
-        <BubbleReactions role="img" aria-label="Reactions: party popper and 3 more">
-          <span>🎉</span>
-          <span>+3</span>
-        </BubbleReactions>
+    <div mix={columnStyles}>
+      <Bubble variant="muted">
+        <BubbleContent>Can you tell me what's the issue?</BubbleContent>
       </Bubble>
-      <Bubble align="end">
-        <BubbleContent>Great work, everyone.</BubbleContent>
-        <BubbleReactions align="start" role="img" aria-label="Reactions: heart">
-          <span>❤️</span>
+      <BubbleGroup>
+        <Bubble align="end">
+          <BubbleContent>You tell me!</BubbleContent>
+        </Bubble>
+        <Bubble align="end">
+          <BubbleContent>It worked yesterday. You broke it!</BubbleContent>
+        </Bubble>
+        <Bubble align="end">
+          <BubbleContent>Find the bug and fix it.</BubbleContent>
+          <BubbleReactions align="start" role="img" aria-label="Reactions: eyes">
+            <span>👀</span>
+          </BubbleReactions>
+        </Bubble>
+      </BubbleGroup>
+      <Bubble variant="muted">
+        <BubbleContent>Want me to diff yesterday's you against today's you? It's a bit embarrassing.</BubbleContent>
+      </Bubble>
+    </div>
+  )
+}
+
+const replies = [
+  ['I forgot my password', 'You clicked forgot password'],
+  ['I need help with my subscription', 'You clicked help with subscription'],
+  ['Something else. Talk to a human.', 'You clicked something else. Talk to a human.'],
+] as const
+
+/**
+ * Bubbles that are buttons, with bubbleContentVariants() on the native
+ * element, so the whole bubble is one control named by its text. Each shows
+ * a toast in the page's Toaster.
+ */
+export const BubbleLinksAndButtons = clientEntry(import.meta.url, function BubbleLinksAndButtons() {
+  return () => (
+    <div mix={columnStyles}>
+      <Bubble variant="muted">
+        <BubbleContent>How can I help you today?</BubbleContent>
+      </Bubble>
+      <BubbleGroup>
+        {replies.map(([reply, message]) => (
+          <Bubble key={reply} variant="tinted" align="end">
+            <button type="button" mix={[bubbleContentVariants(), on('click', () => void toast(message))]}>
+              {reply}
+            </button>
+          </Bubble>
+        ))}
+      </BubbleGroup>
+    </div>
+  )
+})
+
+/**
+ * Reactions on each edge and end. A row of emoji is one image with a name
+ * that says what they are, and a reaction may be a button too.
+ */
+export const BubbleWithReactions = clientEntry(import.meta.url, function BubbleWithReactions() {
+  return () => (
+    <div mix={roomyColumnStyles}>
+      <Bubble variant="muted" align="end">
+        <BubbleContent>I don't need tests, I know my code works.</BubbleContent>
+        <BubbleReactions align="start" role="img" aria-label="Reactions: thumbs up, surprised">
+          <span>👍</span>
+          <span>😮</span>
         </BubbleReactions>
       </Bubble>
       <Bubble variant="muted">
-        <BubbleContent>Pinned for the team.</BubbleContent>
-        <BubbleReactions side="top" align="start" role="img" aria-label="Reactions: pushpin">
-          <span>📌</span>
+        <BubbleContent>Bold. Fine I'll add some tests. I'll let you know when they're done.</BubbleContent>
+        <BubbleReactions role="img" aria-label="Reactions: eyes, rocket, and 2 more">
+          <span>👀</span>
+          <span>🚀</span>
+          <span>+2</span>
         </BubbleReactions>
       </Bubble>
-      <Bubble variant="outline" align="end">
-        <BubbleContent>Starred for later.</BubbleContent>
-        <BubbleReactions side="top" role="img" aria-label="Reactions: star">
-          <span>⭐</span>
+      <Bubble variant="default" align="end">
+        <BubbleContent>Tests passed on the first try. All 142 of them. Looking good!</BubbleContent>
+        <BubbleReactions side="top" align="start" role="img" aria-label="Reactions: party popper, clapping hands">
+          <span>🎉</span>
+          <span>👏</span>
         </BubbleReactions>
       </Bubble>
+      <Bubble variant="destructive">
+        <BubbleContent>Are you sure I can run this command?</BubbleContent>
+        <BubbleReactions>
+          <Button
+            variant="ghost"
+            size="xs"
+            mix={on('click', () => void toast.success('You clicked yes, running command...'))}
+          >
+            Yes, run it
+          </Button>
+        </BubbleReactions>
+      </Bubble>
+    </div>
+  )
+})
+
+const longReply = `The accessibility review found two focus states that were visually too subtle in dark mode.
+
+I checked the dialog, menu, and drawer paths because each one renders focusable controls inside a layered surface.
+
+The dialog and drawer are fine. The menu needs the hover and focus tokens split so keyboard focus stays visible when the pointer is not involved.
+
+I also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.`
+const previewLength = 180
+
+/**
+ * A long reply shows its first 180 characters, with a button that shows the
+ * rest. The button says whether the text is expanded and which text it controls.
+ */
+export const BubbleShowMore = clientEntry(import.meta.url, function BubbleShowMore(handle: Handle) {
+  let expanded = false
+
+  return () => {
+    let content = `${handle.id}-content`
+
+    return (
+      <div mix={columnStyles}>
+        <Bubble variant="muted">
+          <BubbleContent>How can I help you today?</BubbleContent>
+        </Bubble>
+        <Bubble variant="muted" align="end">
+          <BubbleContent mix={preLineStyles}>
+            <div id={content}>{expanded ? longReply : `${longReply.slice(0, previewLength)}...`}</div>
+            <Button
+              variant="link"
+              aria-expanded={expanded ? 'true' : 'false'}
+              aria-controls={content}
+              mix={[
+                moreStyles,
+                on('click', () => {
+                  expanded = !expanded
+                  void handle.update()
+                }),
+              ]}
+            >
+              {expanded ? 'Show less' : 'Show more'}
+              <ChevronDownIcon data-icon="inline-end" />
+            </Button>
+          </BubbleContent>
+        </Bubble>
+      </div>
+    )
+  }
+})
+
+/**
+ * A read receipt whose tooltip gives the time. The icon button has its own
+ * name, and the tooltip describes it.
+ */
+export const BubbleTooltip = clientEntry(import.meta.url, function BubbleTooltip() {
+  return () => (
+    <div mix={tightColumnStyles}>
+      <Bubble variant="secondary">
+        <BubbleContent>Did you remove the stale route?</BubbleContent>
+      </Bubble>
+      <Bubble align="end">
+        <BubbleContent>Yes, removed it from the registry.</BubbleContent>
+        <BubbleReactions>
+          <Tooltip>
+            <button
+              type="button"
+              aria-label="Read"
+              mix={[buttonVariants({ variant: 'ghost', size: 'icon-xs' }), tooltipTrigger()]}
+            >
+              <CheckIcon />
+            </button>
+            <TooltipContent>Read on Jan 5, 2026 at 4:32 PM</TooltipContent>
+          </Tooltip>
+        </BubbleReactions>
+      </Bubble>
+    </div>
+  )
+})
+
+/** A failed command whose details open in a popover from the bubble's edge. */
+export const BubblePopover = clientEntry(import.meta.url, function BubblePopover() {
+  return () => (
+    <div mix={tightColumnStyles}>
+      <Bubble align="end">
+        <BubbleContent>Run the build script.</BubbleContent>
+      </Bubble>
+      <Bubble variant="destructive">
+        <BubbleContent>Failed to run the command.</BubbleContent>
+        <BubbleReactions>
+          <Popover>
+            <PopoverTrigger
+              aria-label="Show error details"
+              mix={[buttonVariants({ variant: 'ghost', size: 'icon-xs' }), errorTriggerStyles]}
+            >
+              <InfoIcon />
+            </PopoverTrigger>
+            <PopoverContent>
+              <PopoverHeader>
+                <PopoverTitle mix={smallTextStyles}>Command failed with exit code 1</PopoverTitle>
+                <PopoverDescription mix={smallTextStyles}>
+                  ENOENT: no such file or directory, open pnpm-lock.yaml
+                </PopoverDescription>
+              </PopoverHeader>
+            </PopoverContent>
+          </Popover>
+        </BubbleReactions>
+      </Bubble>
+    </div>
+  )
+})
+
+/** Short and long bubbles: each sizes to its text, up to 80% of the row, and long words break. */
+export function BubbleSizes() {
+  return () => (
+    <div mix={columnStyles}>
+      <BubbleGroup>
+        <Bubble variant="secondary">
+          <BubbleContent>Hi!</BubbleContent>
+        </Bubble>
+        <Bubble variant="secondary">
+          <BubbleContent>
+            The export finished. Every invoice from March is in the archive, and the totals match the ledger.
+          </BubbleContent>
+        </Bubble>
+        <Bubble variant="secondary" align="end">
+          <BubbleContent>https://example.test/exports/2026-03/invoices-and-credit-notes-final.zip</BubbleContent>
+        </Bubble>
+      </BubbleGroup>
     </div>
   )
 }
@@ -187,7 +413,7 @@ export const BubbleReactionButtons = clientEntry(import.meta.url, function Bubbl
   let liked = false
 
   return () => (
-    <div mix={roomyStyles}>
+    <div mix={columnStyles}>
       <Bubble variant="secondary">
         <BubbleContent>Shall I merge the fix now?</BubbleContent>
         <BubbleReactions>
@@ -210,85 +436,10 @@ export const BubbleReactionButtons = clientEntry(import.meta.url, function Bubbl
   )
 })
 
-/**
- * A bubble that is a link or a button, with bubbleContentVariants() on the
- * native element. Its text names it, and it shows the focus ring.
- */
-export const BubbleLinksAndButtons = clientEntry(import.meta.url, function BubbleLinksAndButtons(handle: Handle) {
-  let picked: string | undefined
-
-  return () => (
-    <div mix={stackStyles}>
-      <BubbleGroup>
-        <Bubble variant="muted">
-          <a href="#bubble-help" mix={[bubbleContentVariants(), linkStyles]}>
-            Read the export guide
-            <ArrowRightIcon />
-          </a>
-        </Bubble>
-        {['I forgot my password', 'I want to change my plan'].map((reply) => (
-          <Bubble key={reply} variant="outline" align="end">
-            <button
-              type="button"
-              mix={[
-                bubbleContentVariants(),
-                on('click', () => {
-                  picked = reply
-                  void handle.update()
-                }),
-              ]}
-            >
-              {reply}
-            </button>
-          </Bubble>
-        ))}
-      </BubbleGroup>
-      <p role="status" mix={hintStyles}>
-        {picked ? `You picked: ${picked}` : ''}
-      </p>
-    </div>
-  )
-})
-
-const longReply = `I went through the March export line by line. Two invoices were archived before the export ran, so the filter skipped them. I added archived invoices to the filter, reran the export, and compared the totals with the ledger: they match now. I also added a check that warns when an export skips archived invoices, so this can't happen silently again.`
-
-/** Long content collapses to three lines, with a button that shows the rest. */
-export const BubbleShowMore = clientEntry(import.meta.url, function BubbleShowMore(handle: Handle) {
-  let expanded = false
-
-  return () => {
-    let content = `${handle.id}-content`
-
-    return (
-      <Bubble variant="secondary">
-        <BubbleContent id={content} mix={expanded ? null : clampedStyles}>
-          {longReply}
-        </BubbleContent>
-        <Button
-          variant="ghost"
-          size="xs"
-          aria-expanded={expanded ? 'true' : 'false'}
-          aria-controls={content}
-          mix={[
-            chevronStyles,
-            on('click', () => {
-              expanded = !expanded
-              void handle.update()
-            }),
-          ]}
-        >
-          <ChevronDownIcon data-icon="inline-start" />
-          {expanded ? 'Show less' : 'Show more'}
-        </Button>
-      </Bubble>
-    )
-  }
-})
-
 /** In right-to-left text, start and end swap sides, and so do the reactions. */
 export function BubbleRtl() {
   return () => (
-    <div dir="rtl" lang="ar" mix={roomyStyles}>
+    <div dir="rtl" lang="ar" mix={columnStyles}>
       <Bubble variant="secondary">
         <BubbleContent>هل يمكنك مراجعة التصدير؟</BubbleContent>
       </Bubble>
@@ -299,7 +450,7 @@ export function BubbleRtl() {
         </BubbleReactions>
       </Bubble>
       <Bubble variant="muted">
-        <a href="#bubble-help" mix={[bubbleContentVariants(), linkStyles]}>
+        <a href="#example-right-to-left" mix={[bubbleContentVariants(), linkStyles]}>
           اقرأ الدليل
           <ArrowRightIcon />
         </a>

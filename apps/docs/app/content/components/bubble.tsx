@@ -1,4 +1,5 @@
 import * as examples from '../../../../../registry/examples/bubble-example.tsx'
+import { Toaster } from '../../../../../registry/ui/sonner.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { A, Code, List, P } from '../../ui.tsx'
 
@@ -29,8 +30,6 @@ import { Bubble, BubbleContent, BubbleReactions, bubbleContentVariants } from '#
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
-    order: ['BubbleAlignment', 'BubbleGrouped', 'BubbleLinksAndButtons', 'BubbleWithReactions', 'BubbleShowMore'],
     fill: true,
     module: examples,
   },
@@ -54,8 +53,8 @@ import { Bubble, BubbleContent, BubbleReactions, bubbleContentVariants } from '#
     <List>
       <li>The reactions overlap the bubble, so leave room above or below it.</li>
       <li>
-        For long text, clamp the content with <Code>css()</Code> and toggle it with a Button that has{' '}
-        <Code>aria-expanded</Code> and <Code>aria-controls</Code>, as the Show more example does.
+        For long text, show the start and toggle the rest with a Button that has <Code>aria-expanded</Code> and{' '}
+        <Code>aria-controls</Code>, as the Show more example does.
       </li>
     </List>
   ),
@@ -64,4 +63,5 @@ import { Bubble, BubbleContent, BubbleReactions, bubbleContentVariants } from '#
     ['class-variance-authority', 'The `variant` and `align` props, read by each part’s own `css()` rule.'],
   ],
   related: ['message', 'marker', 'attachment'],
+  extras: () => <Toaster position="top-center" />,
 })
