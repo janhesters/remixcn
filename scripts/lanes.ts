@@ -1,6 +1,8 @@
 import { stripVTControlCharacters } from 'node:util'
 
 import { e2eSeconds } from './e2e-timings.ts'
+import { laneSteps } from './lane-timings.ts'
+import type { StepSamples } from './lane-timings.ts'
 
 /** The Playwright projects CI runs every browser lane in. A plan without one of them fails. */
 export const ciProjects = ['chromium', 'firefox', 'webkit']
@@ -23,23 +25,28 @@ export interface Lane {
   perNode?: boolean
   /** The ticket that adds the lane's script. */
   addedBy?: string
-  /** Time limits that differ from `defaultLimits`, by Playwright project. */
-  projectLimits?: Record<string, TimeLimits>
   /**
    * How long the lane may run locally before check stops it and fails it, so a
-   * test that never settles fails the lane. CI passes each project's own
-   * `deadline` from `projectLimits` instead.
+   * test that never settles fails the lane. CI passes each job's own deadline
+   * from its measured steps instead (see `jobLimits`).
    */
   deadlineMinutes?: number
   /**
-   * Splits the lane by whole test file into `count` CI jobs per Playwright
-   * project. `seconds` holds each file's recent CI time by project, which
+   * Splits the lane by whole test file into CI jobs: `counts` holds how many in
+   * each Playwright project, and `estimateHeadroom` the headroom percent a
+   * project's shard jobs get while fewer than `fullSample` passing steps measure
+   * them, instead of the usual 40. `seconds` holds each file's recent CI time by project, which
    * balances the shards and starts each shard's longest files first, so the
    * longest file doesn't start last and hold the lane past its deadline. A run
    * of the whole lane, as `bun run check e2e` does locally, passes every file
    * in that order and then `glob`, which names every test file of the lane.
    */
-  shards?: { count: number; glob: string; seconds: Record<string, Record<string, number>> }
+  shards?: {
+    counts: Record<string, number>
+    estimateHeadroom?: Record<string, number>
+    glob: string
+    seconds: Record<string, Record<string, number>>
+  }
 }
 
 /** One of a lane's CI jobs: the `index`th of `count`, from 1. */
@@ -59,28 +66,80 @@ export interface TimeLimits {
   deadline?: number
 }
 
-/** The limits of every CI job without its own. The steps get the job's limit, so the job's limit decides. */
+/** The limits of a CI job without measured steps, such as a new lane's. The steps get the job's limit, so the job's limit decides. */
 export const defaultLimits: TimeLimits = { job: 20, install: 20, test: 20 }
 
 /** A slow Ubuntu mirror once took 16 min 27 s to install WebKit's system libraries (#92). */
 const browserInstallMinutes = 20
-/** The share a slower runner may add to the slowest passing lane on main. */
-const headroom = 1.25
-/** Time for check to stop an overdue lane and report it before the step's limit: it waits 12 s at most. */
+/** A lane may take 40% longer than its measured 95th percentile before check stops it (#259). */
+export const headroomPercent = 40
+/** Time for check to stop an overdue lane and report it before the step's limit: it waits 7 s at most. */
 const cleanupMinutes = 1
 /** Time for checkout, Node, Bun, the packages and the browser cache, and for checking and uploading the diagnostics. */
 const setupMinutes = 5
+/** Below this many steps, the nearest-rank 95th percentile is the slowest step, so it only estimates the lane. */
+export const fullSample = 20
+
+/** The nearest-rank 95th percentile of whole seconds: the smallest of them that at least 95% of them don't pass. */
+export function nearestRankP95(seconds: number[]): number {
+  if (seconds.length === 0) throw new Error('The 95th percentile needs at least one step')
+  let sorted = [...seconds].sort((a, b) => a - b)
+  return sorted[Math.ceil((sorted.length * 95) / 100) - 1]!
+}
 
 /**
- * A browser lane's limits from its slowest passing lane step in seconds: check's
- * deadline first, with a quarter more and rounded up to whole minutes, then the
- * step's limit, which leaves check time to stop and report the lane, then the
- * job's, which leaves time for the install, the setup and the diagnostics.
+ * A CI job's limits from the 95th percentile of its passing lane steps in whole
+ * seconds: check's deadline first, with `headroom` percent more, 40 unless the
+ * job's lane gives it more while its sample is small, rounded up to the whole minutes
+ * `--deadline-minutes` and Actions take, then the step's limit a minute later,
+ * so check can stop and report the lane first, then the job's, which adds the
+ * setup and the diagnostics, and for a browser job the browser's install.
  */
-export function measuredLimits(slowestSeconds: number): TimeLimits {
-  let deadline = Math.ceil((slowestSeconds * headroom) / 60)
+export function measuredLimits(p95Seconds: number, { browser = false, headroom = headroomPercent } = {}): TimeLimits {
+  let deadline = Math.ceil((p95Seconds * (100 + headroom)) / (100 * 60))
   let test = deadline + cleanupMinutes
-  return { job: setupMinutes + browserInstallMinutes + test, install: browserInstallMinutes, test, deadline }
+  let install = browser ? browserInstallMinutes : 0
+  return { job: setupMinutes + install + test, install: browserInstallMinutes, test, deadline }
+}
+
+/** What a CI job's limits come from: the number of passing steps, their 95th percentile in seconds, and why it's only an estimate, if it is. */
+export interface StepMeasure {
+  samples: number
+  p95: number
+  estimate?: string
+}
+
+/** Measures a job's passing steps. A sample under `fullSample` steps, or one its samples call an estimate, gives an estimate. */
+export function measureSteps({ seconds, estimate }: StepSamples): StepMeasure {
+  let small = seconds.length < fullSample ? `${seconds.length} steps, so the 95th percentile is the slowest` : undefined
+  let reasons = [estimate, small].filter((reason) => reason !== undefined)
+  let measure = { samples: seconds.length, p95: nearestRankP95(seconds) }
+  return reasons.length > 0 ? { ...measure, estimate: reasons.join('; ') } : measure
+}
+
+/**
+ * A CI job's limits, by its name in the matrix, from its own measured steps, or
+ * `defaultLimits` without them. A job with fewer than `fullSample` steps gets
+ * `estimateHeadroom` percent, where given, and every other job 40.
+ */
+export function jobLimits(
+  name: string,
+  {
+    browser = false,
+    steps = laneSteps,
+    estimateHeadroom,
+  }: { browser?: boolean; steps?: Record<string, StepSamples>; estimateHeadroom?: number } = {},
+): TimeLimits {
+  let samples = steps[name]
+  if (!samples) return defaultLimits
+  let small = samples.seconds.length < fullSample
+  let headroom = small && estimateHeadroom !== undefined ? estimateHeadroom : headroomPercent
+  return measuredLimits(measureSteps(samples).p95, { browser, headroom })
+}
+
+/** How many CI jobs a lane with shards runs in the project: its count there, or one. */
+export function shardCount(lane: Lane, project: string): number {
+  return lane.shards?.counts[project] ?? 1
 }
 
 export const lanes: Lane[] = [
@@ -100,8 +159,6 @@ export const lanes: Lane[] = [
     checks: 'browser component tests',
     tests: { pattern: /\.test\.browser\.tsx?$/, label: '*.test.browser.{ts,tsx}' },
     perProject: true,
-    // The slowest passing lane steps in five main runs (#196).
-    projectLimits: { chromium: measuredLimits(128), firefox: measuredLimits(144), webkit: measuredLimits(145) },
   },
   {
     name: 'e2e',
@@ -109,11 +166,13 @@ export const lanes: Lane[] = [
     checks: 'end-to-end tests against local servers',
     tests: { pattern: /\.test\.e2e\.tsx?$/, label: '*.test.e2e.{ts,tsx}' },
     perProject: true,
-    // Estimates of the slowest shard steps, above those that passed on the pull request that splits
-    // the lane, until passing runs measure them (#219).
-    projectLimits: { chromium: measuredLimits(300), firefox: measuredLimits(400), webkit: measuredLimits(420) },
     deadlineMinutes: 15,
-    shards: { count: 2, glob: '**/*.test.e2e.{ts,tsx}', seconds: e2eSeconds },
+    shards: {
+      counts: { chromium: 2, firefox: 3, webkit: 3 },
+      estimateHeadroom: { firefox: 50, webkit: 50 },
+      glob: '**/*.test.e2e.{ts,tsx}',
+      seconds: e2eSeconds,
+    },
   },
   { name: 'components', script: 'check:components', checks: 'the catalog and browser-reachable imports' },
   { name: 'secrets', script: 'check:secrets', checks: 'no credentials in the repository' },
@@ -250,48 +309,47 @@ function minutes({ job, install, test, deadline }: TimeLimits) {
   return deadline === undefined ? limits : { ...limits, deadlineMinutes: deadline }
 }
 
-/** Lists the CI jobs for the built lanes. `nodes[0]` is the Node version a lane runs on by default. */
-export function laneMatrix(plans: LanePlan[], options: { nodes: string[]; projects: string[] }): MatrixEntry[] {
+/** Lists the CI jobs for the built lanes, each with limits from its own steps in `steps`. `nodes[0]` is the Node version a lane runs on by default. */
+export function laneMatrix(
+  plans: LanePlan[],
+  options: { nodes: string[]; projects: string[]; steps?: Record<string, StepSamples> },
+): MatrixEntry[] {
   let [oldest] = options.nodes
+  let limits = (name: string, browser = false, estimateHeadroom?: number) =>
+    minutes(jobLimits(name, { browser, steps: options.steps, estimateHeadroom }))
 
   return plans
     .filter((plan) => plan.built)
     .flatMap(({ lane }): MatrixEntry[] => {
       if (lane.perProject) {
         return options.projects.flatMap((project) => {
-          let job = {
-            lane: lane.name,
-            node: oldest,
-            project,
-            ...minutes(lane.projectLimits?.[project] ?? defaultLimits),
+          let job = { lane: lane.name, node: oldest, project }
+          if (!lane.shards) {
+            let name = `${lane.name} (${project})`
+            return [{ ...job, name, artifact: `${lane.name}-${project}`, ...limits(name, true) }]
           }
-          if (!lane.shards) return [{ ...job, name: `${lane.name} (${project})`, artifact: `${lane.name}-${project}` }]
-          let { count } = lane.shards
-          return Array.from({ length: count }, (_, i) => ({
-            ...job,
-            name: `${lane.name} (${project}, shard ${i + 1}/${count})`,
-            shard: `${i + 1}/${count}`,
-            artifact: `${lane.name}-${project}-shard-${i + 1}-of-${count}`,
-          }))
+          let count = shardCount(lane, project)
+          let estimateHeadroom = lane.shards.estimateHeadroom?.[project]
+          return Array.from({ length: count }, (_, i) => {
+            let name = `${lane.name} (${project}, shard ${i + 1}/${count})`
+            return {
+              ...job,
+              name,
+              shard: `${i + 1}/${count}`,
+              artifact: `${lane.name}-${project}-shard-${i + 1}-of-${count}`,
+              ...limits(name, true, estimateHeadroom),
+            }
+          })
         })
       }
       if (lane.perNode) {
-        return options.nodes.map((node) => ({
-          lane: lane.name,
-          name: `${lane.name} (Node ${node})`,
-          node,
-          artifact: `${lane.name}-${node}`,
-          ...minutes(defaultLimits),
-        }))
+        return options.nodes.map((node) => {
+          let name = `${lane.name} (Node ${node})`
+          return { lane: lane.name, name, node, artifact: `${lane.name}-${node}`, ...limits(name) }
+        })
       }
       return [
-        {
-          lane: lane.name,
-          name: lane.name,
-          node: oldest,
-          artifact: `${lane.name}-${oldest}`,
-          ...minutes(defaultLimits),
-        },
+        { lane: lane.name, name: lane.name, node: oldest, artifact: `${lane.name}-${oldest}`, ...limits(lane.name) },
       ]
     })
 }

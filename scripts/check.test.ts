@@ -318,7 +318,7 @@ describe('check', () => {
  * given projects, so check plans it as it plans RemixCN's.
  */
 function scratchWorkspace(t: TestContext, options: { e2e?: string[]; projects?: string[]; without?: string[] } = {}) {
-  let { e2e = ['alpha', 'beta'], projects = ['chromium', 'firefox', 'webkit'], without = [] } = options
+  let { e2e = ['alpha', 'beta', 'gamma'], projects = ['chromium', 'firefox', 'webkit'], without = [] } = options
   let directory = scratchDirectory(t)
   let scripts = Object.fromEntries(
     lanes.filter((lane) => !without.includes(lane.script)).map((lane) => [lane.script, 'node files.ts']),
@@ -358,7 +358,7 @@ function plan(t: TestContext, cwd: string) {
 
 describe('check --plan', () => {
   it(
-    'lists every lane as one CI matrix, with two e2e shards per browser and the files of each',
+    'lists every lane as one CI matrix, with two e2e shards in Chromium, three each in Firefox and WebKit, and the files of each',
     { timeout: 60_000 },
     (t) => {
       let { status, output, matrix, summary } = plan(t, scratchWorkspace(t))
@@ -377,10 +377,12 @@ describe('check --plan', () => {
           'browser (webkit)',
           'e2e (chromium, shard 1/2)',
           'e2e (chromium, shard 2/2)',
-          'e2e (firefox, shard 1/2)',
-          'e2e (firefox, shard 2/2)',
-          'e2e (webkit, shard 1/2)',
-          'e2e (webkit, shard 2/2)',
+          'e2e (firefox, shard 1/3)',
+          'e2e (firefox, shard 2/3)',
+          'e2e (firefox, shard 3/3)',
+          'e2e (webkit, shard 1/3)',
+          'e2e (webkit, shard 2/3)',
+          'e2e (webkit, shard 3/3)',
           'components',
           'secrets',
           'build (Node 24.3.0)',
@@ -389,7 +391,12 @@ describe('check --plan', () => {
           'site',
         ],
       )
-      assert.match(summary, /^\| e2e \(webkit, shard 2\/2\) \| 1 \| `beta\.test\.e2e\.ts` \|$/m)
+      assert.match(summary, /^\| e2e \(webkit, shard 2\/3\) \| 1 \| `beta\.test\.e2e\.ts` \|$/m)
+      assert.match(summary, /^\| e2e \(webkit, shard 3\/3\) \| 1 \| `gamma\.test\.e2e\.ts` \|$/m)
+      assert.match(
+        summary,
+        /^\| e2e \(chromium, shard 1\/2\) \| 2 \| `alpha\.test\.e2e\.ts`, `gamma\.test\.e2e\.ts` \|$/m,
+      )
     },
   )
 
@@ -397,7 +404,7 @@ describe('check --plan', () => {
     let { status, output, matrix } = plan(t, root)
 
     assert.equal(status, 0, output)
-    assert.equal(matrix?.length, 20)
+    assert.equal(matrix?.length, 22)
   })
 
   it('fails without a matrix when a lane is missing, and names it', { timeout: 60_000 }, (t) => {
@@ -422,10 +429,12 @@ describe('check --plan', () => {
   })
 
   it('fails without a matrix when a shard would have no test files', { timeout: 60_000 }, (t) => {
-    let { status, output, matrix } = plan(t, scratchWorkspace(t, { e2e: ['alpha'] }))
+    let { status, output, matrix } = plan(t, scratchWorkspace(t, { e2e: ['alpha', 'beta'] }))
 
     assert.equal(status, 1)
     assert.equal(matrix, undefined)
-    assert.match(output, /^The CI plan is incomplete: e2e \(chromium, shard 2\/2\) has no test files$/m)
+    assert.doesNotMatch(output, /e2e \(chromium, shard \d\/2\) has no test files/)
+    assert.match(output, /^The CI plan is incomplete: e2e \(firefox, shard 3\/3\) has no test files$/m)
+    assert.match(output, /^The CI plan is incomplete: e2e \(webkit, shard 3\/3\) has no test files$/m)
   })
 })
