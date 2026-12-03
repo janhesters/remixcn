@@ -1,3 +1,4 @@
+import type { BrowserContext, BrowserContextOptions } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe } from 'remix/test'
@@ -20,7 +21,21 @@ async function open(t: TestContext, { path = '/', hydrate = true, colorScheme = 
   t.after(() => void examples.close())
 
   let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+  // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
+  // and server. So a context a test opens beside that page closes first: on Node 24.3.0 a connection
+  // it keeps open, even one that never sent a request, holds the server's close (#327).
+  let contexts: BrowserContext[] = []
+  t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
+  let browser = page.context().browser()!
+  /** Opens a page in a context of its own beside the runner's, recorded as `label`. */
+  let newPage = async (label: string, options: BrowserContextOptions, { watchdog = true } = {}) => {
+    let context = await step(t, `${label}: browser.newContext(${JSON.stringify(options)})`, () =>
+      browser.newContext({ baseURL: server.baseUrl, ...options }),
+    )
+    contexts.push(context)
+    return watchPage(t, await step(t, `${label}: context.newPage()`, () => context.newPage()), { label, watchdog })
+  }
   await step(t, 'start the trace', () => trace.start(page))
   await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
   await page.goto(path)
@@ -29,7 +44,7 @@ async function open(t: TestContext, { path = '/', hydrate = true, colorScheme = 
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     phase(t, 'open: hydrated')
   }
-  return { page, server }
+  return { page, newPage }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -349,12 +364,8 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
   })
 
   it('open a context menu on a held touch, and follow a link on a tap', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let context = await step(t, 'touch: browser.newContext({"hasTouch":true})', () =>
-      page.context().browser()!.newContext({ hasTouch: true, baseURL: server.baseUrl }),
-    )
-    t.after(() => context.close())
-    let touch = watchPage(t, await step(t, 'touch: context.newPage()', () => context.newPage()), { label: 'touch' })
+    let { newPage } = await open(t, { hydrate: false })
+    let touch = await newPage('touch', { hasTouch: true })
     await touch.goto('/')
     await touch.locator('html[data-ready]').waitFor({ state: 'attached' })
 
@@ -381,16 +392,9 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
   })
 
   it('open menus natively without JavaScript, where the links work', async (t) => {
-    let { page, server } = await open(t)
-    let context = await step(t, 'static: browser.newContext({"javaScriptEnabled":false})', () =>
-      page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl }),
-    )
-    t.after(() => context.close())
+    let { page, newPage } = await open(t)
     // A page without JavaScript never answers the watchdog's checks.
-    let static_ = watchPage(t, await step(t, 'static: context.newPage()', () => context.newPage()), {
-      label: 'static',
-      watchdog: false,
-    })
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.goto('/')
 
     for (let current of [static_, page]) {
