@@ -13,6 +13,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { defaultPreset, styleOptions } from '../../../../packages/cli/src/preset.ts'
 import type { PresetConfig, PresetStyle } from '../../../../packages/cli/src/preset.ts'
 import type { CivilDate } from '../../../../registry/lib/civil-date.ts'
+import { canvasLayout } from './canvas-01-kit.tsx'
 import { presetAppliedType } from './create-canvas.tsx'
 import {
   ClaimableBalance,
@@ -82,44 +83,8 @@ export const canvasColumns: readonly (readonly (string | readonly [readonly stri
   ['stock-performance', 'empty-explore-catalog', 'new-milestone', 'social-links', 'notification-settings'],
 ]
 
-const spacing = (steps: number) => `calc(var(--spacing) * ${steps})`
-const md = '@media (width >= 48rem)'
-// Upstream's own 3xl breakpoint, from apps/v4/styles/globals.css.
-const xl3 = '@media (width >= 1600px)'
-const compact = ':where([data-style="lyra"], [data-style="mira"])'
-
 const styles = {
-  shell: css({
-    '--gap': spacing(4),
-    overflowX: 'auto',
-    overflowY: 'hidden',
-    contain: 'paint',
-    backgroundColor: 'light-dark(var(--muted), var(--background))',
-    color: 'var(--foreground)',
-    // Lyra and Mira keep their smaller gap at every width from md, so their rule comes last in each query.
-    [md]: { '--gap': spacing(10), [`&${compact}`]: { '--gap': spacing(6) } },
-    [xl3]: { '--gap': spacing(12), [`&${compact}`]: { '--gap': spacing(6) } },
-  }),
-  row: css({ display: 'flex', width: '100%', minWidth: 'max-content', justifyContent: 'center' }),
-  grid: css({
-    boxSizing: 'border-box',
-    display: 'grid',
-    width: '2400px',
-    gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
-    alignItems: 'start',
-    gap: 'var(--gap)',
-    padding: 'var(--gap)',
-    [md]: { width: '3000px', [`${compact} &`]: { width: '2600px' } },
-  }),
-  column: css({
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 'var(--gap)',
-    padding: '4px',
-    minWidth: 0,
-    contentVisibility: 'auto',
-    containIntrinsicSize: '380px 1200px',
-  }),
+  ...canvasLayout,
   wide: css({ gridColumn: 'span 2 / span 2', containIntrinsicSize: '760px 1200px' }),
   nested: css({
     display: 'grid',
@@ -129,14 +94,6 @@ const styles = {
   }),
   nestedColumn: css({ display: 'flex', flexDirection: 'column', gap: 'var(--gap)', minWidth: 0 }),
   cell: css({ display: 'flex', flexDirection: 'column', minWidth: 0 }),
-  heading: css({
-    position: 'absolute',
-    width: '1px',
-    height: '1px',
-    overflow: 'hidden',
-    clipPath: 'inset(50%)',
-    whiteSpace: 'nowrap',
-  }),
 }
 
 const styleValues = new Set<string>(styleOptions.map((option) => option.value))
