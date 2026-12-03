@@ -159,14 +159,15 @@ export const page: DocsPage = {
         />
         <P>
           Each size's line height is its own token, such as <Code>--text-sm--line-height</Code>, a ratio of the size, so
-          it scales with it. The fonts are system stacks,{' '}
+          it scales with it. The fonts are stacks of installed fonts,{' '}
           {fontTokens.map((token, index) => (
             <>
               {index === 0 ? '' : ' and '}
               <Code>{token}</Code>
             </>
           ))}
-          , so nothing loads a web font.
+          . <Code>--font-sans</Code> names Inter, shadcn's default font, first, and nothing loads a web font, so Inter
+          shows where it's installed.
         </P>
       </Section>
       <Section {...sections.recipe}>
