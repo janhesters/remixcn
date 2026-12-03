@@ -36,6 +36,7 @@ Returns the direction the browser uses for an element, from any `dir` attribute 
 | --- | --- | --- |
 | `DirectionProvider`, React context only | `DirectionProvider`, a `dir` attribute and Remix context | The native attribute makes the browser lay the subtree out; context lets components read it while they render |
 | `useDirection()` | `getDirection(handle)` and `directionOf(element)` | A hook can't run in Remix components; these read the context or the computed style |
+| Docs: the lead, `card-rtl` | `DirectionDemo` | A login card in Arabic inside `DirectionProvider`. The title is a heading, and the login button submits the card's form through `form`. The card handles the submit itself and says nothing was sent. The password field has no name, so its value never joins the form's data, before the script runs or without it, and the docs preview's note never shows it |
 | Docs: Usage, useDirection | `DirectionNested`, `DirectionSwitch` | |
 
 ## Accessibility checks

@@ -17,8 +17,8 @@ export const page = componentPage({
       <Code>directionOf(element)</Code>.
     </P>
   ),
-  // Base UI's Direction page opens with no preview, so this one keeps every example under Examples.
-  examples: { module: examples, lead: false },
+  // Base UI's Direction page opens with a login card in Arabic.
+  examples: { module: examples, lead: 'DirectionDemo' },
   accessibility: () => (
     <List>
       <li>
