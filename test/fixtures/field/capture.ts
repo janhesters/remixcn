@@ -24,6 +24,9 @@ interface Shot {
   fontSize?: string
   // Capture only this element, after preparing its state.
   clip?: string
+  // Capture this element through its own screenshot, which scrolls it into view first. Without theme.css, a field
+  // group outside the window renders only near it, so page coordinates shift as a full-page capture resizes the window.
+  element?: string
   // Capture the page from the top of one element to the top of another, or to the end.
   part?: { from: string; to?: string }
   // Aborts theme.css and turns JavaScript off, as a failed stylesheet leaves a page without scripting.
@@ -114,7 +117,7 @@ const shots: Shot[] = [
     name: 'invoice-theme-failed-light',
     width: desktop,
     colorScheme: 'light',
-    clip: '[data-example="field-invoice"]',
+    element: '[data-example="field-invoice"]',
     themeFailed: true,
     async prepare(page) {
       let form = page.locator('[data-example="field-invoice"]')
@@ -167,7 +170,9 @@ try {
     await shot.prepare?.(page)
 
     let path = `${output}${shot.name}.png`
-    if (shot.clip) {
+    if (shot.element) {
+      await page.locator(shot.element).screenshot({ path })
+    } else if (shot.clip) {
       // A full-page clip counts from the top of the page, not of the scrolled viewport.
       await page.screenshot({ path, clip: await bounds(page, shot.clip, 16), fullPage: true })
     } else if (shot.part) {
