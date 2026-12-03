@@ -117,7 +117,12 @@ const shots: Shot[] = [
     example: 'dropdown-parts',
     async prepare(page) {
       // The button stays down: the menu opened on the press, and the item under the pointer is the one a release runs.
-      await pressAndHoldOver(page, page.locator('[data-example="dropdown-parts"] [data-slot="dropdown-menu-trigger"]'), 'Void invoice', 'left')
+      await pressAndHoldOver(
+        page,
+        page.locator('[data-example="dropdown-parts"] [data-slot="dropdown-menu-trigger"]'),
+        'Void invoice',
+        'left',
+      )
     },
   },
   {
