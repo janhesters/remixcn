@@ -40,7 +40,6 @@ function trackStyles(size: SwitchSize) {
         border: '1px solid transparent',
         borderRadius: '9999px',
         backgroundColor: 'light-dark(var(--input), color-mix(in oklch, var(--input) 80%, transparent))',
-        boxShadow: 'var(--shadow-xs)',
         '&:checked': { backgroundColor: 'var(--primary)' },
       },
       invalidState,
