@@ -51,6 +51,7 @@
     "docs": "node --import remix/node-tsx apps/docs/server.ts",
     "preview:site": "node apps/docs/preview.ts",
     "capture:site": "node --import remix/node-tsx apps/docs/capture.ts",
+    "preset-assets": "node scripts/preset-assets.ts",
     "parity": "node docs/component-parity/parity.ts",
     "parity:inventory": "node docs/component-parity/inventory.ts",
     "parity:capture": "node docs/component-parity/capture.ts",
