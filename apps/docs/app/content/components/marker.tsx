@@ -1,4 +1,5 @@
 import * as examples from '../../../../../registry/examples/marker-example.tsx'
+import { Toaster } from '../../../../../registry/ui/sonner.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { Code, List, P } from '../../ui.tsx'
 
@@ -29,12 +30,7 @@ const shimmering = css(shimmer())
       <Code>markerVariants()</Code> on a native link or button for a marker that does something.
     </P>
   ),
-  examples: {
-    module: examples,
-    alignStart: ['MarkerLinksAndButtons'],
-    // shadcn's demo is w-full max-w-sm, so the steps it opens can't widen it.
-    widths: { MarkerLinksAndButtons: '24rem' },
-  },
+  examples: { fill: true, module: examples },
   keyboard: [['Tab', 'Reaches a marker that is a link or a button.']],
   accessibility: () => (
     <List>
@@ -63,4 +59,5 @@ const shimmering = css(shimmer())
     ['class-variance-authority', 'The `variant` prop and `markerVariants()`, styled with `css()` rules.'],
   ],
   related: ['message', 'trace', 'spinner'],
+  extras: () => <Toaster position="top-center" />,
 })
