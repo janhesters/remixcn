@@ -4,33 +4,92 @@
   "rows": [
     {
       "name": "card",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "PR #306 ports shadcn's six Card examples and matches the Card's Nova spacing, corner, header, footer, shadow and title on the current base. The text colors, fonts and input height still differ in the shared styles that #410 checks; the border and the focusable terms box differ for accessibility, and every footer carries data-border for styles written for a bordered footer, with the same look.",
+      "evidence": [
+        "card.md",
+        "evidence/card/summary.md",
+        "evidence/card/capture.json",
+        "evidence/card/baseline/summary.md",
+        "evidence/card/interactions.json",
+        "evidence/card/footers.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/306"
+      ]
     },
     {
       "name": "empty",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "PR #306 ports shadcn's seven Empty examples, lets them fill their preview, and matches Empty's Nova padding, corner, icon tile, icon, gap and title on the current base. The text colors, inherited type, docs preview size and input height still differ in the shared styles that #410 checks.",
+      "evidence": [
+        "empty.md",
+        "evidence/empty/summary.md",
+        "evidence/empty/capture.json",
+        "evidence/empty/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/306"
+      ]
     },
     {
       "name": "separator",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "PR #306 ports shadcn's five Separator examples; the separator's role, attributes, size and color match on the current base. It's drawn as a border, which forced colors keeps, and the fonts and text colors still differ in the shared styles that #410 checks.",
+      "evidence": [
+        "separator.md",
+        "evidence/separator/summary.md",
+        "evidence/separator/capture.json",
+        "evidence/separator/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/306"
+      ]
     },
     {
       "name": "skeleton",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "PR #306 ports shadcn's seven Skeleton examples at their sizes; the pulse and the shapes' corners match on the current base. RemixCN stops the pulse under reduced motion and hides the shapes from screen readers; the type and text colors still differ in the shared styles that #410 checks.",
+      "evidence": [
+        "skeleton.md",
+        "evidence/skeleton/summary.md",
+        "evidence/skeleton/capture.json",
+        "evidence/skeleton/baseline/summary.md",
+        "evidence/skeleton/interactions.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/306"
+      ]
     },
     {
       "name": "spinner",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "PR #306 ports shadcn's eight Spinner examples; the spinner's role, name, size and turn match on the current base. RemixCN draws its own ring and stops it under reduced motion; the Button and Input Group around it and the theme's type and colors still differ in the shared styles that #410 checks.",
+      "evidence": [
+        "spinner.md",
+        "evidence/spinner/summary.md",
+        "evidence/spinner/capture.json",
+        "evidence/spinner/baseline/summary.md",
+        "evidence/spinner/interactions.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/306"
+      ]
     }
   ]
 }
