@@ -1,0 +1,754 @@
+{
+  "component": "attachment",
+  "inputs": {
+    "captured": "2026-12-03T17:09:27.259Z",
+    "browser": "Chromium 156.0.8078.4, headless",
+    "urls": {
+      "shadcn": "https://ui.shadcn.com/docs/components/base/attachment",
+      "remixcn": "http://localhost:4472/docs/components/attachment/"
+    },
+    "builds": {
+      "shadcn": "dpl_FzaGdjxhdgDsTJ1CBcwht5vVXz84",
+      "remixcn": "3d39a458"
+    },
+    "sizes": [
+      {
+        "name": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "motion": "no-preference"
+  },
+  "results": [
+    {
+      "id": "image",
+      "title": "Image",
+      "combo": "desktop-light",
+      "step": "Enter on Open workspace.png",
+      "pair": "steps/image-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "a \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [],
+          "opened": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
+        },
+        "remixcn": {
+          "focus": "button \"Close\"",
+          "open": [
+            "dialog-content \"workspace.png\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "image",
+      "title": "Image",
+      "combo": "desktop-light",
+      "step": "Escape",
+      "pair": "steps/image-2-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "a \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "group",
+      "title": "Group",
+      "combo": "desktop-light",
+      "step": "Enter on Remove workspace.png",
+      "pair": "steps/group-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Remove workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Remove workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Remove customers.csv\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "trigger",
+      "title": "Trigger",
+      "combo": "desktop-light",
+      "step": "Enter on Preview research-summary.pdf",
+      "pair": "steps/trigger-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Close\" (outside the example)",
+          "open": [
+            "dialog \"research-summary.pdf\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Close\"",
+          "open": [
+            "dialog-content \"research-summary.pdf\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "trigger",
+      "title": "Trigger",
+      "combo": "desktop-light",
+      "step": "Escape",
+      "pair": "steps/trigger-2-desktop-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Preview research-summary.pdf\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Preview research-summary.pdf\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "image",
+      "title": "Image",
+      "combo": "desktop-dark",
+      "step": "Enter on Open workspace.png",
+      "pair": "steps/image-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "a \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [],
+          "opened": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
+        },
+        "remixcn": {
+          "focus": "button \"Close\"",
+          "open": [
+            "dialog-content \"workspace.png\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "image",
+      "title": "Image",
+      "combo": "desktop-dark",
+      "step": "Escape",
+      "pair": "steps/image-2-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "a \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "group",
+      "title": "Group",
+      "combo": "desktop-dark",
+      "step": "Enter on Remove workspace.png",
+      "pair": "steps/group-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Remove workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Remove workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Remove customers.csv\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "trigger",
+      "title": "Trigger",
+      "combo": "desktop-dark",
+      "step": "Enter on Preview research-summary.pdf",
+      "pair": "steps/trigger-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Close\" (outside the example)",
+          "open": [
+            "dialog \"research-summary.pdf\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Close\"",
+          "open": [
+            "dialog-content \"research-summary.pdf\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "trigger",
+      "title": "Trigger",
+      "combo": "desktop-dark",
+      "step": "Escape",
+      "pair": "steps/trigger-2-desktop-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Preview research-summary.pdf\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Preview research-summary.pdf\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "image",
+      "title": "Image",
+      "combo": "mobile-light",
+      "step": "Enter on Open workspace.png",
+      "pair": "steps/image-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "a \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [],
+          "opened": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
+        },
+        "remixcn": {
+          "focus": "button \"Close\"",
+          "open": [
+            "dialog-content \"workspace.png\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "image",
+      "title": "Image",
+      "combo": "mobile-light",
+      "step": "Escape",
+      "pair": "steps/image-2-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "a \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "group",
+      "title": "Group",
+      "combo": "mobile-light",
+      "step": "Enter on Remove workspace.png",
+      "pair": "steps/group-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Remove workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Remove workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Remove customers.csv\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "trigger",
+      "title": "Trigger",
+      "combo": "mobile-light",
+      "step": "Enter on Preview research-summary.pdf",
+      "pair": "steps/trigger-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Close\" (outside the example)",
+          "open": [
+            "dialog \"research-summary.pdf\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Close\"",
+          "open": [
+            "dialog-content \"research-summary.pdf\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "trigger",
+      "title": "Trigger",
+      "combo": "mobile-light",
+      "step": "Escape",
+      "pair": "steps/trigger-2-mobile-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Preview research-summary.pdf\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Preview research-summary.pdf\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "image",
+      "title": "Image",
+      "combo": "mobile-dark",
+      "step": "Enter on Open workspace.png",
+      "pair": "steps/image-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "a \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [],
+          "opened": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
+        },
+        "remixcn": {
+          "focus": "button \"Close\"",
+          "open": [
+            "dialog-content \"workspace.png\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "image",
+      "title": "Image",
+      "combo": "mobile-dark",
+      "step": "Escape",
+      "pair": "steps/image-2-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "a \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Open workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Open workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "group",
+      "title": "Group",
+      "combo": "mobile-dark",
+      "step": "Enter on Remove workspace.png",
+      "pair": "steps/group-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Remove workspace.png\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Remove workspace.png"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Remove customers.csv\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "trigger",
+      "title": "Trigger",
+      "combo": "mobile-dark",
+      "step": "Enter on Preview research-summary.pdf",
+      "pair": "steps/trigger-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Close\" (outside the example)",
+          "open": [
+            "dialog \"research-summary.pdf\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Close\"",
+          "open": [
+            "dialog-content \"research-summary.pdf\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "trigger",
+      "title": "Trigger",
+      "combo": "mobile-dark",
+      "step": "Escape",
+      "pair": "steps/trigger-2-mobile-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Preview research-summary.pdf\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Preview research-summary.pdf\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Preview research-summary.pdf"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    }
+  ]
+}

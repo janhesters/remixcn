@@ -1,0 +1,470 @@
+{
+  "component": "message",
+  "inputs": {
+    "captured": "2026-12-03T16:58:27.499Z",
+    "browser": "Chromium 156.0.8078.4, headless",
+    "urls": {
+      "shadcn": "https://ui.shadcn.com/docs/components/base/message",
+      "remixcn": "http://localhost:4472/docs/components/message/"
+    },
+    "builds": {
+      "shadcn": "dpl_FzaGdjxhdgDsTJ1CBcwht5vVXz84",
+      "remixcn": "033636f5"
+    },
+    "sizes": [
+      {
+        "name": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "motion": "no-preference"
+  },
+  "results": [
+    {
+      "id": "actions",
+      "title": "Actions",
+      "combo": "desktop-light",
+      "step": "Click Copy",
+      "pair": "steps/actions-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Copy\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Copy"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Copied\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "Copied",
+            "Failed to send"
+          ],
+          "target": {
+            "aria-label": "Copied"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "combo": "desktop-light",
+      "step": "Click Like",
+      "pair": "steps/actions-2-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Like\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Like"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Like\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "Copied",
+            "Failed to send"
+          ],
+          "target": {
+            "aria-pressed": "true",
+            "aria-label": "Like"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "attachment",
+      "title": "Attachment",
+      "combo": "desktop-light",
+      "step": "Click Download",
+      "pair": "steps/attachment-1-desktop-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Download\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Download"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Download\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Download"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "combo": "desktop-dark",
+      "step": "Click Copy",
+      "pair": "steps/actions-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Copy\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Copy"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Copied\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "Copied",
+            "Failed to send"
+          ],
+          "target": {
+            "aria-label": "Copied"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "combo": "desktop-dark",
+      "step": "Click Like",
+      "pair": "steps/actions-2-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Like\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Like"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Like\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "Copied",
+            "Failed to send"
+          ],
+          "target": {
+            "aria-pressed": "true",
+            "aria-label": "Like"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "attachment",
+      "title": "Attachment",
+      "combo": "desktop-dark",
+      "step": "Click Download",
+      "pair": "steps/attachment-1-desktop-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Download\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Download"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Download\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Download"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "combo": "mobile-light",
+      "step": "Click Copy",
+      "pair": "steps/actions-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Copy\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Copy"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Copied\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "Copied",
+            "Failed to send"
+          ],
+          "target": {
+            "aria-label": "Copied"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "combo": "mobile-light",
+      "step": "Click Like",
+      "pair": "steps/actions-2-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Like\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Like"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Like\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "Copied",
+            "Failed to send"
+          ],
+          "target": {
+            "aria-pressed": "true",
+            "aria-label": "Like"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "attachment",
+      "title": "Attachment",
+      "combo": "mobile-light",
+      "step": "Click Download",
+      "pair": "steps/attachment-1-mobile-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Download\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Download"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Download\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Download"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "combo": "mobile-dark",
+      "step": "Click Copy",
+      "pair": "steps/actions-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Copy\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Copy"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Copied\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "Copied",
+            "Failed to send"
+          ],
+          "target": {
+            "aria-label": "Copied"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "combo": "mobile-dark",
+      "step": "Click Like",
+      "pair": "steps/actions-2-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Like\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Like"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Like\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "Copied",
+            "Failed to send"
+          ],
+          "target": {
+            "aria-pressed": "true",
+            "aria-label": "Like"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "attachment",
+      "title": "Attachment",
+      "combo": "mobile-dark",
+      "step": "Click Download",
+      "pair": "steps/attachment-1-mobile-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Download\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Download"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Download\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Download"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    }
+  ]
+}

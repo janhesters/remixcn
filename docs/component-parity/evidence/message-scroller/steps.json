@@ -1,0 +1,5046 @@
+{
+  "component": "message-scroller",
+  "inputs": {
+    "captured": "2026-12-03T17:23:55.977Z",
+    "browser": "Chromium 156.0.8078.4, headless",
+    "urls": {
+      "shadcn": "https://ui.shadcn.com/docs/components/base/message-scroller",
+      "remixcn": "http://localhost:4472/docs/components/message-scroller/"
+    },
+    "builds": {
+      "shadcn": "dpl_FzaGdjxhdgDsTJ1CBcwht5vVXz84",
+      "remixcn": "3d39a458"
+    },
+    "sizes": [
+      {
+        "name": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "motion": "no-preference"
+  },
+  "results": [
+    {
+      "id": "lead",
+      "title": "Lead preview",
+      "combo": "desktop-light",
+      "step": "Click Send, wait 8s",
+      "pair": "steps/lead-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anchoring",
+      "title": "Anchoring Turns",
+      "combo": "desktop-light",
+      "step": "Click Send Message, wait 6s",
+      "pair": "steps/anchoring-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anchoring",
+      "title": "Anchoring Turns",
+      "combo": "desktop-light",
+      "step": "Anchor assistant messages, Send Message, wait 6s",
+      "pair": "steps/anchoring-2-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "group-chat",
+      "title": "Group Chat",
+      "combo": "desktop-light",
+      "step": "Click Add Rocky, wait 3s",
+      "pair": "steps/group-chat-1-desktop-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message as Rocky\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "ping @rocky",
+              "offset": 7,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message as Rocky\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "ping @rocky",
+              "offset": 15,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "previous-context",
+      "title": "Keeping Context Visible",
+      "combo": "desktop-light",
+      "step": "Peek slider to its end, click Send, wait 3s",
+      "pair": "steps/previous-context-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -98,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -92,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "streaming",
+      "title": "Following the Live Edge",
+      "combo": "desktop-light",
+      "step": "Click Send, wait 2.5s",
+      "pair": "steps/streaming-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": -74,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": -86,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "streaming",
+      "title": "Following the Live Edge",
+      "combo": "desktop-light",
+      "step": "Wait 6s more",
+      "pair": "steps/streaming-2-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": -74,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": -86,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-position",
+      "title": "Opening Saved Threads",
+      "combo": "desktop-light",
+      "step": "Click the start tab",
+      "pair": "steps/opening-position-1-desktop-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "tab \"start\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "start"
+          ],
+          "transcripts": [
+            {
+              "top": "This is the first message the user sent ",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "tab \"start\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "start"
+          ],
+          "transcripts": [
+            {
+              "top": "This is the first message the user sent ",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-position",
+      "title": "Opening Saved Threads",
+      "combo": "desktop-light",
+      "step": "Click the end tab",
+      "pair": "steps/opening-position-2-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "tab \"end\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "end"
+          ],
+          "transcripts": [
+            {
+              "top": "This is the last message the user sent i",
+              "offset": -43,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "tab \"end\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "end"
+          ],
+          "transcripts": [
+            {
+              "top": "Start with the invite step. Teams are cr",
+              "offset": 33,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "load-history",
+      "title": "Loading Earlier Messages",
+      "combo": "desktop-light",
+      "step": "Click Load History, wait 2s",
+      "pair": "steps/load-history-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [
+            "History loadedScroll up to see earlier messages."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Not yet. Queue depth is recovering after",
+              "offset": -99,
+              "atEnd": true,
+              "rows": 11
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"History Loaded\"",
+          "open": [],
+          "toasts": [
+            "History loadedScroll up to see earlier messages."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Not yet. Queue depth is recovering after",
+              "offset": -118,
+              "atEnd": true,
+              "rows": 11
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "animation-fade",
+      "title": "Animating New Messages: Fade",
+      "combo": "desktop-light",
+      "step": "Choose Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-fade-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 212,
+            "frames": 58
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 267,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-slide-up",
+      "title": "Animating New Messages: Slide Up",
+      "combo": "desktop-light",
+      "step": "Choose Slide Up, click Send Message, sample the new row",
+      "pair": "steps/animation-slide-up-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 10,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 168,
+            "frames": 56
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 10,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 173,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-slide-side",
+      "title": "Animating New Messages: Slide Side",
+      "combo": "desktop-light",
+      "step": "Choose Slide Side, click Send Message, sample the new row",
+      "pair": "steps/animation-slide-side-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "x"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 18,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 176,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "x"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 18,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 165,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-pop",
+      "title": "Animating New Messages: Pop",
+      "combo": "desktop-light",
+      "step": "Choose Pop, click Send Message, sample the new row",
+      "pair": "steps/animation-pop-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 0.94,
+              "blur": 0
+            },
+            "settledMs": 202,
+            "frames": 56
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 0.94,
+              "blur": 0
+            },
+            "settledMs": 115,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-spring-bounce",
+      "title": "Animating New Messages: Spring Bounce",
+      "combo": "desktop-light",
+      "step": "Choose Spring Bounce, click Send Message, sample the new row",
+      "pair": "steps/animation-spring-bounce-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 12,
+              "scale": 0.96,
+              "blur": 0
+            },
+            "settledMs": 148,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 12,
+              "scale": 0.96,
+              "blur": 0
+            },
+            "settledMs": 214,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-blur-fade",
+      "title": "Animating New Messages: Blur Fade",
+      "combo": "desktop-light",
+      "step": "Choose Blur Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-blur-fade-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "blur"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 1,
+              "blur": 4
+            },
+            "settledMs": 260,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "blur"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 1,
+              "blur": 4
+            },
+            "settledMs": 269,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-scale-fade",
+      "title": "Animating New Messages: Scale Fade",
+      "combo": "desktop-light",
+      "step": "Choose Scale Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-scale-fade-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 0.98,
+              "blur": 0
+            },
+            "settledMs": 224,
+            "frames": 56
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 0.98,
+              "blur": 0
+            },
+            "settledMs": 260,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "commands",
+      "title": "Jumping to Messages",
+      "combo": "desktop-light",
+      "step": "Click Jump to...",
+      "pair": "steps/commands-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "menu \"Jump to...\" (outside the example)",
+          "open": [
+            "menu \"Jump to...\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Yes. Create a variant that shows a short",
+              "offset": -92,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "menu \"Jump to...\"",
+          "open": [
+            "menu \"Jump to...\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Yes. Create a variant that shows a short",
+              "offset": -80,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "commands",
+      "title": "Jumping to Messages",
+      "combo": "desktop-light",
+      "step": "Choose the experiment question",
+      "pair": "steps/commands-2-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Jump to...\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you turn that into an experiment?",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Jump to...\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you turn that into an experiment?",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "visibility",
+      "title": "Tracking the Reader's Position",
+      "combo": "desktop-light",
+      "step": "Hover Open transcript outline",
+      "pair": "steps/visibility-1-desktop-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open transcript outline"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Give me the follow-up checklist.",
+              "offset": -36,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open transcript outline"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Give me the follow-up checklist.",
+              "offset": -25,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "visibility",
+      "title": "Tracking the Reader's Position",
+      "combo": "desktop-light",
+      "step": "Click What actions are open?",
+      "pair": "steps/visibility-2-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"What actions are open?\" (outside the example)",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "What actions are open?",
+              "offset": 32,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"What actions are open?\"",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Impact was limited to delayed processing",
+              "offset": -117,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scrollable",
+      "title": "Reading Scroll State",
+      "combo": "desktop-light",
+      "step": "End on the transcript",
+      "pair": "steps/scrollable-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "region \"Messages\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Messages"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Checkpoint 10 is synced. The scrollable ",
+              "offset": -107,
+              "atEnd": true,
+              "rows": 12
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "region \"Checkpoint messages\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "You are at the bottom. You can only scroll up."
+          ],
+          "target": {
+            "aria-label": "Checkpoint messages"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Checkpoint 10 is synced. The scrollable ",
+              "offset": -117,
+              "atEnd": true,
+              "rows": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lead",
+      "title": "Lead preview",
+      "combo": "desktop-dark",
+      "step": "Click Send, wait 8s",
+      "pair": "steps/lead-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anchoring",
+      "title": "Anchoring Turns",
+      "combo": "desktop-dark",
+      "step": "Click Send Message, wait 6s",
+      "pair": "steps/anchoring-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anchoring",
+      "title": "Anchoring Turns",
+      "combo": "desktop-dark",
+      "step": "Anchor assistant messages, Send Message, wait 6s",
+      "pair": "steps/anchoring-2-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "group-chat",
+      "title": "Group Chat",
+      "combo": "desktop-dark",
+      "step": "Click Add Rocky, wait 3s",
+      "pair": "steps/group-chat-1-desktop-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message as Rocky\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "ping @rocky",
+              "offset": 7,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message as Rocky\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "ping @rocky",
+              "offset": 15,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "previous-context",
+      "title": "Keeping Context Visible",
+      "combo": "desktop-dark",
+      "step": "Peek slider to its end, click Send, wait 3s",
+      "pair": "steps/previous-context-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -98,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -92,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "streaming",
+      "title": "Following the Live Edge",
+      "combo": "desktop-dark",
+      "step": "Click Send, wait 2.5s",
+      "pair": "steps/streaming-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": -74,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": -86,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "streaming",
+      "title": "Following the Live Edge",
+      "combo": "desktop-dark",
+      "step": "Wait 6s more",
+      "pair": "steps/streaming-2-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": -74,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": -86,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-position",
+      "title": "Opening Saved Threads",
+      "combo": "desktop-dark",
+      "step": "Click the start tab",
+      "pair": "steps/opening-position-1-desktop-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "tab \"start\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "start"
+          ],
+          "transcripts": [
+            {
+              "top": "This is the first message the user sent ",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "tab \"start\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "start"
+          ],
+          "transcripts": [
+            {
+              "top": "This is the first message the user sent ",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-position",
+      "title": "Opening Saved Threads",
+      "combo": "desktop-dark",
+      "step": "Click the end tab",
+      "pair": "steps/opening-position-2-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "tab \"end\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "end"
+          ],
+          "transcripts": [
+            {
+              "top": "This is the last message the user sent i",
+              "offset": -43,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "tab \"end\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "end"
+          ],
+          "transcripts": [
+            {
+              "top": "Start with the invite step. Teams are cr",
+              "offset": 33,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "load-history",
+      "title": "Loading Earlier Messages",
+      "combo": "desktop-dark",
+      "step": "Click Load History, wait 2s",
+      "pair": "steps/load-history-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [
+            "History loadedScroll up to see earlier messages."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Not yet. Queue depth is recovering after",
+              "offset": -99,
+              "atEnd": true,
+              "rows": 11
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"History Loaded\"",
+          "open": [],
+          "toasts": [
+            "History loadedScroll up to see earlier messages."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Not yet. Queue depth is recovering after",
+              "offset": -118,
+              "atEnd": true,
+              "rows": 11
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "animation-fade",
+      "title": "Animating New Messages: Fade",
+      "combo": "desktop-dark",
+      "step": "Choose Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-fade-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 215,
+            "frames": 58
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 249,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-slide-up",
+      "title": "Animating New Messages: Slide Up",
+      "combo": "desktop-dark",
+      "step": "Choose Slide Up, click Send Message, sample the new row",
+      "pair": "steps/animation-slide-up-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 10,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 178,
+            "frames": 56
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 10,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 180,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-slide-side",
+      "title": "Animating New Messages: Slide Side",
+      "combo": "desktop-dark",
+      "step": "Choose Slide Side, click Send Message, sample the new row",
+      "pair": "steps/animation-slide-side-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "x"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 18,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 188,
+            "frames": 49
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "x"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 18,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 177,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-pop",
+      "title": "Animating New Messages: Pop",
+      "combo": "desktop-dark",
+      "step": "Choose Pop, click Send Message, sample the new row",
+      "pair": "steps/animation-pop-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 0.94,
+              "blur": 0
+            },
+            "settledMs": 205,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 0.94,
+              "blur": 0
+            },
+            "settledMs": 118,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-spring-bounce",
+      "title": "Animating New Messages: Spring Bounce",
+      "combo": "desktop-dark",
+      "step": "Choose Spring Bounce, click Send Message, sample the new row",
+      "pair": "steps/animation-spring-bounce-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 12,
+              "scale": 0.96,
+              "blur": 0
+            },
+            "settledMs": 142,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 12,
+              "scale": 0.96,
+              "blur": 0
+            },
+            "settledMs": 214,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-blur-fade",
+      "title": "Animating New Messages: Blur Fade",
+      "combo": "desktop-dark",
+      "step": "Choose Blur Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-blur-fade-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "blur"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 1,
+              "blur": 4
+            },
+            "settledMs": 261,
+            "frames": 58
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "blur"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 1,
+              "blur": 4
+            },
+            "settledMs": 243,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-scale-fade",
+      "title": "Animating New Messages: Scale Fade",
+      "combo": "desktop-dark",
+      "step": "Choose Scale Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-scale-fade-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 0.98,
+              "blur": 0
+            },
+            "settledMs": 222,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 0.98,
+              "blur": 0
+            },
+            "settledMs": 263,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "commands",
+      "title": "Jumping to Messages",
+      "combo": "desktop-dark",
+      "step": "Click Jump to...",
+      "pair": "steps/commands-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "menu \"Jump to...\" (outside the example)",
+          "open": [
+            "menu \"Jump to...\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Yes. Create a variant that shows a short",
+              "offset": -92,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "menu \"Jump to...\"",
+          "open": [
+            "menu \"Jump to...\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Yes. Create a variant that shows a short",
+              "offset": -80,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "commands",
+      "title": "Jumping to Messages",
+      "combo": "desktop-dark",
+      "step": "Choose the experiment question",
+      "pair": "steps/commands-2-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Jump to...\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you turn that into an experiment?",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Jump to...\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you turn that into an experiment?",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "visibility",
+      "title": "Tracking the Reader's Position",
+      "combo": "desktop-dark",
+      "step": "Hover Open transcript outline",
+      "pair": "steps/visibility-1-desktop-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open transcript outline"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Give me the follow-up checklist.",
+              "offset": -36,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open transcript outline"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Give me the follow-up checklist.",
+              "offset": -25,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "visibility",
+      "title": "Tracking the Reader's Position",
+      "combo": "desktop-dark",
+      "step": "Click What actions are open?",
+      "pair": "steps/visibility-2-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"What actions are open?\" (outside the example)",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "What actions are open?",
+              "offset": 32,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"What actions are open?\"",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Impact was limited to delayed processing",
+              "offset": -117,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scrollable",
+      "title": "Reading Scroll State",
+      "combo": "desktop-dark",
+      "step": "End on the transcript",
+      "pair": "steps/scrollable-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "region \"Messages\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Messages"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Checkpoint 10 is synced. The scrollable ",
+              "offset": -107,
+              "atEnd": true,
+              "rows": 12
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "region \"Checkpoint messages\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "You are at the bottom. You can only scroll up."
+          ],
+          "target": {
+            "aria-label": "Checkpoint messages"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Checkpoint 10 is synced. The scrollable ",
+              "offset": -117,
+              "atEnd": true,
+              "rows": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lead",
+      "title": "Lead preview",
+      "combo": "mobile-light",
+      "step": "Click Send, wait 8s",
+      "pair": "steps/lead-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anchoring",
+      "title": "Anchoring Turns",
+      "combo": "mobile-light",
+      "step": "Click Send Message, wait 6s",
+      "pair": "steps/anchoring-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anchoring",
+      "title": "Anchoring Turns",
+      "combo": "mobile-light",
+      "step": "Anchor assistant messages, Send Message, wait 6s",
+      "pair": "steps/anchoring-2-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "group-chat",
+      "title": "Group Chat",
+      "combo": "mobile-light",
+      "step": "Click Add Rocky, wait 3s",
+      "pair": "steps/group-chat-1-mobile-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message as Rocky\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "ping @rocky",
+              "offset": 7,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message as Rocky\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "ping @rocky",
+              "offset": 15,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "previous-context",
+      "title": "Keeping Context Visible",
+      "combo": "mobile-light",
+      "step": "Peek slider to its end, click Send, wait 3s",
+      "pair": "steps/previous-context-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -165,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -159,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "streaming",
+      "title": "Following the Live Edge",
+      "combo": "mobile-light",
+      "step": "Click Send, wait 2.5s",
+      "pair": "steps/streaming-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": 4,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -12,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "streaming",
+      "title": "Following the Live Edge",
+      "combo": "mobile-light",
+      "step": "Wait 6s more",
+      "pair": "steps/streaming-2-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": 4,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -12,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-position",
+      "title": "Opening Saved Threads",
+      "combo": "mobile-light",
+      "step": "Click the start tab",
+      "pair": "steps/opening-position-1-mobile-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "tab \"start\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "start"
+          ],
+          "transcripts": [
+            {
+              "top": "This is the first message the user sent ",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "tab \"start\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "start"
+          ],
+          "transcripts": [
+            {
+              "top": "This is the first message the user sent ",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-position",
+      "title": "Opening Saved Threads",
+      "combo": "mobile-light",
+      "step": "Click the end tab",
+      "pair": "steps/opening-position-2-mobile-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "tab \"end\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "end"
+          ],
+          "transcripts": [
+            {
+              "top": "Start with the invite step. Teams are cr",
+              "offset": -35,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "tab \"end\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "end"
+          ],
+          "transcripts": [
+            {
+              "top": "Start with the invite step. Teams are cr",
+              "offset": -59,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "load-history",
+      "title": "Loading Earlier Messages",
+      "combo": "mobile-light",
+      "step": "Click Load History, wait 2s",
+      "pair": "steps/load-history-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [
+            "History loadedScroll up to see earlier messages."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Keep watching for customer-visible issue",
+              "offset": -26,
+              "atEnd": true,
+              "rows": 11
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"History Loaded\"",
+          "open": [],
+          "toasts": [
+            "History loadedScroll up to see earlier messages."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Keep watching for customer-visible issue",
+              "offset": -46,
+              "atEnd": true,
+              "rows": 11
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "animation-fade",
+      "title": "Animating New Messages: Fade",
+      "combo": "mobile-light",
+      "step": "Choose Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-fade-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 219,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 253,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-slide-up",
+      "title": "Animating New Messages: Slide Up",
+      "combo": "mobile-light",
+      "step": "Choose Slide Up, click Send Message, sample the new row",
+      "pair": "steps/animation-slide-up-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 10,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 174,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 10,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 171,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-slide-side",
+      "title": "Animating New Messages: Slide Side",
+      "combo": "mobile-light",
+      "step": "Choose Slide Side, click Send Message, sample the new row",
+      "pair": "steps/animation-slide-side-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "x"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 18,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 186,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "x"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 18,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 174,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-pop",
+      "title": "Animating New Messages: Pop",
+      "combo": "mobile-light",
+      "step": "Choose Pop, click Send Message, sample the new row",
+      "pair": "steps/animation-pop-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 0.94,
+              "blur": 0
+            },
+            "settledMs": 212,
+            "frames": 58
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 0.94,
+              "blur": 0
+            },
+            "settledMs": 111,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-spring-bounce",
+      "title": "Animating New Messages: Spring Bounce",
+      "combo": "mobile-light",
+      "step": "Choose Spring Bounce, click Send Message, sample the new row",
+      "pair": "steps/animation-spring-bounce-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 12,
+              "scale": 0.96,
+              "blur": 0
+            },
+            "settledMs": 154,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 12,
+              "scale": 0.96,
+              "blur": 0
+            },
+            "settledMs": 214,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-blur-fade",
+      "title": "Animating New Messages: Blur Fade",
+      "combo": "mobile-light",
+      "step": "Choose Blur Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-blur-fade-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "blur"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 1,
+              "blur": 4
+            },
+            "settledMs": 273,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "blur"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 1,
+              "blur": 4
+            },
+            "settledMs": 243,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-scale-fade",
+      "title": "Animating New Messages: Scale Fade",
+      "combo": "mobile-light",
+      "step": "Choose Scale Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-scale-fade-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 0.98,
+              "blur": 0
+            },
+            "settledMs": 227,
+            "frames": 58
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 0.98,
+              "blur": 0
+            },
+            "settledMs": 246,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "commands",
+      "title": "Jumping to Messages",
+      "combo": "mobile-light",
+      "step": "Click Jump to...",
+      "pair": "steps/commands-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "menu \"Jump to...\" (outside the example)",
+          "open": [
+            "menu \"Jump to...\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Yes. Create a variant that shows a short",
+              "offset": -181,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "menu \"Jump to...\"",
+          "open": [
+            "menu \"Jump to...\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Yes. Create a variant that shows a short",
+              "offset": -168,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "commands",
+      "title": "Jumping to Messages",
+      "combo": "mobile-light",
+      "step": "Choose the experiment question",
+      "pair": "steps/commands-2-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Jump to...\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you turn that into an experiment?",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Jump to...\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you turn that into an experiment?",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "visibility",
+      "title": "Tracking the Reader's Position",
+      "combo": "mobile-light",
+      "step": "Hover Open transcript outline",
+      "pair": "steps/visibility-1-mobile-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open transcript outline"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "After that, compare the queue recovery g",
+              "offset": -27,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open transcript outline"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "After that, compare the queue recovery g",
+              "offset": -43,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "visibility",
+      "title": "Tracking the Reader's Position",
+      "combo": "mobile-light",
+      "step": "Click What actions are open?",
+      "pair": "steps/visibility-2-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"What actions are open?\" (outside the example)",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "What actions are open?",
+              "offset": 32,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"What actions are open?\"",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Impact was limited to delayed processing",
+              "offset": -163,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scrollable",
+      "title": "Reading Scroll State",
+      "combo": "mobile-light",
+      "step": "End on the transcript",
+      "pair": "steps/scrollable-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "region \"Messages\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Messages"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Checkpoint 10 is synced. The scrollable ",
+              "offset": -289,
+              "atEnd": false,
+              "rows": 12
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "region \"Checkpoint messages\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "You are at the bottom. You can only scroll up."
+          ],
+          "target": {
+            "aria-label": "Checkpoint messages"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Review scroll checkpoint 11.",
+              "offset": 6,
+              "atEnd": true,
+              "rows": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lead",
+      "title": "Lead preview",
+      "combo": "mobile-dark",
+      "step": "Click Send, wait 8s",
+      "pair": "steps/lead-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "I'm building a chat for our app and the ",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anchoring",
+      "title": "Anchoring Turns",
+      "combo": "mobile-dark",
+      "step": "Click Send Message, wait 6s",
+      "pair": "steps/anchoring-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anchoring",
+      "title": "Anchoring Turns",
+      "combo": "mobile-dark",
+      "step": "Anchor assistant messages, Send Message, wait 6s",
+      "pair": "steps/anchoring-2-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you show me how anchoring behaves wh",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "group-chat",
+      "title": "Group Chat",
+      "combo": "mobile-dark",
+      "step": "Click Add Rocky, wait 3s",
+      "pair": "steps/group-chat-1-mobile-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Send Message as Rocky\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "ping @rocky",
+              "offset": 7,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send Message as Rocky\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "ping @rocky",
+              "offset": 15,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "previous-context",
+      "title": "Keeping Context Visible",
+      "combo": "mobile-dark",
+      "step": "Peek slider to its end, click Send, wait 3s",
+      "pair": "steps/previous-context-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -165,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -159,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "streaming",
+      "title": "Following the Live Edge",
+      "combo": "mobile-dark",
+      "step": "Click Send, wait 2.5s",
+      "pair": "steps/streaming-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": 4,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -12,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "streaming",
+      "title": "Following the Live Edge",
+      "combo": "mobile-dark",
+      "step": "Wait 6s more",
+      "pair": "steps/streaming-2-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": 4,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Send\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "That's the classic streaming scroll prob",
+              "offset": -12,
+              "atEnd": true,
+              "rows": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-position",
+      "title": "Opening Saved Threads",
+      "combo": "mobile-dark",
+      "step": "Click the start tab",
+      "pair": "steps/opening-position-1-mobile-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "tab \"start\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "start"
+          ],
+          "transcripts": [
+            {
+              "top": "This is the first message the user sent ",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "tab \"start\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "start"
+          ],
+          "transcripts": [
+            {
+              "top": "This is the first message the user sent ",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-position",
+      "title": "Opening Saved Threads",
+      "combo": "mobile-dark",
+      "step": "Click the end tab",
+      "pair": "steps/opening-position-2-mobile-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "tab \"end\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "end"
+          ],
+          "transcripts": [
+            {
+              "top": "Start with the invite step. Teams are cr",
+              "offset": -35,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "tab \"end\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-selected": "true"
+          },
+          "hash": "",
+          "tabs": [
+            "end"
+          ],
+          "transcripts": [
+            {
+              "top": "Start with the invite step. Teams are cr",
+              "offset": -59,
+              "atEnd": true,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "load-history",
+      "title": "Loading Earlier Messages",
+      "combo": "mobile-dark",
+      "step": "Click Load History, wait 2s",
+      "pair": "steps/load-history-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [
+            "History loadedScroll up to see earlier messages."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Keep watching for customer-visible issue",
+              "offset": -26,
+              "atEnd": true,
+              "rows": 11
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"History Loaded\"",
+          "open": [],
+          "toasts": [
+            "History loadedScroll up to see earlier messages."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Keep watching for customer-visible issue",
+              "offset": -46,
+              "atEnd": true,
+              "rows": 11
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "animation-fade",
+      "title": "Animating New Messages: Fade",
+      "combo": "mobile-dark",
+      "step": "Choose Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-fade-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 219,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 244,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-slide-up",
+      "title": "Animating New Messages: Slide Up",
+      "combo": "mobile-dark",
+      "step": "Choose Slide Up, click Send Message, sample the new row",
+      "pair": "steps/animation-slide-up-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 10,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 171,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 10,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 170,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-slide-side",
+      "title": "Animating New Messages: Slide Side",
+      "combo": "mobile-dark",
+      "step": "Choose Slide Side, click Send Message, sample the new row",
+      "pair": "steps/animation-slide-side-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "x"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 18,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 190,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "x"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 18,
+              "y": 0,
+              "scale": 1,
+              "blur": 0
+            },
+            "settledMs": 164,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-pop",
+      "title": "Animating New Messages: Pop",
+      "combo": "mobile-dark",
+      "step": "Choose Pop, click Send Message, sample the new row",
+      "pair": "steps/animation-pop-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 0.94,
+              "blur": 0
+            },
+            "settledMs": 212,
+            "frames": 58
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 0.94,
+              "blur": 0
+            },
+            "settledMs": 110,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-spring-bounce",
+      "title": "Animating New Messages: Spring Bounce",
+      "combo": "mobile-dark",
+      "step": "Choose Spring Bounce, click Send Message, sample the new row",
+      "pair": "steps/animation-spring-bounce-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 12,
+              "scale": 0.96,
+              "blur": 0
+            },
+            "settledMs": 156,
+            "frames": 57
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 12,
+              "scale": 0.96,
+              "blur": 0
+            },
+            "settledMs": 214,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-blur-fade",
+      "title": "Animating New Messages: Blur Fade",
+      "combo": "mobile-dark",
+      "step": "Choose Blur Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-blur-fade-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "blur"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 1,
+              "blur": 4
+            },
+            "settledMs": 273,
+            "frames": 58
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "y",
+              "blur"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 6,
+              "scale": 1,
+              "blur": 4
+            },
+            "settledMs": 249,
+            "frames": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "animation-scale-fade",
+      "title": "Animating New Messages: Scale Fade",
+      "combo": "mobile-dark",
+      "step": "Choose Scale Fade, click Send Message, sample the new row",
+      "pair": "steps/animation-scale-fade-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 20,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 0.98,
+              "blur": 0
+            },
+            "settledMs": 226,
+            "frames": 58
+          }
+        },
+        "remixcn": {
+          "focus": "button \"Send Message\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Send Message"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can user messages pop in like iMessage w",
+              "offset": 24,
+              "atEnd": true,
+              "rows": 2
+            }
+          ],
+          "entrance": {
+            "moves": [
+              "opacity",
+              "scale"
+            ],
+            "first": {
+              "opacity": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 0.98,
+              "blur": 0
+            },
+            "settledMs": 244,
+            "frames": 57
+          }
+        }
+      }
+    },
+    {
+      "id": "commands",
+      "title": "Jumping to Messages",
+      "combo": "mobile-dark",
+      "step": "Click Jump to...",
+      "pair": "steps/commands-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "menu \"Jump to...\" (outside the example)",
+          "open": [
+            "menu \"Jump to...\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Yes. Create a variant that shows a short",
+              "offset": -181,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "menu \"Jump to...\"",
+          "open": [
+            "menu \"Jump to...\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Yes. Create a variant that shows a short",
+              "offset": -168,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "commands",
+      "title": "Jumping to Messages",
+      "combo": "mobile-dark",
+      "step": "Choose the experiment question",
+      "pair": "steps/commands-2-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Jump to...\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you turn that into an experiment?",
+              "offset": 20,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"Jump to...\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Can you turn that into an experiment?",
+              "offset": 24,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "visibility",
+      "title": "Tracking the Reader's Position",
+      "combo": "mobile-dark",
+      "step": "Hover Open transcript outline",
+      "pair": "steps/visibility-1-mobile-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open transcript outline"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "After that, compare the queue recovery g",
+              "offset": -27,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Open transcript outline"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "After that, compare the queue recovery g",
+              "offset": -43,
+              "atEnd": true,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "visibility",
+      "title": "Tracking the Reader's Position",
+      "combo": "mobile-dark",
+      "step": "Click What actions are open?",
+      "pair": "steps/visibility-2-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"What actions are open?\" (outside the example)",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "What actions are open?",
+              "offset": 32,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "button \"What actions are open?\"",
+          "open": [
+            "hover-card-content \"Review the incident handoff and tell me...What was\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Impact was limited to delayed processing",
+              "offset": -163,
+              "atEnd": false,
+              "rows": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scrollable",
+      "title": "Reading Scroll State",
+      "combo": "mobile-dark",
+      "step": "End on the transcript",
+      "pair": "steps/scrollable-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "region \"Messages\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Messages"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Checkpoint 10 is synced. The scrollable ",
+              "offset": -289,
+              "atEnd": false,
+              "rows": 12
+            }
+          ]
+        },
+        "remixcn": {
+          "focus": "region \"Checkpoint messages\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "You are at the bottom. You can only scroll up."
+          ],
+          "target": {
+            "aria-label": "Checkpoint messages"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": [
+            {
+              "top": "Review scroll checkpoint 11.",
+              "offset": 6,
+              "atEnd": true,
+              "rows": 12
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -4,33 +4,93 @@
   "rows": [
     {
       "name": "attachment",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "All of shadcn's examples are present, in order, at its width, with the same focus order in States, Sizes and Group. Image opens its picture in a dialog because RemixCN's pictures are data URLs, Group's Remove works and hands focus on where shadcn's does nothing, and decorative icons are hidden. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260.",
+      "evidence": [
+        "attachment.md",
+        "evidence/attachment/summary.md",
+        "evidence/attachment/steps.md",
+        "evidence/attachment/capture.json",
+        "https://github.com/janhesters/remixcn/pull/287"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/287"
+      ]
     },
     {
       "name": "bubble",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "All of shadcn's examples are present, in order. The links, reactions, Show more and popover steps end the same way, and the tooltip opens and closes the same way on hover and focus; it differs only in its role and the button's name. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260.",
+      "evidence": [
+        "bubble.md",
+        "evidence/bubble/summary.md",
+        "evidence/bubble/steps.md",
+        "evidence/bubble/capture.json",
+        "https://github.com/janhesters/remixcn/pull/287"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/287"
+      ]
     },
     {
       "name": "marker",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "All of shadcn's examples are present, in order, with the same structure, accessibility tree and focus order, and Revert shows the same toast. The link stays on the page under the docs guard, where shadcn's follows its fragment, and the icons are drawn and hidden. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260.",
+      "evidence": [
+        "marker.md",
+        "evidence/marker/summary.md",
+        "evidence/marker/steps.md",
+        "evidence/marker/capture.json",
+        "https://github.com/janhesters/remixcn/pull/287"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/287"
+      ]
     },
     {
       "name": "message",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "All of shadcn's examples are present, in order, with the same accessibility tree and focus order apart from the actions, which work and say so where shadcn's are static. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260.",
+      "evidence": [
+        "message.md",
+        "evidence/message/summary.md",
+        "evidence/message/steps.md",
+        "evidence/message/capture.json",
+        "https://github.com/janhesters/remixcn/pull/287"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/287"
+      ]
     },
     {
       "name": "message-scroller",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "All eleven of shadcn's demos are present, in order. In the scripted steps the same layers open and toasts show, and each animation preset starts from the same frame; 3 of 22 steps match exactly, and the rest differ in focus, names, portals, three transcript positions and animation timing, each explained on its page. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260.",
+      "evidence": [
+        "message-scroller.md",
+        "evidence/message-scroller/summary.md",
+        "evidence/message-scroller/steps.md",
+        "evidence/message-scroller/capture.json",
+        "https://github.com/janhesters/remixcn/pull/287"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/287"
+      ]
     }
   ]
 }

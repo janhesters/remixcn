@@ -1,0 +1,1290 @@
+{
+  "component": "bubble",
+  "inputs": {
+    "captured": "2026-12-03T16:56:32.107Z",
+    "browser": "Chromium 156.0.8078.4, headless",
+    "urls": {
+      "shadcn": "https://ui.shadcn.com/docs/components/base/bubble",
+      "remixcn": "http://localhost:4472/docs/components/bubble/"
+    },
+    "builds": {
+      "shadcn": "dpl_FzaGdjxhdgDsTJ1CBcwht5vVXz84",
+      "remixcn": "033636f5"
+    },
+    "sizes": [
+      {
+        "name": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "motion": "no-preference"
+  },
+  "results": [
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "desktop-light",
+      "step": "Click I forgot my password",
+      "pair": "steps/links-and-buttons-1-desktop-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"I forgot my password\"",
+          "open": [],
+          "toasts": [
+            "You clicked forgot password"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"I forgot my password\"",
+          "open": [],
+          "toasts": [
+            "You clicked forgot password"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "reactions",
+      "title": "Reactions",
+      "combo": "desktop-light",
+      "step": "Click Yes, run it",
+      "pair": "steps/reactions-1-desktop-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Yes, run it\"",
+          "open": [],
+          "toasts": [
+            "You clicked yes, running command..."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Yes, run it\"",
+          "open": [],
+          "toasts": [
+            "You clicked yes, running command..."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "show-more",
+      "title": "Show More / Collapsible",
+      "combo": "desktop-light",
+      "step": "Enter on Show more",
+      "pair": "steps/show-more-1-desktop-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Show less\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Show less\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "desktop-light",
+      "step": "Hover the bubble button",
+      "pair": "steps/tooltip-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [
+            "tooltip-content \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [
+            "tooltip \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "desktop-light",
+      "step": "Move the pointer away",
+      "pair": "steps/tooltip-2-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "desktop-light",
+      "step": "Focus the bubble button",
+      "pair": "steps/tooltip-3-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"\"",
+          "open": [
+            "tooltip-content \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Read\"",
+          "open": [
+            "tooltip \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "desktop-light",
+      "step": "Escape",
+      "pair": "steps/tooltip-4-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Read\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "combo": "desktop-light",
+      "step": "Enter on Show error details",
+      "pair": "steps/popover-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "dialog \"Command failed with exit code 1\" (outside the example)",
+          "open": [
+            "dialog \"Command failed with exit code 1\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "dialog \"Command failed with exit code 1\"",
+          "open": [
+            "dialog \"Command failed with exit code 1\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "combo": "desktop-light",
+      "step": "Escape",
+      "pair": "steps/popover-2-desktop-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Show error details\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Show error details\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "desktop-dark",
+      "step": "Click I forgot my password",
+      "pair": "steps/links-and-buttons-1-desktop-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"I forgot my password\"",
+          "open": [],
+          "toasts": [
+            "You clicked forgot password"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"I forgot my password\"",
+          "open": [],
+          "toasts": [
+            "You clicked forgot password"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "reactions",
+      "title": "Reactions",
+      "combo": "desktop-dark",
+      "step": "Click Yes, run it",
+      "pair": "steps/reactions-1-desktop-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Yes, run it\"",
+          "open": [],
+          "toasts": [
+            "You clicked yes, running command..."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Yes, run it\"",
+          "open": [],
+          "toasts": [
+            "You clicked yes, running command..."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "show-more",
+      "title": "Show More / Collapsible",
+      "combo": "desktop-dark",
+      "step": "Enter on Show more",
+      "pair": "steps/show-more-1-desktop-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Show less\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Show less\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "desktop-dark",
+      "step": "Hover the bubble button",
+      "pair": "steps/tooltip-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [
+            "tooltip-content \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [
+            "tooltip \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "desktop-dark",
+      "step": "Move the pointer away",
+      "pair": "steps/tooltip-2-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "desktop-dark",
+      "step": "Focus the bubble button",
+      "pair": "steps/tooltip-3-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"\"",
+          "open": [
+            "tooltip-content \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Read\"",
+          "open": [
+            "tooltip \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "desktop-dark",
+      "step": "Escape",
+      "pair": "steps/tooltip-4-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Read\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "combo": "desktop-dark",
+      "step": "Enter on Show error details",
+      "pair": "steps/popover-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "dialog \"Command failed with exit code 1\" (outside the example)",
+          "open": [
+            "dialog \"Command failed with exit code 1\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "dialog \"Command failed with exit code 1\"",
+          "open": [
+            "dialog \"Command failed with exit code 1\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "combo": "desktop-dark",
+      "step": "Escape",
+      "pair": "steps/popover-2-desktop-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Show error details\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Show error details\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "mobile-light",
+      "step": "Click I forgot my password",
+      "pair": "steps/links-and-buttons-1-mobile-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"I forgot my password\"",
+          "open": [],
+          "toasts": [
+            "You clicked forgot password"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"I forgot my password\"",
+          "open": [],
+          "toasts": [
+            "You clicked forgot password"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "reactions",
+      "title": "Reactions",
+      "combo": "mobile-light",
+      "step": "Click Yes, run it",
+      "pair": "steps/reactions-1-mobile-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Yes, run it\"",
+          "open": [],
+          "toasts": [
+            "You clicked yes, running command..."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Yes, run it\"",
+          "open": [],
+          "toasts": [
+            "You clicked yes, running command..."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "show-more",
+      "title": "Show More / Collapsible",
+      "combo": "mobile-light",
+      "step": "Enter on Show more",
+      "pair": "steps/show-more-1-mobile-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Show less\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Show less\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "mobile-light",
+      "step": "Hover the bubble button",
+      "pair": "steps/tooltip-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [
+            "tooltip-content \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [
+            "tooltip \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "mobile-light",
+      "step": "Move the pointer away",
+      "pair": "steps/tooltip-2-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "mobile-light",
+      "step": "Focus the bubble button",
+      "pair": "steps/tooltip-3-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"\"",
+          "open": [
+            "tooltip-content \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Read\"",
+          "open": [
+            "tooltip \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "mobile-light",
+      "step": "Escape",
+      "pair": "steps/tooltip-4-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Read\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "combo": "mobile-light",
+      "step": "Enter on Show error details",
+      "pair": "steps/popover-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "dialog \"Command failed with exit code 1\" (outside the example)",
+          "open": [
+            "dialog \"Command failed with exit code 1\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "dialog \"Command failed with exit code 1\"",
+          "open": [
+            "dialog \"Command failed with exit code 1\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "combo": "mobile-light",
+      "step": "Escape",
+      "pair": "steps/popover-2-mobile-light.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Show error details\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Show error details\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "mobile-dark",
+      "step": "Click I forgot my password",
+      "pair": "steps/links-and-buttons-1-mobile-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"I forgot my password\"",
+          "open": [],
+          "toasts": [
+            "You clicked forgot password"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"I forgot my password\"",
+          "open": [],
+          "toasts": [
+            "You clicked forgot password"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "reactions",
+      "title": "Reactions",
+      "combo": "mobile-dark",
+      "step": "Click Yes, run it",
+      "pair": "steps/reactions-1-mobile-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Yes, run it\"",
+          "open": [],
+          "toasts": [
+            "You clicked yes, running command..."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Yes, run it\"",
+          "open": [],
+          "toasts": [
+            "You clicked yes, running command..."
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "show-more",
+      "title": "Show More / Collapsible",
+      "combo": "mobile-dark",
+      "step": "Enter on Show more",
+      "pair": "steps/show-more-1-mobile-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Show less\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Show less\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "mobile-dark",
+      "step": "Hover the bubble button",
+      "pair": "steps/tooltip-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [
+            "tooltip-content \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [
+            "tooltip \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "mobile-dark",
+      "step": "Move the pointer away",
+      "pair": "steps/tooltip-2-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "mobile-dark",
+      "step": "Focus the bubble button",
+      "pair": "steps/tooltip-3-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"\"",
+          "open": [
+            "tooltip-content \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Read\"",
+          "open": [
+            "tooltip \"Read on Jan 5, 2026 at 4:32 PM\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "combo": "mobile-dark",
+      "step": "Escape",
+      "pair": "steps/tooltip-4-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Read\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-label": "Read"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "combo": "mobile-dark",
+      "step": "Enter on Show error details",
+      "pair": "steps/popover-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "dialog \"Command failed with exit code 1\" (outside the example)",
+          "open": [
+            "dialog \"Command failed with exit code 1\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "dialog \"Command failed with exit code 1\"",
+          "open": [
+            "dialog \"Command failed with exit code 1\""
+          ],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "true",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "combo": "mobile-dark",
+      "step": "Escape",
+      "pair": "steps/popover-2-mobile-dark.webp",
+      "same": true,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Show error details\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Show error details\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {
+            "aria-expanded": "false",
+            "aria-label": "Show error details"
+          },
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    }
+  ]
+}

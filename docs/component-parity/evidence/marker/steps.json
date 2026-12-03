@@ -1,0 +1,306 @@
+{
+  "component": "marker",
+  "inputs": {
+    "captured": "2026-12-03T16:51:40.702Z",
+    "browser": "Chromium 156.0.8078.4, headless",
+    "urls": {
+      "shadcn": "https://ui.shadcn.com/docs/components/base/marker",
+      "remixcn": "http://localhost:4472/docs/components/marker/"
+    },
+    "builds": {
+      "shadcn": "dpl_FzaGdjxhdgDsTJ1CBcwht5vVXz84",
+      "remixcn": "033636f5"
+    },
+    "sizes": [
+      {
+        "name": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "motion": "no-preference"
+  },
+  "results": [
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "desktop-light",
+      "step": "Enter on View the pull request",
+      "pair": "steps/links-and-buttons-1-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "#links-and-buttons",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "a \"View the pull request\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "The example's link stayed on this page. It goes to #example-links-and-buttons."
+          ],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "desktop-light",
+      "step": "Enter on Revert this change",
+      "pair": "steps/links-and-buttons-2-desktop-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Revert this change\"",
+          "open": [],
+          "toasts": [
+            "You clicked the revert button"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "#links-and-buttons",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Revert this change\"",
+          "open": [],
+          "toasts": [
+            "You clicked the revert button"
+          ],
+          "statuses": [
+            "The example's link stayed on this page. It goes to #example-links-and-buttons."
+          ],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "desktop-dark",
+      "step": "Enter on View the pull request",
+      "pair": "steps/links-and-buttons-1-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "#links-and-buttons",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "a \"View the pull request\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "The example's link stayed on this page. It goes to #example-links-and-buttons."
+          ],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "desktop-dark",
+      "step": "Enter on Revert this change",
+      "pair": "steps/links-and-buttons-2-desktop-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Revert this change\"",
+          "open": [],
+          "toasts": [
+            "You clicked the revert button"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "#links-and-buttons",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Revert this change\"",
+          "open": [],
+          "toasts": [
+            "You clicked the revert button"
+          ],
+          "statuses": [
+            "The example's link stayed on this page. It goes to #example-links-and-buttons."
+          ],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "mobile-light",
+      "step": "Enter on View the pull request",
+      "pair": "steps/links-and-buttons-1-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "#links-and-buttons",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "a \"View the pull request\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "The example's link stayed on this page. It goes to #example-links-and-buttons."
+          ],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "mobile-light",
+      "step": "Enter on Revert this change",
+      "pair": "steps/links-and-buttons-2-mobile-light.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Revert this change\"",
+          "open": [],
+          "toasts": [
+            "You clicked the revert button"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "#links-and-buttons",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Revert this change\"",
+          "open": [],
+          "toasts": [
+            "You clicked the revert button"
+          ],
+          "statuses": [
+            "The example's link stayed on this page. It goes to #example-links-and-buttons."
+          ],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "mobile-dark",
+      "step": "Enter on View the pull request",
+      "pair": "steps/links-and-buttons-1-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "the page",
+          "open": [],
+          "toasts": [],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "a \"View the pull request\"",
+          "open": [],
+          "toasts": [],
+          "statuses": [
+            "The example's link stayed on this page. It goes to #example-links-and-buttons."
+          ],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    },
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "combo": "mobile-dark",
+      "step": "Enter on Revert this change",
+      "pair": "steps/links-and-buttons-2-mobile-dark.webp",
+      "same": false,
+      "outcome": {
+        "shadcn": {
+          "focus": "button \"Revert this change\"",
+          "open": [],
+          "toasts": [
+            "You clicked the revert button"
+          ],
+          "statuses": [],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        },
+        "remixcn": {
+          "focus": "button \"Revert this change\"",
+          "open": [],
+          "toasts": [
+            "You clicked the revert button"
+          ],
+          "statuses": [
+            "The example's link stayed on this page. It goes to #example-links-and-buttons."
+          ],
+          "target": {},
+          "hash": "",
+          "tabs": [],
+          "transcripts": []
+        }
+      }
+    }
+  ]
+}
