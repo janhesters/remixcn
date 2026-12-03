@@ -13,6 +13,7 @@ import {
   checkComponentsConfig,
   checkRemixProject,
   configSchemaUrl,
+  previousConfigSchemaUrls,
   configVersion,
   defaultAliases,
   defaultNamespace,
@@ -74,7 +75,9 @@ function mergeConfig(existing: ComponentsConfig | undefined, overwrite: boolean)
   let conflicts: string[] = []
 
   for (let [field, value] of Object.entries(required)) {
-    if (config[field] === undefined || overwrite) config[field] = value
+    let current = config[field]
+    let ours = field === '$schema' && typeof current === 'string' && previousConfigSchemaUrls.includes(current)
+    if (config[field] === undefined || overwrite || ours) config[field] = value
     else if (config[field] !== value) {
       conflicts.push(
         `components.json sets ${field} to ${JSON.stringify(config[field])}; RemixCN needs ${JSON.stringify(value)}`,

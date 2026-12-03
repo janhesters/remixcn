@@ -1,8 +1,10 @@
 // remixcn add: installs registry items and everything they depend on into a
 // Remix app that remixcn init set up, as one change that a failure undoes.
+import { readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 
 import { CliError } from './errors.ts'
+import { onlyHeaderMoved } from './homepage.ts'
 import { inspectFiles, placeFiles } from './install.ts'
 import type { FileContent, PlannedFile } from './install.ts'
 import type { FetchJson } from './network.ts'
@@ -74,6 +76,10 @@ export async function commit(changes: Change[], options: WriteOptions, context: 
   let root = resolve(options.root)
   let merges = new Set(changes.filter((change) => change.merge).map((change) => change.path))
   let planned = inspectFiles(changes, root)
+  for (let file of planned) {
+    if (file.action === 'update' && onlyHeaderMoved(readFileSync(file.path, 'utf8'), file.content))
+      merges.add(file.path)
+  }
   let conflicts = planned
     .filter((file) => file.action === 'update' && !merges.has(file.path))
     .map((file) => relative(root, file.path))
