@@ -105,7 +105,8 @@ function checkReferences(page: Page) {
 
 async function expectSaved(page: Page, number: string, text: RegExp) {
   await page.locator('#invoice-form-notice').waitFor()
-  assert.equal(new URL(page.url()).search, `?created=${number}`)
+  // Regression: Firefox rendered the saved notice before the in-place navigation committed its URL, so a read right after it saw no query; https://github.com/janhesters/remixcn/actions/runs/47006184933/job/143912073355
+  await page.waitForURL((url) => url.search === `?created=${number}`, { timeout: 5000 })
   assert.equal(await page.locator('#invoice-form-notice').getAttribute('role'), 'status')
   assert.match((await page.locator('#invoice-form-notice').textContent()) ?? '', text)
   assert.equal(await form(page).locator('[aria-invalid="true"]').count(), 0)
