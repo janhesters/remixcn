@@ -7,6 +7,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 
 import * as examples from '../../../registry/examples/message-scroller-example.tsx'
+import { Toaster } from '../../../registry/ui/sonner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const shrinkingColumn = 'minmax(0, 1fr)'
@@ -118,10 +119,10 @@ export function MessageScrollerPage(handle: Handle<{ stylesheets: string[]; scri
             <header mix={headerStyles}>
               <h1 mix={titleStyles}>Message Scroller</h1>
               <p>
-                Synthetic examples of RemixCN's chat transcript scroller, after shadcn/ui's examples, with an invented
-                billing assistant whose replies are scripted. The server renders every message. The browser opens each
-                transcript at its place, follows the reply while you stay at the end, and keeps your place while content
-                changes.
+                Synthetic examples of RemixCN's chat transcript scroller, after the demos on shadcn/ui's Message
+                Scroller page, with their scripted conversations. The server renders every message. The browser opens
+                each transcript at its place, starts each turn near the top, follows the reply while you stay at the
+                end, and keeps your place while content changes.
               </p>
             </header>
 
@@ -131,26 +132,56 @@ export function MessageScrollerPage(handle: Handle<{ stylesheets: string[]; scri
               description="Send the scripted questions. Each starts near the top, and the reply streams in below it. Scroll up while it streams, and the view stays where you are."
             >
               <div mix={gridStyles}>
-                <Example name="message-scroller-demo" title="Streaming chat">
+                <Example name="message-scroller-demo" title="New chat">
                   <examples.MessageScrollerDemo />
                 </Example>
-                <Example name="message-scroller-history" title="Loading earlier messages">
-                  <examples.MessageScrollerLoadHistory />
+                <Example name="message-scroller-streaming" title="Following the live edge">
+                  <examples.MessageScrollerStreaming />
+                </Example>
+                <Example name="message-scroller-previous-context" title="Keeping context visible">
+                  <examples.MessageScrollerPreviousContext />
+                </Example>
+                <Example name="message-scroller-animation" title="Animating new messages">
+                  <examples.MessageScrollerAnimation />
+                </Example>
+              </div>
+            </Section>
+
+            <Section
+              id="turns"
+              title="Turns"
+              description="Any row can start a turn: the user's message, the assistant's, or a marker in a group chat."
+            >
+              <div mix={gridStyles}>
+                <Example name="message-scroller-anchoring" title="Anchoring turns">
+                  <examples.MessageScrollerAnchoring />
+                </Example>
+                <Example name="message-scroller-group-chat" title="Group chat">
+                  <examples.MessageScrollerGroupChat />
                 </Example>
               </div>
             </Section>
 
             <Section
               id="navigation"
-              title="Opening and jumping"
-              description="A saved thread opens at its last question. Controls outside the frame jump to any message and mark the one you're reading."
+              title="Opening, loading and jumping"
+              description="A saved thread opens at its last question, earlier messages load without moving the reader, and controls outside the frame jump to any message and say where the reader is."
             >
               <div mix={gridStyles}>
-                <Example name="message-scroller-opening" title="Opening at the last question">
+                <Example name="message-scroller-opening" title="Opening saved threads">
                   <examples.MessageScrollerOpeningPosition />
                 </Example>
-                <Example name="message-scroller-commands" title="Commands and outline">
+                <Example name="message-scroller-history" title="Loading earlier messages">
+                  <examples.MessageScrollerLoadHistory />
+                </Example>
+                <Example name="message-scroller-commands" title="Jumping to messages">
                   <examples.MessageScrollerCommands />
+                </Example>
+                <Example name="message-scroller-visibility" title="Tracking the reader's position">
+                  <examples.MessageScrollerVisibility />
+                </Example>
+                <Example name="message-scroller-scrollable" title="Reading scroll state">
+                  <examples.MessageScrollerScrollable />
                 </Example>
               </div>
             </Section>
@@ -158,15 +189,16 @@ export function MessageScrollerPage(handle: Handle<{ stylesheets: string[]; scri
             <Section
               id="right-to-left"
               title="Right to left"
-              description="Messages, authors and the jump button follow the text direction."
+              description="Messages, the card and the jump button follow the text direction."
             >
-              <div dir="rtl" lang="ar" mix={gridStyles}>
+              <div mix={gridStyles}>
                 <Example name="message-scroller-rtl" title="محادثة الفواتير">
                   <examples.MessageScrollerRightToLeft />
                 </Example>
               </div>
             </Section>
           </main>
+          <Toaster />
         </body>
       </html>
     )
