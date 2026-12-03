@@ -6,7 +6,6 @@
 // page through the canvas's guard.
 import { css } from 'remix/component'
 
-import { EllipsisIcon, SearchIcon } from '../../../../registry/lib/icons.tsx'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../../../registry/ui/accordion.tsx'
 import { Badge } from '../../../../registry/ui/badge.tsx'
 import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
@@ -42,40 +41,43 @@ import { Progress } from '../../../../registry/ui/progress.tsx'
 import { Table, TableBody, TableCell, TableRow } from '../../../../registry/ui/table.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
 import { ToggleGroup, ToggleGroupItem } from '../../../../registry/ui/toggle-group.tsx'
-import {
-  CarIcon,
-  CoffeeIcon,
-  DashboardIcon,
-  FileChartIcon,
-  GaugeIcon,
-  MessageSquareIcon,
-  RefreshIcon,
-  ShoppingCartIcon,
-  TvIcon,
-} from './canvas-icons.tsx'
-import {
-  BankIcon,
-  BellIcon,
-  BookIcon,
-  BrushIcon,
-  CalendarIcon,
-  CardIcon,
-  FileIcon,
-  LockIcon,
-  PieIcon,
-  PulseIcon,
-  QuestionIcon,
-  RepeatIcon,
-  ShieldIcon,
-  TargetIcon,
-  TransferIcon,
-  TrendIcon,
-  UserIcon,
-  WalletIcon,
-} from './showcase-cards.tsx'
 import { NavCard, PaymentsCard } from './showcase.tsx'
 import type { NavSection, PaymentAction } from './showcase.tsx'
 import { canvasStyles as s, space, SummaryRow, text } from './canvas-01-kit.tsx'
+import { presetIcon } from './preset-icon.tsx'
+
+// The icons upstream's cards name, drawn by the preset's icon library.
+const EllipsisIcon = presetIcon('more-vertical')
+const SearchIcon = presetIcon('search')
+const CarIcon = presetIcon('car')
+const CoffeeIcon = presetIcon('coffee')
+const DashboardIcon = presetIcon('layout-dashboard')
+const FileChartIcon = presetIcon('file-bar-chart')
+const GaugeIcon = presetIcon('gauge')
+const MessageSquareIcon = presetIcon('message-square')
+const RefreshIcon = presetIcon('refresh')
+const ShoppingCartIcon = presetIcon('shopping-cart')
+const TvIcon = presetIcon('tv')
+const BankIcon = presetIcon('bank')
+const BellIcon = presetIcon('bell')
+const BookIcon = presetIcon('book-open')
+const BrushIcon = presetIcon('paintbrush')
+const CalendarIcon = presetIcon('calendar')
+const CardIcon = presetIcon('credit-card')
+const FileIcon = presetIcon('file-text')
+const LockIcon = presetIcon('lock')
+const PieIcon = presetIcon('pie-chart')
+const PulseIcon = presetIcon('activity')
+const QuestionIcon = presetIcon('circle-help')
+const RepeatIcon = presetIcon('repeat')
+const ShieldIcon = presetIcon('shield')
+const TargetIcon = presetIcon('target')
+const TransferIcon = presetIcon('arrow-left-right')
+const TrendIcon = presetIcon('trending-up')
+const UserIcon = presetIcon('user')
+const WalletIcon = presetIcon('wallet')
+const MenuIcon = presetIcon('more-horizontal')
+const OnwardIcon = presetIcon('chevron-right')
 
 const styles = {
   pairStretch: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--gap)' }),
@@ -470,9 +472,9 @@ const paymentActions: PaymentAction[] = [
   { title: 'Recurring card payments', description: 'Manage your repeated card transactions.', icon: RefreshIcon },
 ]
 
-/** The gallery's payments card with upstream's four actions, whose Home stays on the page. */
+/** The gallery's payments card with upstream's four actions and icons, whose Home stays on the page. */
 export function Payments() {
-  return () => <PaymentsCard home="#" actions={paymentActions} />
+  return () => <PaymentsCard home="#" actions={paymentActions} menuIcon={MenuIcon} onwardIcon={OnwardIcon} />
 }
 
 /** A door lock's state and a striped camera placeholder marked Live. */

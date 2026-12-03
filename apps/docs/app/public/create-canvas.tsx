@@ -42,7 +42,7 @@ function editorSearch(): string {
   }
 }
 
-/** Shows a preset in this document: its tokens and fonts as a stylesheet, and its code and style on the root. */
+/** Shows a preset in this document: its tokens and fonts as a stylesheet, and its code, style and icon library on the root. */
 export function applyPreset(config: PresetConfig) {
   let resolved = resolvePreset(config)
   let style = document.getElementById(styleId)
@@ -55,6 +55,7 @@ export function applyPreset(config: PresetConfig) {
   let root = document.documentElement
   root.dataset.preset = resolved.code
   root.dataset.presetStyle = config.style
+  root.dataset.presetIconLibrary = config.iconLibrary
   window.dispatchEvent(new CustomEvent(presetAppliedType, { detail: config }))
 }
 

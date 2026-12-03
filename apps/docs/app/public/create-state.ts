@@ -17,6 +17,7 @@ import {
   updatePreset,
 } from '../../../../packages/cli/src/preset.ts'
 import type { PresetConfig, PresetField, PresetFailure, PresetMenuColor } from '../../../../packages/cli/src/preset.ts'
+import { presetFontStack } from '../../../../packages/cli/src/preset-fonts.ts'
 import type { ResolvedPreset } from '../../../../packages/cli/src/preset-theme.ts'
 
 /** The canvas the editor opens without an item in its URL: the style sample. */
@@ -353,7 +354,9 @@ const menuSelector = `:is(${menuSurfaces.map((slot) => `[data-slot="${slot}"]`).
  * `light-dark(light, dark)`, as the theme writes them, so the frame's scheme
  * picks it. The body font sets `--font-sans`, which the theme's text reads,
  * as upstream's preview does, and `--font-heading` sets the headings in the
- * base layer, under any component's own font. An
+ * base layer, under any component's own font. Each names the font's local
+ * face, which create-assets.css declares, then the system stack of its type,
+ * which shows while the face loads or where it lacks a glyph. An
  * inverted menu takes the dark scheme, and a translucent one lets the page
  * show through, blurred.
  */
@@ -365,8 +368,8 @@ export function presetStyleSheet(resolved: ResolvedPreset): string {
   let lines = [
     ...colors,
     ...(shared.radius ? [`  --radius: ${shared.radius};`] : []),
-    `  --font-sans: ${resolved.fonts.body.family};`,
-    `  --font-heading: ${resolved.fonts.heading.family};`,
+    `  --font-sans: ${presetFontStack(resolved.fonts.body.value)};`,
+    `  --font-heading: ${presetFontStack(resolved.fonts.heading.value)};`,
   ]
   let rules = [
     `:root {\n${lines.join('\n')}\n}`,

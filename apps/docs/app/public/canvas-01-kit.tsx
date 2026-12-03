@@ -9,7 +9,9 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import type { PresetStyle } from '../../../../packages/cli/src/preset.ts'
 import { Button } from '../../../../registry/ui/button.tsx'
-import { CloseIcon } from './showcase-cards.tsx'
+import { presetIcon } from './preset-icon.tsx'
+
+const CloseIcon = presetIcon('x')
 
 export const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 export const text = (size: string) => ({

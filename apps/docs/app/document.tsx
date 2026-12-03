@@ -43,6 +43,10 @@ export type BlockPage = (handle: Handle<{ today?: string }>) => () => RemixNode
 export interface SiteAssets {
   /** theme.css first, so its @layer statement orders the layers, then the site's own. */
   stylesheets: string[]
+  /** The sheet only Create's preview documents load: the preset icons' switch and the preset fonts' faces. */
+  createStylesheet: string
+  /** The license and notice texts of the preset fonts and icons that sheet and the canvases use. */
+  createNotices: string
   script: ScriptEntry
 }
 
@@ -346,6 +350,8 @@ export function CreatePreviewDocument(handle: Handle<{ canvas: CreateCanvasPage;
           {assets.stylesheets.map((stylesheet) => (
             <link key={stylesheet} rel="stylesheet" href={stylesheet} />
           ))}
+          <link rel="stylesheet" href={assets.createStylesheet} />
+          <link rel="license" href={assets.createNotices} />
           <ImportMap value={assets.script.importMap} />
           {assets.script.preloads.map((preload) => (
             <link key={preload} rel="modulepreload" href={preload} />

@@ -40,6 +40,7 @@ describe('check:components', () => {
       /apps\/docs\/app\/public\/theme\.css: "tailwindcss" brings in Tailwind/,
       /apps\/docs\/app\/public\/theme\.css: @apply is a Tailwind directive/,
       /apps\/docs\/app\/public\/theme\.css: @font-face loads a font file/,
+      /apps\/docs\/app\/public\/create-assets\.css: \.\/brand-sans\.woff2 isn't a preset font file/,
       /registry\/ui\/badge\.tsx: must start with the installed-source header from SOURCES\.md/,
       /registry\/examples\/badge-example\.tsx: header must start with "RemixCN Badge examples: /,
       /apps\/docs\/package\.json: @remixcn\/docs: dependencies may only list remix \(tailwindcss\)/,

@@ -14,6 +14,9 @@
  * PR #352's passing reports (#264): Chromium 15.2, 17.1 and 19.1 s, Firefox 30.0,
  * 31.3 and 34.3 s from runs 47085671274, 47111229238 and 47118275133, and WebKit's
  * one passing report, 93.6 s, from run 47085671274.
+ * `test/site-presets.test.e2e.ts` (#381) has no CI report yet: Chromium's and
+ * Firefox's times are its local runs' sums, 9.8 and 21.4 s, rounded up, and
+ * WebKit's 30 s is an estimate to replace once CI reports it.
  *
  * WebKit's times come from the passing WebKit jobs of the 2/3/3 split alone
  * (#366): 41 jobs, 12 to 15 passing reports for each file, from runs 47067565878,
@@ -79,6 +82,7 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'test/site-home.test.e2e.ts': 30,
     'test/site-install.test.e2e.ts': 5,
     'test/site-pages.test.e2e.ts': 66,
+    'test/site-presets.test.e2e.ts': 10,
     'test/site-previews.test.e2e.ts': 18,
     'test/site-search.test.e2e.ts': 26,
     'test/site.test.e2e.ts': 41,
@@ -142,6 +146,7 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'test/site-home.test.e2e.ts': 54,
     'test/site-install.test.e2e.ts': 12,
     'test/site-pages.test.e2e.ts': 139,
+    'test/site-presets.test.e2e.ts': 22,
     'test/site-previews.test.e2e.ts': 43,
     'test/site-search.test.e2e.ts': 43,
     'test/site.test.e2e.ts': 103,
@@ -205,6 +210,7 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'test/site-home.test.e2e.ts': 51,
     'test/site-install.test.e2e.ts': 12,
     'test/site-pages.test.e2e.ts': 133,
+    'test/site-presets.test.e2e.ts': 30,
     'test/site-previews.test.e2e.ts': 31,
     'test/site-search.test.e2e.ts': 56,
     'test/site.test.e2e.ts': 103,

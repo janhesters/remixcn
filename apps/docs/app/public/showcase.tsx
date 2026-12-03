@@ -404,80 +404,86 @@ const paymentActions: PaymentAction[] = [
 /**
  * A breadcrumb with a menu in its middle, and the actions of a payments page,
  * each of which says where it would lead. The gallery and Create's Canvas 01
- * share it, each with its own actions.
+ * share it, each with its own actions, and Canvas 01 with its preset's icons.
  */
-export function PaymentsCard(handle: Handle<{ home: string; actions: PaymentAction[] }>) {
+export function PaymentsCard(
+  handle: Handle<{ home: string; actions: PaymentAction[]; menuIcon?: NavIcon; onwardIcon?: NavIcon }>,
+) {
   let message = ''
 
-  return () => (
-    <Card>
-      <CardHeader>
-        <Breadcrumb aria-label="Payments breadcrumb">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href={handle.props.home}>Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  aria-label="Account options"
-                  mix={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
-                >
-                  <EllipsisIcon />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start">
-                  <DropdownMenuGroup>
-                    <DropdownMenuItem>Profile</DropdownMenuItem>
-                    <DropdownMenuItem>Statements</DropdownMenuItem>
-                    <DropdownMenuItem>Documents</DropdownMenuItem>
-                  </DropdownMenuGroup>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Payments</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </CardHeader>
-      <CardContent>
-        <ItemGroup>
-          {handle.props.actions.map((action) => {
-            let ActionIcon = action.icon
-            return (
-              <div key={action.title} role="listitem">
-                <button
-                  type="button"
-                  mix={[
-                    itemVariants({ variant: 'muted' }),
-                    styles.rowButton,
-                    on('click', () => {
-                      message = `${action.title} opens its own page in an app. This demo stays here.`
-                      void handle.update()
-                    }),
-                  ]}
-                >
-                  <ItemMedia variant="icon">
-                    <ActionIcon />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>{action.title}</ItemTitle>
-                    <ItemDescription>{action.description}</ItemDescription>
-                  </ItemContent>
-                  <span mix={styles.onward}>
-                    <ChevronRightIcon />
-                  </span>
-                </button>
-              </div>
-            )
-          })}
-        </ItemGroup>
-        <Status message={message} />
-      </CardContent>
-    </Card>
-  )
+  return () => {
+    let MenuIcon = handle.props.menuIcon ?? EllipsisIcon
+    let OnwardIcon = handle.props.onwardIcon ?? ChevronRightIcon
+    return (
+      <Card>
+        <CardHeader>
+          <Breadcrumb aria-label="Payments breadcrumb">
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href={handle.props.home}>Home</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    aria-label="Account options"
+                    mix={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                  >
+                    <MenuIcon />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start">
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem>Profile</DropdownMenuItem>
+                      <DropdownMenuItem>Statements</DropdownMenuItem>
+                      <DropdownMenuItem>Documents</DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Payments</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        </CardHeader>
+        <CardContent>
+          <ItemGroup>
+            {handle.props.actions.map((action) => {
+              let ActionIcon = action.icon
+              return (
+                <div key={action.title} role="listitem">
+                  <button
+                    type="button"
+                    mix={[
+                      itemVariants({ variant: 'muted' }),
+                      styles.rowButton,
+                      on('click', () => {
+                        message = `${action.title} opens its own page in an app. This demo stays here.`
+                        void handle.update()
+                      }),
+                    ]}
+                  >
+                    <ItemMedia variant="icon">
+                      <ActionIcon />
+                    </ItemMedia>
+                    <ItemContent>
+                      <ItemTitle>{action.title}</ItemTitle>
+                      <ItemDescription>{action.description}</ItemDescription>
+                    </ItemContent>
+                    <span mix={styles.onward}>
+                      <OnwardIcon />
+                    </span>
+                  </button>
+                </div>
+              )
+            })}
+          </ItemGroup>
+          <Status message={message} />
+        </CardContent>
+      </Card>
+    )
+  }
 }
 
 /** The gallery's payments card, whose Home leads to the site's home page. */
