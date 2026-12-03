@@ -48,6 +48,7 @@
     "build": "bun run --filter remixcn build",
     "build:registry": "node scripts/build-registry.ts",
     "build:site": "node --import remix/node-tsx apps/docs/build.ts",
+    "release": "node --import remix/node-tsx scripts/release.ts",
     "docs": "node --import remix/node-tsx apps/docs/server.ts",
     "preview:site": "node apps/docs/preview.ts",
     "capture:site": "node --import remix/node-tsx apps/docs/capture.ts",
