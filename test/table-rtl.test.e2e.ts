@@ -40,7 +40,17 @@ describe('the Arabic invoice table', () => {
     assert.ok(await region.evaluate((element) => element === document.activeElement), 'Tab skips the region')
 
     // In right-to-left text the end of the row is on the left, so ArrowLeft scrolls toward Amount.
-    for (let press = 0; press < 40 && !(await amountShows()); press++) await page.keyboard.press('ArrowLeft')
+    // WebKit animates each press's scroll over the frames after it, and a busy run delays those
+    // frames, so each press waits, up to five seconds, for its scroll to end before the next read.
+    for (let press = 0; press < 10 && !(await amountShows()); press++) {
+      let scroll = await region.evaluateHandle((element) => {
+        let state = { ended: false }
+        element.addEventListener('scrollend', () => (state.ended = true), { once: true })
+        return state
+      })
+      await page.keyboard.press('ArrowLeft')
+      await page.waitForFunction((state) => state.ended, scroll, { timeout: 5000 })
+    }
     assert.ok(await amountShows(), 'the arrow keys never brought Amount into view')
     assert.ok((await region.evaluate((element) => element.scrollLeft)) < 0)
 
