@@ -632,9 +632,16 @@ async function interact(page: Page, preview: Locator, spec: ComponentSpec, index
   }
 }
 
-/** Puts two screenshots side by side under a caption, as WebP. */
-async function pair(
+/**
+ * Puts two screenshots side by side under a caption and writes them to `file`
+ * under `out` as WebP. A side without a screenshot shows `blanks` in a
+ * placeholder. When Chromium can't decode a screenshot, it throws an error
+ * that names `file` and that side, and writes nothing.
+ */
+export async function writePair(
   browser: Browser,
+  out: string,
+  file: string,
   caption: string,
   shots: Partial<Record<Side, Buffer>>,
   blanks: Record<string, string[]>,
@@ -642,18 +649,23 @@ async function pair(
   let images = Object.fromEntries(
     sides.map((side) => [side, shots[side] ? `data:image/png;base64,${shots[side]!.toString('base64')}` : null]),
   )
-  let data = await inContext(browser, { deviceScaleFactor: 1 }, async (context) =>
-    (await context.newPage()).evaluate(
-      async ({ caption, images, blanks }) => {
-        let load = (source: string | null) =>
-          source
-            ? new Promise<HTMLImageElement>((done) => {
-                let image = new Image()
-                image.onload = () => done(image)
-                image.src = source
-              })
-            : null
+  let data = await inContext(browser, { deviceScaleFactor: 1 }, async (context) => {
+    let drawn = await (
+      await context.newPage()
+    ).evaluate(
+      async ({ caption, images, blanks }): Promise<{ unreadable: Side } | { webp: string }> => {
+        let load = async (source: string | null) => {
+          if (!source) return null
+          let image = new Image()
+          image.src = source
+          return image.decode().then(
+            () => image,
+            () => undefined,
+          )
+        }
         let [left, right] = await Promise.all([load(images.shadcn), load(images.remixcn)])
+        if (left === undefined) return { unreadable: 'shadcn' }
+        if (right === undefined) return { unreadable: 'remixcn' }
         let gap = 16
         let head = 52
         let width = (image: HTMLImageElement | null) => image?.width ?? 320
@@ -678,12 +690,17 @@ async function pair(
         }
         draw(left, 0, blanks.shadcn)
         draw(right, width(left) + gap, blanks.remixcn)
-        return canvas.toDataURL('image/webp', 0.82)
+        return { webp: canvas.toDataURL('image/webp', 0.82) }
       },
       { caption, images, blanks },
-    ),
-  )
-  return Buffer.from(data.split(',')[1], 'base64')
+    )
+    if ('unreadable' in drawn)
+      throw new Error(
+        `Chromium can't read the ${names[drawn.unreadable]} screenshot for ${file}, so the pair wasn't written`,
+      )
+    return drawn.webp
+  })
+  writeFileSync(join(out, file), Buffer.from(data.split(',')[1], 'base64'))
 }
 
 function differences(
@@ -1039,7 +1056,7 @@ export async function capture({
           let file = `pairs/${example.id}-${combo}-${state}.webp`
           let caption = `${spec.name} · ${example.title} · ${state} · ${theme} · ${viewport.width}×${viewport.height}`
           let blanks = Object.fromEntries(sides.map((side) => [side, blank(spec, result.behavior[side])]))
-          writeFileSync(join(out, file), await pair(browser, caption, images, blanks))
+          await writePair(browser, out, file, caption, images, blanks)
           result.pairs[state] = file
         }
         if (result.styles.shadcn && result.styles.remixcn) {

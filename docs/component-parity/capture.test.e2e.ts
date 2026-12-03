@@ -7,7 +7,7 @@ import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { Browser, Page } from 'playwright'
 
-import { capture } from './capture.ts'
+import { capture, writePair } from './capture.ts'
 import type { ComponentSpec } from './specs.ts'
 
 type Side = 'shadcn' | 'remixcn'
@@ -328,6 +328,92 @@ describe('the component parity capture', () => {
 
       await page.goto(new URL('/shadcn/widget', server.baseUrl).href)
       assert.equal(await page.title(), 'Widget')
+    },
+  )
+
+  it(
+    'rejects a pair whose screenshot Chromium can’t read, names it and its side, and closes its context',
+    { timeout: 60_000 },
+    async (t) => {
+      let server = await serveFixture()
+      let page = await t.serve(server)
+      let browser = page.context().browser() as Browser
+      if (browser.browserType().name() !== 'chromium') return
+      await page.goto(new URL('/shadcn/widget', server.baseUrl).href)
+      let before = browser.contexts().length
+
+      let png = await page.locator('.preview').nth(1).screenshot()
+      // Chromium draws a PNG cut after its header as far as it goes, so this one ends inside the header's size.
+      let truncated = png.subarray(0, 20)
+      let blanks = { shadcn: ['no preview'], remixcn: ['no preview'] }
+      let fresh = () => {
+        let out = mkdtempSync(join(tmpdir(), 'parity-pair-'))
+        t.after(() => rmSync(out, { recursive: true, force: true }))
+        mkdirSync(join(out, 'pairs'))
+        return out
+      }
+      // Bounds each call, so a pair that never settles fails here instead of holding the lane.
+      let settled = <T>(promise: Promise<T>) =>
+        Promise.race([
+          promise,
+          new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error('the pair didn’t settle within 10 seconds')), 10_000).unref(),
+          ),
+        ])
+
+      for (let [side, name, shots] of [
+        ['shadcn', 'shadcn', { shadcn: truncated, remixcn: png }],
+        ['remixcn', 'RemixCN', { shadcn: png, remixcn: truncated }],
+      ] as const) {
+        let out = fresh()
+        let file = `pairs/basic-desktop-light-rest-${side}.webp`
+        await assert.rejects(() => settled(writePair(browser, out, file, 'Widget · Basic', shots, blanks)), {
+          message: `Chromium can't read the ${name} screenshot for ${file}, so the pair wasn't written`,
+        })
+        assert.ok(!existsSync(join(out, file)), `a failed ${side} pair left ${file}`)
+        assert.equal(browser.contexts().length, before, `a failed ${side} pair left its context open`)
+        assert.equal(await page.title(), 'Widget')
+        assert.equal(await page.locator('h2').first().textContent(), 'Tooltip')
+      }
+
+      // A WebP Chromium decodes: its size and the color along the placeholder's top border, or null when it can't.
+      let read = (webp: Buffer, border: number) =>
+        page.evaluate(
+          async ({ source, border }) => {
+            let image = new Image()
+            image.src = source
+            try {
+              await image.decode()
+            } catch {
+              return null
+            }
+            let canvas = document.createElement('canvas')
+            canvas.width = image.width
+            canvas.height = image.height
+            let context = canvas.getContext('2d')!
+            context.drawImage(image, 0, 0)
+            let [red, green, blue] = context.getImageData(border + 160, 52, 1, 1).data
+            return { width: image.width, height: image.height, border: [red, green, blue] }
+          },
+          { source: `data:image/webp;base64,${webp.toString('base64')}`, border },
+        )
+      let width = png.readUInt32BE(16)
+      let height = png.readUInt32BE(20)
+
+      let out = fresh()
+      await settled(writePair(browser, out, 'pairs/both.webp', 'Widget · Basic', { shadcn: png, remixcn: png }, blanks))
+      let both = await read(readFileSync(join(out, 'pairs/both.webp')), width + 16)
+      assert.deepEqual(both && [both.width, both.height], [width * 2 + 16, height + 52])
+      assert.equal(browser.contexts().length, before, 'a written pair left its context open')
+
+      await settled(writePair(browser, out, 'pairs/one.webp', 'Widget · Gone', { shadcn: png }, blanks))
+      let one = await read(readFileSync(join(out, 'pairs/one.webp')), width + 16)
+      assert.deepEqual(one && [one.width, one.height], [width + 16 + 320, Math.max(height, 120) + 52])
+      assert.ok(
+        one!.border.every((channel) => channel > 110 && channel < 200),
+        `the placeholder's gray border is missing: ${one!.border}`,
+      )
+      assert.equal(browser.contexts().length, before, 'a pair with a placeholder left its context open')
     },
   )
 })
