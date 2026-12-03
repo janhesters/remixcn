@@ -7,6 +7,7 @@
 // Browser-safe: it imports only its own modules.
 import { formatOklch, oklchToRgba, paintedContrast, readOklch } from './color.ts'
 import type { Oklch, Rgba } from './color.ts'
+import { presetFontStack } from './preset-fonts.ts'
 import { palettes } from './preset-palettes.ts'
 import {
   encodePreset,
@@ -209,5 +210,98 @@ export function resolvePreset(config: PresetConfig): ResolvedPreset {
       },
     },
     adjustments,
+  }
+}
+
+/**
+ * The parts of a preset an install applies: the component family (the style
+ * and its icon library), the theme (colors, radius and menu) and the fonts,
+ * as shadcn's apply --only splits them.
+ */
+export const presetParts = ['style', 'theme', 'font'] as const
+export type PresetPart = (typeof presetParts)[number]
+
+/** The choices each part carries. */
+export const partFields = {
+  style: ['style', 'iconLibrary'],
+  theme: ['baseColor', 'theme', 'chartColor', 'radius', 'menuColor', 'menuAccent'],
+  font: ['font', 'fontHeading'],
+} as const satisfies Record<PresetPart, readonly (keyof PresetConfig)[]>
+
+/**
+ * The parts whose surface the menu choice paints: every menu and list that
+ * opens over the page, as upstream marks them with cn-menu-target.
+ */
+export const menuSurfaces = [
+  'dropdown-menu-content',
+  'dropdown-menu-sub-content',
+  'context-menu-content',
+  'context-menu-sub-content',
+  'menubar-content',
+  'menubar-sub-content',
+  'select-content',
+  'combobox-content',
+  'navigation-menu-content',
+]
+
+const menuSelector = `:is(${menuSurfaces.map((slot) => `[data-slot="${slot}"]`).join(', ')})`
+
+/**
+ * The stylesheet of a resolved preset, which the Create preview applies and
+ * remixcn installs as preset.css. Every color is `light-dark(light, dark)`,
+ * as the theme writes them, so the scheme picks it. The body font sets
+ * `--font-sans`, which the theme's text reads, as upstream's preview does,
+ * and `--font-heading` sets the headings in the base layer, under any
+ * component's own font. Each names the font's local face, then the system
+ * stack of its type, which shows while the face loads or where it lacks a
+ * glyph. An inverted menu takes the dark scheme, and a
+ * translucent one lets the page show through, blurred. `parts` limits it to
+ * the theme or the fonts; the style part has no CSS of its own.
+ */
+export function presetStyleSheet(resolved: ResolvedPreset, parts: readonly PresetPart[] = presetParts): string {
+  let theme = parts.includes('theme')
+  let font = parts.includes('font')
+  let { light, dark, shared } = resolved.tokens
+  let colors = Object.keys(light).map(
+    (token) => `  --${token}: light-dark(${light[token]}, ${dark[token] ?? light[token]});`,
+  )
+  let lines = [
+    ...(theme ? colors : []),
+    ...(theme && shared.radius ? [`  --radius: ${shared.radius};`] : []),
+    ...(font
+      ? [
+          `  --font-sans: ${presetFontStack(resolved.fonts.body.value)};`,
+          `  --font-heading: ${presetFontStack(resolved.fonts.heading.value)};`,
+        ]
+      : []),
+  ]
+  let rules = lines.length > 0 ? [`:root {\n${lines.join('\n')}\n}`] : []
+  if (font) rules.push(`@layer base {\n  :is(h1, h2, h3, h4, h5, h6) {\n    font-family: var(--font-heading);\n  }\n}`)
+  if (theme && resolved.menu.color === 'inverted') rules.push(`${menuSelector} {\n  color-scheme: dark;\n}`)
+  if (theme && resolved.menu.surface === 'translucent') {
+    rules.push(
+      `${menuSelector} {\n  background-color: color-mix(in oklab, var(--popover) 72%, transparent);\n  backdrop-filter: blur(24px) saturate(1.5);\n}`,
+    )
+  }
+  return `${rules.join('\n')}\n`
+}
+
+/** The modes Get Code offers an existing project: the full preset, or only its theme or fonts. */
+export const applyModes = ['full', 'theme', 'font'] as const
+export type ApplyMode = (typeof applyModes)[number]
+
+/**
+ * The remixcn commands that install a preset, without the package runner
+ * that starts them: `init` sets up a Remix 3 app in it, and `apply` brings
+ * an app remixcn set up to it, whole or only its theme or fonts.
+ */
+export function presetCommands(code: string): { init: string; apply: Record<ApplyMode, string> } {
+  return {
+    init: `init --preset ${code}`,
+    apply: {
+      full: `apply --preset ${code}`,
+      theme: `apply --preset ${code} --only theme`,
+      font: `apply --preset ${code} --only font`,
+    },
   }
 }

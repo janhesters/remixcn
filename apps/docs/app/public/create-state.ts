@@ -17,8 +17,6 @@ import {
   updatePreset,
 } from '../../../../packages/cli/src/preset.ts'
 import type { PresetConfig, PresetField, PresetFailure, PresetMenuColor } from '../../../../packages/cli/src/preset.ts'
-import { presetFontStack } from '../../../../packages/cli/src/preset-fonts.ts'
-import type { ResolvedPreset } from '../../../../packages/cli/src/preset-theme.ts'
 
 /** The canvas the editor opens without an item in its URL: the style sample. */
 export const defaultItem = 'sample'
@@ -331,55 +329,4 @@ export function readFrameMessage(
   return command ? { type: 'command', command } : undefined
 }
 
-/**
- * The parts whose surface the menu choice paints: every menu and list that
- * opens over the page, as upstream marks them with cn-menu-target.
- */
-export const menuSurfaces = [
-  'dropdown-menu-content',
-  'dropdown-menu-sub-content',
-  'context-menu-content',
-  'context-menu-sub-content',
-  'menubar-content',
-  'menubar-sub-content',
-  'select-content',
-  'combobox-content',
-  'navigation-menu-content',
-]
-
-const menuSelector = `:is(${menuSurfaces.map((slot) => `[data-slot="${slot}"]`).join(', ')})`
-
-/**
- * The preview frame's stylesheet for a resolved preset. Every color is
- * `light-dark(light, dark)`, as the theme writes them, so the frame's scheme
- * picks it. The body font sets `--font-sans`, which the theme's text reads,
- * as upstream's preview does, and `--font-heading` sets the headings in the
- * base layer, under any component's own font. Each names the font's local
- * face, which create-assets.css declares, then the system stack of its type,
- * which shows while the face loads or where it lacks a glyph. An
- * inverted menu takes the dark scheme, and a translucent one lets the page
- * show through, blurred.
- */
-export function presetStyleSheet(resolved: ResolvedPreset): string {
-  let { light, dark, shared } = resolved.tokens
-  let colors = Object.keys(light).map(
-    (token) => `  --${token}: light-dark(${light[token]}, ${dark[token] ?? light[token]});`,
-  )
-  let lines = [
-    ...colors,
-    ...(shared.radius ? [`  --radius: ${shared.radius};`] : []),
-    `  --font-sans: ${presetFontStack(resolved.fonts.body.value)};`,
-    `  --font-heading: ${presetFontStack(resolved.fonts.heading.value)};`,
-  ]
-  let rules = [
-    `:root {\n${lines.join('\n')}\n}`,
-    `@layer base {\n  :is(h1, h2, h3, h4, h5, h6) {\n    font-family: var(--font-heading);\n  }\n}`,
-  ]
-  if (resolved.menu.color === 'inverted') rules.push(`${menuSelector} {\n  color-scheme: dark;\n}`)
-  if (resolved.menu.surface === 'translucent') {
-    rules.push(
-      `${menuSelector} {\n  background-color: color-mix(in oklab, var(--popover) 72%, transparent);\n  backdrop-filter: blur(24px) saturate(1.5);\n}`,
-    )
-  }
-  return `${rules.join('\n')}\n`
-}
+export { menuSurfaces, presetStyleSheet } from '../../../../packages/cli/src/preset-theme.ts'

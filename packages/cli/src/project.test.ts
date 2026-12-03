@@ -6,6 +6,7 @@ import * as assert from 'remix/assert'
 import { afterEach, describe, it } from 'remix/test'
 
 import { CliError } from './errors.ts'
+import { defaultPreset, encodePreset } from './preset.ts'
 import {
   checkComponentsConfig,
   checkRemixProject,
@@ -208,7 +209,6 @@ describe('components.json', () => {
       ...config,
       registries: {
         acme: 'https://acme.example/r/{name}.json',
-        '@styled': 'https://acme.example/r/{style}/{name}.json',
         '@auth': { url: 'https://acme.example/r/{name}.json', headers: { authorization: 'Bearer ${TOKEN}' } },
         '@plain': 'http://acme.example/r/{name}.json',
         '@flat': 'https://acme.example/r/button.json',
@@ -217,11 +217,31 @@ describe('components.json', () => {
 
     assert.deepEqual(problems, [
       'registries: "acme" must start with @, such as @acme',
-      'registries.@styled: {style} is not supported; RemixCN registries have one style',
       'registries.@auth: remixcn supports a URL template only, without headers, params or environment variables',
       'registries.@plain: http://acme.example/r/{name}.json: registries load over HTTPS. Plain HTTP works only for localhost, 127.0.0.1 and [::1]',
       'registries.@flat: the URL needs a {name} placeholder',
     ])
+  })
+
+  it('fills in {style} with the preset style the app keeps, and refuses it without one', () => {
+    let registries = { '@remixcn': 'https://mirror.example/r/styles/{style}/{name}.json' }
+    let styled = {
+      ...config,
+      registries,
+      preset: { code: encodePreset({ ...defaultPreset, style: 'vega' }), parts: ['style', 'theme', 'font'] },
+    }
+
+    assert.deepEqual(checkComponentsConfig(styled), [])
+    assert.deepEqual(registriesOf(styled), { '@remixcn': 'https://mirror.example/r/styles/vega/{name}.json' })
+
+    for (let settings of [
+      { ...config, registries },
+      { ...styled, preset: { ...styled.preset, parts: ['theme'] } },
+    ]) {
+      let refused = failure(() => registriesOf(settings))
+      assert.equal(refused.code, 'PROJECT')
+      assert.match(refused.message, /names \{style\}, but the app has no preset style/)
+    }
   })
 
   it('resolves the install directories and refuses one outside the app', () => {

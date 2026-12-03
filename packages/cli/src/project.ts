@@ -7,6 +7,7 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { CliError } from './errors.ts'
 import { homepage, previousHomepages } from './homepage.ts'
 import { checkRegistryUrl } from './network.ts'
+import { checkStoredPreset, storedStyle } from './preset-install.ts'
 
 export const supportedRemix = '3.3.0'
 export const configVersion = 1
@@ -321,10 +322,7 @@ function checkRegistries(registries: unknown): string[] {
         `registries.${namespace}: remixcn supports a URL template only, without headers, params or environment variables`,
       ]
     }
-    if (template.includes('{style}'))
-      return [`registries.${namespace}: {style} is not supported; RemixCN registries have one style`]
-
-    let problem = checkRegistryUrl(template.replaceAll('{name}', 'name'))
+    let problem = checkRegistryUrl(template.replaceAll('{name}', 'name').replaceAll('{style}', 'style'))
     if (problem) return [`registries.${namespace}: ${problem.replaceAll('/name.json', '/{name}.json')}`]
     if (!template.includes('{name}')) return [`registries.${namespace}: the URL needs a {name} placeholder`]
     return []
@@ -353,13 +351,32 @@ export function checkComponentsConfig(config: ComponentsConfig): string[] {
     problems.push('components.json needs aliases.ui, aliases.lib and aliases.components. Run remixcn init.')
   }
 
-  return [...problems, ...checkRegistries(config.registries)]
+  return [...problems, ...checkRegistries(config.registries), ...checkStoredPreset(config.preset)]
 }
 
-/** The registries an app can address: @remixcn, then the ones components.json adds or overrides. */
+/**
+ * The registries an app can address: @remixcn, then the ones components.json
+ * adds or overrides, each {style} filled in with its preset's style.
+ */
 export function registriesOf(config: ComponentsConfig | undefined): Record<string, string> {
   let problems = checkRegistries(config?.registries)
   if (problems.length > 0) throw new CliError('PROJECT', 'components.json has registries remixcn cannot use:', problems)
 
-  return { [defaultNamespace]: defaultRegistryUrl, ...(config?.registries as Record<string, string> | undefined) }
+  let registries = {
+    [defaultNamespace]: defaultRegistryUrl,
+    ...(config?.registries as Record<string, string> | undefined),
+  }
+  let style = storedStyle(config)
+  return Object.fromEntries(
+    Object.entries(registries).map(([namespace, template]) => {
+      if (!template.includes('{style}')) return [namespace, template]
+      if (style === undefined) {
+        throw new CliError(
+          'PROJECT',
+          `registries.${namespace} in components.json names {style}, but the app has no preset style. Run remixcn apply --preset <code> to choose one.`,
+        )
+      }
+      return [namespace, template.replaceAll('{style}', style)]
+    }),
+  )
 }
