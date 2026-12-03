@@ -1,0 +1,948 @@
+{
+ "urls": {
+  "shadcn": "https://ui.shadcn.com/docs/components/base/pagination",
+  "remixcn": "https://remixcn.com/docs/components/pagination/"
+ },
+ "desktop": {
+  "lead": {
+   "pairs": {
+    "hover": "interaction-pairs/lead-desktop-hover.webp",
+    "focus": "interaction-pairs/lead-desktop-focus.webp"
+   },
+   "shadcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "Go to previous page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "1",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "2",
+       "href": "#",
+       "current": "page",
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "3",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "Go to next page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(0, 0, 0)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"Go to previous page\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "none",
+      "outline-offset": "1px",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "urlBefore": "https://ui.shadcn.com/docs/components/base/pagination",
+     "urlAfter": "https://ui.shadcn.com/docs/components/base/pagination#",
+     "sameDocument": true,
+     "notice": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "Go to previous page",
+       "href": "?page=1",
+       "current": null,
+       "disabled": null,
+       "text": "block"
+      },
+      {
+       "name": "1",
+       "href": "?page=1",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "2",
+       "href": "?page=2",
+       "current": "page",
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "3",
+       "href": "?page=3",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "Go to next page",
+       "href": "?page=3",
+       "current": null,
+       "disabled": null,
+       "text": "block"
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(10, 10, 10)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"Go to previous page\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px",
+      "box-shadow": "none"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "urlBefore": "https://remixcn.com/docs/components/pagination/",
+     "urlAfter": "https://remixcn.com/docs/components/pagination/",
+     "sameDocument": true,
+     "notice": "The example's link stayed on this page. It goes to ?page=2."
+    }
+   ]
+  },
+  "simple": {
+   "pairs": {
+    "hover": "interaction-pairs/simple-desktop-hover.webp",
+    "focus": "interaction-pairs/simple-desktop-focus.webp"
+   },
+   "shadcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "1",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "2",
+       "href": "#",
+       "current": "page",
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "3",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "4",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "5",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(0, 0, 0)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"1\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "none",
+      "outline-offset": "1px",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "urlBefore": "https://ui.shadcn.com/docs/components/base/pagination",
+     "urlAfter": "https://ui.shadcn.com/docs/components/base/pagination#",
+     "sameDocument": true,
+     "notice": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "1",
+       "href": "?page=1",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "2",
+       "href": "?page=2",
+       "current": "page",
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "3",
+       "href": "?page=3",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "4",
+       "href": "?page=4",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "5",
+       "href": "?page=5",
+       "current": null,
+       "disabled": null,
+       "text": null
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(10, 10, 10)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"1\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px",
+      "box-shadow": "none"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "urlBefore": "https://remixcn.com/docs/components/pagination/",
+     "urlAfter": "https://remixcn.com/docs/components/pagination/",
+     "sameDocument": true,
+     "notice": "The example's link stayed on this page. It goes to ?page=2."
+    }
+   ]
+  },
+  "icons-only": {
+   "pairs": {
+    "hover": "interaction-pairs/icons-only-desktop-hover.webp",
+    "focus": "interaction-pairs/icons-only-desktop-focus.webp"
+   },
+   "shadcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "Go to previous page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "Go to next page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(0, 0, 0)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"Go to previous page\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "none",
+      "outline-offset": "1px",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "skipped": "no link marks the current page"
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "Go to previous page",
+       "href": null,
+       "current": null,
+       "disabled": "true",
+       "text": "block"
+      },
+      {
+       "name": "Go to next page",
+       "href": "?page=2",
+       "current": null,
+       "disabled": null,
+       "text": "block"
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(10, 10, 10)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"Go to next page\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px",
+      "box-shadow": "none"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "skipped": "no link marks the current page"
+    }
+   ]
+  },
+  "rtl": {
+   "pairs": {
+    "hover": "interaction-pairs/rtl-desktop-hover.webp",
+    "focus": "interaction-pairs/rtl-desktop-focus.webp"
+   },
+   "shadcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "Go to previous page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "١",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "٢",
+       "href": "#",
+       "current": "page",
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "٣",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "Go to next page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(0, 0, 0)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"Go to previous page\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "none",
+      "outline-offset": "1px",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "urlBefore": "https://ui.shadcn.com/docs/components/base/pagination",
+     "urlAfter": "https://ui.shadcn.com/docs/components/base/pagination#",
+     "sameDocument": true,
+     "notice": ""
+    }
+   ],
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  }
+ },
+ "mobile": {
+  "lead": {
+   "pairs": {
+    "hover": "interaction-pairs/lead-mobile-hover.webp",
+    "focus": "interaction-pairs/lead-mobile-focus.webp"
+   },
+   "shadcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "Go to previous page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "1",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "2",
+       "href": "#",
+       "current": "page",
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "3",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "Go to next page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(0, 0, 0)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"Go to previous page\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "none",
+      "outline-offset": "1px",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "urlBefore": "https://ui.shadcn.com/docs/components/base/pagination",
+     "urlAfter": "https://ui.shadcn.com/docs/components/base/pagination#",
+     "sameDocument": true,
+     "notice": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "Go to previous page",
+       "href": "?page=1",
+       "current": null,
+       "disabled": null,
+       "text": "block"
+      },
+      {
+       "name": "1",
+       "href": "?page=1",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "2",
+       "href": "?page=2",
+       "current": "page",
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "3",
+       "href": "?page=3",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "Go to next page",
+       "href": "?page=3",
+       "current": null,
+       "disabled": null,
+       "text": "block"
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(10, 10, 10)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"Go to previous page\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px",
+      "box-shadow": "none"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "urlBefore": "https://remixcn.com/docs/components/pagination/",
+     "urlAfter": "https://remixcn.com/docs/components/pagination/",
+     "sameDocument": true,
+     "notice": "The example's link stayed on this page. It goes to ?page=2."
+    }
+   ]
+  },
+  "simple": {
+   "pairs": {
+    "hover": "interaction-pairs/simple-mobile-hover.webp",
+    "focus": "interaction-pairs/simple-mobile-focus.webp"
+   },
+   "shadcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "1",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "2",
+       "href": "#",
+       "current": "page",
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "3",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "4",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "5",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(0, 0, 0)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"1\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "none",
+      "outline-offset": "1px",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "urlBefore": "https://ui.shadcn.com/docs/components/base/pagination",
+     "urlAfter": "https://ui.shadcn.com/docs/components/base/pagination#",
+     "sameDocument": true,
+     "notice": ""
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "1",
+       "href": "?page=1",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "2",
+       "href": "?page=2",
+       "current": "page",
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "3",
+       "href": "?page=3",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "4",
+       "href": "?page=4",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "5",
+       "href": "?page=5",
+       "current": null,
+       "disabled": null,
+       "text": null
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(10, 10, 10)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"1\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px",
+      "box-shadow": "none"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "urlBefore": "https://remixcn.com/docs/components/pagination/",
+     "urlAfter": "https://remixcn.com/docs/components/pagination/",
+     "sameDocument": true,
+     "notice": "The example's link stayed on this page. It goes to ?page=2."
+    }
+   ]
+  },
+  "icons-only": {
+   "pairs": {
+    "hover": "interaction-pairs/icons-only-mobile-hover.webp",
+    "focus": "interaction-pairs/icons-only-mobile-focus.webp"
+   },
+   "shadcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "Go to previous page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "Go to next page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(0, 0, 0)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"Go to previous page\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "none",
+      "outline-offset": "1px",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "skipped": "no link marks the current page"
+    }
+   ],
+   "remixcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "Go to previous page",
+       "href": null,
+       "current": null,
+       "disabled": "true",
+       "text": "block"
+      },
+      {
+       "name": "Go to next page",
+       "href": "?page=2",
+       "current": null,
+       "disabled": null,
+       "text": "block"
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(10, 10, 10)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"Go to next page\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "rgb(115, 115, 115) solid 2px",
+      "outline-offset": "2px",
+      "box-shadow": "none"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "skipped": "no link marks the current page"
+    }
+   ]
+  },
+  "rtl": {
+   "pairs": {
+    "hover": "interaction-pairs/rtl-mobile-hover.webp",
+    "focus": "interaction-pairs/rtl-mobile-focus.webp"
+   },
+   "shadcn": [
+    {
+     "step": "links",
+     "links": [
+      {
+       "name": "Go to previous page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "١",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "٢",
+       "href": "#",
+       "current": "page",
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "٣",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      },
+      {
+       "name": "Go to next page",
+       "href": "#",
+       "current": null,
+       "disabled": null,
+       "text": null
+      }
+     ]
+    },
+    {
+     "step": "hover a page link",
+     "rest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)"
+     },
+     "hover": {
+      "background": "rgb(245, 245, 245)",
+      "color": "rgb(0, 0, 0)"
+     }
+    },
+    {
+     "step": "Tab into the pagination",
+     "label": "a[pagination-link] \"Go to previous page\"",
+     "focusVisible": true,
+     "ring": {
+      "outline": "none",
+      "outline-offset": "1px",
+      "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(161, 161, 161, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+     }
+    },
+    {
+     "step": "Enter on the current page link",
+     "urlBefore": "https://ui.shadcn.com/docs/components/base/pagination",
+     "urlAfter": "https://ui.shadcn.com/docs/components/base/pagination#",
+     "sameDocument": true,
+     "notice": ""
+    }
+   ],
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   }
+  }
+ }
+}
