@@ -46,7 +46,16 @@ export function Kbd(handle: Handle<Props<'kbd'>>) {
   }
 }
 
-const kbdGroupRule = css({ display: 'inline-flex', alignItems: 'center', gap: space(1) })
+// A kbd takes the browser's monospace font at a smaller size. As Tailwind's reset
+// does for shadcn, the group takes the theme's mono font at the text's size, so a
+// separator such as + between its keys keeps the size of the sentence.
+const kbdGroupRule = css({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: space(1),
+  fontFamily: 'var(--font-mono)',
+  fontSize: '1em',
+})
 
 /**
  * Groups the keys of a combination, such as Ctrl + B, in an outer kbd: HTML

@@ -21,7 +21,7 @@ import { Kbd, KbdGroup } from '#remixcn/ui/kbd.tsx'
 ## API
 
 - `Kbd` renders a `<kbd>` for one key. It passes pointer presses through to the control around it.
-- `KbdGroup` renders an outer `<kbd>` for a combination, as HTML marks one up.
+- `KbdGroup` renders an outer `<kbd>` for a combination, as HTML marks one up. It takes the theme's mono font at the size of the text around it, so a `+` between its keys keeps the sentence's size.
 
 Both take every native prop and `mix`, and render `data-slot="kbd"` or `"kbd-group"`. Inside a later Tooltip (`data-slot="tooltip-content"`), a key takes the tooltip's colors.
 
