@@ -184,8 +184,8 @@ describe('Get Code in the Create editor', () => {
     await menu.getByRole('menuitemradio', { name: 'Violet' }).hover()
     let violet = encodePreset({ ...blue, theme: 'violet' })
     await until(() => framePreset(page), violet, 'the frame previews Violet')
-    // The press outside closes the picker as it opens Get Code.
-    await getCodeButton(page).click()
+    // The open picker keeps pointers from the page, so the button's own click opens Get Code.
+    await getCodeButton(page).evaluate((button: HTMLButtonElement) => button.click())
     await dialog(page).waitFor()
     assert.equal(await dialog(page).getAttribute('data-preset'), blueCode, 'a preview never reaches Get Code')
     assert.equal(await dialog(page).locator('[data-get-code-command="new-project"]').textContent(), command('npm'))

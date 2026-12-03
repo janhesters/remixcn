@@ -126,6 +126,51 @@ const styles = {
   }),
 }
 
+/**
+ * The apply modes as choice cards, as Field's example draws them. The group
+ * holds its own value, as Radio Group's controlled example does, and tells
+ * the dialog. The panel mounts it again with the current mode.
+ */
+function ApplyModes(handle: Handle<{ initial: ApplyMode; onChange: (mode: ApplyMode) => void }>) {
+  let value = handle.props.initial
+  return () => (
+    <RadioGroup
+      value={value}
+      aria-label="Apply"
+      mix={on('change', (event) => {
+        // A radio's change means it was chosen. Its checked state reads the group's value again by now.
+        let target = event.target
+        if (!(target instanceof HTMLInputElement)) return
+        let next = applyModes.find((option) => option.value === target.value)?.value
+        if (!next) return
+        value = next
+        void handle.update()
+        handle.props.onChange(next)
+      })}
+    >
+      {applyModes.map((option) => {
+        let id = `get-code-apply-${option.value}`
+        return (
+          <FieldLabel key={option.value} for={id}>
+            <Field orientation="horizontal">
+              <RadioGroupItem
+                value={option.value}
+                id={id}
+                aria-labelledby={`${id}-title`}
+                aria-describedby={`${id}-hint`}
+              />
+              <FieldContent>
+                <FieldTitle id={`${id}-title`}>{option.title}</FieldTitle>
+                <FieldDescription id={`${id}-hint`}>{option.description}</FieldDescription>
+              </FieldContent>
+            </Field>
+          </FieldLabel>
+        )
+      })}
+    </RadioGroup>
+  )
+}
+
 export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
   let tab: GetCodeTab = 'new-project'
   let manager: PackageManager = 'npm'
@@ -335,28 +380,7 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
               <FieldSet>
                 <FieldLegend variant="label">Apply Preset</FieldLegend>
                 <FieldDescription>Pick which parts of the preset to apply.</FieldDescription>
-                <RadioGroup
-                  value={mode}
-                  aria-label="Apply"
-                  mix={on('change', (event) => {
-                    let target = event.target
-                    if (!(target instanceof HTMLInputElement) || !target.checked) return
-                    let next = applyModes.find((option) => option.value === target.value)?.value
-                    if (next) change(() => (mode = next))
-                  })}
-                >
-                  {applyModes.map((option) => (
-                    <FieldLabel key={option.value} for={`get-code-apply-${option.value}`}>
-                      <Field orientation="horizontal">
-                        <RadioGroupItem value={option.value} id={`get-code-apply-${option.value}`} />
-                        <FieldContent>
-                          <FieldTitle>{option.title}</FieldTitle>
-                          <FieldDescription>{option.description}</FieldDescription>
-                        </FieldContent>
-                      </Field>
-                    </FieldLabel>
-                  ))}
-                </RadioGroup>
+                <ApplyModes initial={mode} onChange={(next) => change(() => (mode = next))} />
               </FieldSet>
               {setupNote}
               <FieldDescription>Then run this in your app's folder:</FieldDescription>
