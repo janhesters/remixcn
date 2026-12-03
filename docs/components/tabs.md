@@ -95,21 +95,23 @@ Like Base UI, uncontrolled tabs move to the first enabled tab when the selected 
 | `Tabs.Indicator` | Not ported | shadcn doesn't use it. The line variant draws its line on each tab |
 | `data-activation-direction` | Not rendered | |
 | `data-active`, `data-disabled`, `data-orientation`, `data-hidden` | Same | |
-| Tabs classes in `style-vega.css` | Same measures | The list's `h-9` and `p-[3px]`, the tab's `px-2 py-1`, `text-sm font-medium`, `text-foreground/60` and the selected tab's background, border and shadow |
+| Tabs classes in `style-nova.css` | Same measures | The list's `h-8` and `p-[3px]`, the tab's `px-1.5 py-0.5`, `text-sm font-medium`, `text-foreground/60` and the selected tab's background, border and shadow (#248) |
+| The tab's `h-[calc(100%-1px)]` | The tab takes its content's height | The list keeps a minimum height so labels can wrap, so a tab is 26px tall, 1px more than shadcn's |
 | `whitespace-nowrap` | Labels wrap only when a tab can't fit | So a narrow screen never scrolls sideways |
 | `focus-visible:ring-[3px]` | The theme's 2px outline in `--ring` | Stays visible in forced colors |
 | `TabsContent` `outline-none` | The theme's focus ring | A focused panel shows where focus is |
 | The line `::after` drawn with a background | Drawn with a border | Forced colors keep borders. There, every selected tab shows the line |
-| Docs: Basic, Line, Variants Alignment, Disabled, With Icons, Icon Only, Multiple, With Content, Line With Content, Line Disabled, Vertical, With Input and Button | `TabsBasic`, `TabsLine`, `TabsVariantsAlignment`, `TabsDisabled`, `TabsWithIcons`, `TabsIconOnly`, `TabsMultiple`, `TabsWithContent`, `TabsLineWithContent`, `TabsVertical`, `TabsWithInputAndButton` | `TabsDisabled` shows both of shadcn's disabled examples |
-| Docs: With Dropdown | Waits for Dropdown Menu (#16) | |
+| Docs: the lead preview, Line, Vertical, Disabled, Icons, RTL (#248) | `TabsDemo`, `TabsLine`, `TabsVertical`, `TabsDisabled`, `TabsWithIcons`, `TabsRtl` | The same tabs, text and cards as shadcn's Base UI examples, in its order |
+| — | `TabsIconOnly` | Icon-only tabs, each with a name |
 | — | `TabsAutomatic` | `activateOnFocus` |
-| Docs: RTL | The fixture's Direction section | |
+| Earlier links to the examples #248 removed | `#example-basic`, `#example-multiple`, `#example-with-content` and `#example-with-input-and-button` land on `TabsDemo`, `#example-variants-alignment` and `#example-line-with-content` on `TabsLine` | A published link still reaches the closest example, also without JavaScript |
 
 ### Where it looks different from shadcn
 
 - **Long labels wrap**, and a list wraps its tabs, when they can't fit. Normal tabs look the same as shadcn's.
 - **A narrow vertical Tabs** puts its panel below the tab column when the panel would have less than 10rem beside it.
 - **Icon-only tabs have names.** shadcn's Icon Only example leaves them unnamed.
+- **A vertical list moves with the Up and Down arrows**, and says so with `aria-orientation="vertical"`. Base UI marks shadcn's vertical list horizontal, so there Left and Right move and Up and Down don't.
 - **A focused panel shows the focus ring.** shadcn removes it.
 - **In forced colors**, the selected tab shows the line under it in both variants.
 

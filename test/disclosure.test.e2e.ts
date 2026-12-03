@@ -138,16 +138,16 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     let { page } = await open(t)
     let tree = example(page, 'File tree')
 
-    await tree.getByRole('button', { name: 'invoices' }).focus()
+    await tree.getByRole('button', { name: 'components' }).focus()
     await page.keyboard.press('Enter')
     await page.keyboard.press('Tab')
-    assert.equal(await focusedText(page), 'templates')
+    assert.equal(await focusedText(page), 'ui')
     await page.keyboard.press(' ')
-    await tree.getByRole('link', { name: 'credit-note.tsx' }).waitFor()
-    assert.deepEqual(await expanded(page, 'File tree'), ['invoices', 'templates'])
+    await tree.getByRole('link', { name: 'dialog.tsx' }).waitFor()
+    assert.deepEqual(await expanded(page, 'File tree'), ['components', 'ui'])
 
-    await tree.getByRole('button', { name: 'invoices' }).click()
-    await tree.getByRole('link', { name: 'credit-note.tsx' }).waitFor({ state: 'detached' })
+    await tree.getByRole('button', { name: 'components' }).click()
+    await tree.getByRole('link', { name: 'dialog.tsx' }).waitFor({ state: 'detached' })
     assert.deepEqual(await expanded(page, 'File tree'), [])
   })
 
@@ -164,25 +164,25 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
 
   it('move between tabs with the arrows, select with Enter or Space, and enter the list at the selected tab', async (t) => {
     let { page } = await open(t)
-    let tabs = example(page, 'With content')
-    let account = tabs.getByRole('tab', { name: 'Account' })
+    let tabs = example(page, 'Tabs demo')
+    let overview = tabs.getByRole('tab', { name: 'Overview' })
 
-    await account.focus()
+    await overview.focus()
     await page.keyboard.press('ArrowRight')
-    assert.equal(await focusedText(page), 'Password')
-    assert.equal(await account.getAttribute('aria-selected'), 'true')
+    assert.equal(await focusedText(page), 'Analytics')
+    assert.equal(await overview.getAttribute('aria-selected'), 'true')
     await page.keyboard.press('Enter')
-    await tabs.getByRole('tabpanel', { name: 'Password' }).waitFor()
+    await tabs.getByRole('tabpanel', { name: 'Analytics' }).waitFor()
 
     await page.keyboard.press('ArrowRight')
     await page.keyboard.press(' ')
-    await tabs.getByRole('tabpanel', { name: 'Alerts' }).waitFor()
+    await tabs.getByRole('tabpanel', { name: 'Reports' }).waitFor()
 
     await page.keyboard.press('ArrowLeft')
     await page.keyboard.press('Tab')
-    assert.equal(await focusedText(page), 'Choose which payment alerts you get, and where.')
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('role')), 'tabpanel')
     await page.keyboard.press('Shift+Tab')
-    assert.equal(await focusedText(page), 'Alerts')
+    assert.equal(await focusedText(page), 'Reports')
   })
 
   it('select tabs as the arrows reach them in automatic mode, and use up and down in a vertical list', async (t) => {
@@ -207,10 +207,10 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     let { page } = await open(t)
     let rtl = page.locator('[aria-labelledby="direction"]')
 
-    await rtl.getByRole('tab', { name: 'Account' }).first().focus()
+    await rtl.getByRole('tab', { name: 'نظرة عامة' }).focus()
     await page.keyboard.press('ArrowLeft')
 
-    assert.equal(await focusedText(page), 'Password')
+    assert.equal(await focusedText(page), 'التحليلات')
   })
 
   it('render the first state without JavaScript, and keep it when they hydrate', async (t) => {
@@ -220,7 +220,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     assert.deepEqual(await states(staticPage), await states(page))
     assert.deepEqual(await expanded(staticPage, 'Rich content'), ['Which plans are there?'])
     await example(staticPage, 'Rich content').getByText('Yearly billing').waitFor()
-    await example(staticPage, 'With content').getByRole('tabpanel', { name: 'Account' }).waitFor()
+    await example(staticPage, 'Tabs demo').getByRole('tabpanel', { name: 'Overview' }).waitFor()
     assert.equal(
       await example(staticPage, 'Recovery keys').locator('[data-slot="collapsible-content"]').isHidden(),
       true,
@@ -241,7 +241,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
   it('pair every trigger and tab with its panel through ids, after hydration too', async (t) => {
     let { page } = await open(t)
     await example(page, 'Basic').getByRole('button', { name: 'When is an invoice due?' }).click()
-    await example(page, 'With content').getByRole('tab', { name: 'Password' }).click()
+    await example(page, 'Tabs demo').getByRole('tab', { name: 'Analytics' }).click()
 
     let problems = await page.evaluate(() => {
       let found: string[] = []
@@ -262,7 +262,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     })
     assert.deepEqual(problems, [])
     assert.ok(
-      await example(page, 'With content').getByRole('tab', { name: 'Password' }).getAttribute('aria-controls'),
+      await example(page, 'Tabs demo').getByRole('tab', { name: 'Analytics' }).getAttribute('aria-controls'),
       'the selected tab names its panel once the panel is there',
     )
   })
@@ -292,7 +292,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
   it("pass axe's WCAG 2.2 A and AA rules in both color schemes, with panels open", async (t) => {
     let { page } = await open(t)
     await example(page, 'Basic').getByRole('button', { name: 'When is an invoice due?' }).click()
-    await example(page, 'File tree').getByRole('button', { name: 'invoices' }).click()
+    await example(page, 'File tree').getByRole('button', { name: 'components' }).click()
     await example(page, 'Recovery keys').getByRole('button', { name: 'Recovery keys' }).click()
 
     for (let colorScheme of ['light', 'dark'] as const) {
@@ -325,7 +325,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
         .evaluate((e) => [getComputedStyle(e).outlineStyle, getComputedStyle(e).outlineWidth])
     let parts = [
       '[data-example="Basic"] [data-slot="accordion-trigger"]',
-      '[data-example="Line with content"] [role="tab"]',
+      '[data-example="Line"] [role="tab"]',
       '[data-example="Pagination basic"] [data-slot="pagination-link"]',
     ]
 
@@ -341,11 +341,11 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
 
     // Forced colors drop the selected tab's background, so its line shows instead.
     let line = (name: string) =>
-      example(page, 'With content')
+      example(page, 'Tabs demo')
         .getByRole('tab', { name })
         .evaluate((e) => getComputedStyle(e, '::after').opacity)
     if (await page.evaluate(() => matchMedia('(forced-colors: active)').matches)) {
-      assert.deepEqual([await line('Account'), await line('Password')], ['1', '0'])
+      assert.deepEqual([await line('Overview'), await line('Analytics')], ['1', '0'])
     }
   })
 
@@ -405,7 +405,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
   it('reflow to a 320px wide viewport without scrolling sideways, also with text at 200%', async (t) => {
     let { page } = await open(t)
     await page.setViewportSize({ width: 320, height: 640 })
-    await example(page, 'File tree').getByRole('button', { name: 'invoices' }).click()
+    await example(page, 'File tree').getByRole('button', { name: 'components' }).click()
 
     for (let fontSize of ['', '32px']) {
       for (let colorScheme of ['light', 'dark'] as const) {

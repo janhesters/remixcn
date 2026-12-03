@@ -127,6 +127,8 @@ const styles = {
     gap: space(3),
     scrollMarginBlockStart: space(20),
   }),
+  // An earlier id takes no grid row, so it adds no gap, and lands where the example starts.
+  earlierAnchor: css({ position: 'absolute', scrollMarginBlockStart: space(20) }),
   description: css(description),
   // A rounded panel about 290px tall, as Base UI's docs show their demos,
   // with the example in its middle. A taller example makes it grow. An example
@@ -813,6 +815,8 @@ export interface ExampleProps {
    * lead is its only example, so a link to the page's Examples lands on it.
    */
   anchor?: string
+  /** Earlier ids that land on the example, such as one a removed example had. */
+  anchors?: string[]
   children?: RemixNode
 }
 
@@ -1041,6 +1045,7 @@ export function Example(handle: Handle<ExampleProps>) {
       alignStart = false,
       width,
       anchor,
+      anchors = [],
       children,
     } = handle.props
 
@@ -1052,6 +1057,9 @@ export function Example(handle: Handle<ExampleProps>) {
         data-docs-lead={lead ? '' : undefined}
         mix={styles.example}
       >
+        {anchors.map((earlier) => (
+          <span key={earlier} id={earlier} data-docs-anchor="" mix={styles.earlierAnchor} />
+        ))}
         {lead ? (
           <h2 id={id} mix={styles.leadHeading}>
             {title}

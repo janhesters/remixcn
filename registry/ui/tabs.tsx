@@ -236,7 +236,7 @@ const listStyles = css({
   padding: '3px',
   borderRadius: 'var(--radius-lg)',
   color: 'var(--muted-foreground)',
-  '&[data-orientation="horizontal"]': { minHeight: space(9) },
+  '&[data-orientation="horizontal"]': { minHeight: space(8) },
   // A column keeps its labels whole beside the panel, unless it's wider than the tabs.
   '&[data-orientation="vertical"]': {
     flexDirection: 'column',
@@ -304,10 +304,9 @@ const triggerBase: Styles = {
   justifyContent: 'center',
   gap: space(1.5),
   minWidth: 0,
-  minHeight: space(7.25),
   margin: 0,
-  paddingBlock: space(1),
-  paddingInline: space(2),
+  paddingBlock: space(0.5),
+  paddingInline: space(1.5),
   border: '1px solid transparent',
   borderRadius: 'var(--radius-md)',
   backgroundColor: 'transparent',
@@ -322,8 +321,8 @@ const triggerBase: Styles = {
   cursor: 'pointer',
   '&:hover:not(:disabled)': { color: 'var(--foreground)' },
   '& svg': { flexShrink: 0, pointerEvents: 'none', width: '1rem', height: '1rem' },
-  '&:has([data-icon="inline-start"])': { paddingInlineStart: space(1.5) },
-  '&:has([data-icon="inline-end"])': { paddingInlineEnd: space(1.5) },
+  '&:has([data-icon="inline-start"])': { paddingInlineStart: space(1) },
+  '&:has([data-icon="inline-end"])': { paddingInlineEnd: space(1) },
   '&[data-orientation="vertical"]': { width: '100%', justifyContent: 'flex-start', textAlign: 'start' },
   [selected]: {
     color: 'var(--foreground)',

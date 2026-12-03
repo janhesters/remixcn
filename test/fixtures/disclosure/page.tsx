@@ -16,28 +16,28 @@ import {
   AccordionWithDisabled,
 } from '../../../registry/examples/accordion-example.tsx'
 import {
+  CollapsibleBasic,
+  CollapsibleDemo,
   CollapsibleFileTree,
   CollapsibleRecoveryKeys,
+  CollapsibleRtl,
   CollapsibleSettings,
 } from '../../../registry/examples/collapsible-example.tsx'
 import {
   PaginationBasic,
+  PaginationRtl,
   PaginationSimple,
   PaginationWithRows,
 } from '../../../registry/examples/pagination-example.tsx'
 import {
   TabsAutomatic,
-  TabsBasic,
+  TabsDemo,
   TabsDisabled,
   TabsIconOnly,
   TabsLine,
-  TabsLineWithContent,
-  TabsMultiple,
-  TabsVariantsAlignment,
+  TabsRtl,
   TabsVertical,
-  TabsWithContent,
   TabsWithIcons,
-  TabsWithInputAndButton,
 } from '../../../registry/examples/tabs-example.tsx'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#remixcn/ui/accordion.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
@@ -187,7 +187,7 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
         <h3>{theme === 'light' ? 'Light' : 'Dark'}</h3>
         <AccordionWithDisabled />
         <CollapsibleRecoveryKeys />
-        <TabsWithContent />
+        <TabsDemo />
         <TabsLine />
         <PaginationBasic page={1} />
       </div>
@@ -269,6 +269,12 @@ export function DisclosureExamples(handle: Handle<{ stylesheets: string[]; scrip
 
         <Section id="collapsible" title="Collapsible" description="A button that shows and hides a panel.">
           <div mix={gridStyles}>
+            <Example title="Demo" description="An order whose details a square button shows.">
+              <CollapsibleDemo />
+            </Example>
+            <Example title="Collapsible basic" description="A full-width trigger on a muted background.">
+              <CollapsibleBasic />
+            </Example>
             <Example title="File tree" description="Nested folders under tabs.">
               <CollapsibleFileTree />
             </Example>
@@ -283,14 +289,14 @@ export function DisclosureExamples(handle: Handle<{ stylesheets: string[]; scrip
 
         <Section id="tabs" title="Tabs" description="One tab stop. The arrow keys move between tabs.">
           <div mix={gridStyles}>
-            <Example title="Tabs basic">
-              <TabsBasic />
+            <Example title="Tabs demo" description="Each tab shows its card." wide>
+              <TabsDemo />
             </Example>
             <Example title="Line">
               <TabsLine />
             </Example>
-            <Example title="Variants alignment">
-              <TabsVariantsAlignment />
+            <Example title="Vertical">
+              <TabsVertical />
             </Example>
             <Example title="Tabs disabled">
               <TabsDisabled />
@@ -301,23 +307,8 @@ export function DisclosureExamples(handle: Handle<{ stylesheets: string[]; scrip
             <Example title="Icon only">
               <TabsIconOnly />
             </Example>
-            <Example title="Tabs multiple">
-              <TabsMultiple />
-            </Example>
-            <Example title="With content">
-              <TabsWithContent />
-            </Example>
-            <Example title="Line with content">
-              <TabsLineWithContent />
-            </Example>
-            <Example title="Vertical">
-              <TabsVertical />
-            </Example>
             <Example title="Automatic" description="The arrow keys select as they move.">
               <TabsAutomatic />
-            </Example>
-            <Example title="With input and button" wide>
-              <TabsWithInputAndButton />
             </Example>
           </div>
         </Section>
@@ -362,12 +353,16 @@ export function DisclosureExamples(handle: Handle<{ stylesheets: string[]; scrip
             <Example title="ملفات">
               <CollapsibleFileTree />
             </Example>
-            <Example title="تبويبات">
-              <TabsWithContent />
+            <Example title="طلب">
+              <CollapsibleRtl />
+            </Example>
+            <Example title="تبويبات" wide>
+              <TabsRtl />
               <TabsVertical />
             </Example>
             <Example title="صفحات" wide>
               <PaginationBasic page={2} />
+              <PaginationRtl page={handle.props.page} />
             </Example>
           </div>
         </Section>

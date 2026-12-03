@@ -88,13 +88,15 @@ It renders `data-slot="collapsible-content"`, `data-open` or `data-closed`, and 
 | `--collapsible-panel-height` | Same | Set only while the panel moves. Otherwise the panel takes its natural height, so it follows its content |
 | `--collapsible-panel-width` | Not set | Nothing in shadcn animates the width |
 | shadcn's styles | None for the trigger, a height transition for the panel | shadcn's Collapsible has no styles. The ticket asks for reduced-motion transitions, so the panel moves with the motion tokens |
-| Docs: File Tree | `CollapsibleFileTree` | Nested collapsibles under Tabs, in a small Card. The tree sits in a tab panel, so each tab has one |
-| Docs: Settings | `CollapsibleSettings` | A controlled collapsible in a Card, with Field and Input and visually hidden labels. The trigger names its action |
+| Docs: the lead preview, Basic (#248) | `CollapsibleDemo`, `CollapsibleBasic` | The order with its square trigger, and the full-width trigger on a muted background, with shadcn's text |
+| Docs: Settings Panel | `CollapsibleSettings` | A controlled collapsible in a Card, with Field and Input and visually hidden labels. The trigger names its action |
+| Docs: File Tree | `CollapsibleFileTree` | Nested collapsibles under Tabs, in a small Card, with shadcn's files. As in shadcn's, the tabs have no panels |
 | — | `CollapsibleRecoveryKeys` | Base UI's demo, with `keepMounted` |
-| Docs: RTL | The fixture's Direction section | |
+| Docs: RTL | `CollapsibleRtl` | The order in Arabic |
 
 ### Where it looks different from shadcn
 
+- **File Tree's chevrons turn.** shadcn's carry `group-data-[state=open]:rotate-90`, but Base UI sets no `data-state`, so they stay still. RemixCN turns them on `aria-expanded="true"`, as the class intends and as Basic's chevron turns on both sites.
 - **The panel moves.** shadcn's Collapsible panel appears and disappears at once. RemixCN grows and shrinks it with the motion tokens, which reduced motion sets to 0s.
 - **Settings names its trigger.** shadcn's square trigger has only an icon. RemixCN's says "Show the bottom corners" or "Hide the bottom corners".
 
