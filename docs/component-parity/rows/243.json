@@ -4,21 +4,47 @@
   "rows": [
     {
       "name": "calendar",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Every example of shadcn's page but Persian / Hijri has its counterpart, in shadcn's order, and the same clicks and picks give the same days on both sites. The shared font, day radius and grays still differ until #232 lands.",
+      "evidence": [
+        "rows/243-calendar-date-picker-direction.md#calendar",
+        "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
+        "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
+        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md",
+        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/interact-after.json",
+        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/states/states.json"
+      ],
+      "findings": ["https://github.com/janhesters/remixcn/issues/232"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/291"]
     },
     {
       "name": "date-picker",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Each picker has shadcn's width, label and layout, and opens, closes and picks as shadcn's. Natural Language waits for DB-Remo's decision, and the control heights and Popover still differ until #232 lands.",
+      "evidence": [
+        "rows/243-calendar-date-picker-direction.md#date-picker",
+        "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
+        "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
+        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md",
+        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/interact-after.json",
+        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/states/states.json"
+      ],
+      "findings": ["https://github.com/janhesters/remixcn/issues/232", "https://github.com/janhesters/remixcn/pull/291"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/291"]
     },
     {
       "name": "direction",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "The page leads with shadcn's Arabic login card, right to left and 384px wide. Its button submits the form, where shadcn's sits outside it, and the type and control heights still differ until #232 lands.",
+      "evidence": [
+        "rows/243-calendar-date-picker-direction.md#direction",
+        "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
+        "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
+        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md",
+        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/states/states.json"
+      ],
+      "findings": ["https://github.com/janhesters/remixcn/issues/232"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/291"]
     }
   ]
 }
