@@ -531,8 +531,12 @@ export const DividendIncome = clientEntry(import.meta.url, function DividendInco
     )
 })
 
-/** A goal's name, amount and date. Create Goal asks for a name, then says what it created; Cancel resets the fields. */
-export const NewMilestone = clientEntry(import.meta.url, function NewMilestone(handle: Handle) {
+/**
+ * A goal's name, amount and date. Create Goal asks for a name, then says what
+ * it created; Cancel resets the fields. The gallery and Create's Canvas 01
+ * share it, each with its own ids, target date and heading level.
+ */
+export function MilestoneCard(handle: Handle<{ id: string; targetDate: string; level: 2 | 3 }>) {
   let fields: Fields = {}
   let missingName = false
   let message = ''
@@ -560,57 +564,65 @@ export const NewMilestone = clientEntry(import.meta.url, function NewMilestone(h
     void handle.update()
   })
 
-  return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={3}>Set a new milestone</CardTitle>
-        <CardDescription>Define your financial target and we'll help you pace your savings.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <FieldGroup>
-          <Field invalid={missingName}>
-            <FieldLabel for="showcase-goal-name">Goal Name</FieldLabel>
-            <Input
-              id="showcase-goal-name"
-              autocomplete="off"
-              placeholder="e.g. New Car, Home Downpayment"
-              aria-invalid={missingName ? 'true' : undefined}
-              aria-describedby={missingName ? 'showcase-goal-name-error' : undefined}
-              mix={[collect(fields, 'name'), typed]}
-            />
-            {missingName ? <FieldError id="showcase-goal-name-error">Enter a name for the goal.</FieldError> : null}
-          </Field>
-          <div mix={styles.half}>
-            <Field>
-              <FieldLabel for="showcase-target-amount">Target Amount</FieldLabel>
+  return () => {
+    let { id, targetDate, level } = handle.props
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle level={level}>Set a new milestone</CardTitle>
+          <CardDescription>Define your financial target and we'll help you pace your savings.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <FieldGroup>
+            <Field invalid={missingName}>
+              <FieldLabel for={`${id}-goal-name`}>Goal Name</FieldLabel>
               <Input
-                id="showcase-target-amount"
+                id={`${id}-goal-name`}
                 autocomplete="off"
-                defaultValue="$15,000"
-                mix={collect(fields, 'amount')}
+                placeholder="e.g. New Car, Home Downpayment"
+                aria-invalid={missingName ? 'true' : undefined}
+                aria-describedby={missingName ? `${id}-goal-name-error` : undefined}
+                mix={[collect(fields, 'name'), typed]}
               />
+              {missingName ? <FieldError id={`${id}-goal-name-error`}>Enter a name for the goal.</FieldError> : null}
             </Field>
-            <Field>
-              <FieldLabel for="showcase-target-date">Target Date</FieldLabel>
-              <Input
-                id="showcase-target-date"
-                autocomplete="off"
-                defaultValue="Dec 2027"
-                mix={collect(fields, 'date')}
-              />
-            </Field>
-          </div>
-        </FieldGroup>
-      </CardContent>
-      <CardFooter mix={styles.footerStack}>
-        <Button mix={[styles.full, on('click', create)]}>Create Goal</Button>
-        <Button variant="outline" mix={[styles.full, on('click', cancel)]}>
-          Cancel
-        </Button>
-        <Status message={message} />
-      </CardFooter>
-    </Card>
-  )
+            <div mix={styles.half}>
+              <Field>
+                <FieldLabel for={`${id}-target-amount`}>Target Amount</FieldLabel>
+                <Input
+                  id={`${id}-target-amount`}
+                  autocomplete="off"
+                  defaultValue="$15,000"
+                  mix={collect(fields, 'amount')}
+                />
+              </Field>
+              <Field>
+                <FieldLabel for={`${id}-target-date`}>Target Date</FieldLabel>
+                <Input
+                  id={`${id}-target-date`}
+                  autocomplete="off"
+                  defaultValue={targetDate}
+                  mix={collect(fields, 'date')}
+                />
+              </Field>
+            </div>
+          </FieldGroup>
+        </CardContent>
+        <CardFooter mix={styles.footerStack}>
+          <Button mix={[styles.full, on('click', create)]}>Create Goal</Button>
+          <Button variant="outline" mix={[styles.full, on('click', cancel)]}>
+            Cancel
+          </Button>
+          <Status message={message} />
+        </CardFooter>
+      </Card>
+    )
+  }
+}
+
+/** The gallery's goal card. */
+export const NewMilestone = clientEntry(import.meta.url, function NewMilestone() {
+  return () => <MilestoneCard id="showcase" targetDate="Dec 2027" level={3} />
 })
 
 /** The currency and minimum of a payout, which Save Threshold confirms, and which the reader can dismiss. */
