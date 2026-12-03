@@ -76,6 +76,47 @@ export const mcpClients: Array<{ client: string; file: string; language: 'json' 
   },
 ]
 
+const shadcnServer = { command: 'npx', args: ['shadcn@latest', 'mcp'] }
+
+/**
+ * shadcn's MCP server, as shadcn's registry MCP guide sets it up in Claude
+ * Code and Cursor: it reads the `registries` of the app's components.json,
+ * `@remixcn` among them.
+ */
+export const shadcnMcpClients: Array<{ client: string; file: string; language: 'json'; config: string }> = [
+  {
+    client: 'Claude Code',
+    file: '.mcp.json',
+    language: 'json',
+    config: JSON.stringify({ mcpServers: { shadcn: shadcnServer } }, null, 2),
+  },
+  {
+    client: 'Cursor',
+    file: '.cursor/mcp.json',
+    language: 'json',
+    config: JSON.stringify({ mcpServers: { shadcn: shadcnServer } }, null, 2),
+  },
+]
+
+/**
+ * How an assistant adds Dialog through either MCP server: the tool calls the
+ * MCP guide shows, and the command each server's add tool returns, which the
+ * assistant runs in the app's root. test/pages-registry.test.ts makes these
+ * calls against the published registry and runs both commands.
+ */
+export const mcpWalkthrough = {
+  item: '@remixcn/dialog',
+  search: { name: 'search_items_in_registries', arguments: { registries: ['@remixcn'], query: 'dialog' } },
+  view: { name: 'view_items_in_registries', arguments: { items: ['@remixcn/dialog'] } },
+  add: { name: 'get_add_command_for_items', arguments: { items: ['@remixcn/dialog'] } },
+  commands: { remixcn: 'npx remixcn add dialog', shadcn: 'npx shadcn@latest add @remixcn/dialog' },
+}
+
+/** A tool call as an MCP client sends it in `tools/call`. */
+export function toolCall(call: { name: string; arguments: object }): string {
+  return JSON.stringify(call, null, 2)
+}
+
 /** The MCP versions the server speaks, and the limits of its messages. */
 export const mcpProtocol = {
   modernVersion,

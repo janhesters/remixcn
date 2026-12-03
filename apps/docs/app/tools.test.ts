@@ -3,7 +3,7 @@ import { describe, it } from 'remix/test'
 
 import { commandHelp } from '../../../packages/cli/src/cli.ts'
 import { exitCodes } from '../../../packages/cli/src/errors.ts'
-import { cliCommands, exitCodeTable, mcpClients, mcpTools } from './tools.ts'
+import { cliCommands, exitCodeTable, mcpClients, mcpTools, mcpWalkthrough, shadcnMcpClients } from './tools.ts'
 
 describe('what the tool guides show', () => {
   it('lists every command and every exit code of the executable', () => {
@@ -38,6 +38,43 @@ describe('what the tool guides show', () => {
         )
       }
     }
+  })
+
+  it("gives Claude Code and Cursor shadcn's MCP server in the shape each client reads", () => {
+    assert.deepEqual(
+      shadcnMcpClients.map(({ client, file }) => [client, file]),
+      [
+        ['Claude Code', '.mcp.json'],
+        ['Cursor', '.cursor/mcp.json'],
+      ],
+    )
+    for (let { client, config } of shadcnMcpClients) {
+      assert.deepEqual(
+        JSON.parse(config),
+        { mcpServers: { shadcn: { command: 'npx', args: ['shadcn@latest', 'mcp'] } } },
+        client,
+      )
+    }
+    for (let { client, language, config } of mcpClients) {
+      let server = { command: 'npx', args: ['-y', 'remixcn', 'mcp'] }
+      if (client === 'VS Code') assert.deepEqual(JSON.parse(config), { servers: { remixcn: server } })
+      else if (language === 'json') assert.deepEqual(JSON.parse(config), { mcpServers: { remixcn: server } }, client)
+      else assert.equal(config, '[mcp_servers.remixcn]\ncommand = "npx"\nargs = ["-y", "remixcn", "mcp"]')
+    }
+  })
+
+  it("walks an assistant through Dialog with the tools' own names and arguments", () => {
+    for (let call of [mcpWalkthrough.search, mcpWalkthrough.view, mcpWalkthrough.add]) {
+      let tool = mcpTools.find((candidate) => candidate.name === call.name)
+      assert.ok(tool, call.name)
+      let names = tool.arguments.map((argument) => argument.name)
+      for (let name of Object.keys(call.arguments)) assert.ok(names.includes(name), `${call.name} takes ${name}`)
+      for (let argument of tool.arguments.filter((candidate) => candidate.required)) {
+        assert.ok(argument.name in call.arguments, `${call.name} needs ${argument.name}`)
+      }
+    }
+    assert.equal(mcpWalkthrough.commands.remixcn, 'npx remixcn add dialog')
+    assert.equal(mcpWalkthrough.commands.shadcn, `npx shadcn@latest add ${mcpWalkthrough.item}`)
   })
 
   it('documents the seven read-only tools with their arguments', () => {
