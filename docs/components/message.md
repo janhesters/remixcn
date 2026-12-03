@@ -60,7 +60,7 @@ Every part takes its native element's props and `mix`.
 | Header and footer `px-0` when the message has any `data-variant="ghost"` | Only next to a ghost Bubble | A ghost button in the footer used to remove the padding too |
 | Header and footer on one line | They wrap | So a long name or several actions fit a narrow screen |
 | `wrap-break-word` | `overflow-wrap: anywhere` | |
-| Docs: Avatar, Group, Header and Footer, Actions, Attachment | `MessageWithAvatar`, `MessageGroupExample`, `MessageGroupChat`, `MessageHeaderFooter`, `MessageActions`, `MessageAttachment` | Plus `MessageDefault`, `MessageStatus`, `MessageUntrusted` and `MessageRtl` |
+| Docs: the demo, Avatar, Group, Header and Footer, Actions, Attachment, in that order and with the same text | `MessageDemo`, `MessageWithAvatar`, `MessageGroupExample`, `MessageHeaderFooter`, `MessageActions`, `MessageAttachment` (#254) | Plus `MessageDefault`, `MessageGroupChat`, `MessageStatus`, `MessageUntrusted` and `MessageRtl`. Avatars and the workspace image are invented inline SVG drawings, not photos. Copy, Like, Dislike and Retry work: Copy says Copied or Couldn't copy, Like and Dislike are toggles, and Retry sends again |
 | Examples: the AI SDK message parts | Not ported | The examples use invented messages, no model SDK |
 
 ## Accessibility checks

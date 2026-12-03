@@ -5,9 +5,9 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CheckIcon, CircleAlertIcon, Icon } from '#remixcn/lib/icons.tsx'
+import { CheckIcon, CopyIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { shimmer } from '#remixcn/lib/styles.ts'
+import { shimmer, visuallyHidden } from '#remixcn/lib/styles.ts'
 import {
   Attachment,
   AttachmentContent,
@@ -15,13 +15,12 @@ import {
   AttachmentImage,
   AttachmentMedia,
   AttachmentTitle,
-  attachmentTriggerVariants,
-  safeAttachmentUrl,
+  AttachmentAction,
+  AttachmentActions,
 } from '#remixcn/ui/attachment.tsx'
-import { Avatar, AvatarFallback } from '#remixcn/ui/avatar.tsx'
-import { Bubble, BubbleContent, BubbleReactions } from '#remixcn/ui/bubble.tsx'
+import { Avatar, AvatarFallback, AvatarImage } from '#remixcn/ui/avatar.tsx'
+import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '#remixcn/ui/bubble.tsx'
 import { Button } from '#remixcn/ui/button.tsx'
-import { CodeBlockCopyButton } from '#remixcn/ui/code-block.tsx'
 import { Marker, MarkerContent, MarkerIcon } from '#remixcn/ui/marker.tsx'
 import {
   Message,
@@ -35,21 +34,33 @@ import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const threadStyles = css({ display: 'flex', flexDirection: 'column', gap: space(8), minWidth: 0 })
+// shadcn's frame: a column up to 24rem wide, with room above and below.
+const column = (gap: number) =>
+  css({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: space(gap),
+    width: '100%',
+    maxWidth: '24rem',
+    minWidth: 0,
+    marginInline: 'auto',
+    paddingBlock: space(12),
+  })
+const columnStyles = column(8)
+const closeColumnStyles = column(6)
+const failedTextStyles = css({
+  fontWeight: 400,
+  // A quarter of the foreground mixes in, so the red text reaches 4.5:1.
+  color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))',
+})
+const plainStyles = css({ fontWeight: 400 })
+const mediumStyles = css({ fontWeight: 500 })
+const hiddenStyles = css(visuallyHidden)
 const gapStyles = css({ gap: space(2) })
 const timeStyles = css({ marginInlineStart: 'auto', fontWeight: 400 })
 const endStyles = css({ justifyContent: 'flex-end' })
 const shimmerStyles = css(shimmer())
 const preWrapStyles = css({ whiteSpace: 'pre-wrap' })
-const failedStyles = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: space(1),
-  fontWeight: 400,
-  // A quarter of the foreground mixes in, so the red text reaches 4.5:1.
-  color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))',
-  '& svg': { width: '0.875rem', height: '0.875rem' },
-})
-const imageCardStyles = css({ width: 'min(100%, 14rem)' })
 // Reactions overlap the bubble's lower edge, so the row leaves room under it.
 const reactionRoomStyles = css({ paddingBlockEnd: space(4) })
 
@@ -99,10 +110,394 @@ export function ImageIcon(handle: Handle<IconProps>) {
   )
 }
 
-/** Draws an invented chart inline, so the examples load no screenshot. */
-export const chartImage = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" fill="#f5f5f5"/><path d="M24 136V24M24 136h112" stroke="#737373" stroke-width="4"/><path d="M40 120V88M64 120V64M88 120V96M112 120V48" stroke="#0f766e" stroke-width="14"/></svg>',
+export function DownloadIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" />
+    </Icon>
+  )
+}
+
+/** Draws an invented portrait inline, a head and shoulders on a colored tile, so the examples load no photo. */
+export function portrait(background: string) {
+  return `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><rect width="80" height="80" fill="${background}"/><circle cx="40" cy="32" r="14" fill="#fafafa"/><path d="M14 80c2-16 12-24 26-24s24 8 26 24Z" fill="#fafafa"/></svg>`,
+  )}`
+}
+
+/** Draws an invented workspace inline, a desk with a screen and a lamp, so the examples load no photo. */
+export const workspaceImage = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240"><rect width="320" height="240" fill="#e7e5e4"/><rect y="168" width="320" height="72" fill="#a8a29e"/><rect x="96" y="72" width="128" height="80" rx="6" fill="#44403c"/><rect x="104" y="80" width="112" height="64" rx="2" fill="#bae6fd"/><path d="M152 152h16v16h-16Z" fill="#44403c"/><path d="M248 168v-56l20-24" stroke="#57534e" stroke-width="6" fill="none"/><path d="M256 80l24-8 6 18Z" fill="#facc15"/></svg>',
 )}`
+
+const me = { src: portrait('#4f46e5'), alt: '@me', initials: 'ME' }
+const rabbit = { src: portrait('#0f766e'), alt: '@rabbit', initials: 'R' }
+const colleague = { src: portrait('#b45309'), alt: '@avatar', initials: 'R' }
+
+/**
+ * A short thread with avatars, a delivery footer, a grouped reply with a
+ * reaction, and a typing marker. It's a client entry, so Message measures the
+ * text footer and the avatar lines up with the bubble above it.
+ */
+export const MessageDemo = clientEntry(import.meta.url, function MessageDemo() {
+  return () => (
+    <div mix={closeColumnStyles}>
+      <Message align="end">
+        <MessageAvatar>
+          <Avatar>
+            <AvatarImage src={me.src} alt={me.alt} />
+            <AvatarFallback>{me.initials}</AvatarFallback>
+          </Avatar>
+        </MessageAvatar>
+        <MessageContent>
+          <Bubble>
+            <BubbleContent>Deploying to prod real quick.</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+      <Message>
+        <MessageAvatar>
+          <Avatar>
+            <AvatarImage src={rabbit.src} alt={rabbit.alt} />
+            <AvatarFallback>{rabbit.initials}</AvatarFallback>
+          </Avatar>
+        </MessageAvatar>
+        <MessageContent>
+          <Bubble variant="muted">
+            <BubbleContent>It's 4:55 PM. On a Friday.</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+      <Message align="end">
+        <MessageAvatar>
+          <Avatar>
+            <AvatarImage src={me.src} alt={me.alt} />
+            <AvatarFallback>{me.initials}</AvatarFallback>
+          </Avatar>
+        </MessageAvatar>
+        <MessageContent>
+          <Bubble>
+            <BubbleContent>It's a one-line change.</BubbleContent>
+          </Bubble>
+          <MessageFooter>Delivered</MessageFooter>
+        </MessageContent>
+      </Message>
+      <Message>
+        <MessageAvatar>
+          <Avatar>
+            <AvatarImage src={rabbit.src} alt={rabbit.alt} />
+            <AvatarFallback>{rabbit.initials}</AvatarFallback>
+          </Avatar>
+        </MessageAvatar>
+        <MessageContent>
+          <BubbleGroup>
+            <Bubble variant="muted">
+              <BubbleContent>It's always a one-line change 😭.</BubbleContent>
+            </Bubble>
+            <Bubble variant="muted">
+              <BubbleContent>Alright, let me take a look.</BubbleContent>
+              <BubbleReactions role="img" aria-label="Reactions: thumbs up">
+                <span>👍</span>
+              </BubbleReactions>
+            </Bubble>
+          </BubbleGroup>
+        </MessageContent>
+      </Message>
+      <Marker role="status">
+        <MarkerContent mix={shimmerStyles}>
+          <strong mix={mediumStyles}>Oliver</strong> is typing...
+        </MarkerContent>
+      </Marker>
+    </div>
+  )
+})
+
+/**
+ * An avatar beside each row, on the side the message is on, at its last line.
+ * It's a client entry, so each loaded picture names its avatar with its alt text.
+ */
+export const MessageWithAvatar = clientEntry(import.meta.url, function MessageWithAvatar() {
+  return () => (
+    <div mix={closeColumnStyles}>
+      <Message>
+        <MessageAvatar>
+          <Avatar>
+            <AvatarImage src={colleague.src} alt={colleague.alt} />
+            <AvatarFallback>{colleague.initials}</AvatarFallback>
+          </Avatar>
+        </MessageAvatar>
+        <MessageContent>
+          <Bubble variant="muted">
+            <BubbleContent>The build failed during dependency installation.</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+      <Message align="end">
+        <MessageAvatar>
+          <Avatar>
+            <AvatarImage src={me.src} alt={colleague.alt} />
+            <AvatarFallback>{colleague.initials}</AvatarFallback>
+          </Avatar>
+        </MessageAvatar>
+        <MessageContent>
+          <Bubble>
+            <BubbleContent>Can you share the exact error?</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+      <Message>
+        <MessageAvatar>
+          <Avatar>
+            <AvatarImage src={colleague.src} alt={colleague.alt} />
+            <AvatarFallback>{colleague.initials}</AvatarFallback>
+          </Avatar>
+        </MessageAvatar>
+        <MessageContent>
+          <BubbleGroup>
+            <Bubble variant="muted">
+              <BubbleContent>Here's the error from the logs</BubbleContent>
+            </Bubble>
+            <Bubble variant="muted">
+              <BubbleContent>
+                Something went wrong with the build. The libraries are not installed correctly. Try running the build
+                again.
+              </BubbleContent>
+            </Bubble>
+          </BubbleGroup>
+        </MessageContent>
+      </Message>
+    </div>
+  )
+})
+
+/** Consecutive messages from one sender. The earlier ones keep an empty avatar, so they line up. */
+export const MessageGroupExample = clientEntry(import.meta.url, function MessageGroupExample() {
+  return () => (
+    <div mix={closeColumnStyles}>
+      <MessageGroup>
+        <Message>
+          <MessageAvatar />
+          <MessageContent>
+            <Bubble variant="muted">
+              <BubbleContent>I checked the registry addresses.</BubbleContent>
+            </Bubble>
+          </MessageContent>
+        </Message>
+        <Message>
+          <MessageAvatar>
+            <Avatar>
+              <AvatarImage src={rabbit.src} alt="@avatar" />
+              <AvatarFallback>CN</AvatarFallback>
+            </Avatar>
+          </MessageAvatar>
+          <MessageContent>
+            <Bubble variant="muted">
+              <BubbleContent>The component and example JSON now live under the UI registry.</BubbleContent>
+            </Bubble>
+          </MessageContent>
+        </Message>
+      </MessageGroup>
+    </div>
+  )
+})
+
+/** A header that names the sender, and a footer that says when it was read. */
+export function MessageHeaderFooter() {
+  return () => (
+    <div mix={columnStyles}>
+      <Message>
+        <MessageContent>
+          <MessageHeader>Olivia</MessageHeader>
+          <Bubble variant="muted">
+            <BubbleContent>I already checked the logs.</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+      <Message align="end">
+        <MessageContent>
+          <Bubble>
+            <BubbleContent>Send the report to the team. Ping @shadcn if you need help.</BubbleContent>
+          </Bubble>
+          <MessageFooter>
+            <div>
+              Read <span mix={plainStyles}>Yesterday</span>
+            </div>
+          </MessageFooter>
+        </MessageContent>
+      </Message>
+    </div>
+  )
+}
+
+type Feedback = 'like' | 'dislike' | undefined
+type Delivery = 'failed' | 'sending' | 'delivered'
+
+const reply = 'The install failure is coming from the workspace package.'
+
+/**
+ * Actions in the footer. Copy writes the reply to the clipboard and says so,
+ * or says that the browser refused. Like and Dislike are toggles. A message
+ * that failed to send says so in text, and Retry sends it again.
+ */
+export const MessageActions = clientEntry(import.meta.url, function MessageActions(handle: Handle) {
+  let feedback: Feedback
+  let copied: 'copied' | 'failed' | undefined
+  let delivery: Delivery = 'failed'
+  let timers = new Set<ReturnType<typeof setTimeout>>()
+
+  handle.signal.addEventListener('abort', () => timers.forEach(clearTimeout))
+
+  let later = (run: () => void, ms: number) => {
+    let timer = setTimeout(() => {
+      timers.delete(timer)
+      run()
+    }, ms)
+    timers.add(timer)
+  }
+
+  let rate = (value: Exclude<Feedback, undefined>) =>
+    on<HTMLButtonElement, 'click'>('click', () => {
+      feedback = feedback === value ? undefined : value
+      void handle.update()
+    })
+
+  let copy = on<HTMLButtonElement, 'click'>('click', async () => {
+    try {
+      await navigator.clipboard.writeText(reply)
+      copied = 'copied'
+    } catch {
+      copied = 'failed'
+    }
+    void handle.update()
+    later(() => {
+      copied = undefined
+      void handle.update()
+    }, 2000)
+  })
+
+  return () => {
+    let copyLabel = copied === 'copied' ? 'Copied' : copied === 'failed' ? "Couldn't copy" : 'Copy'
+
+    return (
+      <div mix={columnStyles}>
+        <Message>
+          <MessageContent>
+            <Bubble variant="muted">
+              <BubbleContent>{reply}</BubbleContent>
+            </Bubble>
+            <MessageFooter>
+              <Button variant="ghost" size="icon" aria-label={copyLabel} title={copyLabel} mix={copy}>
+                {copied === 'copied' ? <CheckIcon /> : <CopyIcon />}
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Like"
+                title="Like"
+                aria-pressed={feedback === 'like' ? 'true' : 'false'}
+                mix={rate('like')}
+              >
+                <ThumbsUpIcon />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Dislike"
+                title="Dislike"
+                aria-pressed={feedback === 'dislike' ? 'true' : 'false'}
+                mix={rate('dislike')}
+              >
+                <ThumbsDownIcon />
+              </Button>
+              <span role="status" mix={hiddenStyles}>
+                {copied === 'copied' ? 'Copied' : copied === 'failed' ? "Couldn't copy" : ''}
+              </span>
+            </MessageFooter>
+          </MessageContent>
+        </Message>
+        <Message align="end">
+          <MessageContent>
+            <Bubble>
+              <BubbleContent>Okay drop me a link. Taking a look...</BubbleContent>
+            </Bubble>
+            <MessageFooter mix={gapStyles}>
+              <span role="status" mix={delivery === 'failed' ? failedTextStyles : plainStyles}>
+                {delivery === 'failed' ? 'Failed to send' : delivery === 'sending' ? 'Sending…' : 'Delivered'}
+              </span>
+              {delivery === 'failed' ? (
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label="Retry"
+                  title="Retry"
+                  mix={on('click', () => {
+                    delivery = 'sending'
+                    void handle.update()
+                    later(() => {
+                      delivery = 'delivered'
+                      void handle.update()
+                    }, 1000)
+                  })}
+                >
+                  <RetryIcon />
+                </Button>
+              ) : null}
+            </MessageFooter>
+          </MessageContent>
+        </Message>
+      </div>
+    )
+  }
+})
+
+/** Attachments in a message: an image you send, and a file in the reply with a download action. */
+export function MessageAttachment() {
+  return () => (
+    <div mix={columnStyles}>
+      <Message align="end">
+        <MessageContent>
+          <Attachment orientation="vertical">
+            <AttachmentMedia variant="image">
+              <ImageIcon />
+              <AttachmentImage src={workspaceImage} alt="Workspace" />
+            </AttachmentMedia>
+          </Attachment>
+          <Bubble>
+            <BubbleContent>Here's the image. Can you add it to the PDF? Use it for the cover page.</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+      <Message>
+        <MessageContent>
+          <Bubble variant="muted">
+            <BubbleContent>Done. Here's the PDF with the image added as the cover page.</BubbleContent>
+          </Bubble>
+          <Attachment>
+            <AttachmentMedia>
+              <FileTextIcon />
+            </AttachmentMedia>
+            <AttachmentContent>
+              <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+              <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+            </AttachmentContent>
+            <AttachmentActions>
+              <AttachmentAction title="Download" aria-label="Download" size="icon-sm" variant="secondary">
+                <DownloadIcon />
+              </AttachmentAction>
+            </AttachmentActions>
+          </Attachment>
+        </MessageContent>
+      </Message>
+      <Message align="end">
+        <MessageContent>
+          <Bubble>
+            <BubbleContent>Thanks. Looks good.</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+    </div>
+  )
+}
 
 /** Your message at the end in a bubble, and the reply at the start as ghost text. */
 export function MessageDefault() {
@@ -126,66 +521,6 @@ export function MessageDefault() {
         </MessageContent>
       </Message>
     </div>
-  )
-}
-
-/** An avatar at the bottom of each row, on the side the message is on. */
-export function MessageWithAvatar() {
-  return () => (
-    <div mix={threadStyles}>
-      <Message>
-        <MessageAvatar>
-          <Avatar>
-            <AvatarFallback>OL</AvatarFallback>
-          </Avatar>
-        </MessageAvatar>
-        <MessageContent>
-          <Bubble variant="secondary">
-            <BubbleContent>How can I help you today?</BubbleContent>
-          </Bubble>
-        </MessageContent>
-      </Message>
-      <Message align="end">
-        <MessageAvatar>
-          <Avatar>
-            <AvatarFallback>MK</AvatarFallback>
-          </Avatar>
-        </MessageAvatar>
-        <MessageContent>
-          <Bubble>
-            <BubbleContent>The March export is missing two invoices.</BubbleContent>
-          </Bubble>
-        </MessageContent>
-      </Message>
-    </div>
-  )
-}
-
-/** Consecutive messages from one sender. The earlier ones keep an empty avatar, so they line up. */
-export function MessageGroupExample() {
-  return () => (
-    <MessageGroup>
-      <Message>
-        <MessageAvatar />
-        <MessageContent>
-          <Bubble variant="secondary">
-            <BubbleContent>I reran the export.</BubbleContent>
-          </Bubble>
-        </MessageContent>
-      </Message>
-      <Message>
-        <MessageAvatar>
-          <Avatar>
-            <AvatarFallback>OL</AvatarFallback>
-          </Avatar>
-        </MessageAvatar>
-        <MessageContent>
-          <Bubble variant="secondary">
-            <BubbleContent>Both invoices are in it now.</BubbleContent>
-          </Bubble>
-        </MessageContent>
-      </Message>
-    </MessageGroup>
   )
 }
 
@@ -220,212 +555,6 @@ export function MessageGroupChat() {
     </div>
   )
 }
-
-/** Headers and footers for each look: who sent it, and its status in text. */
-export function MessageHeaderFooter() {
-  return () => (
-    <div mix={threadStyles}>
-      <Message align="end">
-        <MessageContent>
-          <MessageHeader>You</MessageHeader>
-          <Bubble>
-            <BubbleContent>Can we send the update today?</BubbleContent>
-          </Bubble>
-          <MessageFooter mix={gapStyles}>
-            <span>Delivered</span>
-          </MessageFooter>
-        </MessageContent>
-      </Message>
-      <Message>
-        <MessageContent>
-          <MessageHeader mix={gapStyles}>
-            <span>Olivia</span>
-            <time mix={timeStyles}>1m ago</time>
-          </MessageHeader>
-          <Bubble variant="muted">
-            <BubbleContent>The retry finished, and the missing invoices are included now.</BubbleContent>
-          </Bubble>
-          <MessageFooter>From the support queue</MessageFooter>
-        </MessageContent>
-      </Message>
-      <Message align="end">
-        <MessageContent>
-          <MessageHeader>Marina</MessageHeader>
-          <Bubble variant="outline">
-            <BubbleContent>I drafted the reply with a link to the export history.</BubbleContent>
-          </Bubble>
-          <MessageFooter>Draft ready</MessageFooter>
-        </MessageContent>
-      </Message>
-      <Message>
-        <MessageContent>
-          <MessageHeader>Assistant note</MessageHeader>
-          <Bubble variant="ghost">
-            <BubbleContent>Ghost messages keep long notes in line with the text around them.</BubbleContent>
-          </Bubble>
-          <MessageFooter>Internal only</MessageFooter>
-        </MessageContent>
-      </Message>
-      <Message align="end">
-        <MessageContent>
-          <MessageHeader>Automation warning</MessageHeader>
-          <Bubble variant="destructive">
-            <BubbleContent>The export link expires in 10 minutes. Make a new one before you share it.</BubbleContent>
-          </Bubble>
-          <MessageFooter mix={failedStyles}>
-            <CircleAlertIcon />
-            Needs action
-          </MessageFooter>
-        </MessageContent>
-      </Message>
-    </div>
-  )
-}
-
-type Feedback = 'up' | 'down' | undefined
-type Delivery = 'failed' | 'sending' | 'delivered'
-
-const reply = 'The install failure comes from the workspace package. I can open the log line or retry the deployment.'
-
-/**
- * Actions in the footer: Copy confirms the clipboard write and says when
- * the browser refuses it, the feedback buttons are toggles, and a message
- * that failed to send says so in text and offers Retry.
- */
-export const MessageActions = clientEntry(import.meta.url, function MessageActions(handle: Handle) {
-  let feedback: Feedback
-  let delivery: Delivery = 'failed'
-  let timer: ReturnType<typeof setTimeout> | undefined
-
-  handle.signal.addEventListener('abort', () => clearTimeout(timer))
-
-  let rate = (value: Exclude<Feedback, undefined>) =>
-    on<HTMLButtonElement, 'click'>('click', () => {
-      feedback = feedback === value ? undefined : value
-      void handle.update()
-    })
-
-  return () => (
-    <div mix={threadStyles}>
-      <Message align="end">
-        <MessageContent>
-          <Bubble>
-            <BubbleContent>What is the status of the deployment?</BubbleContent>
-          </Bubble>
-          <MessageFooter>
-            <CodeBlockCopyButton value="What is the status of the deployment?" aria-label="Copy message" />
-          </MessageFooter>
-        </MessageContent>
-      </Message>
-      <Message>
-        <MessageAvatar>
-          <Avatar>
-            <AvatarFallback>AI</AvatarFallback>
-          </Avatar>
-        </MessageAvatar>
-        <MessageContent>
-          <Bubble variant="muted">
-            <BubbleContent>{reply}</BubbleContent>
-          </Bubble>
-          <MessageFooter>
-            <CodeBlockCopyButton value={reply} aria-label="Copy reply" />
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              aria-label="Good response"
-              aria-pressed={feedback === 'up' ? 'true' : 'false'}
-              mix={rate('up')}
-            >
-              <ThumbsUpIcon />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              aria-label="Bad response"
-              aria-pressed={feedback === 'down' ? 'true' : 'false'}
-              mix={rate('down')}
-            >
-              <ThumbsDownIcon />
-            </Button>
-          </MessageFooter>
-        </MessageContent>
-      </Message>
-      <Message align="end">
-        <MessageContent>
-          <Bubble>
-            <BubbleContent>Okay, send me the link. I'll check it out.</BubbleContent>
-          </Bubble>
-          <MessageFooter mix={gapStyles}>
-            <span role="status" mix={delivery === 'failed' ? failedStyles : null}>
-              {delivery === 'failed' ? <CircleAlertIcon /> : null}
-              {delivery === 'failed' ? 'Failed to send' : delivery === 'sending' ? 'Sending…' : 'Delivered'}
-            </span>
-            {delivery === 'failed' ? (
-              <Button
-                variant="secondary"
-                size="xs"
-                mix={on('click', () => {
-                  delivery = 'sending'
-                  void handle.update()
-                  timer = setTimeout(() => {
-                    delivery = 'delivered'
-                    void handle.update()
-                  }, 1000)
-                })}
-              >
-                <RetryIcon data-icon="inline-start" />
-                Retry
-              </Button>
-            ) : null}
-          </MessageFooter>
-        </MessageContent>
-      </Message>
-    </div>
-  )
-})
-
-const report = safeAttachmentUrl('#message-attachments')
-
-/** Attachments in a message: an image with a description, and a file the whole card opens. */
-export const MessageAttachment = clientEntry(import.meta.url, function MessageAttachment() {
-  return () => (
-    <div mix={threadStyles}>
-      <Message align="end">
-        <MessageContent>
-          <Attachment orientation="vertical" mix={imageCardStyles}>
-            <AttachmentMedia variant="image">
-              <ImageIcon />
-              <AttachmentImage src={chartImage} alt="Bar chart of four months; the last bar is the tallest" />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>revenue-chart.svg</AttachmentTitle>
-            </AttachmentContent>
-          </Attachment>
-          <Bubble>
-            <BubbleContent>Why did revenue jump in the last month?</BubbleContent>
-          </Bubble>
-        </MessageContent>
-      </Message>
-      <Message>
-        <MessageContent>
-          <Bubble variant="ghost">
-            <BubbleContent>Two annual plans renewed early. The details are in the report.</BubbleContent>
-          </Bubble>
-          <Attachment>
-            <AttachmentMedia>
-              <FileTextIcon />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>renewals-april.pdf</AttachmentTitle>
-              <AttachmentDescription>PDF · 220 KB</AttachmentDescription>
-            </AttachmentContent>
-            {report ? <a href={report} aria-label="Open renewals-april.pdf" mix={attachmentTriggerVariants()} /> : null}
-          </Attachment>
-        </MessageContent>
-      </Message>
-    </div>
-  )
-})
 
 /**
  * A reply that is still on its way: a Marker with role="status" announces
