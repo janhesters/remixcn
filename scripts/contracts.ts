@@ -596,13 +596,22 @@ export function checkPackageMetadata(pkg: PackageJson): string[] {
   return problems
 }
 
+/**
+ * What the remixcn package ships beside package.json, README.md and LICENSE,
+ * which npm always adds: the compiled executable, the components.json schema,
+ * and the license texts of the projects its presets adapt.
+ */
+export const cliPackageFiles = ['dist', 'components.schema.json', 'THIRD_PARTY_NOTICES.md']
+
 /** Checks the remixcn executable's package contract: its bin, files, Node range and empty runtime dependencies. */
 export function checkCliPackage(pkg: PackageJson, workspace: Pick<PackageJson, 'engines'>): string[] {
   let problems: string[] = []
 
   if (pkg.name !== 'remixcn') problems.push(`${pkg.name}: name must be remixcn`)
   if (pkg.bin?.remixcn !== './dist/bin.js') problems.push(`${pkg.name}: bin must map remixcn to ./dist/bin.js`)
-  if (!pkg.files?.includes('dist')) problems.push(`${pkg.name}: files must include dist`)
+  if (pkg.files?.join(',') !== cliPackageFiles.join(',')) {
+    problems.push(`${pkg.name}: files must be exactly ${quoted(cliPackageFiles)}, so the package ships nothing else`)
+  }
 
   if (pkg.engines?.node !== workspace.engines?.node) {
     problems.push(`${pkg.name}: engines.node must match the workspace (${workspace.engines?.node})`)
@@ -740,25 +749,53 @@ export function checkWorkflow(workflow: string): string[] {
 const pagesPermissions = ['contents: read', 'pages: write', 'id-token: write']
 
 /**
- * Checks the Pages workflow (R-1202): it deploys the site and the registry
- * from main only, on a push or by hand, in one job of the github-pages
- * environment that may write only Pages and its OIDC token, never cancels a
- * running deployment, ends within 10 minutes, and keeps the rules every
- * workflow keeps. It builds the registry after the site, since the site build
- * replaces its folder, and uploads that one folder.
+ * Checks the Pages workflow (R-1202, #39): it deploys the site and the
+ * registry only when started by hand, for the reviewed commit its required
+ * `commit` input names, which it checks out and checks is on main, from the
+ * workflow on main only. A push or a merge deploys nothing. The input reaches
+ * a script only through the environment. It runs in one job of the
+ * github-pages environment that may write only Pages and its OIDC token, never
+ * cancels a running deployment, ends within 10 minutes, and keeps the rules
+ * every workflow keeps. It builds the registry after the site, since the site
+ * build replaces its folder, records the checksums, uploads that one folder
+ * with its hidden .nojekyll, and checks the upload holds exactly the site's
+ * files before it deploys. Its checks are its own steps, never a script of the
+ * checked-out commit, so a rollback to an earlier commit still deploys.
  */
 export function checkPagesWorkflow(workflow: string): string[] {
   let problems: string[] = []
 
   let triggers = readBlockKeys(workflow, 'on')
   for (let trigger of triggers) {
-    if (trigger !== 'push' && trigger !== 'workflow_dispatch') {
-      problems.push(`trigger "${trigger}": Pages deploys only on pushes to main and by hand`)
+    if (trigger !== 'workflow_dispatch') {
+      problems.push(`trigger "${trigger}": Pages deploys only when Jan starts it by hand, never on a push or merge`)
     }
   }
   if (!triggers.includes('workflow_dispatch')) problems.push('Pages must be startable by hand, with workflow_dispatch')
-  if (!/^ {2}push:\n {4}branches: \[main\]$/m.test(workflow))
-    problems.push('push must run for main only, as "branches: [main]"')
+  if (!/^ {4}inputs:\n {6}commit:\n(?: {8}.+\n)*? {8}required: true$/m.test(workflow)) {
+    problems.push('workflow_dispatch takes the reviewed commit as its required "commit" input')
+  }
+  if (!/^ {4}if: github\.ref == 'refs\/heads\/main'$/m.test(workflow)) {
+    problems.push('the job runs only from the workflow on main, as "if: github.ref == \'refs/heads/main\'"')
+  }
+  if (
+    !/^\s*- uses: actions\/checkout@\S+.*\n {8}with:\n {10}ref: \$\{\{ inputs\.commit \}\}\n {10}fetch-depth: 0$/m.test(
+      workflow,
+    )
+  ) {
+    problems.push(
+      'checkout takes the named commit, with main\'s history, as "ref: ${{ inputs.commit }}" and "fetch-depth: 0"',
+    )
+  }
+  let onMain = workflow.indexOf('git merge-base --is-ancestor "$COMMIT" origin/main')
+  if (onMain === -1) problems.push('the job checks that the commit is on main, with git merge-base --is-ancestor')
+  let scripted = workflow
+    .split('\n')
+    .filter((line) => line.includes('${{ inputs.') && !/^ +(?:ref|COMMIT): \$\{\{ inputs\.commit \}\}$/.test(line))
+    .map((line) => line.trim())
+  if (scripted.length > 0) {
+    problems.push(`the input reaches a script only through the environment, as COMMIT (${quoted(scripted)})`)
+  }
 
   if (!/^permissions:\n {2}contents: read\n(?! )/m.test(workflow)) {
     problems.push('the workflow\'s permissions must be "contents: read" only')
@@ -800,12 +837,31 @@ export function checkPagesWorkflow(workflow: string): string[] {
 
   let site = workflow.indexOf('run: bun run build:site -- --out dist/site\n')
   let registry = workflow.indexOf('run: bun run build:registry -- --out dist/site/r\n')
+  let checksums = workflow.indexOf('      - name: Record the commit and checksums\n')
   let upload =
     /^\s*- uses: actions\/upload-pages-artifact@\S+.*\n {8}with:\n {10}path: dist\/site$/m.exec(workflow)?.index ?? -1
+  let uploadCheck = workflow.indexOf("      - name: Check that the upload holds exactly the site's files\n")
   let deploy = /^\s*uses: actions\/deploy-pages@/m.exec(workflow)?.index ?? -1
-  if (site === -1 || registry < site || upload < registry || deploy < upload) {
+  if (
+    site === -1 ||
+    site < onMain ||
+    registry < site ||
+    checksums < registry ||
+    upload < checksums ||
+    uploadCheck < upload ||
+    deploy < uploadCheck
+  ) {
     problems.push(
-      'build the site into dist/site, then the registry into dist/site/r, then upload dist/site and deploy it, in that order',
+      'check the commit is on main, build the site into dist/site, then the registry into dist/site/r, record the checksums, upload dist/site, check the upload, and deploy it, in that order',
+    )
+  }
+  if (!/^ {10}path: dist\/site\n {10}include-hidden-files: true$/m.test(workflow)) {
+    problems.push('the upload keeps the site\'s .nojekyll, as "include-hidden-files: true"')
+  }
+  let scripts = [...workflow.matchAll(/^.*\b(?:node|bun) (?:run )?scripts\/\S+.*$/gm)].map((match) => match[0].trim())
+  if (scripts.length > 0) {
+    problems.push(
+      `the checks run as the workflow's own steps, since an earlier commit for a rollback may lack a script (${quoted(scripts)})`,
     )
   }
 

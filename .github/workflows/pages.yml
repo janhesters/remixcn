@@ -1,14 +1,22 @@
 # Publishes the site and the registry to GitHub Pages at https://remixcn.com/
-# (R-1202) on every push to main, and when started by hand. It builds the
-# static site, adds the registry's index and items under r/, uploads the
-# folder and deploys it. It reads no secrets: deploy-pages signs in with the
-# job's own OIDC token.
+# (R-1202, #39) only when Jan starts it by hand, for the reviewed commit he
+# names. A push or a merge deploys nothing. It checks that the commit is on
+# main, builds the static site from it, adds the registry's index and items
+# under r/, records the deployed commit and checksums in the run's summary,
+# uploads the folder with its .nojekyll, checks that the upload holds exactly
+# the checked files, and deploys it. The checksum and upload checks are this
+# workflow's own steps, so an earlier commit without them still deploys for a
+# rollback. It reads no secrets: deploy-pages signs in with the job's own OIDC
+# token. docs/release.md holds Jan's steps.
 name: Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      commit:
+        description: The reviewed commit on main to deploy, as its full 40-character SHA
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -20,6 +28,7 @@ concurrency:
 jobs:
   deploy:
     name: Build and deploy the site
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -30,9 +39,31 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check the commit's form
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          if [[ ! "$COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Name the reviewed commit as its full 40-character SHA in lowercase."
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
           persist-credentials: false
+      - name: Check that the commit is on main
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$COMMIT" ]; then
+            echo "::error::The checkout is $(git rev-parse HEAD), not $COMMIT."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$COMMIT" origin/main; then
+            echo "::error::$COMMIT isn't on main. Deploy only a reviewed commit that main holds."
+            exit 1
+          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24.3.0
@@ -50,9 +81,37 @@ jobs:
         run: bun run build:site -- --out dist/site
       - name: Add the registry
         run: bun run build:registry -- --out dist/site/r
+      - name: Record the commit and checksums
+        env:
+          COMMIT: ${{ inputs.commit }}
+        working-directory: dist/site
+        run: |
+          find . -type f | sed 's|^\./||' | LC_ALL=C sort > "$RUNNER_TEMP/site-files"
+          tr '\n' '\0' < "$RUNNER_TEMP/site-files" | xargs -0 sha256sum > "$RUNNER_TEMP/site.SHA256SUMS"
+          {
+            echo '## Site checksums'
+            echo
+            echo "Commit: \`$COMMIT\`"
+            echo
+            echo "$(wc -l < "$RUNNER_TEMP/site-files") files. SHA-256 of the whole list, \`site.SHA256SUMS\` in a release build: \`$(sha256sum < "$RUNNER_TEMP/site.SHA256SUMS" | cut -d ' ' -f 1)\`"
+            echo
+            echo '| File | SHA-256 |'
+            echo '| --- | --- |'
+            for file in r/registry.json schema/components.json; do
+              echo "| \`$file\` | \`$(sha256sum "$file" | cut -d ' ' -f 1)\` |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist/site
+          include-hidden-files: true
+      - name: Check that the upload holds exactly the site's files
+        run: |
+          tar -tf "$RUNNER_TEMP/artifact.tar" | grep -v '/$' | sed 's|^\./||' | LC_ALL=C sort > "$RUNNER_TEMP/uploaded-files"
+          if ! diff -u "$RUNNER_TEMP/site-files" "$RUNNER_TEMP/uploaded-files"; then
+            echo "::error::The Pages upload doesn't hold exactly the files of the checked site."
+            exit 1
+          fi
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
