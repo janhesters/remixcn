@@ -35,11 +35,13 @@ describe('every AI Elements page', () => {
 
       assert.equal(await heading(opened.page).textContent(), page.title)
       assert.deepEqual(opened.problems, [])
-      // The index is both the Sections entry AI Elements and its group's Introduction, so both mark it.
+      // The index is both the Sections entry AI Elements and its group's Introduction: the first is the current page, and the other current in its list (#230).
       let current = await opened.page
-        .locator('#docs-navigation [aria-current="page"]')
-        .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
-      assert.deepEqual(current, url === index ? [url, url] : [url])
+        .locator('#docs-navigation [aria-current]')
+        .evaluateAll((links) =>
+          links.map((link) => `${link.getAttribute('href')} ${link.getAttribute('aria-current')}`),
+        )
+      assert.deepEqual(current, url === index ? [`${url} page`, `${url} true`] : [`${index} true`, `${url} page`])
 
       await opened.page.setViewportSize({ width: 320, height: 800 })
       for (let fontSize of ['', '32px']) {
