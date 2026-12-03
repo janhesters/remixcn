@@ -4,21 +4,51 @@
   "rows": [
     {
       "name": "carousel",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "PR #288 matches every example's order, width, slides per view, Card slides and round buttons, and their keys and buttons, on the current base. The font, text color, Card radius and spacing, and button size still differ in the shared styles that #410 checks; focus at the ends, Up and Down, and the autoplay toggle differ for accessibility.",
+      "evidence": [
+        "rows/245-carousel-resizable-scroll-area.md#carousel",
+        "rows/245-carousel-resizable-scroll-area.md#base-styles-on-the-current-base",
+        "https://github.com/janhesters/remixcn/blob/aca449ead53da85c00b35ab3f965e63788108b9e/base-styles.md#carousel",
+        "https://github.com/janhesters/remixcn/tree/aca449ead53da85c00b35ab3f965e63788108b9e/pairs-after",
+        "https://github.com/janhesters/remixcn/blob/aca449ead53da85c00b35ab3f965e63788108b9e/measured-after.md",
+        "https://github.com/janhesters/remixcn/blob/aca449ead53da85c00b35ab3f965e63788108b9e/interact-after.json",
+        "https://github.com/janhesters/remixcn/tree/aca449ead53da85c00b35ab3f965e63788108b9e/state-pairs-after"
+      ],
+      "findings": ["https://github.com/janhesters/remixcn/issues/410"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/288"]
     },
     {
       "name": "resizable",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "PR #288 leads with shadcn's nested demo, in its order and widths, and fixes the right-to-left example's direction; every handle moves as shadcn's with the keys and a drag. The font, label size and line height, and group radius still differ in the shared styles that #410 checks; the 3:1 line and grip and named handles differ for accessibility.",
+      "evidence": [
+        "rows/245-carousel-resizable-scroll-area.md#resizable",
+        "rows/245-carousel-resizable-scroll-area.md#base-styles-on-the-current-base",
+        "https://github.com/janhesters/remixcn/blob/aca449ead53da85c00b35ab3f965e63788108b9e/base-styles.md#resizable",
+        "https://github.com/janhesters/remixcn/tree/aca449ead53da85c00b35ab3f965e63788108b9e/pairs-after",
+        "https://github.com/janhesters/remixcn/blob/aca449ead53da85c00b35ab3f965e63788108b9e/measured-after.md",
+        "https://github.com/janhesters/remixcn/blob/aca449ead53da85c00b35ab3f965e63788108b9e/interact-after.json",
+        "https://github.com/janhesters/remixcn/tree/aca449ead53da85c00b35ab3f965e63788108b9e/state-pairs-after"
+      ],
+      "findings": ["https://github.com/janhesters/remixcn/issues/410"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/288"]
     },
     {
       "name": "scroll-area",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "PR #288 matches the horizontal demo's layout and the examples' order, and fixes the right-to-left example's direction; type sizes, scroll offsets and scrollbar boxes match shadcn's. The font, text color and radii still differ in the shared styles that #410 checks; the 3:1 thumb and named regions differ for accessibility.",
+      "evidence": [
+        "rows/245-carousel-resizable-scroll-area.md#scroll-area",
+        "rows/245-carousel-resizable-scroll-area.md#base-styles-on-the-current-base",
+        "https://github.com/janhesters/remixcn/blob/aca449ead53da85c00b35ab3f965e63788108b9e/base-styles.md#scroll-area",
+        "https://github.com/janhesters/remixcn/tree/aca449ead53da85c00b35ab3f965e63788108b9e/pairs-after",
+        "https://github.com/janhesters/remixcn/blob/aca449ead53da85c00b35ab3f965e63788108b9e/measured-after.md",
+        "https://github.com/janhesters/remixcn/blob/aca449ead53da85c00b35ab3f965e63788108b9e/interact-after.json",
+        "https://github.com/janhesters/remixcn/tree/aca449ead53da85c00b35ab3f965e63788108b9e/state-pairs-after"
+      ],
+      "findings": ["https://github.com/janhesters/remixcn/issues/410"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/288"]
     }
   ]
 }
