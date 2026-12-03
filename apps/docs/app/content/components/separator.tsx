@@ -15,7 +15,14 @@ export const page = componentPage({
       separate, such as links in a row.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's lead and order: its demo, then Vertical, Menu, List and RTL. RemixCN's own examples follow.
+    lead: 'SeparatorDemo',
+    fill: ['SeparatorDemo', 'SeparatorList', 'SeparatorRtl'],
+    order: ['SeparatorVertical', 'SeparatorMenu', 'SeparatorList', 'SeparatorRtl'],
+    module: examples,
+    titles: { SeparatorRtl: 'RTL' },
+  },
   accessibility: () => (
     <List>
       <li>

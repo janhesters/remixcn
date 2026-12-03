@@ -41,7 +41,7 @@ A meaningful separator renders `role="separator"` and `aria-orientation`, as Bas
 | — | `decorative` | Not in Base UI; shadcn's Radix version had it. Renders `role="none"` |
 | `bg-border` with `h-px` or `w-px` | A 1px border in `--border` | Stays visible in forced colors |
 | `data-horizontal`, `data-vertical` | `data-orientation` | |
-| Docs: Vertical, Menu, List, RTL | `SeparatorVertical`, `SeparatorVerticalMenu`, `SeparatorInList`, `SeparatorHorizontal` | |
+| Docs: the demo, then Vertical, Menu, List, RTL | `SeparatorDemo`, `SeparatorVertical`, `SeparatorMenu`, `SeparatorList`, `SeparatorRtl`, in that order, then `SeparatorHorizontal`, `SeparatorVerticalMenu` and `SeparatorInList` | Each row of List is a description list of its own, as upstream's are |
 
 ## Accessibility checks
 

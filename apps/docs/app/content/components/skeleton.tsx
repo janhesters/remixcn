@@ -18,12 +18,12 @@ export const page = componentPage({
     </P>
   ),
   examples: {
+    // Base UI's lead and order: its demo, then Avatar, Card, Text, Form, Table and RTL. RemixCN's own example follows.
+    lead: 'SkeletonDemo',
+    order: ['SkeletonAvatar', 'SkeletonCard', 'SkeletonText', 'SkeletonForm', 'SkeletonTable', 'SkeletonRtl'],
     fill: true,
     module: examples,
-    descriptions: {
-      SkeletonForm: 'Placeholders for a form with labels, fields and a button.',
-      SkeletonTable: 'Placeholders for the rows of a table.',
-    },
+    titles: { SkeletonRtl: 'RTL' },
   },
   accessibility: () => (
     <List>

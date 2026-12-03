@@ -18,16 +18,24 @@ export const page = componentPage({
 </Card>`,
   usageNotes: () => (
     <P>
-      Give the title a <Code>level</Code> that fits the page's outline. An image that starts the card reaches its top
-      and side edges; for content edge to edge, remove its padding and use <Code>var(--card-spacing)</Code> inside.
+      Give the title a <Code>level</Code> that fits the page's outline. The footer is a muted band along the card's
+      bottom edge. An image that starts the card reaches its top and side edges; for content edge to edge, undo its
+      padding with negative margins of <Code>var(--card-spacing)</Code> and use the same spacing inside.
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
-    order: ['CardSizes', 'CardCustomSpacing', 'CardEdgeToEdge', 'CardWithImage'],
+    // Base UI's lead and order: its demo, then Size, Spacing, Edge to edge, Image and RTL. RemixCN's own examples follow.
+    lead: 'CardDemo',
+    order: ['CardSmall', 'CardSpacing', 'CardEdgeToEdge', 'CardImage', 'CardRtl'],
     fill: true,
     module: examples,
-    props: { CardWithForm: { action: '/invoices' } },
+    titles: { CardSmall: 'Size', CardSpacing: 'Spacing', CardImage: 'Image', CardRtl: 'RTL' },
+    props: {
+      CardDemo: { action: '/login' },
+      CardSpacing: { action: '/login' },
+      CardRtl: { action: '/login' },
+      CardWithForm: { action: '/invoices' },
+    },
   },
   accessibility: () => (
     <List>

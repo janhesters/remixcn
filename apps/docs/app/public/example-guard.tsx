@@ -33,9 +33,20 @@ const statusStyles = css({
   },
 })
 
-/** Describes what a form sends: its fields as name=value, files by their name. */
-function describeSubmission(data: FormData): string {
-  let fields = [...data].map(([name, value]) => `${name}=${typeof value === 'string' ? value : value.name}`)
+/** The names of a form's password fields, whose values the page never shows. */
+function passwordNames(form: HTMLFormElement): Set<string> {
+  let names = [...form.elements].flatMap((control) =>
+    control instanceof HTMLInputElement && control.type === 'password' && control.name ? [control.name] : [],
+  )
+  return new Set(names)
+}
+
+/** Describes what a form sends: its fields as name=value, files by their name, and a password as hidden. */
+function describeSubmission(data: FormData, hidden: Set<string>): string {
+  let fields = [...data].map(([name, value]) => {
+    if (hidden.has(name)) return `${name}=(hidden)`
+    return `${name}=${typeof value === 'string' ? value : value.name}`
+  })
   return fields.length === 0 ? 'no fields' : fields.join(', ')
 }
 
@@ -65,7 +76,7 @@ export const ExampleGuard = clientEntry(import.meta.url, function ExampleGuard(h
         event.preventDefault()
         let submitter = (event as SubmitEvent).submitter
         say(
-          `The example's form stayed on this page. It would send ${describeSubmission(new FormData(form, submitter))}.`,
+          `The example's form stayed on this page. It would send ${describeSubmission(new FormData(form, submitter), passwordNames(form))}.`,
         )
       },
       { signal },

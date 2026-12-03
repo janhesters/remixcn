@@ -43,12 +43,13 @@ Each part takes its native element's props and `mix`.
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Empty` `p-12 border-dashed` | Padding that shrinks with its container, up to 3rem | So a narrow screen keeps room for the text |
+| `Empty` in Nova: `gap-4 rounded-xl border-dashed p-6` | Same: 1rem gap, 1.5rem padding, the `xl` corner | The dashed border shows once you give it a width |
+| `EmptyMedia` icon in Nova: `size-8 rounded-lg`, its icon `size-4` | Same: a 2rem tile, a 1rem icon | |
+| `EmptyContent` in Nova: `gap-2.5 text-sm` | Same | |
 | `EmptyMedia` variants and `data-slot="empty-icon"` | Same | The tile draws a border in forced colors |
 | `EmptyTitle`, `EmptyDescription` | Same, as `<div>` | `EmptyTitle` adds `level`. Long words break |
 | `text-balance` | Same | |
-| Docs: Outline, Background, Avatar, Avatar Group, RTL | `EmptyOutlineAndBackground`, `EmptyWithAvatars`, the fixture's pages | |
-| Docs: InputGroup | `EmptyWithSearch` with a native search field | Input Group comes with its own ticket |
+| Docs: the demo, then Outline, Background, Avatar, Avatar Group, InputGroup, RTL | `EmptyDemo`, `EmptyOutline`, `EmptyBackground`, `EmptyAvatar`, `EmptyAvatarGroup`, `EmptyInputGroup`, `EmptyRtl`, in that order, then RemixCN's own examples | Avatars show their initials instead of remote photos. The search field has a name for assistive technology |
 | Example: In Card | `EmptyLoading` | A pending state in a card |
 
 ## Accessibility checks
