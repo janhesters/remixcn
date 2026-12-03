@@ -39,17 +39,20 @@ describe('Card', () => {
     assert.equal(attributes(html, 'h3').get('data-slot'), 'card-title')
   })
 
-  it('marks a header or footer that draws a border', async () => {
+  it('marks a header that draws a border', async () => {
     let html = await renderToString(
       <Card>
         <CardHeader border>Header</CardHeader>
-        <CardFooter border>Footer</CardFooter>
       </Card>,
     )
 
     assert.equal(attributes(html, 'slot:card-header').get('data-border'), '')
-    assert.equal(attributes(html, 'slot:card-footer').get('data-border'), '')
     assert.equal(attributes(await renderToString(<CardHeader />), 'div').has('data-border'), false)
+  })
+
+  it('marks every footer as drawing its border, with or without the border prop', async () => {
+    assert.equal(attributes(await renderToString(<CardFooter />), 'div').get('data-border'), '')
+    assert.equal(attributes(await renderToString(<CardFooter border />), 'div').get('data-border'), '')
   })
 
   it('passes ARIA, ids and data attributes to each part', async () => {
