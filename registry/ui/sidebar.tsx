@@ -943,7 +943,7 @@ const groupLabelRule = css(
       fontWeight: 500,
       overflowWrap: 'anywhere',
     },
-    inIconMode({ marginBlockStart: space(-8), opacity: 0, visibility: 'hidden' }),
+    inIconMode({ height: space(8), marginBlockStart: space(-8), opacity: 0, overflow: 'hidden', visibility: 'hidden' }),
   ),
 )
 
@@ -1117,7 +1117,7 @@ const menuButtonRule = css(
       minHeight: 0,
       padding: space(2),
       whiteSpace: 'nowrap',
-      '&[data-size="lg"]': { padding: 0 },
+      '&[data-size="lg"]': { minHeight: 0, padding: 0 },
     }),
   ),
 )

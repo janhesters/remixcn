@@ -135,7 +135,7 @@ A padded column at the top, one at the bottom, the part between them that scroll
 
 ### `SidebarGroup`, `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarGroupContent`
 
-A section; its label, which fades out while collapsed to icons; a `<button>` at the label's end, which hides then; and the section's content. `sidebarGroupLabelVariants()` and `sidebarGroupActionVariants()` give another element the same look and slot, such as a `<summary>` that opens the group or a link.
+A section; its label, which fades out while collapsed to icons and keeps one row's height, so the icons sit right under the header; a `<button>` at the label's end, which hides then; and the section's content. `sidebarGroupLabelVariants()` and `sidebarGroupActionVariants()` give another element the same look and slot, such as a `<summary>` that opens the group or a link.
 
 ### `SidebarMenu`, `SidebarMenuItem`
 
@@ -153,7 +153,7 @@ A row of the menu: a native link with `href`, else a `<button type="button">`. P
 | `size` | `'default' \| 'sm' \| 'lg'` | `'default'` | 2rem, 1.75rem or 3rem tall, at least |
 | `tooltip` | `string \| TooltipContentProps` | | A tooltip that shows the label while the sidebar is collapsed to icons |
 
-The label wraps instead of being cut short, so a narrow screen or large text never hides it. Collapsed to icons, the row is a 2rem square that clips its label, which stays its accessible name; the tooltip only shows it, so it doesn't describe the row a second time. `sidebarMenuButtonVariants({ variant, size, isActive })` gives another element the look and data attributes, such as a PopoverTrigger or a `<summary>`.
+The label wraps instead of being cut short, so a narrow screen or large text never hides it. Collapsed to icons, the row, a large one too, is a 2rem square that clips its label, which stays its accessible name; the tooltip only shows it, so it doesn't describe the row a second time. `sidebarMenuButtonVariants({ variant, size, isActive })` gives another element the look and data attributes, such as a PopoverTrigger or a `<summary>`.
 
 ### `SidebarMenuAction`, `SidebarMenuBadge`
 
