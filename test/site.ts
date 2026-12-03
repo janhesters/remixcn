@@ -15,6 +15,7 @@ import { buildSite } from '../apps/docs/build.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
 import type { Hold } from './held-entry.ts'
 import { siteBuild } from './site-run.ts'
+import { createStepLog } from './timed-steps.ts'
 
 let site = ''
 
@@ -32,14 +33,16 @@ let built: Promise<void> | undefined
  * and a file that waits for another's build waits as long: it shares the
  * runner's four cores with the lane's other files, and there a build missed a
  * one-minute deadline (#193), and a build of 72 seconds on a busy machine kept
- * a waiting file past two minutes (#219).
+ * a waiting file past two minutes (#219). Each file logs how long it built or
+ * waited for the build as `[site-setup]` lines, since the runner's file times
+ * leave out its hooks (#366).
  */
 export function useSiteBuild() {
   beforeAll(() => (built ??= prepareSite()), { timeout: 180_000 })
 }
 
 async function prepareSite() {
-  site = await siteBuild(buildSite)
+  site = await siteBuild(buildSite, undefined, createStepLog('site-setup'))
 }
 
 type Clipboard = 'resolve' | 'reject'

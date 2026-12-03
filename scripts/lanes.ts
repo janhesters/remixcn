@@ -40,12 +40,17 @@ export interface Lane {
    * longest file doesn't start last and hold the lane past its deadline. A run
    * of the whole lane, as `bun run check e2e` does locally, passes every file
    * in that order and then `glob`, which names every test file of the lane.
+   * `together` holds, by project, patterns of files that share one setup in a
+   * shard, such as the site build: each pattern's files go to one shard and
+   * start first there, so they wait for that setup side by side instead of
+   * beside other files' load (#366).
    */
   shards?: {
     counts: Record<string, number>
     estimateHeadroom?: Record<string, number>
     glob: string
     seconds: Record<string, Record<string, number>>
+    together?: Record<string, RegExp[]>
   }
 }
 
@@ -137,6 +142,14 @@ export function jobLimits(
   return measuredLimits(measureSteps(samples).p95, { browser, headroom })
 }
 
+/**
+ * The end-to-end files that share the run's static site build through
+ * `useSiteBuild()` in `test/site.ts`. In WebKit, one of them built it beside
+ * three other files' load and ran past its three-minute setup (#366), so
+ * WebKit runs them all in one shard and starts them together.
+ */
+export const siteBuildFiles = /^test\/site(-[a-z]+)*\.test\.e2e\.ts$/
+
 /** How many CI jobs a lane with shards runs in the project: its count there, or one. */
 export function shardCount(lane: Lane, project: string): number {
   return lane.shards?.counts[project] ?? 1
@@ -172,6 +185,7 @@ export const lanes: Lane[] = [
       estimateHeadroom: { firefox: 50, webkit: 50 },
       glob: '**/*.test.e2e.{ts,tsx}',
       seconds: e2eSeconds,
+      together: { webkit: [siteBuildFiles] },
     },
   },
   { name: 'components', script: 'check:components', checks: 'the catalog and browser-reachable imports' },
@@ -228,39 +242,61 @@ function median(values: number[]) {
 /**
  * Splits files into `count` shards by whole file, the same way for the same
  * files. The longest file goes first, each to the shard with the least time so
- * far, the first on a tie. A file without a time counts as the median of the
- * files that have one, and comes after them in name order. Each shard lists its
- * files longest first, then by name, so the runner starts the longest first.
+ * far, the first on a tie. The files of each `together` pattern, in the first
+ * pattern that names them, count as one file of their total time, and start
+ * their shard, longest first. A file without a time counts as the median of
+ * the files that have one, and comes after them in name order. Each shard
+ * lists its other files longest first, then by name, so the runner starts the
+ * longest first.
  */
-export function splitFiles(files: string[], count: number, seconds: Record<string, number>): string[][] {
+export function splitFiles(
+  files: string[],
+  count: number,
+  seconds: Record<string, number>,
+  together: RegExp[] = [],
+): string[][] {
   let typical = median(files.flatMap((file) => (file in seconds ? [seconds[file]!] : [])))
   let weight = (file: string) => seconds[file] ?? typical
   let byTime = (a: string, b: string) => weight(b) - weight(a) || (a < b ? -1 : a > b ? 1 : 0)
   let unique = [...new Set(files)].sort()
-  let timed = unique.filter((file) => file in seconds).sort(byTime)
-  let untimed = unique.filter((file) => !(file in seconds))
 
-  let shards = Array.from({ length: count }, () => ({ files: [] as string[], seconds: 0 }))
-  for (let file of [...timed, ...untimed]) {
+  let grouped = new Set<string>()
+  let groups = together.flatMap((pattern) => {
+    let group = unique.filter((file) => !grouped.has(file) && pattern.test(file)).sort(byTime)
+    for (let file of group) grouped.add(file)
+    return group.length > 0 ? [group] : []
+  })
+  let alone = unique.filter((file) => !grouped.has(file))
+  let total = (unit: string[]) => unit.reduce((sum, file) => sum + weight(file), 0)
+  let timed = [...groups, ...alone.filter((file) => file in seconds).map((file) => [file])].sort(
+    (a, b) => total(b) - total(a) || byTime(a[0]!, b[0]!),
+  )
+  let untimed = alone.filter((file) => !(file in seconds)).map((file) => [file])
+
+  let shards = Array.from({ length: count }, () => ({ lead: [] as string[], files: [] as string[], seconds: 0 }))
+  for (let unit of [...timed, ...untimed]) {
     let lightest = shards.reduce((best, shard) => (shard.seconds < best.seconds ? shard : best))
-    lightest.files.push(file)
-    lightest.seconds += weight(file)
+    if (grouped.has(unit[0]!)) lightest.lead.push(...unit)
+    else lightest.files.push(...unit)
+    lightest.seconds += total(unit)
   }
-  return shards.map((shard) => shard.files.sort(byTime))
+  return shards.map((shard) => [...shard.lead, ...shard.files.sort(byTime)])
 }
 
 /**
  * The test files a run of the lane passes its script. A shard gets only its own
- * files, longest first. A run of the whole lane gets every file longest first,
- * then the lane's glob, so it runs every test file even where the workspace's
- * list missed one. A lane without shards gets none, so its script finds them.
+ * files: its project's files that share a setup first, then longest first. A
+ * run of the whole lane gets every file in that order, then the lane's glob, so
+ * it runs every test file even where the workspace's list missed one. A lane without shards gets none, so its script finds them.
  */
 export function laneFiles(lane: Lane, files: string[], options: { project?: string; shard?: Shard } = {}): string[] {
   if (!lane.shards) return []
-  let seconds = fileSeconds(lane, lane.perProject ? options.project : undefined)
+  let project = lane.perProject ? options.project : undefined
+  let seconds = fileSeconds(lane, project)
+  let together = project === undefined ? [] : (lane.shards.together?.[project] ?? [])
   let tests = testFiles(lane, files)
-  if (options.shard) return splitFiles(tests, options.shard.count, seconds)[options.shard.index - 1] ?? []
-  return [...splitFiles(tests, 1, seconds)[0]!, lane.shards.glob]
+  if (options.shard) return splitFiles(tests, options.shard.count, seconds, together)[options.shard.index - 1] ?? []
+  return [...splitFiles(tests, 1, seconds, together)[0]!, lane.shards.glob]
 }
 
 /** Decides which lanes are built from the root package scripts and the workspace's files. */
