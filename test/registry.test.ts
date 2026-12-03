@@ -219,7 +219,7 @@ describe('the built registry', () => {
 
       assert.deepEqual(installed, ['button', 'cx', 'licenses', 'theme'])
       let button = readFileSync(join(app, 'app/ui/public/components/ui/button.tsx'), 'utf8')
-      assert.match(button, /^\/\/ RemixCN Button: https:\/\/janhesters\.github\.io\/remixcn\/\n/)
+      assert.match(button, /^\/\/ RemixCN Button: https:\/\/remixcn\.com\/\n/)
       assert.match(button, /import \{ cx \} from '\.\.\/\.\.\/lib\/cx\.ts'/)
       for (let [path, source] of [
         ['app/ui/public/lib/theme.css', 'registry/lib/theme.css'],

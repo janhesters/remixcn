@@ -1,4 +1,4 @@
-// RemixCN Civil dates: https://janhesters.github.io/remixcn/
+// RemixCN Civil dates: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 

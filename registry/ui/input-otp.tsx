@@ -1,4 +1,4 @@
-// RemixCN Input OTP: https://janhesters.github.io/remixcn/
+// RemixCN Input OTP: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and input-otp (MIT, Copyright (c) 2024 Guilherme Rodz).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md

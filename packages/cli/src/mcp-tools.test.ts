@@ -37,7 +37,7 @@ const loginForm = {
       type: 'registry:component',
       target: '@components/login-form.tsx',
       content: [
-        '// RemixCN Login Form: https://janhesters.github.io/remixcn/',
+        '// RemixCN Login Form: https://remixcn.com/',
         "import { Button } from '#remixcn/ui/button.tsx'",
         '',
         'export function LoginForm() {',

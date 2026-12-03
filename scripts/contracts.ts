@@ -4,7 +4,7 @@ import { posix } from 'node:path'
 export { checkImport, findCssImports, findFontFaces, findTailwindDirectives } from '../packages/cli/src/source.ts'
 
 export const seoPhrase = 'shadcn components for Remix V3'
-export const homepage = 'https://janhesters.github.io/remixcn/'
+export const homepage = 'https://remixcn.com/'
 export const repositoryUrl = 'git+https://github.com/janhesters/remixcn.git'
 export const requiredKeywords = [
   seoPhrase,
