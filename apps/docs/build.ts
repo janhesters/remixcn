@@ -81,10 +81,11 @@ export async function buildSite(out: string): Promise<SiteBuild> {
       data.set(url, new Uint8Array(await response.arrayBuffer()))
     }
 
-    // Follows every asset the pages name, and every asset those name in turn.
+    // Follows every asset the pages name, and every asset those name in turn, fetching each once:
+    // every page's import map names every module, so the pages name each one hundreds of times.
     let assets = new Map<string, string | Uint8Array>()
-    let queue = [...pages.values()].flatMap((html) => findAssetUrls(html, assetPrefix))
-    let seen = new Set(queue)
+    let seen = new Set([...pages.values()].flatMap((html) => findAssetUrls(html, assetPrefix)))
+    let queue = [...seen]
     let follow = (url: string) => {
       if (seen.has(url)) return
       seen.add(url)
