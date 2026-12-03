@@ -1,0 +1,2096 @@
+{
+ "component": "kbd",
+ "inputs": {
+  "capturedAt": "2026-12-03T02:40:56.392Z",
+  "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+  "urls": {
+   "shadcn": "https://ui.shadcn.com/docs/components/base/kbd",
+   "remixcn": "http://localhost:4795/docs/components/kbd/"
+  },
+  "remixcnBuild": "28d30126"
+ },
+ "cases": [
+  {
+   "id": "tooltip-save",
+   "title": "Tooltip: Save",
+   "kind": "tooltip",
+   "shadcnHeading": "tooltip",
+   "remixcnExample": "KbdTooltip"
+  },
+  {
+   "id": "tooltip-print",
+   "title": "Tooltip: Print",
+   "kind": "tooltip",
+   "shadcnHeading": "tooltip",
+   "remixcnExample": "KbdTooltip",
+   "trigger": 1
+  }
+ ],
+ "results": {
+  "tooltip-save": {
+   "desktop-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Save",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 47,
+       "maxGap": 9,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 68,
+         "endedAt": 206,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 90,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 207,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 68,
+       "goneAt": null,
+       "changedUntil": 208,
+       "first": {
+        "t": 68,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, 8, 0, 1)"
+       },
+       "last": {
+        "t": 312,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.35,
+        0.58,
+        0.74,
+        0.85,
+        0.92,
+        0.97,
+        0.99,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Save Changes S",
+       "role": null,
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "8px",
+       "backgroundColor": "lab(0 0 0)",
+       "color": "lab(100 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 1,
+       "items": [],
+       "width": 126,
+       "height": 32,
+       "gapBelow": -68,
+       "gapAbove": 4,
+       "startOffset": -34.5,
+       "endOffset": 35.5
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 51,
+       "maxGap": 43,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 19,
+         "endedAt": 179,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 46,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 8,
+       "goneAt": 183,
+       "changedUntil": 183,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 320,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.89,
+        0.65,
+        0.42,
+        0.26,
+        0.15,
+        0.08,
+        0.03,
+        0.01
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Save",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 41,
+       "maxGap": 9,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 13,
+         "endedAt": 124,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 13,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 13,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 124,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 13,
+       "goneAt": null,
+       "changedUntil": 107,
+       "first": {
+        "t": 13,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 224,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Save Changes S",
+       "role": "tooltip",
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "4px",
+       "backgroundColor": "oklch(0.145 0 0)",
+       "color": "oklch(1 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 1,
+       "items": [],
+       "width": 122.7,
+       "height": 32,
+       "gapBelow": -72,
+       "gapAbove": 4,
+       "startOffset": -34.4,
+       "endOffset": 34.4
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 22,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": 8,
+       "goneAt": 19,
+       "changedUntil": 19,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 120,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    }
+   },
+   "desktop-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Save",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 49,
+       "maxGap": 8,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 41,
+         "endedAt": 187,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 54,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 187,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 40,
+       "goneAt": null,
+       "changedUntil": 188,
+       "first": {
+        "t": 40,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, 8, 0, 1)"
+       },
+       "last": {
+        "t": 288,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.11,
+        0.35,
+        0.58,
+        0.74,
+        0.85,
+        0.92,
+        0.97,
+        0.99,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Save Changes S",
+       "role": null,
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "8px",
+       "backgroundColor": "lab(98.26 0 0)",
+       "color": "lab(2.75381 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 1,
+       "items": [],
+       "width": 126,
+       "height": 32,
+       "gapBelow": -68,
+       "gapAbove": 4,
+       "startOffset": -34.5,
+       "endOffset": 35.5
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 54,
+       "maxGap": 34,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 20,
+         "endedAt": 196,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 47,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 8,
+       "goneAt": 199,
+       "changedUntil": 199,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 330,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.89,
+        0.66,
+        0.42,
+        0.26,
+        0.15,
+        0.07,
+        0.03,
+        0.01,
+        0
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Save",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 38,
+       "maxGap": 9,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 13,
+         "endedAt": 105,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 13,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 13,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 105,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 13,
+       "goneAt": null,
+       "changedUntil": 106,
+       "first": {
+        "t": 13,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 208,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Save Changes S",
+       "role": "tooltip",
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "4px",
+       "backgroundColor": "oklch(0.985 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 1,
+       "items": [],
+       "width": 122.7,
+       "height": 32,
+       "gapBelow": -72,
+       "gapAbove": 4,
+       "startOffset": -34.4,
+       "endOffset": 34.4
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 22,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": 8,
+       "goneAt": 19,
+       "changedUntil": 19,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 120,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    }
+   },
+   "mobile-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Save",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 47,
+       "maxGap": 31,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 39,
+         "endedAt": 175,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 59,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 175,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 39,
+       "goneAt": null,
+       "changedUntil": 176,
+       "first": {
+        "t": 39,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, 8, 0, 1)"
+       },
+       "last": {
+        "t": 275,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.35,
+        0.58,
+        0.74,
+        0.85,
+        0.92,
+        0.97,
+        0.99,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Save Changes S",
+       "role": null,
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "8px",
+       "backgroundColor": "lab(0 0 0)",
+       "color": "lab(100 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 1,
+       "items": [],
+       "width": 126,
+       "height": 32,
+       "gapBelow": -67.7,
+       "gapAbove": 3.7,
+       "startOffset": -34.5,
+       "endOffset": 35.5
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 54,
+       "maxGap": 14,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 17,
+         "endedAt": 180,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 30,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 8,
+       "goneAt": 182,
+       "changedUntil": 182,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 296,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.89,
+        0.65,
+        0.42,
+        0.26,
+        0.15,
+        0.07,
+        0.03,
+        0.01,
+        0
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Save",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 42,
+       "maxGap": 10,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 13,
+         "endedAt": 122,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 13,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 13,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 122,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 14,
+       "goneAt": null,
+       "changedUntil": 106,
+       "first": {
+        "t": 14,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 232,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Save Changes S",
+       "role": "tooltip",
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "4px",
+       "backgroundColor": "oklch(0.145 0 0)",
+       "color": "oklch(1 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 1,
+       "items": [],
+       "width": 122.7,
+       "height": 32,
+       "gapBelow": -72,
+       "gapAbove": 4,
+       "startOffset": -34.4,
+       "endOffset": 34.4
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 22,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": 8,
+       "goneAt": 19,
+       "changedUntil": 19,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 120,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    }
+   },
+   "mobile-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Save",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 49,
+       "maxGap": 8,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 35,
+         "endedAt": 173,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 41,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 173,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 35,
+       "goneAt": null,
+       "changedUntil": 173,
+       "first": {
+        "t": 35,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, 8, 0, 1)"
+       },
+       "last": {
+        "t": 280,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.11,
+        0.35,
+        0.58,
+        0.74,
+        0.85,
+        0.93,
+        0.97,
+        0.99,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Save Changes S",
+       "role": null,
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "8px",
+       "backgroundColor": "lab(98.26 0 0)",
+       "color": "lab(2.75381 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 1,
+       "items": [],
+       "width": 126,
+       "height": 32,
+       "gapBelow": -67.7,
+       "gapAbove": 3.7,
+       "startOffset": -34.5,
+       "endOffset": 35.5
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 49,
+       "maxGap": 17,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 22,
+         "endedAt": 163,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 30,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 8,
+       "goneAt": 167,
+       "changedUntil": 167,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 280,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.89,
+        0.65,
+        0.42,
+        0.26,
+        0.15,
+        0.08,
+        0.03,
+        0.01
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Save",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 44,
+       "maxGap": 10,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 16,
+         "endedAt": 140,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 15,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 16,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 140,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 16,
+       "goneAt": null,
+       "changedUntil": 123,
+       "first": {
+        "t": 16,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 240,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Save Changes S",
+       "role": "tooltip",
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "4px",
+       "backgroundColor": "oklch(0.985 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 1,
+       "items": [],
+       "width": 122.7,
+       "height": 32,
+       "gapBelow": -72,
+       "gapAbove": 4,
+       "startOffset": -34.4,
+       "endOffset": 34.4
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 21,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": 8,
+       "goneAt": 17,
+       "changedUntil": 17,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 114,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    }
+   }
+  },
+  "tooltip-print": {
+   "desktop-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Print",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 48,
+       "maxGap": 8,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 42,
+         "endedAt": 190,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 56,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 190,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 42,
+       "goneAt": null,
+       "changedUntil": 190,
+       "first": {
+        "t": 42,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, 8, 0, 1)"
+       },
+       "last": {
+        "t": 290,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.11,
+        0.35,
+        0.58,
+        0.74,
+        0.85,
+        0.92,
+        0.97,
+        0.99,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Print Document CtrlP",
+       "role": null,
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "8px",
+       "backgroundColor": "lab(0 0 0)",
+       "color": "lab(100 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 3,
+       "items": [],
+       "width": 168,
+       "height": 32,
+       "gapBelow": -68,
+       "gapAbove": 4,
+       "startOffset": -57.5,
+       "endOffset": 57.5
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 55,
+       "maxGap": 31,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 20,
+         "endedAt": 197,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 47,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 8,
+       "goneAt": 199,
+       "changedUntil": 199,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 330,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.89,
+        0.65,
+        0.42,
+        0.26,
+        0.15,
+        0.08,
+        0.03,
+        0.01,
+        0
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Print",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 38,
+       "maxGap": 9,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 13,
+         "endedAt": 107,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 13,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 13,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 107,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 13,
+       "goneAt": null,
+       "changedUntil": 108,
+       "first": {
+        "t": 13,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 208,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Print Document CtrlP",
+       "role": "tooltip",
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "4px",
+       "backgroundColor": "oklch(0.145 0 0)",
+       "color": "oklch(1 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 3,
+       "items": [],
+       "width": 157.4,
+       "height": 32,
+       "gapBelow": -72,
+       "gapAbove": 4,
+       "startOffset": -53.8,
+       "endOffset": 53.8
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 21,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": 8,
+       "goneAt": 16,
+       "changedUntil": 16,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 113,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    }
+   },
+   "desktop-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Print",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 48,
+       "maxGap": 8,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 42,
+         "endedAt": 190,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 56,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 190,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 42,
+       "goneAt": null,
+       "changedUntil": 191,
+       "first": {
+        "t": 42,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, 8, 0, 1)"
+       },
+       "last": {
+        "t": 290,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.11,
+        0.35,
+        0.58,
+        0.74,
+        0.85,
+        0.92,
+        0.97,
+        0.99,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Print Document CtrlP",
+       "role": null,
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "8px",
+       "backgroundColor": "lab(98.26 0 0)",
+       "color": "lab(2.75381 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 3,
+       "items": [],
+       "width": 168,
+       "height": 32,
+       "gapBelow": -68,
+       "gapAbove": 4,
+       "startOffset": -57.5,
+       "endOffset": 57.5
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 54,
+       "maxGap": 28,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 20,
+         "endedAt": 197,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 47,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 8,
+       "goneAt": 199,
+       "changedUntil": 199,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 320,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.89,
+        0.65,
+        0.42,
+        0.26,
+        0.15,
+        0.07,
+        0.03,
+        0.01,
+        0
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Print",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 42,
+       "maxGap": 9,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 11,
+         "endedAt": 123,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 11,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 11,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 123,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 11,
+       "goneAt": null,
+       "changedUntil": 107,
+       "first": {
+        "t": 11,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 224,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Print Document CtrlP",
+       "role": "tooltip",
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "4px",
+       "backgroundColor": "oklch(0.985 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 3,
+       "items": [],
+       "width": 157.4,
+       "height": 32,
+       "gapBelow": -72,
+       "gapAbove": 4,
+       "startOffset": -53.8,
+       "endOffset": 53.8
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 21,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": 8,
+       "goneAt": 18,
+       "changedUntil": 18,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 113,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    }
+   },
+   "mobile-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Print",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 54,
+       "maxGap": 17,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 25,
+         "endedAt": 193,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 43,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 193,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 25,
+       "goneAt": null,
+       "changedUntil": 194,
+       "first": {
+        "t": 25,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, 8, 0, 1)"
+       },
+       "last": {
+        "t": 296,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.11,
+        0.34,
+        0.57,
+        0.74,
+        0.85,
+        0.92,
+        0.97,
+        0.99,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Print Document CtrlP",
+       "role": null,
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "8px",
+       "backgroundColor": "lab(0 0 0)",
+       "color": "lab(100 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 3,
+       "items": [],
+       "width": 168,
+       "height": 32,
+       "gapBelow": -67.7,
+       "gapAbove": 3.7,
+       "startOffset": -57.5,
+       "endOffset": 57.5
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 52,
+       "maxGap": 10,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 18,
+         "endedAt": 181,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 31,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 8,
+       "goneAt": 182,
+       "changedUntil": 182,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 288,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.89,
+        0.66,
+        0.42,
+        0.26,
+        0.15,
+        0.08,
+        0.03,
+        0.01,
+        0
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Print",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 42,
+       "maxGap": 8,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 9,
+         "endedAt": 118,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 9,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 9,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 118,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 9,
+       "goneAt": null,
+       "changedUntil": 103,
+       "first": {
+        "t": 9,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 224,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Print Document CtrlP",
+       "role": "tooltip",
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "4px",
+       "backgroundColor": "oklch(0.145 0 0)",
+       "color": "oklch(1 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 3,
+       "items": [],
+       "width": 157.4,
+       "height": 32,
+       "gapBelow": -72,
+       "gapAbove": 4,
+       "startOffset": -53.8,
+       "endOffset": 53.8
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 21,
+       "maxGap": 9,
+       "animations": [],
+       "events": [],
+       "shownAt": 8,
+       "goneAt": 18,
+       "changedUntil": 18,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 113,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    }
+   },
+   "mobile-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Print",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 48,
+       "maxGap": 38,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 46,
+         "endedAt": 182,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 65,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 182,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 46,
+       "goneAt": null,
+       "changedUntil": 183,
+       "first": {
+        "t": 46,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, 8, 0, 1)"
+       },
+       "last": {
+        "t": 282,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.35,
+        0.58,
+        0.74,
+        0.85,
+        0.92,
+        0.97,
+        0.99,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Print Document CtrlP",
+       "role": null,
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "8px",
+       "backgroundColor": "lab(98.26 0 0)",
+       "color": "lab(2.75381 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 3,
+       "items": [],
+       "width": 168,
+       "height": 32,
+       "gapBelow": -67.7,
+       "gapAbove": 3.7,
+       "startOffset": -57.5,
+       "endOffset": 57.5
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 54,
+       "maxGap": 14,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 150,
+         "easing": "linear",
+         "seenAt": 19,
+         "endedAt": 180,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 30,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 8,
+       "goneAt": 182,
+       "changedUntil": 182,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 296,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.89,
+        0.65,
+        0.42,
+        0.26,
+        0.15,
+        0.08,
+        0.03,
+        0.01,
+        0
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Print",
+       "ariaHaspopup": null,
+       "ariaExpanded": null
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 42,
+       "maxGap": 8,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 8,
+         "endedAt": 119,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 8,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 8,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 119,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 9,
+       "goneAt": null,
+       "changedUntil": 103,
+       "first": {
+        "t": 9,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 224,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "hoverOpen": {
+       "text": "Print Document CtrlP",
+       "role": "tooltip",
+       "dir": "ltr",
+       "padding": "6px 6px 6px 12px",
+       "borderRadius": "4px",
+       "backgroundColor": "oklch(0.985 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "none",
+       "fontSize": "12px",
+       "keys": 3,
+       "items": [],
+       "width": 157.4,
+       "height": 32,
+       "gapBelow": -72,
+       "gapAbove": 4,
+       "startOffset": -53.8,
+       "endOffset": 53.8
+      },
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 21,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": 8,
+       "goneAt": 17,
+       "changedUntil": 17,
+       "first": {
+        "t": 8,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 113,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1
+       ]
+      },
+      "leave": "hidden",
+      "keyboardFocusShows": true,
+      "escapeHides": true
+     }
+    }
+   }
+  }
+ },
+ "pairs": {
+  "tooltip-save-desktop-light": "pairs/tooltip-save-desktop-light-popup.webp",
+  "tooltip-print-desktop-light": "pairs/tooltip-print-desktop-light-popup.webp",
+  "tooltip-save-desktop-dark": "pairs/tooltip-save-desktop-dark-popup.webp",
+  "tooltip-print-desktop-dark": "pairs/tooltip-print-desktop-dark-popup.webp",
+  "tooltip-save-mobile-light": "pairs/tooltip-save-mobile-light-popup.webp",
+  "tooltip-print-mobile-light": "pairs/tooltip-print-mobile-light-popup.webp",
+  "tooltip-save-mobile-dark": "pairs/tooltip-save-mobile-dark-popup.webp",
+  "tooltip-print-mobile-dark": "pairs/tooltip-print-mobile-dark-popup.webp"
+ }
+}

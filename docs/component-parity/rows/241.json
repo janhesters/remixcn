@@ -4,33 +4,96 @@
   "rows": [
     {
       "name": "avatar",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 10 reference examples have their counterpart in the reference's order, with the same sizes, overlaps, badge corners, focus order and menu behavior; invented people, names from the fallback without a script, and named badges and counts differ for Remix and accessibility. Pending only for what this batch doesn't own: the shared styles' font, colors and menu text size, which #410 verifies after #260, and the menu's open and close motion, Dropdown Menu's own row (#250).",
+      "evidence": [
+        "avatar.md",
+        "evidence/avatar/summary.md",
+        "evidence/avatar/capture.json",
+        "evidence/avatar/popups.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/pull/260",
+        "https://github.com/janhesters/remixcn/issues/250"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/307"
+      ]
     },
     {
       "name": "badge",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 7 reference examples have their counterpart in the reference's order, and badges now measure 20px with 12px icons and spinners, as the reference's do; structure, accessibility tree and focus order match. Pending only for the shared styles' font, colors and radius token, which #410 verifies after #260.",
+      "evidence": [
+        "badge.md",
+        "evidence/badge/summary.md",
+        "evidence/badge/capture.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/pull/260"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/307"
+      ]
     },
     {
       "name": "breadcrumb",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 7 reference examples have their counterpart in the reference's order, with the reference's 6px and 4px gaps, focus order and menu behavior; Collapsed's dots are a 24px button that shows the hidden level, where the reference's do nothing, and the RTL landmark is named in Arabic, for accessibility. Pending only for what this batch doesn't own: the shared styles' font, colors, button and menu sizes, which #410 verifies after #260, and the menus' motion, Dropdown Menu's own row (#250).",
+      "evidence": [
+        "breadcrumb.md",
+        "evidence/breadcrumb/summary.md",
+        "evidence/breadcrumb/capture.json",
+        "evidence/breadcrumb/popups.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/pull/260",
+        "https://github.com/janhesters/remixcn/issues/250"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/307"
+      ]
     },
     {
       "name": "kbd",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 6 reference examples have their counterpart in the reference's order, with the same 20px keys, focus order and tooltip behavior, and a combination now takes the text's mono font; symbol keys and the search field carry names, for accessibility. Pending only for what this batch doesn't own: the shared styles' font, colors, key radius and Button and Input Group sizes, which #410 verifies after #260, and the tooltips' motion, Tooltip's own row (#252).",
+      "evidence": [
+        "kbd.md",
+        "evidence/kbd/summary.md",
+        "evidence/kbd/capture.json",
+        "evidence/kbd/popups.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/pull/260",
+        "https://github.com/janhesters/remixcn/issues/252"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/307"
+      ]
     },
     {
       "name": "item",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 11 reference examples have their counterpart in the reference's order, with the same content, focus order and menu behavior, the Group's round buttons, and each menu row's avatar, name and email on one line; Header's text isn't clamped on a phone, as Item decides, and icon buttons are named, for accessibility. Pending only for what this batch doesn't own: the shared styles' font, colors and Item, Button and menu sizes, which #410 verifies after #260, and the menu's motion, Dropdown Menu's own row (#250).",
+      "evidence": [
+        "item.md",
+        "evidence/item/summary.md",
+        "evidence/item/capture.json",
+        "evidence/item/popups.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/pull/260",
+        "https://github.com/janhesters/remixcn/issues/250"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/307"
+      ]
     }
   ]
 }
