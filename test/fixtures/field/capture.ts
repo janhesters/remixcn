@@ -3,8 +3,9 @@
 // narrow page in both themes in three parts, and the important non-default
 // states: the browser's validation messages in the invoice form, a save the
 // server refused, recipient rows that changed, keyboard focus on an invalid
-// field in forced colors, a theme panel with text at 200%, and right-to-left
-// text. Run `bun run capture:field-examples`.
+// field in forced colors, a theme panel with text at 200%, right-to-left
+// text, and the invoice form typed into without JavaScript after theme.css
+// failed to load. Run `bun run capture:field-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -25,6 +26,8 @@ interface Shot {
   clip?: string
   // Capture the page from the top of one element to the top of another, or to the end.
   part?: { from: string; to?: string }
+  // Aborts theme.css and turns JavaScript off, as a failed stylesheet leaves a page without scripting.
+  themeFailed?: boolean
   prepare?: (page: Page) => Promise<void>
 }
 
@@ -107,6 +110,19 @@ const shots: Shot[] = [
     clip: '[data-theme="light"]',
   },
   { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: '#right-to-left' },
+  {
+    name: 'invoice-theme-failed-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[data-example="field-invoice"]',
+    themeFailed: true,
+    async prepare(page) {
+      let form = page.locator('[data-example="field-invoice"]')
+      await form.getByRole('heading', { name: 'Invoice', exact: true }).click()
+      await page.keyboard.press('Tab')
+      await page.keyboard.type('Globex AG')
+    },
+  },
 ]
 
 const output = fileURLToPath(new URL('../../../docs/images/field/', import.meta.url))
@@ -134,14 +150,19 @@ function bounds(page: Page, selector: string, margin: number) {
 
 try {
   for (let shot of shots) {
-    let page = await browser.newPage({ viewport: { width: shot.width, height: 900 } })
+    let context = await browser.newContext({
+      viewport: { width: shot.width, height: 900 },
+      javaScriptEnabled: !shot.themeFailed,
+    })
+    let page = await context.newPage()
+    if (shot.themeFailed) await page.route('**/lib/theme.css*', (route) => route.abort())
     await page.emulateMedia({
       colorScheme: shot.colorScheme,
       forcedColors: shot.forcedColors ?? 'none',
       reducedMotion: 'reduce',
     })
     await page.goto(server.baseUrl)
-    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    if (!shot.themeFailed) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     if (shot.fontSize) await page.evaluate((size) => (document.documentElement.style.fontSize = size), shot.fontSize)
     await shot.prepare?.(page)
 
@@ -159,7 +180,7 @@ try {
       await page.screenshot({ path, fullPage: true })
     }
 
-    await page.close()
+    await context.close()
     process.stdout.write(`✓ docs/images/field/${shot.name}.png\n`)
   }
 } finally {
