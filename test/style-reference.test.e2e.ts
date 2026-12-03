@@ -82,7 +82,7 @@ describe('style reference', () => {
 
     // rmx beats base: the button's css() sets a weight that the reset's font: inherit would undo.
     assert.equal(await computed(page, '[aria-labelledby="forms"] button', 'font-weight'), '500')
-    assert.equal(await radius('[aria-labelledby="overrides"] li:first-child > span'), '4px')
+    assert.equal(await radius('[aria-labelledby="overrides"] li:first-child > span'), '8px')
     assert.notEqual(
       await computed(page, '[data-override="token"] > span', 'background-color'),
       await computed(page, '[aria-labelledby="overrides"] li:first-child > span', 'background-color'),

@@ -80,7 +80,7 @@ const textRule = css(
       margin: 0,
       paddingInline: space(2.5),
       border: '1px solid var(--border)',
-      borderRadius: 'var(--radius-md)',
+      borderRadius: 'var(--radius-lg)',
       backgroundColor: 'var(--muted)',
       boxShadow: 'var(--shadow-xs)',
       fontSize: 'var(--text-sm)',

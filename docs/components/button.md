@@ -64,7 +64,7 @@ Returns the mixins that give any element a button's look, plus `data-slot`, `dat
 | `focusableWhenDisabled` | Same prop | Base UI sets `aria-disabled` and skips your handlers. RemixCN does so while it runs in the browser and cancels the click, which also stops submit and reset. A button you mark `aria-disabled` behaves the same. Before hydration, and outside a client entry, both are natively disabled |
 | `render` and `nativeButton={false}` | Not ported | `buttonVariants()` on the native element replaces them. shadcn's docs advise against rendering links through Button, because Base UI adds `role="button"` |
 | `buttonVariants` (cva class names) | `buttonVariants()`, returning mixins | Adds the data attributes, so a link in a Button Group joins its neighbors |
-| Variants and sizes in `style-vega.css` | Same names and measures | Tailwind classes become theme tokens, such as `h-9` to `calc(var(--spacing) * 9)` |
+| Variants and sizes in `style-nova.css`, shadcn's default style (#232) | Same names and measures: `rounded-lg`, `h-8` by default, `h-7` with `text-[0.8rem]` for `sm`, no shadow on `outline` | Tailwind classes become theme tokens, such as `h-8` to a minimum height of `calc(var(--spacing) * 8)`, so a long label may wrap |
 | `focus-visible:ring-3` | The theme's 2px outline in `--ring` | Stays visible in forced colors. Destructive buttons draw it in `--destructive` |
 | `aria-invalid:border-destructive` | `invalidState` from `styles.ts` | |
 | `disabled:opacity-50 disabled:pointer-events-none` | `disabledState` from `styles.ts` | Dims `aria-disabled` too and shows the not-allowed cursor |

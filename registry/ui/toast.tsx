@@ -842,7 +842,7 @@ const toastStyles = css(
     height: 'var(--height)',
     transformOrigin: 'bottom',
     border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-xl)',
+    borderRadius: 'var(--radius-2xl)',
     backgroundColor: 'var(--popover)',
     color: 'var(--popover-foreground)',
     boxShadow: 'var(--shadow-lg)',

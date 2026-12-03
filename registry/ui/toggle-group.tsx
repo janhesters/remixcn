@@ -82,7 +82,7 @@ const groupStyles = css({
   width: 'fit-content',
   maxWidth: '100%',
   gap: 'calc(var(--spacing) * var(--gap))',
-  borderRadius: 'var(--radius-md)',
+  borderRadius: 'var(--radius-lg)',
   '&[data-orientation="vertical"]': { flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'stretch' },
   '&[data-spacing="0"][data-variant="outline"]': { boxShadow: 'var(--shadow-xs)' },
 })
@@ -172,7 +172,7 @@ export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupContext>
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const radius = 'var(--radius-md)'
+const radius = 'var(--radius-lg)'
 
 // With spacing 0 the items join into one bar: only the outer corners stay
 // round, and outline items share their borders. Logical corners and borders

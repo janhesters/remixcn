@@ -97,7 +97,7 @@ A native `<button type="button" role="menuitem">` with the menubar's button styl
 | `MenubarContent` with `align="start"`, `alignOffset={-4}`, `sideOffset={8}` | Same defaults | A vertical menubar's menus show on `'inline-end'`, as Base UI's do |
 | `MenubarItem`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `Label`, `Separator`, `Shortcut`, `Sub`, `SubTrigger`, `SubContent`, `Portal` | Dropdown Menu's parts | shadcn's menubar wraps its dropdown parts with other slots and classes; here the styles key on `data-slot` |
 | — | `MenubarLinkItem` | Dropdown Menu's link item |
-| Menubar classes in `style-vega.css` | Same measures and colors for the bar and its buttons; the menus and items take Dropdown Menu's Mira measures and colors | `h-9` becomes a minimum height, and the buttons wrap on a narrow screen |
+| Menubar classes in `style-vega.css` | Same measures and colors for the bar and its buttons; the menus and items take Dropdown Menu's Nova measures and colors | `h-9` becomes a minimum height, and the buttons wrap on a narrow screen |
 | Examples: Basic, With Submenu, With Checkboxes, With Radio, With Shortcuts, Format, Insert, Destructive | `MenubarBasic` | One menubar with File, Edit, View and a disabled Share menu |
 | Example: Sides | `MenubarSides` | |
 | Examples: With Icons, With Inset, In Dialog | Not repeated | The parts are Dropdown Menu's, which `ContextMenuWithIcons` shows with icons |

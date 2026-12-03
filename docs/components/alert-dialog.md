@@ -66,7 +66,7 @@ The alert dialog in the middle of the screen. Takes the props of `DialogPopup` a
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `size` | `'default' \| 'sm'` | `'default'` | `sm` stays 20rem wide and puts the two answers side by side. `default` grows to 32rem from 40rem, where its text and media align to the start |
+| `size` | `'default' \| 'sm'` | `'default'` | `sm` stays 20rem wide and puts the two answers side by side. `default` grows to 24rem from 40rem, where its text and media align to the start |
 | `initialFocus` | as on `DialogContent` | `AlertDialogCancel`, else the first tabbable element | |
 
 ### `AlertDialogAction` and `AlertDialogCancel`

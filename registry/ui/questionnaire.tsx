@@ -1622,7 +1622,7 @@ const choiceRule = css(
       paddingBlock: space(3.5),
       paddingInline: space(4),
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-md)',
+      borderRadius: 'var(--radius-lg)',
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 20%, transparent))',
       boxShadow: 'var(--shadow-xs)',
       textAlign: 'start',

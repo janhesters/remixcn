@@ -215,7 +215,13 @@ export function SheetFooter(handle: Handle<Props<'div'>>) {
   }
 }
 
-const titleRule = css({ margin: 0, color: 'var(--foreground)', fontSize: 'inherit', fontWeight: 500 })
+const titleRule = css({
+  margin: 0,
+  color: 'var(--foreground)',
+  fontSize: 'var(--text-base)',
+  lineHeight: 'var(--text-base--line-height)',
+  fontWeight: 500,
+})
 
 /** The sheet's name: an <h2> the sheet points to with aria-labelledby. */
 export function SheetTitle(handle: Handle<Omit<Props<'h2'>, 'id'>>) {

@@ -1593,7 +1593,13 @@ export function DrawerFooter(handle: Handle<Props<'div'>>) {
   }
 }
 
-const titleRule = css({ margin: 0, color: 'var(--foreground)', fontSize: 'inherit', fontWeight: 500 })
+const titleRule = css({
+  margin: 0,
+  color: 'var(--foreground)',
+  fontSize: 'var(--text-base)',
+  lineHeight: 'var(--text-base--line-height)',
+  fontWeight: 500,
+})
 
 /** The drawer's name: an <h2> the drawer points to with aria-labelledby. */
 export function DrawerTitle(handle: Handle<Omit<Props<'h2'>, 'id'>>) {

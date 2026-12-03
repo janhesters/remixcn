@@ -139,6 +139,12 @@ const banner = css({
             in rem, so text zoom scales them.
           </li>
           <li>
+            Set <Code>--radius</Code> on <Code>:root</Code> to round everything more or less: <Code>--radius-sm</Code>{' '}
+            to <Code>--radius-4xl</Code> scale with it, as in shadcn's theme. Each component reads the radius its shadcn
+            class names, so Button, inputs and menus read <Code>--radius-lg</Code>, and a dialog{' '}
+            <Code>--radius-xl</Code>. To change one part of a page, set that token on an element around it.
+          </li>
+          <li>
             Fonts are system stacks, <Code>--font-sans</Code> and <Code>--font-mono</Code>. Nothing loads a web font.
           </li>
           <li>

@@ -35,7 +35,7 @@ const emptyRule = css({
   borderWidth: 0,
   borderStyle: 'dashed',
   borderColor: 'var(--border)',
-  borderRadius: 'var(--radius-lg)',
+  borderRadius: 'var(--radius-xl)',
   textAlign: 'center',
   textWrap: 'balance',
 })
@@ -96,8 +96,8 @@ export function EmptyMedia(handle: Handle<EmptyMediaProps>) {
 
 const titleRule = css({
   margin: 0,
-  fontSize: 'var(--text-lg)',
-  lineHeight: 'var(--text-lg--line-height)',
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
   fontWeight: 500,
   letterSpacing: '-0.025em',
   overflowWrap: 'anywhere',

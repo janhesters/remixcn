@@ -79,7 +79,7 @@ The types `ContextMenuProps`, `DropdownMenuOpenChangeReason`, and the props of e
 | `ContextMenuContent` on `Portal`, `Positioner` and `Popup` | Dropdown Menu's content, a native popover at the pointer | shadcn's defaults; `side="right"` becomes `'inline-end'`, so it opens to the left in right-to-left text |
 | `ContextMenuItem`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `Label`, `Separator`, `Shortcut`, `Sub`, `SubTrigger`, `SubContent`, `Portal` | Dropdown Menu's parts | shadcn's context menu is a copy of its dropdown menu; here it is the same code, named per family |
 | — | `ContextMenuLinkItem` | Dropdown Menu's link item |
-| Context Menu classes in `style-vega.css` | The trigger area's own styles; the menu and its items take Dropdown Menu's Mira measures and colors | One look for every menu of the engine, as Dropdown Menu settled it (#115) |
+| Context Menu classes in `style-vega.css` | The trigger area's own styles; the menu and its items take Dropdown Menu's Nova measures and colors | One look for every menu of the engine, as Dropdown Menu settled it (#115) |
 | Examples: Basic, With Icons, With Shortcuts, With Destructive Items | `ContextMenuBasic`, `ContextMenuWithIcons` | |
 | Examples: With Submenu, With Groups, Labels & Separators, With Checkboxes, With Radio Group, With Inset | `ContextMenuWithGroups` | One menu with all of them |
 | Example: With Sides | `ContextMenuSides` | |

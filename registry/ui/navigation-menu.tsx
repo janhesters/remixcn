@@ -375,7 +375,7 @@ const controlStyles = css(
       alignItems: 'center',
       gap: space(1.5),
       border: 'none',
-      borderRadius: 'var(--radius-md)',
+      borderRadius: 'var(--radius-lg)',
       backgroundColor: 'transparent',
       color: 'inherit',
       font: 'inherit',
@@ -396,7 +396,7 @@ const controlStyles = css(
       '&[data-popup-open]:hover': { backgroundColor: 'var(--muted)' },
       '&:disabled': { opacity: 0.5, pointerEvents: 'none' },
       '&[data-slot="navigation-menu-link"]:not([data-trigger-style])': { display: 'flex', padding: space(2) },
-      ':where([data-slot="navigation-menu-content"]) &': { borderRadius: 'var(--radius-sm)' },
+      ':where([data-slot="navigation-menu-content"]) &': { borderRadius: 'var(--radius-md)' },
       '&[data-active]': { backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)' },
       '&[data-active]:is(:hover, :focus-visible)': { backgroundColor: 'var(--muted)' },
       // Forced colors drop the background, so a line marks the current page and an open panel's button.

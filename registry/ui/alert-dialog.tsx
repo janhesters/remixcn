@@ -14,6 +14,7 @@ import {
   centeredDialogStyles,
   descriptionLinkStyles,
   Dialog,
+  dialogFooterBandStyles,
   DialogPopup,
   DialogTrigger,
   getDialogContext,
@@ -67,7 +68,7 @@ function under(selector: string, styles: Styles): Styles {
 const contentRule = css(
   mergeStyles(centeredDialogStyles, {
     maxWidth: 'min(20rem, calc(100% - 2rem))',
-    ...under(sm, { '&[data-size="default"]': { maxWidth: 'min(32rem, calc(100% - 2rem))' } }),
+    ...under(sm, { '&[data-size="default"]': { maxWidth: 'min(24rem, calc(100% - 2rem))' } }),
   }),
 )
 
@@ -105,7 +106,7 @@ const headerRule = css({
   placeItems: 'center',
   gap: space(1.5),
   textAlign: 'center',
-  ...under(`&${hasMedia}`, { gridTemplateRows: 'auto auto 1fr', columnGap: space(6) }),
+  ...under(`&${hasMedia}`, { gridTemplateRows: 'auto auto 1fr', columnGap: space(4) }),
   ...under(
     sm,
     mergeStyles(
@@ -125,13 +126,15 @@ export function AlertDialogHeader(handle: Handle<Props<'div'>>) {
 
 // A column on a narrow screen, with the first action at the bottom. A small
 // alert dialog puts both actions side by side, and a row ends at the end from 40rem.
-const footerRule = css({
-  display: 'flex',
-  flexDirection: 'column-reverse',
-  gap: space(2),
-  ...under(`${inContent('sm')} &`, { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }),
-  ...under(sm, { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end' }),
-})
+const footerRule = css(
+  mergeStyles(dialogFooterBandStyles, {
+    display: 'flex',
+    flexDirection: 'column-reverse',
+    gap: space(2),
+    ...under(`${inContent('sm')} &`, { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }),
+    ...under(sm, { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end' }),
+  }),
+)
 
 /** Holds AlertDialogCancel and AlertDialogAction. */
 export function AlertDialogFooter(handle: Handle<Props<'div'>>) {
@@ -145,12 +148,12 @@ const mediaRule = css({
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  width: space(16),
-  height: space(16),
+  width: space(10),
+  height: space(10),
   marginBottom: space(2),
   borderRadius: 'var(--radius-md)',
   backgroundColor: 'var(--muted)',
-  '& svg': { width: space(8), height: space(8) },
+  '& svg': { width: space(6), height: space(6) },
   ...under(sm, under(`${inContent('default')} &`, { gridRow: 'span 2' })),
 })
 
@@ -164,8 +167,8 @@ export function AlertDialogMedia(handle: Handle<Props<'div'>>) {
 
 const titleRule = css({
   margin: 0,
-  fontSize: 'var(--text-lg)',
-  lineHeight: 'var(--text-lg--line-height)',
+  fontSize: 'var(--text-base)',
+  lineHeight: 'var(--text-base--line-height)',
   fontWeight: 500,
   ...under(
     sm,
