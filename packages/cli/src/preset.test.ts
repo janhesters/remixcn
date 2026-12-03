@@ -352,10 +352,18 @@ describe('presets', () => {
   })
 
   it('runs in the browser: the preset modules import only each other', () => {
-    for (let file of ['preset.ts', 'preset-theme.ts', 'preset-palettes.ts', 'color.ts']) {
+    let modules = [
+      'preset.ts',
+      'preset-theme.ts',
+      'preset-palettes.ts',
+      'preset-fonts.ts',
+      'preset-font-faces.ts',
+      'color.ts',
+    ]
+    for (let file of modules) {
       let imports = findScriptImports(readFileSync(new URL(`./${file}`, import.meta.url), 'utf8'))
       assert.deepEqual(
-        imports.filter((specifier) => !['./color.ts', './preset.ts', './preset-palettes.ts'].includes(specifier)),
+        imports.filter((specifier) => !modules.map((module) => `./${module}`).includes(specifier)),
         [],
         file,
       )

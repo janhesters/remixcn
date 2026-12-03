@@ -9,6 +9,16 @@ import type { Change, Context, FileResult, WriteOptions } from './add.ts'
 import { CliError } from './errors.ts'
 import { placeFiles } from './install.ts'
 import {
+  mergePreset,
+  presetField,
+  presetFile,
+  presetStyleSheetFile,
+  readPresetInput,
+  storedPreset,
+  styledRegistries,
+} from './preset-install.ts'
+import type { StoredPreset } from './preset-install.ts'
+import {
   aliasNames,
   checkComponentsConfig,
   checkRemixProject,
@@ -39,6 +49,8 @@ export const themeItem = `${defaultNamespace}/theme`
 
 export interface InitOptions extends WriteOptions {
   items: string[]
+  /** --preset: a preset code to set the app up in, whole. */
+  preset?: string
 }
 
 export interface InitResult {
@@ -47,6 +59,8 @@ export interface InitResult {
   files: FileResult[]
   /** The installed theme stylesheet, relative to the app. */
   theme?: string
+  /** With --preset: its code, and its stylesheet relative to the app. */
+  preset?: { code: string; stylesheet: string }
   warnings: string[]
 }
 
@@ -68,7 +82,11 @@ function withDefaults(value: unknown, defaults: Record<string, unknown>): Record
  * Fills in what RemixCN needs and keeps every other field in its place.
  * Changing a value the user set is a conflict that only --overwrite allows.
  */
-function mergeConfig(existing: ComponentsConfig | undefined, overwrite: boolean): ComponentsConfig {
+function mergeConfig(
+  existing: ComponentsConfig | undefined,
+  overwrite: boolean,
+  preset?: StoredPreset,
+): ComponentsConfig {
   let required: Record<string, unknown> = { $schema: configSchemaUrl, version: configVersion, rsc: false, tsx: true }
   // A new file lists css before the aliases; init fills it in once the theme has a place.
   let config: ComponentsConfig = existing ? { ...existing } : { ...required, css: undefined }
@@ -84,6 +102,12 @@ function mergeConfig(existing: ComponentsConfig | undefined, overwrite: boolean)
       )
     }
   }
+  let kept = preset && !overwrite ? storedPreset(config) : undefined
+  if (preset && kept && (kept.code !== preset.code || kept.parts.length !== preset.parts.length)) {
+    conflicts.push(
+      `components.json keeps preset ${kept.code}; --preset asks for ${preset.code}. remixcn apply --preset ${preset.code} switches an app that's set up`,
+    )
+  }
   if (conflicts.length > 0) {
     throw new CliError(
       'CONFLICT',
@@ -94,6 +118,10 @@ function mergeConfig(existing: ComponentsConfig | undefined, overwrite: boolean)
 
   config.aliases = withDefaults(config.aliases, defaultAliases)
   config.registries = withDefaults(config.registries, { [defaultNamespace]: defaultRegistryUrl })
+  if (preset) {
+    config.preset = presetField(preset)
+    config.registries = styledRegistries(config.registries, defaultRegistryUrl)
+  }
   return config
 }
 
@@ -128,8 +156,9 @@ export async function init(options: InitOptions, context: Context): Promise<Init
   let project = readProject(options.root)
   checkRemixProject(project)
 
+  let chosen = options.preset === undefined ? undefined : mergePreset(undefined, readPresetInput(options.preset).config)
   let existing = readComponentsConfig(project.root)
-  let config = mergeConfig(existing?.value, options.overwrite)
+  let config = mergeConfig(existing?.value, options.overwrite, chosen)
   let problems = checkComponentsConfig(config)
   if (problems.length > 0) throw new CliError('PROJECT', "components.json can't be set up for RemixCN:", problems)
 
@@ -151,6 +180,8 @@ export async function init(options: InitOptions, context: Context): Promise<Init
   let changes: Change[] = [
     { path: join(project.root, 'components.json'), content: toJson(config, indent), merge: true },
   ]
+  let stylesheet = chosen && join(directories.lib, presetFile)
+  if (chosen && stylesheet) changes.push({ path: stylesheet, content: presetStyleSheetFile(chosen) })
   if (prepared !== project) {
     changes.push({
       path: project.packageJson.path,
@@ -171,15 +202,26 @@ export async function init(options: InitOptions, context: Context): Promise<Init
     items: items.map((item) => item.name),
     files: await commit([...changes, ...files], options, context),
     ...(theme && { theme: relative(project.root, theme.path).split(sep).join('/') }),
+    ...(chosen &&
+      stylesheet && {
+        preset: { code: chosen.code, stylesheet: relative(project.root, stylesheet).split(sep).join('/') },
+      }),
     warnings,
   }
 }
 
+/** The step that links a preset's stylesheet, right after the theme. */
+export function presetLinkStep(stylesheet: string): string {
+  return `Link the preset right after the theme. Resolve its URL in app/assets.ts:\n     export const presetHref = await assetServer.getHref('${stylesheet}')\n   and render it after the theme's link:\n     <link rel="stylesheet" href={presetHref} />`
+}
+
 /** The steps that wire RemixCN into the app, following the Remix 3 guides. */
-export function nextSteps(theme: string | undefined): string[] {
+export function nextSteps(theme: string | undefined, preset?: string): string[] {
   let stylesheet = theme ?? `${defaultDirectories.lib}/theme.css`
+  let presetSteps = preset ? [presetLinkStep(preset)] : []
   return [
     `Link the theme in <head>, before any other stylesheet. Resolve its URL once in app/assets.ts:\n     export const themeHref = await assetServer.getHref('${stylesheet}')\n   and render it in app/actions/document.tsx:\n     <link rel="stylesheet" href={themeHref} />`,
+    ...presetSteps,
     'Let the asset server serve the components: allowFiles in app/assets.ts must cover "app/**/public/**".',
     "Interactive components are clientEntry(...) modules. Start the browser runtime once with run() in app/actions/public/entry.ts, and render scriptEntry's <ImportMap> and module script in the document, as Remix's Interactivity guide shows (node_modules/remix/guides/05-interactivity.md).",
     'Add components: npx remixcn add button',

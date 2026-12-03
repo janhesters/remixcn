@@ -1,6 +1,7 @@
 import type { RemixNode } from 'remix/component'
 
 import { exitCodes } from '../../../../packages/cli/src/errors.ts'
+import { presetCommands } from '../../../../packages/cli/src/preset-theme.ts'
 import { remixcnCommands } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { CommandTabs } from '../public/install-tabs.tsx'
@@ -39,6 +40,9 @@ export const overwriteCommands = [
   'npx remixcn add button --yes --json',
 ]
 
+/** The commands that install the default preset, as Create's Get Code shows them for any preset. */
+const presetExample = presetCommands('b0')
+
 /** The `remixcn` lines of the shown commands that start with `npx remixcn <name>`, such as `list --type lib`. */
 const linesOf = (commands: string[], name: string) =>
   commands
@@ -67,6 +71,32 @@ const commandGuide: Record<
     ),
     lines: ['add [items...]'],
     more: [{ say: 'You can add several items at once, or every item:', lines: linesOf(quickStart, 'add') }],
+  },
+  apply: {
+    use: (
+      <>
+        Use <Code>apply</Code> to bring an app <Code>init</Code> set up to a preset from Create: it keeps the preset in{' '}
+        <Code>components.json</Code>, writes its tokens and fonts to <Code>preset.css</Code>, and installs the app's
+        components again in the preset's style. A file that differs needs <Code>--overwrite</Code> or your yes.
+      </>
+    ),
+    lines: [presetExample.apply.full],
+    more: [
+      {
+        say: 'Take only the theme or only the fonts, and keep the components and every other setting:',
+        lines: [presetExample.apply.theme, presetExample.apply.font],
+      },
+      { say: 'Set up a new app in the preset instead:', lines: [presetExample.init] },
+    ],
+  },
+  preset: {
+    use: (
+      <>
+        Use <Code>preset</Code> to see what a preset installs: its choices, the commands above, and its{' '}
+        <Code>preset.css</Code>. It writes nothing.
+      </>
+    ),
+    lines: ['preset b0'],
   },
   list: {
     use: (

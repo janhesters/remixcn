@@ -13,7 +13,7 @@ export async function serveRegistry(directory: string, basePath: string) {
     let { pathname } = new URL(request.url ?? '/', 'http://localhost')
     let name = pathname.startsWith(basePath) ? pathname.slice(basePath.length) : ''
 
-    if (request.method !== 'GET' || !/^[a-z0-9-]+\.json$/.test(name)) {
+    if (request.method !== 'GET' || !/^(?:styles\/[a-z]+\/)?[a-z0-9-]+\.json$/.test(name)) {
       response.writeHead(404).end()
       return
     }

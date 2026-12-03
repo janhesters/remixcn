@@ -9,15 +9,18 @@ import type { ParseArgsConfig } from 'node:util'
 
 import { add } from './add.ts'
 import type { Context, FileResult } from './add.ts'
+import { apply } from './apply.ts'
 import { buildRegistryFolder } from './build.ts'
 import { registriesAt, search, view } from './discover.ts'
 import { CliError, exitCodes } from './errors.ts'
 import { homepage } from './homepage.ts'
-import { init, nextSteps } from './init.ts'
+import { init, nextSteps, presetLinkStep } from './init.ts'
 import { legacyVersion, modernVersion, serveMcp } from './mcp.ts'
 import { remixcnServer } from './mcp-tools.ts'
 import { createFetcher } from './network.ts'
 import type { FetchJson } from './network.ts'
+import { mergePreset, parseOnly, presetStyleSheetFile, readPresetInput } from './preset-install.ts'
+import { presetCommands, resolvePreset } from './preset-theme.ts'
 import { majorVersion, readProject, remixVersion, supportedRemix } from './project.ts'
 import type { FileSystem } from './transaction.ts'
 
@@ -44,6 +47,8 @@ registry into your Remix 3 app, where you own it.
 Commands:
   init [items...]          Set up components.json and the theme in a Remix 3 app
   add [items...]           Add items and everything they depend on
+  apply [preset]           Bring a set-up app to a preset, whole or in part
+  preset <code>            Show a preset's choices, commands and stylesheet
   list [registries...]     List the items of registries
   search [registries...]   Search the items of registries
   view <items...>          Show items as the registry serves them
@@ -78,12 +83,57 @@ Prepares an existing Remix 3 app: writes components.json, maps the default
 license texts, plus any items you name. It installs no npm package, keeps
 every other setting, and changes no existing file without --overwrite.
 
+With --preset, it sets the app up in a preset from Create, such as b0: it
+keeps the preset in components.json, installs from the preset's style
+family, and writes preset.css, the preset's tokens and fonts, beside the
+theme. Later adds install from the same style.
+
 Options:
-  -c, --cwd <dir>   The app's directory
-  -y, --yes         Don't ask before overwriting; fail on a conflict instead
-  -o, --overwrite   Replace files and settings that differ
-  --dry-run         Show every change without writing
-  --json            Print the result as JSON
+  -c, --cwd <dir>     The app's directory
+  --preset <code>     Set the app up in this preset
+  -y, --yes           Don't ask before overwriting; fail on a conflict instead
+  -o, --overwrite     Replace files and settings that differ
+  --dry-run           Show every change without writing
+  --json              Print the result as JSON
+
+Examples:
+  remixcn init
+  remixcn init --preset b0
+`,
+  apply: `Usage: remixcn apply [preset] [options]
+
+Brings an app remixcn set up to a preset from Create, such as b0. It keeps
+the preset in components.json and writes preset.css, the preset's tokens and
+fonts, beside the theme. The whole preset also installs the app's RemixCN
+components again from the preset's style family, so later adds match them;
+replacing a file that differs needs --overwrite or your yes. --only theme or
+--only font changes only those settings and keeps the components. It checks
+the preset and every file before it writes any, and a failure undoes the
+whole change. Running it again changes nothing.
+
+Options:
+  -c, --cwd <dir>       The app's directory
+  --preset <code>       The preset, as an option instead of an argument
+  --only <parts>        Only theme, font, or theme,font
+  -y, --yes             Don't ask before overwriting; fail on a conflict instead
+  -o, --overwrite       Replace files that differ from the preset's
+  --dry-run             Show every change without writing
+  --json                Print the result as JSON
+
+Examples:
+  remixcn apply --preset b0
+  remixcn apply --preset b0 --only theme
+  remixcn apply --preset b0 --only font
+`,
+  preset: `Usage: remixcn preset <code> [options]
+
+Shows what a preset from Create installs: each choice, the commands that
+install it, and preset.css, its stylesheet. It reads no app and writes
+nothing.
+
+Options:
+  --only <parts>  Show the stylesheet of only theme, font, or theme,font
+  --json          Print the preset as JSON
 `,
   add: `Usage: remixcn add [items...] [options]
 
@@ -196,8 +246,12 @@ const listing = {
   offset: { type: 'string', short: 'o' },
 } as const
 
+const presetOptions = { preset: { type: 'string' }, only: { type: 'string' } } as const
+
 const commandOptions: Record<string, ParseArgsConfig['options']> = {
-  init: { ...common, ...write },
+  init: { ...common, ...write, preset: presetOptions.preset },
+  apply: { ...common, ...write, ...presetOptions },
+  preset: { json: common.json, help: common.help, only: presetOptions.only },
   add: { ...common, ...write, all: { type: 'boolean', short: 'a' }, path: { type: 'string', short: 'p' } },
   list: { ...common, ...listing },
   search: { ...common, ...listing },
@@ -323,14 +377,69 @@ async function runCommand(
           yes: !!options.yes,
           overwrite: !!options.overwrite,
           dryRun: !!options['dry-run'],
+          preset: options.preset as string | undefined,
         },
         commandContext,
       )
-      let steps = nextSteps(result.theme)
+      let steps = nextSteps(result.theme, result.preset?.stylesheet)
       let text = describeFiles(result.files, result.dryRun)
       text += result.warnings.map((warning) => `⚠ ${warning}\n`).join('')
       if (!result.dryRun) text += `\nNext steps:\n${steps.map((step, index) => `  ${index + 1}. ${step}\n`).join('')}`
       return print(text, { ...result, nextSteps: steps })
+    }
+
+    case 'apply': {
+      let preset = presetArgument(options.preset as string | undefined, positionals, 'apply')
+      let only = options.only === undefined ? undefined : parseOnly(options.only as string)
+      let result = await apply(
+        {
+          root: cwd,
+          preset,
+          only,
+          yes: !!options.yes,
+          overwrite: !!options.overwrite,
+          dryRun: !!options['dry-run'],
+        },
+        commandContext,
+      )
+      let text = describeFiles(result.files, result.dryRun)
+      text += `${result.dryRun ? '•' : '✓'} Preset ${result.preset.code} (${result.preset.parts.join(', ')})\n`
+      let created = result.files.some((file) => file.path === result.stylesheet && file.action === 'create')
+      if (created && !result.dryRun) text += `\nNext step:\n  ${presetLinkStep(result.stylesheet)}\n`
+      return print(text, result)
+    }
+
+    case 'preset': {
+      let code = presetArgument(undefined, positionals, 'preset')
+      let only = options.only === undefined ? undefined : parseOnly(options.only as string)
+      let read = readPresetInput(code)
+      let preset = mergePreset(undefined, read.config, only)
+      let resolved = resolvePreset(read.config)
+      let commands = presetCommands(read.code)
+      let stylesheet = presetStyleSheetFile(preset)
+      let choices = Object.entries(read.config).map(([field, value]) => `  ${field}: ${value}`)
+      let text = [
+        `Preset ${read.code}`,
+        ...choices,
+        ...read.adjustments.map(
+          (adjustment) => `  ⚠ ${adjustment.field}: ${adjustment.from} → ${adjustment.to}. ${adjustment.reason}`,
+        ),
+        '',
+        'Commands:',
+        `  remixcn ${commands.init}`,
+        ...Object.values(commands.apply).map((command) => `  remixcn ${command}`),
+        '',
+        `preset.css:`,
+        stylesheet,
+      ].join('\n')
+      return print(text, {
+        code: read.code,
+        config: read.config,
+        adjustments: read.adjustments,
+        tokenAdjustments: resolved.adjustments,
+        commands,
+        stylesheet,
+      })
     }
 
     case 'add': {
@@ -406,6 +515,18 @@ async function runCommand(
       )
     }
   }
+}
+
+/** The preset of apply or preset: an argument, or --preset, but not both. */
+function presetArgument(option: string | undefined, positionals: string[], command: string): string {
+  let given = [...(option === undefined ? [] : [option]), ...positionals]
+  if (given.length !== 1) {
+    throw new CliError(
+      'USAGE',
+      `remixcn ${command} takes one preset code, such as remixcn ${command} ${command === 'apply' ? '--preset ' : ''}b0. Run remixcn help ${command}.`,
+    )
+  }
+  return given[0]
 }
 
 /** The Remix version a registry's items are written for: its package.json's, or the one remixcn supports. */

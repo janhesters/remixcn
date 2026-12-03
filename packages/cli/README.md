@@ -51,6 +51,25 @@ Registries load over HTTPS. Plain `http://` works only for `localhost`, `127.0.0
 | `--dry-run` | Show every change and write nothing |
 | `--json` | Print the result or the error as JSON |
 
+## Use a preset from Create
+
+Create, on the RemixCN site, previews a preset: a style, colors, fonts, icons, radius and menu, in one code such as `b0`. Its Get Code shows the commands that install it:
+
+```sh
+npx remixcn init --preset b0                 # set up a Remix 3 app in the preset
+npx remixcn apply --preset b0                # bring an app remixcn set up to the whole preset
+npx remixcn apply --preset b0 --only theme   # take only its colors, radius and menu
+npx remixcn apply --preset b0 --only font    # take only its fonts
+npx remixcn preset b0                        # show its choices, these commands and its stylesheet
+```
+
+- `components.json` keeps the preset as `"preset": { "code", "parts" }`. With the whole preset, `@remixcn` installs from the preset's style family, `https://remixcn.com/r/styles/{style}/{name}.json`, so a later `add` installs in the same style.
+- `preset.css`, beside the theme, holds the preset's tokens and fonts: the stylesheet the Create preview applies. Link it right after the theme.
+- The whole preset installs the app's RemixCN components again from its style family. A file that differs is replaced only with `--overwrite` or your yes.
+- `--only theme` and `--only font` change only those settings. The components, their style family and every other setting stay.
+- `remixcn` checks the preset and every file before it writes any, and a failure undoes the whole change. A dry run writes nothing, and the same command again changes nothing.
+- A mirror set as `@remixcn` in `components.json` needs `{style}` in its URL to serve a preset's style.
+
 ## Safe by default
 
 - `add` checks every item before it writes a file. It refuses invalid JSON, dependency cycles, npm dependencies, Tailwind or CSS-variable config, targets outside the `@ui/`, `@lib/`, and `@components/` directories, and links that lead out of the app.
@@ -153,6 +172,8 @@ Each item names its dependencies by the URLs of their payloads, so shadcn's CLI 
   }
 }
 ```
+
+An app set up with a preset also keeps `"preset": { "code": "b0", "parts": ["style", "theme", "font"] }`, and `@remixcn` names `{style}`.
 
 It follows shadcn's `components.json`, without the Tailwind and React-style settings shadcn's schema requires. `components.schema.json` in this package is the schema. The aliases resolve through `package.json` imports or `tsconfig.json` paths, such as `"ui": "~/ui/public/components/ui"` with `"paths": { "~/*": ["./app/*"] }`. Keep them under `app/**/public/` so the browser can load the files.
 
