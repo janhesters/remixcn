@@ -101,6 +101,7 @@ const measure = (rootEl) => {
         radius: cs.borderRadius,
         padding: cs.padding,
         margin: cs.margin,
+        fontFamily: cs.fontFamily,
         fontSize: cs.fontSize,
         fontWeight: cs.fontWeight,
         fontStyle: cs.fontStyle,
@@ -190,7 +191,7 @@ for (const { site, url, items } of visits.values()) {
           const file = `${slug(pair.component)}-${slug(pair.example)}-${size}-${theme}-${site}.png`
           await loc.screenshot({ path: join(out, 'shots', file) })
           const inner = await canvas(page, side)
-          const measured = size === 'desktop' ? await inner.evaluate(measure) : undefined
+          const measured = await inner.evaluate(measure)
           const tabs = size === 'desktop' && theme === 'light' ? await tabOrder(page, inner) : undefined
           const meta = await page.evaluate(() => ({
             url: location.href,

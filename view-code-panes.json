@@ -1,0 +1,186 @@
+{
+  "base": "http://localhost:4541/",
+  "checked": "2026-12-03T16:53:09.869Z",
+  "results": [
+    {
+      "page": "carousel",
+      "name": "CarouselBasic",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 615,
+      "expectedLength": 614
+    },
+    {
+      "page": "carousel",
+      "name": "CarouselSizes",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 674,
+      "expectedLength": 673
+    },
+    {
+      "page": "carousel",
+      "name": "CarouselSpacing",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 686,
+      "expectedLength": 685
+    },
+    {
+      "page": "carousel",
+      "name": "CarouselVertical",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 700,
+      "expectedLength": 699
+    },
+    {
+      "page": "carousel",
+      "name": "CarouselWithApi",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 1183,
+      "expectedLength": 1182
+    },
+    {
+      "page": "carousel",
+      "name": "CarouselAutoplay",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 893,
+      "expectedLength": 892
+    },
+    {
+      "page": "carousel",
+      "name": "CarouselRightToLeft",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 862,
+      "expectedLength": 861
+    },
+    {
+      "page": "carousel",
+      "name": "CarouselLoop",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 640,
+      "expectedLength": 639
+    },
+    {
+      "page": "carousel",
+      "name": "CarouselInvoices",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 1332,
+      "expectedLength": 1331
+    },
+    {
+      "page": "resizable",
+      "name": "ResizableNested",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 1089,
+      "expectedLength": 1088
+    },
+    {
+      "page": "resizable",
+      "name": "ResizableVertical",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 520,
+      "expectedLength": 519
+    },
+    {
+      "page": "resizable",
+      "name": "ResizableWithHandle",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 536,
+      "expectedLength": 535
+    },
+    {
+      "page": "resizable",
+      "name": "ResizableRightToLeft",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 1182,
+      "expectedLength": 1181
+    },
+    {
+      "page": "resizable",
+      "name": "ResizableHorizontal",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 516,
+      "expectedLength": 515
+    },
+    {
+      "page": "resizable",
+      "name": "ResizableControlled",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 1078,
+      "expectedLength": 1077
+    },
+    {
+      "page": "resizable",
+      "name": "ResizableCollapsible",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 2314,
+      "expectedLength": 2313
+    },
+    {
+      "page": "scroll-area",
+      "name": "ScrollAreaVertical",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 445,
+      "expectedLength": 444
+    },
+    {
+      "page": "scroll-area",
+      "name": "ScrollAreaHorizontal",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 608,
+      "expectedLength": 607
+    },
+    {
+      "page": "scroll-area",
+      "name": "ScrollAreaRightToLeft",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 630,
+      "expectedLength": 629
+    },
+    {
+      "page": "scroll-area",
+      "name": "ScrollAreaBothAxes",
+      "language": "tsx",
+      "colored": true,
+      "matches": true,
+      "length": 1170,
+      "expectedLength": 1169
+    }
+  ]
+}

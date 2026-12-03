@@ -1,11 +1,11 @@
 // Adapted from #256's analyze.mjs for #245.
-// Compares the measured styles and structure of each example pair (desktop, light and dark) and writes Markdown.
+// Compares the measured styles and structure of each example pair (desktop and mobile, light and dark) and writes Markdown.
 // Usage: node analyze.mjs <run json> <out md>
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const [runFile, outFile] = process.argv.slice(2)
 const run = JSON.parse(readFileSync(runFile, 'utf8'))
-const props = ['radius', 'padding', 'margin', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'color', 'background', 'border', 'shadow', 'gap', 'textAlign']
+const props = ['radius', 'padding', 'margin', 'fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'color', 'background', 'border', 'shadow', 'gap', 'textAlign']
 const keyOf = (row) => {
   const slot = row.attrs['data-slot']
   if (slot && !['preview'].includes(slot)) return slot
@@ -34,9 +34,9 @@ const aria = (rows) => {
   return [...set].sort()
 }
 
-let md = `# Measured differences\n\nRun: ${run.started} to ${run.finished}, ${run.browser}, RemixCN at ${run.remixBase}. Desktop 1280×800. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.\n`
-for (const r of run.results.filter((x) => x.size === 'desktop')) {
-  md += `\n## ${r.component}: ${r.example} (${r.theme})\n\n`
+let md = `# Measured differences\n\nRun: ${run.started} to ${run.finished}, ${run.browser}, RemixCN at ${run.remixBase}. Desktop 1280×800 and mobile 390×844, light and dark. Each row compares the first element of its kind (data-slot, else tag) on both sites; colors in sRGB.\n`
+for (const r of run.results) {
+  md += `\n## ${r.component}: ${r.example} (${r.size}, ${r.theme})\n\n`
   if (!r.shadcn.measured || !r.remixcn.measured) {
     md += `No pair to measure: shadcn ${r.shadcn.missing ? 'has no counterpart' : r.shadcn.error ?? 'measured'}; RemixCN ${r.remixcn.missing ? 'has no counterpart' : r.remixcn.error ?? 'measured'}.\n`
     continue
@@ -60,7 +60,7 @@ for (const r of run.results.filter((x) => x.size === 'desktop')) {
     if (x.box.join() !== y.box.join() && ['table-row', 'tr', 'table-head', 'table-cell', 'td', 'th', 'button', 'svg', 'input', 'code'].includes(k)) rows.push(`| ${k} size | ${x.box.join('×')} | ${y.box.join('×')} |`)
   }
   md += `${same} properties equal. Differences:\n\n| Element and property | shadcn | RemixCN |\n| --- | --- | --- |\n${rows.join('\n') || '| none | | |'}\n`
-  if (r.theme === 'light') {
+  if (r.theme === 'light' && r.size === 'desktop') {
     const sa = structure(r.shadcn.measured)
     const sb = structure(r.remixcn.measured)
     const sk = [...new Set([...Object.keys(sa), ...Object.keys(sb)])].filter((k) => /data-slot=(carousel|resizable|scroll-area|card|separator)|role=|^(h\d|p|a|button|input|svg|figure|img|hr)/.test(k)).sort()

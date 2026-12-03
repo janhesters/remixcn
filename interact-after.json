@@ -1,7 +1,8 @@
 {
- "started": "2026-12-02T18:29:33.746Z",
+ "started": "2026-12-03T16:55:16.622Z",
  "browser": "chromium 156.0.8078.4",
  "remixBase": "http://localhost:4541/",
+ "resizableLead": "ResizableNested",
  "notCompared": [
   {
    "case": "carousel loop, carousel invoices",
@@ -33,6 +34,7 @@
    "label": "carousel lead",
    "kind": "carousel",
    "size": "desktop",
+   "remixcnExample": "CarouselBasic",
    "states": {
     "start": {
      "shadcn": "carousel-lead-desktop-start-shadcn.png",
@@ -98,7 +100,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -335.89, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -335.61, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -109,7 +111,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -671.56, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -671.43, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -120,7 +122,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -336.44, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -336.57, 0)",
      "previousDisabled": false,
      "nextDisabled": false
     },
@@ -130,7 +132,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -1343.9, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -1342.41, 0)",
      "previousDisabled": false,
      "nextDisabled": true,
      "focus": "body"
@@ -224,6 +226,7 @@
    "label": "carousel size",
    "kind": "carousel",
    "size": "desktop",
+   "remixcnExample": "CarouselSizes",
    "states": {
     "start": {
      "shadcn": "carousel-size-desktop-start-shadcn.png",
@@ -293,7 +296,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -132.82, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -132.88, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -306,7 +309,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -265.85, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -265.82, 0)",
      "previousDisabled": false,
      "nextDisabled": true,
      "focus": "body"
@@ -435,6 +438,7 @@
    "label": "carousel size",
    "kind": "carousel",
    "size": "mobile",
+   "remixcnExample": "CarouselSizes",
    "states": {
     "start": {
      "shadcn": "carousel-size-mobile-start-shadcn.png",
@@ -514,7 +518,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -207.8, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -207.82, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -526,7 +530,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -104.2, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -104.18, 0)",
      "previousDisabled": false,
      "nextDisabled": false
     },
@@ -636,6 +640,7 @@
    "label": "carousel spacing",
    "kind": "carousel",
    "size": "desktop",
+   "remixcnExample": "CarouselSpacing",
    "states": {
     "start": {
      "shadcn": "carousel-spacing-desktop-start-shadcn.png",
@@ -705,7 +710,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -129.41, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -129.33, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -718,7 +723,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -257.83, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -257.85, 0)",
      "previousDisabled": false,
      "nextDisabled": true,
      "focus": "body"
@@ -847,6 +852,7 @@
    "label": "carousel spacing",
    "kind": "carousel",
    "size": "mobile",
+   "remixcnExample": "CarouselSpacing",
    "states": {
     "start": {
      "shadcn": "carousel-spacing-mobile-start-shadcn.png",
@@ -915,7 +921,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -48.94, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -48.93, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -928,7 +934,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -146.81, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -146.83, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -941,7 +947,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -49.19, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -49.17, 0)",
      "previousDisabled": false,
      "nextDisabled": false
     },
@@ -952,7 +958,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, -293.82, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, -293.74, 0)",
      "previousDisabled": false,
      "nextDisabled": true,
      "focus": "body"
@@ -1054,6 +1060,7 @@
    "label": "carousel orientation",
    "kind": "carouselColumn",
    "size": "desktop",
+   "remixcnExample": "CarouselVertical",
    "states": {
     "start": {
      "shadcn": "carousel-orientation-desktop-start-shadcn.png",
@@ -1081,9 +1088,9 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, 0, 0)",
+     "trackTransform": "none",
      "previousDisabled": true,
-     "nextDisabled": false
+     "nextDisabled": true
     },
     "buttons": {
      "previous": {
@@ -1106,7 +1113,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, 0, -134.84)",
+     "trackTransform": "matrix(1, 0, 0, 1, 0, -134.98)",
      "previousDisabled": false,
      "nextDisabled": false
     },
@@ -1128,7 +1135,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, 0, -269.77)",
+     "trackTransform": "matrix(1, 0, 0, 1, 0, -269.82)",
      "previousDisabled": false,
      "nextDisabled": false
     }
@@ -1199,6 +1206,7 @@
    "label": "carousel api",
    "kind": "carouselApi",
    "size": "desktop",
+   "remixcnExample": "CarouselWithApi",
    "states": {
     "after-next-twice": {
      "shadcn": "carousel-api-desktop-after-next-twice-shadcn.png",
@@ -1207,7 +1215,7 @@
    },
    "shadcn": {
     "url": "https://ui.shadcn.com/docs/components/base/carousel",
-    "start": "Slide 1 of 5",
+    "start": "Slide 0 of 0",
     "afterNext": "Slide 2 of 5",
     "afterNextTwice": "Slide 3 of 5",
     "extraButtons": []
@@ -1224,6 +1232,7 @@
    "label": "carousel plugin",
    "kind": "autoplay",
    "size": "desktop",
+   "remixcnExample": "CarouselAutoplay",
    "states": {
     "after-4500ms-unhovered": {
      "shadcn": "carousel-plugin-desktop-after-4500ms-unhovered-shadcn.png",
@@ -1292,6 +1301,7 @@
    "label": "carousel rtl",
    "kind": "carousel",
    "size": "desktop",
+   "remixcnExample": "CarouselRightToLeft",
    "states": {
     "start": {
      "shadcn": "carousel-rtl-desktop-start-shadcn.png",
@@ -1357,7 +1367,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, 335.5, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, 335.56, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -1368,7 +1378,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, 671.35, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, 671.43, 0)",
      "previousDisabled": false,
      "nextDisabled": false,
      "focus": "button[carousel-next] Next slide"
@@ -1389,7 +1399,7 @@
      ],
      "scrollLeft": 0,
      "scrollTop": 0,
-     "trackTransform": "matrix(1, 0, 0, 1, 1342.41, 0)",
+     "trackTransform": "matrix(1, 0, 0, 1, 1342.92, 0)",
      "previousDisabled": false,
      "nextDisabled": true,
      "focus": "body"
@@ -1483,6 +1493,7 @@
    "label": "resizable lead",
    "kind": "resizable",
    "size": "desktop",
+   "remixcnExample": "ResizableNested",
    "states": {
     "start": {
      "shadcn": "resizable-lead-desktop-start-shadcn.png",
@@ -2206,6 +2217,7 @@
    "label": "resizable vertical",
    "kind": "resizable",
    "size": "desktop",
+   "remixcnExample": "ResizableVertical",
    "states": {
     "start": {
      "shadcn": "resizable-vertical-desktop-start-shadcn.png",
@@ -2495,6 +2507,7 @@
    "label": "resizable handle",
    "kind": "resizable",
    "size": "desktop",
+   "remixcnExample": "ResizableWithHandle",
    "states": {
     "start": {
      "shadcn": "resizable-handle-desktop-start-shadcn.png",
@@ -2796,6 +2809,7 @@
    "label": "resizable rtl",
    "kind": "resizable",
    "size": "desktop",
+   "remixcnExample": "ResizableRightToLeft",
    "states": {
     "start": {
      "shadcn": "resizable-rtl-desktop-start-shadcn.png",
@@ -3519,6 +3533,7 @@
    "label": "scroll-area lead",
    "kind": "scrollArea",
    "size": "desktop",
+   "remixcnExample": "ScrollAreaVertical",
    "states": {
     "after-wheel-200": {
      "shadcn": "scroll-area-lead-desktop-after-wheel-200-shadcn.png",
@@ -3668,7 +3683,7 @@
     "focusRing": {
      "outlineStyle": "solid",
      "outlineWidth": "2px",
-     "outlineColor": "oklab(0.145 0 0)",
+     "outlineColor": "oklab(0.426888 0 0)",
      "boxShadow": "none"
     },
     "focus": "div[scroll-area-viewport] Tags",
@@ -3692,6 +3707,7 @@
    "label": "scroll-area horizontal",
    "kind": "scrollArea",
    "size": "desktop",
+   "remixcnExample": "ScrollAreaHorizontal",
    "states": {
     "after-wheel-200": {
      "shadcn": "scroll-area-horizontal-desktop-after-wheel-200-shadcn.png",
@@ -3901,6 +3917,7 @@
    "label": "scroll-area rtl",
    "kind": "scrollArea",
    "size": "desktop",
+   "remixcnExample": "ScrollAreaRightToLeft",
    "states": {
     "after-wheel-200": {
      "shadcn": "scroll-area-rtl-desktop-after-wheel-200-shadcn.png",
@@ -4050,7 +4067,7 @@
     "focusRing": {
      "outlineStyle": "solid",
      "outlineWidth": "2px",
-     "outlineColor": "oklab(0.145 0 0)",
+     "outlineColor": "oklab(0.325973 0 0)",
      "boxShadow": "none"
     },
     "focus": "div[scroll-area-viewport] العلامات",
@@ -4071,5 +4088,5 @@
    }
   }
  ],
- "finished": "2026-12-02T18:35:03.021Z"
+ "finished": "2026-12-03T17:00:51.813Z"
 }
