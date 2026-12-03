@@ -133,9 +133,9 @@ const shots: Shot[] = [
     clip: '[data-example="message-actions"]',
     async prepare(page) {
       let actions = example(page, 'message-actions')
-      await actions.getByRole('button', { name: 'Copy reply' }).click()
+      await actions.getByRole('button', { name: 'Copy', exact: true }).click()
       await actions.getByRole('button', { name: 'Copied' }).waitFor()
-      await actions.getByRole('button', { name: 'Good response' }).click()
+      await actions.getByRole('button', { name: 'Like', exact: true }).click()
     },
   },
   {
@@ -143,10 +143,6 @@ const shots: Shot[] = [
     width: desktop,
     colorScheme: 'light',
     clip: '[data-example="marker-status"]',
-    async prepare(page) {
-      await example(page, 'marker-status').getByRole('button', { name: 'Run again' }).click()
-      await page.clock.runFor(1200)
-    },
   },
   { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: '#direction' },
   {

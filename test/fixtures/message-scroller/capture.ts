@@ -2,7 +2,7 @@
 // the desktop and narrow pages in both themes, a new question held near the
 // top while its reply streams, a transcript scrolled up with the jump button
 // focused from the keyboard in dark mode, earlier messages loaded above, the
-// outline marking the current question, the page in forced colors,
+// hover outline marking the question it jumped to, the page in forced colors,
 // right-to-left text, the chat at 200% text on a narrow screen, and the page
 // without JavaScript. Run `bun run capture:message-scroller-examples`.
 import { mkdirSync } from 'node:fs'
@@ -36,10 +36,18 @@ function viewport(page: Page, name: string) {
   return example(page, name).locator('[data-slot="message-scroller-viewport"]')
 }
 
-// Sends the first scripted question and stops the clock while its reply streams.
+function settled(page: Page, name: string) {
+  return example(page, name).locator('[data-slot="message-scroller-content"]:not([aria-busy])').waitFor()
+}
+
+// Sends the first scripted question, waits for its reply, then sends the second
+// and stops while its reply streams below it.
 async function streaming(page: Page) {
-  await example(page, 'message-scroller-demo').getByRole('button', { name: 'Send' }).click()
-  await example(page, 'message-scroller-demo').getByText('Status: streaming').waitFor()
+  let send = example(page, 'message-scroller-streaming').getByRole('button', { name: 'Send' })
+  await send.click()
+  await settled(page, 'message-scroller-streaming')
+  await send.click()
+  await example(page, 'message-scroller-streaming').locator('[aria-busy="true"]').waitFor()
   await page.waitForTimeout(250)
 }
 
@@ -54,19 +62,19 @@ const shots: Shot[] = [
     name: 'new-turn-streaming-light',
     width: desktop,
     colorScheme: 'light',
-    example: 'message-scroller-demo',
+    example: 'message-scroller-streaming',
     prepare: streaming,
   },
   {
     name: 'scrolled-up-keyboard-focus-dark',
     width: desktop,
     colorScheme: 'dark',
-    example: 'message-scroller-demo',
+    example: 'message-scroller-streaming',
     async prepare(page) {
-      await example(page, 'message-scroller-demo').getByRole('button', { name: 'Send' }).click()
-      await example(page, 'message-scroller-demo').getByText('Status: ready').waitFor()
+      await example(page, 'message-scroller-streaming').getByRole('button', { name: 'Send' }).click()
+      await settled(page, 'message-scroller-streaming')
       // Back to the first message with the keyboard, then Tab to the button that returns to the end.
-      await viewport(page, 'message-scroller-demo').focus()
+      await viewport(page, 'message-scroller-streaming').focus()
       await page.keyboard.press('Home')
       await page.waitForTimeout(100)
       await page.keyboard.press('Tab')
@@ -79,21 +87,25 @@ const shots: Shot[] = [
     example: 'message-scroller-history',
     async prepare(page) {
       let history = example(page, 'message-scroller-history')
-      await viewport(page, 'message-scroller-history').evaluate((element) => (element.scrollTop = 0))
-      await history.getByRole('button', { name: 'Load earlier messages' }).click()
-      await history.getByText('16 messages loaded').waitFor()
+      await history.getByRole('button', { name: 'Load History' }).click()
+      await history.getByRole('button', { name: 'History Loaded' }).waitFor()
     },
   },
   {
     name: 'outline-current-dark',
     width: desktop,
     colorScheme: 'dark',
-    example: 'message-scroller-commands',
+    example: 'message-scroller-visibility',
     async prepare(page) {
-      await example(page, 'message-scroller-commands').getByRole('button', { name: 'Question 4' }).click()
-      await example(page, 'message-scroller-commands')
-        .locator('button[aria-current="true"]', { hasText: 'Question 4' })
-        .waitFor()
+      // Focus opens the outline, Tab moves to its third question, and Enter jumps to it.
+      await example(page, 'message-scroller-visibility')
+        .getByRole('button', { name: 'Open transcript outline' })
+        .focus()
+      let outline = page.getByRole('button', { name: 'What actions are open?' })
+      await outline.waitFor()
+      for (let step = 0; step < 3; step++) await page.keyboard.press('Tab')
+      await page.keyboard.press('Enter')
+      await page.locator('button[aria-current="location"]', { hasText: 'What actions are open?' }).waitFor()
     },
   },
   { name: 'forced-colors', width: desktop, colorScheme: 'light', forcedColors: 'active', prepare: streaming },
