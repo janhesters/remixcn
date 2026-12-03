@@ -796,7 +796,7 @@ function validPackage() {
     license: 'MIT',
     engines: { node: '>=24.3.0' },
     bin: { remixcn: './dist/bin.js' },
-    files: ['dist'],
+    files: ['dist', 'components.schema.json', 'THIRD_PARTY_NOTICES.md'],
     dependencies: {},
   }
 }
@@ -841,7 +841,7 @@ describe('checkCliPackage', () => {
 
     assert.deepEqual(checkCliPackage(pkg, { engines: { node: '>=24.3.0' } }), [
       'remixcn: bin must map remixcn to ./dist/bin.js',
-      'remixcn: files must include dist',
+      'remixcn: files must be exactly "dist", "components.schema.json", "THIRD_PARTY_NOTICES.md", so the package ships nothing else',
       'remixcn: engines.node must match the workspace (>=24.3.0)',
       'remixcn: dependencies must be empty (kleur)',
       'remixcn: peerDependencies must be empty (remix)',
@@ -957,9 +957,12 @@ describe('checkPagesWorkflow', () => {
   let workflow = `name: Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      commit:
+        description: The reviewed commit on main to deploy
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -970,6 +973,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -981,26 +985,64 @@ jobs:
       url: \${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@${sha} # v7.0.1
+        with:
+          ref: \${{ inputs.commit }}
+          fetch-depth: 0
+      - name: Check that the commit is on main
+        env:
+          COMMIT: \${{ inputs.commit }}
+        run: git merge-base --is-ancestor "$COMMIT" origin/main
       - run: bun install --frozen-lockfile
       - name: Build the site
         run: bun run build:site -- --out dist/site
       - name: Add the registry
         run: bun run build:registry -- --out dist/site/r
+      - name: Record the commit and checksums
+        env:
+          COMMIT: \${{ inputs.commit }}
+        working-directory: dist/site
+        run: find . -type f | xargs sha256sum >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@${sha} # v5.0.0
         with:
           path: dist/site
+          include-hidden-files: true
+      - name: Check that the upload holds exactly the site's files
+        run: tar -tf "$RUNNER_TEMP/artifact.tar"
       - id: deployment
         uses: actions/deploy-pages@${sha} # v5.0.1
 `
 
-  it('accepts one pinned job that builds the site and the registry and deploys them from main', () => {
+  it('accepts one pinned job that deploys a named commit on main by hand', () => {
     assert.deepEqual(checkPagesWorkflow(workflow), [])
+  })
+
+  it('reports a push trigger, which would deploy every merge', () => {
+    let pushed = workflow.replace('on:\n', 'on:\n  push:\n    branches: [main]\n')
+
+    assert.deepEqual(checkPagesWorkflow(pushed), [
+      'trigger "push": Pages deploys only when Jan starts it by hand, never on a push or merge',
+    ])
+  })
+
+  it('reports a deploy without a named commit on main, and an input a script reads directly', () => {
+    let unpinned = workflow
+      .replace('        required: true\n', '        required: false\n')
+      .replace("    if: github.ref == 'refs/heads/main'\n", '')
+      .replace('          ref: ${{ inputs.commit }}\n', '')
+      .replace('run: git merge-base --is-ancestor "$COMMIT" origin/main', 'run: echo ${{ inputs.commit }}')
+
+    assert.deepEqual(checkPagesWorkflow(unpinned), [
+      'workflow_dispatch takes the reviewed commit as its required "commit" input',
+      'the job runs only from the workflow on main, as "if: github.ref == \'refs/heads/main\'"',
+      'checkout takes the named commit, with main\'s history, as "ref: ${{ inputs.commit }}" and "fetch-depth: 0"',
+      'the job checks that the commit is on main, with git merge-base --is-ancestor',
+      'the input reaches a script only through the environment, as COMMIT ("run: echo ${{ inputs.commit }}")',
+    ])
   })
 
   it('reports other triggers, wider access, another environment, canceled deployments and longer limits', () => {
     let risky = workflow
-      .replace('  workflow_dispatch:\n', '  pull_request:\n')
-      .replace('    branches: [main]\n', '')
+      .replace('  workflow_dispatch:\n', '  pull_request:\n  workflow_dispatch:\n')
       .replace('      id-token: write\n', '      id-token: write\n      contents: write\n')
       .replace('name: github-pages', 'name: production')
       .replace('cancel-in-progress: false', 'cancel-in-progress: true')
@@ -1012,9 +1054,7 @@ jobs:
       )
 
     assert.deepEqual(checkPagesWorkflow(risky), [
-      'trigger "pull_request": Pages deploys only on pushes to main and by hand',
-      'Pages must be startable by hand, with workflow_dispatch',
-      'push must run for main only, as "branches: [main]"',
+      'trigger "pull_request": Pages deploys only when Jan starts it by hand, never on a push or merge',
       'the job\'s permissions must be "contents: read", "pages: write", "id-token: write", and nothing else asks for access',
       'the job deploys in the github-pages environment',
       'concurrency must be the "pages" group, without canceling a deployment in progress',
@@ -1025,6 +1065,25 @@ jobs:
     ])
   })
 
+  it('reports an upload without .nojekyll or its check, and a script of the checked-out commit', () => {
+    let fragile = workflow
+      .replace('          include-hidden-files: true\n', '')
+      .replace(
+        '      - name: Check that the upload holds exactly the site\'s files\n        run: tar -tf "$RUNNER_TEMP/artifact.tar"\n',
+        '',
+      )
+      .replace(
+        'run: find . -type f | xargs sha256sum >> "$GITHUB_STEP_SUMMARY"',
+        'run: node scripts/site-checksums.ts dist/site >> "$GITHUB_STEP_SUMMARY"',
+      )
+
+    assert.deepEqual(checkPagesWorkflow(fragile), [
+      'check the commit is on main, build the site into dist/site, then the registry into dist/site/r, record the checksums, upload dist/site, check the upload, and deploy it, in that order',
+      'the upload keeps the site\'s .nojekyll, as "include-hidden-files: true"',
+      'the checks run as the workflow\'s own steps, since an earlier commit for a rollback may lack a script ("run: node scripts/site-checksums.ts dist/site >> "$GITHUB_STEP_SUMMARY"")',
+    ])
+  })
+
   it('reports a registry built before the site, whose build would replace it', () => {
     let swapped = workflow
       .replace('run: bun run build:site -- --out dist/site\n', 'run: SITE\n')
@@ -1032,7 +1091,7 @@ jobs:
       .replace('run: SITE\n', 'run: bun run build:registry -- --out dist/site/r\n')
 
     assert.deepEqual(checkPagesWorkflow(swapped), [
-      'build the site into dist/site, then the registry into dist/site/r, then upload dist/site and deploy it, in that order',
+      'check the commit is on main, build the site into dist/site, then the registry into dist/site/r, record the checksums, upload dist/site, check the upload, and deploy it, in that order',
     ])
   })
 })
