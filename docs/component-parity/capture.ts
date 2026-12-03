@@ -968,7 +968,7 @@ export async function capture({
             let response = await page.goto(urls[side], { waitUntil: 'networkidle' })
             await page.evaluate(() => document.fonts.ready)
             await page.waitForFunction(
-              () => !document.querySelector('[data-docs-example] [inert], [data-docs-preview][inert]'),
+              () => !document.querySelector('[data-docs-canvas][inert], [data-docs-preview][inert]'),
             )
             let present = new Map<string, Presence>()
             for (let example of examples) {
