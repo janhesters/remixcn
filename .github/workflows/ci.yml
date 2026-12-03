@@ -1,8 +1,8 @@
 # Checks every pull request and every push to main. It needs no secrets, only
 # reads the repository, publishes and deploys nothing, and runs on GitHub's
 # free hosted runners. scripts/check.ts plans and runs the lanes, the same
-# way `bun run check` does locally. The e2e lane runs in two shards per
-# browser. The CI job at the end is the one check branch protection requires.
+# way `bun run check` does locally. The e2e lane runs in two shards in
+# Chromium and three each in Firefox and WebKit. The CI job at the end is the one check branch protection requires.
 name: CI
 
 on:
@@ -40,8 +40,8 @@ jobs:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
       - run: bun install --frozen-lockfile
-      # Lists every lane as the matrix below, the e2e lane as two shards per
-      # browser with their files in the run summary. A lane that isn't built, a
+      # Lists every lane as the matrix below, the e2e lane as its shards in
+      # each browser with their files in the run summary. A lane that isn't built, a
       # missing browser or a shard without files fails the plan, so the CI job
       # never passes on a smaller matrix.
       - id: plan
@@ -51,10 +51,11 @@ jobs:
     name: ${{ matrix.name }}
     needs: plan
     runs-on: ubuntu-24.04
-    # scripts/lanes.ts sets each job's limits: the whole job, the browser
-    # install, the lane's step, and check's deadline for a browser lane, which
-    # stops and reports the lane before its step's limit. A step that hits its
-    # limit fails the job, and the steps after it don't run.
+    # scripts/lanes.ts sets each job's limits from the 95th percentile of its
+    # own passing lane steps in scripts/lane-timings.ts: the whole job, the
+    # browser install, the lane's step, and check's deadline, which stops and
+    # reports the lane before its step's limit. A step that hits its limit
+    # fails the job, and the steps after it don't run.
     timeout-minutes: ${{ matrix.jobMinutes }}
     strategy:
       fail-fast: false

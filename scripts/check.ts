@@ -20,6 +20,7 @@ import {
   parseShard,
   planLanes,
   readPassCount,
+  shardCount,
   supportedNode,
 } from './lanes.ts'
 import type { Lane, LanePlan, Shard } from './lanes.ts'
@@ -48,7 +49,7 @@ let { values: options, positionals: requested } = parseArgs({
   },
 })
 
-/** The deadline CI gives each lane it runs, from the project's limits in the matrix, which replaces the lane's own. */
+/** The deadline CI gives each lane it runs, from its job's limits in the matrix, which replaces the lane's own. */
 let deadlineMinutes = options['deadline-minutes'] === undefined ? undefined : Number(options['deadline-minutes'])
 
 let { scripts = {} } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
@@ -80,8 +81,8 @@ function planShards(projects: string[]) {
     .filter((plan) => plan.built && plan.lane.shards)
     .flatMap(({ lane }) =>
       projects.flatMap((project) =>
-        Array.from({ length: lane.shards!.count }, (_, i) => {
-          let shard = { index: i + 1, count: lane.shards!.count }
+        Array.from({ length: shardCount(lane, project) }, (_, i) => {
+          let shard = { index: i + 1, count: shardCount(lane, project) }
           let files = laneFiles(lane, workspaceFiles, { project, shard })
           return { lane, project, shard: `${shard.index}/${shard.count}`, files }
         }),

@@ -83,7 +83,7 @@ describe('CI', () => {
     )
   })
 
-  it("passes check the deadline of a browser lane's project", () => {
+  it("passes check each job's own deadline", () => {
     let lane = read('.github/workflows/ci.yml').split(/^ {2}lane:$/m)[1]
 
     assert.match(lane, /^ {6}DEADLINE: \$\{\{ matrix\.deadlineMinutes \}\}$/m)
