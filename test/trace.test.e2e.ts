@@ -1,3 +1,4 @@
+import type { BrowserContext } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe } from 'remix/test'
@@ -32,6 +33,13 @@ async function open(t: TestContext, { reducedMotion = 'reduce' as 'reduce' | 'no
   t.after(() => void examples.close())
 
   let server = await step(t, 'open: start the server', () => createTestServer(examples.fetch))
+  // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
+  // and server. So a context a test opens beside that page closes first: on Node 24.3.0 a connection
+  // it keeps open, even one that never sent a request, holds the server's close (#343).
+  let contexts: BrowserContext[] = []
+  t.after(function closeContexts() {
+    return Promise.all(contexts.map((context) => context.close()))
+  })
   let page = watchPage(t, await step(t, "open: open the runner's page", () => t.serve(server)))
   await step(t, 'open: start the trace', () => trace.start(page))
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
@@ -48,7 +56,7 @@ async function open(t: TestContext, { reducedMotion = 'reduce' as 'reduce' | 'no
     let context = await step(t, 'without JavaScript: open its context', () =>
       page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl }),
     )
-    t.after(() => context.close())
+    contexts.push(context)
     // A page without JavaScript never answers the watchdog's checks.
     let staticPage = watchPage(t, await step(t, 'without JavaScript: open its page', () => context.newPage()), {
       label: 'no JavaScript',
