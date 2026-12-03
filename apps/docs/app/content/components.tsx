@@ -245,6 +245,7 @@ export const page: DocsPage = {
   title: 'Components',
   summary:
     "Every component and recipe of shadcn/ui's catalog, ported to Remix 3, in alphabetical order, each with its reference page.",
+  seo: { title: 'Remix 3 UI components: the shadcn/ui catalog for Remix' },
   keywords: ['catalog', 'index', 'reference', 'recipes', 'sitemap', 'llms.txt'],
   sections: Object.values(sections),
   Content: () => () => (

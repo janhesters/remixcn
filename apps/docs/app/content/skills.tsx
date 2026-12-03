@@ -20,6 +20,7 @@ export const page: DocsPage = {
   title: 'Skills',
   summary:
     'Give your AI assistant the RemixCN skill, so it finds, installs, composes and themes components the way a Remix 3 app needs.',
+  seo: { title: 'RemixCN skill for AI coding assistants' },
   keywords: ['skills', 'skill.md', 'ai', 'assistant', 'claude code', 'cursor', 'codex', 'agent', 'llm'],
   sections: Object.values(sections),
   Content: () => () => (

@@ -2,7 +2,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { seoPhrase as approvedPhrase } from '../../../scripts/contracts.ts'
-import { basePath, canonicalUrl, homepage, href, markdownHref, pageTitle, seoPhrase, siteTitle } from './site.ts'
+import { basePath, canonicalUrl, homepage, href, markdownHref, seoPhrase, siteTitle } from './site.ts'
 
 describe('the site identity', () => {
   it('keeps the approved phrase (C-976) and serves the site at the root of remixcn.com (R-1202)', () => {
@@ -10,11 +10,6 @@ describe('the site identity', () => {
     assert.equal(homepage, 'https://remixcn.com/')
     assert.equal(siteTitle, 'RemixCN - shadcn components for Remix V3')
     assert.equal(basePath, '/')
-  })
-
-  it('titles the home page with the site title and every other page with its own title first', () => {
-    assert.equal(pageTitle(), 'RemixCN - shadcn components for Remix V3')
-    assert.equal(pageTitle('Button'), 'Button - RemixCN - shadcn components for Remix V3')
   })
 })
 

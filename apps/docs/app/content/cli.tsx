@@ -186,6 +186,7 @@ export const page: DocsPage = {
   title: 'CLI',
   summary:
     'remixcn sets up a Remix 3 app and copies components into it, with everything they depend on. Every command, option and error.',
+  seo: { title: 'remixcn CLI: add shadcn components to Remix 3' },
   keywords: [
     'command line',
     'npx',

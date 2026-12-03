@@ -336,6 +336,33 @@ describe('the Pages artifact', () => {
     assert.match(await missing.text(), /<title>[^<]*RemixCN/)
   })
 
+  it('serves robots.txt, the sitemap, the share images, the icons and the manifest from the root with their types', async () => {
+    let robots = await fetch(`${origin}robots.txt`)
+    assert.equal(robots.status, 200)
+    assert.match(robots.headers.get('content-type') ?? '', /^text\/plain/)
+    let text = await robots.text()
+    assert.match(text, /^User-agent: \*\nAllow: \/\n/)
+    assert.ok(text.includes(`Sitemap: ${homepage}sitemap.xml\n`), text)
+    let sitemap = await fetch(local(text.match(/^Sitemap: (\S+)$/m)![1]!))
+    assert.equal(sitemap.status, 200)
+    assert.match(sitemap.headers.get('content-type') ?? '', /^application\/xml/)
+
+    let button = await (await fetch(`${origin}docs/components/button/`)).text()
+    let image = /<meta property="og:image" content="([^"]*)"/.exec(button)![1]!
+    let types: Array<[string, RegExp]> = [
+      [local(image), /^image\/png$/],
+      [`${origin}favicon.ico`, /^image\/x-icon$/],
+      [`${origin}apple-touch-icon.png`, /^image\/png$/],
+      [`${origin}favicon.svg`, /^image\/svg\+xml$/],
+      [`${origin}site.webmanifest`, /^application\/manifest\+json$/],
+    ]
+    for (let [url, type] of types) {
+      let response = await fetch(url)
+      assert.equal(response.status, 200, url)
+      assert.match(response.headers.get('content-type') ?? '', type, url)
+    }
+  })
+
   it(
     'installs from the local preview with the packed executable and lists it over MCP, through the registry URL components.json names',
     { timeout: 180_000 },

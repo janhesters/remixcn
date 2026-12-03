@@ -184,6 +184,57 @@ describe('the theme', () => {
   })
 })
 
+describe("the browser's theme color", () => {
+  it('follows the device on System, and a saved Light or Dark pick across in-place pages and reloads', async (t) => {
+    let { page } = await open(t, button, { colorScheme: 'dark' })
+    assert.equal(await themeColor(page), '#0a0a0a')
+    await page.emulateMedia({ colorScheme: 'light' })
+    assert.equal(await themeColor(page), '#ffffff')
+    await page.emulateMedia({ colorScheme: 'dark' })
+
+    await themeButton(page, 'light').click()
+    assert.equal(await themeColor(page), '#ffffff')
+
+    await page
+      .locator('#docs-navigation')
+      .getByRole('list', { name: 'Sections' })
+      .getByRole('link', { name: 'CLI' })
+      .click()
+    await waitForText(heading(page), 'CLI')
+    assert.equal(await themeColor(page), '#ffffff')
+
+    // The head script tints the browser before the page's own script runs.
+    await page.route('**/entry.ts*', (route) => route.abort())
+    await page.reload()
+    assert.equal(await themeColor(page), '#ffffff')
+    await page.unroute('**/entry.ts*')
+    await page.reload()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+
+    await themeButton(page, 'dark').click()
+    assert.equal(await themeColor(page), '#0a0a0a')
+    await page.emulateMedia({ colorScheme: 'light' })
+    assert.equal(await themeColor(page), '#0a0a0a', 'a saved pick beats the device')
+
+    await page.evaluate(() => localStorage.setItem('remixcn-theme', 'system'))
+    await page.reload()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    assert.equal(await themeColor(page), '#ffffff')
+    await page.emulateMedia({ colorScheme: 'dark' })
+    assert.equal(await themeColor(page), '#0a0a0a')
+  })
+})
+
+/** The theme color the browser takes: the first theme-color meta whose media matches. */
+function themeColor(page: Page) {
+  return page.evaluate(
+    () =>
+      [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].find(
+        (meta) => !meta.media || matchMedia(meta.media).matches,
+      )?.content,
+  )
+}
+
 /** Whether the element's box lies inside the window and inside the box of `within`, if given. */
 function inView(locator: ReturnType<Page['locator']>, within?: string) {
   return locator.evaluate((element, container) => {

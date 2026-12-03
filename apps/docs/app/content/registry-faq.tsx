@@ -66,6 +66,7 @@ export const page: DocsPage = {
   navTitle: 'FAQ',
   summary:
     'Answers about RemixCN registries: schemas, URL templates, dependency URLs, targets, license files, and the errors remixcn and shadcn give.',
+  seo: { title: 'RemixCN registry FAQ' },
   keywords: [
     'registry',
     'faq',

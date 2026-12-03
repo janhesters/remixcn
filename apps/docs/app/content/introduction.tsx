@@ -14,7 +14,13 @@ export const page: DocsPage = {
   path: 'docs/',
   title: 'Introduction',
   crumbTitle: 'Docs',
-  summary: 'RemixCN ports the shadcn/ui components to Remix 3. You copy their source into your app and own it.',
+  summary:
+    'RemixCN brings shadcn components to Remix V3: a Remix V3 component library whose source you copy into your app and own.',
+  seo: {
+    title: 'RemixCN docs: shadcn/ui for Remix',
+    description:
+      'Get started with RemixCN, shadcn components for Remix V3: Remix 3 UI components you copy into your app, a Remix 3 shadcn registry, a CLI and an MCP server.',
+  },
   keywords: ['getting started', 'overview', 'source', 'copy', 'own', 'updates', 'principles'],
   sections: Object.values(sections),
   Content: () => () => (
@@ -36,8 +42,8 @@ export const page: DocsPage = {
           <Code>css()</Code> styles, with no React, Tailwind or headless UI kit.
         </li>
         <li>
-          <strong>Distribution:</strong> a registry in shadcn's format, and a command line that copies an item with
-          every file it imports.
+          <strong>Distribution:</strong> a Remix 3 shadcn registry in shadcn's format, and a command line that copies an
+          item with every file it imports.
         </li>
         <li>
           <strong>Accessible defaults:</strong> shadcn's Neutral theme in light and dark, with text and focus contrast

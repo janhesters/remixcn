@@ -746,6 +746,17 @@ function ShownExample(
 }
 
 /** A component's reference page, from its catalog entry, its registry item, its source and `content`. */
+/**
+ * The search title of a reference page names what it is for someone looking
+ * for it: a component, a recipe or an AI Elements pattern for Remix V3.
+ */
+export function referenceSearchTitle(reference: Pick<ComponentReference, 'title' | 'kind' | 'target'>): string {
+  if (reference.kind === 'pattern') return `${reference.title} - AI Elements for Remix V3`
+  return reference.target.startsWith('registry/ui/')
+    ? `${reference.title} component for Remix V3`
+    : `${reference.title} recipe for Remix V3`
+}
+
 export function componentPage(content: ComponentPageContent): DocsPage {
   let catalogReference = componentReference(content.name)
   let reference = content.title ? { ...catalogReference, title: content.title } : catalogReference
@@ -788,6 +799,7 @@ export function componentPage(content: ComponentPageContent): DocsPage {
     path: referencePath(content.name),
     title: reference.title,
     summary: reference.description,
+    seo: { title: referenceSearchTitle(reference) },
     keywords: [...new Set([content.name, ...(content.keywords ?? []), ...exportNames])],
     sections,
     reference: {

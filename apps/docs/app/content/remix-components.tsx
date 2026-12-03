@@ -17,6 +17,7 @@ export const page: DocsPage = {
   navTitle: 'Remix components',
   summary:
     "How RemixCN components use Remix 3's own component model: element props, mixins, DOM events, refs and client entries.",
+  seo: { title: 'How RemixCN uses Remix 3 components, events and refs' },
   keywords: [
     'remix/component',
     'handle',

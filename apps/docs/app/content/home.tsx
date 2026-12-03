@@ -70,7 +70,11 @@ const styles = {
 }
 
 const summary =
-  'RemixCN ports shadcn/ui to Remix 3. Copy accessible components into your app and own their source: they need nothing but remix.'
+  'RemixCN is shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components. Copy them into your app and own their source: they need nothing but remix.'
+
+/** What search results and link previews say about the project, and the short description for the repository's About. */
+export const projectDescription =
+  'shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry, CLI and MCP server.'
 
 /** The shipped feature the pill announces, and where it leads. */
 const announcement = { title: 'AI Elements for chat and agents', path: 'docs/ai-elements/' }
@@ -87,6 +91,7 @@ export const page: DocsPage = {
   path: '',
   title: seoPhrase,
   summary,
+  seo: { description: projectDescription },
   landing: true,
   sections: [],
   Content: () => () => (

@@ -47,6 +47,7 @@ export const page: DocsPage = {
   navTitle: 'Examples',
   summary:
     'Build a small registry with remixcn build: a Button that imports a helper, served from a local folder and installed into a Remix 3 app with remixcn or shadcn.',
+  seo: { title: 'Build a shadcn registry for Remix 3' },
   keywords: [
     'registry',
     'example',

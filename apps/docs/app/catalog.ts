@@ -1,5 +1,6 @@
 // The site's machine-readable files, built from the same page list as the
-// navigation: sitemap.xml for search engines and llms.txt, the index the llmstxt.org convention gives language models,
+// navigation: robots.txt and sitemap.xml for search engines, with the date of
+// each page's latest significant edit from sitemap-dates.json, and llms.txt, the index the llmstxt.org convention gives language models,
 // with each component's page and registry payload. The static build writes
 // them beside the pages, with the registry at r/ and the components.json
 // schema at schema/components.json.
@@ -9,6 +10,7 @@ import { canonicalUrl, homepage, seoPhrase, siteName } from './site.ts'
 
 /** The files, by their path under the site's base path. */
 export const catalogFiles = {
+  robots: 'robots.txt',
   sitemap: 'sitemap.xml',
   llms: 'llms.txt',
 } as const
@@ -21,13 +23,60 @@ function escapeXml(text: string): string {
   return text.replace(/[<>&'"]/g, (character) => `&#${character.charCodeAt(0)};`)
 }
 
-/** Every page of the site that search engines may index, by its canonical URL. */
-export function sitemap(pages: readonly DocsPage[]): string {
-  let urls = pages.map((page) => `  <url><loc>${escapeXml(canonicalUrl(page.path))}</loc></url>`)
+/** The date of each indexed page's latest significant content or structured-data edit, by its page path. */
+export type PageDates = Readonly<Record<string, string>>
+
+/** Whether `date` is a real day in the W3C form a sitemap takes, such as 2026-12-03. */
+export function isSitemapDate(date: unknown): date is string {
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false
+  let parsed = new Date(`${date}T00:00:00Z`)
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(date)
+}
+
+/**
+ * What keeps the dates from matching the indexed pages: a page without a
+ * date, a date for no page, such as a page that moved, and a date that isn't
+ * a real day. The build refuses to write a sitemap while any is left, so a new
+ * page gets a real date.
+ */
+export function sitemapDateProblems(paths: readonly string[], dates: PageDates): string[] {
+  let indexed = new Set(paths)
+  return [
+    ...paths.filter((path) => !Object.hasOwn(dates, path)).map((path) => `"${path}" has no date`),
+    ...Object.keys(dates)
+      .filter((path) => !indexed.has(path))
+      .map((path) => `"${path}" has a date but is no indexed page`),
+    ...Object.entries(dates)
+      .filter(([path, date]) => indexed.has(path) && !isSitemapDate(date))
+      .map(([path, date]) => `"${path}" has ${JSON.stringify(date)}, not a day such as 2026-12-03`),
+  ]
+}
+
+/** Every page of the site that search engines may index, by its canonical URL, with the date of its latest significant edit. */
+export function sitemap(paths: readonly string[], dates: PageDates): string {
+  let duplicates = paths.filter((path, index) => paths.indexOf(path) !== index)
+  if (duplicates.length > 0)
+    throw new Error(`The sitemap lists ${duplicates.map((path) => `"${path}"`).join(', ')} twice`)
+  let problems = sitemapDateProblems(paths, dates)
+  if (problems.length > 0) {
+    throw new Error(`apps/docs/app/sitemap-dates.json doesn't match the indexed pages: ${problems.join('; ')}`)
+  }
+  let urls = paths.map(
+    (path) => `  <url><loc>${escapeXml(canonicalUrl(path))}</loc><lastmod>${dates[path]}</lastmod></url>`,
+  )
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join('\n')}
 </urlset>
+`
+}
+
+/** robots.txt: every crawler may read every page, and the sitemap lists the ones to index. */
+export function robotsTxt(): string {
+  return `User-agent: *
+Allow: /
+
+Sitemap: ${new URL(catalogFiles.sitemap, homepage).href}
 `
 }
 

@@ -110,6 +110,7 @@ export const page: DocsPage = {
   title: 'Installation',
   summary:
     'Add RemixCN components to a Remix 3 app with the shadcn CLI, the RemixCN CLI or by hand, link the theme, and start the browser runtime.',
+  seo: { title: 'Install shadcn components in a Remix 3 app' },
   keywords: [
     'install',
     'shadcn',

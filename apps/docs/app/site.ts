@@ -42,8 +42,3 @@ export function markdownHref(path: string): string {
 export function canonicalUrl(path: string): string {
   return new URL(href(path), homepage).href
 }
-
-/** The document title: the page's own title first, and the site title on every page. */
-export function pageTitle(title?: string): string {
-  return title === undefined ? siteTitle : `${title} - ${siteTitle}`
-}

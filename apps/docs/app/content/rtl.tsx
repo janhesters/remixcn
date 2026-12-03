@@ -100,6 +100,7 @@ export const page: DocsPage = {
   navTitle: 'RTL',
   summary:
     'Set up right-to-left text for a whole page or one section, and see how RemixCN components follow it with logical properties.',
+  seo: { title: 'Right-to-left layouts with Remix 3 UI components' },
   keywords: [
     'rtl',
     'ltr',

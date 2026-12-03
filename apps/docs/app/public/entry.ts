@@ -1,13 +1,16 @@
-// Starts the site in the browser: the reader's theme, the colors of long
-// source once it's opened, then Remix's runtime, which hydrates the client
-// entries and opens same-site links in place.
+// Starts the site in the browser: the reader's theme and the browser's theme
+// color that follows it, the colors of long source once it's opened, then
+// Remix's runtime, which hydrates the client entries and opens same-site
+// links in place.
 // data-ready on <html> tells the browser tests that the first page hydrated.
 import { run } from 'remix/component'
 
 import { pageTheme } from '../../../../registry/lib/theme-keeper.ts'
 import { highlightOnOpen } from './highlight-on-open.ts'
+import { keepThemeColor } from './theme-color.ts'
 
 pageTheme()
+keepThemeColor(document)
 highlightOnOpen(document)
 
 let app = run({

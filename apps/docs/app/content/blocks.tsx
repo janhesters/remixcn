@@ -233,6 +233,7 @@ function categoryPage(category: SiteCategory): DocsPage {
     navTitle: category.title,
     crumbTitle: category.title,
     summary: `${category.description} Preview each one, read its source, and add it with one command.`,
+    seo: { title: `${category.title} blocks for Remix V3` },
     keywords: ['blocks', 'layout', 'template', category.name, ...category.blocks.map((block) => block.name)],
     sections: [
       ...(guides[category.name] ? [{ id: guides[category.name]!.id, title: guides[category.name]!.title }] : []),
@@ -241,6 +242,15 @@ function categoryPage(category: SiteCategory): DocsPage {
     wide: true,
     Content: () => () => <Collection category={category} />,
   }
+}
+
+/** The blocks that ship, counted by category, such as "16 sidebar blocks, 5 login blocks and 1 dashboard block". */
+export function blockCount(categories: readonly Pick<SiteCategory, 'title' | 'blocks'>[]): string {
+  let counts = categories.map(
+    (category) =>
+      `${category.blocks.length} ${category.title.toLowerCase()} block${category.blocks.length === 1 ? '' : 's'}`,
+  )
+  return counts.length < 2 ? (counts[0] ?? 'no blocks yet') : `${counts.slice(0, -1).join(', ')} and ${counts.at(-1)}`
 }
 
 /** The page of each category that ships, such as `blocks/sidebar/`. */
@@ -257,6 +267,10 @@ export const page: DocsPage = {
   navTitle: 'Blocks',
   crumbTitle: 'Blocks',
   summary: 'Whole layouts to copy into your Remix app, built from RemixCN components.',
+  seo: {
+    title: 'Blocks for Remix V3: whole layouts to copy',
+    description: `Whole page layouts for Remix 3 apps, built from RemixCN components: ${blockCount(blockCategories)}. Preview each block, read its source, and add it with one command.`,
+  },
   keywords: ['blocks', 'layouts', 'templates', 'examples'],
   Content: () => () => <Collection category={featured} unsearched />,
 }

@@ -119,7 +119,7 @@ describe('the Blocks section', () => {
     for (let entry of allBlocks) {
       await page.goto(entry.preview)
       await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-      assert.equal(await page.title(), `${entry.title} preview - RemixCN - shadcn components for Remix V3`)
+      assert.equal(await page.title(), `${entry.title} block preview - RemixCN`)
       let form = entry.category === 'login' || entry.category === 'signup'
       let shows = form ? page.getByRole('textbox', { name: 'Email' }) : page.locator('[data-slot="sidebar"]')
       assert.ok(await shows.first().isVisible(), `${entry.name} shows its ${form ? 'form' : 'sidebar'}`)
