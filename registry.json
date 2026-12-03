@@ -764,6 +764,70 @@
       "categories": ["sidebar", "dashboard"]
     },
     {
+      "name": "login-01",
+      "type": "registry:block",
+      "title": "Login 01",
+      "description": "A simple login form.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/card", "@remixcn/field", "@remixcn/input", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/login-01/page.tsx", "type": "registry:component", "target": "@components/blocks/login-01/page.tsx" },
+        { "path": "registry/blocks/login-01/login-form.tsx", "type": "registry:component", "target": "@components/blocks/login-01/login-form.tsx" }
+      ],
+      "categories": ["authentication", "login"]
+    },
+    {
+      "name": "login-02",
+      "type": "registry:block",
+      "title": "Login 02",
+      "description": "A two column login page with a cover image.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/login-02/page.tsx", "type": "registry:component", "target": "@components/blocks/login-02/page.tsx" },
+        { "path": "registry/blocks/login-02/icons.tsx", "type": "registry:component", "target": "@components/blocks/login-02/icons.tsx" },
+        { "path": "registry/blocks/login-02/login-form.tsx", "type": "registry:component", "target": "@components/blocks/login-02/login-form.tsx" }
+      ],
+      "categories": ["authentication", "login"]
+    },
+    {
+      "name": "login-03",
+      "type": "registry:block",
+      "title": "Login 03",
+      "description": "A login page with a muted background color.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/card", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/login-03/page.tsx", "type": "registry:component", "target": "@components/blocks/login-03/page.tsx" },
+        { "path": "registry/blocks/login-03/icons.tsx", "type": "registry:component", "target": "@components/blocks/login-03/icons.tsx" },
+        { "path": "registry/blocks/login-03/login-form.tsx", "type": "registry:component", "target": "@components/blocks/login-03/login-form.tsx" }
+      ],
+      "categories": ["authentication", "login"]
+    },
+    {
+      "name": "login-04",
+      "type": "registry:block",
+      "title": "Login 04",
+      "description": "A login page with form and image.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/card", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/login-04/page.tsx", "type": "registry:component", "target": "@components/blocks/login-04/page.tsx" },
+        { "path": "registry/blocks/login-04/icons.tsx", "type": "registry:component", "target": "@components/blocks/login-04/icons.tsx" },
+        { "path": "registry/blocks/login-04/login-form.tsx", "type": "registry:component", "target": "@components/blocks/login-04/login-form.tsx" }
+      ],
+      "categories": ["authentication", "login"]
+    },
+    {
+      "name": "login-05",
+      "type": "registry:block",
+      "title": "Login 05",
+      "description": "A simple email-only login page.",
+      "registryDependencies": ["@remixcn/button", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+      "files": [
+        { "path": "registry/blocks/login-05/page.tsx", "type": "registry:component", "target": "@components/blocks/login-05/page.tsx" },
+        { "path": "registry/blocks/login-05/icons.tsx", "type": "registry:component", "target": "@components/blocks/login-05/icons.tsx" },
+        { "path": "registry/blocks/login-05/login-form.tsx", "type": "registry:component", "target": "@components/blocks/login-05/login-form.tsx" }
+      ],
+      "categories": ["authentication", "login"]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",

@@ -2387,6 +2387,13 @@
         "description": "Layouts built on Sidebar: documentation, app and inbox navigation, nested and right-hand sidebars, and a sidebar in a dialog.",
         "upstreamBlocks": 16,
         "ticket": "#175"
+      },
+      {
+        "name": "login",
+        "title": "Login",
+        "description": "Sign-in pages: a card, two columns with a cover, a muted background, a card with an image, and an email-only form.",
+        "upstreamBlocks": 5,
+        "ticket": "#176"
       }
     ],
     "items": [
@@ -2837,6 +2844,125 @@
           "registry/blocks/sidebar-16/nav-user.tsx",
           "registry/blocks/sidebar-16/search-form.tsx",
           "registry/blocks/sidebar-16/site-header.tsx"
+        ]
+      },
+      {
+        "name": "login-01",
+        "title": "Login 01",
+        "kind": "block",
+        "category": "login",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/login-01",
+        "docs": "https://ui.shadcn.com/blocks/login#login-01",
+        "dependsOn": [
+          "button",
+          "card",
+          "field",
+          "input",
+          "styles"
+        ],
+        "upstreamImports": [
+          "cn"
+        ],
+        "files": [
+          "registry/blocks/login-01/page.tsx",
+          "registry/blocks/login-01/login-form.tsx"
+        ]
+      },
+      {
+        "name": "login-02",
+        "title": "Login 02",
+        "kind": "block",
+        "category": "login",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/login-02",
+        "docs": "https://ui.shadcn.com/blocks/login#login-02",
+        "dependsOn": [
+          "button",
+          "field",
+          "icons",
+          "input",
+          "styles"
+        ],
+        "upstreamImports": [
+          "cn",
+          "icon-placeholder"
+        ],
+        "files": [
+          "registry/blocks/login-02/page.tsx",
+          "registry/blocks/login-02/icons.tsx",
+          "registry/blocks/login-02/login-form.tsx"
+        ]
+      },
+      {
+        "name": "login-03",
+        "title": "Login 03",
+        "kind": "block",
+        "category": "login",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/login-03",
+        "docs": "https://ui.shadcn.com/blocks/login#login-03",
+        "dependsOn": [
+          "button",
+          "card",
+          "field",
+          "icons",
+          "input",
+          "styles"
+        ],
+        "upstreamImports": [
+          "cn",
+          "icon-placeholder"
+        ],
+        "files": [
+          "registry/blocks/login-03/page.tsx",
+          "registry/blocks/login-03/icons.tsx",
+          "registry/blocks/login-03/login-form.tsx"
+        ]
+      },
+      {
+        "name": "login-04",
+        "title": "Login 04",
+        "kind": "block",
+        "category": "login",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/login-04",
+        "docs": "https://ui.shadcn.com/blocks/login#login-04",
+        "dependsOn": [
+          "button",
+          "card",
+          "field",
+          "icons",
+          "input",
+          "styles"
+        ],
+        "upstreamImports": [
+          "cn"
+        ],
+        "files": [
+          "registry/blocks/login-04/page.tsx",
+          "registry/blocks/login-04/icons.tsx",
+          "registry/blocks/login-04/login-form.tsx"
+        ]
+      },
+      {
+        "name": "login-05",
+        "title": "Login 05",
+        "kind": "block",
+        "category": "login",
+        "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/login-05",
+        "docs": "https://ui.shadcn.com/blocks/login#login-05",
+        "dependsOn": [
+          "button",
+          "field",
+          "icons",
+          "input",
+          "styles"
+        ],
+        "upstreamImports": [
+          "cn",
+          "icon-placeholder"
+        ],
+        "files": [
+          "registry/blocks/login-05/page.tsx",
+          "registry/blocks/login-05/icons.tsx",
+          "registry/blocks/login-05/login-form.tsx"
         ]
       }
     ]
