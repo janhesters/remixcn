@@ -1,0 +1,4270 @@
+{
+ "baseline": {
+  "inputs": {
+   "capturedAt": "2026-12-03T01:43:59.661Z",
+   "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+   "viewports": [
+    {
+     "name": "desktop",
+     "width": 1280,
+     "height": 800
+    },
+    {
+     "name": "mobile",
+     "width": 390,
+     "height": 844
+    }
+   ],
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "https://remixcn.com"
+   },
+   "remixcnBuild": "the deployed site"
+  },
+  "examples": {
+   "lead": {
+    "desktop-light": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   },
+   "field": {
+    "desktop-light": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Note on the invoice",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": 500
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Note on the invoice",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Note on the invoice",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": 500
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Note on the invoice",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Note on the invoice",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": 500
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Note on the invoice",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Note on the invoice",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": 500
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Note on the invoice",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   },
+   "disabled": {
+    "desktop-light": {
+     "shadcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   },
+   "invalid": {
+    "desktop-light": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Reason for the credit note",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Reason for the credit note",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Reason for the credit note",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Reason for the credit note",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Reason for the credit note",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Reason for the credit note",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Reason for the credit note",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Reason for the credit note",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   },
+   "button": {
+    "desktop-light": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": "no counterpart"
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": "no counterpart"
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": "no counterpart"
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": "no counterpart"
+    }
+   },
+   "rtl": {
+    "desktop-light": {
+     "shadcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": "no counterpart"
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": "no counterpart"
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": "no counterpart"
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": "no counterpart"
+    }
+   },
+   "with-label": {
+    "desktop-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   }
+  },
+  "pairs": {
+   "lead": [
+    "lead-desktop-light-focus.webp",
+    "lead-desktop-light-typed.webp",
+    "lead-desktop-dark-focus.webp",
+    "lead-desktop-dark-typed.webp",
+    "lead-mobile-light-focus.webp",
+    "lead-mobile-light-typed.webp",
+    "lead-mobile-dark-focus.webp",
+    "lead-mobile-dark-typed.webp"
+   ],
+   "field": [
+    "field-desktop-light-focus.webp",
+    "field-desktop-light-typed.webp",
+    "field-desktop-dark-focus.webp",
+    "field-desktop-dark-typed.webp",
+    "field-mobile-light-focus.webp",
+    "field-mobile-light-typed.webp",
+    "field-mobile-dark-focus.webp",
+    "field-mobile-dark-typed.webp"
+   ],
+   "invalid": [
+    "invalid-desktop-light-focus.webp",
+    "invalid-desktop-light-typed.webp",
+    "invalid-desktop-dark-focus.webp",
+    "invalid-desktop-dark-typed.webp",
+    "invalid-mobile-light-focus.webp",
+    "invalid-mobile-light-typed.webp",
+    "invalid-mobile-dark-focus.webp",
+    "invalid-mobile-dark-typed.webp"
+   ],
+   "button": [
+    "button-desktop-light-focus.webp",
+    "button-desktop-light-typed.webp",
+    "button-desktop-dark-focus.webp",
+    "button-desktop-dark-typed.webp",
+    "button-mobile-light-focus.webp",
+    "button-mobile-light-typed.webp",
+    "button-mobile-dark-focus.webp",
+    "button-mobile-dark-typed.webp"
+   ],
+   "rtl": [
+    "rtl-desktop-light-focus.webp",
+    "rtl-desktop-light-typed.webp",
+    "rtl-desktop-dark-focus.webp",
+    "rtl-desktop-dark-typed.webp",
+    "rtl-mobile-light-focus.webp",
+    "rtl-mobile-light-typed.webp",
+    "rtl-mobile-dark-focus.webp",
+    "rtl-mobile-dark-typed.webp"
+   ],
+   "with-label": [
+    "with-label-desktop-light-focus.webp",
+    "with-label-desktop-light-typed.webp",
+    "with-label-desktop-dark-focus.webp",
+    "with-label-desktop-dark-typed.webp",
+    "with-label-mobile-light-focus.webp",
+    "with-label-mobile-light-typed.webp",
+    "with-label-mobile-dark-focus.webp",
+    "with-label-mobile-dark-typed.webp"
+   ]
+  }
+ },
+ "fix": {
+  "inputs": {
+   "capturedAt": "2026-12-03T21:05:22.246Z",
+   "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+   "viewports": [
+    {
+     "name": "desktop",
+     "width": 1280,
+     "height": 800
+    },
+    {
+     "name": "mobile",
+     "width": 390,
+     "height": 844
+    }
+   ],
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "http://localhost:4753"
+   },
+   "remixcnBuild": "22b0af3c"
+  },
+  "examples": {
+   "lead": {
+    "desktop-light": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   },
+   "field": {
+    "desktop-light": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   },
+   "disabled": {
+    "desktop-light": {
+     "shadcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": "not applicable: no enabled text control",
+      "steps": {
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   },
+   "invalid": {
+    "desktop-light": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-width": "3px \u2192 1px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   },
+   "button": {
+    "desktop-light": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": {
+       "label": "Type your message here.",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Type your message here.",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   },
+   "rtl": {
+    "desktop-light": {
+     "shadcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(90.952 0 -0.0000119209) \u2192 lab(66.128 -0.0000298023 0.0000119209)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-width": "3px \u2192 1px",
+        "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-width": "3px \u2192 1px",
+         "box-shadow": "none \u2192 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+         "border-top-color": "lab(100 0 0 / 0.15) \u2192 lab(48.496 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     },
+     "remixcn": {
+      "control": {
+       "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea \u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   },
+   "with-label": {
+    "desktop-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "179.984px \u2192 81.1562px",
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Message",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": -1
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Message",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "width": "202.547px \u2192 89.6094px",
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   },
+   "with-description": {
+    "desktop-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Note on the invoice",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": 500
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Note on the invoice",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Note on the invoice",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": 500
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Note on the invoice",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 118px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Note on the invoice",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": 500
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Note on the invoice",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+        "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.145 0 0) \u2192 oklch(0.556 0 0)",
+         "border-top-color": "oklch(0.62 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "control": {
+       "label": "Note on the invoice",
+       "tag": "textarea",
+       "type": "textarea",
+       "otp": false,
+       "group": false,
+       "maxLength": 500
+      },
+      "steps": {
+       "hover": {},
+       "tab": "textarea Note on the invoice",
+       "ring": {
+        "outline-style": "none \u2192 solid",
+        "outline-width": "3px \u2192 2px",
+        "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+       },
+       "lines": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        }
+       },
+       "type": {
+        "text": "Hello 123",
+        "value": "Hello 123\nLine 2\nLine 3\nLine 4\nLine 5",
+        "submitsWhileTyping": [],
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [],
+        "size": {
+         "height": "64px \u2192 138px"
+        },
+        "ring": {
+         "outline-style": "none \u2192 solid",
+         "outline-width": "3px \u2192 2px",
+         "outline-color": "oklch(0.985 0 0) \u2192 oklch(0.556 0 0)"
+        }
+       },
+       "popup": "not applicable: no popover or menu trigger",
+       "form": "not applicable: no form or submit button"
+      }
+     }
+    }
+   }
+  },
+  "pairs": {
+   "lead": [
+    "lead-desktop-light-focus.webp",
+    "lead-desktop-light-typed.webp",
+    "lead-desktop-dark-focus.webp",
+    "lead-desktop-dark-typed.webp",
+    "lead-mobile-light-focus.webp",
+    "lead-mobile-light-typed.webp",
+    "lead-mobile-dark-focus.webp",
+    "lead-mobile-dark-typed.webp"
+   ],
+   "field": [
+    "field-desktop-light-focus.webp",
+    "field-desktop-light-typed.webp",
+    "field-desktop-dark-focus.webp",
+    "field-desktop-dark-typed.webp",
+    "field-mobile-light-focus.webp",
+    "field-mobile-light-typed.webp",
+    "field-mobile-dark-focus.webp",
+    "field-mobile-dark-typed.webp"
+   ],
+   "invalid": [
+    "invalid-desktop-light-focus.webp",
+    "invalid-desktop-light-typed.webp",
+    "invalid-desktop-dark-focus.webp",
+    "invalid-desktop-dark-typed.webp",
+    "invalid-mobile-light-focus.webp",
+    "invalid-mobile-light-typed.webp",
+    "invalid-mobile-dark-focus.webp",
+    "invalid-mobile-dark-typed.webp"
+   ],
+   "button": [
+    "button-desktop-light-focus.webp",
+    "button-desktop-light-typed.webp",
+    "button-desktop-dark-focus.webp",
+    "button-desktop-dark-typed.webp",
+    "button-mobile-light-focus.webp",
+    "button-mobile-light-typed.webp",
+    "button-mobile-dark-focus.webp",
+    "button-mobile-dark-typed.webp"
+   ],
+   "rtl": [
+    "rtl-desktop-light-focus.webp",
+    "rtl-desktop-light-typed.webp",
+    "rtl-desktop-dark-focus.webp",
+    "rtl-desktop-dark-typed.webp",
+    "rtl-mobile-light-focus.webp",
+    "rtl-mobile-light-typed.webp",
+    "rtl-mobile-dark-focus.webp",
+    "rtl-mobile-dark-typed.webp"
+   ],
+   "with-label": [
+    "with-label-desktop-light-focus.webp",
+    "with-label-desktop-light-typed.webp",
+    "with-label-desktop-dark-focus.webp",
+    "with-label-desktop-dark-typed.webp",
+    "with-label-mobile-light-focus.webp",
+    "with-label-mobile-light-typed.webp",
+    "with-label-mobile-dark-focus.webp",
+    "with-label-mobile-dark-typed.webp"
+   ],
+   "with-description": [
+    "with-description-desktop-light-focus.webp",
+    "with-description-desktop-light-typed.webp",
+    "with-description-desktop-dark-focus.webp",
+    "with-description-desktop-dark-typed.webp",
+    "with-description-mobile-light-focus.webp",
+    "with-description-mobile-light-typed.webp",
+    "with-description-mobile-dark-focus.webp",
+    "with-description-mobile-dark-typed.webp"
+   ]
+  }
+ }
+}

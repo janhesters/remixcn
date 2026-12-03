@@ -1,0 +1,226 @@
+{
+  "inputs": {
+    "capturedAt": "2026-12-03T21:11:36.017Z",
+    "browser": "Chromium 156.0.8078.4, headless",
+    "url": "http://localhost:4753/docs/components/form/",
+    "build": "22b0af3c"
+  },
+  "combos": {
+    "desktop-light": {
+      "examples": [
+        "InvoiceForm"
+      ],
+      "previews": {
+        "InvoiceForm": {
+          "inert": false,
+          "controls": 8,
+          "file": "pairs/InvoiceForm-desktop-light.png",
+          "form": {
+            "filled": [
+              "customer=Acme AG",
+              "email=billing@example.com",
+              "amount=120",
+              "currency=CHF",
+              "due=2026-12-15",
+              "note=Acme AG"
+            ],
+            "submitButton": "Create invoice",
+            "submits": [
+              {
+                "submitter": "Create invoice",
+                "fields": [
+                  "customer",
+                  "email",
+                  "amount",
+                  "currency",
+                  "due",
+                  "note"
+                ],
+                "preventedByPage": true
+              }
+            ],
+            "valid": true,
+            "afterReset": [
+              "customer=",
+              "email=",
+              "amount=",
+              "currency=CHF",
+              "due=",
+              "note="
+            ]
+          }
+        }
+      },
+      "install": true,
+      "usage": true,
+      "viewCode": true,
+      "fragment": {
+        "id": "examples",
+        "inView": true
+      },
+      "errors": []
+    },
+    "desktop-dark": {
+      "examples": [
+        "InvoiceForm"
+      ],
+      "previews": {
+        "InvoiceForm": {
+          "inert": false,
+          "controls": 8,
+          "file": "pairs/InvoiceForm-desktop-dark.png",
+          "form": {
+            "filled": [
+              "customer=Acme AG",
+              "email=billing@example.com",
+              "amount=120",
+              "currency=CHF",
+              "due=2026-12-15",
+              "note=Acme AG"
+            ],
+            "submitButton": "Create invoice",
+            "submits": [
+              {
+                "submitter": "Create invoice",
+                "fields": [
+                  "customer",
+                  "email",
+                  "amount",
+                  "currency",
+                  "due",
+                  "note"
+                ],
+                "preventedByPage": true
+              }
+            ],
+            "valid": true,
+            "afterReset": [
+              "customer=",
+              "email=",
+              "amount=",
+              "currency=CHF",
+              "due=",
+              "note="
+            ]
+          }
+        }
+      },
+      "install": true,
+      "usage": true,
+      "viewCode": true,
+      "fragment": {
+        "id": "examples",
+        "inView": true
+      },
+      "errors": []
+    },
+    "mobile-light": {
+      "examples": [
+        "InvoiceForm"
+      ],
+      "previews": {
+        "InvoiceForm": {
+          "inert": false,
+          "controls": 8,
+          "file": "pairs/InvoiceForm-mobile-light.png",
+          "form": {
+            "filled": [
+              "customer=Acme AG",
+              "email=billing@example.com",
+              "amount=120",
+              "currency=CHF",
+              "due=2026-12-15",
+              "note=Acme AG"
+            ],
+            "submitButton": "Create invoice",
+            "submits": [
+              {
+                "submitter": "Create invoice",
+                "fields": [
+                  "customer",
+                  "email",
+                  "amount",
+                  "currency",
+                  "due",
+                  "note"
+                ],
+                "preventedByPage": true
+              }
+            ],
+            "valid": true,
+            "afterReset": [
+              "customer=",
+              "email=",
+              "amount=",
+              "currency=CHF",
+              "due=",
+              "note="
+            ]
+          }
+        }
+      },
+      "install": true,
+      "usage": true,
+      "viewCode": true,
+      "fragment": {
+        "id": "examples",
+        "inView": true
+      },
+      "errors": []
+    },
+    "mobile-dark": {
+      "examples": [
+        "InvoiceForm"
+      ],
+      "previews": {
+        "InvoiceForm": {
+          "inert": false,
+          "controls": 8,
+          "file": "pairs/InvoiceForm-mobile-dark.png",
+          "form": {
+            "filled": [
+              "customer=Acme AG",
+              "email=billing@example.com",
+              "amount=120",
+              "currency=CHF",
+              "due=2026-12-15",
+              "note=Acme AG"
+            ],
+            "submitButton": "Create invoice",
+            "submits": [
+              {
+                "submitter": "Create invoice",
+                "fields": [
+                  "customer",
+                  "email",
+                  "amount",
+                  "currency",
+                  "due",
+                  "note"
+                ],
+                "preventedByPage": true
+              }
+            ],
+            "valid": true,
+            "afterReset": [
+              "customer=",
+              "email=",
+              "amount=",
+              "currency=CHF",
+              "due=",
+              "note="
+            ]
+          }
+        }
+      },
+      "install": true,
+      "usage": true,
+      "viewCode": true,
+      "fragment": {
+        "id": "examples",
+        "inView": true
+      },
+      "errors": []
+    }
+  }
+}
