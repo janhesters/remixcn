@@ -230,7 +230,7 @@ export function CarouselExamples(handle: Handle<{ stylesheets: string[]; script:
             <Example title="Orientation" description="A column with Up and Down.">
               <CarouselVertical />
             </Example>
-            <Example title="API" description="The count and the slide picker use the API and the select event.">
+            <Example title="API" description="The count follows the select event.">
               <CarouselWithApi />
             </Example>
             <Example title="Autoplay" description="Pauses on hover, focus, a hidden page and reduced motion.">

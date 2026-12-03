@@ -351,11 +351,13 @@ describe('Carousel examples', () => {
     await waitForSelected(page, 'API', 0)
     assert.equal(await count.innerText(), 'Slide 1 of 5')
 
-    // The slide picker scrolls with the API, and Previous keeps focus at the start.
-    await api.getByRole('button', { name: 'Go to slide 5' }).click()
-    await waitForSelected(page, 'API', 4)
-    assert.equal(await api.getByRole('button', { name: 'Go to slide 5' }).getAttribute('aria-current'), 'true')
+    // At the last slide, Next stays focusable and keeps focus.
     let next = api.getByRole('button', { name: 'Next slide' })
+    for (let index = 1; index < 5; index++) {
+      await next.click()
+      await waitForSelected(page, 'API', index)
+    }
+    assert.equal(await count.innerText(), 'Slide 5 of 5')
     assert.equal(await next.getAttribute('aria-disabled'), 'true')
     await next.focus()
     await next.click({ force: true })

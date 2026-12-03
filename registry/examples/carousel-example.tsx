@@ -3,10 +3,10 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 
-// Carousel examples, after shadcn's carousel-example.tsx and the demos on
-// its Carousel page, with invented data. The buttons, keys and autoplay need
-// the browser, so each example is a client entry. Without it, the slides
-// still scroll natively.
+// Carousel examples, after the demos on shadcn's Carousel page, in its
+// order, and shadcn's carousel-example.tsx, with invented data. The
+// buttons, keys and autoplay need the browser, so each example is a client
+// entry. Without it, the slides still scroll natively.
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
@@ -19,7 +19,8 @@ import {
   CarouselPrevious,
   carouselSelectType,
 } from '#remixcn/ui/carousel.tsx'
-import type { CarouselApi, CarouselMessages } from '#remixcn/ui/carousel.tsx'
+import type { CarouselMessages } from '#remixcn/ui/carousel.tsx'
+import { Card, CardContent } from '#remixcn/ui/card.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: 'sm' | '2xl' | '3xl' | '4xl') => ({
@@ -27,6 +28,7 @@ const text = (size: 'sm' | '2xl' | '3xl' | '4xl') => ({
   lineHeight: `var(--text-${size}--line-height)`,
 })
 const small = '(min-width: 40rem)'
+const medium = '(min-width: 48rem)'
 const large = '(min-width: 64rem)'
 // Too narrow for the buttons beside the slides, such as on a phone with large text.
 const narrow = '@container (max-width: 18rem)'
@@ -43,70 +45,75 @@ const below = (side: 'insetInlineStart' | 'insetInlineEnd') =>
     },
   })
 
+// shadcn's w-full and max-w-* classes, with room beside the slides for the buttons.
+const width = (sizes: Record<string, string>) =>
+  css({
+    width: `calc(100% - ${space(24)})`,
+    marginInline: 'auto',
+    ...Object.fromEntries(
+      Object.entries(sizes).map(([query, maxWidth]) =>
+        query === 'base' ? ['maxWidth', maxWidth] : [`@media ${query}`, { maxWidth }],
+      ),
+    ),
+    [narrow]: { width: '100%', marginBlockEnd: space(12) },
+  })
+
 const styles = {
   frame: css({ containerType: 'inline-size' }),
   column: css({ paddingBlock: space(12), paddingInline: space(4) }),
-  // shadcn's mx-auto max-w-xs sm:max-w-sm, with room beside the slides for the buttons.
-  carousel: css({
-    width: `calc(100% - ${space(24)})`,
-    maxWidth: '20rem',
-    marginInline: 'auto',
-    [`@media ${small}`]: { maxWidth: '24rem' },
-    [narrow]: { width: '100%', marginBlockEnd: space(12) },
-  }),
+  // max-w-[12rem] sm:max-w-xs
+  carousel: width({ base: '12rem', [small]: '20rem' }),
+  // max-w-[12rem] sm:max-w-xs md:max-w-sm
+  wide: width({ base: '12rem', [small]: '20rem', [medium]: '24rem' }),
+  // max-w-[10rem] sm:max-w-xs
+  narrowCarousel: width({ base: '10rem', [small]: '20rem' }),
+  // w-full max-w-xs
   columnCarousel: css({ width: '100%', maxWidth: '20rem', marginInline: 'auto' }),
   previous: below('insetInlineStart'),
   next: below('insetInlineEnd'),
-  // A card with a number, in place of shadcn's Card and CardContent.
+  // shadcn's p-1 around each card.
   slide: css({ padding: space(1) }),
-  card: css({
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: 0,
-    padding: space(6),
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-xl)',
-    backgroundColor: 'var(--card)',
-    color: 'var(--card-foreground)',
-    boxShadow: 'var(--shadow-sm)',
-  }),
-  square: css({ aspectRatio: '1' }),
-  // In a column, the card fills its slide.
+  // shadcn's CardContent: flex items-center justify-center p-6, and aspect-square for a square.
+  content: css({ display: 'flex', alignItems: 'center', justifyContent: 'center', paddingInline: space(6) }),
+  square: css({ aspectRatio: '1', paddingBlock: space(6) }),
+  // In a column, the card fills its slide and its number stays centered, whatever the card's padding.
   fill: css({ height: '100%' }),
-  number: css({ ...text('4xl'), fontWeight: 600 }),
-  numberSmall: css({ ...text('3xl'), fontWeight: 600 }),
-  // shadcn's sm:basis-1/2 lg:basis-1/3: the custom property says how many slides fit the view.
+  fillContent: css({ flex: 1, minHeight: 0 }),
+  // shadcn's m-px on the API demo's card, which has no p-1 around it.
+  hairline: css({ margin: '1px' }),
+  number: {
+    '4xl': css({ ...text('4xl'), fontWeight: 600 }),
+    '3xl': css({ ...text('3xl'), fontWeight: 600 }),
+    '2xl': css({ ...text('2xl'), fontWeight: 600 }),
+  },
+  // basis-1/2 lg:basis-1/3: the custom property says how many slides fit the view.
   sizes: css({
-    [`@media ${small}`]: { '--carousel-slides': '2' },
+    '--carousel-slides': '2',
     [`@media ${large}`]: { '--carousel-slides': '3' },
   }),
-  // shadcn's -ml-1 and pl-1, with md:basis-1/2.
+  // -ml-1 and pl-1, with basis-1/2 lg:basis-1/3.
   spacing: css({
     '--carousel-gap': space(1),
-    '@media (min-width: 48rem)': { '--carousel-slides': '2' },
+    '--carousel-slides': '2',
+    [`@media ${large}`]: { '--carousel-slides': '3' },
   }),
-  // shadcn's -mt-1 h-[270px] and basis-1/2 pt-1 for a column.
-  vertical: css({ height: '17rem', '--carousel-slides': '2', '--carousel-gap': space(1) }),
+  // -mt-1 h-[270px] and basis-1/2 pt-1 for a column.
+  vertical: css({ height: '16.875rem', '--carousel-slides': '2', '--carousel-gap': space(1) }),
+  // mx-auto max-w-[10rem] sm:max-w-xs around the API demo's carousel and count.
+  apiFrame: css({
+    width: `calc(100% - ${space(24)})`,
+    maxWidth: '10rem',
+    marginInline: 'auto',
+    [`@media ${small}`]: { maxWidth: '20rem' },
+    [narrow]: { width: '100%' },
+  }),
+  apiCarousel: css({ [narrow]: { marginBlockEnd: space(12) } }),
   muted: css({
     ...text('sm'),
     margin: 0,
     paddingBlock: space(2),
     color: 'var(--muted-foreground)',
     textAlign: 'center',
-  }),
-  picker: css({ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: space(2) }),
-  dot: css({
-    width: space(6),
-    height: space(6),
-    padding: 0,
-    border: '1px solid var(--input)',
-    borderRadius: '999px',
-    backgroundColor: 'transparent',
-    backgroundClip: 'content-box',
-    cursor: 'pointer',
-    '&[aria-current="true"]': { backgroundColor: 'var(--primary)', borderColor: 'var(--primary)' },
-    '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
   }),
   toolbar: css({ display: 'flex', justifyContent: 'center', gap: space(2), paddingBlockStart: space(3) }),
   invoice: css({
@@ -135,23 +142,27 @@ const styles = {
   }),
 }
 
-function NumberCard(handle: Handle<{ label: string; size?: 'large' | 'small'; square?: boolean }>) {
-  return () => {
-    let { label, size = 'large', square = true } = handle.props
+type NumberSize = keyof typeof styles.number
 
-    return (
-      <div mix={[styles.slide, square ? null : styles.fill]}>
-        <div mix={[styles.card, square ? styles.square : styles.fill]}>
-          <span mix={size === 'large' ? styles.number : styles.numberSmall}>{label}</span>
-        </div>
-      </div>
+// shadcn's Card with a number in its CardContent, in a p-1 slot unless the API demo's m-px replaces it.
+function NumberCard(handle: Handle<{ label: string; size?: NumberSize; square?: boolean; inset?: boolean }>) {
+  return () => {
+    let { label, size = '4xl', square = true, inset = true } = handle.props
+    let card = (
+      <Card mix={[inset ? null : styles.hairline, square ? null : styles.fill]}>
+        <CardContent mix={[styles.content, square ? styles.square : styles.fillContent]}>
+          <span mix={styles.number[size]}>{label}</span>
+        </CardContent>
+      </Card>
     )
+
+    return inset ? <div mix={[styles.slide, square ? null : styles.fill]}>{card}</div> : card
   }
 }
 
 const five = [1, 2, 3, 4, 5]
 
-/** One slide at a time, with buttons outside it. shadcn's Basic example. */
+/** One slide at a time, with buttons outside it. shadcn's lead demo. */
 export const CarouselBasic = clientEntry(import.meta.url, function CarouselBasic() {
   return () => (
     <div mix={styles.frame}>
@@ -170,15 +181,15 @@ export const CarouselBasic = clientEntry(import.meta.url, function CarouselBasic
   )
 })
 
-/** Two slides in view on small screens and three on large ones, lined up at their start. */
+/** Two slides in view, three on large screens, lined up at their start. */
 export const CarouselSizes = clientEntry(import.meta.url, function CarouselSizes() {
   return () => (
     <div mix={styles.frame}>
-      <Carousel aria-label="Numbers, several at a time" align="start" mix={[styles.carousel, styles.sizes]}>
+      <Carousel aria-label="Numbers, several at a time" align="start" mix={[styles.wide, styles.sizes]}>
         <CarouselContent>
           {five.map((number) => (
             <CarouselItem key={number}>
-              <NumberCard label={String(number)} size="small" />
+              <NumberCard label={String(number)} size="3xl" />
             </CarouselItem>
           ))}
         </CarouselContent>
@@ -193,11 +204,11 @@ export const CarouselSizes = clientEntry(import.meta.url, function CarouselSizes
 export const CarouselSpacing = clientEntry(import.meta.url, function CarouselSpacing() {
   return () => (
     <div mix={styles.frame}>
-      <Carousel aria-label="Numbers, close together" mix={[styles.carousel, styles.spacing]}>
+      <Carousel aria-label="Numbers, close together" mix={[styles.wide, styles.spacing]}>
         <CarouselContent>
           {five.map((number) => (
             <CarouselItem key={number}>
-              <NumberCard label={String(number)} size="small" />
+              <NumberCard label={String(number)} size="2xl" />
             </CarouselItem>
           ))}
         </CarouselContent>
@@ -216,7 +227,7 @@ export const CarouselVertical = clientEntry(import.meta.url, function CarouselVe
         <CarouselContent mix={styles.vertical}>
           {five.map((number) => (
             <CarouselItem key={number}>
-              <NumberCard label={String(number)} size="small" square={false} />
+              <NumberCard label={String(number)} size="3xl" square={false} />
             </CarouselItem>
           ))}
         </CarouselContent>
@@ -227,54 +238,39 @@ export const CarouselVertical = clientEntry(import.meta.url, function CarouselVe
   )
 })
 
-/**
- * The API and the select event: the count below follows the carousel, and
- * the slide picker scrolls to a slide with api.scrollTo(). shadcn's API demo.
- */
+/** The select event: the count below follows the carousel. shadcn's API demo. */
 export const CarouselWithApi = clientEntry(import.meta.url, function CarouselWithApi(handle: Handle) {
-  let api: CarouselApi | undefined
   let current = 0
   let count = five.length
 
   return () => (
     <div mix={styles.frame}>
-      <Carousel
-        aria-label="Numbers with a slide picker"
-        mix={[
-          styles.carousel,
-          on(carouselSelectType, (event) => {
-            if (event.target !== event.currentTarget) return
-            current = event.index
-            count = event.snapCount
-            void handle.update()
-          }),
-        ]}
-        setApi={(value) => (api = value)}
-      >
-        <CarouselContent>
-          {five.map((number) => (
-            <CarouselItem key={number}>
-              <NumberCard label={String(number)} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious mix={styles.previous} />
-        <CarouselNext mix={styles.next} />
-      </Carousel>
-      <p mix={styles.muted} data-carousel-count>
-        Slide {current + 1} of {count}
-      </p>
-      <div mix={styles.picker}>
-        {Array.from({ length: count }, (_, index) => (
-          <button
-            key={index}
-            type="button"
-            aria-label={`Go to slide ${index + 1}`}
-            aria-current={index === current ? 'true' : undefined}
-            disabled={api === undefined}
-            mix={[styles.dot, on('click', () => api?.scrollTo(index))]}
-          />
-        ))}
+      <div mix={styles.apiFrame}>
+        <Carousel
+          aria-label="Numbers with a count"
+          mix={[
+            styles.apiCarousel,
+            on(carouselSelectType, (event) => {
+              if (event.target !== event.currentTarget) return
+              current = event.index
+              count = event.snapCount
+              void handle.update()
+            }),
+          ]}
+        >
+          <CarouselContent>
+            {five.map((number) => (
+              <CarouselItem key={number}>
+                <NumberCard label={String(number)} inset={false} />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious mix={styles.previous} />
+          <CarouselNext mix={styles.next} />
+        </Carousel>
+        <p mix={styles.muted} data-carousel-count>
+          Slide {current + 1} of {count}
+        </p>
       </div>
     </div>
   )
@@ -288,7 +284,7 @@ export const CarouselWithApi = clientEntry(import.meta.url, function CarouselWit
 export const CarouselAutoplay = clientEntry(import.meta.url, function CarouselAutoplay() {
   return () => (
     <div mix={styles.frame}>
-      <Carousel aria-label="Numbers that rotate" autoplay={{ delay: 2000 }} mix={styles.carousel}>
+      <Carousel aria-label="Numbers that rotate" autoplay={{ delay: 2000 }} mix={styles.narrowCarousel}>
         <CarouselContent>
           {five.map((number) => (
             <CarouselItem key={number}>
@@ -301,68 +297,6 @@ export const CarouselAutoplay = clientEntry(import.meta.url, function CarouselAu
         <div mix={styles.toolbar}>
           <CarouselAutoplayToggle />
         </div>
-      </Carousel>
-    </div>
-  )
-})
-
-/** From the last slide, Next goes back to the first, and Previous the other way. */
-export const CarouselLoop = clientEntry(import.meta.url, function CarouselLoop() {
-  return () => (
-    <div mix={styles.frame}>
-      <Carousel aria-label="Numbers in a loop" loop mix={styles.carousel}>
-        <CarouselContent>
-          {five.map((number) => (
-            <CarouselItem key={number}>
-              <NumberCard label={String(number)} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious mix={styles.previous} />
-        <CarouselNext mix={styles.next} />
-      </Carousel>
-    </div>
-  )
-})
-
-const invoices = [
-  { number: 'INV-2041', customer: 'Acme Labs', amount: '€1,250.00', due: 'Due 12 November' },
-  { number: 'INV-2042', customer: 'Northwind Studio', amount: '€480.00', due: 'Due 19 November' },
-  { number: 'INV-2043', customer: 'Blue Fern Cafe', amount: '€92.50', due: 'Overdue since 2 November' },
-]
-
-/**
- * Slides with links and fields. The arrow keys stay with a field, a drag
- * never starts on one, and a link works as usual. Tab reaches every slide,
- * and the carousel scrolls the focused one into view.
- */
-export const CarouselInvoices = clientEntry(import.meta.url, function CarouselInvoices() {
-  return () => (
-    <div mix={styles.frame}>
-      <Carousel aria-label="Open invoices" align="start" mix={styles.carousel}>
-        <CarouselContent>
-          {invoices.map((invoice) => (
-            <CarouselItem key={invoice.number}>
-              <div mix={styles.slide}>
-                <article mix={styles.invoice}>
-                  <h3>
-                    {invoice.number} · {invoice.customer}
-                  </h3>
-                  <p>
-                    {invoice.amount} · {invoice.due}
-                  </p>
-                  <label>
-                    Reminder note
-                    <input name={`note-${invoice.number}`} defaultValue="Friendly reminder" />
-                  </label>
-                  <a href={`#${invoice.number}`}>Open {invoice.number}</a>
-                </article>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious mix={styles.previous} />
-        <CarouselNext mix={styles.next} />
       </Carousel>
     </div>
   )
@@ -401,6 +335,68 @@ export const CarouselRightToLeft = clientEntry(import.meta.url, function Carouse
         </CarouselContent>
         <CarouselPrevious label="الشريحة السابقة" mix={styles.previous} />
         <CarouselNext label="الشريحة التالية" mix={styles.next} />
+      </Carousel>
+    </div>
+  )
+})
+
+/** From the last slide, Next goes back to the first, and Previous the other way. */
+export const CarouselLoop = clientEntry(import.meta.url, function CarouselLoop() {
+  return () => (
+    <div mix={styles.frame}>
+      <Carousel aria-label="Numbers in a loop" loop mix={styles.carousel}>
+        <CarouselContent>
+          {five.map((number) => (
+            <CarouselItem key={number}>
+              <NumberCard label={String(number)} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious mix={styles.previous} />
+        <CarouselNext mix={styles.next} />
+      </Carousel>
+    </div>
+  )
+})
+
+const invoices = [
+  { number: 'INV-2041', customer: 'Acme Labs', amount: '€1,250.00', due: 'Due 12 November' },
+  { number: 'INV-2042', customer: 'Northwind Studio', amount: '€480.00', due: 'Due 19 November' },
+  { number: 'INV-2043', customer: 'Blue Fern Cafe', amount: '€92.50', due: 'Overdue since 2 November' },
+]
+
+/**
+ * Slides with links and fields. The arrow keys stay with a field, a drag
+ * never starts on one, and a link works as usual. Tab reaches every slide,
+ * and the carousel scrolls the focused one into view.
+ */
+export const CarouselInvoices = clientEntry(import.meta.url, function CarouselInvoices() {
+  return () => (
+    <div mix={styles.frame}>
+      <Carousel aria-label="Open invoices" align="start" mix={styles.wide}>
+        <CarouselContent>
+          {invoices.map((invoice) => (
+            <CarouselItem key={invoice.number}>
+              <div mix={styles.slide}>
+                <article mix={styles.invoice}>
+                  <h3>
+                    {invoice.number} · {invoice.customer}
+                  </h3>
+                  <p>
+                    {invoice.amount} · {invoice.due}
+                  </p>
+                  <label>
+                    Reminder note
+                    <input name={`note-${invoice.number}`} defaultValue="Friendly reminder" />
+                  </label>
+                  <a href={`#${invoice.number}`}>Open {invoice.number}</a>
+                </article>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious mix={styles.previous} />
+        <CarouselNext mix={styles.next} />
       </Carousel>
     </div>
   )
