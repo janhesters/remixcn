@@ -4,33 +4,88 @@
   "rows": [
     {
       "name": "checkbox",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "The examples match the reference's lead and seven examples in order, and the box draws no shadow, as Nova's doesn't. Rerun after #260's shared styles, the box's corner, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; native inputs, a hidden icon, title-named choice cards, an error message and named table rows differ for Remix or accessibility.",
+      "evidence": [
+        "checkbox.md",
+        "evidence/checkbox/summary.md",
+        "evidence/checkbox/capture.json",
+        "evidence/checkbox/baseline/summary.md",
+        "evidence/checkbox/interactions.json",
+        "https://github.com/janhesters/remixcn/pull/308"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869"
+      ]
     },
     {
       "name": "radio-group",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "The examples match the reference's lead and six examples in order, and the radio draws no shadow or transition, as the reference's doesn't. Rerun after #260's shared styles, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; native radios, named groups, title-named choice cards and an error message differ for Remix or accessibility.",
+      "evidence": [
+        "radio-group.md",
+        "evidence/radio-group/summary.md",
+        "evidence/radio-group/capture.json",
+        "evidence/radio-group/baseline/summary.md",
+        "evidence/radio-group/interactions.json",
+        "https://github.com/janhesters/remixcn/pull/308"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869"
+      ]
     },
     {
       "name": "switch",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "The examples match the reference's lead and six examples in order, and the track draws no shadow, as Nova's doesn't. Rerun after #260's shared styles, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; the native input, a darker unchecked track for contrast, title-named choice cards and an error alert differ for Remix or accessibility.",
+      "evidence": [
+        "switch.md",
+        "evidence/switch/summary.md",
+        "evidence/switch/capture.json",
+        "evidence/switch/baseline/summary.md",
+        "evidence/switch/interactions.json",
+        "https://github.com/janhesters/remixcn/pull/308"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869"
+      ]
     },
     {
       "name": "label",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "The examples match the reference's lead, Label in Field and RTL in order, and the label's type and gap match. Rerun after #260's shared styles, which matched the inputs' corners, the theme's colors, the inputs' shadow, the checkbox's corner and Field's Vega spacing still differ and wait for the #410 sweep; the RTL example shows Arabic without the docs site's language picker.",
+      "evidence": [
+        "label.md",
+        "evidence/label/summary.md",
+        "evidence/label/capture.json",
+        "evidence/label/baseline/summary.md",
+        "evidence/label/interactions.json",
+        "https://github.com/janhesters/remixcn/pull/308"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869"
+      ]
     },
     {
       "name": "field",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "The examples match the reference's lead and twelve examples in order. Rerun after #260's shared styles, which matched the inputs' and choice cards' corners, Field's Vega gaps, the inputs' shadow, the checkbox's corner and the theme's colors still differ and wait for the #410 sweep; a Native Select, named slider thumbs, legends for Field Group, title-named choice cards, Arabic-only RTL and payment forms that send nothing differ for Remix, accessibility or privacy.",
+      "evidence": [
+        "field.md",
+        "evidence/field/summary.md",
+        "evidence/field/capture.json",
+        "evidence/field/baseline/summary.md",
+        "evidence/field/interactions.json",
+        "https://github.com/janhesters/remixcn/pull/308"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869"
+      ]
     }
   ]
 }
