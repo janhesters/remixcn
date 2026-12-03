@@ -17,7 +17,22 @@ export const page = componentPage({
       <Code>loading</Code> and <Code>referrerpolicy</Code> reach the image.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    module: examples,
+    titles: { AvatarGroupCountExample: 'Group count', AvatarGroupWithIcon: 'Group with icon' },
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'AvatarBasic',
+      'AvatarWithBadge',
+      'AvatarBadgeWithIcon',
+      'AvatarGroupExample',
+      'AvatarGroupCountExample',
+      'AvatarGroupWithIcon',
+      'AvatarSizes',
+      'AvatarDropdown',
+      'AvatarRtl',
+    ],
+  },
   accessibility: () => (
     <List>
       <li>

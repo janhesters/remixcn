@@ -5,15 +5,35 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CheckIcon, Icon } from '#remixcn/lib/icons.tsx'
+import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '#remixcn/ui/avatar.tsx'
-import type { AvatarSize, ImageLoadingStatus } from '#remixcn/ui/avatar.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import type { ImageLoadingStatus } from '#remixcn/ui/avatar.tsx'
+import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '#remixcn/ui/dropdown-menu.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(4) })
+const sizesStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
+// shadcn's demo row: gap-6, and gap-12 from 48rem.
+const demoStyles = css({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: space(6),
+  '@media (min-width: 48rem)': { gap: space(12) },
+})
+const grayscaleStyles = css({ filter: 'grayscale(1)' })
+const roundStyles = css({ borderRadius: '9999px' })
+const menuStyles = css({ width: space(32) })
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
 const hiddenStyles = css(visuallyHidden)
 const hintStyles = css({
@@ -22,7 +42,8 @@ const hintStyles = css({
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
 })
-const onlineStyles = css({ backgroundColor: 'light-dark(oklch(0.52 0.14 150), oklch(0.72 0.17 150))' })
+// Tailwind's green-600, and green-800 in the dark theme, as shadcn's badge uses them.
+const onlineStyles = css({ backgroundColor: 'light-dark(oklch(0.627 0.194 149.214), oklch(0.448 0.119 151.328))' })
 
 /** Draws an invented portrait inline, a head and shoulders on a colored tile, so the examples load no photo. */
 export function portrait(background: string) {
@@ -34,11 +55,14 @@ export function portrait(background: string) {
 // A source that never loads, for the failure examples.
 export const brokenImage = 'data:image/png;base64,AAAA'
 
+// Invented people, with the initials of shadcn's examples.
 const people = [
-  { name: 'Ada Lovelace', initials: 'AL', photo: portrait('#4f46e5') },
-  { name: 'Grace Hopper', initials: 'GH', photo: portrait('#0f766e') },
-  { name: 'Katherine Johnson', initials: 'KJ', photo: portrait('#b45309') },
+  { name: 'Clara Nilsson', initials: 'CN', photo: portrait('#525252') },
+  { name: 'Leon Richter', initials: 'LR', photo: portrait('#3f3f46') },
+  { name: 'Emma Rossi', initials: 'ER', photo: portrait('#4f46e5') },
+  { name: 'Priya Patel', initials: 'PP', photo: portrait('#0f766e') },
 ]
+const [clara, leon, emma, priya] = people
 
 export function PlusIcon(handle: Handle<IconProps>) {
   return () => (
@@ -48,79 +72,178 @@ export function PlusIcon(handle: Handle<IconProps>) {
   )
 }
 
-/** Small, default and large, each with an image and a fallback. */
-export function AvatarSizes() {
-  let sizes: AvatarSize[] = ['sm', 'default', 'lg']
-
-  return () => (
-    <div mix={rowStyles}>
-      {sizes.map((size) => (
-        <Avatar key={size} size={size}>
-          <AvatarImage src={people[0].photo} alt={people[0].name} />
-          <AvatarFallback>{people[0].initials}</AvatarFallback>
-        </Avatar>
-      ))}
-      {sizes.map((size) => (
-        <Avatar key={`fallback-${size}`} size={size}>
-          <AvatarFallback>{people[1].initials}</AvatarFallback>
-        </Avatar>
-      ))}
-    </div>
-  )
-}
-
-/** A dot in the corner says it in text too: role="img" with a name. */
-export function AvatarWithBadge() {
-  let sizes: AvatarSize[] = ['sm', 'default', 'lg']
-
-  return () => (
-    <div mix={rowStyles}>
-      {sizes.map((size) => (
-        <Avatar key={size} size={size}>
-          <AvatarImage src={people[1].photo} alt={people[1].name} />
-          <AvatarFallback>{people[1].initials}</AvatarFallback>
-          <AvatarBadge role="img" aria-label="Online" mix={onlineStyles} />
-        </Avatar>
-      ))}
-      <Avatar size="lg">
-        <AvatarFallback>{people[2].initials}</AvatarFallback>
-        <AvatarBadge role="img" aria-label="Verified">
-          <CheckIcon />
-        </AvatarBadge>
+function Person(handle: Handle<{ person: (typeof people)[number]; size?: 'sm' | 'default' | 'lg' }>) {
+  return () => {
+    let { person, size } = handle.props
+    return (
+      <Avatar size={size}>
+        <AvatarImage src={person.photo} alt={person.name} />
+        <AvatarFallback>{person.initials}</AvatarFallback>
       </Avatar>
+    )
+  }
+}
+
+/** A photo in grayscale, someone online and a group with a count. */
+export function AvatarDemo() {
+  return () => (
+    <div mix={demoStyles}>
+      <Avatar>
+        <AvatarImage src={clara.photo} alt={clara.name} mix={grayscaleStyles} />
+        <AvatarFallback>{clara.initials}</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarImage src={emma.photo} alt={emma.name} />
+        <AvatarFallback>{emma.initials}</AvatarFallback>
+        <AvatarBadge role="img" aria-label="Online" mix={onlineStyles} />
+      </Avatar>
+      <AvatarGroup mix={grayscaleStyles}>
+        <Person person={clara} />
+        <Person person={leon} />
+        <Person person={emma} />
+        <AvatarGroupCount>
+          <span aria-hidden="true">+3</span>
+          <span mix={hiddenStyles}>and 3 more people</span>
+        </AvatarGroupCount>
+      </AvatarGroup>
     </div>
   )
 }
 
-/** Overlapping avatars, with a count of the people the group leaves out. */
-export function AvatarGroupExample() {
-  let sizes: AvatarSize[] = ['sm', 'default', 'lg']
-
+/** An image with a fallback. */
+export function AvatarBasic() {
   return () => (
-    <div mix={stackStyles}>
-      {sizes.map((size) => (
-        <AvatarGroup key={size}>
-          {people.map((person) => (
-            <Avatar key={person.name} size={size}>
-              <AvatarImage src={person.photo} alt={person.name} />
-              <AvatarFallback>{person.initials}</AvatarFallback>
-            </Avatar>
-          ))}
-          <AvatarGroupCount>
-            <span aria-hidden="true">+3</span>
-            <span mix={hiddenStyles}>and 3 more people</span>
-          </AvatarGroupCount>
-        </AvatarGroup>
-      ))}
-      <AvatarGroup>
-        {people.slice(0, 2).map((person) => (
-          <Avatar key={person.name}>
-            <AvatarFallback>{person.initials}</AvatarFallback>
-          </Avatar>
-        ))}
+    <Avatar>
+      <AvatarImage src={clara.photo} alt={clara.name} mix={grayscaleStyles} />
+      <AvatarFallback>{clara.initials}</AvatarFallback>
+    </Avatar>
+  )
+}
+
+/** A dot in the corner, such as an online status. role="img" and a name say it in text too. */
+export function AvatarWithBadge() {
+  return () => (
+    <Avatar>
+      <AvatarImage src={clara.photo} alt={clara.name} />
+      <AvatarFallback>{clara.initials}</AvatarFallback>
+      <AvatarBadge role="img" aria-label="Online" mix={onlineStyles} />
+    </Avatar>
+  )
+}
+
+/** A badge with an icon, named in text. */
+export function AvatarBadgeWithIcon() {
+  return () => (
+    <Avatar mix={grayscaleStyles}>
+      <AvatarImage src={priya.photo} alt={priya.name} />
+      <AvatarFallback>{priya.initials}</AvatarFallback>
+      <AvatarBadge role="img" aria-label="Add">
+        <PlusIcon />
+      </AvatarBadge>
+    </Avatar>
+  )
+}
+
+/** Overlapping avatars, each with a ring in the page color. */
+export function AvatarGroupExample() {
+  return () => (
+    <AvatarGroup mix={grayscaleStyles}>
+      <Person person={clara} />
+      <Person person={leon} />
+      <Person person={emma} />
+    </AvatarGroup>
+  )
+}
+
+/** A count of the people the group leaves out, with the full sentence for screen readers. */
+export function AvatarGroupCountExample() {
+  return () => (
+    <AvatarGroup mix={grayscaleStyles}>
+      <Person person={clara} />
+      <Person person={leon} />
+      <Person person={emma} />
+      <AvatarGroupCount>
+        <span aria-hidden="true">+3</span>
+        <span mix={hiddenStyles}>and 3 more people</span>
+      </AvatarGroupCount>
+    </AvatarGroup>
+  )
+}
+
+/** An icon in place of the count. */
+export function AvatarGroupWithIcon() {
+  return () => (
+    <AvatarGroup mix={grayscaleStyles}>
+      <Person person={clara} />
+      <Person person={leon} />
+      <Person person={emma} />
+      <AvatarGroupCount>
+        <PlusIcon />
+        <span mix={hiddenStyles}>and more people</span>
+      </AvatarGroupCount>
+    </AvatarGroup>
+  )
+}
+
+/** Small, default and large. */
+export function AvatarSizes() {
+  return () => (
+    <div mix={[sizesStyles, grayscaleStyles]}>
+      <Person person={clara} size="sm" />
+      <Person person={clara} />
+      <Person person={clara} size="lg" />
+    </div>
+  )
+}
+
+/**
+ * An avatar as the trigger of an account menu, on a round ghost button. The
+ * menu runs in the browser, so this example is a client entry.
+ */
+export const AvatarDropdown = clientEntry(import.meta.url, function AvatarDropdown() {
+  return () => (
+    <DropdownMenu>
+      <DropdownMenuTrigger mix={[buttonVariants({ variant: 'ghost', size: 'icon' }), roundStyles]}>
+        <Avatar>
+          <AvatarImage src={clara.photo} alt={clara.name} />
+          <AvatarFallback>{clara.initials}</AvatarFallback>
+        </Avatar>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent mix={menuStyles}>
+        <DropdownMenuGroup>
+          <DropdownMenuItem>Profile</DropdownMenuItem>
+          <DropdownMenuItem>Billing</DropdownMenuItem>
+          <DropdownMenuItem>Settings</DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+})
+
+/** The demo in right-to-left text: the badge moves to the start corner, and the count is in Arabic digits. */
+export function AvatarRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={demoStyles}>
+      <Avatar>
+        <AvatarImage src={clara.photo} alt={clara.name} mix={grayscaleStyles} />
+        <AvatarFallback>{clara.initials}</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarImage src={emma.photo} alt={emma.name} />
+        <AvatarFallback>{emma.initials}</AvatarFallback>
+        <AvatarBadge role="img" aria-label="متصل" mix={onlineStyles} />
+      </Avatar>
+      <AvatarGroup mix={grayscaleStyles}>
+        <Person person={clara} />
+        <Person person={leon} />
+        <Person person={emma} />
         <AvatarGroupCount>
-          <PlusIcon />
-          <span mix={hiddenStyles}>and more people</span>
+          <span aria-hidden="true">+٣</span>
+          <span mix={hiddenStyles}>و٣ أشخاص آخرين</span>
         </AvatarGroupCount>
       </AvatarGroup>
     </div>
@@ -136,21 +259,21 @@ export const AvatarFallbacks = clientEntry(import.meta.url, function AvatarFallb
   return () => (
     <div mix={rowStyles}>
       <Avatar data-example-avatar="broken">
-        <AvatarImage src={brokenImage} alt="Ada Lovelace" />
-        <AvatarFallback>AL</AvatarFallback>
+        <AvatarImage src={brokenImage} alt={clara.name} />
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar data-example-avatar="none">
-        <AvatarFallback>GH</AvatarFallback>
+        <AvatarFallback>LR</AvatarFallback>
       </Avatar>
       <Avatar data-example-avatar="delayed">
-        <AvatarImage src={people[2].photo} alt={people[2].name} />
-        <AvatarFallback delay={600}>KJ</AvatarFallback>
+        <AvatarImage src={emma.photo} alt={emma.name} />
+        <AvatarFallback delay={600}>ER</AvatarFallback>
       </Avatar>
     </div>
   )
 })
 
-const sources = { photo: people[0].photo, broken: brokenImage, none: undefined }
+const sources = { photo: clara.photo, broken: brokenImage, none: undefined }
 
 /**
  * Swaps the image, as a profile form does after an upload. A failed or
@@ -173,13 +296,13 @@ export const AvatarPicker = clientEntry(import.meta.url, function AvatarPicker(h
         <Avatar size="lg">
           <AvatarImage
             src={sources[source]}
-            alt="Ada Lovelace"
+            alt={clara.name}
             onLoadingStatusChange={(next) => {
               status = next
               void handle.update()
             }}
           />
-          <AvatarFallback>AL</AvatarFallback>
+          <AvatarFallback>CN</AvatarFallback>
         </Avatar>
         <p mix={hintStyles} data-avatar-status>
           {source === 'none' ? 'No photo.' : `Photo: ${status}.`}

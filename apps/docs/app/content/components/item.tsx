@@ -22,7 +22,24 @@ export const page = componentPage({
       in an element with <Code>role="listitem"</Code>, since a link can't be a list item itself.
     </P>
   ),
-  examples: { fill: true, module: examples },
+  examples: {
+    fill: ['ItemVariantsAndSizes', 'ItemWithMedia', 'ItemGroupOfLinks', 'ItemWithHeaderAndFooter'],
+    module: examples,
+    titles: { ItemVariantExample: 'Variant', ItemSizeExample: 'Size', ItemHeaderExample: 'Header' },
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'ItemVariantExample',
+      'ItemSizeExample',
+      'ItemIcon',
+      'ItemAvatar',
+      'ItemImage',
+      'ItemGroupWithActions',
+      'ItemHeaderExample',
+      'ItemLink',
+      'ItemDropdown',
+      'ItemRtl',
+    ],
+  },
   keyboard: [['Tab, Enter', 'Reach and follow a link row, or the actions of a row.']],
   accessibility: () => (
     <List>

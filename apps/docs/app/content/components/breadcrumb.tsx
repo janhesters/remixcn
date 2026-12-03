@@ -31,7 +31,18 @@ export const page = componentPage({
       in a button named for what it does, such as "Show 2 hidden levels".
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    module: examples,
+    // Base UI's order, for the demos it shows too.
+    order: [
+      'BreadcrumbBasic',
+      'BreadcrumbCustomSeparator',
+      'BreadcrumbDropdown',
+      'BreadcrumbCollapsed',
+      'BreadcrumbWithLinkVariants',
+      'BreadcrumbRtl',
+    ],
+  },
   keyboard: [
     ['Tab', 'Moves through the links.'],
     ['Enter', 'Follows a link, or shows the collapsed levels and moves focus to the first one.'],

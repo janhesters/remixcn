@@ -98,21 +98,21 @@ describe('Display and feedback examples', () => {
 
     await picker.getByText('Photo: loaded.').waitFor()
     assert.deepEqual(await avatarState(page, avatar), { image: 'shown', fallback: null })
-    assert.equal(await picker.getByRole('img', { name: 'Ada Lovelace' }).count(), 1)
+    assert.equal(await picker.getByRole('img', { name: 'Clara Nilsson' }).count(), 1)
 
     await picker.getByRole('button', { name: 'Use a broken link' }).click()
     await picker.getByText('Photo: error.').waitFor()
-    assert.deepEqual(await avatarState(page, avatar), { image: 'hidden', fallback: 'AL' })
+    assert.deepEqual(await avatarState(page, avatar), { image: 'hidden', fallback: 'CN' })
 
     await picker.getByRole('button', { name: 'Remove photo' }).press('Enter')
     await picker.getByText('No photo.').waitFor()
-    assert.deepEqual(await avatarState(page, avatar), { image: 'none', fallback: 'AL' })
+    assert.deepEqual(await avatarState(page, avatar), { image: 'none', fallback: 'CN' })
 
     await picker.getByRole('button', { name: 'Use photo' }).press(' ')
     await picker.getByText('Photo: loaded.').waitFor()
     assert.deepEqual(await avatarState(page, avatar), { image: 'shown', fallback: null })
 
-    assert.deepEqual(await avatarState(page, '[data-example-avatar="broken"]'), { image: 'hidden', fallback: 'AL' })
+    assert.deepEqual(await avatarState(page, '[data-example-avatar="broken"]'), { image: 'hidden', fallback: 'CN' })
   })
 
   it('keep avatars safe as plain HTML: the fallback names each one, and the box keeps its size', async (t) => {
@@ -123,7 +123,7 @@ describe('Display and feedback examples', () => {
     await static_.goto('/')
 
     let state = await avatarState(static_, '[data-example-avatar="broken"]')
-    assert.deepEqual(state, { image: 'unnamed', fallback: 'AL' })
+    assert.deepEqual(state, { image: 'unnamed', fallback: 'CN' })
     let box = await static_.locator('[data-example-avatar="broken"]').boundingBox()
     assert.deepEqual([box?.width, box?.height], [32, 32])
     // A broken image paints its alt text transparent, so the initials stay readable.
@@ -135,17 +135,17 @@ describe('Display and feedback examples', () => {
 
   it('show collapsed breadcrumb levels from a named button, and move focus to the first one', async (t) => {
     let { page } = await open(t)
-    let trail = example(page, 'breadcrumb-collapsed').getByRole('navigation', { name: 'Invoice location' })
+    let trail = example(page, 'breadcrumb-collapsed').getByRole('navigation', { name: 'breadcrumb' })
 
-    assert.deepEqual(await trail.locator('a[href]').allInnerTexts(), ['Home', 'Invoices'])
-    await trail.getByRole('button', { name: 'Show 2 hidden levels' }).press('Enter')
+    assert.deepEqual(await trail.locator('a[href]').allInnerTexts(), ['Home', 'Components'])
+    await trail.getByRole('button', { name: 'Show 1 hidden level' }).press('Enter')
 
-    await trail.getByRole('link', { name: 'Customers' }).waitFor()
-    assert.deepEqual(await trail.locator('a[href]').allInnerTexts(), ['Home', 'Customers', 'Acme Labs', 'Invoices'])
+    await trail.getByRole('link', { name: 'Docs' }).waitFor()
+    assert.deepEqual(await trail.locator('a[href]').allInnerTexts(), ['Home', 'Docs', 'Components'])
     // The current page is a disabled link, as in shadcn.
-    assert.equal(await trail.getByRole('link', { name: 'INV-0042' }).getAttribute('aria-disabled'), 'true')
+    assert.equal(await trail.getByRole('link', { name: 'Breadcrumb' }).getAttribute('aria-disabled'), 'true')
     assert.equal(
-      await trail.getByRole('link', { name: 'Customers' }).evaluate((link) => link === document.activeElement),
+      await trail.getByRole('link', { name: 'Docs' }).evaluate((link) => link === document.activeElement),
       true,
     )
   })
@@ -155,11 +155,11 @@ describe('Display and feedback examples', () => {
     let trail = example(page, 'breadcrumb-basic').getByRole('navigation', { name: 'breadcrumb' })
 
     assert.equal(await trail.locator('ol > li').count(), 5)
-    assert.equal(await trail.locator('[aria-current="page"]').innerText(), 'INV-0042')
+    assert.equal(await trail.locator('[aria-current="page"]').innerText(), 'Breadcrumb')
     assert.equal(await trail.locator('[data-slot="breadcrumb-separator"][aria-hidden="true"]').count(), 2)
 
-    await trail.getByRole('link', { name: 'Invoices' }).press('Enter')
-    assert.equal(new URL(page.url()).hash, '#invoices')
+    await trail.getByRole('link', { name: 'Components' }).press('Enter')
+    assert.equal(new URL(page.url()).hash, '#components')
     await trail.getByRole('link', { name: 'Home' }).click()
     assert.equal(new URL(page.url()).hash, '#home')
   })
@@ -334,9 +334,9 @@ describe('Display and feedback styles', () => {
   it('show a focus ring on links that look like badges, items and breadcrumbs, also in forced colors', async (t) => {
     let { page } = await open(t)
     let links = [
-      example(page, 'badge-links').getByRole('link', { name: 'Drafts' }),
+      example(page, 'badge-links').getByRole('link', { name: 'Open Link' }),
       example(page, 'item-links').getByRole('link', { name: /Acme Labs/ }),
-      example(page, 'breadcrumb-basic').getByRole('link', { name: 'Invoices' }),
+      example(page, 'breadcrumb-basic').getByRole('link', { name: 'Components' }),
     ]
 
     for (let forcedColors of ['none', 'active'] as const) {
@@ -455,11 +455,11 @@ describe('Display and feedback styles', () => {
 
     let avatar = (await page
       .locator(`${rtl('rtl-avatar')} [data-slot="avatar"]`)
-      .nth(1)
+      .first()
       .boundingBox())!
     let badge = (await page
       .locator(`${rtl('rtl-avatar')} [data-slot="avatar-badge"]`)
-      .nth(1)
+      .first()
       .boundingBox())!
     assert.ok(badge.x < avatar.x + avatar.width / 2, 'the badge sits in the bottom left corner')
 

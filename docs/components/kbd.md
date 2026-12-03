@@ -39,8 +39,7 @@ Both take every native prop and `mix`, and render `data-slot="kbd"` or `"kbd-gro
 | `pointer-events-none select-none` | Same | |
 | `in-data-[slot=tooltip-content]` colors | Same | |
 | — | A border in forced colors | The background drops there |
-| Docs: Group, Button, Input Group, RTL | `KbdCombinations`, `KbdInControls`, the fixture's pages | |
-| Docs: Tooltip | Waits for Tooltip | |
+| Docs: Demo, Group, Button, Tooltip, Input Group, RTL | `KbdDemo`, `KbdCombinations`, `KbdButton`, `KbdTooltip`, `KbdInputGroup`, `KbdRtl`, in that order | Symbol keys carry their names for screen readers, and the search field a label |
 | Examples: Arrow Keys, With Icons, With samp | `KbdWithIcons`, `KbdWithSamp` | |
 
 ## Accessibility checks
