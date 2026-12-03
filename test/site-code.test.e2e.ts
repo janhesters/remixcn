@@ -146,27 +146,32 @@ describe('the code colors', () => {
     assert.deepEqual(problems, [])
   })
 
-  it("color a block's files once its source opens by keyboard, in dark too, and copy each exactly", async (t) => {
+  it("color a block's files once its Code view shows them by keyboard, in dark too, and copy each exactly", async (t) => {
     let { page, problems } = await open(t, sidebarBlocks, { colorScheme: 'dark' })
     let block = blockCategories[0]!.blocks.find((candidate) => candidate.name === 'sidebar-07')!
     let entry = page.locator(`[data-docs-block="${block.name}"]`)
 
-    await assertColored(pane(entry, /^Install$/), ['name'], 'dark', 'the add command')
-    let files = entry.locator('[data-docs-block-files]')
+    let files = entry.locator('[data-docs-block-code]')
     assert.equal(await toneCount(files.locator('[data-slot="code-block-code"]')), 0)
-    await files.locator('summary').focus()
+    await entry.getByRole('tab', { name: 'Code' }).focus()
     await page.keyboard.press('Enter')
 
-    let first = block.files[0]!
-    let shown = pane(files, first.installsTo)
-    await shown.locator('[data-slot="code-block-code"] [data-tone]').first().waitFor()
-    await assertColored(shown, ['keyword', 'string', 'tag', 'attribute'], 'dark', first.installsTo)
-    for (let file of block.files) {
-      let code = pane(files, file.installsTo).locator('[data-slot="code-block-code"]')
-      assert.ok((await toneCount(code)) > 0, `${file.installsTo} is colored`)
+    let tree = entry.getByRole('navigation', { name: `Files of ${block.title}` })
+    for (let [index, file] of block.files.entries()) {
+      let button = tree.getByRole('button', { name: file.installsTo, exact: true })
+      await button.focus()
+      await page.keyboard.press('Enter')
+      let shown = pane(files, file.installsTo)
+      let code = shown.locator('[data-slot="code-block-code"]')
+      await code.locator('[data-tone]').first().waitFor()
+      if (index === 0) await assertColored(shown, ['keyword', 'string', 'tag', 'attribute'], 'dark', file.installsTo)
       assert.equal(await code.textContent(), file.code, file.installsTo)
     }
-    await shown.getByRole('button', { name: `Copy the ${first.installsTo} source` }).click()
+    let first = block.files[0]!
+    await tree.getByRole('button', { name: first.installsTo, exact: true }).click()
+    await pane(files, first.installsTo)
+      .getByRole('button', { name: `Copy the ${first.installsTo} source` })
+      .click()
     assert.deepEqual(await clipboardWrites(page), [first.code])
     assert.deepEqual(problems, [])
   })

@@ -1,13 +1,15 @@
-// The Blocks section on the static build, as GitHub Pages serves it: the
-// header's way in, the category pages, each block's preview page opened
-// directly, the frame's widths and theme, the add command's copy button, and
-// the pages without JavaScript. test/site.ts holds the build and the helpers.
+// The Blocks gallery on the static build, as GitHub Pages serves it: the
+// header's way in, the hero and the categories' links, each gallery page and
+// the old Dashboard page opened directly, each block's preview page opened
+// directly, the toolbar's views, widths, new tab, reload and add command by
+// pointer and keyboard, the frame's theme, and the pages on a phone and
+// without JavaScript. test/site.ts holds the build and the helpers.
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { allBlocks, blockCategories } from '../apps/docs/app/blocks.ts'
+import { allBlocks, blockCategories, featuredBlocks } from '../apps/docs/app/blocks.ts'
 import { href } from '../apps/docs/app/site.ts'
-import { heading, home, open, themeButton, useSiteBuild, waitForText } from './site.ts'
+import { heading, home, isFocused, open, themeButton, useSiteBuild } from './site.ts'
 import type { Page } from './site.ts'
 
 useSiteBuild()
@@ -16,10 +18,32 @@ const sidebar = href('blocks/sidebar/')
 const login = href('blocks/login/')
 const signup = href('blocks/signup/')
 const dashboard = href('blocks/dashboard/')
-const sidebarBlocks = blockCategories.find((category) => category.name === 'sidebar')!.blocks
+const namesIn = (category: string) =>
+  blockCategories.find((entry) => entry.name === category)!.blocks.map((block) => block.name)
 
 function block(page: Page, name: string) {
   return page.locator(`[data-docs-block="${name}"]`)
+}
+
+/** The names of the blocks a gallery page shows, in its order. */
+function shownBlocks(page: Page) {
+  return page.locator('[data-docs-block]').evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-block')))
+}
+
+/** The width of a block's frame, in CSS pixels. */
+function frameWidth(page: Page, name: string) {
+  return block(page, name)
+    .locator('iframe')
+    .evaluate((frame) => frame.getBoundingClientRect().width)
+}
+
+/** Copies a block's add command with its toolbar button, and returns what the clipboard got. */
+async function copyCommand(page: Page, name: string) {
+  await block(page, name)
+    .getByRole('button', { name: `Copy npx shadcn add @remixcn/${name}` })
+    .click()
+  await block(page, name).getByRole('status').getByText(`Copied npx shadcn@latest add @remixcn/${name}`).waitFor()
+  return page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
 }
 
 /**
@@ -61,61 +85,74 @@ async function frameOf(page: Page, name: string) {
   return { element, frame }
 }
 
-describe('the Blocks section', () => {
-  it('opens from the header on the featured Dashboard collection, which links each category', async (t) => {
+describe('the Blocks gallery', () => {
+  it('opens from the header on Featured, with the hero, the categories and no docs sidebar or Copy Page', async (t) => {
     let { page, problems } = await open(t, home)
 
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Blocks' }).click()
-    await waitForText(heading(page), 'Blocks')
-    assert.equal(new URL(page.url()).pathname, href('blocks/'))
+    await page.waitForURL(`**${href('blocks/')}`)
+    let hero = page.getByRole('region', { name: 'Building Blocks for the Web' })
+    await hero.waitFor()
+    assert.equal(await heading(page).innerText(), 'Building Blocks for the Web')
+    assert.equal(await hero.getByRole('link', { name: 'Browse Blocks' }).getAttribute('href'), '#blocks')
+    assert.equal(
+      await hero.getByRole('link', { name: 'View Components' }).getAttribute('href'),
+      href('docs/components/'),
+    )
     let categories = page.getByRole('navigation', { name: 'Block categories' })
-    assert.equal(await categories.getByRole('link', { name: 'Dashboard' }).getAttribute('aria-current'), 'page')
-    let names = await page
-      .locator('[data-docs-block]')
-      .evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-block')))
-    assert.deepEqual(names, ['dashboard-01'])
-    assert.deepEqual(await categories.getByRole('link').allInnerTexts(), ['Sidebar', 'Login', 'Signup', 'Dashboard'])
-    await frameOf(page, 'dashboard-01')
+    assert.deepEqual(await categories.getByRole('link').allInnerTexts(), ['Featured', 'Sidebar', 'Login', 'Signup'])
+    assert.equal(await categories.getByRole('link', { name: 'Featured' }).getAttribute('aria-current'), 'page')
+    assert.deepEqual(
+      await shownBlocks(page),
+      featuredBlocks.map((entry) => entry.name),
+    )
+    assert.equal(await page.getByRole('link', { name: 'Browse all blocks' }).getAttribute('href'), sidebar)
+    assert.equal(await page.getByRole('link', { name: 'Browse more blocks' }).getAttribute('href'), sidebar)
+    assert.equal(await page.locator('[data-docs-sidebar]').isVisible(), false)
+    assert.equal(await page.locator('[data-docs-copy-page]').count(), 0)
 
-    await categories.getByRole('link', { name: 'Sidebar' }).click()
-    await waitForText(heading(page), 'Sidebar blocks')
-    assert.equal(new URL(page.url()).pathname, sidebar)
-    assert.equal(await categories.getByRole('link', { name: 'Sidebar' }).getAttribute('aria-current'), 'page')
-    for (let entry of sidebarBlocks) {
-      assert.equal(await page.getByRole('heading', { level: 2, name: entry.title, exact: true }).count(), 1)
+    // The Dashboard's frame and the viewers start first: a loaded WebKit runner draws no frame meanwhile.
+    await block(page, 'dashboard-01')
+      .locator('iframe')
+      .contentFrame()
+      .locator('html[data-ready]')
+      .waitFor({ state: 'attached', timeout: 30_000 })
+    await page
+      .locator('[data-docs-block-viewer][data-docs-ready]')
+      .nth(featuredBlocks.length - 1)
+      .waitFor({ state: 'attached', timeout: 30_000 })
+    await hero.getByRole('link', { name: 'Browse Blocks' }).click()
+    await page.waitForFunction(() => {
+      let top = document.getElementById('blocks')!.getBoundingClientRect().top
+      return top >= 0 && top < 200
+    })
+
+    for (let [name, path] of [
+      ['Sidebar', sidebar],
+      ['Login', login],
+      ['Signup', signup],
+    ] as const) {
+      await categories.getByRole('link', { name }).click()
+      await page.waitForURL(`**${path}`)
+      await categories.getByRole('link', { name }).and(page.locator('[aria-current="page"]')).waitFor()
+      assert.equal(await heading(page).innerText(), 'Building Blocks for the Web')
+      assert.deepEqual(await shownBlocks(page), namesIn(name.toLowerCase()))
     }
-
-    await page.getByRole('navigation', { name: 'Block categories' }).getByRole('link', { name: 'Login' }).click()
-    await waitForText(heading(page), 'Login blocks')
-    assert.equal(new URL(page.url()).pathname, login)
-    let loginBlocks = blockCategories.find((category) => category.name === 'login')!.blocks
-    assert.deepEqual(
-      await page
-        .locator('[data-docs-block]')
-        .evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-block'))),
-      loginBlocks.map((entry) => entry.name),
-    )
-
-    await page.getByRole('navigation', { name: 'Block categories' }).getByRole('link', { name: 'Signup' }).click()
-    await waitForText(heading(page), 'Signup blocks')
-    assert.equal(new URL(page.url()).pathname, signup)
-    let signupBlocks = blockCategories.find((category) => category.name === 'signup')!.blocks
-    assert.deepEqual(
-      await page
-        .locator('[data-docs-block]')
-        .evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-block'))),
-      signupBlocks.map((entry) => entry.name),
-    )
-
-    await page.getByRole('navigation', { name: 'Block categories' }).getByRole('link', { name: 'Dashboard' }).click()
-    await waitForText(heading(page), 'Dashboard blocks')
-    assert.equal(new URL(page.url()).pathname, dashboard)
-    assert.equal(await page.getByRole('heading', { level: 2, name: 'Dashboard 01', exact: true }).count(), 1)
+    assert.equal(await page.getByRole('region', { name: 'Your routes' }).count(), 1)
     assert.deepEqual(problems, [])
   })
 
-  it('serves every block on its own preview page, from a direct link, without a failed request or error', async (t) => {
-    let { page, problems } = await open(t, allBlocks[0]!.preview)
+  it('serves each gallery page, the old Dashboard page, block anchors and every preview page from a direct link', async (t) => {
+    let { page, problems } = await open(t, `${dashboard}#dashboard-01`)
+    assert.deepEqual(await shownBlocks(page), ['dashboard-01'])
+    assert.equal(await page.locator('[data-docs-gallery-categories] [aria-current]').count(), 0)
+    assert.ok((await page.locator('#dashboard-01').evaluate((node) => node.getBoundingClientRect().top)) < 200)
+
+    await page.goto(`${login}#login-04`)
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+    let top = await block(page, 'login-04').evaluate((node) => node.getBoundingClientRect().top)
+    assert.ok(top >= 0 && top < 200, `login-04 sits at the window's top, at ${top}`)
+
     for (let entry of allBlocks) {
       await page.goto(entry.preview)
       await page.locator('html[data-ready]').waitFor({ state: 'attached' })
@@ -127,24 +164,97 @@ describe('the Blocks section', () => {
     assert.deepEqual(problems, [])
   })
 
-  it("runs a block in its frame, at a phone's width as on a phone, and copies its add command", async (t) => {
+  it("changes a frame's width by pointer and keyboard, keeping focus and the other frames, and reloads only it", async (t) => {
     let { page, problems } = await open(t, sidebar)
+    let other = await frameOf(page, 'sidebar-01')
+    await other.frame.locator('html').evaluate(() => Object.assign(window, { kept: true }))
     let { element, frame } = await frameOf(page, 'sidebar-07')
+    let full = await frameWidth(page, 'sidebar-07')
+    let otherWidth = await frameWidth(page, 'sidebar-01')
+    let widths = block(page, 'sidebar-07').getByRole('group', { name: 'Preview width of Sidebar 07' })
 
     // Wide, the frame shows the sidebar beside the page, and its trigger collapses it to icons.
-    let rail = frame.locator('[data-slot="sidebar"][data-state]').first()
-    assert.equal(await rail.getAttribute('data-state'), 'expanded')
+    assert.equal(
+      await frame.locator('[data-slot="sidebar"][data-state]').first().getAttribute('data-state'),
+      'expanded',
+    )
     await frame.getByRole('main').getByRole('button', { name: 'Toggle Sidebar' }).click()
     await frame.locator('[data-slot="sidebar"][data-state="collapsed"]').first().waitFor({ state: 'attached' })
 
-    let widths = page.getByRole('group', { name: 'Preview width of Sidebar 07' })
-    await widths.getByRole('button', { name: 'Phone' }).click()
-    assert.equal(await widths.getByRole('button', { name: 'Phone' }).getAttribute('aria-pressed'), 'true')
-    await page.waitForFunction((frame) => frame!.getBoundingClientRect().width <= 384, await element.elementHandle())
+    let mobile = widths.getByRole('button', { name: 'Mobile' })
+    let focused = () => page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? '')
+    let focusBefore = await focused()
+    await mobile.click()
+    assert.equal(await mobile.getAttribute('aria-pressed'), 'true')
+    await page.waitForFunction((frame) => frame!.getBoundingClientRect().width < 400, await element.elementHandle())
+    let narrow = await frameWidth(page, 'sidebar-07')
+    assert.ok(Math.abs(narrow / (full + 12) - 0.3) < 0.02, `Mobile is 30% of the stage: ${narrow} of ${full + 12}`)
+    // A click focuses the button, or in Firefox leaves focus in the frame the reader used last.
+    assert.ok([focusBefore, 'Mobile'].includes(await focused()), 'the width keeps focus where the click left it')
+    assert.equal(await frameWidth(page, 'sidebar-01'), otherWidth)
+
+    // From the keyboard: the arrow keys move to Tablet, and Space picks it.
+    await mobile.focus()
+    await page.keyboard.press('ArrowLeft')
+    await page.keyboard.press('Space')
+    let tablet = widths.getByRole('button', { name: 'Tablet' })
+    assert.equal(await tablet.getAttribute('aria-pressed'), 'true')
+    await page.waitForFunction((frame) => frame!.getBoundingClientRect().width > 600, await element.elementHandle())
+    assert.ok(Math.abs((await frameWidth(page, 'sidebar-07')) / (full + 12) - 0.6) < 0.02, 'Tablet is 60%')
+    assert.ok(await isFocused(tablet), 'focus stays on Tablet')
+
+    // The handle resizes the frame from the keyboard too, and Desktop gives it the whole width back.
+    let handle = block(page, 'sidebar-07').getByRole('separator', { name: 'Width of the Sidebar 07 preview' })
+    let before = await frameWidth(page, 'sidebar-07')
+    await handle.focus()
+    await page.keyboard.press('ArrowLeft')
+    await page.waitForFunction(([frame, width]) => frame!.getBoundingClientRect().width < width, [
+      await element.elementHandle(),
+      before,
+    ] as const)
+    await widths.getByRole('button', { name: 'Desktop' }).click()
+    await page.waitForFunction(([frame, width]) => Math.abs(frame!.getBoundingClientRect().width - width) < 1, [
+      await element.elementHandle(),
+      full,
+    ] as const)
+
+    // Reload loads only this block's page again: its sidebar is expanded once more, and the other frame keeps its state.
+    let reload = block(page, 'sidebar-07').getByRole('button', { name: 'Reload the Sidebar 07 preview' })
+    await reload.focus()
+    await page.keyboard.press('Enter')
+    let reloaded = await frameOf(page, 'sidebar-07')
+    await reloaded.frame.locator('[data-slot="sidebar"][data-state="expanded"]').first().waitFor({ state: 'attached' })
+    assert.ok(await isFocused(reload), 'focus stays on Reload')
+    assert.equal(await other.frame.locator('html').evaluate(() => (window as unknown as { kept?: boolean }).kept), true)
+    assert.equal(await frameWidth(page, 'sidebar-07'), full)
+
+    // Open in New Tab lands on the same block, alone.
+    let newTab = block(page, 'sidebar-07').getByRole('link', { name: 'Open Sidebar 07 in a new tab' })
+    assert.equal(await newTab.getAttribute('target'), '_blank')
+    let [tab] = await Promise.all([page.context().waitForEvent('page'), newTab.click()])
+    await tab!.waitForLoadState('domcontentloaded')
+    assert.equal(new URL(tab!.url()).pathname, href('blocks/view/sidebar-07/'))
+    await tab!.close()
+
+    assert.deepEqual(await copyCommand(page, 'sidebar-07'), ['npx shadcn@latest add @remixcn/sidebar-07'])
+    assert.deepEqual(problems, [])
+  })
+
+  it('runs a block in its frame at the Mobile width as on a phone', async (t) => {
+    let { page, problems } = await open(t, sidebar)
+    let { element, frame } = await frameOf(page, 'sidebar-03')
+    await block(page, 'sidebar-03').getByRole('button', { name: 'Mobile' }).click()
+    await page.waitForFunction((frame) => frame!.getBoundingClientRect().width < 400, await element.elementHandle())
 
     // At a phone's width, the trigger opens the sidebar as a sheet, and Escape gives focus back to it.
+    // The block switches to its sheet once the frame's own media query reports the phone's width, which a loaded Firefox runner delivers late.
     let trigger = frame.getByRole('main').getByRole('button', { name: 'Toggle Sidebar' })
-    await trigger.click()
+    await frame
+      .getByRole('main')
+      .locator('[data-slot="sidebar-trigger"][aria-haspopup="dialog"]')
+      .waitFor({ state: 'attached', timeout: 30_000 })
+    await trigger.focus()
+    await trigger.press('Enter')
     let sheet = frame.getByRole('dialog')
     await sheet.waitFor()
     await sheet.press('Escape')
@@ -154,11 +264,49 @@ describe('the Blocks section', () => {
         (frame as HTMLIFrameElement).contentDocument?.activeElement?.getAttribute('data-slot') === 'sidebar-trigger',
       await element.elementHandle(),
     )
+    assert.deepEqual(problems, [])
+  })
 
-    await block(page, 'sidebar-07').getByRole('button', { name: 'Copy the sidebar-07 add command' }).click()
-    assert.deepEqual(await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites), [
-      'npx shadcn@latest add @remixcn/sidebar-07',
-    ])
+  it("shows a block's files in the Code view, one at a time, chosen by keyboard", async (t) => {
+    let { page, problems } = await open(t, login)
+    let entry = block(page, 'login-02')
+    let entryData = allBlocks.find((candidate) => candidate.name === 'login-02')!
+    await entry.scrollIntoViewIfNeeded()
+    assert.equal(await entry.locator('[data-docs-block-code]').isVisible(), false)
+
+    await entry.getByRole('tab', { name: 'Preview' }).focus()
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('Enter')
+    let code = entry.getByRole('tab', { name: 'Code' })
+    assert.equal(await code.getAttribute('aria-selected'), 'true')
+    await entry.locator('[data-docs-block-code]').waitFor()
+    assert.equal(await entry.locator('iframe').isVisible(), false)
+
+    let files = entry.getByRole('navigation', { name: 'Files of Login 02' })
+    let shown = () =>
+      entry
+        .locator('[data-docs-block-file]')
+        .evaluateAll((panes) => panes.filter((pane) => pane.getClientRects().length > 0).map((pane) => pane.id))
+    assert.deepEqual(await shown(), ['login-02-file-0'])
+    let last = entryData.files.length - 1
+    let button = files.getByRole('button', { name: entryData.files[last]!.installsTo })
+    await button.focus()
+    await page.keyboard.press('Enter')
+    assert.equal(await button.getAttribute('aria-current'), 'true')
+    await page.waitForFunction(
+      (id) => document.getElementById(id)!.getClientRects().length > 0,
+      `login-02-file-${last}`,
+    )
+    assert.deepEqual(await shown(), [`login-02-file-${last}`])
+    assert.equal(
+      await entry.locator(`#login-02-file-${last} [data-slot="code-block-code"]`).textContent(),
+      entryData.files[last]!.code,
+    )
+
+    // A width brings the preview back.
+    await entry.getByRole('button', { name: 'Tablet' }).click()
+    await entry.locator('iframe').waitFor()
+    assert.equal(await entry.getByRole('tab', { name: 'Preview' }).getAttribute('aria-selected'), 'true')
     assert.deepEqual(problems, [])
   })
 
@@ -183,10 +331,7 @@ describe('the Blocks section', () => {
     await frame.getByRole('button', { name: 'Login with Google' }).click()
     await frame.getByRole('status').getByText('Your app would continue with Google here.').waitFor()
 
-    await block(page, 'login-03').getByRole('button', { name: 'Copy the login-03 add command' }).click()
-    assert.deepEqual(await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites), [
-      'npx shadcn@latest add @remixcn/login-03',
-    ])
+    assert.deepEqual(await copyCommand(page, 'login-03'), ['npx shadcn@latest add @remixcn/login-03'])
     assert.deepEqual(posts, [])
     assert.deepEqual(problems, [])
   })
@@ -213,10 +358,7 @@ describe('the Blocks section', () => {
     await frame.getByRole('button', { name: 'Sign up with Meta' }).click()
     await frame.getByRole('status').getByText('Your app would continue with Meta here.').waitFor()
 
-    await block(page, 'signup-04').getByRole('button', { name: 'Copy the signup-04 add command' }).click()
-    assert.deepEqual(await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites), [
-      'npx shadcn@latest add @remixcn/signup-04',
-    ])
+    assert.deepEqual(await copyCommand(page, 'signup-04'), ['npx shadcn@latest add @remixcn/signup-04'])
     assert.deepEqual(posts, [])
     assert.deepEqual(problems, [])
   })
@@ -228,10 +370,9 @@ describe('the Blocks section', () => {
       if (request.method() !== 'GET') posts.push(`${request.method()} ${request.url()}`)
     })
     let { frame } = await frameOf(page, 'dashboard-01')
-    // The frame's chart card is narrower than 48rem, so it picks its range with a select.
+    // At the Desktop width, the frame's chart card is wider than 48rem, so it picks its range with buttons.
     let card = frame.locator('[data-slot="chart-area-interactive"]')
-    await card.getByRole('combobox', { name: 'Time range' }).click()
-    await frame.getByRole('option', { name: 'Last 7 days' }).click()
+    await card.getByRole('group', { name: 'Time range' }).getByRole('button', { name: 'Last 7 days' }).click()
     await card.locator('[data-slot="chart-table"] tbody tr:nth-child(9)').waitFor({ state: 'detached' })
     assert.equal(await card.locator('[data-slot="chart-table"] tbody tr').count(), 8)
 
@@ -247,10 +388,7 @@ describe('the Blocks section', () => {
       'Cover page',
     ])
 
-    await block(page, 'dashboard-01').getByRole('button', { name: 'Copy the dashboard-01 add command' }).click()
-    assert.deepEqual(await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites), [
-      'npx shadcn@latest add @remixcn/dashboard-01',
-    ])
+    assert.deepEqual(await copyCommand(page, 'dashboard-01'), ['npx shadcn@latest add @remixcn/dashboard-01'])
     assert.deepEqual(posts, [])
     assert.deepEqual(problems, [])
   })
@@ -266,15 +404,95 @@ describe('the Blocks section', () => {
     assert.notEqual(await background(), light)
   })
 
-  it('shows each block with its add command and source without JavaScript', async (t) => {
+  it('shows each block with its preview, its add command and every file without JavaScript', async (t) => {
     let { page } = await open(t, sidebar, { javaScript: false, width: 390 })
     let entry = block(page, 'sidebar-10')
+    let data = allBlocks.find((candidate) => candidate.name === 'sidebar-10')!
 
     assert.ok(await entry.locator('iframe').isVisible())
     assert.ok(await entry.getByText('npx shadcn@latest add @remixcn/sidebar-10').isVisible())
-    assert.equal(await page.getByRole('group', { name: 'Preview width of Sidebar 10' }).isVisible(), false)
-    await entry.getByText(/^Source: \d+ files$/).click()
-    assert.ok(await entry.getByText('app/ui/public/components/blocks/sidebar-10/nav-actions.tsx').isVisible())
-    assert.ok(await entry.getByRole('link', { name: 'Open Sidebar 10 on its own page' }).isVisible())
+    assert.equal(await entry.getByRole('tab', { name: 'Code' }).isVisible(), false)
+    assert.equal(await entry.getByRole('group', { name: 'Preview width of Sidebar 10' }).isVisible(), false)
+    assert.ok(await entry.getByRole('link', { name: 'Open Sidebar 10 in a new tab' }).isVisible())
+    for (let file of data.files) assert.ok(await entry.getByText(file.installsTo, { exact: true }).isVisible())
+  })
+
+  it("fits a phone's width: the categories scroll in their row, and the page doesn't scroll sideways", async (t) => {
+    let { page, problems } = await open(t, signup, { width: 320 })
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+    let categories = page.locator('[data-docs-gallery-categories]')
+    assert.ok(await categories.evaluate((nav) => nav.scrollWidth > nav.clientWidth), 'the categories scroll sideways')
+    // Tabbing from Login to Signup brings Signup whole into the row, with its focus ring.
+    await categories.getByRole('link', { name: 'Login' }).focus()
+    await page.keyboard.press('Tab')
+    let current = categories.getByRole('link', { name: 'Signup' })
+    assert.ok(await isFocused(current), 'Tab reaches Signup')
+    let room = await current.evaluate((link) => {
+      let row = link.closest('[data-docs-gallery-categories]')!.getBoundingClientRect()
+      let box = link.getBoundingClientRect()
+      return [box.left - row.left, row.right - box.right, box.top - row.top, row.bottom - box.bottom]
+    })
+    assert.ok(
+      room.every((side) => side >= 4 - 0.5),
+      `Signup and its 4px ring show whole in the row: ${room.join(', ')}`,
+    )
+    assert.equal(await page.getByRole('link', { name: 'Browse all blocks' }).isVisible(), false)
+    let entry = block(page, 'signup-01')
+    assert.equal(await entry.locator('[data-docs-block-summary]').innerText(), 'A simple signup form.')
+    assert.equal(await entry.getByRole('group', { name: 'Preview width of Signup 01' }).isVisible(), false)
+    assert.ok(await entry.getByRole('tab', { name: 'Code' }).isVisible())
+    assert.deepEqual(problems, [])
+  })
+
+  it("shows the frame, the command and every file once the viewer's script is two seconds late", async (t) => {
+    let { page } = await open(t, login, { block: '**/block-viewer.tsx.js' })
+    let entry = block(page, 'login-01')
+    let data = allBlocks.find((candidate) => candidate.name === 'login-01')!
+    let command = entry.getByText('npx shadcn@latest add @remixcn/login-01')
+
+    // Until then, the toolbar waits for its script and the source stays out of the way.
+    assert.equal(await command.isVisible(), false)
+    await command.waitFor({ timeout: 10_000 })
+    assert.ok(await entry.locator('iframe').isVisible())
+    for (let file of data.files) assert.ok(await entry.getByText(file.installsTo, { exact: true }).isVisible())
+    assert.ok(await entry.getByRole('link', { name: 'Open Login 01 in a new tab' }).isVisible())
+    assert.equal(await entry.getByRole('tab', { name: 'Code' }).isVisible(), false)
+    assert.equal(await entry.getByRole('group', { name: 'Preview width of Login 01' }).isVisible(), false)
+    assert.equal(await entry.getByRole('button', { name: 'Reload the Login 01 preview' }).isVisible(), false)
+    assert.equal(await entry.getByRole('navigation', { name: 'Files of Login 01' }).isVisible(), false)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 1280)
+  })
+
+  it("keeps a later block and the route guide where their links put them once the viewer's script is late", async (t) => {
+    let targets = [
+      { path: `${login}#login-04`, id: 'login-04', width: 1280, before: 'login-03' },
+      { path: `${signup}#your-routes`, id: 'your-routes', width: 390, before: 'signup-05' },
+    ]
+    let { page } = await open(t, targets[0].path, { block: '**/block-viewer.tsx.js' })
+    for (let { path, id, width, before } of targets) {
+      if (path !== targets[0].path) {
+        await page.setViewportSize({ width, height: 800 })
+        await page.goto(path)
+      }
+      await block(page, before).locator('[data-docs-block-command]').waitFor({ timeout: 10_000 })
+
+      // Each block's source shows when its own timer ends, and the keeper puts the target back a frame later, so the target settles.
+      let placement = () =>
+        page.locator(`#${id}`).evaluate((target) => ({
+          top: target.getBoundingClientRect().top,
+          place:
+            parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
+            parseFloat(getComputedStyle(target).scrollMarginTop),
+          scrolled: window.scrollY,
+        }))
+      let settled = Date.now() + 10_000
+      let { top, place, scrolled } = await placement()
+      while (Math.abs(top - place) > 2 && Date.now() < settled) {
+        await page.waitForTimeout(100)
+        ;({ top, place, scrolled } = await placement())
+      }
+      assert.ok(scrolled > 0, `${path} scrolls to its target`)
+      assert.ok(Math.abs(top - place) <= 2, `${id} sits ${top}px from the top, where its link puts it at ${place}px`)
+    }
   })
 })

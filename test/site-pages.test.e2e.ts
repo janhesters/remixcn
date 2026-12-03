@@ -2,6 +2,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { heroTitle } from '../apps/docs/app/content/blocks.tsx'
 import { navigation, navigationGroups, pages } from '../apps/docs/app/pages.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { heading, open, useSiteBuild } from './site.ts'
@@ -25,12 +26,24 @@ describe('every page', () => {
     it(`loads ${url} directly, with every module it asks for, and reflows it to 320px without scrolling sideways, also with text at 200%`, async (t) => {
       let opened = await open(t, url)
 
-      assert.equal(await heading(opened.page).textContent(), page.title)
+      // A Blocks gallery page opens with the gallery's hero, and its title names it in the search and the tab.
+      assert.equal(await heading(opened.page).textContent(), page.gallery ? heroTitle : page.title)
       assert.deepEqual(opened.problems, [])
       let current = await opened.page
         .locator('#docs-navigation [aria-current="page"]')
         .evaluateAll((marked) => marked.map((link) => link.getAttribute('href')))
-      if (unlisted.has(page.path)) assert.deepEqual(current, [], `${url} has no link in the sidebar`)
+      if (page.gallery) {
+        // A Blocks gallery page has no sidebar: its row of categories marks it, when the row lists it.
+        let categories = opened.page.locator('[data-docs-gallery-categories] a')
+        let listed = (await categories.evaluateAll((all) => all.map((link) => link.getAttribute('href')))).includes(url)
+        assert.deepEqual(current, [])
+        assert.deepEqual(
+          await categories
+            .and(opened.page.locator('[aria-current="page"]'))
+            .evaluateAll((marked) => marked.map((link) => link.getAttribute('href'))),
+          listed ? [url] : [],
+        )
+      } else if (unlisted.has(page.path)) assert.deepEqual(current, [], `${url} has no link in the sidebar`)
       else if (page.path !== '') {
         assert.deepEqual(current, [url])
         // The first link is the current page, and a repeat, as in Get Started, is current in its list (#230).
