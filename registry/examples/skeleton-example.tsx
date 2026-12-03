@@ -33,12 +33,14 @@ const mutedStyles = css({
  * back changes inside a busy one. The skeleton shapes are hidden from
  * assistive technology.
  */
-export function Loading(handle: Handle<{ label: string; done?: string; busy?: boolean; children?: RemixNode }>) {
+export function Loading(
+  handle: Handle<{ label: string; done?: string; busy?: boolean; lang?: string; children?: RemixNode }>,
+) {
   return () => {
-    let { label, done = '', busy = true, children } = handle.props
+    let { label, done = '', busy = true, lang, children } = handle.props
 
     return (
-      <div>
+      <div lang={lang}>
         <p role="status" mix={hiddenStyles}>
           {busy ? label : done}
         </p>
@@ -48,43 +50,79 @@ export function Loading(handle: Handle<{ label: string; done?: string; busy?: bo
   }
 }
 
+const narrowStyles = (width: string) => css({ width: `min(100%, ${width})`, marginInline: 'auto' })
+const profileRowStyles = (avatar: number, lines: string) =>
+  css({
+    display: 'flex',
+    alignItems: 'center',
+    gap: space(4),
+    width: `min(100%, calc(${space(avatar)} + ${space(4)} + ${lines}))`,
+    marginInline: 'auto',
+  })
+const profileLinesStyles = css({ display: 'grid', flex: '1 1 0%', gap: space(2), minWidth: 0 })
+const columnStyles = (gap: number) => css({ display: 'flex', flexDirection: 'column', gap: space(gap) })
+
+/** The avatar and two lines of the demo, in either direction. */
+function ProfileSkeleton(handle: Handle<{ dir?: 'ltr' | 'rtl' }>) {
+  return () => (
+    <div dir={handle.props.dir} mix={profileRowStyles(12, '250px')}>
+      <Skeleton mix={circle(12)} />
+      <div mix={profileLinesStyles}>
+        <Skeleton mix={line('100%')} />
+        <Skeleton mix={line('80%')} />
+      </div>
+    </div>
+  )
+}
+
+/** A round avatar and two lines of text while a profile loads. */
+export function SkeletonDemo() {
+  return () => (
+    <Loading label="Loading the profile">
+      <ProfileSkeleton />
+    </Loading>
+  )
+}
+
 /** A person's avatar and name while they load. */
 export function SkeletonAvatar() {
   return () => (
     <Loading label="Loading the account owner">
-      <div mix={rowStyles}>
+      <div mix={profileRowStyles(10, '150px')}>
         <Skeleton mix={circle(10)} />
-        <div mix={linesStyles}>
-          <Skeleton mix={line('min(100%, 9rem)')} />
-          <Skeleton mix={line('min(100%, 6rem)')} />
+        <div mix={profileLinesStyles}>
+          <Skeleton mix={line('100%')} />
+          <Skeleton mix={line('66.667%')} />
         </div>
       </div>
     </Loading>
   )
 }
 
-/** A card while it loads. */
+const coverStyles = css({ width: '100%', aspectRatio: '16 / 9' })
+
+/** A card while it loads: two lines in the header and an image in the content. */
 export function SkeletonCard() {
   return () => (
-    <Loading label="Loading the invoice">
-      <Card>
+    <Loading label="Loading the card">
+      <Card mix={narrowStyles('20rem')}>
         <CardHeader>
-          <Skeleton mix={line('66%')} />
-          <Skeleton mix={line('33%')} />
+          <Skeleton mix={line('66.667%')} />
+          <Skeleton mix={line('50%')} />
         </CardHeader>
         <CardContent>
-          <Skeleton mix={line('100%', space(24))} />
+          <Skeleton mix={coverStyles} />
         </CardContent>
       </Card>
     </Loading>
   )
 }
 
-/** Lines of text, a form and a table while they load. */
+/** Lines of text while a paragraph loads, the last one shorter. */
 export function SkeletonText() {
   return () => (
     <Loading label="Loading the notes">
-      <div mix={linesStyles}>
+      <div mix={[columnStyles(2), narrowStyles('20rem')]}>
         <Skeleton mix={line('100%')} />
         <Skeleton mix={line('100%')} />
         <Skeleton mix={line('75%')} />
@@ -93,34 +131,50 @@ export function SkeletonText() {
   )
 }
 
+/** Labels, fields and a button while a form loads. */
 export function SkeletonForm() {
   return () => (
-    <Loading label="Loading the billing details">
-      <div mix={stackStyles}>
-        {[0, 1].map((field) => (
-          <div key={field} mix={linesStyles}>
-            <Skeleton mix={line('5rem')} />
-            <Skeleton mix={line('100%', space(9))} />
-          </div>
-        ))}
-        <Skeleton mix={line('6rem', space(9))} />
+    <Loading label="Loading the form">
+      <div mix={[columnStyles(7), narrowStyles('20rem')]}>
+        <div mix={columnStyles(3)}>
+          <Skeleton mix={line(space(20))} />
+          <Skeleton mix={line('100%', space(8))} />
+        </div>
+        <div mix={columnStyles(3)}>
+          <Skeleton mix={line(space(24))} />
+          <Skeleton mix={line('100%', space(8))} />
+        </div>
+        <Skeleton mix={line(space(24), space(8))} />
       </div>
     </Loading>
   )
 }
 
+const tableRowStyles = css({ display: 'flex', gap: space(4) })
+const growStyles = css({ flex: '1 1 0%', height: space(4) })
+
+/** Five rows of three cells while a table loads. */
 export function SkeletonTable() {
   return () => (
-    <Loading label="Loading the invoices">
-      <div mix={linesStyles}>
-        {[0, 1, 2, 3].map((row) => (
-          <div key={row} mix={rowStyles}>
-            <Skeleton mix={line('25%')} />
-            <Skeleton mix={line('40%')} />
-            <Skeleton mix={line('20%')} />
+    <Loading label="Loading the table">
+      <div mix={[columnStyles(2), narrowStyles('24rem')]}>
+        {[0, 1, 2, 3, 4].map((row) => (
+          <div key={row} mix={tableRowStyles}>
+            <Skeleton mix={growStyles} />
+            <Skeleton mix={line(space(24))} />
+            <Skeleton mix={line(space(20))} />
           </div>
         ))}
       </div>
+    </Loading>
+  )
+}
+
+/** The demo right to left: the avatar starts on the right. */
+export function SkeletonRtl() {
+  return () => (
+    <Loading label="جارٍ تحميل الملف الشخصي" lang="ar">
+      <ProfileSkeleton dir="rtl" />
     </Loading>
   )
 }

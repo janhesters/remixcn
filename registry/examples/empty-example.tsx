@@ -12,6 +12,8 @@ import { Avatar, AvatarFallback, AvatarGroup } from '#remixcn/ui/avatar.tsx'
 import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
 import { Card } from '#remixcn/ui/card.tsx'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
+import { Kbd } from '#remixcn/ui/kbd.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -43,6 +45,267 @@ export function FolderIcon(handle: Handle<IconProps>) {
       <path d="M3.5 6.5v12h17V8.5h-8l-2-2h-7Z" />
     </Icon>
   )
+}
+
+function FolderCodeIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M3.5 6.5v12h17V8.5h-8l-2-2h-7Z" />
+      <path d="m10 11.5-2 2 2 2M14 11.5l2 2-2 2" />
+    </Icon>
+  )
+}
+
+function CloudIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M7 19h10.5a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.34 10.1 4.5 4.5 0 0 0 7 19Z" />
+    </Icon>
+  )
+}
+
+function BellIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5Z" />
+      <path d="M10 21h4" />
+    </Icon>
+  )
+}
+
+function RefreshIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9" />
+      <path d="M18.5 3v4.5H14M5.5 21v-4.5H10" />
+    </Icon>
+  )
+}
+
+function ArrowUpRightIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M7 17 17 7M8 7h9v9" />
+    </Icon>
+  )
+}
+
+function PlusIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M12 5v14M5 12h14" />
+    </Icon>
+  )
+}
+
+function SearchIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4" />
+    </Icon>
+  )
+}
+
+const actionsRowStyles = css({ flexDirection: 'row', justifyContent: 'center', gap: space(2) })
+const learnMoreStyles = css({ color: 'var(--muted-foreground)', '&:dir(rtl) svg': { transform: 'rotate(270deg)' } })
+const outlineStyles = css({ borderWidth: '1px' })
+const backgroundStyles = css({
+  height: '100%',
+  backgroundColor: 'color-mix(in oklab, var(--muted) 30%, transparent)',
+})
+const prettyStyles = css({ maxWidth: '20rem', textWrap: 'pretty' })
+const avatarStyles = css({ width: space(12), height: space(12), filter: 'grayscale(1)' })
+const avatarStackStyles = css({
+  display: 'flex',
+  '& > [data-slot="avatar"]': {
+    width: space(12),
+    height: space(12),
+    boxShadow: '0 0 0 2px var(--background)',
+    filter: 'grayscale(1)',
+  },
+  '& > [data-slot="avatar"] + [data-slot="avatar"]': { marginInlineStart: space(-2) },
+})
+const searchGroupStyles = css({ '@media (min-width: 40rem)': { width: '75%' } })
+
+interface ProjectsText {
+  title: string
+  description: string
+  createProject: string
+  importProject: string
+  learnMore: string
+}
+
+const projectsText: ProjectsText = {
+  title: 'No Projects Yet',
+  description: "You haven't created any projects yet. Get started by creating your first project.",
+  createProject: 'Create Project',
+  importProject: 'Import Project',
+  learnMore: 'Learn More',
+}
+
+/** The empty projects state the demos share: an icon, two actions and a link under them. */
+function EmptyProjects(handle: Handle<{ text: ProjectsText; dir?: 'ltr' | 'rtl'; lang?: string }>) {
+  return () => {
+    let { text, dir, lang } = handle.props
+
+    return (
+      <Empty dir={dir} lang={lang}>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <FolderCodeIcon />
+          </EmptyMedia>
+          <EmptyTitle>{text.title}</EmptyTitle>
+          <EmptyDescription>{text.description}</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent mix={actionsRowStyles}>
+          <Button>{text.createProject}</Button>
+          <Button variant="outline">{text.importProject}</Button>
+        </EmptyContent>
+        <a href="#" mix={[buttonVariants({ variant: 'link', size: 'sm' }), learnMoreStyles]}>
+          {text.learnMore} <ArrowUpRightIcon data-icon="inline-end" />
+        </a>
+      </Empty>
+    )
+  }
+}
+
+/** An icon on a muted tile, a title, a description, two actions and a link to learn more. */
+export function EmptyDemo() {
+  return () => <EmptyProjects text={projectsText} />
+}
+
+/** A dashed outline from a border width you pass with mix. */
+export function EmptyOutline() {
+  return () => (
+    <Empty mix={outlineStyles}>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <CloudIcon />
+        </EmptyMedia>
+        <EmptyTitle>Cloud Storage Empty</EmptyTitle>
+        <EmptyDescription>Upload files to your cloud storage to access them anywhere.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline" size="sm">
+          Upload Files
+        </Button>
+      </EmptyContent>
+    </Empty>
+  )
+}
+
+/** A muted background from a css() you pass with mix. */
+export function EmptyBackground() {
+  return () => (
+    <Empty mix={backgroundStyles}>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <BellIcon />
+        </EmptyMedia>
+        <EmptyTitle>No Notifications</EmptyTitle>
+        <EmptyDescription mix={prettyStyles}>
+          You're all caught up. New notifications will appear here.
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline">
+          <RefreshIcon data-icon="inline-start" />
+          Refresh
+        </Button>
+      </EmptyContent>
+    </Empty>
+  )
+}
+
+/** An avatar as the media, for a person who isn't there. */
+export function EmptyAvatar() {
+  return () => (
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="default">
+          <Avatar mix={avatarStyles}>
+            <AvatarFallback>LR</AvatarFallback>
+          </Avatar>
+        </EmptyMedia>
+        <EmptyTitle>User Offline</EmptyTitle>
+        <EmptyDescription>
+          This user is currently offline. You can leave a message to notify them or try again later.
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button size="sm">Leave Message</Button>
+      </EmptyContent>
+    </Empty>
+  )
+}
+
+/** Overlapping avatars as the media, for a team without members. */
+export function EmptyAvatarGroup() {
+  return () => (
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia>
+          <div mix={avatarStackStyles}>
+            {['CN', 'LR', 'ER'].map((initials) => (
+              <Avatar key={initials}>
+                <AvatarFallback>{initials}</AvatarFallback>
+              </Avatar>
+            ))}
+          </div>
+        </EmptyMedia>
+        <EmptyTitle>No Team Members</EmptyTitle>
+        <EmptyDescription>Invite your team to collaborate on this project.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button size="sm">
+          <PlusIcon />
+          Invite Members
+        </Button>
+      </EmptyContent>
+    </Empty>
+  )
+}
+
+/** A search field in an Input Group as the action, for a page that doesn't exist. */
+export function EmptyInputGroup() {
+  return () => (
+    <Empty>
+      <EmptyHeader>
+        <EmptyTitle>404 - Not Found</EmptyTitle>
+        <EmptyDescription>
+          The page you're looking for doesn't exist. Try searching for what you need below.
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <InputGroup mix={searchGroupStyles}>
+          <InputGroupInput placeholder="Try searching for pages..." aria-label="Search pages" />
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
+          <InputGroupAddon align="inline-end">
+            <Kbd>/</Kbd>
+          </InputGroupAddon>
+        </InputGroup>
+        <EmptyDescription>
+          Need help? <a href="#">Contact support</a>
+        </EmptyDescription>
+      </EmptyContent>
+    </Empty>
+  )
+}
+
+const arabicProjectsText: ProjectsText = {
+  title: 'لا توجد مشاريع بعد',
+  description: 'لم تقم بإنشاء أي مشاريع بعد. ابدأ بإنشاء مشروعك الأول.',
+  createProject: 'إنشاء مشروع',
+  importProject: 'استيراد مشروع',
+  learnMore: 'تعرف على المزيد',
+}
+
+/** The demo in Arabic, right to left: dir="rtl" on the empty state mirrors its actions, and lang="ar" lets a screen reader read it in Arabic. */
+export function EmptyRtl() {
+  return () => <EmptyProjects text={arabicProjectsText} dir="rtl" lang="ar" />
 }
 
 /** An icon on a muted tile, a title, a description, and the actions. */

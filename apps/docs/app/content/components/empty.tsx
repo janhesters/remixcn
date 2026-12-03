@@ -21,7 +21,15 @@ export const page = componentPage({
       background or border with a <Code>css()</Code> in <Code>mix</Code>.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // Base UI's lead and order: its demo, then Outline, Background, Avatar, Avatar Group, InputGroup and RTL. RemixCN's own examples follow.
+    lead: 'EmptyDemo',
+    // shadcn's empty states fill their preview.
+    fill: true,
+    order: ['EmptyOutline', 'EmptyBackground', 'EmptyAvatar', 'EmptyAvatarGroup', 'EmptyInputGroup', 'EmptyRtl'],
+    module: examples,
+    titles: { EmptyInputGroup: 'InputGroup', EmptyRtl: 'RTL' },
+  },
   accessibility: () => (
     <List>
       <li>

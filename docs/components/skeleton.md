@@ -32,7 +32,7 @@ A skeleton says nothing to assistive technology. Mark the region that loads with
 | `Skeleton` `animate-pulse bg-muted rounded-md` | Same | |
 | — | `aria-hidden="true"` | Placeholder shapes aren't content |
 | — | Still for reduced motion; a border in forced colors | |
-| Docs: Avatar, Card, Text, Form, Table, RTL | `SkeletonAvatar`, `SkeletonCard`, `SkeletonText`, `SkeletonForm`, `SkeletonTable` | |
+| Docs: the demo, then Avatar, Card, Text, Form, Table, RTL | `SkeletonDemo`, `SkeletonAvatar`, `SkeletonCard`, `SkeletonText`, `SkeletonForm`, `SkeletonTable`, `SkeletonRtl`, in that order, then `SkeletonReload` | Each adds a visually hidden status that says what loads, and its fixed widths shrink on a narrow screen |
 | — | `SkeletonReload` | Busy, a status outside the busy region, then the content and a done status |
 
 ## Accessibility checks

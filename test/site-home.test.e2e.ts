@@ -439,7 +439,8 @@ describe('the home page', () => {
   ] as const) {
     it(`finds no WCAG 2.2 A or AA violations, ${label}`, async (t) => {
       let { page } = await open(t, home, options)
-      assert.deepEqual(await findAccessibilityViolations(page), [])
+      let violations = await findAccessibilityViolations(page)
+      assert.deepEqual(violations, [], violations.join('\n'))
     })
   }
 
@@ -459,6 +460,12 @@ describe('the home page', () => {
     await card(page, 'account-access').getByRole('alert').nth(1).waitFor()
     await card(page, 'payout-threshold').getByRole('button', { name: 'Save Threshold' }).click()
     await waitForText(status(card(page, 'payout-threshold')), 'Saved')
+    // The clicks leave the page scrolled wherever the last card was, which the
+    // cards' heights and the fonts decide. There the sticky header may cover
+    // part of a gallery control, and axe then measures only what shows, which
+    // no reader meets, since scrolling brings it out from under the header. So
+    // axe checks the used gallery from the top, as the other tests do.
+    await page.evaluate(() => window.scrollTo(0, 0))
     let violations = await findAccessibilityViolations(page)
     assert.deepEqual(violations, [], violations.join('\n'))
   })

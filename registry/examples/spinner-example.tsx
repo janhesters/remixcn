@@ -3,20 +3,32 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { css } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, Props } from 'remix/component'
 
+import { Icon } from '#remixcn/lib/icons.tsx'
+import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Badge } from '#remixcn/ui/badge.tsx'
 import { Button } from '#remixcn/ui/button.tsx'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupTextarea,
+} from '#remixcn/ui/input-group.tsx'
+import { Item, ItemContent, ItemMedia, ItemTitle } from '#remixcn/ui/item.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(4) })
 const sizes = [
-  { name: 'small', style: css({ width: '0.75rem', height: '0.75rem' }) },
-  { name: 'default', style: undefined },
-  { name: 'large', style: css({ width: '1.5rem', height: '1.5rem' }) },
-  { name: 'extra large', style: css({ width: '2rem', height: '2rem' }) },
+  { name: 'small', style: css({ width: space(3), height: space(3) }) },
+  { name: 'default', style: css({ width: space(4), height: space(4) }) },
+  { name: 'large', style: css({ width: space(6), height: space(6) }) },
+  { name: 'extra large', style: css({ width: space(8), height: space(8) }) },
 ]
+const sizesStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(6) })
 const fieldStyles = css({
   display: 'flex',
   alignItems: 'center',
@@ -37,35 +49,120 @@ const fieldStyles = css({
   },
   '& svg': { color: 'var(--muted-foreground)' },
 })
-const brandStyles = css({ color: 'light-dark(oklch(0.49 0.2 262), oklch(0.75 0.13 255))' })
 
-/** Named spinners at four sizes. Size one with a css() you pass with mix. */
-export function SpinnerSizes() {
+const paymentStyles = css({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: space(4),
+  width: 'min(100%, 20rem)',
+  marginInline: 'auto',
+})
+const clampStyles = css({ display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 1, overflow: 'hidden' })
+const amountContentStyles = css({ flex: 'none', justifyContent: 'flex-end' })
+const amountStyles = css({
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+  fontVariantNumeric: 'tabular-nums',
+})
+
+/** The payment row the demos share: a spinner, what it does and the amount. */
+function PendingPayment(
+  handle: Handle<{ title: string; amount: string; dir?: 'ltr' | 'rtl'; lang?: string; loading?: string }>,
+) {
+  return () => {
+    let { title, amount, dir, lang, loading } = handle.props
+
+    return (
+      <div dir={dir} lang={lang} mix={paymentStyles}>
+        <Item variant="muted">
+          <ItemMedia>
+            <Spinner label={loading} />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle mix={clampStyles}>{title}</ItemTitle>
+          </ItemContent>
+          <ItemContent mix={amountContentStyles}>
+            <span mix={amountStyles}>{amount}</span>
+          </ItemContent>
+        </Item>
+      </div>
+    )
+  }
+}
+
+/** A spinner in a muted item while a payment processes. Its status names it "Loading". */
+export function SpinnerDemo() {
+  return () => <PendingPayment title="Processing payment..." amount="$100.00" />
+}
+
+function RaysIcon(handle: Handle<IconProps>) {
   return () => (
-    <div mix={rowStyles}>
-      {sizes.map(({ name, style }) => (
-        <Spinner key={name} label={`Loading, ${name}`} mix={style} />
-      ))}
-      <Spinner label="Loading, brand color" mix={brandStyles} />
+    <Icon {...handle.props}>
+      <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M5.3 18.7l2.8-2.8M15.9 8.1l2.8-2.8" />
+    </Icon>
+  )
+}
+
+const customRule = css({
+  display: 'inline-flex',
+  width: space(4),
+  height: space(4),
+  animation: 'remixcn-spinner-rays 1s linear infinite',
+  '@keyframes remixcn-spinner-rays': { to: { transform: 'rotate(360deg)' } },
+  '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+  '& svg': { width: '100%', height: '100%' },
+})
+
+/** Your own spinner: another icon, with the status role, its name and the turn. */
+function CustomSpinner(handle: Handle<Props<'span'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+
+    return (
+      <span role="status" aria-label="Loading" {...props} mix={[customRule, mix]}>
+        <RaysIcon />
+      </span>
+    )
+  }
+}
+
+/** Swap the ring for your own icon: keep the status role, a name and the turn. */
+export function SpinnerCustom() {
+  return () => (
+    <div mix={sizesStyles}>
+      <CustomSpinner />
     </div>
   )
 }
 
+/** Named spinners at four sizes. Size one with a css() you pass with mix. */
+export function SpinnerSizes() {
+  return () => (
+    <div mix={sizesStyles}>
+      {sizes.map(({ name, style }) => (
+        <Spinner key={name} label={`Loading, ${name}`} mix={style} />
+      ))}
+    </div>
+  )
+}
+
+const buttonsStyles = css({ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: space(4) })
+
 /** In a button, the spinner is decorative: the button's text says what is pending. */
 export function SpinnerInButtons() {
   return () => (
-    <div mix={rowStyles}>
-      <Button disabled>
+    <div mix={buttonsStyles}>
+      <Button disabled size="sm">
         <Spinner decorative data-icon="inline-start" />
-        Sending…
+        Loading...
       </Button>
-      <Button variant="outline" disabled>
+      <Button variant="outline" disabled size="sm">
         <Spinner decorative data-icon="inline-start" />
-        Saving draft…
+        Please wait
       </Button>
-      <Button variant="secondary" size="sm" disabled>
-        Exporting…
-        <Spinner decorative data-icon="inline-end" />
+      <Button variant="secondary" disabled size="sm">
+        <Spinner decorative data-icon="inline-start" />
+        Processing
       </Button>
     </div>
   )
@@ -85,9 +182,78 @@ export function SpinnerInBadges() {
       </Badge>
       <Badge variant="outline">
         <Spinner decorative data-icon="inline-start" />
-        Queued
+        Processing
       </Badge>
     </div>
+  )
+}
+
+function ArrowUpIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </Icon>
+  )
+}
+
+const groupsStyles = css({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: space(4),
+  width: 'min(100%, 28rem)',
+  marginInline: 'auto',
+})
+const sendStyles = css({ marginInlineStart: 'auto' })
+
+/** In an input group, beside a field that waits: a named spinner, and one beside text that says the same. */
+export function SpinnerInputGroup() {
+  return () => (
+    <div mix={groupsStyles}>
+      <InputGroup>
+        <InputGroupInput placeholder="Send a message..." aria-label="Message" disabled />
+        <InputGroupAddon align="inline-end">
+          <Spinner />
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupTextarea placeholder="Send a message..." aria-label="Message" disabled />
+        <InputGroupAddon align="block-end">
+          <Spinner decorative /> Validating...
+          <InputGroupButton variant="default" mix={sendStyles}>
+            <ArrowUpIcon label="Send" />
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+}
+
+const fullStyles = css({ width: '100%' })
+
+/** In an empty state's media, while a request processes. */
+export function SpinnerEmpty() {
+  return () => (
+    <Empty mix={fullStyles}>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Spinner />
+        </EmptyMedia>
+        <EmptyTitle>Processing your request</EmptyTitle>
+        <EmptyDescription>Please wait while we process your request. Do not refresh the page.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline" size="sm">
+          Cancel
+        </Button>
+      </EmptyContent>
+    </Empty>
+  )
+}
+
+/** The demo in Arabic, right to left. */
+export function SpinnerRtl() {
+  return () => (
+    <PendingPayment title="جاري معالجة الدفع..." amount="١٠٠.٠٠ دولار" dir="rtl" lang="ar" loading="جارٍ التحميل" />
   )
 }
 

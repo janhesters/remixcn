@@ -37,7 +37,7 @@ A named spinner renders `role="status"` and `aria-label`, as shadcn does. It is 
 | `Spinner`: an icon with `role="status" aria-label="Loading"` | Same, with RemixCN's own ring | No icon library |
 | — | `label` and `decorative` | So a spinner names what's pending, or stays out of a button's name |
 | `animate-spin` | Same, still for reduced motion | |
-| Docs: Customization, Size, Button, Badge, Input Group, Empty, RTL | `SpinnerSizes`, `SpinnerInButtons`, `SpinnerInBadges`, `SpinnerInField`, `EmptyLoading` | A native search field stands in for Input Group |
+| Docs: the demo, then Customization, Size, Button, Badge, Input Group, Empty, RTL | `SpinnerDemo`, `SpinnerCustom`, `SpinnerSizes`, `SpinnerInButtons`, `SpinnerInBadges`, `SpinnerInputGroup`, `SpinnerEmpty`, `SpinnerRtl`, in that order, then `SpinnerInField` | A spinner beside text that says the same, as in a button, a badge or Validating..., is `decorative`, where shadcn's still announces Loading |
 
 ## Accessibility checks
 

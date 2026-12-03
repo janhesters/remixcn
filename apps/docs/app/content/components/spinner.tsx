@@ -18,7 +18,22 @@ export const page = componentPage({
       what's pending, such as inside a button.
     </P>
   ),
-  examples: { fill: ['SpinnerSizes'], module: examples },
+  examples: {
+    // Base UI's lead and order: its demo, then Customization, Size, Button, Badge, Input Group, Empty and RTL. RemixCN's own example follows.
+    lead: 'SpinnerDemo',
+    order: [
+      'SpinnerCustom',
+      'SpinnerSizes',
+      'SpinnerInButtons',
+      'SpinnerInBadges',
+      'SpinnerInputGroup',
+      'SpinnerEmpty',
+      'SpinnerRtl',
+    ],
+    fill: ['SpinnerDemo', 'SpinnerInputGroup', 'SpinnerEmpty', 'SpinnerRtl'],
+    module: examples,
+    titles: { SpinnerCustom: 'Customization', SpinnerInputGroup: 'Input Group', SpinnerRtl: 'RTL' },
+  },
   accessibility: () => (
     <List>
       <li>
