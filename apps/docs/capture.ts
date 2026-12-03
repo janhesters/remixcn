@@ -26,12 +26,12 @@
 // index in both themes and widths, the Chat page and its demo after a reply,
 // a selected file in the File Tree, Prompt Input without JavaScript, AI
 // Message at 320px with text at 200%, and the search finding a pattern. Then
-// the Blocks section: its featured Dashboard collection, the Sidebar block on a
+// the Blocks section: its Featured gallery, the Sidebar block on a
 // wide and a narrow screen in both themes, the Login collection with its guide
 // and two of its blocks in both themes, the Signup collection with its guide
 // and two of its blocks in both themes, the Dashboard block on a wide and a
-// narrow screen in both themes, a block at a phone's width with its source
-// open, two blocks' preview pages, and the collection without JavaScript. Last, Copy Page beside
+// narrow screen in both themes, a block at the Mobile width and in its Code
+// view in both themes, two blocks' preview pages, and the collection without JavaScript. Last, Copy Page beside
 // the title in both themes, its menu open on a wide screen and its popover on
 // a narrow one, a copy that worked and one the browser refused, and a
 // Markdown file as the browser shows it. The Create editor on a wide and a
@@ -833,20 +833,35 @@ const shots: Shot[] = [
       prepare: showBlock('sidebar-07'),
     },
   ]),
-  {
-    name: 'blocks-phone-width-and-source-light',
-    path: blocks,
-    width: desktop,
-    colorScheme: 'light',
-    async prepare(page) {
-      await showBlock('sidebar-03')(page)
-      let block = page.locator('[data-docs-block="sidebar-03"]')
-      await block.getByRole('button', { name: 'Phone' }).click()
-      await block.getByText(/^Source: \d+ files$/).click()
-      await page.evaluate(() => document.getElementById('sidebar-03')?.scrollIntoView())
-      await page.mouse.wheel(0, 120)
+  ...(['light', 'dark'] as const).flatMap((colorScheme): Shot[] => [
+    {
+      name: `blocks-mobile-width-${colorScheme}`,
+      path: blocks,
+      width: desktop,
+      colorScheme,
+      async prepare(page) {
+        await showBlock('sidebar-03')(page)
+        let block = page.locator('[data-docs-block="sidebar-03"]')
+        await block.getByRole('button', { name: 'Mobile' }).click()
+        await page.evaluate(() => document.getElementById('sidebar-03')?.scrollIntoView())
+        await page.mouse.wheel(0, -24)
+      },
     },
-  },
+    {
+      name: `blocks-code-view-${colorScheme}`,
+      path: blocks,
+      width: desktop,
+      colorScheme,
+      async prepare(page) {
+        await showBlock('sidebar-03')(page)
+        let block = page.locator('[data-docs-block="sidebar-03"]')
+        await block.getByRole('tab', { name: 'Code' }).click()
+        await block.locator('[data-docs-block-file="0"] [data-slot="code-block-code"] [data-tone]').first().waitFor()
+        await page.evaluate(() => document.getElementById('sidebar-03')?.scrollIntoView())
+        await page.mouse.wheel(0, -24)
+      },
+    },
+  ]),
   ...(['light', 'dark'] as const).flatMap((colorScheme) => [
     { name: `blocks-login-desktop-${colorScheme}`, path: loginBlocks, width: desktop, colorScheme },
     {
