@@ -14,8 +14,9 @@ export const siteRunVariable = 'REMIXCN_TEST_RUN'
 /**
  * Returns the folder of the run's site build, once it's there. Builds it with
  * `build` when this file is the first to ask, and fails as the build failed.
+ * `signal` stops a file's wait for another file's build.
  */
-export async function sharedBuild(run: string, build: (folder: string) => Promise<unknown>) {
+export async function sharedBuild(run: string, build: (folder: string) => Promise<unknown>, signal?: AbortSignal) {
   let site = join(run, 'site')
   let done = join(run, 'site-built')
   let failed = join(run, 'site-failed')
@@ -33,9 +34,10 @@ export async function sharedBuild(run: string, build: (folder: string) => Promis
   }
 
   while (!existsSync(done)) {
+    signal?.throwIfAborted()
     if (existsSync(failed))
       throw new Error(`The run's site build failed in another test file:\n${readFileSync(failed, 'utf8')}`)
-    await sleep(200)
+    await sleep(200, undefined, { signal }).catch(() => signal?.throwIfAborted())
   }
   return site
 }
@@ -53,11 +55,12 @@ function claim(folder: string) {
 /**
  * Returns a finished site build for this file to read and never change: the
  * run's shared one, or, in a file run without the run's folder, one of its own
- * that's removed when its process exits.
+ * that's removed when its process exits. `signal` stops a wait for another
+ * file's build.
  */
-export async function siteBuild(build: (folder: string) => Promise<unknown>) {
+export async function siteBuild(build: (folder: string) => Promise<unknown>, signal?: AbortSignal) {
   let run = process.env[siteRunVariable]
-  if (run) return sharedBuild(run, build)
+  if (run) return sharedBuild(run, build, signal)
 
   let site = mkdtempSync(join(tmpdir(), 'remixcn-site-'))
   process.once('exit', () => rmSync(site, { recursive: true, force: true }))

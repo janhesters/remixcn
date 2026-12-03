@@ -47,4 +47,16 @@ describe('the shared site build', () => {
     assert.match(own!, /a page named a module that is missing/)
     assert.match(waited!, /failed in another test file:[\s\S]*a page named a module that is missing/)
   })
+
+  it("stops waiting for another file's build when its signal aborts", async (t) => {
+    let run = runFolder(t)
+    let elsewhere = sharedBuild(run, () => new Promise(() => {}))
+    let waiting = new AbortController()
+    let waited = sharedBuild(run, async () => {}, waiting.signal)
+
+    waiting.abort(new Error('the Pages setup ran past its limit'))
+
+    await assert.rejects(waited, /the Pages setup ran past its limit/)
+    void elsewhere
+  })
 })
