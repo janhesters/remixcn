@@ -1,7 +1,7 @@
-// What the cards of the Create editor's default canvas share: their spacing
-// and type steps, the styles upstream writes as utility classes, the dismiss
-// button several cards carry, and the style rules a card reads from the
-// preset, such as the square bars of Lyra and Sera. Adapted from the cards of
+// What the Create editor's canvases of cards share: the grid both lay their
+// columns on, their spacing and type steps, the styles upstream writes as
+// utility classes, the dismiss button several cards carry, and the style
+// rules a card reads from the preset, such as the square bars of Lyra and Sera. Adapted from the cards of
 // shadcn/ui's preview-02 block (MIT, Copyright (c) 2023 shadcn), at the commit
 // SOURCES.md pins.
 import { css } from 'remix/component'
@@ -18,6 +18,61 @@ export const text = (size: string) => ({
   fontSize: `var(--text-${size})`,
   lineHeight: `var(--text-${size}--line-height)`,
 })
+
+const md = '@media (width >= 48rem)'
+// Upstream's own 3xl breakpoint, from apps/v4/styles/globals.css.
+const xl3 = '@media (width >= 1600px)'
+// Lyra and Mira, named on the canvas itself or on the frame's root, which the preset sets.
+const compact = ':where([data-style="lyra"], [data-style="mira"])'
+const compactRoot = ':root:is([data-preset-style="lyra"], [data-preset-style="mira"])'
+const compactGap = { '--gap': space(6) }
+
+/**
+ * The layout both canvases share, as upstream's create page lays its canvases
+ * out: a fixed-width grid of columns that scrolls sideways in the frame, with
+ * a smaller gap and grid under Lyra and Mira.
+ */
+export const canvasLayout = {
+  shell: css({
+    '--gap': space(4),
+    overflowX: 'auto',
+    overflowY: 'hidden',
+    contain: 'paint',
+    backgroundColor: 'light-dark(var(--muted), var(--background))',
+    color: 'var(--foreground)',
+    // Lyra and Mira keep their smaller gap at every width from md, so their rules come last in each query.
+    [md]: { '--gap': space(10), [`&${compact}`]: compactGap, [`${compactRoot} &`]: compactGap },
+    [xl3]: { '--gap': space(12), [`&${compact}`]: compactGap, [`${compactRoot} &`]: compactGap },
+  }),
+  row: css({ display: 'flex', width: '100%', minWidth: 'max-content', justifyContent: 'center' }),
+  grid: css({
+    boxSizing: 'border-box',
+    display: 'grid',
+    width: '2400px',
+    gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
+    alignItems: 'start',
+    gap: 'var(--gap)',
+    padding: 'var(--gap)',
+    [md]: { width: '3000px', [`${compact} &`]: { width: '2600px' }, [`${compactRoot} &`]: { width: '2600px' } },
+  }),
+  column: css({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--gap)',
+    padding: '4px',
+    minWidth: 0,
+    contentVisibility: 'auto',
+    containIntrinsicSize: '380px 1200px',
+  }),
+  heading: css({
+    position: 'absolute',
+    width: '1px',
+    height: '1px',
+    overflow: 'hidden',
+    clipPath: 'inset(50%)',
+    whiteSpace: 'nowrap',
+  }),
+}
 
 /** What every card gets from the canvas: the preset's style, which some cards draw differently. */
 export interface CanvasCardProps {
