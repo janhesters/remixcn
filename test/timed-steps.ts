@@ -35,20 +35,22 @@ export function diagnosticsWriter(name: string, stderr: (line: string) => void =
 
 /**
  * Records the steps of the setup `name`. `step()` runs one step and records
- * its start and its end or failure, with the time since the setup began, and
- * `end()` records the setup's total.
+ * its start and its end or failure, with the time since the setup began,
+ * `running()` names the step in progress, and `end()` records the setup's total.
  */
 export function createStepLog(
   name: string,
   { write = diagnosticsWriter(name), now = () => performance.now() }: StepLogOptions = {},
 ) {
   let began = now()
+  let current: string | undefined
   let record = (text: string) => write(`[${name}] ${text}\n`)
   record(`began on Node ${process.version} at ${new Date().toISOString()}`)
 
   return {
     async step<T>(label: string, work: () => T | Promise<T>): Promise<T> {
       let start = now()
+      current = label
       record(`start ${label} at +${seconds(start - began)}`)
       try {
         let result = await work()
@@ -57,7 +59,13 @@ export function createStepLog(
       } catch (error) {
         record(`failed ${label} after ${seconds(now() - start)}: ${firstLine(error)}`)
         throw error
+      } finally {
+        if (current === label) current = undefined
       }
+    },
+    /** The step that started and hasn't ended yet, if any. */
+    running() {
+      return current
     },
     end() {
       record(`setup done in ${seconds(now() - began)}`)

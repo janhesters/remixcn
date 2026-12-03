@@ -35,6 +35,17 @@ describe('a timed setup log', () => {
     ])
   })
 
+  it('names the step still running, and none between steps', async () => {
+    let log = createStepLog('setup', { write: () => {}, now: clock().now })
+    let release = () => {}
+    let step = log.step('site build', () => new Promise<void>((resolve) => (release = resolve)))
+
+    assert.equal(log.running(), 'site build')
+    release()
+    await step
+    assert.equal(log.running(), undefined)
+  })
+
   it('names the step that failed and passes its error on', async () => {
     let lines: string[] = []
     let { now, advance } = clock()
