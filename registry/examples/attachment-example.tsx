@@ -5,7 +5,7 @@
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Icon } from '#remixcn/lib/icons.tsx'
+import { CheckIcon, CopyIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import {
@@ -25,10 +25,8 @@ import type { AttachmentImageStatus, AttachmentState } from '#remixcn/ui/attachm
 import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -39,15 +37,22 @@ const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: space(3) })
 const fullStyles = css({ width: '100%' })
+// shadcn's frame: a column up to 24rem wide, with room above and below.
+const column = (gap: number) =>
+  css({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: space(gap),
+    width: '100%',
+    maxWidth: '24rem',
+    minWidth: 0,
+    marginInline: 'auto',
+    paddingBlock: space(12),
+  })
+const frameStyles = column(0)
+const tightColumnStyles = column(2)
+const columnStyles = column(3)
 const cardStyles = css({ width: 'min(100%, 16rem)' })
-const labelStyles = css({
-  margin: 0,
-  paddingInline: space(1),
-  color: 'var(--muted-foreground)',
-  fontSize: 'var(--text-xs)',
-  lineHeight: 'var(--text-xs--line-height)',
-  fontWeight: 500,
-})
 const hintStyles = css({
   margin: 0,
   color: 'var(--muted-foreground)',
@@ -55,6 +60,14 @@ const hintStyles = css({
   lineHeight: 'var(--text-sm--line-height)',
 })
 const hiddenStyles = css(visuallyHidden)
+const dialogStyles = css({ '@media (width >= 40rem)': { maxWidth: '28rem' } })
+const previewStyles = css({
+  display: 'block',
+  width: '100%',
+  aspectRatio: '4 / 3',
+  objectFit: 'cover',
+  borderRadius: 'var(--radius-md)',
+})
 const fileInputStyles = css({ maxWidth: '100%', fontSize: 'var(--text-sm)' })
 
 /**
@@ -114,6 +127,17 @@ export function ImageIcon(handle: Handle<IconProps>) {
   )
 }
 
+export function FileSearchIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4" />
+      <path d="M14 3.5v5h5v3" />
+      <circle cx="16" cy="16" r="3" />
+      <path d="m18.2 18.2 2.3 2.3" />
+    </Icon>
+  )
+}
+
 export function ClockIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
@@ -166,11 +190,25 @@ export function scene(sky: string, hills: string) {
 // A source that never loads, for the failure examples.
 export const brokenImage = 'data:image/png;base64,AAAA'
 
+/** Draws an invented room inline, a desk with a screen under a window, so the examples load no photo. */
+export function room(wall: string, desk: string) {
+  return `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120"><rect width="160" height="120" fill="${wall}"/><rect x="104" y="14" width="40" height="34" rx="2" fill="#e0f2fe"/><rect y="84" width="160" height="36" fill="${desk}"/><rect x="40" y="38" width="56" height="36" rx="3" fill="#3f3f46"/><rect x="44" y="42" width="48" height="28" rx="1" fill="#93c5fd"/><path d="M64 74h8v10h-8Z" fill="#3f3f46"/></svg>`,
+  )}`
+}
+
 export const images = {
+  workspace: { src: room('#e7e5e4', '#a8a29e'), alt: 'Workspace' },
   harbor: { src: scene('#7dd3fc', '#0f766e'), alt: 'Drawing of green hills under a pale blue sky' },
   dusk: { src: scene('#fca5a5', '#7c2d12'), alt: 'Drawing of brown hills under a pink evening sky' },
   meadow: { src: scene('#bef264', '#3f6212'), alt: 'Drawing of dark green hills under a yellow-green sky' },
 }
+
+const pictures = [
+  { name: 'workspace.png', meta: 'PNG · 820 KB', src: images.workspace.src, alt: 'Workspace' },
+  { name: 'desk-reference.jpg', meta: 'JPG · 1.1 MB', src: room('#d6d3d1', '#78716c'), alt: 'Desk' },
+  { name: 'office-reference.jpg', meta: 'JPG · 940 KB', src: room('#e2e8f0', '#64748b'), alt: 'Office' },
+]
 
 interface FileEntry {
   name: string
@@ -199,6 +237,372 @@ function FileIcon(handle: Handle<{ icon: FileEntry['icon'] }>) {
     )
   }
 }
+
+/**
+ * Images attached above their names, a file that is still uploading, and a
+ * finished file. Each action names its file.
+ */
+export function AttachmentDemo() {
+  return () => (
+    <div mix={columnStyles}>
+      <AttachmentGroup>
+        {pictures.map((picture) => (
+          <Attachment key={picture.name} orientation="vertical">
+            <AttachmentMedia variant="image">
+              <ImageIcon />
+              <AttachmentImage src={picture.src} alt={picture.alt} />
+            </AttachmentMedia>
+            <AttachmentContent>
+              <AttachmentTitle>{picture.name}</AttachmentTitle>
+              <AttachmentDescription>{picture.meta}</AttachmentDescription>
+            </AttachmentContent>
+          </Attachment>
+        ))}
+      </AttachmentGroup>
+      <Attachment state="uploading" mix={fullStyles}>
+        <AttachmentMedia>
+          <Spinner decorative />
+        </AttachmentMedia>
+        <AttachmentContent>
+          <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+          <AttachmentDescription>Uploading · 64%</AttachmentDescription>
+        </AttachmentContent>
+        <AttachmentActions>
+          <AttachmentAction aria-label="Cancel upload">
+            <XIcon />
+          </AttachmentAction>
+        </AttachmentActions>
+      </Attachment>
+      <Attachment mix={fullStyles}>
+        <AttachmentMedia>
+          <FileCodeIcon />
+        </AttachmentMedia>
+        <AttachmentContent>
+          <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
+          <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>
+        </AttachmentContent>
+        <AttachmentActions>
+          <AttachmentAction aria-label="Remove message-renderer.tsx">
+            <XIcon />
+          </AttachmentAction>
+        </AttachmentActions>
+      </Attachment>
+    </div>
+  )
+}
+
+/**
+ * Image attachments above their name, each with a Remove action and a trigger
+ * that is the whole card. The trigger opens the image in a dialog, since the
+ * invented images are data URLs, which a browser won't open in a tab of their
+ * own. Each image covers an icon, which shows instead when the image fails.
+ */
+export const AttachmentImages = clientEntry(import.meta.url, function AttachmentImages() {
+  return () => (
+    <div mix={frameStyles}>
+      <AttachmentGroup mix={fullStyles}>
+        {pictures.map((picture) => (
+          <Dialog key={picture.name}>
+            <Attachment orientation="vertical">
+              <AttachmentMedia variant="image">
+                <ImageIcon />
+                <AttachmentImage src={picture.src} alt={picture.alt} />
+              </AttachmentMedia>
+              <AttachmentContent>
+                <AttachmentTitle>{picture.name}</AttachmentTitle>
+                <AttachmentDescription>{picture.meta}</AttachmentDescription>
+              </AttachmentContent>
+              <AttachmentActions>
+                <AttachmentAction aria-label={`Remove ${picture.name}`}>
+                  <XIcon />
+                </AttachmentAction>
+              </AttachmentActions>
+              <DialogTrigger
+                data-slot="attachment-trigger"
+                aria-label={`Open ${picture.name}`}
+                mix={attachmentTriggerVariants()}
+              />
+            </Attachment>
+            <DialogContent mix={dialogStyles}>
+              <DialogHeader>
+                <DialogTitle>{picture.name}</DialogTitle>
+                <DialogDescription>{picture.meta}</DialogDescription>
+              </DialogHeader>
+              <img src={picture.src} alt={picture.alt} mix={previewStyles} />
+            </DialogContent>
+          </Dialog>
+        ))}
+      </AttachmentGroup>
+    </div>
+  )
+})
+
+interface StateExample {
+  state: AttachmentState
+  name: string
+  details: string
+  actions: string[]
+}
+
+const states: StateExample[] = [
+  { state: 'idle', name: 'selected-file.pdf', details: 'Ready to upload', actions: ['Remove selected-file.pdf'] },
+  { state: 'uploading', name: 'design-system.zip', details: 'Uploading · 64%', actions: ['Cancel upload'] },
+  {
+    state: 'processing',
+    name: 'market-research.pdf',
+    details: 'Processing document',
+    actions: ['Remove market-research.pdf'],
+  },
+  {
+    state: 'error',
+    name: 'financial-model.xlsx',
+    details: 'Upload failed. Try again.',
+    actions: ['Retry upload', 'Remove financial-model.xlsx'],
+  },
+  { state: 'done', name: 'uploaded-report.pdf', details: 'Uploaded · 1.8 MB', actions: ['Remove uploaded-report.pdf'] },
+]
+
+function StateMedia(handle: Handle<{ state: AttachmentState }>) {
+  return () => {
+    let { state } = handle.props
+    return (
+      <AttachmentMedia>
+        {state === 'idle' ? (
+          <ClockIcon />
+        ) : state === 'uploading' ? (
+          <Spinner decorative />
+        ) : state === 'error' ? (
+          <FileAlertIcon />
+        ) : state === 'done' ? (
+          <CheckIcon />
+        ) : (
+          <FileTextIcon />
+        )}
+      </AttachmentMedia>
+    )
+  }
+}
+
+/**
+ * The upload states. Each one says what is happening in its description, so
+ * the dashed border, the shimmer and the red aren't the only signs.
+ */
+export function AttachmentStates(handle: Handle<{ orientation?: 'horizontal' | 'vertical' }>) {
+  return () => {
+    let vertical = handle.props.orientation === 'vertical'
+
+    return (
+      <div mix={vertical ? rowStyles : tightColumnStyles}>
+        {states.map(({ state, name, details, actions }) => (
+          <Attachment
+            key={state}
+            state={state}
+            orientation={handle.props.orientation}
+            mix={vertical ? null : fullStyles}
+          >
+            <StateMedia state={state} />
+            <AttachmentContent>
+              <AttachmentTitle>{name}</AttachmentTitle>
+              <AttachmentDescription>{details}</AttachmentDescription>
+            </AttachmentContent>
+            <AttachmentActions>
+              {actions.map((action) => (
+                <AttachmentAction key={action} aria-label={action}>
+                  {action === 'Retry upload' ? <RetryIcon /> : <XIcon />}
+                </AttachmentAction>
+              ))}
+            </AttachmentActions>
+          </Attachment>
+        ))}
+      </div>
+    )
+  }
+}
+
+/** The three sizes. */
+export function AttachmentSizes() {
+  return () => (
+    <div mix={columnStyles}>
+      {(['default', 'sm', 'xs'] as const).map((size) => (
+        <Attachment key={size} size={size} mix={fullStyles}>
+          <AttachmentMedia>
+            <FileTextIcon />
+          </AttachmentMedia>
+          <AttachmentContent>
+            <AttachmentTitle>
+              {size === 'default'
+                ? 'Default attachment'
+                : size === 'sm'
+                  ? 'Small attachment'
+                  : 'Extra small attachment'}
+            </AttachmentTitle>
+            {size === 'xs' ? null : <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>}
+          </AttachmentContent>
+        </Attachment>
+      ))}
+    </div>
+  )
+}
+
+const groupFiles: FileEntry[] = [
+  { name: 'briefing-notes.pdf', details: 'PDF · 1.4 MB', icon: 'text' },
+  { name: 'workspace.png', details: 'PNG · 820 KB', icon: 'image', image: 'workspace' },
+  { name: 'customers.csv', details: 'CSV · 18 KB', icon: 'sheet' },
+  { name: 'renderer.tsx', details: 'TSX · 12 KB', icon: 'code' },
+]
+
+/** A row that scrolls sideways and snaps to each attachment. Tab moves through their actions. */
+export const AttachmentScrollableGroup = clientEntry(
+  import.meta.url,
+  function AttachmentScrollableGroup(handle: Handle) {
+    let shown = groupFiles.map((file) => file.name)
+    let root: HTMLElement | undefined
+    let keep = keepRoot((element) => (root = element))
+
+    return () => {
+      let list = groupFiles.filter((file) => shown.includes(file.name))
+
+      return (
+        <div mix={[frameStyles, keep]}>
+          <AttachmentGroup
+            role="group"
+            aria-label="Attached files"
+            tabIndex={list.length === 0 ? -1 : undefined}
+            mix={fullStyles}
+          >
+            {list.map((file, index) => (
+              <Attachment key={file.name} mix={cardStyles}>
+                <AttachmentMedia variant={file.image ? 'image' : 'icon'}>
+                  <FileIcon icon={file.icon} />
+                  {file.image ? <AttachmentImage src={images[file.image].src} alt={file.name} /> : null}
+                </AttachmentMedia>
+                <AttachmentContent>
+                  <AttachmentTitle>{file.name}</AttachmentTitle>
+                  <AttachmentDescription>{file.details}</AttachmentDescription>
+                </AttachmentContent>
+                <AttachmentActions>
+                  <AttachmentAction
+                    aria-label={`Remove ${file.name}`}
+                    data-file={file.name}
+                    mix={on('click', () => {
+                      shown = shown.filter((name) => name !== file.name)
+                      let next = list[index + 1] ?? list[index - 1]
+                      let target = next ? `[data-file="${next.name}"]` : '[data-slot="attachment-group"]'
+                      void focusAfterUpdate(handle, () => root, target)
+                    })}
+                  >
+                    <XIcon />
+                  </AttachmentAction>
+                </AttachmentActions>
+              </Attachment>
+            ))}
+          </AttachmentGroup>
+        </div>
+      )
+    }
+  },
+)
+
+/**
+ * A DialogTrigger with the trigger's look fills the card and opens a preview,
+ * and a link trigger opens the file. The actions sit above the trigger, so
+ * each one is its own control.
+ */
+export const AttachmentTriggers = clientEntry(
+  import.meta.url,
+  function AttachmentTriggers(handle: Handle<{ href: string }>) {
+    let visible = true
+    let root: HTMLElement | undefined
+    let keep = keepRoot((element) => (root = element))
+
+    return () => {
+      let href = safeAttachmentUrl(handle.props.href)
+
+      return (
+        <div mix={[columnStyles, keep]}>
+          <Dialog>
+            <Attachment mix={fullStyles}>
+              <AttachmentMedia>
+                <FileSearchIcon />
+              </AttachmentMedia>
+              <AttachmentContent>
+                <AttachmentTitle>research-summary.pdf</AttachmentTitle>
+                <AttachmentDescription>Open preview dialog</AttachmentDescription>
+              </AttachmentContent>
+              <AttachmentActions>
+                <AttachmentAction aria-label="Copy link">
+                  <CopyIcon />
+                </AttachmentAction>
+                <AttachmentAction aria-label="Remove research-summary.pdf">
+                  <XIcon />
+                </AttachmentAction>
+              </AttachmentActions>
+              <DialogTrigger
+                data-slot="attachment-trigger"
+                aria-label="Preview research-summary.pdf"
+                mix={attachmentTriggerVariants()}
+              />
+            </Attachment>
+            <DialogContent mix={dialogStyles}>
+              <DialogHeader>
+                <DialogTitle>research-summary.pdf</DialogTitle>
+                <DialogDescription>
+                  The attachment trigger fills the card and opens the dialog, while the actions stay independently
+                  clickable above it.
+                </DialogDescription>
+              </DialogHeader>
+            </DialogContent>
+          </Dialog>
+          {visible ? (
+            <Attachment mix={fullStyles}>
+              <AttachmentMedia>
+                <FileTextIcon />
+              </AttachmentMedia>
+              <AttachmentContent>
+                <AttachmentTitle>contract-review.txt</AttachmentTitle>
+                <AttachmentDescription>Text · 2 KB</AttachmentDescription>
+              </AttachmentContent>
+              <AttachmentActions>
+                {href ? (
+                  <a
+                    href={href}
+                    download="contract-review.txt"
+                    aria-label="Download contract-review.txt"
+                    mix={buttonVariants({ variant: 'ghost', size: 'icon-xs' })}
+                  >
+                    <DownloadIcon />
+                  </a>
+                ) : null}
+                <AttachmentAction
+                  aria-label="Remove contract-review.txt"
+                  data-action="remove"
+                  mix={on('click', () => {
+                    visible = false
+                    void focusAfterUpdate(handle, () => root, '[data-action="restore"]')
+                  })}
+                >
+                  <XIcon />
+                </AttachmentAction>
+              </AttachmentActions>
+              {href ? <a href={href} aria-label="Open contract-review.txt" mix={attachmentTriggerVariants()} /> : null}
+            </Attachment>
+          ) : (
+            <Button
+              variant="outline"
+              data-action="restore"
+              mix={on('click', () => {
+                visible = true
+                void focusAfterUpdate(handle, () => root, '[data-action="remove"]')
+              })}
+            >
+              Restore attachment
+            </Button>
+          )}
+        </div>
+      )
+    }
+  },
+)
 
 /**
  * Remove takes a file off the list. Focus moves to the next file's Remove
@@ -277,153 +681,11 @@ export function AttachmentContentOnly() {
         <AttachmentContent>
           <AttachmentTitle>Export guide</AttachmentTitle>
         </AttachmentContent>
-        <a href="#attachment" aria-label="Open the export guide" mix={attachmentTriggerVariants()} />
+        <a href="#example-content-only" aria-label="Open the export guide" mix={attachmentTriggerVariants()} />
       </Attachment>
     </div>
   )
 }
-
-interface StateExample {
-  state: AttachmentState
-  name: string
-  details: string
-}
-
-const states: StateExample[] = [
-  { state: 'idle', name: 'selected-file.pdf', details: 'Ready to upload' },
-  { state: 'uploading', name: 'design-system.zip', details: 'Uploading · 64%' },
-  { state: 'processing', name: 'market-research.pdf', details: 'Processing document' },
-  { state: 'error', name: 'too-large-video.mov', details: 'Upload failed: larger than 25 MB' },
-  { state: 'done', name: 'final-report.pdf', details: 'PDF · 1.1 MB' },
-]
-
-function StateMedia(handle: Handle<{ state: AttachmentState }>) {
-  return () => {
-    let { state } = handle.props
-    return (
-      <AttachmentMedia>
-        {state === 'idle' ? (
-          <ClockIcon />
-        ) : state === 'uploading' ? (
-          <Spinner decorative />
-        ) : state === 'error' ? (
-          <FileAlertIcon />
-        ) : (
-          <FileTextIcon />
-        )}
-      </AttachmentMedia>
-    )
-  }
-}
-
-/**
- * The upload states. Each one says what is happening in its description, so
- * the dashed border, the shimmer and the red aren't the only signs.
- */
-export function AttachmentStates(handle: Handle<{ orientation?: 'horizontal' | 'vertical' }>) {
-  return () => {
-    let vertical = handle.props.orientation === 'vertical'
-
-    return (
-      <div mix={vertical ? rowStyles : stackStyles}>
-        {states.map(({ state, name, details }) => (
-          <Attachment
-            key={state}
-            state={state}
-            orientation={handle.props.orientation}
-            mix={vertical ? null : fullStyles}
-          >
-            <StateMedia state={state} />
-            <AttachmentContent>
-              <AttachmentTitle>{name}</AttachmentTitle>
-              <AttachmentDescription>{details}</AttachmentDescription>
-            </AttachmentContent>
-          </Attachment>
-        ))}
-      </div>
-    )
-  }
-}
-
-/** The three sizes. */
-export function AttachmentSizes() {
-  return () => (
-    <div mix={stackStyles}>
-      {(['default', 'sm', 'xs'] as const).map((size) => (
-        <Attachment key={size} size={size} mix={fullStyles}>
-          <AttachmentMedia>
-            <FileTextIcon />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>
-              {size === 'default'
-                ? 'Default attachment'
-                : size === 'sm'
-                  ? 'Small attachment'
-                  : 'Extra small attachment'}
-            </AttachmentTitle>
-            {size === 'xs' ? null : <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>}
-          </AttachmentContent>
-        </Attachment>
-      ))}
-    </div>
-  )
-}
-
-/**
- * Image attachments beside and above their content. Each image covers an
- * icon, which shows instead when the image fails.
- */
-export const AttachmentImages = clientEntry(import.meta.url, function AttachmentImages() {
-  let entries = [
-    { name: 'harbor.png', details: 'PNG · 820 KB', image: images.harbor },
-    { name: 'dusk.jpg', details: 'JPEG · 1.2 MB', image: images.dusk },
-    { name: 'missing.png', details: 'PNG · preview unavailable', image: { src: brokenImage, alt: '' } },
-  ]
-
-  return () => (
-    <div mix={stackStyles}>
-      <p mix={labelStyles}>Horizontal</p>
-      {entries.map(({ name, details, image }) => (
-        <Attachment key={name} mix={fullStyles}>
-          <AttachmentMedia variant="image">
-            <ImageIcon />
-            <AttachmentImage src={image.src} alt={image.alt} />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>{name}</AttachmentTitle>
-            <AttachmentDescription>{details}</AttachmentDescription>
-          </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label={`Remove ${name}`}>
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
-      ))}
-      <p mix={labelStyles}>Vertical</p>
-      <div mix={rowStyles}>
-        {entries.map(({ name, image }, index) => (
-          <Attachment key={name} orientation="vertical" state={index === 1 ? 'uploading' : 'done'}>
-            <AttachmentMedia variant="image">
-              <ImageIcon />
-              <AttachmentImage src={image.src} alt={image.alt} />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>{name}</AttachmentTitle>
-              {index === 1 ? <AttachmentDescription>Uploading</AttachmentDescription> : null}
-            </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label={`Remove ${name}`}>
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-        ))}
-      </div>
-    </div>
-  )
-})
 
 const choices = { harbor: images.harbor, meadow: images.meadow, broken: { src: brokenImage, alt: '' } }
 
@@ -482,153 +744,6 @@ export const AttachmentImagePicker = clientEntry(import.meta.url, function Attac
     )
   }
 })
-
-const groupFiles: FileEntry[] = [
-  { name: 'briefing-notes.pdf', details: 'PDF · 1.4 MB', icon: 'text' },
-  { name: 'harbor.png', details: 'PNG · 820 KB', icon: 'image', image: 'harbor' },
-  { name: 'pricing-model.csv', details: 'CSV · 32 KB', icon: 'sheet' },
-  { name: 'dusk.jpg', details: 'JPEG · 1.2 MB', icon: 'image', image: 'dusk' },
-  { name: 'api-client.ts', details: 'TypeScript · 9 KB', icon: 'code' },
-  { name: 'meadow.png', details: 'PNG · 560 KB', icon: 'image', image: 'meadow' },
-]
-
-/** A row that scrolls sideways and snaps to each attachment. Tab moves through their actions. */
-export const AttachmentScrollableGroup = clientEntry(
-  import.meta.url,
-  function AttachmentScrollableGroup(handle: Handle) {
-    let shown = groupFiles.map((file) => file.name)
-
-    return () => (
-      <AttachmentGroup role="group" aria-label="Attached files">
-        {groupFiles
-          .filter((file) => shown.includes(file.name))
-          .map((file) => (
-            <Attachment key={file.name} mix={cardStyles}>
-              <AttachmentMedia variant={file.image ? 'image' : 'icon'}>
-                <FileIcon icon={file.icon} />
-                {file.image ? <AttachmentImage src={images[file.image].src} alt="" /> : null}
-              </AttachmentMedia>
-              <AttachmentContent>
-                <AttachmentTitle>{file.name}</AttachmentTitle>
-                <AttachmentDescription>{file.details}</AttachmentDescription>
-              </AttachmentContent>
-              <AttachmentActions>
-                <AttachmentAction
-                  aria-label={`Remove ${file.name}`}
-                  mix={on('click', () => {
-                    shown = shown.filter((name) => name !== file.name)
-                    void handle.update()
-                  })}
-                >
-                  <XIcon />
-                </AttachmentAction>
-              </AttachmentActions>
-            </Attachment>
-          ))}
-      </AttachmentGroup>
-    )
-  },
-)
-
-/**
- * A link trigger opens the file, and a DialogTrigger with the trigger's look
- * opens a preview. The actions sit above the trigger, so each one is its own
- * control.
- */
-export const AttachmentTriggers = clientEntry(
-  import.meta.url,
-  function AttachmentTriggers(handle: Handle<{ href: string }>) {
-    let visible = true
-    let root: HTMLElement | undefined
-    let keep = keepRoot((element) => (root = element))
-
-    return () => {
-      let href = safeAttachmentUrl(handle.props.href)
-
-      return (
-        <div mix={[stackStyles, keep]}>
-          {visible ? (
-            <Attachment mix={fullStyles}>
-              <AttachmentMedia>
-                <FileTextIcon />
-              </AttachmentMedia>
-              <AttachmentContent>
-                <AttachmentTitle>contract-review.txt</AttachmentTitle>
-                <AttachmentDescription>Text · 2 KB</AttachmentDescription>
-              </AttachmentContent>
-              <AttachmentActions>
-                {href ? (
-                  <a
-                    href={href}
-                    download="contract-review.txt"
-                    aria-label="Download contract-review.txt"
-                    mix={buttonVariants({ variant: 'ghost', size: 'icon-xs' })}
-                  >
-                    <DownloadIcon />
-                  </a>
-                ) : null}
-                <AttachmentAction
-                  aria-label="Remove contract-review.txt"
-                  data-action="remove"
-                  mix={on('click', () => {
-                    visible = false
-                    void focusAfterUpdate(handle, () => root, '[data-action="restore"]')
-                  })}
-                >
-                  <XIcon />
-                </AttachmentAction>
-              </AttachmentActions>
-              {href ? <a href={href} aria-label="Open contract-review.txt" mix={attachmentTriggerVariants()} /> : null}
-            </Attachment>
-          ) : (
-            <Button
-              variant="outline"
-              data-action="restore"
-              mix={on('click', () => {
-                visible = true
-                void focusAfterUpdate(handle, () => root, '[data-action="remove"]')
-              })}
-            >
-              Restore attachment
-            </Button>
-          )}
-          <Dialog>
-            <Attachment mix={fullStyles}>
-              <AttachmentMedia>
-                <FileTextIcon />
-              </AttachmentMedia>
-              <AttachmentContent>
-                <AttachmentTitle>research-summary.pdf</AttachmentTitle>
-                <AttachmentDescription>Open the preview dialog</AttachmentDescription>
-              </AttachmentContent>
-              <AttachmentActions>
-                <AttachmentAction aria-label="Remove research-summary.pdf">
-                  <XIcon />
-                </AttachmentAction>
-              </AttachmentActions>
-              <DialogTrigger
-                data-slot="attachment-trigger"
-                aria-label="Preview research-summary.pdf"
-                mix={attachmentTriggerVariants()}
-              />
-            </Attachment>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>research-summary.pdf</DialogTitle>
-                <DialogDescription>
-                  A made-up summary. Attachment triggers can open dialogs while their actions stay reachable.
-                </DialogDescription>
-              </DialogHeader>
-              <DialogFooter>
-                <DialogClose mix={buttonVariants({ variant: 'outline' })}>Done</DialogClose>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-        </div>
-      )
-    }
-  },
-)
 
 /**
  * Names, details and URLs that come from users are data. The text renders
