@@ -1,4 +1,5 @@
 import * as examples from '../../../../../registry/examples/message-scroller-example.tsx'
+import { Toaster } from '../../../../../registry/ui/sonner.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { Code, List, P } from '../../ui.tsx'
 
@@ -47,12 +48,8 @@ import {
       </P>
     </>
   ),
-  examples: {
-    // Base UI's order, for the demos it shows too.
-    order: ['MessageScrollerOpeningPosition', 'MessageScrollerLoadHistory', 'MessageScrollerCommands'],
-    fill: true,
-    module: examples,
-  },
+  examples: { fill: true, module: examples },
+  extras: () => <Toaster position="top-center" />,
   keyboard: [
     ['Tab', 'Reaches the viewport, a labelled region with a focus ring, and the jump button when it shows.'],
     ['Arrow keys, Page Up, Page Down, Home, End', 'Scroll the focused viewport natively, and pause following.'],

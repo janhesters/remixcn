@@ -146,6 +146,7 @@ Upstream: `apps/v4/registry/bases/base/ui/message-scroller.tsx`, its example and
 | `spacerClassName` | `spacerMix` |
 | Smooth scrolling regardless of motion settings | Smooth turns instant for reduced motion |
 | The virtualization recipe with TanStack Virtual | Not ported: it needs React. The viewport is a plain scroll element, so a virtualizer can own its rows |
+| The page's eleven demos: the new chat, anchoring turns, group chat, keeping context visible, following the live edge, opening saved threads, loading earlier messages, animating new messages, jumping to messages, tracking the reader's position and reading scroll state, built on the AI SDK's `useChat`, a scripted transport, `MessageAnimated` with motion presets, and lucide's icons | The same demos in the page's order, with their text and controls (#254). A scripted chat with timers stands in for `useChat`, and a row with CSS keyframes on the motion tokens for `MessageAnimated`, so reduced motion shows a sent message at once. Each viewport has a label, the icon-only buttons have names, and the outline of the reader's position sits inside the card's edge below 40rem, so a phone doesn't scroll sideways. The Rhea style and blue theme of upstream's previews aren't ported: the examples use the RemixCN theme. A right-to-left version follows them |
 
 ## Accessibility checks
 
