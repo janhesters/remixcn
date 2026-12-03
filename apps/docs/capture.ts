@@ -9,7 +9,8 @@
 // form and a copy, the Dialog page without JavaScript, where its lead shows
 // its heading, a lead preview with its source open, the Dialog lead open, an
 // example with View Code closed and the outline marking it, the components
-// page, the introduction at 320px with text
+// index on a wide and a narrow screen in both themes and with a name focused
+// from the keyboard, the introduction at 320px with text
 // at 200%, and the narrow page and an example without JavaScript, then the
 // introduction, installation and Dialog pages on a wide and a narrow screen
 // in both themes, Dialog scrolled halfway with the header still on top, and
@@ -71,6 +72,7 @@ interface Shot {
 
 const button = href('docs/components/button/')
 const select = href('docs/components/select/')
+const components = href('docs/components/')
 const dialog = href('docs/components/dialog/')
 const accordion = href('docs/components/accordion/')
 const dataTable = href('docs/components/data-table/')
@@ -630,7 +632,21 @@ const shots: Shot[] = [
       await page.mouse.move(0, 0)
     },
   },
-  { name: 'components-desktop-dark', path: href('docs/components/'), width: desktop, colorScheme: 'dark' },
+  { name: 'components-desktop-light', path: components, width: desktop, colorScheme: 'light', fullPage: true },
+  { name: 'components-desktop-dark', path: components, width: desktop, colorScheme: 'dark' },
+  { name: 'components-narrow-light', path: components, width: narrow, colorScheme: 'light', fullPage: true },
+  { name: 'components-narrow-dark', path: components, width: narrow, colorScheme: 'dark' },
+  {
+    name: 'components-focus-narrow-dark',
+    path: components,
+    width: narrow,
+    colorScheme: 'dark',
+    async prepare(page) {
+      let names = page.getByRole('region', { name: 'Components', exact: true }).getByRole('link')
+      await names.first().focus()
+      for (let step = 0; step < 4; step++) await page.keyboard.press('Tab')
+    },
+  },
   {
     name: 'introduction-320-text-200-light',
     path: href('docs/'),
