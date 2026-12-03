@@ -268,7 +268,7 @@ describe('the Markdown files', () => {
       assert.ok((await fences('docs/mcp/')).some((fence) => /^json title="stdin, MCP [\d-]+"\n\{"jsonrpc"/.test(fence)))
       assert.ok(
         (await fences('blocks/sidebar/')).some((fence) =>
-          fence.startsWith('bash title="Install"\nnpx shadcn@latest add @remixcn/sidebar-'),
+          fence.startsWith('bash\nnpx shadcn@latest add @remixcn/sidebar-'),
         ),
       )
       assert.ok((await fences('docs/registry/examples/')).some((fence) => fence.startsWith('js title="serve.mjs"\n')))

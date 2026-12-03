@@ -4,8 +4,9 @@
 // skip links, the chrome, the page with its title's actions, Copy Page and the
 // links to the previous and next pages, its table of contents and the
 // credits.
-// A landing page, such as the home page, lays out its own content across the
-// whole width instead, without the docs sidebar.
+// A landing page, such as the home page, and a page of the Blocks gallery lay
+// out their own content across the whole width instead, without the docs
+// sidebar.
 import { css, unsafeHTML } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
@@ -206,8 +207,8 @@ interface LayoutProps {
   copy?: CopyPageProps
   /** Leaves the heading, the summary and the table of contents to the page's content. */
   landing?: boolean
-  /** Gives the content the whole width, without the table of contents. */
-  wide?: boolean
+  /** A page of the Blocks gallery: an article that lays itself out across the whole width, without the sidebar or the title's actions. */
+  gallery?: boolean
   /** An app, such as the Create editor, that lays out the whole page below the header itself. */
   app?: boolean
   children?: RemixNode
@@ -224,10 +225,11 @@ function Layout(handle: Handle<LayoutProps>) {
       neighbors = {},
       copy,
       landing = false,
-      wide = false,
+      gallery = false,
       app = false,
       children,
     } = handle.props
+    let full = landing || gallery
     let paged = neighbors.previous !== undefined || neighbors.next !== undefined
     let actions =
       copy || paged ? (
@@ -241,13 +243,9 @@ function Layout(handle: Handle<LayoutProps>) {
       <>
         <div data-docs-skip-links="">
           <a href="#main-content">Skip to content</a>
-          {landing ? null : <a href="#docs-navigation">Skip to navigation</a>}
+          {full ? null : <a href="#docs-navigation">Skip to navigation</a>}
         </div>
-        <div
-          data-docs-layout=""
-          data-docs-layout-landing={landing ? '' : undefined}
-          data-docs-app={app ? '' : undefined}
-        >
+        <div data-docs-layout="" data-docs-layout-landing={full ? '' : undefined} data-docs-app={app ? '' : undefined}>
           <DocsChrome
             current={current}
             navigation={navigation}
@@ -255,7 +253,7 @@ function Layout(handle: Handle<LayoutProps>) {
             search={searchEntries}
             searchIndex={searchIndexUrl}
             repository={repository}
-            sidebar={!landing}
+            sidebar={!full}
           />
           <div data-docs-body="">
             <main id="main-content" tabIndex={-1} data-docs-main="">
@@ -263,10 +261,14 @@ function Layout(handle: Handle<LayoutProps>) {
                 children
               ) : landing ? (
                 <div data-docs-landing="">{children}</div>
+              ) : gallery ? (
+                <div data-docs-page="" data-docs-gallery="">
+                  {children}
+                </div>
               ) : (
-                <div data-docs-page="" data-docs-wide={wide ? '' : undefined}>
+                <div data-docs-page="">
                   <PageHeader crumbs={crumbs} title={title} summary={summary} actions={actions} />
-                  {wide ? null : <TableOfContents sections={sections} />}
+                  <TableOfContents sections={sections} />
                   <div data-docs-content="">{children}</div>
                   {paged ? <FooterPager {...neighbors} /> : null}
                 </div>
@@ -297,7 +299,7 @@ export function DocsDocument(handle: Handle<{ page: DocsPage; assets: SiteAssets
           neighbors={page.landing ? undefined : neighborsFor(href(page.path))}
           copy={page.landing ? undefined : { markdown: markdownHref(page.path), url: canonicalUrl(page.path) }}
           landing={page.landing}
-          wide={page.wide}
+          gallery={page.gallery}
         >
           <Content />
         </Layout>

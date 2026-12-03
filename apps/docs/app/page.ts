@@ -32,10 +32,12 @@ export interface DocsPage {
    */
   landing?: boolean
   /**
-   * A page whose content takes the whole width, such as a page of block
-   * previews: no table of contents, and no reading column.
+   * A page of the Blocks gallery: its content lays out its own hero and the
+   * whole width, without the docs sidebar, Copy Page or the links to the
+   * previous and next pages, as shadcn/ui's Blocks pages do. It still reads
+   * as an article, with its Markdown file and its sections in the search.
    */
-  wide?: boolean
+  gallery?: boolean
   /** For a component page: its catalog entry, and the examples it shows from its example file. */
   reference?: {
     name: string

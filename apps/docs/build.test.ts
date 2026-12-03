@@ -7,7 +7,7 @@ import { beforeAll, describe, it } from 'remix/test'
 
 import { text } from '../../test/html.ts'
 import { siteBuild } from '../../test/site-run.ts'
-import { allBlocks, blockCategories } from './app/blocks.ts'
+import { allBlocks, blockCategories, featuredBlocks } from './app/blocks.ts'
 import { rasterIcons } from './app/brand.ts'
 import { isSitemapDate } from './app/catalog.ts'
 import { createCanvases } from './app/create.tsx'
@@ -542,7 +542,7 @@ describe('the site build', () => {
         ([, link, rel, content]) => [rel, link, text(content!)],
       )
     let listed = new Set(navigation.flatMap((group) => group.items.map((item) => item.href)))
-    for (let page of pages.filter((page) => !page.landing)) {
+    for (let page of pages.filter((page) => !page.landing && !page.gallery)) {
       let html = read(staticFilePath(href(page.path), basePath))
       let { previous, next } = neighborsFor(href(page.path))
       let expected = [
@@ -559,6 +559,12 @@ describe('the site build', () => {
       // A page outside the sidebar, such as Blocks or the MCP guide, reads on its own.
       assert.equal(expected.length > 0, listed.has(href(page.path)), href(page.path))
       for (let [, link] of expected) assert.ok(link!.startsWith(basePath) && exists(link!), `${link} is a page`)
+    }
+    // A Blocks gallery page lays out its own hero, as shadcn's do, and still has its Markdown file.
+    for (let page of pages.filter((page) => page.gallery)) {
+      let html = read(staticFilePath(href(page.path), basePath))
+      assert.doesNotMatch(html, /data-docs-title-actions|Previous and next pages/, href(page.path))
+      assert.ok(exists(markdownHref(page.path)), `${markdownHref(page.path)} is a file`)
     }
     let rels = (file: string) => links(read(file)).map(([rel]) => rel)
     assert.deepEqual(rels('docs/index.html'), ['next', 'next'])
@@ -655,7 +661,7 @@ describe('the site build', () => {
     assert.match(sample, /data-create-sample=""/)
   })
 
-  it('frames every block on its category page, with its add command and the source of each of its files', () => {
+  it('frames every block on its gallery page, with its add command and the source of each of its files', () => {
     for (let category of blockCategories) {
       let html = read(staticFilePath(href(category.path), basePath))
       let shown = html.replace(/<[^>]*>/g, '')
@@ -666,12 +672,12 @@ describe('the site build', () => {
       }
     }
     let opening = read(staticFilePath(href('blocks/'), basePath))
-    let featured = allBlocks.find((block) => block.name === 'dashboard-01')!
-    assert.ok(
-      opening.includes(`<iframe src="${featured.preview}"`),
-      'blocks/ opens on the featured Dashboard collection',
+    let framed = [...opening.matchAll(/<iframe src="([^"]+)"/g)].map((match) => match[1])
+    assert.deepEqual(
+      framed,
+      featuredBlocks.map((block) => block.preview),
+      "blocks/ frames the featured blocks, in shadcn's order",
     )
-    assert.ok(!opening.includes(`<iframe src="${allBlocks[0]!.preview}"`), 'blocks/ shows only the featured collection')
   })
 
   it('links each component page to its source, its registry payload and the upstream it adapts', () => {
