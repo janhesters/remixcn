@@ -27,7 +27,8 @@ import { DatePickerBasic, DatePickerInput } from '#remixcn/components/date-picke
       </P>
     </>
   ),
-  examples: { module: examples },
+  // shadcn's Input example starts on June 1, 2025.
+  examples: { module: examples, props: { DatePickerInput: { defaultValue: '2025-06-01' } } },
   keyboard: [
     ['Enter, Space on the trigger', 'Opens the calendar with focus on the picked day, else today.'],
     ['Arrow Down in the text field', 'Opens the calendar on the typed day.'],

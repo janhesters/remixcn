@@ -36,7 +36,7 @@ Field
 | Export | What it is | Props |
 | --- | --- | --- |
 | `DatePickerDemo` | shadcn's demo: an outline button with a chevron, and a calendar that stays open | `today`, `locale`, `name` |
-| `DatePickerBasic` | A labelled field whose trigger shows a calendar icon and the day | `today`, `locale`, `name` |
+| `DatePickerBasic` | A labelled field whose trigger shows the day | `today`, `locale`, `name` |
 | `DatePickerRange` | A range across two months, written the way the locale writes ranges, such as "Jan 20 – Feb 9, 2026" | `today`, `locale`, `name` |
 | `DatePickerDateOfBirth` | Month and year dropdowns, no day after today, and a popover that closes once a day is picked | `today`, `locale`, `name` |
 | `DatePickerInput` | A text field for `YYYY-MM-DD` with a calendar button and a clear button | `today`, `locale`, `name`, `defaultValue`, `required`, `label` |
@@ -45,7 +45,7 @@ Field
 
 ## Behavior
 
-- **Trigger.** It names itself from its label and the day it shows: `aria-labelledby` lists the label and the trigger, so a screen reader hears "Date, October 30, 2026". An empty one shows "Pick a date" in muted text.
+- **Trigger.** It names itself from its label and the day it shows: `aria-labelledby` lists the label and the trigger, so a screen reader hears "Date, October 30, 2026". An empty Demo or right-to-left trigger shows "Pick a date" in muted text, as shadcn's do.
 - **Focus.** When the popover opens, focus moves to the picked day, else today, else the first available day, through `initialFocus={() => getCalendarFocusTarget(content)}`. The calendar's keys work as in [calendar.md](calendar.md). Escape and a press elsewhere close it, with focus back on the trigger. The date of birth, time, and text field pickers close once a day is picked.
 - **Typed days.** `DatePickerInput` takes `YYYY-MM-DD` only. `03/04/2026` means March 4 in the United States and April 3 in most of Europe, so it is refused, not guessed. A typed day that doesn't exist, such as `2026-02-30`, is refused too: once you leave the field, it gets `aria-invalid="true"`, an error message linked by `aria-describedby`, and a custom validity that blocks the submit. While the text is a real day, the description repeats it in words, such as "Monday, June 1, 2026", and the calendar shows its month.
 - **Arrow Down** in the text field opens the calendar. Picking a day writes it into the field and returns focus there. Clear empties the field and keeps focus in it.
@@ -64,13 +64,13 @@ Field
 | `lucide-react` icons | `CalendarIcon`, `ChevronDownIcon`, `XIcon` from `icons.tsx` | Drawn for RemixCN |
 | `useState` and `onOpenChange` | Component state, `open`, and `popoverOpenChangeType` | |
 | `date-picker-demo` | `DatePickerDemo` | |
-| `date-picker-basic` | `DatePickerBasic` | Adds a calendar icon, as calendar-example's Date Picker Simple does |
+| `date-picker-basic` | `DatePickerBasic` | |
 | `date-picker-range` | `DatePickerRange` | |
 | `date-picker-dob` | `DatePickerDateOfBirth` | Adds `max={today}` |
 | `date-picker-input` | `DatePickerInput` | Takes `YYYY-MM-DD` instead of `new Date(text)`, which guesses; adds validation, a description in words, and a clear button |
 | `date-picker-time` | `DatePickerTime` | |
 | `date-picker-rtl` | `DatePickerRtl` | Arabic and Hebrew through `Intl` |
-| `date-picker-natural-language` (`chrono-node`) | Not ported | It needs a parsing library, and it guesses; the brief asks for ISO entry |
+| `date-picker-natural-language` (`chrono-node`) | Not ported | It needs a parsing library, and typed days are `YYYY-MM-DD` only (AGENTS.md, Dates). #243 asks whether a small English reader that refuses numeric dates may ship |
 | calendar-example's Date Picker with Dropdowns, with Range | `DatePickerDateOfBirth`, `DatePickerRange` | |
 
 ## Accessibility checks
