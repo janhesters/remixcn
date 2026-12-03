@@ -1,0 +1,1426 @@
+{
+ "component": "avatar",
+ "inputs": {
+  "capturedAt": "2026-12-03T02:38:01.813Z",
+  "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+  "urls": {
+   "shadcn": "https://ui.shadcn.com/docs/components/base/avatar",
+   "remixcn": "http://localhost:4795/docs/components/avatar/"
+  },
+  "remixcnBuild": "28d30126"
+ },
+ "cases": [
+  {
+   "id": "dropdown",
+   "title": "Dropdown",
+   "kind": "menu",
+   "shadcnHeading": "dropdown",
+   "remixcnExample": "AvatarDropdown"
+  }
+ ],
+ "results": {
+  "dropdown": {
+   "desktop-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 113ms gap"
+       ],
+       "samples": 45,
+       "maxGap": 113,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 163,
+         "endedAt": 250,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 184,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 250,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 163,
+       "goneAt": null,
+       "changedUntil": 251,
+       "first": {
+        "t": 163,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 360,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.58,
+        0.8,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "ProfileBillingSettingsLog out",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(100 0 0)",
+       "color": "lab(0 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Profile",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "Billing",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "Settings",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "Log out",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(48.4493 77.4328 61.5452)"
+        }
+       ],
+       "width": 128,
+       "height": 129,
+       "gapBelow": 4.3,
+       "gapAbove": -165.3,
+       "startOffset": 0,
+       "endOffset": 96,
+       "expanded": "true",
+       "focus": "div[menu] \"ProfileBillingSettingsLog out\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Profile\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 39,
+       "maxGap": 33,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 87,
+         "endedAt": 173,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 87,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 87,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 87,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 100,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 87,
+       "goneAt": 201,
+       "changedUntil": 201,
+       "first": {
+        "t": 87,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 307,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.43,
+        0.2,
+        0.08,
+        0.02,
+        0
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Profile\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 47,
+       "maxGap": 20,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 44,
+         "endedAt": 159,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 44,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 45,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 159,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 45,
+       "goneAt": null,
+       "changedUntil": 143,
+       "first": {
+        "t": 45,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 264,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "ProfileBillingSettingsLog out",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(1 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Profile",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "Billing",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "Settings",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "Log out",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.56 0.245 27.325)"
+        }
+       ],
+       "width": 128,
+       "height": 131,
+       "gapBelow": 4,
+       "gapAbove": -171,
+       "startOffset": 0,
+       "endOffset": 92,
+       "expanded": "true",
+       "focus": "div[menu] \"ProfileBillingSettingsLog out\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Profile\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 22,
+       "maxGap": 9,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 14,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 122,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Profile\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"\""
+      }
+     }
+    }
+   },
+   "desktop-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 109ms gap"
+       ],
+       "samples": 44,
+       "maxGap": 109,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 150,
+         "endedAt": 240,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 157,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 240,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 149,
+       "goneAt": null,
+       "changedUntil": 240,
+       "first": {
+        "t": 149,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 344,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.22,
+        0.58,
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "ProfileBillingSettingsLog out",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(7.78201 -0.0000149012 0)",
+       "color": "lab(98.26 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Profile",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "Billing",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "Settings",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "Log out",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(63.7053 60.745 31.3109)"
+        }
+       ],
+       "width": 128,
+       "height": 129,
+       "gapBelow": 4.3,
+       "gapAbove": -165.3,
+       "startOffset": 0,
+       "endOffset": 96,
+       "expanded": "true",
+       "focus": "div[menu] \"ProfileBillingSettingsLog out\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Profile\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 37,
+       "maxGap": 42,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 91,
+         "endedAt": 175,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 91,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 92,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 92,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 105,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 92,
+       "goneAt": 210,
+       "changedUntil": 210,
+       "first": {
+        "t": 92,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 312,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.42,
+        0.2,
+        0.08,
+        0.02,
+        0
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Profile\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 46,
+       "maxGap": 23,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 46,
+         "endedAt": 155,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 46,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 46,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 155,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 47,
+       "goneAt": null,
+       "changedUntil": 139,
+       "first": {
+        "t": 47,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 257,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "ProfileBillingSettingsLog out",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(0.205 0 0)",
+       "color": "oklch(0.985 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Profile",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "Billing",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "Settings",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "Log out",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.704 0.191 22.216)"
+        }
+       ],
+       "width": 128,
+       "height": 131,
+       "gapBelow": 4,
+       "gapAbove": -171,
+       "startOffset": 0,
+       "endOffset": 92,
+       "expanded": "true",
+       "focus": "div[menu] \"ProfileBillingSettingsLog out\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Profile\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 19,
+       "maxGap": 15,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 11,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 112,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Profile\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"\""
+      }
+     }
+    }
+   },
+   "mobile-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 86ms gap"
+       ],
+       "samples": 48,
+       "maxGap": 86,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 127,
+         "endedAt": 240,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 140,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 240,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 126,
+       "goneAt": null,
+       "changedUntil": 241,
+       "first": {
+        "t": 126,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 344,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.22,
+        0.58,
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "ProfileBillingSettingsLog out",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(100 0 0)",
+       "color": "lab(0 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Profile",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "Billing",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "Settings",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "Log out",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(48.4493 77.4328 61.5452)"
+        }
+       ],
+       "width": 128,
+       "height": 129,
+       "gapBelow": 4.3,
+       "gapAbove": -165.2,
+       "startOffset": 0,
+       "endOffset": 96,
+       "expanded": "true",
+       "focus": "div[menu] \"ProfileBillingSettingsLog out\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Profile\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 37,
+       "maxGap": 23,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 50,
+         "endedAt": 125,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 50,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 50,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 50,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 52,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 50,
+       "goneAt": 143,
+       "changedUntil": 143,
+       "first": {
+        "t": 50,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 242,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.78,
+        0.42,
+        0.2,
+        0.08,
+        0.02
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Profile\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 47,
+       "maxGap": 19,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 59,
+         "endedAt": 154,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 58,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 59,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 154,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 59,
+       "goneAt": null,
+       "changedUntil": 155,
+       "first": {
+        "t": 59,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 256,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "ProfileBillingSettingsLog out",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(1 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Profile",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "Billing",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "Settings",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "Log out",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.56 0.245 27.325)"
+        }
+       ],
+       "width": 128,
+       "height": 131,
+       "gapBelow": 4,
+       "gapAbove": -171,
+       "startOffset": 0,
+       "endOffset": 92,
+       "expanded": "true",
+       "focus": "div[menu] \"ProfileBillingSettingsLog out\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Profile\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 19,
+       "maxGap": 14,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 11,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 112,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Profile\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"\""
+      }
+     }
+    }
+   },
+   "mobile-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 141ms gap"
+       ],
+       "samples": 44,
+       "maxGap": 141,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 185,
+         "endedAt": 277,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 196,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 277,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 185,
+       "goneAt": null,
+       "changedUntil": 277,
+       "first": {
+        "t": 185,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 377,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.22,
+        0.58,
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "ProfileBillingSettingsLog out",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(7.78201 -0.0000149012 0)",
+       "color": "lab(98.26 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Profile",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "Billing",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "Settings",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "Log out",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(63.7053 60.745 31.3109)"
+        }
+       ],
+       "width": 128,
+       "height": 129,
+       "gapBelow": 4.3,
+       "gapAbove": -165.2,
+       "startOffset": 0,
+       "endOffset": 96,
+       "expanded": "true",
+       "focus": "div[menu] \"ProfileBillingSettingsLog out\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Profile\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 38,
+       "maxGap": 35,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 69,
+         "endedAt": 141,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 69,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 69,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 69,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 72,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 69,
+       "goneAt": 171,
+       "changedUntil": 171,
+       "first": {
+        "t": 69,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 275,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.78,
+        0.42,
+        0.2,
+        0.07,
+        0.02
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Profile\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 47,
+       "maxGap": 17,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 42,
+         "endedAt": 159,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 42,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 42,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 159,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 42,
+       "goneAt": null,
+       "changedUntil": 142,
+       "first": {
+        "t": 42,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 258,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "ProfileBillingSettingsLog out",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(0.205 0 0)",
+       "color": "oklch(0.985 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Profile",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "Billing",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "Settings",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "Log out",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.704 0.191 22.216)"
+        }
+       ],
+       "width": 128,
+       "height": 131,
+       "gapBelow": 4,
+       "gapAbove": -171,
+       "startOffset": 0,
+       "endOffset": 92,
+       "expanded": "true",
+       "focus": "div[menu] \"ProfileBillingSettingsLog out\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Profile\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 20,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 10,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 109,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Profile\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"\""
+      }
+     }
+    }
+   }
+  }
+ },
+ "pairs": {
+  "dropdown-desktop-light": "pairs/dropdown-desktop-light-popup.webp",
+  "dropdown-desktop-dark": "pairs/dropdown-desktop-dark-popup.webp",
+  "dropdown-mobile-light": "pairs/dropdown-mobile-light-popup.webp",
+  "dropdown-mobile-dark": "pairs/dropdown-mobile-dark-popup.webp"
+ }
+}

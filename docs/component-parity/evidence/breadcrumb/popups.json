@@ -1,0 +1,4255 @@
+{
+ "component": "breadcrumb",
+ "inputs": {
+  "capturedAt": "2026-12-03T02:39:54.173Z",
+  "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+  "urls": {
+   "shadcn": "https://ui.shadcn.com/docs/components/base/breadcrumb",
+   "remixcn": "http://localhost:4795/docs/components/breadcrumb/"
+  },
+  "remixcnBuild": "28d30126"
+ },
+ "cases": [
+  {
+   "id": "lead",
+   "title": "Lead preview",
+   "kind": "menu"
+  },
+  {
+   "id": "dropdown",
+   "title": "Dropdown",
+   "kind": "menu",
+   "shadcnHeading": "dropdown",
+   "remixcnExample": "BreadcrumbDropdown"
+  },
+  {
+   "id": "rtl",
+   "title": "RTL",
+   "kind": "menu",
+   "shadcnHeading": "rtl",
+   "remixcnExample": "BreadcrumbRtl"
+  },
+  {
+   "id": "collapsed",
+   "title": "Collapsed",
+   "kind": "reveal",
+   "shadcnHeading": "collapsed",
+   "remixcnExample": "BreadcrumbCollapsed"
+  }
+ ],
+ "results": {
+  "lead": {
+   "desktop-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "MoreToggle menu",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 119ms gap"
+       ],
+       "samples": 45,
+       "maxGap": 119,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 159,
+         "endedAt": 256,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 173,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 256,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 159,
+       "goneAt": null,
+       "changedUntil": 257,
+       "first": {
+        "t": 159,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 360,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.22,
+        0.58,
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(100 0 0)",
+       "color": "lab(0 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 4,
+       "gapAbove": -124,
+       "startOffset": 0.5,
+       "endOffset": 100.5,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 35,
+       "maxGap": 37,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 113,
+         "endedAt": 187,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 113,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 113,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 113,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 128,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 113,
+       "goneAt": 222,
+       "changedUntil": 222,
+       "first": {
+        "t": 113,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 328,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.2,
+        0.08,
+        0.02,
+        0
+       ]
+      },
+      "escape": {
+       "focus": "button[button] \"MoreToggle menu\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[button] \"MoreToggle menu\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Toggle menu",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 44,
+       "maxGap": 17,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 41,
+         "endedAt": 141,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 41,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 41,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 141,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 41,
+       "goneAt": null,
+       "changedUntil": 141,
+       "first": {
+        "t": 41,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 241,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(1 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -130,
+       "startOffset": 0,
+       "endOffset": 96,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 19,
+       "maxGap": 9,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 12,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 104,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Toggle menu\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Toggle menu\""
+      }
+     }
+    }
+   },
+   "desktop-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "MoreToggle menu",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 82ms gap"
+       ],
+       "samples": 43,
+       "maxGap": 82,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 127,
+         "endedAt": 211,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 130,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 211,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 127,
+       "goneAt": null,
+       "changedUntil": 212,
+       "first": {
+        "t": 127,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 312,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.22,
+        0.58,
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(7.78201 -0.0000149012 0)",
+       "color": "lab(98.26 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 4,
+       "gapAbove": -124,
+       "startOffset": 0.5,
+       "endOffset": 100.5,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 39,
+       "maxGap": 26,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 71,
+         "endedAt": 161,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 71,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 71,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 71,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 82,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 71,
+       "goneAt": 186,
+       "changedUntil": 186,
+       "first": {
+        "t": 71,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 288,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.42,
+        0.2,
+        0.08,
+        0.02,
+        0
+       ]
+      },
+      "escape": {
+       "focus": "button[button] \"MoreToggle menu\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[button] \"MoreToggle menu\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Toggle menu",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 48,
+       "maxGap": 16,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 41,
+         "endedAt": 156,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 41,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 41,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 156,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 41,
+       "goneAt": null,
+       "changedUntil": 140,
+       "first": {
+        "t": 41,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 265,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(0.205 0 0)",
+       "color": "oklch(0.985 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -130,
+       "startOffset": 0,
+       "endOffset": 96,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 20,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 12,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 111,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Toggle menu\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Toggle menu\""
+      }
+     }
+    }
+   },
+   "mobile-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "MoreToggle menu",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 62ms gap"
+       ],
+       "samples": 43,
+       "maxGap": 62,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 108,
+         "endedAt": 194,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 111,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 194,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 107,
+       "goneAt": null,
+       "changedUntil": 195,
+       "first": {
+        "t": 107,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 296,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.22,
+        0.58,
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(100 0 0)",
+       "color": "lab(0 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 3.6,
+       "gapAbove": -123.6,
+       "startOffset": 0.5,
+       "endOffset": 100.5,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 38,
+       "maxGap": 24,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 59,
+         "endedAt": 142,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 59,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 59,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 59,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 61,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 59,
+       "goneAt": 160,
+       "changedUntil": 160,
+       "first": {
+        "t": 59,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 258,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.42,
+        0.2,
+        0.08,
+        0.02,
+        0
+       ]
+      },
+      "escape": {
+       "focus": "button[button] \"MoreToggle menu\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[button] \"MoreToggle menu\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Toggle menu",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 49,
+       "maxGap": 19,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 51,
+         "endedAt": 164,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 51,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 51,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 164,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 51,
+       "goneAt": null,
+       "changedUntil": 148,
+       "first": {
+        "t": 51,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 264,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(1 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -130,
+       "startOffset": 0,
+       "endOffset": 96,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 20,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 12,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 110,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Toggle menu\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Toggle menu\""
+      }
+     }
+    }
+   },
+   "mobile-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "MoreToggle menu",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 130ms gap"
+       ],
+       "samples": 50,
+       "maxGap": 130,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 196,
+         "endedAt": 292,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 209,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 292,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 196,
+       "goneAt": null,
+       "changedUntil": 293,
+       "first": {
+        "t": 196,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 400,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.22,
+        0.58,
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(7.78201 -0.0000149012 0)",
+       "color": "lab(98.26 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 3.6,
+       "gapAbove": -123.6,
+       "startOffset": 0.5,
+       "endOffset": 100.5,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 38,
+       "maxGap": 31,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 55,
+         "endedAt": 136,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 55,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 55,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 55,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 57,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 55,
+       "goneAt": 159,
+       "changedUntil": 159,
+       "first": {
+        "t": 55,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 264,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.78,
+        0.42,
+        0.2,
+        0.08,
+        0.02
+       ]
+      },
+      "escape": {
+       "focus": "button[button] \"MoreToggle menu\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[button] \"MoreToggle menu\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Toggle menu",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 47,
+       "maxGap": 16,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 39,
+         "endedAt": 155,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 39,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 39,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 155,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 40,
+       "goneAt": null,
+       "changedUntil": 139,
+       "first": {
+        "t": 40,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 256,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(0.205 0 0)",
+       "color": "oklch(0.985 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -130,
+       "startOffset": 0,
+       "endOffset": 96,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 19,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 11,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 104,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Toggle menu\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Toggle menu\""
+      }
+     }
+    }
+   }
+  },
+  "dropdown": {
+   "desktop-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Components",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 100ms gap"
+       ],
+       "samples": 28,
+       "maxGap": 100,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 141,
+         "endedAt": 141,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 141,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 142,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 140,
+       "goneAt": null,
+       "changedUntil": 142,
+       "first": {
+        "t": 140,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 248,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(100 0 0)",
+       "color": "lab(0 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 3.9,
+       "gapAbove": -115.9,
+       "startOffset": 0.5,
+       "endOffset": 27.5,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 33,
+       "maxGap": 37,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 85,
+         "endedAt": 143,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 85,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 85,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 85,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 97,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 85,
+       "goneAt": 173,
+       "changedUntil": 173,
+       "first": {
+        "t": 85,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 276,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.2,
+        0.08,
+        0.02
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Components",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 45,
+       "maxGap": 17,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 45,
+         "endedAt": 145,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 45,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 45,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 145,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 45,
+       "goneAt": null,
+       "changedUntil": 145,
+       "first": {
+        "t": 45,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 248,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(1 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -118,
+       "startOffset": 0,
+       "endOffset": 30.6,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 19,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 11,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 104,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\""
+      }
+     }
+    }
+   },
+   "desktop-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Components",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 79ms gap"
+       ],
+       "samples": 32,
+       "maxGap": 79,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 122,
+         "endedAt": 143,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 121,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 143,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 122,
+       "goneAt": null,
+       "changedUntil": 144,
+       "first": {
+        "t": 122,
+        "opacity": 0.923963,
+        "transform": "matrix3d(0.996198, 0, 0, 0, 0, 0.996198, 0, 0, 0, 0, 0.996198, 0, 0, -0.608292, 0, 1)"
+       },
+       "last": {
+        "t": 248,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(7.78201 -0.0000149012 0)",
+       "color": "lab(98.26 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 3.9,
+       "gapAbove": -115.9,
+       "startOffset": 0.5,
+       "endOffset": 27.5,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 36,
+       "maxGap": 31,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 112,
+         "endedAt": 191,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 112,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 113,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 113,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 124,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 113,
+       "goneAt": 215,
+       "changedUntil": 215,
+       "first": {
+        "t": 113,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 312,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.42,
+        0.2,
+        0.08,
+        0.02,
+        0
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Components",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 48,
+       "maxGap": 17,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 43,
+         "endedAt": 160,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 43,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 43,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 160,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 43,
+       "goneAt": null,
+       "changedUntil": 144,
+       "first": {
+        "t": 43,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 264,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(0.205 0 0)",
+       "color": "oklch(0.985 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -118,
+       "startOffset": 0,
+       "endOffset": 30.6,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 19,
+       "maxGap": 14,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 11,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 112,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\""
+      }
+     }
+    }
+   },
+   "mobile-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Components",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 64ms gap"
+       ],
+       "samples": 34,
+       "maxGap": 64,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 103,
+         "endedAt": 141,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 102,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 141,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 103,
+       "goneAt": null,
+       "changedUntil": 141,
+       "first": {
+        "t": 103,
+        "opacity": 0.802403,
+        "transform": "matrix3d(0.99012, 0, 0, 0, 0, 0.99012, 0, 0, 0, 0, 0.99012, 0, 0, -1.58077, 0, 1)"
+       },
+       "last": {
+        "t": 240,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(100 0 0)",
+       "color": "lab(0 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 4.2,
+       "gapAbove": -116.2,
+       "startOffset": 0,
+       "endOffset": 27,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 38,
+       "maxGap": 27,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 50,
+         "endedAt": 127,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 50,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 50,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 50,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 52,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 50,
+       "goneAt": 147,
+       "changedUntil": 147,
+       "first": {
+        "t": 50,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 248,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.78,
+        0.42,
+        0.2,
+        0.07,
+        0.02
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Components",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 44,
+       "maxGap": 15,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 41,
+         "endedAt": 141,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 41,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 41,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 141,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 41,
+       "goneAt": null,
+       "changedUntil": 142,
+       "first": {
+        "t": 41,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 241,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(1 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -118,
+       "startOffset": 0,
+       "endOffset": 30.6,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 20,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 10,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 109,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\""
+      }
+     }
+    }
+   },
+   "mobile-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Components",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 67ms gap"
+       ],
+       "samples": 35,
+       "maxGap": 67,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 109,
+         "endedAt": 159,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 108,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 159,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 109,
+       "goneAt": null,
+       "changedUntil": 159,
+       "first": {
+        "t": 109,
+        "opacity": 0.802403,
+        "transform": "matrix3d(0.99012, 0, 0, 0, 0, 0.99012, 0, 0, 0, 0, 0.99012, 0, 0, -1.58077, 0, 1)"
+       },
+       "last": {
+        "t": 259,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0.8,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(7.78201 -0.0000149012 0)",
+       "color": "lab(98.26 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 4.2,
+       "gapAbove": -116.2,
+       "startOffset": 0,
+       "endOffset": 27,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 37,
+       "maxGap": 27,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 71,
+         "endedAt": 142,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 71,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 71,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 71,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 74,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 71,
+       "goneAt": 163,
+       "changedUntil": 163,
+       "first": {
+        "t": 71,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 264,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.78,
+        0.42,
+        0.2,
+        0.08,
+        0.02
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Components",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 47,
+       "maxGap": 17,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 43,
+         "endedAt": 159,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 43,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 43,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 159,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 43,
+       "goneAt": null,
+       "changedUntil": 143,
+       "first": {
+        "t": 43,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 259,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "DocumentationThemesGitHub",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(0.205 0 0)",
+       "color": "oklch(0.985 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "Documentation",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "Themes",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "GitHub",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -118,
+       "startOffset": 0,
+       "endOffset": 30.6,
+       "expanded": "true",
+       "focus": "div[menu] \"DocumentationThemesGitHub\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"Documentation\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 19,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 10,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 104,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"Documentation\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Components\""
+      }
+     }
+    }
+   }
+  },
+  "rtl": {
+   "desktop-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "المكونات",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 86ms gap"
+       ],
+       "samples": 30,
+       "maxGap": 86,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 129,
+         "endedAt": 144,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 127,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 144,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 129,
+       "goneAt": null,
+       "changedUntil": 144,
+       "first": {
+        "t": 129,
+        "opacity": 0.924481,
+        "transform": "matrix3d(0.996224, 0, 0, 0, 0, 0.996224, 0, 0, 0, 0, 0.996224, 0, 0, -0.604156, 0, 1)"
+       },
+       "last": {
+        "t": 243,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0.92,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "التوثيقالسماتجيت هاب",
+       "role": "menu",
+       "dir": "rtl",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(100 0 0)",
+       "color": "lab(0 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "التوثيق",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "السمات",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "جيت هاب",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 4.4,
+       "gapAbove": -116.4,
+       "startOffset": -59,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"التوثيقالسماتجيت هاب\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"التوثيق\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 34,
+       "maxGap": 30,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 78,
+         "endedAt": 144,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 78,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 78,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 79,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 90,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 79,
+       "goneAt": 174,
+       "changedUntil": 174,
+       "first": {
+        "t": 79,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 272,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.42,
+        0.2,
+        0.07,
+        0.02
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"التوثيق\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "المكونات",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 45,
+       "maxGap": 17,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 45,
+         "endedAt": 145,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 45,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 45,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 145,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 45,
+       "goneAt": null,
+       "changedUntil": 145,
+       "first": {
+        "t": 45,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 248,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "التوثيقالسماتجيت هاب",
+       "role": "menu",
+       "dir": "rtl",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(1 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "التوثيق",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "السمات",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "جيت هاب",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -118,
+       "startOffset": -66,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"التوثيقالسماتجيت هاب\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"التوثيق\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 19,
+       "maxGap": 9,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 12,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 104,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"التوثيق\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\""
+      }
+     }
+    }
+   },
+   "desktop-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "المكونات",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 137ms gap"
+       ],
+       "samples": 27,
+       "maxGap": 137,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 179,
+         "endedAt": 180,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 180,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 180,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 179,
+       "goneAt": null,
+       "changedUntil": 180,
+       "first": {
+        "t": 179,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 280,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "التوثيقالسماتجيت هاب",
+       "role": "menu",
+       "dir": "rtl",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(7.78201 -0.0000149012 0)",
+       "color": "lab(98.26 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "التوثيق",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "السمات",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "جيت هاب",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 4.4,
+       "gapAbove": -116.4,
+       "startOffset": -59,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"التوثيقالسماتجيت هاب\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"التوثيق\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 34,
+       "maxGap": 30,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 73,
+         "endedAt": 144,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 73,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 73,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 73,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 85,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 73,
+       "goneAt": 166,
+       "changedUntil": 166,
+       "first": {
+        "t": 73,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 264,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.42,
+        0.2,
+        0.08,
+        0.02
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"التوثيق\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "المكونات",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 45,
+       "maxGap": 17,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 42,
+         "endedAt": 142,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 42,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 42,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 142,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 42,
+       "goneAt": null,
+       "changedUntil": 142,
+       "first": {
+        "t": 42,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 248,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "التوثيقالسماتجيت هاب",
+       "role": "menu",
+       "dir": "rtl",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(0.205 0 0)",
+       "color": "oklch(0.985 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "التوثيق",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "السمات",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "جيت هاب",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -118,
+       "startOffset": -66,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"التوثيقالسماتجيت هاب\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"التوثيق\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 19,
+       "maxGap": 14,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 11,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 112,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"التوثيق\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\""
+      }
+     }
+    }
+   },
+   "mobile-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "المكونات",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 61ms gap"
+       ],
+       "samples": 38,
+       "maxGap": 61,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 103,
+         "endedAt": 158,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 103,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 158,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 103,
+       "goneAt": null,
+       "changedUntil": 159,
+       "first": {
+        "t": 103,
+        "opacity": 0.802403,
+        "transform": "matrix3d(0.99012, 0, 0, 0, 0, 0.99012, 0, 0, 0, 0, 0.99012, 0, 0, -1.58077, 0, 1)"
+       },
+       "last": {
+        "t": 264,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "التوثيقالسماتجيت هاب",
+       "role": "menu",
+       "dir": "rtl",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(100 0 0)",
+       "color": "lab(0 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "التوثيق",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "السمات",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "جيت هاب",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 4,
+       "gapAbove": -116,
+       "startOffset": -59,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"التوثيقالسماتجيت هاب\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"التوثيق\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 41,
+       "maxGap": 28,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 45,
+         "endedAt": 144,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 45,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 46,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 46,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 48,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 46,
+       "goneAt": 164,
+       "changedUntil": 164,
+       "first": {
+        "t": 46,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 264,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.78,
+        0.43,
+        0.2,
+        0.08,
+        0.02,
+        0
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"التوثيق\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "المكونات",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 47,
+       "maxGap": 14,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 39,
+         "endedAt": 156,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 39,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 39,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 156,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 39,
+       "goneAt": null,
+       "changedUntil": 140,
+       "first": {
+        "t": 39,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 256,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "التوثيقالسماتجيت هاب",
+       "role": "menu",
+       "dir": "rtl",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(1 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "التوثيق",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "السمات",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "جيت هاب",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -118,
+       "startOffset": -66,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"التوثيقالسماتجيت هاب\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"التوثيق\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 19,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 11,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 104,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"التوثيق\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\""
+      }
+     }
+    }
+   },
+   "mobile-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "المكونات",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 79ms gap"
+       ],
+       "samples": 30,
+       "maxGap": 79,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 116,
+         "endedAt": 138,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 116,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 138,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 117,
+       "goneAt": null,
+       "changedUntil": 138,
+       "first": {
+        "t": 117,
+        "opacity": 0.924995,
+        "transform": "matrix3d(0.99625, 0, 0, 0, 0, 0.99625, 0, 0, 0, 0, 0.99625, 0, 0, -0.600037, 0, 1)"
+       },
+       "last": {
+        "t": 240,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "التوثيقالسماتجيت هاب",
+       "role": "menu",
+       "dir": "rtl",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(7.78201 -0.0000149012 0)",
+       "color": "lab(98.26 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "التوثيق",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "السمات",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "جيت هاب",
+         "tag": "div",
+         "height": 28,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 92,
+       "gapBelow": 4,
+       "gapAbove": -116,
+       "startOffset": -59,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"التوثيقالسماتجيت هاب\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"التوثيق\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 37,
+       "maxGap": 28,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 72,
+         "endedAt": 143,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 72,
+         "type": "transitionrun",
+         "name": "outline-width"
+        },
+        {
+         "t": 72,
+         "type": "transitionstart",
+         "name": "outline-width"
+        },
+        {
+         "t": 72,
+         "type": "transitioncancel",
+         "name": "outline-width"
+        },
+        {
+         "t": 76,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 72,
+       "goneAt": 164,
+       "changedUntil": 164,
+       "first": {
+        "t": 72,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 264,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.78,
+        0.42,
+        0.2,
+        0.08,
+        0.02
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"التوثيق\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "المكونات",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 44,
+       "maxGap": 17,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 42,
+         "endedAt": 142,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 41,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 42,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 142,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 42,
+       "goneAt": null,
+       "changedUntil": 143,
+       "first": {
+        "t": 42,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 241,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "التوثيقالسماتجيت هاب",
+       "role": "menu",
+       "dir": "rtl",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(0.205 0 0)",
+       "color": "oklch(0.985 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "التوثيق",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "السمات",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "جيت هاب",
+         "tag": "button",
+         "height": 28,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        }
+       ],
+       "width": 128,
+       "height": 94,
+       "gapBelow": 4,
+       "gapAbove": -118,
+       "startOffset": -66,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"التوثيقالسماتجيت هاب\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"التوثيق\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 19,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 12,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 104,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"التوثيق\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"المكونات\""
+      }
+     }
+    }
+   }
+  },
+  "collapsed": {
+   "desktop-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "control": null,
+      "tabStops": 2,
+      "before": [
+       "Home",
+       "Components",
+       "Breadcrumb"
+      ],
+      "pointer": {
+       "levels": [
+        "Home",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "body"
+      },
+      "unavailable": "The dots sit in no button, link or focusable element, so the reference offers nothing to press or reach by keyboard."
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "control": {
+       "tag": "button",
+       "name": "Show 1 hidden level",
+       "expanded": null
+      },
+      "tabStops": 3,
+      "before": [
+       "Home",
+       "Components",
+       "Breadcrumb"
+      ],
+      "pointer": {
+       "levels": [
+        "Home",
+        "Docs",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "a[breadcrumb-link] \"Docs\""
+      },
+      "enter": {
+       "levels": [
+        "Home",
+        "Docs",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "a[breadcrumb-link] \"Docs\""
+      }
+     }
+    }
+   },
+   "desktop-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "control": null,
+      "tabStops": 2,
+      "before": [
+       "Home",
+       "Components",
+       "Breadcrumb"
+      ],
+      "pointer": {
+       "levels": [
+        "Home",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "body"
+      },
+      "unavailable": "The dots sit in no button, link or focusable element, so the reference offers nothing to press or reach by keyboard."
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "control": {
+       "tag": "button",
+       "name": "Show 1 hidden level",
+       "expanded": null
+      },
+      "tabStops": 3,
+      "before": [
+       "Home",
+       "Components",
+       "Breadcrumb"
+      ],
+      "pointer": {
+       "levels": [
+        "Home",
+        "Docs",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "a[breadcrumb-link] \"Docs\""
+      },
+      "enter": {
+       "levels": [
+        "Home",
+        "Docs",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "a[breadcrumb-link] \"Docs\""
+      }
+     }
+    }
+   },
+   "mobile-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "control": null,
+      "tabStops": 2,
+      "before": [
+       "Home",
+       "Components",
+       "Breadcrumb"
+      ],
+      "pointer": {
+       "levels": [
+        "Home",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "body"
+      },
+      "unavailable": "The dots sit in no button, link or focusable element, so the reference offers nothing to press or reach by keyboard."
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "control": {
+       "tag": "button",
+       "name": "Show 1 hidden level",
+       "expanded": null
+      },
+      "tabStops": 3,
+      "before": [
+       "Home",
+       "Components",
+       "Breadcrumb"
+      ],
+      "pointer": {
+       "levels": [
+        "Home",
+        "Docs",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "a[breadcrumb-link] \"Docs\""
+      },
+      "enter": {
+       "levels": [
+        "Home",
+        "Docs",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "a[breadcrumb-link] \"Docs\""
+      }
+     }
+    }
+   },
+   "mobile-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "control": null,
+      "tabStops": 2,
+      "before": [
+       "Home",
+       "Components",
+       "Breadcrumb"
+      ],
+      "pointer": {
+       "levels": [
+        "Home",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "body"
+      },
+      "unavailable": "The dots sit in no button, link or focusable element, so the reference offers nothing to press or reach by keyboard."
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "control": {
+       "tag": "button",
+       "name": "Show 1 hidden level",
+       "expanded": null
+      },
+      "tabStops": 3,
+      "before": [
+       "Home",
+       "Components",
+       "Breadcrumb"
+      ],
+      "pointer": {
+       "levels": [
+        "Home",
+        "Docs",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "a[breadcrumb-link] \"Docs\""
+      },
+      "enter": {
+       "levels": [
+        "Home",
+        "Docs",
+        "Components",
+        "Breadcrumb"
+       ],
+       "focus": "a[breadcrumb-link] \"Docs\""
+      }
+     }
+    }
+   }
+  }
+ },
+ "pairs": {
+  "lead-desktop-light": "pairs/lead-desktop-light-popup.webp",
+  "dropdown-desktop-light": "pairs/dropdown-desktop-light-popup.webp",
+  "rtl-desktop-light": "pairs/rtl-desktop-light-popup.webp",
+  "collapsed-desktop-light": "pairs/collapsed-desktop-light-popup.webp",
+  "lead-desktop-dark": "pairs/lead-desktop-dark-popup.webp",
+  "dropdown-desktop-dark": "pairs/dropdown-desktop-dark-popup.webp",
+  "rtl-desktop-dark": "pairs/rtl-desktop-dark-popup.webp",
+  "collapsed-desktop-dark": "pairs/collapsed-desktop-dark-popup.webp",
+  "lead-mobile-light": "pairs/lead-mobile-light-popup.webp",
+  "dropdown-mobile-light": "pairs/dropdown-mobile-light-popup.webp",
+  "rtl-mobile-light": "pairs/rtl-mobile-light-popup.webp",
+  "collapsed-mobile-light": "pairs/collapsed-mobile-light-popup.webp",
+  "lead-mobile-dark": "pairs/lead-mobile-dark-popup.webp",
+  "dropdown-mobile-dark": "pairs/dropdown-mobile-dark-popup.webp",
+  "rtl-mobile-dark": "pairs/rtl-mobile-dark-popup.webp",
+  "collapsed-mobile-dark": "pairs/collapsed-mobile-dark-popup.webp"
+ }
+}

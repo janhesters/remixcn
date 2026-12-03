@@ -1,0 +1,1315 @@
+{
+ "component": "item",
+ "inputs": {
+  "capturedAt": "2026-12-03T03:51:22.918Z",
+  "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+  "urls": {
+   "shadcn": "https://ui.shadcn.com/docs/components/base/item",
+   "remixcn": "http://localhost:4795/docs/components/item/"
+  },
+  "remixcnBuild": "8e579a43"
+ },
+ "cases": [
+  {
+   "id": "dropdown",
+   "title": "Dropdown",
+   "kind": "menu",
+   "shadcnHeading": "dropdown",
+   "remixcnExample": "ItemDropdown"
+  }
+ ],
+ "results": {
+  "dropdown": {
+   "desktop-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Select",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 370ms gap"
+       ],
+       "samples": 45,
+       "maxGap": 370,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 489,
+         "endedAt": 584,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 545,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 584,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 489,
+       "goneAt": null,
+       "changedUntil": 585,
+       "first": {
+        "t": 489,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 699,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.8,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "shadcnshadcn@vercel.commaxleitermaxleiter@vercel.comevilrabbitevilrabbit@vercel.com",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(100 0 0)",
+       "color": "lab(0 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "shadcnshadcn@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "maxleitermaxleiter@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "evilrabbitevilrabbit@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        }
+       ],
+       "width": 192,
+       "height": 131.8,
+       "gapBelow": 4.3,
+       "gapAbove": -168.1,
+       "startOffset": -102.5,
+       "endOffset": 0.5,
+       "expanded": "true",
+       "focus": "div[menu] \"shadcnshadcn@vercel.commaxleitermaxleite\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"shadcnshadcn@vercel.com\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 111ms gap"
+       ],
+       "samples": 27,
+       "maxGap": 111,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 301,
+         "endedAt": 327,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 301,
+         "type": "transitionend",
+         "name": "color"
+        },
+        {
+         "t": 305,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 301,
+       "goneAt": 432,
+       "changedUntil": 432,
+       "first": {
+        "t": 301,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 542,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.07,
+        0.02
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"shadcnshadcn@vercel.com\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Select",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 52,
+       "maxGap": 46,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 103,
+         "endedAt": 208,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 103,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 103,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 208,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 103,
+       "goneAt": null,
+       "changedUntil": 209,
+       "first": {
+        "t": 103,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 322,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "claraclara@example.comleonleon@example.comemmaemma@example.com",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(1 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "claraclara@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "leonleon@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "emmaemma@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        }
+       ],
+       "width": 192,
+       "height": 145.8,
+       "gapBelow": 4,
+       "gapAbove": -185.7,
+       "startOffset": -109.1,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"claraclara@example.comleonleon@example.c\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"claraclara@example.com\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 24,
+       "maxGap": 9,
+       "animations": [],
+       "events": [
+        {
+         "t": 26,
+         "type": "transitioncancel",
+         "name": "color"
+        }
+       ],
+       "shownAt": null,
+       "goneAt": 27,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 145,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"claraclara@example.com\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\""
+      }
+     }
+    }
+   },
+   "desktop-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Select",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 274ms gap"
+       ],
+       "samples": 42,
+       "maxGap": 274,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 338,
+         "endedAt": 431,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 375,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 431,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 338,
+       "goneAt": null,
+       "changedUntil": 432,
+       "first": {
+        "t": 338,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 537,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.58,
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "shadcnshadcn@vercel.commaxleitermaxleiter@vercel.comevilrabbitevilrabbit@vercel.com",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(7.78201 -0.0000149012 0)",
+       "color": "lab(98.26 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "shadcnshadcn@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "maxleitermaxleiter@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "evilrabbitevilrabbit@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        }
+       ],
+       "width": 192,
+       "height": 131.8,
+       "gapBelow": 4.3,
+       "gapAbove": -168.1,
+       "startOffset": -102.5,
+       "endOffset": 0.5,
+       "expanded": "true",
+       "focus": "div[menu] \"shadcnshadcn@vercel.commaxleitermaxleite\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"shadcnshadcn@vercel.com\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 199ms gap"
+       ],
+       "samples": 21,
+       "maxGap": 199,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 200,
+         "endedAt": 203,
+         "end": "finished"
+        }
+       ],
+       "events": [],
+       "shownAt": 1,
+       "goneAt": 256,
+       "changedUntil": 256,
+       "first": {
+        "t": 1,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "last": {
+        "t": 368,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"shadcnshadcn@vercel.com\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Select",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 49,
+       "maxGap": 40,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 89,
+         "endedAt": 191,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 88,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 89,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 191,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 89,
+       "goneAt": null,
+       "changedUntil": 194,
+       "first": {
+        "t": 89,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 297,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.68,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "claraclara@example.comleonleon@example.comemmaemma@example.com",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(0.205 0 0)",
+       "color": "oklch(0.985 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "claraclara@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "leonleon@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "emmaemma@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        }
+       ],
+       "width": 192,
+       "height": 145.8,
+       "gapBelow": 4,
+       "gapAbove": -185.7,
+       "startOffset": -109.1,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"claraclara@example.comleonleon@example.c\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"claraclara@example.com\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 23,
+       "maxGap": 9,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 23,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 137,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"claraclara@example.com\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\""
+      }
+     }
+    }
+   },
+   "mobile-light": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Select",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 272ms gap"
+       ],
+       "samples": 48,
+       "maxGap": 272,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 358,
+         "endedAt": 466,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 386,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 466,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 358,
+       "goneAt": null,
+       "changedUntil": 467,
+       "first": {
+        "t": 358,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 568,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.58,
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "shadcnshadcn@vercel.commaxleitermaxleiter@vercel.comevilrabbitevilrabbit@vercel.com",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(100 0 0)",
+       "color": "lab(0 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "shadcnshadcn@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "maxleitermaxleiter@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        },
+        {
+         "text": "evilrabbitevilrabbit@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(0 0 0)"
+        }
+       ],
+       "width": 192,
+       "height": 131.8,
+       "gapBelow": 4.2,
+       "gapAbove": -167.9,
+       "startOffset": -102.5,
+       "endOffset": 0.5,
+       "expanded": "true",
+       "focus": "div[menu] \"shadcnshadcn@vercel.commaxleitermaxleite\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"shadcnshadcn@vercel.com\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 70ms gap"
+       ],
+       "samples": 32,
+       "maxGap": 70,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 180,
+         "endedAt": 223,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 180,
+         "type": "transitionend",
+         "name": "color"
+        },
+        {
+         "t": 185,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 180,
+       "goneAt": 286,
+       "changedUntil": 286,
+       "first": {
+        "t": 180,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 400,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.07,
+        0.02,
+        0
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"shadcnshadcn@vercel.com\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Select",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 51,
+       "maxGap": 33,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 74,
+         "endedAt": 187,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 73,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 74,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 187,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 74,
+       "goneAt": null,
+       "changedUntil": 172,
+       "first": {
+        "t": 74,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 297,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "claraclara@example.comleonleon@example.comemmaemma@example.com",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(1 0 0)",
+       "color": "oklch(0.145 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "claraclara@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "leonleon@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        },
+        {
+         "text": "emmaemma@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.145 0 0)"
+        }
+       ],
+       "width": 192,
+       "height": 145.8,
+       "gapBelow": 4,
+       "gapAbove": -185.7,
+       "startOffset": -109.1,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"claraclara@example.comleonleon@example.c\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"claraclara@example.com\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 22,
+       "maxGap": 11,
+       "animations": [],
+       "events": [
+        {
+         "t": 12,
+         "type": "transitionrun",
+         "name": "color"
+        },
+        {
+         "t": 12,
+         "type": "transitionstart",
+         "name": "color"
+        },
+        {
+         "t": 12,
+         "type": "transitioncancel",
+         "name": "color"
+        }
+       ],
+       "shownAt": null,
+       "goneAt": 12,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 123,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"claraclara@example.com\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\""
+      }
+     }
+    }
+   },
+   "mobile-dark": {
+    "shadcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Select",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": false,
+       "incomplete": [
+        "the samples left a 195ms gap"
+       ],
+       "samples": 44,
+       "maxGap": 195,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "enter",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 265,
+         "endedAt": 347,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 303,
+         "type": "animationstart",
+         "name": "enter"
+        },
+        {
+         "t": 347,
+         "type": "animationend",
+         "name": "enter"
+        }
+       ],
+       "shownAt": 264,
+       "goneAt": null,
+       "changedUntil": 348,
+       "first": {
+        "t": 264,
+        "opacity": 0,
+        "transform": "matrix3d(0.95, 0, 0, 0, 0, 0.95, 0, 0, 0, 0, 0.95, 0, 0, -8, 0, 1)"
+       },
+       "last": {
+        "t": 456,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.8,
+        0.92,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "shadcnshadcn@vercel.commaxleitermaxleiter@vercel.comevilrabbitevilrabbit@vercel.com",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "10px",
+       "backgroundColor": "lab(7.78201 -0.0000149012 0)",
+       "color": "lab(98.26 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "16px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "shadcnshadcn@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "maxleitermaxleiter@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        },
+        {
+         "text": "evilrabbitevilrabbit@vercel.com",
+         "tag": "div",
+         "height": 41,
+         "padding": "4px 6px",
+         "fontSize": "14px",
+         "color": "lab(98.26 0 0)"
+        }
+       ],
+       "width": 192,
+       "height": 131.8,
+       "gapBelow": 4.2,
+       "gapAbove": -167.9,
+       "startOffset": -102.5,
+       "endOffset": 0.5,
+       "expanded": "true",
+       "focus": "div[menu] \"shadcnshadcn@vercel.commaxleitermaxleite\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "div[menuitem] \"shadcnshadcn@vercel.com\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 27,
+       "maxGap": 45,
+       "animations": [
+        {
+         "kind": "animation",
+         "name": "exit",
+         "duration": 100,
+         "easing": "linear",
+         "seenAt": 144,
+         "endedAt": 178,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 152,
+         "type": "animationstart",
+         "name": "exit"
+        }
+       ],
+       "shownAt": 144,
+       "goneAt": 221,
+       "changedUntil": 221,
+       "first": {
+        "t": 144,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+       },
+       "last": {
+        "t": 321,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": [
+        1,
+        0.08,
+        0.02
+       ]
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "div[menuitem] \"shadcnshadcn@vercel.com\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\""
+      }
+     }
+    },
+    "remixcn": {
+     "found": true,
+     "steps": {
+      "trigger": {
+       "text": "Select",
+       "ariaHaspopup": "menu",
+       "ariaExpanded": "false"
+      },
+      "openMotion": {
+       "end": "shown",
+       "complete": true,
+       "incomplete": [],
+       "samples": 47,
+       "maxGap": 34,
+       "animations": [
+        {
+         "kind": "transition",
+         "name": "opacity",
+         "duration": 100,
+         "easing": "cubic-bezier(0, 0, 0.2, 1)",
+         "seenAt": 68,
+         "endedAt": 167,
+         "end": "finished"
+        }
+       ],
+       "events": [
+        {
+         "t": 67,
+         "type": "transitionrun",
+         "name": "opacity"
+        },
+        {
+         "t": 68,
+         "type": "transitionstart",
+         "name": "opacity"
+        },
+        {
+         "t": 168,
+         "type": "transitionend",
+         "name": "opacity"
+        }
+       ],
+       "shownAt": 68,
+       "goneAt": null,
+       "changedUntil": 169,
+       "first": {
+        "t": 68,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "last": {
+        "t": 272,
+        "present": true,
+        "opacity": 1,
+        "transform": "none"
+       },
+       "opacities": [
+        0,
+        0.44,
+        0.69,
+        0.84,
+        0.93,
+        0.98,
+        1
+       ]
+      },
+      "pointerOpen": {
+       "text": "claraclara@example.comleonleon@example.comemmaemma@example.com",
+       "role": "menu",
+       "dir": "ltr",
+       "padding": "4px",
+       "borderRadius": "6px",
+       "backgroundColor": "oklch(0.205 0 0)",
+       "color": "oklch(0.985 0 0)",
+       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+       "fontSize": "12px",
+       "keys": 0,
+       "items": [
+        {
+         "text": "claraclara@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "leonleon@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        },
+        {
+         "text": "emmaemma@example.com",
+         "tag": "button",
+         "height": 45,
+         "padding": "6px 8px",
+         "fontSize": "12px",
+         "color": "oklch(0.985 0 0)"
+        }
+       ],
+       "width": 192,
+       "height": 145.8,
+       "gapBelow": 4,
+       "gapAbove": -185.7,
+       "startOffset": -109.1,
+       "endOffset": 0,
+       "expanded": "true",
+       "focus": "div[menu] \"claraclara@example.comleonleon@example.c\"",
+       "triggerShift": 0
+      },
+      "arrowDown": "button[menuitem] \"claraclara@example.com\"",
+      "closeMotion": {
+       "end": "hidden",
+       "complete": true,
+       "incomplete": [],
+       "samples": 22,
+       "maxGap": 8,
+       "animations": [],
+       "events": [],
+       "shownAt": null,
+       "goneAt": 20,
+       "changedUntil": 0,
+       "first": null,
+       "last": {
+        "t": 128,
+        "present": false,
+        "opacity": 0,
+        "transform": "none"
+       },
+       "opacities": []
+      },
+      "escape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\"",
+       "expanded": "false"
+      },
+      "enterOpen": {
+       "focus": "button[menuitem] \"claraclara@example.com\""
+      },
+      "enterEscape": {
+       "focus": "button[dropdown-menu-trigger] \"Select\""
+      }
+     }
+    }
+   }
+  }
+ },
+ "pairs": {
+  "dropdown-desktop-light": "pairs/dropdown-desktop-light-popup.webp",
+  "dropdown-desktop-dark": "pairs/dropdown-desktop-dark-popup.webp",
+  "dropdown-mobile-light": "pairs/dropdown-mobile-light-popup.webp",
+  "dropdown-mobile-dark": "pairs/dropdown-mobile-dark-popup.webp"
+ }
+}
