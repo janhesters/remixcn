@@ -513,6 +513,16 @@ describe('Input OTP', () => {
     await slot.nth(2).scrollIntoViewIfNeeded()
     let box = (await slot.nth(2).boundingBox())!
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    // WebKit places the caret by the pointer after the click listeners run, and the input selects the slot again in
+    // the next task. A loaded machine can run that task after the next read, so wait for it.
+    await page.waitForFunction(
+      (element) => {
+        let input = element as HTMLInputElement
+        return input.selectionStart === 2 && input.selectionEnd === 3
+      },
+      await page.locator('#input-otp-demo-pairs').elementHandle(),
+      { timeout: 5000 },
+    )
     assert.deepEqual(await selection(page, 'input-otp-demo-pairs'), [2, 3])
     await page.keyboard.type('0')
     assert.equal(await page.locator('#input-otp-demo-pairs').inputValue(), '120456')
