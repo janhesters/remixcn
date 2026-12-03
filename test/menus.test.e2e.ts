@@ -167,6 +167,33 @@ async function glide(page: Page, from: { x: number; y: number }, to: { x: number
   }
 }
 
+/** Records the open changes a menu's content hears, as `open:reason`. */
+async function recordOpenChanges(page: Page, selector: string) {
+  await page.locator(selector).evaluate((content) => {
+    let changes: string[] = []
+    Object.assign(content, { openChanges: changes })
+    content.addEventListener('remixcn:dropdown-menu-open-change', (event) => {
+      let change = event as Event & { open: boolean; reason: string }
+      changes.push(`${change.open}:${change.reason}`)
+    })
+  })
+  return () =>
+    page
+      .locator(selector)
+      .evaluate((content) => (content as HTMLElement & { openChanges: string[] }).openChanges.splice(0))
+}
+
+/** Presses 1 pixel inside the top edge of `target`, slips 3 pixels up and lets go at once, as a hurried click does. */
+async function slipOff(page: Page, target: ReturnType<Page['locator']>, button: 'left' | 'right' = 'left') {
+  let found = await target.boundingBox()
+  assert.ok(found, 'not shown')
+  let x = found.x + Math.min(found.width / 2, 20)
+  await page.mouse.move(x, found.y + 1)
+  await page.mouse.down({ button })
+  await page.mouse.move(x, found.y - 2)
+  await page.mouse.up({ button })
+}
+
 function frames(page: Page) {
   return page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 }
@@ -453,6 +480,16 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await waitOpen(page, content, false)
     assert.equal(await status.textContent(), 'Last chosen: Void invoice', 'ended outside, it chose nothing')
 
+    let changes = await recordOpenChanges(page, content)
+    await slipOff(page, trigger)
+    await waitOpen(page, content, false)
+    assert.deepEqual(
+      await changes(),
+      ['true:trigger-press', 'false:outside-press'],
+      'a quick release 3 pixels off closes it',
+    )
+    assert.equal(await status.textContent(), 'Last chosen: Void invoice')
+
     await pressOn(page, from)
     await waitOpen(page, content)
     await glide(
@@ -487,6 +524,11 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await glide(page, editAt, await middle(page.locator(menubarContent).getByRole('menuitem', { name: 'Redo ⇧⌘Z' })))
     await page.mouse.up()
     await waitOpen(page, menubarContent, false)
+
+    let menubarChanges = await recordOpenChanges(page, menubarContent)
+    await slipOff(page, edit)
+    await waitOpen(page, menubarContent, false)
+    assert.deepEqual(await menubarChanges(), ['true:trigger-press', 'false:outside-press'])
     assert.equal(await menubar.getByRole('status').textContent(), 'Last chosen: Redo. Currency: EUR.')
     assert.equal((await itemClicks(page)).at(-1), 'Redo ⇧⌘Z')
     assert.equal((await itemClicks(page)).length, 4)
@@ -524,6 +566,15 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await page.mouse.up({ button: 'right' })
     await waitOpen(page, content, false)
     assert.equal(await status.textContent(), 'Last chosen: Send reminder: INV-2042', 'ended outside, it chose nothing')
+
+    let changes = await recordOpenChanges(page, content)
+    await slipOff(page, row, 'right')
+    await waitOpen(page, content, false)
+    assert.deepEqual(
+      await changes(),
+      ['true:trigger-press', 'false:outside-press'],
+      'a quick release 3 pixels off closes it',
+    )
 
     await page.mouse.click(from.x, from.y, { button: 'right' })
     await waitOpen(page, content)

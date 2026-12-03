@@ -418,6 +418,14 @@ describe('ContextMenu on a right press', () => {
     await settle()
     assert.equal(isOpen(content), false, 'a press ended away from the menu and its area closes it')
 
+    // A quick, short press that slips off the area's edge still ends outside.
+    right('pointerdown', trigger, 200, 101)
+    await settle()
+    assert.equal(isOpen(content), true)
+    right('pointerup', document.body, 200, 98)
+    await settle()
+    assert.equal(isOpen(content), false, 'a release 3 pixels outside within 300 ms closes it')
+
     // Once that press is over, a right click outside belongs to the browser again.
     assert.equal(right('pointerdown', document.body, 700, 500).defaultPrevented, false)
     assert.equal(rightClick(700, 500, document.body), true)

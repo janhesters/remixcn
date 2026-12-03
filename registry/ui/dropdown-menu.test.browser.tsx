@@ -1238,6 +1238,16 @@ describe('Dropdown Menu on a mouse press', () => {
     assert.equal(isOpen(content), false)
     assert.deepEqual(log, [])
 
+    // A quick, short press that slips off the trigger's edge still ends outside.
+    let top = trigger.getBoundingClientRect().top
+    mouse('pointerdown', trigger, { clientY: top + 1 })
+    await settle()
+    assert.equal(isOpen(content), true)
+    mouse('pointerup', document.body, { clientY: top - 2 })
+    await settle()
+    assert.equal(isOpen(content), false, 'a release 3 pixels outside within 300 ms closes it')
+    assert.deepEqual(log, [])
+
     mouse('pointerdown', trigger)
     await settle()
     mouse('pointerup', menuItem(content, 'Delete'))

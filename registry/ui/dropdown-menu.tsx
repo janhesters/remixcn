@@ -237,8 +237,9 @@ export interface MenuApi extends MenuController {
    * Follows the mouse press that just opened the menu, or moved it, until it
    * ends. Released over an item after the pointer moved or rested, it
    * activates the item; released elsewhere, outside the menu and `keep`, it
-   * closes the menu. A quick press that stays put changes nothing. The menu
-   * closing, its removal and a canceled pointer end it.
+   * closes the menu, also right away. A quick press that stays on the trigger
+   * or the menu changes nothing. The menu closing, its removal and a canceled
+   * pointer end it.
    */
   trackPress(press: PointerEvent, keep: () => Element | null): void
 }
@@ -372,21 +373,23 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
 
   /** Activates the item a press ended on, or closes the menu when it ended elsewhere. */
   function release(down: PointerEvent, up: PointerEvent, keep: () => Element | null) {
-    if (up.button !== down.button || !api.open) return
+    // A release may come before the render that shows the menu it opened.
+    if (up.button !== down.button || (!api.open && !api.wantsOpen())) return
+    let content = api.content
+    let target = up.target instanceof Element ? up.target : null
+    if (!content || !target || !content.contains(target)) {
+      // Outside the menu and `keep`, however short the press, it closes; a quick click on the trigger stays put.
+      let kept = keep()
+      if (kept && (kept.contains(target) || withinBox(kept, up))) return
+      api.setOpen(false, 'outside-press', { cause: up })
+      return
+    }
     let moved = Math.hypot(up.clientX - down.clientX, up.clientY - down.clientY) > pressSlop
     // Timed by the events' own time stamps: a busy page handles the release late.
     if (!moved && up.timeStamp - down.timeStamp < pressHold) return
-    let content = api.content
-    let target = up.target instanceof Element ? up.target : null
-    if (content && target && content.contains(target)) {
-      // Submenus sit inside their menu's content. A submenu's trigger, a disabled item, a label or the gap keep it open.
-      let item = target.closest<HTMLElement>(itemSelector)
-      if (item && content.contains(item) && !isDisabledItem(item) && !triggerMenus.has(item)) activateItem(item, up)
-      return
-    }
-    let kept = keep()
-    if (kept && (kept.contains(target) || withinBox(kept, up))) return
-    api.setOpen(false, 'outside-press', { cause: up })
+    // Submenus sit inside their menu's content. A submenu's trigger, a disabled item, a label or the gap keep it open.
+    let item = target.closest<HTMLElement>(itemSelector)
+    if (item && content.contains(item) && !isDisabledItem(item) && !triggerMenus.has(item)) activateItem(item, up)
   }
 
   /** Tells the content's listeners and the owner about a change, and returns whether they let it happen. */
