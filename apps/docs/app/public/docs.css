@@ -112,6 +112,7 @@
   [data-docs-header-end] {
     display: flex;
     flex: 1 1 auto;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: calc(var(--spacing) * 2);
@@ -125,6 +126,11 @@
 
   [data-docs-search-separator] {
     margin-inline-start: calc(var(--spacing) * 2);
+  }
+
+  /* An app's project action, such as Get Code, shows once the app that answers it runs. */
+  body:not(:has([data-docs-app-ready])) :is([data-docs-app-action], [data-docs-action-separator]) {
+    display: none;
   }
 
   /* Only a script can apply a theme. */
