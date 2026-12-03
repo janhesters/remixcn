@@ -14,10 +14,12 @@ interface OpenOptions {
   javaScriptEnabled?: boolean
   // Answers the requests it takes, before the examples do.
   answer?: (request: Request) => Promise<Response> | undefined
+  // Aborts the browser's request for theme.css, as a failed network would.
+  failTheme?: boolean
 }
 
 // Pages open with reduced motion, so transitions take 0s and every read sees the final style.
-async function open(t: TestContext, { javaScriptEnabled = true, answer }: OpenOptions = {}) {
+async function open(t: TestContext, { javaScriptEnabled = true, answer, failTheme = false }: OpenOptions = {}) {
   let examples = await createFieldExamples()
   t.after(() => void examples.close())
 
@@ -37,10 +39,17 @@ async function open(t: TestContext, { javaScriptEnabled = true, answer }: OpenOp
   let errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
+  let aborted: string[] = []
+  if (failTheme) {
+    await page.route('**/lib/theme.css*', (route) => {
+      aborted.push(new URL(route.request().url()).pathname)
+      return route.abort()
+    })
+  }
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.goto('/')
   if (javaScriptEnabled) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server, errors }
+  return { page, server, errors, aborted }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -193,6 +202,32 @@ describe('Field examples', () => {
     )
     assert.ok(!visited.includes('invoice-workspace'))
   })
+
+  for (let javaScriptEnabled of [false, true]) {
+    it(`show the invoice's controls and take Tab and typing when theme.css fails, ${javaScriptEnabled ? 'with' : 'without'} JavaScript`, async (t) => {
+      let { page, aborted } = await open(t, { javaScriptEnabled, failTheme: true })
+      let form = invoice(page)
+      assert.deepEqual(aborted, ['/assets/registry/lib/theme.css'])
+      assert.equal(await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--spacing')), '')
+
+      for (let label of [
+        'Customer (required)',
+        'Billing email (required)',
+        'Amount (required)',
+        'Due date (required)',
+      ]) {
+        assert.ok(await form.getByLabel(label).isVisible(), `${label} shows`)
+      }
+      // A click on the example's heading starts the Tab order there, right before the form.
+      await form.getByRole('heading', { name: 'Invoice', exact: true }).click()
+      await page.keyboard.press('Tab')
+      assert.equal(await page.evaluate(() => document.activeElement?.id), 'invoice-customer')
+      await page.keyboard.type('Globex AG')
+      assert.equal(await form.getByLabel('Customer (required)').inputValue(), 'Globex AG')
+      await page.keyboard.press('Tab')
+      assert.equal(await page.evaluate(() => document.activeElement?.id), 'invoice-email')
+    })
+  }
 
   it('keep what the user typed and picked before hydration', async (t) => {
     let examples = await createFieldExamples()

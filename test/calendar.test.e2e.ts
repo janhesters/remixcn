@@ -1,5 +1,5 @@
 import * as assert from 'remix/assert'
-import type { BrowserContext } from 'playwright'
+import type { Browser, BrowserContext } from 'playwright'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -113,6 +113,60 @@ function calendarState(page: Page) {
       inputs: [...calendar.querySelectorAll<HTMLInputElement>('input[type="hidden"]')].map((input) => input.value),
     })),
   )
+}
+
+const timeTrigger = '[data-example="date-picker-time"] button[data-variant="outline"]'
+
+/**
+ * Opens the examples in a context of its own without JavaScript, with the page's animations paused, so a transition
+ * that starts as theme.css applies keeps its first value, and reads the time picker's outline button once the page
+ * loaded. With `read`, it holds theme.css, forces a style or layout read meanwhile, as #312's probe did, and then lets
+ * the stylesheet through. Chromium only, since the pause runs through its DevTools protocol.
+ */
+async function timeTriggerAsThemeApplies(browser: Browser, baseURL: string, read?: 'style' | 'layout') {
+  let context = await browser.newContext({ javaScriptEnabled: false, baseURL })
+  try {
+    let page = await context.newPage()
+    let cdp = await context.newCDPSession(page)
+    await cdp.send('Animation.enable')
+    await cdp.send('Animation.setPlaybackRate', { playbackRate: 0 })
+    let release = () => {}
+    if (read) {
+      let held = new Promise<void>((resolve) => (release = resolve))
+      await page.route('**/lib/theme.css*', async (route) => {
+        await held
+        await route.continue()
+      })
+    }
+    let loaded = page.goto('/')
+    if (read) {
+      let heading = page.locator('h1')
+      await heading.waitFor({ state: 'attached' })
+      await heading.evaluate(
+        (element, read) => (read === 'style' ? getComputedStyle(element).color : element.getBoundingClientRect().width),
+        read,
+      )
+      assert.equal(
+        await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--spacing')),
+        '',
+        'theme.css still loads during the read',
+      )
+      release()
+    }
+    await loaded
+    return await page.locator(timeTrigger).evaluate((button) => {
+      let style = getComputedStyle(button)
+      return {
+        color: style.color,
+        backgroundColor: style.backgroundColor,
+        borderColor: style.borderColor,
+        boxShadow: style.boxShadow,
+        transitions: button.getAnimations().map((animation) => (animation as CSSTransition).transitionProperty),
+      }
+    })
+  } finally {
+    await context.close()
+  }
 }
 
 describe('Calendar and Date Picker examples', () => {
@@ -527,6 +581,57 @@ describe('Calendar and Date Picker examples', () => {
       .locator('[data-example="calendar-basic"] [data-today] > button')
       .evaluate((button) => [getComputedStyle(button).fontWeight, getComputedStyle(button).textDecorationLine])
     assert.deepEqual(today, ['600', 'underline'])
+  })
+
+  // A read while theme.css loads once gave the button untokened styles, from which it transitioned (#303). FieldGroup
+  // skips its contents until the page renders, and still shows them when the stylesheet fails (#319).
+  it("give the time picker's outline button the theme's colors without a transition when theme.css applies late", async (t) => {
+    let examples = await createCalendarExamples()
+    t.after(() => void examples.close())
+    let server = await createTestServer(examples.fetch)
+    let page = await t.serve(server)
+    let browser = page.context().browser()!
+    if (browser.browserType().name() !== 'chromium') return
+
+    let normal = await timeTriggerAsThemeApplies(browser, server.baseUrl)
+    assert.deepEqual(normal.transitions, [])
+    assert.notEqual(normal.backgroundColor, 'rgba(0, 0, 0, 0)')
+    for (let read of ['style', 'layout'] as const) {
+      assert.deepEqual(await timeTriggerAsThemeApplies(browser, server.baseUrl, read), normal, `a ${read} read`)
+    }
+  })
+
+  it("fade the time picker's outline button on hover and keep it in place on a press, only without reduced motion", async (t) => {
+    let { page } = await open(t, { reducedMotion: 'no-preference' })
+    let trigger = page.locator(timeTrigger)
+    let read = () =>
+      trigger.evaluate((button) => {
+        let style = getComputedStyle(button)
+        return { background: style.backgroundColor, transform: style.transform, duration: style.transitionDuration }
+      })
+    let rest = await read()
+    assert.notEqual(rest.duration, '0s')
+    assert.match(
+      await trigger.evaluate((button) => getComputedStyle(button).transitionProperty),
+      /color, background-color, border-color, box-shadow/,
+    )
+
+    await trigger.hover()
+    await page.waitForFunction(
+      (selector) => document.querySelector(selector)!.getAnimations().length === 0,
+      timeTrigger,
+      {
+        timeout: 5000,
+      },
+    )
+    let hovered = await read()
+    assert.notEqual(hovered.background, rest.background)
+    await page.mouse.down()
+    assert.equal((await read()).transform, 'none', 'a popup trigger stays in place on a press')
+    await page.mouse.up()
+
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    assert.equal((await read()).duration, '0s')
   })
 
   it('fade the day fills only without reduced motion', async (t) => {

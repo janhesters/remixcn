@@ -117,11 +117,13 @@ const groupRule = css({
   // Chromium styles a size container's children during layout. A layout
   // before theme.css applies there gives them styles without the tokens, and
   // the tokens' arrival then transitions their colors from black and
-  // transparent (#303). So the children stay unrendered until the theme
-  // applies: without it, var() takes the fallback, hidden. With it, --spacing
-  // is a length, which content-visibility can't take, so it's visible, its
+  // transparent (#303). Without the theme, var() takes the fallback, auto,
+  // which skips the children until the page first renders, so a read while
+  // the stylesheet loads styles none of them, and a page whose stylesheet
+  // failed still shows and focuses them (#319). With the theme, --spacing is
+  // a length, which content-visibility can't take, so it's visible, its
   // initial value.
-  contentVisibility: 'var(--spacing, hidden)',
+  contentVisibility: 'var(--spacing, auto)',
   '&[data-slot="checkbox-group"]': { gap: space(3) },
   ':where([data-slot="field-group"]) > &': { gap: space(4) },
 })
