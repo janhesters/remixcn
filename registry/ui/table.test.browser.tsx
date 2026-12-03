@@ -5,7 +5,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { Checkbox } from './checkbox.tsx'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table.tsx'
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from './table.tsx'
 
 // Browser tests run without theme.css, so the container sets the tokens it measures.
 const tokens = {
@@ -55,6 +55,49 @@ describe('Table in the browser', () => {
     assert.equal(scroller.clientWidth, 320)
     assert.ok(scroller.scrollWidth > 320, `table is ${scroller.scrollWidth}px`)
     assert.equal(getComputedStyle(scroller).overflowX, 'auto')
+  })
+
+  it('keeps a row with a row header as tall as a row of cells, as in shadcn, and shorter than the header row', async (t) => {
+    let { container } = mount(
+      t,
+      <Table aria-label="Invoices">
+        <TableHeader>
+          <TableRow>
+            <TableHead scope="col">Invoice</TableHead>
+            <TableHead scope="col">Amount</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow data-row="header">
+            <TableHead scope="row">INV001</TableHead>
+            <TableCell>$250.00</TableCell>
+          </TableRow>
+          <TableRow data-row="cells">
+            <TableCell>INV002</TableCell>
+            <TableCell>$150.00</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>INV003</TableCell>
+            <TableCell>$350.00</TableCell>
+          </TableRow>
+        </TableBody>
+        <TableFooter>
+          <TableRow data-row="total">
+            <TableHead scope="row">Total</TableHead>
+            <TableCell>$400.00</TableCell>
+          </TableRow>
+        </TableFooter>
+      </Table>,
+      '600px',
+    )
+    let height = (selector: string) => container.querySelector(selector)!.getBoundingClientRect().height
+    let cells = height('[data-row="cells"]')
+
+    assert.ok(cells < height('thead tr'), `a row of cells is ${cells}px, the header row ${height('thead tr')}px`)
+    assert.equal(height('[data-row="header"]'), cells)
+    assert.ok(height('[data-row="total"]') < height('thead tr'))
+    for (let th of container.querySelectorAll('tbody th, tfoot th'))
+      assert.equal(getComputedStyle(th).paddingTop, '8px')
   })
 
   it('lines up header text at the start of the line, also from right to left', async (t) => {

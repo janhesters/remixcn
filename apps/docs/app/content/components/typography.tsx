@@ -18,8 +18,10 @@ import { typography } from '#remixcn/components/typography.tsx'
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
+    // The retired Base UI page's order: the demo leads, then each style, then right to left.
+    lead: 'TypographyDemo',
     order: [
+      'TypographyH1',
       'TypographyH2',
       'TypographyH3',
       'TypographyH4',
@@ -32,6 +34,7 @@ import { typography } from '#remixcn/components/typography.tsx'
       'TypographyLarge',
       'TypographySmall',
       'TypographyMuted',
+      'TypographyRtl',
     ],
     fill: true,
     module: examples,
@@ -43,11 +46,13 @@ import { typography } from '#remixcn/components/typography.tsx'
       TypographyP: 'Body text with space before every paragraph but the first, `typography.p`.',
       TypographyBlockquote: 'A quote set off by a border on its starting side, `typography.blockquote`.',
       TypographyList: 'A bulleted list, `typography.list`.',
-      TypographyInlineCode: 'Code inside a sentence, `typography.inlineCode`.',
+      TypographyInlineCode: 'Code in running text, such as a package name, `typography.inlineCode`.',
       TypographyLead: 'An introduction in larger, muted text, `typography.lead`.',
       TypographyLarge: "Large text that isn't a heading, `typography.large`.",
       TypographySmall: 'Small text, such as a label, `typography.small`.',
       TypographyMuted: 'Secondary text in the muted color, `typography.muted`.',
+      TypographyRtl:
+        'The demo in Arabic, right to left: the quote’s border, the list’s indent and the table follow the text direction.',
     },
   },
   accessibility: () => (

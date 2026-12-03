@@ -113,12 +113,15 @@ const headStyles = css(
   mergeStyles(
     {
       height: space(10),
+      paddingBlock: 0,
       paddingInline: space(2),
       textAlign: 'start',
       verticalAlign: 'middle',
       fontWeight: 500,
       color: 'var(--foreground)',
       whiteSpace: 'nowrap',
+      // A row header in the body or footer sits where shadcn puts a TableCell, so it takes a cell's size.
+      ':where(tbody, tfoot) &': { height: 'auto', paddingBlock: space(2) },
     },
     checkboxCell,
   ),

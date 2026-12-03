@@ -16,22 +16,35 @@ import {
   TypographyList,
   TypographyMuted,
   TypographyP,
+  TypographyRtl,
   TypographySmall,
   TypographyTable,
   typography,
 } from './typography.tsx'
 
 describe('Typography', () => {
-  it('styles native elements: headings, paragraphs, a quote, a list, inline code, a link and a table', async () => {
-    let html = await renderToString(<TypographyDemo />)
-    let names = new Set(tags(html).map((tag) => tag.name))
+  it('styles native elements: headings, paragraphs, a quote, a list, a link and a table, in both directions', async () => {
+    for (let [name, example] of [
+      ['TypographyDemo', <TypographyDemo />],
+      ['TypographyRtl', <TypographyRtl />],
+    ] as const) {
+      let html = await renderToString(example)
+      let names = new Set(tags(html).map((tag) => tag.name))
 
-    for (let name of ['h1', 'h2', 'h3', 'p', 'blockquote', 'ul', 'li', 'code', 'a', 'table', 'caption', 'th', 'td']) {
-      assert.ok(names.has(name), `no <${name}>`)
+      for (let tag of ['h1', 'h2', 'h3', 'p', 'blockquote', 'ul', 'li', 'a', 'table', 'th', 'td']) {
+        assert.ok(names.has(tag), `${name}: no <${tag}>`)
+      }
+      for (let tag of tags(html).filter((tag) => ['h1', 'h2', 'h3', 'p', 'blockquote', 'ul', 'a'].includes(tag.name))) {
+        assert.ok(tag.attributes.get('class'), `${name}: <${tag.name}> has no style`)
+      }
     }
-    for (let tag of tags(html).filter((tag) => ['h1', 'h2', 'h3', 'p', 'blockquote', 'ul', 'a'].includes(tag.name))) {
-      assert.ok(tag.attributes.get('class'), `<${tag.name}> has no style`)
-    }
+  })
+
+  it('sets the RTL example in Arabic, right to left', async () => {
+    let [article] = tags(await renderToString(<TypographyRtl />), 'article')
+
+    assert.equal(article.attributes.get('dir'), 'rtl')
+    assert.equal(article.attributes.get('lang'), 'ar')
   })
 
   it('keeps headings in order, so the outline has no gaps', async () => {
@@ -46,11 +59,11 @@ describe('Typography', () => {
     }
   })
 
-  it('heads the table columns with th scope="col" and names the table with a caption', async () => {
+  it('heads the table columns with th scope="col"', async () => {
     let html = await renderToString(<TypographyTable />)
 
+    assert.equal(tags(html, 'th').length, 2)
     assert.ok(tags(html, 'th').every((th) => th.attributes.get('scope') === 'col'))
-    assert.equal(tags(html, 'caption').length, 1)
   })
 
   it('lets a wide table scroll inside a region that keyboard users can reach and screen readers name', async () => {
@@ -59,8 +72,23 @@ describe('Typography', () => {
 
     assert.equal(region.attributes.get('role'), 'region')
     assert.equal(region.attributes.get('tabindex'), '0')
-    assert.ok(region.attributes.get('aria-labelledby'))
-    assert.equal(tags(html, 'caption')[0].attributes.get('id'), region.attributes.get('aria-labelledby'))
+    assert.ok(region.attributes.get('aria-label'))
+  })
+
+  it('names the table itself as well as its region, in the article’s language, since it has no caption', async () => {
+    for (let [Example, name] of [
+      [TypographyTable, "The king's treasury and his people's happiness"],
+      [TypographyRtl, 'خزينة الملك وسعادة شعبه'],
+    ] as const) {
+      let html = await renderToString(<Example />)
+      let region = tags(html, 'div').find((tag) => tag.attributes.get('role') === 'region')
+      let [table] = tags(html, 'table')
+
+      // The server escapes the apostrophe in an attribute.
+      let named = name.replaceAll("'", '&#39;')
+      assert.equal(region?.attributes.get('aria-label'), named)
+      assert.equal(table.attributes.get('aria-label'), named)
+    }
   })
 
   it('styles only the elements you give a style to: no rule reaches the rest of the app', async () => {
