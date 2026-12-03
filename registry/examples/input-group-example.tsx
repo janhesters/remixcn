@@ -5,11 +5,18 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CheckIcon, CopyIcon, Icon, SearchIcon, XIcon } from '#remixcn/lib/icons.tsx'
+import { CheckIcon, ChevronDownIcon, CopyIcon, EllipsisIcon, Icon, SearchIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Button } from '#remixcn/ui/button.tsx'
 import { ButtonGroup, ButtonGroupText } from '#remixcn/ui/button-group.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  dropdownMenuTrigger,
+} from '#remixcn/ui/dropdown-menu.tsx'
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import {
@@ -21,6 +28,7 @@ import {
   InputGroupTextarea,
 } from '#remixcn/ui/input-group.tsx'
 import { Kbd, KbdGroup } from '#remixcn/ui/kbd.tsx'
+import { Popover, PopoverContent, popoverTrigger } from '#remixcn/ui/popover.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import { Textarea } from '#remixcn/ui/textarea.tsx'
 
@@ -66,6 +74,56 @@ const visuallyHiddenStyles = css({
   clipPath: 'inset(50%)',
   whiteSpace: 'nowrap',
   border: 0,
+})
+// The shadcn ports' layouts: stacked groups, and the classes their examples add.
+const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', width: '100%', gap: space(6) })
+const tightStackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', width: '100%', gap: space(4) })
+const narrowStyles = css({ maxWidth: '20rem' })
+const monoTextStyles = css({ fontFamily: 'var(--font-mono)' })
+const codeTextStyles = css({
+  fontFamily: 'var(--font-mono)',
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+})
+const smallTextStyles = css({ fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' })
+const tightStartStyles = css({ paddingInlineStart: space(0.5) })
+const prefixStyles = css({ paddingInlineStart: space(1.5) })
+const editorStyles = css({ minHeight: '12.5rem' })
+const searchInStyles = css({
+  paddingInlineEnd: space(1.5),
+  fontSize: 'var(--text-xs)',
+  '& svg': { width: space(3), height: space(3) },
+})
+// The pressed star fills in blue. Its pressed state, not only the color, tells assistive technology.
+const favoriteStyles = css({
+  '&[aria-pressed="true"] svg': { fill: 'oklch(0.546 0.245 262.881)', stroke: 'oklch(0.546 0.245 262.881)' },
+})
+// No display here: a display beats the browser's rule that hides a closed popover.
+const noticeStyles = css({
+  borderRadius: 'var(--radius-xl)',
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+})
+const noticeTitleStyles = css({ margin: 0, fontWeight: 500 })
+const noticeTextStyles = css({ margin: 0, marginBlockStart: space(1) })
+// shadcn's TextareaAutosize, as a native textarea: it grows with its text where field-sizing works.
+const autoresizeStyles = css({
+  display: 'flex',
+  fieldSizing: 'content',
+  minHeight: space(16),
+  width: '100%',
+  margin: 0,
+  resize: 'none',
+  border: 0,
+  borderRadius: 'var(--radius-md)',
+  backgroundColor: 'transparent',
+  color: 'inherit',
+  font: 'inherit',
+  fontSize: 'var(--text-base)',
+  paddingInline: space(3),
+  paddingBlock: space(2.5),
+  '&:focus-visible': { outline: 'none' },
+  '@media (min-width: 48rem)': { fontSize: 'var(--text-sm)' },
 })
 const currencyStyles = css({
   flex: '0 0 auto',
@@ -132,6 +190,558 @@ function CodeIcon(handle: Handle<IconProps>) {
     </Icon>
   )
 }
+
+function CreditCardIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <rect x="2.5" y="5" width="19" height="14" rx="2" />
+      <path d="M2.5 10h19" />
+    </Icon>
+  )
+}
+
+function StarIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z" />
+    </Icon>
+  )
+}
+
+function EyeOffIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M10.5 6.2A9 9 0 0 1 12 6c5 0 8.5 4.3 9.5 6a15 15 0 0 1-2.8 3.4M6.5 7.6C4.4 8.9 3 10.8 2.5 12c1 1.7 4.5 6 9.5 6a9 9 0 0 0 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" />
+    </Icon>
+  )
+}
+
+function FileCodeIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M14 3H6.5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.5zM14 3v5.5h5.5M10 12.5l-2 2 2 2M14 12.5l2 2-2 2" />
+    </Icon>
+  )
+}
+
+function CornerDownLeftIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M19.5 5v6.5a3 3 0 0 1-3 3h-12M8.5 10.5l-4 4 4 4" />
+    </Icon>
+  )
+}
+
+function ScriptFileIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
+      <path d="M11 9.5v5.5a1.5 1.5 0 0 1-3 0M16.5 10a1.8 1.8 0 0 0-1.6-.8c-.9 0-1.6.6-1.6 1.3 0 1.9 3.5 1.1 3.5 3.1 0 .8-.8 1.4-1.8 1.4a2 2 0 0 1-1.9-.9" />
+    </Icon>
+  )
+}
+
+function RefreshIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4" />
+    </Icon>
+  )
+}
+
+/** A search with an icon before the input and the number of results after it. */
+export const InputGroupDemo = clientEntry(import.meta.url, function InputGroupDemo() {
+  return () => (
+    <InputGroup>
+      <InputGroupInput name="q" aria-label="Search" placeholder="Search..." />
+      <InputGroupAddon>
+        <SearchIcon />
+      </InputGroupAddon>
+      <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
+    </InputGroup>
+  )
+})
+
+/** An icon before the input, with align="inline-start". */
+export const InputGroupInlineStart = clientEntry(import.meta.url, function InputGroupInlineStart() {
+  return () => (
+    <Field>
+      <FieldLabel for="inline-start-input">Input</FieldLabel>
+      <InputGroup>
+        <InputGroupInput
+          id="inline-start-input"
+          name="q"
+          placeholder="Search..."
+          aria-describedby="inline-start-input-hint"
+        />
+        <InputGroupAddon align="inline-start">
+          <SearchIcon />
+        </InputGroupAddon>
+      </InputGroup>
+      <FieldDescription id="inline-start-input-hint">Icon positioned at the start.</FieldDescription>
+    </Field>
+  )
+})
+
+/** An icon after the input, with align="inline-end". */
+export const InputGroupInlineEnd = clientEntry(import.meta.url, function InputGroupInlineEnd() {
+  return () => (
+    <Field>
+      <FieldLabel for="inline-end-input">Input</FieldLabel>
+      <InputGroup>
+        <InputGroupInput
+          id="inline-end-input"
+          name="password"
+          type="password"
+          placeholder="Enter password"
+          autocomplete="off"
+          aria-describedby="inline-end-input-hint"
+        />
+        <InputGroupAddon align="inline-end">
+          <EyeOffIcon />
+        </InputGroupAddon>
+      </InputGroup>
+      <FieldDescription id="inline-end-input-hint">Icon positioned at the end.</FieldDescription>
+    </Field>
+  )
+})
+
+/** A header above an input and above a textarea, with align="block-start". */
+export const InputGroupBlockStart = clientEntry(import.meta.url, function InputGroupBlockStart() {
+  return () => (
+    <FieldGroup>
+      <Field>
+        <FieldLabel for="block-start-input">Input</FieldLabel>
+        <InputGroup>
+          <InputGroupInput
+            id="block-start-input"
+            name="name"
+            placeholder="Enter your name"
+            aria-describedby="block-start-input-hint"
+          />
+          <InputGroupAddon align="block-start">
+            <InputGroupText>Full Name</InputGroupText>
+          </InputGroupAddon>
+        </InputGroup>
+        <FieldDescription id="block-start-input-hint">Header positioned above the input.</FieldDescription>
+      </Field>
+      <Field>
+        <FieldLabel for="block-start-textarea">Textarea</FieldLabel>
+        <InputGroup>
+          <InputGroupTextarea
+            id="block-start-textarea"
+            name="script"
+            placeholder="console.log('Hello, world!');"
+            aria-describedby="block-start-textarea-hint"
+            mix={codeTextStyles}
+          />
+          <InputGroupAddon align="block-start">
+            <FileCodeIcon />
+            <InputGroupText mix={[monoTextStyles, fillStyles]}>script.js</InputGroupText>
+            <InputGroupButton size="icon-xs" aria-label="Copy">
+              <CopyIcon />
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+        <FieldDescription id="block-start-textarea-hint">Header positioned above the textarea.</FieldDescription>
+      </Field>
+    </FieldGroup>
+  )
+})
+
+/** A footer below an input and below a textarea, with align="block-end". */
+export const InputGroupBlockEnd = clientEntry(import.meta.url, function InputGroupBlockEnd() {
+  return () => (
+    <FieldGroup>
+      <Field>
+        <FieldLabel for="block-end-input">Input</FieldLabel>
+        <InputGroup>
+          <InputGroupInput
+            id="block-end-input"
+            name="amount"
+            placeholder="Enter amount"
+            aria-describedby="block-end-input-hint"
+          />
+          <InputGroupAddon align="block-end">
+            <InputGroupText>USD</InputGroupText>
+          </InputGroupAddon>
+        </InputGroup>
+        <FieldDescription id="block-end-input-hint">Footer positioned below the input.</FieldDescription>
+      </Field>
+      <Field>
+        <FieldLabel for="block-end-textarea">Textarea</FieldLabel>
+        <InputGroup>
+          <InputGroupTextarea
+            id="block-end-textarea"
+            name="comment"
+            placeholder="Write a comment..."
+            aria-describedby="block-end-textarea-hint"
+          />
+          <InputGroupAddon align="block-end">
+            <InputGroupText mix={fillStyles}>0/280</InputGroupText>
+            <InputGroupButton variant="default" size="sm">
+              Post
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+        <FieldDescription id="block-end-textarea-hint">Footer positioned below the textarea.</FieldDescription>
+      </Field>
+    </FieldGroup>
+  )
+})
+
+/** Icons at the start, at the end, and two at once. */
+export const InputGroupIcon = clientEntry(import.meta.url, function InputGroupIcon() {
+  return () => (
+    <div mix={stackStyles}>
+      <InputGroup>
+        <InputGroupInput name="q" aria-label="Search" placeholder="Search..." />
+        <InputGroupAddon>
+          <SearchIcon />
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput name="email" type="email" aria-label="Email" placeholder="Enter your email" />
+        <InputGroupAddon>
+          <MailIcon />
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput name="card" aria-label="Card number" placeholder="Card number" />
+        <InputGroupAddon>
+          <CreditCardIcon />
+        </InputGroupAddon>
+        <InputGroupAddon align="inline-end">
+          <CheckIcon />
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput name="saved-card" aria-label="Saved card number" placeholder="Card number" />
+        <InputGroupAddon align="inline-end">
+          <StarIcon />
+          <InfoIcon />
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+})
+
+/** Text before and after the input, and below a textarea. */
+export const InputGroupTextAddons = clientEntry(import.meta.url, function InputGroupTextAddons() {
+  return () => (
+    <div mix={stackStyles}>
+      <InputGroup>
+        <InputGroupAddon>
+          <InputGroupText>$</InputGroupText>
+        </InputGroupAddon>
+        <InputGroupInput name="amount" inputMode="decimal" aria-label="Amount in USD" placeholder="0.00" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>USD</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupAddon>
+          <InputGroupText>https://</InputGroupText>
+        </InputGroupAddon>
+        <InputGroupInput name="domain" aria-label="Domain" placeholder="example.com" mix={tightStartStyles} />
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>.com</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput name="username" aria-label="Username" placeholder="Enter your username" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>@company.com</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupTextarea name="message" aria-label="Message" placeholder="Enter your message" />
+        <InputGroupAddon align="block-end">
+          <InputGroupText mix={smallTextStyles}>120 characters left</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+})
+
+/**
+ * Buttons in addons: a copy button whose icon and label say when it copied, a
+ * round group whose info button opens a popover and whose star marks a
+ * favorite, and a search button.
+ */
+export const InputGroupButtons = clientEntry(import.meta.url, function InputGroupButtons(handle: Handle) {
+  let copied = false
+  let favorite = false
+  let reset: ReturnType<typeof setTimeout> | undefined
+  handle.signal.addEventListener('abort', () => clearTimeout(reset))
+
+  return () => (
+    <div mix={stackStyles}>
+      <InputGroup>
+        <InputGroupInput name="profile" aria-label="Profile link" placeholder="https://x.com/shadcn" readOnly />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton
+            size="icon-xs"
+            aria-label={copied ? 'Copied' : 'Copy'}
+            title="Copy"
+            mix={on('click', async (_event, signal) => {
+              try {
+                await navigator.clipboard.writeText('https://x.com/shadcn')
+              } catch {
+                return
+              }
+              if (signal.aborted) return
+              copied = true
+              clearTimeout(reset)
+              reset = setTimeout(() => {
+                copied = false
+                void handle.update()
+              }, 2000)
+              void handle.update()
+            })}
+          >
+            {copied ? <CheckIcon /> : <CopyIcon />}
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup mix={roundStyles}>
+        <InputGroupAddon>
+          <Popover>
+            <InputGroupButton variant="secondary" size="icon-xs" aria-label="Connection" mix={popoverTrigger()}>
+              <InfoIcon />
+            </InputGroupButton>
+            <PopoverContent align="start" aria-label="Connection" mix={noticeStyles}>
+              <p mix={noticeTitleStyles}>Your connection is not secure.</p>
+              <p mix={noticeTextStyles}>You should not enter any sensitive information on this site.</p>
+            </PopoverContent>
+          </Popover>
+        </InputGroupAddon>
+        <InputGroupAddon mix={prefixStyles}>https://</InputGroupAddon>
+        <InputGroupInput id="input-secure-19" name="site" aria-label="Website" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton
+            size="icon-xs"
+            aria-label="Favorite"
+            aria-pressed={favorite ? 'true' : 'false'}
+            mix={[
+              favoriteStyles,
+              on('click', () => {
+                favorite = !favorite
+                void handle.update()
+              }),
+            ]}
+          >
+            <StarIcon />
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput name="q" aria-label="Search" placeholder="Type to search..." />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton variant="secondary">Search</InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+})
+
+/** A search icon before the input and its shortcut after it. */
+export const InputGroupKbd = clientEntry(import.meta.url, function InputGroupKbd() {
+  return () => (
+    <InputGroup>
+      <InputGroupInput name="q" aria-label="Search" placeholder="Search..." />
+      <InputGroupAddon>
+        <SearchIcon />
+      </InputGroupAddon>
+      <InputGroupAddon align="inline-end">
+        <Kbd>⌘K</Kbd>
+      </InputGroupAddon>
+    </InputGroup>
+  )
+})
+
+/** A button in the addon opens a dropdown menu. */
+export const InputGroupDropdown = clientEntry(import.meta.url, function InputGroupDropdown() {
+  return () => (
+    <div mix={tightStackStyles}>
+      <InputGroup>
+        <InputGroupInput name="file" aria-label="File name" placeholder="Enter file name" />
+        <InputGroupAddon align="inline-end">
+          <DropdownMenu>
+            <InputGroupButton variant="ghost" size="icon-xs" aria-label="More" mix={dropdownMenuTrigger()}>
+              <EllipsisIcon />
+            </InputGroupButton>
+            <DropdownMenuContent align="end" sideOffset={8} alignOffset={-4}>
+              <DropdownMenuGroup>
+                <DropdownMenuItem>Settings</DropdownMenuItem>
+                <DropdownMenuItem>Copy path</DropdownMenuItem>
+                <DropdownMenuItem>Open location</DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput name="q" aria-label="Search query" placeholder="Enter search query" />
+        <InputGroupAddon align="inline-end">
+          <DropdownMenu>
+            <InputGroupButton variant="ghost" mix={[searchInStyles, dropdownMenuTrigger()]}>
+              Search In... <ChevronDownIcon data-icon="inline-end" />
+            </InputGroupButton>
+            <DropdownMenuContent align="end" sideOffset={8} alignOffset={-4}>
+              <DropdownMenuGroup>
+                <DropdownMenuItem>Documentation</DropdownMenuItem>
+                <DropdownMenuItem>Blog Posts</DropdownMenuItem>
+                <DropdownMenuItem>Changelog</DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+})
+
+/** Spinners at either end while something loads, with a status text. */
+export const InputGroupSpinner = clientEntry(import.meta.url, function InputGroupSpinner() {
+  return () => (
+    <div mix={tightStackStyles}>
+      <InputGroup>
+        <InputGroupInput name="q" aria-label="Search" placeholder="Searching..." />
+        <InputGroupAddon align="inline-end">
+          <Spinner />
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput name="job" aria-label="Job" placeholder="Processing..." />
+        <InputGroupAddon>
+          <Spinner />
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput name="draft" aria-label="Draft" placeholder="Saving changes..." />
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>Saving...</InputGroupText>
+          <Spinner decorative />
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput name="data" aria-label="Data" placeholder="Refreshing data..." />
+        <InputGroupAddon>
+          <Spinner decorative />
+        </InputGroupAddon>
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>Please wait...</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+})
+
+/** A code editor: the file and its buttons above, the cursor's place and Run below. */
+export const InputGroupCodeEditor = clientEntry(import.meta.url, function InputGroupCodeEditor() {
+  return () => (
+    <InputGroup>
+      <InputGroupTextarea
+        id="textarea-code-32"
+        name="script"
+        aria-label="script.js"
+        placeholder="console.log('Hello, world!');"
+        mix={editorStyles}
+      />
+      <InputGroupAddon align="block-end" mix={ruleAboveStyles}>
+        <InputGroupText mix={fillStyles}>Line 1, Column 1</InputGroupText>
+        <InputGroupButton size="sm" variant="default">
+          Run <CornerDownLeftIcon data-icon="inline-end" />
+        </InputGroupButton>
+      </InputGroupAddon>
+      <InputGroupAddon align="block-start" mix={ruleBelowStyles}>
+        <InputGroupText mix={[monoStyles, fillStyles]}>
+          <ScriptFileIcon />
+          script.js
+        </InputGroupText>
+        <InputGroupButton size="icon-xs" aria-label="Refresh">
+          <RefreshIcon />
+        </InputGroupButton>
+        <InputGroupButton variant="ghost" size="icon-xs" aria-label="Copy">
+          <CopyIcon />
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  )
+})
+
+/**
+ * Your own control in the group: a native textarea marked
+ * data-slot="input-group-control", which grows with its text where the
+ * browser supports field-sizing.
+ */
+export const InputGroupCustom = clientEntry(import.meta.url, function InputGroupCustom() {
+  return () => (
+    <InputGroup>
+      <textarea
+        data-slot="input-group-control"
+        name="message"
+        aria-label="Message"
+        placeholder="Autoresize textarea..."
+        mix={autoresizeStyles}
+      />
+      <InputGroupAddon align="block-end" mix={addonEndStyles}>
+        <InputGroupButton size="sm" variant="default">
+          Submit
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  )
+})
+
+/** Addons, spinners and a textarea's footer in Arabic, right to left. */
+export const InputGroupRtl = clientEntry(import.meta.url, function InputGroupRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={stackStyles}>
+      <InputGroup mix={narrowStyles}>
+        <InputGroupInput name="q" aria-label="بحث" placeholder="بحث..." />
+        <InputGroupAddon>
+          <SearchIcon />
+        </InputGroupAddon>
+        <InputGroupAddon align="inline-end">١٢ نتيجة</InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput name="search" aria-label="بحث" placeholder="جاري البحث..." />
+        <InputGroupAddon align="inline-end">
+          <Spinner label="جاري التحميل" />
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput name="draft" aria-label="مسودة" placeholder="جاري حفظ التغييرات..." />
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>جاري الحفظ...</InputGroupText>
+          <Spinner decorative />
+        </InputGroupAddon>
+      </InputGroup>
+      <FieldGroup>
+        <Field>
+          <FieldLabel for="rtl-textarea">منطقة النص</FieldLabel>
+          <InputGroup>
+            <InputGroupTextarea
+              id="rtl-textarea"
+              name="comment"
+              placeholder="اكتب تعليقًا..."
+              aria-describedby="rtl-textarea-hint"
+            />
+            <InputGroupAddon align="block-end">
+              <InputGroupText mix={fillStyles}>٠/٢٨٠</InputGroupText>
+              <InputGroupButton variant="default" size="sm">
+                نشر
+              </InputGroupButton>
+            </InputGroupAddon>
+          </InputGroup>
+          <FieldDescription id="rtl-textarea-hint">تذييل موضع أسفل منطقة النص.</FieldDescription>
+        </Field>
+      </FieldGroup>
+    </div>
+  )
+})
 
 /** A plain input beside input groups, and a group that is disabled or invalid. */
 export const InputGroupBasic = clientEntry(import.meta.url, function InputGroupBasic() {

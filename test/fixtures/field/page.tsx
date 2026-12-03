@@ -549,7 +549,7 @@ export function FieldExamples(handle: Handle<{ stylesheets: string[]; script: Sc
               <Example id="input-native-select" title="With a native select">
                 <InputWithNativeSelect />
               </Example>
-              <Example id="input-form" title="Form" description="Sends to /echo. Reset clears it." wide>
+              <Example id="input-form" title="Form" description="Sends to /echo. Cancel clears it." wide>
                 <InputForm action="/echo" />
               </Example>
             </div>

@@ -114,16 +114,17 @@ A custom slot reads `handle.context.get(InputOTP)`, an `InputOTPContext` with `s
 | `data-[active=true]:border-ring ring-3 ring-ring/50 z-10` | Border in `--ring` and a 2px outline | The outline stays in forced colors |
 | Caret: `animate-caret-blink bg-foreground h-4 w-px duration-1000` | A 1px border, blinking for 1s | Still for reduced motion, visible in forced colors |
 | `InputOTPSeparator`: `role="separator"` with an icon library's minus | `aria-hidden` with RemixCN's `MinusIcon` | The code is one value, so its separators are decoration |
-| Example: Simple; docs: Usage, Separator | `InputOTPSimple` | |
+| Docs: the demo (#253) | `InputOTPDemo` | Named by `aria-label`, since it has no visible label |
+| Example: Simple; docs: Usage | `InputOTPSimple` | |
 | Example: Digits Only; docs: Pattern | `InputOTPDigitsOnly` | With a placeholder |
-| Example: With Separator | `InputOTPWithSeparator` | |
+| Example: With Separator; docs: Separator | `InputOTPWithSeparator` | |
 | Example: Alphanumeric | `InputOTPAlphanumeric` | |
 | Example: Disabled | `InputOTPDisabled` | |
 | Example: 4 Digits | `InputOTPFourDigits` | |
 | Example: Invalid State | `InputOTPInvalid` | `aria-invalid` on the code instead of each slot |
-| Example: Form | `InputOTPForm` | Sends itself once complete; Verify checks the length |
-| Docs: Controlled | `InputOTPControlled` | With a Clear button |
-| Docs: RTL | The fixture's right-to-left panel | |
+| Example: Form | `InputOTPForm` | Verify sends the code with the `form` attribute and the browser checks its length; the reference's Verify sends nothing |
+| Docs: Controlled | `InputOTPControlled` | Same: the owner shows the code below it |
+| Docs: RTL (#253) | `InputOTPRtl`, and the fixture's right-to-left panel | |
 | — | `InputOTPMasked` | A masked PIN |
 
 ## Accessibility checks

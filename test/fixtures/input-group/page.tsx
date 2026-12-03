@@ -36,6 +36,7 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/fie
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '#remixcn/ui/input-group.tsx'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
 import { Overrides, PasswordManager, RightToLeft, ThemePanel } from './islands.tsx'
+import { AutoSubmitCode, ClearableCode, FilledPairs } from './otp-states.tsx'
 
 interface ScriptEntry {
   href: string
@@ -345,12 +346,21 @@ export function InputGroupExamples(handle: Handle<{ stylesheets: string[]; scrip
               <Example id="input-otp-controlled" title="Controlled">
                 <InputOTPControlled />
               </Example>
-              <Example
-                id="input-otp-form"
-                title="Form"
-                description="Sends to /echo once the code is complete, or with Verify."
-              >
+              <Example id="input-otp-form" title="Form" description="Verify sends to /echo.">
                 <InputOTPForm action="/echo" />
+              </Example>
+              <Example id="input-otp-filled-pairs" title="Filled pairs" description="Starts with a code.">
+                <FilledPairs />
+              </Example>
+              <Example id="input-otp-clearable" title="Clearable" description="Clear empties it from outside.">
+                <ClearableCode />
+              </Example>
+              <Example
+                id="input-otp-auto-submit"
+                title="Sends itself"
+                description="Sends to /echo once the code is complete."
+              >
+                <AutoSubmitCode action="/echo" />
               </Example>
             </div>
           </Section>
