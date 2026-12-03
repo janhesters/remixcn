@@ -1,105 +1,132 @@
-// The Blocks section: whole layouts to copy, such as a page with its sidebar.
-// `blocks/` opens on the featured Dashboard collection, as shadcn's Blocks page
-// opens on its dashboard, and each category has a
-// page of its own, such as `blocks/sidebar/`. Each block shows running in a
-// frame of its own preview page, with its add command and every file's source.
-// The site's catalog of blocks in blocks.ts drives these pages and the
-// preview pages alike.
+// The Blocks gallery, after shadcn/ui's Blocks pages (MIT, Copyright (c)
+// 2023 shadcn; SOURCES.md names the files): a hero, the categories' links and
+// each block's viewer across the whole width, without the docs sidebar.
+// `blocks/` features the blocks shadcn's Blocks page features, in its order,
+// and each category has a page of its own, such as `blocks/sidebar/`. The
+// Dashboard category keeps its page, which the navigation leaves out, as the
+// reference hides it. Each block shows running in a frame of its own preview
+// page, with its add command and every file's source. The site's catalog of
+// blocks in blocks.ts drives these pages and the preview pages alike.
 import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { blockCategories } from '../blocks.ts'
+import { buttonVariants } from '../../../../registry/ui/button.tsx'
+import { blockCategories, featuredBlocks, fileTree, hiddenCategories } from '../blocks.ts'
 import type { SiteBlock, SiteCategory } from '../blocks.ts'
+import { Hero } from '../hero.tsx'
 import type { DocsPage } from '../page.ts'
-import { BlockPreview } from '../public/block-preview.tsx'
+import { BlockFiles, BlockViewer, filePaneId } from '../public/block-viewer.tsx'
 import { languageOf } from '../public/highlight.ts'
 import { href } from '../site.ts'
 import { A, Code, CodePane, P, Section, Snippet } from '../ui.tsx'
 
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` })
+/** The heading every Blocks gallery page opens with, as shadcn's do. */
+export const heroTitle = 'Building Blocks for the Web'
+const heroSummary =
+  'Clean, modern building blocks. Copy and paste them into your Remix 3 apps. Built from RemixCN components. Open Source. Free forever.'
 
-const styles = {
-  categories: css({ display: 'flex', flexWrap: 'wrap', gap: space(2), margin: 0, padding: 0, listStyle: 'none' }),
-  category: css({
-    display: 'inline-flex',
-    alignItems: 'center',
-    minHeight: space(8),
-    paddingInline: space(3),
-    borderRadius: 'var(--radius-full, 9999px)',
-    ...text('sm'),
-    fontWeight: 500,
-    color: 'var(--muted-foreground)',
-    textDecoration: 'none',
-    '&:hover': { color: 'var(--foreground)' },
-    '&[aria-current="page"]': { backgroundColor: 'var(--muted)', color: 'var(--foreground)' },
-  }),
-  description: css({ margin: 0, ...text('sm'), color: 'var(--muted-foreground)' }),
-  links: css({ display: 'flex', flexWrap: 'wrap', gap: space(4), margin: 0, ...text('sm') }),
-  files: css({
-    display: 'grid',
-    gridTemplateColumns: 'minmax(0, 1fr)',
-    gap: space(3),
-    '& > summary': { cursor: 'pointer', ...text('sm'), fontWeight: 500, inlineSize: 'fit-content' },
-  }),
-  fileList: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) }),
+/** Where Browse all blocks and Browse more blocks lead, as the reference's lead to its Sidebar collection. */
+const browseAll = href('blocks/sidebar/')
+
+/**
+ * The Code view's panes. Once BlockFiles runs, the pane of the file it marks
+ * fills the box, and the others hide; without scripting, every pane shows,
+ * one after the other. Remix layers each css() rule apart, and docs.css's
+ * app layer would beat them all, so one rule holds all of it.
+ */
+function panesRule(count: number) {
+  return css({
+    '& [data-docs-block-file]': { display: 'flex', flexDirection: 'column', minHeight: 0 },
+    '@media (scripting: enabled)': {
+      '&:has([data-docs-block-tree][data-docs-ready]) [data-docs-block-file]': { display: 'none' },
+      ...Object.fromEntries(
+        Array.from({ length: count }, (_, index) => [
+          `&:has([data-docs-block-file-button="${index}"][aria-current="true"]) [data-docs-block-file="${index}"]`,
+          { display: 'flex', flex: '1 1 auto' },
+        ]),
+      ),
+    },
+  })
 }
 
-/** The links to every category that ships, the current one marked. */
-function CategoryNav(handle: Handle<{ current: string }>) {
-  return () => (
-    <nav aria-label="Block categories">
-      <ul mix={styles.categories}>
-        {blockCategories.map((category) => (
-          <li key={category.name}>
-            <a
-              href={href(category.path)}
-              aria-current={category.name === handle.props.current ? 'page' : undefined}
-              mix={styles.category}
-            >
-              {category.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )
+/** The links to the gallery's pages: Featured first, then each category the navigation lists, the current one marked. */
+function CategoryNav(handle: Handle<{ current?: string }>) {
+  return () => {
+    let links = [
+      { name: '', title: 'Featured', href: href('blocks/') },
+      ...blockCategories
+        .filter((category) => !hiddenCategories.has(category.name))
+        .map((category) => ({ name: category.name, title: category.title, href: href(category.path) })),
+    ]
+    return (
+      <div id="blocks" data-docs-gallery-nav="">
+        <div data-docs-gallery-container="">
+          <nav aria-label="Block categories" data-docs-gallery-categories="">
+            <ul>
+              {links.map((link) => (
+                <li key={link.name}>
+                  <a href={link.href} aria-current={link.name === handle.props.current ? 'page' : undefined}>
+                    {link.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <a href={browseAll} data-docs-gallery-all="" mix={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+            Browse all blocks
+          </a>
+        </div>
+      </div>
+    )
+  }
 }
 
-/** One block: its preview, its add command, and its files' source. */
-function BlockViewer(handle: Handle<{ block: SiteBlock; unsearched?: boolean }>) {
+/** One block: its toolbar and preview, then its files for the Code view. */
+function BlockSection(handle: Handle<{ block: SiteBlock; unsearched?: boolean }>) {
   return () => {
     let { block, unsearched } = handle.props
+    let paths = block.files.map((file) => file.installsTo)
 
     return (
-      <div data-docs-block={block.name}>
-        <Section id={block.name} title={block.title} unsearched={unsearched}>
-          <p mix={styles.description}>{block.description}</p>
-          <BlockPreview title={block.title} src={block.preview} />
-          <p mix={styles.links}>
-            <A href={block.preview}>Open {block.title} on its own page</A>
-            <A href={block.upstream.docs}>shadcn/ui's {block.title}</A>
-          </p>
-          <Snippet title="Install" code={block.command} label={`the ${block.name} add command`} language="bash" />
-          <details data-docs-block-files="" mix={styles.files}>
-            <summary>
-              Source: {block.files.length} {block.files.length === 1 ? 'file' : 'files'}
-            </summary>
-            <div mix={styles.fileList}>
-              {block.files.map((file) => (
+      <section
+        aria-labelledby={block.name}
+        data-docs-block={block.name}
+        data-docs-unsearched={unsearched ? '' : undefined}
+        style={{ '--docs-block-height': block.height }}
+      >
+        <h2 id={block.name} data-docs-block-title="">
+          {block.title}
+        </h2>
+        <p data-docs-block-heading="">
+          <span data-docs-block-summary="">{block.description}</span> <code data-docs-block-name="">{block.name}</code>
+        </p>
+        <BlockViewer
+          name={block.name}
+          title={block.title}
+          description={block.description}
+          src={block.preview}
+          command={block.command}
+        />
+        <pre data-docs-block-command="" data-language="bash">
+          <code>{block.command}</code>
+        </pre>
+        <div data-docs-block-code="" mix={panesRule(block.files.length)}>
+          <BlockFiles name={block.name} title={block.title} files={paths} tree={fileTree(paths)} />
+          <div data-docs-block-panes="">
+            {block.files.map((file, index) => (
+              <div key={file.path} id={filePaneId(block.name, index)} data-docs-block-file={index}>
                 <CodePane
-                  key={file.path}
                   title={file.installsTo}
                   code={file.code}
                   label={`the ${file.installsTo} source`}
                   language={languageOf(file.installsTo)}
                   colorOnOpen
                 />
-              ))}
-            </div>
-          </details>
-        </Section>
-      </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     )
   }
 }
@@ -196,53 +223,84 @@ const guides: Record<string, CategoryGuide> = {
   },
 }
 
-/**
- * A category's blocks. On `blocks/`, which repeats the featured category's,
- * the search leaves them to the category's own page.
- */
-function Collection(handle: Handle<{ category: SiteCategory; unsearched?: boolean }>) {
+/** How a block reaches an app, and a category's own guide, after its blocks. */
+function Notes(handle: Handle<{ guide?: CategoryGuide; example: SiteBlock; unsearched?: boolean }>) {
   return () => {
-    let { category, unsearched } = handle.props
-    let guide = guides[category.name]
-
+    let { guide, example, unsearched } = handle.props
     return (
-      <>
-        <CategoryNav current={category.name} />
-        <P>
-          Each block installs with shadcn's CLI, set up as the <A to="docs/installation/">Installation guide</A> shows.
-          Its files land in <Code>components/blocks/&lt;name&gt;/</Code>, so blocks never replace each other's files,
-          and it brings the components it uses. Its links and forms are demos: give them your own routes.
-        </P>
+      <div data-docs-gallery-notes="">
+        <Section id="add-a-block" title="Add a block" unsearched={unsearched}>
+          <P>
+            Each block installs with shadcn's CLI, set up as the <A to="docs/installation/">Installation guide</A>{' '}
+            shows. Its files land in <Code>components/blocks/&lt;name&gt;/</Code>, so blocks never replace each other's
+            files, and it brings the components it uses. Its links and forms are demos: give them your own routes. The
+            command can also name the block's payload by its URL:
+          </P>
+          <Snippet
+            title="Terminal"
+            code={`npx shadcn@latest add ${example.payload}`}
+            label={`the ${example.name} add command by URL`}
+            language="bash"
+          />
+        </Section>
         {guide ? (
           <Section id={guide.id} title={guide.title} unsearched={unsearched}>
             <guide.Content />
           </Section>
         ) : null}
-        {category.blocks.map((block) => (
-          <BlockViewer key={block.name} block={block} unsearched={unsearched} />
-        ))}
+      </div>
+    )
+  }
+}
+
+/** A gallery page: the hero, the categories' links, the blocks, and the notes on adding them. */
+function Gallery(
+  handle: Handle<{
+    current?: string
+    blocks: SiteBlock[]
+    guide?: CategoryGuide
+    more?: boolean
+    unsearched?: boolean
+  }>,
+) {
+  return () => {
+    let { current, blocks, guide, more = false, unsearched } = handle.props
+    return (
+      <>
+        <Hero
+          id="blocks-title"
+          title={heroTitle}
+          summary={heroSummary}
+          primary={{ title: 'Browse Blocks', href: '#blocks' }}
+          secondary={{ title: 'View Components', href: href('docs/components/') }}
+        />
+        <CategoryNav current={current} />
+        <div data-docs-gallery-body="">
+          <div data-docs-gallery-container="">
+            <div data-docs-gallery-blocks="">
+              {blocks.map((block) => (
+                <BlockSection key={block.name} block={block} unsearched={unsearched} />
+              ))}
+              {more ? (
+                <div data-docs-gallery-more="">
+                  <a href={browseAll} mix={buttonVariants({ variant: 'outline' })}>
+                    Browse more blocks
+                  </a>
+                </div>
+              ) : null}
+            </div>
+            <Notes guide={guide} example={blocks[0]!} unsearched={unsearched} />
+          </div>
+        </div>
       </>
     )
   }
 }
 
-function categoryPage(category: SiteCategory): DocsPage {
-  return {
-    path: category.path,
-    title: `${category.title} blocks`,
-    navTitle: category.title,
-    crumbTitle: category.title,
-    summary: `${category.description} Preview each one, read its source, and add it with one command.`,
-    seo: { title: `${category.title} blocks for Remix V3` },
-    keywords: ['blocks', 'layout', 'template', category.name, ...category.blocks.map((block) => block.name)],
-    sections: [
-      ...(guides[category.name] ? [{ id: guides[category.name]!.id, title: guides[category.name]!.title }] : []),
-      ...category.blocks.map((block) => ({ id: block.name, title: block.title })),
-    ],
-    wide: true,
-    Content: () => () => <Collection category={category} />,
-  }
-}
+const noteSections = (guide?: CategoryGuide) => [
+  { id: 'add-a-block', title: 'Add a block' },
+  ...(guide ? [{ id: guide.id, title: guide.title }] : []),
+]
 
 /** The blocks that ship, counted by category, such as "16 sidebar blocks, 5 login blocks and 1 dashboard block". */
 export function blockCount(categories: readonly Pick<SiteCategory, 'title' | 'blocks'>[]): string {
@@ -254,14 +312,24 @@ export function blockCount(categories: readonly Pick<SiteCategory, 'title' | 'bl
 }
 
 /** The page of each category that ships, such as `blocks/sidebar/`. */
-export const blockCategoryPages: DocsPage[] = blockCategories.map(categoryPage)
+export const blockCategoryPages: DocsPage[] = blockCategories.map((category) => ({
+  path: category.path,
+  title: `${category.title} blocks`,
+  navTitle: category.title,
+  crumbTitle: category.title,
+  summary: `${category.description} Preview each one, read its source, and add it with one command.`,
+  seo: { title: `${category.title} blocks for Remix V3` },
+  keywords: ['blocks', 'layout', 'template', category.name, ...category.blocks.map((block) => block.name)],
+  sections: [
+    ...category.blocks.map((block) => ({ id: block.name, title: block.title })),
+    ...noteSections(guides[category.name]),
+  ],
+  gallery: true,
+  Content: () => () => <Gallery current={category.name} blocks={category.blocks} guide={guides[category.name]} />,
+}))
 
-/** The category `blocks/` opens on: Dashboard, as shadcn's Blocks page opens on its dashboard, else the first. */
-const featured = blockCategories.find((category) => category.name === 'dashboard') ?? blockCategories[0]!
-
-/** `blocks/`: the section's own page, which opens on the featured category's collection. */
+/** `blocks/`: the section's own page, which features the reference's blocks, then leads to the rest. */
 export const page: DocsPage = {
-  ...categoryPage(featured),
   path: 'blocks/',
   title: 'Blocks',
   navTitle: 'Blocks',
@@ -272,5 +340,7 @@ export const page: DocsPage = {
     description: `Whole page layouts for Remix 3 apps, built from RemixCN components: ${blockCount(blockCategories)}. Preview each block, read its source, and add it with one command.`,
   },
   keywords: ['blocks', 'layouts', 'templates', 'examples'],
-  Content: () => () => <Collection category={featured} unsearched />,
+  sections: [...featuredBlocks.map((block) => ({ id: block.name, title: block.title })), ...noteSections()],
+  gallery: true,
+  Content: () => () => <Gallery current="" blocks={featuredBlocks} more unsearched />,
 }

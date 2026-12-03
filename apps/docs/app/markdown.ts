@@ -67,7 +67,7 @@ const skippedElements = new Set([
   'canvas',
 ])
 
-/** Parts that aren't the article's text: navigation, controls, live examples, the title's actions and hidden text. */
+/** Parts that aren't the article's text: navigation, controls, live examples and a block's viewer, the title's actions and hidden text. */
 function skipped(element: ElementNode) {
   let { name, attributes } = element
   return (
@@ -77,6 +77,7 @@ function skipped(element: ElementNode) {
     attributes.get('aria-hidden') === 'true' ||
     attributes.get('role') === 'status' ||
     attributes.has('data-docs-preview') ||
+    attributes.has('data-docs-block-viewer') ||
     attributes.has('data-docs-title-actions')
   )
 }
@@ -322,7 +323,7 @@ function element(node: ElementNode, context: Context): string[] {
     case 'figcaption':
       return paragraph(node.children, context)
     case 'pre':
-      return [codeFence(textContent(node), '')]
+      return [codeFence(textContent(node), node.attributes.get('data-language') ?? '')]
     case 'ul':
     case 'ol':
       return list(node, context)

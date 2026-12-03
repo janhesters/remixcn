@@ -368,17 +368,6 @@
     margin-inline: auto;
   }
 
-  /* A page of previews, such as the blocks, takes the whole width and has no table of contents. */
-  [data-docs-page][data-docs-wide] {
-    max-width: 90rem;
-  }
-
-  [data-docs-wide] > header,
-  [data-docs-wide] > [data-docs-content],
-  [data-docs-wide] > [data-docs-pager] {
-    max-width: none;
-  }
-
   /* A landing page takes the whole width, and its sections lay themselves out. */
   [data-docs-landing] {
     display: flex;
@@ -768,16 +757,6 @@
       padding-inline: calc(var(--spacing) * 8) calc(var(--spacing) * 10);
     }
 
-    [data-docs-page][data-docs-wide] {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas:
-        "header"
-        "content"
-        "pager";
-      max-width: 90rem;
-      padding-inline: calc(var(--spacing) * 8);
-    }
-
     [data-docs-page] > header {
       grid-area: header;
     }
@@ -847,6 +826,705 @@
       visibility: hidden;
       height: 0;
       overflow: hidden;
+    }
+  }
+
+  /*
+   * The Blocks gallery, after shadcn/ui's Blocks pages (#238): its hero, the
+   * categories' links and each block's viewer across the whole width, in the
+   * reference's container: 0.5rem from the window's edges, then a column of
+   * at most 1400px with 1rem, from 64rem 2rem, on each side, 96rem from 100rem.
+   */
+  [data-docs-page][data-docs-gallery] {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* The reference's page header: as much room below the hero as above it. */
+  @media (width >= 48rem) {
+    [data-docs-gallery] > [data-docs-hero] {
+      padding-block-end: calc(var(--spacing) * 16);
+    }
+  }
+
+  @media (width >= 64rem) {
+    [data-docs-gallery] > [data-docs-hero] {
+      padding-block-end: calc(var(--spacing) * 20);
+    }
+  }
+
+  [data-docs-gallery-nav],
+  [data-docs-gallery-body],
+  [data-docs-gallery-more] {
+    box-sizing: border-box;
+    width: 100%;
+    padding-inline: calc(var(--spacing) * 2);
+  }
+
+  [data-docs-gallery-container] {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: calc(var(--spacing) * 4);
+  }
+
+  [data-docs-gallery-nav] {
+    scroll-margin-block-start: calc(var(--spacing) * 24);
+  }
+
+  [data-docs-gallery-nav] > [data-docs-gallery-container] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 4);
+  }
+
+  /* The links scroll sideways in their row when they don't fit, without a scroll bar, as the reference's do. */
+  [data-docs-gallery-categories] {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Room for a focused link's ring, which the row would clip. */
+    margin: calc(var(--spacing) * -1.5);
+    padding: calc(var(--spacing) * 1.5);
+  }
+
+  [data-docs-gallery-categories]::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* As wide as its links, so the row's end padding scrolls into view after the last one. */
+  [data-docs-gallery-categories] ul {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-docs-gallery-categories] a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(var(--spacing) * 7);
+    padding-inline: calc(var(--spacing) * 4);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  [data-docs-gallery-categories] a:hover,
+  [data-docs-gallery-categories] a[aria-current="page"] {
+    color: var(--primary);
+  }
+
+  [data-docs-gallery-all] {
+    display: none;
+    flex: none;
+    margin-inline-end: calc(var(--spacing) * 7);
+    box-shadow: none;
+  }
+
+  /* The reference's soft section: the page's background fading into a light surface, plain in the dark theme. */
+  [data-docs-gallery-body] {
+    flex: 1 0 auto;
+    background-image: linear-gradient(
+      to bottom,
+      var(--background),
+      light-dark(color-mix(in oklab, var(--muted) 40%, transparent), var(--background))
+    );
+  }
+
+  [data-docs-gallery-blocks] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 12);
+  }
+
+  [data-docs-gallery-more] > a {
+    align-self: center;
+  }
+
+  [data-docs-gallery-more] {
+    display: flex;
+    justify-content: center;
+    padding-block: calc(var(--spacing) * 6);
+  }
+
+  [data-docs-gallery-notes] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--spacing) * 6);
+    max-width: 40rem;
+    padding-block: calc(var(--spacing) * 12);
+  }
+
+  /* One block: its toolbar, then its preview or its code, 930px tall by default, as the reference's. */
+  [data-docs-block] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 4);
+    min-width: 0;
+    scroll-margin-block-start: calc(var(--spacing) * 24);
+  }
+
+  [data-docs-block-title] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  [data-docs-block-viewer] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 4);
+    min-width: 0;
+  }
+
+  [data-docs-block-heading] {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    gap: calc(var(--spacing) * 2);
+    padding-inline: calc(var(--spacing) * 2);
+  }
+
+  [data-docs-block-summary] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: 500;
+  }
+
+  [data-docs-block-name] {
+    flex: none;
+    margin-inline-start: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    color: var(--muted-foreground);
+  }
+
+  [data-docs-block-toolbar] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    padding-inline-start: calc(var(--spacing) * 2);
+  }
+
+  [data-docs-block-views] [data-slot="tabs-list"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+    height: calc(var(--spacing) * 8);
+    padding: calc(var(--spacing) * 1);
+    border-radius: var(--radius-lg);
+  }
+
+  [data-docs-block-views] [data-slot="tabs-trigger"] {
+    min-height: 0;
+    height: calc(var(--spacing) * 6);
+    padding-inline: calc(var(--spacing) * 2);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+
+  [data-docs-block-separator] {
+    height: calc(var(--spacing) * 4);
+    align-self: center;
+  }
+
+  [data-docs-block-separator="views"] {
+    margin-inline: calc(var(--spacing) * 2);
+  }
+
+  [data-docs-block-separator="tools"] {
+    margin-inline: calc(var(--spacing) * 1);
+  }
+
+  [data-docs-block-description] {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: 500;
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 2px;
+  }
+
+  [data-docs-block-description]:hover {
+    text-decoration: underline;
+  }
+
+  [data-docs-block-tools] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    margin-inline-start: auto;
+  }
+
+  [data-docs-block-frame-tools] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1);
+    height: calc(var(--spacing) * 8);
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  [data-docs-block-widths] {
+    gap: calc(var(--spacing) * 1);
+  }
+
+  [data-docs-block-frame-tools] [data-slot="toggle-group-item"],
+  [data-docs-block-frame-tools] [data-slot="button"] {
+    width: calc(var(--spacing) * 6);
+    min-width: calc(var(--spacing) * 6);
+    height: calc(var(--spacing) * 6);
+    padding: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  [data-docs-block-frame-tools] svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  [data-docs-block-copy] {
+    gap: calc(var(--spacing) * 1);
+    padding-inline: calc(var(--spacing) * 2);
+    box-shadow: none;
+  }
+
+  /* The command shows as text, which the copy button replaces once the viewer runs. */
+  [data-docs-block-command] {
+    display: block;
+    margin: 0;
+    overflow-x: auto;
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+
+  /*
+   * The stage: a dotted backdrop, washed with a light surface, behind the
+   * frame's panel, which a handle at its end resizes, as the reference's
+   * resizable panel. Below 64rem, the frame takes the stage's width.
+   */
+  [data-docs-block-stage] {
+    position: relative;
+    display: flex;
+    height: min(var(--docs-block-height), 80svh);
+  }
+
+  [data-docs-block-stage] [data-slot="resizable-panel-group"] {
+    position: relative;
+    z-index: 1;
+  }
+
+  [data-docs-block-frame-panel] {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--background);
+  }
+
+  [data-docs-block-frame] {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background-color: var(--background);
+  }
+
+  [data-docs-block-handle] {
+    display: none;
+  }
+
+  /*
+   * The Code view: the list of files beside the pane of the one it marks, in
+   * one box as tall as the preview. Below 48rem, the list sits above the pane.
+   */
+  [data-docs-block-code] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background-color: var(--muted);
+  }
+
+  [data-docs-block-tree] {
+    min-width: 0;
+    border-block-end: 1px solid var(--border);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+
+  [data-docs-block-tree-title] {
+    display: flex;
+    align-items: center;
+    height: calc(var(--spacing) * 12);
+    margin: 0;
+    padding-inline: calc(var(--spacing) * 4);
+    border-block-end: 1px solid var(--border);
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+
+  [data-docs-block-tree-list] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 1.5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-docs-block-tree] > [data-docs-block-tree-list] {
+    padding-block: calc(var(--spacing) * 2);
+  }
+
+  [data-docs-block-tree-list] [data-docs-block-tree-list] {
+    margin-block-start: calc(var(--spacing) * 1.5);
+  }
+
+  [data-docs-block-folder],
+  [data-docs-block-file-button] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    width: 100%;
+    min-height: calc(var(--spacing) * 8);
+    padding-block: calc(var(--spacing) * 1);
+    padding-inline: calc(1rem + var(--docs-block-depth, 0) * 1.25rem) calc(var(--spacing) * 2);
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+
+  [data-docs-block-file-button] {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  [data-docs-block-file-button]:hover,
+  [data-docs-block-file-button][aria-current="true"] {
+    background-color: color-mix(in oklab, var(--muted-foreground) 15%, transparent);
+  }
+
+  [data-docs-block-folder] svg,
+  [data-docs-block-file-button] svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  [data-docs-block-panes] {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  [data-docs-block-file] [data-slot="code-block"] {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  [data-docs-block-file] [data-slot="code-block-header"] {
+    min-height: calc(var(--spacing) * 12);
+    padding-inline: calc(var(--spacing) * 4);
+  }
+
+  [data-docs-block-file] [data-slot="code-block-content"] {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  /*
+   * The block's server HTML reads without its viewer's script: the frame
+   * keeps the whole width, the command shows as text, and every file shows in
+   * turn below the preview, while the controls that need the script hide and
+   * the link to the preview page stays. That's how it stays without
+   * scripting, and once the viewer's script is two seconds late, as when its
+   * module never loads. Until then the controls show and the source waits,
+   * so a page whose script runs on time doesn't jump; once the viewer runs,
+   * marked by data-docs-ready, the toolbar switches the views.
+   */
+  [data-docs-block-file] + [data-docs-block-file] {
+    border-block-start: 1px solid var(--border);
+  }
+
+  [data-docs-block-tree] {
+    display: none;
+  }
+
+  @media (scripting: none) {
+    [data-docs-block-views],
+    [data-docs-block-separator],
+    [data-docs-block-widths],
+    [data-docs-block-reload],
+    [data-docs-block-copy] {
+      display: none;
+    }
+  }
+
+  @media (scripting: enabled) {
+    [data-docs-block-viewer]:not([data-docs-ready])
+      :is(
+        [data-docs-block-views],
+        [data-docs-block-separator],
+        [data-docs-block-widths],
+        [data-docs-block-reload],
+        [data-docs-block-copy]
+      ) {
+      animation: remixcn-docs-block-late 0s 2s forwards;
+    }
+
+    [data-docs-block]:has(> [data-docs-block-viewer]:not([data-docs-ready]))
+      > :is([data-docs-block-command], [data-docs-block-code]) {
+      animation: remixcn-docs-block-waiting 2s;
+    }
+
+    [data-docs-block]:has(> [data-docs-block-viewer][data-docs-ready]) > [data-docs-block-command] {
+      display: none;
+    }
+
+    [data-docs-block]:has(> [data-docs-block-viewer][data-docs-ready]) > [data-docs-block-code] {
+      height: var(--docs-block-height);
+    }
+
+    [data-docs-block]:has(> [data-docs-block-viewer][data-docs-ready]) [data-docs-block-tree] {
+      display: block;
+    }
+
+    [data-docs-block]:has(> [data-docs-block-viewer][data-docs-ready]) [data-docs-block-file] + [data-docs-block-file] {
+      border-block-start: 0;
+    }
+
+    /* The file shown fills the box, and scrolls inside it. */
+    [data-docs-block]:has(> [data-docs-block-viewer][data-docs-ready])
+      [data-docs-block-file]
+      [data-slot="code-block-content"] {
+      flex: 1 1 auto;
+      max-height: none;
+    }
+
+    [data-docs-block-viewer][data-view="code"] [data-docs-block-stage],
+    [data-docs-block]:has(> [data-docs-block-viewer][data-docs-ready]:not([data-view="code"]))
+      > [data-docs-block-code] {
+      display: none;
+    }
+  }
+
+  /* A control whose script is late hides, as the install tabs do. */
+  @keyframes remixcn-docs-block-late {
+    to {
+      position: absolute;
+      visibility: hidden;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+  }
+
+  /* The source waits, out of the page's flow, while the viewer's script may still run. */
+  @keyframes remixcn-docs-block-waiting {
+    from,
+    to {
+      position: absolute;
+      visibility: hidden;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+  }
+
+  /* Below 64rem, the reference's line with the description and the name; from 64rem, its toolbar. */
+  @media (width < 64rem) {
+    [data-docs-block-description],
+    [data-docs-block-separator="views"],
+    [data-docs-block-widths],
+    [data-docs-block-separator="widths"] {
+      display: none;
+    }
+
+    /* The open and reload buttons end the first row, and the command wraps below them when it must. */
+    [data-docs-block-toolbar] {
+      padding-inline: calc(var(--spacing) * 2);
+    }
+
+    [data-docs-block-tools] {
+      display: contents;
+    }
+
+    [data-docs-block-frame-tools] {
+      margin-inline-start: auto;
+    }
+
+    [data-docs-block-separator="tools"] {
+      display: none;
+    }
+
+    [data-docs-block-frame-panel] {
+      flex: 1 1 0px !important;
+      border-radius: var(--radius-xl);
+    }
+
+    [data-docs-block-frame-panel] ~ [data-slot="resizable-panel"] {
+      display: none;
+    }
+  }
+
+  @media (width >= 48rem) {
+    [data-docs-gallery-body] {
+      padding-block: calc(var(--spacing) * 12);
+    }
+
+    [data-docs-gallery-blocks] {
+      gap: calc(var(--spacing) * 24);
+    }
+
+    [data-docs-block-code] {
+      margin-inline-end: 14px;
+    }
+
+    [data-docs-block]:has(> [data-docs-block-viewer][data-docs-ready]) > [data-docs-block-code] {
+      grid-template-columns: 18rem minmax(0, 1fr);
+    }
+
+    [data-docs-block-tree] {
+      overflow-y: auto;
+      border-block-end: 0;
+      border-inline-end: 1px solid var(--border);
+    }
+  }
+
+  @media (width >= 64rem) {
+    [data-docs-gallery-container] {
+      padding-inline: calc(var(--spacing) * 8);
+    }
+
+    [data-docs-gallery-all] {
+      display: inline-flex;
+    }
+
+    [data-docs-block-heading] {
+      display: none;
+    }
+
+    [data-docs-block-toolbar] {
+      flex-wrap: nowrap;
+      padding-inline-end: calc(var(--spacing) * 6);
+    }
+
+    [data-docs-block-tools] {
+      flex-wrap: nowrap;
+    }
+
+    /* The frame itself is the block's height, as the reference's iframe is, inside its panel's border. */
+    [data-docs-block-stage] {
+      height: calc(var(--docs-block-height) + 2px);
+    }
+
+    /* The dots stop 1rem from the end, under the handle, as the reference's. */
+    [data-docs-block-stage]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      inset-inline-end: calc(var(--spacing) * 4);
+      background-image: radial-gradient(light-dark(oklch(0.87 0 0), oklch(0.371 0 0)) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    [data-docs-block-stage] [data-slot="resizable-panel-group"]::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      inset-inline-end: calc(var(--spacing) * 3);
+      border-radius: var(--radius-xl);
+      background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+    }
+
+    [data-docs-block-frame-panel] {
+      border-radius: var(--radius-xl);
+    }
+
+    /* The handle shows once the viewer runs, since it resizes nothing before. */
+    [data-docs-block-viewer][data-docs-ready] [data-docs-block-handle] {
+      display: block;
+    }
+
+    [data-docs-block-handle] {
+      width: calc(var(--spacing) * 3);
+      border: 0;
+      background: transparent;
+    }
+
+    [data-docs-block-handle]::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: 0;
+      width: 6px;
+      height: calc(var(--spacing) * 8);
+      translate: -1px -50%;
+      border-radius: 9999px;
+      background-color: var(--border);
+      transition: height var(--duration-fast) var(--ease-out);
+    }
+
+    [data-docs-block-handle]:hover::before,
+    [data-docs-block-handle][data-dragging]::before {
+      height: calc(var(--spacing) * 10);
+    }
+  }
+
+  @media (width >= 100rem) {
+    [data-docs-gallery-container] {
+      max-width: 96rem;
     }
   }
 }

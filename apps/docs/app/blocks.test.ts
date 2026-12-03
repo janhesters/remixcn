@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { allBlocks, blockCategories, siteBlocks } from './blocks.ts'
+import { allBlocks, blockCategories, featuredBlocks, fileTree, pickBlocks, siteBlocks } from './blocks.ts'
 import { componentPages } from './content/components.tsx'
 
 const root = new URL('../../../', import.meta.url)
@@ -65,6 +65,61 @@ describe('siteBlocks', () => {
     assert.deepEqual(first!.dependencies, ['sidebar'])
     assert.equal(first!.previewPath, 'blocks/view/a-01/')
     assert.equal(first!.preview, '/blocks/view/a-01/')
+    assert.equal(first!.height, '930px')
+  })
+})
+
+describe('pickBlocks', () => {
+  it('keeps the names that ship, in the order of the names', () => {
+    let shipped = siteBlocks(
+      {
+        categories: [{ name: 'a', title: 'A', description: 'Layouts A.' }],
+        items: [block('a-01', 'a', []), block('a-02', 'a', [])],
+      },
+      [item('a-01', []), item('a-02', [])],
+      () => '',
+    ).flatMap((category) => category.blocks)
+    assert.deepEqual(
+      pickBlocks(['a-02', 'missing', 'a-01'], shipped).map((entry) => entry.name),
+      ['a-02', 'a-01'],
+    )
+  })
+})
+
+describe('fileTree', () => {
+  it('lists folders before their files in the order they come, joining a folder with one folder in it', () => {
+    assert.deepEqual(
+      fileTree([
+        'app/ui/public/components/blocks/a-01/page.tsx',
+        'app/ui/public/components/blocks/a-01/parts/nav.tsx',
+        'app/ui/public/components/blocks/a-01/icons.tsx',
+        'app/ui/public/components/blocks/a-01/parts/team.tsx',
+      ]),
+      [
+        {
+          name: 'app/ui/public/components/blocks/a-01',
+          children: [
+            { name: 'page.tsx', file: 0 },
+            {
+              name: 'parts',
+              children: [
+                { name: 'nav.tsx', file: 1 },
+                { name: 'team.tsx', file: 3 },
+              ],
+            },
+            { name: 'icons.tsx', file: 2 },
+          ],
+        },
+      ],
+    )
+  })
+
+  it('keeps a file at the top level and two folders side by side', () => {
+    assert.deepEqual(fileTree(['page.tsx', 'a/b/one.ts', 'c/two.ts']), [
+      { name: 'page.tsx', file: 0 },
+      { name: 'a/b', children: [{ name: 'one.ts', file: 1 }] },
+      { name: 'c', children: [{ name: 'two.ts', file: 2 }] },
+    ])
   })
 })
 
@@ -96,6 +151,17 @@ describe("the site's blocks", () => {
       /\/96da9cc7f1aa10580a3741664e2a77c721206c00\/apps\/v4\/registry\/bases\/base\/blocks\/_registry\.ts$/,
     )
     assert.deepEqual(allBlocks.map((entry) => entry.name).sort(), pinned.sort())
+  })
+
+  it("feature the blocks of shadcn's Blocks page, in its order, and give the Dashboard's frame its height", () => {
+    assert.deepEqual(
+      featuredBlocks.map((entry) => entry.name),
+      ['dashboard-01', 'sidebar-07', 'sidebar-03', 'login-03', 'login-04'],
+    )
+    assert.deepEqual(
+      allBlocks.filter((entry) => entry.height !== '930px').map((entry) => [entry.name, entry.height]),
+      [['dashboard-01', '1000px']],
+    )
   })
 
   it('stay out of the components index', () => {

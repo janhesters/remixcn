@@ -62,6 +62,8 @@ export interface SiteBlock {
   preview: string
   /** The page path of its preview, under the site's base path. */
   previewPath: string
+  /** How tall its preview frame is on a wide screen, as shadcn's registry item gives it. */
+  height: string
   upstream: { source: string; docs: string }
 }
 
@@ -73,6 +75,15 @@ export interface SiteCategory {
   path: string
   blocks: SiteBlock[]
 }
+
+/**
+ * The frame heights shadcn's registry items set with `meta.iframeHeight`, at
+ * the pinned commit. Every other block's frame is 930px tall, as the
+ * reference's block viewer makes it.
+ */
+const frameHeights: Record<string, string> = { 'dashboard-01': '1000px' }
+
+const frameHeight = '930px'
 
 /** The day the blocks with a calendar call today, so their previews and screenshots stay the same. */
 export const blockToday = '2026-10-08'
@@ -117,6 +128,7 @@ export function siteBlocks(
             payload: itemUrl(block.name),
             preview: href(previewPath),
             previewPath,
+            height: frameHeights[block.name] ?? frameHeight,
             upstream: { source: block.source, docs: block.docs },
           },
         ]
@@ -134,3 +146,78 @@ export const blockCategories: SiteCategory[] = siteBlocks(
 
 /** Every block that ships, in the order of its category and the catalog. */
 export const allBlocks: SiteBlock[] = blockCategories.flatMap((category) => category.blocks)
+
+/**
+ * The blocks `blocks/` features, in the order of shadcn's Blocks page at the
+ * pinned commit (`FEATURED_BLOCKS` in `apps/v4/app/(app)/blocks/page.tsx`).
+ * A block that doesn't ship yet stays out.
+ */
+export const featuredNames = ['dashboard-01', 'sidebar-07', 'sidebar-03', 'login-03', 'login-04']
+
+/** Picks the named blocks that ship, in the order of the names. */
+export function pickBlocks(names: string[], blocks: SiteBlock[]): SiteBlock[] {
+  return names.flatMap((name) => blocks.filter((block) => block.name === name))
+}
+
+export const featuredBlocks: SiteBlock[] = pickBlocks(featuredNames, allBlocks)
+
+/**
+ * The categories the gallery's navigation leaves out, as shadcn's
+ * `registryCategories` hides Dashboard: its block is featured, and its page
+ * stays for the links to it.
+ */
+export const hiddenCategories = new Set(['dashboard'])
+
+/** A folder or a file in a block's file tree. */
+export interface FileTreeNode {
+  /** A file's name, or a folder's path below its parent, such as `app/ui/public`. */
+  name: string
+  /** A file's index in the block's files. */
+  file?: number
+  children?: FileTreeNode[]
+}
+
+/**
+ * The tree of the files a block installs, in their order, as the reference's
+ * Code view lists them. A folder with only one folder in it joins it on one
+ * row, such as `app/ui/public/components/blocks/sidebar-07`, so deep install
+ * paths don't push the names out of the narrow list.
+ */
+export function fileTree(paths: string[]): FileTreeNode[] {
+  interface Folder {
+    folders: Map<string, Folder>
+    entries: Array<{ folder: string } | { file: number; name: string }>
+  }
+  let make = (): Folder => ({ folders: new Map(), entries: [] })
+  let root = make()
+  paths.forEach((path, index) => {
+    let parts = path.split('/')
+    let name = parts.pop()!
+    let folder = root
+    for (let part of parts) {
+      let next = folder.folders.get(part)
+      if (!next) {
+        next = make()
+        folder.folders.set(part, next)
+        folder.entries.push({ folder: part })
+      }
+      folder = next
+    }
+    folder.entries.push({ file: index, name })
+  })
+
+  let nodes = (folder: Folder): FileTreeNode[] =>
+    folder.entries.map((entry) => {
+      if ('file' in entry) return { name: entry.name, file: entry.file }
+      let name = entry.folder
+      let inner = folder.folders.get(name)!
+      while (inner.entries.length === 1 && 'folder' in inner.entries[0]!) {
+        let only = inner.entries[0].folder
+        name = `${name}/${only}`
+        inner = inner.folders.get(only)!
+      }
+      return { name, children: nodes(inner) }
+    })
+
+  return nodes(root)
+}
