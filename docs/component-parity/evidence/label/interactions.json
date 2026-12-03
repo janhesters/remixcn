@@ -1,0 +1,4714 @@
+{
+ "baseline": {
+  "inputs": {
+   "capturedAt": "2026-12-02T22:52:03.679Z",
+   "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+   "viewports": [
+    {
+     "name": "desktop",
+     "width": 1280,
+     "height": 800
+    },
+    {
+     "name": "mobile",
+     "width": 390,
+     "height": 844
+    }
+   ],
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "https://remixcn.com"
+   },
+   "remixcnBuild": "the deployed site"
+  },
+  "examples": {
+   "lead": {
+    "desktop-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 403
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 403
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 403
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 403
+        }
+       }
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Accept the payment terms",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 352
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 352
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 352
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 352
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "border-top-color": "oklch(0.62 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 352
+        }
+       }
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 403
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 403
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 403
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.555999 -0.00000530481 0.000012964 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(48.496 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 403
+        }
+       }
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Accept the payment terms",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 352
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 352
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 352
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 352
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "border-top-color": "oklch(0.556 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 352
+        }
+       }
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 399.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 399.4
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 399.4
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 399.4
+        }
+       }
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Accept the payment terms",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 386.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 386.4
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 386.4
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 386.4
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "border-top-color": "oklch(0.62 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 386.4
+        }
+       }
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 399.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 399.4
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 399.4
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.555999 -0.00000530481 0.000012964 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(48.496 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 399.4
+        }
+       }
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Accept the payment terms",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 386.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 386.4
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 386.4
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 386.4
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "border-top-color": "oklch(0.556 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept the payment terms",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 386.4
+        }
+       }
+      }
+     }
+    }
+   },
+   "label-in-field": {
+    "desktop-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 548.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 548.4
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       }
+      }
+     },
+     "remixcn": "its preview is missing on the page"
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 548.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 548.4
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       }
+      }
+     },
+     "remixcn": "its preview is missing on the page"
+    },
+    "mobile-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 587.3
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 587.3
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       }
+      }
+     },
+     "remixcn": "its preview is missing on the page"
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 587.3
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 587.3
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       }
+      }
+     },
+     "remixcn": "its preview is missing on the page"
+    }
+   },
+   "rtl": {
+    "desktop-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 423.7
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 423.7
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 423.7
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 423.7
+        }
+       }
+      }
+     },
+     "remixcn": "its preview is missing on the page"
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 423.7
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 423.7
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 423.7
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.555999 -0.00000530481 0.000012964 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(48.496 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 423.7
+        }
+       }
+      }
+     },
+     "remixcn": "its preview is missing on the page"
+    },
+    "mobile-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 442.2
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 442.2
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 442.2
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 442.2
+        }
+       }
+      }
+     },
+     "remixcn": "its preview is missing on the page"
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 442.2
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 442.2
+        }
+       },
+       "label": "not applicable: the control sits inside its label, so a click on the label is a click on the card",
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 442.2
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.555999 -0.00000530481 0.000012964 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(48.496 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 442.2
+        }
+       }
+      }
+     },
+     "remixcn": "its preview is missing on the page"
+    }
+   },
+   "with-input": {
+    "desktop-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    },
+    "desktop-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    },
+    "mobile-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    },
+    "mobile-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    }
+   },
+   "disabled": {
+    "desktop-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    },
+    "desktop-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    },
+    "mobile-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    },
+    "mobile-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    }
+   },
+   "with-textarea": {
+    "desktop-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    },
+    "desktop-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    },
+    "mobile-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    },
+    "mobile-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control"
+     }
+    }
+   }
+  },
+  "pairs": {
+   "lead": [
+    "lead-desktop-light-hover.webp",
+    "lead-desktop-light-toggled.webp",
+    "lead-desktop-light-focus.webp",
+    "lead-desktop-dark-hover.webp",
+    "lead-desktop-dark-toggled.webp",
+    "lead-desktop-dark-focus.webp",
+    "lead-mobile-light-hover.webp",
+    "lead-mobile-light-toggled.webp",
+    "lead-mobile-light-focus.webp",
+    "lead-mobile-dark-hover.webp",
+    "lead-mobile-dark-toggled.webp",
+    "lead-mobile-dark-focus.webp"
+   ],
+   "label-in-field": [
+    "label-in-field-desktop-light-hover.webp",
+    "label-in-field-desktop-light-toggled.webp",
+    "label-in-field-desktop-dark-hover.webp",
+    "label-in-field-desktop-dark-toggled.webp",
+    "label-in-field-mobile-light-hover.webp",
+    "label-in-field-mobile-light-toggled.webp",
+    "label-in-field-mobile-dark-hover.webp",
+    "label-in-field-mobile-dark-toggled.webp"
+   ],
+   "rtl": [
+    "rtl-desktop-light-hover.webp",
+    "rtl-desktop-light-toggled.webp",
+    "rtl-desktop-light-focus.webp",
+    "rtl-desktop-dark-hover.webp",
+    "rtl-desktop-dark-toggled.webp",
+    "rtl-desktop-dark-focus.webp",
+    "rtl-mobile-light-hover.webp",
+    "rtl-mobile-light-toggled.webp",
+    "rtl-mobile-light-focus.webp",
+    "rtl-mobile-dark-hover.webp",
+    "rtl-mobile-dark-toggled.webp",
+    "rtl-mobile-dark-focus.webp"
+   ]
+  }
+ },
+ "fix": {
+  "inputs": {
+   "capturedAt": "2026-12-03T21:44:48.102Z",
+   "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+   "viewports": [
+    {
+     "name": "desktop",
+     "width": 1280,
+     "height": 800
+    },
+    {
+     "name": "mobile",
+     "width": 390,
+     "height": 844
+    }
+   ],
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "http://localhost:4441"
+   },
+   "remixcnBuild": "6e344452fcb8859c29725e26671b2d9c14b85fe1"
+  },
+  "examples": {
+   "lead": {
+    "desktop-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 403
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 403
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 403
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 403
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 403
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 352
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 352
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 352
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 352
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "none",
+        "border-top-color": "oklch(0.62 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 352
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 403
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 403
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 403
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 403
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.555999 -0.00000530481 0.000012964 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(48.496 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 403
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 352
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 352
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 352
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 352
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "none",
+        "border-top-color": "oklch(0.556 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 352
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 399.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 399.4
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 399.4
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 399.4
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 399.4
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 386.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 386.4
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 386.4
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 386.4
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "none",
+        "border-top-color": "oklch(0.62 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 386.4
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 399.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 399.4
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 399.4
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 399.4
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.555999 -0.00000530481 0.000012964 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(48.496 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 399.4
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Accept terms and conditions",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 386.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 386.4
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 386.4
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 386.4
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "none",
+        "border-top-color": "oklch(0.556 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Accept terms and conditions",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 386.4
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    }
+   },
+   "label-in-field": {
+    "desktop-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 548.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 548.4
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 548.4
+        }
+       },
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       },
+       "select": [
+        {
+         "name": "Month",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM▼",
+          "triggerFocused": true,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "01▼",
+          "triggerFocused": true,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        },
+        {
+         "name": "Year",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY▼",
+          "triggerFocused": true,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "2024▼",
+          "triggerFocused": true,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        }
+       ],
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 592.8
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 592.8
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 592.8
+        }
+       },
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       },
+       "select": [
+        {
+         "name": "Month",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM",
+          "triggerFocused": false,
+          "triggerTop": 418.1,
+          "scroll": 1531
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "01",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        },
+        {
+         "name": "Year",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY",
+          "triggerFocused": false,
+          "triggerTop": 418.1,
+          "scroll": 1531
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "2024",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        }
+       ],
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 548.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 548.4
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 548.4
+        }
+       },
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       },
+       "select": [
+        {
+         "name": "Month",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM▼",
+          "triggerFocused": true,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "01▼",
+          "triggerFocused": true,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        },
+        {
+         "name": "Year",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY▼",
+          "triggerFocused": true,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "2024▼",
+          "triggerFocused": true,
+          "triggerTop": 409.8,
+          "scroll": 1427,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        }
+       ],
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 592.8
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 592.8
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 592.8
+        }
+       },
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       },
+       "select": [
+        {
+         "name": "Month",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM",
+          "triggerFocused": false,
+          "triggerTop": 418.1,
+          "scroll": 1531
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "01",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        },
+        {
+         "name": "Year",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY",
+          "triggerFocused": false,
+          "triggerTop": 418.1,
+          "scroll": 1531
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "2024",
+          "triggerFocused": true,
+          "triggerTop": 418.1,
+          "scroll": 1531,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        }
+       ],
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 587.3
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 587.3
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 587.3
+        }
+       },
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       },
+       "select": [
+        {
+         "name": "Month",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM▼",
+          "triggerFocused": true,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "01▼",
+          "triggerFocused": true,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        },
+        {
+         "name": "Year",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY▼",
+          "triggerFocused": true,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "2024▼",
+          "triggerFocused": true,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        }
+       ],
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 624.8
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 624.8
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 624.8
+        }
+       },
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       },
+       "select": [
+        {
+         "name": "Month",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM",
+          "triggerFocused": false,
+          "triggerTop": 429.2,
+          "scroll": 2006
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "01",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        },
+        {
+         "name": "Year",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY",
+          "triggerFocused": false,
+          "triggerTop": 429.2,
+          "scroll": 2006
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "2024",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        }
+       ],
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 587.3
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 587.3
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 587.3
+        }
+       },
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       },
+       "select": [
+        {
+         "name": "Month",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM▼",
+          "triggerFocused": true,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "01▼",
+          "triggerFocused": true,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        },
+        {
+         "name": "Year",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY▼",
+          "triggerFocused": true,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY▼",
+          "triggerFocused": false,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "2024▼",
+          "triggerFocused": true,
+          "triggerTop": 427.7,
+          "scroll": 1558,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        }
+       ],
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "Same as shipping address",
+        "role": "checkbox",
+        "checked": "true",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 624.8
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 624.8
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "Same as shipping address",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 624.8
+        }
+       },
+       "tab": {
+        "reached": "not a control",
+        "index": -1
+       },
+       "select": [
+        {
+         "name": "Month",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM",
+          "triggerFocused": false,
+          "triggerTop": 429.2,
+          "scroll": 2006
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 13,
+          "value": "MM",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "01",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        },
+        {
+         "name": "Year",
+         "start": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY",
+          "triggerFocused": false,
+          "triggerTop": 429.2,
+          "scroll": 2006
+         },
+         "click": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "escape": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownOpens": {
+          "kind": "popup",
+          "open": true,
+          "options": 7,
+          "value": "YYYY",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         },
+         "arrowDownEnter": {
+          "kind": "popup",
+          "open": false,
+          "options": 0,
+          "value": "2024",
+          "triggerFocused": true,
+          "triggerTop": 429.2,
+          "scroll": 2006,
+          "triggerShift": 0,
+          "scrollShift": 0
+         }
+        }
+       ],
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    }
+   },
+   "rtl": {
+    "desktop-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 423.7
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 423.7
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 423.7
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 423.7
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 423.7
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 432.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 432.4
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 432.4
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 432.4
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "none",
+        "border-top-color": "oklch(0.62 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 432.4
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 423.7
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 423.7
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 423.7
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 423.7
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.555999 -0.00000530481 0.000012964 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(48.496 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 423.7
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 432.4
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 432.4
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 432.4
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 432.4
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "none",
+        "border-top-color": "oklch(0.556 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 432.4
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 442.2
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 442.2
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 442.2
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 442.2
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(66.128 -0.0000298023 0.0000119209)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 442.2
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 454.3
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 454.3
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 454.3
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 454.3
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "none",
+        "border-top-color": "oklch(0.62 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 454.3
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 442.2
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 442.2
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "border-bottom-color 150ms",
+         "border-left-color 150ms",
+         "border-right-color 150ms",
+         "border-top-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 442.2
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 442.2
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "none",
+        "outline-width": "1px",
+        "outline-color": "oklab(0.555999 -0.00000530481 0.000012964 / 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "border-top-color": "lab(48.496 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 150ms",
+         "color 150ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 442.2
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     },
+     "remixcn": {
+      "start": [
+       {
+        "label": "قبول الشروط والأحكام",
+        "role": "checkbox",
+        "checked": "false",
+        "enabled": true,
+        "focused": false,
+        "focusVisible": false,
+        "top": 454.3
+       }
+      ],
+      "index": 0,
+      "steps": {
+       "hover": {},
+       "pointer": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 454.3
+        }
+       },
+       "label": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": false,
+         "top": 454.3
+        }
+       },
+       "tab": {
+        "reached": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "false",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 454.3
+        },
+        "index": 0
+       },
+       "ring": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "oklch(0.556 0 0)",
+        "outline-offset": "2px",
+        "box-shadow": "none",
+        "border-top-color": "oklch(0.556 0 0)"
+       },
+       "space": {
+        "previewShift": 0,
+        "scrollShift": 0,
+        "animations": [
+         "background-color 100ms",
+         "border-bottom-color 100ms",
+         "border-left-color 100ms",
+         "border-right-color 100ms",
+         "border-top-color 100ms"
+        ],
+        "after": {
+         "label": "قبول الشروط والأحكام",
+         "role": "checkbox",
+         "checked": "true",
+         "enabled": true,
+         "focused": true,
+         "focusVisible": true,
+         "top": 454.3
+        }
+       },
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    }
+   },
+   "with-input": {
+    "desktop-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    }
+   },
+   "disabled": {
+    "desktop-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": "no text field"
+      }
+     }
+    }
+   },
+   "with-textarea": {
+    "desktop-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    },
+    "desktop-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    },
+    "mobile-light": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    },
+    "mobile-dark": {
+     "shadcn": "no counterpart",
+     "remixcn": {
+      "start": [],
+      "notApplicable": "no control",
+      "steps": {
+       "select": "no select",
+       "slider": "no slider",
+       "text": {
+        "value": "Ada",
+        "focused": true,
+        "focusVisible": true
+       }
+      }
+     }
+    }
+   }
+  },
+  "pairs": {
+   "lead": [
+    "lead-desktop-light-hover.webp",
+    "lead-desktop-light-toggled.webp",
+    "lead-desktop-light-focus.webp",
+    "lead-desktop-dark-hover.webp",
+    "lead-desktop-dark-toggled.webp",
+    "lead-desktop-dark-focus.webp",
+    "lead-mobile-light-hover.webp",
+    "lead-mobile-light-toggled.webp",
+    "lead-mobile-light-focus.webp",
+    "lead-mobile-dark-hover.webp",
+    "lead-mobile-dark-toggled.webp",
+    "lead-mobile-dark-focus.webp"
+   ],
+   "label-in-field": [
+    "label-in-field-desktop-light-hover.webp",
+    "label-in-field-desktop-light-toggled.webp",
+    "label-in-field-desktop-light-select-1-open.webp",
+    "label-in-field-desktop-light-select-1-chosen.webp",
+    "label-in-field-desktop-light-select-2-open.webp",
+    "label-in-field-desktop-light-select-2-chosen.webp",
+    "label-in-field-desktop-dark-hover.webp",
+    "label-in-field-desktop-dark-toggled.webp",
+    "label-in-field-desktop-dark-select-1-open.webp",
+    "label-in-field-desktop-dark-select-1-chosen.webp",
+    "label-in-field-desktop-dark-select-2-open.webp",
+    "label-in-field-desktop-dark-select-2-chosen.webp",
+    "label-in-field-mobile-light-hover.webp",
+    "label-in-field-mobile-light-toggled.webp",
+    "label-in-field-mobile-light-select-1-open.webp",
+    "label-in-field-mobile-light-select-1-chosen.webp",
+    "label-in-field-mobile-light-select-2-open.webp",
+    "label-in-field-mobile-light-select-2-chosen.webp",
+    "label-in-field-mobile-dark-hover.webp",
+    "label-in-field-mobile-dark-toggled.webp",
+    "label-in-field-mobile-dark-select-1-open.webp",
+    "label-in-field-mobile-dark-select-1-chosen.webp",
+    "label-in-field-mobile-dark-select-2-open.webp",
+    "label-in-field-mobile-dark-select-2-chosen.webp"
+   ],
+   "rtl": [
+    "rtl-desktop-light-hover.webp",
+    "rtl-desktop-light-toggled.webp",
+    "rtl-desktop-light-focus.webp",
+    "rtl-desktop-dark-hover.webp",
+    "rtl-desktop-dark-toggled.webp",
+    "rtl-desktop-dark-focus.webp",
+    "rtl-mobile-light-hover.webp",
+    "rtl-mobile-light-toggled.webp",
+    "rtl-mobile-light-focus.webp",
+    "rtl-mobile-dark-hover.webp",
+    "rtl-mobile-dark-toggled.webp",
+    "rtl-mobile-dark-focus.webp"
+   ]
+  }
+ }
+}
