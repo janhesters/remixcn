@@ -63,11 +63,11 @@ Every part takes its native element's props and `mix`. `markerVariantNames` list
 | `[a]:underline`, `[a]:hover:text-foreground` | Same | |
 | `text-left` | `text-align: start` | Follows right-to-left text |
 | The `shimmer` utility from the `shadcn` package | `shimmer()` in `styles.ts` | Still for reduced motion, plain text in forced colors. shadcn's highlight fades the text to about 1.3:1; this one sits between `--foreground` and `--muted-foreground`, so the text keeps 4.5:1 |
-| Docs: Variants, Status, Shimmer, Separator, Border, With Icon, Links and Buttons | `MarkerVariants`, `MarkerStatus`, `MarkerShimmer`, `MarkerSeparator`, `MarkerBorder`, `MarkerWithIcon`, `MarkerLinksAndButtons` | Plus `MarkerRtl` |
+| Docs: the demo, Variants, Status, Shimmer, Separator, Border, With Icon, Links and Buttons, in that order and with the same text | `MarkerDemo`, `MarkerVariants`, `MarkerStatus`, `MarkerShimmer`, `MarkerSeparator`, `MarkerBorder`, `MarkerWithIcon`, `MarkerLinksAndButtons` (#254) | Plus `MarkerRtl`. Icons are RemixCN's own drawings, and the spinner is `decorative`, since the text says the same. The revert button's `toast()` is Sonner's, in the page's Toaster |
 | Examples: Accordion, Drawer | Wait for Accordion and Drawer | |
 
 ## Accessibility checks
 
-Automated: a running marker announces each step through `role="status"`, and its button stays focusable while it's disabled; the shimmer animates only without reduced motion, and keeps 4.5:1 through the sweep in both schemes; separator lines stay in forced colors; a marker button reports `aria-expanded`; text reaches 4.5:1 in both themes; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
+Automated: a running marker is a `role="status"` named by its text alone, its spinner hidden; the shimmer animates only without reduced motion, and keeps 4.5:1 through the sweep in both schemes; separator lines stay in forced colors; a marker button works with Enter; text reaches 4.5:1 in both themes; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
 
 Manual gaps: how often screen readers repeat a fast-changing status was not checked with a screen reader.
