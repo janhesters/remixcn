@@ -7,7 +7,7 @@ import type { Dispatched, Handle, Props, RemixNode } from 'remix/component'
 
 import { ariaStates } from '#remixcn/lib/aria.ts'
 import { MinusIcon } from '#remixcn/lib/icons.tsx'
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
 // The code lives in one real text input with autocomplete="one-time-code",
@@ -235,7 +235,7 @@ const rootRule = css({
 const fallbackLook: Styles = {
   paddingInline: space(2),
   border: '1px solid var(--input)',
-  borderRadius: 'var(--radius-lg)',
+  borderRadius: keptRadius('md', 'var(--radius-lg)'),
   backgroundColor: 'var(--background)',
   color: 'var(--foreground)',
   caretColor: 'var(--foreground)',
@@ -308,7 +308,7 @@ const groupRule = css({
   alignItems: 'center',
   flex: '1 1 0%',
   maxWidth: 'max-content',
-  borderRadius: 'var(--radius-lg)',
+  borderRadius: keptRadius('md', 'var(--radius-lg)'),
   // A light halo marks the group of an invalid code; the slots' borders and your error text say it too.
   [`&:has([aria-invalid="true"]), ${invalidInput} > &`]: {
     boxShadow:
@@ -339,10 +339,13 @@ const slotRule = css(
       lineHeight: 'var(--text-sm--line-height)',
       '&:first-child': {
         borderInlineStart: '1px solid var(--input)',
-        borderStartStartRadius: 'var(--radius-lg)',
-        borderEndStartRadius: 'var(--radius-lg)',
+        borderStartStartRadius: keptRadius('md', 'var(--radius-lg)'),
+        borderEndStartRadius: keptRadius('md', 'var(--radius-lg)'),
       },
-      '&:last-child': { borderStartEndRadius: 'var(--radius-lg)', borderEndEndRadius: 'var(--radius-lg)' },
+      '&:last-child': {
+        borderStartEndRadius: keptRadius('md', 'var(--radius-lg)'),
+        borderEndEndRadius: keptRadius('md', 'var(--radius-lg)'),
+      },
       '&[data-placeholder]': { color: 'var(--muted-foreground)' },
       [activeSlot]: { zIndex: 10, borderColor: 'var(--ring)', outline: '2px solid var(--ring)', outlineOffset: 0 },
       [invalidSlot]: { borderColor: 'var(--destructive)' },

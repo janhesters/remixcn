@@ -12,7 +12,7 @@ import { getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 // A navigation menu is a site's main links: a list of links and of buttons
 // that each show a panel of more links. It is no ARIA menu: the links stay
@@ -375,7 +375,7 @@ const controlStyles = css(
       alignItems: 'center',
       gap: space(1.5),
       border: 'none',
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'transparent',
       color: 'inherit',
       font: 'inherit',
@@ -396,7 +396,7 @@ const controlStyles = css(
       '&[data-popup-open]:hover': { backgroundColor: 'var(--muted)' },
       '&:disabled': { opacity: 0.5, pointerEvents: 'none' },
       '&[data-slot="navigation-menu-link"]:not([data-trigger-style])': { display: 'flex', padding: space(2) },
-      ':where([data-slot="navigation-menu-content"]) &': { borderRadius: 'var(--radius-md)' },
+      ':where([data-slot="navigation-menu-content"]) &': { borderRadius: keptRadius('sm', 'var(--radius-md)') },
       '&[data-active]': { backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)' },
       '&[data-active]:is(:hover, :focus-visible)': { backgroundColor: 'var(--muted)' },
       // Forced colors drop the background, so a line marks the current page and an open panel's button.

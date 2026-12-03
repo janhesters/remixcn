@@ -11,6 +11,7 @@ import {
   disabledState,
   fieldItem,
   invalidState,
+  keptRadius,
   mergeStyles,
   transition,
 } from '#remixcn/lib/styles.ts'
@@ -60,7 +61,7 @@ const inputRule = css(
       paddingInline: space(2.5),
       paddingBlock: space(1),
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
       boxShadow: 'var(--shadow-xs)',
       // 16px text keeps phones from zooming in on focus; wider screens use the smaller size.

@@ -773,7 +773,8 @@
       "docs": "https://ui.shadcn.com/docs/components/base/empty",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/empty-example.tsx",
       "dependsOn": [
-        "theme"
+        "theme",
+        "styles"
       ],
       "upstreamImports": [
         "class-variance-authority",
@@ -1011,6 +1012,7 @@
       "behavior": "https://base-ui.com/react/components/menubar.md",
       "dependsOn": [
         "theme",
+        "styles",
         "composite",
         "dropdown-menu"
       ],

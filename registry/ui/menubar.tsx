@@ -6,6 +6,7 @@ import { css, ref } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
 import { getNextIndex, isDisabledItem, isFocusableItem, rovingFocus } from '#remixcn/lib/composite.ts'
+import { keptRadius } from '#remixcn/lib/styles.ts'
 import { MenuRoot, dropdownMenuTrigger, menuOfTrigger } from '#remixcn/ui/dropdown-menu.tsx'
 import type { DropdownMenuProps, MenuController, MenuGroup, MenuOpenChangeDetails } from '#remixcn/ui/dropdown-menu.tsx'
 
@@ -92,7 +93,7 @@ const menubarStyles = css({
   boxSizing: 'border-box',
   padding: 'calc(var(--spacing) * 1)',
   border: '1px solid var(--border)',
-  borderRadius: 'var(--radius-lg)',
+  borderRadius: keptRadius('md', 'var(--radius-lg)'),
   backgroundColor: 'var(--background)',
   boxShadow: 'var(--shadow-xs)',
   '&[aria-orientation="vertical"]': { flexDirection: 'column', alignItems: 'stretch', width: 'fit-content' },
@@ -231,7 +232,7 @@ const triggerStyles = css({
   paddingInline: 'calc(var(--spacing) * 2)',
   paddingBlock: 'calc(var(--spacing) * 1)',
   border: 'none',
-  borderRadius: 'var(--radius-md)',
+  borderRadius: keptRadius('sm', 'var(--radius-md)'),
   backgroundColor: 'transparent',
   color: 'inherit',
   font: 'inherit',

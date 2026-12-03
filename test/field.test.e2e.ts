@@ -136,6 +136,16 @@ describe('Field examples', () => {
     assert.deepEqual(errors, [])
   })
 
+  it("round an input with Nova's 10px, and keep an app's --radius-md from before R-1228", async (t) => {
+    let { page } = await open(t)
+    let input = page.locator('[data-slot="input"]').first()
+    let corner = () => input.evaluate((element) => getComputedStyle(element).borderTopLeftRadius)
+
+    assert.equal(await corner(), '10px')
+    await page.locator('body').evaluate((body) => body.style.setProperty('--radius-md', '25px'))
+    assert.equal(await corner(), '25px')
+  })
+
   it("pass axe-core's WCAG 2.2 A and AA rules, in both color schemes", async (t) => {
     let { page } = await open(t)
     // Slider thumbs are stacked native inputs that axe sizes by the whole

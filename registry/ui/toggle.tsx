@@ -5,7 +5,7 @@
 import { css, on } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
-import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { disabledState, invalidState, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
 export type ToggleVariant = 'default' | 'outline'
@@ -56,7 +56,7 @@ const sizeStyles: Record<ToggleSize, Styles> = {
     height: '2rem',
     minWidth: '2rem',
     paddingInline: space(2.5),
-    borderRadius: 'min(var(--radius-md), 12px)',
+    borderRadius: keptRadius('md', 'min(var(--radius-md), 12px)'),
     fontSize: '0.8rem',
   },
   lg: { height: '2.5rem', minWidth: '2.5rem', paddingInline: space(2.5) },
@@ -89,7 +89,7 @@ export function toggleStyles({
       borderWidth: '1px',
       borderStyle: 'solid',
       borderColor: 'transparent',
-      borderRadius: 'var(--radius-lg)',
+      borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'transparent',
       fontSize: 'var(--text-sm)',
       lineHeight: 'var(--text-sm--line-height)',

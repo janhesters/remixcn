@@ -41,6 +41,24 @@ export function focusRing(selector = '&:focus-visible'): Styles {
   return styles
 }
 
+export type RadiusStep = 'sm' | 'md' | 'lg' | 'xl'
+
+/**
+ * The corner radius of a part that R-1228 moved to another radius token, such
+ * as Button from `--radius-md` to `--radius-lg`. It is `current` while
+ * `--radius-<step>` keeps the theme's own value, and `former`, what the part
+ * drew before, once an app sets `--radius-<step>` on the root or an ancestor,
+ * so that override still reaches the part. An override equal to the theme's
+ * value, such as 8px for `--radius-md` at the default `--radius`, draws
+ * `current`. Without the former token at all, it is `current`.
+ */
+export function keptRadius(step: RadiusStep, current: string, former?: string): string {
+  let token = `var(--radius-${step}, ${current})`
+  let theme = `var(--theme-radius-${step}, ${token})`
+  let drift = `max(${token} - ${theme}, ${theme} - ${token}) * 100000`
+  return `clamp(calc(${current} - ${drift}), ${former ?? token}, calc(${current} + ${drift}))`
+}
+
 /** Marks a control whose aria-invalid is "true". Pair it with an error message in text. */
 export const invalidState: Styles = {
   '&[aria-invalid="true"]': { borderColor: 'var(--destructive)' },

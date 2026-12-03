@@ -6,7 +6,7 @@ import { TypedEventTarget, clientEntry, css, on, ref } from 'remix/component'
 import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { CircleCheckIcon, InfoIcon, LoaderIcon, OctagonXIcon, TriangleAlertIcon, XIcon } from '#remixcn/lib/icons.tsx'
-import { mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { keptRadius, mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { Button } from '#remixcn/ui/button.tsx'
 
@@ -842,7 +842,7 @@ const toastStyles = css(
     height: 'var(--height)',
     transformOrigin: 'bottom',
     border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-2xl)',
+    borderRadius: keptRadius('xl', 'var(--radius-2xl)'),
     backgroundColor: 'var(--popover)',
     color: 'var(--popover-foreground)',
     boxShadow: 'var(--shadow-lg)',

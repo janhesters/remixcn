@@ -5,6 +5,8 @@
 import { css } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
+import { keptRadius } from '#remixcn/lib/styles.ts'
+
 export type EmptyMediaVariant = 'default' | 'icon'
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 
@@ -35,7 +37,7 @@ const emptyRule = css({
   borderWidth: 0,
   borderStyle: 'dashed',
   borderColor: 'var(--border)',
-  borderRadius: 'var(--radius-xl)',
+  borderRadius: keptRadius('lg', 'var(--radius-xl)'),
   textAlign: 'center',
   textWrap: 'balance',
 })
