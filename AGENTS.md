@@ -193,7 +193,7 @@ Everything in `registry/ui`, `registry/lib`, `registry/examples` and `registry/b
 Components style themselves with Remix's `css()` and read the theme's tokens. Three helpers in batch 1 hold the shared parts:
 
 - `registry/lib/theme.css` is the one global stylesheet. It declares the cascade layer order, the tokens, and a small reset. The app links it first in `<head>`, before any other stylesheet. Every component lists `theme` in `dependsOn`.
-- `registry/lib/styles.ts` holds style objects for `css()`: `focusRing()`, `invalidState`, `disabledState`, `visuallyHidden`, `transition()`, `shimmer()`, and `mirrorInRtl`, plus `mergeStyles()` to combine them.
+- `registry/lib/styles.ts` holds style objects for `css()`: `focusRing()`, `invalidState`, `disabledState`, `visuallyHidden`, `transition()`, `shimmer()`, and `mirrorInRtl`, plus `mergeStyles()` to combine them and `keptRadius()` for a part that changed its radius token.
 - `registry/lib/icons.tsx` holds the `Icon` wrapper and the icons RemixCN draws itself.
 
 ### Layers and overrides
@@ -218,8 +218,9 @@ The style reference's Overrides section shows each case, and its browser test ch
 
 - Colors keep shadcn's names in kebab case, such as `--background`, `--primary-foreground`, `--chart-1`, and `--sidebar-ring`. Each value is `light-dark(light, dark)`, so the system preference picks it, and `data-theme="light"` or `data-theme="dark"` on any element overrides it for everything inside. An app changes a color with the same form, for example `--primary: light-dark(oklch(…), oklch(…))`.
 - Components read tokens and never set them, so a token set on an ancestor reaches every component inside.
-- Type, space, radius, and shadow tokens follow Tailwind's theme names, so shadcn's classes translate one to one: `text-sm` is `var(--text-sm)` with `var(--text-sm--line-height)`, `p-4` is `calc(var(--spacing) * 4)`, `rounded-md` is `var(--radius-md)`, and `shadow-xs` is `var(--shadow-xs)`. Sizes are in rem, so text zoom scales them.
-- Fonts are system stacks, `--font-sans` and `--font-mono`. Registry and docs CSS load no font: `check:components` rejects `@font-face`, apart from Create's preview sheet, `apps/docs/app/public/create-assets.css`, whose faces may name only the files `packages/cli/src/preset-fonts.ts` maps (C-3685). See [Presets](#presets).
+- Type, space, radius, and shadow tokens follow Tailwind's theme names, so shadcn's classes translate one to one: `text-sm` is `var(--text-sm)` with `var(--text-sm--line-height)`, `p-4` is `calc(var(--spacing) * 4)`, `rounded-md` is `var(--radius-md)`, and `shadow-xs` is `var(--shadow-xs)`. Sizes are in rem, so text zoom scales them. `--radius` is shadcn's 0.625rem, and the other radii scale with it as in shadcn's theme: `--radius-sm` is 0.6 of it, `md` 0.8, `lg` 1, `xl` 1.4, `2xl` 1.8, `3xl` 2.2 and `4xl` 2.6; `--radius-xs` is Tailwind's fixed 0.125rem.
+- A part that moves to another radius token keeps an app's override of the one it read before (R-1228, #232): draw it with `keptRadius(<former step>, <new radius>)` from `styles.ts`. It compares the former token with its `--theme-radius-<step>` copy in `theme.css`, so it draws the new radius at stock settings and the former token once an app sets it to another value. An override equal to the stock value draws the new radius, as Jan chose in C-3755, so computed corners stay exact in every engine. The Theming guide lists the mappings that ship.
+- Fonts are stacks of installed fonts, `--font-sans` and `--font-mono`. `--font-sans` names Inter, shadcn's default font, first, then the system's. Registry and docs CSS load no font: `check:components` rejects `@font-face`, so Inter shows only where it's installed, apart from Create's preview sheet, `apps/docs/app/public/create-assets.css`, whose faces may name only the files `packages/cli/src/preset-fonts.ts` maps (C-3685). See [Presets](#presets).
 - Motion uses `--duration-fast`, `--duration-normal`, `--ease-out`, and `--ease-in-out`. Reduced motion sets both durations to `0s`, so animate only with them, through `transition()`.
 
 `registry/lib/theme.test.ts` keeps text at 4.5:1 or more and focus rings and control borders at 3:1 or more in both schemes (WCAG 2.2 AA). The token values are shadcn's Neutral theme, darker or lighter where shadcn's values miss those ratios (`SOURCES.md` lists them).
@@ -234,7 +235,7 @@ The style reference's Overrides section shows each case, and its browser test ch
 - Direction: use logical properties, such as `paddingInline`, `marginInlineStart`, and `borderInlineStart`, and mirror an icon that points onward with `mirrorInRtl`.
 - Groups: a control that may sit in a ButtonGroup merges `buttonGroupItem` from `styles.ts` into its own `css()`. It then joins its neighbors with a `data-slot`, and an input grows into the room the group has. The group never styles its parts.
 - Fields: a control that may sit in a Field merges `fieldItem` from `styles.ts` into its own `css()`. It then fills a stacked field, and in a row shares the room evenly with the label's text, so the controls of several rows line up, and wraps to its own line before it gets narrower than 8rem. The field never styles its parts.
-- Icons: draw them as inline SVG on a 24 by 24 grid with `Icon`, or add them to `icons.tsx`. Mark one that starts or ends a label with `data-icon="inline-start"` or `"inline-end"`, so a Button tightens the padding on that side. They take `currentColor` and `1em` from SVG attributes, which any CSS overrides, so a component sizes them in its own `css()`. Pass `label` only when no visible text says the same. Don't copy icons from an icon library or load one. Only Create's previews and explicit preset installs draw a preset's icon library, from the shared mapping in [Presets](#presets) (C-3684).
+- Icons: draw them as inline SVG on a 24 by 24 grid with `Icon`, or add them to `icons.tsx`. Mark one that starts or ends a label with `data-icon="inline-start"` or `"inline-end"`, so a Button tightens the padding on that side. They take `currentColor` and `1em` from SVG attributes, which any CSS overrides, so a component sizes them in its own `css()`. Pass `label` only when no visible text says the same. Draw Lucide's paths, the icons of shadcn's default style, at the version shadcn pins (lucide-react 0.474.0), credit Lucide in the file's header, and load no icon library (R-1228). Only Create's previews and explicit preset installs draw a preset's icon library, from the shared mapping in [Presets](#presets) (C-3684).
 
 ### The style reference
 
@@ -428,11 +429,12 @@ Only Create and explicit preset installs use presets' fonts and icons; `theme.cs
 Jan decided these on his cards. Follow them, and ask the PM before changing one.
 
 - C-976: the names, phrase, keywords, and homepage above.
-- C-977: a neutral component showcase with system fonts, gray surfaces, clear focus, small radii, and light and dark themes.
+- C-977: a neutral component showcase with gray surfaces, clear focus, and light and dark themes. Its system fonts and small radii gave way to R-1228's default shadcn look.
 - C-978: the first release ports the component catalog. The Blocks collection stays out. R-1154 supersedes its AI Elements part: the catalog lists every AI Elements pattern. R-1205 brings blocks in category by category, starting with Sidebar (#175).
 - C-979: the docs are component-reference-first.
 - C-980: RemixCN is MIT licensed.
 - C-981: the site is static, on GitHub Pages. R-1202 moved it to the root of https://remixcn.com/.
+- R-1228 (#232): the default look follows shadcn's default Base UI view, the Nova style with the Neutral theme, Inter and Lucide: its radius scale, its radii and title sizes for every component, Nova's measures for Button, Alert, Dialog, Alert Dialog and the menus, and Lucide's icons. It replaces C-977's system fonts and small radii. RemixCN still loads no font, draws focus as an outline and keeps its contrast fixes, and its other components keep their Vega measures; `SOURCES.md` lists each difference.
 - R-1191: each component's reference is shadcn's Base UI variant, under `apps/v4/registry/bases/base` at the pinned commit, with the behavior and API of `@base-ui/react`, such as Menubar's per-menu `open`, `defaultOpen` and `onOpenChange`. Port from those sources and docs, and adapt to Remix where it needs to. Where a demonstrated edge case needs more, add the smallest fix and document it in the component's source and behavior map. List any Radix behavior that ships instead in the component's docs, for later review.
 
 Every later UI PR, such as a component, the gallery, or the site, still needs screenshots and Jan's interface review.

@@ -163,7 +163,9 @@ const banner = css({
             keeps its 10px corner; <Code>--radius-md: 6px</Code> gives it 6px.
           </li>
           <li>
-            Fonts are system stacks, <Code>--font-sans</Code> and <Code>--font-mono</Code>. Nothing loads a web font.
+            Fonts are stacks of installed fonts, <Code>--font-sans</Code> and <Code>--font-mono</Code>.{' '}
+            <Code>--font-sans</Code> names Inter, shadcn's default font, first, then the system's. Nothing loads a web
+            font, so Inter shows where it's installed.
           </li>
           <li>
             Motion uses <Code>--duration-fast</Code>, <Code>--duration-normal</Code>, <Code>--ease-out</Code> and{' '}
