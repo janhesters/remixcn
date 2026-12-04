@@ -74,6 +74,9 @@ const siteShard = "the passing runs of #366's WebKit assignment alone, until 20 
  * ran out of its seven minutes with five of its 13 files left, which took about
  * three minutes side by side before. Until passing runs measure those files,
  * these steps stand for them.
+ *
+ * Firefox's shards got other files in #526, from its refreshed file times. Until
+ * passing runs of those files measure them, these steps stand for them.
  */
 export const laneSteps: Record<string, StepSamples> = {
   format: { seconds: [14, 13, 19, 14, 15, 14, 14, 15, 15, 15, 20, 14, 15] },
