@@ -1,0 +1,86 @@
+import { readFileSync } from 'node:fs'
+
+import * as assert from 'remix/assert'
+import { describe, it } from 'remix/test'
+
+import { snippets } from './forms.tsx'
+
+const read = (file: string) =>
+  readFileSync(new URL(`../../../../${file}`, import.meta.url), 'utf8')
+    .split('\n')
+    .map((line) => line.trim())
+
+/** The snippet's code lines, without imports, which differ between the app and the repository. */
+function codeLines(code: string) {
+  return code
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line !== '' && !line.startsWith('import ') && !line.startsWith('} from '))
+}
+
+/** Whether the lines appear in the file in the same order, one right after the other or with other lines between. */
+function followsInOrder(file: string[], lines: string[]) {
+  let at = 0
+  for (let line of lines) {
+    at = file.indexOf(line, at)
+    if (at === -1) return false
+    at += 1
+  }
+  return true
+}
+
+/** The steps the guide's controller keeps from the fixture's routes, in their order. */
+const actionSteps = [
+  'function describeInvoice(number: string, { customer, amount, currency, due }: Invoice) {',
+  'return `Invoice ${number} for ${customer} over ${currency} ${amount.toFixed(2)}, due ${due}, is ready to send.`',
+  'let invoices = new Map<string, Invoice>()',
+  "let number = new URL(context.request.url).searchParams.get('created') ?? ''",
+  'let invoice = invoices.get(number)',
+  'let notice = invoice ? describeInvoice(number, invoice) : undefined',
+  'let outcome = checkInvoice(await context.request.formData())',
+  "if ('result' in outcome) {",
+  'status: outcome.status,',
+  'let number = `INV-${1001 + invoices.size}`',
+  'invoices.set(number, outcome.invoice)',
+  "// 303 makes the browser load the page with GET, so a reload doesn't post the invoice again.",
+]
+
+describe('the forms guide', () => {
+  it('shows the billing email field as the installed Form recipe has it', () => {
+    assert.ok(
+      followsInOrder(read('registry/examples/form.tsx'), codeLines(snippets.field.code)),
+      `registry/examples/form.tsx doesn't have:\n${snippets.field.code}`,
+    )
+  })
+
+  it("shows the server's checks the form fixture runs", () => {
+    assert.ok(
+      followsInOrder(read('test/fixtures/form/invoice.ts'), codeLines(snippets.checks.code)),
+      `test/fixtures/form/invoice.ts doesn't follow:\n${snippets.checks.code}`,
+    )
+  })
+
+  it("keeps the form fixture's action steps in its controller", () => {
+    assert.ok(followsInOrder(codeLines(snippets.controller.code), actionSteps), snippets.controller.code)
+    assert.ok(followsInOrder(read('test/fixtures/form/server.tsx'), actionSteps), 'test/fixtures/form/server.tsx')
+  })
+
+  it("imports the fixture's modules, and the recipe from where the app installs it", () => {
+    let imports = (code: string) =>
+      new Set(
+        [...code.matchAll(/from '([^']+)'/g)].map(([, source]) =>
+          source!.replace(/^.*\/(registry\/examples|ui\/public\/components)\//, 'components/'),
+        ),
+      )
+    let fixture = (file: string) =>
+      readFileSync(new URL(`../../../../test/fixtures/form/${file}`, import.meta.url), 'utf8')
+
+    assert.deepEqual(imports(snippets.checks.code), imports(fixture('invoice.ts')))
+    let fixtureModules = new Set([...imports(fixture('server.tsx')), ...imports(fixture('page.tsx'))])
+    for (let source of [...imports(snippets.controller.code), ...imports(snippets.page.code)]) {
+      if (source.startsWith('remix/') || source.startsWith('components/')) {
+        assert.ok(fixtureModules.has(source), `${source} isn't imported by the form fixture`)
+      }
+    }
+  })
+})

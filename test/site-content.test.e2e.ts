@@ -393,6 +393,7 @@ describe('accessibility', () => {
     ['docs/components/typography/', { width: 390, colorScheme: 'light' }],
     ['docs/installation/', { width: 1280, colorScheme: 'dark' }],
     ['docs/remix-components/', { width: 390, colorScheme: 'light' }],
+    ['docs/forms/', { width: 390, colorScheme: 'dark' }],
     ['docs/components/', { width: 1280, colorScheme: 'dark' }],
     ['docs/components/', { width: 390, colorScheme: 'light' }],
     ['docs/components/data-table/', { width: 1280, colorScheme: 'light' }],
