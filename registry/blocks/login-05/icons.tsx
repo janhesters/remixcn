@@ -1,22 +1,25 @@
 // RemixCN Login 05: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 
-// The block's own icons on Icon's 24 by 24 grid. The logo is drawn for
-// RemixCN; the providers' marks are the filled paths of shadcn's block.
-// Replace them with your app's icons as you like.
+// The block's own icons on Icon's 24 by 24 grid. The logo is Lucide's
+// Gallery Vertical End, which shadcn's block names; the providers' marks are
+// the filled paths of shadcn's block. Replace them with your app's icons as
+// you like.
 
-/** The company's logo: rows of a gallery. */
+/** The company's logo: Lucide's Gallery Vertical End. */
 export function GalleryIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <rect x="4" y="9" width="16" height="6" rx="1.5" />
-      <path d="M6 4.5h12M6 19.5h12" />
+      <path d="M7 2h10" />
+      <path d="M5 6h14" />
+      <rect width="18" height="12" x="3" y="10" rx="2" />
     </Icon>
   )
 }
