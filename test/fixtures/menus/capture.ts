@@ -1,7 +1,8 @@
 // Captures the Context Menu, Menubar and Navigation Menu examples and the
 // Dropdown Menu parts they share, in headless Chromium for UI reviews: a menu of each family open in
 // both themes on desktop and narrow screens, a menu and its submenu opened
-// from the keyboard, a context menu at the pointer, a menubar menu moved to
+// from the keyboard, a context menu at the pointer, a menu and a context
+// menu held open by a press over an item, a menubar menu moved to
 // with the arrows, a kept-open menubar menu that refuses a switch, a navigation
 // panel under the pointer, the shared surface
 // after a switch to the next navigation panel, forced colors,
@@ -47,6 +48,24 @@ async function waitOpen(page: Page, selector: string) {
   )
 }
 
+/** Presses on `target` and, with the button still down, moves the pointer onto the menu item named `item`. */
+async function pressAndHoldOver(
+  page: Page,
+  target: ReturnType<Page['locator']>,
+  item: string,
+  button: 'left' | 'right',
+  offset?: { x: number; y: number },
+) {
+  let box = await target.boundingBox()
+  if (!box) throw new Error('nothing to press')
+  let from = { x: box.x + (offset?.x ?? box.width / 2), y: box.y + (offset?.y ?? box.height / 2) }
+  await page.mouse.move(from.x, from.y)
+  await page.mouse.down({ button })
+  let to = await page.getByRole('menuitem', { name: item }).boundingBox()
+  if (!to) throw new Error(`no ${item} item`)
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 })
+}
+
 const desktop = 1280
 const narrow = 390
 const shots: Shot[] = [
@@ -89,6 +108,31 @@ const shots: Shot[] = [
       await area.click({ button: 'right', position: { x: 60, y: 30 } })
       await waitOpen(page, '[data-example="context-icons"] [data-slot="context-menu-content"]')
       await page.getByRole('menuitem', { name: 'Copy' }).hover()
+    },
+  },
+  {
+    name: 'dropdown-press-drag-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'dropdown-parts',
+    async prepare(page) {
+      // The button stays down: the menu opened on the press, and the item under the pointer is the one a release runs.
+      await pressAndHoldOver(
+        page,
+        page.locator('[data-example="dropdown-parts"] [data-slot="dropdown-menu-trigger"]'),
+        'Void invoice',
+        'left',
+      )
+    },
+  },
+  {
+    name: 'context-menu-right-press-drag-dark',
+    width: desktop,
+    colorScheme: 'dark',
+    example: 'context-icons',
+    async prepare(page) {
+      let area = page.locator('[data-example="context-icons"] [data-slot="context-menu-trigger"]')
+      await pressAndHoldOver(page, area, 'Paste', 'right', { x: 60, y: 30 })
     },
   },
   {
