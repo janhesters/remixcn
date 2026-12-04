@@ -5,7 +5,7 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { GalleryIcon, ImageIcon } from '#remixcn/components/blocks/signup-02/icons.tsx'
+import { CoverImage, GalleryIcon } from '#remixcn/components/blocks/signup-02/icons.tsx'
 import { SignupForm } from '#remixcn/components/blocks/signup-02/signup-form.tsx'
 import type { SignupFormProps } from '#remixcn/components/blocks/signup-02/signup-form.tsx'
 
@@ -13,7 +13,8 @@ import type { SignupFormProps } from '#remixcn/components/blocks/signup-02/signu
 // cover beside them. Page is a client entry: render it in your document's
 // <body>, and give it your routes, such as <Page action="/signup"
 // signInHref="/login" />. Without action, the form is a demo that sends
-// nothing. The cover is a drawn placeholder: put your own image there.
+// nothing. The cover is shadcn's placeholder, dimmed in the dark theme: put
+// your own image there.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const medium = '@media (width >= 48rem)'
@@ -62,12 +63,9 @@ const styles = {
   column: css({ width: '100%', maxWidth: '20rem' }),
   cover: css({
     display: 'none',
-    alignItems: 'center',
-    justifyContent: 'center',
+    position: 'relative',
     backgroundColor: 'var(--muted)',
-    color: 'var(--muted-foreground)',
-    '& svg': { width: space(16), height: space(16), strokeWidth: 1 },
-    [large]: { display: 'flex' },
+    [large]: { display: 'block' },
   }),
 }
 
@@ -91,7 +89,7 @@ export const Page = clientEntry(import.meta.url, function Page(handle: Handle<Si
         </div>
       </div>
       <div aria-hidden="true" mix={styles.cover}>
-        <ImageIcon />
+        <CoverImage />
       </div>
     </div>
   )
