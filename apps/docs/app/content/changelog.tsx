@@ -1,0 +1,447 @@
+import type { RemixNode } from 'remix/component'
+
+import type { DocsPage } from '../page.ts'
+import { repository } from '../site.ts'
+import { A, Code, List, P, Section } from '../ui.tsx'
+import type { SectionInfo } from '../ui.tsx'
+
+/** A change readers of the site or users of the components can see, with the pull requests that made it. */
+export interface ChangelogEntry {
+  /** The day its last pull request merged into main, in UTC, as `YYYY-MM-DD`. */
+  day: string
+  change: RemixNode
+  prs: number[]
+}
+
+/** The user-facing changes on main, newest day first, from the merged pull requests (#449). */
+export const entries: ChangelogEntry[] = [
+  {
+    day: '2026-12-04',
+    change: 'The Forms guide, which builds a form with browser and server checks in a Remix 3 app',
+    prs: [466],
+  },
+  {
+    day: '2026-12-04',
+    change: 'The home page has a Copy prompt for your agent button, which copies setup steps for a coding assistant',
+    prs: [506],
+  },
+  {
+    day: '2026-12-04',
+    change:
+      "The examples of Button, Button Group, Card, Code Block, Empty, Hover Card, Input, Input Group, Input OTP, Popover, Questionnaire, Separator, Skeleton, Spinner, Textarea, Toast, Toggle, Toggle Group, Tooltip and Trace match shadcn's",
+    prs: [306, 311, 346, 316, 310],
+  },
+  {
+    day: '2026-12-04',
+    change: "The Dashboard 01, Login 02 to 05, Signup 02 to 04, and Sidebar 02, 11, 13 and 16 blocks match shadcn's",
+    prs: [420, 488, 493, 489, 490, 498, 497, 509, 430, 474, 481, 483],
+  },
+  {
+    day: '2026-12-04',
+    change: (
+      <>
+        A Popover trigger can open on hover, with <Code>openOnHover</Code> and configurable delays
+      </>
+    ),
+    prs: [461],
+  },
+  {
+    day: '2026-12-04',
+    change: (
+      <>
+        Checkbox, Switch and Radio Group take <Code>readOnly</Code>: the control keeps its value, stays focusable, and
+        its form still submits it
+      </>
+    ),
+    prs: [458],
+  },
+  {
+    day: '2026-12-04',
+    change: 'Code Block and Attachment Group fade their edges while more content lies beyond them',
+    prs: [459],
+  },
+  {
+    day: '2026-12-04',
+    change: "A password manager's badge no longer covers Input OTP's last slot",
+    prs: [463],
+  },
+  {
+    day: '2026-12-04',
+    change: 'The docs search no longer opens with the slash key; Ctrl+K and ⌘K still open it',
+    prs: [507],
+  },
+  {
+    day: '2026-12-03',
+    change: (
+      <>
+        AI assistants can read the docs: every page has a Markdown version, and the site serves <Code>llms.txt</Code>{' '}
+        and <Code>llms-full.txt</Code>
+      </>
+    ),
+    prs: [418],
+  },
+  {
+    day: '2026-12-03',
+    change: 'Every page has its own search title, description and share image, and the site has its own icons',
+    prs: [414],
+  },
+  {
+    day: '2026-12-03',
+    change:
+      'Blocks has a full-width gallery. Each block has a toolbar to switch between preview and code, try phone, tablet and desktop widths, and copy its add command',
+    prs: [413],
+  },
+  {
+    day: '2026-12-03',
+    change:
+      'Create, a preset editor after shadcn/create: pick a style, colors, fonts, icons and radius, preview them live, and share the preset as a link',
+    prs: [293],
+  },
+  {
+    day: '2026-12-03',
+    change: "Create's two canvases from shadcn/create: its default canvas of 33 cards and its preview block's 31 cards",
+    prs: [352, 349],
+  },
+  {
+    day: '2026-12-03',
+    change: "Create's previews load each preset's fonts and icon library",
+    prs: [382],
+  },
+  {
+    day: '2026-12-03',
+    change: 'The Login, Signup and Dashboard blocks',
+    prs: [214, 282, 224],
+  },
+  {
+    day: '2026-12-03',
+    change:
+      "The default look matches shadcn's: the Nova style with the Neutral theme, Lucide icons, Inter first in the font stack, and its radii and title sizes",
+    prs: [260],
+  },
+  {
+    day: '2026-12-03',
+    change:
+      "The examples of Attachment, Avatar, Badge, Breadcrumb, Bubble, Calendar, Carousel, Checkbox, Collapsible, Data Table, Date Picker, Dialog, Direction, Drawer, Field, Item, Kbd, Label, Marker, Message, Message Scroller, Pagination, Radio Group, Resizable, Scroll Area, Sheet, Sidebar, Switch, Table, Tabs and Typography match shadcn's",
+    prs: [280, 287, 288, 291, 305, 307, 308, 320],
+  },
+  {
+    day: '2026-12-03',
+    change:
+      "The getting-started guides and the AI Elements introduction follow shadcn's, and the Components index is a compact list of names",
+    prs: [299, 302, 261],
+  },
+  {
+    day: '2026-12-03',
+    change: 'The sidebar keeps Components highlighted while you read a component page',
+    prs: [301],
+  },
+  {
+    day: '2026-12-03',
+    change: (
+      <>
+        Every address points to https://remixcn.com/: the <Code>$schema</Code> that <Code>remixcn init</Code> writes,{' '}
+        <Code>remixcn --help</Code>, the MCP server, the package metadata and the header of every installed file
+      </>
+    ),
+    prs: [296, 297],
+  },
+  {
+    day: '2026-12-03',
+    change:
+      "A popup anchored inside a phone's Sidebar sheet, such as a version picker, shows instead of staying hidden",
+    prs: [334],
+  },
+  {
+    day: '2026-12-03',
+    change: (
+      <>
+        A Field Group's controls no longer fade in from unthemed colors while <Code>theme.css</Code> loads, and stay
+        visible and focusable when it fails to load
+      </>
+    ),
+    prs: [312, 322],
+  },
+  {
+    day: '2026-12-02',
+    change: 'The docs and the registry are published at https://remixcn.com/',
+    prs: [171],
+  },
+  {
+    day: '2026-12-02',
+    change: (
+      <>
+        shadcn's CLI installs RemixCN items, by name as <Code>@remixcn/button</Code> or by URL as{' '}
+        <Code>https://remixcn.com/r/button.json</Code>
+      </>
+    ),
+    prs: [195],
+  },
+  {
+    day: '2026-12-02',
+    change: 'The Blocks section, starting with the Sidebar blocks',
+    prs: [209],
+  },
+  {
+    day: '2026-12-02',
+    change: 'Every AI Elements pattern has its own docs page',
+    prs: [193],
+  },
+  {
+    day: '2026-12-02',
+    change: 'The home page has a hero and a gallery of examples built from the components',
+    prs: [258],
+  },
+  {
+    day: '2026-12-02',
+    change:
+      'Component pages open with a live preview, and each example keeps its source behind View Code. Installation shows the command and every file to copy by hand',
+    prs: [194, 202],
+  },
+  {
+    day: '2026-12-02',
+    change: 'The docs search finds text and headings inside articles, and Copy Page copies an article as Markdown',
+    prs: [204, 210],
+  },
+  {
+    day: '2026-12-02',
+    change: 'Code in the docs is colored by its language',
+    prs: [281],
+  },
+  {
+    day: '2026-12-02',
+    change: "The docs header and sidebar follow shadcn's, with the new Typeset and Skills guides",
+    prs: [270],
+  },
+  {
+    day: '2026-12-02',
+    change:
+      "The docs reading column follows shadcn's, the navigation stays in view, and each page links the previous and next ones",
+    prs: [200, 191, 199],
+  },
+  {
+    day: '2026-12-02',
+    change: 'The Right to left guide, and the registry examples and FAQ',
+    prs: [189, 211],
+  },
+  {
+    day: '2026-12-02',
+    change: (
+      <>
+        Installed components compile in apps that turn on TypeScript's <Code>noUncheckedIndexedAccess</Code>
+      </>
+    ),
+    prs: [203],
+  },
+  {
+    day: '2026-12-02',
+    change: "An Accordion's or other disclosure's trigger stays still while its panel opens",
+    prs: [268],
+  },
+  {
+    day: '2026-12-02',
+    change: "The Typography example's lead paragraph keeps its spacing beside other examples",
+    prs: [227],
+  },
+  {
+    day: '2026-12-01',
+    change: 'Registry items are built and tested with Remix 3.3.0',
+    prs: [130],
+  },
+  {
+    day: '2026-12-01',
+    change: "Context Menu, Menubar and Navigation Menu, which share Dropdown Menu's parts",
+    prs: [164],
+  },
+  {
+    day: '2026-12-01',
+    change:
+      'A reference page for each core component, with its install command, usage, examples, API and keyboard notes, and the getting-started guides',
+    prs: [166],
+  },
+  {
+    day: '2026-12-01',
+    change:
+      'The AI Elements patterns: AI Message, Chain of Thought, Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Model Selector, Plan, Prompt Input, Queue, Reasoning, Sources, Stack Trace, Subagent, Suggestion, Task, Terminal, Test Results and Tool',
+    prs: [151, 150, 149, 153, 154, 155, 156, 159],
+  },
+  {
+    day: '2026-12-01',
+    change: 'Table, the Data Table recipe and the Form recipe',
+    prs: [147, 146],
+  },
+  {
+    day: '2026-12-01',
+    change: 'Chart, drawn as native SVG with its data readable to screen readers',
+    prs: [71],
+  },
+  {
+    day: '2026-12-01',
+    change: "Enter on a popup Combobox's trigger moves focus to its search",
+    prs: [143],
+  },
+  {
+    day: '2026-12-01',
+    change: 'Keyboard focus moves into a menu that shows only after its first frame',
+    prs: [162],
+  },
+  {
+    day: '2026-11-30',
+    change: 'Combobox, editable and with several values',
+    prs: [79],
+  },
+  {
+    day: '2026-11-30',
+    change: 'The landing page, built from the components',
+    prs: [81],
+  },
+  {
+    day: '2026-11-26',
+    change: "The theme keeper, which applies a saved light or dark theme before the page's first paint",
+    prs: [85],
+  },
+  {
+    day: '2026-11-26',
+    change: (
+      <>
+        An installed Dropdown Menu compiles with TypeScript's <Code>noUncheckedIndexedAccess</Code>
+      </>
+    ),
+    prs: [106],
+  },
+  {
+    day: '2026-11-25',
+    change: 'Dropdown Menu',
+    prs: [86],
+  },
+  {
+    day: '2026-10-30',
+    change:
+      'Accordion, Collapsible, Tabs and Pagination; Popover, Hover Card and Tooltip; Checkbox, Radio Group, Switch, Toggle and Toggle Group',
+    prs: [51, 54, 46],
+  },
+  {
+    day: '2026-10-30',
+    change:
+      'The Field family and the native text controls, Input Group and Input OTP, Select, Command and Command Dialog, and Questionnaire',
+    prs: [60, 67, 70, 66, 68],
+  },
+  {
+    day: '2026-10-30',
+    change:
+      'Calendar and Date Picker without date libraries, Carousel, Drawer, Sidebar, Toast with a Sonner-compatible entry, and Trace',
+    prs: [69, 56, 63, 73, 57, 74],
+  },
+  {
+    day: '2026-10-30',
+    change: 'Attachment, Bubble, Marker, Message and Message Scroller',
+    prs: [59, 58],
+  },
+  {
+    day: '2026-10-30',
+    change: "Carousel's autoplay stays silent for screen readers when its scroll settles late",
+    prs: [78],
+  },
+  {
+    day: '2026-10-30',
+    change: 'The first version of the docs site',
+    prs: [80],
+  },
+  {
+    day: '2026-10-29',
+    change:
+      'The theme tokens and styles every component reads, and the shared helpers for focus, dismissal and positioning',
+    prs: [41, 42],
+  },
+  {
+    day: '2026-10-29',
+    change:
+      'Button and Button Group, Slider, Resizable and Scroll Area, Dialog, Alert Dialog and Sheet, Code Block, and 15 display and feedback families from Alert to Typography',
+    prs: [45, 48, 49, 53, 55, 52],
+  },
+  {
+    day: '2026-10-29',
+    change: (
+      <>
+        The registry in shadcn's format, the <Code>remixcn</Code> command line, which copies items into a Remix 3 app,
+        and its MCP server
+      </>
+    ),
+    prs: [44, 47, 50],
+  },
+]
+
+const months = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+]
+
+/** A day's heading and its id, such as "December 3, 2026" and `december-3-2026`. */
+export function daySection(day: string): SectionInfo {
+  let [year, month, date] = day.split('-').map(Number) as [number, number, number]
+  let title = `${months[month - 1]} ${date}, ${year}`
+  return { id: title.toLowerCase().replace(/,? /g, '-'), title }
+}
+
+/** The days that have entries, newest first, each with its entries in their order. */
+export function changelogDays(list: ChangelogEntry[] = entries): Array<{ day: string; entries: ChangelogEntry[] }> {
+  let days = [...new Set(list.map((entry) => entry.day))].toSorted().toReversed()
+  return days.map((day) => ({ day, entries: list.filter((entry) => entry.day === day) }))
+}
+
+export const pullRequestUrl = (number: number) => `${repository}/pull/${number}`
+
+const status = { id: 'release-status', title: 'Release status' }
+
+/** The entry's pull requests as links after its text, such as "(#44, #47)". */
+const pullRequestLinks = (prs: number[]): RemixNode[] => [
+  ' (',
+  ...prs.flatMap((number, index) => [...(index === 0 ? [] : [', ']), <A href={pullRequestUrl(number)}>#{number}</A>]),
+  ')',
+]
+
+export const page: DocsPage = {
+  path: 'docs/changelog/',
+  title: 'Changelog',
+  summary: 'What changed in RemixCN, newest first, with the pull request behind each change.',
+  seo: { title: 'RemixCN changelog' },
+  keywords: ['changelog', 'changes', 'updates', 'releases', 'release notes', 'news', 'history', 'version'],
+  sections: [status, ...changelogDays().map(({ day }) => daySection(day))],
+  Content: () => () => (
+    <>
+      <Section {...status}>
+        <P>
+          RemixCN has no published release yet. The <Code>remixcn</Code> package is prepared as version 0.1.0 (
+          <A href={pullRequestUrl(369)}>#369</A>), but it isn't on npm, and the repository has no release tags. Every
+          change below is on main and unreleased as a package.
+        </P>
+        <P>
+          The site and the registry at https://remixcn.com/ are deployed by hand from a reviewed commit on main, as{' '}
+          <A href={`${repository}/blob/main/docs/release.md`}>the release steps</A> describe, so they may not show the
+          newest changes yet. Each date is the day the change merged into main, in UTC.
+        </P>
+      </Section>
+      {changelogDays().map(({ day, entries: changes }) => (
+        <Section {...daySection(day)}>
+          <List>
+            {changes.map((entry) => (
+              <li>
+                {entry.change}
+                {pullRequestLinks(entry.prs)}
+              </li>
+            ))}
+          </List>
+        </Section>
+      ))}
+    </>
+  ),
+}

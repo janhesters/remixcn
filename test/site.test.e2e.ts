@@ -321,6 +321,7 @@ describe("the header and Sections in shadcn/ui's order (#229)", () => {
     'Typeset',
     'Skills',
     'Registry',
+    'Changelog',
   ]
   let groups = ['Sections', 'Components', 'AI Elements', 'Blocks', 'Get Started', 'Registry', 'Project']
   let texts = (locator: ReturnType<Page['locator']>) =>
@@ -571,7 +572,7 @@ function menuTookFocus(page: Page) {
 }
 
 describe('the previous and next links', () => {
-  let lastSection = href('docs/registry/')
+  let lastSection = href('docs/changelog/')
   let accordion = href('docs/components/accordion/')
   // The title's links to other pages, without Copy Page's menu links.
   let titleLinks = (page: Page) => page.locator('[data-docs-title-actions] > a')
@@ -589,7 +590,7 @@ describe('the previous and next links', () => {
     assert.equal(await footer(page).isVisible(), false)
     let next = page.getByRole('link', { name: 'Next: Accordion', exact: true })
     assert.deepEqual(await names(titleLinks(page)), [
-      ['Previous: Skills', href('docs/skills/')],
+      ['Previous: Registry', href('docs/registry/')],
       ['Next: Accordion', accordion],
     ])
     // Beside Copy Page, below the title where the row has no room for them, and above the summary.
@@ -634,10 +635,10 @@ describe('the previous and next links', () => {
       assert.equal(await heading(page).textContent(), 'Accordion')
 
       let back =
-        width === 390 ? titleLinks(page).first() : footer(page).getByRole('link', { name: 'Previous: Registry' })
+        width === 390 ? titleLinks(page).first() : footer(page).getByRole('link', { name: 'Previous: Changelog' })
       await back.click()
       await page.waitForURL(`**${lastSection}`, { timeout: 5_000 })
-      assert.equal(await heading(page).textContent(), 'Registry')
+      assert.equal(await heading(page).textContent(), 'Changelog')
     })
   }
 })

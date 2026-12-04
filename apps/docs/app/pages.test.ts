@@ -63,6 +63,7 @@ describe('navigation', () => {
       'Typeset',
       'Skills',
       'Registry',
+      'Changelog',
     ])
   })
 
@@ -297,7 +298,8 @@ describe('neighborsFor', () => {
       title: 'Introduction',
       href: introduction,
     })
-    assert.deepEqual(neighborsFor(href('docs/registry/')).next?.href, href('docs/components/accordion/'))
+    assert.deepEqual(neighborsFor(href('docs/registry/')).next?.href, href('docs/changelog/'))
+    assert.deepEqual(neighborsFor(href('docs/changelog/')).next?.href, href('docs/components/accordion/'))
     assert.deepEqual(neighborsFor(href('docs/accessibility/')).next?.href, href('docs/registry/examples/'))
     assert.deepEqual(neighborsFor(href('docs/registry/faq/')).next?.href, href('docs/contributing/'))
     assert.deepEqual(neighborsFor(href()), {})
