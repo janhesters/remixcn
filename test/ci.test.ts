@@ -167,11 +167,20 @@ describe('CI', () => {
     )
   })
 
-  it('runs seven jobs for a pull request and eight on main, CI included', () => {
+  it('runs seven jobs for a pull request and fourteen on main, CI included', () => {
     let { tests } = readCiChecks(ci)
 
     assert.equal(1 + tests.pullRequest.length + 1, 7)
-    assert.equal(1 + tests.main.length + 1, 8)
+    assert.equal(1 + tests.main.length + 1, 14)
+  })
+
+  it('runs the browser tests of every engine in one job of their own, on pull requests and main', () => {
+    let { tests } = readCiChecks(ci)
+
+    for (let checks of [tests.pullRequest, tests.main]) {
+      let browser = checks.map(readCheck).filter((check) => check.lanes.includes('browser'))
+      assert.deepEqual(browser, [{ lanes: ['browser'], projects: [...ciProjects], shard: undefined }])
+    }
   })
 
   it('runs every lane on a pull request, the browser tests in every engine and the end-to-end tests in Chromium, each file once', () => {
