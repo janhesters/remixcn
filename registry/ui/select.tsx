@@ -839,6 +839,10 @@ export function Select<Value extends string = string>(handle: Handle<SelectProps
     if (open && !wasOpen) {
       placement = api.contentOptions.alignItemWithTrigger && openedBy !== 'touch' ? 'item' : 'side'
       highlightedId = initialHighlight(firstHighlight)
+      // A list over the trigger with no item chosen starts on its first item, as Base UI's does.
+      if (highlightedId === null && placement === 'item' && api.highlightOnHover) {
+        highlightedId = initialHighlight('first')
+      }
       pendingReveal = placement === 'side'
       let trigger = api.trigger
       let labels = trigger && 'labels' in trigger ? [...((trigger as HTMLButtonElement).labels ?? [])] : []
