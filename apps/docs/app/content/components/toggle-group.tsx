@@ -20,14 +20,15 @@ import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui
     </P>
   ),
   examples: {
+    // Base UI's demo leads, then its examples in its order, then RemixCN's own (#242).
+    lead: 'ToggleGroupDemo',
     module: examples,
     props: { ToggleGroupJoined: { label: 'Alignment' } },
+    titles: { ToggleGroupRtl: 'Right to left' },
     descriptions: {
-      ToggleGroupBasic: 'Formatting toggles, several of which can be pressed at once.',
-      ToggleGroupOutline: 'The outline variant.',
-      ToggleGroupSizes: 'The small, default and large sizes.',
-      ToggleGroupVertical: 'A column of toggles, where the up and down arrows move.',
-      ToggleGroupDisabled: 'A disabled group.',
+      ToggleGroupBasic: 'Formatting toggles with a little space between them, bold pressed from the start.',
+      ToggleGroupOutline: 'The outline variant, with one item pressed.',
+      ToggleGroupSizes: 'The small and default sizes.',
     },
   },
   keyboard: [
