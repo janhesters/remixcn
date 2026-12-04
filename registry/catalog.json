@@ -2784,7 +2784,9 @@
         "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-14",
         "dependsOn": [
           "breadcrumb",
-          "sidebar"
+          "icons",
+          "sidebar",
+          "styles"
         ],
         "upstreamImports": [
           "react"

@@ -1,8 +1,12 @@
 // RemixCN Sidebar 14: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css } from 'remix/component'
+
+import { Icon } from '#remixcn/lib/icons.tsx'
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
 
 import {
   Breadcrumb,
@@ -36,6 +40,7 @@ const styles = {
     borderBottom: '1px solid var(--border)',
   }),
   trigger: css({ marginInlineStart: 'auto', marginInlineEnd: space(-1) }),
+  hidden: css(visuallyHidden),
   wideOnly: css({ display: 'none', [wide]: { display: 'inline-flex' } }),
   // The separator's own rule comes after the items', so it takes a rule of its own.
   wideSeparator: css({ display: 'none', [wide]: { display: 'inline-flex', alignItems: 'center' } }),
@@ -56,6 +61,16 @@ const styles = {
   }),
 }
 
+// Lucide's panel-left, which the trigger mirrors to put the panel on the sidebar's side.
+function PanelLeftIcon() {
+  return () => (
+    <Icon>
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <path d="M9 3v18" />
+    </Icon>
+  )
+}
+
 /** Sidebar 14: a sidebar on the right. */
 export const Page = clientEntry(import.meta.url, function Page() {
   return () => (
@@ -73,7 +88,10 @@ export const Page = clientEntry(import.meta.url, function Page() {
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
-          <SidebarTrigger mix={styles.trigger} />
+          <SidebarTrigger mix={styles.trigger}>
+            <PanelLeftIcon />
+            <span mix={styles.hidden}>Toggle Sidebar</span>
+          </SidebarTrigger>
         </header>
         <div mix={styles.body}>
           <div mix={styles.tiles}>
