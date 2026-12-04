@@ -2,10 +2,10 @@
 // Usage: node scripts/check-secrets.ts            (the files git tracks or would add)
 //        node scripts/check-secrets.ts <dir> ...  (every file in each folder, such as CI diagnostics)
 import { execFileSync } from 'node:child_process'
-import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs'
+import { lstatSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
-import { findSecrets, isSecretFile } from './secrets.ts'
+import { exactUtf8, findSecrets, isSecretFile, showPath, splitGitPaths } from './secrets.ts'
 
 /**
  * Lists a folder's regular files, and refuses every entry the check can't read
@@ -29,36 +29,87 @@ function readFolder(directory: string): { files: string[]; refused: string[] } {
   return { files, refused }
 }
 
-let directories = process.argv.slice(2)
-let folders = directories.map(readFolder)
-let refused = folders.flatMap((folder) => folder.refused)
-let files =
-  directories.length > 0
-    ? folders.flatMap((folder) => folder.files)
-    : execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
-        encoding: 'utf8',
-        maxBuffer: 256 * 1024 * 1024,
-      })
-        .split('\0')
-        .filter((file) => file !== '' && existsSync(file))
+/** A file to check: its name in the log, the name its filename rules read, and the path that opens it. */
+type Listed = { name: string; rules: string; path: string | Buffer | undefined }
 
-let credentials = files.flatMap((file) => {
-  let name = directories.length > 0 ? relative(process.cwd(), file) : file
-  if (isSecretFile(file)) return [`${name}: environment, key and certificate files must not be committed or uploaded`]
+/**
+ * Takes a path from git as the bytes it named. Most systems open those bytes
+ * themselves; Windows takes only text, so it gets the path only when the bytes
+ * are UTF-8 and the text names exactly them.
+ */
+function gitFile(bytes: Buffer): Listed {
+  let path = process.platform === 'win32' ? exactUtf8(bytes) : bytes
+  // Latin-1 keeps each byte as one character, so the filename rules see every byte git named.
+  return { name: showPath(bytes), rules: bytes.toString('latin1'), path }
+}
+
+type Problem = { kind: 'credential' | 'missing' | 'unreadable'; message: string }
+
+function check(file: Listed): Problem[] {
+  if (isSecretFile(file.rules)) {
+    return [
+      {
+        kind: 'credential',
+        message: `${file.name}: environment, key and certificate files must not be committed or uploaded`,
+      },
+    ]
+  }
+  if (file.path === undefined) {
+    return [{ kind: 'unreadable', message: `${file.name}: git names it with bytes this system can't open as a path` }]
+  }
 
   // Every file is read, binary or not. Latin-1 keeps each byte as one
   // character, so NUL bytes and invalid UTF-8 can't hide a token.
-  let content = readFileSync(file, 'latin1')
+  let content: string
+  try {
+    content = readFileSync(file.path, 'latin1')
+  } catch (error) {
+    let code = (error as NodeJS.ErrnoException).code ?? 'an unknown error'
+    if (code === 'ENOENT' || code === 'ENOTDIR') {
+      return [{ kind: 'missing', message: `${file.name}: is listed, but missing from disk` }]
+    }
+    return [{ kind: 'unreadable', message: `${file.name}: can't be read (${code})` }]
+  }
 
-  return findSecrets(content).map(({ kind, line }) => `${name}:${line}: looks like ${kind}`)
-})
+  return findSecrets(content).map(({ kind, line }) => ({
+    kind: 'credential',
+    message: `${file.name}:${line}: looks like ${kind}`,
+  }))
+}
 
-if (refused.length > 0 || credentials.length > 0) {
-  for (let problem of [...refused, ...credentials]) process.stderr.write(`✗ ${problem}\n`)
+let directories = process.argv.slice(2)
+let folders = directories.map(readFolder)
+let refused = folders.flatMap((folder) => folder.refused)
+let files: Listed[] =
+  directories.length > 0
+    ? folders.flatMap((folder) =>
+        folder.files.map((file) => ({ name: relative(process.cwd(), file), rules: file, path: file })),
+      )
+    : splitGitPaths(
+        execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
+          maxBuffer: 256 * 1024 * 1024,
+        }),
+      ).map(gitFile)
+
+let problems = files.flatMap(check)
+let has = (kind: Problem['kind']) => problems.some((problem) => problem.kind === kind)
+
+if (refused.length > 0 || problems.length > 0) {
+  for (let problem of [...refused, ...problems.map(({ message }) => message)]) process.stderr.write(`✗ ${problem}\n`)
   if (refused.length > 0) {
     process.stderr.write('\nA folder to upload holds only files and folders, so nothing in it leads past this check.\n')
   }
-  if (credentials.length > 0) {
+  if (has('missing')) {
+    process.stderr.write(
+      '\nThe check reads every file git lists. Restore a file you deleted by mistake with `git restore`, or stage a removal you meant with `git rm`.\n',
+    )
+  }
+  if (has('unreadable')) {
+    process.stderr.write(
+      '\nThe check reads every file it lists. Make each one readable, or remove it, and run it again.\n',
+    )
+  }
+  if (has('credential')) {
     process.stderr.write('\nRemove the credential and use invented data. Revoke it if it was real.\n')
   }
   process.exitCode = 1

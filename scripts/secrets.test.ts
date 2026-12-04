@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { findSecrets, isSecretFile } from './secrets.ts'
+import { exactUtf8, findSecrets, isSecretFile, showPath } from './secrets.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
@@ -58,16 +58,119 @@ describe('isSecretFile', () => {
   })
 })
 
+describe('showPath', () => {
+  it('keeps Unicode names and escapes what a log could hide or garble', () => {
+    assert.equal(showPath(Buffer.from('docs/Ünïcode 名前.md')), 'docs/Ünïcode 名前.md')
+    assert.equal(showPath(Buffer.from('a\\b\tc\u202ed\u0085.txt')), 'a\\\\b\\u{9}c\\u{202e}d\\u{85}.txt')
+    assert.equal(showPath(Buffer.from([0x63, 0xe9, 0xc3, 0xa9, 0xed, 0xa0, 0x80])), 'c\\xe9é\\xed\\xa0\\x80')
+  })
+
+  it('names a control character and a raw byte apart', () => {
+    assert.notEqual(showPath(Buffer.from([0xc2, 0x85])), showPath(Buffer.from([0x85])))
+  })
+})
+
+describe('exactUtf8', () => {
+  it('keeps every character of UTF-8 bytes, a leading byte order mark too', () => {
+    for (let name of ['\ufeffnotes.txt', 'docs/Ünïcode 名前.md', '\u0085.txt']) {
+      assert.equal(exactUtf8(Buffer.from(name)), name, name)
+    }
+  })
+
+  it('refuses bytes no UTF-8 text names exactly', () => {
+    assert.equal(exactUtf8(Buffer.from([0x63, 0x61, 0x66, 0xe9])), undefined)
+    assert.equal(exactUtf8(Buffer.from([0xed, 0xa0, 0x80])), undefined)
+  })
+})
+
 describe('check:secrets', () => {
-  function checkSecrets(args: string[]) {
-    return spawnSync(process.execPath, ['scripts/check-secrets.ts', ...args], { cwd: root, encoding: 'utf8' })
+  function checkSecrets(args: string[], cwd = root) {
+    return spawnSync(process.execPath, [join(root, 'scripts/check-secrets.ts'), ...args], { cwd, encoding: 'utf8' })
   }
+
+  function gitRepository(t: { after(cleanup: () => void): void }) {
+    let directory = mkdtempSync(join(tmpdir(), 'remixcn-secrets-git-'))
+    t.after(() => rmSync(directory, { recursive: true, force: true }))
+    let env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
+    let git = (...args: string[]) => {
+      let result = spawnSync('git', args, { cwd: directory, env, encoding: 'utf8' })
+      assert.equal(result.status, 0, result.stderr)
+    }
+    git('init', '--quiet')
+    return { directory, git }
+  }
+
+  function bytePath(directory: string, ...name: number[][]) {
+    return Buffer.concat([Buffer.from(`${directory}/`), ...name.map((part) => Buffer.from(part))])
+  }
+
+  const latin1Name = [...Buffer.from('caf'), 0xe9, ...Buffer.from('.txt')]
 
   it('passes the files git tracks or would add', { timeout: 30_000 }, () => {
     let result = checkSecrets([])
 
     assert.equal(result.status, 0, result.stderr)
     assert.match(result.stdout, /^✓ \d+ repository files hold no credentials$/m)
+  })
+
+  it(
+    'scans a tracked or untracked file whose name is outside UTF-8',
+    { skip: process.platform === 'linux' ? false : 'only Linux keeps any filename bytes' },
+    (t) => {
+      let { directory, git } = gitRepository(t)
+      writeFileSync(join(directory, 'tracked.txt'), 'invented data\n')
+      writeFileSync(join(directory, 'Ünïcode 名前.txt'), 'invented data\n')
+      writeFileSync(bytePath(directory, latin1Name), 'invented data\n')
+      git('add', 'tracked.txt')
+
+      let result = checkSecrets([], directory)
+
+      assert.equal(result.status, 0, result.stderr)
+      assert.match(result.stdout, /^✓ 3 repository files hold no credentials$/m)
+    },
+  )
+
+  it(
+    'reads a credential in a file whose name is outside UTF-8, and escapes the name',
+    { skip: process.platform === 'linux' ? false : 'only Linux keeps any filename bytes' },
+    (t) => {
+      let { directory } = gitRepository(t)
+      writeFileSync(bytePath(directory, latin1Name), `ok\n${examples['a GitHub token']}\n`)
+
+      let result = checkSecrets([], directory)
+
+      assert.equal(result.status, 1)
+      assert.match(result.stderr, /caf\\xe9\.txt:2: looks like a GitHub token/)
+      assert.ok(!result.stderr.includes(examples['a GitHub token']))
+    },
+  )
+
+  it('fails each listed path missing from disk, and names each one apart', (t) => {
+    let { directory, git } = gitRepository(t)
+    let missing: Array<[number[], string]> = [
+      [[...Buffer.from('\u0085.txt')], '\\u{85}.txt'],
+      [[...Buffer.from('gone⁠.txt')], 'gone\\u{2060}.txt'],
+    ]
+    if (process.platform === 'linux') {
+      missing.push(
+        [[0x85, ...Buffer.from('.txt')], '\\x85.txt'],
+        [[...Buffer.from('gone'), 0x01, 0xfe, ...Buffer.from('.txt')], 'gone\\u{1}\\xfe.txt'],
+      )
+    }
+    writeFileSync(join(directory, 'kept.txt'), 'invented data\n')
+    for (let [name] of missing) writeFileSync(bytePath(directory, name), 'invented data\n')
+    git('add', '--all')
+    for (let [name] of missing) rmSync(bytePath(directory, name))
+
+    let result = checkSecrets([], directory)
+
+    assert.equal(result.status, 1)
+    let lines = result.stderr.split('\n')
+    for (let [, shown] of missing) assert.ok(lines.includes(`✗ ${shown}: is listed, but missing from disk`), shown)
+    assert.match(result.stderr, /git restore/)
+    assert.match(result.stderr, /git rm/)
+    assert.doesNotMatch(result.stderr, /[^\P{Cc}\n]|�/u)
+    assert.doesNotMatch(result.stdout, /hold no credentials/)
   })
 
   it('fails a folder that holds a credential, without printing it', (t) => {

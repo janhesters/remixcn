@@ -28,3 +28,39 @@ export function isSecretFile(file: string): boolean {
   if (name === '.env.example') return false
   return /^\.env(\..+)?$/.test(name) || /^id_(rsa|dsa|ecdsa|ed25519)$/.test(name) || /\.(pem|p12|pfx)$/.test(name)
 }
+
+/** Splits git's NUL-terminated `-z` output into each path's exact bytes. */
+export function splitGitPaths(output: Buffer): Buffer[] {
+  let paths: Buffer[] = []
+  let start = 0
+  for (let end = output.indexOf(0); end !== -1; start = end + 1, end = output.indexOf(0, start)) {
+    if (end > start) paths.push(output.subarray(start, end))
+  }
+  if (start < output.length) paths.push(output.subarray(start))
+  return paths
+}
+
+const utf8Sequence =
+  /[\xc2-\xdf][\x80-\xbf]|\xe0[\xa0-\xbf][\x80-\xbf]|[\xe1-\xec\xee\xef][\x80-\xbf]{2}|\xed[\x80-\x9f][\x80-\xbf]|\xf0[\x90-\xbf][\x80-\xbf]{2}|[\xf1-\xf3][\x80-\xbf]{3}|\xf4[\x80-\x8f][\x80-\xbf]{2}|[^]/g
+
+/**
+ * Shows a path's bytes on one line of a log, so a reader can tell which file
+ * it is, and two paths never read the same: UTF-8 text stays as it is, a
+ * backslash reads `\\`, a control or format character `\u{85}` or
+ * `\u{202e}`, and a byte that isn't part of UTF-8 text `\x85`.
+ */
+export function showPath(bytes: Buffer): string {
+  return bytes.toString('latin1').replace(utf8Sequence, (sequence) => {
+    if (sequence.length === 1 && sequence.charCodeAt(0) > 0x7f) return `\\x${sequence.charCodeAt(0).toString(16)}`
+    let text = Buffer.from(sequence, 'latin1').toString('utf8')
+    if (text === '\\') return '\\\\'
+    if (/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(text)) return `\\u{${text.codePointAt(0)!.toString(16)}}`
+    return text
+  })
+}
+
+/** The UTF-8 text that names exactly these bytes, a leading byte order mark too, or undefined when none does. */
+export function exactUtf8(bytes: Buffer): string | undefined {
+  let text = bytes.toString('utf8')
+  return Buffer.from(text, 'utf8').equals(bytes) ? text : undefined
+}
