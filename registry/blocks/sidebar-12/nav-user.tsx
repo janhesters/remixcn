@@ -47,7 +47,7 @@ const styles = {
     lineHeight: 1.25,
     '& > span': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
     '& > span:first-child': { fontWeight: 500 },
-    '& > span:last-child': { fontSize: 'var(--text-xs)' },
+    '& > span:last-child': { fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' },
   }),
   label: css({
     display: 'flex',
@@ -55,6 +55,8 @@ const styles = {
     gap: 'calc(var(--spacing) * 2)',
     padding: 'calc(var(--spacing) * 1.5) calc(var(--spacing) * 1)',
     color: 'inherit',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
     fontWeight: 400,
   }),
   logOut: css({ '& > svg:dir(rtl)': { scale: '-1 1' } }),
