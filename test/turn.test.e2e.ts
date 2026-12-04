@@ -1,20 +1,38 @@
+import type { BrowserContextOptions } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createTurnExamples } from './fixtures/turn/server.tsx'
+import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#423).
+const it = probe('turn')
 
 // Pages open with reduced motion. The clipboard records what it was asked to
 // write, and the page records any dialog, which a script that ran from
 // untrusted text would open. With clock, page timers run only inside runFor.
 async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
-  let examples = await createTurnExamples()
+  phase(t, 'open: start')
+  // First, so its teardown keeps a failed test's trace before the page closes.
+  let trace = traceOnFailure(t)
+  let examples = await step(t, 'create the turn examples', createTurnExamples)
   t.after(() => void examples.close())
 
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+  let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
+  let browser = page.context().browser()!
+  /** Opens a page in a context of its own beside the runner's, recorded as `label`. */
+  let newPage = async (label: string, options: BrowserContextOptions, { watchdog = true } = {}) => {
+    let context = await step(t, `${label}: browser.newContext(${JSON.stringify(options)})`, () =>
+      browser.newContext({ baseURL: server.baseUrl, ...options }),
+    )
+    t.after(() => context.close())
+    return watchPage(t, await step(t, `${label}: context.newPage()`, () => context.newPage()), { label, watchdog })
+  }
+  await step(t, 'start the trace', () => trace.start(page))
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.addInitScript(() => {
     let writes: string[] = []
@@ -31,8 +49,12 @@ async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
     await page.clock.pauseAt(Date.now() + 1000)
   }
   await page.goto('/', { waitUntil: 'domcontentloaded' })
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
-  return { page, server, dialogs }
+  phase(t, 'open: navigated')
+  if (hydrate) {
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+    phase(t, 'open: hydrated')
+  }
+  return { page, newPage, dialogs }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -257,10 +279,9 @@ describe('AI Message, Checkpoint and Suggestion examples', () => {
   })
 
   it('read as plain HTML without JavaScript, where a submit suggestion sends its form', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let plain = await context.newPage()
+    let { newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let plain = await newPage('plain', { javaScriptEnabled: false }, { watchdog: false })
     await plain.goto('/')
 
     let demo = example(plain, 'AI Message demo')
