@@ -6,7 +6,7 @@ import { css, on } from 'remix/component'
 import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { CheckIcon, CircleAlertIcon, CopyIcon } from '#remixcn/lib/icons.tsx'
-import { focusRing, mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { focusRing, mergeStyles, scrollFade, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { Button } from '#remixcn/ui/button.tsx'
 import type { ButtonProps } from '#remixcn/ui/button.tsx'
@@ -203,28 +203,35 @@ const actionsRule = css(
   ),
 )
 
-const contentRule = css({
-  minWidth: 0,
-  minHeight: 0,
-  margin: 0,
-  padding: space(4),
-  overflow: 'auto',
-  scrollbarWidth: 'thin',
-  fontFamily: 'var(--font-mono)',
-  fontSize: 'inherit',
-  lineHeight: 1.625,
-  textAlign: 'start',
-  whiteSpace: 'pre',
-  [`${small} > &`]: { padding: space(3) },
-  [`:where(${block}:has(> [data-slot="code-block-header"])) > &`]: { paddingBlockStart: space(2) },
-  [`:where(${block}:has(> [data-slot="code-block-footer"])) > &`]: { paddingBlockEnd: space(2) },
-  [`:where(${block}[data-size="sm"]:has(> [data-slot="code-block-header"])) > &`]: {
-    paddingBlockStart: space(1.5),
-  },
-  '&[data-wrap]': { whiteSpace: 'pre-wrap', overflowWrap: 'break-word' },
-  // The block draws the focus ring around the content.
-  [`:where(${block}) > &:focus-visible`]: { outline: 'none' },
-})
+const contentRule = css(
+  mergeStyles(
+    {
+      minWidth: 0,
+      minHeight: 0,
+      margin: 0,
+      padding: space(4),
+      overflow: 'auto',
+      scrollbarWidth: 'thin',
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'inherit',
+      lineHeight: 1.625,
+      textAlign: 'start',
+      whiteSpace: 'pre',
+      [`${small} > &`]: { padding: space(3) },
+      [`:where(${block}:has(> [data-slot="code-block-header"])) > &`]: { paddingBlockStart: space(2) },
+      [`:where(${block}:has(> [data-slot="code-block-footer"])) > &`]: { paddingBlockEnd: space(2) },
+      [`:where(${block}[data-size="sm"]:has(> [data-slot="code-block-header"])) > &`]: {
+        paddingBlockStart: space(1.5),
+      },
+      '&[data-wrap]': { whiteSpace: 'pre-wrap', overflowWrap: 'break-word' },
+      // The block draws the focus ring around the content.
+      [`:where(${block}) > &:focus-visible`]: { outline: 'none' },
+    },
+    // Long lines scroll sideways, and wrapped ones down, so each fades along its axis.
+    scrollFade('x'),
+    scrollFade('y', { selector: '&[data-wrap]' }),
+  ),
+)
 
 const codeRule = css({
   display: 'grid',

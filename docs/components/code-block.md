@@ -175,7 +175,7 @@ Takes every prop of `Button` but `type`, `value`, `children` and `focusableWhenD
 | `useHighlightedCode(code, language)` and `lib/highlighter.tsx` (Shiki) | `CodeBlockLine`'s `tokens` with `splitTokenLines()` | Not ported: Shiki is a package. Bring any highlighter's tokens. The catalog's `highlighter` and `use-highlighted-code` helpers are marked not shipped |
 | `highlightCode()` on the server | Run your highlighter on the server and pass its tokens | Tokens serialize to JSON, so a client entry can take them as props |
 | ANSI colors (`"ansi"`) | Not ported | Comes with the highlighter |
-| `scroll-fade-x`, `scroll-fade-y` | Not ported | The fade lowers the contrast of the first and last characters. Firefox has no scroll-driven animations, so it would fade both edges at rest. The native scrollbar shows that code scrolls |
+| `scroll-fade-x`, `data-wrap:scroll-fade-y` | `scrollFade('x')`, and `scrollFade('y')` while wrapped, from `styles.ts` (#443) | An edge fades only while more code lies beyond it. Where a browser has no scroll-driven animations, such as Firefox, nothing fades, where shadcn fades both edges at rest. Code also shows whole while it has keyboard focus, and in forced colors |
 | `scrollbar-thin` | `scrollbar-width: thin` | |
 | `has-[…:focus-visible]:ring-3` on the block | The theme's 2px outline around the block while its content has keyboard focus | Stays visible in forced colors |
 | `[[data-slot=code-block]>&]:*:[button]:bg-background ring-1` | The floating actions get the surface and ring instead of each button | So a caller's own buttons sit on it too, and no rule depends on render order |
@@ -194,7 +194,7 @@ Takes every prop of `Button` but `type`, `value`, `children` and `focusableWhenD
 - **The dark block tint** is 15% of `--input`, not 30%. RemixCN's `--input` is lighter than shadcn's, to reach 3:1 as a border, so 30% would equal `--muted` and hide highlighted and added lines.
 - **Removed lines** draw their `−` marker in red mixed with a quarter of `--foreground`, and their line numbers in `--muted-foreground` with a fifth of `--foreground`, to reach 4.5:1 on the red tint.
 - **Floating actions** sit on one shared surface instead of a surface per button.
-- **No scroll fade.** Code keeps full contrast to its edges.
+- **The scroll fade** steps aside where it would hide something: without scroll-driven animations, in forced colors, and while the code has keyboard focus.
 - **In forced colors**, marked lines keep a bar at their start, since the tints disappear there.
 
 ## Accessibility checks
@@ -209,6 +209,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Without JavaScript, and outside a client entry after hydration, copy buttons are disabled.
 - Floating actions show on hover, when focus is inside the block, on touch screens, and after a refused copy; keyboard users reach them with Tab.
 - The content is a tab stop that scrolls with the arrow keys; long code scrolls inside the block, and wrapped code doesn't scroll.
+- Long lines fade at the side with more code beyond it, at the start, midway and at the end, also in right-to-left text, where code stays left to right; wrapped code with a capped height fades at the top and bottom it scrolls past, and code that fits doesn't fade. The code shows whole while it has keyboard focus, and without scroll-driven animations.
 - A selection of numbered and diff lines copies without numbers or markers and keeps blank lines.
 - Changing props, streaming code, Show more (`aria-expanded`, `aria-controls`) and the wrap toggle (`aria-pressed`) update in place.
 - Code, titles, line numbers, diff markers and the examples' tokens are 4.5:1 or more in both themes; highlighted and added lines differ from the block in both.

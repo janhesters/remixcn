@@ -2,13 +2,15 @@
 // desktop and narrow pages in both themes, a copy button that copied while it
 // has keyboard focus in dark mode, a refused copy, the floating actions on
 // hover, the marked lines and a focused block in forced colors, the content on
-// a narrow screen with text at 200%, and right-to-left text in dark mode.
+// a narrow screen with text at 200%, right-to-left text in dark mode, and the
+// scroll fade of long lines at the start, midway and at the end, in
+// right-to-left text, and of wrapped lines under a capped height.
 // Run `bun run capture:code-block-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 import { chromium } from 'playwright'
-import type { Page } from 'playwright'
+import type { Locator, Page } from 'playwright'
 import { createTestServer } from 'remix/node-fetch-server/test'
 
 import { createCodeBlockExamples } from './server.tsx'
@@ -42,6 +44,30 @@ async function copyWithKeyboard(page: Page, title: string) {
   await page.keyboard.press('Tab')
   await page.keyboard.press('Enter')
 }
+
+/**
+ * Scrolls a block's code to the start, middle or end along an axis, then
+ * gives the scroll-driven fade a moment to follow.
+ */
+async function scrollCode(page: Page, pre: Locator, place: 'start' | 'middle' | 'end', axis: 'x' | 'y') {
+  await pre.evaluate(
+    (element, [place, axis]) => {
+      let range = axis === 'y' ? element.scrollHeight - element.clientHeight : element.scrollWidth - element.clientWidth
+      let along = place === 'start' ? 0 : place === 'middle' ? Math.round(range / 2) : range
+      element.scrollTo({ [axis === 'y' ? 'top' : 'left']: along, behavior: 'instant' })
+    },
+    [place, axis] as const,
+  )
+  await page.waitForTimeout(200)
+}
+
+const fadeShots: Shot[] = (['start', 'middle', 'end'] as const).map((place) => ({
+  name: `scroll-fade-${place}-light`,
+  width: narrow,
+  colorScheme: 'light',
+  clip: '[data-example="Line numbers"]',
+  prepare: (page) => scrollCode(page, example(page, 'Line numbers').locator('pre'), place, 'x'),
+}))
 
 const shots: Shot[] = [
   { name: 'desktop-light', width: desktop, colorScheme: 'light' },
@@ -99,6 +125,30 @@ const shots: Shot[] = [
     clip: '[aria-labelledby="actions"]',
   },
   { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: '[aria-labelledby="direction"]' },
+  ...fadeShots,
+  {
+    name: 'scroll-fade-right-to-left-middle-dark',
+    width: narrow,
+    colorScheme: 'dark',
+    clip: '[aria-labelledby="direction"]',
+    async prepare(page) {
+      for (let pre of await page.locator('[dir="rtl"] pre').all()) await scrollCode(page, pre, 'middle', 'x')
+    },
+  },
+  {
+    name: 'scroll-fade-wrapped-middle-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[data-example="Actions"]',
+    async prepare(page) {
+      let block = example(page, 'Actions')
+      await block.getByRole('button', { name: 'Wrap lines' }).click()
+      // A capped height, as an app might give it, so the wrapped lines scroll down.
+      let pre = block.locator('pre')
+      await pre.evaluate((element) => (element.style.maxHeight = '8rem'))
+      await scrollCode(page, pre, 'middle', 'y')
+    },
+  },
 ]
 
 const output = fileURLToPath(new URL('../../../docs/images/code-block/', import.meta.url))
