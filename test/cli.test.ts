@@ -26,6 +26,7 @@ import { createAssetServer } from 'remix/assets'
 import { after, before, describe, it } from 'remix/test'
 
 import { discoveryCommands, overwriteCommands, quickStart } from '../apps/docs/app/content/cli.tsx'
+import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
 import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
 import { snippets as typesetGuide } from '../apps/docs/app/content/typeset.tsx'
 import { skill, skillCommands } from '../apps/docs/app/skill.ts'
@@ -1460,6 +1461,152 @@ describe('the packed remixcn executable', () => {
         assert.match(rendered.stdout, /lang="ar"/)
         assert.match(rendered.stdout, /<p>المجموع<\/p>.*<svg[^>]*>.*<p>Total<\/p>/s)
         assert.match(rendered.stdout, /<p class="[^"]+">Two invoices are due\.<\/p>/)
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
+    "follows the forms guide in a fresh app with the Form page's Manual files: its action refuses a post with the values and accessible errors, saves a valid one, and the CLI writes the same files",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'forms-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('forms', {}, workspace.url)
+
+        // The guide's first path: copy each file the Form page's Manual shows, to the path above it.
+        let manual = installedSources(['form'])
+        for (let file of manual) {
+          let target = join(app, file.installsTo)
+          mkdirSync(dirname(target), { recursive: true })
+          writeFileSync(target, file.code)
+        }
+        assert.ok(manual.some((file) => file.installsTo === 'app/ui/public/components/form.tsx'))
+        assert.ok(manual.some((file) => file.installsTo === themePath))
+
+        // The guide's files, beside the home controller and the document `remix new` writes in app/actions/.
+        let { checks, routes, page, controller, router } = formsGuide
+        for (let snippet of [checks, page, controller, router]) {
+          mkdirSync(join(app, dirname(snippet.file)), { recursive: true })
+          writeFileSync(join(app, snippet.file), `${snippet.code}\n`)
+        }
+        let starterRoutes = "  assets: get('/assets/*path'),\n  home: '/',"
+        writeFileSync(join(app, routes.file), `${routes.code.replace(/^ {2}\/\/ .*$/m, starterRoutes)}\n`)
+        assert.match(readFileSync(join(app, routes.file), 'utf8'), /home: '\/',\n {2}invoices: form\('\/invoices'\),/)
+        writeFileSync(join(app, 'app/actions/document.tsx'), "export { Document } from '../document.tsx'\n")
+        writeFileSync(
+          join(app, 'app/actions/controller.tsx'),
+          [
+            "import { createController } from 'remix/router'",
+            '',
+            "import { assets } from '../assets.ts'",
+            "import { routes } from '../routes.ts'",
+            '',
+            'export default createController(routes, {',
+            '  actions: {',
+            '    async assets(context) {',
+            "      return (await assets.fetch(context.request)) ?? new Response('Not Found', { status: 404 })",
+            '    },',
+            '    home() {',
+            "      return new Response('Home')",
+            '    },',
+            '  },',
+            '})',
+            '',
+          ].join('\n'),
+        )
+        writeFileSync(
+          join(app, 'app/actions/try-forms.ts'),
+          [
+            "import { router } from '../router.ts'",
+            '',
+            "let invoices = 'http://localhost/invoices'",
+            'let valid = {',
+            "  customer: 'Fixture Co.',",
+            "  email: 'billing@example.com',",
+            "  amount: '250',",
+            "  currency: 'CHF',",
+            "  due: '2026-12-31',",
+            "  note: '',",
+            '}',
+            'let post = (fields: Record<string, string>) =>',
+            "  router.fetch(new Request(invoices, { method: 'POST', body: new URLSearchParams(fields), redirect: 'manual' }))",
+            'let read = async (response: Response) => ({',
+            '  status: response.status,',
+            "  location: response.headers.get('Location'),",
+            '  html: await response.text(),',
+            '})',
+            '',
+            'let empty = await read(await router.fetch(new Request(invoices)))',
+            "let overLimit = await read(await post({ ...valid, amount: '20000' }))",
+            "let closed = await read(await post({ ...valid, customer: 'Closed Account Ltd' }))",
+            'let saved = await read(await post(valid))',
+            "let notice = await read(await router.fetch(new Request(new URL(saved.location ?? '', invoices))))",
+            'process.stdout.write(JSON.stringify({ empty, overLimit, closed, saved, notice }), () => process.exit(0))',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+        let result = await runNode(['--import', 'remix/node-tsx', 'app/actions/try-forms.ts'], app)
+        assert.equal(result.status, 0, result.stderr)
+        let { empty, overLimit, closed, saved, notice } = JSON.parse(result.stdout)
+        let input = (html: string, name: string) => html.match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))?.[0] ?? ''
+        let invalidFields = (html: string) =>
+          [...html.matchAll(/<(?:input|select|textarea)\b[^>]*>/g)]
+            .filter(([tag]) => tag.includes('aria-invalid="true"'))
+            .map(([tag]) => tag.match(/name="([^"]+)"/)?.[1])
+
+        // The empty form carries the constraints the browser checks before it sends anything.
+        assert.equal(empty.status, 200)
+        assert.match(empty.html, /<form[^>]*action="\/invoices"/)
+        assert.match(empty.html, /<form[^>]*method="post"/)
+        assert.match(input(empty.html, 'customer'), /\brequired\b/)
+        assert.match(input(empty.html, 'email'), /type="email"/)
+        assert.match(input(empty.html, 'amount'), /min="1"/)
+        assert.deepEqual(invalidFields(empty.html), [])
+
+        // A refused field comes back invalid, described by its error and focused, with every value kept.
+        assert.equal(overLimit.status, 400)
+        let amount = input(overLimit.html, 'amount')
+        assert.match(amount, /value="20000"/)
+        assert.match(amount, /aria-invalid="true"/)
+        assert.match(amount, /aria-describedby="invoice-form-amount-hint invoice-form-amount-error"/)
+        assert.match(amount, /\bautofocus\b/)
+        assert.match(
+          overLimit.html,
+          /<div role="alert"[^>]*id="invoice-form-amount-error"[^>]*><svg[^>]*aria-hidden="true">.*?<\/svg><span>Invoices over 10,000 need a second approver\.<\/span><\/div>/s,
+        )
+        assert.match(input(overLimit.html, 'customer'), /value="Fixture Co\."/)
+        assert.match(input(overLimit.html, 'email'), /value="billing@example\.com"/)
+        assert.deepEqual(invalidFields(overLimit.html), ['amount'])
+
+        // A refusal of the whole invoice marks no field and keeps the values.
+        assert.equal(closed.status, 409)
+        assert.match(closed.html, /Closed Account Ltd has a closed account, so nothing was saved\./)
+        assert.match(input(closed.html, 'customer'), /value="Closed Account Ltd"/)
+        assert.deepEqual(invalidFields(closed.html), [])
+
+        // A valid invoice is saved and redirected with GET to the page that says what was created.
+        assert.equal(saved.status, 303)
+        assert.equal(saved.location, '/invoices?created=INV-1001')
+        assert.equal(notice.status, 200)
+        assert.match(
+          notice.html,
+          /Invoice INV-1001 for Fixture Co\. over CHF 250\.00, due 2026-12-31, is ready to send\./,
+        )
+
+        // Its CLI commands write the same files, so they change none of them.
+        for (let command of formsGuide.install.code.split('\n')) {
+          let [npx, name, ...args] = command.split(' ')
+          assert.deepEqual([npx, name], ['npx', 'remixcn'], command)
+          await remixcn([...args, '--cwd', app])
+        }
+        for (let file of manual)
+          assert.equal(readFileSync(join(app, file.installsTo), 'utf8'), file.code, file.installsTo)
       } finally {
         await workspace.close()
       }
