@@ -34,7 +34,9 @@ describe('payment forms', () => {
         page.waitForRequest((candidate) => candidate.isNavigationRequest()),
         example.getByRole('button', { name: form.submit, exact: true }).click(),
       ])
-      let submission = `${request.url()} ${request.postData() ?? ''}`
+      // Regression: the CVV 739 matched the test server's port 39739 in the whole URL; https://github.com/janhesters/remixcn/actions/runs/47258490367/job/144792028739
+      let { pathname, search } = new URL(request.url())
+      let submission = `${pathname}${search} ${request.postData() ?? ''}`
       assert.ok(!holdsCardDetail(submission), `the form sent a card detail: ${submission}`)
     })
   }
