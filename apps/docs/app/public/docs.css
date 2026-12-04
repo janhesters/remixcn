@@ -135,6 +135,13 @@
     }
   }
 
+  /* Only a script can copy the home page's prompt; without one, Get Started and View Components lead to the same steps. */
+  @media (scripting: none) {
+    [data-docs-copy-prompt] {
+      display: none;
+    }
+  }
+
   /* The Menu button: two lines and its name, without a box of its own. */
   [data-docs-menu-trigger] {
     gap: calc(var(--spacing) * 2.5);

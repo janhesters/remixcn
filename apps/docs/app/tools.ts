@@ -48,6 +48,9 @@ export const networkLimits = {
 
 const server = { command: 'npx', args: ['-y', 'remixcn', 'mcp'] }
 
+/** The command each client config runs to start `remixcn mcp`, as one shell line. */
+export const mcpServerCommand = [server.command, ...server.args].join(' ')
+
 /** Where each client keeps its MCP config, and the entry that starts remixcn, as `remixcn help mcp` prints it. */
 export const mcpClients: Array<{ client: string; file: string; language: 'json' | 'toml'; config: string }> = [
   {

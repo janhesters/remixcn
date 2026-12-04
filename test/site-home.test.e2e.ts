@@ -5,6 +5,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { agentPrompt, agentPromptLinks } from '../apps/docs/app/agent-prompt.ts'
 import { href, repository } from '../apps/docs/app/site.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { clickWithMouse, heading, home, isFocused, open, themeButton, useSiteBuild, waitForText } from './site.ts'
@@ -128,13 +129,19 @@ describe('the home page', () => {
     assert.equal(await sidebar.count(), 0)
   })
 
-  it('starts the content with the announcement and both actions, each with a visible focus ring, then the gallery', async (t) => {
+  it('starts the content with the announcement, both actions and the prompt, each with a visible focus ring, then the gallery', async (t) => {
     let { page } = await open(t, home)
 
     await page.keyboard.press('Tab')
     await page.keyboard.press('Enter')
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'main-content')
-    for (let name of ['AI Elements for chat and agents', 'Get Started', 'View Components', 'Button']) {
+    for (let name of [
+      'AI Elements for chat and agents',
+      'Get Started',
+      'View Components',
+      'Copy prompt for your agent',
+      'Button',
+    ]) {
       await page.keyboard.press('Tab')
       let focused = page.locator(':focus')
       assert.equal((await focused.textContent())?.trim(), name)
@@ -147,6 +154,77 @@ describe('the home page', () => {
       )
     }
     assert.equal(await page.locator('[data-docs-showcase] :focus').count(), 1)
+  })
+
+  describe('Copy prompt for your agent', () => {
+    let copyPrompt = (page: Page) => page.locator('main').getByRole('button', { name: 'Copy prompt for your agent' })
+    let promptStatus = (page: Page) => page.locator('[data-docs-copy-prompt-status]')
+    let copied = (page: Page) =>
+      page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
+
+    it('copies the whole prompt from the keyboard and the pointer, says so, and keeps focus on the button', async (t) => {
+      let { page, problems, departures } = await open(t, home)
+
+      assert.deepEqual(await copied(page), [], 'nothing is copied before the reader asks')
+      assert.equal(await promptStatus(page).textContent(), '')
+
+      await copyPrompt(page).focus()
+      await page.keyboard.press('Enter')
+      await waitForText(promptStatus(page), 'Copied the prompt for your agent')
+      assert.deepEqual(await copied(page), [agentPrompt])
+      assert.ok(await isFocused(copyPrompt(page)))
+
+      await page.keyboard.press('Space')
+      await page.waitForFunction(
+        () => (window as unknown as { clipboardWrites: string[] }).clipboardWrites.length === 2,
+        null,
+        { timeout: 5_000 },
+      )
+
+      await clickWithMouse(page, copyPrompt(page))
+      await page.waitForFunction(
+        () => (window as unknown as { clipboardWrites: string[] }).clipboardWrites.length === 3,
+        null,
+        { timeout: 5_000 },
+      )
+      await waitForText(promptStatus(page), 'Copied the prompt for your agent')
+      assert.deepEqual(await copied(page), [agentPrompt, agentPrompt, agentPrompt])
+      assert.ok(await isFocused(copyPrompt(page)))
+      assert.equal(await promptStatus(page).getAttribute('role'), 'status')
+      assert.deepEqual(problems, [])
+      assert.deepEqual(departures, [])
+    })
+
+    it('says when the clipboard refuses the prompt, and keeps the setup links working', async (t) => {
+      let { page } = await open(t, home, { clipboard: 'reject' })
+
+      await copyPrompt(page).focus()
+      await page.keyboard.press('Enter')
+      await waitForText(promptStatus(page), "Couldn't copy the prompt.")
+      assert.ok(await isFocused(copyPrompt(page)))
+      assert.ok(await copyPrompt(page).evaluate((element) => element.hasAttribute('data-copy-failed')))
+
+      await page.locator('main').getByRole('link', { name: 'Get Started' }).click()
+      await waitForText(heading(page), 'Installation')
+    })
+
+    it('links pages and files the Pages build serves', async (t) => {
+      let { page } = await open(t, home)
+
+      for (let { url } of agentPromptLinks) {
+        let { pathname, hash } = new URL(url)
+        let response = await page.request.get(pathname)
+        assert.equal(response.status(), 200, url)
+        if (hash) assert.ok((await response.text()).includes(`id="${hash.slice(1)}"`), url)
+      }
+    })
+
+    it('stays on the home page alone', async (t) => {
+      let { page } = await open(t, href('blocks/'))
+
+      await page.locator('[data-docs-hero]').waitFor()
+      assert.equal(await page.locator('[data-docs-copy-prompt]').count(), 0)
+    })
   })
 
   for (let [width, columns] of [
@@ -406,6 +484,7 @@ describe('the home page', () => {
 
       assert.equal(await heading(page).textContent(), 'shadcn components for Remix V3')
       assert.ok(await page.getByText('The examples run with JavaScript.').isVisible())
+      assert.equal(await page.locator('[data-docs-copy-prompt]').isVisible(), false, 'only a script copies the prompt')
       assert.equal(await overflows(page), false)
       await assertShowcaseStill(page)
 

@@ -27,6 +27,7 @@ import { createTestServer } from 'remix/node-fetch-server/test'
 import { after, before, describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { agentPromptCommands } from '../apps/docs/app/agent-prompt.ts'
 import { readModuleApi } from '../apps/docs/app/api.ts'
 import { exportPrefix } from '../apps/docs/app/component-page.tsx'
 import {
@@ -289,6 +290,29 @@ router.get('/${name}', (context) => context.render(<${component} />))
     let pinned = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).devDependencies.shadcn
     assert.equal(version, pinned)
   })
+
+  for (let form of ['namespaced', 'url'] as const) {
+    it(
+      `follows the home page's prompt for your agent in an app set up ${form === 'url' ? 'without' : 'with'} the @remixcn registry`,
+      { timeout: 120_000 },
+      async () => {
+        let app = createApp('agent-prompt', form)
+        // The prompt's rule: the name form needs components.json to map @remixcn, the URL form needs nothing more.
+        let { registries } = JSON.parse(readFileSync(join(app, 'components.json'), 'utf8'))
+        let command = agentPromptCommands.shadcn[registries?.['@remixcn'] ? 'namespaced' : 'url']
+        assert.equal(command, agentPromptCommands.shadcn[form])
+
+        let [npx, cli, verb, address, ...rest] = command.split(' ')
+        assert.deepEqual([npx, cli, verb, rest], ['npx', 'shadcn@latest', 'add', []])
+        let local = address!.replace('<name>', 'button').replace(registryUrl.replace('{name}.json', ''), `${origin}r/`)
+        let result = await runNode([shadcn, 'add', local, '--yes'], app)
+
+        assert.equal(result.status, 0, result.output)
+        checkInstalled(app, await closure([`${origin}r/button.json`]))
+        typecheck(app)
+      },
+    )
+  }
 
   for (let form of ['namespaced', 'url'] as const) {
     it(
