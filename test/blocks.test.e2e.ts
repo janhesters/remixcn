@@ -324,19 +324,40 @@ describe('the Sidebar blocks', () => {
     let page = await open(t, '/sidebar-13')
     let dialog = page.getByRole('dialog', { name: 'Settings' })
     await dialog.waitFor()
-    let appearance = dialog.getByRole('button', { name: 'Appearance' })
-    await appearance.click()
-    assert.equal(await appearance.getAttribute('aria-current'), 'true')
+    // As in shadcn's block, each section is a link to # and Messages & media stays the current one.
+    let sections = dialog.getByRole('list', { name: 'Settings' }).getByRole('link')
+    assert.equal(await sections.count(), 12)
+    assert.equal(await dialog.getByRole('link', { name: 'Appearance' }).getAttribute('href'), '#')
+    assert.deepEqual(await dialog.locator('[aria-current="page"]').allInnerTexts(), [
+      'Messages & media',
+      'Messages & media',
+    ])
+
+    // The dialog is shadcn's 500px tall, and its sidebar reaches the bottom edge.
+    let box = await dialog.boundingBox()
+    let column = await dialog.locator(sidebar).boundingBox()
+    assert.ok(box && column)
+    assert.equal(box.height, 500)
+    assert.ok(column.y + column.height >= box.y + box.height - 1, `the sidebar ends at ${column.y + column.height}px`)
+
     await page.keyboard.press('Escape')
     await dialog.waitFor({ state: 'hidden' })
-    await page.getByRole('button', { name: 'Open Dialog' }).click()
+    let opener = page.getByRole('button', { name: 'Open Dialog' })
+    await waitForFocus(opener)
+    await opener.click()
     await dialog.waitFor()
 
+    // Narrow, only the settings show, still 480px tall at the dialog's top.
     await page.setViewportSize({ width: 390, height: 720 })
     await page.waitForFunction(() => {
       let nav = document.querySelector('dialog [data-slot="sidebar"]')
       return nav && getComputedStyle(nav).display === 'none'
     })
+    let main = await dialog.locator('main').boundingBox()
+    let narrowBox = await dialog.boundingBox()
+    assert.ok(main && narrowBox)
+    assert.equal(main.height, 480)
+    assert.equal(main.y, narrowBox.y + 1)
   })
 
   it('puts the sidebar of Sidebar 14 on the right, and of Sidebar 15 on both sides from 64rem', async (t) => {

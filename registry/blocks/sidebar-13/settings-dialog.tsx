@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, on } from 'remix/component'
+import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { CheckIcon } from '#remixcn/lib/icons.tsx'
@@ -71,13 +71,13 @@ const styles = {
   dialog: css({
     overflow: 'hidden',
     padding: 0,
-    gap: 0,
     [wide]: { maxWidth: '43.75rem', maxHeight: '31.25rem' },
     '@media (width >= 64rem)': { maxWidth: '50rem' },
   }),
   hidden: css(visuallyHidden),
-  // The provider fits the dialog instead of the window.
-  provider: css({ alignItems: 'flex-start', minHeight: 0 }),
+  // The provider keeps the window's height, so the sidebar reaches the dialog's
+  // bottom edge, and stays a row on a narrow window, where only the settings show.
+  provider: css({ flexDirection: 'row', alignItems: 'flex-start' }),
   // The list of sections shows beside the settings from 48rem.
   sidebar: css({ display: 'none', [wide]: { display: 'flex' } }),
   main: css({
@@ -89,14 +89,8 @@ const styles = {
     height: '30rem',
     overflow: 'hidden',
   }),
-  header: css({
-    display: 'flex',
-    flexShrink: 0,
-    alignItems: 'center',
-    gap: space(2),
-    minHeight: space(16),
-    paddingInline: space(4),
-  }),
+  header: css({ display: 'flex', flexShrink: 0, alignItems: 'center', gap: space(2), minHeight: space(16) }),
+  trail: css({ display: 'flex', alignItems: 'center', gap: space(2), paddingInline: space(4) }),
   wideOnly: css({ display: 'none', [wide]: { display: 'inline-flex' } }),
   // The separator's own rule comes after the items', so it takes a rule of its own.
   wideSeparator: css({ display: 'none', [wide]: { display: 'inline-flex', alignItems: 'center' } }),
@@ -120,13 +114,14 @@ const styles = {
 
 const rows = Array.from({ length: 10 }, (_, index) => index)
 
+const current = 'Messages & media'
+
 /**
- * Settings in a dialog: a sidebar of sections beside the open one. Choosing
- * a section shows it. Pass `defaultOpen` to show the dialog from the start.
+ * Settings in a dialog: a sidebar of sections beside the open one, Messages &
+ * media. Each section links to `#`. Pass `defaultOpen` to show the dialog
+ * from the start.
  */
 export function SettingsDialog(handle: Handle<{ defaultOpen?: boolean }>) {
-  let current = 'Messages & media'
-
   return () => (
     <Dialog defaultOpen={handle.props.defaultOpen}>
       <DialogTrigger mix={buttonVariants({ size: 'sm' })}>Open Dialog</DialogTrigger>
@@ -141,14 +136,7 @@ export function SettingsDialog(handle: Handle<{ defaultOpen?: boolean }>) {
                   <SidebarMenu aria-label="Settings">
                     {sections.map((section) => (
                       <SidebarMenuItem key={section.name}>
-                        <SidebarMenuButton
-                          isActive={section.name === current}
-                          aria-current={section.name === current ? 'true' : undefined}
-                          mix={on('click', () => {
-                            current = section.name
-                            handle.update()
-                          })}
-                        >
+                        <SidebarMenuButton href="#" isActive={section.name === current}>
                           <section.icon />
                           <span>{section.name}</span>
                         </SidebarMenuButton>
@@ -159,26 +147,28 @@ export function SettingsDialog(handle: Handle<{ defaultOpen?: boolean }>) {
               </SidebarGroup>
             </SidebarContent>
           </Sidebar>
-          <div mix={styles.main}>
+          <main mix={styles.main}>
             <header mix={styles.header}>
-              <Breadcrumb>
-                <BreadcrumbList>
-                  <BreadcrumbItem mix={styles.wideOnly}>
-                    <BreadcrumbLink href="#">Settings</BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator mix={styles.wideSeparator} />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{current}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
+              <div mix={styles.trail}>
+                <Breadcrumb>
+                  <BreadcrumbList>
+                    <BreadcrumbItem mix={styles.wideOnly}>
+                      <BreadcrumbLink href="#">Settings</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator mix={styles.wideSeparator} />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage>{current}</BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </BreadcrumbList>
+                </Breadcrumb>
+              </div>
             </header>
             <div mix={styles.body}>
               {rows.map((index) => (
                 <div key={index} mix={styles.row} />
               ))}
             </div>
-          </div>
+          </main>
         </SidebarProvider>
       </DialogContent>
     </Dialog>

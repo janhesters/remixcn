@@ -142,10 +142,14 @@ const states: Record<string, State> = {
     },
   },
   'sidebar-13': {
-    name: 'appearance',
+    name: 'section-focus',
     width: desktop,
     async prepare(page) {
-      await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name: 'Appearance' }).click()
+      let appearance = page.getByRole('dialog', { name: 'Settings' }).getByRole('link', { name: 'Appearance' })
+      await appearance.hover()
+      for (let step = 0; step < 20 && !(await appearance.evaluate((link) => link === document.activeElement)); step++) {
+        await page.keyboard.press('Tab')
+      }
     },
   },
   'sidebar-14': sheet,
