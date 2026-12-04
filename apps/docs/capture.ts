@@ -100,6 +100,14 @@ function scrollTo(selector: string) {
   }
 }
 
+/** Tabs from the skip links to the header's home link, so its focus ring shows. */
+async function focusBrand(page: Page) {
+  let brand = page.locator('[data-docs-brand]')
+  for (let step = 0; step < 4 && !(await brand.evaluate((link) => link === document.activeElement)); step++) {
+    await page.keyboard.press('Tab')
+  }
+}
+
 /** Picks Manual among the ways to install, and opens dialog.tsx's source. */
 async function openManual(page: Page) {
   await page.getByRole('tablist', { name: 'Installation method' }).getByRole('tab', { name: 'Manual' }).click()
@@ -1316,6 +1324,18 @@ const shots: Shot[] = [
     javaScript: false,
   },
   ...createShots,
+  ...(['light', 'dark'] as const).flatMap((colorScheme): Shot[] => [
+    { name: `header-desktop-${colorScheme}`, path: button, width: desktop, height: 160, colorScheme },
+    { name: `header-narrow-${colorScheme}`, path: button, width: narrow, height: 160, colorScheme },
+    {
+      name: `header-brand-focus-${colorScheme}`,
+      path: button,
+      width: desktop,
+      height: 160,
+      colorScheme,
+      prepare: focusBrand,
+    },
+  ]),
   ...(['light', 'dark'] as const).map((colorScheme): Shot => ({
     name: `icons-${colorScheme}`,
     path: href(),
@@ -1336,14 +1356,15 @@ function iconSheet(base: string) {
   let figure = (file: string, size: number, label: string, shown = size) =>
     `<figure><img src="${base}${file}" width="${shown}" height="${shown}" alt=""><figcaption>${label}</figcaption></figure>`
   return `<!doctype html><html><head><meta name="color-scheme" content="light dark"><style>
+    .enlarged img { image-rendering: pixelated; }
     body { margin: 0; padding: 24px; font: 13px/1.4 system-ui, sans-serif; background: Canvas; color: CanvasText; }
     h1 { font-size: 15px; margin: 0 0 12px; }
     section { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px; margin-block-end: 24px; }
     figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
   </style></head><body>
-    <h1>favicon.svg, which follows the scheme</h1>
+    <h1>favicon.svg, the dark tile in both schemes</h1>
     <section>${[16, 32, 64, 128].map((size) => figure('favicon.svg', size, `${size} px`)).join('')}</section>
-    <h1>Raster icons, the light version, at their own sizes (512 shown at 128)</h1>
+    <h1>Raster icons at their own sizes (512 shown at 128)</h1>
     <section>
       ${figure('favicon-16x16.png', 16, 'favicon-16x16.png')}
       ${figure('favicon-32x32.png', 32, 'favicon-32x32.png')}
@@ -1352,6 +1373,13 @@ function iconSheet(base: string) {
       ${figure('android-chrome-192x192.png', 192, 'android-chrome 192 px')}
       ${figure('android-chrome-512x512.png', 512, 'android-chrome 512 px', 128)}
     </section>
+    <h1>Favicon PNGs enlarged eight times, pixel for pixel</h1>
+    <section class="enlarged">
+      ${figure('favicon-16x16.png', 16, 'favicon-16x16.png at 8×', 128)}
+      ${figure('favicon-32x32.png', 32, 'favicon-32x32.png at 8×', 256)}
+    </section>
+    <h1>remixcn-mark.svg, the one-colour mark for listings</h1>
+    <section>${figure('remixcn-mark.svg', 64, '64 px')}</section>
   </body></html>`
 }
 

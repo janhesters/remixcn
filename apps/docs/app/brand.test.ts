@@ -1,8 +1,18 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { adaptiveMarkSvg, icoFromPng, iconLinks, markSvg, rasterIcons, webManifest } from './brand.ts'
+import {
+  brandColors,
+  faviconSvg,
+  icoFromPng,
+  iconLinks,
+  markSvg,
+  oneColourMarkSvg,
+  rasterIcons,
+  webManifest,
+} from './brand.ts'
 import { renderIcon } from './images.ts'
+import { brandMark } from './public/brand-mark.ts'
 
 function pngSize(bytes: Uint8Array) {
   let view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
@@ -10,12 +20,19 @@ function pngSize(bytes: Uint8Array) {
 }
 
 describe("RemixCN's mark and icons", () => {
-  it('draws the mark from shapes alone, in a light and a dark version, and switches with the scheme in the SVG favicon', () => {
-    for (let svg of [markSvg('light'), markSvg('dark'), adaptiveMarkSvg]) {
-      assert.doesNotMatch(svg, /<text|<image|href=/)
+  it("draws the approved dark tile and its letter's two cuts from shapes alone, the same in both schemes", () => {
+    for (let svg of [markSvg(), faviconSvg]) {
+      assert.doesNotMatch(svg, /<text|<image|href=|prefers-color-scheme/)
+      assert.match(svg, new RegExp(`<rect width="256" height="256" rx="${brandMark.tileRadius}" fill="#0a0a0a"/>`))
+      assert.ok(svg.includes(`<path d="${brandMark.cuts}" stroke="#000" stroke-width="13" stroke-linecap="round"/>`))
+      assert.ok(svg.includes(`fill-rule="evenodd" d="${brandMark.letter}" fill="#fafafa"`))
     }
-    assert.notEqual(markSvg('light'), markSvg('dark'))
-    assert.match(adaptiveMarkSvg, /@media \(prefers-color-scheme: dark\)/)
+  })
+
+  it('serves the one-colour mark without a tile, in a neutral that reads on white and on the dark tile', () => {
+    assert.doesNotMatch(oneColourMarkSvg, /<rect[^>]*rx=|var\(|<style/)
+    assert.ok(oneColourMarkSvg.includes(`d="${brandMark.letter}" fill="${brandColors.neutral}"`))
+    assert.ok(oneColourMarkSvg.includes(brandMark.cuts))
   })
 
   it('renders each raster icon at its size, and wraps the 32-pixel PNG in the ICO', () => {

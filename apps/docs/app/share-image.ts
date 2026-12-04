@@ -172,7 +172,7 @@ export function shareImageSvg(text: ShareImageText, fonts: ShareImageFonts): str
 <g stroke="${brandColors.line}" stroke-width="1">${frame.join('')}</g>
 ${titleText.join('\n')}
 ${descriptionText.join('\n')}
-${markShapes('dark', markX, markY, markSize)}
+${markShapes(markX, markY, markSize, brandColors.line)}
 <text x="${markX - 16}" y="${markY + markSize / 2 + 11}" font-size="30" font-weight="600" letter-spacing="-0.6" text-anchor="end" fill="${brandColors.foreground}">${siteName}</text>
 </svg>
 `

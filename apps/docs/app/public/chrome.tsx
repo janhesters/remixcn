@@ -33,6 +33,7 @@ import {
   SidebarProvider,
 } from '../../../../registry/ui/sidebar.tsx'
 
+import { brandMark } from './brand-mark.ts'
 import { currentStates } from './nav-current.ts'
 import { DocsSearch } from './search.tsx'
 import type { SearchEntry } from './search.tsx'
@@ -68,6 +69,8 @@ export interface DocsChromeProps {
   navigation: NavGroup[]
   /** The header's links, such as Home, Docs and Components. A narrow screen lists them first in the Menu instead. */
   links: NavItem[]
+  /** The site's name and the home page it links, which the header shows first, beside the mark. */
+  brand: { name: string; href: string }
   search: SearchEntry[]
   /** The URL of the search's article index. */
   searchIndex: string
@@ -88,6 +91,24 @@ function opensHere(event: MouseEvent) {
     event.button === 0 &&
     !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) &&
     (link.target === '' || link.target === '_self')
+  )
+}
+
+/** The approved mark in one colour, the link's own, so it follows the theme; the link's text names it. */
+function BrandMark() {
+  let { size, viewBox, letter, letterTransform, cuts, cutWidth } = brandMark
+  return () => (
+    <svg viewBox={viewBox} aria-hidden="true" focusable="false" data-docs-brand-mark="">
+      <defs>
+        <mask id="docs-brand-mark-cut">
+          <rect width={size} height={size} fill="#fff" />
+          <path d={cuts} stroke="#000" stroke-width={cutWidth} stroke-linecap="round" />
+        </mask>
+      </defs>
+      <g mask="url(#docs-brand-mark-cut)">
+        <path transform={letterTransform} fill="currentColor" fill-rule="evenodd" d={letter} />
+      </g>
+    </svg>
   )
 }
 
@@ -349,7 +370,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
   }
 
   return () => {
-    let { current, navigation, links, repository, search, searchIndex, sidebar = true } = handle.props
+    let { current, navigation, links, brand, repository, search, searchIndex, sidebar = true } = handle.props
 
     return (
       <SidebarProvider data-docs-chrome="" keyboardShortcut={false}>
@@ -362,6 +383,10 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
             open={menuOpen}
             onOpenChange={setMenuOpen}
           />
+          <a href={brand.href} data-docs-brand="" mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+            <BrandMark />
+            {brand.name}
+          </a>
           <nav aria-label="Main" data-docs-main-nav="">
             {links.map((link) => (
               <a

@@ -104,6 +104,19 @@
     background-color: var(--background);
   }
 
+  /* The mark at shadcn/ui's header size, 1.25rem, beside the name, in the text's color in each theme. */
+  [data-docs-brand] {
+    gap: calc(var(--spacing) * 2);
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  [data-docs-brand-mark] {
+    flex: none;
+    width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * 5);
+  }
+
   [data-docs-main-nav] {
     display: none;
     align-items: center;

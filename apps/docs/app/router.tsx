@@ -13,7 +13,7 @@ import { createRouter } from 'remix/router'
 import { allBlocks, blockCategories } from './blocks.ts'
 import type { SiteBlock } from './blocks.ts'
 import { allCharts } from './charts.ts'
-import { adaptiveMarkSvg, brandFiles, rasterIcons, rootFileUrl, webManifest } from './brand.ts'
+import { brandFiles, faviconSvg, oneColourMarkSvg, rasterIcons, rootFileUrl, webManifest } from './brand.ts'
 import {
   catalogFiles,
   entriesWithoutPages,
@@ -110,7 +110,8 @@ function catalogResponses(indexed: readonly string[]) {
 function brandResponses() {
   let home = pages.find((page) => page.path === '')!
   let responses = new Map<string, Respond>([
-    [rootFileUrl(brandFiles.svgIcon), respond(adaptiveMarkSvg, 'image/svg+xml')],
+    [rootFileUrl(brandFiles.svgIcon), respond(faviconSvg, 'image/svg+xml')],
+    [rootFileUrl(brandFiles.oneColourMark), respond(oneColourMarkSvg, 'image/svg+xml')],
     [
       rootFileUrl(brandFiles.manifest),
       respond(webManifest(docsPageMetadata(home).description), 'application/manifest+json'),

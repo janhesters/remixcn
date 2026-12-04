@@ -40,7 +40,7 @@ export function renderPng(svg: string, width?: number): Uint8Array<ArrayBuffer> 
 
 /** A raster icon's file: the mark at its size, as a PNG or inside an ICO. */
 export function renderIcon(icon: RasterIcon): Uint8Array<ArrayBuffer> {
-  let png = renderPng(markSvg(icon.variant, icon.size, icon.shape), icon.size)
+  let png = renderPng(markSvg(icon.size), icon.size)
   return icon.format === 'ico' ? icoFromPng(png, icon.size) : png
 }
 
