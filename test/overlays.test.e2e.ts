@@ -5,6 +5,7 @@ import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createOverlayExamples } from './fixtures/overlays/server.tsx'
+import { reportMetric } from './metrics.ts'
 
 // Pages open with reduced motion, so popups appear without a fade and every
 // read sees the final style. The motion test opts back in.
@@ -449,9 +450,14 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     )
     assert.ok(Number.isFinite(enteredAt), 'the page saw no pointerenter on Send')
     assert.ok(Number.isFinite(openedAt), "the page saw no beforetoggle opening Send's tooltip")
-    let waited = openedAt! - enteredAt!
-    // Faster than the provider's 400ms delay, which the first one waited for.
-    assert.ok(waited >= 0 && waited < 400, `the next tooltip opened ${waited}ms after the pointer reached its trigger`)
+    // The time depends on the runner's load, so CI reports it beside the provider's 400ms delay, which the first
+    // tooltip waited for, instead of failing on it (#543). tooltip.test.browser.tsx checks that the next one skips it.
+    reportMetric({
+      name: "Toolbar's next tooltip, from pointer arrival to opening",
+      budgetMs: 400,
+      observedMs: openedAt! - enteredAt!,
+      project: page.context().browser()?.browserType().name(),
+    })
     assert.equal(await contents.nth(0).evaluate((element) => element.matches(':popover-open')), false)
   })
 

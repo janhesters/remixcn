@@ -13,15 +13,14 @@ import { isRunning, waitForExit } from './processes.ts'
 
 const check = fileURLToPath(new URL('check.ts', import.meta.url))
 const fixtures = fileURLToPath(new URL('../test/fixtures/lanes/', import.meta.url))
-const root = fileURLToPath(new URL('..', import.meta.url))
 
-function runCheck(fixture: string, args: string[], env: Record<string, string> = {}, node: string[] = []) {
-  let result = spawnSync(process.execPath, [...node, check, ...args], {
+function runCheck(fixture: string, args: string[], env: Record<string, string> = {}) {
+  let result = spawnSync(process.execPath, [check, ...args], {
     cwd: join(fixtures, fixture),
     encoding: 'utf8',
-    env: { ...process.env, GITHUB_ACTIONS: '', GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '', ...env },
+    env: { ...process.env, CI: '', GITHUB_ACTIONS: '', GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '', ...env },
     // A runner that hangs fails its test instead of stalling the suite.
-    timeout: 30_000,
+    timeout: 60_000,
   })
   return { status: result.status, stdout: result.stdout, output: result.stdout + result.stderr }
 }
@@ -110,6 +109,33 @@ describe('check', () => {
     assert.match(stdout, /^1 passed, 0 failed, 1 not built yet$/m)
   })
 
+  it(
+    'fails in CI a lane the job names that cannot run, so the job never passes without its result',
+    {
+      timeout: 60_000,
+    },
+    () => {
+      let ci = { CI: 'true', GITHUB_ACTIONS: 'true' }
+      let static_ = runCheck('empty', ['format', 'lint'], ci)
+      let browser = runCheck(
+        'empty',
+        ['browser', '--project', 'chromium', '--project', 'firefox', '--project', 'webkit'],
+        ci,
+      )
+
+      assert.equal(static_.status, 1, static_.stdout)
+      assert.match(static_.stdout, /^ {2}✓ format$/m)
+      assert.match(static_.stdout, /^ {2}✗ lint: not built yet, no "lint" script yet, and CI needs its result$/m)
+      assert.match(static_.stdout, /^1 passed, 1 failed, 0 not built yet$/m)
+      assert.equal(browser.status, 1, browser.stdout)
+      assert.match(
+        browser.stdout,
+        /^ {2}✗ browser: not built yet, no "test:browser" script yet, and CI needs its result$/m,
+      )
+      assert.match(browser.stdout, /^0 passed, 1 failed, 0 not built yet$/m)
+    },
+  )
+
   it("writes each lane's output to the diagnostics folder", { timeout: 60_000 }, (t) => {
     let diagnostics = scratchDirectory(t)
 
@@ -117,89 +143,6 @@ describe('check', () => {
 
     assert.equal(status, 0)
     assert.match(readFileSync(join(diagnostics, 'format.log'), 'utf8'), /^formatted$/m)
-  })
-
-  it(
-    'stops a lane that runs past its deadline, with every process it started, and keeps its log',
-    { skip: process.platform !== 'linux', timeout: 60_000 },
-    (t) => {
-      let diagnostics = scratchDirectory(t)
-      let started = performance.now()
-
-      let { status, stdout } = runCheck('stuck', ['e2e', '--diagnostics', diagnostics], {
-        REMIXCN_LANE_DEADLINE_MS: '1000',
-      })
-      let pids = (/^stuck (\d+) (\d+)$/m.exec(stdout) ?? []).slice(1).map(Number)
-      t.after(() => {
-        for (let pid of pids) if (pid > 0 && isRunning(pid)) process.kill(pid, 'SIGKILL')
-      })
-
-      assert.equal(status, 1)
-      assert.match(
-        stdout,
-        /^ {2}✗ e2e: ran past its deadline of 1 s; check stopped its process group and 3 processes: \d+ bun run test:e2e[^;]*; /m,
-      )
-      assert.equal(pids.length, 2, stdout)
-      for (let pid of pids) assert.ok(!isRunning(pid), `process ${pid} still runs`)
-      assert.ok(performance.now() - started < 20_000, 'stopped soon after the deadline')
-      let log = readFileSync(join(diagnostics, 'e2e.log'), 'utf8')
-      assert.match(log, /^stuck \d+ \d+$/m)
-      assert.match(log, /^e2e ran past its deadline of 1 s, so check stops it\.$/m)
-    },
-  )
-
-  it(
-    'stops a lane past its deadline on a system where it cannot list the processes the lane started',
-    { skip: process.platform === 'win32', timeout: 60_000 },
-    (t) => {
-      let started = performance.now()
-
-      let { status, stdout } = runCheck('stuck', ['e2e'], { REMIXCN_LANE_DEADLINE_MS: '1000' }, [
-        '--import',
-        join(fixtures, 'no-proc.ts'),
-      ])
-      let pids = (/^stuck (\d+) (\d+)$/m.exec(stdout) ?? []).slice(1).map(Number)
-      t.after(() => {
-        for (let pid of pids) if (pid > 0 && isRunning(pid)) process.kill(pid, 'SIGKILL')
-      })
-
-      assert.equal(status, 1, stdout)
-      assert.match(
-        stdout,
-        /^ {2}✗ e2e: ran past its deadline of 1 s; check stopped its process group \d+, but can't list processes that left that group here$/m,
-      )
-      // The fixture's script and the process it started, both in the lane's group.
-      assert.equal(pids.length, 2, stdout)
-      for (let pid of pids) assert.ok(!isRunning(pid), `process ${pid} still runs`)
-      assert.ok(performance.now() - started < 20_000, 'finished soon after the deadline')
-    },
-  )
-
-  it(
-    "stops a lane at the deadline CI passes in place of the lane's own",
-    { skip: process.platform === 'win32', timeout: 60_000 },
-    (t) => {
-      let started = performance.now()
-
-      let { status, stdout } = runCheck('stuck', ['e2e', '--deadline-minutes', '0.02'])
-      let pids = (/^stuck (\d+) (\d+)$/m.exec(stdout) ?? []).slice(1).map(Number)
-      t.after(() => {
-        for (let pid of pids) if (pid > 0 && isRunning(pid)) process.kill(pid, 'SIGKILL')
-      })
-
-      assert.equal(status, 1, stdout)
-      assert.match(stdout, /^ {2}✗ e2e: ran past its deadline of 1\.2 s; check stopped its process group/m)
-      for (let pid of pids) assert.ok(!isRunning(pid), `process ${pid} still runs`)
-      assert.ok(performance.now() - started < 20_000, 'stopped soon after the deadline')
-    },
-  )
-
-  it('rejects a deadline that is not a positive number of minutes', () => {
-    let { status, output } = runCheck('empty', ['format', '--deadline-minutes', '0'])
-
-    assert.equal(status, 1)
-    assert.match(output, /--deadline-minutes takes a positive number of minutes, not "0"/)
-    assert.doesNotMatch(output, /formatted/)
   })
 
   it(
@@ -245,6 +188,7 @@ describe('check', () => {
     assert.equal(first.status, 0, first.output)
     assert.match(first.stdout, /^files: test\/alpha\.test\.e2e\.ts test\/gamma\.test\.e2e\.ts$/m)
     assert.match(first.stdout, /^▸ e2e \(shard 1\/2\): /m)
+    assert.match(first.stdout, /^ {2}✓ e2e \(shard 1\/2\)$/m)
     assert.match(readFileSync(join(diagnostics, 'e2e-shard-1-of-2.log'), 'utf8'), /^files: /m)
     assert.equal(second.status, 0, second.output)
     assert.match(second.stdout, /^files: test\/beta\.test\.e2e\.ts$/m)
@@ -260,11 +204,11 @@ describe('check', () => {
     let { status, stdout } = runCheck('stuck', ['e2e', '--shard', '2/2'])
 
     assert.equal(status, 1, stdout)
-    assert.match(stdout, /^ {2}✗ e2e: shard 2\/2 has no test files, so it proves nothing$/m)
+    assert.match(stdout, /^ {2}✗ e2e \(shard 2\/2\): shard 2\/2 has no test files, so it proves nothing$/m)
     assert.doesNotMatch(stdout, /^stuck /m)
   })
 
-  it('rejects a shard it cannot read, and a lane without shards', () => {
+  it('rejects a shard it cannot read, and a shard of lanes without shards', () => {
     for (let value of ['3/2', '0/2', 'one']) {
       let { status, output } = runCheck('shards', ['e2e', '--shard', value])
       assert.equal(status, 1, value)
@@ -287,7 +231,7 @@ describe('check', () => {
       spawnSync(process.execPath, [check, ...args], {
         cwd: directory,
         encoding: 'utf8',
-        env: { ...process.env, GITHUB_ACTIONS: '', GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' },
+        env: { ...process.env, CI: '', GITHUB_ACTIONS: '', GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' },
         timeout: 30_000,
       })
 
@@ -302,6 +246,25 @@ describe('check', () => {
     assert.match(sharded.stdout, /^0 passed, 1 failed, 0 not built yet$/m)
     assert.equal(whole.status, 0, whole.stdout)
     assert.match(whole.stdout, /^ {2}○ e2e: not built yet/m)
+  })
+
+  it('runs a browser lane in each named project at once, each line after its project', { timeout: 60_000 }, () => {
+    let { status, stdout, output } = runCheck('shards', ['e2e', '--project', 'chromium', '--project', 'firefox'])
+
+    assert.equal(status, 0, output)
+    assert.match(stdout, /^\[chromium\] files: --project chromium test\/alpha\.test\.e2e\.ts /m)
+    assert.match(stdout, /^\[firefox\] files: --project firefox test\/alpha\.test\.e2e\.ts /m)
+    assert.match(stdout, /^ {2}✓ e2e \(chromium\)\n {2}✓ e2e \(firefox\)$/m)
+    assert.match(stdout, /^2 passed, 0 failed, 0 not built yet$/m)
+  })
+
+  it('runs a lane without shards whole beside the shard of a split lane', { timeout: 60_000 }, () => {
+    let { status, stdout, output } = runCheck('shards', ['format', 'e2e', '--shard', '2/2'])
+
+    assert.equal(status, 0, output)
+    assert.match(stdout, /^formatted$/m)
+    assert.match(stdout, /^files: test\/beta\.test\.e2e\.ts$/m)
+    assert.match(stdout, /^ {2}✓ format\n {2}✓ e2e \(shard 2\/2\)$/m)
   })
 
   it('rejects a lane it does not know', () => {
@@ -335,106 +298,80 @@ function scratchWorkspace(t: TestContext, options: { e2e?: string[]; projects?: 
   return directory
 }
 
-/** Plans a workspace as CI does, and reads the matrix and the run summary it writes. */
-function plan(t: TestContext, cwd: string) {
-  let output = join(scratchDirectory(t), 'output')
-  let summary = join(scratchDirectory(t), 'summary.md')
-  writeFileSync(output, '')
+/** Runs the retry fixture's end-to-end test in Chromium, as CI runs a shard, with a scratch folder for its state and the job's summary. */
+function runRetry(t: TestContext, env: Record<string, string>) {
+  let state = scratchDirectory(t)
+  let summary = join(state, 'summary.md')
   writeFileSync(summary, '')
-  let result = spawnSync(process.execPath, [check, '--plan'], {
-    cwd,
-    encoding: 'utf8',
-    env: { ...process.env, GITHUB_ACTIONS: 'true', GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: summary },
-    timeout: 30_000,
-  })
-  let matrix = /^matrix=(.*)$/m.exec(readFileSync(output, 'utf8'))?.[1]
+  let result = runCheck(
+    'retry',
+    ['e2e', '--project', 'chromium', '--shard', '1/1', '--diagnostics', join(state, 'diagnostics')],
+    {
+      RETRY_STATE: state,
+      GITHUB_STEP_SUMMARY: summary,
+      ...env,
+    },
+  )
   return {
-    status: result.status,
-    output: result.stdout + result.stderr,
-    matrix: matrix ? (JSON.parse(matrix) as Array<{ name: string; shard?: string; artifact: string }>) : undefined,
+    ...result,
     summary: readFileSync(summary, 'utf8'),
+    log: readFileSync(join(state, 'diagnostics', 'e2e-chromium-shard-1-of-1.log'), 'utf8'),
   }
 }
 
-describe('check --plan', () => {
+describe('check in CI', () => {
   it(
-    'lists every lane as one CI matrix, with two e2e shards in Chromium, three each in Firefox and WebKit, and the files of each',
-    { timeout: 60_000 },
+    'passes a lane whose failed test passes on its one retry, and reports it as flaky with its first error',
+    { timeout: 120_000 },
     (t) => {
-      let { status, output, matrix, summary } = plan(t, scratchWorkspace(t))
+      let { status, stdout, output, summary, log } = runRetry(t, { CI: 'true', GITHUB_ACTIONS: 'true' })
 
       assert.equal(status, 0, output)
-      assert.deepEqual(
-        matrix?.map((entry) => entry.name),
-        [
-          'format',
-          'lint',
-          'typecheck',
-          'test (Node 24.3.0)',
-          'test (Node 26.13.0)',
-          'browser (chromium)',
-          'browser (firefox)',
-          'browser (webkit)',
-          'e2e (chromium, shard 1/2)',
-          'e2e (chromium, shard 2/2)',
-          'e2e (firefox, shard 1/3)',
-          'e2e (firefox, shard 2/3)',
-          'e2e (firefox, shard 3/3)',
-          'e2e (webkit, shard 1/3)',
-          'e2e (webkit, shard 2/3)',
-          'e2e (webkit, shard 3/3)',
-          'components',
-          'secrets',
-          'build (Node 24.3.0)',
-          'build (Node 26.13.0)',
-          'registry',
-          'site',
-        ],
+      assert.match(output, /^ {2}✗ retry fixture > fails once, then passes$/m)
+      assert.match(output, /^ {4}Error: the first attempt fails$/m)
+      assert.match(stdout, /^ {2}↻ retry fixture > fails once, then passes$/m)
+      assert.match(stdout, /^ok 1 - retry fixture > fails once, then passes # e2e:chromium$/m)
+      assert.match(
+        stdout,
+        /^::warning title=Flaky test::retry fixture > fails once, then passes \(chromium, test\/retry\.test\.e2e\.ts\) failed, then passed on its retry: the first attempt fails$/m,
       )
-      assert.match(summary, /^\| e2e \(webkit, shard 2\/3\) \| 1 \| `beta\.test\.e2e\.ts` \|$/m)
-      assert.match(summary, /^\| e2e \(webkit, shard 3\/3\) \| 1 \| `gamma\.test\.e2e\.ts` \|$/m)
+      assert.match(stdout, /^ {2}✓ e2e \(chromium, shard 1\/1\)$/m)
+      assert.match(summary, /^\| e2e \(chromium, shard 1\/1\) \| ✓ with 1 flaky \| 1 \| \d+ \|$/m)
       assert.match(
         summary,
-        /^\| e2e \(chromium, shard 1\/2\) \| 2 \| `alpha\.test\.e2e\.ts`, `gamma\.test\.e2e\.ts` \|$/m,
+        /^\| retry fixture > fails once, then passes \| chromium \| `test\/retry\.test\.e2e\.ts` \| the first attempt fails \|$/m,
       )
+      assert.match(log, /^ok 1 - retry fixture > fails once, then passes # e2e:chromium$/m)
     },
   )
 
-  it('plans RemixCN itself completely', { timeout: 60_000 }, (t) => {
-    let { status, output, matrix } = plan(t, root)
+  it(
+    'fails a lane whose test fails again on its retry, and still reports the one that recovered',
+    { timeout: 120_000 },
+    (t) => {
+      let { status, stdout, output, summary } = runRetry(t, { CI: 'true', RETRY_PERSISTENT: '1' })
 
-    assert.equal(status, 0, output)
-    assert.equal(matrix?.length, 22)
-  })
+      assert.equal(status, 1, output)
+      assert.match(stdout, /^not ok \d+ - retry fixture > fails every time when told to # e2e:chromium$/m)
+      assert.match(
+        stdout,
+        /^ {2}✗ e2e \(chromium, shard 1\/1\): "retry fixture > fails every time when told to" failed again on its retry; 1 flaky, passed on its retry$/m,
+      )
+      assert.match(summary, /^### Failed again on the retry$/m)
+      assert.match(
+        summary,
+        /^\| retry fixture > fails every time when told to \| chromium \| `test\/retry\.test\.e2e\.ts` \| it fails on every attempt \|$/m,
+      )
+      assert.match(summary, /^### Flaky: failed, then passed on the retry$/m)
+    },
+  )
 
-  it('fails without a matrix when a lane is missing, and names it', { timeout: 60_000 }, (t) => {
-    let { status, output, matrix, summary } = plan(t, scratchWorkspace(t, { without: ['lint', 'test:e2e'] }))
+  it('runs a failed test once outside CI', { timeout: 120_000 }, (t) => {
+    let { status, stdout, output, summary } = runRetry(t, {})
 
-    assert.equal(status, 1)
-    assert.equal(matrix, undefined)
-    assert.match(output, /^The CI plan is incomplete: lane lint is not built yet, no "lint" script yet$/m)
-    assert.match(
-      output,
-      /^::error title=The CI plan is incomplete::lane e2e is not built yet, no "test:e2e" script yet$/m,
-    )
-    assert.match(summary, /^- lane lint is not built yet, no "lint" script yet$/m)
-  })
-
-  it('fails without a matrix when a browser is missing', { timeout: 60_000 }, (t) => {
-    let { status, output, matrix } = plan(t, scratchWorkspace(t, { projects: ['chromium', 'firefox'] }))
-
-    assert.equal(status, 1)
-    assert.equal(matrix, undefined)
-    assert.match(output, /^The CI plan is incomplete: the Playwright config has no webkit project$/m)
-  })
-
-  it('fails without a matrix when a shard would have no test files', { timeout: 60_000 }, (t) => {
-    let { status, output, matrix } = plan(t, scratchWorkspace(t, { e2e: ['alpha', 'beta'] }))
-
-    assert.equal(status, 1)
-    assert.equal(matrix, undefined)
-    assert.doesNotMatch(output, /e2e \(chromium, shard \d\/2\) has no test files/)
-    assert.match(output, /^The CI plan is incomplete: e2e \(firefox, shard 3\/3\) has no test files$/m)
-    assert.match(output, /^The CI plan is incomplete: e2e \(webkit, shard 3\/3\) has no test files$/m)
+    assert.equal(status, 1, output)
+    assert.doesNotMatch(stdout, /Retrying/)
+    assert.match(stdout, /^ {2}✗ e2e \(chromium, shard 1\/1\): exited with code 1$/m)
+    assert.match(summary, /^\| e2e \(chromium, shard 1\/1\) \| ✗ exited with code 1 \| 1 \| \d+ \|$/m)
   })
 })

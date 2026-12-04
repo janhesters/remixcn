@@ -763,7 +763,8 @@ function checkRunnerAndInputs(workflow: string): string[] {
   }
 
   for (let [, action] of workflow.matchAll(/^\s*(?:- )?uses:\s*([^\s#]+)/gm)) {
-    if (!/^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/.test(action))
+    let local = /^\.\/\.github\/workflows\/[\w.-]+\.yml$/.test(action)
+    if (!local && !/^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/.test(action))
       problems.push(`"${action}": pin each action to a full commit SHA`)
   }
 
@@ -785,18 +786,43 @@ const publishing = [
   /actions\/upload-pages-artifact@/,
 ]
 
+/** What the CI workflow mustn't do since #543: plan its jobs, give lanes deadlines, or install browsers and Ubuntu packages itself. */
+const retired = [
+  { pattern: /\bcheck --plan\b/, why: 'CI plans no jobs' },
+  { pattern: /--deadline-minutes\b/, why: 'CI gives no lane a deadline' },
+  { pattern: /\bplaywright install\b/, why: 'CI installs no browser, since the Playwright image brings them' },
+  {
+    pattern: /\bapt(?:-get)?\b|apt-mirrors|apt-archives/,
+    why: 'CI installs no Ubuntu package, since the Playwright image brings them',
+  },
+  { pattern: /ms-playwright/, why: 'CI caches no browser' },
+]
+
+/** The longest any job may run before Actions stops it: a safety limit, not a lane deadline. */
+export const jobMinutes = 15
+
+/**
+ * The longest a job's `Run the checks` step may run: three minutes below the
+ * job's limit, so a check that hangs still leaves the job time to scan and
+ * upload its diagnostics, which a job stopped at its own limit skips.
+ */
+export const checkMinutes = 12
+
 /**
  * Checks a GitHub Actions workflow against the CI contract: it runs for pull
- * requests and main, only reads the repository, pins each action to a commit,
- * runs on free hosted runners without secrets, publishes and deploys nothing,
- * and keeps its diagnostics briefly.
+ * requests, main, a manual run and the nightly's call, only reads the
+ * repository, pins each action to a commit and its container to the
+ * Playwright image of the locked version, runs on free hosted runners without
+ * secrets within 15 minutes a job, publishes and deploys nothing, and keeps
+ * its diagnostics briefly. It plans no jobs, gives no lane a deadline, and
+ * installs no browser or Ubuntu package (#543).
  */
-export function checkWorkflow(workflow: string): string[] {
+export function checkWorkflow(workflow: string, { image }: { image: string }): string[] {
   let problems: string[] = []
 
   for (let trigger of readBlockKeys(workflow, 'on')) {
-    if (trigger !== 'pull_request' && trigger !== 'push') {
-      problems.push(`trigger "${trigger}": CI runs only for pull requests and pushes`)
+    if (!['pull_request', 'push', 'workflow_dispatch', 'workflow_call'].includes(trigger)) {
+      problems.push(`trigger "${trigger}": CI runs only for pull requests, pushes, a manual run and the nightly's call`)
     }
   }
   if (!/^ {2}push:\n {4}branches: \[main\]$/m.test(workflow))
@@ -810,20 +836,99 @@ export function checkWorkflow(workflow: string): string[] {
 
   problems.push(...checkRunnerAndInputs(workflow))
 
+  let images = [...workflow.matchAll(/^\s*image:\s*(\S+)\s*$/gm)].map((match) => match[1]!)
+  if (images.length === 0) problems.push(`the test jobs run in the ${image} container`)
+  for (let other of images.filter((found) => found !== image)) {
+    problems.push(`image "${other}": run in ${image}, the image of the locked Playwright version`)
+  }
+
+  let limits = [...workflow.matchAll(/^\s*timeout-minutes:\s*(.+?)\s*$/gm)].map((match) => match[1]!)
+  for (let limit of limits.filter((limit) => !(Number(limit) <= jobMinutes))) {
+    problems.push(`timeout-minutes ${limit}: a job ends within ${jobMinutes} minutes, a fixed number`)
+  }
+
+  let checkSteps = [...workflow.matchAll(/^( *)- name: Run the checks\n((?:\1  .*\n)*)/gm)]
+  if (checkSteps.length === 0) problems.push('each job runs its checks in a step named "Run the checks"')
+  for (let [, , body] of checkSteps) {
+    if (!new RegExp(`^ *timeout-minutes: ${checkMinutes}$`, 'm').test(body!)) {
+      problems.push(
+        `each "Run the checks" step stops after ${checkMinutes} minutes, so a hung check leaves time to upload its diagnostics`,
+      )
+    }
+  }
+
+  for (let { pattern, why } of retired) {
+    let found = pattern.exec(workflow)?.[0]
+    if (found) problems.push(`"${found}": ${why} (#543)`)
+  }
+
   let published = publishing.flatMap((pattern) => pattern.exec(workflow)?.[0].trim() ?? [])
   if (published.length > 0) problems.push(`workflows publish and deploy nothing (${quoted(published)})`)
 
   let uploads = workflow.match(/uses:\s*actions\/upload-artifact@/g)?.length ?? 0
-  let limits = [...workflow.matchAll(/^\s*retention-days:\s*(\d+)/gm)].map((match) => Number(match[1]))
-  if (limits.length < uploads) {
-    let counts = `${uploads} upload${uploads === 1 ? '' : 's'}, ${limits.length} limit${limits.length === 1 ? '' : 's'}`
+  let retention = [...workflow.matchAll(/^\s*retention-days:\s*(\d+)/gm)].map((match) => Number(match[1]))
+  if (retention.length < uploads) {
+    let counts = `${uploads} upload${uploads === 1 ? '' : 's'}, ${retention.length} limit${retention.length === 1 ? '' : 's'}`
     problems.push(`each upload-artifact step sets retention-days (${counts})`)
   }
-  for (let days of limits.filter((days) => days > 14)) {
+  for (let days of retention.filter((days) => days > 14)) {
     problems.push(`retention-days ${days}: keep diagnostics for 14 days at most`)
   }
 
   return problems
+}
+
+/**
+ * Checks the nightly workflow: it runs only on its schedule or by hand, only
+ * reads the repository, and calls the CI workflow on the newest Node, in a
+ * concurrency group of its own, so it never holds or cancels a run of a pull
+ * request or main (#543).
+ */
+export function checkNightlyWorkflow(workflow: string, { node }: { node: string }): string[] {
+  let problems: string[] = []
+
+  let triggers = readBlockKeys(workflow, 'on')
+  for (let trigger of triggers) {
+    if (trigger !== 'schedule' && trigger !== 'workflow_dispatch') {
+      problems.push(`trigger "${trigger}": the nightly runs only on its schedule or by hand`)
+    }
+  }
+  if (!triggers.includes('schedule')) problems.push('the nightly runs on a schedule')
+  if (!/^permissions:\n {2}contents: read\n(?! )/m.test(workflow) || /: write/.test(workflow)) {
+    problems.push('permissions must be "contents: read" only')
+  }
+  if (!/^concurrency:\n {2}group: nightly\n {2}cancel-in-progress: false$/m.test(workflow)) {
+    problems.push('concurrency must be the "nightly" group, apart from the runs of pull requests and main')
+  }
+  if (!/^ {4}uses: \.\/\.github\/workflows\/ci\.yml\n {4}with:\n {6}node: (\S+)$/m.test(workflow)) {
+    problems.push('the nightly calls ./.github/workflows/ci.yml with the Node version it runs on')
+  } else if (/^ {6}node: (\S+)$/m.exec(workflow)![1] !== node) {
+    problems.push(`the nightly runs on Node ${node}`)
+  }
+  problems.push(...checkRunnerAndInputs(workflow))
+  return problems
+}
+
+/** The checks each CI job runs: the static job's lanes and each test job's `bun run check` arguments, for pull requests and for every other run. */
+export interface CiChecks {
+  static: { pullRequest: string; main: string }
+  tests: { pullRequest: string[]; main: string[] }
+}
+
+/** Reads the static job's lanes and the test matrix's entries for pull requests and for main, from their `event == 'pull_request' && … || …` expressions. */
+export function readCiChecks(workflow: string): CiChecks {
+  let lanes = /^ {6}LANES: \$\{\{ github\.event_name == 'pull_request' && '([^']*)' \|\| '([^']*)' \}\}$/m.exec(
+    workflow,
+  )
+  let matrix =
+    /^ {8}check: >-\n {10}\$\{\{ fromJSON\(github\.event_name == 'pull_request'\n {10}&& '([^']*)'\n {10}\|\| '([^']*)'\) \}\}$/m.exec(
+      workflow,
+    )
+  if (!lanes || !matrix) throw new Error("CI's static lanes or test matrix no longer read by event")
+  return {
+    static: { pullRequest: lanes[1]!, main: lanes[2]! },
+    tests: { pullRequest: JSON.parse(matrix[1]!) as string[], main: JSON.parse(matrix[2]!) as string[] },
+  }
 }
 
 const pagesPermissions = ['contents: read', 'pages: write', 'id-token: write']

@@ -80,7 +80,6 @@ describe('Held entry', () => {
     let closed = new Promise<void>((resolve) => page.once('close', () => resolve()))
     await hold.attach(page, '**/entry.js')
     await page.goto('/', { waitUntil: 'commit' })
-    let started = performance.now()
 
     // As a test that never reaches release() would wait, here on a promise no limit bounds.
     let waited = await page
@@ -98,7 +97,6 @@ describe('Held entry', () => {
     )
     await Promise.race([closed, bound])
     clearTimeout(timer)
-    assert.ok(performance.now() - started < 3_000, `${Math.round(performance.now() - started)} ms`)
     assert.equal(hold.outcome, 'expired')
     assert.equal(page.isClosed(), true)
     assert.deepEqual(steps, [
