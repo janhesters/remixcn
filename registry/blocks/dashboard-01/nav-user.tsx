@@ -5,7 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Avatar, AvatarFallback } from '#remixcn/ui/avatar.tsx'
+import { Avatar, AvatarFallback, AvatarImage } from '#remixcn/ui/avatar.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,17 +18,19 @@ import {
 import { getSidebarContext, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
 
 import {
-  BellIcon,
-  CardIcon,
+  CreditCardIcon,
   DotsVerticalIcon,
-  LogOutIcon,
+  LogoutIcon,
+  NotificationIcon,
   UserCircleIcon,
 } from '#remixcn/components/blocks/dashboard-01/icons.tsx'
 
 export interface User {
   name: string
   email: string
-  /** Shown in place of a photo, such as the person's initials. */
+  /** The URL of the person's photo. */
+  avatar?: string
+  /** Shown while the photo loads, if it fails or without one, such as the person's initials. */
   initials: string
 }
 
@@ -38,6 +40,8 @@ const styles = {
     '& > svg:last-child': { marginInlineStart: 'auto', width: '1rem', height: '1rem' },
   }),
   avatar: css({ borderRadius: 'var(--radius-lg)' }),
+  // The trigger's photo in grays, as in shadcn.
+  gray: css({ filter: 'grayscale(1)' }),
   person: css({
     display: 'grid',
     flex: '1 1 auto',
@@ -72,7 +76,8 @@ export function NavUser(handle: Handle<{ user: User }>) {
         <SidebarMenuItem>
           <DropdownMenu>
             <SidebarMenuButton size="lg" mix={[styles.trigger, dropdownMenuTrigger()]}>
-              <Avatar mix={styles.avatar}>
+              <Avatar mix={[styles.avatar, styles.gray]}>
+                {user.avatar ? <AvatarImage src={user.avatar} alt="" /> : null}
                 <AvatarFallback mix={styles.avatar}>{user.initials}</AvatarFallback>
               </Avatar>
               <span mix={styles.person}>
@@ -89,7 +94,8 @@ export function NavUser(handle: Handle<{ user: User }>) {
             >
               <DropdownMenuGroup>
                 <DropdownMenuLabel mix={styles.label}>
-                  <Avatar>
+                  <Avatar mix={styles.avatar}>
+                    {user.avatar ? <AvatarImage src={user.avatar} alt="" /> : null}
                     <AvatarFallback mix={styles.avatar}>{user.initials}</AvatarFallback>
                   </Avatar>
                   <span mix={styles.person}>
@@ -105,17 +111,17 @@ export function NavUser(handle: Handle<{ user: User }>) {
                   Account
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <CardIcon />
+                  <CreditCardIcon />
                   Billing
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <BellIcon />
+                  <NotificationIcon />
                   Notifications
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuItem mix={styles.logOut}>
-                <LogOutIcon />
+                <LogoutIcon />
                 Log out
               </DropdownMenuItem>
             </DropdownMenuContent>

@@ -16,7 +16,7 @@ import {
   SidebarMenuItem,
 } from '#remixcn/ui/sidebar.tsx'
 
-import { CirclePlusIcon, MailIcon } from '#remixcn/components/blocks/dashboard-01/icons.tsx'
+import { CirclePlusFilledIcon, MailIcon } from '#remixcn/components/blocks/dashboard-01/icons.tsx'
 
 export interface NavMainItem {
   title: string
@@ -51,7 +51,7 @@ export function NavMain(handle: Handle<{ items: NavMainItem[] }>) {
       <SidebarGroupContent mix={styles.content}>
         <div mix={styles.actions}>
           <SidebarMenuButton tooltip="Quick Create" mix={styles.create}>
-            <CirclePlusIcon />
+            <CirclePlusFilledIcon />
             <span>Quick Create</span>
           </SidebarMenuButton>
           <Button size="icon" variant="outline" mix={styles.inbox}>

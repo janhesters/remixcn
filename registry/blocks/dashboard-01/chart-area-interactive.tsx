@@ -155,14 +155,49 @@ const styles = {
   wideOnly: css({ display: 'none', '@container dashboard-chart (width >= 34rem)': { display: 'block' } }),
   narrowOnly: css({ '@container dashboard-chart (width >= 34rem)': { display: 'none' } }),
   // The buttons show on a wide card, the select on a narrow one.
-  toggles: css({ display: 'none', [wideCard]: { display: 'flex' }, '& > button': { paddingInline: space(4) } }),
+  toggles: css({ display: 'none', [wideCard]: { display: 'flex' } }),
+  // Each range keeps shadcn's wider padding, on its own rule so it follows the item's.
+  range: css({ paddingInline: space(4) }),
   select: css({ width: '10rem', [wideCard]: { display: 'none' } }),
   content: css({
     paddingInline: space(2),
     paddingBlockStart: space(4),
     '@media (width >= 40rem)': { paddingInline: space(6), paddingBlockStart: space(6) },
   }),
-  chart: css({ aspectRatio: 'auto', height: '15.625rem', width: '100%' }),
+  // Each area fills with its gradient, as shadcn's: solid near its top, faint at its foot.
+  chart: css({
+    aspectRatio: 'auto',
+    height: '15.625rem',
+    width: '100%',
+    '& [data-slot="chart-area"][data-key="desktop"] [data-slot="chart-area-fill"]': {
+      fill: 'var(--dashboard-fill-desktop)',
+    },
+    '& [data-slot="chart-area"][data-key="mobile"] [data-slot="chart-area-fill"]': {
+      fill: 'var(--dashboard-fill-mobile)',
+    },
+  }),
+  gradients: css({ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }),
+}
+
+/** The two areas' gradients, from shadcn's: the color of each series, fading from the top down. */
+function Gradients(handle: Handle<{ id: string }>) {
+  return () => {
+    let { id } = handle.props
+    return (
+      <svg aria-hidden="true" focusable="false" mix={styles.gradients}>
+        <defs>
+          <linearGradient id={`${id}-desktop`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="5%" stop-color={chartConfig.desktop.color} stop-opacity="1" />
+            <stop offset="95%" stop-color={chartConfig.desktop.color} stop-opacity="0.1" />
+          </linearGradient>
+          <linearGradient id={`${id}-mobile`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="5%" stop-color={chartConfig.mobile.color} stop-opacity="0.8" />
+            <stop offset="95%" stop-color={chartConfig.mobile.color} stop-opacity="0.1" />
+          </linearGradient>
+        </defs>
+      </svg>
+    )
+  }
 }
 
 /** The visitors of each day as a stacked area chart, over the last 3 months, 30 days or 7 days. */
@@ -184,6 +219,7 @@ export function ChartAreaInteractive(handle: Handle) {
 
   return () => {
     let titleId = `${handle.id}-title`
+    let fillId = `${handle.id}-fill`
     let label = rangeLabels[timeRange]!
 
     return (
@@ -210,7 +246,7 @@ export function ChartAreaInteractive(handle: Handle) {
               ]}
             >
               {ranges.map((range) => (
-                <ToggleGroupItem key={range.value} value={range.value}>
+                <ToggleGroupItem key={range.value} value={range.value} mix={styles.range}>
                   {range.label}
                 </ToggleGroupItem>
               ))}
@@ -236,23 +272,32 @@ export function ChartAreaInteractive(handle: Handle) {
           </CardAction>
         </CardHeader>
         <CardContent mix={styles.content}>
-          <ChartContainer config={chartConfig} initialDimension={{ width: 800, height: 250 }} mix={styles.chart}>
-            <AreaChart data={daysInRange(timeRange)} margin={{ left: 12, right: 12 }} aria-labelledby={titleId}>
+          <Gradients id={fillId} />
+          <ChartContainer
+            config={chartConfig}
+            initialDimension={{ width: 800, height: 250 }}
+            style={{
+              '--dashboard-fill-desktop': `url(#${fillId}-desktop)`,
+              '--dashboard-fill-mobile': `url(#${fillId}-mobile)`,
+            }}
+            mix={styles.chart}
+          >
+            <AreaChart data={daysInRange(timeRange)} aria-labelledby={titleId}>
               <CartesianGrid vertical={false} />
               <XAxis
                 dataKey="date"
                 tickLine={false}
                 axisLine={false}
                 tickMargin={8}
-                interval="preserveEnd"
+                minTickGap={32}
                 tickFormatter={shortDate}
               />
               <ChartTooltip
                 cursor={false}
                 content={<ChartTooltipContent indicator="dot" labelFormatter={(label) => shortDate(label)} />}
               />
-              <Area dataKey="mobile" type="natural" fillOpacity={0.2} stackId="a" />
-              <Area dataKey="desktop" type="natural" fillOpacity={0.4} stackId="a" />
+              <Area dataKey="mobile" type="natural" stackId="a" />
+              <Area dataKey="desktop" type="natural" stackId="a" />
             </AreaChart>
           </ChartContainer>
         </CardContent>

@@ -5,8 +5,7 @@
 import { css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { ChevronDownIcon, CircleCheckIcon, LoaderIcon } from '#remixcn/lib/icons.tsx'
-import { transition, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { mirrorInRtl, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { watchMobile } from '#remixcn/lib/use-mobile.ts'
 import { Badge } from '#remixcn/ui/badge.tsx'
 import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
@@ -20,9 +19,11 @@ import {
   dropdownMenuCheckedChangeType,
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
+import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import { Label } from '#remixcn/ui/label.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '#remixcn/ui/table.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
 
 import {
@@ -47,26 +48,43 @@ import {
 } from '#remixcn/ui/drawer.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
 
-import { DataTable as Table } from '#remixcn/components/data-table.tsx'
-import type { DataTableColumn } from '#remixcn/components/data-table.tsx'
+import {
+  dataTableModel,
+  defaultDataTableState,
+  withDataTableColumnVisible,
+  withDataTablePageSelected,
+  withDataTablePageSize,
+  withDataTableRowSelected,
+} from '#remixcn/components/data-table.tsx'
+import type { DataTableColumn, DataTableState } from '#remixcn/components/data-table.tsx'
 
 import {
-  ColumnsIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronsLeftIcon,
+  ChevronsRightIcon,
+  CircleCheckFilledIcon,
   DotsVerticalIcon,
   GripVerticalIcon,
+  LayoutColumnsIcon,
+  LoaderIcon,
   PlusIcon,
   TrendingUpIcon,
 } from '#remixcn/components/blocks/dashboard-01/icons.tsx'
 import type { Section } from '#remixcn/components/blocks/dashboard-01/data.tsx'
 
-// shadcn's dashboard table runs on TanStack Table and dnd-kit. Here it's
-// RemixCN's Data Table recipe: it selects and pages the rows and hides the
-// columns the Columns menu turns off. The rows' order is the block's own, so
-// a row's handle moves it with the pointer, or with the keyboard: Space picks
-// it up, the arrow keys move it, Space drops it and Escape puts it back.
+// shadcn's dashboard table runs on TanStack Table and dnd-kit. Here the Data
+// Table recipe's model selects and pages the rows and hides the columns the
+// Columns menu turns off, and the block renders shadcn's table around it: the
+// handle before the checkbox, and its own footer with the rows per page and
+// four page buttons. The rows' order is the block's own, so a row's handle
+// moves it with the pointer, or with the keyboard: Space picks it up, the
+// arrow keys move it, Space drops it and Escape puts it back.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const large = '@media (width >= 64rem)'
+const belowLarge = '@media (width < 64rem)'
 const wideMain = '@container dashboard-main (width >= 56rem)'
 
 const views = [
@@ -79,6 +97,10 @@ const views = [
 const viewLabels = Object.fromEntries(views.map((view) => [view.value, view.label]))
 
 const reviewers = ['Eddie Lake', 'Jamik Tashpulatov', 'Emily Whalen']
+const pageSizes = [10, 20, 30, 40, 50]
+
+/** The Columns menu names each column by its id, as shadcn's does. */
+const menuLabel = (id: string) => id.charAt(0).toUpperCase() + id.slice(1)
 const unassigned = 'Assign reviewer'
 
 /** Moves the row with `id` to the place of the row with `to`, before it when it moves up and after it when it moves down. */
@@ -140,7 +162,9 @@ const styles = {
     marginInlineStart: 'auto',
   }),
   // The button keeps its name below 64rem, where only its icon shows.
-  addText: css({ [`@media (width < 64rem)`]: visuallyHidden }),
+  addText: css({ [belowLarge]: visuallyHidden }),
+  largeOnly: css({ [belowLarge]: { display: 'none' } }),
+  smallOnly: css({ [large]: { display: 'none' } }),
   panel: css({
     position: 'relative',
     display: 'flex',
@@ -149,14 +173,69 @@ const styles = {
     paddingInline: space(4),
     [large]: { paddingInline: space(6) },
   }),
-  // The header row in the muted color, and the handle column as narrow as its handle.
-  table: css({
-    '& thead': { backgroundColor: 'var(--muted)' },
-    '& tbody td:first-child, & tbody td:nth-child(2)': { width: space(8) },
-    // A row the pointer drags, and the rows that make room for it.
-    '& tbody > tr[data-dragging]': { position: 'relative', zIndex: 10, opacity: 0.8 },
-    '& tbody > tr[data-shifting]:not([data-dragging])': transition('translate'),
+  // The table's frame, as shadcn's: rounded, with a border, and clipping its rows.
+  frame: css({
+    overflow: 'hidden',
+    border: '1px solid var(--border)',
+    borderRadius: 'var(--radius-lg)',
+    '@media (forced-colors: active)': { borderColor: 'CanvasText' },
   }),
+  caption: css(visuallyHidden),
+  // The header row stays on top in the muted color, and the handle column is as narrow as its handle.
+  head: css({ position: 'sticky', top: 0, zIndex: 10, backgroundColor: 'var(--muted)' }),
+  body: css({
+    '& > tr > :first-child': { width: space(8) },
+    // A row the pointer drags, and the rows that make room for it.
+    '& > tr': { position: 'relative', zIndex: 0 },
+    '& > tr[data-dragging]': { zIndex: 10, opacity: 0.8 },
+    '& > tr[data-shifting]:not([data-dragging])': transition('translate'),
+  }),
+  center: css({ display: 'flex', alignItems: 'center', justifyContent: 'center' }),
+  end: css({ textAlign: 'end' }),
+  empty: css({ height: space(24), textAlign: 'center' }),
+  footer: css({ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingInline: space(4) }),
+  summary: css({
+    display: 'none',
+    flex: '1 1 auto',
+    margin: 0,
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    color: 'var(--muted-foreground)',
+    [large]: { display: 'flex' },
+  }),
+  // The page buttons wrap below the page's number when large text leaves them no room.
+  pager: css({
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: space(8),
+    rowGap: space(2),
+    width: '100%',
+    [large]: { width: 'fit-content' },
+  }),
+  pageSize: css({ display: 'none', alignItems: 'center', gap: space(2), [large]: { display: 'flex' } }),
+  pageSizeLabel: css({ fontSize: 'var(--text-sm)', fontWeight: 500 }),
+  pageSizeSelect: css({ width: space(20) }),
+  pageText: css({
+    display: 'flex',
+    width: 'fit-content',
+    alignItems: 'center',
+    justifyContent: 'center',
+    margin: 0,
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    fontWeight: 500,
+    whiteSpace: 'nowrap',
+  }),
+  pageButtons: css({
+    display: 'flex',
+    alignItems: 'center',
+    gap: space(2),
+    marginInlineStart: 'auto',
+    [large]: { marginInlineStart: 0 },
+  }),
+  pageButton: css({ width: space(8), height: space(8), '& > svg': mirrorInRtl }),
+  edgeButton: css({ display: 'none', [large]: { display: 'flex' } }),
   placeholder: css({
     flex: '1 1 auto',
     aspectRatio: '16 / 9',
@@ -177,10 +256,11 @@ const styles = {
   }),
   badge: css({ paddingInline: space(1.5), color: 'var(--muted-foreground)' }),
   type: css({ width: space(32) }),
-  done: css({ '& svg': { fill: 'light-dark(oklch(0.723 0.219 149.579), oklch(0.792 0.209 151.711))' } }),
+  done: css({ '& svg': { color: 'light-dark(oklch(0.723 0.219 149.579), oklch(0.792 0.209 151.711))' } }),
   number: css({
     width: space(16),
     height: space(8),
+    minHeight: space(8),
     marginInlineStart: 'auto',
     textAlign: 'end',
     borderColor: 'transparent',
@@ -192,6 +272,7 @@ const styles = {
   reviewer: css({ width: space(38) }),
   menuButton: css({ display: 'flex', width: space(8), height: space(8), color: 'var(--muted-foreground)' }),
   menu: css({ width: '8rem' }),
+  columnsMenu: css({ width: '14rem' }),
 }
 
 /** Says what an app would save: the block keeps its edits on the page and sends nothing. */
@@ -202,6 +283,8 @@ function announceSave(header: string) {
     error: 'Error',
   })
 }
+
+type PagerButton = 'first' | 'previous' | 'next' | 'last'
 
 interface Drag {
   id: number
@@ -219,7 +302,10 @@ interface Drag {
 /** The document's sections in tabs: the outline as a table whose rows you select, reorder and edit, and the other views. */
 export function DataTable(handle: Handle<{ data: Section[] }>) {
   let rows = [...handle.props.data]
-  let hiddenColumns: string[] = []
+  // The page, the rows per page, the selection and the hidden columns, as the Data Table recipe keeps them.
+  let state: DataTableState = { ...defaultDataTableState }
+  // The controls start once the script runs, as the recipe's do.
+  let running = false
   let view = 'outline'
   let root: HTMLElement | undefined
   let announcement = ''
@@ -245,6 +331,32 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
   }
 
   // The rows that start without a reviewer keep their select once one is picked, so focus stays on it.
+  handle.queueTask(() => {
+    running = true
+    void handle.update()
+  })
+
+  function model() {
+    return dataTableModel(rows, columns, state, { getRowId: (row) => String(row.id) })
+  }
+
+  // Keeps the page inside the pages there are, and every checkbox on what's selected, since the browser flips a box first.
+  async function change(next: DataTableState) {
+    let current = dataTableModel(rows, columns, next, { getRowId: (row) => String(row.id) })
+    state = { ...next, page: current.page, selected: current.selected }
+    await handle.update()
+    let chosen = new Set(state.selected)
+    for (let box of root?.querySelectorAll<HTMLInputElement>('tr[data-row-id] input[data-select-row]') ?? []) {
+      box.checked = chosen.has(box.closest('tr')!.getAttribute('data-row-id')!)
+    }
+    let page = root?.querySelector<HTMLInputElement>('input[data-select-page]')
+    if (page) {
+      let selection = model().pageSelection
+      page.checked = selection === 'all'
+      page.indeterminate = selection === 'some'
+    }
+  }
+
   let assignable = new Set(handle.props.data.filter((row) => row.reviewer === unassigned).map((row) => row.id))
 
   function headerOf(id: number) {
@@ -420,7 +532,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
       value: (row) => row[field],
       sortable: false,
       align: 'end',
-      cell: (row, context) => (
+      cell: (row) => (
         <form
           mix={on('submit', (event) => {
             event.preventDefault()
@@ -435,7 +547,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
             name={field}
             inputMode="numeric"
             defaultValue={row[field]}
-            disabled={!context.ready}
+            disabled={!running}
             mix={styles.number}
           />
         </form>
@@ -450,7 +562,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
       headerHidden: true,
       sortable: false,
       hideable: false,
-      cell: (row, context) => (
+      cell: (row) => (
         <Button
           variant="ghost"
           size="icon"
@@ -458,7 +570,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
           aria-label={`Reorder ${row.header}`}
           aria-describedby={`${handle.id}-reorder-help`}
           aria-pressed={lifted?.id === row.id ? 'true' : 'false'}
-          disabled={!context.ready}
+          disabled={!running}
           mix={[
             styles.handle,
             on('keydown', (event) => onHandleKey(event, row.id)),
@@ -505,7 +617,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
       sortable: false,
       cell: (row) => (
         <Badge variant="outline" mix={[styles.badge, row.status === 'Done' ? styles.done : undefined]}>
-          {row.status === 'Done' ? <CircleCheckIcon /> : <LoaderIcon />}
+          {row.status === 'Done' ? <CircleCheckFilledIcon /> : <LoaderIcon />}
           {row.status}
         </Badge>
       ),
@@ -554,10 +666,10 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
       headerHidden: true,
       sortable: false,
       hideable: false,
-      cell: (row, context) => (
+      cell: (row) => (
         <DropdownMenu>
           <DropdownMenuTrigger
-            disabled={!context.ready}
+            disabled={!running}
             mix={[buttonVariants({ variant: 'ghost', size: 'icon' }), styles.menuButton]}
           >
             <DotsVerticalIcon />
@@ -576,7 +688,21 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
   ]
 
   return () => {
-    let hidden = new Set(hiddenColumns)
+    let current = model()
+    let hidden = new Set(state.hiddenColumns)
+    let pageIds = current.rows.map((row) => row.id)
+    let captionId = `${handle.id}-caption`
+    let pageSizeId = `${handle.id}-page-size`
+    let canPrevious = current.page > 0
+    let canNext = current.page < current.pageCount - 1
+    // A pager button turned off at the first or last page drops focus, so it moves to the one that leads back.
+    let goTo = async (page: number, pressed: PagerButton) => {
+      await change({ ...state, page })
+      let button = root?.querySelector<HTMLButtonElement>(`[data-page-button="${pressed}"]`)
+      if (!button?.disabled || (document.activeElement !== button && document.activeElement !== document.body)) return
+      let back = pressed === 'first' || pressed === 'previous' ? 'next' : 'previous'
+      root?.querySelector<HTMLButtonElement>(`[data-page-button="${back}"]:not(:disabled)`)?.focus()
+    }
 
     return (
       <Tabs
@@ -631,12 +757,13 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
           </TabsList>
           <div mix={styles.actions}>
             <DropdownMenu>
-              <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
-                <ColumnsIcon data-icon="inline-start" />
-                Columns
+              <DropdownMenuTrigger disabled={!running} mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+                <LayoutColumnsIcon data-icon="inline-start" />
+                <span mix={styles.largeOnly}>Customize Columns</span>
+                <span mix={styles.smallOnly}>Columns</span>
                 <ChevronDownIcon data-icon="inline-end" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" aria-label="Columns" mix={styles.menu}>
+              <DropdownMenuContent align="end" aria-label="Columns" mix={styles.columnsMenu}>
                 {columns
                   .filter((column) => column.hideable !== false)
                   .map((column) => (
@@ -645,13 +772,10 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
                       data-column={column.id}
                       checked={!hidden.has(column.id)}
                       mix={on(dropdownMenuCheckedChangeType, (event) => {
-                        hiddenColumns = event.checked
-                          ? hiddenColumns.filter((id) => id !== column.id)
-                          : [...hiddenColumns, column.id]
-                        void handle.update()
+                        void change(withDataTableColumnVisible(state, column.id, event.checked))
                       })}
                     >
-                      {column.header}
+                      {menuLabel(column.id)}
                     </DropdownMenuCheckboxItem>
                   ))}
               </DropdownMenuContent>
@@ -669,16 +793,173 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
           <p role="status" mix={styles.hidden}>
             {announcement}
           </p>
-          <Table
-            rows={rows}
-            columns={columns}
-            getRowId={(row) => String(row.id)}
-            caption="Document sections"
-            pageHref={() => '#'}
-            selectable
-            state={{ hiddenColumns }}
-            mix={styles.table}
-          />
+          <div data-slot="data-table" data-running={running ? '' : undefined} mix={styles.frame}>
+            <Table containerProps={{ role: 'region', 'aria-labelledby': captionId, tabIndex: 0 }}>
+              <TableCaption id={captionId} mix={styles.caption}>
+                Document sections
+              </TableCaption>
+              <TableHeader mix={styles.head}>
+                <TableRow>
+                  {current.columns.flatMap((column) => [
+                    <TableHead
+                      key={column.id}
+                      scope="col"
+                      data-column={column.id}
+                      mix={column.align === 'end' ? styles.end : undefined}
+                    >
+                      {column.headerHidden ? <span mix={styles.hidden}>{column.header}</span> : column.header}
+                    </TableHead>,
+                    ...(column.id === 'drag'
+                      ? [
+                          <TableHead key="select" scope="col">
+                            <div mix={styles.center}>
+                              <Checkbox
+                                data-select-page=""
+                                aria-label="Select all rows on this page"
+                                checked={current.pageSelection === 'all'}
+                                indeterminate={current.pageSelection === 'some'}
+                                disabled={!running || pageIds.length === 0}
+                                mix={on('change', (event) => {
+                                  let ids = model().rows.map((row) => row.id)
+                                  void change(withDataTablePageSelected(state, ids, event.currentTarget.checked))
+                                })}
+                              />
+                            </div>
+                          </TableHead>,
+                        ]
+                      : []),
+                  ])}
+                </TableRow>
+              </TableHeader>
+              <TableBody mix={styles.body}>
+                {current.rows.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={current.columns.length + 1} mix={styles.empty}>
+                      No results.
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  current.rows.map(({ id, row, selected }) => (
+                    <TableRow key={id} data-row-id={id} data-state={selected ? 'selected' : undefined}>
+                      {current.columns.flatMap((column) => {
+                        let content = column.cell
+                          ? column.cell(row, { id, selected, ready: running })
+                          : String(column.value?.(row) ?? '')
+                        let align = column.align === 'end' ? styles.end : undefined
+                        let cell = column.rowHeader ? (
+                          <TableHead key={column.id} scope="row" mix={align}>
+                            {content}
+                          </TableHead>
+                        ) : (
+                          <TableCell key={column.id} mix={align}>
+                            {content}
+                          </TableCell>
+                        )
+                        if (column.id !== 'drag') return [cell]
+                        return [
+                          cell,
+                          <TableCell key="select">
+                            <div mix={styles.center}>
+                              <Checkbox
+                                data-select-row=""
+                                aria-label={`Select ${row.header}`}
+                                checked={selected}
+                                disabled={!running}
+                                mix={on('change', (event) => {
+                                  void change(withDataTableRowSelected(state, id, event.currentTarget.checked))
+                                })}
+                              />
+                            </div>
+                          </TableCell>,
+                        ]
+                      })}
+                    </TableRow>
+                  ))
+                )}
+              </TableBody>
+            </Table>
+          </div>
+          <div data-slot="data-table-footer" mix={styles.footer}>
+            <p data-slot="data-table-selection" role="status" mix={styles.summary}>
+              {current.selectedMatching ?? current.selected.length} of {current.total} row(s) selected.
+            </p>
+            <div mix={styles.pager}>
+              <div mix={styles.pageSize}>
+                <Label for={pageSizeId} mix={styles.pageSizeLabel}>
+                  Rows per page
+                </Label>
+                <Select
+                  value={String(state.pageSize)}
+                  items={Object.fromEntries(pageSizes.map((size) => [String(size), String(size)]))}
+                  onValueChange={(value) => {
+                    if (value !== null) void change(withDataTablePageSize(state, Number(value)))
+                  }}
+                >
+                  <SelectTrigger id={pageSizeId} size="sm" disabled={!running} mix={styles.pageSizeSelect}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent side="top">
+                    <SelectGroup>
+                      {pageSizes.map((size) => (
+                        <SelectItem key={size} value={String(size)}>
+                          {size}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </div>
+              <p data-slot="data-table-page" role="status" mix={styles.pageText}>
+                Page {current.page + 1} of {current.pageCount}
+              </p>
+              <div mix={styles.pageButtons}>
+                <Button
+                  data-page-button="first"
+                  variant="outline"
+                  size="icon"
+                  disabled={!running || !canPrevious}
+                  mix={[styles.pageButton, styles.edgeButton, on('click', () => void goTo(0, 'first'))]}
+                >
+                  <span mix={styles.hidden}>Go to first page</span>
+                  <ChevronsLeftIcon />
+                </Button>
+                <Button
+                  data-page-button="previous"
+                  variant="outline"
+                  size="icon"
+                  disabled={!running || !canPrevious}
+                  mix={[styles.pageButton, on('click', () => void goTo(current.page - 1, 'previous'))]}
+                >
+                  <span mix={styles.hidden}>Go to previous page</span>
+                  <ChevronLeftIcon />
+                </Button>
+                <Button
+                  data-page-button="next"
+                  variant="outline"
+                  size="icon"
+                  disabled={!running || !canNext}
+                  mix={[styles.pageButton, on('click', () => void goTo(current.page + 1, 'next'))]}
+                >
+                  <span mix={styles.hidden}>Go to next page</span>
+                  <ChevronRightIcon />
+                </Button>
+                <Button
+                  data-page-button="last"
+                  variant="outline"
+                  size="icon"
+                  disabled={!running || !canNext}
+                  mix={[
+                    styles.pageButton,
+                    styles.edgeButton,
+                    on('click', () => void goTo(current.pageCount - 1, 'last')),
+                  ]}
+                >
+                  <span mix={styles.hidden}>Go to last page</span>
+                  <ChevronsRightIcon />
+                </Button>
+              </div>
+            </div>
+          </div>
         </TabsContent>
         {views.slice(1).map((entry) => (
           <TabsContent key={entry.value} value={entry.value} mix={styles.panel}>
