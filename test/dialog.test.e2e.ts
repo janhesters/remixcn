@@ -1,10 +1,15 @@
+import type { BrowserContextOptions } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createDialogExamples } from './fixtures/dialog/server.tsx'
+import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#423).
+const it = probe('dialog')
 
 // Pages open with reduced motion, so transitions take 0s and every read sees
 // the final style. The motion test opts back in.
@@ -12,15 +17,32 @@ async function open(
   t: TestContext,
   { reducedMotion = 'reduce' as 'reduce' | 'no-preference', path = '/', hydrate = true } = {},
 ) {
-  let examples = await createDialogExamples()
+  phase(t, 'open: start')
+  // First, so its teardown keeps a failed test's trace before the page closes.
+  let trace = traceOnFailure(t)
+  let examples = await step(t, 'create the dialog examples', createDialogExamples)
   t.after(() => void examples.close())
 
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+  let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
+  let browser = page.context().browser()!
+  /** Opens a page in a context of its own beside the runner's, recorded as `label`. */
+  let newPage = async (label: string, options: BrowserContextOptions, { watchdog = true } = {}) => {
+    let context = await step(t, `${label}: browser.newContext(${JSON.stringify(options)})`, () =>
+      browser.newContext({ baseURL: server.baseUrl, ...options }),
+    )
+    t.after(() => context.close())
+    return watchPage(t, await step(t, `${label}: context.newPage()`, () => context.newPage()), { label, watchdog })
+  }
+  await step(t, 'start the trace', () => trace.start(page))
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
   await page.goto(path)
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server }
+  phase(t, 'open: navigated')
+  if (hydrate) {
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    phase(t, 'open: hydrated')
+  }
+  return { page, newPage }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -163,10 +185,9 @@ describe('Dialog examples', () => {
   })
 
   it('open and close natively without JavaScript, with Escape and the close buttons, and still submit', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let static_ = await context.newPage()
+    let { page, newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.goto('/')
     assert.equal(await static_.locator('dialog[open]').count(), 0)
 
@@ -203,10 +224,9 @@ describe('Dialog examples', () => {
   })
 
   it('read a dialog that starts open before any script runs, and make it modal once hydrated', async (t) => {
-    let { page, server } = await open(t, { path: '/starts-open' })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let static_ = await context.newPage()
+    let { page, newPage } = await open(t, { path: '/starts-open' })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.goto('/starts-open')
     assert.equal(await static_.getByRole('heading', { name: 'New payment terms' }).isVisible(), true)
     assert.equal(await openDialog(static_).evaluate((dialog) => dialog.matches(':modal')), false)
@@ -310,11 +330,10 @@ describe('Alert Dialog examples', () => {
   })
 
   it('confirm a form only from the action without JavaScript too, never from Enter in its field', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
+    let { page, newPage } = await open(t, { hydrate: false })
     if (!(await hasInvokerCommands(page))) return
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let static_ = await context.newPage()
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.goto('/')
 
     await example(static_, 'alert-dialog', 'With form').getByRole('button', { name: 'Write off invoice' }).click()
