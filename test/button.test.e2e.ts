@@ -1,17 +1,9 @@
-import { execFileSync, spawn } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { setTimeout as delay } from 'node:timers/promises'
-import { fileURLToPath } from 'node:url'
-import { stripVTControlCharacters } from 'node:util'
-
 import * as assert from 'remix/assert'
-import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { open } from './button.ts'
+import { assertCleanupsEnd, cleanupTimeout } from './cleanup-fixture.ts'
 import { probe } from './phases.ts'
 import { suppressValidationMessages } from './validation.ts'
 
@@ -531,127 +523,10 @@ describe('Button and Button Group styles', () => {
   })
 })
 
-const root = fileURLToPath(new URL('..', import.meta.url))
-const remix = fileURLToPath(new URL('../node_modules/remix/dist/cli-entry.js', import.meta.url))
-const cleanupFixture = 'test/fixtures/button-cleanup'
-/** The fixture runs in a few seconds. A cleanup that waits for its held request never ends by itself. */
-const cleanupLimitMs = 45_000
-
-/** Each process under `pid`, with its process group, read before any of them stops, since a stopped parent leaves its children to init. */
-function processTree(pid: number) {
-  let table = execFileSync('ps', ['-A', '-o', 'pid=,ppid=,pgid='], { encoding: 'utf8' })
-    .trim()
-    .split('\n')
-    .map((line) => line.trim().split(/\s+/).map(Number))
-  let tree = new Map<number, number>()
-  let parents = [pid]
-  while (parents.length > 0) {
-    let parent = parents.pop()!
-    for (let [child, ppid, pgid] of table) {
-      if (child === parent) tree.set(child, pgid)
-      if (ppid === parent && !tree.has(child)) parents.push(child)
-    }
-  }
-  let own = table.find(([child]) => child === process.pid)?.[2]
-  return { pids: [...tree.keys()], groups: [...new Set(tree.values())].filter((group) => group !== own) }
-}
-
-function signalGroups(groups: number[], signal: NodeJS.Signals) {
-  for (let group of groups) {
-    try {
-      process.kill(-group, signal)
-    } catch {}
-  }
-}
-
-/** Whether `pid` still runs. A zombie, which only waits for its parent to read its status, doesn't. */
-function alive(pid: number) {
-  try {
-    process.kill(pid, 0)
-  } catch {
-    return false
-  }
-  try {
-    return readFileSync(`/proc/${pid}/stat`, 'utf8').split(') ').at(-1)![0] !== 'Z'
-  } catch {
-    return !existsSync('/proc/self')
-  }
-}
-
-async function exited(pids: number[], ms: number) {
-  for (let until = Date.now() + ms; pids.some(alive) && Date.now() < until;) await delay(100)
-  return !pids.some(alive)
-}
-
-/**
- * Stops the runner under `pid` and every process it started. Playwright launches the browser in a
- * process group of its own, so the runner's group alone misses it. SIGTERM first lets Playwright close
- * the browser and remove its profile, and SIGKILL then stops whatever is left.
- */
-async function stopProcessTree(pid: number) {
-  let { pids, groups } = processTree(pid)
-  signalGroups([pid], 'SIGTERM')
-  if (await exited(pids, 5_000)) return
-  signalGroups(groups, 'SIGKILL')
-  if (!(await exited(pids, 2_000))) throw new Error(`Processes ${pids.filter(alive).join(', ')} outlived SIGKILL`)
-}
-
 describe('Button test cleanup', () => {
   it(
     "closes the contexts a test opens before its server, so a request they hold can't keep the file from reporting",
-    { timeout: cleanupLimitMs + 15_000 },
-    async (t) => {
-      let served = await t.serve(await createTestServer(() => new Response()))
-      let engine = served.context().browser()!.browserType().name()
-      let diagnostics = mkdtempSync(join(tmpdir(), 'remixcn-button-cleanup-'))
-      // Playwright puts the browser's profile and artifacts in the temporary folder, so they go here too.
-      let scratch = join(diagnostics, 'tmp')
-      mkdirSync(scratch)
-      let args = ['--config', `${cleanupFixture}/remix.json`, 'test', '--project', engine]
-      // In its own process group, so a signal reaches its worker too.
-      let child = spawn(process.execPath, [remix, ...args, `${cleanupFixture}/held-request.test.e2e.ts`], {
-        cwd: root,
-        detached: true,
-        env: { ...process.env, REMIXCN_DIAGNOSTICS: diagnostics, TMPDIR: scratch },
-        stdio: ['ignore', 'pipe', 'pipe'],
-      })
-      let running = () => child.exitCode === null && child.signalCode === null
-      let stopped: Promise<void> | undefined
-      let stop = () => (stopped ??= stopProcessTree(child.pid!))
-      t.after(async () => {
-        if (running()) await stop()
-        else await stopped
-        rmSync(diagnostics, { recursive: true, force: true })
-      })
-      let output = ''
-      child.stdout.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
-      child.stderr.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
-      let closed = new Promise<number | null>((resolve) => child.on('close', resolve))
-      let logFile = join(diagnostics, 'phases-fixture.log')
-      let readLog = () => (existsSync(logFile) ? readFileSync(logFile, 'utf8') : '')
-      // Stopping lets Playwright close the browser, which can end the held cleanup after all, so the
-      // records are read when the limit passes, before the stop.
-      let atLimit: string | undefined
-      let limit = setTimeout(() => {
-        if (!running()) return
-        atLimit = readLog()
-        stop().catch(() => {})
-      }, cleanupLimitMs)
-      let status = await closed
-      clearTimeout(limit)
-
-      let log = atLimit ?? readLog()
-      let records = log
-        .split('\n')
-        .map((line) => line.replace(/^\S+ fixture > [^:]+: /, ''))
-        .filter((record) => record.startsWith('cleanup '))
-      let pending = records.filter(
-        (record) => record.endsWith(': start') && !records.includes(record.replace(/start$/, 'done')),
-      )
-      assert.deepEqual(pending, [], `cleanups still running after ${cleanupLimitMs / 1000} s:\n${log}`)
-      assert.equal(atLimit, undefined, `still running after ${cleanupLimitMs / 1000} s:\n${log}`)
-      assert.equal(status, 0, stripVTControlCharacters(output))
-      assert.match(log, /: teardown done$/m, log)
-    },
+    cleanupTimeout,
+    (t) => assertCleanupsEnd(t, 'test/fixtures/button-cleanup', 'held-request.test.e2e.ts'),
   )
 })
