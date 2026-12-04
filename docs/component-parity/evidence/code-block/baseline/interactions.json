@@ -1,0 +1,2245 @@
+{
+ "inputs": {
+  "capturedAt": "2026-12-03T21:17:46.973Z",
+  "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+  "urls": {
+   "shadcn": "https://ui.shadcn.com/docs/components/base/code-block",
+   "remixcn": "https://remixcn.com/docs/components/code-block/"
+  },
+  "remixcnBuild": "the deployed site"
+ },
+ "steps": [
+  {
+   "example": "actions",
+   "state": "wrap-toggled",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 252,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "button \"Wrap lines\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 161,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "button \"Wrap lines\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    }
+   },
+   "pair": "interaction-pairs/actions-desktop-light-wrap-toggled.webp"
+  },
+  {
+   "example": "actions",
+   "state": "copied",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 252,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copied\""
+     ],
+     "focused": "button \"Copied\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [
+      "Copied"
+     ],
+     "content": {
+      "height": 252,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "TerminalCopied$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copied\""
+     ],
+     "focused": "button \"Copied\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [
+      "Copied"
+     ],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsCopiedimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/in"
+    }
+   },
+   "pair": "interaction-pairs/actions-desktop-light-copied.webp"
+  },
+  {
+   "example": "show-more",
+   "state": "expanded",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 256,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 790,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 160,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 539,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    }
+   },
+   "pair": "interaction-pairs/show-more-desktop-light-expanded.webp"
+  },
+  {
+   "example": "max-height",
+   "state": "expanded",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 256,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 384,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    }
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   },
+   "pair": "interaction-pairs/max-height-desktop-light-expanded.webp"
+  },
+  {
+   "example": "tabs",
+   "state": "second-tab",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title",
+      "tabs",
+      "tabs-content",
+      "tabs-list",
+      "tabs-trigger"
+     ],
+     "controls": [
+      "tab \"route.ts\" aria-selected=true aria-disabled=false",
+      "tab \"chat.tsx\" aria-selected=false aria-disabled=false",
+      "tab \".env.local\" aria-selected=false aria-disabled=false",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/api/chat/route.ts",
+     "status": [],
+     "content": {
+      "height": 206,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "route.tschat.tsx.env.localapp/api/chat/route.tsimport { streamText } from \"ai\" export async function POST(request: Request) { const { messages } = await request"
+    },
+    "after": {
+     "slots": [
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title",
+      "tabs",
+      "tabs-content",
+      "tabs-list",
+      "tabs-trigger"
+     ],
+     "controls": [
+      "tab \"route.ts\" aria-selected=false aria-disabled=false",
+      "tab \"chat.tsx\" aria-selected=true aria-disabled=false",
+      "tab \".env.local\" aria-selected=false aria-disabled=false",
+      "button \"Copy\""
+     ],
+     "focused": "tab \"chat.tsx\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 229,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "route.tschat.tsx.env.localcomponents/chat.tsx\"use client\" import { useChat } from \"@ai-sdk/react\" export function Chat() { const { messages } = useChat() return"
+    }
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   },
+   "pair": "interaction-pairs/tabs-desktop-light-second-tab.webp"
+  },
+  {
+   "example": "actions",
+   "state": "wrap-toggled",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 252,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "button \"Wrap lines\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 161,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "button \"Wrap lines\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    }
+   },
+   "pair": "interaction-pairs/actions-desktop-dark-wrap-toggled.webp"
+  },
+  {
+   "example": "actions",
+   "state": "copied",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 252,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copied\""
+     ],
+     "focused": "button \"Copied\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [
+      "Copied"
+     ],
+     "content": {
+      "height": 252,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "TerminalCopied$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copied\""
+     ],
+     "focused": "button \"Copied\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [
+      "Copied"
+     ],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsCopiedimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/in"
+    }
+   },
+   "pair": "interaction-pairs/actions-desktop-dark-copied.webp"
+  },
+  {
+   "example": "show-more",
+   "state": "expanded",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 256,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 790,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 160,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 539,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    }
+   },
+   "pair": "interaction-pairs/show-more-desktop-dark-expanded.webp"
+  },
+  {
+   "example": "max-height",
+   "state": "expanded",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 256,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 384,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    }
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   },
+   "pair": "interaction-pairs/max-height-desktop-dark-expanded.webp"
+  },
+  {
+   "example": "tabs",
+   "state": "second-tab",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title",
+      "tabs",
+      "tabs-content",
+      "tabs-list",
+      "tabs-trigger"
+     ],
+     "controls": [
+      "tab \"route.ts\" aria-selected=true aria-disabled=false",
+      "tab \"chat.tsx\" aria-selected=false aria-disabled=false",
+      "tab \".env.local\" aria-selected=false aria-disabled=false",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/api/chat/route.ts",
+     "status": [],
+     "content": {
+      "height": 206,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "route.tschat.tsx.env.localapp/api/chat/route.tsimport { streamText } from \"ai\" export async function POST(request: Request) { const { messages } = await request"
+    },
+    "after": {
+     "slots": [
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title",
+      "tabs",
+      "tabs-content",
+      "tabs-list",
+      "tabs-trigger"
+     ],
+     "controls": [
+      "tab \"route.ts\" aria-selected=false aria-disabled=false",
+      "tab \"chat.tsx\" aria-selected=true aria-disabled=false",
+      "tab \".env.local\" aria-selected=false aria-disabled=false",
+      "button \"Copy\""
+     ],
+     "focused": "tab \"chat.tsx\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 229,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "route.tschat.tsx.env.localcomponents/chat.tsx\"use client\" import { useChat } from \"@ai-sdk/react\" export function Chat() { const { messages } = useChat() return"
+    }
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   },
+   "pair": "interaction-pairs/tabs-desktop-dark-second-tab.webp"
+  },
+  {
+   "example": "actions",
+   "state": "wrap-toggled",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 388,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "button \"Wrap lines\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 161,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "button \"Wrap lines\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 502,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    }
+   },
+   "pair": "interaction-pairs/actions-mobile-light-wrap-toggled.webp"
+  },
+  {
+   "example": "actions",
+   "state": "copied",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 388,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copied\""
+     ],
+     "focused": "button \"Copied\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [
+      "Copied"
+     ],
+     "content": {
+      "height": 388,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "TerminalCopied$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copied\""
+     ],
+     "focused": "button \"Copied\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [
+      "Copied"
+     ],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsCopiedimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/in"
+    }
+   },
+   "pair": "interaction-pairs/actions-mobile-light-copied.webp"
+  },
+  {
+   "example": "show-more",
+   "state": "expanded",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 256,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 790,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 160,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 539,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    }
+   },
+   "pair": "interaction-pairs/show-more-mobile-light-expanded.webp"
+  },
+  {
+   "example": "max-height",
+   "state": "expanded",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 256,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 384,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    }
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   },
+   "pair": "interaction-pairs/max-height-mobile-light-expanded.webp"
+  },
+  {
+   "example": "tabs",
+   "state": "second-tab",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title",
+      "tabs",
+      "tabs-content",
+      "tabs-list",
+      "tabs-trigger"
+     ],
+     "controls": [
+      "tab \"route.ts\" aria-selected=true aria-disabled=false",
+      "tab \"chat.tsx\" aria-selected=false aria-disabled=false",
+      "tab \".env.local\" aria-selected=false aria-disabled=false",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/api/chat/route.ts",
+     "status": [],
+     "content": {
+      "height": 206,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "route.tschat.tsx.env.localapp/api/chat/route.tsimport { streamText } from \"ai\" export async function POST(request: Request) { const { messages } = await request"
+    },
+    "after": {
+     "slots": [
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title",
+      "tabs",
+      "tabs-content",
+      "tabs-list",
+      "tabs-trigger"
+     ],
+     "controls": [
+      "tab \"route.ts\" aria-selected=false aria-disabled=false",
+      "tab \"chat.tsx\" aria-selected=true aria-disabled=false",
+      "tab \".env.local\" aria-selected=false aria-disabled=false",
+      "button \"Copy\""
+     ],
+     "focused": "tab \"chat.tsx\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 229,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "route.tschat.tsx.env.localcomponents/chat.tsx\"use client\" import { useChat } from \"@ai-sdk/react\" export function Chat() { const { messages } = useChat() return"
+    }
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   },
+   "pair": "interaction-pairs/tabs-mobile-light-second-tab.webp"
+  },
+  {
+   "example": "actions",
+   "state": "wrap-toggled",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 388,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "button \"Wrap lines\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 161,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "button \"Wrap lines\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 502,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    }
+   },
+   "pair": "interaction-pairs/actions-mobile-dark-wrap-toggled.webp"
+  },
+  {
+   "example": "actions",
+   "state": "copied",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [],
+     "content": {
+      "height": 388,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Terminal$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint/no-un"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=true",
+      "button \"Download\"",
+      "button \"Copied\""
+     ],
+     "focused": "button \"Copied\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "Terminal",
+     "status": [
+      "Copied"
+     ],
+     "content": {
+      "height": 388,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "TerminalCopied$ pnpm lint apps/web/components/message-list.tsx 18:22 error 'messages' is possibly 'undefined'. Add a guard before calling map @typescript-eslint"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Wrap lines\" aria-pressed=false",
+      "button \"Download\"",
+      "button \"Copied\""
+     ],
+     "focused": "button \"Copied\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [
+      "Copied"
+     ],
+     "content": {
+      "height": 343,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsCopiedimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/in"
+    }
+   },
+   "pair": "interaction-pairs/actions-mobile-dark-copied.webp"
+  },
+  {
+   "example": "show-more",
+   "state": "expanded",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 256,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 790,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 160,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-copy-status",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "app/routes/invoices.ts",
+     "status": [],
+     "content": {
+      "height": 539,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "app/routes/invoices.tsimport { createRouter } from 'remix/router' import { listInvoices } from './invoices.ts' let router = createRouter() router.get('/invoices"
+    }
+   },
+   "pair": "interaction-pairs/show-more-mobile-dark-expanded.webp"
+  },
+  {
+   "example": "max-height",
+   "state": "expanded",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show more\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 256,
+      "whiteSpace": "pre",
+      "overflowY": "hidden"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    },
+    "after": {
+     "slots": [
+      "button",
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-footer",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title"
+     ],
+     "controls": [
+      "button \"Copy\"",
+      "button \"Show less\" aria-expanded=true"
+     ],
+     "focused": "button \"Show less\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 384,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "components/chat.tsx\"use client\" import * as React from \"react\"import { useChat } from \"@ai-sdk/react\" import { Button } from \"@/components/ui/button\"import { In"
+    }
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   },
+   "pair": "interaction-pairs/max-height-mobile-dark-expanded.webp"
+  },
+  {
+   "example": "tabs",
+   "state": "second-tab",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title",
+      "tabs",
+      "tabs-content",
+      "tabs-list",
+      "tabs-trigger"
+     ],
+     "controls": [
+      "tab \"route.ts\" aria-selected=true aria-disabled=false",
+      "tab \"chat.tsx\" aria-selected=false aria-disabled=false",
+      "tab \".env.local\" aria-selected=false aria-disabled=false",
+      "button \"Copy\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "app/api/chat/route.ts",
+     "status": [],
+     "content": {
+      "height": 206,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "route.tschat.tsx.env.localapp/api/chat/route.tsimport { streamText } from \"ai\" export async function POST(request: Request) { const { messages } = await request"
+    },
+    "after": {
+     "slots": [
+      "code-block",
+      "code-block-actions",
+      "code-block-code",
+      "code-block-content",
+      "code-block-copy-button",
+      "code-block-header",
+      "code-block-line",
+      "code-block-line-content",
+      "code-block-title",
+      "tabs",
+      "tabs-content",
+      "tabs-list",
+      "tabs-trigger"
+     ],
+     "controls": [
+      "tab \"route.ts\" aria-selected=false aria-disabled=false",
+      "tab \"chat.tsx\" aria-selected=true aria-disabled=false",
+      "tab \".env.local\" aria-selected=false aria-disabled=false",
+      "button \"Copy\""
+     ],
+     "focused": "tab \"chat.tsx\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "components/chat.tsx",
+     "status": [],
+     "content": {
+      "height": 229,
+      "whiteSpace": "pre",
+      "overflowY": "auto"
+     },
+     "text": "route.tschat.tsx.env.localcomponents/chat.tsx\"use client\" import { useChat } from \"@ai-sdk/react\" export function Chat() { const { messages } = useChat() return"
+    }
+   },
+   "remixcn": {
+    "missing": "its preview is missing on the page"
+   },
+   "pair": "interaction-pairs/tabs-mobile-dark-second-tab.webp"
+  }
+ ]
+}

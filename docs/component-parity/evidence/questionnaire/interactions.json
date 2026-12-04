@@ -1,0 +1,3241 @@
+{
+ "inputs": {
+  "capturedAt": "2026-12-03T21:28:18.693Z",
+  "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+  "urls": {
+   "shadcn": "https://ui.shadcn.com/docs/components/base/questionnaire",
+   "remixcn": "http://localhost:4757/docs/components/questionnaire/"
+  },
+  "remixcnBuild": "4c617bda9f754ad45bcae036ac6d69e88ddf8c84"
+ },
+ "steps": [
+  {
+   "example": "lead",
+   "state": "next-item",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "fieldset \"What should every progress update includ\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 2 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 2 of 3"
+     ],
+     "content": null,
+     "text": "Question 2 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-description",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-description",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "fieldset \"What should every progress update includ\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 2 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 2 of 3"
+     ],
+     "content": null,
+     "text": "Question 2 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    }
+   },
+   "pair": "interaction-pairs/lead-desktop-light-next-item.webp"
+  },
+  {
+   "example": "explicit-skip",
+   "state": "skipped",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorChoose an answer to continue.Are there any"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "fieldset \"How should the work be reviewed?Choose t\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 3 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 3 of 3"
+     ],
+     "content": null,
+     "text": "Question 3 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorChoose an answer to continue.Are there any"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 1 of 3",
+      "Constraints are unanswered."
+     ],
+     "content": null,
+     "text": "Question 1 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorAre there any implementation constraints?A"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "fieldset \"How should the work be reviewed?Choose t\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 3 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 3 of 3",
+      "Constraints are skipped."
+     ],
+     "content": null,
+     "text": "Question 3 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorAre there any implementation constraints?A"
+    }
+   },
+   "pair": "interaction-pairs/explicit-skip-desktop-light-skipped.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "open",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-footer",
+      "dialog-header",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "input \"\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "How much verification is needed?",
+      "description": "Choose the checks the agent should run before handoff."
+     },
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Question 1 of 2Which files are in scope?Choose how broadly the agent can update the workspace.Component onlyComplete feature directoryAny related workspace file"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "input \"\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Clarify the task",
+      "description": "Answer two questions before the agent starts."
+     },
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Clarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update the workspace.Compo"
+    }
+   },
+   "pair": "interaction-pairs/dialog-desktop-light-open.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-escape",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    }
+   },
+   "pair": "interaction-pairs/dialog-desktop-light-closed-escape.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-cancel",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    }
+   },
+   "pair": "interaction-pairs/dialog-desktop-light-closed-cancel.webp"
+  },
+  {
+   "example": "lead",
+   "state": "next-item",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "fieldset \"What should every progress update includ\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 2 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 2 of 3"
+     ],
+     "content": null,
+     "text": "Question 2 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-description",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-description",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "fieldset \"What should every progress update includ\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 2 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 2 of 3"
+     ],
+     "content": null,
+     "text": "Question 2 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    }
+   },
+   "pair": "interaction-pairs/lead-desktop-dark-next-item.webp"
+  },
+  {
+   "example": "explicit-skip",
+   "state": "skipped",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorChoose an answer to continue.Are there any"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "fieldset \"How should the work be reviewed?Choose t\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 3 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 3 of 3"
+     ],
+     "content": null,
+     "text": "Question 3 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorChoose an answer to continue.Are there any"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 1 of 3",
+      "Constraints are unanswered."
+     ],
+     "content": null,
+     "text": "Question 1 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorAre there any implementation constraints?A"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "fieldset \"How should the work be reviewed?Choose t\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 3 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 3 of 3",
+      "Constraints are skipped."
+     ],
+     "content": null,
+     "text": "Question 3 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorAre there any implementation constraints?A"
+    }
+   },
+   "pair": "interaction-pairs/explicit-skip-desktop-dark-skipped.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "open",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-footer",
+      "dialog-header",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "input \"\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "How much verification is needed?",
+      "description": "Choose the checks the agent should run before handoff."
+     },
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Question 1 of 2Which files are in scope?Choose how broadly the agent can update the workspace.Component onlyComplete feature directoryAny related workspace file"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "input \"\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Clarify the task",
+      "description": "Answer two questions before the agent starts."
+     },
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Clarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update the workspace.Compo"
+    }
+   },
+   "pair": "interaction-pairs/dialog-desktop-dark-open.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-escape",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    }
+   },
+   "pair": "interaction-pairs/dialog-desktop-dark-closed-escape.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-cancel",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    }
+   },
+   "pair": "interaction-pairs/dialog-desktop-dark-closed-cancel.webp"
+  },
+  {
+   "example": "lead",
+   "state": "next-item",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "fieldset \"What should every progress update includ\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 2 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 2 of 3"
+     ],
+     "content": null,
+     "text": "Question 2 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-description",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-description",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "fieldset \"What should every progress update includ\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 2 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 2 of 3"
+     ],
+     "content": null,
+     "text": "Question 2 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    }
+   },
+   "pair": "interaction-pairs/lead-mobile-light-next-item.webp"
+  },
+  {
+   "example": "explicit-skip",
+   "state": "skipped",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorChoose an answer to continue.Are there any"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "fieldset \"How should the work be reviewed?Choose t\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 3 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 3 of 3"
+     ],
+     "content": null,
+     "text": "Question 3 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorChoose an answer to continue.Are there any"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 1 of 3",
+      "Constraints are unanswered."
+     ],
+     "content": null,
+     "text": "Question 1 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorAre there any implementation constraints?A"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "fieldset \"How should the work be reviewed?Choose t\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 3 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 3 of 3",
+      "Constraints are skipped."
+     ],
+     "content": null,
+     "text": "Question 3 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorAre there any implementation constraints?A"
+    }
+   },
+   "pair": "interaction-pairs/explicit-skip-mobile-light-skipped.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "open",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-footer",
+      "dialog-header",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "input \"\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "How much verification is needed?",
+      "description": "Choose the checks the agent should run before handoff."
+     },
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Question 1 of 2Which files are in scope?Choose how broadly the agent can update the workspace.Component onlyComplete feature directoryAny related workspace file"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "input \"\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Clarify the task",
+      "description": "Answer two questions before the agent starts."
+     },
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Clarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update the workspace.Compo"
+    }
+   },
+   "pair": "interaction-pairs/dialog-mobile-light-open.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-escape",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    }
+   },
+   "pair": "interaction-pairs/dialog-mobile-light-closed-escape.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-cancel",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    }
+   },
+   "pair": "interaction-pairs/dialog-mobile-light-closed-cancel.webp"
+  },
+  {
+   "example": "lead",
+   "state": "next-item",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "fieldset \"What should every progress update includ\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 2 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 2 of 3"
+     ],
+     "content": null,
+     "text": "Question 2 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-description",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-description",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Save plan\""
+     ],
+     "focused": "fieldset \"What should every progress update includ\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 2 of 3",
+     "title": "What should the agent build next?",
+     "status": [
+      "Question 2 of 3"
+     ],
+     "content": null,
+     "text": "Question 2 of 3What should the agent build next?Choose a direction or describe another task.Tool call timelineShow what the agent ran and what came back.AApprov"
+    }
+   },
+   "pair": "interaction-pairs/lead-mobile-dark-next-item.webp"
+  },
+  {
+   "example": "explicit-skip",
+   "state": "skipped",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 1 of 3"
+     ],
+     "content": null,
+     "text": "Question 1 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorChoose an answer to continue.Are there any"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "fieldset \"How should the work be reviewed?Choose t\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 3 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 3 of 3"
+     ],
+     "content": null,
+     "text": "Question 3 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorChoose an answer to continue.Are there any"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 1 of 3",
+      "Constraints are unanswered."
+     ],
+     "content": null,
+     "text": "Question 1 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorAre there any implementation constraints?A"
+    },
+    "after": {
+     "slots": [
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-input",
+      "questionnaire-input-wrapper",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-skip",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Previous\"",
+      "button \"Skip\"",
+      "button \"Next\"",
+      "button \"Submit brief\""
+     ],
+     "focused": "fieldset \"How should the work be reviewed?Choose t\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 3 of 3",
+     "title": "What kind of change is this?",
+     "status": [
+      "Question 3 of 3",
+      "Constraints are skipped."
+     ],
+     "content": null,
+     "text": "Question 3 of 3What kind of change is this?Choose the category that best describes the work.New featureBug fixRefactorAre there any implementation constraints?A"
+    }
+   },
+   "pair": "interaction-pairs/explicit-skip-mobile-dark-skipped.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "open",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-footer",
+      "dialog-header",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-indicator-check",
+      "questionnaire-choice-indicator-dot",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choice-shortcut",
+      "questionnaire-choices",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "input \"\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "How much verification is needed?",
+      "description": "Choose the checks the agent should run before handoff."
+     },
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Question 1 of 2Which files are in scope?Choose how broadly the agent can update the workspace.Component onlyComplete feature directoryAny related workspace file"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "input \"\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Clarify the task",
+      "description": "Answer two questions before the agent starts."
+     },
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Clarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update the workspace.Compo"
+    }
+   },
+   "pair": "interaction-pairs/dialog-mobile-dark-open.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-escape",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    }
+   },
+   "pair": "interaction-pairs/dialog-mobile-dark-closed-escape.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-cancel",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false"
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Open clarification"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-footer",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "questionnaire",
+      "questionnaire-actions",
+      "questionnaire-choice",
+      "questionnaire-choice-control",
+      "questionnaire-choice-indicator",
+      "questionnaire-choice-input",
+      "questionnaire-choice-label",
+      "questionnaire-choices",
+      "questionnaire-default-button",
+      "questionnaire-description",
+      "questionnaire-error",
+      "questionnaire-example-result",
+      "questionnaire-item",
+      "questionnaire-next",
+      "questionnaire-previous",
+      "questionnaire-progress",
+      "questionnaire-submit",
+      "questionnaire-title"
+     ],
+     "controls": [
+      "button \"Open clarification\" aria-expanded=false",
+      "button \"\" disabled",
+      "button \"Cancel\"",
+      "button \"Previous\"",
+      "button \"Next\"",
+      "button \"Send answer\"",
+      "button \"Close\""
+     ],
+     "focused": "button \"Open clarification\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "Question 1 of 2",
+     "title": "Which files are in scope?",
+     "status": [
+      "Question 1 of 2",
+      "Question 1 of 2"
+     ],
+     "content": null,
+     "text": "Open clarificationClarify the taskAnswer two questions before the agent starts.Question 1 of 2Which files are in scope?Choose how broadly the agent can update t"
+    }
+   },
+   "pair": "interaction-pairs/dialog-mobile-dark-closed-cancel.webp"
+  }
+ ]
+}
