@@ -68,16 +68,6 @@ export function ExternalIcon(handle: Handle<IconProps>) {
   )
 }
 
-/** Rows of a gallery, the logo of a made-up company. */
-export function GalleryIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <polyline points="4 17 10 11 4 5" />
-      <line x1="12" x2="20" y1="19" y2="19" />
-    </Icon>
-  )
-}
-
 export function HomeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>

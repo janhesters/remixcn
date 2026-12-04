@@ -12,7 +12,6 @@ import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 import {
   AudioIcon,
   BlocksIcon,
-  GalleryIcon,
   HomeIcon,
   InboxIcon,
   QuestionIcon,
@@ -30,7 +29,7 @@ import { TeamSwitcher } from '#remixcn/components/blocks/sidebar-15/team-switche
 // Sample data. A real app reads it from its server.
 const data = {
   teams: [
-    { name: 'Acme Inc', logo: GalleryIcon, plan: 'Enterprise' },
+    { name: 'Acme Inc', logo: TerminalIcon, plan: 'Enterprise' },
     { name: 'Acme Corp.', logo: AudioIcon, plan: 'Startup' },
     { name: 'Evil Corp.', logo: TerminalIcon, plan: 'Free' },
   ],
@@ -38,7 +37,7 @@ const data = {
     { title: 'Search', url: '#', icon: SearchIcon },
     { title: 'Ask AI', url: '#', icon: SparkleIcon },
     { title: 'Home', url: '#', icon: HomeIcon, isActive: true },
-    { title: 'Inbox', url: '#', icon: InboxIcon, badge: '10' },
+    { title: 'Inbox', url: '#', icon: InboxIcon },
   ],
   navSecondary: [
     { title: 'Calendar', url: '#', icon: CalendarIcon },
@@ -109,8 +108,6 @@ const data = {
 }
 
 const styles = {
-  // The sidebar meets the page without a line.
-  sidebar: css({ borderInline: 0 }),
   nav: css({ display: 'flex', flex: '1 1 auto', flexDirection: 'column' }),
   foot: css({ marginBlockStart: 'auto' }),
 }
@@ -118,7 +115,7 @@ const styles = {
 /** The left sidebar of a notes app: the team, the main places, favorites, workspaces, and links at its foot. */
 export function SidebarLeft(handle: Handle<SidebarProps>) {
   return () => (
-    <Sidebar {...handle.props} mix={[styles.sidebar, handle.props.mix]}>
+    <Sidebar {...handle.props}>
       <SidebarHeader>
         <TeamSwitcher teams={data.teams} />
         <NavMain items={data.navMain} />

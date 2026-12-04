@@ -10,13 +10,12 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
   dropdownMenuTrigger,
-  dropdownMenuValueChangeType,
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
 
@@ -95,30 +94,36 @@ export function TeamSwitcher(handle: Handle<{ teams: Team[] }>) {
               <ChevronDownIcon />
             </SidebarMenuButton>
             <DropdownMenuContent align="start" side="bottom" sideOffset={4} mix={styles.menu}>
-              <DropdownMenuRadioGroup
-                value={team.name}
-                mix={on(dropdownMenuValueChangeType, (event) => {
-                  active = event.value
-                  void handle.update()
-                })}
-              >
+              <DropdownMenuGroup>
                 <DropdownMenuLabel mix={styles.heading}>Teams</DropdownMenuLabel>
-                {teams.map((option) => (
-                  <DropdownMenuRadioItem key={option.name} value={option.name} mix={styles.option}>
+                {teams.map((option, index) => (
+                  <DropdownMenuItem
+                    key={option.name}
+                    mix={[
+                      styles.option,
+                      on('click', () => {
+                        active = option.name
+                        void handle.update()
+                      }),
+                    ]}
+                  >
                     <span mix={styles.mark}>
                       <option.logo />
                     </span>
                     {option.name}
-                  </DropdownMenuRadioItem>
+                    <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
+                  </DropdownMenuItem>
                 ))}
-              </DropdownMenuRadioGroup>
+              </DropdownMenuGroup>
               <DropdownMenuSeparator />
-              <DropdownMenuItem mix={styles.add}>
-                <span mix={styles.addMark}>
-                  <PlusIcon />
-                </span>
-                <span mix={styles.addText}>Add team</span>
-              </DropdownMenuItem>
+              <DropdownMenuGroup>
+                <DropdownMenuItem mix={styles.add}>
+                  <span mix={styles.addMark}>
+                    <PlusIcon />
+                  </span>
+                  <span mix={styles.addText}>Add team</span>
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </SidebarMenuItem>
