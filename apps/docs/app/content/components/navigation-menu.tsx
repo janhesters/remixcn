@@ -37,7 +37,11 @@ export const page = componentPage({
       the link to the current page <Code>active</Code>. Render it inside your client entry for hover and the arrow keys.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // The reference's demo and RTL first, then RemixCN's own. Basic, the older lead, stays for the
+    // links that name it, #example-basic.
+    module: examples,
+  },
   keyboard: [
     ['Tab', 'Reaches every button and link, also inside an open panel.'],
     ['Enter, Space', 'Open or close a button’s panel.'],

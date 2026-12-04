@@ -5,7 +5,8 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { CircleAlertIcon } from '#remixcn/lib/icons.tsx'
+import { CircleAlertIcon, CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
+import type { IconProps } from '#remixcn/lib/icons.tsx'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -75,6 +76,274 @@ function ListItem(handle: Handle<{ title: string; href: string; active?: boolean
     )
   }
 }
+
+// The reference's panels: a 24rem list, a grid of components 400px wide, 500px
+// in two columns from 48rem and 600px from 64rem, and a 200px list of links
+// with icons. Each shrinks with the window.
+const referenceListStyles = css({
+  display: 'grid',
+  width: '24rem',
+  maxWidth: '100%',
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+})
+const componentGridStyles = css({
+  display: 'grid',
+  gap: space(2),
+  width: '400px',
+  maxWidth: '100%',
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+  '@media (min-width: 48rem)': { width: '500px', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+  '@media (min-width: 64rem)': { width: '600px' },
+})
+const iconListStyles = css({
+  display: 'grid',
+  width: '200px',
+  maxWidth: '100%',
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+})
+const iconLinkStyles = css({ flexDirection: 'row', alignItems: 'center', gap: space(2) })
+const wideOnlyStyles = css({ display: 'none', '@media (min-width: 48rem)': { display: 'flex' } })
+const referenceEntryStyles = css({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: space(1),
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+})
+const referenceTitleStyles = css({ fontWeight: 500, lineHeight: 1 })
+const clampStyles = css({
+  display: '-webkit-box',
+  overflow: 'hidden',
+  color: 'var(--muted-foreground)',
+  WebkitBoxOrient: 'vertical',
+  WebkitLineClamp: 2,
+})
+
+export function CircleDashedIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M10.1 2.7a9.5 9.5 0 0 1 3.8 0M17.6 4.4a9.5 9.5 0 0 1 2 2M21.3 10.1a9.5 9.5 0 0 1 0 3.8M19.6 17.6a9.5 9.5 0 0 1-2 2M13.9 21.3a9.5 9.5 0 0 1-3.8 0M6.4 19.6a9.5 9.5 0 0 1-2-2M2.7 13.9a9.5 9.5 0 0 1 0-3.8M4.4 6.4a9.5 9.5 0 0 1 2-2" />
+    </Icon>
+  )
+}
+
+interface Entry {
+  title: string
+  href: string
+  description: string
+}
+
+/** A link with a title and up to two lines of description, as the reference's ListItem. */
+function ReferenceListItem(handle: Handle<Entry>) {
+  return () => {
+    let { title, href, description } = handle.props
+    return (
+      <li>
+        <NavigationMenuLink href={href}>
+          <div mix={referenceEntryStyles}>
+            <div mix={referenceTitleStyles}>{title}</div>
+            <div mix={clampStyles}>{description}</div>
+          </div>
+        </NavigationMenuLink>
+      </li>
+    )
+  }
+}
+
+interface Labels {
+  label: string
+  gettingStarted: string
+  guides: Entry[]
+  components: string
+  componentLinks: Entry[]
+  withIcon: string
+  backlog: string
+  toDo: string
+  done: string
+  docs: string
+}
+
+const english: Labels = {
+  label: 'Main',
+  gettingStarted: 'Getting started',
+  guides: [
+    { title: 'Introduction', href: '#introduction', description: 'Re-usable components built with Tailwind CSS.' },
+    {
+      title: 'Installation',
+      href: '#installation',
+      description: 'How to install dependencies and structure your app.',
+    },
+    { title: 'Typography', href: '#typography', description: 'Styles for headings, paragraphs, lists...etc' },
+  ],
+  components: 'Components',
+  componentLinks: [
+    {
+      title: 'Alert Dialog',
+      href: '#alert-dialog',
+      description: 'A modal dialog that interrupts the user with important content and expects a response.',
+    },
+    {
+      title: 'Hover Card',
+      href: '#hover-card',
+      description: 'For sighted users to preview content available behind a link.',
+    },
+    {
+      title: 'Progress',
+      href: '#progress',
+      description:
+        'Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.',
+    },
+    { title: 'Scroll-area', href: '#scroll-area', description: 'Visually or semantically separates content.' },
+    {
+      title: 'Tabs',
+      href: '#tabs',
+      description: 'A set of layered sections of content—known as tab panels—that are displayed one at a time.',
+    },
+    {
+      title: 'Tooltip',
+      href: '#tooltip',
+      description:
+        'A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.',
+    },
+  ],
+  withIcon: 'With Icon',
+  backlog: 'Backlog',
+  toDo: 'To Do',
+  done: 'Done',
+  docs: 'Docs',
+}
+
+const arabic: Labels = {
+  label: 'الرئيسية',
+  gettingStarted: 'البدء',
+  guides: [
+    {
+      title: 'مقدمة',
+      href: '#introduction',
+      description: 'مكونات قابلة لإعادة الاستخدام مبنية باستخدام Tailwind CSS.',
+    },
+    { title: 'التثبيت', href: '#installation', description: 'كيفية تثبيت التبعيات وتنظيم تطبيقك.' },
+    { title: 'الطباعة', href: '#typography', description: 'أنماط للعناوين والفقرات والقوائم...إلخ' },
+  ],
+  components: 'المكونات',
+  componentLinks: [
+    {
+      title: 'حوار التنبيه',
+      href: '#alert-dialog',
+      description: 'حوار نافذة يقطع المستخدم بمحتوى مهم ويتوقع استجابة.',
+    },
+    {
+      title: 'بطاقة التحويم',
+      href: '#hover-card',
+      description: 'للمستخدمين المبصرين لمعاينة المحتوى المتاح خلف الرابط.',
+    },
+    {
+      title: 'التقدم',
+      href: '#progress',
+      description: 'يعرض مؤشرًا يوضح تقدم إتمام المهمة، عادةً يتم عرضه كشريط تقدم.',
+    },
+    { title: 'منطقة التمرير', href: '#scroll-area', description: 'يفصل المحتوى بصريًا أو دلاليًا.' },
+    {
+      title: 'التبويبات',
+      href: '#tabs',
+      description: 'مجموعة من أقسام المحتوى المتعددة الطبقات—المعروفة بألواح التبويب—التي يتم عرضها واحدة في كل مرة.',
+    },
+    {
+      title: 'تلميح',
+      href: '#tooltip',
+      description:
+        'نافذة منبثقة تعرض معلومات متعلقة بعنصر عندما يتلقى العنصر التركيز على لوحة المفاتيح أو عند تحويم الماوس فوقه.',
+    },
+  ],
+  withIcon: 'مع أيقونة',
+  backlog: 'قائمة الانتظار',
+  toDo: 'المهام',
+  done: 'منجز',
+  docs: 'الوثائق',
+}
+
+/** The reference's menu, in the language its labels give. */
+function ReferenceMenu(handle: Handle<{ labels: Labels }>) {
+  return () => {
+    let { labels: t } = handle.props
+    return (
+      <NavigationMenu aria-label={t.label}>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>{t.gettingStarted}</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul mix={referenceListStyles}>
+                {t.guides.map((entry) => (
+                  <ReferenceListItem key={entry.href} {...entry} />
+                ))}
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem mix={wideOnlyStyles}>
+            <NavigationMenuTrigger>{t.components}</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul mix={componentGridStyles}>
+                {t.componentLinks.map((entry) => (
+                  <ReferenceListItem key={entry.href} {...entry} />
+                ))}
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>{t.withIcon}</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul mix={iconListStyles}>
+                <li>
+                  <NavigationMenuLink href="#backlog" mix={iconLinkStyles}>
+                    <CircleAlertIcon />
+                    {t.backlog}
+                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#to-do" mix={iconLinkStyles}>
+                    <CircleDashedIcon />
+                    {t.toDo}
+                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#done" mix={iconLinkStyles}>
+                    <CircleCheckIcon />
+                    {t.done}
+                  </NavigationMenuLink>
+                </li>
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuLink href="#docs" mix={navigationMenuTriggerStyle()}>
+              {t.docs}
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    )
+  }
+}
+
+/**
+ * The reference's demo: buttons that show panels of links, and a link styled
+ * like them. Components shows from 48rem. The pointer resting on a button
+ * opens its panel; once one is open, the next opens at once.
+ */
+export const NavigationMenuDemo = clientEntry(import.meta.url, function NavigationMenuDemo() {
+  return () => <ReferenceMenu labels={english} />
+})
+
+/** Right-to-left text: the buttons run from the right, and panels line up with their button's right edge, its start. */
+export const NavigationMenuRtl = clientEntry(import.meta.url, function NavigationMenuRtl() {
+  return () => (
+    <div dir="rtl" lang="ar">
+      <ReferenceMenu labels={arabic} />
+    </div>
+  )
+})
 
 /**
  * Buttons that show panels of links, and a link styled like them. The pointer

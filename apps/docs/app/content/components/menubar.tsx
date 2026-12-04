@@ -37,7 +37,11 @@ export const page = componentPage({
       others by moving onto their buttons. Render it inside your client entry.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // The reference's demo and examples first, in its order, then RemixCN's own. Basic, the older
+    // lead, stays for the links that name it, #example-basic.
+    module: examples,
+  },
   keyboard: [
     ['Tab', 'Moves into the bar, to one button, and out again.'],
     ['Arrow Left, Arrow Right', 'Move between the buttons, or to the menu beside the open one.'],
