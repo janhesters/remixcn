@@ -1,0 +1,643 @@
+{
+  "url": "https://ui.shadcn.com/view/new-york-v4/sidebar-01",
+  "browser": "Chromium 156.0.8078.4",
+  "capturedAt": "2026-12-03T23:27:54.060Z",
+  "records": [
+    {
+      "window": "phone",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "open": [
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sidebar",
+          "duration": 500,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        }
+      ],
+      "close": [
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sidebar",
+          "duration": 300,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "window": "phone",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "open": [
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sidebar",
+          "duration": 500,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        }
+      ],
+      "close": [
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sidebar",
+          "duration": 300,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "window": "frame-tablet",
+      "width": 718,
+      "height": 817,
+      "theme": "light",
+      "open": [
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sidebar",
+          "duration": 500,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        }
+      ],
+      "close": [
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sidebar",
+          "duration": 300,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "window": "frame-tablet",
+      "width": 718,
+      "height": 817,
+      "theme": "dark",
+      "open": [
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sidebar",
+          "duration": 500,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        }
+      ],
+      "close": [
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sidebar",
+          "duration": 300,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "window": "frame-phone",
+      "width": 340,
+      "height": 673,
+      "theme": "light",
+      "open": [
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sidebar",
+          "duration": 500,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        }
+      ],
+      "close": [
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sidebar",
+          "duration": 300,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "window": "frame-phone",
+      "width": 340,
+      "height": 673,
+      "theme": "dark",
+      "open": [
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "enter",
+          "target": "sidebar",
+          "duration": 500,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        }
+      ],
+      "close": [
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sheet-overlay",
+          "duration": 150,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "ease"
+          ],
+          "animationTimingFunction": "ease",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "0",
+              "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        },
+        {
+          "kind": "CSSAnimation",
+          "name": "exit",
+          "target": "sidebar",
+          "duration": 300,
+          "delay": 0,
+          "effectEasing": "linear",
+          "keyframeEasing": [
+            "cubic-bezier(0.4, 0, 0.2, 1)"
+          ],
+          "animationTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "keyframes": [
+            {
+              "offset": 0,
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "offset": 1,
+              "opacity": "1",
+              "transform": "translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
