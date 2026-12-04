@@ -1,4 +1,5 @@
 import { css } from 'remix/component'
+import type { RemixNode } from 'remix/component'
 import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
@@ -70,5 +71,72 @@ describe('Checkbox on the server', () => {
 
   it('renders disabled boxes disabled', async () => {
     assert.ok(/\sdisabled[\s/>]/.test(inputTag(await renderToString(<Checkbox disabled />))))
+  })
+
+  it('serves a read-only box as a focusable stand-in with its id and state, and its value in a hidden input', async () => {
+    let html = await renderToString(
+      <Checkbox
+        id="paid"
+        name="paid"
+        value="yes"
+        form="invoice"
+        aria-describedby="paid-help"
+        readOnly
+        defaultChecked
+      />,
+    )
+    let standIn = /<button[^>]*>/.exec(html)?.[0] ?? ''
+
+    for (let attribute of [
+      'type="button"',
+      'role="checkbox"',
+      'id="paid"',
+      'aria-describedby="paid-help"',
+      'aria-checked="true"',
+      'aria-readonly="true"',
+      'data-readonly',
+    ]) {
+      assert.ok(standIn.includes(attribute), `${attribute} in ${standIn}`)
+    }
+    assert.ok(!/\s(disabled|tabindex|name)=?/.test(standIn), standIn)
+    assert.ok(!html.includes('type="checkbox"'), html)
+    let hidden = inputTag(html)
+    for (let attribute of ['type="hidden"', 'name="paid"', 'value="yes"', 'form="invoice"']) {
+      assert.ok(hidden.includes(attribute), `${attribute} in ${hidden}`)
+    }
+  })
+
+  it('submits the value a native box would, from value, then defaultValue, then on', async () => {
+    let valueOf = async (node: RemixNode) =>
+      /<input type="hidden"[^>]*value="([^"]*)"/.exec(await renderToString(node))?.[1]
+
+    assert.equal(await valueOf(<Checkbox name="paid" value="yes" defaultValue="no" readOnly checked />), 'yes')
+    assert.equal(await valueOf(<Checkbox name="paid" defaultValue="confirmed" readOnly checked />), 'confirmed')
+    assert.equal(await valueOf(<Checkbox name="paid" readOnly checked />), 'on')
+  })
+
+  it('marks a mixed stand-in as mixed, which a native box can only show once the browser runs', async () => {
+    let html = await renderToString(<Checkbox readOnly indeterminate />)
+
+    assert.match(html, /<button[^>]*aria-checked="mixed"/)
+  })
+
+  it('submits nothing for an unchecked or unnamed read-only box, as for any unchecked box', async () => {
+    for (let html of [
+      await renderToString(<Checkbox name="paid" readOnly />),
+      await renderToString(<Checkbox name="paid" readOnly checked={false} defaultChecked />),
+      await renderToString(<Checkbox readOnly defaultChecked />),
+    ]) {
+      assert.ok(!html.includes('type="hidden"'), html)
+    }
+    assert.ok((await renderToString(<Checkbox name="paid" readOnly checked />)).includes('value="on"'))
+  })
+
+  it('renders a box that is both disabled and read-only as disabled only', async () => {
+    let html = await renderToString(<Checkbox name="paid" readOnly disabled defaultChecked />)
+
+    assert.ok(/\sdisabled[\s/>]/.test(inputTag(html)), html)
+    assert.ok(!inputTag(html).includes('readonly'), html)
+    assert.ok(!html.includes('type="hidden"'), html)
   })
 })

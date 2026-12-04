@@ -1,4 +1,5 @@
 import { css } from 'remix/component'
+import type { RemixNode } from 'remix/component'
 import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
@@ -103,5 +104,115 @@ describe('Radio Group on the server', () => {
     assert.ok(!html.includes('role="list"'), html)
     assert.ok(html.includes('gap: 2rem') && html.includes('accent-color: teal'), html)
     assert.match(html, /<span data-slot="radio-group-indicator"[^>]*aria-hidden="true"/)
+  })
+
+  it('serves a read-only group as focusable radio stand-ins, the selected one the tab stop, and its value in a hidden input', async () => {
+    let html = await renderToString(
+      <RadioGroup name="plan" value="pro" form="billing" readOnly aria-label="Plan">
+        <RadioGroupItem value="free" id="plan-free" />
+        <RadioGroupItem value="pro" id="plan-pro" />
+      </RadioGroup>,
+    )
+    let [free, pro] = [...html.matchAll(/<button[^>]*>/g)].map(([tag]) => tag)
+
+    assert.match(html, /<div[^>]*role="radiogroup"[^>]*aria-readonly="true"/)
+    assert.match(html, /<div[^>]*role="radiogroup"[^>]*data-readonly/)
+    for (let [radio, checked, tabIndex] of [
+      [free, 'false', '-1'],
+      [pro, 'true', '0'],
+    ]) {
+      for (let attribute of ['type="button"', 'role="radio"', `aria-checked="${checked}"`, `tabindex="${tabIndex}"`]) {
+        assert.ok(radio.includes(attribute), `${attribute} in ${radio}`)
+      }
+      assert.ok(!radio.includes('aria-readonly') && !/\sdisabled[\s/>]/.test(radio), radio)
+    }
+    assert.ok(free.includes('id="plan-free"'), free)
+    let [hidden] = inputTags(html)
+    assert.equal(inputTags(html).length, 1, html)
+    for (let attribute of ['type="hidden"', 'name="plan"', 'value="pro"', 'form="billing"']) {
+      assert.ok(hidden.includes(attribute), `${attribute} in ${hidden}`)
+    }
+  })
+
+  it('keeps every stand-in of a read-only group without a selection in the tab order', async () => {
+    let html = await renderToString(
+      <RadioGroup readOnly aria-label="Plan">
+        <RadioGroupItem value="free" />
+        <RadioGroupItem value="pro" />
+      </RadioGroup>,
+    )
+
+    assert.equal([...html.matchAll(/<button[^>]*tabindex="0"/g)].length, 2, html)
+  })
+
+  it('keeps every enabled stand-in in the tab order while no enabled radio holds the selection', async () => {
+    let tabStops = async (node: RemixNode) =>
+      [...(await renderToString(node)).matchAll(/<button[^>]*>/g)].map(([tag]) => tag.match(/tabindex="(-?\d)"/)?.[1])
+
+    let disabled = await tabStops(
+      <RadioGroup defaultValue="legacy" readOnly aria-label="Plan">
+        <div>
+          <RadioGroupItem value="legacy" disabled />
+        </div>
+        <>
+          <RadioGroupItem value="free" />
+          {['pro'].map((plan) => (
+            <RadioGroupItem value={plan} />
+          ))}
+        </>
+      </RadioGroup>,
+    )
+    let missing = await tabStops(
+      <RadioGroup value="retired" readOnly aria-label="Plan">
+        <RadioGroupItem value="free" />
+        <RadioGroupItem value="pro" />
+      </RadioGroup>,
+    )
+    let nested = await tabStops(
+      <RadioGroup defaultValue="pro" readOnly aria-label="Plan">
+        <div>
+          <RadioGroupItem value="free" />
+        </div>
+        {['pro'].map((plan) => (
+          <div>
+            <RadioGroupItem value={plan} />
+          </div>
+        ))}
+      </RadioGroup>,
+    )
+
+    assert.deepEqual(disabled, ['0', '0'])
+    assert.deepEqual(missing, ['0', '0'])
+    assert.deepEqual(nested, ['-1', '0'])
+  })
+
+  it('submits nothing for a read-only group without a selection, and the default for an uncontrolled one', async () => {
+    let empty = await renderToString(
+      <RadioGroup name="plan" readOnly aria-label="Plan">
+        <RadioGroupItem value="free" />
+      </RadioGroup>,
+    )
+    let uncontrolled = await renderToString(
+      <RadioGroup name="plan" defaultValue="free" readOnly aria-label="Plan">
+        <RadioGroupItem value="free" />
+        <RadioGroupItem value="pro" />
+      </RadioGroup>,
+    )
+
+    assert.ok(!empty.includes('type="hidden"'), empty)
+    assert.match(uncontrolled, /<input type="hidden"[^>]*value="free"/)
+  })
+
+  it('renders a group that is both disabled and read-only as disabled only', async () => {
+    let html = await renderToString(
+      <RadioGroup name="plan" defaultValue="free" readOnly disabled aria-label="Plan">
+        <RadioGroupItem value="free" />
+      </RadioGroup>,
+    )
+
+    assert.ok(/\sdisabled[\s/>]/.test(inputTags(html)[0]), html)
+    assert.ok(!/<div[^>]*readonly/.test(html), html)
+    assert.ok(!inputTags(html)[0].includes('readonly'), html)
+    assert.ok(!html.includes('type="hidden"'), html)
   })
 })
