@@ -61,6 +61,25 @@ const keepState = on<HTMLInputElement, 'click'>('click', (event) => event.preven
 // it's unchecked. Once the browser runs the component, it renders the native
 // box in its place and hands it the focus. Outside a client entry the
 // stand-in stays.
+// A required stand-in that would send its unchecked value takes no part in
+// validation, so an empty required field without a name keeps the form from
+// submitting, as the native box would while unchecked. It covers the
+// stand-in unseen, so the browser's message points there, and takes no
+// pointer or Tab stop. It accepts no text, and no key turns it valid the way
+// Space would check a box, so it stays invalid as long as the stand-in shows.
+const missingValueStyles = css({
+  gridArea: '1 / 1',
+  width: 0,
+  height: 0,
+  minWidth: '100%',
+  minHeight: '100%',
+  margin: 0,
+  padding: 0,
+  border: 0,
+  opacity: 0,
+  pointerEvents: 'none',
+})
+
 const standInKeys = new Set(['id', 'class', 'style', 'title', 'lang', 'dir', 'tabIndex'])
 
 function standInProps(props: object) {
@@ -203,6 +222,20 @@ export function Checkbox(handle: Handle<CheckboxProps>) {
             name={props.name}
             value={standInValue}
             form={props.form}
+          />
+        ) : null}
+        {standIn && !checked && props.required && uncheckedValue !== undefined ? (
+          <input
+            type="text"
+            data-slot="checkbox-read-only-required"
+            required
+            maxLength={0}
+            inputMode="none"
+            autocomplete="off"
+            tabIndex={-1}
+            aria-hidden="true"
+            form={props.form}
+            mix={missingValueStyles}
           />
         ) : null}
       </span>

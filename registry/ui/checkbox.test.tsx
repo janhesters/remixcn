@@ -165,4 +165,24 @@ describe('Checkbox on the server', () => {
     assert.ok(!html.includes('type="hidden"'), html)
     assert.ok(!/unchecked/i.test(inputTag(html)), html)
   })
+
+  it('keeps a required, unchecked read-only box with an unchecked value from submitting, through an unnamed required field that takes no text', async () => {
+    let html = await renderToString(
+      <Checkbox name="terms" value="accepted" uncheckedValue="declined" form="signup" required readOnly />,
+    )
+    let required = /<input type="text"[^>]*>/.exec(html)?.[0] ?? ''
+
+    for (let attribute of ['required', 'maxlength="0"', 'tabindex="-1"', 'aria-hidden="true"', 'form="signup"']) {
+      assert.ok(required.includes(attribute), `${attribute} in ${required}`)
+    }
+    assert.ok(!required.includes('name='), required)
+    for (let node of [
+      <Checkbox name="terms" uncheckedValue="declined" required readOnly defaultChecked />,
+      <Checkbox name="terms" required readOnly />,
+      <Checkbox name="terms" uncheckedValue="declined" readOnly />,
+    ]) {
+      let other = await renderToString(node)
+      assert.ok(!other.includes('type="text"'), other)
+    }
+  })
 })

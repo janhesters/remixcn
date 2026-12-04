@@ -563,3 +563,83 @@ export function SubmittedPage(handle: Handle<{ stylesheets: string[]; entries: A
     </html>
   )
 }
+
+/** One form with a required, read-only control and an unchecked value, as the server renders it without a script. */
+function RequiredReadOnlyForm(
+  handle: Handle<{ label: string; checked?: boolean; control: (id: string) => RemixNode }>,
+) {
+  return () => {
+    let { label, checked, control } = handle.props
+    let id = `${label.toLowerCase().replace(/\s+/g, '-')}${checked ? '-on' : '-off'}`
+
+    return (
+      <form method="get" action="/submitted" aria-label={`${label}, ${checked ? 'on' : 'off'}`} mix={formStyles}>
+        <input type="hidden" name="invoice" value="42" />
+        <div mix={styles.row}>
+          {control(id)}
+          <label for={id} mix={styles.label}>
+            {label}
+          </label>
+        </div>
+        <button type="submit" mix={buttonStyles}>
+          Save
+        </button>
+      </form>
+    )
+  }
+}
+
+/** Required read-only controls with an unchecked value, off and on, on a page without a script. */
+export function RequiredReadOnlyPage(handle: Handle<{ stylesheets: string[] }>) {
+  return () => (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Required read-only controls</title>
+        {handle.props.stylesheets.map((href) => (
+          <link key={href} rel="stylesheet" href={href} />
+        ))}
+      </head>
+      <body>
+        <main mix={pageStyles}>
+          <h1 mix={titleStyles}>Required read-only controls</h1>
+          {[false, true].flatMap((checked) => [
+            <RequiredReadOnlyForm
+              key={`paid-${checked}`}
+              label="Paid"
+              checked={checked}
+              control={(id) => (
+                <Checkbox
+                  id={id}
+                  name="paid"
+                  value="yes"
+                  uncheckedValue="no"
+                  required
+                  readOnly
+                  defaultChecked={checked}
+                />
+              )}
+            />,
+            <RequiredReadOnlyForm
+              key={`reminders-${checked}`}
+              label="Send reminders"
+              checked={checked}
+              control={(id) => (
+                <Switch
+                  id={id}
+                  name="reminders"
+                  value="yes"
+                  uncheckedValue="no"
+                  required
+                  readOnly
+                  defaultChecked={checked}
+                />
+              )}
+            />,
+          ])}
+        </main>
+      </body>
+    </html>
+  )
+}

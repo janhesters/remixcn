@@ -2,7 +2,9 @@
 // the way a `remix new` app would: the page through the render middleware,
 // which hydrates their client entries, and the registry source, the examples
 // and theme.css through Remix's asset server. Native forms submit to
-// /submitted, which lists what the server received. Run `bun run controls`.
+// /submitted, which lists what the server received. /required-read-only
+// serves required read-only controls with an unchecked value and no script.
+// Run `bun run controls`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'
 
@@ -11,7 +13,7 @@ import { render } from 'remix/middleware/render'
 import { createRequestListener } from 'remix/node-fetch-server'
 import { createRouter } from 'remix/router'
 
-import { ControlsPage, SubmittedPage } from './page.tsx'
+import { ControlsPage, RequiredReadOnlyPage, SubmittedPage } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const entry = 'test/fixtures/controls/entry.ts'
@@ -38,6 +40,7 @@ export async function createControls() {
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
   )
   router.get('/', (context) => context.render(<ControlsPage stylesheets={stylesheets} script={script} />))
+  router.get('/required-read-only', (context) => context.render(<RequiredReadOnlyPage stylesheets={stylesheets} />))
   router.get('/submitted', (context) => {
     let entries = [...new URL(context.request.url).searchParams]
     return context.render(<SubmittedPage stylesheets={stylesheets} entries={entries} />)
