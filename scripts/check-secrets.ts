@@ -35,7 +35,10 @@ let refused = folders.flatMap((folder) => folder.refused)
 let files =
   directories.length > 0
     ? folders.flatMap((folder) => folder.files)
-    : execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' })
+    : execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
+        encoding: 'utf8',
+        maxBuffer: 256 * 1024 * 1024,
+      })
         .split('\0')
         .filter((file) => file !== '' && existsSync(file))
 
