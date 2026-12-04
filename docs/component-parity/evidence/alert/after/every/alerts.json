@@ -1,0 +1,5580 @@
+{
+ "component": "alert",
+ "inputs": {
+  "capturedAt": "2026-12-03T20:20:30.736Z",
+  "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+  "urls": {
+   "shadcn": "https://ui.shadcn.com/docs/components/base/alert",
+   "remixcn": "http://localhost:4735/docs/components/alert/"
+  },
+  "remixcnBuild": "c122dd5a16b223ac2a4e0ae78c58339fce701795",
+  "reducedMotion": "no-preference",
+  "steps": "Every [data-slot=\"alert\"] of each preview, in document order. Each button inside one is measured, then hovered with the mouse, measured again after 300ms, and left."
+ },
+ "examples": [
+  {
+   "id": "lead",
+   "title": "Lead preview",
+   "combos": {
+    "desktop-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Payment successful Your payment of $29.99 has been processed. A receipt has been sent to your email address.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-info size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: New feature available We've added dark mode support. You can enable it in your account settings.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Payment successful Your payment of $29.99 has been processed. A receipt has been sent to your email address.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: New feature available We've added dark mode support. You can enable it in your account settings.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Payment successful Your payment of $29.99 has been processed. A receipt has been sent to your email address.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-info size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: New feature available We've added dark mode support. You can enable it in your account settings.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Payment successful Your payment of $29.99 has been processed. A receipt has been sent to your email address.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: New feature available We've added dark mode support. You can enable it in your account settings.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "246px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Payment successful Your payment of $29.99 has been processed. A receipt has been sent to your email address.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "246px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-info size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: New feature available We've added dark mode support. You can enable it in your account settings.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "262px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Payment successful Your payment of $29.99 has been processed. A receipt has been sent to your email address.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "262px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: New feature available We've added dark mode support. You can enable it in your account settings.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "246px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Payment successful Your payment of $29.99 has been processed. A receipt has been sent to your email address.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "246px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-info size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: New feature available We've added dark mode support. You can enable it in your account settings.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "262px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Payment successful Your payment of $29.99 has been processed. A receipt has been sent to your email address.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "262px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: New feature available We've added dark mode support. You can enable it in your account settings.",
+        "hovers": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "basic",
+   "title": "Basic",
+   "combos": {
+    "desktop-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Account updated successfully Your profile information has been saved. Changes will be reflected immediately.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Account updated successfully Your profile information has been saved. Changes will be reflected immediately.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Account updated successfully Your profile information has been saved. Changes will be reflected immediately.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Account updated successfully Your profile information has been saved. Changes will be reflected immediately.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "246px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Account updated successfully Your profile information has been saved. Changes will be reflected immediately.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "262px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Account updated successfully Your profile information has been saved. Changes will be reflected immediately.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "246px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Account updated successfully Your profile information has been saved. Changes will be reflected immediately.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "262px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Account updated successfully Your profile information has been saved. Changes will be reflected immediately.",
+        "hovers": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "destructive",
+   "title": "Destructive",
+   "combos": {
+    "desktop-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(231, 0, 11)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(231, 0, 11)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(231, 0, 11)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgba(231, 0, 11, 0.9)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-alert size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Payment failed Your payment could not be processed. Please check your payment method and try again.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(225, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(225, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(225, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(189, 0, 11)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert: Payment failed Your payment could not be processed. Please check your payment method and try again.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgba(255, 100, 103, 0.9)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-alert size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Payment failed Your payment could not be processed. Please check your payment method and try again.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 126, 125)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert: Payment failed Your payment could not be processed. Please check your payment method and try again.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(231, 0, 11)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(231, 0, 11)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(231, 0, 11)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "246px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgba(231, 0, 11, 0.9)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-alert size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Payment failed Your payment could not be processed. Please check your payment method and try again.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(225, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(225, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(225, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "262px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(189, 0, 11)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert: Payment failed Your payment could not be processed. Please check your payment method and try again.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "246px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgba(255, 100, 103, 0.9)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-alert size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Payment failed Your payment could not be processed. Please check your payment method and try again.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 100, 103)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "262px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 126, 125)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert: Payment failed Your payment could not be processed. Please check your payment method and try again.",
+        "hovers": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "action",
+   "title": "Action",
+   "combos": {
+    "desktop-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "60px",
+          "border-radius": "10px",
+          "padding": "8px 72px 8px 10px",
+          "gap": "2px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": null,
+         "title": {
+          "width": "364px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "364px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": {
+          "width": "58px",
+          "height": "24px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         }
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description",
+         "  div data-slot=alert-action",
+         "    button type=button tabindex=0 data-slot=button"
+        ],
+        "accessibility": "- alert:\n  - text: Dark mode is now available Enable it under your profile settings to get started.\n  - button \"Enable\"",
+        "hovers": [
+         {
+          "control": "Enable",
+          "rest": {
+           "color": "rgb(250, 250, 250)",
+           "background-color": "rgb(0, 0, 0)",
+           "border-top": "1px solid rgba(0, 0, 0, 0)",
+           "text-decoration-line": "none",
+           "cursor": "default"
+          },
+          "changed": {
+           "background-color": "rgba(0, 0, 0, 0.8)"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "60px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": null,
+         "title": {
+          "width": "362.625px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "362.625px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": {
+          "width": "55.375px",
+          "height": "24px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         }
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description",
+         "  div data-slot=alert-action",
+         "    button data-slot=button type=button"
+        ],
+        "accessibility": "- text: Dark mode is now available Enable it under your profile settings to get started.\n- button \"Enable\"",
+        "hovers": [
+         {
+          "control": "Enable",
+          "rest": {
+           "color": "rgb(250, 250, 250)",
+           "background-color": "rgb(23, 23, 23)",
+           "border-top": "1px solid rgba(0, 0, 0, 0)",
+           "text-decoration-line": "none",
+           "cursor": "pointer"
+          },
+          "changed": {
+           "background-color": "rgba(22, 22, 22, 0.8)"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "60px",
+          "border-radius": "10px",
+          "padding": "8px 72px 8px 10px",
+          "gap": "2px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": null,
+         "title": {
+          "width": "364px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "364px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": {
+          "width": "58px",
+          "height": "24px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         }
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description",
+         "  div data-slot=alert-action",
+         "    button type=button tabindex=0 data-slot=button"
+        ],
+        "accessibility": "- alert:\n  - text: Dark mode is now available Enable it under your profile settings to get started.\n  - button \"Enable\"",
+        "hovers": [
+         {
+          "control": "Enable",
+          "rest": {
+           "color": "rgb(23, 23, 23)",
+           "background-color": "rgb(229, 229, 229)",
+           "border-top": "1px solid rgba(0, 0, 0, 0)",
+           "text-decoration-line": "none",
+           "cursor": "default"
+          },
+          "changed": {
+           "background-color": "rgba(229, 229, 229, 0.8)"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "60px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": null,
+         "title": {
+          "width": "362.625px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "362.625px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": {
+          "width": "55.375px",
+          "height": "24px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         }
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description",
+         "  div data-slot=alert-action",
+         "    button data-slot=button type=button"
+        ],
+        "accessibility": "- text: Dark mode is now available Enable it under your profile settings to get started.\n- button \"Enable\"",
+        "hovers": [
+         {
+          "control": "Enable",
+          "rest": {
+           "color": "rgb(23, 23, 23)",
+           "background-color": "rgb(229, 229, 229)",
+           "border-top": "1px solid rgba(0, 0, 0, 0)",
+           "text-decoration-line": "none",
+           "cursor": "pointer"
+          },
+          "changed": {
+           "background-color": "rgba(229, 229, 229, 0.8)"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 72px 8px 10px",
+          "gap": "2px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": null,
+         "title": {
+          "width": "208px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "208px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": {
+          "width": "58px",
+          "height": "24px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         }
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description",
+         "  div data-slot=alert-action",
+         "    button type=button tabindex=0 data-slot=button"
+        ],
+        "accessibility": "- alert:\n  - text: Dark mode is now available Enable it under your profile settings to get started.\n  - button \"Enable\"",
+        "hovers": [
+         {
+          "control": "Enable",
+          "rest": {
+           "color": "rgb(250, 250, 250)",
+           "background-color": "rgb(0, 0, 0)",
+           "border-top": "1px solid rgba(0, 0, 0, 0)",
+           "text-decoration-line": "none",
+           "cursor": "default"
+          },
+          "changed": {
+           "background-color": "rgba(0, 0, 0, 0.8)"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "492px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "ltr"
+         },
+         "icon": null,
+         "title": {
+          "width": "0px",
+          "height": "440px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "286px",
+          "height": "440px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": {
+          "width": "55.375px",
+          "height": "24px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         }
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description",
+         "  div data-slot=alert-action",
+         "    button data-slot=button type=button"
+        ],
+        "accessibility": "- text: Dark mode is now available Enable it under your profile settings to get started.\n- button \"Enable\"",
+        "hovers": [
+         {
+          "control": "Enable",
+          "rest": {
+           "color": "rgb(250, 250, 250)",
+           "background-color": "rgb(23, 23, 23)",
+           "border-top": "1px solid rgba(0, 0, 0, 0)",
+           "text-decoration-line": "none",
+           "cursor": "pointer"
+          },
+          "changed": {
+           "background-color": "rgba(22, 22, 22, 0.8)"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 72px 8px 10px",
+          "gap": "2px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": null,
+         "title": {
+          "width": "208px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "208px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": {
+          "width": "58px",
+          "height": "24px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         }
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description",
+         "  div data-slot=alert-action",
+         "    button type=button tabindex=0 data-slot=button"
+        ],
+        "accessibility": "- alert:\n  - text: Dark mode is now available Enable it under your profile settings to get started.\n  - button \"Enable\"",
+        "hovers": [
+         {
+          "control": "Enable",
+          "rest": {
+           "color": "rgb(23, 23, 23)",
+           "background-color": "rgb(229, 229, 229)",
+           "border-top": "1px solid rgba(0, 0, 0, 0)",
+           "text-decoration-line": "none",
+           "cursor": "default"
+          },
+          "changed": {
+           "background-color": "rgba(229, 229, 229, 0.8)"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "492px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "ltr"
+         },
+         "icon": null,
+         "title": {
+          "width": "0px",
+          "height": "440px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "286px",
+          "height": "440px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": {
+          "width": "55.375px",
+          "height": "24px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         }
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description",
+         "  div data-slot=alert-action",
+         "    button data-slot=button type=button"
+        ],
+        "accessibility": "- text: Dark mode is now available Enable it under your profile settings to get started.\n- button \"Enable\"",
+        "hovers": [
+         {
+          "control": "Enable",
+          "rest": {
+           "color": "rgb(23, 23, 23)",
+           "background-color": "rgb(229, 229, 229)",
+           "border-top": "1px solid rgba(0, 0, 0, 0)",
+           "text-decoration-line": "none",
+           "cursor": "pointer"
+          },
+          "changed": {
+           "background-color": "rgba(229, 229, 229, 0.8)"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "custom-colors",
+   "title": "Custom Colors",
+   "combos": {
+    "desktop-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgb(255, 251, 235)",
+          "border-top": "1px solid rgb(254, 230, 133)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-triangle-alert size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Your subscription will expire in 3 days. Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgb(255, 251, 235)",
+          "border-top": "1px solid rgb(254, 230, 133)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Your subscription will expire in 3 days. Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgb(70, 25, 1)",
+          "border-top": "1px solid rgb(123, 51, 6)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-triangle-alert size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Your subscription will expire in 3 days. Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgb(70, 25, 1)",
+          "border-top": "1px solid rgb(123, 51, 6)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Your subscription will expire in 3 days. Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "120px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgb(255, 251, 235)",
+          "border-top": "1px solid rgb(254, 230, 133)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "246px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "246px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-triangle-alert size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Your subscription will expire in 3 days. Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgb(255, 251, 235)",
+          "border-top": "1px solid rgb(254, 230, 133)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(123, 51, 6)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "262px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Your subscription will expire in 3 days. Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "120px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgb(70, 25, 1)",
+          "border-top": "1px solid rgb(123, 51, 6)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "246px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "246px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Geist, \"Geist Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-triangle-alert size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: Your subscription will expire in 3 days. Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "100px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgb(70, 25, 1)",
+          "border-top": "1px solid rgb(123, 51, 6)",
+          "direction": "ltr"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(255, 251, 235)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "description": {
+          "width": "262px",
+          "height": "60px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "left",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "ltr"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: Your subscription will expire in 3 days. Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.",
+        "hovers": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "rtl",
+   "title": "RTL",
+   "combos": {
+    "desktop-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: تم الدفع بنجاح تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "60px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-info size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: ميزة جديدة متاحة لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: تم الدفع بنجاح تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "60px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: ميزة جديدة متاحة لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "desktop-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: تم الدفع بنجاح تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "60px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-info size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: ميزة جديدة متاحة لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "402px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: تم الدفع بنجاح تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "448px",
+          "height": "60px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "402px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: ميزة جديدة متاحة لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "mobile-light": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "246px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: تم الدفع بنجاح تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(0, 0, 0)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "246px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(115, 115, 115)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-info size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: ميزة جديدة متاحة لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "262px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: تم الدفع بنجاح تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgb(255, 255, 255)",
+          "border-top": "1px solid rgb(229, 229, 229)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(10, 10, 10)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "262px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(110, 111, 111)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: ميزة جديدة متاحة لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.",
+        "hovers": []
+       }
+      ]
+     }
+    },
+    "mobile-dark": {
+     "shadcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "246px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-circle-check size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: تم الدفع بنجاح تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": "alert",
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "292px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px 8px",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "246px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "246px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert role=alert",
+         "  svg icon=lucide-info size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- alert:\n  - img\n  - text: ميزة جديدة متاحة لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.",
+        "hovers": []
+       }
+      ]
+     },
+     "remixcn": {
+      "found": true,
+      "alerts": [
+       {
+        "index": 0,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "262px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: تم الدفع بنجاح تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.",
+        "hovers": []
+       },
+       {
+        "index": 1,
+        "role": null,
+        "live": null,
+        "styles": {
+         "root": {
+          "width": "308px",
+          "height": "80px",
+          "border-radius": "10px",
+          "padding": "8px 10px",
+          "gap": "2px normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgb(23, 23, 23)",
+          "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+          "direction": "rtl"
+         },
+         "icon": {
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "title": {
+          "width": "262px",
+          "height": "20px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(250, 250, 250)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "description": {
+          "width": "262px",
+          "height": "40px",
+          "border-radius": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "text-align": "right",
+          "color": "rgb(161, 161, 161)",
+          "background-color": "rgba(0, 0, 0, 0)",
+          "border-top": "none",
+          "direction": "rtl"
+         },
+         "action": null
+        },
+        "structure": [
+         "div data-slot=alert",
+         "  svg aria-hidden=true icon=drawn size=16×16",
+         "  div data-slot=alert-title",
+         "  div data-slot=alert-description"
+        ],
+        "accessibility": "- text: ميزة جديدة متاحة لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.",
+        "hovers": []
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}
