@@ -1,0 +1,132 @@
+{
+  "inputs": {
+    "capturedAt": "2026-12-04T00:53:40.184Z",
+    "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+    "viewport": "1280×800, light, device scale 1, in a fresh context per site",
+    "origins": {
+      "shadcn": "https://ui.shadcn.com",
+      "remixcn": "http://localhost:4452"
+    },
+    "remixcnBuild": "33bfba3a"
+  },
+  "shadcn": {
+    "preview": {
+      "dir": null,
+      "computedDirection": "rtl",
+      "lang": null,
+      "triggers": [
+        "يسار",
+        "أعلى",
+        "أسفل",
+        "يمين",
+        "بداية السطر",
+        "نهاية السطر"
+      ]
+    },
+    "controlsOutsidePreview": [
+      {
+        "tag": "button",
+        "role": "combobox",
+        "slot": "select-trigger",
+        "name": "Arabic (العربية)▼"
+      },
+      {
+        "tag": "input",
+        "role": null,
+        "slot": null,
+        "name": ""
+      },
+      {
+        "tag": "button",
+        "role": null,
+        "slot": "popover-trigger",
+        "name": "Toggle"
+      },
+      {
+        "tag": "pre",
+        "role": null,
+        "slot": null,
+        "name": "\"use client\" import {"
+      },
+      {
+        "tag": "button",
+        "role": null,
+        "slot": "button",
+        "name": "View Code"
+      }
+    ],
+    "tabOrder": [
+      "frame: button[data-slot=select-trigger] Arabic (العربية)▼",
+      "frame: button[data-slot=popover-trigger] Toggle",
+      "preview: button[data-slot=tooltip-trigger] يسار",
+      "preview: button[data-slot=tooltip-trigger] أعلى",
+      "preview: button[data-slot=tooltip-trigger] أسفل",
+      "preview: button[data-slot=tooltip-trigger] يمين",
+      "preview: button[data-slot=tooltip-trigger] بداية السطر",
+      "preview: button[data-slot=tooltip-trigger] نهاية السطر",
+      "frame: pre[data-slot=null] \"use client\" import {",
+      "frame: button[data-slot=button] View Code"
+    ],
+    "note": {
+      "name": "Toggle",
+      "text": [
+        "I used AI to translate the text for demonstration purposes. It's not perfect and may contain errors.لقد استخدمت الذكاء الاصطناعي لترجمة النص للأغراض التجريبية فقط. قد لا تكون الترجمة دقيقة وقد تحتوي على أخطاء.השתמשתי בבינה מלאכותית כדי לתרגם את הטקסט למטרות הדגמה. זה לא מושלם ויכול להכיל שגיאות."
+      ]
+    },
+    "language": {
+      "chosen": "Arabic (العربية)▼",
+      "options": [
+        "English",
+        "Arabic (العربية)",
+        "Hebrew (עברית)"
+      ],
+      "english": {
+        "dir": null,
+        "computedDirection": "ltr",
+        "lang": null,
+        "triggers": [
+          "Left",
+          "Top",
+          "Bottom",
+          "Right",
+          "Inline Start",
+          "Inline End"
+        ]
+      }
+    }
+  },
+  "remixcn": {
+    "preview": {
+      "dir": "rtl",
+      "computedDirection": "rtl",
+      "lang": "ar",
+      "triggers": [
+        "يسار",
+        "أعلى",
+        "أسفل",
+        "يمين",
+        "بداية السطر",
+        "نهاية السطر"
+      ]
+    },
+    "controlsOutsidePreview": [
+      {
+        "tag": "summary",
+        "role": null,
+        "slot": null,
+        "name": "/** In right-to-left text, inline start is on the right and "
+      }
+    ],
+    "tabOrder": [
+      "preview: button[data-slot=tooltip-trigger] يسار",
+      "preview: button[data-slot=tooltip-trigger] أعلى",
+      "preview: button[data-slot=tooltip-trigger] أسفل",
+      "preview: button[data-slot=tooltip-trigger] يمين",
+      "preview: button[data-slot=tooltip-trigger] بداية السطر",
+      "preview: button[data-slot=tooltip-trigger] نهاية السطر",
+      "frame: summary[data-slot=null] /** In right-to-left text, inline start "
+    ],
+    "note": null,
+    "language": null
+  }
+}
