@@ -62,7 +62,7 @@ Focus stays on the trigger, a select-only combobox, and `aria-activedescendant` 
 | Escape | | Closes without choosing |
 | Tab, Shift+Tab | Move on | Close without choosing and move on. A modal list keeps the page inert, so the select moves focus to the next or previous stop itself |
 
-Disabled items and the items of a disabled group are skipped. In a multiple select, Enter, Space and a click toggle the highlighted item and the list stays open.
+Disabled items and the items of a disabled group are skipped. In a multiple select, Enter, Space and a click toggle the highlighted item and the list stays open. A press on the trigger opens with the chosen item highlighted. With nothing chosen, a list that opens over the trigger highlights its first item, as Base UI's does, and one beside it highlights none (#249).
 
 ## API
 
@@ -183,8 +183,9 @@ A line between groups, hidden from assistive technology. The scroll buttons show
 | `w-(--anchor-width)` and items without wrapping | At least the trigger's width, as wide as the longest item, within the viewport | Long items wrap instead of being cut off |
 | The trigger's value on one line, cut off | One line while it fits | It wraps once the trigger has no more room, so 320px with text at 200% shows all of it |
 | Fade and zoom in and out | A fade in beside the trigger | A transform would move the box the positioning measures; it closes at once, and over the trigger it shows at once, as in shadcn |
-| Examples: Basic, Sides, With Icons, With Groups, Large List, Multiple, Sizes, Plan, With Button, Item Aligned, With Field, Invalid, Inline, Disabled, In Dialog | `SelectBasic`, `SelectSides`, `SelectWithIcons`, `SelectWithGroups`, `SelectLargeList`, `SelectMultiple`, `SelectSizes`, `SelectPlan`, `SelectWithButton`, `SelectItemAligned`, `SelectWithField`, `SelectInvalid`, `SelectInline`, `SelectDisabled`, `SelectInDialog` | Icons drawn for RemixCN; the Plan example uses string values |
-| — | `SelectControlled`, `SelectForm`, `SelectRtl` | A value you control, a required select in a form that works without JavaScript, and right-to-left text |
+| Docs: Basic, Align Item With Trigger, Groups, Scrollable, Disabled, Invalid, RTL | `SelectBasic`, `SelectItemAligned`, `SelectWithGroups`, `SelectLargeList`, `SelectDisabled`, `SelectInvalid`, `SelectRtl` | In the docs' order, with their data and widths (#249). The switch of Align Item With Trigger is RemixCN's Switch |
+| Examples: Sides, With Icons, Multiple, Sizes, Plan, With Button, With Field, Inline, In Dialog | `SelectSides`, `SelectWithIcons`, `SelectMultiple`, `SelectSizes`, `SelectPlan`, `SelectWithButton`, `SelectWithField`, `SelectInline`, `SelectInDialog` | From shadcn's example file, after the docs' examples. Icons drawn for RemixCN; the Plan example uses string values |
+| — | `SelectControlled`, `SelectForm` | A value you control, and a required select in a form that works without JavaScript |
 
 ## Accessibility checks
 

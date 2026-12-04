@@ -237,10 +237,10 @@ CommandDialog, optional
 | `useCommandState(selector)` | `getCommandContext(handle, part)` | Read during render; parts render again on every change |
 | `asChild` on cmdk's parts | Not ported | Pass your mixins with `mix` |
 | `cn-command-*` classes in `style-vega.css` | One `css()` rule per part with the same measures | Tailwind classes become theme tokens. `ml-auto` becomes `margin-inline-start: auto`, so shortcuts and checks sit at the end in right-to-left text |
-| Example file: Inline | `CommandInline` | In a Card, with keywords, and a status that says what you picked |
-| Example file: Basic, With Shortcuts, With Groups, Many Groups & Items | `CommandBasic`, `CommandWithShortcuts`, `CommandWithGroups`, `CommandManyItems` | Each item closes the dialog and says what you picked |
+| Docs: lead | `CommandInline` | Bordered and as wide as the preview allows, with Calculator disabled, as the docs' demo (#249); keywords, and a status for screen readers that says what you picked |
+| Docs: Basic, Shortcuts, Groups, Scrollable | `CommandBasic`, `CommandWithShortcuts`, `CommandWithGroups`, `CommandManyItems` | The docs' items and icons, drawn for RemixCN. A pick leaves the dialog open, as the docs' does, and Escape closes it. The status that says what ran sits in the dialog, since a modal dialog hides the rest of the page from assistive technology (#249) |
 | Docs: Dialog with ⌘J | `CommandWithKeyboardShortcut` | The example listens for Ctrl+J or ⌘J itself, leaves keys the palette used alone, and stops listening when it leaves the page |
-| Docs: RTL | `CommandRtl` | Arabic labels in a right-to-left Command |
+| Docs: RTL | `CommandRtl` | Arabic labels in a right-to-left Command, with the docs' disabled item and Settings shortcut |
 | — | `CommandYourFilter`, `CommandChecked` | `shouldFilter={false}` with invented customers, and checked and disabled items |
 
 ### Where it looks different from shadcn

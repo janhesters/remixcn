@@ -80,11 +80,11 @@ const shots: Shot[] = [
     name: 'groups-keyboard-dark',
     width: desktop,
     colorScheme: 'dark',
-    example: 'Groups and separators',
+    example: 'Groups',
     async prepare(page) {
-      await input(page, 'Groups and separators').focus()
+      await input(page, 'Groups').focus()
       await page.keyboard.press('ArrowDown')
-      await waitOpen(page, 'Groups and separators')
+      await waitOpen(page, 'Groups')
       for (let step = 0; step < 7; step++) await page.keyboard.press('ArrowDown')
     },
   },
@@ -191,8 +191,8 @@ const shots: Shot[] = [
     colorScheme: 'dark',
     section: 'direction',
     async prepare(page) {
-      await input(page, 'الفواكه', 1).click()
-      await waitOpen(page, 'الفواكه')
+      await input(page, 'الفئات').click()
+      await waitOpen(page, 'الفئات')
       await page.keyboard.press('ArrowDown')
     },
   },

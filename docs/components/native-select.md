@@ -59,7 +59,8 @@ An `<optgroup>` with a `label`.
 | `focus-visible:ring`, `aria-invalid:border-destructive` | The theme's outline, `invalidState` | |
 | `NativeSelectOption`, `NativeSelectOptGroup` with `bg-[Canvas] text-[CanvasText]` | Same | Options also read the select's value |
 | React's `value` and `defaultValue` on `<select>` | `value` and `defaultValue` written on the options | Works in server HTML |
-| Docs: Basic, With Groups, Sizes, With Field, Disabled, Invalid | `NativeSelectBasic`, `NativeSelectWithGroups`, `NativeSelectSizes`, `NativeSelectWithField`, `NativeSelectDisabled`, `NativeSelectInvalid` | |
+| Docs: Basic, Groups, Disabled, Invalid, RTL | `NativeSelectBasic`, `NativeSelectWithGroups`, `NativeSelectDisabled`, `NativeSelectInvalid`, `NativeSelectRtl` | In the docs' order, with their data (#249); the RTL example shows its Arabic text only |
+| Examples: Sizes, With Field | `NativeSelectSizes`, `NativeSelectWithField` | From shadcn's example file |
 | — | `NativeSelectControlled` | A controlled value that the text follows |
 
 ## Accessibility checks
