@@ -197,11 +197,14 @@ describe('the component parity checklist', () => {
 
   it('accepts a change to one batch file alone and prints the progress it makes', () => {
     withCopy((copy) => {
+      let start = readChecklist(copy)
+      let target = start.files[0].data.rows[0]
+      let batch = start.inventory.components.find((entry) => entry.name === target.name)!.batch
+      editRows(copy, batch, (rows) =>
+        rows.map((candidate) => (candidate.name === target.name ? row(candidate.name) : candidate)),
+      )
       let before = readChecklist(copy)
-      let target = before.files
-        .flatMap(({ data }) => data.rows)
-        .find((candidate) => candidate.result === 'not-started')!
-      let batch = before.inventory.components.find((entry) => entry.name === target.name)!.batch
+      assert.deepEqual(checkChecklist(before.inventory, before.files, before.exists), [])
       let totals = countResults(before.files.flatMap(({ data }) => data.rows))
       editRows(copy, batch, (rows) =>
         rows.map((candidate) =>

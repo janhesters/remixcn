@@ -4,27 +4,68 @@
   "rows": [
     {
       "name": "combobox",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "The docs' lead and eleven examples now come first in their order, with their data, widths and separators. The lists open on the item Base UI highlights, Popup keeps Select country as its value, and Popup's trigger, list width and place, the chevron, the clear icon, the chips and the input's padding match. The 36px group, its shadow and the chips box's spacing are Vega's measures that R-1228 keeps, which #410 checks.",
+      "evidence": [
+        "combobox.md",
+        "evidence/combobox/summary.md",
+        "evidence/combobox/capture.json",
+        "evidence/combobox/interactions.json",
+        "evidence/combobox/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/232",
+        "https://github.com/janhesters/remixcn/issues/253"
+      ]
     },
     {
       "name": "command",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "The lead and RTL are now the docs' bordered 24rem menu with Calculator disabled, so the keys skip it as the reference's do, and the dialog examples use the docs' items and stay open after a pick. With #232's look, the corners, the 384px dialog and the 32px opener match. The docs preview's width at 390 and the lead's height while filtering come from the site's preview, which #410 checks.",
+      "evidence": [
+        "command.md",
+        "evidence/command/summary.md",
+        "evidence/command/capture.json",
+        "evidence/command/interactions.json",
+        "evidence/command/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/232"
+      ]
     },
     {
       "name": "select",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "The docs' seven examples now come first in their order, with their data and widths, so no choice moves a trigger. A pointer opens each list on the item Base UI highlights, so the keys land on the same items, and the lists scroll, close and return focus as the reference's do. The 36px trigger, its shadow and the 32px items are Vega's measures that R-1228 keeps, which #410 checks.",
+      "evidence": [
+        "select.md",
+        "evidence/select/summary.md",
+        "evidence/select/capture.json",
+        "evidence/select/interactions.json",
+        "evidence/select/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/232"
+      ]
     },
     {
       "name": "native-select",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "The docs' five examples now come first with their options, including the RTL example RemixCN lacked, the widths match within 5px, and the arrow keys pick the same values on the closed select. The 36px height and the shadow are Vega's measures that R-1228 keeps, which #410 checks.",
+      "evidence": [
+        "native-select.md",
+        "evidence/native-select/summary.md",
+        "evidence/native-select/capture.json",
+        "evidence/native-select/interactions.json",
+        "evidence/native-select/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/232"
+      ]
     }
   ]
 }
