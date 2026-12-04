@@ -25,10 +25,12 @@ import * as assert from 'remix/assert'
 import { createAssetServer } from 'remix/assets'
 import { after, before, describe, it } from 'remix/test'
 
+import { agentPromptCommands } from '../apps/docs/app/agent-prompt.ts'
 import { discoveryCommands, overwriteCommands, quickStart } from '../apps/docs/app/content/cli.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
 import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
 import { snippets as typesetGuide } from '../apps/docs/app/content/typeset.tsx'
+import { repository } from '../apps/docs/app/site.ts'
 import { skill, skillCommands } from '../apps/docs/app/skill.ts'
 import { packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
@@ -50,6 +52,7 @@ import {
   servedUrl,
   serveScript,
   shadcnConfig,
+  sourceExecutable,
   sourceFiles,
   typecheckCommand,
 } from '../apps/docs/app/registry-example.ts'
@@ -1236,6 +1239,78 @@ describe('the packed remixcn executable', () => {
             tools.map((tool) => tool.name),
             mcpTools.map((tool) => tool.name),
             mode,
+          )
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
+    "runs the home page's prompt for your agent in clean Remix 3 apps, with npx and from a clone: sets each up once, adds Button and serves the MCP tools",
+    { timeout: 240_000 },
+    async () => {
+      let out = join(scratch, 'agent-prompt-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      // The prompt runs remixcn with npx, or from a clone with the same arguments and --cwd, since it isn't on npm yet.
+      let fromClone = agentPromptCommands.fromSource.split(' ').slice(0, 2).join(' ')
+      assert.equal(fromClone, `node /path/to/remixcn/${sourceExecutable}`)
+      assert.equal(agentPromptCommands.clone, `git clone ${repository}.git`)
+      assert.deepEqual(argumentsOf(agentPromptCommands.fromSource, fromClone), [
+        ...argumentsOf(agentPromptCommands.init, 'npx remixcn'),
+        '--cwd',
+        '/path/to/app',
+      ])
+      try {
+        for (let [name, executable] of [
+          ['npx', bin],
+          ['clone', join(root, sourceExecutable)],
+        ] as const) {
+          let app = createApp(`agent-prompt-${name}`, {}, workspace.url)
+          let run = (command: string) =>
+            runNode([executable, ...argumentsOf(command, 'npx remixcn'), '--cwd', app], app)
+
+          // The fixture's components.json only points @remixcn at the local registry, as a mirror would: init sets the rest up.
+          let config = () => JSON.parse(readFileSync(join(app, 'components.json'), 'utf8'))
+          assert.equal(config().version, undefined)
+          for (let command of [
+            agentPromptCommands.init,
+            `${agentPromptCommands.add} --dry-run`,
+            agentPromptCommands.add,
+          ]) {
+            let result = await run(command)
+            assert.equal(result.status, 0, `${name}: ${command}\n${result.stdout}${result.stderr}`)
+          }
+          assert.equal(config().version, 1)
+          assert.equal(config().css, themePath)
+          assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, {
+            remix: '3.3.0',
+          })
+          assert.ok(existsSync(join(app, themePath)), themePath)
+
+          mkdirSync(join(app, 'app/actions'), { recursive: true })
+          writeFileSync(
+            join(app, 'app/actions/render.tsx'),
+            "import { renderToString } from 'remix/component/server'\n\nimport { Button } from '../ui/public/components/ui/button.tsx'\n\nprocess.stdout.write(await renderToString(<Button>Save</Button>))\n",
+          )
+          typecheck(app)
+          let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
+          assert.equal(rendered.status, 0, rendered.stderr)
+          assert.match(rendered.stdout, /<button[^>]*>Save<\/button>/)
+
+          let answers = await mcpSession(
+            [executable, ...argumentsOf(agentPromptCommands.mcp, 'npx -y remixcn')],
+            app,
+            mcpSessions.legacy,
+          )
+          let tools = answers.find((answer) => answer.id === 2)!.result.tools as Array<{ name: string }>
+          assert.deepEqual(
+            tools.map((tool) => tool.name),
+            mcpTools.map((tool) => tool.name),
+            name,
           )
         }
       } finally {

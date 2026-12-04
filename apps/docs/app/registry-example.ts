@@ -12,6 +12,7 @@ import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import { supportedRemix } from '../../../packages/cli/src/project.ts'
 import { allowsJsx, findCssImports, findScriptImports } from '../../../packages/cli/src/source.ts'
 import { componentsJson, packageImports, shadcnComponentsJson } from './install.ts'
+import { repository } from './site.ts'
 
 const fixture = new URL('../../../test/fixtures/registries/installable/', import.meta.url)
 const read = (path: string) => readFileSync(new URL(path, fixture), 'utf8')
@@ -93,13 +94,19 @@ createServer(async (request, response) => {
 }).listen(port, '127.0.0.1', () => console.log(\`Serving http://127.0.0.1:\${port}/r/\`))
 `
 
+/** The repository a reader clones to run remixcn from source. */
+export const cloneUrl = `${repository}.git`
+
+/** The executable's source file, from the clone's root. */
+export const sourceExecutable = 'packages/cli/src/bin.ts'
+
 /**
  * remixcn isn't on npm yet, so readers run it from a clone of the
  * repository. The executable uses only Node's built-ins, so the clone needs
  * no install, and Node runs its TypeScript as it is.
  */
-export const cliSetup = `git clone https://github.com/janhesters/remixcn.git
-export REMIXCN="$PWD/remixcn/packages/cli/src/bin.ts"`
+export const cliSetup = `git clone ${cloneUrl}
+export REMIXCN="$PWD/remixcn/${sourceExecutable}"`
 
 /** How every walkthrough command starts remixcn. */
 export const remixcnCommand = 'node "$REMIXCN"'

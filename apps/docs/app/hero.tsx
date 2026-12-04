@@ -3,7 +3,7 @@
 // names the files): an announcement of a shipped feature, the heading, a
 // short introduction and the ways in, centered across the whole width.
 import { css } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 
 import { Icon } from '../../../registry/lib/icons.tsx'
 import { badgeVariants } from '../../../registry/ui/badge.tsx'
@@ -92,12 +92,14 @@ export interface HeroProps {
   primary: HeroAction
   /** The other way in, a secondary button. */
   secondary: HeroAction
+  /** What follows the two ways in on this page alone, such as the home page's Copy prompt for your agent. */
+  children?: RemixNode
 }
 
 /** A page's opening: the announcement, its heading, its introduction and two ways in. */
 export function Hero(handle: Handle<HeroProps>) {
   return () => {
-    let { id, title, summary, primary, secondary } = handle.props
+    let { id, title, summary, primary, secondary, children } = handle.props
 
     return (
       <section aria-labelledby={id} data-docs-hero="" mix={styles.hero}>
@@ -120,6 +122,7 @@ export function Hero(handle: Handle<HeroProps>) {
             {secondary.title}
           </a>
         </div>
+        {children}
       </section>
     )
   }

@@ -2,10 +2,14 @@
 // shadcn; SOURCES.md names the files): an announcement of a shipped feature,
 // the approved phrase as its heading (C-976), a short introduction, the two
 // ways in, Get Started and View Components (C-979), and the examples gallery
-// across the whole width. It has no docs sidebar; the shared header and the
-// footer with the credits frame it as every page.
+// across the whole width. Below the two ways in, Copy prompt for your agent
+// copies a prompt that sets RemixCN up through a coding assistant (#433). It
+// has no docs sidebar; the shared header and the footer with the credits
+// frame it as every page.
+import { agentPrompt } from '../agent-prompt.ts'
 import { Hero } from '../hero.tsx'
 import type { DocsPage } from '../page.ts'
+import { CopyPrompt } from '../public/copy-prompt.tsx'
 import { Showcase } from '../public/showcase.tsx'
 import { href, seoPhrase } from '../site.ts'
 
@@ -31,7 +35,9 @@ export const page: DocsPage = {
         summary={summary}
         primary={{ title: 'Get Started', href: href('docs/installation/') }}
         secondary={{ title: 'View Components', href: href('docs/components/') }}
-      />
+      >
+        <CopyPrompt prompt={agentPrompt} />
+      </Hero>
       <Showcase home={href()} />
     </>
   ),

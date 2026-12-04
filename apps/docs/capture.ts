@@ -2,7 +2,7 @@
 // whole on a wide and a narrow screen in both themes and with its gallery's
 // four columns, the gallery's alert dialog and quick actions open, the cards'
 // results after their actions, a card that holds focus above the fade, the home page without JavaScript and at
-// 320px with text at 200%, then the Button page on a wide and a narrow screen in both themes,
+// 320px with text at 200%, its Copy prompt for your agent after a copy and a refused one, then the Button page on a wide and a narrow screen in both themes,
 // the Accordion lead with an item open in both themes and widths, a theme the
 // reader picked, the search open, with article results in both
 // themes and on a narrow screen through /, an example after a
@@ -205,6 +205,15 @@ function copyPage(status: string) {
   return async (page: Page) => {
     await page.getByRole('button', { name: 'Copy Page' }).click()
     await page.locator('[data-docs-copy-page-status]').filter({ hasText: status }).waitFor()
+  }
+}
+
+/** Focuses the home page's Copy prompt for your agent, presses it from the keyboard and waits for its status. */
+function copyPrompt(status: string) {
+  return async (page: Page) => {
+    await page.getByRole('button', { name: 'Copy prompt for your agent' }).focus()
+    await page.keyboard.press('Enter')
+    await page.locator('[data-docs-copy-prompt-status]').filter({ hasText: status }).waitFor()
   }
 }
 
@@ -560,6 +569,28 @@ const shots: Shot[] = [
     prepare: showShowcase,
   },
   { name: 'home-320-text-200-light', path: href(), width: 320, height: 640, colorScheme: 'light', fontSize: '32px' },
+  {
+    name: 'home-copy-prompt-copied-desktop-light',
+    path: href(),
+    width: desktop,
+    colorScheme: 'light',
+    prepare: copyPrompt('Copied the prompt for your agent'),
+  },
+  {
+    name: 'home-copy-prompt-copied-narrow-dark',
+    path: href(),
+    width: narrow,
+    colorScheme: 'dark',
+    prepare: copyPrompt('Copied the prompt for your agent'),
+  },
+  {
+    name: 'home-copy-prompt-refused-desktop-dark',
+    path: href(),
+    width: desktop,
+    colorScheme: 'dark',
+    refuseCopy: true,
+    prepare: copyPrompt("Couldn't copy the prompt"),
+  },
   { name: 'button-desktop-light', path: button, width: desktop, colorScheme: 'light' },
   { name: 'button-desktop-dark', path: button, width: desktop, colorScheme: 'dark' },
   { name: 'button-narrow-light', path: button, width: narrow, colorScheme: 'light' },
