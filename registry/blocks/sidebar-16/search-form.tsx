@@ -37,7 +37,7 @@ export function SearchForm(handle: Handle<Props<'form'>>) {
         <Label for="site-search" mix={styles.label}>
           Search
         </Label>
-        <SidebarInput id="site-search" type="search" name="q" placeholder="Type to search..." mix={styles.input} />
+        <SidebarInput id="site-search" name="q" placeholder="Type to search..." mix={styles.input} />
         <SearchIcon />
       </div>
     </form>

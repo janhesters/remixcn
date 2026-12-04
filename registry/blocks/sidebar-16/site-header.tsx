@@ -4,6 +4,7 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { css } from 'remix/component'
 
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -15,6 +16,7 @@ import {
 import { Separator } from '#remixcn/ui/separator.tsx'
 import { SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
 
+import { PanelLeftIcon } from '#remixcn/components/blocks/sidebar-16/icons.tsx'
 import { SearchForm } from '#remixcn/components/blocks/sidebar-16/search-form.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -42,6 +44,7 @@ const styles = {
   separator: css({ alignSelf: 'center', height: space(4), marginInlineEnd: space(2) }),
   breadcrumb: css({ display: 'none', [small]: { display: 'block' } }),
   search: css({ width: '100%', [small]: { width: 'auto', marginInlineStart: 'auto' } }),
+  hidden: css(visuallyHidden),
 }
 
 /** The site's header across the top: the sidebar's toggle, where you are, and a search. */
@@ -49,7 +52,11 @@ export function SiteHeader() {
   return () => (
     <header mix={styles.header}>
       <div mix={styles.bar}>
-        <SidebarTrigger />
+        {/* The block's own Lucide PanelLeft, as its header button draws it, with the trigger's name. */}
+        <SidebarTrigger size="icon">
+          <PanelLeftIcon />
+          <span mix={styles.hidden}>Toggle Sidebar</span>
+        </SidebarTrigger>
         <Separator orientation="vertical" decorative mix={styles.separator} />
         <Breadcrumb mix={styles.breadcrumb}>
           <BreadcrumbList>
