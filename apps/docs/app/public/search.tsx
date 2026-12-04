@@ -114,15 +114,17 @@ function belongsToPage(event: KeyboardEvent) {
   return !dialog || dialog.matches('[data-docs-menu]')
 }
 
-/** Ctrl+K or ⌘K, which opens and closes the search, or `/`, which opens it. */
-export function shortcutOf(event: KeyboardEvent) {
+/**
+ * Whether a key press is Ctrl+K or ⌘K, which opens and closes the search. A
+ * character key alone, such as `/`, opens nothing, since speech input can
+ * type it while someone reads (WCAG 2.1.4).
+ */
+export function isSearchShortcut(event: KeyboardEvent) {
   // keyCode 229 marks a key an input method composes, where Safari leaves isComposing false.
-  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.altKey) return undefined
-  if (event.metaKey || event.ctrlKey) {
-    return !event.shiftKey && event.key.toLowerCase() === 'k' ? 'toggle' : undefined
+  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.altKey || event.shiftKey) {
+    return false
   }
-  // Some keyboards type a slash with Shift.
-  return event.key === '/' ? 'open' : undefined
+  return (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k'
 }
 
 function isApple() {
@@ -146,8 +148,8 @@ function MarkedText(handle: Handle<Marked>) {
 type IndexState = 'idle' | 'loading' | 'ready' | 'failed'
 
 /**
- * A button that opens the search, and Ctrl+K, ⌘K or `/` anywhere but in a
- * text field, a dialog or an example. It lists the pages whose title matches
+ * A button that opens the search, and Ctrl+K or ⌘K anywhere but in a text
+ * field, a dialog or an example. It lists the pages whose title matches
  * by group, the best match first, then the sections whose heading or text
  * matches, each with its match marked. Choosing one closes the search and
  * opens it.
@@ -222,10 +224,9 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
     document.addEventListener(
       'keydown',
       (event) => {
-        let shortcut = shortcutOf(event)
-        if (!shortcut || !belongsToPage(event) || (shortcut === 'open' && open)) return
+        if (!isSearchShortcut(event) || !belongsToPage(event)) return
         event.preventDefault()
-        setOpen(shortcut === 'open' || !open)
+        setOpen(!open)
       },
       { signal: handle.signal },
     )
@@ -252,7 +253,7 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
           variant="outline"
           disabled={!running}
           aria-haspopup="dialog"
-          aria-keyshortcuts="Control+K Meta+K /"
+          aria-keyshortcuts="Control+K Meta+K"
           data-docs-search-trigger=""
           mix={[triggerStyles, on('click', () => setOpen(true))]}
         >
