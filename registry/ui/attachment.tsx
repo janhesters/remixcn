@@ -5,7 +5,7 @@
 import { attrs, css, ref } from 'remix/component'
 import type { Handle, MixValue, Props } from 'remix/component'
 
-import { focusRing, mergeStyles, shimmer, transition } from '#remixcn/lib/styles.ts'
+import { focusRing, mergeStyles, scrollFade, shimmer, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { Button } from '#remixcn/ui/button.tsx'
 import type { ButtonProps } from '#remixcn/ui/button.tsx'
@@ -76,18 +76,23 @@ const withTrigger = '&:has(> [data-slot="attachment-trigger"])'
 // shadcn's red on its own red tint misses 4.5:1, so a quarter of the foreground mixes in.
 const destructiveText = 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))'
 
-const groupRule = css({
-  display: 'flex',
-  gap: space(3),
-  minWidth: 0,
-  // Room for the focus ring of the first and the last attachment.
-  padding: space(1),
-  overflowX: 'auto',
-  overscrollBehaviorX: 'contain',
-  scrollSnapType: 'x mandatory',
-  scrollPaddingInline: space(1),
-  scrollbarWidth: 'thin',
-})
+const groupRule = css(
+  mergeStyles(
+    {
+      display: 'flex',
+      gap: space(3),
+      minWidth: 0,
+      // Room for the focus ring of the first and the last attachment.
+      padding: space(1),
+      overflowX: 'auto',
+      overscrollBehaviorX: 'contain',
+      scrollSnapType: 'x mandatory',
+      scrollPaddingInline: space(1),
+      scrollbarWidth: 'thin',
+    },
+    scrollFade('x'),
+  ),
+)
 
 /**
  * Lays attachments out in a row that scrolls sideways and snaps to each one.

@@ -3,8 +3,10 @@
 // in both themes in three parts, and the important non-default states:
 // picked files with local previews, a failed image, a canceled upload with
 // keyboard focus, the preview dialog, a link trigger's focus ring in forced
-// colors, copied and failed messages, right-to-left text, and long names on
-// a narrow screen with text at 200%. Run `bun run capture:conversation-examples`.
+// colors, copied and failed messages, right-to-left text, long names on a
+// narrow screen with text at 200%, and the scrollable group's fade at the
+// start, midway, at the end, and at the start in right-to-left text.
+// Run `bun run capture:conversation-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -29,7 +31,12 @@ interface Shot {
   viewport?: boolean
   // What the clipboard answers: the screenshots never touch the real one.
   clipboard?: 'resolve' | 'reject'
+  // Capture the clip inside the viewport: a full-page shot resizes it, and a
+  // snapping group then moves to another file.
+  scrolled?: boolean
   prepare?: (page: Page) => Promise<void>
+  // Fails the capture when the picture missed the prepared state.
+  verify?: (page: Page) => Promise<void>
 }
 
 const desktop = 1280
@@ -41,6 +48,56 @@ const sketch = Buffer.from(
 )
 
 const example = (page: Page, id: string) => page.locator(`[data-example="${id}"]`)
+
+/** Scrolls the scrollable group to its start, middle or end, then gives the fade a moment to follow. */
+const group = (page: Page) => example(page, 'attachment-group').locator('[data-slot="attachment-group"]')
+
+async function scrollGroup(page: Page, place: 'start' | 'middle' | 'end') {
+  await group(page).evaluate((element, place) => {
+    let range = element.scrollWidth - element.clientWidth
+    let along = place === 'start' ? 0 : place === 'middle' ? Math.round(range / 2) : range
+    let rtl = getComputedStyle(element).direction === 'rtl'
+    element.scrollTo({ left: rtl ? -along : along, behavior: 'instant' })
+  }, place)
+  await page.waitForTimeout(200)
+  await groupAt(page, place)
+}
+
+// The group's position and the edges its mask fades, as the picture shows them.
+async function groupAt(page: Page, place: 'start' | 'middle' | 'end') {
+  let state = await group(page).evaluate((element) => {
+    // Each edge's depth follows its scroll-driven animation: the start edge
+    // fades once its progress leaves 0, the end edge until it reaches 1.
+    let progress = (name: string) => {
+      let animation = element
+        .getAnimations()
+        .find((animation) => (animation as CSSAnimation).animationName === `remixcn-scroll-fade-${name}`)
+      return animation?.effect?.getComputedTiming().progress ?? null
+    }
+    let start = progress('s')
+    let end = progress('e')
+    return {
+      along: Math.abs(element.scrollLeft),
+      range: element.scrollWidth - element.clientWidth,
+      start: start !== null && start > 0,
+      end: end !== null && end < 1,
+    }
+  })
+  let expected = {
+    start: { start: false, end: true },
+    middle: { start: true, end: true },
+    end: { start: true, end: false },
+  }[place]
+  let along =
+    place === 'start'
+      ? state.along === 0
+      : place === 'end'
+        ? state.along >= state.range - 1
+        : state.along > 0 && state.along < state.range - 1
+  if (!along || state.start !== expected.start || state.end !== expected.end) {
+    throw new Error(`The group isn't at its ${place}: ${JSON.stringify(state)}`)
+  }
+}
 
 const shots: Shot[] = [
   { name: 'desktop-light', width: desktop, colorScheme: 'light' },
@@ -145,6 +202,28 @@ const shots: Shot[] = [
     clip: '[data-example="marker-status"]',
   },
   { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: '#direction' },
+  ...(['start', 'middle', 'end'] as const).map((place): Shot => ({
+    name: `group-scroll-fade-${place}-light`,
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[data-example="attachment-group"]',
+    scrolled: true,
+    prepare: (page) => scrollGroup(page, place),
+    verify: (page) => groupAt(page, place),
+  })),
+  {
+    name: 'group-scroll-fade-right-to-left-start-dark',
+    width: desktop,
+    colorScheme: 'dark',
+    clip: '[data-example="attachment-group"]',
+    scrolled: true,
+    async prepare(page) {
+      // The fixture has no right-to-left group, so this one turns.
+      await group(page).evaluate((element) => element.parentElement!.setAttribute('dir', 'rtl'))
+      await scrollGroup(page, 'start')
+    },
+    verify: (page) => groupAt(page, 'start'),
+  },
   {
     name: 'narrow-text-200-light',
     width: narrow,
@@ -203,6 +282,11 @@ try {
     let path = `${output}${shot.name}.png`
     if (shot.viewport) {
       await page.screenshot({ path })
+    } else if (shot.clip && shot.scrolled) {
+      await page.locator(shot.clip).first().scrollIntoViewIfNeeded()
+      let clip = await bounds(page, shot.clip, 16)
+      let scrolled = await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY }))
+      await page.screenshot({ path, clip: { ...clip, x: clip.x - scrolled.x, y: clip.y - scrolled.y } })
     } else if (shot.clip) {
       // A full-page clip counts from the top of the page, not of the scrolled viewport.
       await page.screenshot({ path, clip: await bounds(page, shot.clip, 16), fullPage: true })
@@ -215,6 +299,7 @@ try {
     } else {
       await page.screenshot({ path, fullPage: true })
     }
+    await shot.verify?.(page)
 
     await page.close()
     process.stdout.write(`✓ docs/images/conversation/${shot.name}.png\n`)
