@@ -15,7 +15,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '#remixcn/ui/dialog.tsx'
-import { Field, FieldDescription, FieldError, FieldLabel } from '#remixcn/ui/field.tsx'
+import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import { Item, ItemContent, ItemDescription, ItemTitle } from '#remixcn/ui/item.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
@@ -29,7 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '#remixcn/ui/select.tsx'
-import type { SelectContentProps } from '#remixcn/ui/select.tsx'
+import { Switch } from '#remixcn/ui/switch.tsx'
 
 // Each example is a client entry, so its select runs in the browser. Until
 // then, and without JavaScript, the native select it renders is the control.
@@ -53,6 +53,10 @@ const statusStyles = css({
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
 })
+const fruitWidth = css({ width: '100%', maxWidth: '12rem' })
+const timezoneWidth = css({ width: '100%', maxWidth: '16rem' })
+const rtlWidth = css({ width: 'min(100%, 8rem)' })
+const alignedStyles = css({ width: '100%', maxWidth: '20rem' })
 const planItemStyles = css({ width: '100%', padding: 0, whiteSpace: 'normal' })
 
 const fruits = [
@@ -64,9 +68,10 @@ const fruits = [
 ]
 
 /** The fruits, after an item without a value that shows as the placeholder and clears the choice. */
-function FruitItems(handle: Handle<{ disabled?: string }>) {
+function FruitItems(handle: Handle<{ disabled?: string; label?: string }>) {
   return () => (
     <SelectGroup>
+      {handle.props.label ? <SelectLabel>{handle.props.label}</SelectLabel> : null}
       <SelectItem value={null}>Select a fruit</SelectItem>
       {fruits.map((fruit) => (
         <SelectItem key={fruit.value} value={fruit.value} disabled={fruit.value === handle.props.disabled}>
@@ -77,17 +82,231 @@ function FruitItems(handle: Handle<{ disabled?: string }>) {
   )
 }
 
-/** A select whose first item, without a value, is the placeholder. */
+/** Fruits under a label, after an item without a value that shows as the placeholder and clears the choice. */
 export const SelectBasic = clientEntry(import.meta.url, function SelectBasic() {
   return () => (
     <Select name="fruit">
-      <SelectTrigger aria-label="Fruit">
+      <SelectTrigger aria-label="Fruit" mix={fruitWidth}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        <FruitItems />
+        <FruitItems label="Fruits" />
       </SelectContent>
     </Select>
+  )
+})
+
+/**
+ * The switch turns `alignItemWithTrigger` on and off: on, the list opens over
+ * the trigger with the chosen item where the value is; off, it opens below.
+ */
+export const SelectItemAligned = clientEntry(import.meta.url, function SelectItemAligned(handle: Handle) {
+  let id = `${handle.id}-align-item`
+  let alignItemWithTrigger = true
+
+  return () => (
+    <FieldGroup mix={alignedStyles}>
+      <Field orientation="horizontal">
+        <FieldContent>
+          <FieldLabel for={id}>Align Item</FieldLabel>
+          <FieldDescription id={`${id}-description`}>Toggle to align the item with the trigger.</FieldDescription>
+        </FieldContent>
+        <Switch
+          id={id}
+          checked={alignItemWithTrigger}
+          aria-describedby={`${id}-description`}
+          mix={on('change', (event) => {
+            alignItemWithTrigger = (event.currentTarget as HTMLInputElement).checked
+            void handle.update()
+          })}
+        />
+      </Field>
+      <Field>
+        <Select name="aligned-fruit" defaultValue="banana">
+          <SelectTrigger aria-label="Fruit">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent alignItemWithTrigger={alignItemWithTrigger}>
+            <FruitItems />
+          </SelectContent>
+        </Select>
+      </Field>
+    </FieldGroup>
+  )
+})
+
+/** Labelled groups with a separator between them. */
+export const SelectWithGroups = clientEntry(import.meta.url, function SelectWithGroups() {
+  return () => (
+    <Select>
+      <SelectTrigger aria-label="Produce" mix={fruitWidth}>
+        <SelectValue placeholder="Select a fruit" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          <SelectLabel>Fruits</SelectLabel>
+          <SelectItem value="apple">Apple</SelectItem>
+          <SelectItem value="banana">Banana</SelectItem>
+          <SelectItem value="blueberry">Blueberry</SelectItem>
+        </SelectGroup>
+        <SelectSeparator />
+        <SelectGroup>
+          <SelectLabel>Vegetables</SelectLabel>
+          <SelectItem value="carrot">Carrot</SelectItem>
+          <SelectItem value="broccoli">Broccoli</SelectItem>
+          <SelectItem value="spinach">Spinach</SelectItem>
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  )
+})
+
+const timezoneGroups = [
+  {
+    label: 'North America',
+    items: [
+      { label: 'Eastern Standard Time', value: 'est' },
+      { label: 'Central Standard Time', value: 'cst' },
+      { label: 'Mountain Standard Time', value: 'mst' },
+      { label: 'Pacific Standard Time', value: 'pst' },
+      { label: 'Alaska Standard Time', value: 'akst' },
+      { label: 'Hawaii Standard Time', value: 'hst' },
+    ],
+  },
+  {
+    label: 'Europe & Africa',
+    items: [
+      { label: 'Greenwich Mean Time', value: 'gmt' },
+      { label: 'Central European Time', value: 'cet' },
+      { label: 'Eastern European Time', value: 'eet' },
+      { label: 'Western European Summer Time', value: 'west' },
+      { label: 'Central Africa Time', value: 'cat' },
+      { label: 'East Africa Time', value: 'eat' },
+    ],
+  },
+  {
+    label: 'Asia',
+    items: [
+      { label: 'Moscow Time', value: 'msk' },
+      { label: 'India Standard Time', value: 'ist' },
+      { label: 'China Standard Time', value: 'cst_china' },
+      { label: 'Japan Standard Time', value: 'jst' },
+      { label: 'Korea Standard Time', value: 'kst' },
+      { label: 'Indonesia Central Standard Time', value: 'ist_indonesia' },
+    ],
+  },
+  {
+    label: 'Australia & Pacific',
+    items: [
+      { label: 'Australian Western Standard Time', value: 'awst' },
+      { label: 'Australian Central Standard Time', value: 'acst' },
+      { label: 'Australian Eastern Standard Time', value: 'aest' },
+      { label: 'New Zealand Standard Time', value: 'nzst' },
+      { label: 'Fiji Time', value: 'fjt' },
+    ],
+  },
+  {
+    label: 'South America',
+    items: [
+      { label: 'Argentina Time', value: 'art' },
+      { label: 'Bolivia Time', value: 'bot' },
+      { label: 'Brasilia Time', value: 'brt' },
+      { label: 'Chile Standard Time', value: 'clt' },
+    ],
+  },
+]
+
+/** Time zones in five groups: the list scrolls, with buttons that scroll it on hover. */
+export const SelectLargeList = clientEntry(import.meta.url, function SelectLargeList() {
+  return () => (
+    <Select name="timezone">
+      <SelectTrigger aria-label="Time zone" mix={timezoneWidth}>
+        <SelectValue placeholder="Select a timezone" />
+      </SelectTrigger>
+      <SelectContent>
+        {timezoneGroups.map((group) => (
+          <SelectGroup key={group.label}>
+            <SelectLabel>{group.label}</SelectLabel>
+            {group.items.map((zone) => (
+              <SelectItem key={zone.value} value={zone.value}>
+                {zone.label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+})
+
+/** A disabled select, which leaves the form. Grapes is off too. */
+export const SelectDisabled = clientEntry(import.meta.url, function SelectDisabled() {
+  return () => (
+    <Select name="disabled-fruit" disabled>
+      <SelectTrigger aria-label="Fruit, disabled" mix={fruitWidth}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <FruitItems disabled="grapes" />
+      </SelectContent>
+    </Select>
+  )
+})
+
+/** An invalid trigger in a Field, with its error. */
+export const SelectInvalid = clientEntry(import.meta.url, function SelectInvalid(handle: Handle) {
+  let id = `${handle.id}-fruit`
+
+  return () => (
+    <Field data-invalid="true" mix={fruitWidth}>
+      <FieldLabel for={id}>Fruit</FieldLabel>
+      <Select>
+        <SelectTrigger id={id} aria-invalid="true" aria-describedby={`${id}-error`}>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectItem value={null}>Select a fruit</SelectItem>
+            {fruits.slice(0, 3).map((fruit) => (
+              <SelectItem key={fruit.value} value={fruit.value}>
+                {fruit.label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+      <FieldError id={`${id}-error`} errors={[{ message: 'Please select a fruit.' }]} />
+    </Field>
+  )
+})
+
+/** Right-to-left: the chevron, the checks and the lined-up list sit on the mirrored side. */
+export const SelectRtl = clientEntry(import.meta.url, function SelectRtl() {
+  return () => (
+    <div dir="rtl" lang="ar">
+      <Select>
+        <SelectTrigger aria-label="الفاكهة" mix={rtlWidth}>
+          <SelectValue placeholder="اختر فاكهة" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>الفواكه</SelectLabel>
+            <SelectItem value="apple">تفاح</SelectItem>
+            <SelectItem value="banana">موز</SelectItem>
+            <SelectItem value="blueberry">توت أزرق</SelectItem>
+            <SelectItem value="grapes">عنب</SelectItem>
+            <SelectItem value="pineapple">أناناس</SelectItem>
+          </SelectGroup>
+          <SelectSeparator />
+          <SelectGroup>
+            <SelectLabel>الخضروات</SelectLabel>
+            <SelectItem value="carrot">جزر</SelectItem>
+            <SelectItem value="broccoli">بروكلي</SelectItem>
+            <SelectItem value="spinach">سبانخ</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </div>
   )
 })
 
@@ -177,54 +396,6 @@ export const SelectWithIcons = clientEntry(import.meta.url, function SelectWithI
       <ChartSelect size="sm" />
       <ChartSelect size="default" />
     </div>
-  )
-})
-
-/** Labelled groups with a separator between them. */
-export const SelectWithGroups = clientEntry(import.meta.url, function SelectWithGroups() {
-  return () => (
-    <Select>
-      <SelectTrigger aria-label="Produce">
-        <SelectValue placeholder="Select produce" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>Fruits</SelectLabel>
-          <SelectItem value="apple">Apple</SelectItem>
-          <SelectItem value="banana">Banana</SelectItem>
-          <SelectItem value="blueberry">Blueberry</SelectItem>
-        </SelectGroup>
-        <SelectSeparator />
-        <SelectGroup>
-          <SelectLabel>Vegetables</SelectLabel>
-          <SelectItem value="carrot">Carrot</SelectItem>
-          <SelectItem value="broccoli">Broccoli</SelectItem>
-          <SelectItem value="spinach">Spinach</SelectItem>
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  )
-})
-
-const manyItems = Array.from({ length: 100 }, (_, index) => `Item ${index}`)
-
-/** A hundred items: the list scrolls, with buttons that scroll it on hover. */
-export const SelectLargeList = clientEntry(import.meta.url, function SelectLargeList() {
-  return () => (
-    <Select>
-      <SelectTrigger aria-label="Item">
-        <SelectValue placeholder="Select an item" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {manyItems.map((name) => (
-            <SelectItem key={name} value={name.toLowerCase().replace(' ', '-')}>
-              {name}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
   )
 })
 
@@ -343,21 +514,6 @@ export const SelectWithButton = clientEntry(import.meta.url, function SelectWith
   )
 })
 
-/** The list opens over the trigger, with the chosen item where the value is. Grapes is off. */
-export const SelectItemAligned = clientEntry(import.meta.url, function SelectItemAligned() {
-  let content: SelectContentProps = { alignItemWithTrigger: true }
-  return () => (
-    <Select defaultValue="blueberry">
-      <SelectTrigger aria-label="Fruit, lined up with the trigger">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent {...content}>
-        <FruitItems disabled="grapes" />
-      </SelectContent>
-    </Select>
-  )
-})
-
 /** A label and a description in a Field. The label's `for` names the trigger. */
 export const SelectWithField = clientEntry(import.meta.url, function SelectWithField(handle: Handle) {
   let id = `${handle.id}-fruit`
@@ -375,36 +531,6 @@ export const SelectWithField = clientEntry(import.meta.url, function SelectWithF
       </Select>
       <FieldDescription id={`${id}-description`}>Choose your favorite fruit from the list.</FieldDescription>
     </Field>
-  )
-})
-
-/** An invalid trigger, alone and in a Field with its error. */
-export const SelectInvalid = clientEntry(import.meta.url, function SelectInvalid(handle: Handle) {
-  let id = `${handle.id}-fruit`
-
-  return () => (
-    <div mix={stackStyles}>
-      <Select>
-        <SelectTrigger aria-label="Fruit, invalid" aria-invalid="true">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <FruitItems />
-        </SelectContent>
-      </Select>
-      <Field data-invalid="true">
-        <FieldLabel for={id}>Favorite fruit</FieldLabel>
-        <Select>
-          <SelectTrigger id={id} aria-invalid="true" aria-describedby={`${id}-error`}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <FruitItems />
-          </SelectContent>
-        </Select>
-        <FieldError id={`${id}-error`} errors={[{ message: 'Please select a valid fruit.' }]} />
-      </Field>
-    </div>
   )
 })
 
@@ -441,20 +567,6 @@ export const SelectInline = clientEntry(import.meta.url, function SelectInline()
         <NativeSelectOption value="status">Status</NativeSelectOption>
       </NativeSelect>
     </div>
-  )
-})
-
-/** A disabled select, which leaves the form. */
-export const SelectDisabled = clientEntry(import.meta.url, function SelectDisabled() {
-  return () => (
-    <Select name="disabled-fruit" disabled>
-      <SelectTrigger aria-label="Fruit, disabled">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <FruitItems disabled="grapes" />
-      </SelectContent>
-    </Select>
   )
 })
 
@@ -561,26 +673,5 @@ export const SelectForm = clientEntry(import.meta.url, function SelectForm(handl
         </Button>
       </div>
     </form>
-  )
-})
-
-/** Right-to-left: the chevron, the checks and the lined-up list sit on the mirrored side. */
-export const SelectRtl = clientEntry(import.meta.url, function SelectRtl() {
-  return () => (
-    <div dir="rtl" lang="ar">
-      <Select defaultValue="banana">
-        <SelectTrigger aria-label="الفاكهة">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel>الفواكه</SelectLabel>
-            <SelectItem value="apple">تفاح</SelectItem>
-            <SelectItem value="banana">موز</SelectItem>
-            <SelectItem value="blueberry">توت أزرق</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>
-    </div>
   )
 })
