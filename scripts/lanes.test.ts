@@ -28,6 +28,7 @@ import {
   testFiles,
   webkitSiteBuild,
 } from './lanes.ts'
+import type { LanePlan } from './lanes.ts'
 import { listWorkspaceFiles } from './workspace.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -90,6 +91,12 @@ describe('readPassCount', () => {
 describe('laneMatrix', () => {
   let nodes = [supportedNode.oldest, supportedNode.newest]
   let projects = ['chromium', 'firefox', 'webkit']
+  let measuredShards = (plans: LanePlan[]) =>
+    plans.map((plan) =>
+      plan.lane.shards
+        ? { ...plan, lane: { ...plan.lane, shards: { ...plan.lane.shards, ciDeadlineMinutes: undefined } } }
+        : plan,
+    )
 
   it('runs each built lane once on the oldest supported Node, with default limits until its steps are measured', () => {
     let plans = planLanes({ scripts: { lint: 'oxlint' }, files: [] })
@@ -150,8 +157,26 @@ describe('laneMatrix', () => {
     assert.ok(names.includes('browser (webkit)'))
   })
 
-  it("gives each shard its own limits from its own steps, apart from the other shards'", () => {
+  it('gives every e2e shard a 14-minute deadline and a 15-minute step in CI, whatever its steps (#553)', () => {
     let plans = planLanes({ scripts: allScripts, files: ['c.test.e2e.ts'] })
+    let shards = laneMatrix(plans, {
+      nodes,
+      projects,
+      steps: { 'e2e (chromium, shard 2/2)': { seconds: [100] } },
+    }).filter((entry) => entry.lane === 'e2e')
+
+    assert.equal(shards.length, 8)
+    for (let entry of shards) {
+      assert.deepEqual(
+        [entry.deadlineMinutes, entry.testMinutes, entry.installMinutes, entry.jobMinutes],
+        [14, 15, 20, 40],
+        entry.name,
+      )
+    }
+  })
+
+  it("gives each shard its own limits from its own steps, apart from the other shards', without a fixed CI deadline", () => {
+    let plans = measuredShards(planLanes({ scripts: allScripts, files: ['c.test.e2e.ts'] }))
     let steps = {
       'e2e (chromium, shard 1/2)': { seconds: [100] },
       'e2e (webkit, shard 1/3)': { seconds: [100] },
@@ -169,7 +194,9 @@ describe('laneMatrix', () => {
   })
 
   it('gives Firefox and WebKit shards 50% headroom below 20 steps, and 40% from 20 on and for every other job', () => {
-    let plans = planLanes({ scripts: allScripts, files: ['a.test.ts', 'b.test.browser.tsx', 'c.test.e2e.ts'] })
+    let plans = measuredShards(
+      planLanes({ scripts: allScripts, files: ['a.test.ts', 'b.test.browser.tsx', 'c.test.e2e.ts'] }),
+    )
     let steps = (count: number) =>
       Object.fromEntries(
         laneMatrix(plans, { nodes, projects, steps: {} }).map((entry) => [
@@ -243,6 +270,7 @@ describe('laneMatrix', () => {
         'e2e (webkit, shard 3/3)': 289,
       })
       let small = { job: 7, install: 20, test: 2, deadline: 1 }
+      let e2e = { job: 40, install: 20, test: 15, deadline: 14 }
       assert.deepEqual(limits, {
         format: small,
         lint: small,
@@ -258,19 +286,20 @@ describe('laneMatrix', () => {
         'build (Node 26.13.0)': small,
         registry: small,
         site: { job: 8, install: 20, test: 3, deadline: 2 },
-        'e2e (chromium, shard 1/2)': { job: 35, install: 20, test: 10, deadline: 9 },
-        'e2e (chromium, shard 2/2)': { job: 34, install: 20, test: 9, deadline: 8 },
-        'e2e (firefox, shard 1/3)': { job: 36, install: 20, test: 11, deadline: 10 },
-        'e2e (firefox, shard 2/3)': { job: 40, install: 20, test: 15, deadline: 14 },
-        'e2e (firefox, shard 3/3)': { job: 34, install: 20, test: 9, deadline: 8 },
-        'e2e (webkit, shard 1/3)': { job: 35, install: 20, test: 10, deadline: 9 },
-        'e2e (webkit, shard 2/3)': { job: 34, install: 20, test: 9, deadline: 8 },
-        'e2e (webkit, shard 3/3)': { job: 34, install: 20, test: 9, deadline: 8 },
+        'e2e (chromium, shard 1/2)': e2e,
+        'e2e (chromium, shard 2/2)': e2e,
+        'e2e (firefox, shard 1/3)': e2e,
+        'e2e (firefox, shard 2/3)': e2e,
+        'e2e (firefox, shard 3/3)': e2e,
+        'e2e (webkit, shard 1/3)': e2e,
+        'e2e (webkit, shard 2/3)': e2e,
+        'e2e (webkit, shard 3/3)': e2e,
       })
     })
 
-    it('let each lane run 40% past its 95th percentile, or 50% for a Firefox or WebKit shard of few steps, and stop it within the next minute', () => {
+    it('let each lane but the e2e shards run 40% past its 95th percentile, or 50% for a Firefox or WebKit shard of few steps, and stop it within the next minute', () => {
       for (let [name, samples] of Object.entries(laneSteps)) {
+        if (name.startsWith('e2e (')) continue
         let { p95, samples: count } = measureSteps(samples)
         let deadline = limits[name]!.deadline! * 60
         let estimated = /^e2e \((firefox|webkit),/.test(name) && count < fullSample

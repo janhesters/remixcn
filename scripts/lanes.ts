@@ -44,10 +44,12 @@ export interface Lane {
    * such as the site build: a pattern's files go to one shard, or a
    * `SharedSetup`'s to as many shards as its `parts`, each with its own run of
    * the setup, and start first there, so they wait for that setup side by side
-   * instead of beside other files' load (#366, #496).
+   * instead of beside other files' load (#366, #496). `ciDeadlineMinutes`, where
+   * given, replaces every shard job's measured deadline in CI.
    */
   shards?: {
     counts: Record<string, number>
+    ciDeadlineMinutes?: number
     estimateHeadroom?: Record<string, number>
     glob: string
     seconds: Record<string, Record<string, number>>
@@ -111,7 +113,11 @@ export function nearestRankP95(seconds: number[]): number {
  * setup and the diagnostics, and for a browser job the browser's install.
  */
 export function measuredLimits(p95Seconds: number, { browser = false, headroom = headroomPercent } = {}): TimeLimits {
-  let deadline = Math.ceil((p95Seconds * (100 + headroom)) / (100 * 60))
+  return deadlineLimits(Math.ceil((p95Seconds * (100 + headroom)) / (100 * 60)), { browser })
+}
+
+/** A CI job's limits from check's deadline in whole minutes: the step's a minute later, then the job's, as `measuredLimits` gives them. */
+export function deadlineLimits(deadline: number, { browser = false } = {}): TimeLimits {
   let test = deadline + cleanupMinutes
   let install = browser ? browserInstallMinutes : 0
   return { job: setupMinutes + install + test, install: browserInstallMinutes, test, deadline }
@@ -201,6 +207,8 @@ export const lanes: Lane[] = [
     deadlineMinutes: 15,
     shards: {
       counts: { chromium: 2, firefox: 3, webkit: 3 },
+      // Until #545 replaces the workflow: Chromium 2/2 stopped at its 8-minute deadline on main, Firefox 2/3 at 9 on #519 (#553).
+      ciDeadlineMinutes: 14,
       estimateHeadroom: { firefox: 50, webkit: 50 },
       glob: '**/*.test.e2e.{ts,tsx}',
       seconds: e2eSeconds,
@@ -408,6 +416,7 @@ export function laneMatrix(
           }
           let count = shardCount(lane, project)
           let estimateHeadroom = lane.shards.estimateHeadroom?.[project]
+          let fixed = lane.shards.ciDeadlineMinutes
           return Array.from({ length: count }, (_, i) => {
             let name = `${lane.name} (${project}, shard ${i + 1}/${count})`
             return {
@@ -415,7 +424,9 @@ export function laneMatrix(
               name,
               shard: `${i + 1}/${count}`,
               artifact: `${lane.name}-${project}-shard-${i + 1}-of-${count}`,
-              ...limits(name, true, estimateHeadroom),
+              ...(fixed === undefined
+                ? limits(name, true, estimateHeadroom)
+                : minutes(deadlineLimits(fixed, { browser: true }))),
             }
           })
         })
