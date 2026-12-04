@@ -722,6 +722,8 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
   /** Puts the highlight where it belongs once the items of a render registered. Says whether it moved. */
   function resolveHighlight() {
     if (!isOpen()) return setHighlight(null, 'none')
+    // A list that renders only once open, as in a popup, takes its first highlight once its items render.
+    if (pendingFirst && records.size === 0) return setHighlight(null, 'none')
     let list = navigableRecords()
     let mode: FirstHighlight | 'auto' | 'keep' = 'keep'
     if (pendingFirst) mode = firstHighlight
@@ -734,9 +736,11 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
       return setHighlight(null, 'none')
     }
     if (mode !== 'keep') {
-      let selected = handle.props.multiple
-        ? null
-        : (list.find((record) => !record.disabled && api.isSelected(record.item)) ?? null)
+      // Several chosen items start on the last one chosen, as Base UI's do.
+      let values = currentValues()
+      let chosen = (item: unknown) =>
+        handle.props.multiple ? values.length > 0 && equal(item, values[values.length - 1]) : api.isSelected(item)
+      let selected = list.find((record) => !record.disabled && chosen(record.item)) ?? null
       let target =
         mode === 'first'
           ? (selected ?? firstEnabled(list))
@@ -1610,11 +1614,18 @@ function ComboboxField(handle: Handle<FieldProps>) {
     ]
 
     if (variant === 'group') {
-      return <InputGroupInput {...(attributes as GroupInputProps)} mix={[mix, ...behavior]} />
+      return <InputGroupInput {...(attributes as GroupInputProps)} mix={[groupFieldRule, mix, ...behavior]} />
     }
     return <input {...(attributes as Props<'input'>)} mix={[chipsInputRule, mix, ...behavior]} />
   }
 }
+
+// The group's slot is combobox-input, so InputGroup's rule for an input beside an addon doesn't
+// reach this one. It takes the same padding here, as shadcn's group input does.
+const groupFieldRule = css({
+  ':where([data-slot="combobox-input"]:has(> [data-align="inline-start"])) > &': { paddingInlineStart: space(1.5) },
+  ':where([data-slot="combobox-input"]:has(> [data-align="inline-end"])) > &': { paddingInlineEnd: space(1.5) },
+})
 
 const inputGroupRule = css({
   width: 'auto',
@@ -1636,7 +1647,8 @@ const inputGroupRule = css({
 const triggerButtonRule = css({
   '&[aria-expanded="true"]': { backgroundColor: 'transparent' },
   ':where([data-slot="combobox-input"]:has([data-slot="combobox-clear"])) &': { display: 'none' },
-  '& svg': { color: 'var(--muted-foreground)' },
+  // shadcn's chevron is 1rem, larger than the 0.75rem icon of an extra small icon button.
+  '& svg': { color: 'var(--muted-foreground)', width: '1rem', height: '1rem' },
 })
 
 export interface ComboboxInputProps extends Omit<
@@ -1737,7 +1749,8 @@ function triggerPress(api: ComboboxInternals, kind: 'input' | 'trigger') {
   ]
 }
 
-const clearRule = css({ '& svg': { color: 'var(--muted-foreground)' } })
+// shadcn's clear icon is 1rem too, as its input group button keeps Button's default icon size.
+const clearRule = css({ '& svg': { color: 'var(--muted-foreground)', width: '1rem', height: '1rem' } })
 
 /** Clears the value and the text while there is either, and keeps focus in the input. */
 function ComboboxClear(handle: Handle<{ label: string; disabled: boolean }>) {
@@ -1952,6 +1965,11 @@ const afterMixins = createMixin<HTMLElement, [task: () => void]>(
   { ssr: false },
 )
 
+// Anchored to a trigger, the popup is 1.75rem wider than it, as shadcn's is wider than its anchor.
+const triggerAnchoredRule = css({
+  minWidth: 'min(calc(var(--anchor-width, 9rem) + 1.75rem), var(--available-width, 100vw))',
+})
+
 const contentRule = css(
   mergeStyles(
     {
@@ -2143,6 +2161,7 @@ export function ComboboxContent(handle: Handle<ComboboxContentProps, ContentApi>
         data-empty={empty ? '' : undefined}
         mix={[
           contentRule,
+          api.inputInPopup ? triggerAnchoredRule : null,
           mix,
           topLayer(open),
           anchorPosition({
@@ -2693,6 +2712,8 @@ const chipRule = css({
 
 const chipRemoveRule = css({
   marginInlineStart: `calc(${space(1)} * -1)`,
+  // The button overhangs the chip, as in shadcn's chip of a fixed height, so the chip stays as tall as its text.
+  marginBlock: `calc((${space(5.5)} - ${space(6)}) / 2)`,
   opacity: 0.7,
   '&:hover': { opacity: 1 },
   '& svg': { width: '0.75rem', height: '0.75rem' },
@@ -2912,8 +2933,13 @@ function ComboboxNative(handle: Handle<{}>) {
     let selectedValues = new Set(values.map(api.valueOf))
     // Only the server writes which options are selected. In the browser, a selected prop is the
     // option's state, which a render would set over the user's choice, so the combobox writes it.
-    let selected = (value: string) =>
-      onServer ? { selected: selectedValues.has(value) || (value === '' && !multiple && values.length === 0) } : {}
+    let selected = (value: string) => (onServer ? { selected: selectedValues.has(value) } : {})
+    // An item whose value is empty, such as a Select country item, has an option of its own: the placeholder
+    // stays unselected when it's chosen, so the browser keeps one selected option and the choice survives.
+    let emptyItem = (api.allItems ?? api.records().map((record) => record.item)).some(
+      (item) => api.valueOf(item) === '',
+    )
+    let placeholderSelected = values.length === 0 || (selectedValues.has('') && !emptyItem)
     let seen = new Set<string>()
     let children: RemixNode[] = []
 
@@ -2935,7 +2961,13 @@ function ComboboxNative(handle: Handle<{}>) {
 
     if (!multiple) {
       children.push(
-        <option key="placeholder" value="" hidden {...selected('')} mix={optionRule}>
+        <option
+          key="placeholder"
+          value=""
+          hidden
+          {...(onServer ? { selected: placeholderSelected } : {})}
+          mix={optionRule}
+        >
           {api.control.placeholder}
         </option>,
       )

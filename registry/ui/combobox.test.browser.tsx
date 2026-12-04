@@ -842,10 +842,12 @@ describe('Combobox', () => {
     await key(single, 'ArrowDown')
     await key(single, 'Enter')
     multiple.focus()
+    // The list opens on the last chosen item, Remix, as Base UI's does, so the next one is Astro.
+    await key(multiple, 'ArrowDown')
     await key(multiple, 'ArrowDown')
     await key(multiple, 'Enter')
     assert.deepEqual(formValues(form), ['Nuxt.js'])
-    assert.deepEqual(formValues(form, 'frameworks'), ['Remix', 'Next.js'])
+    assert.deepEqual(formValues(form, 'frameworks'), ['Remix', 'Astro'])
 
     form.reset()
     await wait(10)
@@ -876,20 +878,22 @@ describe('Combobox', () => {
     await key(single, 'ArrowDown')
     await key(single, 'Enter')
     multiple.focus()
+    // The list opens on the last chosen item, Remix, as Base UI's does, so the next one is Astro.
+    await key(multiple, 'ArrowDown')
     await key(multiple, 'ArrowDown')
     await key(multiple, 'Enter')
     assert.equal(single.value, 'Astro')
-    assert.deepEqual(formValues(form, 'frameworks'), ['Remix', 'Next.js'])
+    assert.deepEqual(formValues(form, 'frameworks'), ['Remix', 'Astro'])
 
     form.reset()
     await wait(10)
     await settle()
     assert.equal(single.value, 'Astro')
     assert.deepEqual(formValues(form), ['Astro'])
-    assert.deepEqual(formValues(form, 'frameworks'), ['Remix', 'Next.js'])
+    assert.deepEqual(formValues(form, 'frameworks'), ['Remix', 'Astro'])
     assert.deepEqual(
       chips(container).map((chip) => chip.textContent),
-      ['Remix', 'Next.js'],
+      ['Remix', 'Astro'],
     )
   })
 
