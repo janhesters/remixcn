@@ -36,8 +36,7 @@ const data = {
 
 const styles = {
   header: css({
-    justifyContent: 'center',
-    minHeight: 'calc(var(--spacing) * 16)',
+    height: 'calc(var(--spacing) * 16)',
     borderBottom: '1px solid var(--sidebar-border)',
   }),
   separator: css({ marginInline: 0 }),
