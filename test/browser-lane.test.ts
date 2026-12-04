@@ -7,6 +7,7 @@ import { describe, it } from 'remix/test'
 const root = fileURLToPath(new URL('..', import.meta.url))
 
 interface PlaywrightConfig {
+  retries?: number
   projects?: Array<{ name: string; use?: Record<string, unknown> }>
   use?: { viewport?: { width: number; height: number }; [option: string]: unknown }
 }
@@ -51,5 +52,11 @@ describe('browser lanes', () => {
     for (let project of config.projects ?? []) {
       assert.equal(project.use?.viewport, undefined, `${project.name} viewport`)
     }
+  })
+
+  it('retries a failed test once in CI and never locally, as check reads it', async () => {
+    let config = await importConfig('playwright.config.ts')
+
+    assert.equal(config.retries, process.env.CI ? 1 : 0)
   })
 })

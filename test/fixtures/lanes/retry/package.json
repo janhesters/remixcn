@@ -1,0 +1,8 @@
+{
+  "name": "lanes-retry",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "remix test --type e2e"
+  }
+}

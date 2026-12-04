@@ -1,14 +1,14 @@
-import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
 
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { checkPagesWorkflow, checkWorkflow } from '../scripts/contracts.ts'
-import { supportedNode } from '../scripts/lanes.ts'
+import { checkNightlyWorkflow, checkPagesWorkflow, checkWorkflow, readCiChecks } from '../scripts/contracts.ts'
+import { ciNode, ciProjects, laneFiles, lanes, parseShard, testFiles } from '../scripts/lanes.ts'
+import { listWorkspaceFiles } from '../scripts/workspace.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const workflowFiles = readdirSync(`${root}/.github/workflows`)
@@ -19,211 +19,293 @@ function read(file: string) {
   return readFileSync(`${root}/${file}`, 'utf8')
 }
 
+const ci = read('.github/workflows/ci.yml')
+
+/** The Playwright version bun.lock holds, which the CI image must carry. */
+function lockedPlaywright() {
+  let version = /^ {4}"playwright": \["playwright@([\d.]+)"/m.exec(read('bun.lock'))?.[1]
+  assert.ok(version, 'bun.lock locks playwright')
+  return version
+}
+
 /** One job of the CI workflow, from its key to the next job. */
 function job(key: string) {
-  let workflow = read('.github/workflows/ci.yml')
-  let start = workflow.indexOf(`\n  ${key}:\n`)
+  let start = ci.indexOf(`\n  ${key}:\n`)
   assert.ok(start >= 0, `job ${key}`)
-  let rest = workflow.slice(start + 1)
+  let rest = ci.slice(start + 1)
   let end = rest.slice(1).search(/^ {2}\S/m)
   return end === -1 ? rest : rest.slice(0, end + 1)
 }
 
-/** Runs the CI job's script, as GitHub runs it in bash, with the results of the plan and the lane matrix. */
-function gate(plan: string, lanes: string) {
-  let script = /^ {8}run: \|\n((?: {10}.*\n)+)/m
-    .exec(job('ci'))![1]!
+/** A step's `run: |` script, as GitHub runs it in bash. */
+function script(step: string) {
+  return /^ {8}run: \|\n((?: {10}.*\n)+)/m
+    .exec(step)![1]!
     .split('\n')
     .map((line) => line.slice(10))
     .join('\n')
-  return spawnSync('bash', ['-e', '-c', script], {
-    env: { ...process.env, PLAN: plan, LANES: lanes },
+}
+
+/** Runs the CI job's script with the results GitHub's expressions give it: each job's, empty when it has none, and all of them. */
+function gate(needs: Record<string, string | undefined>, { event = 'pull_request', ref = 'refs/pull/1/merge' } = {}) {
+  let results = Object.values(needs).filter((result) => result !== undefined)
+  return spawnSync('bash', ['-e', '-c', script(job('ci'))], {
+    env: {
+      ...process.env,
+      STATIC: needs.static ?? '',
+      TESTS: needs.tests ?? '',
+      RESULTS: results.join(' '),
+      EVENT: event,
+      REF: ref,
+    },
     encoding: 'utf8',
   })
 }
 
-function lines(pattern: RegExp) {
-  return workflowFiles.flatMap((file) => [...read(file).matchAll(pattern)].map((match) => match[1]))
+/** What one `bun run check` of a CI job runs: its lanes, projects and shard. */
+function readCheck(args: string) {
+  let { values, positionals } = parseArgs({
+    args: args.split(' '),
+    allowPositionals: true,
+    options: { project: { type: 'string', multiple: true }, shard: { type: 'string' } },
+  })
+  return { lanes: positionals, projects: values.project ?? [], shard: values.shard }
+}
+
+/**
+ * Lists what an event's CI jobs run: every lane once without a project, and a
+ * browser lane's files in each project, each file once for every shard that
+ * names it, so a file left out or run twice shows.
+ */
+function coverage(checks: { static: string; tests: string[] }) {
+  let workspace = listWorkspaceFiles(root)
+  let runs = [...checks.static.split(' ').map((lane) => readCheck(lane)), ...checks.tests.map(readCheck)]
+  let plain = runs.flatMap((run) => run.lanes.filter((name) => !lanes.find((lane) => lane.name === name)!.perProject))
+  let browser: Record<string, string[]> = {}
+  for (let run of runs) {
+    for (let name of run.lanes) {
+      let lane = lanes.find((candidate) => candidate.name === name)!
+      if (!lane.perProject) continue
+      for (let project of run.projects) {
+        let shard = run.shard && lane.shards ? parseShard(run.shard) : undefined
+        let files = shard ? laneFiles(lane, workspace, { project, shard }) : testFiles(lane, workspace)
+        assert.ok(files.length > 0, `${run.lanes.join(' ')} ${project} ${run.shard} has files`)
+        ;(browser[`${name} ${project}`] ??= []).push(...files)
+      }
+    }
+  }
+  return { plain: plain.sort(), browser }
 }
 
 describe('CI', () => {
-  it('keeps CI within its contract, and the Pages deployment within its own (R-1202)', () => {
-    assert.deepEqual(workflowFiles, ['.github/workflows/ci.yml', '.github/workflows/pages.yml'])
-    assert.deepEqual(checkWorkflow(read('.github/workflows/ci.yml')), [])
+  it('keeps CI, the nightly and the Pages deployment within their contracts (R-1202, #543)', () => {
+    assert.deepEqual(workflowFiles, [
+      '.github/workflows/ci.yml',
+      '.github/workflows/nightly.yml',
+      '.github/workflows/pages.yml',
+    ])
+    assert.deepEqual(checkWorkflow(ci, { image: `mcr.microsoft.com/playwright:v${lockedPlaywright()}-noble` }), [])
+    assert.deepEqual(checkNightlyWorkflow(read('.github/workflows/nightly.yml'), { node: ciNode.nightly }), [])
     assert.deepEqual(checkPagesWorkflow(read('.github/workflows/pages.yml')), [])
   })
 
-  it('runs on the Node versions the workspace supports', () => {
+  it('runs every job in the Playwright image of the locked version', () => {
+    let { devDependencies } = JSON.parse(read('package.json'))
+
+    assert.equal(devDependencies.playwright, lockedPlaywright())
+    for (let key of ['static', 'tests']) {
+      assert.match(
+        job(key),
+        /^ {4}container:\n {6}image: mcr\.microsoft\.com\/playwright:v[\d.]+-noble\n {6}options: --user 1001 --ipc=host$/m,
+      )
+    }
+  })
+
+  it('runs Node 24 on pull requests and main, and only the nightly on Node 26', () => {
     let { engines } = JSON.parse(read('package.json'))
 
-    assert.equal(engines.node, `>=${supportedNode.oldest}`)
-    assert.deepEqual([...new Set(lines(/^\s*node-version:\s*(.+)$/gm))], [supportedNode.oldest, '${{ matrix.node }}'])
+    assert.equal(engines.node, `>=${ciNode.default}`)
+    assert.deepEqual(
+      [...ci.matchAll(/^\s*node-version:\s*(.+)$/gm)].map(([, version]) => version),
+      [`\${{ inputs.node || '${ciNode.default}' }}`, `\${{ inputs.node || '${ciNode.default}' }}`],
+    )
+    assert.match(
+      read('.github/workflows/nightly.yml'),
+      new RegExp(`^ {6}node: ${ciNode.nightly.replaceAll('.', '\\.')}$`, 'm'),
+    )
   })
 
   it('installs the pinned Bun from the frozen lockfile', () => {
     let { packageManager } = JSON.parse(read('package.json'))
+    let lines = (pattern: RegExp) => [...ci.matchAll(pattern)].map((match) => match[1])
 
     assert.match(packageManager, /^bun@\d+\.\d+\.\d+$/)
-    assert.deepEqual([...new Set(lines(/^\s*bun-version-file:\s*(.+)$/gm))], ['package.json'])
-    assert.equal(lines(/uses: (oven-sh\/setup-bun)@/g).length, lines(/bun-version-file: (package\.json)/g).length)
+    assert.equal(lines(/^ {10}(npm install --global .*)$/gm).length, 2)
+    assert.deepEqual(
+      [...new Set(lines(/^ {10}(npm install --global .*)$/gm))],
+      [
+        `npm install --global --prefix "$HOME/.bun-cli" --no-audit --no-fund "$(node -p 'require("./package.json").packageManager')"`,
+      ],
+    )
     assert.deepEqual([...new Set(lines(/^\s*- run: (bun install.*)$/gm))], ['bun install --frozen-lockfile'])
   })
 
-  it("takes each lane job's limits from its matrix entry", () => {
-    let lane = read('.github/workflows/ci.yml').split(/^ {2}lane:$/m)[1]
-
-    assert.match(lane, /^ {4}timeout-minutes: \$\{\{ matrix\.jobMinutes \}\}$/m)
+  it('runs the static job, the test matrix and the CI job, and nothing else', () => {
+    assert.deepEqual(
+      [...ci.slice(ci.indexOf('\njobs:\n')).matchAll(/^ {2}([\w-]+):$/gm)].map(([, key]) => key),
+      ['static', 'tests', 'ci'],
+    )
+    assert.match(job('tests'), /^ {6}fail-fast: false$/m)
+    assert.match(job('tests'), /^ {4}name: \$\{\{ matrix\.check \}\}$/m)
     assert.match(
-      lane,
-      /- name: Install the browser and its system libraries\n(?: {8}.+\n)*? {8}timeout-minutes: \$\{\{ matrix\.installMinutes \}\}\n(?: {8}.+\n)*? {8}run: node_modules\/\.bin\/playwright install --with-deps "\$PROJECT"$/m,
+      job('tests'),
+      /- name: Run the checks\n {8}timeout-minutes: 12\n {8}run: bun run check \$CHECK --diagnostics \.diagnostics$/m,
     )
     assert.match(
-      lane,
-      /- name: Run the lane\n {8}timeout-minutes: \$\{\{ matrix\.testMinutes \}\}\n {8}run: bun run check "\$LANE"/,
-    )
-  })
-
-  it("passes check each job's own deadline", () => {
-    let lane = read('.github/workflows/ci.yml').split(/^ {2}lane:$/m)[1]
-
-    assert.match(lane, /^ {6}DEADLINE: \$\{\{ matrix\.deadlineMinutes \}\}$/m)
-    assert.match(
-      lane,
-      /- name: Run the lane\n(?: {8}.+\n)*? {8}run: bun run check .*\$\{DEADLINE:\+--deadline-minutes "\$DEADLINE"\}/,
+      job('static'),
+      /- name: Run the checks\n {8}timeout-minutes: 12\n {8}run: bun run check \$LANES --diagnostics \.diagnostics$/m,
     )
   })
 
-  it("passes check a shard's place, and names each job's diagnostics with its shard", () => {
-    let lane = job('lane')
+  it('runs seven jobs for a pull request and eight on main, CI included', () => {
+    let { tests } = readCiChecks(ci)
 
-    assert.match(lane, /^ {4}env:\n(?: {6}.+\n)* {6}SHARD: \$\{\{ matrix\.shard \}\}$/m)
-    assert.match(lane, /- name: Run the lane\n(?: {8}.+\n)*? {8}run: bun run check .*\$\{SHARD:\+--shard "\$SHARD"\}/)
-    assert.match(lane, /^ {10}name: diagnostics-\$\{\{ matrix\.artifact \}\}$/m)
-    assert.match(lane, /^ {6}fail-fast: false$/m)
+    assert.equal(1 + tests.pullRequest.length + 1, 7)
+    assert.equal(1 + tests.main.length + 1, 8)
   })
 
-  it('runs every lane job, the e2e shards too, in one matrix after the plan, and nothing else but the CI job', () => {
-    let workflow = read('.github/workflows/ci.yml')
+  it('runs every lane on a pull request, the browser tests in every engine and the end-to-end tests in Chromium, each file once', () => {
+    let checks = readCiChecks(ci)
+    let { plain, browser } = coverage({ static: checks.static.pullRequest, tests: checks.tests.pullRequest })
+    let workspace = listWorkspaceFiles(root)
+    let lane = (name: string) => lanes.find((candidate) => candidate.name === name)!
 
     assert.deepEqual(
-      [...workflow.slice(workflow.indexOf('\njobs:\n')).matchAll(/^ {2}([\w-]+):$/gm)].map(([, key]) => key),
-      ['plan', 'lane', 'ci'],
+      plain,
+      lanes
+        .filter((candidate) => !candidate.perProject)
+        .map((candidate) => candidate.name)
+        .sort(),
     )
-    assert.match(job('lane'), /^ {8}include: \$\{\{ fromJSON\(needs\.plan\.outputs\.matrix\) \}\}$/m)
+    assert.deepEqual(Object.keys(browser).sort(), [
+      'browser chromium',
+      'browser firefox',
+      'browser webkit',
+      'e2e chromium',
+    ])
+    for (let project of ciProjects)
+      assert.deepEqual(browser[`browser ${project}`], testFiles(lane('browser'), workspace))
+    assert.deepEqual(browser['e2e chromium']!.sort(), testFiles(lane('e2e'), workspace))
   })
 
-  it('reports one check named CI that waits for the plan and the whole lane matrix, whatever they end with', () => {
-    let ci = job('ci')
+  it('runs every lane on main and in the nightly, the browser and end-to-end tests in every engine, each file once', () => {
+    let checks = readCiChecks(ci)
+    let { plain, browser } = coverage({ static: checks.static.main, tests: checks.tests.main })
+    let workspace = listWorkspaceFiles(root)
+    let lane = (name: string) => lanes.find((candidate) => candidate.name === name)!
 
-    assert.match(ci, /^ {4}name: CI$/m)
-    assert.match(ci, /^ {4}needs: \[plan, lane\]$/m)
-    assert.match(ci, /^ {4}if: \$\{\{ always\(\) \}\}$/m)
-    assert.ok(ci.includes('PLAN: ${{ needs.plan.result }}\n'))
-    assert.ok(ci.includes('LANES: ${{ needs.lane.result }}\n'))
-  })
-
-  it('passes CI only when the plan and every lane job succeeded', () => {
-    assert.equal(gate('success', 'success').status, 0)
-    let cases = [
-      ['failure', 'skipped', 'a failed plan, which skips the lanes'],
-      ['cancelled', 'skipped', 'a canceled plan'],
-      ['skipped', 'skipped', 'a skipped plan'],
-      ['success', 'failure', 'a failed lane job, such as one shard'],
-      ['success', 'cancelled', 'a canceled lane job'],
-      ['success', 'skipped', 'skipped lane jobs'],
-      ['success', '', 'a missing result'],
-    ]
-    for (let [planResult, lanesResult, what] of cases) {
-      let { status, stdout } = gate(planResult!, lanesResult!)
-      assert.notEqual(status, 0, what)
-      assert.ok(stdout.includes(`The plan ended with: ${planResult}. The lane jobs ended with: ${lanesResult}.`), what)
+    assert.deepEqual(
+      plain,
+      lanes
+        .filter((candidate) => !candidate.perProject)
+        .map((candidate) => candidate.name)
+        .sort(),
+    )
+    for (let project of ciProjects) {
+      assert.deepEqual(browser[`browser ${project}`], testFiles(lane('browser'), workspace), project)
+      assert.deepEqual(browser[`e2e ${project}`]!.sort(), testFiles(lane('e2e'), workspace), project)
     }
+    assert.equal(Object.keys(browser).length, 2 * ciProjects.length)
   })
 
-  it("skips Ubuntu's us-west-2 mirror before every browser install, keeping APT's other sources and signatures", () => {
-    let lane = read('.github/workflows/ci.yml').split(/^ {2}lane:$/m)[1]
-    let steps = lane.split(/^ {6}- /m)
-    let mirror = steps.findIndex((step) => step.startsWith("name: Use Ubuntu's primary archive"))
-    let install = steps.findIndex((step) => step.startsWith('name: Install the browser and its system libraries'))
-
-    assert.ok(mirror > 0 && mirror < install, 'the mirror step runs before the install')
-    assert.match(steps[install], /^ {8}if: matrix\.project$/m)
-    assert.match(steps[mirror], /^ {8}if: matrix\.project$/m)
-    assert.match(steps[mirror], /sudo sed -i -E "s#\$slow#https:\/\/archive\.ubuntu\.com\/ubuntu\/\\1#" "\$list"/)
-    assert.doesNotMatch(lane, /allow-unauthenticated|AllowInsecureRepositories|trusted=yes/)
-  })
-
-  it("hands APT only cached Ubuntu packages that match its signed index, and keeps APT's own sandboxed folder", () => {
-    let lane = read('.github/workflows/ci.yml').split(/^ {2}lane:$/m)[1]
-    let steps = lane.split(/^ {6}- /m)
-    let at = (name: string) => steps.findIndex((step) => step.startsWith(`name: ${name}`))
-    let restore = at("Restore the browser's Ubuntu packages")
-    let verify = at("Hand APT the cached packages that match Ubuntu's signed index")
-    let install = at('Install the browser and its system libraries')
-    let keep = at("Keep APT's downloads for the cache")
-
-    assert.ok(
-      at('Read the runner image') < restore && restore < verify && verify < install && install < keep,
-      'the packages are checked before the install and kept after it',
-    )
-    assert.match(steps[restore], /^ {8}if: matrix\.project$/m)
-    assert.match(steps[restore], /^ {10}path: ~\/\.cache\/apt-archives$/m)
-    assert.match(
-      steps[restore],
-      /^ {10}key: apt-\$\{\{ steps\.image\.outputs\.version \}\}-playwright-\$\{\{ steps\.playwright\.outputs\.version \}\}-\$\{\{ matrix\.project \}\}$/m,
-    )
-    assert.match(steps[verify], /^ {8}if: matrix\.project && steps\.apt-cache\.outputs\.cache-hit == 'true'$/m)
-    assert.match(steps[verify], /sudo apt-get update\n\s+node scripts\/apt-archives\.ts ~\/\.cache\/apt-archives > /)
-    assert.match(steps[keep], /^ {8}if: matrix\.project && steps\.apt-cache\.outputs\.cache-hit != 'true'$/m)
-    assert.doesNotMatch(lane, /Dir::Cache|APT::Sandbox|apt\.conf\.d/)
-  })
-
-  it("replaces only Ubuntu's us-west-2 mirror entry, and leaves a list without it as it was", () => {
-    let step = read('.github/workflows/ci.yml').split(
-      /^ {6}- name: Use Ubuntu's primary archive instead of the us-west-2 mirror\n/m,
-    )[1]!
-    let script = /^ {8}run: \|\n((?: {10}.*\n)+)/m
-      .exec(step)![1]!
-      .split('\n')
-      .map((line) => line.slice(10))
-      .join('\n')
-    assert.match(script, /^list=\/etc\/apt\/apt-mirrors\.txt$/m)
-    let local = script.replace(/^list=.*$/m, 'list="$1"').replaceAll('sudo ', '')
-
-    function runOn(list: string) {
-      let dir = mkdtempSync(join(tmpdir(), 'remixcn-mirrors-'))
-      try {
-        let file = join(dir, 'apt-mirrors.txt')
-        writeFileSync(file, list)
-        execFileSync('bash', ['-e', '-c', local, 'mirror-step', file], { stdio: 'pipe' })
-        return readFileSync(file, 'utf8')
-      } finally {
-        rmSync(dir, { recursive: true, force: true })
+  it('splits each engine into every shard of its count, as `--shard <i>/<n>` names them', () => {
+    let { tests } = readCiChecks(ci)
+    for (let checks of [tests.pullRequest, tests.main]) {
+      let shards: Record<string, string[]> = {}
+      for (let { projects, shard } of checks.map(readCheck)) {
+        if (shard) for (let project of projects) (shards[project] ??= []).push(shard)
+      }
+      for (let [project, list] of Object.entries(shards)) {
+        let count = parseShard(list[0]!)!.count
+        assert.deepEqual(
+          list.sort(),
+          Array.from({ length: count }, (_, i) => `${i + 1}/${count}`),
+          project,
+        )
       }
     }
-
-    let others = 'http://azure.archive.ubuntu.com/ubuntu/\tpriority:2\nhttps://archive.ubuntu.com/ubuntu/\tpriority:3\n'
-    assert.equal(
-      runOn(`http://us-west-2.ec2.archive.ubuntu.com/ubuntu/\tpriority:1\n${others}`),
-      `https://archive.ubuntu.com/ubuntu/\tpriority:1\n${others}`,
-    )
-    assert.equal(runOn(others), others)
   })
 
-  it('uploads the diagnostics folder, whose name starts with a dot', () => {
-    let lane = read('.github/workflows/ci.yml').split(/^ {2}lane:$/m)[1]
-    let upload = lane.split(/^ {6}- /m).find((step) => step.startsWith('name: Upload the diagnostics')) ?? ''
-
-    assert.match(upload, /^ {10}path: \.diagnostics$/m)
-    assert.match(upload, /^ {10}include-hidden-files: true$/m)
-  })
-
-  it('keys each cache by the lockfile or the Playwright version it holds', () => {
-    let keys = lines(/^\s*key:\s*(.+)$/gm)
-
-    assert.ok(keys.length > 0)
-    for (let key of keys) {
-      assert.match(key, /hashFiles\('bun\.lock'\)|steps\.playwright\.outputs\.version/, key)
+  it('passes CI only when every job it needs succeeded', () => {
+    assert.equal(gate({ static: 'success', tests: 'success' }).status, 0)
+    let cases: Array<[Record<string, string | undefined>, string]> = [
+      [{ static: 'failure', tests: 'success' }, 'a failed static job'],
+      [{ static: 'success', tests: 'failure' }, 'a failed test job, such as one shard'],
+      [{ static: 'success', tests: 'cancelled' }, 'a canceled test job'],
+      [{ static: 'skipped', tests: 'success' }, 'a skipped job'],
+      [{ static: 'success', tests: undefined }, 'a missing result'],
+      [{ static: 'success', tests: 'success', other: 'failure' }, 'a failed job it needs besides them'],
+    ]
+    for (let [needs, what] of cases) {
+      let { status, stdout } = gate(needs)
+      assert.notEqual(status, 0, what)
+      assert.match(stdout, /^static: \w+$/m, what)
     }
+    assert.match(gate({ static: 'success', tests: undefined }).stdout, /^tests: missing$/m)
+  })
+
+  it('checks main by hand, and nothing else', () => {
+    let passed = { static: 'success', tests: 'success' }
+
+    assert.equal(gate(passed, { event: 'workflow_dispatch', ref: 'refs/heads/main' }).status, 0)
+    let other = gate(passed, { event: 'workflow_dispatch', ref: 'refs/heads/feature' })
+    assert.notEqual(other.status, 0)
+    assert.match(other.stdout, /^A manual run checks main, not refs\/heads\/feature\.$/m)
+    assert.equal(gate(passed, { event: 'push', ref: 'refs/heads/main' }).status, 0)
+  })
+
+  it("cancels a pull request's older runs, and never one of main's", () => {
+    assert.match(
+      ci,
+      /^concurrency:\n {2}group: \$\{\{ github\.event_name == 'pull_request' && format\('ci-pr-\{0\}', github\.event\.pull_request\.number\) \|\| format\('ci-\{0\}-\{1\}', github\.event_name, github\.run_id\) \}\}\n {2}cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}$/m,
+    )
+  })
+
+  it('reports one check named CI that waits for every job, whatever they end with', () => {
+    let gateJob = job('ci')
+
+    assert.match(gateJob, /^ {4}name: CI$/m)
+    assert.match(gateJob, /^ {4}needs: \[static, tests\]$/m)
+    assert.match(gateJob, /^ {4}if: \$\{\{ always\(\) \}\}$/m)
+    assert.ok(gateJob.includes('STATIC: ${{ needs.static.result }}\n'))
+    assert.ok(gateJob.includes('TESTS: ${{ needs.tests.result }}\n'))
+    assert.ok(gateJob.includes("RESULTS: ${{ join(needs.*.result, ' ') }}\n"))
+  })
+
+  it('uploads only diagnostics without credentials, from the folder whose name starts with a dot', () => {
+    for (let key of ['static', 'tests']) {
+      let steps = job(key).split(/^ {6}- /m)
+      let scan = steps.findIndex((step) => step.startsWith('name: Check the diagnostics for credentials'))
+      let upload = steps.findIndex((step) => step.startsWith('name: Upload the diagnostics'))
+
+      assert.ok(scan > 0 && upload > scan, key)
+      assert.match(steps[scan]!, /^ {8}if: failure\(\) && hashFiles\('\.diagnostics\/\*\*'\) != ''$/m)
+      assert.match(steps[scan]!, /run: node scripts\/check-secrets\.ts \.diagnostics$/m)
+      assert.match(steps[upload]!, /^ {8}if: failure\(\) && steps\.scan\.outcome == 'success'$/m)
+      assert.match(steps[upload]!, /^ {10}path: \.diagnostics$/m)
+      assert.match(steps[upload]!, /^ {10}include-hidden-files: true$/m)
+    }
+  })
+
+  it("records when each job starts, so check reports the setup's time", () => {
+    for (let key of ['static', 'tests']) {
+      let first = job(key).split(/^ {6}- /m)[1]!
+      assert.match(first, /^name: Record when the job starts\n/, key)
+      assert.match(first, /echo "REMIXCN_JOB_STARTED=\$\(date \+%s\)" >> "\$GITHUB_ENV"/, key)
+    }
+  })
+
+  it("restores no cache, since a cache the hosted runners saved holds paths the container can't write", () => {
+    assert.doesNotMatch(ci, /actions\/cache@/)
   })
 })

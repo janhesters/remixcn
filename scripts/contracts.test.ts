@@ -15,6 +15,7 @@ import {
   checkRegistryFiles,
   checkSourceHeader,
   checkPagesWorkflow,
+  checkNightlyWorkflow,
   checkWorkflow,
   findCssImports,
   findFontFaces,
@@ -960,12 +961,15 @@ describe('checkBrowserPackage', () => {
 
 describe('checkWorkflow', () => {
   let sha = 'a'.repeat(40)
+  let image = 'mcr.microsoft.com/playwright:v1.64.1-noble'
   let workflow = `name: CI
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -973,12 +977,17 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    container:
+      image: ${image}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@${sha} # v7.0.1
       - uses: actions/cache@${sha} # v6.1.0
         with:
           key: bun-\${{ hashFiles('bun.lock') }}
-      - run: bun run check test
+      - name: Run the checks
+        timeout-minutes: 12
+        run: bun run check test
       - if: failure()
         uses: actions/upload-artifact@${sha} # v7.0.2
         with:
@@ -986,8 +995,8 @@ jobs:
           retention-days: 7
 `
 
-  it('accepts a read-only workflow for pull requests and main with pinned actions', () => {
-    assert.deepEqual(checkWorkflow(workflow), [])
+  it('accepts a read-only workflow for pull requests, main, a manual run and a call, with pinned actions and image', () => {
+    assert.deepEqual(checkWorkflow(workflow, { image }), [])
   })
 
   it('reports production triggers, write access, secrets, publishing, paid runners and unpinned actions', () => {
@@ -1006,8 +1015,8 @@ jobs:
       )
       .replace('retention-days: 7', 'retention-days: 90')
 
-    assert.deepEqual(checkWorkflow(risky), [
-      'trigger "release": CI runs only for pull requests and pushes',
+    assert.deepEqual(checkWorkflow(risky, { image }), [
+      'trigger "release": CI runs only for pull requests, pushes, a manual run and the nightly\'s call',
       'push must run for main only, as "branches: [main]"',
       'permissions must be "contents: read" only, and no job asks for write access ("contents: write", "id-token: write")',
       'runs-on "ubuntu-latest-16-cores": use ubuntu-24.04, a standard hosted runner that is free for public repositories',
@@ -1020,9 +1029,106 @@ jobs:
   })
 
   it('reports an artifact upload without a retention limit', () => {
-    assert.deepEqual(checkWorkflow(workflow.replace('          retention-days: 7\n', '')), [
+    assert.deepEqual(checkWorkflow(workflow.replace('          retention-days: 7\n', ''), { image }), [
       'each upload-artifact step sets retention-days (1 upload, 0 limits)',
     ])
+  })
+
+  it('reports another image, a job without the image, and a limit over 15 minutes or read from elsewhere', () => {
+    let other = workflow.replace(image, 'mcr.microsoft.com/playwright:v1.63.0-noble')
+    let none = workflow.replace(`    container:\n      image: ${image}\n`, '')
+    let long = workflow.replace('timeout-minutes: 15', 'timeout-minutes: 30')
+    let read = workflow.replace('timeout-minutes: 15', 'timeout-minutes: ${{ matrix.jobMinutes }}')
+
+    assert.deepEqual(checkWorkflow(other, { image }), [
+      `image "mcr.microsoft.com/playwright:v1.63.0-noble": run in ${image}, the image of the locked Playwright version`,
+    ])
+    assert.deepEqual(checkWorkflow(none, { image }), [`the test jobs run in the ${image} container`])
+    assert.deepEqual(checkWorkflow(long, { image }), [
+      'timeout-minutes 30: a job ends within 15 minutes, a fixed number',
+    ])
+    assert.deepEqual(checkWorkflow(read, { image }), [
+      'timeout-minutes ${{ matrix.jobMinutes }}: a job ends within 15 minutes, a fixed number',
+    ])
+  })
+
+  it("reports a check step that may run to the job's limit, so a hung check would leave no time for its diagnostics", () => {
+    let problem =
+      'each "Run the checks" step stops after 12 minutes, so a hung check leaves time to upload its diagnostics'
+    let unlimited = workflow.replace('        timeout-minutes: 12\n', '')
+    let whole = workflow.replace('        timeout-minutes: 12\n', '        timeout-minutes: 15\n')
+    let unnamed = workflow.replace('      - name: Run the checks\n        timeout-minutes: 12\n', '      - ')
+
+    assert.deepEqual(checkWorkflow(unlimited, { image }), [problem])
+    assert.deepEqual(checkWorkflow(whole, { image }), [problem])
+    assert.deepEqual(checkWorkflow(unnamed, { image }), ['each job runs its checks in a step named "Run the checks"'])
+  })
+
+  it('reports a planner, a lane deadline, and browsers or Ubuntu packages the workflow installs itself', () => {
+    let steps = [
+      'run: bun run check --plan',
+      'run: bun run check e2e --deadline-minutes 9',
+      'run: node_modules/.bin/playwright install --with-deps chromium',
+      'run: sudo apt-get update',
+      'path: ~/.cache/ms-playwright',
+    ]
+    let problems = steps.map((step) => checkWorkflow(workflow.replace('run: bun run check test', step), { image }))
+
+    assert.deepEqual(problems, [
+      ['"check --plan": CI plans no jobs (#543)'],
+      ['"--deadline-minutes": CI gives no lane a deadline (#543)'],
+      ['"playwright install": CI installs no browser, since the Playwright image brings them (#543)'],
+      ['"apt-get": CI installs no Ubuntu package, since the Playwright image brings them (#543)'],
+      ['"ms-playwright": CI caches no browser (#543)'],
+    ])
+  })
+})
+
+describe('checkNightlyWorkflow', () => {
+  let workflow = `name: Nightly
+
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+    with:
+      node: 26.13.0
+`
+
+  it('accepts a scheduled, read-only call of CI on the newest Node, in a group of its own', () => {
+    assert.deepEqual(checkNightlyWorkflow(workflow, { node: '26.13.0' }), [])
+  })
+
+  it('reports a push trigger, write access, a shared group, another Node and another workflow', () => {
+    let risky = workflow
+      .replace('  workflow_dispatch:\n', '  workflow_dispatch:\n  push:\n')
+      .replace('  contents: read\n', '  contents: write\n')
+      .replace('group: nightly', 'group: ci')
+      .replace('node: 26.13.0', 'node: 24.3.0')
+
+    assert.deepEqual(checkNightlyWorkflow(risky, { node: '26.13.0' }), [
+      'trigger "push": the nightly runs only on its schedule or by hand',
+      'permissions must be "contents: read" only',
+      'concurrency must be the "nightly" group, apart from the runs of pull requests and main',
+      'the nightly runs on Node 26.13.0',
+    ])
+    assert.deepEqual(
+      checkNightlyWorkflow(workflow.replace('./.github/workflows/ci.yml', './.github/workflows/pages.yml'), {
+        node: '26.13.0',
+      }),
+      ['the nightly calls ./.github/workflows/ci.yml with the Node version it runs on'],
+    )
   })
 })
 

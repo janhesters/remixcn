@@ -1,35 +1,23 @@
-// Runs RemixCN's check lanes, or plans them for CI. Run it from the workspace root.
-// Usage: node scripts/check.ts [lane ...] [--project <name>] [--shard <i>/<n>] [--diagnostics <dir>] [--deadline-minutes <n>]
-//        node scripts/check.ts --plan
+// Runs RemixCN's check lanes. Run it from the workspace root.
+// Usage: node scripts/check.ts [lane ...] [--project <name> ...] [--shard <i>/<n>] [--diagnostics <dir>]
 import { spawn } from 'node:child_process'
 import type { ChildProcess } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { constants } from 'node:os'
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { constants, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 
-import {
-  ciProjects,
-  laneArgs,
-  laneFiles,
-  laneMatrix,
-  lanes,
-  parseShard,
-  planLanes,
-  readPassCount,
-  shardCount,
-  supportedNode,
-} from './lanes.ts'
+import { laneArgs, laneFiles, lanes, parseShard, planLanes, readPassCount } from './lanes.ts'
 import type { Lane, LanePlan, Shard } from './lanes.ts'
 import { waitForExit } from './processes.ts'
+import { judgeRetry, onlyPattern, planRetry, readFilesReport } from './retry.ts'
+import type { FailedTest } from './retry.ts'
 import { listWorkspaceFiles } from './workspace.ts'
 
 const root = process.cwd()
-/** What a lane's wait ends with once its deadline passed. */
-const overrun = Symbol('overrun')
 const marker = 'REMIXCN_CHECK_LANE'
 /** How long a lane's output may stay open after the lane exited and its leftovers were stopped. */
 const outputGraceMs = 2_000
@@ -41,16 +29,11 @@ const ownGroup = process.platform !== 'win32'
 let { values: options, positionals: requested } = parseArgs({
   allowPositionals: true,
   options: {
-    plan: { type: 'boolean' },
-    project: { type: 'string' },
+    project: { type: 'string', multiple: true },
     shard: { type: 'string' },
     diagnostics: { type: 'string' },
-    'deadline-minutes': { type: 'string' },
   },
 })
-
-/** The deadline CI gives each lane it runs, from its job's limits in the matrix, which replaces the lane's own. */
-let deadlineMinutes = options['deadline-minutes'] === undefined ? undefined : Number(options['deadline-minutes'])
 
 let { scripts = {} } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
   scripts?: Record<string, string>
@@ -58,101 +41,25 @@ let { scripts = {} } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8
 let workspaceFiles = listWorkspaceFiles(root)
 let plans = planLanes({ scripts, files: workspaceFiles })
 
+/** Whether check runs in CI, where Playwright Test retries and every lane a job names must run. */
+let inCi = Boolean(process.env.CI)
+
 /** The shard CI runs, which only a lane with shards takes. */
 let shard: Shard | undefined = options.shard === undefined ? undefined : parseShard(options.shard)
 
-/** The Playwright projects the browser lanes run in, from the workspace's config, or remix test's default. */
-async function readProjects(): Promise<string[]> {
+/**
+ * How often a failed browser test runs again, from the Playwright config's
+ * `retries`, as Playwright Test reads it: once in CI, never locally.
+ */
+async function readRetries(): Promise<number> {
   let config = join(root, 'playwright.config.ts')
-  let { default: settings } = existsSync(config)
-    ? ((await import(pathToFileURL(config).href)) as { default: { projects?: Array<{ name: string }> } })
-    : { default: {} }
-  let names = settings.projects?.map((project) => project.name) ?? []
-  return names.length > 0 ? names : ['chromium']
+  if (!existsSync(config)) return 0
+  let { default: settings } = (await import(pathToFileURL(config).href)) as { default: { retries?: number } }
+  return settings.retries ?? 0
 }
 
 function notBuilt(plan: LanePlan) {
   return `not built yet, ${plan.reason}`
-}
-
-/** Each CI shard of every built lane that has shards, in each project, with the files it runs. */
-function planShards(projects: string[]) {
-  return plans
-    .filter((plan) => plan.built && plan.lane.shards)
-    .flatMap(({ lane }) =>
-      projects.flatMap((project) =>
-        Array.from({ length: shardCount(lane, project) }, (_, i) => {
-          let shard = { index: i + 1, count: shardCount(lane, project) }
-          let files = laneFiles(lane, workspaceFiles, { project, shard })
-          return { lane, project, shard: `${shard.index}/${shard.count}`, files }
-        }),
-      ),
-    )
-}
-
-/** What keeps the plan from listing every CI job: a lane that isn't built, a missing browser, or a shard without files. */
-function planProblems(projects: string[], shardFiles: ReturnType<typeof planShards>): string[] {
-  let unbuilt = plans.filter((plan) => !plan.built).map((plan) => `lane ${plan.lane.name} is ${notBuilt(plan)}`)
-  let missing = ciProjects
-    .filter((project) => !projects.includes(project))
-    .map((project) => `the Playwright config has no ${project} project`)
-  let empty = shardFiles
-    .filter(({ files }) => files.length === 0)
-    .map(({ lane, project, shard }) => `${lane.name} (${project}, shard ${shard}) has no test files`)
-  return [...unbuilt, ...missing, ...empty]
-}
-
-async function writePlan() {
-  let projects = await readProjects()
-  let matrix = laneMatrix(plans, { nodes: [supportedNode.oldest, supportedNode.newest], projects })
-  let shardFiles = planShards(projects)
-
-  for (let plan of plans) {
-    process.stdout.write(
-      `  ${plan.built ? '●' : '○'} ${plan.lane.name}: ${plan.built ? plan.lane.checks : notBuilt(plan)}\n`,
-    )
-  }
-  for (let { lane, project, shard, files } of shardFiles) {
-    process.stdout.write(`  ${lane.name} (${project}, shard ${shard}): ${files.length} files: ${files.join(' ')}\n`)
-  }
-
-  // CI requires one check over every job, so a plan that leaves a job out fails instead of passing on less.
-  let problems = planProblems(projects, shardFiles)
-  for (let problem of problems) process.stderr.write(`The CI plan is incomplete: ${problem}\n`)
-  if (problems.length > 0) process.exitCode = 1
-
-  if (process.env.GITHUB_ACTIONS === 'true') {
-    for (let problem of problems) process.stdout.write(`::error title=The CI plan is incomplete::${problem}\n`)
-  }
-
-  if (process.env.GITHUB_OUTPUT && problems.length === 0) {
-    appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify(matrix)}\n`)
-  }
-
-  if (process.env.GITHUB_STEP_SUMMARY) {
-    let rows = plans.map(
-      (plan) => `| ${plan.lane.name} | ${plan.lane.checks} | ${plan.built ? 'runs' : notBuilt(plan)} |`,
-    )
-    let table = ['## Check lanes', '', '| Lane | Checks | Status |', '| --- | --- | --- |', ...rows, '']
-    let shardRows = shardFiles.map(
-      ({ lane, project, shard, files }) =>
-        `| ${lane.name} (${project}, shard ${shard}) | ${files.length} | ${files.map((file) => `\`${file}\``).join(', ')} |`,
-    )
-    let shardTable =
-      shardRows.length > 0
-        ? [
-            '## Shards',
-            '',
-            '| Job | Files | Test files, in the order they start |',
-            '| --- | --- | --- |',
-            ...shardRows,
-            '',
-          ]
-        : []
-    let problemList =
-      problems.length > 0 ? ['## Incomplete plan', '', ...problems.map((problem) => `- ${problem}`), ''] : []
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${[...problemList, ...table, ...shardTable].join('\n')}\n`)
-  }
 }
 
 /** Lists the processes that inherited a lane's marker, so they outlived it. Linux only. */
@@ -181,14 +88,7 @@ async function stopLeftovers(value: string): Promise<string | undefined> {
     leftovers = findMarkedProcesses(value)
   }
   if (leftovers.length === 0) return undefined
-  let { count, list, survivors } = await stopProcesses(leftovers)
-  if (survivors.length > 0)
-    return `left ${count} running, and ${survivors.join(', ')} still runs after SIGKILL: ${list}`
-  return `left ${count} running, now stopped: ${list}`
-}
 
-/** Stops the processes with SIGKILL, and lists them and the ones still running once that had time to work. */
-async function stopProcesses(leftovers: Array<{ pid: number; command: string }>) {
   for (let { pid } of leftovers) {
     try {
       process.kill(pid, 'SIGKILL')
@@ -197,11 +97,15 @@ async function stopProcesses(leftovers: Array<{ pid: number; command: string }>)
     }
   }
   // Report a process as stopped only once it has exited.
-  let pids = leftovers.map(({ pid }) => pid)
-  let survivors = await waitForExit(pids, stopGraceMs)
+  let survivors = await waitForExit(
+    leftovers.map(({ pid }) => pid),
+    stopGraceMs,
+  )
   let count = leftovers.length === 1 ? '1 process' : `${leftovers.length} processes`
   let list = leftovers.map(({ pid, command }) => `${pid} ${command}`).join('; ')
-  return { count, list, survivors }
+  if (survivors.length > 0)
+    return `left ${count} running, and ${survivors.join(', ')} still runs after SIGKILL: ${list}`
+  return `left ${count} running, now stopped: ${list}`
 }
 
 /** Signals the lane's process group, or only its own process where it has no group. */
@@ -215,129 +119,64 @@ function signalLane(child: ChildProcess, signal: NodeJS.Signals) {
   }
 }
 
-/** Whether a process of the group still runs. A process that exited but waits to be collected still counts. */
-function groupRuns(pgid: number) {
-  try {
-    process.kill(-pgid, 0)
-    return true
-  } catch (error) {
-    return (error as NodeJS.ErrnoException).code === 'EPERM'
+/** The lanes that run now, which a terminal's Ctrl+C no longer reaches once each has its own group. */
+let running = new Set<ChildProcess>()
+
+/** Writes a run's output as it comes, each line after `prefix` when several runs share the terminal. */
+function writer(target: NodeJS.WriteStream, prefix: string) {
+  let pending = ''
+  return {
+    write(chunk: Buffer) {
+      if (prefix === '') return void target.write(chunk)
+      let lines = (pending + chunk.toString('utf8')).split('\n')
+      pending = lines.pop()!
+      for (let line of lines) target.write(`${prefix}${line}\n`)
+    },
+    end() {
+      if (pending !== '') target.write(`${prefix}${pending}\n`)
+      pending = ''
+    },
   }
 }
 
-/** Waits until no process of the group runs, for at most `timeoutMs`. Says whether the group ended. */
-async function waitForGroup(pgid: number, timeoutMs: number) {
-  let deadline = Date.now() + timeoutMs
-  while (groupRuns(pgid) && Date.now() < deadline) await delay(20)
-  return !groupRuns(pgid)
+interface ScriptRun {
+  code: number | null
+  output: string
+  /** What makes the run fail whatever its tests say: a process it left running, or its output held open. */
+  problem?: string
 }
 
-/** The lane that runs now, which a terminal's Ctrl+C no longer reaches once it has its own group. */
-let running: ChildProcess | undefined
-
-/** The lane's deadline in milliseconds, which REMIXCN_LANE_DEADLINE_MS shortens for check's own tests. */
-function deadlineOf(lane: Lane): number | undefined {
-  let minutes = deadlineMinutes ?? lane.deadlineMinutes
-  if (minutes === undefined) return undefined
-  let injected = Number(process.env.REMIXCN_LANE_DEADLINE_MS)
-  return injected > 0 ? injected : Math.round(minutes * 60_000)
-}
-
-function describeDuration(ms: number) {
-  return ms % 60_000 === 0 ? `${ms / 60_000} min` : `${ms / 1000} s`
-}
-
-async function runLane(lane: Lane): Promise<string | undefined> {
-  let project = lane.perProject ? options.project : undefined
+/** Runs `bun` with the arguments in a process group of its own, with the lane's marker, and stops what it leaves running. */
+async function runScript(
+  args: string[],
+  { log, prefix, env }: { log?: string; prefix: string; env: NodeJS.ProcessEnv },
+) {
   let id = randomUUID()
-  let part = shard ? `-shard-${shard.index}-of-${shard.count}` : ''
-  let log = options.diagnostics
-    ? join(options.diagnostics, `${lane.name}${project ? `-${project}` : ''}${part}.log`)
-    : undefined
-  if (log) writeFileSync(log, '')
-
-  let files = laneFiles(lane, workspaceFiles, { project, shard })
-  process.stdout.write(`\n▸ ${lane.name}${shard ? ` (shard ${shard.index}/${shard.count})` : ''}: ${lane.checks}\n`)
-  // A shard without files would run the whole lane, or nothing, so it fails instead.
-  if (shard && files.length === 0) return `shard ${shard.index}/${shard.count} has no test files, so it proves nothing`
-
-  let env: NodeJS.ProcessEnv = { ...process.env, [marker]: id }
-  if (process.stdout.isTTY && !('NO_COLOR' in env)) env.FORCE_COLOR ??= '1'
-  // Tests that keep their own records, such as phase logs, write them next to the lane's log.
-  if (options.diagnostics) env.REMIXCN_DIAGNOSTICS = resolve(options.diagnostics)
-
-  let args = laneArgs(lane, { project, files })
   // A lane in its own group reads nothing from the terminal, which would stop it there.
-  let child = spawn('bun', args, { cwd: root, env, detached: ownGroup, stdio: ['ignore', 'pipe', 'pipe'] })
-  running = child
+  let child = spawn('bun', args, {
+    cwd: root,
+    env: { ...env, [marker]: id },
+    detached: ownGroup,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+  running.add(child)
   let chunks: Buffer[] = []
-  for (let [stream, target] of [
-    [child.stdout, process.stdout],
-    [child.stderr, process.stderr],
+  let writers = [writer(process.stdout, prefix), writer(process.stderr, prefix)] as const
+  for (let [stream, out] of [
+    [child.stdout, writers[0]],
+    [child.stderr, writers[1]],
   ] as const) {
     stream.on('data', (chunk: Buffer) => {
-      target.write(chunk)
+      out.write(chunk)
       chunks.push(chunk)
       if (log) appendFileSync(log, chunk)
     })
   }
   let closed = new Promise<boolean>((resolve) => child.on('close', () => resolve(true)))
-
-  let exited = new Promise<number | null>((resolve, reject) => {
+  let code = await new Promise<number | null>((resolve, reject) => {
     child.on('error', reject)
     child.on('exit', resolve)
-  })
-
-  // Past its deadline, the lane stops with every process it started, and fails.
-  let deadline = deadlineOf(lane)
-  let timer: ReturnType<typeof setTimeout> | undefined
-  let passed =
-    deadline === undefined
-      ? undefined
-      : new Promise<typeof overrun>((resolve) => {
-          timer = setTimeout(() => resolve(overrun), deadline)
-        })
-
-  async function stopOverrun(ms: number): Promise<string> {
-    let late = `ran past its deadline of ${describeDuration(ms)}`
-    let note = `\n${lane.name} ${late}, so check stops it.\n`
-    process.stderr.write(note)
-    if (log) appendFileSync(log, note)
-
-    // Listed first, so it also finds the processes that left the lane's group, where /proc lists them.
-    let marked = findMarkedProcesses(id)
-    signalLane(child, 'SIGKILL')
-    let stopped = marked.length > 0 ? await stopProcesses(marked) : undefined
-    let groupEnded = ownGroup && child.pid !== undefined ? await waitForGroup(child.pid, stopGraceMs) : undefined
-    let ended = await Promise.race([
-      exited.then(
-        () => true,
-        () => true,
-      ),
-      delay(stopGraceMs, false, { ref: false }),
-    ])
-    await Promise.race([closed, delay(outputGraceMs, false, { ref: false })])
-    child.stdout.destroy()
-    child.stderr.destroy()
-
-    if (!ended) return `${late}, and its process ${child.pid} still runs after SIGKILL`
-    if (groupEnded === false) return `${late}, and processes of its group ${child.pid} still run after SIGKILL`
-    let group = groupEnded ? `its process group ${child.pid}` : `its process ${child.pid}`
-    if (!stopped) {
-      return groupEnded
-        ? `${late}; check stopped ${group}, but can't list processes that left that group here`
-        : `${late}; check stopped ${group}, but can't list the processes it started here, so they may still run`
-    }
-    let { count, list, survivors } = stopped
-    let what = groupEnded ? `its process group and ${count}` : count
-    if (survivors.length > 0) return `${late}; check stopped ${what}, but ${survivors.join(', ')} still runs: ${list}`
-    return `${late}; check stopped ${what}: ${list}`
-  }
-
-  let code = await (passed ? Promise.race([exited, passed]) : exited)
-  clearTimeout(timer)
-  // Only a lane with a deadline can reach it.
-  if (code === overrun) return stopOverrun(deadline ?? 0)
+  }).finally(() => running.delete(child))
 
   // A leftover process may hold the lane's output open, so cleanup starts once
   // the lane exits. Stopping it closes the output. If something the cleanup
@@ -348,22 +187,223 @@ async function runLane(lane: Lane): Promise<string | undefined> {
     child.stdout.destroy()
     child.stderr.destroy()
   }
-
-  if (leftovers) return leftovers
-  if (!outputClosed) return 'exited, but a process it started still holds its output open'
-  if (code !== 0) return `exited with code ${code}`
+  for (let out of writers) out.end()
   // Decoded once at the end, so a character split across chunks stays whole.
-  if (lane.tests && !readPassCount(Buffer.concat(chunks).toString('utf8'))) {
-    return 'ran no passing tests, so it proves nothing'
+  let run: ScriptRun = { code, output: Buffer.concat(chunks).toString('utf8') }
+  if (leftovers) return { ...run, problem: leftovers }
+  if (!outputClosed) return { ...run, problem: 'exited, but a process it started still holds its output open' }
+  return run
+}
+
+/** A test that failed once and passed on its retry, which the summary reports as flaky. */
+interface Flaky extends FailedTest {
+  project: string
+}
+
+/** A measurement a test reports with `reportMetric()` from `test/metrics.ts`, without asserting it. */
+interface Metric {
+  name: string
+  budgetMs: number
+  observedMs: number
+  project?: string
+}
+
+interface LaneResult {
+  label: string
+  problem?: string
+  seconds: number
+  files?: number
+  flaky: Flaky[]
+  failed: Array<FailedTest & { project: string }>
+  metrics: Metric[]
+}
+
+function readMetrics(file: string): Metric[] {
+  if (!existsSync(file)) return []
+  let metrics = readFileSync(file, 'utf8')
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => JSON.parse(line) as Metric)
+  rmSync(file, { force: true })
+  return metrics
+}
+
+/**
+ * Runs a lane once, in one Playwright project for a browser lane. In CI a
+ * failed browser lane gets one retry of each failed test, alone in its file
+ * and project; the lane passes when every one passes on its retry, and the
+ * summary names them as flaky. A failure the runner doesn't name as a test, a
+ * file without a result, a test that fails again or a retry that doesn't
+ * match fails the lane.
+ */
+async function runLane(lane: Lane, project: string | undefined, prefix: string, retries: number): Promise<LaneResult> {
+  let part = shard && lane.shards ? `-shard-${shard.index}-of-${shard.count}` : ''
+  let place = [project, part ? `shard ${shard!.index}/${shard!.count}` : undefined].filter(Boolean)
+  let name = place.length > 0 ? `${lane.name} (${place.join(', ')})` : lane.name
+  let log = options.diagnostics
+    ? join(options.diagnostics, `${lane.name}${project ? `-${project}` : ''}${part}.log`)
+    : undefined
+  if (log) writeFileSync(log, '')
+  let result: LaneResult = { label: name, seconds: 0, flaky: [], failed: [], metrics: [] }
+
+  let files = laneFiles(lane, workspaceFiles, { project, shard: lane.shards ? shard : undefined })
+  process.stdout.write(`\n▸ ${name}: ${lane.checks}\n`)
+  // A shard without files would run the whole lane, or nothing, so it fails instead.
+  if (shard && lane.shards && files.length === 0) {
+    return { ...result, problem: `shard ${shard.index}/${shard.count} has no test files, so it proves nothing` }
   }
-  return undefined
+  if (shard && lane.shards) result.files = files.length
+
+  let metrics = join(tmpdir(), `remixcn-metrics-${randomUUID()}.jsonl`)
+  let env: NodeJS.ProcessEnv = { ...process.env, REMIXCN_METRICS: metrics }
+  if (process.stdout.isTTY && !('NO_COLOR' in env)) env.FORCE_COLOR ??= '1'
+  // Tests that keep their own records, such as phase logs, write them next to the lane's log.
+  if (options.diagnostics) env.REMIXCN_DIAGNOSTICS = resolve(options.diagnostics)
+
+  let retried = lane.perProject && retries > 0
+  let started = performance.now()
+  // The retry reads the files reporter, which names each failed test under its file.
+  let args = [...laneArgs(lane, { project, files }), ...(retried ? ['--reporter', 'files'] : [])]
+  let first = await runScript(args, { log, prefix, env })
+  let finish = (problem?: string): LaneResult => ({
+    ...result,
+    problem,
+    seconds: (performance.now() - started) / 1000,
+    metrics: readMetrics(metrics),
+  })
+  if (first.problem) return finish(first.problem)
+  if (first.code === 0) {
+    if (lane.tests && !readPassCount(first.output)) return finish('ran no passing tests, so it proves nothing')
+    return finish()
+  }
+  if (!retried) return finish(`exited with code ${first.code}`)
+
+  let report = readFilesReport(first.output)
+  let plan = planRetry(report, { exitCode: first.code, expectedFiles: shard && lane.shards ? files : undefined })
+  if (typeof plan === 'string') return finish(`exited with code ${first.code}, and isn't retried: ${plan}`)
+
+  let errors = new Map(report.failures.map((failure) => [`${failure.file}\0${failure.name}`, failure]))
+  let problems: string[] = []
+  for (let { file, names } of plan) {
+    let note = `\nRetrying ${names.length === 1 ? '1 failed test' : `${names.length} failed tests`} of ${file} once, alone in ${project}:\n${names.map((name) => `  ↻ ${name}`).join('\n')}\n`
+    process.stdout.write(note)
+    if (log) appendFileSync(log, note)
+    let only = names.flatMap((name) => ['--only', onlyPattern(name)])
+    let retry = await runScript(
+      [...laneArgs(lane, { project, files: [file] }), '--reporter', 'tap', '--quiet', ...only],
+      {
+        log,
+        prefix,
+        env,
+      },
+    )
+    let verdict = judgeRetry(names, retry.output, retry.code)
+    let failure = (testName: string) => ({ ...errors.get(`${file}\0${testName}`)!, project: project! })
+    result.flaky.push(...verdict.recovered.map(failure))
+    result.failed.push(...verdict.failed.map(failure))
+    if (retry.problem) problems.push(`the retry of ${file} ${retry.problem}`)
+    if (verdict.problem) problems.push(`the retry of ${file} doesn't count: ${verdict.problem}`)
+  }
+  if (result.failed.length > 0) {
+    problems.unshift(`${result.failed.map((test) => `"${test.name}"`).join(', ')} failed again on its retry`)
+  }
+  let recovered = result.flaky.length > 0 ? `; ${result.flaky.length} flaky, passed on its retry` : ''
+  return finish(problems.length > 0 ? `${problems.join('; ')}${recovered}` : undefined)
+}
+
+function table(header: string[], rows: string[][]) {
+  return [
+    `| ${header.join(' | ')} |`,
+    `| ${header.map(() => '---').join(' | ')} |`,
+    ...rows.map((row) => `| ${row.join(' | ')} |`),
+  ]
+}
+
+function cell(text: string) {
+  return text.replaceAll('|', '\\|').replaceAll('\n', ' ')
+}
+
+/** Writes the lanes' times, flaky and failed tests and the tests' metrics to the job's summary in GitHub Actions. */
+function writeSummary(results: LaneResult[], setupSeconds: number | undefined) {
+  let flaky = results.flatMap((result) => result.flaky)
+  let failed = results.flatMap((result) => result.failed)
+  let metrics = results.flatMap((result) => result.metrics)
+
+  for (let test of flaky) {
+    if (process.env.GITHUB_ACTIONS !== 'true') {
+      process.stdout.write(
+        `Flaky: ${test.name} (${test.project}, ${test.file}) failed, then passed on its retry: ${test.error}\n`,
+      )
+      continue
+    }
+    process.stdout.write(
+      `::warning title=Flaky test::${test.name} (${test.project}, ${test.file}) failed, then passed on its retry: ${test.error}\n`,
+    )
+  }
+  for (let metric of metrics) {
+    process.stdout.write(
+      `${metric.name}${metric.project ? ` (${metric.project})` : ''}: ${Math.round(metric.observedMs)} ms, budget ${metric.budgetMs} ms\n`,
+    )
+  }
+
+  let summary = process.env.GITHUB_STEP_SUMMARY
+  if (!summary) return
+  let lines = [`## ${results.map((result) => result.label).join(', ')}`, '']
+  if (setupSeconds !== undefined)
+    lines.push(`Setup took ${Math.round(setupSeconds)} s, from the job's first step to the first lane.`, '')
+  lines.push(
+    ...table(
+      ['Lane', 'Result', 'Files', 'Seconds'],
+      results.map((result) => [
+        result.label,
+        result.problem
+          ? `✗ ${cell(result.problem)}`
+          : result.flaky.length > 0
+            ? `✓ with ${result.flaky.length} flaky`
+            : '✓',
+        result.files === undefined ? '' : String(result.files),
+        String(Math.round(result.seconds)),
+      ]),
+    ),
+    '',
+  )
+  let tests = (title: string, list: Flaky[]) =>
+    list.length === 0
+      ? []
+      : [
+          `### ${title}`,
+          '',
+          ...table(
+            ['Test', 'Project', 'File', 'First error'],
+            list.map((test) => [cell(test.name), test.project, `\`${test.file}\``, cell(test.error)]),
+          ),
+          '',
+        ]
+  lines.push(...tests('Flaky: failed, then passed on the retry', flaky), ...tests('Failed again on the retry', failed))
+  if (metrics.length > 0) {
+    lines.push(
+      '### Metrics',
+      '',
+      ...table(
+        ['Metric', 'Project', 'Observed', 'Budget'],
+        metrics.map((metric) => [
+          cell(metric.name),
+          metric.project ?? '',
+          `${Math.round(metric.observedMs)} ms`,
+          `${metric.budgetMs} ms`,
+        ]),
+      ),
+      '',
+    )
+  }
+  appendFileSync(summary, `${lines.join('\n')}\n`)
 }
 
 async function runLanes() {
-  // Passes a terminal's Ctrl+C, or a stop, on to the running lane's group, as the terminal did when they shared one.
+  // Passes a terminal's Ctrl+C, or a stop, on to the running lanes' groups, as the terminal did when they shared one.
   for (let signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) {
     process.on(signal, () => {
-      if (running) signalLane(running, signal)
+      for (let child of running) signalLane(child, signal)
       process.exit(128 + constants.signals[signal])
     })
   }
@@ -375,22 +415,13 @@ async function runLanes() {
     return
   }
 
-  if (deadlineMinutes !== undefined && !(Number.isFinite(deadlineMinutes) && deadlineMinutes > 0)) {
-    process.stderr.write(
-      `--deadline-minutes takes a positive number of minutes, not "${options['deadline-minutes']}"\n`,
-    )
-    process.exitCode = 1
-    return
-  }
-
   let selected = requested.length > 0 ? plans.filter((plan) => requested.includes(plan.lane.name)) : plans
 
   if (options.shard !== undefined) {
-    let unsplit = selected.filter((plan) => !plan.lane.shards).map((plan) => plan.lane.name)
     let problem = !shard
       ? `--shard takes a shard and a count of whole numbers, such as 1/2, not "${options.shard}"`
-      : unsplit.length > 0
-        ? `--shard runs one shard of a split lane, and ${unsplit.join(', ')} has no shards; name the lane, such as e2e`
+      : !selected.some((plan) => plan.lane.shards)
+        ? `--shard runs one shard of a split lane, and ${selected.map((plan) => plan.lane.name).join(', ')} has no shards; name the lane, such as e2e`
         : undefined
     if (problem) {
       process.stderr.write(`${problem}\n`)
@@ -401,31 +432,58 @@ async function runLanes() {
 
   if (options.diagnostics) mkdirSync(options.diagnostics, { recursive: true })
 
-  let results: string[] = []
+  let retries = await readRetries()
+  if (retries > 1) {
+    process.stderr.write(
+      `check retries a failed browser test once at most, so retries must be 0 or 1, not ${retries}\n`,
+    )
+    process.exitCode = 1
+    return
+  }
+  let jobStarted = Number(process.env.REMIXCN_JOB_STARTED)
+  let setupSeconds = jobStarted > 0 ? Date.now() / 1000 - jobStarted : undefined
+
+  let lines: string[] = []
+  let results: LaneResult[] = []
   let failed = 0
+
+  // A lane that can't run proves nothing, so it fails, instead of passing as not built, when it is a requested
+  // shard, or when CI names it: a job that runs without its lane's result would pass the required gate (#543).
+  let mustRun = (plan: LanePlan) =>
+    !plan.built &&
+    ((shard !== undefined && plan.lane.shards !== undefined) || (inCi && requested.includes(plan.lane.name)))
 
   for (let plan of selected) {
     if (!plan.built) {
-      // A requested shard that can't run proves nothing, so it fails instead of passing as not built.
-      if (shard) {
-        failed++
-        results.push(
-          `  ✗ ${plan.lane.name}: ${notBuilt(plan)}, so shard ${shard.index}/${shard.count} has no test files`,
-        )
-      } else results.push(`  ○ ${plan.lane.name}: ${notBuilt(plan)}`)
+      if (!mustRun(plan)) {
+        lines.push(`  ○ ${plan.lane.name}: ${notBuilt(plan)}`)
+        continue
+      }
+      failed++
+      lines.push(
+        shard && plan.lane.shards
+          ? `  ✗ ${plan.lane.name}: ${notBuilt(plan)}, so shard ${shard.index}/${shard.count} has no test files`
+          : `  ✗ ${plan.lane.name}: ${notBuilt(plan)}, and CI needs its result`,
+      )
       continue
     }
-    let problem = await runLane(plan.lane)
-    // Its group id may later name another group.
-    running = undefined
-    if (problem) failed++
-    results.push(problem ? `  ✗ ${plan.lane.name}: ${problem}` : `  ✓ ${plan.lane.name}`)
+    // A browser lane runs in each named project at once, each line of its output after the project's name.
+    let projects = plan.lane.perProject && options.project ? options.project : [undefined]
+    let runs = await Promise.all(
+      projects.map((project) => runLane(plan.lane, project, projects.length > 1 ? `[${project}] ` : '', retries)),
+    )
+    for (let result of runs) {
+      results.push(result)
+      if (result.problem) failed++
+      lines.push(result.problem ? `  ✗ ${result.label}: ${result.problem}` : `  ✓ ${result.label}`)
+    }
   }
 
-  let unbuilt = shard ? 0 : selected.filter((plan) => !plan.built).length
-  let passed = selected.length - unbuilt - failed
-  process.stdout.write(`\n${results.join('\n')}\n\n${passed} passed, ${failed} failed, ${unbuilt} not built yet\n`)
+  writeSummary(results, setupSeconds)
+  let unbuilt = selected.filter((plan) => !plan.built && !mustRun(plan)).length
+  let passed = lines.length - unbuilt - failed
+  process.stdout.write(`\n${lines.join('\n')}\n\n${passed} passed, ${failed} failed, ${unbuilt} not built yet\n`)
   if (failed > 0) process.exitCode = 1
 }
 
-await (options.plan ? writePlan() : runLanes())
+await runLanes()

@@ -1,155 +1,68 @@
-# Checks every pull request and every push to main. It needs no secrets, only
+# Checks every pull request and every push to main, a manual run on main, and
+# the nightly, which calls it on the newest Node. It needs no secrets, only
 # reads the repository, publishes and deploys nothing, and runs on GitHub's
-# free hosted runners. scripts/check.ts plans and runs the lanes, the same
-# way `bun run check` does locally. The e2e lane runs in two shards in
-# Chromium and three each in Firefox and WebKit. The CI job at the end is the one check branch protection requires.
+# free hosted runners in the official Playwright image, which brings the
+# browsers and their system libraries. Each test job runs `bun run check` with
+# the arguments its matrix entry names, as it runs locally (#543). The CI job
+# at the end is the one check branch protection requires.
 name: CI
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      node:
+        description: The Node version every job runs on.
+        type: string
+        required: true
 
 permissions:
   contents: read
 
+# A pull request runs only its latest head. Every run on main finishes, so one
+# push never cancels or replaces another's run.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.event_name == 'pull_request' && format('ci-pr-{0}', github.event.pull_request.number) || format('ci-{0}-{1}', github.event_name, github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  plan:
-    name: Plan the lanes
+  static:
+    name: Static checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    outputs:
-      matrix: ${{ steps.plan.outputs.matrix }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24.3.0
-          package-manager-cache: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version-file: package.json
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-      - run: bun install --frozen-lockfile
-      # Lists every lane as the matrix below, the e2e lane as its shards in
-      # each browser with their files in the run summary. A lane that isn't built, a
-      # missing browser or a shard without files fails the plan, so the CI job
-      # never passes on a smaller matrix.
-      - id: plan
-        run: bun run check --plan
-
-  lane:
-    name: ${{ matrix.name }}
-    needs: plan
-    runs-on: ubuntu-24.04
-    # scripts/lanes.ts sets each job's limits from the 95th percentile of its
-    # own passing lane steps in scripts/lane-timings.ts: the whole job, the
-    # browser install, the lane's step, and check's deadline, which stops and
-    # reports the lane before its step's limit. A step that hits its limit
-    # fails the job, and the steps after it don't run.
-    timeout-minutes: ${{ matrix.jobMinutes }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    # GitHub's home and workspace belong to the runner's user, which Firefox
+    # needs, and Chromium shares the host's memory.
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --user 1001 --ipc=host
+    timeout-minutes: 15
     env:
-      LANE: ${{ matrix.lane }}
-      PROJECT: ${{ matrix.project }}
-      SHARD: ${{ matrix.shard }}
-      DEADLINE: ${{ matrix.deadlineMinutes }}
+      # On pull requests the server tests run in a job of their own; on main and in the nightly, here.
+      LANES: ${{ github.event_name == 'pull_request' && 'format lint typecheck components secrets build registry site' || 'format lint typecheck components secrets build registry site test' }}
     steps:
+      - name: Record when the job starts
+        run: echo "REMIXCN_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ matrix.node }}
+          node-version: ${{ inputs.node || '24.3.0' }}
           package-manager-cache: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version-file: package.json
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+      # The image has no unzip, which setup-bun needs, so npm installs the Bun
+      # that package.json pins.
+      - name: Install Bun
+        run: |
+          npm install --global --prefix "$HOME/.bun-cli" --no-audit --no-fund "$(node -p 'require("./package.json").packageManager')"
+          echo "$HOME/.bun-cli/bin" >> "$GITHUB_PATH"
       - run: bun install --frozen-lockfile
-
-      - name: Read the Playwright version
-        id: playwright
-        if: matrix.project
-        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
-      - name: Cache the browser
-        if: matrix.project
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ matrix.project }}
-      # Ubuntu's us-west-2 EC2 mirror sent WebKit's system libraries at about
-      # 80 kB/s, past the install limit (#164, C-3549), and later Firefox's and
-      # Chromium's at the same speed (#168, #171), so every browser install
-      # skips it. Only that entry changes, so the other mirrors, the security
-      # archive and APT's signatures stay.
-      - name: Use Ubuntu's primary archive instead of the us-west-2 mirror
-        if: matrix.project
-        run: |
-          list=/etc/apt/apt-mirrors.txt
-          slow='^https?://us-west-2\.ec2\.archive\.ubuntu\.com/ubuntu/?([[:space:]]|$)'
-          if [ -f "$list" ] && grep -Eq "$slow" "$list"; then
-            sudo sed -i -E "s#$slow#https://archive.ubuntu.com/ubuntu/\1#" "$list"
-            echo "Replaced the us-west-2 mirror entry with https://archive.ubuntu.com/ubuntu/."
-          else
-            echo "No us-west-2 mirror entry, so the mirror list stays as it is."
-          fi
-          if [ -f "$list" ]; then cat "$list"; fi
-      - name: Read the runner image
-        id: image
-        if: matrix.project
-        run: echo "version=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
-      # The Azure mirror sent WebKit's 137 MB of system libraries in 7 minutes
-      # (#219), so each browser's Ubuntu packages are cached, per runner image
-      # and Playwright version. GitHub doesn't sign caches, and APT takes a
-      # package in its archive folder by name and size alone, so only cached
-      # packages whose SHA-256 matches Ubuntu's signed index go there. APT keeps
-      # its own folder, so its downloads stay in its sandbox.
-      - name: Restore the browser's Ubuntu packages
-        id: apt-cache
-        if: matrix.project
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/apt-archives
-          key: apt-${{ steps.image.outputs.version }}-playwright-${{ steps.playwright.outputs.version }}-${{ matrix.project }}
-      - name: Hand APT the cached packages that match Ubuntu's signed index
-        if: matrix.project && steps.apt-cache.outputs.cache-hit == 'true'
-        run: |
-          sudo apt-get update
-          node scripts/apt-archives.ts ~/.cache/apt-archives > "$RUNNER_TEMP/verified-archives"
-          if [ -s "$RUNNER_TEMP/verified-archives" ]; then
-            xargs -d '\n' sudo install -m 0644 -o root -g root -t /var/cache/apt/archives < "$RUNNER_TEMP/verified-archives"
-          fi
-      - name: Install the browser and its system libraries
-        if: matrix.project
-        timeout-minutes: ${{ matrix.installMinutes }}
-        run: node_modules/.bin/playwright install --with-deps "$PROJECT"
-
-      - name: Keep APT's downloads for the cache
-        if: matrix.project && steps.apt-cache.outputs.cache-hit != 'true'
-        run: |
-          mkdir -p ~/.cache/apt-archives
-          find /var/cache/apt/archives -maxdepth 1 -type f -name '*.deb' -exec cp -t ~/.cache/apt-archives {} +
-          echo "Kept $(find ~/.cache/apt-archives -name '*.deb' | wc -l) packages for the cache."
-
-      - name: Run the lane
-        timeout-minutes: ${{ matrix.testMinutes }}
-        run: bun run check "$LANE" ${PROJECT:+--project "$PROJECT"} ${SHARD:+--shard "$SHARD"} ${DEADLINE:+--deadline-minutes "$DEADLINE"} --diagnostics .diagnostics
+      # The checks stop three minutes before the job's limit, so a check that
+      # hangs still leaves the job time to scan and upload its diagnostics.
+      - name: Run the checks
+        timeout-minutes: 12
+        run: bun run check $LANES --diagnostics .diagnostics
 
       # Diagnostics come from fixtures with invented data. They are uploaded
       # only after a check finds no credentials in them.
@@ -161,30 +74,103 @@ jobs:
         if: failure() && steps.scan.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          # Each job's own name, with its shard, so every failed job keeps its diagnostics.
-          name: diagnostics-${{ matrix.artifact }}
+          name: diagnostics-static
           path: .diagnostics
           retention-days: 7
           if-no-files-found: ignore
           # The folder's name starts with a dot, which the action skips unless told.
           include-hidden-files: true
 
-  # The one check branch protection requires. It waits for the plan and every
-  # lane job, and passes only when both report success, so a failed, canceled
-  # or skipped job, or a failed plan, fails it. GitHub counts a skipped
-  # required job as passing, so it runs whatever happened before it.
+  tests:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --user 1001 --ipc=host
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each entry is the arguments of one `bun run check`. A pull request runs
+        # the server tests, the browser tests in every engine at once, and the
+        # end-to-end tests in Chromium; main and the nightly run the end-to-end
+        # tests in every engine, each engine's browser tests in its first shard.
+        check: >-
+          ${{ fromJSON(github.event_name == 'pull_request'
+          && '["test", "browser --project chromium --project firefox --project webkit", "e2e --project chromium --shard 1/3", "e2e --project chromium --shard 2/3", "e2e --project chromium --shard 3/3"]'
+          || '["browser e2e --project chromium --shard 1/2", "e2e --project chromium --shard 2/2", "browser e2e --project firefox --shard 1/2", "e2e --project firefox --shard 2/2", "browser e2e --project webkit --shard 1/2", "e2e --project webkit --shard 2/2"]') }}
+    env:
+      CHECK: ${{ matrix.check }}
+    steps:
+      - name: Record when the job starts
+        run: |
+          echo "REMIXCN_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+          echo "ARTIFACT=diagnostics-$(printf '%s' "$CHECK" | tr -cs 'a-z0-9' '-' | sed 's/^-*//; s/-*$//')" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ inputs.node || '24.3.0' }}
+          package-manager-cache: false
+      # The image has no unzip, which setup-bun needs, so npm installs the Bun
+      # that package.json pins.
+      - name: Install Bun
+        run: |
+          npm install --global --prefix "$HOME/.bun-cli" --no-audit --no-fund "$(node -p 'require("./package.json").packageManager')"
+          echo "$HOME/.bun-cli/bin" >> "$GITHUB_PATH"
+      - run: bun install --frozen-lockfile
+      # CI retries each failed browser test once, as the Playwright config's
+      # `retries` says, and the job's summary names a test that passed on its
+      # retry as flaky, with the lanes' and the setup's times.
+      # Stopped three minutes before the job's limit, as in the static job.
+      - name: Run the checks
+        timeout-minutes: 12
+        run: bun run check $CHECK --diagnostics .diagnostics
+
+      - name: Check the diagnostics for credentials
+        id: scan
+        if: failure() && hashFiles('.diagnostics/**') != ''
+        run: node scripts/check-secrets.ts .diagnostics
+      - name: Upload the diagnostics
+        if: failure() && steps.scan.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          # Each job's own name, so every failed job keeps its diagnostics.
+          name: ${{ env.ARTIFACT }}
+          path: .diagnostics
+          retention-days: 7
+          if-no-files-found: ignore
+          include-hidden-files: true
+
+  # The one check branch protection requires. It waits for every job and
+  # passes only when each one it needs reports success, so a failed, canceled,
+  # skipped or missing job fails it. GitHub counts a skipped required job as
+  # passing, so it runs whatever happened before it.
   ci:
     name: CI
-    needs: [plan, lane]
+    needs: [static, tests]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Require the plan and every lane job to pass
+      - name: Require every job to pass
         env:
-          PLAN: ${{ needs.plan.result }}
-          LANES: ${{ needs.lane.result }}
+          STATIC: ${{ needs.static.result }}
+          TESTS: ${{ needs.tests.result }}
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
         run: |
-          echo "The plan ended with: $PLAN. The lane jobs ended with: $LANES."
-          test "$PLAN" = success
-          test "$LANES" = success
+          if [ "$EVENT" = workflow_dispatch ] && [ "$REF" != refs/heads/main ]; then
+            echo "A manual run checks main, not $REF."
+            exit 1
+          fi
+          echo "static: ${STATIC:-missing}"
+          echo "tests: ${TESTS:-missing}"
+          echo "every job it needs: ${RESULTS:-none}"
+          failed=0
+          for result in "${STATIC:-missing}" "${TESTS:-missing}" $RESULTS; do
+            if [ "$result" != success ]; then failed=1; fi
+          done
+          exit $failed

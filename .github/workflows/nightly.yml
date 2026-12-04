@@ -1,0 +1,22 @@
+# Runs CI's main checks every night on the newest Node LTS release, apart from
+# the runs of pull requests and main, so it never holds or cancels one (#543).
+name: Nightly
+
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Nightly
+    uses: ./.github/workflows/ci.yml
+    with:
+      node: 26.13.0
