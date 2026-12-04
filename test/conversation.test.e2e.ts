@@ -5,6 +5,7 @@ import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
+import { fadesAt, scrollTimelines } from './scroll-fade.ts'
 import { contractText, createConversationExamples } from './fixtures/conversation/server.tsx'
 
 type Clipboard = 'resolve' | 'reject'
@@ -650,6 +651,24 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     // The shimmer leaves the title readable.
     let title = light.locator('[data-slot="attachment"][data-state="uploading"] [data-slot="attachment-title"]')
     assert.notEqual(await style(title, '-webkit-text-fill-color'), 'rgba(0, 0, 0, 0)')
+  })
+
+  it('fade the side of a scrollable group with more files beyond it, in the direction of the text', async (t) => {
+    let { page } = await open(t)
+    let group = example(page, 'attachment-group').locator('[data-slot="attachment-group"]')
+    if (!(await scrollTimelines(page))) return assert.equal(await style(group, 'mask-image'), 'none')
+
+    assert.ok(await group.evaluate((element) => element.scrollWidth > element.clientWidth))
+    await fadesAt(page, group, 'start', 'x', ['end'])
+    await fadesAt(page, group, 'middle', 'x', ['start', 'end'])
+    await fadesAt(page, group, 'end', 'x', ['start'])
+
+    // In right-to-left text, the group starts on the right, so the left fades first.
+    await group.evaluate((element) => element.parentElement!.setAttribute('dir', 'rtl'))
+    await fadesAt(page, group, 'start', 'x', ['end'])
+    assert.match(await style(group, 'mask-image'), /to left/)
+    await fadesAt(page, group, 'middle', 'x', ['start', 'end'])
+    await fadesAt(page, group, 'end', 'x', ['start'])
   })
 
   it('mirror avatars, bubbles, reactions, actions and lines in right-to-left text', async (t) => {
