@@ -234,9 +234,9 @@ describe('laneMatrix', () => {
         site: 77,
         'e2e (chromium, shard 1/2)': 345,
         'e2e (chromium, shard 2/2)': 309,
-        'e2e (firefox, shard 1/3)': 396,
-        'e2e (firefox, shard 2/3)': 322,
-        'e2e (firefox, shard 3/3)': 313,
+        'e2e (firefox, shard 1/3)': 279,
+        'e2e (firefox, shard 2/3)': 294,
+        'e2e (firefox, shard 3/3)': 465,
         'e2e (webkit, shard 1/3)': 414,
         'e2e (webkit, shard 2/3)': 291,
         'e2e (webkit, shard 3/3)': 359,
@@ -259,9 +259,9 @@ describe('laneMatrix', () => {
         site: { job: 8, install: 20, test: 3, deadline: 2 },
         'e2e (chromium, shard 1/2)': { job: 35, install: 20, test: 10, deadline: 9 },
         'e2e (chromium, shard 2/2)': { job: 34, install: 20, test: 9, deadline: 8 },
-        'e2e (firefox, shard 1/3)': { job: 36, install: 20, test: 11, deadline: 10 },
-        'e2e (firefox, shard 2/3)': { job: 35, install: 20, test: 10, deadline: 9 },
-        'e2e (firefox, shard 3/3)': { job: 34, install: 20, test: 9, deadline: 8 },
+        'e2e (firefox, shard 1/3)': { job: 33, install: 20, test: 8, deadline: 7 },
+        'e2e (firefox, shard 2/3)': { job: 34, install: 20, test: 9, deadline: 8 },
+        'e2e (firefox, shard 3/3)': { job: 38, install: 20, test: 13, deadline: 12 },
         'e2e (webkit, shard 1/3)': { job: 37, install: 20, test: 12, deadline: 11 },
         'e2e (webkit, shard 2/3)': { job: 34, install: 20, test: 9, deadline: 8 },
         'e2e (webkit, shard 3/3)': { job: 35, install: 20, test: 10, deadline: 9 },
@@ -308,10 +308,7 @@ describe('laneMatrix', () => {
         assert.equal(estimate !== undefined, count < fullSample, name)
       }
       assert.match(measureSteps({ seconds: [60, 70] }).estimate!, /2 steps/)
-      assert.match(
-        measureSteps(laneSteps['e2e (firefox, shard 2/3)']!).estimate!,
-        /the passing runs of the 2\/3\/3 split/,
-      )
+      assert.match(measureSteps(laneSteps['e2e (firefox, shard 2/3)']!).estimate!, /#526's Firefox assignment/)
       assert.match(measureSteps(laneSteps['e2e (webkit, shard 2/3)']!).estimate!, /#366's WebKit assignment/)
       assert.equal(measureSteps({ seconds: Array.from({ length: fullSample }, () => 60) }).estimate, undefined)
     })
