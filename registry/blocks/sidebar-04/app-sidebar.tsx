@@ -99,7 +99,8 @@ const styles = {
   // Its own rule, so it renders after the menu button's and wins.
   section: css({ fontWeight: 500 }),
   menu: css({ gap: 'calc(var(--spacing) * 2)' }),
-  sub: css({ marginInline: 0, borderInlineStart: 0, paddingInline: 'calc(var(--spacing) * 1.5)' }),
+  // shadcn's ml-0 clears only the start margin, so the list keeps its end margin.
+  sub: css({ marginInlineStart: 0, borderInlineStart: 0, paddingInline: 'calc(var(--spacing) * 1.5)' }),
 }
 
 /** The documentation's sidebar, floating beside the page: its name, then each section's page with its subpages below it. */
