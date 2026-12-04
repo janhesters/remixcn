@@ -38,8 +38,10 @@ export const page = componentPage({
     </>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
+    lead: 'CodeBlockDemo',
+    // The reference's order, for the examples it shows too.
     order: [
+      'CodeBlockPlain',
       'CodeBlockWithHeader',
       'CodeBlockWithActions',
       'CodeBlockFloatingActions',
@@ -50,13 +52,28 @@ export const page = componentPage({
       'CodeBlockDiff',
       'CodeBlockHeight',
       'CodeBlockShowMore',
+      'CodeBlockMaxHeight',
       'CodeBlockSmall',
       'CodeBlockDestructive',
+      'CodeBlockTrace',
+      'CodeBlockTabs',
+      'CodeBlockMessage',
+      'CodeBlockTypeset',
       'CodeBlockRtl',
       'CodeBlockHighlighted',
+      'CodeBlockLanguages',
+      'CodeBlockTerminalOutput',
       'CodeBlockStreaming',
+      'CodeBlockMarkdown',
     ],
-    fill: true,
+    // The reference's previews grow with their content (h-auto), so tabs and Show more stay where they are.
+    alignStart: true,
+    // The reference shows each example at max-w-md, and its demo at max-w-lg.
+    widths: Object.fromEntries(
+      Object.keys(examples)
+        .filter((name) => name.startsWith('CodeBlock'))
+        .map((name) => [name, name === 'CodeBlockDemo' ? '32rem' : '28rem']),
+    ),
     module: examples,
     props: { CodeBlockInForm: { action: '/deployments' } },
     descriptions: {
@@ -67,7 +84,7 @@ export const page = componentPage({
       CodeBlockDiff: 'Added and removed lines, each a `CodeBlockLine` with its variant.',
       CodeBlockHighlightedLines: 'Lines picked out with the highlighted variant.',
       CodeBlockEmpty: 'An empty block keeps its height.',
-      CodeBlockSmall: 'The small size, `size="sm"`, for a command with an icon in its title.',
+      CodeBlockSmall: 'The default size and the small one, `size="sm"`, for tool output.',
       CodeBlockSmallDestructive: 'A small error.',
       CodeBlockWrapLineNumbers: 'Wrapped lines keep one number each.',
       CodeBlockStartLine: 'Numbers that start where an excerpt starts, `startLine`.',
