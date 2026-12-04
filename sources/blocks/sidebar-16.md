@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/blocks/sidebar-16/` | At the shadcn/ui commit: `apps/v4/registry/bases/base/blocks/sidebar-16/` | Built on RemixCN's Sidebar and the components its item lists, with the Lucide icons the block names, in `icons.tsx`, in place of the icon placeholder; the header's trigger draws the block's own `PanelLeft` from there, with Sidebar Trigger's hidden name. Links point at `#` and forms keep their data on the page, so the demo writes nothing. A sticky site header above the sidebar, which starts below it on a wide screen; the breadcrumb shows from 40rem. |

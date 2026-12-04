@@ -1,7 +1,7 @@
 // The catalog conformance matrix (#38): each base entry, recipe and AI Elements
 // pattern with its registry payload, the module it installs and its exports,
 // its examples, its site page and notes, its source notices and the ticket
-// that owns it. It lists every gap as a problem, and writes the matrix into
+// that owns it, and each block's source notice. It lists every gap as a problem, and writes the matrix into
 // docs/conformance.md.
 // Usage: node --import remix/node-tsx scripts/conformance.ts [--write]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -12,6 +12,7 @@ import { pages } from '../apps/docs/app/pages.ts'
 import { aliasImports, componentReference, entryOfImport } from '../apps/docs/app/reference.ts'
 import { catalogItems, checkSourceHeader } from './contracts.ts'
 import type { Catalog, CatalogItem } from './contracts.ts'
+import { readSources, rowCells } from './sources.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const read = (file: string) => readFileSync(new URL(file, `file://${root}`), 'utf8')
@@ -156,11 +157,12 @@ export function buildMatrix(): { rows: MatrixRow[]; problems: string[] } {
   let items = new Map(
     (JSON.parse(read('registry.json')) as { items: RegistryItem[] }).items.map((item) => [item.name, item]),
   )
-  let sources = read('SOURCES.md')
+  let assembled = readSources()
+  let credits = sourceRows(assembled.text)
   let pagesByName = new Map(pages.flatMap((page) => (page.reference ? [[page.reference.name, page] as const] : [])))
   let entries = catalogItems(catalog).filter((item) => item.kind !== 'helper')
   let known = new Set(entries.map((item) => item.name))
-  let problems: string[] = []
+  let problems: string[] = [...assembled.problems]
   let rows: MatrixRow[] = []
 
   for (let [ticket, names] of Object.entries(owners)) {
@@ -217,7 +219,6 @@ export function buildMatrix(): { rows: MatrixRow[]; problems: string[] } {
         if (!namesFile(text, file)) issues.push(`${notes} doesn't name ${file}`)
       }
     }
-    let credits = sourceRows(sources)
     for (let file of new Set([entry.target, exampleFile])) {
       if (!credits.some((row) => rowCovers(row, file, entry.title))) issues.push(`SOURCES.md has no row for ${file}`)
     }
@@ -235,6 +236,15 @@ export function buildMatrix(): { rows: MatrixRow[]; problems: string[] } {
       page: page?.path ?? '',
       notes,
     })
+  }
+
+  let tableRows = [...assembled.text.matchAll(/^\| `.*\|$/gm)].map((match) => rowCells(match[0]))
+  for (let block of catalog.blocks?.items ?? []) {
+    let folder = `registry/blocks/${block.name}/`
+    let row = tableRows.find(([file]) => file === `\`${folder}\``)
+    if (!row) problems.push(`${block.name}: SOURCES.md has no row for ${folder}`)
+    else if (!row[1] || !row[2])
+      problems.push(`${block.name}: SOURCES.md's row for ${folder} names no upstream or no change`)
   }
 
   for (let helper of catalog.helpers) {

@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/blocks/sidebar-06/` | At the shadcn/ui commit: `apps/v4/registry/bases/base/blocks/sidebar-06/` | Built on RemixCN's Sidebar and the components its item lists, with the Lucide icons the block names, in `icons.tsx`, in place of the icon placeholder. Links point at `#` and forms keep their data on the page, so the demo writes nothing. Each section's pages open in a Dropdown Menu beside it. The newsletter card thanks the reader on the page instead of sending, and its button stays disabled until that listener runs, so nothing is sent before the script loads or without it. |
