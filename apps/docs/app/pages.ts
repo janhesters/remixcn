@@ -6,6 +6,7 @@ import { page as accessibility } from './content/accessibility.tsx'
 import { aiElementPages, page as aiElements } from './content/ai-elements.tsx'
 import { blockCategoryPages, page as blocks } from './content/blocks.tsx'
 import { page as browserSupport } from './content/browser-support.tsx'
+import { page as changelog } from './content/changelog.tsx'
 import { page as cli } from './content/cli.tsx'
 import { componentPages, page as components } from './content/components.tsx'
 import { page as contributing } from './content/contributing.tsx'
@@ -50,6 +51,7 @@ export const pages: DocsPage[] = [
   registry,
   registryExamples,
   registryFaq,
+  changelog,
   cli,
   mcp,
   contributing,
@@ -72,7 +74,7 @@ export const pages: DocsPage[] = [
 export const navigationGroups: PageGroup[] = [
   {
     title: 'Sections',
-    pages: [introduction, components, aiElements, installation, theming, cli, typeset, skills, registry],
+    pages: [introduction, components, aiElements, installation, theming, cli, typeset, skills, registry, changelog],
     unlisted: [mcp],
   },
   { title: 'Components', pages: componentPages },
