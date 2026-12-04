@@ -61,8 +61,6 @@ const shots: Shot[] = [
     clip: '[data-example="Demo"]',
     async prepare(page) {
       let demo = example(page, 'Demo')
-      await demo.getByRole('button', { name: 'Send message' }).click()
-      await demo.getByRole('button', { name: 'Reset' }).waitFor({ timeout: 15_000 })
       await demo.getByRole('button', { name: /^Failed to run pnpm install/ }).click()
       await demo.getByRole('button', { name: 'Used 2 sources' }).click()
     },

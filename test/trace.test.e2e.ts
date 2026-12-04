@@ -312,12 +312,10 @@ describe('Trace examples', () => {
     assert.ok(!seen.some((text) => text.includes('Running')), 'a call that starts is not announced')
   })
 
-  it('play the whole demo, and start it over after a reset', async (t) => {
+  it('show the finished demo, open on the second command, and play it again from the start', async (t) => {
     let { page } = await open(t)
     let demo = example(page, 'Demo')
 
-    await demo.getByRole('button', { name: 'Send message' }).click()
-    await demo.getByRole('button', { name: 'Reset' }).waitFor({ timeout: 15_000 })
     for (let name of [
       'Thought for 5s',
       'Ran pnpm --version',
@@ -325,15 +323,22 @@ describe('Trace examples', () => {
     ]) {
       await demo.getByRole('button', { name, exact: true }).waitFor()
     }
+    let diff = demo.getByRole('button', { name: /^Ran git diff/ })
+    assert.equal(await diff.getAttribute('aria-expanded'), 'true')
+    await demo.getByText('1 file changed, 1 insertion(+), 1 deletion(-)').waitFor()
     await demo.getByRole('button', { name: 'Used 2 sources' }).click()
     await demo.getByRole('link', { name: 'pnpm install | example.com (opens in a new tab)' }).waitFor()
 
-    await demo.getByRole('button', { name: 'Reset' }).click()
-    assert.equal(await demo.locator('[data-slot="trace-line"]').count(), 0)
-    // A new run starts from the beginning, not where the last one stopped.
-    await demo.getByRole('button', { name: 'Send message' }).click()
+    let replay = demo.getByRole('button', { name: 'Replay' })
+    await replay.click()
+    // A replay starts from the beginning and keeps focus on its button while it plays.
     await demo.getByRole('button', { name: 'Thinking (in progress)' }).waitFor()
     assert.equal(await demo.getByRole('button', { name: /^Ran / }).count(), 0)
+    assert.equal(await replay.getAttribute('aria-disabled'), 'true')
+    assert.ok(await replay.evaluate((button) => button === document.activeElement))
+    await demo.getByRole('button', { name: 'Used 2 sources' }).waitFor({ timeout: 15_000 })
+    // As on the reference, the second command opens again once it finishes.
+    assert.equal(await demo.getByRole('button', { name: /^Ran git diff/ }).getAttribute('aria-expanded'), 'true')
   })
 
   it('render the first state on the server, keep it through hydration, and do nothing without JavaScript', async (t) => {
