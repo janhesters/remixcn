@@ -235,7 +235,7 @@ describe('laneMatrix', () => {
         'e2e (chromium, shard 1/2)': 345,
         'e2e (chromium, shard 2/2)': 309,
         'e2e (firefox, shard 1/3)': 396,
-        'e2e (firefox, shard 2/3)': 322,
+        'e2e (firefox, shard 2/3)': 533,
         'e2e (firefox, shard 3/3)': 313,
         'e2e (webkit, shard 1/3)': 414,
         'e2e (webkit, shard 2/3)': 291,
@@ -260,7 +260,7 @@ describe('laneMatrix', () => {
         'e2e (chromium, shard 1/2)': { job: 35, install: 20, test: 10, deadline: 9 },
         'e2e (chromium, shard 2/2)': { job: 34, install: 20, test: 9, deadline: 8 },
         'e2e (firefox, shard 1/3)': { job: 36, install: 20, test: 11, deadline: 10 },
-        'e2e (firefox, shard 2/3)': { job: 35, install: 20, test: 10, deadline: 9 },
+        'e2e (firefox, shard 2/3)': { job: 40, install: 20, test: 15, deadline: 14 },
         'e2e (firefox, shard 3/3)': { job: 34, install: 20, test: 9, deadline: 8 },
         'e2e (webkit, shard 1/3)': { job: 37, install: 20, test: 12, deadline: 11 },
         'e2e (webkit, shard 2/3)': { job: 34, install: 20, test: 9, deadline: 8 },
@@ -309,7 +309,7 @@ describe('laneMatrix', () => {
       }
       assert.match(measureSteps({ seconds: [60, 70] }).estimate!, /2 steps/)
       assert.match(
-        measureSteps(laneSteps['e2e (firefox, shard 2/3)']!).estimate!,
+        measureSteps(laneSteps['e2e (firefox, shard 1/3)']!).estimate!,
         /the passing runs of the 2\/3\/3 split/,
       )
       assert.match(measureSteps(laneSteps['e2e (webkit, shard 2/3)']!).estimate!, /#366's WebKit assignment/)
