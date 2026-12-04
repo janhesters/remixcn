@@ -4,21 +4,45 @@
   "rows": [
     {
       "name": "code-block",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "On #232's default look, the examples, their order, widths at 1280, placement and Show more caps match the reference, and wrapping, copying, Show more, tabs, the colored Languages and Terminal Output and the Markdown fence behave the same. The reference renders this page in Rhea, a filled 18px block, and Geist, which RemixCN doesn't load; those shared-style differences are recorded for the sweep in #410.",
+      "evidence": [
+        "code-block.md",
+        "evidence/code-block/summary.md",
+        "batches/255/README.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/pull/310",
+        "https://github.com/janhesters/remixcn/issues/410"
+      ]
     },
     {
       "name": "trace",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "On #232's default look, the finished demo leads, the examples follow the reference's order and widths, rows open without moving anything, and the Dialog and Sheet rows return focus on Escape, on both sites. The reference renders this page in Rhea and Geist; those shared-style differences are recorded for the sweep in #410.",
+      "evidence": [
+        "trace.md",
+        "evidence/trace/summary.md",
+        "batches/255/README.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/pull/310",
+        "https://github.com/janhesters/remixcn/issues/410"
+      ]
     },
     {
       "name": "questionnaire",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "On #232's default look, the examples, widths, radius and dialog match the reference, and Next, Skip and the dialog, opened and closed, move focus and progress the same way. Geist, which RemixCN doesn't load, is recorded for the sweep in #410, and the reference's end-aligned, taller previews are open for DB-Remo on the PR.",
+      "evidence": [
+        "questionnaire.md",
+        "evidence/questionnaire/summary.md",
+        "batches/255/README.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/pull/310",
+        "https://github.com/janhesters/remixcn/issues/410"
+      ]
     }
   ]
 }

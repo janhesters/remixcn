@@ -1,0 +1,2889 @@
+{
+ "inputs": {
+  "capturedAt": "2026-12-03T21:26:00.053Z",
+  "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+  "urls": {
+   "shadcn": "https://ui.shadcn.com/docs/components/base/trace",
+   "remixcn": "https://remixcn.com/docs/components/trace/"
+  },
+  "remixcnBuild": "the deployed site"
+ },
+ "steps": [
+  {
+   "example": "lead",
+   "state": "replayed",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "code-block",
+      "code-block-code",
+      "code-block-content",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-content",
+      "trace-collapsible-content-inner",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought for 5s\" aria-expanded=false aria-disabled=false",
+      "button \"Ran pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran git diff --stat HEAD~1 -- package.js\" aria-expanded=true aria-disabled=false",
+      "button \"Failed to run pnpm install --frozen-lock\" aria-expanded=false aria-disabled=false",
+      "button \"Used 2 sources\" aria-expanded=false aria-disabled=false",
+      "button \"Replay\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": {
+      "height": 63,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Why does pnpm install fail in CI?Thought for 5sRan pnpm --versionRan git diff --stat HEAD~1 -- package.json pnpm-lock.yaml package.json | 2 +- 1 file changed, 1"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "code-block",
+      "code-block-code",
+      "code-block-content",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-content",
+      "trace-collapsible-content-inner",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought for 5s\" aria-expanded=false aria-disabled=false",
+      "button \"Ran pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran git diff --stat HEAD~1 -- package.js\" aria-expanded=true aria-disabled=false",
+      "button \"Failed to run pnpm install --frozen-lock\" aria-expanded=false aria-disabled=false",
+      "button \"Used 2 sources\" aria-expanded=false aria-disabled=false",
+      "button \"Replay\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": {
+      "height": 63,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Why does pnpm install fail in CI?Thought for 5sRan pnpm --versionRan git diff --stat HEAD~1 -- package.json pnpm-lock.yaml package.json | 2 +- 1 file changed, 1"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "failed": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded."
+   },
+   "pair": "interaction-pairs/lead-desktop-light-replayed.webp"
+  },
+  {
+   "example": "reasoning",
+   "state": "sent",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send message"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought\" aria-expanded=false aria-disabled=false",
+      "button \"Reset\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Why is the checkout deploy so slow?ThoughtImage optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought\" aria-expanded=false",
+      "button \"Reset\""
+     ],
+     "focused": "button \"Reset\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Why is the checkout deploy so slow?ThoughtImage optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash"
+    }
+   },
+   "pair": "interaction-pairs/reasoning-desktop-light-sent.webp"
+  },
+  {
+   "example": "tool",
+   "state": "sent",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send message"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Ran node --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran npm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Failed to run pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Reset\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Which package managers are installed?Ran node --versionRan npm --versionFailed to run pnpm --versionNode 24 and npm 11 are installed. pnpm is not.Reset"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-announcer",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-status",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Ran node --version\" aria-expanded=false",
+      "button \"Ran npm --version\" aria-expanded=false",
+      "button \"Failed to run pnpm --version (failed)\" aria-expanded=false",
+      "button \"Reset\""
+     ],
+     "focused": "button \"Reset\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [
+      "Failed to run pnpm --version (failed)"
+     ],
+     "content": null,
+     "text": "Which package managers are installed?Ran node --versionRan npm --versionFailed to run pnpm --version (failed)Failed to run pnpm --version (failed)Node 24 and np"
+    }
+   },
+   "pair": "interaction-pairs/tool-desktop-light-sent.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "open",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "a \"Caching build outputs (opens in a new ta\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Searched the web for cache keys",
+      "description": "Three results were used in the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimization reference (opens in a new ta"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "a \"Caching build outputs (opens in a new ta\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Searched the web for cache keys",
+      "description": "Three results were used in the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimization reference (opens in a new ta"
+    }
+   },
+   "pair": "interaction-pairs/dialog-desktop-light-open.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-escape",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "button \"Searched the web for cache keys\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "button \"Searched the web for cache keys\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    }
+   },
+   "pair": "interaction-pairs/dialog-desktop-light-closed-escape.webp"
+  },
+  {
+   "example": "sheet",
+   "state": "open",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "button \"Close\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Explored 4 files",
+      "description": "Files read while preparing the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonClose"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "button \"Close\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Explored 4 files",
+      "description": "Files read while preparing the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonClose"
+    }
+   },
+   "pair": "interaction-pairs/sheet-desktop-light-open.webp"
+  },
+  {
+   "example": "sheet",
+   "state": "closed-escape",
+   "combo": "desktop-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    },
+    "after": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "button \"Explored 4 files\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "button \"Explored 4 files\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    }
+   },
+   "pair": "interaction-pairs/sheet-desktop-light-closed-escape.webp"
+  },
+  {
+   "example": "lead",
+   "state": "replayed",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "code-block",
+      "code-block-code",
+      "code-block-content",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-content",
+      "trace-collapsible-content-inner",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought for 5s\" aria-expanded=false aria-disabled=false",
+      "button \"Ran pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran git diff --stat HEAD~1 -- package.js\" aria-expanded=true aria-disabled=false",
+      "button \"Failed to run pnpm install --frozen-lock\" aria-expanded=false aria-disabled=false",
+      "button \"Used 2 sources\" aria-expanded=false aria-disabled=false",
+      "button \"Replay\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": {
+      "height": 63,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Why does pnpm install fail in CI?Thought for 5sRan pnpm --versionRan git diff --stat HEAD~1 -- package.json pnpm-lock.yaml package.json | 2 +- 1 file changed, 1"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "code-block",
+      "code-block-code",
+      "code-block-content",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-content",
+      "trace-collapsible-content-inner",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought for 5s\" aria-expanded=false aria-disabled=false",
+      "button \"Ran pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran git diff --stat HEAD~1 -- package.js\" aria-expanded=true aria-disabled=false",
+      "button \"Failed to run pnpm install --frozen-lock\" aria-expanded=false aria-disabled=false",
+      "button \"Used 2 sources\" aria-expanded=false aria-disabled=false",
+      "button \"Replay\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": {
+      "height": 63,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Why does pnpm install fail in CI?Thought for 5sRan pnpm --versionRan git diff --stat HEAD~1 -- package.json pnpm-lock.yaml package.json | 2 +- 1 file changed, 1"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "failed": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded."
+   },
+   "pair": "interaction-pairs/lead-desktop-dark-replayed.webp"
+  },
+  {
+   "example": "reasoning",
+   "state": "sent",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send message"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought\" aria-expanded=false aria-disabled=false",
+      "button \"Reset\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Why is the checkout deploy so slow?ThoughtImage optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought\" aria-expanded=false",
+      "button \"Reset\""
+     ],
+     "focused": "button \"Reset\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Why is the checkout deploy so slow?ThoughtImage optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash"
+    }
+   },
+   "pair": "interaction-pairs/reasoning-desktop-dark-sent.webp"
+  },
+  {
+   "example": "tool",
+   "state": "sent",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send message"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Ran node --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran npm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Failed to run pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Reset\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Which package managers are installed?Ran node --versionRan npm --versionFailed to run pnpm --versionNode 24 and npm 11 are installed. pnpm is not.Reset"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-announcer",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-status",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Ran node --version\" aria-expanded=false",
+      "button \"Ran npm --version\" aria-expanded=false",
+      "button \"Failed to run pnpm --version (failed)\" aria-expanded=false",
+      "button \"Reset\""
+     ],
+     "focused": "button \"Reset\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [
+      "Failed to run pnpm --version (failed)"
+     ],
+     "content": null,
+     "text": "Which package managers are installed?Ran node --versionRan npm --versionFailed to run pnpm --version (failed)Failed to run pnpm --version (failed)Node 24 and np"
+    }
+   },
+   "pair": "interaction-pairs/tool-desktop-dark-sent.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "open",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "a \"Caching build outputs (opens in a new ta\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Searched the web for cache keys",
+      "description": "Three results were used in the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimization reference (opens in a new ta"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "a \"Caching build outputs (opens in a new ta\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Searched the web for cache keys",
+      "description": "Three results were used in the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimization reference (opens in a new ta"
+    }
+   },
+   "pair": "interaction-pairs/dialog-desktop-dark-open.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-escape",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "button \"Searched the web for cache keys\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "button \"Searched the web for cache keys\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    }
+   },
+   "pair": "interaction-pairs/dialog-desktop-dark-closed-escape.webp"
+  },
+  {
+   "example": "sheet",
+   "state": "open",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "button \"Close\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Explored 4 files",
+      "description": "Files read while preparing the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonClose"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "button \"Close\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Explored 4 files",
+      "description": "Files read while preparing the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonClose"
+    }
+   },
+   "pair": "interaction-pairs/sheet-desktop-dark-open.webp"
+  },
+  {
+   "example": "sheet",
+   "state": "closed-escape",
+   "combo": "desktop-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    },
+    "after": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "button \"Explored 4 files\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "button \"Explored 4 files\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    }
+   },
+   "pair": "interaction-pairs/sheet-desktop-dark-closed-escape.webp"
+  },
+  {
+   "example": "lead",
+   "state": "replayed",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "code-block",
+      "code-block-code",
+      "code-block-content",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-content",
+      "trace-collapsible-content-inner",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought for 5s\" aria-expanded=false aria-disabled=false",
+      "button \"Ran pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran git diff --stat HEAD~1 -- package.js\" aria-expanded=true aria-disabled=false",
+      "button \"Failed to run pnpm install --frozen-lock\" aria-expanded=false aria-disabled=false",
+      "button \"Used 2 sources\" aria-expanded=false aria-disabled=false",
+      "button \"Replay\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": {
+      "height": 83,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Why does pnpm install fail in CI?Thought for 5sRan pnpm --versionRan git diff --stat HEAD~1 -- package.json pnpm-lock.yaml package.json | 2 +- 1 file changed, 1"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "code-block",
+      "code-block-code",
+      "code-block-content",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-content",
+      "trace-collapsible-content-inner",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought for 5s\" aria-expanded=false aria-disabled=false",
+      "button \"Ran pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran git diff --stat HEAD~1 -- package.js\" aria-expanded=true aria-disabled=false",
+      "button \"Failed to run pnpm install --frozen-lock\" aria-expanded=false aria-disabled=false",
+      "button \"Used 2 sources\" aria-expanded=false aria-disabled=false",
+      "button \"Replay\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": {
+      "height": 83,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Why does pnpm install fail in CI?Thought for 5sRan pnpm --versionRan git diff --stat HEAD~1 -- package.json pnpm-lock.yaml package.json | 2 +- 1 file changed, 1"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "failed": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded."
+   },
+   "pair": "interaction-pairs/lead-mobile-light-replayed.webp"
+  },
+  {
+   "example": "reasoning",
+   "state": "sent",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send message"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought\" aria-expanded=false aria-disabled=false",
+      "button \"Reset\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Why is the checkout deploy so slow?ThoughtImage optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought\" aria-expanded=false",
+      "button \"Reset\""
+     ],
+     "focused": "button \"Reset\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Why is the checkout deploy so slow?ThoughtImage optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash"
+    }
+   },
+   "pair": "interaction-pairs/reasoning-mobile-light-sent.webp"
+  },
+  {
+   "example": "tool",
+   "state": "sent",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send message"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Ran node --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran npm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Failed to run pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Reset\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Which package managers are installed?Ran node --versionRan npm --versionFailed to run pnpm --versionNode 24 and npm 11 are installed. pnpm is not.Reset"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-announcer",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-status",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Ran node --version\" aria-expanded=false",
+      "button \"Ran npm --version\" aria-expanded=false",
+      "button \"Failed to run pnpm --version (failed)\" aria-expanded=false",
+      "button \"Reset\""
+     ],
+     "focused": "button \"Reset\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [
+      "Failed to run pnpm --version (failed)"
+     ],
+     "content": null,
+     "text": "Which package managers are installed?Ran node --versionRan npm --versionFailed to run pnpm --version (failed)Failed to run pnpm --version (failed)Node 24 and np"
+    }
+   },
+   "pair": "interaction-pairs/tool-mobile-light-sent.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "open",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "a \"Caching build outputs (opens in a new ta\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Searched the web for cache keys",
+      "description": "Three results were used in the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimization reference (opens in a new ta"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "a \"Caching build outputs (opens in a new ta\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Searched the web for cache keys",
+      "description": "Three results were used in the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimization reference (opens in a new ta"
+    }
+   },
+   "pair": "interaction-pairs/dialog-mobile-light-open.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-escape",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "button \"Searched the web for cache keys\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "button \"Searched the web for cache keys\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    }
+   },
+   "pair": "interaction-pairs/dialog-mobile-light-closed-escape.webp"
+  },
+  {
+   "example": "sheet",
+   "state": "open",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "button \"Close\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Explored 4 files",
+      "description": "Files read while preparing the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonClose"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "button \"Close\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Explored 4 files",
+      "description": "Files read while preparing the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonClose"
+    }
+   },
+   "pair": "interaction-pairs/sheet-mobile-light-open.webp"
+  },
+  {
+   "example": "sheet",
+   "state": "closed-escape",
+   "combo": "mobile-light",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    },
+    "after": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "button \"Explored 4 files\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "button \"Explored 4 files\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    }
+   },
+   "pair": "interaction-pairs/sheet-mobile-light-closed-escape.webp"
+  },
+  {
+   "example": "lead",
+   "state": "replayed",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "code-block",
+      "code-block-code",
+      "code-block-content",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-content",
+      "trace-collapsible-content-inner",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought for 5s\" aria-expanded=false aria-disabled=false",
+      "button \"Ran pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran git diff --stat HEAD~1 -- package.js\" aria-expanded=true aria-disabled=false",
+      "button \"Failed to run pnpm install --frozen-lock\" aria-expanded=false aria-disabled=false",
+      "button \"Used 2 sources\" aria-expanded=false aria-disabled=false",
+      "button \"Replay\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": {
+      "height": 83,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Why does pnpm install fail in CI?Thought for 5sRan pnpm --versionRan git diff --stat HEAD~1 -- package.json pnpm-lock.yaml package.json | 2 +- 1 file changed, 1"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "code-block",
+      "code-block-code",
+      "code-block-content",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-content",
+      "trace-collapsible-content-inner",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought for 5s\" aria-expanded=false aria-disabled=false",
+      "button \"Ran pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran git diff --stat HEAD~1 -- package.js\" aria-expanded=true aria-disabled=false",
+      "button \"Failed to run pnpm install --frozen-lock\" aria-expanded=false aria-disabled=false",
+      "button \"Used 2 sources\" aria-expanded=false aria-disabled=false",
+      "button \"Replay\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": {
+      "height": 83,
+      "whiteSpace": "pre-wrap",
+      "overflowY": "auto"
+     },
+     "text": "Why does pnpm install fail in CI?Thought for 5sRan pnpm --versionRan git diff --stat HEAD~1 -- package.json pnpm-lock.yaml package.json | 2 +- 1 file changed, 1"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "failed": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded."
+   },
+   "pair": "interaction-pairs/lead-mobile-dark-replayed.webp"
+  },
+  {
+   "example": "reasoning",
+   "state": "sent",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send message"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought\" aria-expanded=false aria-disabled=false",
+      "button \"Reset\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Why is the checkout deploy so slow?ThoughtImage optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Thought\" aria-expanded=false",
+      "button \"Reset\""
+     ],
+     "focused": "button \"Reset\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Why is the checkout deploy so slow?ThoughtImage optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash"
+    }
+   },
+   "pair": "interaction-pairs/reasoning-mobile-dark-sent.webp"
+  },
+  {
+   "example": "tool",
+   "state": "sent",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send message"
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Ran node --version\" aria-expanded=false aria-disabled=false",
+      "button \"Ran npm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Failed to run pnpm --version\" aria-expanded=false aria-disabled=false",
+      "button \"Reset\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Which package managers are installed?Ran node --versionRan npm --versionFailed to run pnpm --versionNode 24 and npm 11 are installed. pnpm is not.Reset"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "button"
+     ],
+     "controls": [
+      "button \"Send message\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Send messageThis example runs with JavaScript. View Code shows its source."
+    },
+    "after": {
+     "slots": [
+      "bubble",
+      "bubble-content",
+      "button",
+      "message",
+      "message-content",
+      "trace",
+      "trace-announcer",
+      "trace-collapsible",
+      "trace-collapsible-trigger",
+      "trace-icon",
+      "trace-line",
+      "trace-status",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Ran node --version\" aria-expanded=false",
+      "button \"Ran npm --version\" aria-expanded=false",
+      "button \"Failed to run pnpm --version (failed)\" aria-expanded=false",
+      "button \"Reset\""
+     ],
+     "focused": "button \"Reset\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [
+      "Failed to run pnpm --version (failed)"
+     ],
+     "content": null,
+     "text": "Which package managers are installed?Ran node --versionRan npm --versionFailed to run pnpm --version (failed)Failed to run pnpm --version (failed)Node 24 and np"
+    }
+   },
+   "pair": "interaction-pairs/tool-mobile-dark-sent.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "open",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "a \"Caching build outputs (opens in a new ta\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Searched the web for cache keys",
+      "description": "Three results were used in the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimization reference (opens in a new ta"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "a \"Caching build outputs (opens in a new ta\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Searched the web for cache keys",
+      "description": "Three results were used in the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimization reference (opens in a new ta"
+    }
+   },
+   "pair": "interaction-pairs/dialog-mobile-dark-open.webp"
+  },
+  {
+   "example": "dialog",
+   "state": "closed-escape",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    },
+    "after": {
+     "slots": [
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false"
+     ],
+     "focused": "button \"Searched the web for cache keys\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keys"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    },
+    "after": {
+     "slots": [
+      "dialog-close",
+      "dialog-content",
+      "dialog-description",
+      "dialog-header",
+      "dialog-title",
+      "dialog-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Searched the web for cache keys\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "button \"Searched the web for cache keys\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Searched the web for cache keysSearched the web for cache keysThree results were used in the response.Caching build outputs (opens in a new tab)Image optimizati"
+    }
+   },
+   "pair": "interaction-pairs/dialog-mobile-dark-closed-escape.webp"
+  },
+  {
+   "example": "sheet",
+   "state": "open",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "button \"Close\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Explored 4 files",
+      "description": "Files read while preparing the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonClose"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title"
+     ],
+     "controls": [
+      "button \"Close\""
+     ],
+     "focused": "button \"Close\"",
+     "focusInside": true,
+     "dialog": {
+      "name": "Explored 4 files",
+      "description": "Files read while preparing the response."
+     },
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonClose"
+    }
+   },
+   "pair": "interaction-pairs/sheet-mobile-dark-open.webp"
+  },
+  {
+   "example": "sheet",
+   "state": "closed-escape",
+   "combo": "mobile-dark",
+   "shadcn": {
+    "before": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    },
+    "after": {
+     "slots": [
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false"
+     ],
+     "focused": "button \"Explored 4 files\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 files"
+    }
+   },
+   "remixcn": {
+    "before": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "none",
+     "focusInside": false,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    },
+    "after": {
+     "slots": [
+      "sheet-close",
+      "sheet-content",
+      "sheet-description",
+      "sheet-header",
+      "sheet-title",
+      "sheet-trigger",
+      "trace",
+      "trace-icon",
+      "trace-line",
+      "trace-title"
+     ],
+     "controls": [
+      "button \"Explored 4 files\" aria-expanded=false",
+      "button \"Close\""
+     ],
+     "focused": "button \"Explored 4 files\"",
+     "focusInside": true,
+     "dialog": null,
+     "progress": "",
+     "title": "",
+     "status": [],
+     "content": null,
+     "text": "Explored 4 filesExplored 4 filesFiles read while preparing the response.apps/v4/lib/docs.tsapps/v4/lib/components.tsapps/v4/next.config.mjsapps/v4/package.jsonC"
+    }
+   },
+   "pair": "interaction-pairs/sheet-mobile-dark-closed-escape.webp"
+  }
+ ]
+}
