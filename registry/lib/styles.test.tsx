@@ -3,7 +3,16 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { disabledState, focusRing, invalidState, mergeStyles, shimmer, transition, visuallyHidden } from './styles.ts'
+import {
+  disabledState,
+  focusRing,
+  invalidState,
+  mergeStyles,
+  scrollFade,
+  shimmer,
+  transition,
+  visuallyHidden,
+} from './styles.ts'
 
 describe('mergeStyles', () => {
   it('merges nested selectors and lets later declarations win', () => {
@@ -70,6 +79,70 @@ describe('shimmer', () => {
     assert.deepEqual(styles[`${selector}:dir(rtl)`], { animationDirection: 'reverse' })
     assert.deepEqual(Object.keys(styles['@media (prefers-reduced-motion: reduce)'] as object), [selector])
     assert.equal(styles.backgroundClip, undefined)
+  })
+})
+
+describe('scrollFade', () => {
+  const supported = '@supports (animation-timeline: scroll())'
+  const shown = '@media not (forced-colors: active)'
+  const fadeOf = (styles: Record<string, any>, selector = '&') => {
+    let inner = styles[supported]?.[shown]
+    return selector === '&' ? inner : inner?.[selector]
+  }
+
+  it('masks nothing outside browsers with scroll-driven animations or in forced colors', () => {
+    let styles = scrollFade()
+
+    assert.equal(styles.maskImage, undefined)
+    assert.equal(styles.animationName, undefined)
+    assert.deepEqual(Object.keys(styles[supported] as object), [shown])
+  })
+
+  it('fades both block edges by default, and both inline edges along the text for x', () => {
+    let y = fadeOf(scrollFade())
+    let x = fadeOf(scrollFade('x'))
+
+    assert.equal(y.animationName, 'remixcn-scroll-fade-t, remixcn-scroll-fade-b')
+    assert.equal(y.animationTimeline, 'scroll(self y), scroll(self y)')
+    assert.match(y.maskImage, /^var\(--scroll-fade-mask, linear-gradient\(to bottom,/)
+    assert.equal(x.animationName, 'remixcn-scroll-fade-s, remixcn-scroll-fade-e')
+    assert.equal(x.animationTimeline, 'scroll(self inline), scroll(self inline)')
+    assert.match(x.maskImage, /linear-gradient\(to var\(--remixcn-scroll-fade-end\),/)
+    assert.deepEqual(x['&:dir(rtl)'], { '--remixcn-scroll-fade-end': 'left' })
+  })
+
+  it('animates one edge alone, and leaves the others sharp', () => {
+    for (let [edges, edge] of [
+      ['top', 't'],
+      ['bottom', 'b'],
+      ['start', 's'],
+      ['end', 'e'],
+    ] as const) {
+      let styles = scrollFade(edges)
+      let fade = fadeOf(styles)
+      assert.equal(fade.animationName, `remixcn-scroll-fade-${edge}`, edges)
+      for (let other of ['t', 'b', 's', 'e']) assert.equal(fade[`--scroll-fade-${other}`], '0px', edges)
+      assert.ok(styles[`@keyframes remixcn-scroll-fade-${edge}`], edges)
+    }
+  })
+
+  it('sets the size in spacing steps or as written, and turns off with none', () => {
+    assert.equal(scrollFade('y', { size: 6 })['--scroll-fade-size'], 'calc(var(--spacing, 0.25rem) * 6)')
+    assert.equal(scrollFade('x', { size: '15%' })['--scroll-fade-size'], '15%')
+    assert.deepEqual(scrollFade('none'), { '--scroll-fade-mask': 'none' })
+    assert.deepEqual(scrollFade('none', { selector: '&[data-plain]' }), {
+      '&[data-plain]': { '--scroll-fade-mask': 'none' },
+    })
+  })
+
+  it('fades only while another selector matches, and keeps its keyframes at the top', () => {
+    let selector = '&[data-wrap]'
+    let styles = scrollFade('y', { selector, size: '1rem' })
+
+    assert.equal(fadeOf(styles, selector).animationName, 'remixcn-scroll-fade-t, remixcn-scroll-fade-b')
+    assert.deepEqual(styles[selector], { '--scroll-fade-size': '1rem' })
+    assert.ok(styles['@keyframes remixcn-scroll-fade-t'])
+    assert.equal(styles['--scroll-fade-size'], undefined)
   })
 })
 

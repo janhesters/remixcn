@@ -105,7 +105,10 @@ function examplesStyles(page: Page): Promise<Record<string, string[]>> {
     // A transition still running from the first style, before the theme
     // applied, would read as its start: settle it at its end, the style the
     // element has. Animations stop at their first frame, so both pages match.
+    // A scroll-driven animation, such as scrollFade()'s, follows its
+    // scroller's position, which both pages share, and takes no time.
     for (let animation of document.getAnimations()) {
+      if (animation.timeline !== document.timeline) continue
       if (animation instanceof CSSTransition) {
         animation.finish()
       } else {
