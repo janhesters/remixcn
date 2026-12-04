@@ -4,27 +4,82 @@
   "rows": [
     {
       "name": "button",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 14 reference examples and the demo have their counterpart in the reference's order, with the same heights, radii and icon padding, and the same hover, presses, Tab order, menu, submenu and trigger corners; named icon buttons and Arabic names in right-to-left text differ for accessibility. Pending only for what this batch doesn't own: the shared styles' font and colors, which #410 verifies after #260, and the menu's motion, Dropdown Menu's own row (#250).",
+      "evidence": [
+        "button.md",
+        "evidence/button/summary.md",
+        "evidence/button/capture.json",
+        "evidence/button/interactions.json",
+        "evidence/button/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/pull/260",
+        "https://github.com/janhesters/remixcn/issues/250"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/346"
+      ]
     },
     {
       "name": "button-group",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 11 reference examples and the demo have their counterpart in the reference's order, on one row, with the same groups, radii, trigger corners, menus, submenu, popover, tooltip, currency choice, voice toggle and focus return; named buttons and fields, and Arabic names in right-to-left text differ for accessibility, and Select keeps focus on its trigger, Select's own row (#249). Pending only for the shared styles: Input and Input Group at 36px, Popover and Field spacing, the font and colors, which also move the right-to-left submenu to its other side at 390px, and the join rule that the examples' trigger corners work around, which #410 verifies after #260.",
+      "evidence": [
+        "button-group.md",
+        "evidence/button-group/summary.md",
+        "evidence/button-group/capture.json",
+        "evidence/button-group/interactions.json",
+        "evidence/button-group/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/pull/260",
+        "https://github.com/janhesters/remixcn/issues/249",
+        "https://github.com/janhesters/remixcn/issues/250"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/346"
+      ]
     },
     {
       "name": "toggle",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 5 reference examples and the demo have their counterpart in the reference's order, and every toggle presses, releases, takes focus and refuses a disabled press as the reference's does; the Arabic name differs for accessibility. Pending only for the shared styles: toggles 4px taller than Nova's with 16px icons, the font and colors, which #410 verifies after #260.",
+      "evidence": [
+        "toggle.md",
+        "evidence/toggle/summary.md",
+        "evidence/toggle/capture.json",
+        "evidence/toggle/interactions.json",
+        "evidence/toggle/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/pull/260"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/346"
+      ]
     },
     {
       "name": "toggle-group",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 7 reference examples and the demo have their counterpart in the reference's order, with the same groups, spacing, presses, Tab order and arrow keys in horizontal groups; named groups, a font weight picker that keeps its choice and vertical arrows that follow Base UI's documented orientation differ with a reason. Pending only for the shared styles: items 4px taller than Nova's, the font and colors, which #410 verifies after #260.",
+      "evidence": [
+        "toggle-group.md",
+        "evidence/toggle-group/summary.md",
+        "evidence/toggle-group/capture.json",
+        "evidence/toggle-group/interactions.json",
+        "evidence/toggle-group/baseline/summary.md"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/pull/260"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/346"
+      ]
     }
   ]
 }
