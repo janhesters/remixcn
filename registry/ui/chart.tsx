@@ -674,6 +674,8 @@ export interface XAxisProps {
   tickFormatter?: (value: unknown, index: number) => string
   /** Which labels to draw when they don't all fit: every one after this many (a number), or as many as fit, keeping the last or the first. */
   interval?: number | 'preserveEnd' | 'preserveStart'
+  /** The least room between two labels it draws, in pixels, when they don't all fit (defaults to `4`). */
+  minTickGap?: number
   /** Runs the categories from right to left, for right-to-left text (defaults to `false`). */
   reversed?: boolean
   /** The height of the axis, in pixels (defaults to fit the labels). */
@@ -854,18 +856,20 @@ export function XAxis(handle: Handle<XAxisProps>) {
       categories.map((category) => category.x),
       labels.map((label) => textWidth(label, model.fontSize)),
       handle.props.interval ?? 'preserveEnd',
+      handle.props.minTickGap ?? 4,
+      [0, model.width],
     )
 
     return (
       <g data-slot="chart-x-axis" mix={axisRule}>
         {axisLine && <line x1={n(plot.left)} x2={n(plot.right)} y1={n(y)} y2={n(y)} data-slot="chart-axis-line" />}
         {categories.map((category, index) =>
-          shown[index] ? (
+          shown[index] !== undefined ? (
             <g key={index} data-slot="chart-tick">
               {tickLine && <line x1={n(category.x)} x2={n(category.x)} y1={n(y)} y2={n(y + 6)} />}
               {tick && (
                 <text
-                  x={n(category.x)}
+                  x={n(shown[index])}
                   y={n(y + (tickLine ? 6 : 0) + tickMargin)}
                   text-anchor="middle"
                   dominant-baseline="hanging"
@@ -881,22 +885,40 @@ export function XAxis(handle: Handle<XAxisProps>) {
   }
 }
 
-/** Which tick labels fit without overlapping: from the last (or first) category on, each that keeps clear of the one kept before. */
-function visibleTicks(positions: number[], widths: number[], interval: XAxisProps['interval']) {
+/**
+ * Where each tick label that's shown sits, or `undefined` for a hidden one.
+ * As Recharts' `preserveEnd` and `preserveStart` do, the last (or first)
+ * label moves inside the chart when it would cross its edge, and from there
+ * on each label shows that fits within the chart and keeps clear of the one
+ * kept before.
+ */
+function visibleTicks(
+  positions: number[],
+  widths: number[],
+  interval: XAxisProps['interval'],
+  gap: number,
+  [start, end]: [number, number],
+): Array<number | undefined> {
   if (typeof interval === 'number') {
     let every = Math.max(0, Math.round(interval)) + 1
-    return positions.map((_, index) => index % every === 0)
+    return positions.map((position, index) => (index % every === 0 ? position : undefined))
   }
   let order = positions.map((_, index) => index)
   if (interval !== 'preserveStart') order.reverse()
-  let shown = positions.map(() => false)
-  let kept: number | undefined
+  let shown: Array<number | undefined> = positions.map(() => undefined)
+  let kept: { at: number; width: number } | undefined
   for (let index of order) {
-    let room = kept === undefined ? 0 : (at(widths, index) + at(widths, kept)) / 2 + 4
-    if (kept === undefined || Math.abs(at(positions, index) - at(positions, kept)) >= room) {
-      shown[index] = true
-      kept = index
+    let width = at(widths, index)
+    let position = at(positions, index)
+    if (kept === undefined) {
+      position =
+        interval === 'preserveStart' ? Math.max(position, start + width / 2) : Math.min(position, end - width / 2)
+    } else {
+      let fits = position - width / 2 >= start - 0.5 && position + width / 2 <= end + 0.5
+      if (!fits || Math.abs(position - kept.at) < (width + kept.width) / 2 + gap) continue
     }
+    shown[index] = position
+    kept = { at: position, width }
   }
   return shown
 }
@@ -1707,6 +1729,8 @@ interface CartesianModel {
   config: ChartConfig
   format: (value: number) => string
   fontSize: number
+  /** The chart's whole width, which its labels stay within. */
+  width: number
   plot: { left: number; top: number; right: number; bottom: number }
   categories: CategoryModel[]
   ticks: number[]
@@ -1957,7 +1981,7 @@ function layoutCartesian({ type, props, parts, config, format, size, activeIndex
     }
   })
 
-  return { kind: 'cartesian', type, config, format, fontSize, plot, categories, ticks, y, series, activeIndex }
+  return { kind: 'cartesian', type, config, format, fontSize, width, plot, categories, ticks, y, series, activeIndex }
 }
 
 function layoutPolar({ type, props, parts, config, size, activeIndex }: LayoutInput): PolarModel {

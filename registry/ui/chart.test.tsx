@@ -516,6 +516,25 @@ describe('BarChart on the server', () => {
     assert.ok(labels.length > 0)
   })
 
+  it('moves the last label inside the chart, as Recharts does, and leaves out a label that would cross its start', async () => {
+    let days = Array.from({ length: 30 }, (_, index) => ({ day: `Day ${index + 1}`, desktop: index }))
+    let html = await chart(
+      <AreaChart data={days}>
+        <XAxis dataKey="day" />
+        <Area dataKey="desktop" />
+      </AreaChart>,
+    )
+    let axis = html.slice(html.indexOf('<g data-slot="chart-x-axis"'), html.indexOf('<g data-slot="chart-area"'))
+    let ticks = tags(axis, 'g').filter((tag) => tag.attributes.get('data-slot') === 'chart-tick')
+    let lines = tags(axis, 'line').filter((tag) => tag.attributes.get('data-slot') !== 'chart-axis-line')
+    let labels = tags(axis, 'text')
+    assert.ok(ticks.length > 1)
+    let [lastLine, lastLabel] = [lines.at(-1)!, labels.at(-1)!]
+    assert.ok(Number(lastLabel.attributes.get('x')) < Number(lastLine.attributes.get('x1')), 'the last label moves in')
+    assert.match(text(axis), /Day 30$/)
+    assert.ok(!text(axis).startsWith('Day 1Day'), 'the first label would cross the chart, so it hides')
+  })
+
   it('gives each chart its own ids, so several on a page keep their descriptions apart', async () => {
     let html = await renderToString(
       <>
