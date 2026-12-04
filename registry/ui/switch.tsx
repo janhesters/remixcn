@@ -2,15 +2,26 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css } from 'remix/component'
+import { css, on, ref } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
 import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import type { Styles } from '#remixcn/lib/styles.ts'
 
 export type SwitchSize = 'sm' | 'default'
 
-export interface SwitchProps extends Omit<Props<'input'>, 'type' | 'role' | 'children' | 'size'> {
+export interface SwitchProps extends Omit<
+  Props<'input'>,
+  'type' | 'role' | 'children' | 'size' | 'readonly' | 'readOnly'
+> {
   size?: SwitchSize
+  /**
+   * Keeps the switch's state as it is: clicks, its label and Space change
+   * nothing and fire no `change` event. It stays focusable, is announced as
+   * read-only, and the form submits its value as usual. `disabled` wins when
+   * both are set.
+   */
+  readOnly?: boolean
 }
 
 // shadcn's track is 32px by 18.4px with a 16px thumb, or 24px by 14px with a 12px thumb.
@@ -25,6 +36,32 @@ const rootStyles = css({
   flexShrink: 0,
   verticalAlign: 'middle',
 })
+
+// Browsers ignore `readonly` on a checkbox, so a read-only switch cancels the
+// click that its own press, its label and Space all send: the browser then
+// puts the old state back and fires no change or input event.
+const keepState = on<HTMLInputElement, 'click'>('click', (event) => event.preventDefault())
+
+// Nothing cancels those clicks before the browser runs the component, so a
+// read-only switch starts as a stand-in: a button with the switch role and
+// the switch's id, which takes focus and its label but has nothing to change,
+// beside a hidden input that submits the switch's value. Once the browser runs
+// the component, it renders the native switch in its place and hands it the
+// focus. Outside a client entry the stand-in stays.
+const standInKeys = new Set(['id', 'class', 'style', 'title', 'lang', 'dir', 'tabIndex'])
+
+function standInProps(props: object) {
+  return Object.fromEntries(
+    Object.entries(props).filter(([key]) => standInKeys.has(key) || /^(aria|data)-/.test(key)),
+  ) as Props<'button'>
+}
+
+// A stand-in that is on looks like a checked track, also in forced colors.
+const standInState: Styles = {
+  padding: 0,
+  '&:where([aria-checked="true"])': { backgroundColor: 'var(--primary)' },
+  '@media (forced-colors: active)': { '&:where([aria-checked="true"])': { borderColor: 'Highlight' } },
+}
 
 // The input is the track. It stays a native checkbox with the switch role, so
 // labels, Space, forms, reset and validation work without JavaScript.
@@ -48,6 +85,7 @@ function trackStyles(size: SwitchSize) {
       // Forced colors drop the fill, so the track keeps a border, highlighted once
       // checked, and the thumb's position shows the state.
       { '@media (forced-colors: active)': { borderColor: 'CanvasText', '&:checked': { borderColor: 'Highlight' } } },
+      standInState,
     ),
   )
 }
@@ -64,11 +102,11 @@ function thumbStyles(size: SwitchSize) {
         borderRadius: '9999px',
         pointerEvents: 'none',
         backgroundColor: 'light-dark(var(--background), var(--foreground))',
-        ':where(input:checked) ~ &': {
+        ':where(input:checked, [aria-checked="true"]) ~ &': {
           translate: 'calc(100% - 2px) 0',
           backgroundColor: 'light-dark(var(--background), var(--primary-foreground))',
         },
-        ':where(input:checked) ~ &:dir(rtl)': { translate: 'calc(2px - 100%) 0' },
+        ':where(input:checked, [aria-checked="true"]) ~ &:dir(rtl)': { translate: 'calc(2px - 100%) 0' },
         ':where(input:disabled) ~ &': { opacity: 0.5 },
         '@media (forced-colors: active)': { border: '1px solid CanvasText' },
       },
@@ -82,13 +120,63 @@ const thumbs = { default: thumbStyles('default'), sm: thumbStyles('sm') }
 
 /** A native checkbox with the switch role, drawn as shadcn's track and thumb. */
 export function Switch(handle: Handle<SwitchProps>) {
+  let running = false
+  let root: HTMLElement | undefined
+
+  async function run() {
+    if (running || handle.signal.aborted) return
+    running = true
+    let standIn = root?.querySelector('button[data-slot="switch"]')
+    if (!standIn) return
+
+    let focused = standIn === document.activeElement
+    await handle.update()
+    if (focused) root?.querySelector<HTMLInputElement>('input[data-slot="switch"]')?.focus()
+  }
+
   return () => {
-    let { size = 'default', mix, ...props } = handle.props
+    let { size = 'default', readOnly, mix, ...props } = handle.props
+    let readOnlyNow = Boolean(readOnly) && !props.disabled
+    let standIn = readOnlyNow && !running
+    let checked = Boolean(props.checked ?? props.defaultChecked)
+    if (!running) handle.queueTask(run)
 
     return (
-      <span data-slot="switch-root" data-size={size} mix={rootStyles}>
-        <input {...props} type="checkbox" role="switch" data-slot="switch" data-size={size} mix={[tracks[size], mix]} />
+      <span data-slot="switch-root" data-size={size} mix={[rootStyles, ref((node) => (root = node))]}>
+        {standIn ? (
+          <button
+            {...standInProps(props)}
+            type="button"
+            role="switch"
+            data-slot="switch"
+            data-size={size}
+            data-readonly=""
+            aria-checked={checked ? 'true' : 'false'}
+            aria-readonly="true"
+            mix={[tracks[size], mix as Props<'button'>['mix']]}
+          />
+        ) : (
+          <input
+            {...props}
+            type="checkbox"
+            role="switch"
+            data-slot="switch"
+            data-size={size}
+            data-readonly={readOnlyNow ? '' : undefined}
+            aria-readonly={readOnlyNow ? 'true' : undefined}
+            mix={[tracks[size], readOnlyNow && keepState, mix]}
+          />
+        )}
         <span data-slot="switch-thumb" aria-hidden="true" mix={thumbs[size]} />
+        {standIn && checked && props.name != null ? (
+          <input
+            type="hidden"
+            data-slot="switch-read-only-value"
+            name={props.name}
+            value={props.value ?? props.defaultValue ?? 'on'}
+            form={props.form}
+          />
+        ) : null}
       </span>
     )
   }

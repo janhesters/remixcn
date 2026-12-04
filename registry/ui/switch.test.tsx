@@ -51,4 +51,37 @@ describe('Switch on the server', () => {
     assert.ok(input.includes('role="switch"'), input)
     assert.equal(/class="([^"]*)"/.exec(input)?.[1].split(' ').length, 2, input)
   })
+
+  it('serves a read-only switch as a focusable stand-in with its id and state, and its value in a hidden input', async () => {
+    let html = await renderToString(
+      <Switch id="autopay" name="autopay" defaultValue="scheduled" form="billing" readOnly defaultChecked />,
+    )
+    let standIn = /<button[^>]*>/.exec(html)?.[0] ?? ''
+
+    for (let attribute of [
+      'type="button"',
+      'role="switch"',
+      'id="autopay"',
+      'aria-checked="true"',
+      'aria-readonly="true"',
+    ]) {
+      assert.ok(standIn.includes(attribute), `${attribute} in ${standIn}`)
+    }
+    assert.ok(!/\sdisabled[\s/>]/.test(standIn), standIn)
+    let hidden = inputTag(html)
+    for (let attribute of ['type="hidden"', 'name="autopay"', 'value="scheduled"', 'form="billing"']) {
+      assert.ok(hidden.includes(attribute), `${attribute} in ${hidden}`)
+    }
+    let off = await renderToString(<Switch name="autopay" readOnly />)
+    assert.match(off, /<button[^>]*aria-checked="false"/)
+    assert.ok(!off.includes('type="hidden"'), off)
+  })
+
+  it('renders a switch that is both disabled and read-only as disabled only', async () => {
+    let html = await renderToString(<Switch name="autopay" readOnly disabled defaultChecked />)
+
+    assert.ok(/\sdisabled[\s/>]/.test(inputTag(html)), html)
+    assert.ok(!inputTag(html).includes('readonly'), html)
+    assert.ok(!html.includes('type="hidden"'), html)
+  })
 })

@@ -2,10 +2,11 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, on } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { Fragment, css, on, ref } from 'remix/component'
+import type { Handle, Props, RemixElement } from 'remix/component'
 
 import { disabledState, invalidState, mergeStyles } from '#remixcn/lib/styles.ts'
+import type { Styles } from '#remixcn/lib/styles.ts'
 
 export interface RadioGroupProps extends Omit<Props<'div'>, 'role'> {
   /** The form field name of every radio. Without one, the radios share a generated name and still form one group. */
@@ -15,6 +16,13 @@ export interface RadioGroupProps extends Omit<Props<'div'>, 'role'> {
   /** The value selected at first, and again after a form reset. */
   defaultValue?: string
   disabled?: boolean
+  /**
+   * Keeps the selection as it is: clicks, labels, Space and the arrow keys
+   * select nothing and fire no `change` event. The arrow keys still move focus
+   * between the radios, the group is announced as read-only, and the form
+   * submits the selected value as usual. `disabled` wins when both are set.
+   */
+  readOnly?: boolean
   /** Blocks form submission until a radio is selected. */
   required?: boolean
   /** The id of the form the radios belong to, when the group sits outside it. */
@@ -34,6 +42,9 @@ interface RadioGroupContext {
   value?: string
   defaultValue?: string
   disabled?: boolean
+  readOnly?: boolean
+  /** Whether the selected radio's stand-in holds the read-only group's one tab stop, or every stand-in takes Tab. */
+  selectionTakesTab?: boolean
   required?: boolean
   form?: string
 }
@@ -45,6 +56,90 @@ const groupStyles = css({
   gap: 'calc(var(--spacing) * 3)',
   width: '100%',
 })
+
+const itemSelector = 'input[data-slot="radio-group-item"]'
+
+function radiosOf(group: HTMLElement) {
+  return [...group.querySelectorAll<HTMLInputElement>(itemSelector)].filter(
+    (radio) => radio.closest('[data-slot="radio-group"]') === group,
+  )
+}
+
+function radioOf(group: HTMLElement, target: EventTarget | null) {
+  return target instanceof HTMLInputElement && target.matches(itemSelector) && radiosOf(group).includes(target)
+    ? target
+    : undefined
+}
+
+// Browsers ignore `readonly` on a radio, so a read-only group cancels the
+// click that a press, a label or Space sends to one of its radios: the browser
+// then puts the old selection back and fires no change or input event.
+const keepSelection = on<HTMLDivElement, 'click'>('click', (event) => {
+  if (radioOf(event.currentTarget, event.target)) event.preventDefault()
+})
+
+const steps: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
+
+// The browser's arrow keys select the radio they move to, so a read-only
+// group moves focus itself, through the radios that can take it, wrapping at
+// the ends, with left and right mirrored in right-to-left text.
+const moveFocusOnly = on<HTMLDivElement, 'keydown'>('keydown', (event) => {
+  let step = steps[event.key]
+  let radio = radioOf(event.currentTarget, event.target)
+  if (step === undefined || !radio) return
+
+  event.preventDefault()
+  if (event.altKey || event.ctrlKey || event.metaKey) return
+
+  let horizontal = event.key === 'ArrowLeft' || event.key === 'ArrowRight'
+  if (horizontal && getComputedStyle(radio).direction === 'rtl') step = -step
+  let radios = radiosOf(event.currentTarget).filter((item) => !item.disabled)
+  let index = radios.indexOf(radio)
+  radios[(index + step + radios.length) % radios.length]?.focus()
+})
+
+// Nothing cancels those clicks and keys before the browser runs the
+// component, so a read-only radio starts as a stand-in: a button with the
+// radio role and the radio's id, which takes focus and its label but has
+// nothing to change. The selected one sits beside a hidden input that submits
+// the group's value, and holds the group's one tab stop. Once the browser runs
+// the component, it renders the native radios in their place and hands them
+// the focus. Outside a client entry the stand-ins stay.
+const standInKeys = new Set(['id', 'class', 'style', 'title', 'lang', 'dir'])
+
+function standInProps(props: object) {
+  return Object.fromEntries(
+    Object.entries(props).filter(([key]) => standInKeys.has(key) || /^(aria|data)-/.test(key)),
+  ) as Props<'button'>
+}
+
+// The selected stand-in holds the group's one tab stop only when the group
+// sees an enabled radio with the selected value among its children, through
+// host elements and fragments. Otherwise, such as when the selected radio is
+// disabled, every stand-in takes Tab, so the group never drops out of the tab
+// order before the browser runs it.
+function isElement(node: unknown): node is RemixElement {
+  return typeof node === 'object' && node !== null && '$rmx' in node
+}
+
+function hasEnabledItem(node: unknown, value: string): boolean {
+  if (Array.isArray(node)) return node.some((child) => hasEnabledItem(child, value))
+  if (!isElement(node)) return false
+  if (node.type === RadioGroupItem) {
+    let props = node.props as RadioGroupItemProps
+    return props.value === value && !props.disabled
+  }
+  if (typeof node.type === 'string' || node.type === Fragment) return hasEnabledItem(node.props.children, value)
+  return false
+}
+
+// A selected stand-in looks like a selected radio, also in forced colors,
+// where the system draws no radio for a button.
+const standInState: Styles = {
+  padding: 0,
+  '&:where([aria-checked="true"])': { backgroundColor: 'var(--primary)', borderColor: 'var(--primary)' },
+  '@media (forced-colors: active)': { '&:where(button)': { appearance: 'none', borderColor: 'CanvasText' } },
+}
 
 /**
  * A group of native radios with one name. The browser groups them: arrow
@@ -68,8 +163,19 @@ export function RadioGroup(handle: Handle<RadioGroupProps, RadioGroupContext>) {
   }
 
   return () => {
-    let { name, value, defaultValue, disabled, required, form, mix, children, ...props } = handle.props
-    handle.context.set({ name: name ?? `radio-group-${handle.id}`, value, defaultValue, disabled, required, form })
+    let { name, value, defaultValue, disabled, readOnly, required, form, mix, children, ...props } = handle.props
+    let readOnlyNow = Boolean(readOnly) && !disabled
+    let selected = value ?? defaultValue
+    handle.context.set({
+      name: name ?? `radio-group-${handle.id}`,
+      value,
+      defaultValue,
+      disabled,
+      readOnly: readOnlyNow,
+      selectionTakesTab: readOnlyNow && selected !== undefined && hasEnabledItem(children, selected),
+      required,
+      form,
+    })
 
     return (
       <div
@@ -77,8 +183,15 @@ export function RadioGroup(handle: Handle<RadioGroupProps, RadioGroupContext>) {
         role="radiogroup"
         data-slot="radio-group"
         data-disabled={disabled ? '' : undefined}
+        data-readonly={readOnlyNow ? '' : undefined}
+        aria-readonly={readOnlyNow ? 'true' : undefined}
         aria-required={required ? 'true' : undefined}
-        mix={[groupStyles, mix, on('change', (event) => restoreControlledValue(event.currentTarget))]}
+        mix={[
+          groupStyles,
+          ...(readOnlyNow ? [keepSelection, moveFocusOnly] : []),
+          mix,
+          on('change', (event) => restoreControlledValue(event.currentTarget)),
+        ]}
       >
         {children}
       </div>
@@ -110,6 +223,7 @@ const itemStyles = css(
     disabledState,
     // Forced colors draw the system's own radio.
     { '@media (forced-colors: active)': { appearance: 'auto' } },
+    standInState,
   ),
 )
 
@@ -121,13 +235,33 @@ const indicatorStyles = css({
   borderRadius: '9999px',
   pointerEvents: 'none',
   backgroundColor: 'var(--primary-foreground)',
-  ':where(input:checked) ~ &': { display: 'block' },
+  ':where(input:checked, [aria-checked="true"]) ~ &': { display: 'block' },
   ':where(input:disabled) ~ &': { opacity: 0.5 },
-  '@media (forced-colors: active)': { ':where(input) ~ &': { display: 'none' } },
+  // Forced colors paint every background with the canvas, so a stand-in's dot
+  // is a border, which they keep in the text color.
+  '@media (forced-colors: active)': {
+    ':where(input) ~ &': { display: 'none' },
+    boxSizing: 'border-box',
+    border: '0.25rem solid CanvasText',
+  },
 })
 
 /** One native radio of a Radio Group, with shadcn's dot. */
 export function RadioGroupItem(handle: Handle<RadioGroupItemProps>) {
+  let running = false
+  let root: HTMLElement | undefined
+
+  async function run() {
+    if (running || handle.signal.aborted) return
+    running = true
+    let standIn = root?.querySelector('button[data-slot="radio-group-item"]')
+    if (!standIn) return
+
+    let focused = standIn === document.activeElement
+    await handle.update()
+    if (focused) root?.querySelector<HTMLInputElement>('input[data-slot="radio-group-item"]')?.focus()
+  }
+
   return () => {
     let group = handle.context.get(RadioGroup) as RadioGroupContext | undefined
     let { value, mix, ...props } = handle.props
@@ -138,22 +272,47 @@ export function RadioGroupItem(handle: Handle<RadioGroupItemProps>) {
       : group?.defaultValue === value
         ? { defaultChecked: true }
         : {}
+    let disabled = group?.disabled || props.disabled
+    let readOnlyNow = Boolean(group?.readOnly) && !disabled
+    let standIn = readOnlyNow && !running
+    let selected = controlled ? group?.value : group?.defaultValue
+    let checked = selected === value
+    let name = group?.name ?? props.name
+    let form = group?.form ?? props.form
+    if (!running) handle.queueTask(run)
 
     return (
-      <span data-slot="radio-group-item-root" mix={itemRootStyles}>
-        <input
-          {...props}
-          type="radio"
-          data-slot="radio-group-item"
-          name={group?.name ?? props.name}
-          value={value}
-          form={group?.form ?? props.form}
-          {...checkedState}
-          disabled={group?.disabled || props.disabled}
-          required={group?.required || props.required}
-          mix={[itemStyles, mix]}
-        />
+      <span data-slot="radio-group-item-root" mix={[itemRootStyles, ref((node) => (root = node))]}>
+        {standIn ? (
+          <button
+            {...standInProps(props)}
+            type="button"
+            role="radio"
+            data-slot="radio-group-item"
+            data-readonly=""
+            aria-checked={checked ? 'true' : 'false'}
+            tabIndex={checked || !group?.selectionTakesTab ? 0 : -1}
+            mix={[itemStyles, mix as Props<'button'>['mix']]}
+          />
+        ) : (
+          <input
+            {...props}
+            type="radio"
+            data-slot="radio-group-item"
+            name={name}
+            value={value}
+            form={form}
+            {...checkedState}
+            data-readonly={readOnlyNow ? '' : undefined}
+            disabled={disabled}
+            required={group?.required || props.required}
+            mix={[itemStyles, mix]}
+          />
+        )}
         <span data-slot="radio-group-indicator" aria-hidden="true" mix={indicatorStyles} />
+        {standIn && checked && name != null ? (
+          <input type="hidden" data-slot="radio-group-read-only-value" name={name} value={value} form={form} />
+        ) : null}
       </span>
     )
   }
