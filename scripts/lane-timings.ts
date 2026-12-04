@@ -6,6 +6,7 @@ export interface StepSamples {
 }
 
 const newShards = 'the passing runs of the 2/3/3 split of #259 alone, until 20 of them measure it'
+const firefoxShard2 = "the passing runs of Firefox shard 2/3's 25 files alone, until 20 of them measure it"
 const siteShard = "the passing runs of #366's WebKit assignment alone, until 20 of them measure it"
 
 /**
@@ -62,6 +63,15 @@ const siteShard = "the passing runs of #366's WebKit assignment alone, until 20 
  * only copied counts once. Nine jobs of the same files ran out of the six
  * minutes and count in none.
  *
+ * Firefox's shard 2/3 then ran out of its nine minutes from its three steps of
+ * #259's runs, which ran 20 files (#536). #255, #402 and #406 then gave it 25
+ * files, so it takes its steps from the passing jobs that ran those files in
+ * the same order, each with a passing suite summary, main's first: main's runs
+ * 47299705714 and 47300500799, at 1b244c1 and 8d80766, and the pull request run
+ * 47301578248. One job of the same files ran out of the nine minutes, on run
+ * 47299559949, and counts in none. Until passing runs measure 20 of them, these
+ * steps estimate the shard.
+ *
  * WebKit's shards got other files in #366, which runs every file that shares the
  * site build in shard 1/3. So their steps come from runs of those files alone:
  * run 47099630460 of #370 at 5307de2, where each of them passed, and main's
@@ -102,7 +112,7 @@ export const laneSteps: Record<string, StepSamples> = {
     seconds: [235, 296, 307, 238, 297, 243, 237, 248, 249, 295, 290, 326, 251, 293, 242, 240, 252, 289, 251, 309],
   },
   'e2e (firefox, shard 1/3)': { seconds: [342, 396, 288], estimate: newShards },
-  'e2e (firefox, shard 2/3)': { seconds: [322, 308, 262], estimate: newShards },
+  'e2e (firefox, shard 2/3)': { seconds: [329, 533, 359], estimate: firefoxShard2 },
   'e2e (firefox, shard 3/3)': { seconds: [243, 313, 237], estimate: newShards },
   'e2e (webkit, shard 1/3)': { seconds: [257, 265, 410, 285, 414], estimate: siteShard },
   'e2e (webkit, shard 2/3)': { seconds: [229, 249, 236, 291, 191], estimate: siteShard },
