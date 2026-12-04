@@ -6,9 +6,9 @@ export const page = componentPage({
   name: 'alert',
   keywords: ['callout', 'notice', 'banner', 'message', 'status', 'live region', 'destructive'],
   usage: `import { Alert, AlertAction, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
+import { Button } from '#remixcn/ui/button.tsx'
 
 <Alert variant="destructive">
-  <CircleAlertIcon />
   <AlertTitle>Payment failed</AlertTitle>
   <AlertDescription>The card ending in 4242 was declined.</AlertDescription>
   <AlertAction>
@@ -17,12 +17,27 @@ export const page = componentPage({
 </Alert>`,
   usageNotes: () => (
     <P>
-      Put an icon first: it takes a column of its own and the alert's color. Change the colors with a <Code>css()</Code>{' '}
-      in <Code>mix</Code>, or set <Code>--card</Code>, <Code>--card-foreground</Code> and <Code>--destructive</Code> on
-      an ancestor.
+      Put an icon first, such as one from <Code>icons.tsx</Code>, which <Code>remixcn add icons</Code> installs: it
+      takes a column of its own and the alert's color. Change the colors with a <Code>css()</Code> in <Code>mix</Code>,
+      or set <Code>--card</Code>, <Code>--card-foreground</Code> and <Code>--destructive</Code> on an ancestor.
     </P>
   ),
-  examples: { module: examples },
+  // shadcn's alerts are 28rem wide (max-w-md), and its examples lead, in its order (#235).
+  examples: {
+    module: examples,
+    widths: Object.fromEntries(
+      [
+        'AlertDemo',
+        'AlertBasic',
+        'AlertDestructive',
+        'AlertWithActions',
+        'AlertCustomColors',
+        'AlertRtl',
+        'AlertWithIcons',
+        'AlertLiveStatus',
+      ].map((name) => [name, '28rem']),
+    ),
+  },
   accessibility: () => (
     <List>
       <li>

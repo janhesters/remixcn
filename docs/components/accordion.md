@@ -89,18 +89,18 @@ The panel: a `role="region"` named by its trigger through `aria-labelledby`. Tak
 | `AccordionItem` on `Accordion.Item` | `AccordionItem`, built on `Collapsible` | Base UI builds the item on its Collapsible too |
 | `Accordion.Header` (`<h3>`) | The heading inside `AccordionTrigger` | `headingLevel` replaces Base UI's `render` for another level |
 | `AccordionTrigger` on `Accordion.Trigger` | A native button | `render` and `nativeButton` aren't ported |
+| A disabled trigger keeps `tabindex="0"` with `aria-disabled="true"` | The native `disabled` attribute | Works without JavaScript, and Tab skips it, so the Disabled example has two tab stops against Base UI's three. Both expose the item as disabled (#235) |
 | Two chevrons, down and up, swapped on `aria-expanded` | One chevron that turns | Looks the same at rest. The turn uses the motion tokens |
 | `AccordionContent` on `Accordion.Panel` | `AccordionContent`, built on `CollapsibleContent` | Same `role="region"` and `aria-labelledby` |
 | `--accordion-panel-height` | `--collapsible-panel-height` | One custom property for both |
 | `data-open`, `data-disabled`, `data-panel-open`, `data-starting-style`, `data-ending-style` | Same | Items and panels also render `data-closed` |
 | `data-index` | Not rendered | Style by position with `:nth-child()` |
-| Accordion classes in `style-vega.css` | Same measures | `not-last:border-b`, `py-4`, `text-sm font-medium`, `hover:underline`, the `pb-4` inner panel, and its link and paragraph rules |
+| Accordion classes in `style-nova.css`, the style shadcn's docs render | Same measures | `not-last:border-b`, `py-2.5`, `text-sm font-medium`, `hover:underline`, the `pb-2.5` inner panel, and its link and paragraph rules (#235) |
 | `focus-visible:ring-3` | The theme's 2px outline in `--ring` | Stays visible in forced colors |
 | `aria-disabled:opacity-50` | `disabledState` from `styles.ts` | On the natively disabled trigger |
-| Docs: Basic, Multiple, With Borders, With Disabled | `AccordionBasic`, `AccordionMultiple`, `AccordionWithBorders`, `AccordionWithDisabled` | |
-| Docs: In Card | `AccordionRichContent` | In a Card, with the item headings one level below its title |
+| Docs: the lead demo, Basic, Multiple, Disabled, Borders, Card, RTL | `AccordionDemo`, `AccordionBasic`, `AccordionMultiple`, `AccordionWithDisabled`, `AccordionWithBorders`, `AccordionCard`, `AccordionRtl` | shadcn's text, starting state and widths, in its order (#235). Disabled and Borders keep their earlier headings, With disabled and With borders, so their published links still land |
+| — | `AccordionRichContent` | Paragraphs, a link and a button in the panels, in a Card, with the item headings one level below its title |
 | — | `AccordionControlled`, `AccordionHiddenUntilFound` | A controlled accordion that keeps one item open, and Base UI's find-in-page demo |
-| Docs: RTL | The fixture's Direction section | |
 
 ### Where it looks different from shadcn
 

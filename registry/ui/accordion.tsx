@@ -197,7 +197,7 @@ const triggerStyles = css(
       gap: space(4),
       minWidth: 0,
       margin: 0,
-      paddingBlock: space(4),
+      paddingBlock: space(2.5),
       paddingInline: 0,
       border: '1px solid transparent',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
@@ -254,7 +254,7 @@ const contentStyles = css({
 })
 
 const innerStyles = css({
-  paddingBlockEnd: space(4),
+  paddingBlockEnd: space(2.5),
   '& a': { color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' },
   '& a:hover': { color: 'var(--foreground)' },
   '& p': { margin: 0 },

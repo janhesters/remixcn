@@ -226,6 +226,11 @@ describe('disclosure examples', () => {
       for (let name of ['AccordionBasic', 'AccordionWithBorders']) {
         let trigger = example(page, name).locator('[data-slot="accordion-trigger"]').first()
         await trigger.scrollIntoViewIfNeeded()
+        // shadcn's examples start with their first item open (#235), so each step starts from it closed.
+        if ((await trigger.getAttribute('aria-expanded')) === 'true') {
+          await trigger.click()
+          await page.locator(`[id="${await trigger.getAttribute('aria-controls')}"]`).waitFor({ state: 'hidden' })
+        }
         await toggleInPlace(page, trigger, () => trigger.click(), 'pointer')
         await trigger.focus()
         await toggleInPlace(page, trigger, () => page.keyboard.press('Enter'), 'Enter')

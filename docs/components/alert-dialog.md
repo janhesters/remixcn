@@ -95,9 +95,9 @@ The header is a centered grid that aligns to the start in a wide default alert d
 | — | Enter in a field doesn't submit through the action | A hidden, disabled submit button with `data-slot="alert-dialog-enter-guard"` comes first in the form, so the browser's implicit submission presses nothing. A submit button of your own before the action stays the default button |
 | `group/alert-dialog-content` and `has-data-[slot=alert-dialog-media]` classes | Each part's own rule reacts to `[data-slot="alert-dialog-content"][data-size]` on its ancestor, and the header to `:has([data-slot="alert-dialog-media"])` | AGENTS.md "Layers and overrides" |
 | `text-left` | `text-align: start` | So right-to-left text aligns to the right |
-| Docs and example file: Basic, Small, With Media, Small with Media, Destructive, In Dialog | `AlertDialogBasic`, `AlertDialogSmall`, `AlertDialogWithMedia`, `AlertDialogSmallWithMedia`, `AlertDialogDestructive`, `AlertDialogInDialog` | The destructive example says in a status whether the invoice was deleted or kept |
+| Docs: the lead demo, Basic, Small, Media, Small with Media, Destructive, RTL | `AlertDialogDemo`, `AlertDialogBasic`, `AlertDialogSmall`, `AlertDialogWithMedia`, `AlertDialogSmallWithMedia`, `AlertDialogDestructive`, `AlertDialogRtl` | shadcn's triggers, such as Show Dialog, and its text, in its order (#235). The destructive example also says in a status whether the chat was deleted or kept |
+| Example file: In Dialog | `AlertDialogInDialog` | |
 | — | `AlertDialogWithForm` | An action that posts a form with a field |
-| Docs: RTL | The fixture's Direction section | |
 
 ### Where it looks different from shadcn
 

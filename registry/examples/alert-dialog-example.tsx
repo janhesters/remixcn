@@ -78,11 +78,24 @@ const destructiveMediaStyles = css({
   color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))',
 })
 
-function BellIcon(handle: Handle<IconProps>) {
+function CircleFadingPlusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M10.268 21a2 2 0 0 0 3.464 0" />
-      <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+      <path d="M12 2a10 10 0 0 1 7.38 16.75" />
+      <path d="M12 8v8" />
+      <path d="M16 12H8" />
+      <path d="M2.5 8.875a10 10 0 0 0-.5 3" />
+      <path d="M2.83 16a10 10 0 0 0 2.43 3.4" />
+      <path d="M4.636 5.235a10 10 0 0 1 .891-.857" />
+      <path d="M8.644 21.42a10 10 0 0 0 7.631-.38" />
+    </Icon>
+  )
+}
+
+function BluetoothIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="m7 7 10 10-5 5V2l5 5L7 17" />
     </Icon>
   )
 }
@@ -99,40 +112,64 @@ function TrashIcon(handle: Handle<IconProps>) {
   )
 }
 
-/** A title, a description, and the two answers. */
-export const AlertDialogBasic = clientEntry(import.meta.url, function AlertDialogBasic() {
+/** A title, a description, and the two answers, opened from Show Dialog. */
+export const AlertDialogDemo = clientEntry(import.meta.url, function AlertDialogDemo() {
   return () => (
     <AlertDialog>
-      <AlertDialogTrigger mix={outline}>Archive customer</AlertDialogTrigger>
+      <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Archive Acme Labs?</AlertDialogTitle>
+          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
           <AlertDialogDescription>
-            Their open invoices stay due, but you can't send them new ones until you restore them.
+            This action cannot be undone. This will permanently delete your account from our servers.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Archive</AlertDialogAction>
+          <AlertDialogAction>Continue</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
   )
 })
 
-/** size="sm": narrow at every width, with the answers side by side. */
+/** A title, a description, and the two answers. Focus starts on Cancel, and returns to the trigger. */
+export const AlertDialogBasic = clientEntry(import.meta.url, function AlertDialogBasic() {
+  return () => (
+    <AlertDialog>
+      <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+          <AlertDialogDescription>
+            This action cannot be undone. This will permanently delete your account and remove your data from our
+            servers.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction>Continue</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+})
+
+/** `size="sm"`: narrow at every width, with the answers side by side. */
 export const AlertDialogSmall = clientEntry(import.meta.url, function AlertDialogSmall() {
   return () => (
     <AlertDialog>
-      <AlertDialogTrigger mix={outline}>Small</AlertDialogTrigger>
+      <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
-          <AlertDialogTitle>Send reminders now?</AlertDialogTitle>
-          <AlertDialogDescription>12 customers with late invoices get a reminder today.</AlertDialogDescription>
+          <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+          <AlertDialogDescription>
+            Do you want to allow the USB accessory to connect to this device?
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Not now</AlertDialogCancel>
-          <AlertDialogAction>Send</AlertDialogAction>
+          <AlertDialogCancel>Don't allow</AlertDialogCancel>
+          <AlertDialogAction>Allow</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -143,20 +180,20 @@ export const AlertDialogSmall = clientEntry(import.meta.url, function AlertDialo
 export const AlertDialogWithMedia = clientEntry(import.meta.url, function AlertDialogWithMedia() {
   return () => (
     <AlertDialog>
-      <AlertDialogTrigger mix={outline}>With media</AlertDialogTrigger>
+      <AlertDialogTrigger mix={outline}>Share Project</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogMedia>
-            <BellIcon />
+            <CircleFadingPlusIcon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Turn off reminders?</AlertDialogTitle>
+          <AlertDialogTitle>Share this project?</AlertDialogTitle>
           <AlertDialogDescription>
-            Late customers no longer get reminders. You can still send one by hand.
+            Anyone with the link will be able to view and edit this project.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Keep them on</AlertDialogCancel>
-          <AlertDialogAction>Turn off</AlertDialogAction>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction>Share</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -167,14 +204,16 @@ export const AlertDialogWithMedia = clientEntry(import.meta.url, function AlertD
 export const AlertDialogSmallWithMedia = clientEntry(import.meta.url, function AlertDialogSmallWithMedia() {
   return () => (
     <AlertDialog>
-      <AlertDialogTrigger mix={outline}>Small with media</AlertDialogTrigger>
+      <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
           <AlertDialogMedia>
-            <BellIcon />
+            <BluetoothIcon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Allow reminders?</AlertDialogTitle>
-          <AlertDialogDescription>Customers get an email 3 days before an invoice is due.</AlertDialogDescription>
+          <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+          <AlertDialogDescription>
+            Do you want to allow the USB accessory to connect to this device?
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Don't allow</AlertDialogCancel>
@@ -198,28 +237,28 @@ export const AlertDialogDestructive = clientEntry(import.meta.url, function Aler
       <AlertDialog
         onOpenChange={(open, details) => {
           if (open || details.reason === 'action-press') return
-          status = 'INV-0042 kept.'
+          status = 'The chat was kept.'
           void handle.update()
         }}
       >
-        <AlertDialogTrigger mix={buttonVariants({ variant: 'destructive' })}>Delete invoice</AlertDialogTrigger>
+        <AlertDialogTrigger mix={buttonVariants({ variant: 'destructive' })}>Delete Chat</AlertDialogTrigger>
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
             <AlertDialogMedia mix={destructiveMediaStyles}>
               <TrashIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete INV-0042?</AlertDialogTitle>
+            <AlertDialogTitle>Delete chat?</AlertDialogTitle>
             <AlertDialogDescription>
-              The invoice and its reminders go away for good. <a href="#credit-notes">Issue a credit note</a> to keep a
-              record instead.
+              This will permanently delete this chat conversation. View <a href="#settings">Settings</a> delete any
+              memories saved during this chat.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel variant="ghost">Cancel</AlertDialogCancel>
+            <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               mix={on('click', () => {
-                status = 'INV-0042 deleted.'
+                status = 'The chat was deleted.'
                 void handle.update()
               })}
             >
@@ -231,6 +270,47 @@ export const AlertDialogDestructive = clientEntry(import.meta.url, function Aler
       <p role="status" mix={statusStyles}>
         {status}
       </p>
+    </div>
+  )
+})
+
+const rowStyles = css({ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: space(4) })
+
+/** Arabic, right to left: the alert dialogs read from the right, and their answers start there. */
+export const AlertDialogRtl = clientEntry(import.meta.url, function AlertDialogRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={rowStyles}>
+      <AlertDialog>
+        <AlertDialogTrigger mix={outline}>إظهار الحوار</AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>هل أنت متأكد تمامًا؟</AlertDialogTitle>
+            <AlertDialogDescription>
+              لا يمكن التراجع عن هذا الإجراء. سيؤدي هذا إلى حذف حسابك نهائيًا من خوادمنا.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>إلغاء</AlertDialogCancel>
+            <AlertDialogAction>متابعة</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog>
+        <AlertDialogTrigger mix={outline}>إظهار الحوار (صغير)</AlertDialogTrigger>
+        <AlertDialogContent size="sm">
+          <AlertDialogHeader>
+            <AlertDialogMedia>
+              <BluetoothIcon />
+            </AlertDialogMedia>
+            <AlertDialogTitle>السماح للملحق بالاتصال؟</AlertDialogTitle>
+            <AlertDialogDescription>هل تريد السماح لملحق USB بالاتصال بهذا الجهاز؟</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>عدم السماح</AlertDialogCancel>
+            <AlertDialogAction>السماح</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 })

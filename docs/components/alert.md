@@ -64,8 +64,8 @@ A `<div>` for a button or link that acts on the alert. It sits in the end corner
 | `[&_a]:underline` | Same | |
 | Destructive description `text-destructive/90` | `--destructive` mixed with 15% `--foreground` | Keeps 4.5:1 or more |
 | `text-balance md:text-pretty` | `text-wrap: pretty` | |
-| Docs: Basic, Destructive, Action, Custom Colors, RTL | `AlertBasic`, `AlertDestructive`, `AlertWithActions`, `AlertCustomColors`, the fixture's Right to left section | |
-| Example: With Icons | `AlertWithIcons` | |
+| Docs: the lead demo, Basic, Destructive, Action, Custom Colors, RTL | `AlertDemo`, `AlertBasic`, `AlertDestructive`, `AlertWithActions`, `AlertCustomColors`, `AlertRtl` | shadcn's text, icons, amber colors and 28rem width, in its order (#235). Action keeps its earlier heading, With actions, so its published link still lands |
+| Example: With Icons | `AlertWithIcons` | Long text that wraps, and links in the title and description |
 | — | `AlertLiveStatus` | A polite status that stays rendered while its text changes |
 
 ## Accessibility checks

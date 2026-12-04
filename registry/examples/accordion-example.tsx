@@ -16,7 +16,9 @@ import { Button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const narrowStyles = css({ width: '100%', maxWidth: '32rem', marginInline: 'auto' })
+// shadcn's previews hold an accordion at 24rem (max-w-sm), and its RTL one at 28rem (max-w-md).
+const narrowStyles = css({ width: '100%', maxWidth: '24rem', marginInline: 'auto' })
+const rtlStyles = css({ width: '100%', maxWidth: '28rem', marginInline: 'auto' })
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) })
 const hintStyles = css({
   margin: 0,
@@ -31,59 +33,134 @@ interface Question {
   answer: string
 }
 
+function Questions(handle: Handle<{ items: Question[] }>) {
+  return () =>
+    handle.props.items.map((item) => (
+      <AccordionItem key={item.value} value={item.value}>
+        <AccordionTrigger>{item.question}</AccordionTrigger>
+        <AccordionContent>{item.answer}</AccordionContent>
+      </AccordionItem>
+    ))
+}
+
+const demo: Question[] = [
+  {
+    value: 'shipping',
+    question: 'What are your shipping options?',
+    answer:
+      'We offer standard (5-7 days), express (2-3 days), and overnight shipping. Free shipping on international orders.',
+  },
+  {
+    value: 'returns',
+    question: 'What is your return policy?',
+    answer:
+      'Returns accepted within 30 days. Items must be unused and in original packaging. Refunds processed within 5-7 business days.',
+  },
+  {
+    value: 'support',
+    question: 'How can I contact customer support?',
+    answer: 'Reach us via email, live chat, or phone. We respond within 24 hours during business days.',
+  },
+]
+
+/** Three questions, the first one open. Opening another closes it. */
+export const AccordionDemo = clientEntry(import.meta.url, function AccordionDemo() {
+  return () => (
+    <Accordion defaultValue={['shipping']} mix={narrowStyles}>
+      <Questions items={demo} />
+    </Accordion>
+  )
+})
+
 const basics: Question[] = [
   {
-    value: 'due',
-    question: 'When is an invoice due?',
-    answer: 'Thirty days after it goes out, unless you set other terms on the customer.',
+    value: 'item-1',
+    question: 'How do I reset my password?',
+    answer:
+      "Click on 'Forgot Password' on the login page, enter your email address, and we'll send you a link to reset your password. The link will expire in 24 hours.",
   },
   {
-    value: 'reminders',
-    question: 'Do customers get reminders?',
-    answer: 'Yes. A reminder goes out three days before the due date and again on the day.',
+    value: 'item-2',
+    question: 'Can I change my subscription plan?',
+    answer:
+      'Yes, you can upgrade or downgrade your plan at any time from your account settings. Changes will be reflected in your next billing cycle.',
   },
   {
-    value: 'currency',
-    question: 'Can I bill in another currency?',
-    answer: 'Yes. Pick the currency on the customer, and every invoice to them uses it.',
+    value: 'item-3',
+    question: 'What payment methods do you accept?',
+    answer:
+      'We accept all major credit cards, PayPal, and bank transfers. All payments are processed securely through our payment partners.',
   },
 ]
 
 /** One item open at a time. Opening another closes it, and its own trigger closes it too. */
 export const AccordionBasic = clientEntry(import.meta.url, function AccordionBasic() {
   return () => (
-    <Accordion mix={narrowStyles}>
-      {basics.map((item) => (
-        <AccordionItem key={item.value} value={item.value}>
-          <AccordionTrigger>{item.question}</AccordionTrigger>
-          <AccordionContent>{item.answer}</AccordionContent>
-        </AccordionItem>
-      ))}
+    <Accordion defaultValue={['item-1']} mix={narrowStyles}>
+      <Questions items={basics} />
     </Accordion>
   )
 })
 
-/** Several items open at once. */
+/** Several items open at once, with `multiple`. */
 export const AccordionMultiple = clientEntry(import.meta.url, function AccordionMultiple() {
   let items: Question[] = [
     {
-      value: 'late-fees',
-      question: 'How do late fees work when a customer pays part of an invoice after its due date?',
+      value: 'notifications',
+      question: 'Notification Settings',
       answer:
-        'The fee applies to the unpaid part only. It is added once, on the first day after the due date, and the next reminder shows the new total. You can waive it from the invoice at any time, and the customer gets a corrected copy.',
+        'Manage how you receive notifications. You can enable email alerts for updates or push notifications for mobile devices.',
     },
     {
-      value: 'credit-notes',
-      question: 'What happens to a paid invoice when I issue a credit note against it?',
+      value: 'privacy',
+      question: 'Privacy & Security',
       answer:
-        'The invoice stays paid and keeps its number. The credit note gets its own number and lowers what the customer owes on their next invoice, or you can refund it to the original payment method.',
+        'Control your privacy settings and security preferences. Enable two-factor authentication, manage connected devices, review active sessions, and configure data sharing preferences. You can also download your data or delete your account.',
+    },
+    {
+      value: 'billing',
+      question: 'Billing & Subscription',
+      answer:
+        'View your current plan, payment history, and upcoming invoices. Update your payment method, change your subscription tier, or cancel your subscription.',
     },
   ]
 
   return () => (
-    <Accordion multiple mix={narrowStyles}>
+    <Accordion multiple defaultValue={['notifications']} mix={narrowStyles}>
+      <Questions items={items} />
+    </Accordion>
+  )
+})
+
+/** A disabled item stays closed, and its trigger leaves the tab order. */
+export const AccordionWithDisabled = clientEntry(import.meta.url, function AccordionWithDisabled() {
+  let items = [
+    {
+      value: 'item-1',
+      question: 'Can I access my account history?',
+      answer:
+        'Yes, you can view your complete account history including all transactions, plan changes, and support tickets in the Account History section of your dashboard.',
+      disabled: false,
+    },
+    {
+      value: 'item-2',
+      question: 'Premium feature information',
+      answer: 'This section contains information about premium features. Upgrade your plan to access this content.',
+      disabled: true,
+    },
+    {
+      value: 'item-3',
+      question: 'How do I update my email address?',
+      answer:
+        "You can update your email address in your account settings. You'll receive a verification email at your new address to confirm the change.",
+      disabled: false,
+    },
+  ]
+
+  return () => (
+    <Accordion mix={narrowStyles}>
       {items.map((item) => (
-        <AccordionItem key={item.value} value={item.value}>
+        <AccordionItem key={item.value} value={item.value} disabled={item.disabled}>
           <AccordionTrigger>{item.question}</AccordionTrigger>
           <AccordionContent>{item.answer}</AccordionContent>
         </AccordionItem>
@@ -92,53 +169,107 @@ export const AccordionMultiple = clientEntry(import.meta.url, function Accordion
   )
 })
 
-const borderedAccordion = css({ gap: space(2) })
-const borderedItem = css({
-  border: '1px solid var(--border)',
-  borderRadius: 'var(--radius-lg)',
-  '&:not(:last-child)': { borderBlockEnd: '1px solid var(--border)' },
-})
-const borderedTrigger = css({ paddingInline: space(4) })
-const borderedContent = css({ paddingInline: space(4), color: 'var(--muted-foreground)' })
+const borderedAccordion = css({ border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' })
+const borderedItem = css({ paddingInline: space(4) })
 
-/** Each item in its own box. */
+/** One rounded box around every item, with a line between them. */
 export const AccordionWithBorders = clientEntry(import.meta.url, function AccordionWithBorders() {
-  let items = [
+  let items: Question[] = [
     {
       value: 'billing',
       question: 'How does billing work?',
-      answer: (
-        <p>
-          Plans renew monthly or yearly, at the start of each cycle. You can cancel at any time, and there are no setup
-          fees.
-        </p>
-      ),
+      answer:
+        'We offer monthly and annual subscription plans. Billing is charged at the beginning of each cycle, and you can cancel anytime. All plans include automatic backups, 24/7 support, and unlimited team members.',
     },
     {
       value: 'security',
       question: 'Is my data secure?',
-      answer: <p>Data is encrypted at rest and in transit, and you can turn on two-factor sign-in for your team.</p>,
+      answer:
+        'Yes. We use end-to-end encryption, SOC 2 Type II compliance, and regular third-party security audits. All data is encrypted at rest and in transit using industry-standard protocols.',
     },
     {
-      value: 'integrations',
-      question: 'Which tools does it connect to?',
-      answer: (
-        <>
-          <p>Accounting tools, payment providers and your own systems through webhooks.</p>
-          <p>The API reference has examples for each.</p>
-        </>
-      ),
+      value: 'integration',
+      question: 'What integrations do you support?',
+      answer:
+        'We integrate with 500+ popular tools including Slack, Zapier, Salesforce, HubSpot, and more. You can also build custom integrations using our REST API and webhooks.',
     },
   ]
 
   return () => (
-    <Accordion mix={[narrowStyles, borderedAccordion]}>
+    <Accordion defaultValue={['billing']} mix={[narrowStyles, borderedAccordion]}>
       {items.map((item) => (
         <AccordionItem key={item.value} value={item.value} mix={borderedItem}>
-          <AccordionTrigger mix={borderedTrigger}>{item.question}</AccordionTrigger>
-          <AccordionContent mix={borderedContent}>{item.answer}</AccordionContent>
+          <AccordionTrigger>{item.question}</AccordionTrigger>
+          <AccordionContent>{item.answer}</AccordionContent>
         </AccordionItem>
       ))}
+    </Accordion>
+  )
+})
+
+/** An accordion in a Card, under the card's title and description. */
+export const AccordionCard = clientEntry(import.meta.url, function AccordionCard() {
+  let items: Question[] = [
+    {
+      value: 'plans',
+      question: 'What subscription plans do you offer?',
+      answer:
+        'We offer three subscription tiers: Starter ($9/month), Professional ($29/month), and Enterprise ($99/month). Each plan includes increasing storage limits, API access, priority support, and team collaboration features.',
+    },
+    {
+      value: 'billing',
+      question: 'How does billing work?',
+      answer:
+        "Billing occurs automatically at the start of each billing cycle. We accept all major credit cards, PayPal, and ACH transfers for enterprise customers. You'll receive an invoice via email after each payment.",
+    },
+    {
+      value: 'cancel',
+      question: 'How do I cancel my subscription?',
+      answer:
+        'You can cancel your subscription anytime from your account settings. There are no cancellation fees or penalties. Your access will continue until the end of your current billing period.',
+    },
+  ]
+
+  return () => (
+    <Card mix={narrowStyles}>
+      <CardHeader>
+        <CardTitle>Subscription & Billing</CardTitle>
+        <CardDescription>Common questions about your account, plans, payments and cancellations.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Accordion defaultValue={['plans']}>
+          <Questions items={items} />
+        </Accordion>
+      </CardContent>
+    </Card>
+  )
+})
+
+/** Arabic, right to left: the chevrons move to the left edge, and the text starts on the right. */
+export const AccordionRtl = clientEntry(import.meta.url, function AccordionRtl() {
+  let items: Question[] = [
+    {
+      value: 'item-1',
+      question: 'كيف يمكنني إعادة تعيين كلمة المرور؟',
+      answer:
+        "انقر على 'نسيت كلمة المرور' في صفحة تسجيل الدخول، أدخل عنوان بريدك الإلكتروني، وسنرسل لك رابطًا لإعادة تعيين كلمة المرور. سينتهي صلاحية الرابط خلال 24 ساعة.",
+    },
+    {
+      value: 'item-2',
+      question: 'هل يمكنني تغيير خطة الاشتراك الخاصة بي؟',
+      answer: 'نعم، يمكنك ترقية أو تخفيض خطتك في أي وقت من إعدادات حسابك. ستظهر التغييرات في دورة الفوترة التالية.',
+    },
+    {
+      value: 'item-3',
+      question: 'ما هي طرق الدفع التي تقبلونها؟',
+      answer:
+        'نقبل جميع بطاقات الائتمان الرئيسية و PayPal والتحويلات المصرفية. تتم معالجة جميع المدفوعات بأمان من خلال شركاء الدفع لدينا.',
+    },
+  ]
+
+  return () => (
+    <Accordion dir="rtl" lang="ar" defaultValue={['item-1']} mix={rtlStyles}>
+      <Questions items={items} />
     </Accordion>
   )
 })
@@ -199,57 +330,28 @@ export const AccordionRichContent = clientEntry(import.meta.url, function Accord
   )
 })
 
-const disabledAccordion = css({
-  overflow: 'hidden',
-  border: '1px solid var(--border)',
-  borderRadius: 'var(--radius-lg)',
-})
-const disabledItem = css({
-  padding: space(1),
-  '&[data-open]': { backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)' },
-})
-const paddedPart = css({ paddingInline: space(4) })
-
-/** A disabled item stays closed and out of the tab order. */
-export const AccordionWithDisabled = clientEntry(import.meta.url, function AccordionWithDisabled() {
-  let items = [
-    {
-      value: 'history',
-      question: 'Can I see past payments?',
-      answer: 'Yes. Every payment, refund and plan change is listed under Payments.',
-      disabled: false,
-    },
-    {
-      value: 'audit',
-      question: 'Audit log (Business plan)',
-      answer: 'The audit log lists every change your team makes.',
-      disabled: true,
-    },
-    {
-      value: 'email',
-      question: 'How do I change the billing email?',
-      answer: 'In the billing settings. We send a confirmation to the new address first.',
-      disabled: false,
-    },
-  ]
-
-  return () => (
-    <Accordion mix={[narrowStyles, disabledAccordion]}>
-      {items.map((item) => (
-        <AccordionItem key={item.value} value={item.value} disabled={item.disabled} mix={disabledItem}>
-          <AccordionTrigger mix={paddedPart}>{item.question}</AccordionTrigger>
-          <AccordionContent mix={paddedPart}>{item.answer}</AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
-  )
-})
-
 /**
  * A controlled accordion: the owner keeps the open items and renders them.
  * It also keeps the last item open, by cancelling the change that closes it.
  */
 export const AccordionControlled = clientEntry(import.meta.url, function AccordionControlled(handle: Handle) {
+  let items: Question[] = [
+    {
+      value: 'due',
+      question: 'When is an invoice due?',
+      answer: 'Thirty days after it goes out, unless you set other terms on the customer.',
+    },
+    {
+      value: 'reminders',
+      question: 'Do customers get reminders?',
+      answer: 'Yes. A reminder goes out three days before the due date and again on the day.',
+    },
+    {
+      value: 'currency',
+      question: 'Can I bill in another currency?',
+      answer: 'Yes. Pick the currency on the customer, and every invoice to them uses it.',
+    },
+  ]
   let value = ['due']
   let message = 'Open: due.'
 
@@ -269,12 +371,7 @@ export const AccordionControlled = clientEntry(import.meta.url, function Accordi
           void handle.update()
         })}
       >
-        {basics.map((item) => (
-          <AccordionItem key={item.value} value={item.value}>
-            <AccordionTrigger>{item.question}</AccordionTrigger>
-            <AccordionContent>{item.answer}</AccordionContent>
-          </AccordionItem>
-        ))}
+        <Questions items={items} />
       </Accordion>
       <p role="status" mix={hintStyles}>
         {message}

@@ -1,42 +1,110 @@
 // RemixCN Alert examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
-// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CheckIcon, CircleAlertIcon, Icon } from '#remixcn/lib/icons.tsx'
-import type { IconProps } from '#remixcn/lib/icons.tsx'
+import { CheckIcon, CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon } from '#remixcn/lib/icons.tsx'
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
 import { Button } from '#remixcn/ui/button.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
 
-export function InfoIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 16v-4" />
-      <path d="M12 8h.01" />
-    </Icon>
-  )
-}
-
-/** Title only, title and description, and description only. None of them interrupts a screen reader. */
-export function AlertBasic() {
+/** Two alerts, each with an icon, a title and a description. */
+export function AlertDemo() {
   return () => (
     <div mix={stackStyles}>
       <Alert>
-        <AlertTitle>Your changes were saved.</AlertTitle>
+        <CircleCheckIcon />
+        <AlertTitle>Payment successful</AlertTitle>
+        <AlertDescription>
+          Your payment of $29.99 has been processed. A receipt has been sent to your email address.
+        </AlertDescription>
       </Alert>
       <Alert>
-        <AlertTitle>Your changes were saved.</AlertTitle>
-        <AlertDescription>Acme Labs sees the new payment terms on their next invoice.</AlertDescription>
+        <InfoIcon />
+        <AlertTitle>New feature available</AlertTitle>
+        <AlertDescription>We've added dark mode support. You can enable it in your account settings.</AlertDescription>
+      </Alert>
+    </div>
+  )
+}
+
+/** An icon, a title and a description. A default alert doesn't interrupt a screen reader. */
+export function AlertBasic() {
+  return () => (
+    <Alert>
+      <CircleCheckIcon />
+      <AlertTitle>Account updated successfully</AlertTitle>
+      <AlertDescription>
+        Your profile information has been saved. Changes will be reflected immediately.
+      </AlertDescription>
+    </Alert>
+  )
+}
+
+/** `variant="destructive"`: red, and announced at once, with role="alert". */
+export function AlertDestructive() {
+  return () => (
+    <Alert variant="destructive">
+      <CircleAlertIcon />
+      <AlertTitle>Payment failed</AlertTitle>
+      <AlertDescription>
+        Your payment could not be processed. Please check your payment method and try again.
+      </AlertDescription>
+    </Alert>
+  )
+}
+
+/** AlertAction puts a button or another action in the end corner. */
+export function AlertWithActions() {
+  return () => (
+    <Alert>
+      <AlertTitle>Dark mode is now available</AlertTitle>
+      <AlertDescription>Enable it under your profile settings to get started.</AlertDescription>
+      <AlertAction>
+        <Button size="xs">Enable</Button>
+      </AlertAction>
+    </Alert>
+  )
+}
+
+const amberStyles = css({
+  borderColor: 'light-dark(oklch(0.924 0.12 95.746), oklch(0.414 0.112 45.904))',
+  backgroundColor: 'light-dark(oklch(0.987 0.022 95.277), oklch(0.279 0.077 45.635))',
+  color: 'light-dark(oklch(0.414 0.112 45.904), oklch(0.987 0.022 95.277))',
+})
+
+/** Your own colors, here amber, with a css() you pass with mix. */
+export function AlertCustomColors() {
+  return () => (
+    <Alert mix={amberStyles} data-override="mix">
+      <TriangleAlertIcon />
+      <AlertTitle>Your subscription will expire in 3 days.</AlertTitle>
+      <AlertDescription>
+        Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.
+      </AlertDescription>
+    </Alert>
+  )
+}
+
+/** Arabic, right to left: the icon moves to the right edge, and the text starts there. */
+export function AlertRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={stackStyles}>
+      <Alert>
+        <CircleCheckIcon />
+        <AlertTitle>تم الدفع بنجاح</AlertTitle>
+        <AlertDescription>
+          تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.
+        </AlertDescription>
       </Alert>
       <Alert>
-        <AlertDescription>Invoice numbers restart at 0001 every January.</AlertDescription>
+        <InfoIcon />
+        <AlertTitle>ميزة جديدة متاحة</AlertTitle>
+        <AlertDescription>لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.</AlertDescription>
       </Alert>
     </div>
   )
@@ -71,65 +139,6 @@ export function AlertWithIcons() {
         </AlertDescription>
       </Alert>
     </div>
-  )
-}
-
-/** A destructive alert is red and announced at once, with role="alert". */
-export function AlertDestructive() {
-  return () => (
-    <Alert variant="destructive">
-      <CircleAlertIcon />
-      <AlertTitle>Payment failed</AlertTitle>
-      <AlertDescription>
-        The card ending in 4242 was declined. Ask Acme Labs for another payment method.
-      </AlertDescription>
-    </Alert>
-  )
-}
-
-/** An action sits in the end corner. */
-export function AlertWithActions() {
-  return () => (
-    <div mix={stackStyles}>
-      <Alert>
-        <CheckIcon />
-        <AlertTitle>Reminder scheduled</AlertTitle>
-        <AlertDescription>Acme Labs gets a reminder on 4 November.</AlertDescription>
-        <AlertAction>
-          <Button size="xs" variant="outline">
-            Undo
-          </Button>
-        </AlertAction>
-      </Alert>
-      <Alert variant="destructive" live="off">
-        <CircleAlertIcon />
-        <AlertTitle>Bank feed disconnected</AlertTitle>
-        <AlertDescription>New payments won't match their invoices until you reconnect.</AlertDescription>
-        <AlertAction>
-          <Button size="xs" variant="destructive">
-            Reconnect
-          </Button>
-        </AlertAction>
-      </Alert>
-    </div>
-  )
-}
-
-const brandStyles = css({
-  borderColor: 'light-dark(oklch(0.83 0.11 85), oklch(0.47 0.1 75))',
-  backgroundColor: 'light-dark(oklch(0.98 0.03 95), oklch(0.27 0.05 75))',
-  color: 'light-dark(oklch(0.42 0.1 65), oklch(0.93 0.07 95))',
-  '& [data-slot="alert-description"]': { color: 'inherit' },
-})
-
-/** Your own colors with a css() you pass with mix. */
-export function AlertCustomColors() {
-  return () => (
-    <Alert mix={brandStyles} data-override="mix">
-      <InfoIcon />
-      <AlertTitle>Trial ends in 3 days</AlertTitle>
-      <AlertDescription>Add a payment method to keep sending invoices.</AlertDescription>
-    </Alert>
   )
 }
 
