@@ -69,6 +69,26 @@ async function waitForPanelInView(page: Page, value: string) {
   )
 }
 
+/**
+ * Records, for each `/` the window gets, whether something canceled it on the
+ * way, so a test can check that the page leaves the key to the browser.
+ */
+async function watchSlashes(page: Page) {
+  await page.evaluate(() => {
+    let presses: boolean[] = []
+    Object.assign(window, { slashPresses: presses })
+    window.addEventListener('keydown', (event) => {
+      if (event.key === '/') presses.push(event.defaultPrevented)
+    })
+  })
+  return () => page.evaluate(() => (window as unknown as { slashPresses: boolean[] }).slashPresses)
+}
+
+/** Waits two animation frames, so a dialog a key press opened would have rendered. */
+function settle(page: Page) {
+  return page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+}
+
 describe('the search', () => {
   it('ranks Button first for its title, with its install command, and opens it', async (t) => {
     let { page, problems } = await open(t, href('docs/'))
@@ -109,7 +129,7 @@ describe('the search', () => {
   it("ranks a Registry page heading before text, and opens its anchor, also on the page it's on", async (t) => {
     let { page, problems } = await open(t, href('docs/registry/'))
 
-    await page.keyboard.press('/')
+    await page.keyboard.press('Control+k')
     let search = await searchReady(page)
     await page.keyboard.type("with shadcn's tools")
     let result = search.getByRole('option', { selected: true })
@@ -131,7 +151,7 @@ describe('the search', () => {
     await page.evaluate(() => window.scrollTo(0, 0))
     await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 5_000 })
 
-    await page.keyboard.press('/')
+    await page.keyboard.press('Control+k')
     let search = await searchReady(page)
     await page.keyboard.type("with shadcn's tools")
     await waitForText(search.getByRole('option', { selected: true }), "With shadcn's tools")
@@ -147,7 +167,7 @@ describe('the search', () => {
     let { page, problems } = await open(t, href('docs/installation/'))
     let methods = page.getByRole('tablist', { name: 'Setup method' })
     let choose = async () => {
-      await page.keyboard.press('/')
+      await page.keyboard.press('Control+k')
       let search = await searchReady(page)
       await page.keyboard.type('every component needs the theme stylesheet')
       let result = search.getByRole('option', { selected: true })
@@ -279,11 +299,14 @@ describe('the search', () => {
 })
 
 describe('the search shortcuts', () => {
-  it('opens with /, Ctrl+K and ⌘K from the page, and Escape returns focus where it was', async (t) => {
+  it('opens with Ctrl+K and ⌘K from the page, names only them on its button, and Escape returns focus where it was', async (t) => {
     let { page } = await open(t, button)
 
+    let trigger = page.getByRole('button', { name: /Search the docs/ })
+    assert.equal(await trigger.getAttribute('aria-keyshortcuts'), 'Control+K Meta+K')
+
     let link = page.locator('#docs-navigation').getByRole('link', { name: 'Select', exact: true })
-    for (let shortcut of ['/', 'Control+k', 'Meta+k']) {
+    for (let shortcut of ['Control+k', 'Meta+k']) {
       await link.focus()
       await page.keyboard.press(shortcut)
       let search = await searchReady(page)
@@ -295,8 +318,16 @@ describe('the search shortcuts', () => {
     }
   })
 
-  it('leaves / to a text field, an example and the open search', async (t) => {
+  it('leaves / to the browser on the page, and to a text field, an example and the search query', async (t) => {
     let { page } = await open(t, button)
+    let slashes = await watchSlashes(page)
+
+    await page.locator('#docs-navigation').getByRole('link', { name: 'Select', exact: true }).focus()
+    await page.keyboard.press('/')
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+    await page.keyboard.press('/')
+    await settle(page)
+    assert.equal(await searchDialog(page).isVisible(), false)
 
     let email = example(page, 'ButtonForm').getByLabel('Billing email')
     await email.scrollIntoViewIfNeeded()
@@ -305,16 +336,18 @@ describe('the search shortcuts', () => {
     assert.equal(await email.inputValue(), '/')
     await example(page, 'ButtonForm').getByRole('button').first().focus()
     await page.keyboard.press('/')
+    await settle(page)
     assert.equal(await searchDialog(page).isVisible(), false)
+    assert.deepEqual(await slashes(), [false, false, false, false])
 
     await page.locator('#docs-navigation').getByRole('link', { name: 'Select', exact: true }).focus()
-    await page.keyboard.press('/')
+    await page.keyboard.press('Control+k')
     let search = await searchReady(page)
     await page.keyboard.type('a/b')
     assert.equal(await search.getByRole('combobox').inputValue(), 'a/b')
   })
 
-  it('leaves / to a dialog an example opens', async (t) => {
+  it('leaves Ctrl+K to a dialog an example opens', async (t) => {
     let { page } = await open(t, href('docs/components/dialog/'))
 
     let trigger = page.locator('[data-docs-example] [data-docs-canvas]').getByRole('button').first()
@@ -325,7 +358,41 @@ describe('the search shortcuts', () => {
       .filter({ hasNot: page.locator('[data-docs-menu]') })
       .first()
     await opened.waitFor()
-    await page.keyboard.press('/')
+    await page.keyboard.press('Control+k')
+    await settle(page)
     assert.equal(await searchDialog(page).isVisible(), false)
+  })
+
+  it('opens with Ctrl+K and ⌘K at 390px, also from the open Menu, and gives focus back to the Menu button', async (t) => {
+    let { page } = await open(t, button, { width: 390 })
+    let slashes = await watchSlashes(page)
+    assert.equal(await page.getByRole('button', { name: /Search the docs/ }).isVisible(), false)
+
+    await page.keyboard.press('Control+k')
+    let search = await searchReady(page)
+    await page.keyboard.press('Escape')
+    await search.waitFor({ state: 'hidden' })
+
+    let trigger = page.getByRole('button', { name: 'Menu' })
+    let menu = page.getByRole('dialog', { name: 'Menu' })
+    for (let shortcut of ['Meta+k', 'Control+k']) {
+      await trigger.click()
+      await menu.waitFor()
+      await menu.getByRole('region', { name: 'Sections' }).getByRole('link').first().focus()
+      await page.keyboard.press('/')
+      await settle(page)
+      assert.equal(await searchDialog(page).isVisible(), false, `/ leaves the Menu open before ${shortcut}`)
+      assert.ok(await menu.isVisible())
+
+      await page.keyboard.press(shortcut)
+      search = await searchReady(page)
+      await menu.waitFor({ state: 'hidden' })
+      await page.keyboard.press('Escape')
+      await search.waitFor({ state: 'hidden' })
+      await page.waitForFunction(() => document.activeElement?.hasAttribute('data-docs-menu-trigger') === true, null, {
+        timeout: 5_000,
+      })
+    }
+    assert.deepEqual(await slashes(), [false, false])
   })
 })

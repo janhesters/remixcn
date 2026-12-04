@@ -228,12 +228,12 @@ async function focusContent(page: Page) {
   await page.locator(':focus').scrollIntoViewIfNeeded()
 }
 
-/** Opens the search with its button, or with / on a narrow screen, which hides the button, and types into it. */
+/** Opens the search with its button, or with Ctrl+K on a narrow screen, which hides the button, and types into it. */
 function searchFor(text: string) {
   return async (page: Page) => {
     let trigger = page.getByRole('button', { name: /Search the docs/ })
     if (await trigger.isVisible()) await trigger.click()
-    else await page.keyboard.press('/')
+    else await page.keyboard.press('Control+k')
     let dialog = page.getByRole('dialog', { name: 'Search the docs' })
     await dialog.waitFor()
     await page.keyboard.type(text)
