@@ -1,0 +1,44 @@
+{
+  "shadcn-light": {
+    "pageHeight": 1000
+  },
+  "before-light": {
+    "pageHeight": 1000,
+    "againstShadcn": {
+      "pixels": 640000,
+      "differ": 639998,
+      "overTwoLevels": 634653,
+      "mostLevels": 135
+    }
+  },
+  "after-light": {
+    "pageHeight": 1000,
+    "againstShadcn": {
+      "pixels": 640000,
+      "differ": 3728,
+      "overTwoLevels": 0,
+      "mostLevels": 2
+    }
+  },
+  "shadcn-dark": {
+    "pageHeight": 1000
+  },
+  "before-dark": {
+    "pageHeight": 1000,
+    "againstShadcn": {
+      "pixels": 640000,
+      "differ": 639997,
+      "overTwoLevels": 639951,
+      "mostLevels": 128
+    }
+  },
+  "after-dark": {
+    "pageHeight": 1000,
+    "againstShadcn": {
+      "pixels": 640000,
+      "differ": 34826,
+      "overTwoLevels": 0,
+      "mostLevels": 2
+    }
+  }
+}
