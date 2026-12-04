@@ -173,7 +173,7 @@ It renders `data-type`, `data-priority`, `data-front`, `data-expanded`, `data-li
 | Stacking classes: `--toast-index`, `--peek`, `--scale`, expanded `--offset-y`, swipe exits | The same rules in `css()` | Top positions stack downward. The 500ms transforms derive from `--duration-normal`, so reduced motion makes them 0s |
 | `rounded-2xl`, `bg-popover`, `shadow-lg`, `max-w-sm`, `inset-x-4 bottom-4`, `sm:right-4` | `--radius-2xl`, `--popover`, `--shadow-lg`, `24rem`, logical insets | Logical insets for right-to-left text |
 | `Toast.Positioner`, `Toast.Arrow`, `positionerProps` (anchored toasts) | Not ported | Neither shadcn's toast nor its docs use them. Anchor a Popover instead |
-| Docs: Basic, Types, Action, Promise | `ToastBasic`, `ToastTypes`, `ToastWithAction`, `ToastPromise` | |
+| Docs: lead preview (`toast-demo`), Types, Action, Promise | `ToastBasic`, `ToastTypes`, `ToastWithAction`, `ToastPromise` | The lead, Types and Promise keep the reference's text; Action is code only there, and `ToastWithAction` runs it. The parity comparison is in `docs/component-parity/toast.md` (#252) |
 | Base UI examples: Undo, Promise, Deduplicated, Custom | `ToastWithAction`, `ToastPromise`, `ToastDeduplicated`, `ToastOwnProvider` | |
 | — | `ToastPersistent`, `ToastCloseAll`, `ToastRightToLeft` | An urgent toast that stays, closing all, and right-to-left text |
 

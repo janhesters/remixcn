@@ -19,57 +19,76 @@ function wait(ms: number) {
   return new Promise<void>((resolve) => setTimeout(resolve, ms))
 }
 
-/** A title and a description, closed after five seconds. */
+/** A title, a description and an Undo action that closes it. It closes by itself after five seconds. */
 export const ToastBasic = clientEntry(import.meta.url, function ToastBasic() {
   return () => (
     <Button
       variant="outline"
       mix={on('click', () => {
-        toast.add({ title: 'Invoice sent', description: 'INV-0042 to Acme Labs, due Friday 14 November.' })
+        let id = toast.add({
+          title: 'Event created',
+          description: 'Sunday, December 3 at 9:00 AM',
+          actionProps: { children: 'Undo', mix: [on('click', () => toast.close(id))] },
+        })
       })}
     >
-      Show toast
+      Show Toast
     </Button>
   )
 })
 
 const typeExamples = [
-  { type: 'success', label: 'Success', title: 'Payment received', description: '€1,240.00 from Acme Labs.' },
-  { type: 'info', label: 'Info', title: 'Reminder scheduled', description: 'It goes out on Monday at 9:00.' },
-  { type: 'warning', label: 'Warning', title: 'Invoice overdue', description: 'INV-0038 is 12 days late.' },
+  { label: 'Default', options: { description: 'Event has been created.' } },
+  { label: 'Success', options: { type: 'success', description: 'Event has been created.' } },
+  { label: 'Info', options: { type: 'info', description: 'Arrive 10 minutes before the event.' } },
+  { label: 'Warning', options: { type: 'warning', description: 'The event cannot start before 8:00 AM.' } },
   {
-    type: 'error',
     label: 'Error',
-    title: 'Export failed',
-    description: 'The file was too large. Try a shorter range.',
+    options: { type: 'error', description: 'The event could not be created.', priority: 'high' },
   },
-  { type: 'loading', label: 'Loading', title: 'Importing customers…', description: 'This takes a few seconds.' },
 ] as const
 
-/** The type sets the icon. A loading toast stays until you update or close it. */
+/** The type sets the status icon. An error is announced at once. */
 export const ToastTypes = clientEntry(import.meta.url, function ToastTypes() {
   return () => (
     <div mix={rowStyles}>
-      {typeExamples.map(({ type, label, title, description }) => (
-        <Button
-          key={type}
-          variant="outline"
-          mix={on('click', () => {
-            let id = toast.add({ type, title, description })
-            // The import finishes after a while, as a real one would.
-            if (type === 'loading') {
-              void wait(3000).then(() =>
-                toast.update(id, { type: 'success', title: 'Customers imported', description: '42 new customers.' }),
-              )
-            }
-          })}
-        >
+      {typeExamples.map(({ label, options }) => (
+        <Button key={label} variant="outline" mix={on('click', () => void toast.add({ ...options }))}>
           {label}
         </Button>
       ))}
     </div>
   )
 })
+
+/** One toast follows a task: loading while it runs, then success or error. */
+export const ToastPromise = clientEntry(
+  import.meta.url,
+  function ToastPromise(handle: Handle<{ duration?: number; fail?: boolean }>) {
+    return () => (
+      <Button
+        variant="outline"
+        mix={on('click', () => {
+          let { duration = 2000, fail = false } = handle.props
+          let task = wait(duration).then(() => {
+            if (fail) throw new Error('The calendar did not answer.')
+            return { name: 'Event' }
+          })
+          toast
+            .promise(task, {
+              loading: 'Creating event…',
+              success: (data) => `${data.name} created.`,
+              error: 'Could not create event.',
+            })
+            // The toast already shows the failure.
+            .catch(() => {})
+        })}
+      >
+        Create Event
+      </Button>
+    )
+  },
+)
 
 /** An Undo action. It runs only when someone activates it, and closes the toast itself. */
 export const ToastWithAction = clientEntry(import.meta.url, function ToastWithAction() {
@@ -96,35 +115,6 @@ export const ToastWithAction = clientEntry(import.meta.url, function ToastWithAc
     </Button>
   )
 })
-
-/** One toast follows a task: loading while it runs, then success or error. */
-export const ToastPromise = clientEntry(
-  import.meta.url,
-  function ToastPromise(handle: Handle<{ duration?: number; fail?: boolean }>) {
-    return () => (
-      <Button
-        variant="outline"
-        mix={on('click', () => {
-          let { duration = 2000, fail = false } = handle.props
-          let task = wait(duration).then(() => {
-            if (fail) throw new Error('The mail server did not answer.')
-            return { number: 'INV-0043' }
-          })
-          toast
-            .promise(task, {
-              loading: 'Sending invoice…',
-              success: (invoice) => ({ title: `${invoice.number} sent`, description: 'Acme Labs has it now.' }),
-              error: (error) => ({ title: 'Invoice not sent', description: (error as Error).message }),
-            })
-            // The toast already shows the failure.
-            .catch(() => {})
-        })}
-      >
-        Send invoice
-      </Button>
-    )
-  },
-)
 
 /**
  * An urgent message that stays: high priority is announced at once, as an

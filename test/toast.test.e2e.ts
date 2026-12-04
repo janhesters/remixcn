@@ -64,15 +64,15 @@ describe('Toast examples', () => {
   it('show a toast from a hydrated button in the labelled region, and announce it once', async (t) => {
     let page = await open(t)
 
-    await example(page, 'Basic').getByRole('button', { name: 'Show toast' }).click()
+    await example(page, 'Basic').getByRole('button', { name: 'Show Toast' }).click()
 
-    let toast = region(page).getByRole('dialog', { name: 'Invoice sent' })
+    let toast = region(page).getByRole('dialog', { name: 'Event created' })
     await toast.waitFor()
     assert.equal(
       await toast.getAttribute('aria-describedby').then((id) => page.locator(`#${id}`).innerText()),
-      'INV-0042 to Acme Labs, due Friday 14 November.',
+      'Sunday, December 3 at 9:00 AM',
     )
-    assert.equal(await page.getByRole('status').filter({ hasText: 'Invoice sent' }).count(), 1)
+    assert.equal(await page.getByRole('status').filter({ hasText: 'Event created' }).count(), 1)
     assert.equal(
       await page.locator('[data-slot="toast-announcer"] [role="status"] > *').count(),
       1,
@@ -88,12 +88,12 @@ describe('Toast examples', () => {
     await page.clock.runFor(4000)
     await toasts(page).first().hover()
     await page.clock.runFor(10_000)
-    assert.deepEqual(await titles(page), ['Invoice sent'])
+    assert.deepEqual(await titles(page), ['Event created'])
     assert.equal(await region(page).getAttribute('data-expanded'), '')
 
     await page.mouse.move(5, 5)
     await page.clock.runFor(900)
-    assert.deepEqual(await titles(page), ['Invoice sent'])
+    assert.deepEqual(await titles(page), ['Event created'])
     await page.clock.runFor(200)
     await toasts(page).first().waitFor({ state: 'detached' })
   })
@@ -114,7 +114,7 @@ describe('Toast examples', () => {
     )
     assert.equal(await region(page).getAttribute('data-expanded'), '')
     await page.clock.runFor(30_000)
-    assert.deepEqual(await titles(page), ['Invoice sent', 'Invoice archived'])
+    assert.deepEqual(await titles(page), ['Event created', 'Invoice archived'])
 
     await page.keyboard.press('F6')
     assert.equal(await origin.evaluate((button) => document.activeElement === button), true)
@@ -172,7 +172,10 @@ describe('Toast examples', () => {
     await press(page, 'Basic')
     let box = (await toasts(page).first().boundingBox())!
     let x = box.x + box.width / 3
-    let y = box.y + box.height / 2
+    // Firefox under Playwright delivers no pointerup for a release below the
+    // window, so the swipe starts high enough on the toast to end inside it.
+    let y = box.y + box.height / 4
+    assert.ok(y + 60 < page.viewportSize()!.height, 'The swipe ends inside the window')
     await page.mouse.move(x, y)
     await page.mouse.down()
     await page.mouse.move(x, y + 20, { steps: 4 })
@@ -223,8 +226,8 @@ describe('Toast examples', () => {
       'loading',
     ])
     await page.clock.runFor(2000)
-    await region(page).getByRole('dialog', { name: 'INV-0043 sent' }).waitFor()
-    await region(page).getByRole('dialog', { name: 'Invoice not sent' }).waitFor()
+    await region(page).getByRole('dialog', { name: 'Event created.' }).waitFor()
+    await region(page).getByRole('dialog', { name: 'Could not create event.' }).waitFor()
     assert.deepEqual(await toasts(page).evaluateAll((items) => items.map((item) => item.getAttribute('data-type'))), [
       'error',
       'success',
@@ -247,7 +250,7 @@ describe('Toast examples', () => {
     await press(page, 'Basic')
 
     assert.deepEqual(await titles(page, 'Editor notifications (Alt+E)'), ['Draft saved'])
-    assert.deepEqual(await titles(page), ['Invoice sent'])
+    assert.deepEqual(await titles(page), ['Event created'])
 
     await press(page, 'Dismiss all')
     await toasts(page).first().waitFor({ state: 'detached' })
@@ -314,7 +317,7 @@ describe('Toast styles', () => {
     await toast.waitFor({ state: 'detached' })
 
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await press(page, 'Types', 'Loading')
+    await press(page, 'Promise')
     let loading = toasts(page).first()
     assert.equal(await loading.evaluate((element) => getComputedStyle(element).transitionDuration.split(', ')[0]), '0s')
     assert.equal(
@@ -331,7 +334,7 @@ describe('Toast styles', () => {
       await page.evaluate(() => window.dispatchEvent(new FocusEvent('blur')))
       await press(page, 'With action')
       await press(page, 'Persistent')
-      await press(page, 'Types', 'Loading')
+      await press(page, 'Promise')
       await press(page, 'Own provider')
       await press(page, 'Sonner with action')
       await press(page, 'Sonner types', 'Error')

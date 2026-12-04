@@ -7,14 +7,21 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
-import { HoverCardBasic, HoverCardDelays, HoverCardSides } from '../../../registry/examples/hover-card-example.tsx'
+import {
+  HoverCardBasic,
+  HoverCardDelays,
+  HoverCardRtl,
+  HoverCardSides,
+} from '../../../registry/examples/hover-card-example.tsx'
 import {
   PopoverAlignments,
   PopoverBasic,
   PopoverControlled,
+  PopoverDemo,
   PopoverModal,
   PopoverNested,
   PopoverOpenOnHover,
+  PopoverRtl,
   PopoverSides,
   PopoverWithForm,
 } from '../../../registry/examples/popover-example.tsx'
@@ -24,6 +31,7 @@ import {
   TooltipFormatted,
   TooltipLongContent,
   TooltipOnLink,
+  TooltipRtl,
   TooltipSides,
   TooltipToolbar,
   TooltipWithIcon,
@@ -40,7 +48,7 @@ import {
   PopoverTrigger,
 } from '#remixcn/ui/popover.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
-import { OpenHoverCard, OpenPopover, OpenTooltip } from './open.tsx'
+import { LinkHoverCard, OpenHoverCard, OpenPopover, OpenTooltip } from './open.tsx'
 
 interface ScriptEntry {
   href: string
@@ -248,17 +256,20 @@ export function OverlayExamples(handle: Handle<{ stylesheets: string[]; script: 
           description="A click opens it with focus inside. Escape, a press elsewhere, Tab out and Close return focus."
         >
           <div mix={gridStyles}>
+            <Example title="Demo" name="popover-demo">
+              <PopoverDemo />
+            </Example>
             <Example title="Basic" name="popover-basic">
               <PopoverBasic />
-            </Example>
-            <Example title="Sides" name="popover-sides">
-              <PopoverSides />
             </Example>
             <Example title="Alignments" name="popover-alignments">
               <PopoverAlignments />
             </Example>
             <Example title="With form" name="popover-form" description="What you type stays while it's closed.">
               <PopoverWithForm />
+            </Example>
+            <Example title="Sides" name="popover-sides">
+              <PopoverSides />
             </Example>
             <Example title="Open on hover" name="popover-hover" description="Hover opens it, and leaving closes it.">
               <PopoverOpenOnHover />
@@ -287,6 +298,9 @@ export function OverlayExamples(handle: Handle<{ stylesheets: string[]; script: 
             <Example title="Sides" name="hover-card-sides" wide>
               <HoverCardSides />
             </Example>
+            <Example title="With a link" name="hover-card-link" description="The pointer crosses to the link in it.">
+              <LinkHoverCard />
+            </Example>
             <Example title="Delays" name="hover-card-delays">
               <HoverCardDelays />
             </Example>
@@ -305,17 +319,17 @@ export function OverlayExamples(handle: Handle<{ stylesheets: string[]; script: 
             <Example title="Sides" name="tooltip-sides" wide>
               <TooltipSides />
             </Example>
+            <Example title="With keyboard shortcut" name="tooltip-keyboard">
+              <TooltipWithKeyboard />
+            </Example>
+            <Example title="Disabled" name="tooltip-disabled" description="The button stays focusable.">
+              <TooltipDisabled />
+            </Example>
             <Example title="With icon" name="tooltip-icon">
               <TooltipWithIcon />
             </Example>
             <Example title="Long content" name="tooltip-long">
               <TooltipLongContent />
-            </Example>
-            <Example title="Disabled" name="tooltip-disabled" description="The button stays focusable.">
-              <TooltipDisabled />
-            </Example>
-            <Example title="With keyboard shortcut" name="tooltip-keyboard">
-              <TooltipWithKeyboard />
             </Example>
             <Example title="On a link" name="tooltip-link">
               <TooltipOnLink />
@@ -347,8 +361,14 @@ export function OverlayExamples(handle: Handle<{ stylesheets: string[]; script: 
               <Example title="جوانب" name="rtl-popover-sides">
                 <PopoverSides />
               </Example>
-              <Example title="تلميحات" name="rtl-tooltip-sides">
-                <TooltipSides />
+              <Example title="النوافذ المنبثقة" name="rtl-popover-rtl" wide>
+                <PopoverRtl />
+              </Example>
+              <Example title="البطاقات" name="rtl-hover-card-rtl" wide>
+                <HoverCardRtl />
+              </Example>
+              <Example title="تلميحات" name="rtl-tooltip-sides" wide>
+                <TooltipRtl />
               </Example>
             </div>
           </div>

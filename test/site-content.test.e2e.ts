@@ -172,8 +172,8 @@ describe('the component pages', () => {
 
     await page.goto(href('docs/components/toast/'))
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-    await example(page, 'ToastBasic').getByRole('button', { name: 'Show toast' }).click()
-    await waitForText(page.locator('[data-slot="toast"]'), 'Invoice sent')
+    await example(page, 'ToastBasic').getByRole('button', { name: 'Show Toast' }).click()
+    await waitForText(page.locator('[data-slot="toast"]'), 'Event created')
     assert.deepEqual(departures, [])
   })
 

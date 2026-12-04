@@ -93,8 +93,8 @@ Dispatched on the content before the tooltip opens or closes, with `open`, `reas
 | `aria-describedby` while open | `aria-describedby` at all times | The hidden text still describes the trigger. `describe: false` leaves it out for a tooltip that repeats the trigger's name |
 | Classes in `style-vega.css` | Same measures and colors, and the tighter end padding around a Kbd | An outline in `CanvasText` draws the edge in forced colors, where the arrow hides |
 | Fade and zoom | A fade in | As in Popover |
-| Docs: Side, With Keyboard Shortcut, Disabled Button, RTL | `TooltipSides`, `TooltipWithKeyboard`, `TooltipDisabled`, the fixture's right-to-left section | `TooltipWithKeyboard` shows the shortcut with Kbd |
-| Examples: Basic, With Icon, Long Content, On Link, Formatted | `TooltipBasic`, `TooltipWithIcon`, `TooltipLongContent`, `TooltipOnLink`, `TooltipFormatted` | |
+| Docs: lead preview (`tooltip-demo`), Side, With Keyboard Shortcut, Disabled Button, RTL | `TooltipBasic`, `TooltipSides`, `TooltipWithKeyboard`, `TooltipDisabled`, `TooltipRtl`, in the reference's order and with its text | `TooltipWithKeyboard` shows the shortcut with Kbd and names its icon button with `aria-label`. `TooltipDisabled` keeps the disabled button focusable instead of wrapping it in a span, so keyboard users reach the tooltip too. The parity comparison is in `docs/component-parity/tooltip.md` (#252) |
+| Examples: With Icon, Long Content, On Link, Formatted, Toolbar | `TooltipWithIcon`, `TooltipLongContent`, `TooltipOnLink`, `TooltipFormatted`, `TooltipToolbar` | RemixCN's own, after the reference's |
 | — | `TooltipToolbar` | A provider with a delay: the next tooltip opens at once |
 
 ## Accessibility checks

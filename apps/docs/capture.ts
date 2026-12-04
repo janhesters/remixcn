@@ -1068,8 +1068,8 @@ const shots: Shot[] = [
     async prepare(page) {
       let basic = page.locator('[data-docs-example="ToastBasic"]')
       await basic.scrollIntoViewIfNeeded()
-      await basic.getByRole('button', { name: 'Show toast' }).click()
-      await page.locator('[data-slot="toast"]').filter({ hasText: 'Invoice sent' }).waitFor()
+      await basic.getByRole('button', { name: 'Show Toast' }).click()
+      await page.locator('[data-slot="toast"]').filter({ hasText: 'Event created' }).waitFor()
     },
   },
   {

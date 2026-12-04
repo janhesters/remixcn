@@ -17,6 +17,8 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, tooltipTrigge
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
 const outline = buttonVariants({ variant: 'outline' })
+const fitStyles = css({ width: 'fit-content', textTransform: 'capitalize' })
+const textStyles = css({ margin: 0 })
 
 function InfoIcon(handle: Handle<IconProps>) {
   return () => (
@@ -60,27 +62,96 @@ function CopyIcon(handle: Handle<IconProps>) {
   )
 }
 
-/** A short description of what the button does. */
+/** A tooltip that describes its button. */
 export const TooltipBasic = clientEntry(import.meta.url, function TooltipBasic() {
   return () => (
     <Tooltip>
-      <TooltipTrigger mix={outline}>Show tooltip</TooltipTrigger>
-      <TooltipContent>Add to the reminder list</TooltipContent>
+      <TooltipTrigger mix={outline}>Hover</TooltipTrigger>
+      <TooltipContent>
+        <p mix={textStyles}>Add to library</p>
+      </TooltipContent>
     </Tooltip>
   )
 })
 
-const sides = ['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const
-
-/** Every side. Inline start and end follow the text direction. */
+/** The `side` prop places the tooltip on each side of its trigger. */
 export const TooltipSides = clientEntry(import.meta.url, function TooltipSides() {
   return () => (
     <div mix={rowStyles}>
-      {sides.map((side) => (
+      {(['left', 'top', 'bottom', 'right'] as const).map((side) => (
         <Tooltip key={side}>
-          <TooltipTrigger mix={outline}>{side.replace('-', ' ')}</TooltipTrigger>
-          <TooltipContent side={side}>Add to the reminder list</TooltipContent>
+          <TooltipTrigger mix={[outline, fitStyles]}>{side}</TooltipTrigger>
+          <TooltipContent side={side}>
+            <p mix={textStyles}>Add to library</p>
+          </TooltipContent>
         </Tooltip>
+      ))}
+    </div>
+  )
+})
+
+/** A keyboard shortcut in the tooltip of an icon button, which aria-label names. */
+export const TooltipWithKeyboard = clientEntry(import.meta.url, function TooltipWithKeyboard() {
+  return () => (
+    <Tooltip>
+      <TooltipTrigger aria-label="Save" mix={buttonVariants({ variant: 'outline', size: 'icon-sm' })}>
+        <SaveIcon />
+      </TooltipTrigger>
+      <TooltipContent>
+        Save Changes <Kbd>S</Kbd>
+      </TooltipContent>
+    </Tooltip>
+  )
+})
+
+/**
+ * A tooltip on a disabled button that says why. focusableWhenDisabled keeps
+ * the button in the tab order, so keyboard users reach the reason too.
+ */
+export const TooltipDisabled = clientEntry(import.meta.url, function TooltipDisabled() {
+  return () => (
+    <Tooltip>
+      <Button variant="outline" disabled focusableWhenDisabled mix={tooltipTrigger()}>
+        Disabled
+      </Button>
+      <TooltipContent>
+        <p mix={textStyles}>This feature is currently unavailable</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+})
+
+const centeredRowStyles = css({ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: space(2) })
+const rowsStyles = css({ display: 'grid', gap: space(4) })
+
+const arabic = {
+  content: 'إضافة إلى المكتبة',
+  'inline-start': 'بداية السطر',
+  left: 'يسار',
+  top: 'أعلى',
+  bottom: 'أسفل',
+  right: 'يمين',
+  'inline-end': 'نهاية السطر',
+}
+
+const sideRows = [
+  ['left', 'top', 'bottom', 'right'],
+  ['inline-start', 'inline-end'],
+] as const
+
+/** In right-to-left text, inline start is on the right and inline end on the left. */
+export const TooltipRtl = clientEntry(import.meta.url, function TooltipRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={rowsStyles}>
+      {sideRows.map((row) => (
+        <div key={row.join()} mix={centeredRowStyles}>
+          {row.map((side) => (
+            <Tooltip key={side}>
+              <TooltipTrigger mix={outline}>{arabic[side]}</TooltipTrigger>
+              <TooltipContent side={side}>{arabic.content}</TooltipContent>
+            </Tooltip>
+          ))}
+        </div>
       ))}
     </div>
   )
@@ -106,35 +177,6 @@ export const TooltipLongContent = clientEntry(import.meta.url, function TooltipL
       <TooltipContent>
         A late fee of 2% is added to an invoice 14 days after it's due. To waive it, open the invoice and choose Waive
         fee before you send the next reminder.
-      </TooltipContent>
-    </Tooltip>
-  )
-})
-
-/**
- * A tooltip on a disabled button that says why. focusableWhenDisabled keeps
- * the button in the tab order, so keyboard users reach the reason too.
- */
-export const TooltipDisabled = clientEntry(import.meta.url, function TooltipDisabled() {
-  return () => (
-    <Tooltip>
-      <Button variant="outline" disabled focusableWhenDisabled mix={tooltipTrigger()}>
-        Refund
-      </Button>
-      <TooltipContent>Paid invoices can be refunded after 24 hours</TooltipContent>
-    </Tooltip>
-  )
-})
-
-/** A keyboard shortcut in the description. */
-export const TooltipWithKeyboard = clientEntry(import.meta.url, function TooltipWithKeyboard() {
-  return () => (
-    <Tooltip>
-      <TooltipTrigger aria-label="Save draft" mix={buttonVariants({ variant: 'outline', size: 'icon-sm' })}>
-        <SaveIcon />
-      </TooltipTrigger>
-      <TooltipContent>
-        Save changes <Kbd>S</Kbd>
       </TooltipContent>
     </Tooltip>
   )
