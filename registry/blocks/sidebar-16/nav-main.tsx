@@ -39,6 +39,8 @@ const styles = {
     '&[open] > summary > svg': { rotate: '90deg' },
     '&[open] > summary > svg:dir(rtl)': { rotate: '-90deg' },
   }),
+  // Room for the toggle at the row's end, as a menu action beside the row leaves.
+  beforeToggle: css({ paddingInlineEnd: 'calc(var(--spacing) * 8)' }),
   hidden: css(visuallyHidden),
 }
 
@@ -54,7 +56,11 @@ export function NavMain(handle: Handle<{ items: NavMainItem[] }>) {
       <SidebarMenu aria-labelledby="nav-platform">
         {handle.props.items.map((item) => (
           <SidebarMenuItem key={item.title}>
-            <SidebarMenuButton href={item.url} tooltip={item.title}>
+            <SidebarMenuButton
+              href={item.url}
+              tooltip={item.title}
+              mix={item.items?.length ? styles.beforeToggle : undefined}
+            >
               <item.icon />
               <span>{item.title}</span>
             </SidebarMenuButton>

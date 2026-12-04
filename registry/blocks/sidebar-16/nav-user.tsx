@@ -47,7 +47,7 @@ const styles = {
     lineHeight: 1.25,
     '& > span': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
     '& > span:first-child': { fontWeight: 500 },
-    '& > span:last-child': { fontSize: 'var(--text-xs)' },
+    '& > span:last-child': { fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' },
   }),
   label: css({
     display: 'flex',
@@ -55,10 +55,16 @@ const styles = {
     gap: 'calc(var(--spacing) * 2)',
     padding: 'calc(var(--spacing) * 1.5) calc(var(--spacing) * 1)',
     color: 'inherit',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
     fontWeight: 400,
   }),
   logOut: css({ '& > svg:dir(rtl)': { scale: '-1 1' } }),
-  menu: css({ minWidth: '14rem', borderRadius: 'var(--radius-lg)' }),
+  // As wide as its row, and at least 14rem, as Base's menu is, within the room beside it.
+  menu: css({
+    minWidth: 'min(max(var(--anchor-width, 0px), 14rem), var(--available-width, calc(100% - 10px)))',
+    borderRadius: 'var(--radius-lg)',
+  }),
 }
 
 /** The person signed in, as a button that opens a menu of their account. */

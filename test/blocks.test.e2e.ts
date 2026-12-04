@@ -324,6 +324,65 @@ describe('the Sidebar blocks', () => {
     assert.equal((await page.locator('header').first().boundingBox())?.y, 0)
   })
 
+  it("keeps Sidebar 16's header controls, two-line rows and account menu as shadcn's block has them", async (t) => {
+    let page = await open(t, '/sidebar-16')
+    let box = async (locator: ReturnType<Page['locator']>) => {
+      let found = await locator.boundingBox()
+      assert.ok(found, `${locator} has a box`)
+      return found
+    }
+    let header = page.locator('header').first()
+    let headerTrigger = header.getByRole('button', { name: 'Toggle Sidebar' })
+    let toggle = await box(headerTrigger)
+    assert.deepEqual([toggle.width, toggle.height], [32, 32], "the header's trigger is Base's 32px icon button")
+    assert.deepEqual(
+      await headerTrigger.locator('svg > *').evaluateAll((nodes) => nodes.map((node) => node.outerHTML)),
+      ['<rect width="18" height="18" x="3" y="3" rx="2"></rect>', '<path d="M9 3v18"></path>'],
+      "the header's trigger draws Lucide 0.474.0's PanelLeft, as shadcn's block does",
+    )
+    assert.ok(await header.getByRole('textbox', { name: 'Search' }).isVisible(), 'the search is a plain text field')
+    let playground = page.getByRole('link', { name: 'Playground', exact: true })
+    assert.equal(
+      await playground.evaluate((node) => getComputedStyle(node).paddingInlineEnd),
+      '32px',
+      "a section's row leaves room for its toggle",
+    )
+
+    let user = page.getByRole('button', { name: 'AM Alex Morgan alex@example.com' })
+    assert.equal(
+      (await box(page.getByRole('link', { name: 'Acme Inc Enterprise' }).getByText('Enterprise'))).height,
+      16,
+    )
+    assert.equal((await box(user.getByText('alex@example.com'))).height, 16)
+
+    await user.click()
+    let menu = page.getByRole('menu')
+    await menu.waitFor()
+    let label = menu.locator('[data-slot="dropdown-menu-label"]')
+    assert.equal(await label.evaluate((node) => getComputedStyle(node).fontSize), '14px')
+    assert.equal((await box(label)).height, 45.5, "the label is as tall as shadcn's")
+    assert.equal(
+      Math.round((await box(menu)).width),
+      Math.round((await box(user)).width),
+      'the menu is as wide as its row',
+    )
+    await page.keyboard.press('Escape')
+    await menu.waitFor({ state: 'hidden' })
+
+    await page.setViewportSize({ width: 390, height: 720 })
+    await visit(page, '/sidebar-16')
+    await trigger(page).click()
+    await page.getByRole('dialog').waitFor()
+    let row = page.getByRole('dialog').getByRole('button', { name: 'AM Alex Morgan alex@example.com' })
+    await row.click()
+    await menu.waitFor()
+    assert.equal(
+      Math.round((await box(menu)).width),
+      Math.round((await box(row)).width),
+      'in the drawer, the menu is as wide as its row',
+    )
+  })
+
   it('keeps the newsletter of Sidebar 06 on the page, and sends nothing before its script runs or without it', async (t) => {
     let page = await open(t, '/sidebar-06')
     let posts: string[] = []
