@@ -43,6 +43,25 @@ const siteShard = "the passing runs of #366's WebKit assignment alone, until 20 
  * 47094348258, 47095006963, 47095750522, 47095996287, 47096214594, 47098609487,
  * 47100031885, 47100979453 and 47102585475.
  *
+ * Chromium's shard 1/2 then ran out of its six minutes from that one step too
+ * (#486), so it takes its steps from the 70 passing jobs that ran its current 36
+ * files in the same order, each with a passing suite summary, main's first:
+ * main's runs 47228561356, 47234584579, 47235628136, 47239147063, 47240474786,
+ * 47245841623, 47253294723, 47256823986, 47258814764, 47258996064 and
+ * 47260916071, and the pull request runs 47228646937, 47230912958, 47232384223,
+ * 47232705941, 47232788438, 47232985212, 47234264964, 47234540542, 47234709943,
+ * 47235011455, 47235849532, 47235916559, 47236082295, 47239677574, 47240552700,
+ * 47240737408, 47240668245, 47243043726, 47244054592, 47244510832, 47240387204,
+ * 47244790778, 47241192499 (twice: attempts 2 and 3 each ran it), 47246275873,
+ * 47247536482, 47247675331, 47242406976, 47248619172, 47249151447, 47249363904,
+ * 47249747114, 47251206684, 47251404838, 47251689793, 47252146360, 47238977669,
+ * 47252447039, 47253045745, 47253700287, 47254944738, 47255133235, 47255308126,
+ * 47255360987, 47255826575, 47256085114, 47256593910, 47256173431, 47256476822,
+ * 47256930654, 47258231862, 47258306447, 47258490367, 47259219936, 47260343624,
+ * 47260550448, 47260485797, 47261201855 and 47261630597. A job a later attempt
+ * only copied counts once. Nine jobs of the same files ran out of the six
+ * minutes and count in none.
+ *
  * WebKit's shards got other files in #366, which runs every file that shares the
  * site build in shard 1/3. So their steps come from runs of those files alone:
  * run 47099630460 of #370 at 5307de2, where each of them passed, and main's
@@ -71,7 +90,14 @@ export const laneSteps: Record<string, StepSamples> = {
   'build (Node 26.13.0)': { seconds: [0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1] },
   registry: { seconds: [2, 1, 1, 1, 2, 2, 2, 2, 1, 2, 2, 1, 2] },
   site: { seconds: [57, 72, 57, 56, 56, 77, 72, 75, 56, 57, 46, 57, 56] },
-  'e2e (chromium, shard 1/2)': { seconds: [215], estimate: newShards },
+  'e2e (chromium, shard 1/2)': {
+    seconds: [
+      333, 232, 306, 232, 229, 276, 250, 285, 251, 355, 248, 353, 280, 271, 248, 275, 289, 237, 269, 261, 320, 240, 242,
+      235, 273, 279, 240, 239, 272, 276, 232, 355, 241, 240, 237, 288, 238, 233, 238, 345, 256, 266, 221, 280, 235, 240,
+      232, 231, 236, 224, 230, 239, 278, 239, 239, 236, 238, 237, 254, 238, 238, 282, 287, 241, 245, 286, 237, 287, 291,
+      246,
+    ],
+  },
   'e2e (chromium, shard 2/2)': {
     seconds: [235, 296, 307, 238, 297, 243, 237, 248, 249, 295, 290, 326, 251, 293, 242, 240, 252, 289, 251, 309],
   },
