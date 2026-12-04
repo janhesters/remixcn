@@ -25,6 +25,16 @@ function block(page: Page, name: string) {
   return page.locator(`[data-docs-block="${name}"]`)
 }
 
+/** Checks that the entry shows a pane for each file, titled with its install path, in order. */
+async function assertFilesShown(entry: ReturnType<typeof block>, files: ReadonlyArray<{ installsTo: string }>) {
+  let titles = entry.locator('[data-docs-block-file] [data-slot="code-block-title"]')
+  assert.deepEqual(
+    (await titles.allTextContents()).map((title) => title.trim()),
+    files.map((file) => file.installsTo),
+  )
+  for (let index of files.keys()) assert.ok(await titles.nth(index).isVisible(), `${files[index]!.installsTo} shows`)
+}
+
 /** The names of the blocks a gallery page shows, in its order. */
 function shownBlocks(page: Page) {
   return page.locator('[data-docs-block]').evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-block')))
@@ -413,11 +423,14 @@ describe('the Blocks gallery', () => {
     let data = allBlocks.find((candidate) => candidate.name === 'sidebar-10')!
 
     assert.ok(await entry.locator('iframe').isVisible())
-    assert.ok(await entry.getByText('npx shadcn@latest add @remixcn/sidebar-10').isVisible())
+    // Regression: getByText over the whole entry, which holds every source file's text, hit Firefox's recursion limit; https://github.com/janhesters/remixcn/pull/461#pullrequestreview-6180900770
+    let command = entry.locator('[data-docs-block-command]')
+    assert.ok(await command.isVisible())
+    assert.equal((await command.textContent())?.trim(), 'npx shadcn@latest add @remixcn/sidebar-10')
     assert.equal(await entry.getByRole('tab', { name: 'Code' }).isVisible(), false)
     assert.equal(await entry.getByRole('group', { name: 'Preview width of Sidebar 10' }).isVisible(), false)
     assert.ok(await entry.getByRole('link', { name: 'Open Sidebar 10 in a new tab' }).isVisible())
-    for (let file of data.files) assert.ok(await entry.getByText(file.installsTo, { exact: true }).isVisible())
+    await assertFilesShown(entry, data.files)
   })
 
   it("fits a phone's width: the categories scroll in their row, and the page doesn't scroll sideways", async (t) => {
@@ -451,13 +464,14 @@ describe('the Blocks gallery', () => {
     let { page } = await open(t, login, { block: '**/block-viewer.tsx.js' })
     let entry = block(page, 'login-01')
     let data = allBlocks.find((candidate) => candidate.name === 'login-01')!
-    let command = entry.getByText('npx shadcn@latest add @remixcn/login-01')
+    let command = entry.locator('[data-docs-block-command]')
 
     // Until then, the toolbar waits for its script and the source stays out of the way.
     assert.equal(await command.isVisible(), false)
     await command.waitFor({ timeout: 10_000 })
+    assert.equal((await command.textContent())?.trim(), 'npx shadcn@latest add @remixcn/login-01')
     assert.ok(await entry.locator('iframe').isVisible())
-    for (let file of data.files) assert.ok(await entry.getByText(file.installsTo, { exact: true }).isVisible())
+    await assertFilesShown(entry, data.files)
     assert.ok(await entry.getByRole('link', { name: 'Open Login 01 in a new tab' }).isVisible())
     assert.equal(await entry.getByRole('tab', { name: 'Code' }).isVisible(), false)
     assert.equal(await entry.getByRole('group', { name: 'Preview width of Login 01' }).isVisible(), false)
