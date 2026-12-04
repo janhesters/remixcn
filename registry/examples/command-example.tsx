@@ -5,10 +5,10 @@
 import { clientEntry, css, Fragment, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { Icon } from '#remixcn/lib/icons.tsx'
+import { CopyIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent } from '#remixcn/ui/card.tsx'
 import {
   Command,
   CommandDialog,
@@ -35,9 +35,7 @@ const stackStyles = css({
   gap: space(4),
 })
 const inlineStyles = css({ width: '100%', maxWidth: '24rem' })
-const cardStyles = css({ width: '100%', maxWidth: '24rem', padding: 0 })
-const flushStyles = css({ padding: 0 })
-const borderedStyles = css({ border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' })
+const borderedStyles = css({ width: '100%', border: '1px solid var(--border)' })
 const fitStyles = css({ width: 'fit-content' })
 const customerStyles = css({ display: 'grid', minWidth: 0 })
 const emailStyles = css({
@@ -46,6 +44,7 @@ const emailStyles = css({
   lineHeight: 'var(--text-xs--line-height)',
   overflowWrap: 'anywhere',
 })
+const hiddenStyles = css(visuallyHidden)
 const statusStyles = css({
   margin: 0,
   minHeight: 'var(--text-sm--line-height)',
@@ -101,20 +100,175 @@ function CreditCardIcon(handle: Handle<IconProps>) {
   )
 }
 
-function SlidersIcon(handle: Handle<IconProps>) {
+function SettingsIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
-      <circle cx="16" cy="7" r="2" />
-      <circle cx="8" cy="17" r="2" />
+      <path d="M18.8 10.5 21.4 10.7 21.4 13.3 18.8 13.5 17.9 15.8 19.6 17.7 17.7 19.6 15.8 17.9 13.5 18.8 13.3 21.4 10.7 21.4 10.5 18.8 8.2 17.9 6.3 19.6 4.4 17.7 6.1 15.8 5.2 13.5 2.6 13.3 2.6 10.7 5.2 10.5 6.1 8.2 4.4 6.3 6.3 4.4 8.2 6.1 10.5 5.2 10.7 2.6 13.3 2.6 13.5 5.2 15.8 6.1 17.7 4.4 19.6 6.3 17.9 8.2Z" />
+      <circle cx="12" cy="12" r="3" />
     </Icon>
   )
 }
 
-/** Says which item ran last, in a status, since Command runs nothing itself. */
+function HomeIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="m4 11 8-7 8 7" />
+      <path d="M6 9.5V20h12V9.5M10 20v-5h4v5" />
+    </Icon>
+  )
+}
+
+function InboxIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M3 13h5l1.5 3h5l1.5-3h5" />
+      <path d="M5.5 5h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z" />
+    </Icon>
+  )
+}
+
+function FileTextIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5M9 13h6M9 17h6" />
+    </Icon>
+  )
+}
+
+function FolderIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    </Icon>
+  )
+}
+
+function PlusIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M12 5v14M5 12h14" />
+    </Icon>
+  )
+}
+
+function FolderPlusIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path d="M12 10.5v6M9 13.5h6" />
+    </Icon>
+  )
+}
+
+function ScissorsIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <circle cx="6" cy="6" r="3" />
+      <circle cx="6" cy="18" r="3" />
+      <path d="M8.6 8.6 20 20M8.6 15.4 20 4" />
+    </Icon>
+  )
+}
+
+function ClipboardPasteIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <rect x="8" y="2.5" width="8" height="4" rx="1" />
+      <path d="M16 4.5h2a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2M9 13h6M12 10v6" />
+    </Icon>
+  )
+}
+
+function TrashIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+    </Icon>
+  )
+}
+
+function LayoutGridIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <rect x="4" y="4" width="7" height="7" rx="1" />
+      <rect x="13" y="4" width="7" height="7" rx="1" />
+      <rect x="4" y="13" width="7" height="7" rx="1" />
+      <rect x="13" y="13" width="7" height="7" rx="1" />
+    </Icon>
+  )
+}
+
+function ListIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
+    </Icon>
+  )
+}
+
+function ZoomInIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4M8 11h6M11 8v6" />
+    </Icon>
+  )
+}
+
+function ZoomOutIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4M8 11h6" />
+    </Icon>
+  )
+}
+
+function BellIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9" />
+      <path d="M10 20a2 2 0 0 0 4 0" />
+    </Icon>
+  )
+}
+
+function HelpCircleIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" />
+    </Icon>
+  )
+}
+
+function ImageIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <circle cx="9" cy="9.5" r="1.5" />
+      <path d="m21 16-5-5-9 9" />
+    </Icon>
+  )
+}
+
+function CodeIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+    </Icon>
+  )
+}
+
+/**
+ * Tells assistive technology which item ran last, since Command runs nothing itself. Like the reference, it shows
+ * nothing. A palette that stays open after a pick holds it inside its dialog, since a modal dialog hides the
+ * rest of the page from assistive technology.
+ */
 function Selected(handle: Handle<{ value: string }>) {
   return () => (
-    <p role="status" data-selected-command mix={statusStyles}>
+    <p role="status" data-selected-command mix={hiddenStyles}>
       {handle.props.value ? `Selected: ${handle.props.value}` : ''}
     </p>
   )
@@ -140,9 +294,11 @@ function OpenButton(handle: Handle<{ onOpen: () => void; children?: RemixNode }>
   }
 }
 
-function SuggestionItems(handle: Handle<{ onSelect: (value: string) => void; icons?: boolean }>) {
+function SuggestionItems(
+  handle: Handle<{ onSelect: (value: string) => void; icons?: boolean; calculatorDisabled?: boolean }>,
+) {
   return () => {
-    let { onSelect, icons = true } = handle.props
+    let { onSelect, icons = true, calculatorDisabled = false } = handle.props
     return (
       <CommandGroup heading="Suggestions">
         <CommandItem onSelect={onSelect}>
@@ -153,7 +309,7 @@ function SuggestionItems(handle: Handle<{ onSelect: (value: string) => void; ico
           {icons ? <SmileIcon /> : null}
           <span>Search Emoji</span>
         </CommandItem>
-        <CommandItem onSelect={onSelect}>
+        <CommandItem onSelect={onSelect} disabled={calculatorDisabled}>
           {icons ? <CalculatorIcon /> : null}
           <span>Calculator</span>
         </CommandItem>
@@ -178,7 +334,7 @@ function SettingsItems(handle: Handle<{ onSelect: (value: string) => void }>) {
           <CommandShortcut>⌘B</CommandShortcut>
         </CommandItem>
         <CommandItem onSelect={onSelect} keywords={['preferences']}>
-          <SlidersIcon />
+          <SettingsIcon />
           <span>Settings</span>
           <CommandShortcut>⌘S</CommandShortcut>
         </CommandItem>
@@ -187,7 +343,7 @@ function SettingsItems(handle: Handle<{ onSelect: (value: string) => void }>) {
   }
 }
 
-/** The command menu in a card, without a dialog. */
+/** The command menu in the page, without a dialog. Calculator is disabled. */
 export const CommandInline = clientEntry(import.meta.url, function CommandInline(handle: Handle) {
   let selected = ''
   let select = (value: string) => {
@@ -197,31 +353,26 @@ export const CommandInline = clientEntry(import.meta.url, function CommandInline
 
   return () => (
     <div mix={[stackStyles, inlineStyles]}>
-      <Card mix={cardStyles}>
-        <CardContent mix={flushStyles}>
-          <Command label="Search commands">
-            <CommandInput placeholder="Type a command or search…" />
-            <CommandList>
-              <CommandEmpty>No results found.</CommandEmpty>
-              <SuggestionItems onSelect={select} />
-              <CommandSeparator />
-              <SettingsItems onSelect={select} />
-            </CommandList>
-          </Command>
-        </CardContent>
-      </Card>
+      <Command label="Search commands" mix={borderedStyles}>
+        <CommandInput placeholder="Type a command or search..." />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <SuggestionItems onSelect={select} calculatorDisabled />
+          <CommandSeparator />
+          <SettingsItems onSelect={select} />
+        </CommandList>
+      </Command>
       <Selected value={selected} />
     </div>
   )
 })
 
-/** A few commands in a dialog, closed again by the command you pick. */
+/** A few commands in a dialog. A pick leaves it open, as the docs' does, says what ran inside it, and Escape closes it. */
 export const CommandBasic = clientEntry(import.meta.url, function CommandBasic(handle: Handle) {
   let open = false
   let selected = ''
   let select = (value: string) => {
     selected = value
-    open = false
     void handle.update()
   }
 
@@ -236,14 +387,14 @@ export const CommandBasic = clientEntry(import.meta.url, function CommandBasic(h
         }}
       >
         <Command>
-          <CommandInput placeholder="Type a command or search…" />
+          <CommandInput placeholder="Type a command or search..." />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
             <SuggestionItems onSelect={select} icons={false} />
           </CommandList>
         </Command>
+        <Selected value={selected} />
       </CommandDialog>
-      <Selected value={selected} />
     </div>
   )
 })
@@ -254,7 +405,6 @@ export const CommandWithShortcuts = clientEntry(import.meta.url, function Comman
   let selected = ''
   let select = (value: string) => {
     selected = value
-    open = false
     void handle.update()
   }
 
@@ -269,14 +419,14 @@ export const CommandWithShortcuts = clientEntry(import.meta.url, function Comman
         }}
       >
         <Command>
-          <CommandInput placeholder="Type a command or search…" />
+          <CommandInput placeholder="Type a command or search..." />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
             <SettingsItems onSelect={select} />
           </CommandList>
         </Command>
+        <Selected value={selected} />
       </CommandDialog>
-      <Selected value={selected} />
     </div>
   )
 })
@@ -287,7 +437,6 @@ export const CommandWithGroups = clientEntry(import.meta.url, function CommandWi
   let selected = ''
   let select = (value: string) => {
     selected = value
-    open = false
     void handle.update()
   }
 
@@ -302,7 +451,7 @@ export const CommandWithGroups = clientEntry(import.meta.url, function CommandWi
         }}
       >
         <Command>
-          <CommandInput placeholder="Type a command or search…" />
+          <CommandInput placeholder="Type a command or search..." />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
             <SuggestionItems onSelect={select} />
@@ -310,39 +459,64 @@ export const CommandWithGroups = clientEntry(import.meta.url, function CommandWi
             <SettingsItems onSelect={select} />
           </CommandList>
         </Command>
+        <Selected value={selected} />
       </CommandDialog>
-      <Selected value={selected} />
     </div>
   )
 })
 
-const manyGroups: Array<{ heading: string; items: Array<[label: string, shortcut?: string]> }> = [
+const manyGroups: Array<{
+  heading: string
+  items: Array<[label: string, icon: (handle: Handle<IconProps>) => () => RemixNode, shortcut?: string]>
+}> = [
   {
     heading: 'Navigation',
     items: [
-      ['Home', '⌘H'],
-      ['Inbox', '⌘I'],
-      ['Documents', '⌘D'],
-      ['Folders', '⌘F'],
+      ['Home', HomeIcon, '⌘H'],
+      ['Inbox', InboxIcon, '⌘I'],
+      ['Documents', FileTextIcon, '⌘D'],
+      ['Folders', FolderIcon, '⌘F'],
     ],
   },
   {
     heading: 'Actions',
     items: [
-      ['New File', '⌘N'],
-      ['New Folder', '⇧⌘N'],
-      ['Copy', '⌘C'],
-      ['Cut', '⌘X'],
-      ['Paste', '⌘V'],
-      ['Delete', '⌫'],
+      ['New File', PlusIcon, '⌘N'],
+      ['New Folder', FolderPlusIcon, '⇧⌘N'],
+      ['Copy', CopyIcon, '⌘C'],
+      ['Cut', ScissorsIcon, '⌘X'],
+      ['Paste', ClipboardPasteIcon, '⌘V'],
+      ['Delete', TrashIcon, '⌫'],
     ],
   },
-  { heading: 'View', items: [['Grid View'], ['List View'], ['Zoom In', '⌘+'], ['Zoom Out', '⌘-']] },
+  {
+    heading: 'View',
+    items: [
+      ['Grid View', LayoutGridIcon],
+      ['List View', ListIcon],
+      ['Zoom In', ZoomInIcon, '⌘+'],
+      ['Zoom Out', ZoomOutIcon, '⌘-'],
+    ],
+  },
   {
     heading: 'Account',
-    items: [['Profile', '⌘P'], ['Billing', '⌘B'], ['Settings', '⌘S'], ['Notifications'], ['Help & Support']],
+    items: [
+      ['Profile', UserIcon, '⌘P'],
+      ['Billing', CreditCardIcon, '⌘B'],
+      ['Settings', SettingsIcon, '⌘S'],
+      ['Notifications', BellIcon],
+      ['Help & Support', HelpCircleIcon],
+    ],
   },
-  { heading: 'Tools', items: [['Calculator'], ['Calendar'], ['Image Editor'], ['Code Editor']] },
+  {
+    heading: 'Tools',
+    items: [
+      ['Calculator', CalculatorIcon],
+      ['Calendar', CalendarIcon],
+      ['Image Editor', ImageIcon],
+      ['Code Editor', CodeIcon],
+    ],
+  },
 ]
 
 /** Many groups in a dialog: the list scrolls, and the highlighted command scrolls into view. */
@@ -351,7 +525,6 @@ export const CommandManyItems = clientEntry(import.meta.url, function CommandMan
   let selected = ''
   let select = (value: string) => {
     selected = value
-    open = false
     void handle.update()
   }
 
@@ -366,15 +539,16 @@ export const CommandManyItems = clientEntry(import.meta.url, function CommandMan
         }}
       >
         <Command>
-          <CommandInput placeholder="Type a command or search…" />
+          <CommandInput placeholder="Type a command or search..." />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
             {manyGroups.map((group, index) => (
               <Fragment key={group.heading}>
                 {index > 0 ? <CommandSeparator /> : null}
                 <CommandGroup heading={group.heading}>
-                  {group.items.map(([label, shortcut]) => (
+                  {group.items.map(([label, ItemIcon, shortcut]) => (
                     <CommandItem key={label} value={`${group.heading} ${label}`} onSelect={() => select(label)}>
+                      <ItemIcon />
                       <span>{label}</span>
                       {shortcut ? <CommandShortcut>{shortcut}</CommandShortcut> : null}
                     </CommandItem>
@@ -384,8 +558,8 @@ export const CommandManyItems = clientEntry(import.meta.url, function CommandMan
             ))}
           </CommandList>
         </Command>
+        <Selected value={selected} />
       </CommandDialog>
-      <Selected value={selected} />
     </div>
   )
 })
@@ -444,7 +618,7 @@ export const CommandWithKeyboardShortcut = clientEntry(
           }}
         >
           <Command>
-            <CommandInput placeholder="Type a command or search…" />
+            <CommandInput placeholder="Type a command or search..." />
             <CommandList>
               <CommandEmpty>No results found.</CommandEmpty>
               <SuggestionItems onSelect={select} />
@@ -555,7 +729,7 @@ export const CommandChecked = clientEntry(import.meta.url, function CommandCheck
   )
 })
 
-/** Right-to-left: the icon, shortcuts and checks sit on the mirrored side. */
+/** Right-to-left: the icon and the shortcuts sit on the mirrored side. */
 export const CommandRtl = clientEntry(import.meta.url, function CommandRtl(handle: Handle) {
   let selected = ''
   let select = (value: string) => {
@@ -578,7 +752,7 @@ export const CommandRtl = clientEntry(import.meta.url, function CommandRtl(handl
               <SmileIcon />
               <span>البحث عن الرموز التعبيرية</span>
             </CommandItem>
-            <CommandItem onSelect={select} checked>
+            <CommandItem onSelect={select} disabled>
               <CalculatorIcon />
               <span>الآلة الحاسبة</span>
             </CommandItem>
@@ -594,6 +768,11 @@ export const CommandRtl = clientEntry(import.meta.url, function CommandRtl(handl
               <CreditCardIcon />
               <span>الفوترة</span>
               <CommandShortcut>⌘B</CommandShortcut>
+            </CommandItem>
+            <CommandItem onSelect={select}>
+              <SettingsIcon />
+              <span>الإعدادات</span>
+              <CommandShortcut>⌘S</CommandShortcut>
             </CommandItem>
           </CommandGroup>
         </CommandList>

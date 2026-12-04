@@ -29,7 +29,6 @@ import {
   ComboboxWithCustomItems,
   ComboboxWithForm,
   ComboboxWithGroups,
-  ComboboxWithGroupsAndSeparator,
   ComboboxWithOtherInputs,
 } from '../../../registry/examples/combobox-example.tsx'
 import {
@@ -235,11 +234,8 @@ export function ComboboxExamples(handle: Handle<{ stylesheets: string[]; script:
             <Example title="Disabled items" description="Nuxt.js and Remix show but can't be chosen.">
               <ComboboxDisabledItems />
             </Example>
-            <Example title="Groups" description="A group without a match leaves.">
+            <Example title="Groups" description="A separator between groups; a group without a match leaves.">
               <ComboboxWithGroups />
-            </Example>
-            <Example title="Groups and separators">
-              <ComboboxWithGroupsAndSeparator />
             </Example>
             <Example title="Icon addon">
               <ComboboxInputAddon />
@@ -342,8 +338,13 @@ export function ComboboxExamples(handle: Handle<{ stylesheets: string[]; script:
           description="In right-to-left text, the chevron, the checks and the chips mirror, and the arrow keys follow."
         >
           <div mix={gridStyles}>
-            <Example title="الفواكه">
+            <Example title="الفئات">
               <ComboboxRtl />
+            </Example>
+            <Example title="Basic, right to left" description="The Basic example in a right-to-left page.">
+              <div dir="rtl">
+                <ComboboxBasic />
+              </div>
             </Example>
           </div>
         </Section>

@@ -43,6 +43,15 @@ import {
     // Base UI's order, for the demos it shows too.
     order: ['SelectItemAligned', 'SelectWithGroups', 'SelectLargeList', 'SelectDisabled', 'SelectInvalid', 'SelectRtl'],
     fill: ['SelectInline'],
+    // As wide as the docs' examples, which fill their preview up to a maximum width.
+    widths: {
+      SelectBasic: '12rem',
+      SelectWithGroups: '12rem',
+      SelectLargeList: '16rem',
+      SelectDisabled: '12rem',
+      SelectInvalid: '12rem',
+      SelectRtl: '8rem',
+    },
     module: examples,
   },
   keyboard: [

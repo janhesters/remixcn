@@ -56,6 +56,10 @@ const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
       'ComboboxInputAddon',
       'ComboboxRtl',
     ],
+    // As wide as the docs' examples, which fill their preview up to a maximum width.
+    widths: { ComboboxMultiple: '20rem', ComboboxInPopup: '16rem', ComboboxRtl: '20rem' },
+    // Groups took in the example with groups and a separator, so its earlier link lands on Groups (#249).
+    anchors: { ComboboxWithGroups: ['example-with-groups-and-separator'] },
     module: examples,
   },
   keyboard: [

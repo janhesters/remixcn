@@ -50,7 +50,8 @@ export const page = componentPage({
       </P>
     </>
   ),
-  examples: { module: examples },
+  // As wide as the docs' lead and RTL example, which fill their preview up to 24rem.
+  examples: { widths: { CommandInline: '24rem', CommandRtl: '24rem' }, module: examples },
   keyboard: [
     ['Arrow Down, Arrow Up', 'The next or previous item, past disabled ones. With loop, they wrap at the ends.'],
     ['Home, End', 'The first or last item. In the input they don’t move the caret, as in cmdk.'],

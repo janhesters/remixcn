@@ -584,22 +584,29 @@ describe('Combobox examples', () => {
 
   it('mirror the chevron, the checks and the chips’ keys in right-to-left text', async (t) => {
     let { page } = await open(t)
-    let rtl = 'الفواكه'
-    let field = input(page, rtl)
+    let single = 'Basic, right to left'
+    let field = input(page, single)
 
-    let chevron = (await example(page, rtl).locator('[data-slot="combobox-trigger"]').first().boundingBox())!
+    let chevron = (await example(page, single).locator('[data-slot="combobox-trigger"]').first().boundingBox())!
     let box = (await field.boundingBox())!
     assert.ok(chevron.x < box.x, 'the chevron sits on the left, at the end')
 
     await field.click()
-    await waitOpen(page, rtl)
-    let option = content(page, rtl).getByRole('option', { name: 'موز' })
+    await waitOpen(page, single)
+    await content(page, single).getByRole('option', { name: 'Remix' }).click()
+    await waitOpen(page, single, false)
+    await field.click()
+    await waitOpen(page, single)
+    let option = content(page, single).getByRole('option', { name: 'Remix' })
     let check = (await option.locator('[data-slot="combobox-item-indicator"]').boundingBox())!
     let text = (await option.boundingBox())!
     assert.ok(check.x < text.x + text.width / 2, 'the check sits on the left')
     await page.keyboard.press('Escape')
+    await waitOpen(page, single, false)
 
-    let chipsInput = input(page, rtl, 1)
+    let rtl = 'الفئات'
+    let chipsInput = input(page, rtl)
+    assert.equal(await chipsInput.getAttribute('placeholder'), 'أضف فئات')
     await chipsInput.focus()
     // The chips come before the input, on its right: ArrowRight reaches them.
     await page.keyboard.press('ArrowRight')
