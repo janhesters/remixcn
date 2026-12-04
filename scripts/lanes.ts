@@ -40,18 +40,28 @@ export interface Lane {
    * longest file doesn't start last and hold the lane past its deadline. A run
    * of the whole lane, as `bun run check e2e` does locally, passes every file
    * in that order and then `glob`, which names every test file of the lane.
-   * `together` holds, by project, patterns of files that share one setup in a
-   * shard, such as the site build: each pattern's files go to one shard and
-   * start first there, so they wait for that setup side by side instead of
-   * beside other files' load (#366).
+   * `together` holds, by project, the files that share one setup in a shard,
+   * such as the site build: a pattern's files go to one shard, or a
+   * `SharedSetup`'s to as many shards as its `parts`, each with its own run of
+   * the setup, and start first there, so they wait for that setup side by side
+   * instead of beside other files' load (#366, #496).
    */
   shards?: {
     counts: Record<string, number>
     estimateHeadroom?: Record<string, number>
     glob: string
     seconds: Record<string, Record<string, number>>
-    together?: Record<string, RegExp[]>
+    together?: Record<string, (RegExp | SharedSetup)[]>
   }
+}
+
+/** Files that share one setup in a shard, such as the run's site build. */
+export interface SharedSetup {
+  files: RegExp
+  /** How many shards may run the setup, each for its own share of the files: one unless given. */
+  parts?: number
+  /** What each run of the setup costs its shard, in the seconds the files' times count. */
+  setupSeconds?: number
 }
 
 /** One of a lane's CI jobs: the `index`th of `count`, from 1. */
@@ -146,9 +156,18 @@ export function jobLimits(
  * The end-to-end files that share the run's static site build through
  * `useSiteBuild()` in `test/site.ts`. In WebKit, one of them built it beside
  * three other files' load and ran past its three-minute setup (#366), so
- * WebKit runs them all in one shard and starts them together.
+ * WebKit starts them together, first in their shard.
  */
 export const siteBuildFiles = /^test\/site(-[a-z]+)*\.test\.e2e\.ts$/
+
+/**
+ * WebKit's site files: together they took 1209 of WebKit's 3207 file
+ * seconds, more than a third, so their one shard set WebKit's slowest job
+ * (#496). They run in two shards, each with a build of its own: the median
+ * build of 18.9 seconds, as `[site-setup]` reports it, on each of the runner's
+ * four workers, since every worker waits for it.
+ */
+export const webkitSiteBuild: SharedSetup = { files: siteBuildFiles, parts: 2, setupSeconds: 76 }
 
 /** How many CI jobs a lane with shards runs in the project: its count there, or one. */
 export function shardCount(lane: Lane, project: string): number {
@@ -185,7 +204,7 @@ export const lanes: Lane[] = [
       estimateHeadroom: { firefox: 50, webkit: 50 },
       glob: '**/*.test.e2e.{ts,tsx}',
       seconds: e2eSeconds,
-      together: { webkit: [siteBuildFiles] },
+      together: { webkit: [webkitSiteBuild] },
     },
   },
   { name: 'components', script: 'check:components', checks: 'the catalog and browser-reachable imports' },
@@ -242,43 +261,66 @@ function median(values: number[]) {
 /**
  * Splits files into `count` shards by whole file, the same way for the same
  * files. The longest file goes first, each to the shard with the least time so
- * far, the first on a tie. The files of each `together` pattern, in the first
- * pattern that names them, count as one file of their total time, and start
- * their shard, longest first. A file without a time counts as the median of
- * the files that have one, and comes after them in name order. Each shard
- * lists its other files longest first, then by name, so the runner starts the
- * longest first.
+ * far, the first on a tie. The files of each `together` entry, in the first
+ * entry that names them, split into its `parts` shares, one unless given and
+ * at most `count`, the same way, each share starting at its `setupSeconds`.
+ * Each share counts as one file of its total time, goes to a shard that holds
+ * no other share of its entry, and starts that shard, longest first. A file
+ * without a time counts as the median of the files that have one, and comes
+ * after them in name order. Each shard lists its other files longest first,
+ * then by name, so the runner starts the longest first.
  */
 export function splitFiles(
   files: string[],
   count: number,
   seconds: Record<string, number>,
-  together: RegExp[] = [],
+  together: (RegExp | SharedSetup)[] = [],
 ): string[][] {
   let typical = median(files.flatMap((file) => (file in seconds ? [seconds[file]!] : [])))
   let weight = (file: string) => seconds[file] ?? typical
   let byTime = (a: string, b: string) => weight(b) - weight(a) || (a < b ? -1 : a > b ? 1 : 0)
   let unique = [...new Set(files)].sort()
+  let lightest = <T extends { seconds: number }>(each: T[]) =>
+    each.reduce((best, item) => (item.seconds < best.seconds ? item : best))
 
   let grouped = new Set<string>()
-  let groups = together.flatMap((pattern) => {
+  let shares = together.flatMap((entry, setup) => {
+    let { files: pattern, parts = 1, setupSeconds = 0 } = entry instanceof RegExp ? { files: entry } : entry
     let group = unique.filter((file) => !grouped.has(file) && pattern.test(file)).sort(byTime)
-    for (let file of group) grouped.add(file)
-    return group.length > 0 ? [group] : []
+    let split = Array.from({ length: Math.max(1, Math.min(parts, count)) }, () => ({
+      setup,
+      files: [] as string[],
+      seconds: setupSeconds,
+    }))
+    for (let file of group) {
+      grouped.add(file)
+      let share = lightest(split)
+      share.files.push(file)
+      share.seconds += weight(file)
+    }
+    return split.filter((share) => share.files.length > 0)
   })
   let alone = unique.filter((file) => !grouped.has(file))
-  let total = (unit: string[]) => unit.reduce((sum, file) => sum + weight(file), 0)
-  let timed = [...groups, ...alone.filter((file) => file in seconds).map((file) => [file])].sort(
-    (a, b) => total(b) - total(a) || byTime(a[0]!, b[0]!),
+  let unit = (file: string) => ({ setup: undefined, files: [file], seconds: weight(file) })
+  let timed = [...shares, ...alone.filter((file) => file in seconds).map(unit)].sort(
+    (a, b) => b.seconds - a.seconds || byTime(a.files[0]!, b.files[0]!),
   )
-  let untimed = alone.filter((file) => !(file in seconds)).map((file) => [file])
+  let untimed = alone.filter((file) => !(file in seconds)).map(unit)
 
-  let shards = Array.from({ length: count }, () => ({ lead: [] as string[], files: [] as string[], seconds: 0 }))
-  for (let unit of [...timed, ...untimed]) {
-    let lightest = shards.reduce((best, shard) => (shard.seconds < best.seconds ? shard : best))
-    if (grouped.has(unit[0]!)) lightest.lead.push(...unit)
-    else lightest.files.push(...unit)
-    lightest.seconds += total(unit)
+  let shards = Array.from({ length: count }, () => ({
+    lead: [] as string[],
+    files: [] as string[],
+    setups: new Set<number>(),
+    seconds: 0,
+  }))
+  for (let { setup, files: placed, seconds: time } of [...timed, ...untimed]) {
+    let shard = lightest(setup === undefined ? shards : shards.filter((each) => !each.setups.has(setup)))
+    if (setup === undefined) shard.files.push(...placed)
+    else {
+      shard.lead.push(...placed)
+      shard.setups.add(setup)
+    }
+    shard.seconds += time
   }
   return shards.map((shard) => [...shard.lead, ...shard.files.sort(byTime)])
 }

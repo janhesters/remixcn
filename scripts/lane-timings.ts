@@ -7,7 +7,7 @@ export interface StepSamples {
 
 const newShards = 'the passing runs of the 2/3/3 split of #259 alone, until 20 of them measure it'
 const firefoxShard2 = "the passing runs of Firefox shard 2/3's 25 files alone, until 20 of them measure it"
-const siteShard = "the passing runs of #366's WebKit assignment alone, until 20 of them measure it"
+const siteShares = "the passing runs of #496's WebKit assignment alone, until 20 of them measure it"
 
 /**
  * The `Run the lane` step of each CI job, once for every passing job, in run
@@ -84,6 +84,14 @@ const siteShard = "the passing runs of #366's WebKit assignment alone, until 20 
  * ran out of its seven minutes with five of its 13 files left, which took about
  * three minutes side by side before. Until passing runs measure those files,
  * these steps stand for them.
+ *
+ * #496 then split WebKit's site files into two shares, in shards 1/3 and 2/3,
+ * each with a build of its own, and gave all three WebKit shards other files.
+ * After main added four files, `site-charts`, `site-code-block`, `batch-255` and
+ * `overlay-parity`, its shards hold 26, 25 and 25 files. So their steps come from
+ * its pull request's run 47323584209 at 1a09e3f, which ran those lists and where
+ * each of them passed: 330, 295 and 289 seconds. Add each later complete passing
+ * run's steps until a shard has 20.
  */
 export const laneSteps: Record<string, StepSamples> = {
   format: { seconds: [14, 13, 19, 14, 15, 14, 14, 15, 15, 15, 20, 14, 15] },
@@ -114,7 +122,7 @@ export const laneSteps: Record<string, StepSamples> = {
   'e2e (firefox, shard 1/3)': { seconds: [342, 396, 288], estimate: newShards },
   'e2e (firefox, shard 2/3)': { seconds: [329, 533, 359], estimate: firefoxShard2 },
   'e2e (firefox, shard 3/3)': { seconds: [243, 313, 237], estimate: newShards },
-  'e2e (webkit, shard 1/3)': { seconds: [257, 265, 410, 285, 414], estimate: siteShard },
-  'e2e (webkit, shard 2/3)': { seconds: [229, 249, 236, 291, 191], estimate: siteShard },
-  'e2e (webkit, shard 3/3)': { seconds: [271, 231, 343, 304, 359], estimate: siteShard },
+  'e2e (webkit, shard 1/3)': { seconds: [330], estimate: siteShares },
+  'e2e (webkit, shard 2/3)': { seconds: [295], estimate: siteShares },
+  'e2e (webkit, shard 3/3)': { seconds: [289], estimate: siteShares },
 }

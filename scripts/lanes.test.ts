@@ -26,6 +26,7 @@ import {
   splitFiles,
   supportedNode,
   testFiles,
+  webkitSiteBuild,
 } from './lanes.ts'
 import { listWorkspaceFiles } from './workspace.ts'
 
@@ -237,9 +238,9 @@ describe('laneMatrix', () => {
         'e2e (firefox, shard 1/3)': 396,
         'e2e (firefox, shard 2/3)': 533,
         'e2e (firefox, shard 3/3)': 313,
-        'e2e (webkit, shard 1/3)': 414,
-        'e2e (webkit, shard 2/3)': 291,
-        'e2e (webkit, shard 3/3)': 359,
+        'e2e (webkit, shard 1/3)': 330,
+        'e2e (webkit, shard 2/3)': 295,
+        'e2e (webkit, shard 3/3)': 289,
       })
       let small = { job: 7, install: 20, test: 2, deadline: 1 }
       assert.deepEqual(limits, {
@@ -262,9 +263,9 @@ describe('laneMatrix', () => {
         'e2e (firefox, shard 1/3)': { job: 36, install: 20, test: 11, deadline: 10 },
         'e2e (firefox, shard 2/3)': { job: 40, install: 20, test: 15, deadline: 14 },
         'e2e (firefox, shard 3/3)': { job: 34, install: 20, test: 9, deadline: 8 },
-        'e2e (webkit, shard 1/3)': { job: 37, install: 20, test: 12, deadline: 11 },
+        'e2e (webkit, shard 1/3)': { job: 35, install: 20, test: 10, deadline: 9 },
         'e2e (webkit, shard 2/3)': { job: 34, install: 20, test: 9, deadline: 8 },
-        'e2e (webkit, shard 3/3)': { job: 35, install: 20, test: 10, deadline: 9 },
+        'e2e (webkit, shard 3/3)': { job: 34, install: 20, test: 9, deadline: 8 },
       })
     })
 
@@ -312,7 +313,7 @@ describe('laneMatrix', () => {
         measureSteps(laneSteps['e2e (firefox, shard 1/3)']!).estimate!,
         /the passing runs of the 2\/3\/3 split/,
       )
-      assert.match(measureSteps(laneSteps['e2e (webkit, shard 2/3)']!).estimate!, /#366's WebKit assignment/)
+      assert.match(measureSteps(laneSteps['e2e (webkit, shard 2/3)']!).estimate!, /#496's WebKit assignment/)
       assert.equal(measureSteps({ seconds: Array.from({ length: fullSample }, () => 60) }).estimate, undefined)
     })
   })
@@ -436,6 +437,35 @@ describe('splitFiles', () => {
     assert.deepEqual(splitFiles(files, 2, seconds, together), splitFiles([...files].reverse(), 2, seconds, together))
   })
 
+  it("splits a setup's files into its parts by time, each part in a shard of its own with the setup's time, first there", () => {
+    let more = { ...seconds, 'e.ts': 40, 'f.ts': 30 }
+    let shared = { files: /^[a-d]/, parts: 2, setupSeconds: 20 }
+    assert.deepEqual(splitFiles(Object.keys(more), 3, more, [shared]), [
+      ['a.ts', 'd.ts'],
+      ['b.ts', 'c.ts'],
+      ['e.ts', 'f.ts'],
+    ])
+    assert.deepEqual(splitFiles(Object.keys(seconds), 2, seconds, [{ files: /^a/, setupSeconds: 50 }]), [
+      ['a.ts'],
+      ['b.ts', 'c.ts', 'd.ts'],
+    ])
+  })
+
+  it('never puts two parts of a setup in one shard, and runs it in no more shards than there are', () => {
+    let shared = { files: /^[a-d]/, parts: 3, setupSeconds: 0 }
+    assert.deepEqual(splitFiles(Object.keys(seconds), 2, seconds, [shared]), [
+      ['a.ts', 'd.ts'],
+      ['b.ts', 'c.ts'],
+    ])
+    assert.deepEqual(splitFiles(['a.ts', 'd.ts'], 3, seconds, [shared]), [['a.ts'], ['d.ts'], []])
+  })
+
+  it('splits the parts of a setup the same way, whatever the order of the files', () => {
+    let files = [...Object.keys(seconds), 'new.ts', 'other.ts']
+    let together = [{ files: /^[a-cn]/, parts: 2, setupSeconds: 15 }]
+    assert.deepEqual(splitFiles(files, 3, seconds, together), splitFiles([...files].reverse(), 3, seconds, together))
+  })
+
   it('gives a file two patterns name to the first', () => {
     assert.deepEqual(splitFiles(['a.ts', 'b.ts', 'c.ts', 'd.ts'], 3, seconds, [/^[bc]/, /^[cd]/]), [
       ['b.ts', 'c.ts'],
@@ -495,7 +525,8 @@ describe('the end-to-end shards', () => {
       let typical = timed.length % 2 === 1 ? timed[middle]! : (timed[middle - 1]! + timed[middle]!) / 2
       let weight = (file: string) => seconds[file] ?? typical
       let together = e2e.shards!.together?.[project] ?? []
-      let shares = (file: string) => together.some((pattern) => pattern.test(file))
+      let shares = (file: string) =>
+        together.some((entry) => (entry instanceof RegExp ? entry : entry.files).test(file))
       let byTime = (a: string, b: string) => weight(b) - weight(a) || (a < b ? -1 : 1)
       for (let shard of shardsOf(workspace, project)) {
         let lead = shard.filter(shares)
@@ -518,15 +549,32 @@ describe('the end-to-end shards', () => {
     )
   })
 
-  it('run every WebKit file that shares the site build in one shard, starting with site-pages and site-content', () => {
+  it("run WebKit's site files in two shards with a build each, each shard's first, longest first, and the third without one", () => {
     let shards = shardsOf(workspace, 'webkit')
     let site = suite.filter((file) => siteBuildFiles.test(file))
+    let seconds = e2e.shards!.seconds.webkit!
     let holding = shards.filter((shard) => shard.some((file) => siteBuildFiles.test(file)))
 
-    assert.deepEqual(e2e.shards!.together, { webkit: [siteBuildFiles] })
-    assert.equal(holding.length, 1)
-    assert.deepEqual(holding[0]!.slice(0, site.length).sort(), site)
-    assert.deepEqual(holding[0]!.slice(0, 2), ['test/site-pages.test.e2e.ts', 'test/site-content.test.e2e.ts'])
+    assert.deepEqual(e2e.shards!.together, { webkit: [webkitSiteBuild] })
+    assert.deepEqual(webkitSiteBuild, { files: siteBuildFiles, parts: 2, setupSeconds: 76 })
+    assert.equal(holding.length, 2)
+    assert.deepEqual(holding.flatMap((shard) => shard.filter((file) => siteBuildFiles.test(file))).sort(), site)
+    for (let shard of holding) {
+      let own = shard.filter((file) => siteBuildFiles.test(file))
+      assert.ok(own.length >= 4, 'enough site files to fill the four workers while the build runs')
+      assert.deepEqual(shard.slice(0, own.length), own)
+    }
+    assert.deepEqual(
+      holding.map((shard) => shard[0]),
+      ['test/site-pages.test.e2e.ts', 'test/site-content.test.e2e.ts'],
+    )
+    let load = shards.map((shard) =>
+      shard.reduce(
+        (sum, file) => sum + (seconds[file] ?? 0),
+        holding.includes(shard) ? webkitSiteBuild.setupSeconds! : 0,
+      ),
+    )
+    assert.ok(Math.max(...load) - Math.min(...load) <= 120, `WebKit's shards carry ${load.join(', ')} seconds`)
   })
 
   it("split each project's files the same way, whatever the workspace's order", () => {
