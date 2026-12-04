@@ -6,6 +6,7 @@ import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
+import { fadesAt, fadingEdges, scrollTimelines } from './scroll-fade.ts'
 import { createCodeBlockExamples } from './fixtures/code-block/server.tsx'
 import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
 
@@ -348,6 +349,72 @@ describe('Code Block examples', () => {
     assert.equal(await toggle.getAttribute('aria-pressed'), 'true')
     assert.equal(await pre.getAttribute('data-wrap'), '')
     assert.ok(await pre.evaluate((element) => element.scrollWidth <= element.clientWidth))
+  })
+
+  it('fade the side of long lines with more code beyond it, and leave code that fits whole', async (t) => {
+    let { page } = await open(t)
+    let long = example(page, 'Line numbers').locator('pre')
+    let fits = example(page, 'Single line and empty').locator('pre').first()
+    // Code stays left to right in right-to-left text, so its start stays on the left.
+    let mirrored = page.locator('[dir="rtl"]').first().locator('pre').first()
+    if (!(await scrollTimelines(page))) {
+      for (let pre of [long, fits, mirrored]) {
+        assert.equal(await pre.evaluate((element) => getComputedStyle(element).maskImage), 'none')
+      }
+      return
+    }
+
+    assert.ok(await long.evaluate((element) => element.scrollWidth > element.clientWidth))
+    await fadesAt(page, long, 'start', 'x', ['end'])
+    await fadesAt(page, long, 'middle', 'x', ['start', 'end'])
+    await fadesAt(page, long, 'end', 'x', ['start'])
+    await fadesAt(page, long, 'start', 'x', ['end'])
+
+    assert.ok(await fits.evaluate((element) => element.scrollWidth <= element.clientWidth))
+    assert.deepEqual(await fadingEdges(fits), [])
+
+    // On a phone's width, the right-to-left example's code runs past its block too.
+    await page.setViewportSize({ width: 390, height: 720 })
+    assert.ok(await mirrored.evaluate((element) => element.scrollWidth > element.clientWidth))
+    await fadesAt(page, mirrored, 'start', 'x', ['end'])
+    await fadesAt(page, mirrored, 'end', 'x', ['start'])
+    assert.match(await mirrored.evaluate((element) => getComputedStyle(element).maskImage), /to right/)
+  })
+
+  it('fade wrapped code only at the top and bottom it scrolls past', async (t) => {
+    let { page } = await open(t)
+    let block = example(page, 'Actions')
+    let pre = block.locator('pre')
+    if (!(await scrollTimelines(page))) {
+      await block.getByRole('button', { name: 'Wrap lines' }).click()
+      assert.equal(await pre.evaluate((element) => getComputedStyle(element).maskImage), 'none')
+      return
+    }
+
+    await fadesAt(page, pre, 'start', 'x', ['end'])
+    await block.getByRole('button', { name: 'Wrap lines' }).click()
+    await block.locator('pre[data-wrap]').waitFor()
+    // Wrapped, nothing scrolls sideways, and the whole height shows.
+    await fadesAt(page, pre, 'start', 'y', [])
+    // A gradient down the block, which engines write without its default "to bottom".
+    assert.doesNotMatch(await pre.evaluate((element) => getComputedStyle(element).maskImage), /to (left|right)/)
+
+    // A capped height, as an app might give it, scrolls the wrapped lines down.
+    await pre.evaluate((element) => (element.style.maxHeight = '6rem'))
+    await fadesAt(page, pre, 'start', 'y', ['bottom'])
+    await fadesAt(page, pre, 'middle', 'y', ['top', 'bottom'])
+    await fadesAt(page, pre, 'end', 'y', ['top'])
+  })
+
+  it('show the whole code while it has keyboard focus, so the reader sees what the keys scroll', async (t) => {
+    let { page } = await open(t)
+    let pre = example(page, 'Line numbers').locator('pre')
+    if (!(await scrollTimelines(page)))
+      return assert.equal(await pre.evaluate((e) => getComputedStyle(e).maskImage), 'none')
+
+    await fadesAt(page, pre, 'start', 'x', ['end'])
+    await focusWithKeyboard(page, pre)
+    assert.equal(await pre.evaluate((element) => getComputedStyle(element).maskImage), 'none')
   })
 
   it('scroll long code by keyboard inside the block', async (t) => {
