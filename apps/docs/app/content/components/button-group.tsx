@@ -20,9 +20,27 @@ import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
-    order: ['ButtonGroupVertical', 'ButtonGroupSizes', 'ButtonGroupNested', 'ButtonGroupSplit', 'ButtonGroupWithInput'],
+    // Base UI's demo leads, then its examples in its order, then RemixCN's own (#242).
+    lead: 'ButtonGroupDemo',
+    order: [
+      'ButtonGroupOrientation',
+      'ButtonGroupSize',
+      'ButtonGroupNested',
+      'ButtonGroupSeparated',
+      'ButtonGroupSplit',
+      'ButtonGroupWithInput',
+      'ButtonGroupInputGroup',
+      'ButtonGroupDropdown',
+      'ButtonGroupSelect',
+      'ButtonGroupPopover',
+      'ButtonGroupRtl',
+    ],
     module: examples,
+    titles: {
+      ButtonGroupSeparated: 'Separator',
+      ButtonGroupDropdown: 'Dropdown Menu',
+      ButtonGroupRtl: 'Right to left',
+    },
     props: {
       ButtonGroupWithInput: { action: '/invoices/search' },
       ButtonGroupStepper: { label: 'invoices', name: 'invoices', initial: 1, max: 3 },
