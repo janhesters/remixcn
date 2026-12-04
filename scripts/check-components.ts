@@ -11,6 +11,7 @@ import {
   checkBrowserPackage,
   checkCatalog,
   checkCatalogBlocks,
+  checkCatalogCharts,
   checkImport,
   checkInventory,
   checkRegistryFiles,
@@ -85,13 +86,16 @@ let imports = readScriptImports(
   [...registryFiles, ...docsFiles].filter((file) => !file.endsWith('.css')),
 )
 
-// A component's example file names its title as "<title> examples", and each file of a block the block's title.
+// A component's example file names its title as "<title> examples", each file of a block the block's title, and each gallery chart its card's title.
 function headerTitle(file: string): string | undefined {
   for (let item of catalogItems(catalog)) {
     if (item.target === file) return item.title
     if (item.exampleTarget === file) return `${item.title} examples`
   }
-  return catalog.blocks?.items.find((block) => block.files.includes(file))?.title
+  return (
+    catalog.blocks?.items.find((block) => block.files.includes(file))?.title ??
+    catalog.charts?.items.find((chart) => chart.target === file)?.title
+  )
 }
 
 function checkHeader(file: string): string[] {
@@ -104,6 +108,7 @@ function checkHeader(file: string): string[] {
 let problems = [
   ...checkCatalog(catalog).map((problem) => `registry/catalog.json: ${problem}`),
   ...checkCatalogBlocks(catalog).map((problem) => `registry/catalog.json: ${problem}`),
+  ...checkCatalogCharts(catalog).map((problem) => `registry/catalog.json: ${problem}`),
   ...(shipped ? checkInventory(catalog, shipped) : []).map((problem) => `registry/catalog.json: ${problem}`),
   ...(shipped ? checkBlockInventory(catalog, shipped) : []).map((problem) => `registry/catalog.json: ${problem}`),
   ...checkRegistryFiles(catalog, registryFiles),
@@ -128,9 +133,10 @@ if (problems.length > 0) {
   let patterns = catalog.patterns?.length ?? 0
   let batches = catalog.batches.length
   let blocks = catalog.blocks?.items.length ?? 0
+  let charts = catalog.charts?.items.length ?? 0
   let files = registryFiles.length + docsFiles.length
   process.stdout.write(
-    `✓ registry/catalog.json: ${entries} entries, ${helpers} helpers and ${patterns} AI Elements patterns in ${batches} batches, and ${blocks} blocks\n`,
+    `✓ registry/catalog.json: ${entries} entries, ${helpers} helpers and ${patterns} AI Elements patterns in ${batches} batches, ${blocks} blocks and ${charts} gallery charts\n`,
   )
   process.stdout.write(`✓ ${files} browser-reachable files import only remix/component and #remixcn aliases\n`)
 }

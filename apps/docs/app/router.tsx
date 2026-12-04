@@ -12,6 +12,7 @@ import { createRouter } from 'remix/router'
 
 import { allBlocks, blockCategories } from './blocks.ts'
 import type { SiteBlock } from './blocks.ts'
+import { allCharts } from './charts.ts'
 import { adaptiveMarkSvg, brandFiles, rasterIcons, rootFileUrl, webManifest } from './brand.ts'
 import {
   catalogFiles,
@@ -71,7 +72,7 @@ function listModules(directory: string, pattern: RegExp) {
 
 /**
  * Every module a page may hydrate: the site's own client entries, every
- * component example, and every block's files. Each page carries one import map for all of them, so a
+ * component example, every gallery chart, and every block's files. Each page carries one import map for all of them, so a
  * page that Remix's runtime opens in place needs no new mappings, also in
  * browsers that support only one import map.
  */
@@ -79,6 +80,7 @@ function clientModules() {
   return [
     ...listModules('apps/docs/app/public/', /\.tsx?$/),
     ...listModules('registry/examples/', /\.tsx$/),
+    ...allCharts.map((chart) => chart.file),
     ...allBlocks.flatMap((block) => block.files.map((file) => file.path)),
   ]
 }

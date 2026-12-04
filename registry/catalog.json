@@ -3159,5 +3159,619 @@
         ]
       }
     ]
+  },
+  "charts": {
+    "index": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/app/(app)/charts/charts.tsx",
+    "ticket": "#448",
+    "note": "The charts gallery after shadcn's /charts pages at the pinned commit: each example ported to RemixCN's Chart in a file of its own in registry/examples/charts/, which the site shows under charts/<category>/ with its source to copy. They ship in no registry item.",
+    "categories": [
+      {
+        "name": "area",
+        "title": "Area Charts",
+        "description": "Area charts fill the space under each series: curves, steps, stacks, legends, icons, gradients and axes.",
+        "upstreamCharts": 10
+      },
+      {
+        "name": "bar",
+        "title": "Bar Charts",
+        "description": "Bar charts compare values side by side: horizontal, grouped, stacked, labeled, mixed, active and negative bars.",
+        "upstreamCharts": 10
+      },
+      {
+        "name": "line",
+        "title": "Line Charts",
+        "description": "Line charts trace each series over time: curves, steps, several lines, dots and labels.",
+        "upstreamCharts": 10
+      },
+      {
+        "name": "pie",
+        "title": "Pie Charts",
+        "description": "Pie and donut charts show the share of each slice: labels, legends, a separator, a center text and nested rings.",
+        "upstreamCharts": 11
+      },
+      {
+        "name": "radar",
+        "title": "Radar Charts",
+        "description": "Radar charts compare series along several spokes: dots, lines, custom labels, grids, legends, icons and a radius axis.",
+        "upstreamCharts": 14
+      },
+      {
+        "name": "radial",
+        "title": "Radial Charts",
+        "description": "Radial bar charts draw each value as a ring: labels, grids, a center text, a shape and stacked rings.",
+        "upstreamCharts": 6
+      },
+      {
+        "name": "tooltip",
+        "title": "Tooltips",
+        "description": "The chart tooltip in each of its forms: indicators, labels, formatters, icons and a total.",
+        "upstreamCharts": 9
+      }
+    ],
+    "items": [
+      {
+        "name": "chart-area-interactive",
+        "title": "Area Chart - Interactive",
+        "category": "area",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-area-interactive.tsx",
+        "docs": "https://ui.shadcn.com/charts/area#chart-area-interactive",
+        "target": "registry/examples/charts/chart-area-interactive.tsx",
+        "fullWidth": true
+      },
+      {
+        "name": "chart-area-default",
+        "title": "Area Chart",
+        "category": "area",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-area-default.tsx",
+        "docs": "https://ui.shadcn.com/charts/area#chart-area-default",
+        "target": "registry/examples/charts/chart-area-default.tsx"
+      },
+      {
+        "name": "chart-area-linear",
+        "title": "Area Chart - Linear",
+        "category": "area",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-area-linear.tsx",
+        "docs": "https://ui.shadcn.com/charts/area#chart-area-linear",
+        "target": "registry/examples/charts/chart-area-linear.tsx"
+      },
+      {
+        "name": "chart-area-step",
+        "title": "Area Chart - Step",
+        "category": "area",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-area-step.tsx",
+        "docs": "https://ui.shadcn.com/charts/area#chart-area-step",
+        "target": "registry/examples/charts/chart-area-step.tsx"
+      },
+      {
+        "name": "chart-area-legend",
+        "title": "Area Chart - Legend",
+        "category": "area",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-area-legend.tsx",
+        "docs": "https://ui.shadcn.com/charts/area#chart-area-legend",
+        "target": "registry/examples/charts/chart-area-legend.tsx"
+      },
+      {
+        "name": "chart-area-stacked",
+        "title": "Area Chart - Stacked",
+        "category": "area",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-area-stacked.tsx",
+        "docs": "https://ui.shadcn.com/charts/area#chart-area-stacked",
+        "target": "registry/examples/charts/chart-area-stacked.tsx"
+      },
+      {
+        "name": "chart-area-stacked-expand",
+        "title": "Area Chart - Stacked Expanded",
+        "category": "area",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-area-stacked-expand.tsx",
+        "docs": "https://ui.shadcn.com/charts/area#chart-area-stacked-expand",
+        "target": "registry/examples/charts/chart-area-stacked-expand.tsx"
+      },
+      {
+        "name": "chart-area-icons",
+        "title": "Area Chart - Icons",
+        "category": "area",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-area-icons.tsx",
+        "docs": "https://ui.shadcn.com/charts/area#chart-area-icons",
+        "target": "registry/examples/charts/chart-area-icons.tsx"
+      },
+      {
+        "name": "chart-area-gradient",
+        "title": "Area Chart - Gradient",
+        "category": "area",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-area-gradient.tsx",
+        "docs": "https://ui.shadcn.com/charts/area#chart-area-gradient",
+        "target": "registry/examples/charts/chart-area-gradient.tsx"
+      },
+      {
+        "name": "chart-area-axes",
+        "title": "Area Chart - Axes",
+        "category": "area",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-area-axes.tsx",
+        "docs": "https://ui.shadcn.com/charts/area#chart-area-axes",
+        "target": "registry/examples/charts/chart-area-axes.tsx"
+      },
+      {
+        "name": "chart-bar-interactive",
+        "title": "Bar Chart - Interactive",
+        "category": "bar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-bar-interactive.tsx",
+        "docs": "https://ui.shadcn.com/charts/bar#chart-bar-interactive",
+        "target": "registry/examples/charts/chart-bar-interactive.tsx",
+        "fullWidth": true
+      },
+      {
+        "name": "chart-bar-default",
+        "title": "Bar Chart",
+        "category": "bar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-bar-default.tsx",
+        "docs": "https://ui.shadcn.com/charts/bar#chart-bar-default",
+        "target": "registry/examples/charts/chart-bar-default.tsx"
+      },
+      {
+        "name": "chart-bar-horizontal",
+        "title": "Bar Chart - Horizontal",
+        "category": "bar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-bar-horizontal.tsx",
+        "docs": "https://ui.shadcn.com/charts/bar#chart-bar-horizontal",
+        "target": "registry/examples/charts/chart-bar-horizontal.tsx"
+      },
+      {
+        "name": "chart-bar-multiple",
+        "title": "Bar Chart - Multiple",
+        "category": "bar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-bar-multiple.tsx",
+        "docs": "https://ui.shadcn.com/charts/bar#chart-bar-multiple",
+        "target": "registry/examples/charts/chart-bar-multiple.tsx"
+      },
+      {
+        "name": "chart-bar-stacked",
+        "title": "Bar Chart - Stacked + Legend",
+        "category": "bar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-bar-stacked.tsx",
+        "docs": "https://ui.shadcn.com/charts/bar#chart-bar-stacked",
+        "target": "registry/examples/charts/chart-bar-stacked.tsx"
+      },
+      {
+        "name": "chart-bar-label",
+        "title": "Bar Chart - Label",
+        "category": "bar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-bar-label.tsx",
+        "docs": "https://ui.shadcn.com/charts/bar#chart-bar-label",
+        "target": "registry/examples/charts/chart-bar-label.tsx"
+      },
+      {
+        "name": "chart-bar-label-custom",
+        "title": "Bar Chart - Custom Label",
+        "category": "bar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-bar-label-custom.tsx",
+        "docs": "https://ui.shadcn.com/charts/bar#chart-bar-label-custom",
+        "target": "registry/examples/charts/chart-bar-label-custom.tsx"
+      },
+      {
+        "name": "chart-bar-mixed",
+        "title": "Bar Chart - Mixed",
+        "category": "bar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-bar-mixed.tsx",
+        "docs": "https://ui.shadcn.com/charts/bar#chart-bar-mixed",
+        "target": "registry/examples/charts/chart-bar-mixed.tsx"
+      },
+      {
+        "name": "chart-bar-active",
+        "title": "Bar Chart - Active",
+        "category": "bar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-bar-active.tsx",
+        "docs": "https://ui.shadcn.com/charts/bar#chart-bar-active",
+        "target": "registry/examples/charts/chart-bar-active.tsx"
+      },
+      {
+        "name": "chart-bar-negative",
+        "title": "Bar Chart - Negative",
+        "category": "bar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-bar-negative.tsx",
+        "docs": "https://ui.shadcn.com/charts/bar#chart-bar-negative",
+        "target": "registry/examples/charts/chart-bar-negative.tsx"
+      },
+      {
+        "name": "chart-line-interactive",
+        "title": "Line Chart - Interactive",
+        "category": "line",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-line-interactive.tsx",
+        "docs": "https://ui.shadcn.com/charts/line#chart-line-interactive",
+        "target": "registry/examples/charts/chart-line-interactive.tsx",
+        "fullWidth": true
+      },
+      {
+        "name": "chart-line-default",
+        "title": "Line Chart",
+        "category": "line",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-line-default.tsx",
+        "docs": "https://ui.shadcn.com/charts/line#chart-line-default",
+        "target": "registry/examples/charts/chart-line-default.tsx"
+      },
+      {
+        "name": "chart-line-linear",
+        "title": "Line Chart - Linear",
+        "category": "line",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-line-linear.tsx",
+        "docs": "https://ui.shadcn.com/charts/line#chart-line-linear",
+        "target": "registry/examples/charts/chart-line-linear.tsx"
+      },
+      {
+        "name": "chart-line-step",
+        "title": "Line Chart - Step",
+        "category": "line",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-line-step.tsx",
+        "docs": "https://ui.shadcn.com/charts/line#chart-line-step",
+        "target": "registry/examples/charts/chart-line-step.tsx"
+      },
+      {
+        "name": "chart-line-multiple",
+        "title": "Line Chart - Multiple",
+        "category": "line",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-line-multiple.tsx",
+        "docs": "https://ui.shadcn.com/charts/line#chart-line-multiple",
+        "target": "registry/examples/charts/chart-line-multiple.tsx"
+      },
+      {
+        "name": "chart-line-dots",
+        "title": "Line Chart - Dots",
+        "category": "line",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-line-dots.tsx",
+        "docs": "https://ui.shadcn.com/charts/line#chart-line-dots",
+        "target": "registry/examples/charts/chart-line-dots.tsx"
+      },
+      {
+        "name": "chart-line-dots-custom",
+        "title": "Line Chart - Custom Dots",
+        "category": "line",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-line-dots-custom.tsx",
+        "docs": "https://ui.shadcn.com/charts/line#chart-line-dots-custom",
+        "target": "registry/examples/charts/chart-line-dots-custom.tsx"
+      },
+      {
+        "name": "chart-line-dots-colors",
+        "title": "Line Chart - Dots Colors",
+        "category": "line",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-line-dots-colors.tsx",
+        "docs": "https://ui.shadcn.com/charts/line#chart-line-dots-colors",
+        "target": "registry/examples/charts/chart-line-dots-colors.tsx"
+      },
+      {
+        "name": "chart-line-label",
+        "title": "Line Chart - Label",
+        "category": "line",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-line-label.tsx",
+        "docs": "https://ui.shadcn.com/charts/line#chart-line-label",
+        "target": "registry/examples/charts/chart-line-label.tsx"
+      },
+      {
+        "name": "chart-line-label-custom",
+        "title": "Line Chart - Custom Label",
+        "category": "line",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-line-label-custom.tsx",
+        "docs": "https://ui.shadcn.com/charts/line#chart-line-label-custom",
+        "target": "registry/examples/charts/chart-line-label-custom.tsx"
+      },
+      {
+        "name": "chart-pie-simple",
+        "title": "Pie Chart",
+        "category": "pie",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-pie-simple.tsx",
+        "docs": "https://ui.shadcn.com/charts/pie#chart-pie-simple",
+        "target": "registry/examples/charts/chart-pie-simple.tsx"
+      },
+      {
+        "name": "chart-pie-separator-none",
+        "title": "Pie Chart - Separator None",
+        "category": "pie",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-pie-separator-none.tsx",
+        "docs": "https://ui.shadcn.com/charts/pie#chart-pie-separator-none",
+        "target": "registry/examples/charts/chart-pie-separator-none.tsx"
+      },
+      {
+        "name": "chart-pie-label",
+        "title": "Pie Chart - Label",
+        "category": "pie",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-pie-label.tsx",
+        "docs": "https://ui.shadcn.com/charts/pie#chart-pie-label",
+        "target": "registry/examples/charts/chart-pie-label.tsx"
+      },
+      {
+        "name": "chart-pie-label-custom",
+        "title": "Pie Chart - Custom Label",
+        "category": "pie",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-pie-label-custom.tsx",
+        "docs": "https://ui.shadcn.com/charts/pie#chart-pie-label-custom",
+        "target": "registry/examples/charts/chart-pie-label-custom.tsx"
+      },
+      {
+        "name": "chart-pie-label-list",
+        "title": "Pie Chart - Label List",
+        "category": "pie",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-pie-label-list.tsx",
+        "docs": "https://ui.shadcn.com/charts/pie#chart-pie-label-list",
+        "target": "registry/examples/charts/chart-pie-label-list.tsx"
+      },
+      {
+        "name": "chart-pie-legend",
+        "title": "Pie Chart - Legend",
+        "category": "pie",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-pie-legend.tsx",
+        "docs": "https://ui.shadcn.com/charts/pie#chart-pie-legend",
+        "target": "registry/examples/charts/chart-pie-legend.tsx"
+      },
+      {
+        "name": "chart-pie-donut",
+        "title": "Pie Chart - Donut",
+        "category": "pie",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-pie-donut.tsx",
+        "docs": "https://ui.shadcn.com/charts/pie#chart-pie-donut",
+        "target": "registry/examples/charts/chart-pie-donut.tsx"
+      },
+      {
+        "name": "chart-pie-donut-active",
+        "title": "Pie Chart - Donut Active",
+        "category": "pie",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-pie-donut-active.tsx",
+        "docs": "https://ui.shadcn.com/charts/pie#chart-pie-donut-active",
+        "target": "registry/examples/charts/chart-pie-donut-active.tsx"
+      },
+      {
+        "name": "chart-pie-donut-text",
+        "title": "Pie Chart - Donut with Text",
+        "category": "pie",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-pie-donut-text.tsx",
+        "docs": "https://ui.shadcn.com/charts/pie#chart-pie-donut-text",
+        "target": "registry/examples/charts/chart-pie-donut-text.tsx"
+      },
+      {
+        "name": "chart-pie-stacked",
+        "title": "Pie Chart - Stacked",
+        "category": "pie",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-pie-stacked.tsx",
+        "docs": "https://ui.shadcn.com/charts/pie#chart-pie-stacked",
+        "target": "registry/examples/charts/chart-pie-stacked.tsx"
+      },
+      {
+        "name": "chart-pie-interactive",
+        "title": "Pie Chart - Interactive",
+        "category": "pie",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-pie-interactive.tsx",
+        "docs": "https://ui.shadcn.com/charts/pie#chart-pie-interactive",
+        "target": "registry/examples/charts/chart-pie-interactive.tsx"
+      },
+      {
+        "name": "chart-radar-default",
+        "title": "Radar Chart",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-default.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-default",
+        "target": "registry/examples/charts/chart-radar-default.tsx"
+      },
+      {
+        "name": "chart-radar-dots",
+        "title": "Radar Chart - Dots",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-dots.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-dots",
+        "target": "registry/examples/charts/chart-radar-dots.tsx"
+      },
+      {
+        "name": "chart-radar-lines-only",
+        "title": "Radar Chart - Lines Only",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-lines-only.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-lines-only",
+        "target": "registry/examples/charts/chart-radar-lines-only.tsx"
+      },
+      {
+        "name": "chart-radar-label-custom",
+        "title": "Radar Chart - Custom Label",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-label-custom.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-label-custom",
+        "target": "registry/examples/charts/chart-radar-label-custom.tsx"
+      },
+      {
+        "name": "chart-radar-grid-custom",
+        "title": "Radar Chart - Grid Custom",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-grid-custom.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-grid-custom",
+        "target": "registry/examples/charts/chart-radar-grid-custom.tsx"
+      },
+      {
+        "name": "chart-radar-grid-none",
+        "title": "Radar Chart - Grid None",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-grid-none.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-grid-none",
+        "target": "registry/examples/charts/chart-radar-grid-none.tsx"
+      },
+      {
+        "name": "chart-radar-grid-circle",
+        "title": "Radar Chart - Grid Circle",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-grid-circle.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-grid-circle",
+        "target": "registry/examples/charts/chart-radar-grid-circle.tsx"
+      },
+      {
+        "name": "chart-radar-grid-circle-no-lines",
+        "title": "Radar Chart - Grid Circle - No lines",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-grid-circle-no-lines.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-grid-circle-no-lines",
+        "target": "registry/examples/charts/chart-radar-grid-circle-no-lines.tsx"
+      },
+      {
+        "name": "chart-radar-grid-circle-fill",
+        "title": "Radar Chart - Grid Circle Filled",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-grid-circle-fill.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-grid-circle-fill",
+        "target": "registry/examples/charts/chart-radar-grid-circle-fill.tsx"
+      },
+      {
+        "name": "chart-radar-grid-fill",
+        "title": "Radar Chart - Grid Filled",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-grid-fill.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-grid-fill",
+        "target": "registry/examples/charts/chart-radar-grid-fill.tsx"
+      },
+      {
+        "name": "chart-radar-multiple",
+        "title": "Radar Chart - Multiple",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-multiple.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-multiple",
+        "target": "registry/examples/charts/chart-radar-multiple.tsx"
+      },
+      {
+        "name": "chart-radar-legend",
+        "title": "Radar Chart - Legend",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-legend.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-legend",
+        "target": "registry/examples/charts/chart-radar-legend.tsx"
+      },
+      {
+        "name": "chart-radar-icons",
+        "title": "Radar Chart - Icons",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-icons.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-icons",
+        "target": "registry/examples/charts/chart-radar-icons.tsx"
+      },
+      {
+        "name": "chart-radar-radius",
+        "title": "Radar Chart - Radius Axis",
+        "category": "radar",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radar-radius.tsx",
+        "docs": "https://ui.shadcn.com/charts/radar#chart-radar-radius",
+        "target": "registry/examples/charts/chart-radar-radius.tsx"
+      },
+      {
+        "name": "chart-radial-simple",
+        "title": "Radial Chart",
+        "category": "radial",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radial-simple.tsx",
+        "docs": "https://ui.shadcn.com/charts/radial#chart-radial-simple",
+        "target": "registry/examples/charts/chart-radial-simple.tsx"
+      },
+      {
+        "name": "chart-radial-label",
+        "title": "Radial Chart - Label",
+        "category": "radial",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radial-label.tsx",
+        "docs": "https://ui.shadcn.com/charts/radial#chart-radial-label",
+        "target": "registry/examples/charts/chart-radial-label.tsx"
+      },
+      {
+        "name": "chart-radial-grid",
+        "title": "Radial Chart - Grid",
+        "category": "radial",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radial-grid.tsx",
+        "docs": "https://ui.shadcn.com/charts/radial#chart-radial-grid",
+        "target": "registry/examples/charts/chart-radial-grid.tsx"
+      },
+      {
+        "name": "chart-radial-text",
+        "title": "Radial Chart - Text",
+        "category": "radial",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radial-text.tsx",
+        "docs": "https://ui.shadcn.com/charts/radial#chart-radial-text",
+        "target": "registry/examples/charts/chart-radial-text.tsx"
+      },
+      {
+        "name": "chart-radial-shape",
+        "title": "Radial Chart - Shape",
+        "category": "radial",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radial-shape.tsx",
+        "docs": "https://ui.shadcn.com/charts/radial#chart-radial-shape",
+        "target": "registry/examples/charts/chart-radial-shape.tsx"
+      },
+      {
+        "name": "chart-radial-stacked",
+        "title": "Radial Chart - Stacked",
+        "category": "radial",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-radial-stacked.tsx",
+        "docs": "https://ui.shadcn.com/charts/radial#chart-radial-stacked",
+        "target": "registry/examples/charts/chart-radial-stacked.tsx"
+      },
+      {
+        "name": "chart-tooltip-default",
+        "title": "Tooltip - Default",
+        "category": "tooltip",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-tooltip-default.tsx",
+        "docs": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-default",
+        "target": "registry/examples/charts/chart-tooltip-default.tsx"
+      },
+      {
+        "name": "chart-tooltip-indicator-line",
+        "title": "Tooltip - Line Indicator",
+        "category": "tooltip",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-tooltip-indicator-line.tsx",
+        "docs": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-indicator-line",
+        "target": "registry/examples/charts/chart-tooltip-indicator-line.tsx"
+      },
+      {
+        "name": "chart-tooltip-indicator-none",
+        "title": "Tooltip - No Indicator",
+        "category": "tooltip",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-tooltip-indicator-none.tsx",
+        "docs": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-indicator-none",
+        "target": "registry/examples/charts/chart-tooltip-indicator-none.tsx"
+      },
+      {
+        "name": "chart-tooltip-label-custom",
+        "title": "Tooltip - Custom label",
+        "category": "tooltip",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-tooltip-label-custom.tsx",
+        "docs": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-label-custom",
+        "target": "registry/examples/charts/chart-tooltip-label-custom.tsx"
+      },
+      {
+        "name": "chart-tooltip-label-formatter",
+        "title": "Tooltip - Label Formatter",
+        "category": "tooltip",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-tooltip-label-formatter.tsx",
+        "docs": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-label-formatter",
+        "target": "registry/examples/charts/chart-tooltip-label-formatter.tsx"
+      },
+      {
+        "name": "chart-tooltip-label-none",
+        "title": "Tooltip - No Label",
+        "category": "tooltip",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-tooltip-label-none.tsx",
+        "docs": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-label-none",
+        "target": "registry/examples/charts/chart-tooltip-label-none.tsx"
+      },
+      {
+        "name": "chart-tooltip-formatter",
+        "title": "Tooltip - Formatter",
+        "category": "tooltip",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-tooltip-formatter.tsx",
+        "docs": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-formatter",
+        "target": "registry/examples/charts/chart-tooltip-formatter.tsx"
+      },
+      {
+        "name": "chart-tooltip-icons",
+        "title": "Tooltip - Icons",
+        "category": "tooltip",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-tooltip-icons.tsx",
+        "docs": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-icons",
+        "target": "registry/examples/charts/chart-tooltip-icons.tsx"
+      },
+      {
+        "name": "chart-tooltip-advanced",
+        "title": "Tooltip - Advanced",
+        "category": "tooltip",
+        "source": "https://github.com/shadcn-ui/ui/blob/4057453399be6b9737a1645da46a78acc415c93a/apps/v4/registry/new-york-v4/charts/chart-tooltip-advanced.tsx",
+        "docs": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-advanced",
+        "target": "registry/examples/charts/chart-tooltip-advanced.tsx"
+      }
+    ]
   }
 }

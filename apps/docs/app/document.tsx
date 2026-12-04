@@ -189,12 +189,13 @@ function Credits() {
   )
 }
 
-/** The header's links on every page: home, the docs and the component reference (C-979), the blocks and the Create editor. GitHub follows them. */
+/** The header's links on every page: home, the docs and the component reference (C-979), the blocks, the charts and the Create editor. GitHub follows them. */
 const headerLinks = [
   { title: 'Home', href: href() },
   { title: 'Docs', href: href('docs/') },
   { title: 'Components', href: href('docs/components/') },
   { title: 'Blocks', href: href('blocks/') },
+  { title: 'Charts', href: href('charts/') },
   { title: 'Create', href: href(createPath) },
 ]
 

@@ -73,8 +73,8 @@ const demoElements = new Set(['button', 'summary'])
 const demoKept = new Set([...demoElements, 'nav'])
 
 /**
- * Parts that aren't the article's text: navigation, controls, live examples
- * and a block's viewer, the title's actions and hidden text. A preview's twin,
+ * Parts that aren't the article's text: navigation, controls, live examples,
+ * a block's viewer and a gallery chart, the title's actions and hidden text. A preview's twin,
  * `demos`, keeps its examples, their navigation, such as a breadcrumb's or a
  * pagination's links, and its buttons' and disclosures' labels, which are what
  * it shows, and still skips what's hidden.
@@ -90,6 +90,7 @@ function skipped(element: ElementNode, context?: Pick<Context, 'demos'>) {
     attributes.get('role') === 'status' ||
     (attributes.has('data-docs-preview') && !demos) ||
     attributes.has('data-docs-block-viewer') ||
+    attributes.has('data-docs-chart-preview') ||
     attributes.has('data-docs-pending-note') ||
     attributes.has('data-docs-title-actions')
   )

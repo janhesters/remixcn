@@ -7,6 +7,7 @@ import { aiElementPages, page as aiElements } from './content/ai-elements.tsx'
 import { blockCategoryPages, page as blocks } from './content/blocks.tsx'
 import { page as browserSupport } from './content/browser-support.tsx'
 import { page as changelog } from './content/changelog.tsx'
+import { chartCategoryPages, page as charts } from './content/charts.tsx'
 import { page as cli } from './content/cli.tsx'
 import { componentPages, page as components } from './content/components.tsx'
 import { page as contributing } from './content/contributing.tsx'
@@ -48,6 +49,8 @@ export const pages: DocsPage[] = [
   ...aiElementPages,
   blocks,
   ...blockCategoryPages,
+  charts,
+  ...chartCategoryPages,
   registry,
   registryExamples,
   registryFaq,
@@ -63,10 +66,11 @@ export const pages: DocsPage[] = [
  * The sidebar's and the Menu's groups, in shadcn/ui's order where RemixCN
  * has the pages (C-3558, #229): the top sections, the components, the AI
  * Elements patterns after their Introduction, the block categories, the
- * getting-started guides: the setup guides shadcn/ui lists there too, the
+ * chart categories, the getting-started guides: the setup guides shadcn/ui
+ * lists there too, the
  * right-to-left guide, which shadcn/ui keeps out of its sections, and the ones
  * only RemixCN has, then the Registry group with its examples and FAQ, and the
- * project's pages. Blocks is in the header, not in Sections, and the MCP guide
+ * project's pages. Blocks and Charts are in the header, not in Sections, and the MCP guide
  * is linked from the Skills guide (C-3608). Every page but home is placed once,
  * listed or unlisted; a group's `leading` links repeat a page placed
  * elsewhere, or link a file, such as llms.txt under Get Started (#237).
@@ -84,6 +88,7 @@ export const navigationGroups: PageGroup[] = [
     pages: aiElementPages,
   },
   { title: 'Blocks', pages: blockCategoryPages, unlisted: [blocks] },
+  { title: 'Charts', pages: chartCategoryPages, unlisted: [charts] },
   {
     title: 'Get Started',
     leading: [
