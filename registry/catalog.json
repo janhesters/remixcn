@@ -3113,6 +3113,7 @@
           "button",
           "card",
           "chart",
+          "checkbox",
           "civil-date",
           "data-table",
           "drawer",
@@ -3125,6 +3126,7 @@
           "sidebar",
           "sonner",
           "styles",
+          "table",
           "tabs",
           "toggle-group",
           "use-mobile"

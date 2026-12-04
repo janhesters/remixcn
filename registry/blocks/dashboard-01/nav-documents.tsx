@@ -5,7 +5,6 @@
 import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import {
@@ -26,7 +25,7 @@ import {
   SidebarMenuItem,
 } from '#remixcn/ui/sidebar.tsx'
 
-import { FolderIcon, ShareIcon, TrashIcon } from '#remixcn/components/blocks/dashboard-01/icons.tsx'
+import { DotsIcon, FolderIcon, Share3Icon, TrashIcon } from '#remixcn/components/blocks/dashboard-01/icons.tsx'
 
 export interface DocumentLink {
   name: string
@@ -64,7 +63,7 @@ export function NavDocuments(handle: Handle<{ items: DocumentLink[] }>) {
               </SidebarMenuButton>
               <DropdownMenu>
                 <SidebarMenuAction showOnHover mix={[styles.action, dropdownMenuTrigger()]}>
-                  <EllipsisIcon />
+                  <DotsIcon />
                   <span mix={styles.hidden}>More for {item.name}</span>
                 </SidebarMenuAction>
                 <DropdownMenuContent
@@ -78,7 +77,7 @@ export function NavDocuments(handle: Handle<{ items: DocumentLink[] }>) {
                     <span>Open</span>
                   </DropdownMenuLinkItem>
                   <DropdownMenuItem>
-                    <ShareIcon />
+                    <Share3Icon />
                     <span>Share</span>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
@@ -92,7 +91,7 @@ export function NavDocuments(handle: Handle<{ items: DocumentLink[] }>) {
           ))}
           <SidebarMenuItem>
             <SidebarMenuButton mix={styles.more}>
-              <EllipsisIcon />
+              <DotsIcon />
               <span>More</span>
             </SidebarMenuButton>
           </SidebarMenuItem>

@@ -1,6 +1,6 @@
 # Third-party notices
 
-RemixCN is MIT licensed; see `LICENSE`. It copies or adapts work from the projects below, including Lucide's icon paths, and the Create editor ships the fonts and icon drawings below. Each keeps its own license, reproduced here in full. `SOURCES.md` lists which RemixCN files use which upstream files, at which versions.
+RemixCN is MIT licensed; see `LICENSE`. It copies or adapts work from the projects below, including Lucide's icon paths, and the Create editor and the Dashboard 01 block ship the fonts and icon drawings below. Each keeps its own license, reproduced here in full. `SOURCES.md` lists which RemixCN files use which upstream files, at which versions.
 
 ## shadcn/ui
 
@@ -531,7 +531,7 @@ SOFTWARE.
 
 ### Tabler Icons
 
-@tabler/icons@3.34.1, MIT.
+@tabler/icons@3.34.1, MIT. Create's Tabler preset and the Dashboard 01 block's `icons.tsx` draw its icons.
 
 ```text
 MIT License

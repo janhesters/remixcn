@@ -122,6 +122,23 @@ describe('the Dashboard block', () => {
     assert.deepEqual(found, [])
   })
 
+  it("keeps each card's figure on one line where shadcn's does, and links the block's source from the header", async (t) => {
+    // 1322px is the width of shadcn's gallery frame, and of RemixCN's, in a 1440px window. Each card is then about
+    // 14.5rem wide, where `$1,250.00` once wrapped onto a second line in the system font.
+    let { page } = await open(t, path, { width: 1322 })
+    let lines = await page.locator('[data-slot="section-cards"] [data-slot="card-title"]').evaluateAll((titles) =>
+      titles.map((title) => {
+        let style = getComputedStyle(title)
+        return `${title.textContent}: ${Math.round(title.getBoundingClientRect().height / parseFloat(style.lineHeight))}`
+      }),
+    )
+    assert.deepEqual(lines, ['$1,250.00: 1', '1,234: 1', '45,678: 1', '4.5%: 1'])
+    assert.equal(
+      await page.getByRole('main').getByRole('link', { name: 'GitHub' }).getAttribute('href'),
+      'https://github.com/janhesters/remixcn/tree/main/registry/blocks/dashboard-01',
+    )
+  })
+
   it('fits a 320px window without scrolling sideways, also with text at 200%, while the table scrolls in its region', async (t) => {
     let { page } = await open(t, path, { width: 320 })
     let found: string[] = []
@@ -169,9 +186,18 @@ describe('the Dashboard block', () => {
     await menu.waitFor({ state: 'hidden' })
     await waitForFocus(more)
 
-    let user = page.getByRole('button', { name: 'AM Alex Morgan alex@example.com' })
-    await user.click()
-    await page.getByRole('menuitem', { name: 'Log out' }).waitFor()
+    let user = page.getByRole('button', { name: /Alex Morgan alex@example\.com$/ })
+    await user.focus()
+    await page.keyboard.press('Enter')
+    let account = page.getByRole('menu').filter({ has: page.getByRole('menuitem', { name: 'Log out' }) })
+    await account.getByRole('menuitem', { name: 'Log out' }).waitFor()
+    assert.deepEqual(await account.getByRole('menuitem').allInnerTexts(), [
+      'Account',
+      'Billing',
+      'Notifications',
+      'Log out',
+    ])
+    await waitForFocus(account.getByRole('menuitem', { name: 'Account' }))
     await page.keyboard.press('Escape')
     await waitForFocus(user)
   })
@@ -229,6 +255,31 @@ describe('the Dashboard block', () => {
     assert.match(await tooltip.innerText(), /Desktop\s+446/)
   })
 
+  it('keeps keyboard focus on the pager when the button pressed turns off at the first or last page', async (t) => {
+    let { page } = await open(t, path)
+    let pages = page.locator('[data-slot="data-table-page"]')
+    let button = (name: string) => page.getByRole('button', { name: `Go to ${name} page` })
+    await button('next').focus()
+    await page.keyboard.press('Enter')
+    await waitForText(pages, 'Page 2 of 7')
+    await waitForFocus(button('next'))
+
+    await button('previous').focus()
+    await page.keyboard.press('Enter')
+    await waitForText(pages, 'Page 1 of 7')
+    await waitForFocus(button('next'))
+
+    await button('last').focus()
+    await page.keyboard.press('Enter')
+    await waitForText(pages, 'Page 7 of 7')
+    await waitForFocus(button('previous'))
+
+    await button('first').focus()
+    await page.keyboard.press(' ')
+    await waitForText(pages, 'Page 1 of 7')
+    await waitForFocus(button('next'))
+  })
+
   it('selects rows, pages through them, changes the rows per page and hides columns', async (t) => {
     let { page } = await open(t, path)
     let summary = page.locator('[data-slot="data-table-selection"]')
@@ -240,17 +291,18 @@ describe('the Dashboard block', () => {
     await waitForText(summary, '10 of 68 row(s) selected.')
 
     assert.equal(await pages.innerText(), 'Page 1 of 7')
-    await page.getByRole('link', { name: 'Next' }).click()
+    await page.getByRole('button', { name: 'Go to next page' }).click()
     await waitForText(pages, 'Page 2 of 7')
     assert.equal((await order(page))[0], sections[10]!.header)
-    await page.getByLabel('Rows per page').selectOption('20')
+    await page.getByRole('combobox', { name: 'Rows per page' }).click()
+    await page.getByRole('option', { name: '20' }).click()
     await waitForText(pages, 'Page 1 of 4')
     assert.equal((await order(page)).length, 20)
 
-    await page.getByRole('button', { name: 'Columns' }).click()
+    await page.getByRole('button', { name: /Columns/ }).click()
     let menu = page.getByRole('menu', { name: 'Columns' })
     assert.deepEqual(await menu.getByRole('menuitemcheckbox').allInnerTexts(), [
-      'Section Type',
+      'Type',
       'Status',
       'Target',
       'Limit',
@@ -260,8 +312,8 @@ describe('the Dashboard block', () => {
     await page.waitForFunction(() => !document.querySelector('th[data-column="status"]'))
     await page.keyboard.press('Escape')
     assert.deepEqual(await table(page).locator('thead th').allInnerTexts(), [
-      '',
       'Reorder',
+      '',
       'Header',
       'Section Type',
       'Target',
@@ -406,10 +458,10 @@ describe('the Dashboard block', () => {
 
     // Both edits stay through paging, and the row's drawer opens with them.
     let pages = page.locator('[data-slot="data-table-page"]')
-    // The toasts cover the page links' corner, so it pages from the keyboard.
-    await page.getByRole('link', { name: 'Next' }).press('Enter')
+    // The toasts cover the page buttons' corner, so it pages from the keyboard.
+    await page.getByRole('button', { name: 'Go to next page' }).press('Enter')
     await waitForText(pages, 'Page 2 of 7')
-    await page.getByRole('link', { name: 'Previous' }).press('Enter')
+    await page.getByRole('button', { name: 'Go to previous page' }).press('Enter')
     await waitForText(pages, 'Page 1 of 7')
     assert.equal(await table(page).getByLabel('Target of Cover page').inputValue(), '21')
     assert.equal(await reviewer.innerText(), 'Eddie Lake')

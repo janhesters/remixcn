@@ -70,16 +70,24 @@ const styles = {
   }),
   // A faint wash of the primary color in the light theme, as in shadcn, and a flat card in the dark one.
   card: css({
+    containerType: 'inline-size',
+    containerName: 'dashboard-card',
     backgroundImage:
       'linear-gradient(to top, light-dark(color-mix(in oklab, var(--primary) 5%, var(--card)), var(--card)), var(--card))',
     boxShadow: 'var(--shadow-xs)',
+  }),
+  // The figure stays on one line, as in shadcn, once its card has room for it beside the badge;
+  // a narrower card, such as at 320px with larger text, lets it wrap rather than scroll the page.
+  header: css({
+    '@container dashboard-card (width >= 14rem)': { gridTemplateColumns: 'minmax(min-content, 1fr) auto' },
   }),
   value: css({
     fontSize: 'var(--text-2xl)',
     lineHeight: 'var(--text-2xl--line-height)',
     fontWeight: 600,
     fontVariantNumeric: 'tabular-nums',
-    '@container card-header (width >= 12.5rem)': {
+    '@container dashboard-card (width >= 14rem)': { whiteSpace: 'nowrap', overflowWrap: 'normal' },
+    '@container dashboard-card (width >= 15.625rem)': {
       fontSize: 'var(--text-3xl)',
       lineHeight: 'var(--text-3xl--line-height)',
     },
@@ -107,7 +115,7 @@ export function SectionCards() {
     <div data-slot="section-cards" mix={styles.grid}>
       {metrics.map((metric) => (
         <Card key={metric.label} mix={styles.card}>
-          <CardHeader>
+          <CardHeader mix={styles.header}>
             <CardDescription>{metric.label}</CardDescription>
             <CardTitle mix={styles.value}>{metric.value}</CardTitle>
             <CardAction>

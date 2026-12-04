@@ -898,7 +898,7 @@
       "type": "registry:block",
       "title": "Dashboard 01",
       "description": "A dashboard with sidebar, charts and data table.",
-      "registryDependencies": ["@remixcn/avatar", "@remixcn/badge", "@remixcn/button", "@remixcn/card", "@remixcn/chart", "@remixcn/civil-date", "@remixcn/data-table", "@remixcn/drawer", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/input", "@remixcn/label", "@remixcn/select", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/sonner", "@remixcn/styles", "@remixcn/tabs", "@remixcn/toggle-group", "@remixcn/use-mobile"],
+      "registryDependencies": ["@remixcn/avatar", "@remixcn/badge", "@remixcn/button", "@remixcn/card", "@remixcn/chart", "@remixcn/checkbox", "@remixcn/civil-date", "@remixcn/data-table", "@remixcn/drawer", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/input", "@remixcn/label", "@remixcn/select", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/sonner", "@remixcn/styles", "@remixcn/table", "@remixcn/tabs", "@remixcn/toggle-group", "@remixcn/use-mobile"],
       "files": [
         { "path": "registry/blocks/dashboard-01/page.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/page.tsx" },
         { "path": "registry/blocks/dashboard-01/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/dashboard-01/app-sidebar.tsx" },
