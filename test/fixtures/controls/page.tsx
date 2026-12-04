@@ -16,6 +16,7 @@ import * as radioGroup from '../../../registry/examples/radio-group-example.tsx'
 import * as switches from '../../../registry/examples/switch-example.tsx'
 import * as toggleGroup from '../../../registry/examples/toggle-group-example.tsx'
 import * as toggle from '../../../registry/examples/toggle-example.tsx'
+import { ReadOnlyInvoice } from './islands.tsx'
 import * as styles from './styles.ts'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -182,6 +183,80 @@ function NativeForm() {
         </button>
       </div>
     </form>
+  )
+}
+
+/** Read-only controls outside any client entry: the server's HTML is all they get. */
+function ServerReadOnly() {
+  return () => (
+    <>
+      <form
+        id="server-invoice"
+        method="get"
+        action="/submitted"
+        aria-label="Locked invoice without a client entry"
+        mix={formStyles}
+      >
+        <div mix={styles.row}>
+          <Checkbox id="server-paid" name="paid" defaultValue="confirmed" defaultChecked readOnly />
+          <label for="server-paid" mix={styles.label}>
+            Paid
+          </label>
+        </div>
+        <div mix={styles.row}>
+          <Switch id="server-reminders" name="reminders" value="yes" readOnly />
+          <label for="server-reminders" mix={styles.label}>
+            Send reminders
+          </label>
+        </div>
+        <RadioGroup name="period" defaultValue="yearly" readOnly aria-label="Billing period">
+          <div mix={styles.row}>
+            <RadioGroupItem id="server-monthly" value="monthly" />
+            <label for="server-monthly" mix={styles.plainLabel}>
+              Monthly
+            </label>
+          </div>
+          <div mix={styles.row}>
+            <RadioGroupItem id="server-yearly" value="yearly" />
+            <label for="server-yearly" mix={styles.plainLabel}>
+              Yearly
+            </label>
+          </div>
+        </RadioGroup>
+        <RadioGroup name="plan" defaultValue="legacy" readOnly aria-label="Plan">
+          {[
+            ['legacy', 'Legacy, retired'],
+            ['basic', 'Basic'],
+            ['pro', 'Pro'],
+          ].map(([plan, label]) => (
+            <div key={plan} mix={styles.row}>
+              <RadioGroupItem id={`server-${plan}`} value={plan} disabled={plan === 'legacy'} />
+              <label for={`server-${plan}`} mix={styles.plainLabel}>
+                {label}
+              </label>
+            </div>
+          ))}
+        </RadioGroup>
+        <div mix={styles.wrap}>
+          <button type="submit" mix={buttonStyles}>
+            Send
+          </button>
+        </div>
+      </form>
+      <div mix={styles.row}>
+        <Switch
+          id="server-autopay"
+          name="autopay"
+          defaultValue="scheduled"
+          form="server-invoice"
+          defaultChecked
+          readOnly
+        />
+        <label for="server-autopay" mix={styles.label}>
+          Pay automatically, outside the form
+        </label>
+      </div>
+    </>
   )
 }
 
@@ -415,6 +490,25 @@ export function ControlsPage(handle: Handle<{ stylesheets: string[]; script: Scr
                 </Example>
                 <Example title="Filter">
                   <toggleGroup.ToggleGroupFilter />
+                </Example>
+              </div>
+            </Section>
+
+            <Section
+              id="read-only"
+              title="Read only"
+              description="Read-only controls keep their state and take focus, and the form submits them as usual."
+            >
+              <div mix={gridStyles}>
+                <Example title="In a client entry">
+                  <ReadOnlyInvoice />
+                </Example>
+                <Example title="Without a client entry">
+                  <p mix={styles.description}>
+                    No script runs here, so each control stays a stand-in that takes focus and keeps its state, and
+                    hidden inputs submit the values.
+                  </p>
+                  <ServerReadOnly />
                 </Example>
               </div>
             </Section>

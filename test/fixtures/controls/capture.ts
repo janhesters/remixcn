@@ -1,7 +1,8 @@
 // Captures the controls showcase in headless Chromium for UI reviews: the
 // desktop and narrow pages in both themes, keyboard focus in a toggle group
 // in dark mode, the page in forced colors, right-to-left text in dark mode,
-// and the native form at 200% text. Run `bun run capture:controls`.
+// the native form at 200% text, and the read-only controls with keyboard
+// focus on a radio the arrow keys reached. Run `bun run capture:controls`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -52,6 +53,17 @@ const shots: Shot[] = [
     fontSize: '32px',
     section: 'native-form',
   },
+  ...(['light', 'dark'] as const).map((colorScheme): Shot => ({
+    name: `read-only-keyboard-focus-${colorScheme}`,
+    width: desktop,
+    colorScheme,
+    section: 'read-only',
+    async prepare(page) {
+      // The arrow key moves focus from the selected radio, and the selection stays.
+      await page.getByRole('radio', { name: 'Quarterly' }).focus()
+      await page.keyboard.press('ArrowDown')
+    },
+  })),
 ]
 
 const output = fileURLToPath(new URL('../../../docs/images/controls/', import.meta.url))

@@ -15,6 +15,8 @@ import { ControlsPage, SubmittedPage } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const entry = 'test/fixtures/controls/entry.ts'
+// The read-only section's client entry and the layout it shares with the page.
+const islands = ['test/fixtures/controls/islands.tsx', 'test/fixtures/controls/styles.ts']
 
 export async function createControls() {
   let assets = createAssetServer({
@@ -22,7 +24,7 @@ export async function createControls() {
     basePath: '/assets',
     mounts: { registry: 'registry', fixture: 'test/fixtures/controls', npm: 'node_modules' },
     // The browser reaches the registry source and examples, as it would once installed under app/**/public/.
-    allowFiles: [entry, 'registry/**'],
+    allowFiles: [entry, ...islands, 'registry/**'],
     denyFiles: ['**/*.test.*'],
     allowPackages: ['remix'],
     watch: false,
