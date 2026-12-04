@@ -3,12 +3,13 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn), Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { attrs, createMixin, css, Fragment, on, ref } from 'remix/component'
-import type { Handle, MixinFactory, Props, RemixElement, RemixNode } from 'remix/component'
+import type { Handle, MixinDescriptor, Props, RemixElement, RemixNode } from 'remix/component'
 
 import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
 import type { Align, AnchorTarget, Side } from '#remixcn/lib/anchor-position.ts'
 import { focusScope } from '#remixcn/lib/focus-scope.ts'
 import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
+import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
 import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
@@ -25,9 +26,15 @@ import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 // runs, it places the popover next to the trigger and handles focus. The
 // parts run in the browser inside your client entry, like Button, so they
 // take your mixins.
+//
+// A trigger with openOnHover also opens it when the pointer rests on it, and
+// a popover opened that way stays open while the pointer is on the trigger,
+// the popover or the way between them. It leaves focus where it is and isn't
+// modal; a click or Enter on the trigger keeps it open as if pressed.
 
 export type PopoverOpenChangeReason =
   | 'trigger-press'
+  | 'trigger-hover'
   | 'close-press'
   | 'escape-key'
   | 'outside-press'
@@ -68,6 +75,8 @@ type Label = 'title' | 'description'
 
 interface PopoverApi {
   open: boolean
+  /** Whether hover opened it and nothing pressed it since: it closes when the pointer leaves, keeps focus where it is and isn't modal. */
+  hovered: boolean
   running: boolean
   modal: boolean
   contentId: string
@@ -79,7 +88,12 @@ interface PopoverApi {
   rendered: Record<Label, boolean>
   trigger: HTMLElement | null
   content: HTMLElement | null
-  setOpen(open: boolean, reason: PopoverOpenChangeReason, cause?: Event): void
+  /** Asks to open or close it, and says whether the state changes. */
+  setOpen(open: boolean, reason: PopoverOpenChangeReason, cause?: Event): boolean
+  /** Hover intent's request: it opens a closed popover and closes only one hover opened. */
+  hover(open: boolean, cause?: Event): void
+  /** A press on the trigger: it opens or closes the popover, and keeps one hover opened. */
+  press(cause: Event): void
   /** Closes a non-modal popover once focus leaves both the trigger and the content. */
   focusOut(event: FocusEvent): void
   attachTrigger(element: HTMLElement, signal: AbortSignal): void
@@ -138,9 +152,12 @@ export interface PopoverProps {
 export function Popover(handle: Handle<PopoverProps, PopoverApi>) {
   let uncontrolledOpen = handle.props.defaultOpen ?? false
   let foundContentId: string | undefined
+  // What opened it last, until it renders closed.
+  let openedBy: PopoverOpenChangeReason | null = null
 
   let api: PopoverApi = {
     open: false,
+    hovered: false,
     running: false,
     modal: false,
     contentId: `${handle.id}-content`,
@@ -151,12 +168,31 @@ export function Popover(handle: Handle<PopoverProps, PopoverApi>) {
     trigger: null,
     content: null,
     setOpen(open, reason, cause) {
-      if (handle.signal.aborted || !api.running) return
-      if (open === (handle.props.open ?? uncontrolledOpen)) return
+      if (handle.signal.aborted || !api.running) return false
+      if (open === (handle.props.open ?? uncontrolledOpen)) return false
       let event = new PopoverOpenChangeEvent(open, reason, cause)
       api.content?.dispatchEvent(event)
-      if (event.defaultPrevented) return
+      if (event.defaultPrevented) return false
       if (handle.props.open === undefined) uncontrolledOpen = open
+      // A close request keeps what opened it until it renders closed: an owner may keep it open.
+      if (open) openedBy = reason
+      void handle.update()
+      return true
+    },
+    hover(open, cause) {
+      // The trigger's state in the page, such as a disabled fieldset around it.
+      let disabled = api.trigger?.matches(':disabled, [aria-disabled="true"]') ?? false
+      let applies = open ? !api.open && !disabled : api.hovered
+      // A request it turns down renders again, so hover intent learns the state it kept.
+      if (!applies || !api.setOpen(open, 'trigger-hover', cause)) void handle.update()
+    },
+    press(cause) {
+      if (!api.hovered) {
+        api.setOpen(!api.open, 'trigger-press', cause)
+        return
+      }
+      // As Base UI's stickIfOpen: the press keeps it open, now as a pressed popover with focus inside.
+      openedBy = 'trigger-press'
       void handle.update()
     },
     focusOut(event) {
@@ -224,19 +260,36 @@ export function Popover(handle: Handle<PopoverProps, PopoverApi>) {
       })
     }
 
-    api.modal = modal
     api.contentId = findProps<{ id?: string }>(children, PopoverContent)?.id ?? foundContentId ?? `${handle.id}-content`
     api.open = api.running && (open ?? uncontrolledOpen)
+    if (!api.open) openedBy = null
+    api.hovered = api.open && openedBy === 'trigger-hover'
+    // Hover alone never makes the page wait.
+    api.modal = modal && !api.hovered
     return children
   }
 }
 
-const triggerMixin = createMixin<HTMLElement>((handle, type) => {
+export interface PopoverTriggerOptions {
+  /** Whether the pointer resting on the trigger opens the popover (defaults to `false`). Keyboard focus doesn't open it. */
+  openOnHover?: boolean
+  /** With `openOnHover`, milliseconds the pointer rests on the trigger before it opens (defaults to `300`). */
+  delay?: number
+  /** With `openOnHover`, milliseconds before a popover hover opened closes once the pointer has left it and the trigger (defaults to `0`). */
+  closeDelay?: number
+}
+
+function isDisabled(props: Record<string, unknown>) {
+  return props.disabled === true || props['aria-disabled'] === true || props['aria-disabled'] === 'true'
+}
+
+const triggerMixin = createMixin<HTMLElement, [options: PopoverTriggerOptions]>((handle, type) => {
   // Only a button can open a popover natively.
   let native = type === 'button'
 
-  return () => {
+  return (options, props) => {
     let api = usePopover(handle, 'popoverTrigger()')
+    let { openOnHover = false, delay = 300, closeDelay = 0 } = options
 
     return (
       <handle.element
@@ -250,10 +303,23 @@ const triggerMixin = createMixin<HTMLElement>((handle, type) => {
           attrs({ 'data-slot': 'popover-trigger' }),
           ref((node, signal) => api.attachTrigger(node, signal)),
           on('click', (event) => {
-            if (!event.defaultPrevented) api.setOpen(!api.open, 'trigger-press', event)
+            if (!event.defaultPrevented) api.press(event)
           }),
           // Focus that leaves through the trigger leaves the popover too.
           on('focusout', (event) => api.focusOut(event)),
+          // Always mixed in, so turning hover off stops its timers; while off it asks nothing.
+          // It sees only a popover hover opened as open, so it never asks to close a pressed one.
+          hoverIntent({
+            open: api.hovered,
+            // Also while a press keeps it open, so a delay that ran stops and Escape's close holds.
+            disabled: !openOnHover || isDisabled(props) || (api.open && !api.hovered),
+            delay,
+            closeDelay,
+            openOnFocus: false,
+            trackFocus: false,
+            popup: () => api.content,
+            onOpenChange: (open, _reason, event) => api.hover(open, event),
+          }),
         ]}
       />
     )
@@ -264,15 +330,29 @@ const triggerMixin = createMixin<HTMLElement>((handle, type) => {
  * Makes any element the popover's trigger, such as a styled button:
  * `<button type="button" mix={[buttonVariants({ variant: 'outline' }), popoverTrigger()]}>`.
  * On a native button, it opens the popover before the browser runs it too.
+ * `popoverTrigger({ openOnHover: true })` also opens it on hover.
  */
-export const popoverTrigger: MixinFactory<HTMLElement, []> = triggerMixin
+export function popoverTrigger(
+  options: PopoverTriggerOptions = {},
+): MixinDescriptor<HTMLElement, [options: PopoverTriggerOptions]> {
+  return triggerMixin(options)
+}
 
-/** A native button that opens and closes the popover. Give it `buttonVariants()` to look like a Button. */
-export function PopoverTrigger(handle: Handle<Props<'button'>>) {
+export type PopoverTriggerProps = Props<'button'> & PopoverTriggerOptions
+
+/** A native button that opens and closes the popover, and with `openOnHover` opens it on hover. Give it `buttonVariants()` to look like a Button. */
+export function PopoverTrigger(handle: Handle<PopoverTriggerProps>) {
   return () => {
-    let { type = 'button', mix, ...props } = handle.props
+    let { openOnHover, delay, closeDelay, type = 'button', mix, ...props } = handle.props
 
-    return <button data-slot="popover-trigger" {...props} type={type} mix={[mix, popoverTrigger()]} />
+    return (
+      <button
+        data-slot="popover-trigger"
+        {...props}
+        type={type}
+        mix={[mix, popoverTrigger({ openOnHover, delay, closeDelay })]}
+      />
+    )
   }
 }
 
@@ -314,13 +394,23 @@ export interface PopoverContentProps extends Props<'div'> {
 }
 
 // Shows the host in the top layer while open, and leaves it alone while
-// `open` is null. The browser hides a closed popover.
-const topLayer = createMixin<HTMLElement, [open: boolean | null]>(
-  (handle) => (open) => {
+// `open` is null. The browser hides a closed popover. Without `focus`, it
+// shows it without the browser's move to an `[autofocus]` element inside.
+const topLayer = createMixin<HTMLElement, [open: boolean | null, focus: boolean]>(
+  (handle) => (open, focus) => {
     handle.queueTask((node) => {
       if (open === null || !node.isConnected || node.matches(':popover-open') === open) return
-      if (open) node.showPopover()
-      else node.hidePopover()
+      if (!open) return node.hidePopover()
+      if (focus) return node.showPopover()
+      let autofocused = [node, ...node.querySelectorAll('[autofocus]')]
+        .filter((element) => element.hasAttribute('autofocus'))
+        .map((element) => [element, element.getAttribute('autofocus') ?? ''] as const)
+      for (let [element] of autofocused) element.removeAttribute('autofocus')
+      try {
+        node.showPopover()
+      } finally {
+        for (let [element, value] of autofocused) element.setAttribute('autofocus', value)
+      }
     })
     return handle.element
   },
@@ -382,7 +472,7 @@ export function PopoverContent(handle: Handle<PopoverContentProps>) {
       mix,
       ...props
     } = handle.props
-    let { open, modal } = api
+    let { open, modal, hovered } = api
     let title = findProps<{ id?: string }>(children, PopoverTitle, [PopoverHeader])
     let description = findProps<{ id?: string }>(children, PopoverDescription, [PopoverHeader])
     api.rendered = { title: title !== undefined, description: description !== undefined }
@@ -406,7 +496,8 @@ export function PopoverContent(handle: Handle<PopoverContentProps>) {
           mix,
           ref((node, signal) => api.attachContent(node, signal)),
           // Until it runs, the browser may have opened it natively; the root keeps it open once it runs.
-          topLayer(api.running ? open : null),
+          // Hover alone leaves focus where it is, also with an [autofocus] element inside.
+          topLayer(api.running ? open : null, !hovered),
           anchorPosition({
             open,
             anchor: anchor ?? (() => api.trigger),
@@ -426,7 +517,8 @@ export function PopoverContent(handle: Handle<PopoverContentProps>) {
             onDismiss: ({ reason, event }) =>
               api.setOpen(false, reason === 'close-request' ? 'escape-key' : reason, event),
           }),
-          focusScope({ open, initialFocus, returnFocus: finalFocus ?? (() => api.trigger) }),
+          // Hover alone leaves focus where it is; a press on the trigger brings it inside.
+          focusScope({ open: open && !hovered, initialFocus, returnFocus: finalFocus ?? (() => api.trigger) }),
           modalMixin({ open: open && modal, keep: () => [api.trigger] }),
           // Tab out of a non-modal popover closes it. Focus inside a nested popover is still inside.
           on('focusout', (event) => api.focusOut(event)),

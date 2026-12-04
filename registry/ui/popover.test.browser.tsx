@@ -656,3 +656,540 @@ describe('Popover in the browser', () => {
     assert.notEqual(first.content.id, second.content.id)
   })
 })
+
+function pointer(
+  type: 'pointerenter' | 'pointerleave' | 'pointermove',
+  target: Element,
+  x: number,
+  y: number,
+  pointerType = 'mouse',
+) {
+  target.dispatchEvent(
+    new PointerEvent(type, {
+      bubbles: type === 'pointermove',
+      cancelable: true,
+      composed: true,
+      pointerId: pointerType === 'touch' ? 2 : 1,
+      isPrimary: true,
+      pointerType,
+      clientX: x,
+      clientY: y,
+    }),
+  )
+}
+
+/** The pointer arrives on `element`'s middle. */
+function enter(element: Element, pointerType?: string) {
+  let { clientX, clientY } = center(element)
+  pointer('pointerenter', element, clientX, clientY, pointerType)
+}
+
+/** The pointer leaves `element` for a point far from it and its popover. */
+function leaveAway(element: Element) {
+  pointer('pointerleave', element, 700, 600)
+}
+
+/** The pointer leaves the trigger into the gap above the popover below it, then arrives on the popover. */
+function travel(trigger: Element, content: Element) {
+  let from = trigger.getBoundingClientRect()
+  let to = content.getBoundingClientRect()
+  let x = from.left + from.width / 2
+  let y = (from.bottom + to.top) / 2
+  pointer('pointerleave', trigger, x, y)
+  pointer('pointermove', document.body, x, y)
+  enter(content)
+}
+
+function HoverDimensions(
+  handle: Handle<{
+    delay?: number
+    closeDelay?: number
+    openOnHover?: boolean
+    modal?: boolean
+    disabled?: boolean
+    autofocus?: boolean
+  }>,
+) {
+  return () => {
+    let { openOnHover = true, modal, autofocus, ...trigger } = handle.props
+    return (
+      <Popover modal={modal}>
+        <PopoverTrigger openOnHover={openOnHover} {...trigger} mix={at(200, 200)}>
+          Dimensions
+        </PopoverTrigger>
+        <PopoverContent>
+          <PopoverTitle>Dimensions</PopoverTitle>
+          <input aria-label="Width" defaultValue="100%" />
+          <button type="button" autofocus={autofocus}>
+            Apply
+          </button>
+        </PopoverContent>
+      </Popover>
+    )
+  }
+}
+
+describe('Popover opening on hover', () => {
+  it('opens after the delay without moving focus, stays open on the way into it, and closes after the close delay unless the pointer comes back', async (t) => {
+    let reasons: Array<[boolean, PopoverOpenChangeReason]> = []
+    let { container } = mount(
+      t,
+      <div>
+        <button type="button">Before</button>
+        <HoverDimensions delay={80} closeDelay={80} />
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    content.addEventListener(popoverOpenChangeType, (event) => reasons.push([event.open, event.reason]))
+    let before = byText(container, 'Before')
+    before.focus()
+
+    enter(trigger)
+    await wait(40)
+    assert.equal(isOpen(content), false, 'not before the delay')
+    await settle(80)
+    assert.equal(isOpen(content), true)
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true')
+    assert.equal(document.activeElement, before, 'hover leaves focus where it is')
+
+    travel(trigger, content)
+    await settle(120)
+    assert.equal(isOpen(content), true, 'the way into it and the popover keep it open')
+
+    leaveAway(content)
+    await wait(30)
+    enter(content)
+    await settle(120)
+    assert.equal(isOpen(content), true, 'coming back cancels the pending close')
+
+    leaveAway(content)
+    await wait(30)
+    assert.equal(isOpen(content), true, 'not before the close delay')
+    await settle(80)
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, before, 'closing leaves focus where it is')
+    assert.deepEqual(reasons, [
+      [true, 'trigger-hover'],
+      [false, 'trigger-hover'],
+    ])
+  })
+
+  it("waits Base UI's 300ms by default, closes at once on leaving, and never opens when the pointer leaves first", async (t) => {
+    let { container } = mount(t, <HoverDimensions />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    enter(trigger)
+    await wait(100)
+    leaveAway(trigger)
+    await settle(300)
+    assert.equal(isOpen(content), false, 'a quick pass opens nothing')
+
+    enter(trigger)
+    await wait(200)
+    assert.equal(isOpen(content), false)
+    await settle(150)
+    assert.equal(isOpen(content), true)
+
+    leaveAway(trigger)
+    await settle()
+    assert.equal(isOpen(content), false)
+  })
+
+  it('opens only on press without openOnHover, and keyboard focus never opens it', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <HoverDimensions openOnHover={false} delay={0} />
+        <Popover>
+          <PopoverTrigger openOnHover delay={0} mix={at(400, 200)}>
+            Hoverable
+          </PopoverTrigger>
+          <PopoverContent>
+            <input aria-label="Name" />
+          </PopoverContent>
+        </Popover>
+      </div>,
+    )
+    await settle()
+    let plain = parts(container, 0)
+    let hoverable = parts(container, 1)
+
+    enter(plain.trigger)
+    await settle()
+    assert.equal(isOpen(plain.content), false)
+
+    hoverable.trigger.focus()
+    await settle()
+    assert.equal(isOpen(hoverable.content), false)
+  })
+
+  it('keeps a popover hover opened when its trigger is pressed, with focus inside, until the next press', async (t) => {
+    let reasons: Array<[boolean, PopoverOpenChangeReason]> = []
+    let { container } = mount(t, <HoverDimensions delay={0} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    content.addEventListener(popoverOpenChangeType, (event) => reasons.push([event.open, event.reason]))
+
+    enter(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+
+    trigger.focus()
+    press(trigger)
+    await settle()
+    assert.equal(isOpen(content), true, 'the press keeps it')
+    assert.equal(document.activeElement, byText(content, 'Width'))
+
+    leaveAway(trigger)
+    await settle()
+    assert.equal(isOpen(content), true, 'leaving no longer closes a pressed popover')
+
+    press(trigger)
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+    assert.deepEqual(reasons, [
+      [true, 'trigger-hover'],
+      [false, 'trigger-press'],
+    ])
+  })
+
+  it('opens on a press or Enter while a delay runs, and the delay ends then', async (t) => {
+    let reasons: Array<[boolean, PopoverOpenChangeReason]> = []
+    let { container } = mount(t, <HoverDimensions delay={60} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    content.addEventListener(popoverOpenChangeType, (event) => reasons.push([event.open, event.reason]))
+
+    enter(trigger)
+    trigger.focus()
+    // Enter on a button clicks it.
+    trigger.click()
+    await settle(100)
+    assert.equal(isOpen(content), true)
+    assert.equal(document.activeElement, byText(content, 'Width'))
+
+    leaveAway(trigger)
+    await settle(100)
+    assert.equal(isOpen(content), true)
+    assert.deepEqual(reasons, [[true, 'trigger-press']])
+  })
+
+  it('closes a popover hover opened on Escape and a press elsewhere, and stays closed while the pointer rests', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <HoverDimensions delay={0} />
+        <p mix={at(600, 500)}>Elsewhere</p>
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+
+    enter(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    escape()
+    await settle()
+    assert.equal(isOpen(content), false)
+    await settle(50)
+    assert.equal(isOpen(content), false, 'the resting pointer opens nothing')
+
+    leaveAway(trigger)
+    enter(trigger)
+    await settle()
+    assert.equal(isOpen(content), true, 'coming back opens it again')
+
+    leaveAway(trigger)
+    await settle()
+    enter(trigger)
+    await settle()
+    press(byText(container, 'Elsewhere'))
+    await settle()
+    assert.equal(isOpen(content), false)
+  })
+
+  it('opens on a tap as a press, not as hover', async (t) => {
+    let { container } = mount(t, <HoverDimensions delay={0} />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    enter(trigger, 'touch')
+    await settle()
+    assert.equal(isOpen(content), false, 'touch never hovers')
+
+    trigger.click()
+    await settle()
+    assert.equal(isOpen(content), true)
+    pointer('pointerleave', trigger, 700, 600, 'touch')
+    await settle()
+    assert.equal(isOpen(content), true)
+  })
+
+  it('never opens from a disabled trigger, and a focused trigger keeps no popover hover opened', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <HoverDimensions delay={0} disabled />
+        <Popover>
+          <PopoverTrigger openOnHover delay={0} aria-disabled="true" mix={at(400, 200)}>
+            Soon
+          </PopoverTrigger>
+          <PopoverContent>Soon</PopoverContent>
+        </Popover>
+        <Popover>
+          <PopoverTrigger openOnHover delay={0} mix={at(600, 200)}>
+            Focused
+          </PopoverTrigger>
+          <PopoverContent>Focused</PopoverContent>
+        </Popover>
+      </div>,
+    )
+    await settle()
+    for (let index of [0, 1]) {
+      let { trigger, content } = parts(container, index)
+      enter(trigger)
+      await settle()
+      assert.equal(isOpen(content), false, `trigger ${index}`)
+    }
+
+    let { trigger, content } = parts(container, 2)
+    trigger.focus()
+    enter(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    leaveAway(trigger)
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it('asks a controlled owner with the hover reason, and hovers again after the owner turned it down', async (t) => {
+    let reasons: Array<[boolean, PopoverOpenChangeReason]> = []
+    let open = false
+    let refuse = true
+
+    function Controlled(handle: Handle) {
+      return () => (
+        <Popover open={open}>
+          <PopoverTrigger openOnHover delay={0}>
+            Filters
+          </PopoverTrigger>
+          <PopoverContent
+            mix={on(popoverOpenChangeType, (event) => {
+              reasons.push([event.open, event.reason])
+              if (refuse) return event.preventDefault()
+              open = event.open
+              void handle.update()
+            })}
+          >
+            Status
+          </PopoverContent>
+        </Popover>
+      )
+    }
+
+    let { container } = mount(t, <Controlled />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    enter(trigger)
+    await settle()
+    assert.equal(isOpen(content), false)
+    leaveAway(trigger)
+    await settle()
+
+    refuse = false
+    enter(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    leaveAway(trigger)
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.deepEqual(reasons, [
+      [true, 'trigger-hover'],
+      [true, 'trigger-hover'],
+      [false, 'trigger-hover'],
+    ])
+  })
+
+  it('stays non-modal while hover opened it, and turns modal once its trigger is pressed', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <HoverDimensions delay={0} modal />
+        <button type="button">Elsewhere</button>
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let elsewhere = byText(container, 'Elsewhere')
+
+    enter(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(elsewhere.closest('[inert]'), null)
+
+    press(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.ok(elsewhere.closest('[inert]'), 'the page outside is inert')
+  })
+
+  it('stops a pending open when hover is turned off or the popover goes away', async (t) => {
+    let reasons: PopoverOpenChangeReason[] = []
+    let openOnHover = true
+    let shown = true
+    let update = () => {}
+
+    function Toggle(handle: Handle) {
+      update = () => void handle.update()
+      return () =>
+        shown ? (
+          <Popover>
+            <PopoverTrigger openOnHover={openOnHover} delay={40}>
+              Filters
+            </PopoverTrigger>
+            <PopoverContent mix={on(popoverOpenChangeType, (event) => void reasons.push(event.reason))}>
+              Status
+            </PopoverContent>
+          </Popover>
+        ) : null
+    }
+
+    let { container } = mount(t, <Toggle />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    enter(trigger)
+    openOnHover = false
+    update()
+    await settle(80)
+    assert.equal(isOpen(content), false)
+
+    openOnHover = true
+    update()
+    await settle()
+    leaveAway(trigger)
+    enter(trigger)
+    shown = false
+    update()
+    await settle(80)
+    assert.deepEqual(reasons, [])
+  })
+
+  // Regression: a press during the hover delay, then Escape, reopened it on hover; https://github.com/janhesters/remixcn/pull/461#pullrequestreview-6180467894
+  it("keeps Escape's close after a press made while the hover delay ran, until the pointer comes back", async (t) => {
+    let reasons: Array<[boolean, PopoverOpenChangeReason]> = []
+    let { container } = mount(t, <HoverDimensions delay={80} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    content.addEventListener(popoverOpenChangeType, (event) => reasons.push([event.open, event.reason]))
+
+    enter(trigger)
+    trigger.focus()
+    press(trigger)
+    await settle()
+    escape()
+    await settle(120)
+    assert.equal(isOpen(content), false, 'the delay that ran opens nothing')
+
+    leaveAway(trigger)
+    enter(trigger)
+    await settle(120)
+    assert.equal(isOpen(content), true)
+    assert.deepEqual(reasons, [
+      [true, 'trigger-press'],
+      [false, 'escape-key'],
+      [true, 'trigger-hover'],
+    ])
+  })
+
+  // Regression: showPopover() moved focus to an [autofocus] element on hover; https://github.com/janhesters/remixcn/pull/461#pullrequestreview-6180467894
+  it('leaves focus where it is on hover with an [autofocus] element inside, which a press then focuses', async (t) => {
+    let { container } = mount(t, <HoverDimensions delay={0} autofocus />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let apply = byText(content, 'Apply')
+
+    trigger.focus()
+    enter(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(document.activeElement, trigger)
+    assert.ok(apply.hasAttribute('autofocus'), 'its autofocus stays')
+
+    press(trigger)
+    await settle()
+    assert.equal(document.activeElement, apply)
+  })
+
+  // Regression: a trigger in a disabled fieldset opened on hover; https://github.com/janhesters/remixcn/pull/461#pullrequestreview-6180467894
+  it('never opens from a trigger a disabled fieldset disables', async (t) => {
+    let { container } = mount(
+      t,
+      <fieldset disabled>
+        <HoverDimensions delay={0} />
+      </fieldset>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    assert.ok(trigger.matches(':disabled'))
+
+    enter(trigger)
+    await settle()
+    assert.equal(isOpen(content), false)
+  })
+
+  // Regression: an owner that kept it open after a hover close request made it modal and focused it; https://github.com/janhesters/remixcn/pull/461#pullrequestreview-6180467894
+  it('stays a hover popover when a controlled owner keeps it open after a close request', async (t) => {
+    let reasons: Array<[boolean, PopoverOpenChangeReason]> = []
+    let open = false
+
+    function Controlled(handle: Handle) {
+      return () => (
+        <div>
+          <Popover open={open} modal>
+            <PopoverTrigger openOnHover delay={0} mix={at(200, 200)}>
+              Filters
+            </PopoverTrigger>
+            <PopoverContent
+              mix={on(popoverOpenChangeType, (event) => {
+                reasons.push([event.open, event.reason])
+                // The owner opens it, and keeps it open.
+                if (!event.open) return
+                open = true
+                void handle.update()
+              })}
+            >
+              <input aria-label="Filter" />
+            </PopoverContent>
+          </Popover>
+          <button type="button" mix={at(600, 500)}>
+            Elsewhere
+          </button>
+        </div>
+      )
+    }
+
+    let { container } = mount(t, <Controlled />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let elsewhere = byText(container, 'Elsewhere')
+    elsewhere.focus()
+
+    enter(trigger)
+    await settle()
+    leaveAway(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(document.activeElement, elsewhere, 'focus stays where it was')
+    assert.equal(elsewhere.closest('[inert]'), null, 'the page stays usable')
+    assert.deepEqual(reasons, [
+      [true, 'trigger-hover'],
+      [false, 'trigger-hover'],
+    ])
+  })
+})

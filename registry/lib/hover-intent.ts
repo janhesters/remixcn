@@ -78,6 +78,12 @@ export interface HoverIntentOptions {
    * the popup keeps it open, as in a submenu that focuses the item under the pointer.
    */
   openOnFocus?: boolean
+  /**
+   * Whether focus counts at all (defaults to `true`). Without it, only the
+   * pointer opens and keeps the popup open, as a popover that opens on hover
+   * and closes once the pointer leaves, wherever focus is.
+   */
+  trackFocus?: boolean
   /** Whether to ignore hover and focus, and cancel a pending change (defaults to `false`). */
   disabled?: boolean
 }
@@ -227,6 +233,7 @@ export function createHoverIntent(trigger: HTMLElement, initial: HoverIntentOpti
     element.addEventListener(
       'focusin',
       (event) => {
+        if (options.trackFocus === false) return
         if (!opensOnFocus()) {
           // Focus never opens it, so a hover delay that runs goes on.
           focused = true
@@ -241,6 +248,7 @@ export function createHoverIntent(trigger: HTMLElement, initial: HoverIntentOpti
     element.addEventListener(
       'focusout',
       (event) => {
+        if (options.trackFocus === false) return
         // Focus moving between the trigger and the popup keeps it; the focusin that follows decides.
         if (contains(element, event.relatedTarget) || contains(other(), event.relatedTarget)) return
         focused = false

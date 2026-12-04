@@ -1154,7 +1154,8 @@
         "layer",
         "focus-scope",
         "modal",
-        "anchor-position"
+        "anchor-position",
+        "hover-intent"
       ],
       "upstreamImports": [
         "@base-ui/react",
