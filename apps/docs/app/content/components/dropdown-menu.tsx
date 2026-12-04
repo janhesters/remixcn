@@ -44,7 +44,11 @@ import {
       the groups, shortcuts and submenus they share with it.
     </P>
   ),
-  examples: { module: examples },
+  examples: {
+    // The reference's demo and examples first, in its order, then RemixCN's theme picker.
+    titles: { DropdownMenuRadioGroupDemo: 'Radio group', DropdownMenuCheckboxesIcons: 'Checkboxes icons' },
+    module: examples,
+  },
   keyboard: [
     ['Enter, Space, Arrow Down', 'Open the menu on its first item. Arrow Up opens it on the last.'],
     ['Arrow keys, Home, End', 'Move between items, skipping disabled ones.'],

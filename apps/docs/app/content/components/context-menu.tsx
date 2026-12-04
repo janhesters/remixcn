@@ -30,9 +30,8 @@ import {
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
-    order: ['ContextMenuWithGroups', 'ContextMenuWithIcons', 'ContextMenuSides'],
-    fill: ['ContextMenuSides'],
+    // The reference's demo and examples come first, in its order, then RemixCN's own. With icons and
+    // With groups stay for the links that name them, #example-with-icons and #example-with-groups.
     module: examples,
   },
   keyboard: [

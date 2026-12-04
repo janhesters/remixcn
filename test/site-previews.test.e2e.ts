@@ -142,7 +142,7 @@ describe('the examples', () => {
     }
   })
 
-  for (let name of ['dropdown-menu', 'form']) {
+  for (let name of ['form']) {
     it(`land ${name}'s earlier Examples link on its lead, its only example, also without JavaScript`, async (t) => {
       for (let javaScript of [true, false]) {
         let { page } = await open(t, `${href(`docs/components/${name}/`)}#examples`, { javaScript })
