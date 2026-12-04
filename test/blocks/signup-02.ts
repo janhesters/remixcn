@@ -1,0 +1,57 @@
+// Signup 02's parameters and own cases, which test/signup-blocks.test.e2e.ts runs.
+import * as assert from 'remix/assert'
+
+import type { SignupBlockTests } from '../block-tests.ts'
+
+export default {
+  params: { fields: ['name', 'email', 'password', 'confirmation'], providers: ['Sign up with GitHub'] },
+  cases: [
+    {
+      title: 'shows the cover of Signup 02 from 64rem, and hides it from assistive technology',
+      async run(t, { open }) {
+        let { page } = await open(t, '/signup-02')
+        let cover = page.locator('[aria-hidden="true"]:has(svg)').last()
+        assert.ok(await cover.isVisible())
+        await page.setViewportSize({ width: 1000, height: 720 })
+        await cover.waitFor({ state: 'hidden' })
+      },
+    },
+    {
+      title: "fills Signup 02's cover with shadcn's placeholder, dimmed in the nearest dark theme",
+      async run(t, { open }) {
+        let { page } = await open(t, '/signup-02')
+        let cover = page.locator('[aria-hidden="true"]:has(svg)').last()
+        let picture = cover.locator('svg')
+        let [coverBox, pictureBox] = await Promise.all([cover.boundingBox(), picture.boundingBox()])
+        assert.deepEqual(pictureBox, coverBox)
+
+        // shadcn's dark:brightness-[0.2] paints #eaeaea as #2f2f2f.
+        let base = () =>
+          picture
+            .locator('rect')
+            .first()
+            .evaluate((rect) => getComputedStyle(rect).fill)
+        let setTheme = (selector: string, theme: string | null) =>
+          page.evaluate(
+            ([selector, value]) => {
+              let element = document.querySelector(selector!)!
+              if (value) element.setAttribute('data-theme', value)
+              else element.removeAttribute('data-theme')
+            },
+            [selector, theme],
+          )
+        let light = 'rgb(234, 234, 234)'
+        let dimmed = 'rgb(47, 47, 47)'
+        assert.equal(await base(), light)
+        await setTheme('html', 'dark')
+        assert.equal(await base(), dimmed)
+        await setTheme('body', 'light')
+        assert.equal(await base(), light)
+        await setTheme('body', null)
+        await setTheme('html', null)
+        await page.emulateMedia({ colorScheme: 'dark' })
+        assert.equal(await base(), dimmed)
+      },
+    },
+  ],
+} satisfies SignupBlockTests

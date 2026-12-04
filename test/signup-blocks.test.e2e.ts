@@ -4,7 +4,8 @@
 // validation with a password that's too short or doesn't match, 320px with
 // text at 200%, provider buttons that lead nowhere, the demo that sends
 // nothing with or without JavaScript, and a form given an app's route, which
-// posts there with or without JavaScript.
+// posts there with or without JavaScript. Each block's fields, providers and
+// own cases, such as its cover, are in its module in test/blocks/.
 import type { BrowserContext } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
@@ -12,6 +13,8 @@ import { afterAll, describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
+import { loadBlockTests, registerBlockCases } from './block-tests.ts'
+import type { FormKit, SignupBlockTests, SignupParams } from './block-tests.ts'
 import { blocks as catalogBlocks } from './fixtures/blocks/page.tsx'
 import { createBlockExamples } from './fixtures/blocks/server.tsx'
 import { suppressValidationMessages } from './validation.ts'
@@ -99,25 +102,17 @@ const password: SignupField = {
 }
 const confirmation: SignupField = { ...password, label: 'Confirm Password', name: 'confirm-password' }
 
-/** The fields each block asks for, in their order. */
-const fields: Record<string, SignupField[]> = {
-  'signup-01': [name, email, password, confirmation],
-  'signup-02': [name, email, password, confirmation],
-  'signup-03': [name, email, password, confirmation],
-  'signup-04': [email, password, confirmation],
-  'signup-05': [email],
-}
-
-/** The provider buttons each block shows, by their names. */
-const providers: Record<string, string[]> = {
-  'signup-01': ['Sign up with Google'],
-  'signup-02': ['Sign up with GitHub'],
-  'signup-03': [],
-  'signup-04': ['Sign up with Apple', 'Sign up with Google', 'Sign up with Meta'],
-  'signup-05': ['Continue with Apple', 'Continue with Google'],
-}
+const fieldsOf: Record<SignupParams['fields'][number], SignupField> = { name, email, password, confirmation }
+const modules = await loadBlockTests<SignupBlockTests>(blocks.map((block) => block.name))
+/** The fields each block asks for, in their order, from its module. */
+const fields = Object.fromEntries(
+  modules.map(({ name, tests }) => [name, tests.params.fields.map((field) => fieldsOf[field])]),
+)
+/** The provider buttons each block shows, by their names, from its module. */
+const providers = Object.fromEntries(modules.map(({ name, tests }) => [name, tests.params.providers]))
 
 const withPasswords = blocks.filter((block) => fields[block.name]!.includes(password))
+const kit: FormKit = { open, visit }
 
 function status(page: Page) {
   return page.getByRole('status')
@@ -138,11 +133,8 @@ describe('the Signup blocks', () => {
   })
 
   it('lists five blocks, each with its fields and provider buttons', () => {
-    assert.deepEqual(
-      blocks.map((block) => block.name),
-      Object.keys(fields),
-    )
-    assert.deepEqual(Object.keys(providers), Object.keys(fields))
+    assert.equal(blocks.length, 5)
+    for (let block of blocks) assert.ok(fields[block.name]!.length > 0 && providers[block.name], block.name)
   })
 
   for (let block of blocks) {
@@ -208,94 +200,6 @@ describe('the Signup blocks', () => {
       assert.deepEqual(found, [])
     })
   }
-
-  it('shows the cover of Signup 02 from 64rem and of Signup 04 from 48rem, and hides it from assistive technology', async (t) => {
-    let { page } = await open(t, '/signup-02')
-    let cover = page.locator('[aria-hidden="true"]:has(svg)').last()
-    assert.ok(await cover.isVisible())
-    await page.setViewportSize({ width: 1000, height: 720 })
-    await cover.waitFor({ state: 'hidden' })
-
-    await visit(page, '/signup-04')
-    let image = page.locator('img')
-    assert.equal(await image.getAttribute('alt'), '')
-    assert.ok(await image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 1200))
-    assert.ok(await image.isVisible())
-
-    // Grayed and dimmed in the dark theme, as upstream, by the nearest theme: the system's, the page's or a section's.
-    let layers = () =>
-      image.evaluate((img) => {
-        let cover = img.parentElement!
-        return [getComputedStyle(cover, '::before').backgroundColor, getComputedStyle(cover, '::after').backgroundColor]
-      })
-    let setThemes = (root: string | null, section: string | null) =>
-      page.evaluate(
-        ([html, body]) => {
-          for (let [element, value] of [
-            [document.documentElement, html],
-            [document.body, body],
-          ] as const) {
-            if (value) element.setAttribute('data-theme', value)
-            else element.removeAttribute('data-theme')
-          }
-        },
-        [root, section],
-      )
-    let plain = ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)']
-    let dimmed = ['rgb(0, 0, 0)', 'rgb(51, 51, 51)']
-    assert.deepEqual(await layers(), plain)
-    await setThemes('dark', null)
-    assert.deepEqual(await layers(), dimmed)
-    await setThemes('dark', 'light')
-    assert.deepEqual(await layers(), plain)
-    await setThemes('light', 'dark')
-    assert.deepEqual(await layers(), dimmed)
-    await setThemes(null, null)
-    await page.emulateMedia({ colorScheme: 'dark' })
-    assert.deepEqual(await layers(), dimmed)
-    await setThemes('light', null)
-    assert.deepEqual(await layers(), plain)
-    await setThemes(null, null)
-    await page.emulateMedia({ colorScheme: 'light' })
-
-    await page.setViewportSize({ width: 700, height: 720 })
-    await image.waitFor({ state: 'hidden' })
-  })
-
-  it("fills Signup 02's cover with shadcn's placeholder, dimmed in the nearest dark theme", async (t) => {
-    let { page } = await open(t, '/signup-02')
-    let cover = page.locator('[aria-hidden="true"]:has(svg)').last()
-    let picture = cover.locator('svg')
-    let [coverBox, pictureBox] = await Promise.all([cover.boundingBox(), picture.boundingBox()])
-    assert.deepEqual(pictureBox, coverBox)
-
-    // shadcn's dark:brightness-[0.2] paints #eaeaea as #2f2f2f.
-    let base = () =>
-      picture
-        .locator('rect')
-        .first()
-        .evaluate((rect) => getComputedStyle(rect).fill)
-    let setTheme = (selector: string, theme: string | null) =>
-      page.evaluate(
-        ([selector, value]) => {
-          let element = document.querySelector(selector!)!
-          if (value) element.setAttribute('data-theme', value)
-          else element.removeAttribute('data-theme')
-        },
-        [selector, theme],
-      )
-    let light = 'rgb(234, 234, 234)'
-    let dimmed = 'rgb(47, 47, 47)'
-    assert.equal(await base(), light)
-    await setTheme('html', 'dark')
-    assert.equal(await base(), dimmed)
-    await setTheme('body', 'light')
-    assert.equal(await base(), light)
-    await setTheme('body', null)
-    await setTheme('html', null)
-    await page.emulateMedia({ colorScheme: 'dark' })
-    assert.equal(await base(), dimmed)
-  })
 
   it('fits every block in a 320px window without scrolling sideways, also with text at 200%', async (t) => {
     let { page } = await open(t, `/${blocks[0]!.name}`, { width: 320 })
@@ -439,4 +343,6 @@ describe('the Signup blocks', () => {
       }
     }
   })
+
+  registerBlockCases(modules, kit)
 })

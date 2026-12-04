@@ -3,7 +3,8 @@
 // labeled fields, a keyboard submit, the browser's validation, 320px with
 // text at 200%, provider buttons that lead nowhere, the demo that sends
 // nothing with or without JavaScript, and a form given an app's route, which
-// posts there with or without JavaScript.
+// posts there with or without JavaScript. Each block's parameters and own
+// cases, such as its cover, are in its module in test/blocks/.
 import type { BrowserContext } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
@@ -11,6 +12,8 @@ import { afterAll, describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
+import { loadBlockTests, registerBlockCases } from './block-tests.ts'
+import type { FormKit, LoginBlockTests, LoginParams } from './block-tests.ts'
 import { blocks as catalogBlocks } from './fixtures/blocks/page.tsx'
 import { createBlockExamples } from './fixtures/blocks/server.tsx'
 import { suppressValidationMessages } from './validation.ts'
@@ -65,29 +68,12 @@ async function visit(page: Page, path: string, javaScript = true) {
 }
 
 const blocks = catalogBlocks.filter((block) => block.category === 'login')
-/** Login 05 asks only for an email address, to send a sign-in link. */
-const withPassword = blocks.filter((block) => block.name !== 'login-05')
-
-/** The provider buttons each block shows, by their names. */
-const providers: Record<string, string[]> = {
-  'login-01': ['Login with Google'],
-  'login-02': ['Login with GitHub'],
-  'login-03': ['Login with Apple', 'Login with Google'],
-  'login-04': ['Login with Apple', 'Login with Google', 'Login with Meta'],
-  'login-05': ['Continue with Apple', 'Continue with Google'],
-}
-
-/** The color the browser painted at a point of the window, as sRGB bytes, read from a screenshot in the page itself. */
-async function paintedPixel(page: Page, x: number, y: number) {
-  let png = await page.screenshot({ clip: { x, y, width: 1, height: 1 }, scale: 'css', animations: 'disabled' })
-  return page.evaluate(async (data) => {
-    let bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob())
-    let canvas = new OffscreenCanvas(1, 1)
-    let context = canvas.getContext('2d')!
-    context.drawImage(bitmap, 0, 0)
-    return Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3)
-  }, png.toString('base64'))
-}
+const modules = await loadBlockTests<LoginBlockTests>(blocks.map((block) => block.name))
+const params = new Map<string, LoginParams>(modules.map(({ name, tests }) => [name, tests.params]))
+/** The parameters of a block, from its module. */
+const of = (block: { name: string }) => params.get(block.name)!
+const withPassword = blocks.filter((block) => of(block).password)
+const kit: FormKit = { open, visit }
 
 function status(page: Page) {
   return page.getByRole('status')
@@ -99,10 +85,8 @@ describe('the Login blocks', () => {
   })
 
   it('lists five blocks, each with its provider buttons', () => {
-    assert.deepEqual(
-      blocks.map((block) => block.name),
-      Object.keys(providers),
-    )
+    assert.equal(blocks.length, 5)
+    for (let block of blocks) assert.ok(of(block).providers.length > 0, block.name)
   })
 
   for (let block of blocks) {
@@ -120,7 +104,7 @@ describe('the Login blocks', () => {
         assert.equal(await email.getAttribute('name'), 'email')
         assert.ok(await email.isVisible())
         let password = page.getByLabel('Password', { exact: true })
-        if (block.name === 'login-05') {
+        if (!of(block).password) {
           assert.equal(await password.count(), 0)
           assert.equal(await email.getAttribute('autocomplete'), 'email')
         } else {
@@ -129,7 +113,7 @@ describe('the Login blocks', () => {
           assert.equal(await email.getAttribute('autocomplete'), 'username')
           assert.ok(await page.getByRole('link', { name: 'Forgot your password?' }).isVisible())
         }
-        for (let name of providers[block.name]!) {
+        for (let name of of(block).providers) {
           assert.ok(await page.getByRole('button', { name, exact: true }).isVisible(), `${block.name} shows ${name}`)
         }
         // The sign-up line and the terms center their text, as upstream, whichever rule rendered first.
@@ -150,63 +134,6 @@ describe('the Login blocks', () => {
       assert.deepEqual(found, [])
     })
   }
-
-  it('shows the cover of Login 02 from 64rem and of Login 04 from 48rem, and hides it from assistive technology', async (t) => {
-    let { page } = await open(t, '/login-02')
-    let image = page.locator('img')
-    assert.equal(await image.getAttribute('alt'), '')
-    assert.ok(await image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 1200))
-    assert.ok(await image.isVisible())
-    await page.setViewportSize({ width: 1000, height: 720 })
-    await image.waitFor({ state: 'hidden' })
-
-    // Dimmed and gray in the dark theme, as upstream, by the nearest theme: the system's, the app's data-theme, or a
-    // section's that differs from its page's. The placeholder's plain area paints 234 undimmed and 47 dimmed.
-    await page.setViewportSize({ width: 1280, height: 720 })
-    await image.waitFor({ state: 'visible' })
-    let box = (await image.boundingBox())!
-    let painted = () => paintedPixel(page, box.x + 20, box.y + 20)
-    let setThemes = (root: string | null, section: string | null) =>
-      page.evaluate(
-        ([root, section]) => {
-          for (let [element, value] of [
-            [document.documentElement, root],
-            [document.body, section],
-          ] as const) {
-            if (value) element.setAttribute('data-theme', value)
-            else element.removeAttribute('data-theme')
-          }
-        },
-        [root, section],
-      )
-    let found: string[] = []
-    for (let [scheme, root, section, expected] of [
-      ['light', null, null, 234],
-      ['light', 'dark', null, 47],
-      ['dark', null, null, 47],
-      ['dark', 'light', null, 234],
-      ['light', 'dark', 'light', 234],
-      ['dark', null, 'light', 234],
-      ['light', 'light', 'dark', 47],
-    ] as const) {
-      await page.emulateMedia({ colorScheme: scheme })
-      await setThemes(root, section)
-      let pixel = await painted()
-      if (pixel.some((channel) => Math.abs(channel - expected) > 2)) {
-        found.push(`${scheme} system, root ${root}, section ${section}: [${pixel}], expected ${expected}`)
-      }
-    }
-    assert.deepEqual(found, [])
-    await setThemes(null, null)
-    await page.emulateMedia({ colorScheme: 'light' })
-    await page.setViewportSize({ width: 1000, height: 720 })
-
-    await visit(page, '/login-04')
-    let cover = page.locator('[aria-hidden="true"]:has(svg)').last()
-    assert.ok(await cover.isVisible())
-    await page.setViewportSize({ width: 700, height: 720 })
-    await cover.waitFor({ state: 'hidden' })
-  })
 
   it('fits every block in a 320px window without scrolling sideways, also with text at 200%', async (t) => {
     let { page } = await open(t, `/${blocks[0]!.name}`, { width: 320 })
@@ -235,16 +162,15 @@ describe('the Login blocks', () => {
       let url = page.url()
       await page.getByLabel('Email', { exact: true }).focus()
       await page.keyboard.type('reader@example.com')
-      if (block.name !== 'login-05') {
+      if (of(block).password) {
         // From the email to the password: the recovery link sits between them in the reading order.
         await page.getByLabel('Password', { exact: true }).focus()
         await page.keyboard.type('a secret')
       }
       await page.keyboard.press('Enter')
-      let expected =
-        block.name === 'login-05'
-          ? 'Demo: nothing was sent. Your app would email a sign-in link to reader@example.com here.'
-          : 'Demo: nothing was sent. Your app would sign in reader@example.com here.'
+      let expected = of(block).password
+        ? 'Demo: nothing was sent. Your app would sign in reader@example.com here.'
+        : 'Demo: nothing was sent. Your app would email a sign-in link to reader@example.com here.'
       await status(page).getByText(expected).waitFor()
       assert.equal(page.url(), url, `${block.name} stays on its page`)
       assert.doesNotMatch(await status(page).innerText(), /a secret/)
@@ -264,7 +190,7 @@ describe('the Login blocks', () => {
       await email.press('Enter')
       assert.deepEqual(
         await failed(),
-        block.name === 'login-05' ? ['email', 'email'] : ['email', 'password', 'email', 'password'],
+        of(block).password ? ['email', 'password', 'email', 'password'] : ['email', 'email'],
         block.name,
       )
       assert.equal(await status(page).innerText(), '', `${block.name} said nothing`)
@@ -277,7 +203,7 @@ describe('the Login blocks', () => {
     for (let block of blocks) {
       await visit(page, `/${block.name}`)
       let url = page.url()
-      for (let name of providers[block.name]!) {
+      for (let name of of(block).providers) {
         let provider = name.replace(/^(Login|Continue) with /, '')
         await page.getByRole('button', { name, exact: true }).click()
         await status(page).getByText(`Demo: nothing was sent. Your app would continue with ${provider} here.`).waitFor()
@@ -295,7 +221,7 @@ describe('the Login blocks', () => {
       assert.ok(await login.isDisabled(), `${block.name}'s Login waits for the script`)
       let email = page.getByLabel('Email', { exact: true })
       await email.fill('reader@example.com')
-      if (block.name !== 'login-05') await page.getByLabel('Password', { exact: true }).fill('a secret')
+      if (of(block).password) await page.getByLabel('Password', { exact: true }).fill('a secret')
       await email.press('Enter')
       await login.click({ force: true })
     }
@@ -311,7 +237,7 @@ describe('the Login blocks', () => {
         let email = page.getByLabel('Email', { exact: true })
         await email.fill('reader@example.com')
         let expected = ['email: reader@example.com']
-        if (block.name !== 'login-05') {
+        if (of(block).password) {
           await page.getByLabel('Password', { exact: true }).fill('a secret')
           expected.push('password: 8 characters')
         }
@@ -326,4 +252,6 @@ describe('the Login blocks', () => {
       }
     }
   })
+
+  registerBlockCases(modules, kit)
 })
