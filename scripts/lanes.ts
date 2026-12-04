@@ -27,10 +27,11 @@ export interface Lane {
    * balances the shards and starts each shard's longest files first. A run of
    * the whole lane, as `bun run check e2e` does locally, passes every file in
    * that order and then `glob`, which names every test file of the lane.
-   * `together` holds, by project, patterns of files that share one setup in a
-   * shard, such as the site build: each pattern's files go to one shard and
-   * start first there, so they wait for that setup side by side instead of
-   * beside other files' load (#366).
+   * `together` holds, by project, the files that share one setup in a shard,
+   * such as the site build: a pattern's files go to one shard, or a
+   * `SharedSetup`'s to as many shards as its `parts`, each with its own run of
+   * the setup, and start first there, so they wait for that setup side by side
+   * instead of beside other files' load (#366, #496).
    */
   shards?: {
     glob: string
@@ -61,6 +62,16 @@ export interface Shard {
  * WebKit starts them together, first in their shard.
  */
 export const siteBuildFiles = /^test\/site(-[a-z]+)*\.test\.e2e\.ts$/
+
+/**
+ * WebKit's site files: in the Playwright image they take about half of
+ * WebKit's file seconds, so a shard or two of them would set WebKit's slowest
+ * job (#496, #543). They run in three of its four shards, each with a build
+ * of its own: the 21.4-second median build the image's WebKit shards report
+ * as `[site-setup]`, on each of the runner's four workers, since every worker
+ * waits for it. The fourth shard runs files that need no build.
+ */
+export const webkitSiteBuild: SharedSetup = { files: siteBuildFiles, parts: 3, setupSeconds: 86 }
 
 export const lanes: Lane[] = [
   { name: 'format', script: 'check:format', checks: 'Prettier formatting' },
