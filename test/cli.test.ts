@@ -31,6 +31,8 @@ import { categoryCommand, chartPath, copiedCharts } from '../apps/docs/app/conte
 import { discoveryCommands, overwriteCommands, quickStart } from '../apps/docs/app/content/cli.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
 import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
+import { snippets as scrollFadeGuide } from '../apps/docs/app/content/scroll-fade.tsx'
+import { snippets as shimmerGuide } from '../apps/docs/app/content/shimmer.tsx'
 import { snippets as typesetGuide } from '../apps/docs/app/content/typeset.tsx'
 import { repository } from '../apps/docs/app/site.ts'
 import { skill, skillCommands } from '../apps/docs/app/skill.ts'
@@ -1723,6 +1725,79 @@ describe('the packed remixcn executable', () => {
         assert.equal(rendered.status, 0, rendered.stderr)
         assert.match(rendered.stdout, /<h1 class="[^"]+">Payment terms<\/h1>/)
         assert.match(rendered.stdout, /<code class="[^"]+">INV-YYYY-0001<\/code>/)
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
+    'follows the shimmer and scroll fade guides in a fresh app: their commands, and their files compile and render (#451)',
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'utilities-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('utilities', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        for (let command of [shimmerGuide.install, scrollFadeGuide.install].map((snippet) => snippet.code)) {
+          let [npx, name, ...args] = command.split(' ')
+          assert.deepEqual([npx, name], ['npx', 'remixcn'], command)
+          await remixcn([...args, '--cwd', app])
+        }
+
+        let { install: _shimmerInstall, ...shimmerFiles } = shimmerGuide
+        let { install: _scrollFadeInstall, ...scrollFadeFiles } = scrollFadeGuide
+        for (let snippet of [...Object.values(shimmerFiles), ...Object.values(scrollFadeFiles)]) {
+          mkdirSync(join(app, dirname(snippet.file)), { recursive: true })
+          writeFileSync(join(app, snippet.file), `${snippet.code}\n`)
+        }
+        writeFileSync(
+          join(app, 'app/actions/render-utilities.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { InvoiceList } from './invoice-list.tsx'",
+            "import { QuickStatus } from './quick-status.tsx'",
+            "import { ReplyStatus } from './reply-status.tsx'",
+            "import { UploadRow } from './upload-row.tsx'",
+            "import { feed, steps } from './activity-feed.ts'",
+            "import { deep, relative, uneven } from './fade-sizes.ts'",
+            "import { notes } from './notes.ts'",
+            "import { sideList } from './side-list.ts'",
+            "import { tagRow } from './tag-row.ts'",
+            '',
+            'process.stdout.write(',
+            '  await renderToString(',
+            '    <main>',
+            '      <ReplyStatus />',
+            '      <ul>',
+            '        <UploadRow name="invoice-0042.pdf" uploading />',
+            '      </ul>',
+            '      <QuickStatus />',
+            "      <InvoiceList invoices={['INV-0001', 'INV-0002']} />",
+            '      {[tagRow, feed, steps, deep, relative, uneven, notes, sideList].map((mix, index) => (',
+            '        <div key={index} mix={mix}>',
+            '          Scrolls',
+            '        </div>',
+            '      ))}',
+            '    </main>,',
+            '  ),',
+            ')',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-utilities.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        assert.match(rendered.stdout, /<p role="status" class="[^"]+">Writing a reply…<\/p>/)
+        assert.match(rendered.stdout, /<li data-state="uploading"><span class="[^"]+">invoice-0042\.pdf<\/span>/)
+        assert.match(rendered.stdout, /<ul tabindex="0" aria-label="Invoices" class="[^"]+">/)
+        assert.match(rendered.stdout, /<div class="[^"]+"><p class="[^"]+">Sending…<\/p><\/div>/)
+        assert.match(rendered.stdout, /remixcn-shimmer/)
+        assert.match(rendered.stdout, /remixcn-scroll-fade-t/)
       } finally {
         await workspace.close()
       }

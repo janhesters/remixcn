@@ -22,6 +22,8 @@ import { page as registryFaq } from './content/registry-faq.tsx'
 import { page as registry } from './content/registry.tsx'
 import { page as remixComponents } from './content/remix-components.tsx'
 import { page as rtl } from './content/rtl.tsx'
+import { page as scrollFade } from './content/scroll-fade.tsx'
+import { page as shimmer } from './content/shimmer.tsx'
 import { page as skills } from './content/skills.tsx'
 import { page as theming } from './content/theming.tsx'
 import { page as typeset } from './content/typeset.tsx'
@@ -51,6 +53,8 @@ export const pages: DocsPage[] = [
   ...blockCategoryPages,
   charts,
   ...chartCategoryPages,
+  scrollFade,
+  shimmer,
   registry,
   registryExamples,
   registryFaq,
@@ -69,7 +73,8 @@ export const pages: DocsPage[] = [
  * chart categories, the getting-started guides: the setup guides shadcn/ui
  * lists there too, the
  * right-to-left guide, which shadcn/ui keeps out of its sections, and the ones
- * only RemixCN has, then the Registry group with its examples and FAQ, and the
+ * only RemixCN has, then the shared style helpers shadcn/ui documents under
+ * Utilities (#451), the Registry group with its examples and FAQ, and the
  * project's pages. Blocks and Charts are in the header, not in Sections, and the MCP guide
  * is linked from the Skills guide (C-3608). Every page but home is placed once,
  * listed or unlisted; a group's `leading` links repeat a page placed
@@ -97,6 +102,7 @@ export const navigationGroups: PageGroup[] = [
     ],
     pages: [rtl, remixComponents, forms, browserSupport, accessibility],
   },
+  { title: 'Utilities', pages: [scrollFade, shimmer] },
   { title: 'Registry', pages: [registryExamples, registryFaq] },
   { title: 'Project', pages: [contributing, licenses] },
 ]

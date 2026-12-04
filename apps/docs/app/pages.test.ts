@@ -31,11 +31,18 @@ describe('the pages', () => {
 describe('navigation', () => {
   let titles = (group: string) => navigation.find((entry) => entry.title === group)!.items.map((item) => item.title)
 
-  it("follows shadcn/ui's groups: the sections, the components, AI Elements, the guides, the registry, then the project only RemixCN has", () => {
+  it("follows shadcn/ui's groups: the sections, the components, AI Elements, the guides, the utilities, the registry, then the project only RemixCN has", () => {
     assert.deepEqual(
       navigation.map((group) => group.title),
-      ['Sections', 'Components', 'AI Elements', 'Blocks', 'Charts', 'Get Started', 'Registry', 'Project'],
+      ['Sections', 'Components', 'AI Elements', 'Blocks', 'Charts', 'Get Started', 'Utilities', 'Registry', 'Project'],
     )
+  })
+
+  it("lists the shimmer and scroll fade guides under Utilities at shadcn/ui's paths (#451)", () => {
+    assert.deepEqual(navigation.find((group) => group.title === 'Utilities')!.items, [
+      { title: 'Scroll Fade', href: href('docs/utils/scroll-fade/') },
+      { title: 'Shimmer', href: href('docs/utils/shimmer/') },
+    ])
   })
 
   it('places every page but home exactly once, in the sidebar or unlisted under a group', () => {
@@ -187,6 +194,8 @@ describe('searchEntries', () => {
     })
     assert.equal(found('Blocks')?.href, href('blocks/'))
     assert.equal(found('Registry FAQ')?.group, 'Registry')
+    assert.equal(found('Shimmer')?.group, 'Utilities')
+    assert.ok(found('Scroll Fade')?.keywords.includes('scrollFade()'))
     let button = searchEntries.find((entry) => entry.title === 'Button')
     assert.deepEqual(button && { href: button.href, group: button.group }, {
       href: '/docs/components/button/',
@@ -302,7 +311,8 @@ describe('neighborsFor', () => {
     })
     assert.deepEqual(neighborsFor(href('docs/registry/')).next?.href, href('docs/changelog/'))
     assert.deepEqual(neighborsFor(href('docs/changelog/')).next?.href, href('docs/components/accordion/'))
-    assert.deepEqual(neighborsFor(href('docs/accessibility/')).next?.href, href('docs/registry/examples/'))
+    assert.deepEqual(neighborsFor(href('docs/accessibility/')).next?.href, href('docs/utils/scroll-fade/'))
+    assert.deepEqual(neighborsFor(href('docs/utils/shimmer/')).next?.href, href('docs/registry/examples/'))
     assert.deepEqual(neighborsFor(href('docs/registry/faq/')).next?.href, href('docs/contributing/'))
     assert.deepEqual(neighborsFor(href()), {})
     assert.deepEqual(neighborsFor(href('docs/mcp/')), {}, 'an unlisted page reads outside the sequence')
