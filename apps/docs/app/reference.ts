@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs'
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import { placeFiles } from '../../../packages/cli/src/install.ts'
 import { dependencyClosure } from '../../../packages/cli/src/registry.ts'
+import type { Item } from '../../../packages/cli/src/resolve.ts'
 import type { Catalog, CatalogItem, RegistryItem } from '../../../packages/cli/src/registry.ts'
 import { homepage, repository } from './site.ts'
 
@@ -111,11 +112,10 @@ export interface InstalledSource extends InstalledFile {
 // placeFiles plans paths without touching the disk, so an app root of its own keeps them apart from this one.
 const appRoot = '/remixcn-app'
 
-/** Every file `remixcn add <names…>` installs, as it writes them into an app with `remixcn init`'s defaults. */
-export function installedSources(names: string[]): InstalledSource[] {
-  let files = installedFiles(names)
+/** The items of the given installed files, with their files' contents, for placeFiles. */
+function itemsOf(files: InstalledFile[]): Item[] {
   let byName = new Map(registry.items.map((candidate) => [candidate.name, candidate]))
-  let items = [...new Set(files.map((file) => file.item))].map((name) => ({
+  return [...new Set(files.map((file) => file.item))].map((name) => ({
     name,
     type: byName.get(name)!.type,
     registryDependencies: [],
@@ -127,12 +127,18 @@ export function installedSources(names: string[]): InstalledSource[] {
       content: readFileSync(new URL(file.path, root), 'utf8'),
     })),
   }))
-  let directories = {
-    ui: `${appRoot}/${defaultDirectories.ui}`,
-    lib: `${appRoot}/${defaultDirectories.lib}`,
-    components: `${appRoot}/${defaultDirectories.components}`,
-  }
-  let placed = placeFiles(items, { root: appRoot, directories })
+}
+
+const appDirectories = {
+  ui: `${appRoot}/${defaultDirectories.ui}`,
+  lib: `${appRoot}/${defaultDirectories.lib}`,
+  components: `${appRoot}/${defaultDirectories.components}`,
+}
+
+/** Every file `remixcn add <names…>` installs, as it writes them into an app with `remixcn init`'s defaults. */
+export function installedSources(names: string[]): InstalledSource[] {
+  let files = installedFiles(names)
+  let placed = placeFiles(itemsOf(files), { root: appRoot, directories: appDirectories })
   return files.map((file, index) => {
     let written = placed[index]!
     if (written.path !== `${appRoot}/${file.installsTo}`) {
@@ -140,6 +146,25 @@ export function installedSources(names: string[]): InstalledSource[] {
     }
     return { ...file, code: written.content }
   })
+}
+
+/**
+ * A file to copy by hand under the app's components directory, such as a
+ * chart at `charts/chart-area-default.tsx`, as it reads there once
+ * `remixcn add <names…>` ran with `remixcn init`'s defaults: its `#remixcn/`
+ * imports relative to the installed files. An import none of them installs
+ * fails, so the command it's shown with can't miss one.
+ */
+export function copiedSource(path: string, code: string, names: string[]): string {
+  let copied: Item = {
+    name: path,
+    type: 'registry:component',
+    registryDependencies: [],
+    source: path,
+    files: [{ path, type: 'registry:component', target: `@components/${path}`, content: code }],
+  }
+  let placed = placeFiles([...itemsOf(installedFiles(names)), copied], { root: appRoot, directories: appDirectories })
+  return placed.at(-1)!.content
 }
 
 /** The `#remixcn/` modules a snippet imports, such as `#remixcn/ui/field.tsx`. */

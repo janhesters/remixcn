@@ -139,6 +139,8 @@ export interface Catalog {
   patterns?: CatalogItem[]
   /** The Blocks collection: whole layouts, by category. */
   blocks?: CatalogBlocks
+  /** The charts gallery: shadcn's chart examples, by category, which ship in no registry item. */
+  charts?: CatalogCharts
   /** The base entries registry.json lacked at a handover, each with the ticket that owns it. */
   handover?: {
     request: string
@@ -170,6 +172,33 @@ export interface CatalogBlocks {
   /** A category ships every block of its upstream category, once its ticket lands. */
   categories: Array<{ name: string; title: string; description: string; upstreamBlocks: number; ticket: string }>
   items: CatalogBlock[]
+}
+
+export interface CatalogChart {
+  /** The upstream example's ID, such as chart-area-default. */
+  name: string
+  /** The title its card shows, as upstream's does. */
+  title: string
+  /** The category it shows under, such as area. */
+  category: string
+  /** Its file in shadcn's chart examples at the gallery's pinned commit. */
+  source: string
+  docs: string
+  /** Its file in registry/examples/charts/, named after it. */
+  target: string
+  /** Whether it takes the gallery's whole width, as upstream's interactive charts do. */
+  fullWidth?: boolean
+}
+
+export interface CatalogCharts {
+  /** The pinned list of shadcn's charts gallery, whose commit every chart's source names. */
+  index: string
+  /** The ticket that ports them. */
+  ticket: string
+  note?: string
+  /** A category lists every chart its upstream category has. */
+  categories: Array<{ name: string; title: string; description: string; upstreamCharts: number }>
+  items: CatalogChart[]
 }
 
 const targetDirectories = {
@@ -497,6 +526,56 @@ export function checkCatalogBlocks(catalog: Catalog): string[] {
   return problems
 }
 
+const chartsIndex =
+  /^https:\/\/github\.com\/shadcn-ui\/ui\/blob\/([0-9a-f]{40})\/apps\/v4\/app\/\(app\)\/charts\/charts\.tsx$/
+const shadcnCharts = 'apps/v4/registry/new-york-v4/charts'
+
+/**
+ * Checks the charts gallery: each chart's category, links and file, that the
+ * names are unique, and that a category lists every chart its upstream
+ * category has.
+ */
+export function checkCatalogCharts(catalog: Catalog): string[] {
+  let charts = catalog.charts
+  if (!charts) return []
+
+  let problems: string[] = []
+  let commit = chartsIndex.exec(charts.index)?.[1]
+  if (!commit) problems.push('charts: index must link apps/v4/app/(app)/charts/charts.tsx at a full shadcn commit')
+  if (!ticket.test(charts.ticket)) problems.push('charts: needs the ticket that ports them, such as #448')
+
+  let names = new Set(catalogItems(catalog).map(({ name }) => name))
+  let categories = new Set(charts.categories.map(({ name }) => name))
+  let seen = new Set<string>()
+  for (let chart of charts.items) {
+    if (seen.has(chart.name) || names.has(chart.name)) problems.push(`${chart.name}: listed more than once`)
+    seen.add(chart.name)
+    if (!categories.has(chart.category))
+      problems.push(`${chart.name}: category ${chart.category} is not in charts.categories`)
+    if (!chart.name.startsWith(`chart-${chart.category}-`) && chart.name !== `chart-${chart.category}`) {
+      problems.push(`${chart.name}: a chart is named after its category, such as chart-${chart.category}-default`)
+    }
+    if (commit && chart.source !== `https://github.com/shadcn-ui/ui/blob/${commit}/${shadcnCharts}/${chart.name}.tsx`) {
+      problems.push(`${chart.name}: source must link its file in shadcn's chart examples at commit ${commit}`)
+    }
+    if (chart.docs !== `https://ui.shadcn.com/charts/${chart.category}#${chart.name}`) {
+      problems.push(`${chart.name}: docs must link https://ui.shadcn.com/charts/${chart.category}#${chart.name}`)
+    }
+    if (chart.target !== `registry/examples/charts/${chart.name}.tsx`) {
+      problems.push(`${chart.name}: its file belongs at registry/examples/charts/${chart.name}.tsx`)
+    }
+  }
+
+  for (let { name, upstreamCharts } of charts.categories) {
+    let count = charts.items.filter(({ category }) => category === name).length
+    if (count !== upstreamCharts) {
+      problems.push(`charts: category ${name} lists ${count} charts, and its upstream category has ${upstreamCharts}`)
+    }
+  }
+
+  return problems
+}
+
 /** Reports catalog blocks that registry.json doesn't ship: a category ships whole. */
 export function checkBlockInventory(catalog: Catalog, shipped: string[]): string[] {
   let shipping = new Set(shipped)
@@ -554,6 +633,7 @@ export function checkRegistryFiles(catalog: Catalog, files: string[]): string[] 
       item.exampleTarget ? [item.target, item.exampleTarget] : [item.target],
     ),
     ...(catalog.blocks?.items ?? []).flatMap((block) => block.files),
+    ...(catalog.charts?.items ?? []).map((chart) => chart.target),
   ])
 
   return files

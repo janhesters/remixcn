@@ -310,7 +310,7 @@ describe('the header and the sidebar', () => {
 })
 
 describe("the header and Sections in shadcn/ui's order (#229)", () => {
-  let header = ['Home', 'Docs', 'Components', 'Blocks', 'Create']
+  let header = ['Home', 'Docs', 'Components', 'Blocks', 'Charts', 'Create']
   let sections = [
     'Introduction',
     'Components',
@@ -323,7 +323,7 @@ describe("the header and Sections in shadcn/ui's order (#229)", () => {
     'Registry',
     'Changelog',
   ]
-  let groups = ['Sections', 'Components', 'AI Elements', 'Blocks', 'Get Started', 'Registry', 'Project']
+  let groups = ['Sections', 'Components', 'AI Elements', 'Blocks', 'Charts', 'Get Started', 'Registry', 'Project']
   let texts = (locator: ReturnType<Page['locator']>) =>
     locator.evaluateAll((nodes) => nodes.map((node) => node.textContent?.trim() ?? ''))
 

@@ -710,7 +710,7 @@ describe('the site build', () => {
     )
   })
 
-  it('gives every page a header that links home, to the docs, the components, the blocks, the Create editor and GitHub', () => {
+  it('gives every page a header that links home, to the docs, the components, the blocks, the charts, the Create editor and GitHub', () => {
     for (let page of pages) {
       let html = read(staticFilePath(href(page.path), basePath))
       let header = /<header data-docs-header[^>]*>([\s\S]*?)<\/header>/.exec(html)?.[1]
@@ -723,6 +723,7 @@ describe('the site build', () => {
         ['Docs', href('docs/')],
         ['Components', href('docs/components/')],
         ['Blocks', href('blocks/')],
+        ['Charts', href('charts/')],
         ['Create', href('create/')],
       ])
       assert.ok(links(header!).some(([text, link]) => text === 'GitHub' && link === repository))

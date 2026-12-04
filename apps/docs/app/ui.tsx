@@ -839,7 +839,7 @@ function Peek(handle: Handle<{ code: string; language: Language }>) {
   }
 }
 
-interface SourceDisclosureProps {
+export interface SourceDisclosureProps {
   /** The pane's title, such as the example's name or the path a file installs to. */
   title: string
   /** The text it shows and copies, exactly. */
@@ -908,7 +908,7 @@ export function CodePane(handle: Handle<CodePaneProps>) {
  * keyboard and pointer, also without scripting, and its pane copies the
  * source once its script runs.
  */
-function SourceDisclosure(handle: Handle<SourceDisclosureProps>) {
+export function SourceDisclosure(handle: Handle<SourceDisclosureProps>) {
   return () => {
     let { title, code, label, language, numbered = false } = handle.props
     return (

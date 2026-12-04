@@ -26,6 +26,8 @@ import { createAssetServer } from 'remix/assets'
 import { after, before, describe, it } from 'remix/test'
 
 import { agentPromptCommands } from '../apps/docs/app/agent-prompt.ts'
+import { chartCategories } from '../apps/docs/app/charts.ts'
+import { categoryCommand, chartPath, copiedCharts } from '../apps/docs/app/content/charts.tsx'
 import { discoveryCommands, overwriteCommands, quickStart } from '../apps/docs/app/content/cli.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
 import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
@@ -1721,6 +1723,33 @@ describe('the packed remixcn executable', () => {
         assert.equal(rendered.status, 0, rendered.stderr)
         assert.match(rendered.stdout, /<h1 class="[^"]+">Payment terms<\/h1>/)
         assert.match(rendered.stdout, /<code class="[^"]+">INV-YYYY-0001<\/code>/)
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
+    "runs each charts gallery page's add command in a fresh app, whose copied charts type-check",
+    { timeout: 300_000 },
+    async () => {
+      let out = join(scratch, 'charts-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        for (let category of chartCategories) {
+          let app = createApp(`charts-${category.name}`, {}, workspace.url)
+          await remixcn(['init', '--cwd', app])
+          await remixcn([...argumentsOf(categoryCommand(category), 'npx remixcn'), '--cwd', app])
+          for (let chart of category.charts) {
+            let file = join(app, defaultDirectories.components, chartPath(chart))
+            mkdirSync(dirname(file), { recursive: true })
+            writeFileSync(file, copiedCharts.get(chart.name)!)
+          }
+          let result = typecheckApp(app)
+          assert.equal(result.status, 0, `${category.title}\n${result.stdout}${result.stderr}`)
+        }
       } finally {
         await workspace.close()
       }

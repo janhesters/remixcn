@@ -31,7 +31,9 @@
 // and two of its blocks in both themes, the Signup collection with its guide
 // and two of its blocks in both themes, the Dashboard block on a wide and a
 // narrow screen in both themes, a block at the Mobile width and in its Code
-// view in both themes, two blocks' preview pages, and the collection without JavaScript. Last, Copy Page beside
+// view in both themes, two blocks' preview pages, and the collection without JavaScript. The charts gallery:
+// each category in both themes, three on a narrow screen, and three charts' labels at 320px, the radar's with
+// text at 200%. Last, Copy Page beside
 // the title in both themes, its menu open on a wide screen and its popover on
 // a narrow one, a copy that worked and one the browser refused, and a
 // Markdown file as the browser shows it. The Create editor on a wide and a
@@ -987,6 +989,40 @@ const shots: Shot[] = [
       prepare: showBlock('dashboard-01'),
     },
   ]),
+  ...['area', 'bar', 'line', 'pie', 'radar', 'radial', 'tooltip'].flatMap((category) =>
+    (['light', 'dark'] as const).map((colorScheme) => ({
+      name: `charts-${category}-desktop-${colorScheme}`,
+      path: href(`charts/${category}/`),
+      width: desktop,
+      colorScheme,
+      fullPage: true,
+    })),
+  ),
+  ...['bar', 'pie', 'radial'].map((category) => ({
+    name: `charts-${category}-narrow-light`,
+    path: href(`charts/${category}/`),
+    width: narrow,
+    colorScheme: 'light' as const,
+    fullPage: true,
+  })),
+  // The charts whose labels need room on a phone: the interactive area chart's last day, the negative bars'
+  // months, the custom radar's two-line labels and, with text at 200%, the radar's months.
+  ...(
+    [
+      ['area', 'chart-area-interactive', ''],
+      ['bar', 'chart-bar-negative', ''],
+      ['radar', 'chart-radar-label-custom', ''],
+      ['radar', 'chart-radar-default', '32px'],
+    ] as const
+  ).map(([category, chart, fontSize]) => ({
+    name: `${chart.replace('chart-', 'charts-')}-320${fontSize ? '-text-200' : ''}-light`,
+    path: href(`charts/${category}/`),
+    width: 320,
+    height: fontSize ? 1200 : 640,
+    colorScheme: 'light' as const,
+    ...(fontSize ? { fontSize } : {}),
+    prepare: scrollTo(`[data-docs-chart="${chart}"]`),
+  })),
   {
     name: 'blocks-preview-page-dashboard-01-light',
     path: href('blocks/view/dashboard-01/'),

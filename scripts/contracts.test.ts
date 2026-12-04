@@ -6,6 +6,7 @@ import {
   checkBrowserPackage,
   checkCatalog,
   checkCatalogBlocks,
+  checkCatalogCharts,
   checkCliImport,
   checkCliPackage,
   checkImport,
@@ -736,6 +737,71 @@ describe('checkBlockInventory', () => {
   })
 })
 
+const chartsPin = '4057453399be6b9737a1645da46a78acc415c93a'
+
+function catalogWithCharts(): Catalog {
+  let catalog = validCatalog()
+  let chart = (name: string, title: string) => ({
+    name,
+    title,
+    category: 'area',
+    source: `https://github.com/shadcn-ui/ui/blob/${chartsPin}/apps/v4/registry/new-york-v4/charts/${name}.tsx`,
+    docs: `https://ui.shadcn.com/charts/area#${name}`,
+    target: `registry/examples/charts/${name}.tsx`,
+  })
+  catalog.charts = {
+    index: `https://github.com/shadcn-ui/ui/blob/${chartsPin}/apps/v4/app/(app)/charts/charts.tsx`,
+    ticket: '#448',
+    categories: [{ name: 'area', title: 'Area Charts', description: 'Areas.', upstreamCharts: 2 }],
+    items: [
+      { ...chart('chart-area-interactive', 'Area Chart - Interactive'), fullWidth: true },
+      chart('chart-area-default', 'Area Chart'),
+    ],
+  }
+  return catalog
+}
+
+describe('checkCatalogCharts', () => {
+  it('accepts a category that lists every upstream chart, each with its links and file', () => {
+    assert.deepEqual(checkCatalogCharts(catalogWithCharts()), [])
+    assert.deepEqual(checkCatalogCharts(validCatalog()), [])
+  })
+
+  it('reports a category that lists fewer charts than upstream has, and a chart listed twice', () => {
+    let catalog = catalogWithCharts()
+    catalog.charts!.items[0] = catalog.charts!.items[1]!
+    assert.deepEqual(checkCatalogCharts(catalog), ['chart-area-default: listed more than once'])
+    catalog.charts!.items.pop()
+    assert.deepEqual(checkCatalogCharts(catalog), [
+      'charts: category area lists 1 charts, and its upstream category has 2',
+    ])
+  })
+
+  it("reports a chart's unknown category, links and file, and an index without a full commit", () => {
+    let catalog = catalogWithCharts()
+    let chart = catalog.charts!.items[1]!
+    chart.source = chart.source.replace(chartsPin, 'main')
+    chart.docs = 'https://ui.shadcn.com/charts'
+    chart.target = 'registry/examples/chart-area-default.tsx'
+    assert.deepEqual(checkCatalogCharts(catalog), [
+      "chart-area-default: source must link its file in shadcn's chart examples at commit " + chartsPin,
+      'chart-area-default: docs must link https://ui.shadcn.com/charts/area#chart-area-default',
+      'chart-area-default: its file belongs at registry/examples/charts/chart-area-default.tsx',
+    ])
+
+    catalog = catalogWithCharts()
+    catalog.charts!.items[1]!.category = 'bar'
+    catalog.charts!.index = 'https://github.com/shadcn-ui/ui/blob/main/apps/v4/app/(app)/charts/charts.tsx'
+    assert.deepEqual(checkCatalogCharts(catalog), [
+      'charts: index must link apps/v4/app/(app)/charts/charts.tsx at a full shadcn commit',
+      'chart-area-default: category bar is not in charts.categories',
+      'chart-area-default: a chart is named after its category, such as chart-bar-default',
+      'chart-area-default: docs must link https://ui.shadcn.com/charts/bar#chart-area-default',
+      'charts: category area lists 1 charts, and its upstream category has 2',
+    ])
+  })
+})
+
 describe('checkRegistryFiles', () => {
   it('accepts files the catalog lists as targets', () => {
     let files = ['registry/ui/button.tsx', 'registry/lib/use-timer.ts', 'registry/ui/button.test.browser.tsx']
@@ -762,6 +828,14 @@ describe('checkRegistryFiles', () => {
     assert.deepEqual(checkRegistryFiles(catalogWithBlocks(), files), [])
     assert.deepEqual(checkRegistryFiles(catalogWithBlocks(), ['registry/blocks/sidebar-01/extra.tsx']), [
       'registry/blocks/sidebar-01/extra.tsx: not a target in registry/catalog.json',
+    ])
+  })
+
+  it("accepts a gallery chart's file", () => {
+    let files = ['registry/examples/charts/chart-area-default.tsx']
+    assert.deepEqual(checkRegistryFiles(catalogWithCharts(), files), [])
+    assert.deepEqual(checkRegistryFiles(validCatalog(), files), [
+      'registry/examples/charts/chart-area-default.tsx: not a target in registry/catalog.json',
     ])
   })
 

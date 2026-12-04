@@ -34,7 +34,7 @@ describe('navigation', () => {
   it("follows shadcn/ui's groups: the sections, the components, AI Elements, the guides, the registry, then the project only RemixCN has", () => {
     assert.deepEqual(
       navigation.map((group) => group.title),
-      ['Sections', 'Components', 'AI Elements', 'Blocks', 'Get Started', 'Registry', 'Project'],
+      ['Sections', 'Components', 'AI Elements', 'Blocks', 'Charts', 'Get Started', 'Registry', 'Project'],
     )
   })
 
@@ -67,9 +67,10 @@ describe('navigation', () => {
     ])
   })
 
-  it('leaves Blocks to the header and the MCP guide to the Skills guide (C-3608), out of the sidebar and the Menu', () => {
+  it('leaves Blocks and Charts to the header and the MCP guide to the Skills guide (C-3608), out of the sidebar and the Menu', () => {
     let linked = navigation.flatMap((group) => group.items.map((item) => item.href))
     assert.ok(!linked.includes(href('blocks/')))
+    assert.ok(!linked.includes(href('charts/')))
     assert.ok(!linked.includes(href('docs/mcp/')))
     assert.deepEqual(
       navigationGroups
@@ -78,6 +79,7 @@ describe('navigation', () => {
       [
         ['Sections', ['docs/mcp/']],
         ['Blocks', ['blocks/']],
+        ['Charts', ['charts/']],
       ],
     )
   })
