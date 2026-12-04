@@ -1358,8 +1358,8 @@ export const SidebarInsetLayout = clientEntry(
 /**
  * A sidebar you control: a switch in the page shows and hides it, the
  * page says what changed it last, and the keyboard shortcut is off. It's
- * 20rem wide. Keep `open` wherever you like, such as in a cookie your server
- * reads, to remember it between visits.
+ * 20rem wide. The provider saves the state in its cookie once the page renders
+ * a change it asked for, never one the switch makes.
  */
 export const SidebarControlled = clientEntry(
   import.meta.url,
