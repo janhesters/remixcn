@@ -33,9 +33,9 @@ const styles = {
     alignItems: 'center',
     gap: space(2),
     minHeight: space(16),
-    paddingInline: space(3),
     borderBottom: '1px solid var(--border)',
   }),
+  bar: css({ display: 'flex', alignItems: 'center', gap: space(2), paddingInline: space(3) }),
   separator: css({ alignSelf: 'center', height: space(4), marginInlineEnd: space(2) }),
   wideOnly: css({ display: 'none', [wide]: { display: 'inline-flex' } }),
   // The separator's own rule comes after the items', so it takes a rule of its own.
@@ -64,19 +64,21 @@ export const Page = clientEntry(import.meta.url, function Page() {
       <AppSidebar />
       <SidebarInset>
         <header mix={styles.header}>
-          <SidebarTrigger />
-          <Separator orientation="vertical" decorative mix={styles.separator} />
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem mix={styles.wideOnly}>
-                <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator mix={styles.wideSeparator} />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Data Fetching</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+          <div mix={styles.bar}>
+            <SidebarTrigger />
+            <Separator orientation="vertical" decorative mix={styles.separator} />
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem mix={styles.wideOnly}>
+                  <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator mix={styles.wideSeparator} />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
         </header>
         <div mix={styles.body}>
           <div mix={styles.tiles}>
