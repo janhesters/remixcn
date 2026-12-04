@@ -18,13 +18,16 @@ import { Toggle, toggleChangeType } from '#remixcn/ui/toggle.tsx'
     </P>
   ),
   examples: {
+    // Base UI's demo leads, then its examples in its order, then RemixCN's own (#242).
+    lead: 'ToggleDemo',
     module: examples,
+    titles: { ToggleRtl: 'Right to left' },
     descriptions: {
       ToggleBasic: 'Icon toggles for bold, italic and underline, bold pressed from the start.',
-      ToggleOutline: 'The outline variant, pressed and not.',
+      ToggleOutline: 'Outline toggles with an icon and a label.',
       ToggleSizes: 'The small, default and large sizes.',
-      ToggleDisabled: 'A disabled toggle.',
-      ToggleWithIcon: 'Toggles with an icon before their label.',
+      ToggleDisabled: 'A disabled toggle in each variant.',
+      ToggleWithIcon: 'Toggles with an icon before their label, pressed and not.',
     },
   },
   keyboard: [
