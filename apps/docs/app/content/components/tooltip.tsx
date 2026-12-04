@@ -31,6 +31,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx
         hidden, so the description is there before it opens, in the server HTML too.
       </li>
       <li>Hover and keyboard focus open it; Escape and a press elsewhere close it. Touch never opens it.</li>
+      <li>
+        The pointer can move onto it without closing it, unless <Code>disableHoverablePopup</Code> is set or{' '}
+        <Code>trackCursorAxis</Code> is <Code>'both'</Code>: then it sits under the pointer, which passes through it.
+        With <Code>trackCursorAxis</Code>, keyboard focus still opens it at the trigger.
+      </li>
     </List>
   ),
   withoutJavaScript: () => (

@@ -42,6 +42,7 @@ Groups the parts and holds whether the tooltip is open. It renders no element.
 | `defaultOpen` | `boolean` | `false` | Whether it starts open |
 | `disabled` | `boolean` | `false` | Whether hover and focus leave it closed. A disabled tooltip closes, and its trigger renders `data-trigger-disabled` |
 | `disableHoverablePopup` | `boolean` | `false` | Whether it closes as the pointer leaves the trigger, instead of staying while the pointer is on it |
+| `trackCursorAxis` | `'none' \| 'x' \| 'y' \| 'both'` | `'none'` | Which axes it follows the pointer on once hover opened it. On the other axes, and when keyboard focus opened it, it points at the trigger. With `'both'`, the pointer passes through it, so it closes as the pointer leaves the trigger |
 
 ### `TooltipTrigger` and `tooltipTrigger()`
 
@@ -64,14 +65,15 @@ Keep it to text. A tooltip only describes its trigger, and nothing in it can tak
 
 ### `TooltipOpenChangeEvent`
 
-Dispatched on the content before the tooltip opens or closes, with `open`, `reason` and `cause`. Cancelable, and it doesn't bubble. `reason` is `'trigger-hover'`, `'trigger-focus'`, `'trigger-press'`, `'focus-out'`, `'escape-key'`, `'outside-press'`, `'parent-dismissed'`, `'trigger-removed'`, or `'none'` when another tooltip of its group opened. Also exported: `tooltipOpenChangeType` and the types.
+Dispatched on the content before the tooltip opens or closes, with `open`, `reason` and `cause`. Cancelable, and it doesn't bubble. `reason` is `'trigger-hover'`, `'trigger-focus'`, `'trigger-press'`, `'focus-out'`, `'escape-key'`, `'outside-press'`, `'parent-dismissed'`, `'trigger-removed'`, or `'none'` when another tooltip of its group opened. Also exported: `tooltipOpenChangeType` and the types, `TooltipTrackCursorAxis` among them.
 
 ## Composition
 
 - **Icon buttons.** Name the action with `aria-label`; the tooltip describes it. Don't repeat the name in the tooltip.
 - **Disabled buttons.** Use `focusableWhenDisabled` on a Button with `tooltipTrigger()`, so keyboard users reach the tooltip that says why. shadcn wraps the button in a span instead, which keyboard focus never reaches.
 - **Links.** Put `tooltipTrigger()` on a native link. It navigates as always, also on the first tap.
-- **Hovering the tooltip.** The pointer can move onto the tooltip without closing it, as WCAG 1.4.13 asks, unless `disableHoverablePopup` is set.
+- **Hovering the tooltip.** The pointer can move onto the tooltip without closing it, as WCAG 1.4.13 asks, unless `disableHoverablePopup` is set or it follows the pointer on both axes.
+- **Following the pointer.** `trackCursorAxis` keeps a tooltip that hover opened at the pointer on the axes it names, such as along a wide timeline with `'x'`. Placement still flips and shifts it into the room there is, and on the other axes it stays with the trigger as the page scrolls. It starts from the pointer anew each time it opens; when the option changes while it's open, it waits at the trigger for the next move.
 - **Inside a popover.** Escape closes the tooltip first.
 
 ## Source and behavior map
@@ -82,7 +84,7 @@ Dispatched on the content before the tooltip opens or closes, with `open`, `reas
 | Provider `delay`, `closeDelay`, `timeout` | Same | |
 | `Tooltip` on `Tooltip.Root` | `Tooltip` | `open`, `defaultOpen`, `disabled`, `disableHoverablePopup` |
 | Root `onOpenChange` | `TooltipOpenChangeEvent` on the content | |
-| Root `trackCursorAxis` | Not ported | It follows its trigger |
+| Root `trackCursorAxis` | `trackCursorAxis` | Same values and default. A virtual anchor in `anchor-position.ts` measures the pointer on the tracked axes and the trigger on the others, in place of Floating UI's `useClientPoint`. With `'both'`, the content takes no pointer and isn't hoverable, as Base UI's positioner. `data-instant="tracking-cursor"` isn't ported: the fade runs only as it opens |
 | Root `actionsRef`, `onOpenChangeComplete`, `handle`, `triggerId`, `defaultTriggerId`, Trigger `payload` | Not ported | One trigger per tooltip, no exit animation |
 | `TooltipTrigger` on `Tooltip.Trigger` | `TooltipTrigger` and `tooltipTrigger()` | `tooltipTrigger()` replaces `render` |
 | Trigger `delay`, `closeDelay`, `closeOnClick` | Same | Defaults come from the provider |
@@ -96,6 +98,7 @@ Dispatched on the content before the tooltip opens or closes, with `open`, `reas
 | Docs: lead preview (`tooltip-demo`), Side, With Keyboard Shortcut, Disabled Button, RTL | `TooltipBasic`, `TooltipSides`, `TooltipWithKeyboard`, `TooltipDisabled`, `TooltipRtl`, in the reference's order and with its text | `TooltipWithKeyboard` shows the shortcut with Kbd and names its icon button with `aria-label`. `TooltipDisabled` keeps the disabled button focusable instead of wrapping it in a span, so keyboard users reach the tooltip too. The parity comparison is in `docs/component-parity/tooltip.md` (#252) |
 | Examples: With Icon, Long Content, On Link, Formatted, Toolbar | `TooltipWithIcon`, `TooltipLongContent`, `TooltipOnLink`, `TooltipFormatted`, `TooltipToolbar` | RemixCN's own, after the reference's |
 | — | `TooltipToolbar` | A provider with a delay: the next tooltip opens at once |
+| — | `TooltipTrackCursor` | One trigger per axis that follows the pointer: across, up and down, and both |
 
 ## Accessibility checks
 
@@ -109,6 +112,7 @@ Automated, in Chromium, Firefox and WebKit:
 - Touch opens nothing, and a link trigger follows the first tap.
 - Its trigger removed while open closes it; a delay running when it unmounts opens nothing.
 - It shows in full inside a box that clips its overflow; its arrow points at the trigger when it shifts from the edge; inline sides mirror in right-to-left text.
+- With `trackCursorAxis`, the same pointer moves move it only on the axes it tracks, and its arrow points at the pointer there; keyboard focus opens it at the trigger, and moves don't move it then; it still flips and shifts at the window's edges; it starts from the pointer anew when it opens again, and points at the trigger once the option goes, until the next move after it comes back; with `'both'`, the pointer passes through it and leaving the trigger closes it. The end-to-end test checks the same with real mouse moves.
 - axe-core finds no WCAG 2.2 A or AA violation with one open, in both themes; its edge is drawn in `CanvasText` in forced colors.
 
 Not checked, so not claimed:

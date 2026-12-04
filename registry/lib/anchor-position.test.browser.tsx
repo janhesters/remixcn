@@ -6,7 +6,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { anchorPosition, positionFloating } from '#remixcn/lib/anchor-position.ts'
-import type { FloatingOptions } from '#remixcn/lib/anchor-position.ts'
+import type { AnchorPoint, FloatingOptions, VirtualAnchor } from '#remixcn/lib/anchor-position.ts'
 
 function nextFrame() {
   return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
@@ -83,7 +83,7 @@ function pinchZoom(
 function start(
   t: TestContext,
   floating: HTMLElement,
-  anchor: Element | { x: number; y: number },
+  anchor: Element | AnchorPoint | VirtualAnchor,
   options: FloatingOptions,
 ) {
   let cleanup = positionFloating(floating, anchor, options)
@@ -648,6 +648,39 @@ describe('positionFloating strategy', () => {
       let first = box(floating)
       assert.deepEqual(first, { left: 300, top: 194, right: 340, bottom: 294 }, measured ? 'measured' : 'css')
     }
+  })
+
+  it('places against a virtual anchor as it moves, hides with its element, and stops watching on cleanup', async (t) => {
+    let { anchor, floating } = setup(t, 'left: 100px; top: 50px')
+    let point = { x: 120, y: 60 }
+    let watched: { update: () => void; signal: AbortSignal } | undefined
+    let cleanup = start(
+      t,
+      floating,
+      {
+        contextElement: anchor,
+        getBoundingClientRect: () => ({ ...point, width: 0, height: 0 }),
+        watch: (update, signal) => (watched = { update, signal }),
+      },
+      { align: 'start' },
+    )
+    await nextFrame()
+    assert.deepEqual(box(floating), { left: 120, top: 60, right: 320, bottom: 160 })
+    assert.equal(floating.style.getPropertyValue('position-anchor'), '')
+
+    point = { x: 150, y: 90 }
+    watched!.update()
+    await nextFrame()
+    assert.deepEqual(box(floating), { left: 150, top: 90, right: 350, bottom: 190 })
+
+    anchor.remove()
+    dispatchEvent(new Event('resize'))
+    await nextFrame()
+    assert.equal(floating.hasAttribute('data-anchor-hidden'), true)
+
+    assert.equal(watched!.signal.aborted, false)
+    cleanup()
+    assert.equal(watched!.signal.aborted, true)
   })
 
   it('anchors to pointer coordinates', async (t) => {

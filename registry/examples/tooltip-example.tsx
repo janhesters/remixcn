@@ -239,3 +239,30 @@ export const TooltipToolbar = clientEntry(import.meta.url, function TooltipToolb
     </TooltipProvider>
   )
 })
+
+// The row takes the width it has, so each area keeps 11rem where there's room and shrinks where there isn't.
+const trackingRowStyles = css({ width: '100%', justifyContent: 'center' })
+const trackingAreaStyles = css({ flex: '0 1 11rem', height: '5rem' })
+const followed = [
+  ['x', 'Across'],
+  ['y', 'Up and down'],
+  ['both', 'Anywhere'],
+] as const
+
+/**
+ * Tooltips that follow the pointer on one axis or both once hover opens them.
+ * Keyboard focus opens each at its trigger. With both axes, the pointer passes
+ * through the tooltip.
+ */
+export const TooltipTrackCursor = clientEntry(import.meta.url, function TooltipTrackCursor() {
+  return () => (
+    <div mix={[rowStyles, trackingRowStyles]}>
+      {followed.map(([axis, label]) => (
+        <Tooltip key={axis} trackCursorAxis={axis}>
+          <TooltipTrigger mix={[outline, trackingAreaStyles]}>{label}</TooltipTrigger>
+          <TooltipContent>Follows the pointer</TooltipContent>
+        </Tooltip>
+      ))}
+    </div>
+  )
+})

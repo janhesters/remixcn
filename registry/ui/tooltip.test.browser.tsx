@@ -14,7 +14,7 @@ import {
   tooltipOpenChangeType,
   tooltipTrigger,
 } from './tooltip.tsx'
-import type { TooltipOpenChangeReason } from './tooltip.tsx'
+import type { TooltipOpenChangeReason, TooltipTrackCursorAxis } from './tooltip.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -600,5 +600,193 @@ describe('Tooltip in the browser', () => {
     assert.equal(followed, 1)
     assert.equal(isOpen(content), false)
     assert.equal(link.getAttribute('aria-describedby'), content.id)
+  })
+})
+
+describe('Tooltip following the pointer', () => {
+  // A large trigger, so the pointer can move on both axes inside it.
+  const big = css({ position: 'fixed', left: '200px', top: '200px', width: '240px', height: '120px', margin: 0 })
+  const start = { x: 240, y: 230 }
+  const end = { x: 340, y: 290 }
+
+  const move = (target: Element, at: { x: number; y: number }) => pointer('pointermove', target, 'mouse', at)
+
+  function placement(content: HTMLElement) {
+    let box = content.getBoundingClientRect()
+    return { centerX: Math.round(box.left + box.width / 2), bottom: Math.round(box.bottom), side: content.dataset.side }
+  }
+
+  function near(actual: number, expected: number, what: string) {
+    assert.ok(Math.abs(actual - expected) <= 1, `${what}: ${actual}, expected ${expected}`)
+  }
+
+  function Tracked(handle: Handle<{ axis?: TooltipTrackCursorAxis; trigger?: ReturnType<typeof css> }>) {
+    return () => (
+      <TooltipProvider>
+        <Tooltip trackCursorAxis={handle.props.axis}>
+          <TooltipTrigger mix={handle.props.trigger ?? big}>Due date</TooltipTrigger>
+          <TooltipContent>Due 4 Dec</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    )
+  }
+
+  // The trigger's center is 320 across, and its top 200, so the tooltip's bottom sits at 196.
+  const atTrigger = { centerX: 320, bottom: 196 }
+  const cases: Array<[TooltipTrackCursorAxis | undefined, boolean, boolean]> = [
+    [undefined, false, false],
+    ['none', false, false],
+    ['x', true, false],
+    ['y', false, true],
+    ['both', true, true],
+  ]
+
+  for (let [axis, followsX, followsY] of cases) {
+    it(`moves only on the axes it follows, with trackCursorAxis ${axis ?? 'left out'}`, async (t) => {
+      let { container } = mount(t, <Tracked axis={axis} />)
+      await settle()
+      let { trigger, content } = parts(container)
+
+      pointer('pointerenter', trigger, 'mouse', start)
+      await settle()
+      assert.equal(isOpen(content), true)
+      let first = placement(content)
+      assert.equal(first.side, 'top')
+      near(first.centerX, followsX ? start.x : atTrigger.centerX, 'center at the start')
+      near(first.bottom, followsY ? start.y - 4 : atTrigger.bottom, 'bottom at the start')
+
+      move(trigger, end)
+      await settle()
+      let second = placement(content)
+      near(second.centerX - first.centerX, followsX ? end.x - start.x : 0, 'horizontal move')
+      near(second.bottom - first.bottom, followsY ? end.y - start.y : 0, 'vertical move')
+
+      // The arrow points at the pointer on a followed axis, and at the trigger's center otherwise.
+      let arrow = content.querySelector('[data-slot="tooltip-arrow"]')!.getBoundingClientRect()
+      near(Math.round(arrow.left + arrow.width / 2), followsX ? end.x : atTrigger.centerX, 'arrow')
+    })
+  }
+
+  it('opens at the trigger from the keyboard, and stays there as the pointer moves', async (t) => {
+    let { container } = mount(t, <Tracked axis="both" />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    trigger.focus()
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.deepEqual(placement(content), { ...atTrigger, side: 'top' })
+
+    pointer('pointerenter', trigger, 'mouse', start)
+    move(trigger, end)
+    await settle()
+    assert.deepEqual(placement(content), { ...atTrigger, side: 'top' })
+  })
+
+  it('still flips and shifts into the room there is', async (t) => {
+    let edge = css({ position: 'fixed', right: 0, top: 0, width: '200px', height: '60px', margin: 0 })
+    let { container } = mount(t, <Tracked axis="both" trigger={edge} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    // The window without its scroll bar, as placement measures it.
+    let width = document.documentElement.clientWidth
+    let corner = { x: width - 20, y: 10 }
+
+    pointer('pointerenter', trigger, 'mouse', corner)
+    await settle()
+    let box = content.getBoundingClientRect()
+    // No room above the pointer, so it shows below it, and it shifts in from the window's right edge.
+    assert.equal(content.dataset.side, 'bottom')
+    near(Math.round(box.top), corner.y + 4, 'top below the pointer')
+    near(Math.round(box.right), width - 5, 'right edge inside the padding')
+    let arrow = content.querySelector('[data-slot="tooltip-arrow"]')!.getBoundingClientRect()
+    near(Math.round(arrow.left + arrow.width / 2), corner.x, 'arrow at the pointer')
+
+    // Lower down there is room above it again.
+    move(trigger, { x: width - 100, y: 55 })
+    await settle()
+    assert.equal(content.dataset.side, 'top')
+    near(placement(content).bottom, 51, 'bottom above the pointer')
+  })
+
+  it('lets the pointer through with both axes, so the tooltip under it never holds it open', async (t) => {
+    let { container } = mount(t, <Tracked axis="both" />)
+    await settle()
+    let { trigger, content } = parts(container)
+    assert.equal(getComputedStyle(content).pointerEvents, 'none')
+
+    pointer('pointerenter', trigger, 'mouse', start)
+    await settle()
+    let box = content.getBoundingClientRect()
+    let onTooltip = { x: box.left + box.width / 2, y: box.top + box.height / 2 }
+    unhover(trigger, onTooltip)
+    await settle()
+    assert.equal(isOpen(content), false)
+  })
+
+  it('starts from the pointer anew each time it opens', async (t) => {
+    let { container } = mount(t, <Tracked axis="x" />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    pointer('pointerenter', trigger, 'mouse', start)
+    move(trigger, end)
+    await settle()
+    near(placement(content).centerX, end.x, 'center after the move')
+
+    unhover(trigger)
+    await settle()
+    assert.equal(isOpen(content), false)
+
+    // Keyboard focus finds the trigger, not where the pointer was.
+    trigger.focus()
+    await settle()
+    assert.deepEqual(placement(content), { ...atTrigger, side: 'top' })
+    trigger.blur()
+    await settle()
+    assert.equal(isOpen(content), false)
+
+    let later = { x: 400, y: 250 }
+    pointer('pointerenter', trigger, 'mouse', later)
+    await settle()
+    near(placement(content).centerX, later.x, 'center when it opens again')
+  })
+
+  it('points at the trigger once the option goes, and forgets the old pointer when it comes back', async (t) => {
+    let axis: TooltipTrackCursorAxis | undefined = 'x'
+    let setAxis: (next: TooltipTrackCursorAxis | undefined) => Promise<AbortSignal>
+
+    function Switchable(handle: Handle) {
+      setAxis = (next) => {
+        axis = next
+        return handle.update()
+      }
+      return () => <Tracked axis={axis} />
+    }
+
+    let { container } = mount(t, <Switchable />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    pointer('pointerenter', trigger, 'mouse', start)
+    move(trigger, end)
+    await settle()
+    near(placement(content).centerX, end.x, 'center while it follows')
+
+    await setAxis!(undefined)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.deepEqual(placement(content), { ...atTrigger, side: 'top' })
+    move(trigger, start)
+    await settle()
+    assert.deepEqual(placement(content), { ...atTrigger, side: 'top' })
+
+    // Back on, it waits at the trigger for the next move rather than jump to an old position.
+    await setAxis!('x')
+    await settle()
+    assert.deepEqual(placement(content), { ...atTrigger, side: 'top' })
+    move(trigger, { x: 260, y: 240 })
+    await settle()
+    near(placement(content).centerX, 260, 'center after the next move')
   })
 })

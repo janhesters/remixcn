@@ -6,7 +6,7 @@ import { attrs, createMixin, css, Fragment, ref } from 'remix/component'
 import type { Handle, MixinDescriptor, Props, RemixElement, RemixNode } from 'remix/component'
 
 import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
-import type { Align, AnchorTarget, Side } from '#remixcn/lib/anchor-position.ts'
+import type { Align, AnchorTarget, Rect, Side, VirtualAnchor } from '#remixcn/lib/anchor-position.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
@@ -21,6 +21,11 @@ import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
 // The parts run in the browser inside your client entry, like Button, so they
 // take your mixins. On the server and until they run, the tooltip renders
 // closed.
+//
+// With `trackCursorAxis`, a tooltip that hover opened follows the pointer on
+// the chosen axes. Its anchor then measures the trigger on the other axes
+// each time it's placed, so it still moves with the trigger as the page
+// scrolls, and placement still flips and shifts it into the room there is.
 
 export type TooltipOpenChangeReason =
   | 'trigger-hover'
@@ -32,6 +37,9 @@ export type TooltipOpenChangeReason =
   | 'parent-dismissed'
   | 'trigger-removed'
   | 'none'
+
+/** Which axes a tooltip follows the pointer on: none, the horizontal one, the vertical one, or both. */
+export type TooltipTrackCursorAxis = 'none' | 'x' | 'y' | 'both'
 
 export const tooltipOpenChangeType = 'remixcn:tooltip-open-change' as const
 
@@ -77,6 +85,11 @@ interface TooltipApi {
   running: boolean
   disabled: boolean
   hoverable: boolean
+  trackCursorAxis: TooltipTrackCursorAxis
+  /** Where the pointer was last seen on the axes it follows, until the tooltip closes or the axes change. */
+  cursor: Point | null
+  /** The anchor that follows the pointer while hover keeps the tooltip open, or null to point at the trigger. */
+  cursorAnchor: VirtualAnchor | null
   contentId: string
   group: TooltipGroup
   trigger: HTMLElement | null
@@ -86,6 +99,51 @@ interface TooltipApi {
   attachContent(element: HTMLElement, signal: AbortSignal): void
   /** Takes the id the content renders, for content the root's render can't see. */
   adoptContentId(id: string): void
+}
+
+interface Point {
+  x: number
+  y: number
+}
+
+/** The box a tooltip points at: the pointer on the axes it follows, the trigger's box on the others. */
+function cursorRect(trigger: Rect, cursor: Point | null, axis: Exclude<TooltipTrackCursorAxis, 'none'>): Rect {
+  if (!cursor) return trigger
+  let followX = axis !== 'y'
+  let followY = axis !== 'x'
+  return {
+    x: followX ? cursor.x : trigger.x,
+    y: followY ? cursor.y : trigger.y,
+    width: followX ? 0 : trigger.width,
+    height: followY ? 0 : trigger.height,
+  }
+}
+
+/**
+ * An anchor at the pointer on `axis`, measured anew each time it's placed.
+ * While placed, every move of a mouse or pen outside the tooltip moves it.
+ */
+function createCursorAnchor(
+  api: TooltipApi,
+  trigger: HTMLElement,
+  axis: Exclude<TooltipTrackCursorAxis, 'none'>,
+): VirtualAnchor {
+  return {
+    contextElement: trigger,
+    getBoundingClientRect: () => cursorRect(trigger.getBoundingClientRect(), api.cursor, axis),
+    watch(update, signal) {
+      trigger.ownerDocument.addEventListener(
+        'pointermove',
+        (event) => {
+          if (event.pointerType === 'touch') return
+          if (event.target instanceof Node && api.content?.contains(event.target)) return
+          api.cursor = { x: event.clientX, y: event.clientY }
+          update()
+        },
+        { capture: true, passive: true, signal },
+      )
+    },
+  }
 }
 
 function createGroup(): TooltipGroup {
@@ -161,6 +219,13 @@ export interface TooltipProps {
   disabled?: boolean
   /** Whether it closes as the pointer leaves the trigger, instead of staying open while the pointer is on it. */
   disableHoverablePopup?: boolean
+  /**
+   * Which axes it follows the pointer on once hover opened it (defaults to
+   * `'none'`). On the other axes, and when keyboard focus opened it, it points
+   * at the trigger. With `'both'`, the pointer passes through the tooltip, so
+   * it closes as the pointer leaves the trigger.
+   */
+  trackCursorAxis?: TooltipTrackCursorAxis
   children?: RemixNode
 }
 
@@ -169,12 +234,18 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
   let uncontrolledOpen = handle.props.defaultOpen ?? false
   let renderedOpen = false
   let foundId: string | undefined
+  // Whether hover asked for the current opening, so the tooltip may follow the pointer.
+  let openedByPointer = false
+  let cursorAxis: TooltipTrackCursorAxis = 'none'
 
   let api: TooltipApi = {
     open: false,
     running: false,
     disabled: false,
     hoverable: true,
+    trackCursorAxis: 'none',
+    cursor: null,
+    cursorAnchor: null,
     contentId: `${handle.id}-content`,
     group: defaultGroup,
     trigger: null,
@@ -185,11 +256,19 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
       let event = new TooltipOpenChangeEvent(open, reason, cause)
       api.content?.dispatchEvent(event)
       if (event.defaultPrevented) return
+      openedByPointer = open && reason === 'trigger-hover'
       if (handle.props.open === undefined) uncontrolledOpen = open
       void handle.update()
     },
     attachTrigger(element, signal) {
       api.trigger = element
+      let record = (event: PointerEvent) => {
+        if (event.pointerType !== 'touch' && api.trackCursorAxis !== 'none') {
+          api.cursor = { x: event.clientX, y: event.clientY }
+        }
+      }
+      element.addEventListener('pointerenter', record, { signal })
+      element.addEventListener('pointermove', record, { passive: true, signal })
       signal.addEventListener('abort', () => {
         if (api.trigger !== element) return
         api.trigger = null
@@ -228,8 +307,21 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
     }
   }
 
+  /** Keeps the anchor that follows the pointer while hover keeps it open, and forgets the pointer once it closes or the axes change. */
+  function syncCursor(closed: boolean) {
+    let axis = api.trackCursorAxis
+    if (closed) openedByPointer = false
+    if (closed || axis !== cursorAxis) api.cursor = null
+    let follows = api.open && openedByPointer && axis !== 'none' && api.trigger !== null
+    if (!follows) api.cursorAnchor = null
+    else if (!api.cursorAnchor || axis !== cursorAxis || api.cursorAnchor.contextElement !== api.trigger) {
+      api.cursorAnchor = createCursorAnchor(api, api.trigger!, axis as Exclude<TooltipTrackCursorAxis, 'none'>)
+    }
+    cursorAxis = axis
+  }
+
   return () => {
-    let { open, disabled = false, disableHoverablePopup = false, children } = handle.props
+    let { open, disabled = false, disableHoverablePopup = false, trackCursorAxis = 'none', children } = handle.props
     // Tasks run only in the browser, after the first commit. Until then the tooltip renders closed.
     if (!api.running) {
       handle.queueTask(() => {
@@ -241,14 +333,18 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
 
     api.group = (handle.context.get(TooltipProvider) as TooltipGroup | undefined) ?? defaultGroup
     api.disabled = disabled
-    api.hoverable = !disableHoverablePopup
+    api.trackCursorAxis = trackCursorAxis
+    // With both axes, the tooltip sits under the pointer, which passes through it.
+    api.hoverable = !disableHoverablePopup && trackCursorAxis !== 'both'
     api.contentId = findProps<{ id?: string }>(children, TooltipContent)?.id ?? foundId ?? `${handle.id}-content`
     api.open = api.running && !disabled && (open ?? uncontrolledOpen)
+    let closed = renderedOpen && !api.open
     if (api.open !== renderedOpen) {
       renderedOpen = api.open
       let opened = api.open
       handle.queueTask(() => syncGroup(opened))
     }
+    syncCursor(closed)
 
     return children
   }
@@ -368,6 +464,9 @@ const topLayer = createMixin<HTMLElement, [open: boolean]>(
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
+// A tooltip under the pointer lets it through, as Base UI's positioner does.
+const passThrough = css({ pointerEvents: 'none' })
+
 const contentStyles = css(
   mergeStyles(
     {
@@ -459,12 +558,13 @@ export function TooltipContent(handle: Handle<TooltipContentProps>) {
         data-closed={open ? undefined : ''}
         mix={[
           contentStyles,
+          api.trackCursorAxis === 'both' ? passThrough : undefined,
           mix,
           ref((node, signal) => api.attachContent(node, signal)),
           topLayer(open),
           anchorPosition({
             open,
-            anchor: anchor ?? (() => api.trigger),
+            anchor: anchor ?? (() => api.cursorAnchor ?? api.trigger),
             side,
             sideOffset,
             align,

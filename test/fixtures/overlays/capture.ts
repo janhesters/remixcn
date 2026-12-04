@@ -1,9 +1,10 @@
 // Captures the Popover, Hover Card and Tooltip examples in headless Chromium
 // for UI reviews: the desktop and narrow pages in both themes, a popover form
-// opened from the keyboard, a popover and a hover card under the pointer, a tooltip on
-// keyboard focus, nested popovers, forced colors, right-to-left text, the
-// popover form at 320px with text at 200%, and a popover the browser opens
-// natively without JavaScript. Run `bun run capture:overlays`.
+// opened from the keyboard, a popover and a hover card under the pointer, a
+// tooltip on keyboard focus, a tooltip that follows the pointer, nested
+// popovers, forced colors, right-to-left text, the popover form at 320px with
+// text at 200%, and a popover the browser opens natively without JavaScript.
+// Run `bun run capture:overlays`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -82,6 +83,21 @@ const shots: Shot[] = [
     async prepare(page) {
       await tabInto(page, 'tooltip-keyboard')
       await page.locator('[data-example="tooltip-keyboard"] [data-slot="tooltip-content"][data-open]').waitFor()
+    },
+  },
+  {
+    name: 'tooltip-track-cursor-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'tooltip-track-cursor',
+    async prepare(page) {
+      // The pointer near the end of the first trigger, which the tooltip follows across.
+      let trigger = page.locator('[data-example="tooltip-track-cursor"] button').first()
+      await trigger.scrollIntoViewIfNeeded()
+      let area = (await trigger.boundingBox())!
+      await page.mouse.move(area.x + 20, area.y + area.height / 2)
+      await page.mouse.move(area.x + area.width - 24, area.y + area.height / 2, { steps: 4 })
+      await page.locator('[data-example="tooltip-track-cursor"] [data-slot="tooltip-content"][data-open]').waitFor()
     },
   },
   {
