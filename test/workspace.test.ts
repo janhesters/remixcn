@@ -9,6 +9,7 @@ import { describe, it } from 'remix/test'
 import { homepage as siteHomepage } from '../apps/docs/app/site.ts'
 import { checkCatalog, checkInventory, checkPackageMetadata, seoPhrase } from '../scripts/contracts.ts'
 import type { Catalog } from '../scripts/contracts.ts'
+import { readSources } from '../scripts/sources.ts'
 import { listPackageFiles, listWorkspaceFiles } from '../scripts/workspace.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -259,12 +260,16 @@ describe('contributor docs and credits', () => {
     }
   })
 
-  it('credits the pinned sources', () => {
-    let sources = read('SOURCES.md')
-    let { upstream } = readJson('registry/catalog.json') as Catalog
+  it('credits the pinned sources and every block, in the SOURCES.md that build:sources assembles', () => {
+    let { text: sources, problems } = readSources()
+    let { upstream, blocks } = readJson('registry/catalog.json') as Catalog
 
+    assert.deepEqual(problems, [])
     for (let { commit } of Object.values(upstream)) assert.ok(sources.includes(commit), commit)
     assert.ok(sources.includes('remix@3.3.0'))
+    for (let { name } of blocks?.items ?? []) {
+      assert.match(sources, new RegExp(`^\\| \`registry/blocks/${name}/\` \\| At the shadcn/ui commit: `, 'm'), name)
+    }
   })
 })
 

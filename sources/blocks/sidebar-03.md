@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/blocks/sidebar-03/` | At the shadcn/ui commit: `apps/v4/registry/bases/base/blocks/sidebar-03/` | Built on RemixCN's Sidebar and the components its item lists, with the Lucide icons the block names, in `icons.tsx`, in place of the icon placeholder. Links point at `#`, so the demo writes nothing. Same sections with their pages listed below each title, in a `nav` named Documentation; the sample pages name no Next.js product (Configuration Options, Compiler and Bundler for next.config.js Options, Next.js Compiler and Turbopack). The page header's controls sit in their own row, as upstream's do. |
