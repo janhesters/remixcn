@@ -44,7 +44,9 @@ export const page = componentPage({
   ),
   examples: {
     // Base UI's order, for the demos it shows too.
+    lead: 'TraceDemo',
     order: [
+      'TraceStatic',
       'TraceStatus',
       'TraceDescriptionDemo',
       'TraceCollapsibleDemo',
@@ -60,8 +62,21 @@ export const page = componentPage({
       'TraceThinking',
       'TraceToolCalls',
     ],
-    fill: true,
-    alignStart: ['TraceCollapsibleDemo', 'TraceOpen', 'TraceSources', 'TraceSteps', 'TraceCommit', 'TraceTurn'],
+    // The reference's previews grow with their content (h-auto), and its demos are at most max-w-sm wide:
+    // the ones that fill that width take it here, and the others size themselves.
+    alignStart: true,
+    widths: Object.fromEntries(
+      [
+        'TraceDemo',
+        'TraceCollapsibleDemo',
+        'TraceOpen',
+        'TraceSources',
+        'TraceSteps',
+        'TraceTurn',
+        'TraceThinking',
+        'TraceToolCalls',
+      ].map((name) => [name, '24rem']),
+    ),
     module: examples,
   },
   keyboard: [

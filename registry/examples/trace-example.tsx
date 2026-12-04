@@ -789,21 +789,19 @@ function onOwnChange(handler: (open: boolean) => void) {
  * Reasoning: a line until the first words arrive, then a row that opens
  * while it streams. Once the reader opens or closes it, their choice wins.
  */
-function ThinkingRow(handle: Handle<{ text: string; running: boolean; title?: string }>) {
+function ThinkingRow(handle: Handle<{ text: string; running: boolean; title?: string; statusIcons?: boolean }>) {
   let open: boolean | undefined
   let running = false
 
   return () => {
-    let { text, title = 'Thought' } = handle.props
+    let { text, title = 'Thought', statusIcons } = handle.props
     // A new run starts with the row following the stream again.
     if (handle.props.running && !running) open = undefined
     running = handle.props.running
 
     let line = (
       <TraceLine status={running ? 'running' : undefined}>
-        <TraceIcon>
-          <IdeaIcon />
-        </TraceIcon>
+        <TraceIcon>{statusIcons ? <StatusIcon status={running ? 'running' : undefined} /> : <IdeaIcon />}</TraceIcon>
         <TraceTitle>{running ? 'Thinking' : title}</TraceTitle>
       </TraceLine>
     )
@@ -832,26 +830,58 @@ interface Command {
 
 type CommandState = 'running' | 'done'
 
+/** A spinner while a step runs, then a check, or an alert when it failed. */
+function StatusIcon(handle: Handle<{ status?: TraceStatus }>) {
+  return () =>
+    handle.props.status === 'running' ? (
+      <Spinner decorative />
+    ) : handle.props.status === 'error' ? (
+      <CircleAlertIcon />
+    ) : (
+      <CircleCheckIcon />
+    )
+}
+
 /**
  * A command: a row from the start, so its line stays in place and an
- * announcing list reads the change from running to done or failed.
+ * announcing list reads the change from running to done or failed. A
+ * reader may open it while it runs, and it stays as they left it once the
+ * result arrives. With openWhenDone, it opens each time it finishes, unless
+ * the reader chose otherwise during that run.
  */
-function CommandRow(handle: Handle<{ command: Command; state: CommandState }>) {
+function CommandRow(
+  handle: Handle<{
+    command: Command
+    state: CommandState
+    openWhenDone?: boolean
+    statusIcons?: boolean
+    outputOnly?: boolean
+  }>,
+) {
+  let open: boolean | undefined
+  let lastState: CommandState | undefined
+
   return () => {
-    let { command, state } = handle.props
+    let { command, state, openWhenDone, statusIcons, outputOnly } = handle.props
+    if (state === 'running' && lastState !== 'running') open = undefined
+    lastState = state
     let failed = state === 'done' && command.error !== undefined
     let status: TraceStatus | undefined = state === 'running' ? 'running' : failed ? 'error' : undefined
     let title = state === 'running' ? 'Running' : failed ? 'Failed to run' : 'Ran'
-    let output =
-      state === 'running' ? `$ ${command.command}` : `$ ${command.command}\n${command.error ?? command.output}`
+    let result = command.error ?? command.output ?? ''
+    let output = state === 'running' ? `$ ${command.command}` : outputOnly ? result : `$ ${command.command}\n${result}`
 
     return (
-      <TraceCollapsible>
+      <TraceCollapsible
+        open={open ?? (openWhenDone === true && state === 'done')}
+        mix={onOwnChange((next) => {
+          open = next
+          void handle.update()
+        })}
+      >
         <TraceCollapsibleTrigger>
           <TraceLine status={status}>
-            <TraceIcon>
-              <TerminalIcon />
-            </TraceIcon>
+            <TraceIcon>{statusIcons ? <StatusIcon status={status} /> : <TerminalIcon />}</TraceIcon>
             <TraceTitle>
               {title} {command.command}
             </TraceTitle>
@@ -1030,23 +1060,26 @@ const demoAnswer =
   'The last commit bumped a version in package.json without updating pnpm-lock.yaml, so the frozen install fails. Run pnpm install locally and commit the lockfile.'
 
 /**
- * A whole answer, played from a script: reasoning, three commands, one of
- * which fails, and the sources it used. The list announces each change.
+ * A whole answer, as the reference shows it: the finished turn first, with
+ * the second command's output open, and Replay to play it again from a
+ * script: reasoning, three commands, one of which fails, and the sources it
+ * used. The list announces each change while it plays.
  */
 export const TraceDemo = clientEntry(import.meta.url, function TraceDemo(handle: Handle) {
   let player = createPlayer(handle)
   let words = demoReasoning.split(' ')
-  let sent = false
-  let shown = 0
+  let shown = words.length
   let thinking = false
-  let started = 0
-  let finished = 0
-  let answered = false
+  let started = demoCommands.length
+  let finished = demoCommands.length
+  let answered = true
+  let run = 0
 
-  function send() {
-    sent = thinking = true
+  function replay() {
+    thinking = true
     shown = started = finished = 0
     answered = false
+    run++
     void handle.update()
     player.play([
       [400, () => {}],
@@ -1060,23 +1093,22 @@ export const TraceDemo = clientEntry(import.meta.url, function TraceDemo(handle:
     ])
   }
 
-  function reset() {
-    player.stop()
-    sent = thinking = answered = false
-    void handle.update()
-  }
-
   return () => (
     <div mix={chatStyles}>
-      {sent ? <Question>{demoQuestion}</Question> : null}
-      {sent ? (
-        <Answer>
-          <Trace announce>
-            <ThinkingRow text={words.slice(0, shown).join(' ')} running={thinking} title="Thought for 5s" />
-            {demoCommands.slice(0, started).map((command, index) => (
-              <CommandRow key={command.command} command={command} state={index < finished ? 'done' : 'running'} />
-            ))}
-          </Trace>
+      <Question>{demoQuestion}</Question>
+      <Answer>
+        <Trace announce key={run}>
+          <ThinkingRow text={words.slice(0, shown).join(' ')} running={thinking} title="Thought for 5s" statusIcons />
+          {demoCommands.slice(0, started).map((command, index) => (
+            <CommandRow
+              key={command.command}
+              command={command}
+              state={index < finished ? 'done' : 'running'}
+              openWhenDone={index === 1}
+              statusIcons
+              outputOnly
+            />
+          ))}
           {answered ? (
             <TraceCollapsible>
               <TraceCollapsibleTrigger>
@@ -1096,10 +1128,18 @@ export const TraceDemo = clientEntry(import.meta.url, function TraceDemo(handle:
               </TraceCollapsibleContent>
             </TraceCollapsible>
           ) : null}
-          {answered ? <p>{demoAnswer}</p> : null}
-        </Answer>
-      ) : null}
-      <SendButton busy={sent && !answered} sent={sent} onSend={send} onReset={reset} />
+        </Trace>
+        {answered ? <p>{demoAnswer}</p> : null}
+      </Answer>
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={!answered}
+        focusableWhenDisabled
+        mix={[sendStyles, on('click', replay)]}
+      >
+        Replay
+      </Button>
     </div>
   )
 })
