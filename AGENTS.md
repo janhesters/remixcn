@@ -193,7 +193,7 @@ Everything in `registry/ui`, `registry/lib`, `registry/examples` and `registry/b
 Components style themselves with Remix's `css()` and read the theme's tokens. Three helpers in batch 1 hold the shared parts:
 
 - `registry/lib/theme.css` is the one global stylesheet. It declares the cascade layer order, the tokens, and a small reset. The app links it first in `<head>`, before any other stylesheet. Every component lists `theme` in `dependsOn`.
-- `registry/lib/styles.ts` holds style objects for `css()`: `focusRing()`, `invalidState`, `disabledState`, `visuallyHidden`, `transition()`, `shimmer()`, and `mirrorInRtl`, plus `mergeStyles()` to combine them and `keptRadius()` for a part that changed its radius token.
+- `registry/lib/styles.ts` holds style objects for `css()`: `focusRing()`, `invalidState`, `disabledState`, `visuallyHidden`, `transition()`, `shimmer()`, `scrollFade()`, whose edges `theme.css` registers, and `mirrorInRtl`, plus `mergeStyles()` to combine them and `keptRadius()` for a part that changed its radius token.
 - `registry/lib/icons.tsx` holds the `Icon` wrapper and the icons RemixCN draws itself.
 
 ### Layers and overrides

@@ -111,6 +111,20 @@ describe('theme.css', () => {
     assertContrast(boundaryPairs, 3)
   })
 
+  it("registers the edges scrollFade() animates, so they ease and don't reach children", () => {
+    let code = css.replace(/\/\*[\s\S]*?\*\//g, '')
+    for (let edge of ['t', 'b', 's', 'e']) {
+      assert.match(
+        code,
+        new RegExp(
+          `@property --scroll-fade-${edge} \\{\\s*syntax: "<length-percentage>";\\s*inherits: false;\\s*initial-value: 0px;\\s*\\}`,
+        ),
+        edge,
+      )
+    }
+    assert.match(code, /@property --scroll-fade-mask \{\s*syntax: "\*";\s*inherits: false;\s*\}/)
+  })
+
   it('uses Inter where installed, then system fonts, and rem-based type, spacing and radii', () => {
     assert.match(tokens.get('font-sans')?.light ?? '', /^Inter, ui-sans-serif, system-ui, sans-serif/)
     assert.match(tokens.get('font-mono')?.light ?? '', /^ui-monospace, .*monospace$/)

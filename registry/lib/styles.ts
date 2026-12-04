@@ -141,6 +141,128 @@ function nested(selector: string, styles: Styles): Styles {
   return wrapped
 }
 
+/**
+ * The edges scrollFade() fades: both block edges ('y', the default), both
+ * inline edges ('x'), one of them alone ('top', 'bottom', 'start' or 'end'),
+ * or none ('none').
+ */
+export type ScrollFadeEdges = 'y' | 'x' | 'top' | 'bottom' | 'start' | 'end' | 'none'
+
+export interface ScrollFadeOptions {
+  /** Fades only while this selector matches, such as '&[data-wrap]'. */
+  selector?: string
+  /**
+   * How deep each edge fades: a number of spacing steps, as `p-4` counts
+   * them, or any length or percentage. It sets --scroll-fade-size.
+   */
+  size?: number | string
+}
+
+type FadeEdge = 't' | 'b' | 's' | 'e'
+
+const fadeEdges: Record<Exclude<ScrollFadeEdges, 'none'>, FadeEdge[]> = {
+  y: ['t', 'b'],
+  x: ['s', 'e'],
+  top: ['t'],
+  bottom: ['b'],
+  start: ['s'],
+  end: ['e'],
+}
+
+/** Puts styles under a selector, or straight in the rule for '&'. */
+function scoped(selector: string, styles: Styles): Styles {
+  return selector === '&' ? styles : nested(selector, styles)
+}
+
+const spacing = 'var(--spacing, 0.25rem)'
+const fadeReveal = `var(--scroll-fade-reveal, calc(${spacing} * 24))`
+
+function fadeDepth(edge: FadeEdge): string {
+  return `var(--scroll-fade-${edge}-size, var(--scroll-fade-size, min(12%, calc(${spacing} * 10))))`
+}
+
+/** The gradient along one axis: transparent at each edge for as deep as that edge fades now. */
+function fadeMask(direction: string, lead: FadeEdge, trail: FadeEdge): string {
+  let gradient = `linear-gradient(${direction}, transparent 0, #000 var(--scroll-fade-${lead}, 0px), #000 calc(100% - var(--scroll-fade-${trail}, 0px)), transparent 100%)`
+  return `var(--scroll-fade-mask, ${gradient})`
+}
+
+/**
+ * Fades the edges of a scroll container while more content lies beyond them,
+ * so readers see that it scrolls. Merge it into the css() of the element that
+ * scrolls, the one with `overflow: auto`. With no overflow, nothing fades.
+ *
+ * Each edge follows the scroll with a scroll-driven animation and no script:
+ * a start edge fades in as the content leaves it, an end edge clears as the
+ * content reaches it, both over --scroll-fade-reveal (6rem), or over the
+ * whole scroll when it's shorter. The inline edges
+ * follow the text's direction. A mask dissolves the content itself, so it
+ * works on any background: put the background and border on a wrapper.
+ *
+ * The depth is 12% of the container, at most 2.5rem. `size` or
+ * --scroll-fade-size changes it, and --scroll-fade-t-size, -b-size, -s-size
+ * and -e-size change one edge. scrollFade('none'), or --scroll-fade-mask set
+ * to none, turns it off whatever the order of the rules.
+ *
+ * Content stays whole in browsers without scroll-driven animations, in forced
+ * colors, and while the container or something in it has keyboard focus, so
+ * no focus ring is faded or clipped. theme.css registers the edges'
+ * properties, so they ease rather than jump halfway.
+ */
+export function scrollFade(edges: ScrollFadeEdges = 'y', options: ScrollFadeOptions = {}): Styles {
+  let { selector = '&', size } = options
+  let depth: Styles = {}
+  if (size !== undefined) {
+    depth['--scroll-fade-size'] = typeof size === 'number' ? `calc(${spacing} * ${size})` : size
+  }
+
+  if (edges === 'none') return scoped(selector, mergeStyles(depth, { '--scroll-fade-mask': 'none' }))
+
+  let fading = fadeEdges[edges]
+  let block = fading[0] === 't' || fading[0] === 'b'
+  let timeline = block ? 'scroll(self y)' : 'scroll(self inline)'
+  // An edge reached before the end of the scroll range is a start edge, which fades in.
+  let isStart = (edge: FadeEdge) => edge === 't' || edge === 's'
+  let fade: Styles = {
+    // An edge that doesn't fade stays sharp, whatever an ancestor's fade sets.
+    '--scroll-fade-t': '0px',
+    '--scroll-fade-b': '0px',
+    '--scroll-fade-s': '0px',
+    '--scroll-fade-e': '0px',
+    maskImage: block ? fadeMask('to bottom', 't', 'b') : fadeMask('to var(--remixcn-scroll-fade-end)', 's', 'e'),
+    maskRepeat: 'no-repeat',
+    animationName: fading.map((edge) => `remixcn-scroll-fade-${edge}`).join(', '),
+    animationDuration: '1ms',
+    animationTimingFunction: 'ease-in-out',
+    animationFillMode: 'both',
+    animationTimeline: fading.map(() => timeline).join(', '),
+    animationRange: fading
+      .map((edge) => (isStart(edge) ? `0 min(${fadeReveal}, 100%)` : `max(0%, 100% - ${fadeReveal}) 100%`))
+      .join(', '),
+    '&:focus-visible, &:has(:focus-visible)': { '--scroll-fade-mask': 'none' },
+  }
+  if (!block) {
+    fade['--remixcn-scroll-fade-end'] = 'right'
+    fade['&:dir(rtl)'] = { '--remixcn-scroll-fade-end': 'left' }
+  }
+
+  let keyframes: Styles = {}
+  for (let edge of fading) {
+    let from = isStart(edge) ? '0px' : fadeDepth(edge)
+    let to = isStart(edge) ? fadeDepth(edge) : '0px'
+    keyframes[`@keyframes remixcn-scroll-fade-${edge}`] = {
+      from: { [`--scroll-fade-${edge}`]: from },
+      to: { [`--scroll-fade-${edge}`]: to },
+    }
+  }
+
+  return mergeStyles(scoped(selector, depth), keyframes, {
+    '@supports (animation-timeline: scroll())': {
+      '@media not (forced-colors: active)': scoped(selector, fade),
+    },
+  })
+}
+
 /** Mirrors a directional icon, such as a chevron that points onward, in right-to-left text. */
 export const mirrorInRtl: Styles = {
   '&:dir(rtl)': { transform: 'scaleX(-1)' },
