@@ -3,7 +3,8 @@
 // three parts, and the important non-default states: codes while the user
 // types and selects, an invalid code and group with keyboard focus in forced
 // colors, a message over its limit, the theme panels with text at 200%,
-// right-to-left text, and the parts on a page whose script never runs. Run
+// right-to-left text, the parts on a page whose script never runs, and
+// codes beside a simulated password manager's badge, wide and narrow. Run
 // `bun run capture:input-group-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -42,6 +43,28 @@ const parts = [
 async function typeInto(page: Page, selector: string, text: string) {
   await page.locator(selector).click()
   await page.keyboard.type(text)
+}
+
+/**
+ * Focuses each code under the simulated password manager, so each gets its
+ * badge, waits until the code with room has moved its badge beside the last
+ * slot, and types into it.
+ */
+async function showBadges(page: Page) {
+  for (let id of ['badge-off', 'badge-tight', 'badge-room']) await page.locator(`#${id}`).focus()
+  await page.waitForFunction(
+    () => {
+      let input = document.getElementById('badge-room')
+      let badge = document.querySelector('[data-simulated-badge="badge-room"]')
+      let slots = input?.parentElement?.querySelectorAll('[data-slot="input-otp-slot"]')
+      let last = slots?.[slots.length - 1]
+      if (!input?.hasAttribute('data-badge-space') || !badge || !last) return false
+      return badge.getBoundingClientRect().left >= last.getBoundingClientRect().right
+    },
+    undefined,
+    { timeout: 5000 },
+  )
+  await page.keyboard.type('4207')
 }
 
 const shots: Shot[] = [
@@ -114,6 +137,20 @@ const shots: Shot[] = [
   },
   { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: '#right-to-left' },
   { name: 'without-script-light', width: desktop, colorScheme: 'light', noScript: true, clip: '#without-script' },
+  {
+    name: 'password-manager-badge-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[data-password-manager]',
+    prepare: showBadges,
+  },
+  {
+    name: 'password-manager-badge-narrow-dark',
+    width: narrow,
+    colorScheme: 'dark',
+    clip: '[data-password-manager]',
+    prepare: showBadges,
+  },
 ]
 
 const output = fileURLToPath(new URL('../../../docs/images/input-group/', import.meta.url))
