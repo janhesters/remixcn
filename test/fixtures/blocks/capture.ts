@@ -120,7 +120,6 @@ const states: Record<string, State> = {
     name: 'page-actions',
     width: desktop,
     async prepare(page) {
-      await page.getByRole('button', { name: 'Page actions' }).click()
       await page.locator('[aria-label="Page actions"]:popover-open').waitFor()
     },
   },

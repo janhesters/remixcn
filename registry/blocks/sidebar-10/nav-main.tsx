@@ -5,7 +5,7 @@
 import type { Handle, RemixNode } from 'remix/component'
 
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
 
 export interface NavItem {
   title: string
@@ -13,7 +13,7 @@ export interface NavItem {
   icon: (handle: Handle<IconProps>) => () => RemixNode
   /** Marks the current page. */
   isActive?: boolean
-  /** A count at the row's end, such as unread messages. */
+  /** A count at the row's end, such as unread messages. NavSecondary shows it. */
   badge?: string
 }
 
@@ -27,7 +27,6 @@ export function NavMain(handle: Handle<{ items: NavItem[] }>) {
             <item.icon />
             <span>{item.title}</span>
           </SidebarMenuButton>
-          {item.badge ? <SidebarMenuBadge>{item.badge}</SidebarMenuBadge> : null}
         </SidebarMenuItem>
       ))}
     </SidebarMenu>

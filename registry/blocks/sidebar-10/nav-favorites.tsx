@@ -36,6 +36,8 @@ export interface Favorite {
 }
 
 const styles = {
+  // One line each, cut short as shadcn's are: the link's title and its name keep the whole page name.
+  link: css({ '& > span:last-child': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }),
   action: css({ '&[aria-expanded="true"]': { backgroundColor: 'var(--muted)' } }),
   menu: css({ width: '14rem', borderRadius: 'var(--radius-lg)', '& svg': { color: 'var(--muted-foreground)' } }),
   more: css({ color: 'color-mix(in oklab, var(--sidebar-foreground) 70%, transparent)' }),
@@ -53,7 +55,7 @@ export function NavFavorites(handle: Handle<{ favorites: Favorite[] }>) {
         <SidebarMenu aria-labelledby="nav-favorites">
           {handle.props.favorites.map((item) => (
             <SidebarMenuItem key={item.name}>
-              <SidebarMenuButton href={item.url} title={item.name}>
+              <SidebarMenuButton href={item.url} title={item.name} mix={styles.link}>
                 <span aria-hidden="true">{item.emoji}</span>
                 <span>{item.name}</span>
               </SidebarMenuButton>

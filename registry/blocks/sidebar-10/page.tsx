@@ -46,9 +46,12 @@ const styles = {
     borderRadius: 'var(--radius-xl)',
     backgroundColor: placeholder,
   }),
+  // As tall as the page's body, so the row above it gives up some of its height, as shadcn's does. Where the
+  // body's height isn't definite, as in the sidebar's narrow column, it grows into the body instead.
   text: css({
     flex: '1 1 auto',
     width: '100%',
+    height: '100%',
     maxWidth: '48rem',
     marginInline: 'auto',
     borderRadius: 'var(--radius-xl)',

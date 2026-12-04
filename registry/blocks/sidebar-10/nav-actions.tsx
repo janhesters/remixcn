@@ -8,7 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ArrowDownIcon, CopyIcon, EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Button } from '#remixcn/ui/button.tsx'
-import { Popover, PopoverContent, popoverTrigger } from '#remixcn/ui/popover.tsx'
+import { Popover, PopoverContent, popoverOpenChangeType, popoverTrigger } from '#remixcn/ui/popover.tsx'
 import {
   Sidebar,
   SidebarContent,
@@ -25,9 +25,11 @@ import {
   ChartLineIcon,
   DocumentIcon,
   GalleryIcon,
+  LinkIcon,
   RedoIcon,
   SlidersIcon,
   StarIcon,
+  TrashCanIcon,
   TrashIcon,
   UndoIcon,
 } from '#remixcn/components/blocks/sidebar-10/icons.tsx'
@@ -43,7 +45,7 @@ const groups: Action[][] = [
     { label: 'Turn into wiki', icon: DocumentIcon },
   ],
   [
-    { label: 'Copy Link', icon: CopyIcon },
+    { label: 'Copy Link', icon: LinkIcon },
     { label: 'Duplicate', icon: CopyIcon },
     { label: 'Move to', icon: RedoIcon },
     { label: 'Move to Trash', icon: TrashIcon },
@@ -52,7 +54,7 @@ const groups: Action[][] = [
     { label: 'Undo', icon: UndoIcon },
     { label: 'View analytics', icon: ChartLineIcon },
     { label: 'Version History', icon: GalleryIcon },
-    { label: 'Show delete pages', icon: TrashIcon },
+    { label: 'Show delete pages', icon: TrashCanIcon },
     { label: 'Notifications', icon: BellIcon },
   ],
   [
@@ -62,47 +64,60 @@ const groups: Action[][] = [
 ]
 
 const styles = {
-  root: css({ display: 'flex', alignItems: 'center', gap: 'calc(var(--spacing) * 2)', fontSize: 'var(--text-sm)' }),
+  root: css({
+    display: 'flex',
+    alignItems: 'center',
+    gap: 'calc(var(--spacing) * 2)',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+  }),
   edited: css({
     display: 'none',
     color: 'var(--muted-foreground)',
     fontWeight: 500,
     '@media (width >= 48rem)': { display: 'inline-block' },
   }),
-  star: css({ '&[aria-pressed="true"] svg': { fill: 'currentColor' } }),
   open: css({ '&[aria-expanded="true"]': { backgroundColor: 'var(--accent)' } }),
   content: css({ width: '14rem', overflow: 'hidden', padding: 0, borderRadius: 'var(--radius-lg)' }),
   list: css({ backgroundColor: 'transparent' }),
   group: css({ borderBottom: '1px solid var(--border)', '&:last-child': { borderBottom: 0 } }),
 }
 
-/** The page's actions: when it was edited, a star that marks it a favorite, and a popover of everything else. */
+/**
+ * The page's actions: when it was edited, a Favorite button for your app to wire up, and
+ * a popover of everything else, which opens as the page loads, as shadcn's does. As it
+ * opens, it takes focus only on a page of its own that has focus, so a frame, such as a
+ * gallery's preview that loads later, leaves the reader's place and focus around it.
+ * Once it closes, it takes focus each time it opens.
+ */
 export function NavActions(handle: Handle) {
-  let starred = false
+  let loading = true
+  let quiet = () => typeof window !== 'undefined' && (window.top !== window || !document.hasFocus())
+  let initialFocus = () => (loading && quiet() ? false : undefined)
 
   return () => (
     <div mix={styles.root}>
       <div mix={styles.edited}>Edit Oct 08</div>
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        aria-label="Favorite"
-        aria-pressed={starred ? 'true' : 'false'}
-        mix={[
-          styles.star,
-          on('click', () => {
-            starred = !starred
-            handle.update()
-          }),
-        ]}
-      >
+      <Button variant="ghost" size="icon-sm" aria-label="Favorite">
         <StarIcon />
       </Button>
-      <Popover>
+      <Popover defaultOpen>
         <Button variant="ghost" size="icon-sm" aria-label="Page actions" mix={[styles.open, popoverTrigger()]}>
           <EllipsisIcon />
         </Button>
-        <PopoverContent align="end" aria-label="Page actions" mix={styles.content}>
+        <PopoverContent
+          align="end"
+          aria-label="Page actions"
+          initialFocus={initialFocus()}
+          mix={[
+            styles.content,
+            on(popoverOpenChangeType, (event) => {
+              if (event.open || !loading) return
+              loading = false
+              void handle.update()
+            }),
+          ]}
+        >
           <Sidebar collapsible="none" mix={styles.list}>
             <SidebarContent>
               {groups.map((group, index) => (

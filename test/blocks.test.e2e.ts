@@ -114,7 +114,8 @@ describe('the Sidebar blocks', () => {
           await page.setViewportSize({ width, height: 720 })
           await visit(page, `/${block.name}`)
         }
-        let shown = await page.locator(`${sidebar}:visible`).count()
+        // Sidebar 10's page actions are a sidebar in a popover, open from the start, not the page's sidebar.
+        let shown = await page.locator(`${sidebar}:not([data-slot="popover-content"] *):visible`).count()
         // Narrow, every sidebar waits behind its trigger, apart from Sidebar 13's, which its dialog hides.
         if (width === 1280) assert.ok(shown > 0, `${block.name} shows a sidebar at ${width}px`)
         else assert.equal(shown, 0, `${block.name} hides its sidebar at ${width}px`)

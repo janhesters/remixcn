@@ -52,6 +52,8 @@ const styles = {
     '&[open] > summary > svg': { rotate: '90deg' },
     '&[open] > summary > svg:dir(rtl)': { rotate: '-90deg' },
   }),
+  // One line each, cut short as shadcn's are: the link's title and its name keep the whole page name.
+  page: css({ '& > span:last-child': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }),
   more: css({ color: 'color-mix(in oklab, var(--sidebar-foreground) 70%, transparent)' }),
   hidden: css(visuallyHidden),
 }
@@ -81,7 +83,7 @@ export function NavWorkspaces(handle: Handle<{ workspaces: Workspace[] }>) {
                 <SidebarMenuSub>
                   {workspace.pages.map((page) => (
                     <SidebarMenuSubItem key={page.name}>
-                      <SidebarMenuSubButton href="#">
+                      <SidebarMenuSubButton href="#" title={page.name} mix={styles.page}>
                         <span aria-hidden="true">{page.emoji}</span>
                         <span>{page.name}</span>
                       </SidebarMenuSubButton>
