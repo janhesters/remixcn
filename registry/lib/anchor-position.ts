@@ -6,13 +6,14 @@ import { createMixin } from 'remix/component'
 import type { MixinFactory } from 'remix/component'
 
 // Places a floating element, such as a popover, menu or tooltip, next to an
-// anchor element or a pointer position, inside the visible part of the page
-// minus the collision padding. Where the browser supports CSS anchor
-// positioning, the browser places, flips and shifts the element and keeps it
-// attached while the page scrolls. A measurement fallback computes the same
-// placement for pointer positions, for browsers without CSS anchor
-// positioning, and whenever the browser's placement leaves those bounds: the
-// browser knows neither a boundary element nor a pinch-zoomed viewport.
+// anchor element, a pointer position or a virtual anchor that measures itself,
+// inside the visible part of the page minus the collision padding. Where the
+// browser supports CSS anchor positioning, the browser places, flips and
+// shifts the element and keeps it attached while the page scrolls. A
+// measurement fallback computes the same placement for pointer positions and
+// virtual anchors, for browsers without CSS anchor positioning, and whenever
+// the browser's placement leaves those bounds: the browser knows neither a
+// boundary element nor a pinch-zoomed viewport.
 //
 // The floating element gets the resolved `data-side` and `data-align`,
 // `data-anchor-hidden` while its anchor is detached or scrolled out of view,
@@ -39,6 +40,28 @@ export interface AnchorPoint {
   y: number
   width?: number
   height?: number
+}
+
+/**
+ * An anchor whose box is measured anew each time the placement runs, such as
+ * a pointer's position on one axis of a trigger.
+ */
+export interface VirtualAnchor {
+  /** Its box now, in viewport coordinates. */
+  getBoundingClientRect(): Rect
+  /** The element it belongs to: it hides with that element, and a change of that element's size places it again. */
+  contextElement?: Element | null
+  /** Starts telling `update` when the box moves for another reason than scrolling or resizing, until `signal` aborts. */
+  watch?(update: () => void, signal: AbortSignal): void
+}
+
+function isVirtualAnchor(anchor: unknown): anchor is VirtualAnchor {
+  return (
+    typeof anchor === 'object' &&
+    anchor !== null &&
+    typeof (anchor as VirtualAnchor).getBoundingClientRect === 'function' &&
+    !('nodeType' in anchor)
+  )
 }
 
 export interface PlacementOptions {
@@ -501,19 +524,22 @@ function writeAnchorNames(anchor: HTMLElement, state: AnchorState) {
 }
 
 /**
- * Positions `floating` against an anchor element or point and keeps it there
- * through scrolling, resizing and zooming until the returned cleanup runs. The
- * cleanup disconnects every observer and listener and restores the inline
- * styles and attributes this helper changed on both elements.
+ * Positions `floating` against an anchor element, point or virtual anchor and
+ * keeps it there through scrolling, resizing and zooming until the returned
+ * cleanup runs. The cleanup disconnects every observer and listener, stops a
+ * virtual anchor's `watch`, and restores the inline styles and attributes this
+ * helper changed on both elements.
  */
 export function positionFloating(
   floating: HTMLElement,
-  anchor: Element | AnchorPoint,
+  anchor: Element | AnchorPoint | VirtualAnchor,
   options: FloatingOptions = {},
 ): () => void {
   let document = floating.ownerDocument
   let view = document.defaultView!
   let anchorElement = anchor instanceof view.Element ? anchor : null
+  let virtualAnchor = !anchorElement && isVirtualAnchor(anchor) ? anchor : null
+  let contextElement = anchorElement ?? virtualAnchor?.contextElement ?? null
   let dir = options.dir ?? (getComputedStyle(floating).direction === 'rtl' ? 'rtl' : 'ltr')
   let placement: Required<PlacementOptions> = {
     side: 'bottom',
@@ -577,13 +603,16 @@ export function positionFloating(
 
   function readAnchor(): Rect {
     if (anchorElement) return anchorElement.getBoundingClientRect()
+    if (virtualAnchor) return virtualAnchor.getBoundingClientRect()
     let point = anchor as AnchorPoint
     return { x: point.x, y: point.y, width: point.width ?? 0, height: point.height ?? 0 }
   }
 
   function update() {
     let anchorRect = readAnchor()
-    let hidden = anchorElement ? !isAnchorVisible(anchorElement, anchorRect) : false
+    let hidden = contextElement
+      ? !isAnchorVisible(contextElement, anchorElement ? anchorRect : contextElement.getBoundingClientRect())
+      : false
     floatingStyles.attribute('data-anchor-hidden', hidden ? '' : null)
     if (hidden) {
       floatingStyles.style('visibility', 'hidden')
@@ -675,7 +704,7 @@ export function positionFloating(
   view.visualViewport?.addEventListener('scroll', schedule, listen)
   let observer = new view.ResizeObserver(schedule)
   observer.observe(floating)
-  if (anchorElement) observer.observe(anchorElement)
+  if (contextElement) observer.observe(contextElement)
   if (options.boundary) observer.observe(options.boundary)
   // An owner may write either style attribute anew, such as when a string style prop changes, which
   // drops the anchor name and the placement. They come back before the next paint.
@@ -690,6 +719,7 @@ export function positionFloating(
   if (anchorName) styleObserver.observe(namedAnchor!, styleOnly)
 
   update()
+  virtualAnchor?.watch?.(schedule, controller.signal)
 
   return () => {
     if (controller.signal.aborted) return
@@ -709,10 +739,10 @@ export function positionFloating(
   }
 }
 
-export type AnchorTarget = Element | AnchorPoint | null
+export type AnchorTarget = Element | AnchorPoint | VirtualAnchor | null
 
 export interface AnchorPositionOptions extends FloatingOptions {
-  /** The anchor element or point, or a function that returns it when positioning starts. */
+  /** The anchor element, point or virtual anchor, or a function that returns it when positioning starts. */
   anchor: AnchorTarget | (() => AnchorTarget)
   /** Whether to position now (defaults to `true`). Set it to the popup's open state. */
   open?: boolean
@@ -720,7 +750,7 @@ export interface AnchorPositionOptions extends FloatingOptions {
 
 function sameAnchor(a: AnchorTarget, b: AnchorTarget) {
   if (a === b) return true
-  if (!a || !b || a instanceof Element || b instanceof Element) return false
+  if (!a || !b || a instanceof Element || b instanceof Element || isVirtualAnchor(a) || isVirtualAnchor(b)) return false
   return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height
 }
 

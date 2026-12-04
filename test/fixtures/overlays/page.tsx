@@ -34,6 +34,7 @@ import {
   TooltipRtl,
   TooltipSides,
   TooltipToolbar,
+  TooltipTrackCursor,
   TooltipWithIcon,
   TooltipWithKeyboard,
 } from '../../../registry/examples/tooltip-example.tsx'
@@ -339,6 +340,14 @@ export function OverlayExamples(handle: Handle<{ stylesheets: string[]; script: 
             </Example>
             <Example title="Toolbar" name="tooltip-toolbar" description="Shared delays: the next one opens at once.">
               <TooltipToolbar />
+            </Example>
+            <Example
+              title="Track cursor"
+              name="tooltip-track-cursor"
+              description="Each follows the pointer on its axes once hover opens it."
+              wide
+            >
+              <TooltipTrackCursor />
             </Example>
           </div>
         </Section>

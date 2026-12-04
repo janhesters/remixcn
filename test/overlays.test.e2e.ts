@@ -354,6 +354,56 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     assert.equal(await page.locator(content).getAttribute('data-side'), 'top')
   })
 
+  it('follow real mouse moves only on the axes each tooltip tracks, and open at the trigger from the keyboard', async (t) => {
+    let { page } = await open(t)
+    let tracking = example(page, 'tooltip-track-cursor')
+    let content = '[data-example="tooltip-track-cursor"] [data-slot="tooltip-content"]:popover-open'
+    // Two frames: the render after the last move, then the placement it schedules.
+    let frames = () =>
+      page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+
+    async function follow(label: string) {
+      let trigger = tracking.getByRole('button', { name: label })
+      await trigger.scrollIntoViewIfNeeded()
+      let area = (await trigger.boundingBox())!
+      await page.mouse.move(area.x + 20, area.y + 15)
+      await page.locator(content).waitFor()
+      await frames()
+      let first = await box(page, content)
+      await page.mouse.move(area.x + area.width - 20, area.y + area.height - 15, { steps: 5 })
+      await frames()
+      let second = await box(page, content)
+      await page.mouse.move(5, 5)
+      await page.locator(content).waitFor({ state: 'detached' })
+      return {
+        dx: second.left - first.left,
+        dy: second.top - first.top,
+        across: area.width - 40,
+        down: area.height - 30,
+      }
+    }
+
+    let near = (actual: number, expected: number) => Math.abs(actual - expected) <= 1
+    let across = await follow('Across')
+    assert.ok(near(across.dx, across.across) && across.dy === 0, JSON.stringify(across))
+    let upAndDown = await follow('Up and down')
+    assert.ok(upAndDown.dx === 0 && near(upAndDown.dy, upAndDown.down), JSON.stringify(upAndDown))
+    let anywhere = await follow('Anywhere')
+    assert.ok(near(anywhere.dx, anywhere.across) && near(anywhere.dy, anywhere.down), JSON.stringify(anywhere))
+
+    // Tab reaches the first, which opens centered above its trigger.
+    await tabInto(page, 'tooltip-track-cursor')
+    await page.locator(content).waitFor()
+    await frames()
+    let placed = await page.locator(content).evaluate((element) => {
+      let rect = element.getBoundingClientRect()
+      return { center: rect.left + rect.width / 2, bottom: rect.bottom }
+    })
+    let area = (await tracking.getByRole('button', { name: 'Across' }).boundingBox())!
+    assert.ok(near(placed.center, area.x + area.width / 2), `center ${placed.center}`)
+    assert.ok(near(placed.bottom, area.y - 4), `bottom ${placed.bottom}`)
+  })
+
   it('show the tooltip of a disabled button that keeps focus', async (t) => {
     let { page } = await open(t)
     await tabInto(page, 'tooltip-disabled')
