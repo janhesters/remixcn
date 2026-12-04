@@ -10,6 +10,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  ChartCenterLabel,
   ChartContainer,
   ChartLegend,
   ChartTooltip,
@@ -23,7 +24,10 @@ import {
   RadarChart,
   RadialBar,
   RadialBarChart,
+  Rectangle,
+  Sector,
   XAxis,
+  YAxis,
 } from './chart.tsx'
 import type { ChartConfig } from './chart.tsx'
 
@@ -92,14 +96,14 @@ function pointAt(surface: HTMLElement, x: number, y: number, type = 'pointermove
 }
 
 /** Moves a pointer to a point of the page, as the events of a real move land on the element under it. */
-function moveTo(target: Element, x: number, y: number) {
+function moveTo(target: Element, x: number, y: number, pointerType = 'mouse') {
   target.dispatchEvent(
     new PointerEvent('pointermove', {
       bubbles: true,
       cancelable: true,
-      pointerId: 1,
+      pointerId: pointerType === 'touch' ? 2 : 1,
       isPrimary: true,
-      pointerType: 'mouse',
+      pointerType,
       clientX: x,
       clientY: y,
     }),
@@ -107,12 +111,17 @@ function moveTo(target: Element, x: number, y: number) {
 }
 
 /** Moves a pointer in steps along a straight line, as a person's hand does. */
-async function glide(surface: HTMLElement, from: { x: number; y: number }, to: { x: number; y: number }) {
+async function glide(
+  surface: HTMLElement,
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  pointerType = 'mouse',
+) {
   for (let step = 1; step <= 10; step++) {
     let x = from.x + ((to.x - from.x) * step) / 10
     let y = from.y + ((to.y - from.y) * step) / 10
     let target = document.elementFromPoint(x, y)
-    moveTo(target && surface.contains(target) ? target : surface, x, y)
+    moveTo(target && surface.contains(target) ? target : surface, x, y, pointerType)
     await settle()
   }
 }
@@ -315,6 +324,29 @@ describe('Chart in the browser', () => {
     let below = { x: bounds.left + bounds.width * 0.875, y: bounds.top + bounds.height * 0.85 }
     await glide(surface, center(tooltip), below)
     assert.match(tooltipText(container) ?? '', /^April/)
+  })
+
+  it('reads the row under a finger that slides toward the tooltip, where a mouse keeps its row', async (t) => {
+    for (let pointerType of ['mouse', 'touch']) {
+      let { container } = mount(t, barChart, 240)
+      await settle()
+      let surface = surfaceOf(container)
+      let bounds = surface.getBoundingClientRect()
+      let start = { x: bounds.left + bounds.width * 0.375, y: bounds.top + bounds.height * 0.5 }
+      moveTo(surface, start.x, start.y, pointerType)
+      await settle()
+      assert.match(tooltipText(container) ?? '', /^February/)
+      let tooltip = center(container.querySelector('[data-slot="chart-tooltip"]')!)
+      let under = visits[Math.floor(((tooltip.x - bounds.left) / bounds.width) * visits.length)]!.month
+      assert.notEqual(under, 'February', 'the tooltip opens over another row')
+
+      await glide(surface, start, tooltip, pointerType)
+      assert.match(
+        tooltipText(container) ?? '',
+        new RegExp(`^${pointerType === 'mouse' ? 'February' : under}`),
+        pointerType,
+      )
+    }
   })
 
   it('keeps a slice while the pointer crosses the donut’s hole to its tooltip', async (t) => {
@@ -652,6 +684,236 @@ describe('Chart in the browser', () => {
     ring(radar, 90, 0.5)
     await settle()
     assert.match(tooltipText(container, 2) ?? '', /^January/)
+  })
+
+  it('reads the rows of a vertical layout from top to bottom, by pointer and by keyboard', async (t) => {
+    let { container } = mount(
+      t,
+      <ChartContainer config={config}>
+        <BarChart data={visits} layout="vertical">
+          <YAxis dataKey="month" />
+          <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+          <Bar dataKey="desktop" shape={(props) => <Rectangle {...props} fillOpacity={props.active ? 0.5 : 1} />} />
+        </BarChart>
+      </ChartContainer>,
+    )
+    await settle()
+    let surface = surfaceOf(container)
+    let rows = barRects(container, 'desktop')
+    assert.equal(rows.length, 4)
+    rows.slice(1).forEach((row, index) => assert.ok(row.y > rows[index].y, `row ${index + 1} is lower`))
+
+    // Anywhere across the third row, even past its bar's end, reads March.
+    let svg = surface.querySelector('svg')!.getBoundingClientRect()
+    let viewBox = surface.querySelector('svg')!.viewBox.baseVal
+    let rowY = (svg.height * (rows[2].y + rows[2].height / 2)) / viewBox.height / svg.height
+    pointAt(surface, 0.98, rowY)
+    await settle()
+    assert.equal(tooltipText(container), 'Desktop237')
+    let shapes = [...container.querySelectorAll('[data-key="desktop"] path')]
+    assert.deepEqual(
+      shapes.map((path) => path.getAttribute('fill-opacity')),
+      ['1', '1', '0.5', '1'],
+      'the shape learns its row is active',
+    )
+    pointAt(surface, 0.5, 0.5, 'pointerleave')
+    await settle()
+
+    press(surface, 'ArrowDown')
+    await settle()
+    assert.equal(statusText(container), 'January: Desktop 186')
+    press(surface, 'ArrowDown')
+    await settle()
+    assert.equal(statusText(container), 'February: Desktop 305')
+    press(surface, 'ArrowUp')
+    await settle()
+    assert.equal(statusText(container), 'January: Desktop 186')
+  })
+
+  it('tells two pies apart by their rings, and reads both series of stacked rings', async (t) => {
+    let { container } = mount(
+      t,
+      <>
+        <ChartContainer config={{}}>
+          <PieChart>
+            <ChartTooltip content={<ChartTooltipContent hideLabel nameKey="month" />} />
+            <Pie
+              data={[
+                { month: 'a', desktop: 1 },
+                { month: 'b', desktop: 1 },
+              ]}
+              dataKey="desktop"
+              nameKey="month"
+              outerRadius="40%"
+            />
+            <Pie
+              data={[
+                { month: 'a', mobile: 3 },
+                { month: 'b', mobile: 1 },
+              ]}
+              dataKey="mobile"
+              nameKey="month"
+              innerRadius="60%"
+            />
+          </PieChart>
+        </ChartContainer>
+        <ChartContainer
+          config={{
+            mobile: { label: 'Mobile', color: 'rgb(1, 1, 1)' },
+            desktop: { label: 'Desktop', color: 'rgb(2, 2, 2)' },
+          }}
+        >
+          <RadialBarChart data={[{ month: 'january', desktop: 3, mobile: 1 }]} endAngle={180} innerRadius="50%">
+            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+            <RadialBar dataKey="mobile" stackId="a" cornerRadius={4} />
+            <RadialBar dataKey="desktop" stackId="a" cornerRadius={4} />
+          </RadialBarChart>
+        </ChartContainer>
+      </>,
+    )
+    await settle()
+    let [pies, rings] = [0, 1].map((index) => surfaceOf(container, index))
+    let ring = (surface: HTMLElement, angle: number, fraction: number) => {
+      let rect = surface.getBoundingClientRect()
+      let radius = (Math.min(rect.width, rect.height) - 10) / 2
+      let x = 0.5 + (Math.cos((angle * Math.PI) / 180) * radius * fraction) / rect.width
+      let y = 0.5 - (Math.sin((angle * Math.PI) / 180) * radius * fraction) / rect.height
+      pointAt(surface, x, y)
+    }
+    // The inner pie splits evenly; the outer ring gives a three quarters, from 0° to 270°.
+    ring(pies, 225, 0.2)
+    await settle()
+    assert.equal(tooltipText(container, 0), 'b1')
+    ring(pies, 225, 0.7)
+    await settle()
+    assert.equal(tooltipText(container, 0), 'a3')
+    ring(pies, 315, 0.7)
+    await settle()
+    assert.equal(tooltipText(container, 0), 'b1')
+    ring(pies, 315, 0.5)
+    await settle()
+    assert.equal(tooltipText(container, 0), null, 'the gap between the pies holds no slice')
+
+    // Mobile runs to 45°, desktop on from there: either part reads both.
+    ring(rings, 20, 0.75)
+    await settle()
+    assert.equal(tooltipText(container, 1), 'Mobile1Desktop3')
+    ring(rings, 120, 0.75)
+    await settle()
+    assert.equal(tooltipText(container, 1), 'Mobile1Desktop3')
+    press(rings, 'ArrowRight')
+    await settle()
+    assert.equal(
+      statusText(container.querySelectorAll<HTMLElement>('[data-slot="chart"]')[1] ?? container),
+      'january: Mobile 1, Desktop 3',
+    )
+  })
+
+  it('reads a slice where its shape draws it past its radius, and nothing beside the drawing, also while a touch holds another', async (t) => {
+    let { container } = mount(
+      t,
+      <ChartContainer config={{}}>
+        <PieChart>
+          <ChartTooltip content={<ChartTooltipContent hideLabel nameKey="month" />} />
+          <Pie
+            data={[
+              { month: 'a', desktop: 3 },
+              { month: 'b', desktop: 1 },
+            ]}
+            dataKey="desktop"
+            nameKey="month"
+            outerRadius="60%"
+            shape={(props) => (
+              <Sector {...props} outerRadius={props.index === 0 ? props.outerRadius + 10 : props.outerRadius} />
+            )}
+          />
+        </PieChart>
+      </ChartContainer>,
+    )
+    await settle()
+    let rect = surfaceOf(container).getBoundingClientRect()
+    let radius = ((Math.min(rect.width, rect.height) - 10) / 2) * 0.6
+    // As a real move does, the event lands on what's drawn under the point, or, for a touch, on what it pressed.
+    let hover = (angle: number, distance: number, pressed?: Element) => {
+      let x = rect.left + rect.width / 2 + Math.cos((angle * Math.PI) / 180) * distance
+      let y = rect.top + rect.height / 2 - Math.sin((angle * Math.PI) / 180) * distance
+      moveTo(pressed ?? document.elementFromPoint(x, y)!, x, y)
+    }
+    // Slice a runs from 0° to 270°, drawn 10px past its radius; b on to 360°, at its radius.
+    hover(135, radius + 5)
+    await settle()
+    assert.equal(tooltipText(container), 'a3')
+    hover(315, radius + 5)
+    await settle()
+    assert.equal(tooltipText(container), null, 'b draws nothing past its radius')
+    hover(135, radius + 15)
+    await settle()
+    assert.equal(tooltipText(container), null, 'past the drawn slice')
+    hover(315, radius - 5)
+    await settle()
+    assert.equal(tooltipText(container), 'b1')
+    // A finger that pressed a and slides onto b without lifting still sends its moves to a.
+    let a = surfaceOf(container).querySelector('[data-slot="chart-sector-shape"][data-row="0"] > *')!
+    hover(135, radius + 5, a)
+    await settle()
+    assert.equal(tooltipText(container), 'a3')
+    hover(315, radius - 5, a)
+    await settle()
+    assert.equal(tooltipText(container), 'b1', 'the slice under the finger')
+  })
+
+  it('shrinks a center label that would be wider than the chart, and keeps its size where it fits', async (t) => {
+    // Component tests run without theme.css, so the container sets the token the label reads.
+    let donut = (value: string) => (
+      <div style={{ '--text-4xl': '36px' }}>
+        <ChartContainer config={{}}>
+          <PieChart>
+            <Pie data={[{ name: 'a', value: 1 }]} dataKey="value" nameKey="name" innerRadius="60%" />
+            <ChartCenterLabel value={value} caption="Visitors" size="lg" />
+          </PieChart>
+        </ChartContainer>
+      </div>
+    )
+    let valueSize = (container: HTMLElement) =>
+      Number.parseFloat(getComputedStyle(container.querySelector('[data-slot="chart-center-label"] tspan')!).fontSize)
+
+    let narrow = mount(t, donut('1,234,567'), 120)
+    await settle()
+    let surface = surfaceOf(narrow.container).getBoundingClientRect()
+    let label = narrow.container.querySelector('[data-slot="chart-center-label"]')!.getBoundingClientRect()
+    assert.ok(label.left >= surface.left && label.right <= surface.right, `${label.width}px in ${surface.width}px`)
+    assert.ok(valueSize(narrow.container) < 36)
+
+    let wide = mount(t, donut('42'), 400)
+    await settle()
+    assert.equal(valueSize(wide.container), 36)
+  })
+
+  it('lets an edge label reach into the room its parent leaves around the chart, and leaves it out without', async (t) => {
+    let line = (
+      <ChartContainer config={config}>
+        <LineChart data={visits}>
+          <XAxis dataKey="month" tickFormatter={(value) => String(value).slice(0, 3)} />
+          <Line dataKey="desktop" />
+        </LineChart>
+      </ChartContainer>
+    )
+    let { container } = mount(
+      t,
+      <>
+        <div style={{ paddingInline: '40px' }}>{line}</div>
+        <div>{line}</div>
+      </>,
+    )
+    await settle()
+    let firstTick = (index: number) => {
+      let label = surfaceOf(container, index).querySelector('[data-slot="chart-x-axis"] text')!
+      return { text: label.textContent, x: Number(label.getAttribute('x')) }
+    }
+    // At 16px, the chart reckons "Jan" 28.8px wide: centered on the plot's edge at 5, it reaches 9.4px past the chart.
+    assert.deepEqual(firstTick(0), { text: 'Jan', x: 5 })
+    // Without that room it would cross the chart's start, so it hides, as Recharts' does.
+    assert.equal(firstTick(1).text, 'Feb')
   })
 
   it('wraps long labels inside the chart’s width', async (t) => {
