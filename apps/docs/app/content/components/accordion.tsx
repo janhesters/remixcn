@@ -25,12 +25,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, accordion
       items stay open, and <Code>hiddenUntilFound</Code> lets the browser's find in page open a closed one.
     </P>
   ),
-  examples: {
-    module: examples,
-    alignStart: true,
-    // Base UI's order, for the demos it shows too.
-    order: ['AccordionMultiple', 'AccordionWithDisabled', 'AccordionWithBorders'],
-  },
+  // shadcn's examples lead, in its order, and RemixCN's own follow (#235).
+  examples: { module: examples, alignStart: true },
   keyboard: [
     ['Tab, Shift+Tab', 'Move between triggers. Disabled triggers leave the tab order.'],
     ['Enter, Space', 'Open or close the focused item.'],

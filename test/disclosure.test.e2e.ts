@@ -103,22 +103,25 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     let { page } = await open(t)
     let basic = example(page, 'Basic')
 
-    await basic.getByRole('button', { name: 'When is an invoice due?' }).focus()
+    assert.deepEqual(await expanded(page, 'Basic'), ['How do I reset my password?'])
+    await basic.getByRole('button', { name: 'How do I reset my password?' }).focus()
     await page.keyboard.press('Enter')
-    assert.deepEqual(await expanded(page, 'Basic'), ['When is an invoice due?'])
-    await basic.getByRole('region', { name: 'When is an invoice due?' }).waitFor()
+    assert.deepEqual(await expanded(page, 'Basic'), [])
+    await page.keyboard.press('Enter')
+    assert.deepEqual(await expanded(page, 'Basic'), ['How do I reset my password?'])
+    await basic.getByRole('region', { name: 'How do I reset my password?' }).waitFor()
 
     await page.keyboard.press('Tab')
-    assert.equal(await focusedText(page), 'Do customers get reminders?')
+    assert.equal(await focusedText(page), 'Can I change my subscription plan?')
     await page.keyboard.press(' ')
-    assert.deepEqual(await expanded(page, 'Basic'), ['Do customers get reminders?'])
+    assert.deepEqual(await expanded(page, 'Basic'), ['Can I change my subscription plan?'])
     await page.keyboard.press(' ')
     assert.deepEqual(await expanded(page, 'Basic'), [])
 
     let disabled = example(page, 'With disabled')
-    await disabled.getByRole('button', { name: 'Can I see past payments?' }).focus()
+    await disabled.getByRole('button', { name: 'Can I access my account history?' }).focus()
     await page.keyboard.press('Tab')
-    assert.equal(await focusedText(page), 'How do I change the billing email?')
+    assert.equal(await focusedText(page), 'How do I update my email address?')
   })
 
   it('keep one answer open in the controlled example and say so', async (t) => {
@@ -240,7 +243,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
 
   it('pair every trigger and tab with its panel through ids, after hydration too', async (t) => {
     let { page } = await open(t)
-    await example(page, 'Basic').getByRole('button', { name: 'When is an invoice due?' }).click()
+    await example(page, 'Basic').getByRole('button', { name: 'Can I change my subscription plan?' }).click()
     await example(page, 'Tabs demo').getByRole('tab', { name: 'Analytics' }).click()
 
     let problems = await page.evaluate(() => {
@@ -291,7 +294,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
 
   it("pass axe's WCAG 2.2 A and AA rules in both color schemes, with panels open", async (t) => {
     let { page } = await open(t)
-    await example(page, 'Basic').getByRole('button', { name: 'When is an invoice due?' }).click()
+    await example(page, 'Basic').getByRole('button', { name: 'Can I change my subscription plan?' }).click()
     await example(page, 'File tree').getByRole('button', { name: 'components' }).click()
     await example(page, 'Recovery keys').getByRole('button', { name: 'Recovery keys' }).click()
 
@@ -366,18 +369,22 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
   it('grow and shrink panels with the motion tokens, and not at all for reduced motion', async (t) => {
     let { page } = await open(t, { reducedMotion: 'no-preference' })
     let basic = example(page, 'Basic')
-
-    await basic.getByRole('button', { name: 'When is an invoice due?' }).click()
+    // The first item starts open, so the first press closes it.
+    let trigger = basic.getByRole('button', { name: 'How do I reset my password?' })
     let panel = basic.locator('[data-slot="accordion-content"]')
-    assert.equal(await panel.evaluate((e) => getComputedStyle(e).transitionDuration), '0.2s')
-    await page.waitForFunction(() => !document.querySelector('[data-example="Basic"] [data-animating]'))
 
-    await basic.getByRole('button', { name: 'When is an invoice due?' }).click()
+    await trigger.click()
     assert.equal(await panel.getAttribute('data-ending-style'), '')
     await panel.waitFor({ state: 'detached' })
 
+    await trigger.click()
+    assert.equal(await panel.evaluate((e) => getComputedStyle(e).transitionDuration), '0.2s')
+    await page.waitForFunction(() => !document.querySelector('[data-example="Basic"] [data-animating]'))
+
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await basic.getByRole('button', { name: 'When is an invoice due?' }).click()
+    await trigger.click()
+    await panel.waitFor({ state: 'detached' })
+    await trigger.click()
     assert.equal(await panel.evaluate((e) => getComputedStyle(e).transitionDuration), '0s')
   })
 

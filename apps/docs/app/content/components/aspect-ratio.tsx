@@ -5,7 +5,9 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'aspect-ratio',
   keywords: ['ratio', 'image', 'video', '16:9', 'media'],
-  usage: `import { AspectRatio } from '#remixcn/ui/aspect-ratio.tsx'
+  usage: `import { css } from 'remix/component'
+
+import { AspectRatio } from '#remixcn/ui/aspect-ratio.tsx'
 
 <AspectRatio ratio={16 / 9}>
   <img src="/chart.png" alt="Revenue by month" mix={css({ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' })} />

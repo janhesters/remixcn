@@ -33,7 +33,8 @@ A `<div>` that takes every native `<div>` prop, `mix`, and `ratio`, a number suc
 | --- | --- | --- |
 | `AspectRatio` with `ratio` and `--ratio` | Same | A ratio that isn't positive or finite is dropped |
 | `relative aspect-(--ratio)` | Same, in its `css()` | |
-| Docs: Square, Portrait, RTL; examples 16:9, 1:1, 9:16, 21:9 | `AspectRatioRatios`, `AspectRatioVideo` | |
+| Docs: the lead demo, Square, Portrait, RTL | `AspectRatioDemo`, `AspectRatioSquare`, `AspectRatioPortrait`, `AspectRatioRtl` | shadcn's ratios and widths, in its order (#235). The photo is a light gray gradient drawn inline, about as light as shadcn's grayscale avatar, dimmed in the dark theme as shadcn's `dark:brightness-20` dims it, since the site loads no outside image |
+| Example file: 16:9, 1:1, 9:16, 21:9 | `AspectRatioRatios`, `AspectRatioVideo` | |
 
 ## Accessibility checks
 

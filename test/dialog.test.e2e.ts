@@ -263,7 +263,7 @@ describe('Alert Dialog examples', () => {
   it('start on the cancel button, and never confirm from a held Enter or from closing', async (t) => {
     let { page } = await open(t)
     let destructive = example(page, 'alert-dialog', 'Destructive')
-    let trigger = destructive.getByRole('button', { name: 'Delete invoice' })
+    let trigger = destructive.getByRole('button', { name: 'Delete Chat' })
 
     // Enter held down on the trigger opens the alert dialog and keeps repeating.
     await trigger.focus()
@@ -274,7 +274,7 @@ describe('Alert Dialog examples', () => {
     await page.keyboard.down('Enter')
     await page.keyboard.down('Enter')
     await page.keyboard.up('Enter')
-    assert.notEqual(await destructive.getByRole('status').innerText(), 'INV-0042 deleted.')
+    assert.notEqual(await destructive.getByRole('status').innerText(), 'The chat was deleted.')
 
     // Outside presses don't close it; Escape cancels.
     if (await page.locator('dialog[open]').count()) {
@@ -282,11 +282,11 @@ describe('Alert Dialog examples', () => {
       assert.equal(await page.locator('dialog[open]').count(), 1)
       await page.keyboard.press('Escape')
     }
-    await destructive.getByRole('status').getByText('INV-0042 kept.').waitFor()
+    await destructive.getByRole('status').getByText('The chat was kept.').waitFor()
 
     await trigger.click()
     await openDialog(page).getByRole('button', { name: 'Delete' }).click()
-    await destructive.getByRole('status').getByText('INV-0042 deleted.').waitFor()
+    await destructive.getByRole('status').getByText('The chat was deleted.').waitFor()
     assert.equal(await page.locator('dialog[open]').count(), 0)
   })
 
@@ -350,8 +350,8 @@ describe('Alert Dialog examples', () => {
     let { page } = await open(t)
 
     for (let [title, name, beside] of [
-      ['With media', 'With media', true],
-      ['Small with media', 'Small with media', false],
+      ['With media', 'Share Project', true],
+      ['Small with media', 'Show Dialog', false],
     ] as const) {
       await openFrom(page, 'alert-dialog', title, name)
       let { media, heading } = await openDialog(page).evaluate((dialog) => ({
@@ -422,8 +422,8 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
       await page.emulateMedia({ colorScheme })
       for (let [section, title, name] of [
         ['dialog', 'With form', 'Open Dialog'],
-        ['alert-dialog', 'Destructive', 'Delete invoice'],
-        ['alert-dialog', 'With media', 'With media'],
+        ['alert-dialog', 'Destructive', 'Delete Chat'],
+        ['alert-dialog', 'With media', 'Share Project'],
         ['sheet', 'Sides', 'Right'],
       ] as const) {
         await openFrom(page, section, title, name)
@@ -485,8 +485,8 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
       await page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
       for (let [section, title, name] of [
         ['dialog', 'With form', 'Open Dialog'],
-        ['alert-dialog', 'Small with media', 'Small with media'],
-        ['alert-dialog', 'Destructive', 'Delete invoice'],
+        ['alert-dialog', 'Small with media', 'Show Dialog'],
+        ['alert-dialog', 'Destructive', 'Delete Chat'],
         ['sheet', 'Sides', 'Left'],
       ] as const) {
         await openFrom(page, section, title, name)
