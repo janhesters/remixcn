@@ -5,17 +5,21 @@ import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createControls } from './fixtures/controls/server.tsx'
+import { createHold } from './held-entry.ts'
+import type { Hold } from './held-entry.ts'
 import { suppressValidationMessages } from './validation.ts'
 
 interface OpenOptions {
   // Without JavaScript the page stays as the server rendered it.
   javaScript?: boolean
   reducedMotion?: 'reduce' | 'no-preference'
+  // Holds the entry module, so the page stays as the server rendered it until the test releases it.
+  hold?: Hold
 }
 
 // Pages open with reduced motion, so transitions take 0s and every read sees
 // the final style. The motion test opts back in.
-async function open(t: TestContext, { javaScript = true, reducedMotion = 'reduce' }: OpenOptions = {}) {
+async function open(t: TestContext, { javaScript = true, reducedMotion = 'reduce', hold }: OpenOptions = {}) {
   let controls = await createControls()
   t.after(() => void controls.close())
 
@@ -30,9 +34,12 @@ async function open(t: TestContext, { javaScript = true, reducedMotion = 'reduce
       route.request().resourceType() === 'script' ? route.abort() : route.continue(),
     )
 
+  if (hold) await hold.attach(page, '**/entry.ts*')
+
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
-  await page.goto('/')
-  if (javaScript) await page.locator('html[data-hydrated]').waitFor({ state: 'attached' })
+  // A held entry module also holds the load event, so such a page is read once it commits.
+  await page.goto('/', { waitUntil: hold ? 'commit' : 'load' })
+  if (javaScript && !hold) await page.locator('html[data-hydrated]').waitFor({ state: 'attached' })
   return Object.assign(page, { errors })
 }
 
@@ -405,6 +412,22 @@ describe('controls', () => {
     assert.equal(await computed(pressed, 'color'), await computed(released, 'color'))
   })
 
+  it('shows which read-only stand-in radio is selected in forced colors, before the browser runs it', async (t) => {
+    let page = await open(t, { javaScript: false })
+    await page.emulateMedia({ forcedColors: 'active' })
+    let locked = example(page, 'Without a client entry')
+    let dot = (name: string) =>
+      locked.getByRole('radio', { name }).locator('xpath=following-sibling::*[@data-slot="radio-group-indicator"]')
+
+    assert.equal(await computed(dot('Monthly'), 'display'), 'none')
+    assert.equal(await computed(dot('Yearly'), 'display'), 'block')
+    assert.equal(await computed(dot('Yearly'), 'border-top-width'), '4px')
+    assert.notEqual(
+      await computed(dot('Yearly'), 'border-top-color'),
+      await computed(locked.getByRole('radio', { name: 'Yearly' }), 'background-color'),
+    )
+  })
+
   it('animates the switch thumb only without reduced motion', async (t) => {
     let page = await open(t, { reducedMotion: 'no-preference' })
     let thumb = example(page, 'With label').locator('[data-slot="switch-thumb"]')
@@ -449,4 +472,188 @@ describe('controls', () => {
       }
     }
   })
+  it('keeps read-only boxes and switches as they are through the pointer, their labels and Space, and lets Tab reach them', async (t) => {
+    let page = await open(t)
+    let invoice = example(page, 'In a client entry')
+    let paid = invoice.getByRole('checkbox', { name: 'Paid' })
+    let reminders = invoice.getByRole('switch', { name: 'Send reminders' })
+    let archived = invoice.getByRole('checkbox', { name: 'Archived, outside the form' })
+    let focusedId = () => page.evaluate(() => document.activeElement?.id)
+
+    for (let [control, label] of [
+      [paid, 'Paid'],
+      [reminders, 'Send reminders'],
+      [archived, 'Archived, outside the form'],
+    ] as const) {
+      let before = await control.isChecked()
+      await control.click()
+      await invoice.getByText(label, { exact: true }).click()
+      await control.press('Space')
+      assert.equal(await control.isChecked(), before, label)
+      assert.equal(await control.getAttribute('aria-readonly'), 'true', label)
+    }
+    assert.equal(await invoice.locator('[data-changes]').innerText(), 'Change events: 0')
+
+    await paid.focus()
+    await page.keyboard.press('Tab')
+    assert.equal(await focusedId(), 'locked-reminders')
+    assert.equal(await reminders.evaluate((input) => input.matches(':focus-visible')), true)
+  })
+
+  it('moves focus through a read-only radio group with the arrow keys, but keeps its selection', async (t) => {
+    let page = await open(t)
+    let invoice = example(page, 'In a client entry')
+    let group = invoice.getByRole('radiogroup', { name: 'Billing period' })
+    let checked = () =>
+      group
+        .getByRole('radio')
+        .evaluateAll((radios) =>
+          radios
+            .filter((radio) => (radio as HTMLInputElement).checked)
+            .map((radio) => (radio as HTMLInputElement).value),
+        )
+    let focused = () => page.evaluate(() => (document.activeElement as HTMLInputElement).value)
+
+    assert.equal(await group.getAttribute('aria-readonly'), 'true')
+    await group.getByRole('radio', { name: 'Quarterly' }).focus()
+    await page.keyboard.press('ArrowDown')
+    assert.deepEqual([await checked(), await focused()], [['quarterly'], 'yearly'])
+    await page.keyboard.press('ArrowDown')
+    assert.deepEqual([await checked(), await focused()], [['quarterly'], 'monthly'])
+    await page.keyboard.press('ArrowLeft')
+    assert.deepEqual([await checked(), await focused()], [['quarterly'], 'yearly'])
+    await page.keyboard.press('Space')
+    await invoice.getByText('Monthly', { exact: true }).click()
+    await group.getByRole('radio', { name: 'Monthly' }).click()
+    assert.deepEqual(await checked(), ['quarterly'])
+    assert.equal(await invoice.locator('[data-changes]').innerText(), 'Change events: 0')
+  })
+
+  it('submits read-only values, also from outside the form, changes them once allowed, and resets', async (t) => {
+    let page = await open(t)
+    let invoice = example(page, 'In a client entry')
+    let values = () =>
+      invoice
+        .locator('form')
+        .evaluate((element) => [...new FormData(element as HTMLFormElement)].map((pair) => pair.join('=')))
+    let autopay = invoice.getByRole('switch', { name: 'Pay automatically' })
+
+    assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
+
+    // The page still changes a controlled read-only switch.
+    await autopay.click()
+    assert.equal(await autopay.isChecked(), true)
+    await invoice.getByRole('button', { name: 'Switch autopay from the app' }).click()
+    assert.equal(await autopay.isChecked(), false)
+
+    let allow = invoice.getByRole('button', { name: 'Allow changes' })
+    await allow.click()
+    await invoice.getByRole('switch', { name: 'Send reminders' }).press('Space')
+    await invoice.getByText('Yearly', { exact: true }).click()
+    await invoice.getByText('Paid', { exact: true }).click()
+    assert.equal(await invoice.getByRole('radiogroup').getAttribute('aria-readonly'), null)
+    assert.equal(await invoice.locator('[data-changes]').innerText(), 'Change events: 3')
+
+    await allow.click()
+    await invoice.getByText('Monthly', { exact: true }).click()
+    await invoice.getByRole('switch', { name: 'Send reminders' }).click()
+    assert.deepEqual(await values(), ['reminders=yes', 'period=yearly', 'archived=yes'])
+
+    await invoice.getByRole('button', { name: 'Reset' }).click()
+    assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
+
+    await invoice.getByRole('button', { name: 'Send' }).click()
+    await page.getByRole('heading', { name: 'Submitted values' }).waitFor()
+    let submitted = await page.getByRole('list', { name: 'Submitted values' }).getByRole('listitem').allInnerTexts()
+    assert.deepEqual(submitted, ['paid=yes', 'period=quarterly', 'archived=yes'])
+  })
+
+  it('serves read-only controls as stand-ins that Tab reaches and keep their values, and hands the focus on once the entry runs', async (t) => {
+    let hold = createHold(t)
+    let page = await open(t, { hold })
+    let invoice = example(page, 'In a client entry')
+    let paid = invoice.getByRole('checkbox', { name: 'Paid' })
+    let values = () =>
+      invoice
+        .locator('form')
+        .evaluate((element) => [...new FormData(element as HTMLFormElement)].map((pair) => pair.join('=')))
+    let focused = () => page.evaluate(() => `${document.activeElement?.localName}#${document.activeElement?.id}`)
+
+    await invoice.locator('button#locked-paid').waitFor()
+    await invoice.getByText('Paid', { exact: true }).click()
+    await paid.click()
+    await invoice.getByText('Monthly', { exact: true }).click()
+    assert.equal(await paid.isChecked(), true)
+    assert.equal(await paid.getAttribute('aria-readonly'), 'true')
+    assert.equal(await invoice.getByRole('radio', { name: 'Quarterly' }).isChecked(), true)
+    assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
+
+    await paid.focus()
+    let order = [await focused()]
+    for (let step = 0; step < 4; step += 1) {
+      await page.keyboard.press('Tab')
+      order.push(await focused())
+    }
+    assert.deepEqual(order, [
+      'button#locked-paid',
+      'button#locked-reminders',
+      'button#locked-quarterly',
+      'button#locked-archived',
+      'button#locked-autopay',
+    ])
+
+    await invoice.getByRole('radio', { name: 'Quarterly' }).focus()
+    hold.release()
+    await page.locator('html[data-hydrated]').waitFor({ state: 'attached' })
+    await page.waitForFunction(() => document.activeElement?.matches('input#locked-quarterly'))
+    assert.equal(await invoice.locator('button[data-readonly], input[type="hidden"]').count(), 0)
+    assert.equal(await invoice.getByRole('radio', { name: 'Quarterly' }).isChecked(), true)
+    assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
+
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await focused(), 'input#locked-yearly')
+    assert.equal(await invoice.getByRole('radio', { name: 'Quarterly' }).isChecked(), true)
+    assert.deepEqual(page.errors, [])
+  })
+
+  for (let javaScript of [true, false]) {
+    it(`keeps read-only stand-ins without a client entry, ${javaScript ? 'with' : 'without'} JavaScript, and submits their values`, async (t) => {
+      let page = await open(t, { javaScript })
+      let locked = example(page, 'Without a client entry')
+      let paid = locked.getByRole('checkbox', { name: 'Paid' })
+      let focused = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.textContent)
+
+      await locked.getByText('Paid', { exact: true }).click()
+      await paid.press('Space')
+      await locked.getByText('Send reminders', { exact: true }).click()
+      await locked.getByText('Monthly', { exact: true }).click()
+      assert.equal(await paid.isChecked(), true)
+      assert.equal(await locked.getByRole('switch', { name: 'Send reminders' }).isChecked(), false)
+      assert.equal(await locked.getByRole('radio', { name: 'Yearly' }).isChecked(), true)
+
+      await paid.focus()
+      let order = [await focused()]
+      for (let step = 0; step < 6; step += 1) {
+        await page.keyboard.press('Tab')
+        order.push(await focused())
+      }
+      // The plan's selected radio is disabled, so its other radios take Tab, as the browser's would.
+      assert.deepEqual(order, [
+        'server-paid',
+        'server-reminders',
+        'server-yearly',
+        'server-basic',
+        'server-pro',
+        'Send',
+        'server-autopay',
+      ])
+
+      await locked.getByRole('button', { name: 'Send' }).click()
+      await page.getByRole('heading', { name: 'Submitted values' }).waitFor()
+      let submitted = await page.getByRole('list', { name: 'Submitted values' }).getByRole('listitem').allInnerTexts()
+      assert.deepEqual(submitted, ['paid=confirmed', 'period=yearly', 'autopay=scheduled'])
+      // Without JavaScript the page only logs the scripts it couldn't load.
+      if (javaScript) assert.deepEqual(page.errors, [])
+    })
+  }
 })
