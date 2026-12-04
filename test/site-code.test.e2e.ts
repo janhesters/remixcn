@@ -1,7 +1,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { blockCategories } from '../apps/docs/app/blocks.ts'
+import { featuredBlocks } from '../apps/docs/app/blocks.ts'
 import { highlightColors } from '../apps/docs/app/public/highlight.ts'
 import type { Tone } from '../apps/docs/app/public/highlight.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
@@ -17,7 +17,10 @@ const cli = href('docs/cli/')
 const mcp = href('docs/mcp/')
 const registry = href('docs/registry/')
 const registryExamples = href('docs/registry/examples/')
-const sidebarBlocks = href('blocks/sidebar/')
+// Featured shows Sidebar 07 in the gallery's viewer without Sidebar 13, whose
+// preview opens a dialog that takes focus from the page when its frame loads
+// (https://github.com/janhesters/remixcn/issues/436#issuecomment-7400774589).
+const featured = href('blocks/')
 
 type Scheme = 'light' | 'dark'
 type Locator = ReturnType<Page['locator']>
@@ -84,6 +87,40 @@ async function clipboardWrites(page: Page) {
   return page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
 }
 
+/** Waits until the page recorded a clipboard write. */
+async function clipboardWritten(page: Page) {
+  await page.waitForFunction(
+    () => (window as unknown as { clipboardWrites: string[] }).clipboardWrites.length > 0,
+    null,
+    { timeout: 5_000 },
+  )
+}
+
+/** Runs a step of a test, and names it when it fails, such as a wait that never saw its state. */
+async function step<T>(name: string, action: Promise<T>): Promise<T> {
+  try {
+    return await action
+  } catch (error) {
+    throw new Error(`${name}: ${error instanceof Error ? error.message : String(error)}`, { cause: error })
+  }
+}
+
+/** Waits until an element holds the page's focus, where the next key goes. */
+async function hasFocus(locator: Locator) {
+  let element = await locator.elementHandle()
+  await locator.page().waitForFunction((target) => target === document.activeElement, element, { timeout: 5_000 })
+}
+
+/** Waits until a Code view's file button is the current one and its pane shows, and gives the pane. */
+async function chosen(button: Locator, shown: Locator) {
+  let element = await button.elementHandle()
+  await button
+    .page()
+    .waitForFunction((target) => target?.getAttribute('aria-current') === 'true', element, { timeout: 5_000 })
+  await shown.waitFor({ state: 'visible' })
+  return shown
+}
+
 describe('the code colors', () => {
   for (let scheme of ['light', 'dark'] as const) {
     it(`color Button's usage, View Code and install commands on load, and a Manual file once it opens, in ${scheme}`, async (t) => {
@@ -147,31 +184,41 @@ describe('the code colors', () => {
   })
 
   it("color a block's files once its Code view shows them by keyboard, in dark too, and copy each exactly", async (t) => {
-    let { page, problems } = await open(t, sidebarBlocks, { colorScheme: 'dark' })
-    let block = blockCategories[0]!.blocks.find((candidate) => candidate.name === 'sidebar-07')!
+    let { page, problems } = await open(t, featured, { colorScheme: 'dark' })
+    let block = featuredBlocks.find((candidate) => candidate.name === 'sidebar-07')!
     let entry = page.locator(`[data-docs-block="${block.name}"]`)
 
     let files = entry.locator('[data-docs-block-code]')
     assert.equal(await toneCount(files.locator('[data-slot="code-block-code"]')), 0)
-    await entry.getByRole('tab', { name: 'Code' }).focus()
+    let codeTab = entry.getByRole('tab', { name: 'Code' })
+    await codeTab.focus()
+    await step('the Code tab takes focus', hasFocus(codeTab))
     await page.keyboard.press('Enter')
 
     let tree = entry.getByRole('navigation', { name: `Files of ${block.title}` })
     for (let [index, file] of block.files.entries()) {
       let button = tree.getByRole('button', { name: file.installsTo, exact: true })
       await button.focus()
+      await step(`${file.installsTo}'s button takes focus`, hasFocus(button))
       await page.keyboard.press('Enter')
-      let shown = pane(files, file.installsTo)
+      let shown = await step(`Enter chooses ${file.installsTo}`, chosen(button, pane(files, file.installsTo)))
       let code = shown.locator('[data-slot="code-block-code"]')
-      await code.locator('[data-tone]').first().waitFor()
+      await step(`${file.installsTo} is colored`, code.locator('[data-tone]').first().waitFor())
       if (index === 0) await assertColored(shown, ['keyword', 'string', 'tag', 'attribute'], 'dark', file.installsTo)
       assert.equal(await code.textContent(), file.code, file.installsTo)
     }
+
     let first = block.files[0]!
-    await tree.getByRole('button', { name: first.installsTo, exact: true }).click()
-    await pane(files, first.installsTo)
-      .getByRole('button', { name: `Copy the ${first.installsTo} source` })
-      .click()
+    let firstButton = tree.getByRole('button', { name: first.installsTo, exact: true })
+    await firstButton.click()
+    let shown = await step(
+      `a click chooses ${first.installsTo} again`,
+      chosen(firstButton, pane(files, first.installsTo)),
+    )
+    let copy = shown.getByRole('button', { name: `Copy the ${first.installsTo} source` })
+    await step(`${first.installsTo}'s Copy button shows`, copy.waitFor())
+    await copy.click()
+    await step(`Copy writes ${first.installsTo}`, clipboardWritten(page))
     assert.deepEqual(await clipboardWrites(page), [first.code])
     assert.deepEqual(problems, [])
   })
