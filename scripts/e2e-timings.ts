@@ -12,21 +12,28 @@
  * after them, so it keeps the times of PR #333's run 47049420894 (#329).
  * `test/site-canvas.test.e2e.ts` came after them too, so it keeps the median of
  * PR #352's passing reports (#264): Chromium 15.2, 17.1 and 19.1 s, Firefox 30.0,
- * 31.3 and 34.3 s from runs 47085671274, 47111229238 and 47118275133, and WebKit's
- * one passing report, 93.6 s, from run 47085671274.
- * `test/site-presets.test.e2e.ts` (#381) has no CI report yet: Chromium's and
- * Firefox's times are its local runs' sums, 9.8 and 21.4 s, rounded up, and
- * WebKit's 30 s is an estimate to replace once CI reports it.
+ * 31.3 and 34.3 s from runs 47085671274, 47111229238 and 47118275133.
+ * `test/site-presets.test.e2e.ts` (#381) had no CI report: Chromium's and
+ * Firefox's times are its local runs' sums, 9.8 and 21.4 s, rounded up.
  * `test/site-create-alternate.test.e2e.ts` keeps the one passing report each of
  * Chromium and Firefox gave in PR #349's run 47077521269 (#265), 20.8 and 49.5 s.
- * WebKit has no passing report yet, so it keeps WebKit's median, 34 s.
+ * WebKit's times all come from the later runs below.
  *
- * WebKit's times come from the passing WebKit jobs of the 2/3/3 split alone
- * (#366): 41 jobs, 12 to 15 passing reports for each file, from runs 47067565878,
- * 47078830662, 47088793802, 47091001025, 47091312601, 47091536457, 47093000170,
- * 47093490326, 47093839990, 47093924626, 47094348258, 47095006963, 47095750522,
- * 47095996287 and 47096214594, main's and pull requests' on main from f5eb0f4 to
- * a4df455.
+ * WebKit's times come from the 112 passing WebKit e2e jobs of the 40 CI runs
+ * from 47249151447 to 47262666781, made on 4 December 2026 between 02:07 and
+ * 03:55 UTC (#496): main's runs 47253294723, 47256823986, 47258814764,
+ * 47258996064 and 47260916071, from 321d30e to b0f4e31, and 35 pull request
+ * runs on that main. Each job counts once, at its latest attempt, and every
+ * one ran #366's assignment, with the site files in shard 1/3: 35 to 39
+ * passing reports for each file. The earlier times had fallen behind: the site
+ * files took 1209 seconds there, against 881 and 1117 for the other shards'
+ * files, and `test/site-create-alternate.test.e2e.ts` took 124 seconds rather
+ * than 34, so it started ninth in its shard and finished last. Main then added
+ * four files, timed by the median of their passing WebKit reports on main's
+ * runs 47277529158, 47279606721, 47294395395, 47298325614, 47299705714,
+ * 47300500799, 47306665631, 47309070830 and 47313585293, from 4de33ed to
+ * d30965c: `site-code-block` 28.3 s over 5 reports, `batch-255` 3.3 s over 5,
+ * `overlay-parity` 3.5 s over 6, and `site-charts` 45.5 s from its one report.
  *
  * These are file times on the runner's four parallel workers: the sum of a file's
  * test times, as the runner reports it, without its hooks. So a site file's time
@@ -170,65 +177,78 @@ export const e2eSeconds: Record<string, Record<string, number>> = {
     'docs/component-parity/capture.test.e2e.ts': 1,
     'test/accessibility.test.e2e.ts': 3,
     'test/agent-work.test.e2e.ts': 32,
-    'test/blocks.test.e2e.ts': 67,
+    'test/batch-255.test.e2e.ts': 4,
+    'test/blocks.test.e2e.ts': 84,
     'test/browser-runner.test.e2e.ts': 6,
-    'test/button.test.e2e.ts': 33,
-    'test/calendar.test.e2e.ts': 69,
-    'test/carousel.test.e2e.ts': 36,
-    'test/catalog-install.test.e2e.tsx': 39,
-    'test/chart.test.e2e.ts': 56,
-    'test/chat.test.e2e.ts': 29,
-    'test/code-block.test.e2e.ts': 37,
+    'test/button.test.e2e.ts': 32,
+    'test/calendar.test.e2e.ts': 68,
+    'test/carousel.test.e2e.ts': 41,
+    'test/catalog-install.test.e2e.tsx': 44,
+    'test/chart.test.e2e.ts': 77,
+    'test/chat.test.e2e.ts': 34,
+    'test/code-block.test.e2e.ts': 50,
     'test/combobox.test.e2e.ts': 40,
-    'test/command.test.e2e.ts': 32,
-    'test/composer.test.e2e.ts': 29,
+    'test/command.test.e2e.ts': 35,
+    'test/composer.test.e2e.ts': 24,
     'test/consumer-app.test.e2e.ts': 2,
-    'test/controls.test.e2e.ts': 29,
-    'test/conversation.test.e2e.ts': 37,
-    'test/dialog.test.e2e.ts': 49,
-    'test/disclosure.test.e2e.ts': 32,
-    'test/display.test.e2e.ts': 37,
-    'test/drawer.test.e2e.ts': 34,
-    'test/dropdown-menu.test.e2e.ts': 26,
-    'test/field.test.e2e.ts': 40,
-    'test/form.test.e2e.ts': 16,
+    'test/controls.test.e2e.ts': 42,
+    'test/conversation.test.e2e.ts': 55,
+    'test/dashboard-blocks.test.e2e.ts': 93,
+    'test/dialog.test.e2e.ts': 51,
+    'test/disclosure.test.e2e.ts': 25,
+    'test/display.test.e2e.ts': 39,
+    'test/drawer.test.e2e.ts': 53,
+    'test/dropdown-menu.test.e2e.ts': 23,
+    'test/field.test.e2e.ts': 52,
+    'test/form.test.e2e.ts': 12,
     'test/held-entry.test.e2e.ts': 2,
-    'test/input-group.test.e2e.ts': 60,
-    'test/layout.test.e2e.ts': 24,
-    'test/menus.test.e2e.ts': 37,
-    'test/message-scroller.test.e2e.ts': 28,
-    'test/overlays.test.e2e.ts': 38,
-    'test/phases.test.e2e.ts': 52,
-    'test/questionnaire.test.e2e.ts': 46,
-    'test/references.test.e2e.ts': 30,
-    'test/rtl.test.e2e.ts': 14,
-    'test/select.test.e2e.ts': 37,
-    'test/shadcn.test.e2e.ts': 64,
-    'test/sidebar.test.e2e.ts': 41,
-    'test/site-ai-elements.test.e2e.ts': 106,
-    'test/site-blocks.test.e2e.ts': 22,
-    'test/site-canvas.test.e2e.ts': 94,
-    'test/site-code.test.e2e.ts': 19,
-    'test/site-content.test.e2e.ts': 126,
-    'test/site-create-alternate.test.e2e.ts': 34,
-    'test/site-create.test.e2e.ts': 60,
+    'test/input-group.test.e2e.ts': 80,
+    'test/layout.test.e2e.ts': 23,
+    'test/login-blocks.test.e2e.ts': 25,
+    'test/menus.test.e2e.ts': 52,
+    'test/message-scroller.test.e2e.ts': 45,
+    'test/overlay-parity.test.e2e.ts': 4,
+    'test/overlays.test.e2e.ts': 39,
+    'test/parity-248.test.e2e.ts': 11,
+    'test/payment-forms.test.e2e.ts': 11,
+    'test/phases.test.e2e.ts': 62,
+    'test/questionnaire.test.e2e.ts': 58,
+    'test/references.test.e2e.ts': 32,
+    'test/rtl.test.e2e.ts': 11,
+    'test/select.test.e2e.ts': 38,
+    'test/shadcn.test.e2e.ts': 113,
+    'test/sidebar.test.e2e.ts': 47,
+    'test/signup-blocks.test.e2e.ts': 34,
+    'test/site-ai-elements.test.e2e.ts': 104,
+    'test/site-blocks.test.e2e.ts': 81,
+    'test/site-canvas.test.e2e.ts': 96,
+    'test/site-charts.test.e2e.ts': 46,
+    'test/site-code-block.test.e2e.ts': 29,
+    'test/site-code.test.e2e.ts': 25,
+    'test/site-content.test.e2e.ts': 161,
+    'test/site-create-alternate.test.e2e.ts': 124,
+    'test/site-create.test.e2e.ts': 57,
+    'test/site-dialogs.test.e2e.ts': 19,
     'test/site-direction.test.e2e.ts': 4,
-    'test/site-home.test.e2e.ts': 51,
-    'test/site-install.test.e2e.ts': 12,
-    'test/site-pages.test.e2e.ts': 133,
-    'test/site-presets.test.e2e.ts': 30,
-    'test/site-previews.test.e2e.ts': 31,
-    'test/site-search.test.e2e.ts': 56,
-    'test/site.test.e2e.ts': 103,
-    'test/slider.test.e2e.ts': 17,
-    'test/style-reference.test.e2e.ts': 7,
-    'test/table.test.e2e.ts': 54,
-    'test/terminal.test.e2e.ts': 18,
+    'test/site-display-parity.test.e2e.ts': 37,
+    'test/site-home.test.e2e.ts': 56,
+    'test/site-install.test.e2e.ts': 11,
+    'test/site-pages.test.e2e.ts': 192,
+    'test/site-payment-forms.test.e2e.ts': 7,
+    'test/site-presets.test.e2e.ts': 49,
+    'test/site-previews.test.e2e.ts': 32,
+    'test/site-search.test.e2e.ts': 45,
+    'test/site.test.e2e.ts': 109,
+    'test/slider.test.e2e.ts': 16,
+    'test/style-reference.test.e2e.ts': 6,
+    'test/table-rtl.test.e2e.ts': 5,
+    'test/table.test.e2e.ts': 77,
+    'test/terminal.test.e2e.ts': 16,
     'test/theme-keeper.test.e2e.ts': 7,
-    'test/thinking.test.e2e.ts': 60,
-    'test/toast.test.e2e.ts': 25,
-    'test/tool.test.e2e.ts': 23,
-    'test/trace.test.e2e.ts': 43,
-    'test/turn.test.e2e.ts': 15,
+    'test/thinking.test.e2e.ts': 61,
+    'test/toast.test.e2e.ts': 24,
+    'test/tool.test.e2e.ts': 24,
+    'test/trace.test.e2e.ts': 47,
+    'test/turn.test.e2e.ts': 14,
   },
 }
