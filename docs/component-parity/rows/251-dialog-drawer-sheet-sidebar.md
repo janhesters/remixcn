@@ -133,6 +133,7 @@ Still different:
 - **Rows** (#410): Sidebar keeps Vega's measures under R-1228, whose menu rows sit 4px apart, where Nova's touch, so Platform and Projects are 12px taller.
 - **Phone, docs preview**: fixed on main by [#334](https://github.com/janhesters/remixcn/pull/334). In the narrow sheet, the team menu now opens below the switcher, as shadcn's.
 - **Large rows collapsed to icons**: fixed in this round. See [Rows](#rows).
+- **State across reloads** ([#435](https://github.com/janhesters/remixcn/issues/435)): fixed. shadcn's provider writes the `sidebar_state` cookie, `true` or `false` at `path=/` for seven days, and its app reads it on the server. RemixCN's provider now writes the same cookie once a wide change takes effect and restores it when it starts in the browser, so a static page needs no server. `test/sidebar.test.e2e.ts` collapses, reloads, expands and reloads in Chromium, Firefox and WebKit, checking the cookie's value, path and lifetime and the trigger's `aria-expanded`, and `test/blocks.test.e2e.ts` does the same on Sidebar 07, which renders the provider as an installed app does.
 
 ## Recorded for their owners
 

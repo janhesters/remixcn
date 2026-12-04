@@ -108,6 +108,11 @@ function box(page: Page, selector: string) {
     })
 }
 
+/** The sidebar_state cookies the browser holds for the page. */
+async function stored(page: Page) {
+  return (await page.context().cookies()).filter((cookie) => cookie.name === 'sidebar_state')
+}
+
 function scrollWidth(page: Page) {
   return page.evaluate(() => document.documentElement.scrollWidth)
 }
@@ -386,6 +391,156 @@ describe('Sidebar examples', () => {
     assert.match((await status.textContent()) ?? '', /expanded, changed by trigger-press/)
     assert.ok(await page.getByLabel('Show sidebar').isChecked())
   })
+
+  it("remember the wide state across reloads in shadcn's sidebar_state cookie, for seven days on the whole site", async (t) => {
+    let { page } = await open(t, '/docs')
+    let trigger = page.locator('[data-slot="sidebar-trigger"]')
+
+    assert.deepEqual(await stored(page), [])
+    await trigger.click()
+    await waitState(page, 'collapsed')
+    let [cookie] = await stored(page)
+    assert.equal(cookie?.value, 'false')
+    assert.equal(cookie?.path, '/')
+    let lifetime = cookie!.expires - Date.now() / 1000
+    assert.ok(Math.abs(lifetime - 604_800) < 60, `the cookie lasts ${lifetime}s`)
+
+    await visit(page, '/docs')
+    await waitState(page, 'collapsed')
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+    assert.ok(!(await onScreen(page, '[data-slot="sidebar-inner"]')), 'the collapsed sidebar shows')
+
+    await trigger.click()
+    await waitState(page, 'expanded')
+    assert.equal((await stored(page))[0]?.value, 'true')
+    await visit(page, '/docs?open=false')
+    await waitState(page, 'expanded')
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
+    assert.ok(await onScreen(page, '[data-slot="sidebar-inner"]'))
+  })
+
+  it("show a restored state at once, without sliding from the server's", async (t) => {
+    let { page, server } = await open(t, '/docs', { reducedMotion: 'no-preference' })
+    await page.context().addCookies([{ name: 'sidebar_state', value: 'false', url: server.baseUrl }])
+    await page.goto('/docs', { waitUntil: 'domcontentloaded' })
+
+    let restored = await page.waitForFunction(
+      (selector) => {
+        let root = document.querySelector(selector)
+        if (root?.getAttribute('data-state') !== 'collapsed') return false
+        let container = root.querySelector('[data-slot="sidebar-container"]')!
+        return {
+          offScreen: container.getBoundingClientRect().right <= 0,
+          sliding: document
+            .getAnimations()
+            .filter((animation) => animation instanceof CSSTransition)
+            .map((animation) => (animation as CSSTransition).transitionProperty),
+        }
+      },
+      sidebar,
+      { timeout: 30_000, polling: 'raf' },
+    )
+    let seen = await restored.jsonValue()
+    assert.deepEqual(seen, { offScreen: true, sliding: [] }, JSON.stringify(seen))
+    await page.locator('[data-slot="sidebar-wrapper"]:not([data-restoring])').waitFor({ state: 'attached' })
+    assert.deepEqual(
+      await page.evaluate(
+        () => document.getAnimations().filter((animation) => animation instanceof CSSTransition).length,
+      ),
+      0,
+      'a part slid once the restore ended',
+    )
+  })
+
+  it('start from defaultOpen without a valid cookie, and keep toggling when the browser blocks cookies', async (t) => {
+    let { page, server } = await open(t, '/docs?open=false')
+    await waitState(page, 'collapsed')
+
+    await page.context().addCookies([{ name: 'sidebar_state', value: 'maybe', url: server.baseUrl }])
+    await visit(page, '/docs')
+    assert.equal(await state(page), 'expanded')
+    await visit(page, '/docs?open=false')
+    assert.equal(await state(page), 'collapsed')
+    assert.equal((await stored(page))[0]?.value, 'maybe', 'starting wrote the cookie')
+
+    await page.context().clearCookies()
+    await page.addInitScript(() => {
+      let blocked = () => {
+        throw new DOMException('Cookies are blocked', 'SecurityError')
+      }
+      Object.defineProperty(document, 'cookie', { configurable: true, get: blocked, set: blocked })
+    })
+    await visit(page, '/docs')
+    let trigger = page.locator('[data-slot="sidebar-trigger"]')
+    await trigger.click()
+    await waitState(page, 'collapsed')
+    await page.keyboard.press('ControlOrMeta+b')
+    await waitState(page, 'expanded')
+    await trigger.click()
+    await waitState(page, 'collapsed')
+    await visit(page, '/docs')
+    assert.equal(await state(page), 'expanded')
+    assert.deepEqual(await stored(page), [])
+  })
+
+  it('save a controlled state only when a request takes effect, never a change the page makes itself', async (t) => {
+    let { page, server } = await open(t, '/controlled')
+
+    await page.getByLabel('Show sidebar').click()
+    await waitState(page, 'collapsed')
+    assert.deepEqual(await stored(page), [], 'the page’s own switch saved the state')
+
+    await page.locator('[data-slot="sidebar-trigger"]').click()
+    await waitState(page, 'expanded')
+    assert.equal((await stored(page))[0]?.value, 'true')
+
+    // The caller's open stays authoritative over a cookie that says otherwise.
+    await page.context().addCookies([{ name: 'sidebar_state', value: 'false', url: server.baseUrl }])
+    await visit(page, '/controlled')
+    // The trigger says aria-expanded once the provider runs, after it read the cookie.
+    await page.locator('[data-slot="sidebar-trigger"][aria-expanded="true"]').waitFor({ state: 'attached' })
+    assert.equal(await state(page), 'expanded')
+  })
+
+  it('close the sheet on a reload, and leave the wide state as it was saved', async (t) => {
+    let { page, server } = await open(t, '/docs', { width: 390 })
+    await page.context().addCookies([{ name: 'sidebar_state', value: 'false', url: server.baseUrl }])
+    await visit(page, '/docs')
+
+    await page.locator('[data-slot="sidebar-trigger"]').click()
+    await page.locator(`${sheet}[open]`).waitFor()
+    await page.keyboard.press('Escape')
+    await page.locator(`${sheet}:not([open])`).waitFor({ state: 'attached' })
+    await page.locator('[data-slot="sidebar-trigger"]').click()
+    await page.locator(`${sheet}[open]`).waitFor()
+
+    await visit(page, '/docs')
+    await page.locator(sheet).waitFor({ state: 'attached' })
+    assert.ok(!(await page.locator(sheet).evaluate((dialog: HTMLDialogElement) => dialog.open)), 'the sheet reopened')
+    assert.equal(await page.locator('[data-slot="sidebar-trigger"]').getAttribute('aria-expanded'), 'false')
+    assert.equal((await stored(page))[0]?.value, 'false')
+
+    await page.setViewportSize({ width: 1280, height: 720 })
+    await waitState(page, 'collapsed')
+  })
+
+  for (let width of [1280, 320]) {
+    it(`keep the navigation reachable without JavaScript at ${width}px when a collapsed state is saved`, async (t) => {
+      let { page, server } = await open(t, '/docs', { javaScript: 'off', width })
+      await page.context().addCookies([{ name: 'sidebar_state', value: 'false', url: server.baseUrl }])
+
+      // A server that renders each request passes the cookie on as defaultOpen, as ?open=false does here.
+      for (let path of ['/docs', '/docs?open=false']) {
+        await page.goto(path)
+        assert.ok(await onScreen(page, '[data-slot="sidebar-inner"]'), `${path}: the links hide`)
+        assert.ok(await page.getByRole('link', { name: 'Routing' }).isVisible(), path)
+        assert.equal(await scrollWidth(page), width, path)
+      }
+      await page.getByRole('link', { name: 'Caching' }).click()
+      await page.waitForURL(/page=caching/)
+      assert.equal(await page.locator('h1').textContent(), 'Caching')
+    })
+  }
 
   it('animate only without reduced motion, and draw the current row and focus in forced colors', async (t) => {
     let { page } = await open(t, '/docs', { reducedMotion: 'no-preference' })

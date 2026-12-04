@@ -162,6 +162,31 @@ describe('the Sidebar blocks', () => {
     assert.ok(box && box.width < 80, `the icon column is ${box?.width}px wide`)
   })
 
+  // A block renders SidebarProvider with no props, as an app that installed it does, so this checks that the
+  // registry's provider remembers the state itself, not only the docs examples (#435).
+  it("remembers Sidebar 07's wide state across reloads in the sidebar_state cookie, as an installed app would", async (t) => {
+    let page = await open(t, '/sidebar-07')
+    let button = page.getByRole('main').getByRole('button', { name: 'Toggle Sidebar' })
+    let saved = async () =>
+      (await page.context().cookies()).filter((cookie) => cookie.name === 'sidebar_state').map((cookie) => cookie.value)
+
+    assert.deepEqual(await saved(), [])
+    await button.click()
+    await page.locator(`${sidebar}[data-state="collapsed"]`).waitFor({ state: 'attached' })
+    assert.deepEqual(await saved(), ['false'])
+
+    await visit(page, '/sidebar-07')
+    await page.locator(`${sidebar}[data-state="collapsed"][data-collapsible="icon"]`).waitFor({ state: 'attached' })
+    assert.equal(await button.getAttribute('aria-expanded'), 'false')
+    await button.click()
+    await page.locator(`${sidebar}[data-state="expanded"]`).waitFor({ state: 'attached' })
+    assert.deepEqual(await saved(), ['true'])
+
+    await visit(page, '/sidebar-07')
+    assert.equal(await state(page), 'expanded')
+    assert.equal(await button.getAttribute('aria-expanded'), 'true')
+  })
+
   it('opens nested menus from the keyboard, in Sidebar 07, 08 and the file tree of Sidebar 11', async (t) => {
     let page = await open(t, '/sidebar-07')
     let models = page.locator('summary', { hasText: 'Models' })

@@ -231,12 +231,13 @@ describe('the Blocks gallery', () => {
       full,
     ] as const)
 
-    // Reload loads only this block's page again: its sidebar is expanded once more, and the other frame keeps its state.
+    // Reload loads only this block's page again, and the other frame keeps its state. The sidebar comes back
+    // collapsed, as the sidebar_state cookie remembers it (#435).
     let reload = block(page, 'sidebar-07').getByRole('button', { name: 'Reload the Sidebar 07 preview' })
     await reload.focus()
     await page.keyboard.press('Enter')
     let reloaded = await frameOf(page, 'sidebar-07')
-    await reloaded.frame.locator('[data-slot="sidebar"][data-state="expanded"]').first().waitFor({ state: 'attached' })
+    await reloaded.frame.locator('[data-slot="sidebar"][data-state="collapsed"]').first().waitFor({ state: 'attached' })
     assert.ok(await isFocused(reload), 'focus stays on Reload')
     assert.equal(await other.frame.locator('html').evaluate(() => (window as unknown as { kept?: boolean }).kept), true)
     assert.equal(await frameWidth(page, 'sidebar-07'), full)
