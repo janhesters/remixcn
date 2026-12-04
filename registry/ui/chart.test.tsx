@@ -10,6 +10,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   ChartCenterLabel,
   ChartContainer,
   ChartError,
@@ -20,23 +21,28 @@ import {
   chartStyle,
   curvePath,
   isChartColor,
+  LabelList,
   Line,
   LineChart,
+  LinearGradient,
   niceTicks,
   Pie,
   PieChart,
   PolarAngleAxis,
   PolarGrid,
+  PolarRadiusAxis,
   polarToCartesian,
   Radar,
   RadarChart,
   RadialBar,
   RadialBarChart,
+  Rectangle,
+  Sector,
   sectorPath,
   XAxis,
   YAxis,
 } from './chart.tsx'
-import type { ChartConfig, Point } from './chart.tsx'
+import type { BarShapeProps, ChartConfig, PieLabelProps, Point, SectorShapeProps } from './chart.tsx'
 
 const visits = [
   { month: 'January', desktop: 186, mobile: 80 },
@@ -110,6 +116,19 @@ async function rejectsWith(promise: Promise<unknown>, message: RegExp) {
 }
 
 const validPath = /^[MLHVCAZ\d\s.,-]*$/
+
+/** The markup from the opening tag of the first element in a slot. */
+/** Each SVG text element of some HTML: its attributes and its text. */
+function textTags(html: string) {
+  return [...html.matchAll(/<text(\s[^>]*)?>([\s\S]*?)<\/text>/g)].map(([whole, , content = '']) => ({
+    attributes: attributes(whole, 'text'),
+    content: text(content),
+  }))
+}
+
+function fromSlot(html: string, slot: string) {
+  return html.slice(html.lastIndexOf('<', html.indexOf(`data-slot="${slot}"`)))
+}
 
 describe('niceTicks', () => {
   it('spans the values with five round ticks from zero', () => {
@@ -1012,5 +1031,542 @@ describe('chart text and sizes on the server', () => {
       [22, 36],
       'a ring of 40% of the outer radius',
     )
+  })
+})
+
+describe('opt-in chart layouts and parts on the server', () => {
+  it('lays bars along a value axis across and the categories down the side in a vertical layout', async () => {
+    let html = await chart(
+      <BarChart data={visits} layout="vertical">
+        <YAxis dataKey="month" tickFormatter={(value) => String(value).slice(0, 3)} />
+        <Bar dataKey="desktop" radius={5} />
+      </BarChart>,
+    )
+    let desktop = bars(html, 'desktop')
+    assert.equal(desktop.length, 6)
+    // Each bar starts at the same left edge, one row below the other, longest where the value is largest.
+    assert.equal(new Set(desktop.map((bar) => bar.left)).size, 1)
+    desktop.slice(1).forEach((bar, index) => assert.ok(bar.top > desktop[index].bottom, `row ${index + 1}`))
+    let widths = desktop.map((bar) => bar.right - bar.left)
+    assert.equal(widths.indexOf(Math.max(...widths)), 1)
+    assert.match(text(fromSlot(html, 'chart-y-axis')), /^JanFebMarAprMayJun/)
+  })
+
+  it('colors each bar from its Cell, or from its row’s fill, and keeps the series color otherwise', async () => {
+    let rows = [
+      { month: 'January', visitors: 186 },
+      { month: 'February', visitors: -205 },
+    ]
+    let html = await chart(
+      <BarChart data={rows}>
+        <Bar dataKey="visitors">
+          {rows.map((row) => (
+            <Cell key={row.month} fill={row.visitors > 0 ? 'var(--chart-1)' : 'var(--chart-2)'} />
+          ))}
+        </Bar>
+      </BarChart>,
+      { visitors: { label: 'Visitors' } },
+    )
+    assert.deepEqual(
+      paths(html, 'data-index').map((tag) => tag.attributes.get('fill')),
+      ['var(--chart-1)', 'var(--chart-2)'],
+    )
+
+    let fills = await chart(
+      <BarChart
+        data={[
+          { browser: 'chrome', visitors: 275, fill: 'var(--color-chrome)' },
+          { browser: 'safari', visitors: 200 },
+        ]}
+      >
+        <Bar dataKey="visitors" fill="var(--color-visitors)" />
+      </BarChart>,
+      { visitors: { label: 'Visitors', color: 'var(--chart-3)' } },
+    )
+    assert.deepEqual(
+      paths(fills, 'data-index').map((tag) => tag.attributes.get('fill')),
+      ['var(--color-chrome)', 'var(--color-visitors)'],
+    )
+    await rejectsWith(
+      chart(
+        <BarChart data={[{ month: 'January', visitors: 1 }]}>
+          <Bar dataKey="visitors">
+            <Cell fill="red;background:url(x)" />
+          </Bar>
+        </BarChart>,
+      ),
+      /cell color of row 1/,
+    )
+  })
+
+  it('draws each month’s shares in an expanded stack, so the top series always reaches the top', async () => {
+    let html = await chart(
+      <AreaChart data={visits} stackOffset="expand">
+        <Area dataKey="mobile" stackId="a" type="linear" />
+        <Area dataKey="desktop" stackId="a" type="linear" />
+      </AreaChart>,
+    )
+    let [mobile, desktop] = paths(html, 'chart-area-fill').map((tag) => vertices(tag.attributes.get('d') ?? ''))
+    // The desktop area's top edge runs along the top at every month.
+    let top = desktop.slice(0, 6)
+    assert.equal(new Set(top.map(([, y]) => y)).size, 1)
+    // January's mobile share, 80 of 266, sits under the desktop's.
+    let base = Math.max(...mobile.map(([, y]) => y))
+    assert.ok(Math.abs((base - mobile[0][1]) / (base - top[0][1]) - 80 / 266) < 0.01)
+  })
+
+  it('scopes a gradient’s id to its chart, so two charts on a page each fill from their own', async () => {
+    let gradientChart = (
+      <AreaChart data={visits}>
+        <LinearGradient
+          id="fillDesktop"
+          stops={[
+            { offset: '5%', color: 'var(--color-desktop)', opacity: 0.8 },
+            { offset: '95%', color: 'var(--color-desktop)', opacity: 0.1 },
+          ]}
+        />
+        <Area dataKey="desktop" fill="url(#fillDesktop)" />
+      </AreaChart>
+    )
+    let html = await renderToString(
+      <>
+        <ChartContainer config={config}>{gradientChart}</ChartContainer>
+        <ChartContainer config={config}>{gradientChart}</ChartContainer>
+      </>,
+    )
+    let ids = tags(html, 'linearGradient').map((tag) => tag.attributes.get('id') ?? '')
+    assert.equal(ids.length, 2)
+    assert.notEqual(ids[0], ids[1])
+    for (let id of ids) assert.match(id, /-fillDesktop$/)
+    assert.deepEqual(
+      paths(html, 'chart-area-fill').map((tag) => tag.attributes.get('fill')),
+      ids.map((id) => `url(#${id})`),
+    )
+    assert.deepEqual(
+      tags(html, 'stop').map((tag) => [tag.attributes.get('offset'), tag.attributes.get('stop-opacity')]),
+      [
+        ['5%', '0.8'],
+        ['95%', '0.1'],
+        ['5%', '0.8'],
+        ['95%', '0.1'],
+      ],
+    )
+  })
+
+  it('throws a ChartError for a gradient it doesn’t have, or a stop color it couldn’t write safely', async () => {
+    await rejectsWith(
+      chart(
+        <AreaChart data={visits}>
+          <Area dataKey="desktop" fill="url(#missing)" />
+        </AreaChart>,
+      ),
+      /missing/,
+    )
+    await rejectsWith(
+      chart(
+        <AreaChart data={visits}>
+          <Area dataKey="desktop" fill="url(https://example.com/x.svg#a)" />
+        </AreaChart>,
+      ),
+      /must be a CSS color/,
+    )
+    await rejectsWith(
+      chart(
+        <AreaChart data={visits}>
+          <LinearGradient id="fill" stops={[{ offset: 0, color: 'red;}body{color:red' }]} />
+          <Area dataKey="desktop" fill="url(#fill)" />
+        </AreaChart>,
+      ),
+      /stop 1/,
+    )
+  })
+
+  it('prints a label list at each bar, inside or beyond its end, and below a bar under zero', async () => {
+    let html = await chart(
+      <BarChart data={visits} layout="vertical" margin={{ right: 40 }}>
+        <YAxis dataKey="month" hide />
+        <Bar dataKey="desktop">
+          <LabelList dataKey="month" position="insideLeft" offset={8} fontSize={12} />
+          <LabelList dataKey="desktop" position="right" offset={8} fill="var(--foreground)" />
+        </Bar>
+      </BarChart>,
+    )
+    let desktop = bars(html, 'desktop')
+    let lists = html.split('data-slot="chart-label-list"').slice(1)
+    assert.equal(lists.length, 2)
+    let months = tags(lists[0], 'text')
+    let values = tags(lists[1], 'text')
+    assert.equal(text(fromSlot(html, 'chart-label-list')).slice(0, 15), 'JanuaryFebruary')
+    months.slice(0, 6).forEach((tag, index) => {
+      assert.equal(Number(tag.attributes.get('x')), desktop[index].left + 8)
+      assert.equal(tag.attributes.get('text-anchor'), 'start')
+    })
+    values.slice(0, 6).forEach((tag, index) => {
+      assert.equal(Number(tag.attributes.get('x')), desktop[index].right + 8)
+    })
+    assert.match(lists[1], /--chart-label: var\(--foreground\)/)
+
+    let negative = await chart(
+      <BarChart
+        data={[
+          { month: 'January', visitors: 186 },
+          { month: 'February', visitors: -205 },
+        ]}
+        margin={{ top: 25, bottom: 25 }}
+      >
+        <Bar dataKey="visitors">
+          <LabelList position="top" dataKey="month" />
+        </Bar>
+      </BarChart>,
+      { visitors: { label: 'Visitors' } },
+    )
+    let [up, down] = bars(negative, 'visitors')
+    let [above, below] = tags(negative.slice(negative.indexOf('chart-label-list')), 'text')
+    assert.equal(Number(above.attributes.get('y')), up.top - 5)
+    assert.equal(Number(below.attributes.get('y')), down.bottom + 5)
+  })
+
+  it('keeps labels and ticks on the surface, and leaves out a label that would cover another', async () => {
+    let width = (label: string) => label.length * 12 * 0.6
+    let narrow = (node: RemixNode, size = { width: 120, height: 120 }) =>
+      renderToString(
+        <ChartContainer config={config} initialDimension={size}>
+          {node}
+        </ChartContainer>,
+      )
+    let firstList = (html: string) => {
+      let list = fromSlot(html, 'chart-label-list')
+      return textTags(list.slice(0, list.indexOf('</g>')))
+    }
+
+    // A value past the longest bar moves back onto the surface; the others stay beyond their bars.
+    let edge = await chart(
+      <BarChart data={visits} layout="vertical">
+        <YAxis dataKey="month" hide />
+        <Bar dataKey="desktop">
+          <LabelList dataKey="desktop" position="right" offset={8} />
+        </Bar>
+      </BarChart>,
+    )
+    let desktop = bars(edge, 'desktop')
+    let values = firstList(edge)
+    assert.equal(Number(values[1].attributes.get('x')), 320 - width('305'))
+    assert.equal(Number(values[3].attributes.get('x')), desktop[3].right + 8)
+
+    // As Recharts does, the last month tick of a line moves inward to show whole, and the first, which would cross
+    // the chart's start, hides.
+    let ticks = textTags(
+      fromSlot(
+        await chart(
+          <LineChart data={visits}>
+            <XAxis dataKey="month" tickFormatter={(value) => String(value).slice(0, 3)} />
+            <Line dataKey="desktop" />
+          </LineChart>,
+        ),
+        'chart-x-axis',
+      ),
+    )
+    assert.deepEqual(
+      ticks.map((tick) => tick.content),
+      ['Feb', 'Mar', 'Apr', 'May', 'Jun'],
+    )
+    assert.ok(Math.abs(Number(ticks.at(-1)!.attributes.get('x')) - (320 - width('Jun') / 2)) < 0.01)
+
+    // Beside a Y axis, the ticks keep to the plot, clear of the Y axis's labels.
+    let withValues = await chart(
+      <LineChart data={visits}>
+        <XAxis dataKey="month" tickFormatter={(value) => String(value).slice(0, 3)} />
+        <YAxis />
+        <Line dataKey="desktop" />
+      </LineChart>,
+    )
+    let yLine = Number(attributes(fromSlot(withValues, 'chart-y-axis'), 'line').get('x1'))
+    let [first] = textTags(fromSlot(withValues, 'chart-x-axis'))
+    assert.equal(first!.content, 'Feb')
+    assert.ok(Number(first!.attributes.get('x')) - width('Feb') / 2 >= yLine)
+
+    // In a narrow chart, month names that would cover each other leave room to the earlier ones.
+    let crowded = await narrow(
+      <BarChart data={visits}>
+        <Bar dataKey="desktop" label>
+          <LabelList dataKey="month" position="top" />
+        </Bar>
+      </BarChart>,
+    )
+    // Each label's box, as the chart estimates it for 12px text.
+    let reach = (tag: { attributes: Map<string, string>; content: string }) => {
+      let x = Number(tag.attributes.get('x'))
+      let y = Number(tag.attributes.get('y'))
+      let width = tag.content.length * 12 * 0.6
+      let top = tag.attributes.get('dominant-baseline') === 'auto' ? y - 14.4 : y
+      return { left: x - width / 2, right: x + width / 2, top, bottom: top + 14.4 }
+    }
+    // Bar's own value labels keep their place beyond the bar, as before, so only the label list stays within the width.
+    let valueLabels = textTags(crowded).filter((tag) => tag.attributes.get('data-slot') === 'chart-bar-label')
+    for (let [list, onSurface] of [
+      [firstList(crowded), true],
+      [valueLabels, false],
+    ] as const) {
+      assert.ok(list.length > 1 && list.length < 6, String(list.map((tag) => tag.content)))
+      let boxes = list.map(reach)
+      boxes.forEach((box, index) => {
+        if (onSurface) {
+          assert.ok(box.left >= -0.01 && box.right <= 120.01, list[index]!.content)
+        }
+        boxes.slice(index + 1).forEach((other) => {
+          let apart =
+            other.left >= box.right || box.left >= other.right || other.top >= box.bottom || box.top >= other.bottom
+          assert.ok(apart, `${list[index]!.content} covers another label`)
+        })
+      })
+    }
+    assert.equal(firstList(crowded)[0]!.content, 'January')
+  })
+
+  it('shrinks a radar to keep its spoke labels on the surface, and thins its value labels to a line apart', async () => {
+    let spokes = (html: string) =>
+      tags(fromSlot(html, 'chart-polar-grid'), 'line').map((tag) =>
+        Math.hypot(Number(tag.attributes.get('x2')) - 100, Number(tag.attributes.get('y2')) - 100),
+      )
+    let radar = (axis: RemixNode) =>
+      renderToString(
+        <ChartContainer config={config} initialDimension={{ width: 200, height: 200 }}>
+          <RadarChart data={visits}>
+            <PolarGrid />
+            {axis}
+            <Radar dataKey="desktop" />
+          </RadarChart>
+        </ChartContainer>,
+      )
+    let alone = Math.max(...spokes(await radar(null)))
+    let labeled = await radar(<PolarAngleAxis dataKey="month" />)
+    let fitted = Math.max(...spokes(labeled))
+    assert.ok(fitted < alone && fitted >= alone / 2, `${fitted} of ${alone}`)
+    for (let tag of textTags(fromSlot(labeled, 'chart-polar-angle-axis'))) {
+      let x = Number(tag.attributes.get('x'))
+      let label = tag.content
+      let anchor = tag.attributes.get('text-anchor')
+      let reach = label.length * 12 * 0.6
+      let [left, right] =
+        anchor === 'start' ? [x, x + reach] : anchor === 'end' ? [x - reach, x] : [x - reach / 2, x + reach / 2]
+      assert.ok(left >= -0.01 && right <= 200.01, `${label}: ${left} to ${right}`)
+    }
+
+    let small = await renderToString(
+      <ChartContainer config={config} initialDimension={{ width: 100, height: 100 }}>
+        <RadarChart data={visits}>
+          <PolarRadiusAxis angle={90} />
+          <Radar dataKey="desktop" />
+        </RadarChart>
+      </ChartContainer>,
+    )
+    let ys = tags(fromSlot(small, 'chart-polar-radius-axis'), 'text').map((tag) => Number(tag.attributes.get('y')))
+    assert.ok(ys.length >= 2 && ys.length < 5, String(ys))
+    ys.slice(1).forEach((y, index) => assert.ok(Math.abs(y - ys[index]!) >= 12, String(ys)))
+  })
+
+  it('draws custom dots and a label above each point of a line', async () => {
+    let html = await chart(
+      <LineChart data={visits} margin={{ top: 20, left: 12, right: 12 }}>
+        <Line
+          dataKey="desktop"
+          dot={({ cx, cy, index }) => <rect x={cx} y={cy} width={1} height={1} data-dot={index} />}
+        >
+          <LabelList position="top" offset={12} />
+        </Line>
+      </LineChart>,
+    )
+    let dots = tags(html, 'rect').filter((tag) => tag.attributes.has('data-dot'))
+    assert.equal(dots.length, 6)
+    let labels = tags(html.slice(html.indexOf('chart-label-list')), 'text')
+    labels.forEach((tag, index) => {
+      assert.ok(Math.abs(Number(tag.attributes.get('x')) - Number(dots[index].attributes.get('x'))) < 0.01)
+      assert.ok(Math.abs(Number(tag.attributes.get('y')) - (Number(dots[index].attributes.get('y')) - 12)) < 0.01)
+    })
+    let list = fromSlot(html, 'chart-label-list')
+    assert.equal(text(list.slice(0, list.indexOf('</g>'))), '18630523773209214')
+  })
+
+  it('labels pie slices beside them with a line, or through the caller’s function', async () => {
+    let rows = [
+      { browser: 'chrome', visitors: 275, fill: 'var(--color-chrome)' },
+      { browser: 'safari', visitors: 200, fill: 'var(--color-safari)' },
+    ]
+    let html = await chart(
+      <PieChart>
+        <Pie data={rows} dataKey="visitors" nameKey="browser" label />
+      </PieChart>,
+    )
+    assert.equal(paths(html, 'chart-pie-label-line').length, 2)
+    assert.match(text(fromSlot(html, 'chart-pie-label')), /^275200/)
+
+    let seen: PieLabelProps[] = []
+    let custom = await chart(
+      <PieChart>
+        <Pie
+          data={rows}
+          dataKey="visitors"
+          nameKey="browser"
+          labelLine={false}
+          label={(props) => {
+            seen.push(props)
+            return <text data-custom="">{props.name}</text>
+          }}
+        />
+      </PieChart>,
+    )
+    assert.equal(paths(custom, 'chart-pie-label-line').length, 0)
+    assert.deepEqual(
+      seen.map((props) => [props.index, props.name, props.value]),
+      [
+        [0, 'chrome', 275],
+        [1, 'safari', 200],
+      ],
+    )
+    assert.ok(seen[0].outerRadius > 0 && seen[0].x !== seen[0].cx)
+  })
+
+  it('draws two pies as rings of their own radii, and lists both in the table', async () => {
+    let html = await chart(
+      <PieChart>
+        <Pie
+          data={[
+            { month: 'january', desktop: 186 },
+            { month: 'february', desktop: 305 },
+          ]}
+          dataKey="desktop"
+          nameKey="month"
+          outerRadius={60}
+        />
+        <Pie
+          data={[
+            { month: 'january', mobile: 80 },
+            { month: 'february', mobile: 200 },
+          ]}
+          dataKey="mobile"
+          nameKey="month"
+          innerRadius={70}
+          outerRadius={90}
+        />
+      </PieChart>,
+    )
+    let slices = paths(html, 'data-index')
+    assert.equal(slices.length, 4)
+    let center = 160
+    let reach = slices.map((tag) => Math.max(...vertices(tag.attributes.get('d') ?? '').map(([x]) => x)) - center)
+    assert.ok(reach[0] <= 60.5 && reach[1] <= 60.5, 'the desktop pie stays inside 60px')
+    assert.ok(reach[2] > 85 || reach[3] > 85, 'the mobile ring reaches 90px')
+    let table = text(html.slice(html.indexOf('data-slot="chart-table"')))
+    assert.match(table, /january18680/)
+    assert.match(table, /february305200/)
+  })
+
+  it('prints the value ticks along the radius axis’s spoke', async () => {
+    let html = await chart(
+      <RadarChart data={visits}>
+        <PolarGrid />
+        <Radar dataKey="desktop" />
+        <PolarRadiusAxis angle={60} orientation="middle" axisLine={false} stroke="var(--foreground)" />
+      </RadarChart>,
+    )
+    let axis = fromSlot(html, 'chart-polar-radius-axis')
+    axis = axis.slice(0, axis.indexOf('</g>'))
+    let ticks = tags(axis, 'text').filter((tag) => tag.attributes.get('data-slot') === 'chart-tick')
+    assert.equal(text(axis), '080160240320')
+    for (let tick of ticks) {
+      assert.equal(tick.attributes.get('text-anchor'), 'middle')
+      assert.match(tick.attributes.get('transform') ?? '', /^rotate\(30,/)
+    }
+    // Along 60°: up and to the right of the center, farther out for larger values.
+    let points = ticks.map((tick) => [Number(tick.attributes.get('x')), Number(tick.attributes.get('y'))])
+    for (let index = 1; index < points.length; index++) {
+      assert.ok(points[index][0] > points[index - 1][0] && points[index][1] < points[index - 1][1])
+    }
+    assert.equal(tags(axis, 'line').length, 0)
+    assert.match(axis, /--chart-axis: var\(--foreground\)/)
+  })
+
+  it('stacks radial bars that share a stack id end to end, with rounded corners', async () => {
+    let html = await chart(
+      <RadialBarChart
+        data={[{ month: 'january', desktop: 1260, mobile: 570 }]}
+        endAngle={180}
+        innerRadius={80}
+        outerRadius={110}
+      >
+        <RadialBar dataKey="mobile" stackId="a" cornerRadius={5} />
+        <RadialBar dataKey="desktop" stackId="a" cornerRadius={5} />
+      </RadialBarChart>,
+      { mobile: { label: 'Mobile', color: 'var(--chart-2)' }, desktop: { label: 'Desktop', color: 'var(--chart-1)' } },
+    )
+    let rings = paths(html, 'data-index')
+    assert.equal(rings.length, 2)
+    // Rounded corners add arcs: four corners and two sides.
+    for (let ring of rings) assert.equal((ring.attributes.get('d') ?? '').match(/A/g)?.length, 6)
+    // Mobile runs from 0°, on the right, and desktop on to 180°, on the left: they share the edge where they meet,
+    // at 570 / 1830 of the half.
+    let [mobile, desktop] = rings.map((ring) => vertices(ring.attributes.get('d') ?? '').map(([x, y]) => `${x},${y}`))
+    let shared = mobile.filter((point) => desktop.includes(point)).map((point) => point.split(',').map(Number))
+    assert.equal(shared.length, 2)
+    for (let [x, y] of shared) {
+      let angle = (Math.atan2(100 - y, x - 160) * 180) / Math.PI
+      assert.ok(Math.abs(angle - (570 / 1830) * 180) < 0.5, `the edge at ${angle}°`)
+    }
+    assert.match(text(fromSlot(html, 'chart-table')), /^Radial bar chartmonthMobileDesktopjanuary5701,260/)
+  })
+
+  it('draws a bar or slice through the caller’s shape, with Rectangle and Sector at hand', async () => {
+    let barProps: BarShapeProps[] = []
+    let html = await chart(
+      <BarChart data={visits}>
+        <Bar
+          dataKey="desktop"
+          shape={(props) => {
+            barProps.push(props)
+            return props.index === 2 ? (
+              <Rectangle {...props} fillOpacity={0.8} stroke={props.fill} strokeDasharray={4} />
+            ) : (
+              <Rectangle {...props} />
+            )
+          }}
+        />
+      </BarChart>,
+    )
+    assert.deepEqual(
+      barProps.map((props) => props.value),
+      [186, 305, 237, 73, 209, 214],
+    )
+    let shaped = paths(html, 'data-index')
+    assert.equal(shaped.length, 6)
+    assert.equal(shaped[2].attributes.get('stroke-dasharray'), '4')
+    assert.equal(shaped[2].attributes.get('fill-opacity'), '0.8')
+    assert.equal(shaped[0].attributes.get('stroke-dasharray'), undefined)
+
+    let sectors: SectorShapeProps[] = []
+    let pie = await chart(
+      <PieChart>
+        <Pie
+          data={[
+            { browser: 'chrome', visitors: 275 },
+            { browser: 'safari', visitors: 200 },
+          ]}
+          dataKey="visitors"
+          nameKey="browser"
+          innerRadius={60}
+          shape={({ outerRadius, ...props }) => {
+            sectors.push({ outerRadius, ...props })
+            return <Sector {...props} outerRadius={props.index === 0 ? outerRadius + 10 : outerRadius} />
+          }}
+        />
+      </PieChart>,
+    )
+    assert.deepEqual(
+      sectors.map((props) => props.name),
+      ['chrome', 'safari'],
+    )
+    let reach = paths(pie, 'data-index').map((tag) =>
+      Math.max(...vertices(tag.attributes.get('d') ?? '').map(([x, y]) => Math.hypot(x - 160, y - 100))),
+    )
+    assert.ok(Math.abs(reach[0] - reach[1] - 10) < 1, 'the first slice reaches 10px farther')
   })
 })

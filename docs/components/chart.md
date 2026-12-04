@@ -91,18 +91,22 @@ Every root takes:
 | `emptyLabel` | `string` | `'No data'` | Shows when there are no rows |
 | `valueFormatter` | `(value, dataKey) => string` | the container's number format | Turns values into text in the tooltip, the bar labels, the summary, the table and the status. The value axis keeps the number format |
 
-`BarChart`, `LineChart` and `AreaChart` also take `barGap` (pixels between the bars of a category, `4`) and `barCategoryGap` (pixels or a percentage at each side of a category's bars, `'10%'`). `PieChart`, `RadarChart` and `RadialBarChart` take `cx` and `cy` (pixels or percentages, `'50%'`). `RadarChart` takes `innerRadius`, `outerRadius` (`'80%'`), `startAngle` (`90`) and `endAngle` (`-270`). `RadialBarChart` takes `innerRadius` (`'30%'`), `outerRadius` (`'100%'`), `startAngle` (`0`), `endAngle` (`360`), `domain` and `barCategoryGap`.
+`BarChart`, `LineChart` and `AreaChart` also take `layout` (`'horizontal'`, or `'vertical'` for categories down the side and values across, as in shadcn's horizontal bar charts), `stackOffset` (`'none'`, or `'expand'` to draw each category's stacked values as shares that fill the plot), `barGap` (pixels between the bars of a category, `4`) and `barCategoryGap` (pixels or a percentage at each side of a category's bars, `'10%'`). `PieChart`, `RadarChart` and `RadialBarChart` take `cx` and `cy` (pixels or percentages, `'50%'`). `RadarChart` takes `innerRadius`, `outerRadius` (`'80%'`), `startAngle` (`90`) and `endAngle` (`-270`). `RadialBarChart` takes `innerRadius` (`'30%'`), `outerRadius` (`'100%'`), `startAngle` (`0`), `endAngle` (`360`), `domain` and `barCategoryGap`.
 
 ### Cartesian parts
 
 | Part | Props | What it draws |
 | --- | --- | --- |
 | `CartesianGrid` | `horizontal` (`true`), `vertical` (`true`), `strokeDasharray` | Lines at the value ticks and at the categories |
-| `XAxis` | `dataKey`, `hide`, `tickLine` (`true`), `axisLine` (`true`), `tick` (`true`), `tickMargin` (`2`), `tickFormatter(value, index)`, `interval` (`'preserveEnd'`), `reversed`, `height` | The categories. Labels that would overlap make room, keeping the last, unless `interval` is `'preserveStart'` or a number. `reversed` runs them from right to left, as in shadcn's right-to-left example |
-| `YAxis` | `hide`, `tickLine`, `axisLine`, `tick`, `tickMargin`, `tickFormatter(value, index)`, `tickCount` (`5`), `domain`, `orientation` (`'left'`), `width` | The value ticks. Its width fits its labels unless you set it |
-| `Line` | `dataKey`, `type` (`'linear'`), `stroke`, `strokeWidth` (`1`), `dot` (`true`), `activeDot` (`true`), `stackId` | A line through the values, broken at each missing one |
-| `Area` | `dataKey`, `type`, `fill`, `fillOpacity` (`0.6`), `stroke`, `strokeWidth`, `dot` (`false`), `activeDot` (`true`), `stackId` | The area under the line, or between it and the series below in its stack |
-| `Bar` | `dataKey`, `fill`, `radius`, `stackId`, `label` | A bar per value, side by side or stacked. `radius` rounds the end away from zero, or each corner: top left, top right, bottom right, bottom left. `label` prints each value at the bar's end, or `{ position: 'inside', formatter }` |
+| `XAxis` | `dataKey`, `hide`, `tickLine` (`true`), `axisLine` (`true`), `tick` (`true`), `tickMargin` (`2`), `tickFormatter(value, index)`, `interval` (`'preserveEnd'`), `minTickGap` (`4`), `reversed`, `height` | The categories. Labels that would come closer than `minTickGap` make room, keeping the last, unless `interval` is `'preserveStart'` or a number. As in Recharts, the last label (the first with `'preserveStart'`) moves inward to stay whole, and another label that would cross the edge hides. Labels may use the room the chart's parent leaves around it, apart from a Y axis's side, where they keep to the plot. `reversed` runs them from right to left, as in shadcn's right-to-left example |
+| `YAxis` | `dataKey` (the categories, in a vertical layout), `hide`, `tickLine`, `axisLine`, `tick`, `tickMargin`, `tickFormatter(value, index)`, `tickCount` (`5`), `domain`, `orientation` (`'left'`), `width` | The value ticks. Its width fits its labels unless you set it |
+| `Line` | `dataKey`, `type` (`'linear'`), `stroke`, `strokeWidth` (`1`), `dot` (`true`), `activeDot` (`true`), `stackId`, `LabelList` children | A line through the values, broken at each missing one. `dot` also takes `{ r, fill, stroke, strokeWidth }` or a function of `{ cx, cy, index, value, payload, color }` that draws your own dot, and `activeDot` a style |
+| `Area` | `dataKey`, `type`, `fill`, `fillOpacity` (`0.6`), `stroke`, `strokeWidth`, `dot` (`false`), `activeDot` (`true`), `stackId` | The area under the line, or between it and the series below in its stack. `fill="url(#<id>)"` fills it from the chart's `LinearGradient` of that id |
+| `Bar` | `dataKey`, `fill`, `stroke`, `strokeWidth`, `radius`, `stackId`, `label`, `shape`, `Cell` and `LabelList` children | A bar per value, side by side or stacked. `radius` rounds the end away from zero, or each corner: top left, top right, bottom right, bottom left. `label` prints each value at the bar's end, or `{ position: 'inside', formatter }`; one that would cover an earlier one stays out. A row's `fill` field or its `Cell` colors its own bar. `shape` draws each bar from `{ index, value, payload, x, y, width, height, radius, fill, negative, vertical, active }`, such as with `Rectangle` |
+| `LabelList` | `dataKey`, `position` (`'top'` for bars and lines), `offset` (`5`), `fontSize`, `fill`, `formatter` | Inside a `Bar`, `Line`, `Pie` or `RadialBar`: a field of each row, or its value, at each bar, point, slice or ring. `position` is `'top'`, `'bottom'`, `'left'`, `'right'`, `'inside'`, `'insideLeft'`, `'insideRight'`, `'insideStart'` (along a ring) or `'outside'` (beyond a slice). A bar below zero takes its label beyond its own end. A label stays within the width of the chart's parent, and one that would cover an earlier label of its list stays out, so a narrow chart or large text keeps its labels readable; the tooltip and the table still give every value |
+| `Cell` | `fill` | Inside a `Bar`, one per row in order: that bar's color |
+| `LinearGradient` | `id`, `x1`, `y1`, `x2`, `y2` (`0, 0, 0, 1`, top to bottom), `stops` of `{ offset, color, opacity }` | A gradient an `Area`'s or `Bar`'s `fill="url(#<id>)"` names. Its id stays the chart's own, so several charts on a page can each name theirs `fillDesktop`, and a stop's color is checked like any other |
+| `Rectangle` | the props `shape` gets, and `fillOpacity`, `stroke`, `strokeWidth`, `strokeDasharray`, `strokeDashoffset` | The bar the chart would draw, for a `shape` of yours |
 
 `type` is `'linear'`, `'monotone'` (never overshoots a value), `'natural'` (a natural cubic spline) or `'step'`. Colors default to `var(--color-<dataKey>)`, then to the chart tokens by position.
 
@@ -110,14 +114,16 @@ Every root takes:
 
 | Part | Props | What it draws |
 | --- | --- | --- |
-| `Pie` | `data`, `dataKey`, `nameKey` (`'name'`), `innerRadius` (`0`), `outerRadius` (`'80%'`), `startAngle` (`0`), `endAngle` (`360`), `paddingAngle` (`0`), `stroke` (`'none'`), `strokeWidth` | A slice per row, sized by its share. A row's `fill` field colors its slice, as in shadcn's data; otherwise `var(--color-<name>)` |
+| `Pie` | `data`, `dataKey`, `nameKey` (`'name'`), `innerRadius` (`0`), `outerRadius` (`'80%'`), `startAngle` (`0`), `endAngle` (`360`), `paddingAngle` (`0`), `stroke` (`'none'`), `strokeWidth`, `label`, `labelLine` (`true`), `shape`, `LabelList` children | A slice per row, sized by its share. A row's `fill` field colors its slice, as in shadcn's data; otherwise `var(--color-<name>)`. `label` prints each value beside its slice on a short line, or draws your own text from `{ index, value, name, payload, x, y, textAnchor, cx, cy, midAngle, innerRadius, outerRadius }`. `shape` draws each slice, such as with `Sector`, and the pointer reads a slice wherever its shape draws it, also past its radius, and also when a finger that pressed one slice slides onto another. Several pies with their own `data` and `dataKey` share one chart, such as an inner pie and an outer ring |
 | `Radar` | `dataKey`, `fill`, `fillOpacity` (`1`), `stroke`, `strokeWidth`, `dot` (`false`) | A polygon through the values on the spokes |
-| `RadialBar` | `dataKey`, `nameKey` (`'name'`), `background` | A ring per row along the angle its value takes, over a muted track with `background` |
+| `RadialBar` | `dataKey`, `nameKey` (`'name'`), `background`, `fill`, `cornerRadius`, `stackId`, `LabelList` children | A ring per row along the angle its value takes, over a muted track with `background`. `cornerRadius` rounds its ends. Several bars with one `stackId` follow each other along the same ring, as in shadcn's stacked radial chart; without it, each takes rings of its own |
 | `PolarGrid` | `gridType` (`'polygon'`, or `'circle'` in a radial chart), `radialLines` (`true`), `polarRadius`, `fill`, `stroke` | Rings at the value ticks, or at `polarRadius`, and spokes. `fill` fills the rings in order, each over the last: `['var(--muted)', 'var(--card)']` draws the track between two radii that shadcn draws with `first:fill-muted last:fill-background` |
-| `PolarAngleAxis` | `dataKey`, `tick` (`true`), `tickFormatter(value, index)` | The categories at the end of each spoke |
-| `ChartCenterLabel` | `value`, `caption`, `size` (`'default'` or `'lg'`), `content(viewBox)` | Text at the center, such as a donut's total. `content` draws your own SVG from `{ cx, cy, innerRadius, outerRadius }`, as Recharts' `Label content` did |
+| `PolarAngleAxis` | `dataKey`, `tick` (`true`), `tickFormatter(value, index)` | The categories at the end of each spoke. The radar shrinks, to half its size at most, so they fit within the chart's parent; a label that still wouldn't moves inward, and one that would cover an earlier one stays out. `tick` also takes a function that draws a label of yours from `{ index, value, x, y, textAnchor }` |
+| `PolarRadiusAxis` | `angle` (`0`), `orientation` (`'right'`, `'left'` or `'middle'`), `axisLine` (`true`), `tick` (`true`), `tickFormatter(value, index)`, `stroke` | The value ticks along the spoke at `angle`, from the outermost in, each at least a line of text from the one before |
+| `Sector` | the props `shape` gets, with any radius changed | The slice or ring the chart would draw, for a `shape` of yours, such as a slice that reaches out |
+| `ChartCenterLabel` | `value`, `caption`, `size` (`'default'` or `'lg'`), `content(viewBox)` | Text at the center, such as a donut's total. Each line keeps its size, `--text-3xl` or `--text-4xl` for the value, unless it would be wider than the room on both sides of the center within the chart's parent: then it shrinks to fit. `content` draws your own SVG from `{ cx, cy, innerRadius, outerRadius }`, as Recharts' `Label content` did |
 
-Angles are degrees from three o'clock, growing counterclockwise, as in Recharts. Radii are pixels or percentages of the largest radius that fits. Radii in pixels that don't fit shrink together, along with a grid's `polarRadius`, and an inner radius that reaches the outer one leaves a ring of 40% of it, so a small chart keeps its shape.
+Labels may reach past the chart's box into its parent, such as a card's content, which the browser measures; the server, which can't, keeps them inside the box. Angles are degrees from three o'clock, growing counterclockwise, as in Recharts. Radii are pixels or percentages of the largest radius that fits. Radii in pixels that don't fit shrink together, along with a grid's `polarRadius`, and an inner radius that reaches the outer one leaves a ring of 40% of it, so a small chart keeps its shape.
 
 ### `ChartTooltip` and `ChartTooltipContent`
 
@@ -148,24 +154,25 @@ For your own content, call `getChartTooltip(handle)` in a part of yours: it retu
 
 ### `ChartError`
 
-Rendering throws a `ChartError` that says what to fix, also on the server, for: data that isn't an array of objects; a value that isn't a finite number, `null` or missing; a negative value in a pie, radar or radial bar chart; two series with one `dataKey`; a key that isn't a CSS name; values whose range or stacked sum no number can hold, such as -1e308 to 1e308; and an unsafe color in the config, a prop, a row's `fill` or a payload you pass to the tooltip or legend content. Check data you don't control before you pass it, such as with `isChartKey()`, `isChartColor()` and `Number.isFinite()`.
+Rendering throws a `ChartError` that says what to fix, also on the server, for: data that isn't an array of objects; a value that isn't a finite number, `null` or missing; a negative value in a pie, radar or radial bar chart; two series with one `dataKey`; a key that isn't a CSS name; values whose range or stacked sum no number can hold, such as -1e308 to 1e308; a `fill="url(#…)"` that names no `LinearGradient` of the chart; and an unsafe color in the config, a prop, a `Cell`, a gradient stop, a row's `fill` or a payload you pass to the tooltip or legend content. Check data you don't control before you pass it, such as with `isChartKey()`, `isChartColor()` and `Number.isFinite()`.
 
 ### Geometry helpers
 
-`niceTicks(min, max, count)`, `curvePath(points, type)`, `sectorPath(cx, cy, inner, outer, start, end)` and `polarToCartesian(cx, cy, radius, angle)` are the functions the parts draw with, for SVG parts of your own.
+`niceTicks(min, max, count)`, `curvePath(points, type)`, `sectorPath(cx, cy, inner, outer, start, end, cornerRadius)` and `polarToCartesian(cx, cy, radius, angle)` are the functions the parts draw with, for SVG parts of your own.
 
 ## Scales and data
 
 - **Values.** `null` or a missing field is no value: a line breaks there, a bar or slice isn't drawn, and the table shows "–". Anything else must be a finite number.
 - **Value axis.** It spans from zero, or below it for negative values, to the largest value, in `tickCount` evenly spaced ticks, at least three across zero, whose step is 1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 times a power of ten, so 0 to 305 gets 0, 80, 160, 240 and 320. All zeros span 0 to 1. `YAxis domain` fixes the range instead. Bars and areas grow from zero.
-- **Stacks.** Series with the same `stackId` add up per row: positive values up from zero, negative values down from it.
+- **Stacks.** Series with the same `stackId` add up per row: positive values up from zero, negative values down from it. With `stackOffset="expand"`, each row's stack is divided by its total, so it spans 0 to 1.
+- **Vertical layout.** `layout="vertical"` swaps the axes: the categories run down `YAxis` from the top, and the values across `XAxis` from zero. The arrow keys still read the rows in order, Up and Left before, Down and Right after.
 - **Categories.** A bar chart gives each category an equal band; line and area charts put the first and last category at the plot's edges. A radar chart spaces its spokes evenly, clockwise from twelve o'clock.
 - **Pies and radial bars.** A slice's angle is its share of the total, counted over the largest value, so values near the largest number a chart can hold still share out; a total of zero draws an empty track. A radial bar's angle runs from `startAngle` at 0 to `endAngle` at the largest value, or across `domain`.
 
 ## Composition
 
 - **Cards.** Wrap a chart in Card, and name it with `aria-labelledby` pointing at the card title, as every example does.
-- **Your own SVG.** Any other child of a chart root renders inside its SVG, after the parts before it, such as `<defs>` with a gradient that a `fill="url(#…)"` of yours uses.
+- **Your own SVG.** Any other child of a chart root renders inside its SVG, after the parts before it. For a gradient on an area or bar, use `LinearGradient`, which keeps its id apart from other charts'.
 - **Changing data.** New `data` or parts redraw the chart in place. A row the keyboard or pointer was on that no longer exists stops being inspected.
 - **Right to left.** The plot keeps its geometry, as in shadcn: give `XAxis` `reversed` to run the categories from right to left, which also swaps the arrow keys and the bars within each category. The legend, tooltip and table follow the text direction, and the config's labels translate the months, as the right-to-left example shows.
 - **Without JavaScript.** The chart is an image named like the interactive one, with the same summary and table.
@@ -183,10 +190,11 @@ Rendering throws a `ChartError` that says what to fix, also on the server, for: 
 | `ChartLegendContent` with `hideIcon`, `nameKey`, `verticalAlign` | Same | A `<ul role="list">`; a series without a config label shows its key instead of nothing |
 | `useChart()` | `getChartTooltip(handle)` and the container's context | Not a hook: parts read context during render |
 | `getPayloadConfigFromPayload` | The same lookup, inside the content parts | |
-| `LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `RadialBarChart` | Same names | Recharts' `layout="vertical"`, `stackOffset`, `syncId`, `ComposedChart` and the other charts aren't ported |
+| `LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `RadialBarChart` | Same names | `layout="vertical"` and `stackOffset="expand"` are ported for the gallery (#448). Recharts' other stack offsets, `syncId`, `ComposedChart` and the other charts aren't |
 | `accessibilityLayer` | Always on | Arrow keys, Home and End, Escape, a status message, a summary and a table; see below |
-| `CartesianGrid`, `XAxis`, `YAxis`, `Line`, `Area`, `Bar` | Same names and the documented props | Recharts' axis `type="number"`, `scale`, `ticks`, `padding`, `mirror`, `angle`, `connectNulls`, `Cell` and `LabelList` aren't ported; `Bar`'s `label` replaces the basic `LabelList`, and a row's `fill` colors pie slices as `Cell` did |
-| `Pie`, `Radar`, `RadialBar`, `PolarGrid`, `PolarAngleAxis` | Same names and the documented props | `PolarRadiusAxis`, `activeShape`, `cornerRadius` and pie labels aren't ported |
+| `CartesianGrid`, `XAxis`, `YAxis`, `Line`, `Area`, `Bar`, `Cell`, `LabelList`, `Rectangle` | Same names and the documented props | The axes take their type from `layout`, not `type="number"` or `"category"`. Recharts' `scale`, `ticks`, `padding`, `mirror`, `angle` and `connectNulls` aren't ported. A `LabelList`'s `content` and a dot's or shape's React element aren't: pass a function |
+| `<defs><linearGradient>` in a chart, named by `fill="url(#…)"` | `LinearGradient` | Scoped to the chart, so two charts on one page don't fill from each other's gradient, and its stop colors pass `isChartColor()` |
+| `Pie`, `Radar`, `RadialBar`, `PolarGrid`, `PolarAngleAxis`, `PolarRadiusAxis`, `Sector` | Same names and the documented props | Pie `label` and `labelLine`, `shape` (Recharts 3's replacement for `activeShape`), several pies, and a radial bar's `cornerRadius` and `stackId` are ported for the gallery (#448). A tick, label or shape is a function of its props, not a React element. Unlike Recharts, a radar shrinks for its spoke labels, the radius axis thins its ticks, and label lists and a bar's labels leave out a label that would cover another, so they stay readable at a phone's width and with text at 200% |
 | `Label` with `content({ viewBox })` in a pie or radius axis | `ChartCenterLabel` with `value`, `caption`, `size` or `content(viewBox)` | |
 | Recharts' animations | Bars grow and series fade in once, with `--duration-normal` | None for reduced motion. New data redraws without animating |
 | Recharts' default `#ccc` grid, `#fff` dots and slice edges, which shadcn's classes recolor | `--border` at 50% for the grid, `--muted` for the cursor and tracks, no slice edges | As shadcn's classes leave them |
@@ -196,6 +204,7 @@ Rendering throws a `ChartError` that says what to fix, also on the server, for: 
 | `chart-tooltip.tsx` docs demo | `ChartTooltipExample` | The four tooltip variants, without the hand-drawn arrows |
 | `chart-demo.tsx`, the interactive bar chart | `ChartBarInteractiveExample` | Two weeks of invented data, with buttons that switch the series |
 | — | `ChartBarStackedExample`, `ChartAreaStackedExample`, `ChartBarNegativeExample` | Stacks with a legend, and values below zero with a value axis and labels |
+| `apps/v4/registry/new-york-v4/charts/`, the 70 charts of shadcn's gallery | `registry/examples/charts/`, shown at `/charts/` | One file per chart, mapped one to one in `registry/catalog.json`'s `charts` |
 
 ## Accessibility checks
 
