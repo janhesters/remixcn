@@ -1,3 +1,4 @@
+import type { BrowserContext, BrowserContextOptions } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
@@ -27,7 +28,21 @@ async function open(
   t.after(() => void examples.close())
 
   let server = await createTestServer(examples.fetch)
+  // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
+  // and server. So a context a test opens beside that page closes first: on Node 24.3.0 a connection
+  // it keeps open, even one that never sent a request, holds the server's close (#439, #543).
+  let contexts: BrowserContext[] = []
+  t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = await t.serve(server)
+  /** Opens a context of its own beside the runner's page, which closes before the server. */
+  let newContext = async (options: BrowserContextOptions) => {
+    let context = await page
+      .context()
+      .browser()!
+      .newContext({ baseURL: server.baseUrl, ...options })
+    contexts.push(context)
+    return context
+  }
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
   await page.addInitScript((answer) => {
     let writes: string[] = []
@@ -58,7 +73,7 @@ async function open(
   if (clock) await page.clock.install()
   await page.goto('/')
   if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server, dialogs }
+  return { page, newContext, dialogs }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -175,9 +190,8 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
   })
 
   it('serve safe HTML without JavaScript: escaped text, image previews, and a composer form that posts files', async (t) => {
-    let { page, server, dialogs } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
+    let { newContext, dialogs } = await open(t, { hydrate: false })
+    let context = await newContext({ javaScriptEnabled: false })
     let plain = await context.newPage()
     await plain.goto('/')
 
