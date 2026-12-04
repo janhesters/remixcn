@@ -674,7 +674,7 @@
       "type": "registry:block",
       "title": "Sidebar 11",
       "description": "A sidebar with a collapsible file tree.",
-      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+      "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
       "files": [
         { "path": "registry/blocks/sidebar-11/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-11/page.tsx" },
         { "path": "registry/blocks/sidebar-11/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-11/app-sidebar.tsx" },

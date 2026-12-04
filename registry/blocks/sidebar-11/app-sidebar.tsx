@@ -7,6 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#remixcn/ui/collapsible.tsx'
 import {
   Sidebar,
   SidebarContent,
@@ -41,30 +42,28 @@ const data = {
   current: 'components/ui/button.tsx',
   open: ['components', 'components/ui'],
   tree: [
-    ['app', ['api', ['hello', 'route.ts']], 'page.tsx', 'layout.tsx', ['blog', 'page.tsx']],
+    ['app', ['api', ['hello', 'route.ts'], 'page.tsx', 'layout.tsx', ['blog', 'page.tsx']]],
     ['components', ['ui', 'button.tsx', 'card.tsx'], 'header.tsx', 'footer.tsx'],
     ['lib', 'util.ts'],
     ['public', 'favicon.ico', 'logo.svg'],
-    '.gitignore',
     '.prettierrc.json',
-    'package.json',
-    'README.md',
+    '.gitignore',
     'server.ts',
     'tsconfig.json',
+    'package.json',
+    'README.md',
   ] satisfies TreeItem[],
 }
 
 const styles = {
-  // The current file shows in bold, without a highlight.
+  // The current file shows in medium weight, without a highlight.
   file: css({ '&[data-active]': { backgroundColor: 'transparent' } }),
-  // A native disclosure, so folders open also before the script runs. The
-  // chevron points onward, and down while the folder is open.
+  // The chevron points onward, and down while the folder is open.
   folder: css({
-    '& > summary': { listStyle: 'none', '&::-webkit-details-marker': { display: 'none' } },
-    '& > summary > svg:first-child': { transition: 'rotate var(--duration-normal)' },
-    '& > summary > svg:first-child:dir(rtl)': { scale: '-1 1' },
-    '&[open] > summary > svg:first-child': { rotate: '90deg' },
-    '&[open] > summary > svg:first-child:dir(rtl)': { rotate: '-90deg' },
+    '& > svg:first-child': { transition: 'rotate var(--duration-fast) var(--ease-in-out)' },
+    '& > svg:first-child:dir(rtl)': { scale: '-1 1' },
+    '&[aria-expanded="true"] > svg:first-child': { rotate: '90deg' },
+    '&[aria-expanded="true"] > svg:first-child:dir(rtl)': { rotate: '-90deg' },
   }),
   hidden: css(visuallyHidden),
 }
@@ -77,7 +76,11 @@ function Tree(handle: Handle<{ item: TreeItem; path: string }>) {
       let file = `${path}${item}`
       return (
         <SidebarMenuItem>
-          <SidebarMenuButton href="#" isActive={file === data.current} mix={styles.file}>
+          <SidebarMenuButton
+            isActive={file === data.current}
+            aria-current={file === data.current ? 'true' : undefined}
+            mix={styles.file}
+          >
             <FileIcon />
             <span>{item}</span>
           </SidebarMenuButton>
@@ -89,18 +92,20 @@ function Tree(handle: Handle<{ item: TreeItem; path: string }>) {
     let folder = `${path}${name}`
     return (
       <SidebarMenuItem>
-        <details open={data.open.includes(folder)} mix={styles.folder}>
-          <summary mix={sidebarMenuButtonVariants()}>
+        <Collapsible defaultOpen={data.open.includes(folder)}>
+          <CollapsibleTrigger mix={[sidebarMenuButtonVariants(), styles.folder]}>
             <ChevronRightIcon />
             <FolderIcon />
             <span>{name}</span>
-          </summary>
-          <SidebarMenuSub>
-            {items.map((child) => (
-              <Tree key={typeof child === 'string' ? child : child[0]} item={child} path={`${folder}/`} />
-            ))}
-          </SidebarMenuSub>
-        </details>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <SidebarMenuSub>
+              {items.map((child) => (
+                <Tree key={typeof child === 'string' ? child : child[0]} item={child} path={`${folder}/`} />
+              ))}
+            </SidebarMenuSub>
+          </CollapsibleContent>
+        </Collapsible>
       </SidebarMenuItem>
     )
   }
