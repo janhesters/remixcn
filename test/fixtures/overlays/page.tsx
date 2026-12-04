@@ -14,6 +14,7 @@ import {
   PopoverControlled,
   PopoverModal,
   PopoverNested,
+  PopoverOpenOnHover,
   PopoverSides,
   PopoverWithForm,
 } from '../../../registry/examples/popover-example.tsx'
@@ -258,6 +259,9 @@ export function OverlayExamples(handle: Handle<{ stylesheets: string[]; script: 
             </Example>
             <Example title="With form" name="popover-form" description="What you type stays while it's closed.">
               <PopoverWithForm />
+            </Example>
+            <Example title="Open on hover" name="popover-hover" description="Hover opens it, and leaving closes it.">
+              <PopoverOpenOnHover />
             </Example>
             <Example title="Controlled" name="popover-controlled" description="Its state follows the change events.">
               <PopoverControlled />

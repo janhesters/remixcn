@@ -424,10 +424,11 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "A dialog beside its trigger in a native popover: placement, collision avoidance, focus in and back, Escape and outside presses, nesting and a modal mode. Without JavaScript the browser opens it.",
+      "description": "A dialog beside its trigger in a native popover: placement, collision avoidance, focus in and back, Escape and outside presses, nesting, a modal mode and opening on hover when asked. Without JavaScript the browser opens it.",
       "registryDependencies": [
         "@remixcn/anchor-position",
         "@remixcn/focus-scope",
+        "@remixcn/hover-intent",
         "@remixcn/layer",
         "@remixcn/modal",
         "@remixcn/styles",

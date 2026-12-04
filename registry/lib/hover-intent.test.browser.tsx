@@ -269,6 +269,30 @@ describe('createHoverIntent', () => {
     assert.deepEqual(changes.at(-1), [false, 'focus-out'])
   })
 
+  it('ignores focus without trackFocus: only the pointer opens and keeps the popup open', async (t) => {
+    let { trigger, popup, link, outside } = setup(t)
+    let { changes } = track(t, trigger, { trackFocus: false, popup: () => popup })
+
+    trigger.focus()
+    await wait(20)
+    assert.deepEqual(changes, [])
+
+    enter(trigger, 150, 120)
+    assert.deepEqual(changes, [[true, 'trigger-hover']])
+    link.focus()
+    leave(trigger, 90, 120)
+    await wait(20)
+    assert.deepEqual(changes, [
+      [true, 'trigger-hover'],
+      [false, 'trigger-hover'],
+    ])
+
+    enter(trigger, 150, 120)
+    outside.focus()
+    await wait(20)
+    assert.equal(changes.length, 3, 'focus leaving closes nothing while the pointer stays')
+  })
+
   it('closes on a click when asked, and stays closed until the pointer comes back', async (t) => {
     let { trigger } = setup(t)
     let { changes, state } = track(t, trigger, { closeOnClick: true, delay: 30 })

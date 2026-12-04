@@ -150,8 +150,34 @@ export const PopoverWithForm = clientEntry(import.meta.url, function PopoverWith
   }
 })
 
+/**
+ * Opens when the pointer rests on its trigger for `delay`, stays open while
+ * the pointer moves into it, and closes `closeDelay` after the pointer has
+ * left both. Hover leaves focus where it is; a click or Enter opens it as
+ * usual, and keeps one that hover opened.
+ */
+export const PopoverOpenOnHover = clientEntry(import.meta.url, function PopoverOpenOnHover() {
+  return () => (
+    <Popover>
+      <PopoverTrigger openOnHover delay={200} closeDelay={150} mix={buttonVariants({ variant: 'outline' })}>
+        Acme Labs
+      </PopoverTrigger>
+      <PopoverContent align="start">
+        <PopoverHeader>
+          <PopoverTitle>Acme Labs</PopoverTitle>
+          <PopoverDescription>2 open invoices, 1 overdue. Last paid on 12 November.</PopoverDescription>
+        </PopoverHeader>
+        <a href="#acme-invoices" mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+          View invoices
+        </a>
+      </PopoverContent>
+    </Popover>
+  )
+})
+
 const reasonText: Record<PopoverOpenChangeReason, string> = {
   'trigger-press': 'the trigger',
+  'trigger-hover': 'hovering the trigger',
   'close-press': 'the close button',
   'escape-key': 'Escape',
   'outside-press': 'a press outside',

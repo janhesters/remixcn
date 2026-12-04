@@ -1,8 +1,8 @@
 # Popover
 
-A non-modal dialog beside its trigger, in a native `popover` element in the top layer. A click opens it and moves focus inside; Escape, a press elsewhere, focus leaving it and its trigger, and its close button close it. Escape and the close button return focus to the trigger.
+A non-modal dialog beside its trigger, in a native `popover` element in the top layer. A click opens it and moves focus inside, and with `openOnHover` the pointer resting on its trigger opens it too; Escape, a press elsewhere, focus leaving it and its trigger, and its close button close it. Escape and the close button return focus to the trigger.
 
-- Source: `registry/ui/popover.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts` and `anchor-position.ts`.
+- Source: `registry/ui/popover.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts` and `hover-intent.ts`.
 - Examples: `registry/examples/popover-example.tsx`. Run them with `bun run overlays`.
 - Upstream: shadcn/ui [`popover.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/popover.tsx), its [docs](https://ui.shadcn.com/docs/components/base/popover), [Base UI Popover](https://base-ui.com/react/components/popover.md), and Remix's [`popover.ts`](https://github.com/remix-run/remix/blob/6ab529634e35cac4eff786b048800831d1c5cf99/packages/ui/src/popover.ts).
 
@@ -48,7 +48,15 @@ Groups the parts and holds whether the popover is open. It renders no element.
 
 `PopoverTrigger` is a native `<button type="button">` that opens and closes the popover. It takes every button prop and `mix`. Give it a Button's look with `mix={buttonVariants({ variant: 'outline' })}`.
 
-`popoverTrigger()` makes any element the trigger, such as `<button type="button" mix={[buttonVariants(), popoverTrigger()]}>`. It keeps the element's own `data-slot`.
+`popoverTrigger()` makes any element the trigger, such as `<button type="button" mix={[buttonVariants(), popoverTrigger()]}>`. It keeps the element's own `data-slot`. It takes the same options as an object, such as `popoverTrigger({ openOnHover: true })`.
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `openOnHover` | `boolean` | `false` | Whether the pointer resting on the trigger opens it. Keyboard focus doesn't |
+| `delay` | `number` | `300` | With `openOnHover`, milliseconds the pointer rests on the trigger before it opens |
+| `closeDelay` | `number` | `0` | With `openOnHover`, milliseconds before a popover hover opened closes once the pointer has left it and the trigger |
+
+A popover hover opened stays open while the pointer is on the trigger, the popover or the way between them, and closes once it leaves both, wherever focus is. It leaves focus where it is and isn't modal, even with `modal`. A click, Enter or Space on the trigger keeps it open as if pressed: focus moves inside, a `modal` popover turns modal, and leaving no longer closes it. Touch never hovers, so a tap opens it as a press. A trigger that's disabled, by its own `disabled`, a disabled `<fieldset>` around it, or `aria-disabled="true"`, doesn't open on hover. Hover leaves focus where it is also with an `[autofocus]` element inside, which a press then focuses. Escape and a press elsewhere close it as usual, also after a press made while the hover delay ran, and the pointer resting on the trigger opens it again only once it comes back. A controlled popover that its owner keeps open after a hover close request stays a hover popover, without focus moving or the page waiting.
 
 The trigger renders `aria-haspopup="dialog"`, `aria-controls` with the content's id, `aria-expanded` once the popover runs, and `data-popup-open` while open.
 
@@ -89,11 +97,11 @@ Dispatched on the content before the popover opens or closes, with `open`, the n
 <PopoverContent mix={on(popoverOpenChangeType, (event) => { open = event.open; handle.update() })}>
 ```
 
-`reason` is `'trigger-press'`, `'close-press'`, `'escape-key'`, `'outside-press'`, `'focus-out'`, `'parent-dismissed'` (its parent popover closed) or `'trigger-removed'`.
+`reason` is `'trigger-press'`, `'trigger-hover'` (the pointer arrived on or left a trigger with `openOnHover`), `'close-press'`, `'escape-key'`, `'outside-press'`, `'focus-out'`, `'parent-dismissed'` (its parent popover closed) or `'trigger-removed'`.
 
 ### Also exported
 
-`popoverOpenChangeType`, and the types `PopoverProps`, `PopoverContentProps`, `PopoverOpenChangeReason` and `CollisionAvoidance`.
+`popoverOpenChangeType`, and the types `PopoverProps`, `PopoverTriggerProps`, `PopoverTriggerOptions`, `PopoverContentProps`, `PopoverOpenChangeReason` and `CollisionAvoidance`.
 
 ## Composition
 
@@ -116,7 +124,7 @@ Dispatched on the content before the popover opens or closes, with `open`, the n
 | Root `actionsRef`, `onOpenChangeComplete` | Not ported | No exit animation to wait for: the popover hides at once |
 | Root `handle`, `triggerId`, `defaultTriggerId`, Trigger `payload` | Not ported | One trigger per popover |
 | `PopoverTrigger` on `Popover.Trigger` | `PopoverTrigger` and `popoverTrigger()` | `popoverTrigger()` replaces `render` and `nativeButton` |
-| Trigger `openOnHover`, `delay`, `closeDelay` | Not ported | Use a Hover Card for previews on hover |
+| Trigger `openOnHover`, `delay`, `closeDelay` | Same, with Base UI's defaults: off, 300 ms and 0 ms | The pointer's safe path and timers come from `hover-intent.ts`. A press keeps a popover hover opened, as Base UI's `stickIfOpen`. Hover opening skips the focus manager and the modal backdrop, as Base UI's popup does for `'trigger-hover'` |
 | Trigger `data-popup-open` | Same | `data-pressed` isn't ported |
 | `PopoverContent` on `Portal`, `Positioner` and `Popup` | `PopoverContent`, a native popover | The top layer replaces the portal and its `container` |
 | Positioner `side`, `align`, `sideOffset`, `alignOffset` | Same, with shadcn's defaults | Offsets are numbers; the offset functions aren't ported |
@@ -134,6 +142,7 @@ Dispatched on the content before the popover opens or closes, with `open`, the n
 | Example: Sides | `PopoverSides` | |
 | Example: In Dialog | `PopoverNested`, `PopoverModal` | The dialog example waits for the Dialog port |
 | — | `PopoverControlled` | The open-change event and an outside button |
+| Base UI demo: Open on hover | `PopoverOpenOnHover` | |
 
 ## Accessibility checks
 
@@ -141,6 +150,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 
 - The trigger is a button with `aria-haspopup="dialog"`, `aria-controls` and `aria-expanded`; the content is a dialog named by its title and described by its description, in the server HTML too.
 - Enter and a click open it with focus on the first field; Tab moves through it; Escape closes it with focus back on the trigger; Tab out of it, and Shift+Tab out through the trigger, close it with focus where it went; the close button returns focus.
+- With `openOnHover`, the pointer opens it after the delay without moving focus, the way into it keeps it open, leaving closes it after the close delay, and coming back cancels that; a quick pass, keyboard focus, touch and a disabled trigger open nothing; a press or Enter keeps it open with focus inside, and Escape's close holds after a press made during the delay; an `[autofocus]` element inside doesn't take focus on hover; a trigger in a disabled fieldset opens nothing; it stays non-modal until pressed, also when a controlled owner keeps it open after a close request; a controlled owner hears `'trigger-hover'`.
 - A press outside closes it without pulling focus back; a press in a nested popover keeps the outer one open, and Escape closes the nested one first.
 - `initialFocus={false}` leaves focus on the trigger; `finalFocus` picks where focus goes, or nowhere.
 - A modal popover makes the page inert and stops scrolling until it closes.

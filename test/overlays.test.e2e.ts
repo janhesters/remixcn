@@ -255,6 +255,42 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     assert.equal(await status.innerText(), 'Closed by Escape.')
   })
 
+  it('open a popover under a resting pointer without taking focus, keep it on the way in, and keep it once pressed', async (t) => {
+    let { page } = await open(t)
+    let hover = example(page, 'popover-hover')
+    let content = '[data-example="popover-hover"] [data-slot="popover-content"]'
+    let trigger = hover.getByRole('button', { name: 'Acme Labs' })
+
+    // The heading's click closes the popups open on load, which could cover the trigger.
+    await hover.locator('h3').click()
+    await trigger.hover()
+    await waitOpen(page, content)
+    let from = await box(page, '[data-example="popover-hover"] [data-slot="popover-trigger"]')
+    assert.notEqual(await focused(page), 'View invoices')
+
+    // Down out of the trigger, across the gap, to the link in the popover.
+    let popup = await box(page, content)
+    await page.mouse.move(Math.round((from.left + from.right) / 2), popup.top + 2, { steps: 4 })
+    await page.getByRole('link', { name: 'View invoices' }).hover()
+    assert.equal(await isOpen(page, content), true)
+
+    await page.mouse.move(5, 5)
+    await waitOpen(page, content, false)
+
+    // A click on a popover hover opened keeps it, with focus inside, and leaving no longer closes it.
+    await trigger.hover()
+    await waitOpen(page, content)
+    await trigger.click()
+    await waitFocusIn(page, content)
+    await page.mouse.move(5, 5)
+    await page.waitForTimeout(300)
+    assert.equal(await isOpen(page, content), true)
+
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+    assert.equal(await focused(page), 'Acme Labs')
+  })
+
   it('open a hover card under a resting pointer, keep it while the pointer crosses to its link, and close it after', async (t) => {
     let { page } = await open(t)
     let basic = example(page, 'hover-card-basic')

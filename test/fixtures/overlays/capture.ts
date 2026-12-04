@@ -1,6 +1,6 @@
 // Captures the Popover, Hover Card and Tooltip examples in headless Chromium
 // for UI reviews: the desktop and narrow pages in both themes, a popover form
-// opened from the keyboard, a hover card under the pointer, a tooltip on
+// opened from the keyboard, a popover and a hover card under the pointer, a tooltip on
 // keyboard focus, nested popovers, forced colors, right-to-left text, the
 // popover form at 320px with text at 200%, and a popover the browser opens
 // natively without JavaScript. Run `bun run capture:overlays`.
@@ -62,6 +62,16 @@ const shots: Shot[] = [
     async prepare(page) {
       await page.locator('[data-example="hover-card-basic"] a').first().hover()
       await page.locator('[data-example="hover-card-basic"] [data-slot="hover-card-content"][data-open]').waitFor()
+    },
+  },
+  {
+    name: 'popover-hovered-dark',
+    width: desktop,
+    colorScheme: 'dark',
+    example: 'popover-hover',
+    async prepare(page) {
+      await page.locator('[data-example="popover-hover"] [data-slot="popover-trigger"]').hover()
+      await page.locator('[data-example="popover-hover"] [data-slot="popover-content"][data-open]').waitFor()
     },
   },
   {
