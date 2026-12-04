@@ -8,13 +8,13 @@ Their sources are `registry/ui/checkbox.tsx`, `radio-group.tsx`, `switch.tsx`, `
 
 | Entry | Element | Works without JavaScript |
 | --- | --- | --- |
-| Checkbox | `<input type="checkbox">` | Yes, except the mixed state, and a read-only box stays a stand-in |
+| Checkbox | `<input type="checkbox">` | Yes, except the mixed state and `uncheckedValue`, and a read-only box stays a stand-in |
 | Radio Group | `<div role="radiogroup">` around `<input type="radio">` with one name | Yes, but a read-only group's radios stay stand-ins without arrow keys |
-| Switch | `<input type="checkbox" role="switch">` | Yes, but a read-only switch stays a stand-in |
+| Switch | `<input type="checkbox" role="switch">` | Yes, except `uncheckedValue`, and a read-only switch stays a stand-in |
 | Toggle | `<button type="button" aria-pressed="true|false">` | Renders its state, but changes it only in the browser |
 | Toggle Group | `<div role="group">` around toggle buttons | Renders its state, but changes it and moves focus only in the browser |
 
-Checkboxes, radios and switches are native form controls. Labels, Space, the radio arrow keys, `name`, `value`, `form`, `required`, `disabled`, form submission and form reset all come from the browser. Apart from `readOnly`, their components handle no events, so they need no client entry.
+Checkboxes, radios and switches are native form controls. Labels, Space, the radio arrow keys, `name`, `value`, `form`, `required`, `disabled`, form submission and form reset all come from the browser. Apart from `readOnly` and `uncheckedValue`, their components handle no events, so they need no client entry.
 
 Toggle and Toggle Group handle clicks and keys, so they work once the browser runs them: inside a client entry of your app, as the examples are. They aren't client entries themselves, for two reasons found in `remix@3.0.0`:
 
@@ -26,6 +26,8 @@ Before the browser runs them, every toggle shows its server-rendered pressed sta
 The mixed state of a checkbox needs the browser too. HTML has an `indeterminate` property but no attribute, and ARIA in HTML forbids `aria-checked` on a native checkbox. So the server renders the checked value, and the box looks and is announced as checked or unchecked until the browser sets the property. That matches what the form submits.
 
 Browsers ignore the `readonly` attribute on checkboxes and radios, so `readOnly` is the components' own. In the browser, a read-only Checkbox or Switch cancels the click that a press, its label or Space sends, and a read-only Radio Group cancels those of its radios and moves focus itself on the arrow keys, which would select the radio they reach. The browser then puts the old state back and fires no `change` or `input` event. The control stays focusable, says `aria-readonly="true"` (on the group for a Radio Group, since radios can't) and `data-readonly`, and submits and resets as usual. That needs the browser to run the component, inside a client entry of your app. So the server renders a read-only control as a stand-in: a `<button type="button">` with the control's role, id, `aria-checked`, `aria-readonly="true"`, `data-readonly` and look, which Tab reaches and its label names, but which has no state to change, and beside it, while it's checked and named, a hidden input with its name, its `value`, `defaultValue` or `on`, as the native control would send, and its `form`. In a Radio Group, the selected stand-in holds the Tab stop. When no enabled radio holds the selection, such as when the selected radio is disabled, every enabled stand-in takes Tab, so the group stays reachable. The group finds its radios among its children through host elements and fragments; when it can't see the selected one, such as inside another component, it gives every stand-in Tab too. Once the browser runs the component, the native control replaces the stand-in and takes the focus if the stand-in had it, and the hidden input goes, so the control is the one source of its state. Outside a client entry, a read-only control stays a stand-in: it takes focus, keeps its state and submits its value, but a Radio Group's arrow keys move nothing, and `required` checks nothing, since only the native control takes part in validation.
+
+A native checkbox submits nothing while it's unchecked, so a form action can't tell an unchecked box from a box the form never had. `uncheckedValue` on a Checkbox or Switch opts in to an off value, as Base UI's does: while the named control is unchecked, the form submits that value under its name, and while it's checked, its usual value, so the action gets exactly one entry either way. An empty string counts as a value. Without `uncheckedValue`, nothing changes. The control's state at the moment the form builds its data decides, whether a click, a reset, a controlled update or a script set it: the shared `registry/lib/unchecked-value.ts` helper adds the entry in the form's `formdata` event, which a submission and `new FormData(form)` both fire. The same rules apply as for the checked value: the entry goes to the control's form, also one its `form` attribute names, and a control that is disabled, also through a disabled fieldset, or has no name sends nothing. Other entries under the same name stay, and the off entry comes after the form's other entries. A submission that validation blocks sends nothing. The entry needs the component running in the browser, inside a client entry of your app; before that, an unchecked control sends nothing, as a native one does. A read-only control can't change, so its stand-in's hidden input sends the off value while it's unchecked, also outside a client entry.
 
 ## Composing
 
@@ -72,6 +74,7 @@ Style a part with `mix={css(...)}`, a `class`, or a rule in `@layer app`, as `AG
 | --- | --- | --- | --- |
 | `indeterminate` | `boolean` | not set | Shows the mixed state. Clicking clears it, as on any checkbox. Leave it out to manage the property yourself. |
 | `readOnly` | `boolean` | `false` | Keeps the state as it is while the box stays focusable and the form submits it. `disabled` wins when both are set. See How they run. |
+| `uncheckedValue` | `string` | not set: an unchecked box submits nothing | The value the form submits under `name` while the box is unchecked. An empty string is a value too. Needs the browser to run the component. See How they run. |
 
 Parts: `data-slot="checkbox-root"` (the wrapper), `checkbox` (the input), `checkbox-indicator` and `checkbox-mixed-indicator` (decorative icons).
 
@@ -83,7 +86,7 @@ Parts: `data-slot="checkbox-root"` (the wrapper), `checkbox` (the input), `check
 
 ### Switch
 
-`Switch` takes the props of `<input>` except `type`, `role` and `children`, plus `size: 'sm' | 'default'` (default `'default'`) and `readOnly`, as for Checkbox. Parts: `switch-root`, `switch` (the input, the track) and `switch-thumb`.
+`Switch` takes the props of `<input>` except `type`, `role` and `children`, plus `size: 'sm' | 'default'` (default `'default'`), and `readOnly` and `uncheckedValue`, as for Checkbox. Parts: `switch-root`, `switch` (the input, the track) and `switch-thumb`.
 
 ### Toggle
 
@@ -130,7 +133,7 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 | `indeterminate` | The `indeterminate` prop, set as the input's property in the browser (see How they run) |
 | `onCheckedChange` | The native `change` event |
 | `inputRef` | `mix={ref(...)}` on the input |
-| `uncheckedValue` | Not ported. A native checkbox submits nothing while unchecked; read a missing name as "off" on the server |
+| `uncheckedValue` | The same prop. Base UI renders a hidden input while its state says unchecked; RemixCN adds the entry in the form's `formdata` event from the native box's state, so a reset or a script that sets `checked` can't leave a stale value, and a read-only stand-in's hidden input sends it before the script runs (see How they run). The entry comes after the form's other entries |
 | `readOnly`, with `aria-readonly` and `data-readonly` | The same. The box cancels its clicks in the browser, and the server renders a focusable stand-in beside a hidden input that submits its value (see How they run) |
 | `parent` (Checkbox Group) | Not ported: Checkbox Group isn't a catalog entry. The "Select all" example builds a parent box from `checked` and `indeterminate` |
 | `render`, `nativeButton` | Not needed: the control is the native input |
@@ -163,7 +166,7 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 | `Switch.Thumb` | A decorative thumb beside the input. It moves with `:checked`, and the other way in right-to-left text |
 | `size: 'sm' \| 'default'` | The same, 24 by 14px or 32 by 18.4px |
 | `checked`, `defaultChecked`, `onCheckedChange`, `name`, `value`, `form`, `required`, `disabled`, `id` | As for Checkbox |
-| `uncheckedValue` | Not ported, as for Checkbox |
+| `uncheckedValue` | As for Checkbox |
 | `readOnly` | As for Checkbox |
 | Forced colors | The track keeps a border, highlighted once checked, and the thumb's position shows the state |
 
@@ -202,6 +205,7 @@ The tests check these in Chromium, Firefox and WebKit, through Playwright:
 - axe-core's WCAG 2.2 A and AA rules, before and after hydration.
 - Labels, Space, Enter, the radio arrow keys, the toggle group's arrow keys, Home, End and Tab.
 - Native submission, reset, `required` and `disabled`, and that toggles never submit or add a value.
+- `uncheckedValue`: one off entry while a named box or switch is unchecked and its value while checked, an empty string, disabled, unnamed and fieldset-disabled controls, a form named by `form`, other entries under the same name, reset, controlled updates, read-only controls and their stand-ins, and a submission `required` blocks.
 - Read-only controls: the pointer, labels, Space and the radio arrow keys keep their state and fire no change, Tab and the arrow keys still reach them, controlled values still follow the app, and their values submit, also from outside the form, with and without a script.
 - The focus ring on every control, also in forced colors, and the forced-colors rendering above.
 - Light and dark themes, reduced motion, right-to-left text, and a 320px viewport with text at 200%.

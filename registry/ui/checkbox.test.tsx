@@ -139,4 +139,30 @@ describe('Checkbox on the server', () => {
     assert.ok(!inputTag(html).includes('readonly'), html)
     assert.ok(!html.includes('type="hidden"'), html)
   })
+
+  it('serves an unchecked read-only box with its unchecked value in the hidden input, an empty one too', async () => {
+    let hiddenOf = async (node: RemixNode) => /<input type="hidden"[^>]*>/.exec(await renderToString(node))?.[0]
+
+    let off = await hiddenOf(<Checkbox name="paid" value="yes" form="invoice" uncheckedValue="no" readOnly />)
+    for (let attribute of ['name="paid"', 'value="no"', 'form="invoice"']) {
+      assert.ok(off?.includes(attribute), `${attribute} in ${off}`)
+    }
+    assert.ok(
+      (await hiddenOf(<Checkbox name="paid" uncheckedValue="" readOnly checked={false} />))?.includes('value=""'),
+    )
+    assert.ok(
+      (await hiddenOf(<Checkbox name="paid" value="yes" uncheckedValue="no" readOnly defaultChecked />))?.includes(
+        'value="yes"',
+      ),
+    )
+    assert.equal(await hiddenOf(<Checkbox uncheckedValue="no" readOnly />), undefined)
+    assert.equal(await hiddenOf(<Checkbox name="paid" uncheckedValue="no" readOnly disabled />), undefined)
+  })
+
+  it('renders no unchecked value into the HTML of a box that can change, since its state decides once it runs', async () => {
+    let html = await renderToString(<Checkbox name="paid" uncheckedValue="no" />)
+
+    assert.ok(!html.includes('type="hidden"'), html)
+    assert.ok(!/unchecked/i.test(inputTag(html)), html)
+  })
 })

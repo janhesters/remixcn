@@ -63,13 +63,17 @@ export const page = componentPage({
   forms: () => (
     <P>
       <Code>name</Code>, <Code>value</Code>, <Code>form</Code>, <Code>required</Code>, <Code>disabled</Code>, reset and
-      validation are the browser's own. An unchecked box submits nothing, so read a missing name as "off" on the server.
+      validation are the browser's own. An unchecked box submits nothing, so read a missing name as "off" on the server,
+      or set <Code>uncheckedValue</Code>: the form then submits that value under the box's name while it's unchecked,
+      from its state when the form builds its data. An empty string is a value too, and a disabled or unnamed box still
+      submits nothing.
     </P>
   ),
   withoutJavaScript: () => (
     <P>
-      Everything works before any script runs, apart from the mixed state: HTML has no attribute for it, so the box
-      shows its checked value until the browser sets the property.
+      Everything works before any script runs, apart from the mixed state and <Code>uncheckedValue</Code>. HTML has no
+      attribute for the mixed state, so the box shows its checked value until the browser sets the property, and an
+      unchecked box submits its unchecked value only once the browser runs it, unless it's read-only.
     </P>
   ),
 })

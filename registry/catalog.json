@@ -483,7 +483,8 @@
       "dependsOn": [
         "icons",
         "styles",
-        "theme"
+        "theme",
+        "unchecked-value"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1467,7 +1468,8 @@
       "behavior": "https://base-ui.com/react/components/switch.md",
       "dependsOn": [
         "styles",
-        "theme"
+        "theme",
+        "unchecked-value"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1788,6 +1790,20 @@
         "react"
       ],
       "target": "registry/lib/composite.ts"
+    },
+    {
+      "name": "unchecked-value",
+      "title": "Unchecked value",
+      "kind": "helper",
+      "batch": 3,
+      "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/checkbox/root/CheckboxRoot.tsx",
+      "behavior": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-form-data-set",
+      "dependsOn": [],
+      "upstreamImports": [
+        "react"
+      ],
+      "target": "registry/lib/unchecked-value.ts",
+      "note": "Submits a configured value for an unchecked box or switch, as Base UI's uncheckedValue does with a hidden input. It adds the entry when the form builds its data, so the box's state at that moment decides, also after a reset or a script set checked."
     },
     {
       "name": "layer",
