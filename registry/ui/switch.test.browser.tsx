@@ -22,6 +22,15 @@ async function serverHtml(t: { after(fn: () => void): void }, node: RemixNode) {
   return container
 }
 
+// The server's HTML with the style tags of its head, for tests that measure its layout.
+async function styledServerHtml(t: { after(fn: () => void): void }, node: RemixNode) {
+  let container = document.createElement('div')
+  container.innerHTML = (await renderToString(node)).replace(/<head>([\s\S]*?)<\/head>/, '$1')
+  document.body.append(container)
+  t.after(() => container.remove())
+  return container
+}
+
 async function settle() {
   for (let index = 0; index < 3; index++) {
     await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)))
@@ -490,6 +499,59 @@ describe('Switch in the browser', () => {
 
       assert.equal(container.querySelector('button, input[type="hidden"]'), null)
       assert.deepEqual([...new FormData(form)], [['paid', 'no']])
+    })
+
+    it('keeps a required read-only stand-in from submitting its unchecked value, before and after the switch runs', async (t) => {
+      let node = (
+        <form>
+          <input type="hidden" name="invoice" value="42" />
+          <Switch name="terms" value="accepted" uncheckedValue="declined" required readOnly />
+        </form>
+      )
+      let container = await serverHtml(t, node)
+      let form = container.querySelector('form') as HTMLFormElement
+
+      assert.equal(submitNatively(form), undefined)
+
+      let { act, cleanup } = render(node, { container })
+      t.after(cleanup)
+      await act(() => settle())
+
+      assert.equal(container.querySelectorAll('input[type="checkbox"]').length, 1)
+      assert.equal(submitNatively(form), undefined)
+    })
+
+    it('lays the required field over the stand-in without changing its size', async (t) => {
+      let container = await styledServerHtml(
+        t,
+        <div>
+          <Switch name="terms" uncheckedValue="declined" required readOnly />
+          <Switch name="terms" uncheckedValue="declined" readOnly />
+        </div>,
+      )
+      let [required, plain] = [...container.querySelectorAll('[data-slot="switch-root"]')].map((root) =>
+        root.getBoundingClientRect(),
+      )
+      let field = container.querySelector('[data-slot="switch-read-only-required"]') as HTMLInputElement
+      let standIn = container.querySelector('button[role="switch"]') as HTMLButtonElement
+
+      assert.deepEqual([required!.width, required!.height], [plain!.width, plain!.height])
+      assert.deepEqual(
+        [field.getBoundingClientRect().width, field.getBoundingClientRect().height],
+        [standIn.getBoundingClientRect().width, standIn.getBoundingClientRect().height],
+      )
+      assert.equal(field.validity.valueMissing, true)
+    })
+
+    it('submits a checked required read-only stand-in as usual', async (t) => {
+      let container = await serverHtml(
+        t,
+        <form>
+          <Switch name="terms" value="accepted" uncheckedValue="declined" required readOnly defaultChecked />
+        </form>,
+      )
+
+      assert.deepEqual(submitNatively(container.querySelector('form') as HTMLFormElement), [['terms', 'accepted']])
     })
   })
 })

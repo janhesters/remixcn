@@ -656,4 +656,52 @@ describe('controls', () => {
       if (javaScript) assert.deepEqual(page.errors, [])
     })
   }
+
+  for (let { label, name, role, slot } of [
+    { label: 'Paid', name: 'paid', role: 'checkbox', slot: 'checkbox' },
+    { label: 'Send reminders', name: 'reminders', role: 'switch', slot: 'switch' },
+  ] as const) {
+    it(`blocks a required read-only ${role} with an unchecked value without JavaScript, also after Space, and submits it once it is on`, async (t) => {
+      let controls = await createControls()
+      t.after(() => void controls.close())
+      let server = await createTestServer(controls.fetch)
+      let page = await t.serve(server)
+      let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+      t.after(() => context.close())
+      let staticPage = await context.newPage()
+      let submissions: string[] = []
+      staticPage.on('request', (request) => {
+        let url = new URL(request.url())
+        if (url.pathname === '/submitted') submissions.push(url.search)
+      })
+      await staticPage.goto('/required-read-only')
+
+      let off = staticPage.getByRole('form', { name: `${label}, off` })
+      let control = off.getByRole(role, { name: label })
+      let field = off.locator(`[data-slot="${slot}-read-only-required"]`)
+
+      // The browser's own validation handles the refused submit and moves focus.
+      await off.getByRole('button', { name: 'Save' }).click()
+      await off.locator(`[data-slot="${slot}-read-only-required"]:focus`).waitFor()
+      await staticPage.keyboard.press('Space')
+      assert.equal(await control.getAttribute('aria-checked'), 'false')
+      assert.equal(await field.inputValue(), '')
+
+      // WebKit's message would starve a click of frames (see validation.ts), so the next submits come from keys.
+      await staticPage.keyboard.press('Enter')
+      await off.getByRole('button', { name: 'Save' }).press('Enter')
+      assert.equal(await control.getAttribute('aria-checked'), 'false')
+      assert.equal(new URL(staticPage.url()).pathname, '/required-read-only')
+
+      let on = staticPage.getByRole('form', { name: `${label}, on` })
+      await on.getByRole('button', { name: 'Save' }).press('Enter')
+      await staticPage.getByRole('heading', { name: 'Submitted values' }).waitFor()
+      let submitted = await staticPage
+        .getByRole('list', { name: 'Submitted values' })
+        .getByRole('listitem')
+        .allInnerTexts()
+      assert.deepEqual(submitted, ['invoice=42', `${name}=yes`])
+      assert.deepEqual(submissions, [`?invoice=42&${name}=yes`])
+    })
+  }
 })
