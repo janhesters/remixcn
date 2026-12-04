@@ -23,7 +23,7 @@ function chunkList(png: Uint8Array) {
 
 describe('the text a PNG carries', () => {
   it('records UTF-8 text by keyword before the image data, in chunks a PNG reader accepts', () => {
-    let png = renderPng(markSvg('light'), 32)
+    let png = renderPng(markSvg(), 32)
     let text = { Title: 'Chain of Thought - AI Elements for Remix V3 - RemixCN', Description: 'Right-to-left: مرحبا…' }
     let tagged = withPngText(png, text)
     assert.deepEqual(readPngText(tagged), text)

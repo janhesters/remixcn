@@ -343,9 +343,12 @@ describe('the site build', () => {
       assert.deepEqual(pngSize(icon.format === 'ico' ? bytes.subarray(22) : bytes), [icon.size, icon.size], icon.file)
     }
     let svg = read('favicon.svg')
-    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"[^>]*viewBox="0 0 32 32"/)
-    assert.match(svg, /prefers-color-scheme: dark/)
-    assert.doesNotMatch(svg, /<text|<image/)
+    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"[^>]*viewBox="0 0 256 256"/)
+    assert.match(svg, /fill="#0a0a0a"/)
+    assert.doesNotMatch(svg, /<text|<image|prefers-color-scheme/)
+    let mark = read('remixcn-mark.svg')
+    assert.match(mark, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"[^>]*viewBox="0 0 256 256"/)
+    assert.doesNotMatch(mark, /<text|<image|var\(/)
 
     let manifest = JSON.parse(read('site.webmanifest')) as {
       name: string

@@ -255,6 +255,7 @@ function Layout(handle: Handle<LayoutProps>) {
             current={current}
             navigation={navigation}
             links={headerLinks}
+            brand={{ name: siteName, href: href() }}
             search={searchEntries}
             searchIndex={searchIndexUrl}
             repository={repository}

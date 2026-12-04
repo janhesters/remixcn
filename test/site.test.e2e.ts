@@ -140,6 +140,63 @@ function scheme(page: Page) {
   })
 }
 
+describe("the header's mark (#427)", () => {
+  /** The mark's fill and the header's text color, as the browser paints them. */
+  let colors = (page: Page) =>
+    page.evaluate(() => {
+      let path = document.querySelector('[data-docs-brand-mark] path[fill]')!
+      return { mark: getComputedStyle(path).fill, text: getComputedStyle(document.body).color }
+    })
+
+  for (let width of [1280, 390]) {
+    it(`links home as RemixCN beside a decorative mark in the text's color in both themes at ${width}px`, async (t) => {
+      let { page, problems } = await open(t, button, { width, colorScheme: 'light' })
+      let header = page.locator('[data-docs-header]')
+      let brand = header.getByRole('link', { name: 'RemixCN', exact: true })
+      assert.equal(await brand.getAttribute('href'), href())
+      assert.ok(await brand.isVisible())
+      let mark = brand.locator('svg')
+      assert.equal(await mark.getAttribute('aria-hidden'), 'true')
+      // Regression: Firefox measured 19.99999px when the mark sat at a fractional x; https://github.com/janhesters/remixcn/pull/512
+      let box = await mark.boundingBox()
+      assert.deepEqual(
+        [box!.width, box!.height].map((size) => Math.round(size * 10) / 10),
+        [20, 20],
+      )
+
+      for (let colorScheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme })
+        let { mark: fill, text } = await colors(page)
+        assert.equal(fill, text, `the mark takes the text's color in ${colorScheme}`)
+      }
+
+      await brand.focus()
+      if (width === 1280) {
+        await page.keyboard.press('Tab')
+        assert.ok(await isFocused(header.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home' })))
+      } else {
+        await page.keyboard.press('Shift+Tab')
+        assert.ok(await isFocused(header.getByRole('button', { name: 'Menu' })))
+        await page.keyboard.press('Tab')
+        await page.keyboard.press('Enter')
+        await page.waitForURL((url) => url.pathname === href())
+      }
+      assert.deepEqual(problems, [])
+    })
+  }
+
+  it('serves the one-colour mark as an image of its own', async (t) => {
+    let { page } = await open(t, button)
+    let size = await page.evaluate(async (src) => {
+      let image = new Image()
+      image.src = src
+      await image.decode()
+      return [image.naturalWidth, image.naturalHeight]
+    }, `${href()}remixcn-mark.svg`)
+    assert.deepEqual(size, [256, 256])
+  })
+})
+
 describe('the theme', () => {
   it('follows the device on a first visit, flips with the header button, and keeps the pick across pages and visits', async (t) => {
     let { page } = await open(t, button, { colorScheme: 'dark' })
