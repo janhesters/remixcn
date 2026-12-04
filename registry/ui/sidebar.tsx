@@ -27,9 +27,10 @@ import type { TooltipContentProps } from '#remixcn/ui/tooltip.tsx'
 // A sidebar is a column of navigation beside the page. SidebarProvider holds
 // two states: whether the sidebar is expanded on a wide screen, and whether
 // its sheet is open on a narrow one. Below the 48rem breakpoint the same
-// parts render in a Sheet, a modal native <dialog>. Neither state is saved
-// anywhere: pass `open` and `onOpenChange` to keep it, such as in a cookie of
-// your own.
+// parts render in a Sheet, a modal native <dialog>. As in shadcn, the wide
+// state is remembered for seven days in the `sidebar_state` cookie, which the
+// provider writes when a change takes effect and reads when it starts in the
+// browser. The sheet's state is never saved.
 //
 // The parts run in the browser inside your client entry, like Button. The
 // server renders the wide layout. Until the sidebar runs, and without
@@ -53,6 +54,28 @@ export interface SidebarChangeDetails {
   /** Keeps the current state. */
   cancel(): void
   readonly isCanceled: boolean
+}
+
+/** The cookie that remembers whether the sidebar is expanded on a wide screen, as shadcn's: `true` or `false`, for the whole site. */
+export const sidebarCookieName = 'sidebar_state'
+
+/** How long the cookie lasts, in seconds: seven days, as shadcn's. */
+export const sidebarCookieMaxAge = 60 * 60 * 24 * 7
+
+/**
+ * The wide state a Cookie header or `document.cookie` remembers: `true` for
+ * expanded, `false` for collapsed, or `undefined` when it holds none or
+ * another value. A server that renders each request passes it as the
+ * provider's `defaultOpen`, so the page starts in that state.
+ */
+export function readSidebarCookie(cookies: string | null | undefined): boolean | undefined {
+  for (let pair of (cookies ?? '').split(';')) {
+    let equals = pair.indexOf('=')
+    if (equals === -1 || pair.slice(0, equals).trim() !== sidebarCookieName) continue
+    let value = pair.slice(equals + 1).trim()
+    return value === 'true' ? true : value === 'false' ? false : undefined
+  }
+  return undefined
 }
 
 export interface SidebarChangeRequest {
@@ -130,12 +153,20 @@ function inIconMode(styles: Styles): Styles {
 
 const accent: Styles = { backgroundColor: 'var(--sidebar-accent)', color: 'var(--sidebar-accent-foreground)' }
 const sidebarRing: Styles = { '&:focus-visible': { outlineColor: 'var(--sidebar-ring)' } }
+// While the provider applies the state its cookie restored, its parts take it at once, without moving from the server's.
+const restoring: Styles = { ':where([data-slot="sidebar-wrapper"][data-restoring]) &': { transitionDuration: '0s' } }
 // Movement in the sidebar takes the normal duration, linear as in shadcn, and none for reduced motion.
-const slide = (...properties: string[]): Styles => ({
-  transitionProperty: properties.join(', '),
-  transitionDuration: 'var(--duration-normal)',
-  transitionTimingFunction: 'linear',
-})
+const slide = (...properties: string[]): Styles =>
+  mergeStyles(
+    {
+      transitionProperty: properties.join(', '),
+      transitionDuration: 'var(--duration-normal)',
+      transitionTimingFunction: 'linear',
+    },
+    restoring,
+  )
+/** A part's transitions, which a restored state skips. */
+const move = (...properties: string[]): Styles => mergeStyles(transition(...properties), restoring)
 
 const isEditable = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
@@ -161,7 +192,7 @@ function isShortcut(event: KeyboardEvent, key: string) {
 export interface SidebarProviderProps extends Props<'div'> {
   /** Whether the sidebar is expanded on a wide screen, for a sidebar you control. Render the new value from `onOpenChange`. */
   open?: boolean
-  /** Whether it starts expanded, for a sidebar that keeps its own state (defaults to `true`). */
+  /** Whether it starts expanded, for a sidebar that keeps its own state (defaults to `true`). A `sidebar_state` cookie the browser holds takes its place once the sidebar runs. */
   defaultOpen?: boolean
   /** Called before the sidebar expands or collapses on a wide screen. Call `details.cancel()` to keep it as it is. */
   onOpenChange?: (open: boolean, details: SidebarChangeDetails) => void
@@ -213,8 +244,31 @@ export function SidebarProvider(handle: Handle<SidebarProviderProps, ProviderApi
   let regions = new Set<HTMLElement>()
   let renderedLayout = ''
 
+  // A wide change a controlled caller was asked for. It's saved when the render that answers it shows it, and forgotten after that render.
+  let requestedOpen: boolean | undefined
+  let renderedOpen: boolean | undefined
+  // Whether the provider is applying the state its cookie restored.
+  let restoring = false
+
   let isOpen = () => handle.props.open ?? uncontrolledOpen
   let isOpenMobile = () => handle.props.openMobile ?? uncontrolledOpenMobile
+
+  // A browser that blocks cookies, such as in a sandboxed frame, throws: the state then lasts for the page.
+  function save(open: boolean) {
+    try {
+      if (wrapper) wrapper.ownerDocument.cookie = `${sidebarCookieName}=${open}; path=/; max-age=${sidebarCookieMaxAge}`
+    } catch {
+      return
+    }
+  }
+
+  function saved(doc: Document) {
+    try {
+      return readSidebarCookie(doc.cookie)
+    } catch {
+      return undefined
+    }
+  }
 
   function change(narrowSheet: boolean, open: boolean, request: SidebarChangeRequest = {}) {
     if (open === (narrowSheet ? isOpenMobile() : isOpen()) || handle.signal.aborted) return true
@@ -233,7 +287,10 @@ export function SidebarProvider(handle: Handle<SidebarProviderProps, ProviderApi
     if (canceled) return false
 
     if (narrowSheet && handle.props.openMobile === undefined) uncontrolledOpenMobile = open
-    if (!narrowSheet && handle.props.open === undefined) uncontrolledOpen = open
+    if (!narrowSheet && handle.props.open === undefined) {
+      uncontrolledOpen = open
+      save(open)
+    } else if (!narrowSheet) requestedOpen = open
     void handle.update()
     return true
   }
@@ -351,6 +408,11 @@ export function SidebarProvider(handle: Handle<SidebarProviderProps, ProviderApi
         if (handle.signal.aborted || !wrapper) return
         let { signal } = handle
         running = true
+        let stored = handle.props.open === undefined ? saved(wrapper.ownerDocument) : undefined
+        if (stored !== undefined && stored !== uncontrolledOpen) {
+          uncontrolledOpen = stored
+          restoring = true
+        }
         mobile = watchMobile(
           (next) => {
             if (next === mobile) return
@@ -368,6 +430,28 @@ export function SidebarProvider(handle: Handle<SidebarProviderProps, ProviderApi
       })
     }
 
+    // A controlled caller that renders the state it was asked for has made the change: save it. A caller that
+    // answers with another state, or not at all, declined it, so a later change of `open` saves nothing.
+    let open = isOpen()
+    if (handle.props.open === undefined) requestedOpen = undefined
+    else if (requestedOpen !== undefined) {
+      if (open !== renderedOpen && open === requestedOpen) {
+        handle.queueTask(() => save(open))
+        requestedOpen = undefined
+      } else handle.queueTask(() => (requestedOpen = undefined))
+    }
+    renderedOpen = open
+
+    // The restored state commits while the parts' transitions are off. Reading the layout applies it before they
+    // come back, so nothing moves from the server's state.
+    if (restoring) {
+      handle.queueTask(() => {
+        void wrapper?.offsetWidth
+        restoring = false
+        void handle.update()
+      })
+    }
+
     let layout = `${mobile} ${isOpen()} ${isOpenMobile()}`
     if (running && layout !== renderedLayout) {
       let previous = wrapper?.ownerDocument.activeElement
@@ -378,7 +462,12 @@ export function SidebarProvider(handle: Handle<SidebarProviderProps, ProviderApi
     renderedLayout = layout
 
     return (
-      <div data-slot="sidebar-wrapper" {...props} mix={[wrapperRule, ref((node) => (wrapper = node)), mix]}>
+      <div
+        data-slot="sidebar-wrapper"
+        data-restoring={restoring ? '' : undefined}
+        {...props}
+        mix={[wrapperRule, ref((node) => (wrapper = node)), mix]}
+      >
         {children}
       </div>
     )
@@ -738,7 +827,7 @@ export function SidebarTrigger(handle: Handle<ButtonProps>) {
 // keeps it out of the tab order: the trigger and the shortcut are the
 // keyboard's way.
 const railRule = css(
-  mergeStyles(transition('translate', 'background-color'), {
+  mergeStyles(move('translate', 'background-color'), {
     position: 'absolute',
     insetBlock: 0,
     zIndex: 20,
@@ -962,7 +1051,7 @@ export function SidebarGroupLabel(handle: Handle<Props<'div'>>) {
 
 // A small square button at the end of a row. On a narrow screen it takes
 // presses a little around it, as shadcn does for touch.
-const cornerAction: Styles = mergeStyles(transition('transform', 'background-color', 'color'), iconSize, sidebarRing, {
+const cornerAction: Styles = mergeStyles(move('transform', 'background-color', 'color'), iconSize, sidebarRing, {
   position: 'absolute',
   display: 'flex',
   alignItems: 'center',
@@ -1070,7 +1159,7 @@ const besideEnd =
 // row is a 2rem square that clips its label, which then shows in a tooltip.
 const menuButtonRule = css(
   mergeStyles(
-    transition('width', 'height', 'padding', 'background-color', 'color'),
+    move('width', 'height', 'padding', 'background-color', 'color'),
     noMarker,
     iconSize,
     sidebarRing,

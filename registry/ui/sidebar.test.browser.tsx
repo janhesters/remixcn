@@ -27,6 +27,8 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
+  readSidebarCookie,
+  sidebarCookieName,
 } from './sidebar.tsx'
 import type { SidebarChangeReason, SidebarProps, SidebarProviderProps } from './sidebar.tsx'
 
@@ -34,14 +36,40 @@ import type { SidebarChangeReason, SidebarProps, SidebarProviderProps } from './
 // here. Without the duration tokens nothing transitions.
 const tokens = css({ '--spacing': '0.25rem', '--radius-md': '0.25rem', '--text-sm': '0.875rem' })
 
+// The provider remembers its wide state in a cookie, so each test starts without one.
+const realCookie = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie')!
+const forgetState = () => realCookie.set!.call(document, `${sidebarCookieName}=; path=/; max-age=0`)
+
 function mount(t: TestContext, node: RemixNode) {
+  forgetState()
   let result = render(<div mix={tokens}>{node}</div>)
   t.after(() => {
     result.cleanup()
     for (let layer of getOpenLayers(document)) layer.release()
+    forgetState()
   })
   return result
 }
+
+/** Stands in for the document's cookies: what they hold, each write, or a browser that blocks them. */
+function cookieJar(t: TestContext, { holds = '', blocked = false } = {}) {
+  let writes: string[] = []
+  Object.defineProperty(document, 'cookie', {
+    configurable: true,
+    get() {
+      if (blocked) throw new DOMException('Cookies are blocked', 'SecurityError')
+      return holds
+    },
+    set(value: string) {
+      if (blocked) throw new DOMException('Cookies are blocked', 'SecurityError')
+      writes.push(value)
+    },
+  })
+  t.after(() => void delete (document as { cookie?: string }).cookie)
+  return writes
+}
+
+const saved = (open: boolean) => `sidebar_state=${open}; path=/; max-age=604800`
 
 function wait(ms = 20) {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -702,18 +730,138 @@ describe('Sidebar in the browser', () => {
     assert.ok(!document.documentElement.matches('[inert], :has(> body[inert])'))
   })
 
-  it('saves its state nowhere, leaving persistence to the caller', async (t) => {
-    viewport(t, false)
-    let cookies = document.cookie
-    let stored = localStorage.length + sessionStorage.length
+  it("remembers each wide change in shadcn's cookie for seven days, and never a narrow one or the first render", async (t) => {
+    let screen = viewport(t, false)
+    let writes = cookieJar(t)
     let { container, act } = mount(t, <App />)
     await settle()
+    assert.deepEqual(writes, [])
 
     await act(() => slot(container, 'sidebar-trigger').click())
+    await act(() => slot(container, 'sidebar-rail').click())
     await act(() => press(document.body, ctrlB))
+    assert.deepEqual(writes, [saved(false), saved(true), saved(false)])
 
-    assert.equal(document.cookie, cookies)
-    assert.equal(localStorage.length + sessionStorage.length, stored)
+    screen.set(true)
+    await settle()
+    await act(() => slot(container, 'sidebar-trigger').click())
+    await settle()
+    assert.ok(container.querySelector<HTMLDialogElement>('dialog[data-slot="sidebar"]')?.open, 'no sheet opened')
+    assert.equal(writes.length, 3, 'the sheet saved its state')
+    assert.equal(localStorage.length + sessionStorage.length, 0)
+  })
+
+  it('starts from the state its cookie remembers, and from defaultOpen without a valid one', async (t) => {
+    viewport(t, false)
+    let cases: [string, boolean, string][] = [
+      ['sidebar_state=false', true, 'collapsed'],
+      ['theme=dark; sidebar_state=true', false, 'expanded'],
+      ['sidebar_state=maybe', false, 'collapsed'],
+      ['sidebar_state=', true, 'expanded'],
+      ['other_sidebar_state=false', true, 'expanded'],
+      ['sidebar_state=false=extra', true, 'expanded'],
+    ]
+    for (let [holds, defaultOpen, expected] of cases) {
+      let writes = cookieJar(t, { holds })
+      let { container, cleanup } = render(
+        <div mix={tokens}>
+          <App provider={{ defaultOpen }} />
+        </div>,
+      )
+      t.after(cleanup)
+      await settle()
+      assert.equal(root(container).dataset.state, expected, holds)
+      assert.equal(slot(container, 'sidebar-trigger').getAttribute('aria-expanded'), String(expected === 'expanded'))
+      assert.deepEqual(writes, [], `${holds}: starting wrote the cookie`)
+    }
+  })
+
+  it('reads the cookie from a Cookie header for a server that renders each request', () => {
+    assert.equal(readSidebarCookie('sidebar_state=false'), false)
+    assert.equal(readSidebarCookie('a=1; sidebar_state=true; b=2'), true)
+    assert.equal(readSidebarCookie('sidebar_state=0'), undefined)
+    assert.equal(readSidebarCookie('sidebar_state=false=extra'), undefined)
+    assert.equal(readSidebarCookie(null), undefined)
+  })
+
+  it('keeps toggling for the page when the browser blocks cookies', async (t) => {
+    viewport(t, false)
+    cookieJar(t, { blocked: true })
+    let { container, act } = mount(t, <App provider={{ defaultOpen: false }} />)
+    await settle()
+    assert.equal(root(container).dataset.state, 'collapsed')
+
+    await act(() => slot(container, 'sidebar-trigger').click())
+    assert.equal(root(container).dataset.state, 'expanded')
+    await act(() => press(document.body, ctrlB))
+    assert.equal(root(container).dataset.state, 'collapsed')
+  })
+
+  it('saves no change a caller canceled or ignored, and a controlled one only once the caller renders it', async (t) => {
+    viewport(t, false)
+    let writes = cookieJar(t, { holds: 'sidebar_state=false' })
+    let follow = true
+    let canceled = render(
+      <div mix={tokens}>
+        <App provider={{ onOpenChange: (_open, details) => details.cancel() }} />
+      </div>,
+    )
+    await settle()
+    assert.equal(root(canceled.container).dataset.state, 'collapsed', 'the cookie set the uncontrolled state')
+    await canceled.act(() => slot(canceled.container, 'sidebar-trigger').click())
+    assert.equal(root(canceled.container).dataset.state, 'collapsed')
+    assert.deepEqual(writes, [])
+    canceled.cleanup()
+
+    let pageSets = (_open: boolean) => {}
+    function Controlled(handle: Handle) {
+      let open = true
+      pageSets = (next) => {
+        open = next
+        void handle.update()
+      }
+      return () => (
+        <App
+          provider={{
+            open,
+            onOpenChange: (next) => {
+              if (!follow) return
+              open = next
+              void handle.update()
+            },
+          }}
+        />
+      )
+    }
+    let { container, act, cleanup } = render(
+      <div mix={tokens}>
+        <Controlled />
+      </div>,
+    )
+    t.after(cleanup)
+    await settle()
+    assert.equal(root(container).dataset.state, 'expanded', 'the cookie overrode a controlled state')
+
+    follow = false
+    await act(() => slot(container, 'sidebar-trigger').click())
+    await settle()
+    assert.equal(root(container).dataset.state, 'expanded')
+    assert.deepEqual(writes, [], 'a request the caller ignored was saved')
+    // The page collapses it itself later: the declined request saves nothing then either.
+    await act(() => pageSets(false))
+    await settle()
+    assert.equal(root(container).dataset.state, 'collapsed')
+    assert.deepEqual(writes, [], 'a change the page made itself was saved')
+
+    follow = true
+    await act(() => slot(container, 'sidebar-trigger').click())
+    await settle()
+    assert.equal(root(container).dataset.state, 'expanded')
+    assert.deepEqual(writes, [saved(true)])
+    await act(() => slot(container, 'sidebar-trigger').click())
+    await settle()
+    assert.equal(root(container).dataset.state, 'collapsed')
+    assert.deepEqual(writes, [saved(true), saved(false)])
   })
 
   it('takes its widths from --sidebar-width and --sidebar-width-icon', async (t) => {

@@ -1,6 +1,20 @@
 import * as examples from '../../../../../registry/examples/sidebar-example.tsx'
 import { componentPage } from '../../component-page.tsx'
-import { A, Code, List, P } from '../../ui.tsx'
+import { A, Code, List, P, Snippet } from '../../ui.tsx'
+
+const requestRendered = `import { readSidebarCookie } from '#remixcn/ui/sidebar.tsx'
+
+import { AppLayout } from './public/app-layout.tsx'
+import { Document } from './document.tsx'
+
+router.get('/invoices', (context) => {
+  let defaultOpen = readSidebarCookie(context.request.headers.get('Cookie')) ?? true
+  return context.render(
+    <Document title="Invoices">
+      <AppLayout path="/invoices" defaultOpen={defaultOpen} />
+    </Document>,
+  )
+})`
 
 export const page = componentPage({
   name: 'sidebar',
@@ -23,9 +37,11 @@ import {
   SidebarTrigger,
 } from '#remixcn/ui/sidebar.tsx'
 
-export const AppLayout = clientEntry(import.meta.url, function AppLayout(handle: Handle<{ path: string }>) {
+type AppLayoutProps = { path: string; defaultOpen?: boolean }
+
+export const AppLayout = clientEntry(import.meta.url, function AppLayout(handle: Handle<AppLayoutProps>) {
   return () => (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={handle.props.defaultOpen}>
       <Sidebar collapsible="icon">
         <SidebarContent>
           <SidebarGroup>
@@ -67,6 +83,12 @@ export const AppLayout = clientEntry(import.meta.url, function AppLayout(handle:
         <Code>getSidebarContext(handle)</Code>, in place of <Code>useSidebar()</Code>. This site's own navigation is a
         Sidebar.
       </P>
+      <P>
+        As in shadcn, the provider remembers the wide state for seven days in the <Code>sidebar_state</Code> cookie, and
+        restores it when it starts in the browser. A server that renders each request can start the page in that state:
+        read the cookie with <Code>readSidebarCookie()</Code> and pass it on as <Code>defaultOpen</Code>.
+      </P>
+      <Snippet title="app/router.tsx" code={requestRendered} label="a route that starts the sidebar from its cookie" />
     </>
   ),
   examples: { module: examples, contained: '36rem' },
@@ -101,15 +123,17 @@ export const AppLayout = clientEntry(import.meta.url, function AppLayout(handle:
     <P>
       The links stay reachable. Without scripting the sidebar shows expanded, above the page on a narrow screen, and the
       trigger and rail hide, since nothing could run them. With scripting, a sidebar that would hide its links shows
-      them the same way when its script still hasn't run two seconds later. The server renders the wide layout with the
-      state you pass, since it doesn't know the viewport.
+      them the same way when its script still hasn't run two seconds later, also when the saved state is collapsed. The
+      server renders the wide layout with the state you pass, since it doesn't know the viewport.
     </P>
   ),
   edgeCases: () => (
     <List>
       <li>
-        Nothing is saved: the provider writes no cookie or storage. Pass <Code>open</Code> and <Code>onOpenChange</Code>{' '}
-        and keep the state where you like, such as a cookie your server reads, as the Controlled example says.{' '}
+        The cookie is written once a wide change takes effect: not for a change <Code>onOpenChange</Code> canceled, and
+        for a controlled sidebar only once its <Code>open</Code> renders the state it was asked for. A change the page
+        makes itself and the narrow sheet write nothing. A controlled <Code>open</Code> wins over the cookie, a missing
+        or invalid one keeps <Code>defaultOpen</Code>, and a browser that blocks cookies keeps the state for the page.{' '}
         <Code>onOpenChange</Code> gets a reason, such as <Code>'keyboard-shortcut'</Code>.
       </li>
       <li>
