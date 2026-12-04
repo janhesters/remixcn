@@ -7,6 +7,7 @@ import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
 import {
+  CodeBlockDemo,
   CodeBlockDestructive,
   CodeBlockDiff,
   CodeBlockDiffWrap,
@@ -18,6 +19,8 @@ import {
   CodeBlockHighlightedLines,
   CodeBlockInForm,
   CodeBlockLineNumbers,
+  CodeBlockMaxHeight,
+  CodeBlockMessage,
   CodeBlockPlain,
   CodeBlockRtl,
   CodeBlockShowMore,
@@ -27,6 +30,9 @@ import {
   CodeBlockSmallDestructive,
   CodeBlockStartLine,
   CodeBlockStreaming,
+  CodeBlockTabs,
+  CodeBlockTrace,
+  CodeBlockTypeset,
   CodeBlockUntrusted,
   CodeBlockWithActions,
   CodeBlockWithHeader,
@@ -216,6 +222,9 @@ export function CodeBlockExamples(handle: Handle<{ stylesheets: string[]; script
 
         <Section id="content" title="Content" description="Plain output, wrapping, line numbers and a capped height.">
           <div mix={gridStyles}>
+            <Example title="Demo" description="The lead: line numbers, highlighted lines, wrap, download and copy.">
+              <CodeBlockDemo />
+            </Example>
             <Example title="Plain">
               <CodeBlockPlain />
             </Example>
@@ -248,7 +257,7 @@ export function CodeBlockExamples(handle: Handle<{ stylesheets: string[]; script
             <Example title="Header">
               <CodeBlockWithHeader />
             </Example>
-            <Example title="Actions" description="A wrap toggle, a download and a copy.">
+            <Example title="Actions" description="Terminal output that wraps from the start, a download and a copy.">
               <CodeBlockWithActions />
             </Example>
             <Example title="Floating actions" description="They show on hover, on focus and on touch screens.">
@@ -266,8 +275,8 @@ export function CodeBlockExamples(handle: Handle<{ stylesheets: string[]; script
             <Example title="Show more" wide>
               <CodeBlockShowMore />
             </Example>
-            <Example title="Show more with max height" description="Expanded, it scrolls past 18rem." wide>
-              <CodeBlockShowMore scroll />
+            <Example title="Show more with max height" description="Expanded, it scrolls past 24rem." wide>
+              <CodeBlockMaxHeight />
             </Example>
             <Example
               title="Server only"
@@ -316,6 +325,27 @@ export function CodeBlockExamples(handle: Handle<{ stylesheets: string[]; script
             </Example>
             <Example title="Small combinations">
               <CodeBlockSmallCombinations />
+            </Example>
+          </div>
+        </Section>
+
+        <Section
+          id="composition"
+          title="Composition"
+          description="Blocks inside a trace, tabs, a reply and an article."
+        >
+          <div mix={gridStyles}>
+            <Example title="Trace">
+              <CodeBlockTrace />
+            </Example>
+            <Example title="Tabs">
+              <CodeBlockTabs />
+            </Example>
+            <Example title="Message">
+              <CodeBlockMessage />
+            </Example>
+            <Example title="Typeset">
+              <CodeBlockTypeset />
             </Example>
           </div>
         </Section>

@@ -337,7 +337,7 @@ describe('Code Block examples', () => {
 
   it('toggle wrapping with a pressed button', async (t) => {
     let { page } = await open(t)
-    let block = example(page, 'Actions')
+    let block = example(page, 'Demo')
     let toggle = block.getByRole('button', { name: 'Wrap lines' })
     let pre = block.locator('pre')
 
@@ -383,7 +383,7 @@ describe('Code Block examples', () => {
 
   it('fade wrapped code only at the top and bottom it scrolls past', async (t) => {
     let { page } = await open(t)
-    let block = example(page, 'Actions')
+    let block = example(page, 'Demo')
     let pre = block.locator('pre')
     if (!(await scrollTimelines(page))) {
       await block.getByRole('button', { name: 'Wrap lines' }).click()

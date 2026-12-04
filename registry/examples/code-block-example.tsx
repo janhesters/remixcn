@@ -8,6 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { transition } from '#remixcn/lib/styles.ts'
+import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
 import { Button } from '#remixcn/ui/button.tsx'
 import {
   CodeBlock,
@@ -22,6 +23,18 @@ import {
   splitTokenLines,
 } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockLineVariant, CodeBlockToken } from '#remixcn/ui/code-block.tsx'
+import { Message, MessageContent } from '#remixcn/ui/message.tsx'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from '#remixcn/ui/trace.tsx'
+import { typography } from '#remixcn/components/typography.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
@@ -251,33 +264,26 @@ function download(code: string, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 0)
 }
 
-/**
- * Several actions: a wrap toggle that keeps its own state and says it with
- * aria-pressed, a download, and a copy.
- */
-export const CodeBlockWithActions = clientEntry(import.meta.url, function CodeBlockWithActions(handle: Handle) {
+const lint = `$ bun run lint
+app/routes/invoices.ts
+  18:22  error  'invoices' is possibly 'undefined'. Add a guard before calling filter  typescript(no-unsafe-call)
+  42:7   warning  'overdue' is assigned a value but never used  eslint(no-unused-vars)
+
+2 problems (1 error, 1 warning)`
+
+/** The lead: a file with line numbers and highlighted lines, and a wrap toggle, a download and a copy. */
+export const CodeBlockDemo = clientEntry(import.meta.url, function CodeBlockDemo(handle: Handle) {
   let wrap = false
 
   return () => (
     <CodeBlock>
       <CodeBlockHeader>
-        <CodeBlockTitle>app/routes/invoices.ts</CodeBlockTitle>
+        <CodeBlockTitle>
+          <FileCodeIcon />
+          app/routes/invoices.ts
+        </CodeBlockTitle>
         <CodeBlockActions>
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            aria-label="Wrap lines"
-            aria-pressed={wrap ? 'true' : 'false'}
-            mix={[
-              pressedStyles,
-              on('click', () => {
-                wrap = !wrap
-                void handle.update()
-              }),
-            ]}
-          >
-            <WrapTextIcon />
-          </Button>
+          <WrapButton wrap={wrap} onToggle={() => ((wrap = !wrap), void handle.update())} />
           <Button
             variant="ghost"
             size="icon-xs"
@@ -290,8 +296,59 @@ export const CodeBlockWithActions = clientEntry(import.meta.url, function CodeBl
         </CodeBlockActions>
       </CodeBlockHeader>
       <CodeBlockContent wrap={wrap} lineNumbers>
-        {source}
+        {splitCodeLines(source).map((line, index) => (
+          <CodeBlockLine key={index} variant={index >= 4 && index <= 8 ? 'highlighted' : 'default'}>
+            {line}
+          </CodeBlockLine>
+        ))}
       </CodeBlockContent>
+    </CodeBlock>
+  )
+})
+
+/** A wrap toggle that says its state with aria-pressed. */
+function WrapButton(handle: Handle<{ wrap: boolean; onToggle: () => void }>) {
+  return () => (
+    <Button
+      variant="ghost"
+      size="icon-xs"
+      aria-label="Wrap lines"
+      aria-pressed={handle.props.wrap ? 'true' : 'false'}
+      mix={[pressedStyles, on('click', () => handle.props.onToggle())]}
+    >
+      <WrapTextIcon />
+    </Button>
+  )
+}
+
+/**
+ * Several actions: a wrap toggle that keeps its own state and says it with
+ * aria-pressed, a download, and a copy.
+ */
+export const CodeBlockWithActions = clientEntry(import.meta.url, function CodeBlockWithActions(handle: Handle) {
+  let wrap = true
+
+  return () => (
+    <CodeBlock>
+      <CodeBlockHeader>
+        <CodeBlockTitle>
+          <TerminalIcon />
+          Terminal
+        </CodeBlockTitle>
+        <CodeBlockActions>
+          <WrapButton wrap={wrap} onToggle={() => ((wrap = !wrap), void handle.update())} />
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label="Download"
+            mix={on('click', () => download(lint, 'lint.log'))}
+          >
+            <DownloadIcon />
+          </Button>
+          <CodeBlockCopyButton value={lint} />
+        </CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockContent wrap={wrap}>{lint}</CodeBlockContent>
     </CodeBlock>
   )
 })
@@ -370,8 +427,6 @@ export const CodeBlockHeight = clientEntry(import.meta.url, function CodeBlockHe
   )
 })
 
-const collapsedStyles = css({ maxHeight: '10rem', overflowY: 'hidden' })
-const expandedStyles = css({ maxHeight: '18rem' })
 const centerStyles = css({ justifyContent: 'center' })
 // The chevron turns while the content is expanded; reduced motion skips the turn's animation.
 const chevronStyles = css({
@@ -380,13 +435,15 @@ const chevronStyles = css({
 })
 
 /**
- * Show more: the footer's button caps the content while it is collapsed and
- * points aria-controls at it. With scroll, the expanded content keeps a
- * larger cap and scrolls, so a long file doesn't take over the page.
+ * Show more: the footer's button caps the content at 16rem while it is
+ * collapsed, points aria-controls at it, and shows all of it once expanded.
+ * With scroll, the expanded content keeps a 24rem cap and scrolls instead.
  */
 export const CodeBlockShowMore = clientEntry(
   import.meta.url,
   function CodeBlockShowMore(handle: Handle<{ scroll?: boolean }>) {
+    let collapsedStyles = css({ maxHeight: '16rem', overflowY: 'hidden' })
+    let expandedStyles = css({ maxHeight: '24rem' })
     let expanded = false
 
     return () => {
@@ -432,6 +489,54 @@ export const CodeBlockShowMore = clientEntry(
   },
 )
 
+/**
+ * Show more with a cap: collapsed, the content stops at 16rem; expanded, it
+ * keeps a larger cap of 24rem and scrolls, so a long file doesn't take over
+ * the page.
+ */
+export const CodeBlockMaxHeight = clientEntry(import.meta.url, function CodeBlockMaxHeight(handle: Handle) {
+  let collapsedStyles = css({ maxHeight: '16rem', overflowY: 'hidden' })
+  let expandedStyles = css({ maxHeight: '24rem' })
+  let expanded = false
+
+  return () => {
+    let content = `${handle.id}-content`
+    let code = `${source}\n\n${middle}`
+
+    return (
+      <CodeBlock>
+        <CodeBlockHeader>
+          <CodeBlockTitle>app/routes/invoices.ts</CodeBlockTitle>
+          <CodeBlockActions>
+            <CodeBlockCopyButton value={code} />
+          </CodeBlockActions>
+        </CodeBlockHeader>
+        <CodeBlockContent id={content} lineNumbers mix={expanded ? expandedStyles : collapsedStyles}>
+          {code}
+        </CodeBlockContent>
+        <CodeBlockFooter mix={centerStyles}>
+          <Button
+            variant="ghost"
+            size="xs"
+            aria-expanded={expanded ? 'true' : 'false'}
+            aria-controls={content}
+            mix={[
+              chevronStyles,
+              on('click', () => {
+                expanded = !expanded
+                void handle.update()
+              }),
+            ]}
+          >
+            <ChevronDownIcon data-icon="inline-start" />
+            {expanded ? 'Show less' : 'Show more'}
+          </Button>
+        </CodeBlockFooter>
+      </CodeBlock>
+    )
+  }
+})
+
 /** Tokens from your own highlighter, split into lines with splitTokenLines(). */
 export function CodeBlockHighlighted() {
   return () => (
@@ -448,6 +553,558 @@ export function CodeBlockHighlighted() {
   )
 }
 
+/**
+ * Each language's tokens from your highlighter, one file per block. A
+ * language it doesn't know comes back as one plain token.
+ */
+export function CodeBlockLanguages() {
+  // Colors from your highlighter, such as GitHub's light and dark themes.
+  let color = {
+    keyword: 'light-dark(#a40e26, #ff7b72)',
+    name: 'light-dark(#8250df, #d2a8ff)',
+    string: 'light-dark(#0a3069, #a5d6ff)',
+    number: 'light-dark(#0550ae, #79c0ff)',
+  }
+  let samples: Array<{ title: string; tokens: CodeBlockToken[] }> = [
+    {
+      title: 'app/styles.css',
+      tokens: [
+        { text: '@import ', color: color.keyword },
+        { text: '"./theme.css"', color: color.string },
+        { text: ';\n\n' },
+        { text: ':root', color: color.name },
+        { text: ' {\n  ' },
+        { text: '--radius', color: color.name },
+        { text: ': ' },
+        { text: '0.625rem', color: color.number },
+        { text: ';\n}' },
+      ],
+    },
+    {
+      title: 'scripts/greet.py',
+      tokens: [
+        { text: 'def ', color: color.keyword },
+        { text: 'greet', color: color.name },
+        { text: '(name: ' },
+        { text: 'str', color: color.number },
+        { text: ') -> ' },
+        { text: 'str', color: color.number },
+        { text: ':\n    ' },
+        { text: 'return ', color: color.keyword },
+        { text: 'f"Hello, {name}!"', color: color.string },
+      ],
+    },
+    {
+      title: 'notes.txt',
+      tokens: [{ text: "A language your highlighter doesn't know renders as plain text." }],
+    },
+  ]
+  let stack = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'calc(var(--spacing) * 4)' })
+
+  return () => (
+    <div mix={stack}>
+      {samples.map((sample) => (
+        <CodeBlock key={sample.title}>
+          <CodeBlockHeader>
+            <CodeBlockTitle>{sample.title}</CodeBlockTitle>
+          </CodeBlockHeader>
+          <CodeBlockContent>
+            {splitTokenLines(sample.tokens).map((line, index) => (
+              <CodeBlockLine key={index} tokens={line} />
+            ))}
+          </CodeBlockContent>
+        </CodeBlock>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * Terminal output with its colors: ansiTokens() reads each line's color
+ * escape codes into tokens, and dim text takes the muted color. Colors don't
+ * carry from one line to the next. The copy button copies the text without
+ * the codes.
+ */
+export const CodeBlockTerminalOutput = clientEntry(import.meta.url, function CodeBlockTerminalOutput() {
+  let escape = '\u001b['
+  let output = [
+    '$ bun test',
+    `${escape}32m✓${escape}39m app/invoices/format.test.ts ${escape}2m(4 tests)${escape}22m`,
+    `${escape}32m✓${escape}39m app/invoices/parse.test.ts ${escape}2m(7 tests)${escape}22m`,
+    `${escape}31m✗${escape}39m app/invoices/total.test.ts ${escape}2m(3 tests | 1 failed)${escape}22m`,
+    '',
+    `${escape}31mAssertionError: expected 1200 to be 1250${escape}39m`,
+    '',
+    `Tests  ${escape}31m1 failed${escape}39m | ${escape}32m13 passed${escape}39m (14)`,
+  ].join('\n')
+  let colors: Record<string, string> = {
+    '31': 'light-dark(#a40e26, #ff7b72)',
+    '32': 'light-dark(#116329, #56d364)',
+  }
+
+  function ansiTokens(line: string): CodeBlockToken[] {
+    let [first = '', ...rest] = line.split(escape)
+    let tokens: CodeBlockToken[] = []
+    let foreground: string | undefined
+    let dim = false
+    let push = (text: string) => {
+      if (text) tokens.push({ text, color: foreground ?? (dim ? 'var(--muted-foreground)' : undefined) })
+    }
+
+    push(first)
+    for (let part of rest) {
+      let end = part.indexOf('m')
+      for (let code of part.slice(0, end).split(';')) {
+        if (code === '' || code === '0') [foreground, dim] = [undefined, false]
+        else if (code === '2') dim = true
+        else if (code === '22') dim = false
+        else if (code === '39') foreground = undefined
+        else if (code in colors) foreground = colors[code]
+      }
+      push(part.slice(end + 1))
+    }
+
+    return tokens
+  }
+
+  let lines = splitCodeLines(output).map(ansiTokens)
+  let text = lines.map((line) => line.map((piece) => piece.text).join('')).join('\n')
+
+  return () => (
+    <CodeBlock>
+      <CodeBlockHeader>
+        <CodeBlockTitle>
+          <TerminalIcon />
+          Terminal
+        </CodeBlockTitle>
+        <CodeBlockActions>
+          <CodeBlockCopyButton value={text} />
+        </CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockContent wrap>
+        {lines.map((line, index) => (
+          <CodeBlockLine key={index} tokens={line} />
+        ))}
+      </CodeBlockContent>
+    </CodeBlock>
+  )
+})
+
+/**
+ * A reply in Markdown whose fenced code becomes a Code Block, with its
+ * language as the title and your highlighter's tokens. markdownParts() splits
+ * paragraphs and fences, also while the reply streams: a fence without its
+ * closing marker yet is incomplete, so the copy button waits for it. It
+ * starts complete; Replay streams it again.
+ */
+export const CodeBlockMarkdown = clientEntry(
+  import.meta.url,
+  function CodeBlockMarkdown(handle: Handle<{ step?: number; interval?: number }>) {
+    let color = {
+      keyword: 'light-dark(#a40e26, #ff7b72)',
+      name: 'light-dark(#8250df, #d2a8ff)',
+      number: 'light-dark(#0550ae, #79c0ff)',
+    }
+    // What your highlighter returns for the fenced code, once it's complete.
+    let highlighted: CodeBlockToken[] = [
+      { text: 'export function ', color: color.keyword },
+      { text: 'debounce', color: color.name },
+      { text: '(run: () => ' },
+      { text: 'void', color: color.keyword },
+      { text: ', delay = ' },
+      { text: '300', color: color.number },
+      { text: ') {\n  ' },
+      { text: 'let ', color: color.keyword },
+      { text: 'timeout: ' },
+      { text: 'ReturnType', color: color.name },
+      { text: '<' },
+      { text: 'typeof ', color: color.keyword },
+      { text: 'setTimeout> | ' },
+      { text: 'undefined', color: color.keyword },
+      { text: '\n\n  ' },
+      { text: 'return ', color: color.keyword },
+      { text: '() => {\n    ' },
+      { text: 'clearTimeout', color: color.name },
+      { text: '(timeout)\n    timeout = ' },
+      { text: 'setTimeout', color: color.name },
+      { text: '(run, delay)\n  }\n}' },
+    ]
+    let fence = '```'
+    let reply = [
+      'Wrap the search in a `debounce` function. It runs once the input stops changing for `delay` milliseconds.',
+      '',
+      `${fence}ts`,
+      highlighted.map((piece) => piece.text).join(''),
+      fence,
+      '',
+      "Call the debounced search from the input's `input` event, so the app searches once the reader pauses.",
+    ].join('\n')
+
+    type Part =
+      { kind: 'paragraph'; text: string } | { kind: 'code'; language: string; code: string; complete: boolean }
+
+    // Paragraphs and fenced code. A marker that's still arriving shows nothing.
+    function markdownParts(markdown: string): Part[] {
+      let pieces = markdown.replace(/(?<!`)`{1,2}$/, '').split(fence)
+
+      return pieces.flatMap((piece, index): Part[] => {
+        if (index % 2 === 0) {
+          return piece
+            .split(/\n{2,}/)
+            .map((text) => text.trim())
+            .filter(Boolean)
+            .map((text) => ({ kind: 'paragraph', text }))
+        }
+        let newline = piece.indexOf('\n')
+        return [
+          {
+            kind: 'code',
+            language: newline === -1 ? piece : piece.slice(0, newline),
+            code: newline === -1 ? '' : piece.slice(newline + 1).replace(/\n$/, ''),
+            complete: index < pieces.length - 1,
+          },
+        ]
+      })
+    }
+
+    // The highlighted tokens of the code that has arrived so far.
+    function tokensUpTo(length: number) {
+      let rest = length
+      return highlighted.flatMap((piece) => {
+        let text = piece.text.slice(0, Math.max(rest, 0))
+        rest -= piece.text.length
+        return text ? [{ ...piece, text }] : []
+      })
+    }
+
+    let inlineCode = css({
+      paddingInline: 'calc(var(--spacing) * 1)',
+      paddingBlock: 'calc(var(--spacing) * 0.5)',
+      borderRadius: 'var(--radius-sm)',
+      backgroundColor: 'var(--muted)',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '0.9em',
+    })
+
+    // Inline code between backticks.
+    function inline(text: string) {
+      return text.split('`').map((piece, index) =>
+        index % 2 === 1 ? (
+          <code key={index} mix={inlineCode}>
+            {piece}
+          </code>
+        ) : (
+          piece
+        ),
+      )
+    }
+
+    let layout = css({
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'calc(var(--spacing) * 4)',
+      width: '100%',
+      minHeight: '28rem',
+      paddingBlock: 'calc(var(--spacing) * 6)',
+      fontSize: 'var(--text-sm)',
+      lineHeight: 'var(--text-sm--line-height)',
+      '& p': { margin: 0 },
+    })
+    let answer = css({ gap: 'calc(var(--spacing) * 3)' })
+    let replayRow = css({ display: 'flex', marginBlockStart: 'auto' })
+    let position = reply.length
+    let timer: ReturnType<typeof setInterval> | undefined
+
+    function stop() {
+      clearInterval(timer)
+      timer = undefined
+    }
+
+    handle.signal.addEventListener('abort', stop)
+
+    function replay() {
+      stop()
+      position = 0
+      void handle.update()
+      timer = setInterval(() => {
+        position = Math.min(reply.length, position + (handle.props.step ?? 4))
+        if (position === reply.length) stop()
+        void handle.update()
+      }, handle.props.interval ?? 30)
+    }
+
+    return () => {
+      let done = position === reply.length
+
+      return (
+        <div mix={layout}>
+          <Message align="end">
+            <MessageContent>
+              <Bubble align="end" variant="muted">
+                <BubbleContent>How do I debounce a search input?</BubbleContent>
+              </Bubble>
+            </MessageContent>
+          </Message>
+          <Message>
+            <MessageContent mix={answer}>
+              {markdownParts(reply.slice(0, position)).map((part, index) =>
+                part.kind === 'paragraph' ? (
+                  <p key={index}>{inline(part.text)}</p>
+                ) : (
+                  <CodeBlock key={index}>
+                    <CodeBlockHeader>
+                      <CodeBlockTitle>{part.language || 'text'}</CodeBlockTitle>
+                      <CodeBlockActions>
+                        <CodeBlockCopyButton value={part.code} disabled={!part.complete} />
+                      </CodeBlockActions>
+                    </CodeBlockHeader>
+                    <CodeBlockContent aria-busy={part.complete ? undefined : 'true'}>
+                      {splitTokenLines(tokensUpTo(part.code.length)).map((line, lineIndex) => (
+                        <CodeBlockLine key={lineIndex} tokens={line} />
+                      ))}
+                    </CodeBlockContent>
+                  </CodeBlock>
+                ),
+              )}
+            </MessageContent>
+          </Message>
+          <div mix={replayRow}>
+            <Button variant="outline" size="sm" disabled={!done} mix={on('click', replay)}>
+              <ReplayIcon data-icon="inline-start" />
+              Replay
+            </Button>
+          </div>
+        </div>
+      )
+    }
+  },
+)
+
+const added = `$ bun add remix@3.0.0
+bun add v1.4.2
+installed remix@3.0.0
+1 package installed [1.20s]`
+
+/** The default and the small size, `size="sm"`, one above the other. */
+export const CodeBlockSmall = clientEntry(import.meta.url, function CodeBlockSmall() {
+  return () => (
+    <div mix={stackStyles}>
+      {(['default', 'sm'] as const).map((size) => (
+        <CodeBlock key={size} size={size}>
+          <CodeBlockHeader>
+            <CodeBlockTitle>
+              <TerminalIcon />
+              Terminal
+            </CodeBlockTitle>
+            <CodeBlockActions>
+              <CodeBlockCopyButton value={added} />
+            </CodeBlockActions>
+          </CodeBlockHeader>
+          <CodeBlockContent wrap>{added}</CodeBlockContent>
+        </CodeBlock>
+      ))}
+    </div>
+  )
+})
+
+const traceOutput = `$ node --version
+v24.18.0`
+const traceError = `$ bun run dev
+Error: listen EADDRINUSE: address already in use :::3000
+    at Server.setupListenHandle [as _listen2] (node:net:1908:16)`
+const traceOutputStyles = css({ maxHeight: '16rem' })
+
+/** Small blocks inside a trace: a command's output, and a failed one's error. */
+export const CodeBlockTrace = clientEntry(import.meta.url, function CodeBlockTrace() {
+  return () => (
+    <Trace>
+      <TraceCollapsible defaultOpen>
+        <TraceCollapsibleTrigger>
+          <TraceLine>
+            <TraceIcon>
+              <TerminalIcon />
+            </TraceIcon>
+            <TraceTitle>Ran node --version</TraceTitle>
+          </TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent>
+          <CodeBlock size="sm">
+            <CodeBlockContent wrap mix={traceOutputStyles}>
+              {traceOutput}
+            </CodeBlockContent>
+          </CodeBlock>
+        </TraceCollapsibleContent>
+      </TraceCollapsible>
+      <TraceCollapsible defaultOpen>
+        <TraceCollapsibleTrigger>
+          <TraceLine status="error">
+            <TraceIcon>
+              <TerminalIcon />
+            </TraceIcon>
+            <TraceTitle>Failed to run bun run dev</TraceTitle>
+          </TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent>
+          <CodeBlock size="sm" variant="destructive">
+            <CodeBlockContent wrap mix={traceOutputStyles}>
+              {traceError}
+            </CodeBlockContent>
+          </CodeBlock>
+        </TraceCollapsibleContent>
+      </TraceCollapsible>
+    </Trace>
+  )
+})
+
+const files = [
+  { id: 'route', title: 'app/routes/invoices.ts', code: source },
+  {
+    id: 'page',
+    title: 'app/invoices/page.tsx',
+    code: `export function InvoicesPage() {
+  return () => <InvoiceList invoices={invoices} />
+}`,
+  },
+  { id: 'env', title: '.env.local', code: 'BILLING_API_KEY=your-api-key' },
+]
+
+/** One file per tab, each in its own block with a copy button. */
+export const CodeBlockTabs = clientEntry(import.meta.url, function CodeBlockTabs() {
+  return () => (
+    <Tabs defaultValue="route">
+      <TabsList aria-label="Files">
+        {files.map((file) => (
+          <TabsTrigger key={file.id} value={file.id}>
+            {file.title.split('/').at(-1)}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      {files.map((file) => (
+        <TabsContent key={file.id} value={file.id}>
+          <CodeBlock>
+            <CodeBlockHeader>
+              <CodeBlockTitle>{file.title}</CodeBlockTitle>
+              <CodeBlockActions>
+                <CodeBlockCopyButton value={file.code} />
+              </CodeBlockActions>
+            </CodeBlockHeader>
+            <CodeBlockContent lineNumbers>{file.code}</CodeBlockContent>
+          </CodeBlock>
+        </TabsContent>
+      ))}
+    </Tabs>
+  )
+})
+
+const handler = `export async function action({ request }: { request: Request }) {
+  let invoice = await createInvoice(await request.formData())
+  return Response.json(invoice, { status: 201 })
+}`
+const conversationStyles = css({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: space(4),
+  width: '100%',
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+  '& p': { margin: 0 },
+})
+const answerStyles = css({ gap: space(3) })
+
+/** A block inside an assistant's reply, between its paragraphs. */
+export const CodeBlockMessage = clientEntry(import.meta.url, function CodeBlockMessage() {
+  return () => (
+    <div mix={conversationStyles}>
+      <Message align="end">
+        <MessageContent>
+          <Bubble align="end" variant="muted">
+            <BubbleContent>How do I create an invoice from a form?</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+      <Message>
+        <MessageContent mix={answerStyles}>
+          <p>Add an action to the route that reads the form:</p>
+          <CodeBlock>
+            <CodeBlockHeader>
+              <CodeBlockTitle>app/routes/invoices.ts</CodeBlockTitle>
+              <CodeBlockActions>
+                <CodeBlockCopyButton value={handler} />
+              </CodeBlockActions>
+            </CodeBlockHeader>
+            <CodeBlockContent>{handler}</CodeBlockContent>
+          </CodeBlock>
+          <p>The form posts to it, also before any script runs.</p>
+        </MessageContent>
+      </Message>
+    </div>
+  )
+})
+
+const articleStyles = css({ width: '100%', '& > [data-slot="code-block"]': { marginBlock: space(6) } })
+
+/** A block in an article, between the Typography recipe's heading and paragraphs. */
+export const CodeBlockTypeset = clientEntry(import.meta.url, function CodeBlockTypeset() {
+  return () => (
+    <article mix={articleStyles}>
+      <h3 mix={typography.h3}>Create an invoice</h3>
+      <p mix={typography.p}>
+        Add an <code mix={typography.inlineCode}>action</code> to the route that reads the form and saves it.
+      </p>
+      <CodeBlock>
+        <CodeBlockHeader>
+          <CodeBlockTitle>
+            <FileCodeIcon />
+            app/routes/invoices.ts
+          </CodeBlockTitle>
+          <CodeBlockActions>
+            <CodeBlockCopyButton value={handler} />
+          </CodeBlockActions>
+        </CodeBlockHeader>
+        <CodeBlockContent lineNumbers>{handler}</CodeBlockContent>
+      </CodeBlock>
+      <p mix={typography.p}>The form posts to it natively, so the invoice is saved before the page's script runs.</p>
+    </article>
+  )
+})
+
+export function CodeBlockStartLine() {
+  return () => (
+    <CodeBlock>
+      <CodeBlockHeader>
+        <CodeBlockTitle>app/invoices/reminders.ts</CodeBlockTitle>
+      </CodeBlockHeader>
+      <CodeBlockContent lineNumbers startLine={995}>
+        {middle}
+      </CodeBlockContent>
+    </CodeBlock>
+  )
+}
+
+/** In right-to-left text the header and its actions mirror, and the code still reads left to right. */
+export const CodeBlockRtl = clientEntry(import.meta.url, function CodeBlockRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={stackStyles}>
+      <p>أنشئ ملف المسار وأعد قائمة الفواتير.</p>
+      <CodeBlock>
+        <CodeBlockHeader>
+          <CodeBlockTitle>app/routes/invoices.ts</CodeBlockTitle>
+          <CodeBlockActions>
+            <CodeBlockCopyButton value={source} aria-label="نسخ" copiedLabel="تم النسخ" failedLabel="تعذّر النسخ" />
+          </CodeBlockActions>
+        </CodeBlockHeader>
+        <CodeBlockContent lineNumbers>{source}</CodeBlockContent>
+      </CodeBlock>
+      <CodeBlock size="sm">
+        <CodeBlockActions>
+          <CodeBlockCopyButton value={install} aria-label="نسخ" copiedLabel="تم النسخ" failedLabel="تعذّر النسخ" />
+        </CodeBlockActions>
+        <CodeBlockContent>{install}</CodeBlockContent>
+      </CodeBlock>
+    </div>
+  )
+})
+
 export function CodeBlockEmpty() {
   return () => (
     <CodeBlock>
@@ -455,23 +1112,6 @@ export function CodeBlockEmpty() {
     </CodeBlock>
   )
 }
-
-export const CodeBlockSmall = clientEntry(import.meta.url, function CodeBlockSmall() {
-  return () => (
-    <CodeBlock size="sm">
-      <CodeBlockHeader>
-        <CodeBlockTitle>
-          <TerminalIcon />
-          bun add remix@3.0.0
-        </CodeBlockTitle>
-        <CodeBlockActions>
-          <CodeBlockCopyButton value={install} />
-        </CodeBlockActions>
-      </CodeBlockHeader>
-      <CodeBlockContent wrap>{install}</CodeBlockContent>
-    </CodeBlock>
-  )
-})
 
 export function CodeBlockSmallDestructive() {
   return () => (
@@ -488,19 +1128,6 @@ export function CodeBlockWrapLineNumbers() {
         <CodeBlockTitle>app/invoices/reminders.ts</CodeBlockTitle>
       </CodeBlockHeader>
       <CodeBlockContent wrap lineNumbers>
-        {middle}
-      </CodeBlockContent>
-    </CodeBlock>
-  )
-}
-
-export function CodeBlockStartLine() {
-  return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>app/invoices/reminders.ts</CodeBlockTitle>
-      </CodeBlockHeader>
-      <CodeBlockContent lineNumbers startLine={995}>
         {middle}
       </CodeBlockContent>
     </CodeBlock>
@@ -740,27 +1367,3 @@ export const CodeBlockInForm = clientEntry(
     }
   },
 )
-
-/** In right-to-left text the header and its actions mirror, and the code still reads left to right. */
-export const CodeBlockRtl = clientEntry(import.meta.url, function CodeBlockRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={stackStyles}>
-      <p>أنشئ ملف المسار وأعد قائمة الفواتير.</p>
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>app/routes/invoices.ts</CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value={source} aria-label="نسخ" copiedLabel="تم النسخ" failedLabel="تعذّر النسخ" />
-          </CodeBlockActions>
-        </CodeBlockHeader>
-        <CodeBlockContent lineNumbers>{source}</CodeBlockContent>
-      </CodeBlock>
-      <CodeBlock size="sm">
-        <CodeBlockActions>
-          <CodeBlockCopyButton value={install} aria-label="نسخ" copiedLabel="تم النسخ" failedLabel="تعذّر النسخ" />
-        </CodeBlockActions>
-        <CodeBlockContent>{install}</CodeBlockContent>
-      </CodeBlock>
-    </div>
-  )
-})
