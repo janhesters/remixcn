@@ -1,24 +1,46 @@
+import type { BrowserContext } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio, parseColor } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createSliderExamples } from './fixtures/slider/server.tsx'
+import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#524).
+const it = probe('slider')
 
 // Pages open with reduced motion, so the thumb's halo takes 0s and every read
 // sees the final style.
 async function open(t: TestContext, { javaScriptEnabled = true } = {}) {
-  let examples = await createSliderExamples()
+  phase(t, 'open: start')
+  // First, so their teardown keeps a failed test's traces before the pages close.
+  let trace = traceOnFailure(t)
+  let plainTrace = javaScriptEnabled ? undefined : traceOnFailure(t, { label: 'plain' })
+  let examples = await step(t, 'create the slider examples', createSliderExamples)
   t.after(() => void examples.close())
 
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+  // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
+  // and server. So the no-JavaScript context closes first: on Node 24.3.0 a connection it keeps open,
+  // even one that never sent a request, holds the server's close (#524).
+  let plainContext: BrowserContext | undefined
+  t.after(function closePlainContext() {
+    return plainContext?.close()
+  })
+  let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
+  await step(t, 'start the trace', () => trace.start(page))
   if (!javaScriptEnabled) {
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    page = await context.newPage()
+    let browser = page.context().browser()!
+    let context = await step(t, 'plain: browser.newContext({"javaScriptEnabled":false})', () =>
+      browser.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl }),
+    )
+    plainContext = context
+    let plain = await step(t, 'plain: context.newPage()', () => context.newPage())
+    page = watchPage(t, plain, { label: 'plain', watchdog: false })
+    await step(t, 'start the trace (plain)', () => plainTrace!.start(plain))
   }
 
   let errors: string[] = []
@@ -26,7 +48,11 @@ async function open(t: TestContext, { javaScriptEnabled = true } = {}) {
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.goto('/')
-  if (javaScriptEnabled) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  phase(t, 'open: navigated')
+  if (javaScriptEnabled) {
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    phase(t, 'open: hydrated')
+  }
   return { page, errors }
 }
 
@@ -138,9 +164,13 @@ describe('Slider examples', () => {
   })
 
   it('keeps a value the user set before hydration', async (t) => {
-    let examples = await createSliderExamples()
+    phase(t, 'open: start, with the entry held')
+    let trace = traceOnFailure(t)
+    let examples = await step(t, 'create the slider examples', createSliderExamples)
     t.after(() => void examples.close())
-    let page = await t.serve(await createTestServer(examples.fetch))
+    let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+    let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
+    await step(t, 'start the trace', () => trace.start(page))
     let release!: () => void
     let held = new Promise<void>((resolve) => (release = resolve))
     await page.route(/entry\.ts/, async (route) => {
@@ -150,12 +180,15 @@ describe('Slider examples', () => {
     // A module script holds DOMContentLoaded, so wait for the server's HTML instead.
     await page.goto('/', { waitUntil: 'commit' })
     await thumb(page, 'Basic', 'Volume').waitFor()
+    phase(t, 'open: navigated')
 
     await thumb(page, 'Basic', 'Volume').focus()
     await page.keyboard.press('End')
     assert.equal(await thumb(page, 'Basic', 'Volume').inputValue(), '100', 'before hydration')
     release()
+    phase(t, 'entry released')
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    phase(t, 'open: hydrated')
 
     assert.equal(await thumb(page, 'Basic', 'Volume').inputValue(), '100', 'after hydration')
     await page.waitForFunction(() =>
@@ -190,10 +223,14 @@ describe('Slider examples', () => {
     // Only Chromium lets a test send real touches and cancel them, through
     // CDP. The component tests cover touch pointers and cancel in every engine.
     if (engine(page) !== 'chromium') return
-    let session = await page.context().newCDPSession(page)
-    await session.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 })
+    let session = await step(t, 'touch: newCDPSession()', () => page.context().newCDPSession(page))
+    await step(t, 'touch: CDP Emulation.setTouchEmulationEnabled', () =>
+      session.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 }),
+    )
     let touch = (type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel', point?: { x: number; y: number }) =>
-      session.send('Input.dispatchTouchEvent', { type, touchPoints: point ? [point] : [] })
+      step(t, `touch: CDP Input.dispatchTouchEvent ${type}`, () =>
+        session.send('Input.dispatchTouchEvent', { type, touchPoints: point ? [point] : [] }),
+      )
     let volume = thumb(page, 'Basic', 'Volume')
 
     await touch('touchStart', await spot(page, 'Basic', 0.8))
@@ -290,9 +327,11 @@ describe('Slider examples', () => {
     // Only Chromium lets a test read the accessibility tree, through CDP.
     if (engine(page) !== 'chromium') return
     await page.keyboard.press('PageDown')
-    let session = await page.context().newCDPSession(page)
+    let session = await step(t, 'accessibility tree: newCDPSession()', () => page.context().newCDPSession(page))
     let bounds = async () => {
-      let { nodes } = await session.send('Accessibility.getFullAXTree')
+      let { nodes } = await step(t, 'accessibility tree: CDP Accessibility.getFullAXTree', () =>
+        session.send('Accessibility.getFullAXTree'),
+      )
       let read = (name: string) => {
         let node = nodes.find((item) => item.role?.value === 'slider' && item.name?.value === name)
         let property = (key: string) => node?.properties?.find((item) => item.name === key)?.value.value
