@@ -68,6 +68,12 @@ interface OpenOptions {
    * list none for a face that loaded (#381).
    */
   fonts?: string[]
+  /**
+   * The paths of the pages that load as an empty document, such as the gallery's previews in a test of
+   * the page around them: a same-origin frame runs on the page's main thread, and a block that
+   * hydrates there can hold the page past an action's timeout (#542).
+   */
+  empty?: string[]
 }
 
 export async function open(
@@ -83,6 +89,7 @@ export async function open(
     block,
     hold,
     fonts,
+    empty,
   }: OpenOptions = {},
 ) {
   let server = await createTestServer(createStaticSite(site))
@@ -104,6 +111,12 @@ export async function open(
   await page.emulateMedia({ colorScheme, reducedMotion })
 
   if (block) await page.route(block, (route) => route.abort())
+  if (empty) {
+    await page.route(
+      (url) => empty.includes(url.pathname),
+      (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Empty</title>' }),
+    )
+  }
   if (hold) await hold.attach(page, '**/entry.ts*')
   if (fonts) {
     await page.route(/\.(woff2?|ttf|otf)(\?|$)/, (route) => {
