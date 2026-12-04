@@ -278,7 +278,7 @@ describe('Select examples', () => {
     await waitOpen(page, 'Item aligned')
     assert.equal(await content(page, 'Item aligned').getAttribute('data-side'), 'none')
     let text = (await content(page, 'Item aligned')
-      .getByRole('option', { name: 'Blueberry' })
+      .getByRole('option', { name: 'Banana' })
       .locator('[data-slot="select-item-text"]')
       .boundingBox())!
     let shown = (await trigger(page, 'Item aligned').locator('[data-slot="select-value"]').boundingBox())!
@@ -426,9 +426,9 @@ describe('Select examples', () => {
       )
     }
 
+    // The list opens over the trigger with nothing chosen, so it starts on its first item.
     await trigger(page, 'Groups').click()
     await waitOpen(page, 'Groups')
-    await page.keyboard.press('ArrowDown')
     await waitHighlighted(page, 'Groups', 'Apple')
     for (let colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
@@ -505,6 +505,10 @@ describe('Select examples', () => {
     let shown = (await button.locator('[data-slot="select-value"]').boundingBox())!
     assert.ok(chevron.x < shown.x, 'the chevron sits on the left, at the end')
 
+    await button.click()
+    await waitOpen(page, rtl)
+    await content(page, rtl).getByRole('option', { name: 'موز' }).click()
+    await waitOpen(page, rtl, false)
     await button.click()
     await waitOpen(page, rtl)
     let option = content(page, rtl).getByRole('option', { name: 'موز' })

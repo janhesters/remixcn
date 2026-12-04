@@ -221,7 +221,7 @@ export function SelectExamples(handle: Handle<{ stylesheets: string[]; script: S
             <Example title="Sizes">
               <SelectSizes />
             </Example>
-            <Example title="Large list" description="A hundred items; the list scrolls.">
+            <Example title="Large list" description="Time zones in five groups; the list scrolls.">
               <SelectLargeList />
             </Example>
             <Example title="Multiple" description="The list stays open while you choose.">

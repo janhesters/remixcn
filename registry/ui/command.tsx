@@ -726,8 +726,10 @@ const inputRule = css({
   flex: '1 1 auto',
   minWidth: 0,
   width: '100%',
+  alignSelf: 'stretch',
   margin: 0,
-  paddingBlock: space(1.5),
+  // The group's 2rem holds the input, as shadcn's h-8 group does, so the row stays 2rem with its border.
+  paddingBlock: 0,
   paddingInlineStart: space(1.5),
   paddingInlineEnd: space(2),
   border: 0,

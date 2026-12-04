@@ -5,44 +5,85 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Field, FieldDescription, FieldError, FieldLabel } from '#remixcn/ui/field.tsx'
+import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: space(4) })
 
-/** Fruits, one of them sold out. */
+/** Statuses, after an empty option that names the choice. */
 export function NativeSelectBasic() {
   return () => (
-    <NativeSelect name="fruit" aria-label="Fruit">
-      <NativeSelectOption value="">Select a fruit</NativeSelectOption>
-      <NativeSelectOption value="apple">Apple</NativeSelectOption>
-      <NativeSelectOption value="banana">Banana</NativeSelectOption>
-      <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
-      <NativeSelectOption value="grapes" disabled>
-        Grapes
-      </NativeSelectOption>
-      <NativeSelectOption value="pineapple">Pineapple</NativeSelectOption>
+    <NativeSelect name="status" aria-label="Status">
+      <NativeSelectOption value="">Select status</NativeSelectOption>
+      <NativeSelectOption value="todo">Todo</NativeSelectOption>
+      <NativeSelectOption value="in-progress">In Progress</NativeSelectOption>
+      <NativeSelectOption value="done">Done</NativeSelectOption>
+      <NativeSelectOption value="cancelled">Cancelled</NativeSelectOption>
     </NativeSelect>
   )
 }
 
-/** Options in labelled groups. */
+/** Departments in labelled groups. */
 export function NativeSelectWithGroups() {
   return () => (
-    <NativeSelect name="food" aria-label="Food">
-      <NativeSelectOption value="">Select a food</NativeSelectOption>
-      <NativeSelectOptGroup label="Fruits">
-        <NativeSelectOption value="apple">Apple</NativeSelectOption>
-        <NativeSelectOption value="banana">Banana</NativeSelectOption>
-        <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+    <NativeSelect name="department" aria-label="Department">
+      <NativeSelectOption value="">Select department</NativeSelectOption>
+      <NativeSelectOptGroup label="Engineering">
+        <NativeSelectOption value="frontend">Frontend</NativeSelectOption>
+        <NativeSelectOption value="backend">Backend</NativeSelectOption>
+        <NativeSelectOption value="devops">DevOps</NativeSelectOption>
       </NativeSelectOptGroup>
-      <NativeSelectOptGroup label="Vegetables">
-        <NativeSelectOption value="carrot">Carrot</NativeSelectOption>
-        <NativeSelectOption value="broccoli">Broccoli</NativeSelectOption>
-        <NativeSelectOption value="spinach">Spinach</NativeSelectOption>
+      <NativeSelectOptGroup label="Sales">
+        <NativeSelectOption value="sales-rep">Sales Rep</NativeSelectOption>
+        <NativeSelectOption value="account-manager">Account Manager</NativeSelectOption>
+        <NativeSelectOption value="sales-director">Sales Director</NativeSelectOption>
+      </NativeSelectOptGroup>
+      <NativeSelectOptGroup label="Operations">
+        <NativeSelectOption value="support">Customer Support</NativeSelectOption>
+        <NativeSelectOption value="product-manager">Product Manager</NativeSelectOption>
+        <NativeSelectOption value="ops-manager">Operations Manager</NativeSelectOption>
       </NativeSelectOptGroup>
     </NativeSelect>
+  )
+}
+
+/** A disabled select dims and sends nothing. */
+export function NativeSelectDisabled() {
+  return () => (
+    <NativeSelect name="fruit" aria-label="Fruit, disabled" disabled>
+      <NativeSelectOption value="">Disabled</NativeSelectOption>
+      <NativeSelectOption value="apple">Apple</NativeSelectOption>
+      <NativeSelectOption value="banana">Banana</NativeSelectOption>
+      <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+    </NativeSelect>
+  )
+}
+
+/** An invalid select shows the error state. Name the message with `aria-describedby`, as the field example does. */
+export function NativeSelectInvalid() {
+  return () => (
+    <NativeSelect name="fruit" aria-label="Fruit, invalid" aria-invalid="true">
+      <NativeSelectOption value="">Error state</NativeSelectOption>
+      <NativeSelectOption value="apple">Apple</NativeSelectOption>
+      <NativeSelectOption value="banana">Banana</NativeSelectOption>
+      <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+    </NativeSelect>
+  )
+}
+
+/** Right-to-left: the chevron sits on the mirrored side. */
+export function NativeSelectRtl() {
+  return () => (
+    <div dir="rtl" lang="ar">
+      <NativeSelect name="status" aria-label="الحالة">
+        <NativeSelectOption value="">اختر الحالة</NativeSelectOption>
+        <NativeSelectOption value="todo">مهام</NativeSelectOption>
+        <NativeSelectOption value="in-progress">قيد التنفيذ</NativeSelectOption>
+        <NativeSelectOption value="done">منجز</NativeSelectOption>
+        <NativeSelectOption value="cancelled">ملغي</NativeSelectOption>
+      </NativeSelect>
+    </div>
   )
 }
 
@@ -80,37 +121,6 @@ export function NativeSelectWithField() {
         <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
       </NativeSelect>
       <FieldDescription id="native-select-demo-country-hint">Where the company is registered.</FieldDescription>
-    </Field>
-  )
-}
-
-/** A disabled select dims and sends nothing. */
-export function NativeSelectDisabled() {
-  return () => (
-    <NativeSelect name="locked" aria-label="Plan" defaultValue="pro" disabled>
-      <NativeSelectOption value="free">Free</NativeSelectOption>
-      <NativeSelectOption value="pro">Pro</NativeSelectOption>
-    </NativeSelect>
-  )
-}
-
-/** An invalid select names its error message. */
-export function NativeSelectInvalid() {
-  return () => (
-    <Field invalid>
-      <FieldLabel for="native-select-demo-plan">Plan</FieldLabel>
-      <NativeSelect
-        id="native-select-demo-plan"
-        name="plan"
-        required
-        aria-invalid={true}
-        aria-describedby="native-select-demo-plan-error"
-      >
-        <NativeSelectOption value="">Select a plan</NativeSelectOption>
-        <NativeSelectOption value="free">Free</NativeSelectOption>
-        <NativeSelectOption value="pro">Pro</NativeSelectOption>
-      </NativeSelect>
-      <FieldError id="native-select-demo-plan-error" errors={[{ message: 'Choose a plan to continue.' }]} />
     </Field>
   )
 }

@@ -99,15 +99,16 @@ describe('Command examples', () => {
     assert.deepEqual(await shown(page, '[data-example="Inline"]'), ['Calendar', 'Calculator'])
 
     await page.keyboard.press('End')
-    assert.equal(await highlighted(page), 'Calculator')
+    assert.equal(await highlighted(page), 'Calendar', 'End skips the disabled Calculator')
     await page.keyboard.press('ArrowLeft')
     assert.equal(await input.evaluate((element: HTMLInputElement) => element.selectionStart), 1)
     await page.keyboard.press('Home')
     assert.equal(await highlighted(page), 'Calendar')
     assert.equal(await input.evaluate((element: HTMLInputElement) => element.selectionStart), 1, 'Home moved no caret')
     await page.keyboard.press('ArrowDown')
+    assert.equal(await highlighted(page), 'Calendar', 'Arrow Down skips the disabled Calculator')
     await page.keyboard.press('Enter')
-    assert.equal(await inline.locator('p[role=status]').textContent(), 'Selected: Calculator')
+    assert.equal(await inline.locator('p[role=status]').textContent(), 'Selected: Calendar')
     assert.equal(await input.inputValue(), 'ca', 'Enter runs the command and keeps the search')
     assert.deepEqual(errors, [])
   })
@@ -126,7 +127,7 @@ describe('Command examples', () => {
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('role')), 'combobox')
   })
 
-  it('open a command dialog with its input named and focused, run a command, and return focus', async (t) => {
+  it('open a command dialog with its input named and focused, and keep it open on a pick, as the docs do', async (t) => {
     let { page } = await open(t)
     let trigger = await openPalette(page, 'Groups', { keyboard: true })
     let dialog = openDialog(page)
@@ -138,10 +139,37 @@ describe('Command examples', () => {
     assert.deepEqual(await shown(page, 'dialog[open]'), ['Billing'])
     await page.keyboard.press('Enter')
 
+    // A modal dialog hides the rest of the page from assistive technology, so the status that says what ran sits in it.
+    let status = dialog.locator('p[role=status]')
+    await status.filter({ hasText: 'Selected: Billing' }).waitFor({ state: 'attached' })
+    assert.equal(await status.textContent(), 'Selected: Billing')
+    assert.match(await dialog.ariaSnapshot(), /- status: "?Selected: Billing"?/)
+    assert.equal(await dialog.count(), 1, 'the dialog stays open')
+    assert.equal(await input.evaluate((element) => element === document.activeElement), true)
+    // Only Chromium lets a test read the accessibility tree, through CDP.
+    if (page.context().browser()?.browserType().name() === 'chromium') {
+      let session = await page.context().newCDPSession(page)
+      let { nodes } = await session.send('Accessibility.getFullAXTree')
+      let texts = nodes.filter((node) => node.name?.value === 'Selected: Billing')
+      assert.ok(texts.length > 0, 'the status text is in the accessibility tree while the dialog is modal')
+      assert.ok(
+        texts.every((node) => !node.ignored),
+        'the modal dialog leaves the status in the accessibility tree',
+      )
+    }
+
+    await page.keyboard.press('Escape')
     await dialog.waitFor({ state: 'detached' })
     assert.equal(await trigger.evaluate((element) => element === document.activeElement), true)
-    let figure = page.locator('section[aria-labelledby="dialog"] [data-example="Groups"]')
-    assert.equal(await figure.locator('p[role=status]').textContent(), 'Selected: Billing')
+  })
+
+  it('close the palette the shortcut opens on a pick', async (t) => {
+    let { page } = await open(t)
+    await page.locator('body').click({ position: { x: 1, y: 1 } })
+    await page.keyboard.press('Control+j')
+    await page.waitForFunction(() => document.activeElement?.closest('dialog[open]'))
+    await page.keyboard.press('Enter')
+    await openDialog(page).waitFor({ state: 'detached' })
   })
 
   it('close the dialog on Escape, return focus, and start afresh when it opens again', async (t) => {
@@ -169,7 +197,10 @@ describe('Command examples', () => {
     await page.keyboard.type('zzz')
     assert.deepEqual(await shown(page, 'dialog[open]'), [])
     assert.equal(await openDialog(page).locator('[data-slot=command-empty]').textContent(), 'No results found.')
-    assert.equal(await openDialog(page).getByRole('status').textContent(), 'No results found.')
+    assert.equal(
+      await openDialog(page).getByRole('status').filter({ hasText: 'No results' }).textContent(),
+      'No results found.',
+    )
     assert.equal(await highlighted(page), null)
     await page.keyboard.press('Enter')
     assert.equal(await openDialog(page).count(), 1, 'Enter with nothing highlighted runs nothing')

@@ -55,6 +55,10 @@ const stackStyles = css({
 })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
 const fieldWidth = css({ width: 'min(100%, 16rem)' })
+const chipsWidth = css({ width: '100%', maxWidth: '20rem' })
+// shadcn's w-60 list is wider than its input, so it keeps 15rem, where the group's width would set the least.
+const addonListWidth = css({ width: '15rem', minWidth: 'min(15rem, var(--available-width, 100vw))' })
+const rtlStyles = css({ width: '100%', maxWidth: '20rem', marginInline: 'auto' })
 const sideStyles = css({ width: 'min(100%, 8rem)', '& input': { textTransform: 'capitalize' } })
 const otherWidth = css({ width: 'min(100%, 13rem)' })
 const fakeTriggerStyles = css({
@@ -63,7 +67,24 @@ const fakeTriggerStyles = css({
   fontWeight: 400,
   color: 'var(--muted-foreground)',
 })
-const triggerStyles = css({ width: 'min(100%, 16rem)', justifyContent: 'space-between', fontWeight: 400 })
+// shadcn renders the Popup's trigger as an outline Button, so it takes the outline Button's measures and colors.
+const triggerStyles = css({
+  width: 'min(100%, 16rem)',
+  minHeight: 'calc(var(--spacing) * 8)',
+  paddingBlock: 0,
+  paddingInline: 'calc(var(--spacing) * 2.5)',
+  justifyContent: 'space-between',
+  fontWeight: 400,
+  borderColor: 'light-dark(var(--border), var(--input))',
+  backgroundColor: 'light-dark(var(--background), color-mix(in oklab, var(--input) 30%, transparent))',
+  boxShadow: 'none',
+  '&:hover:not(:disabled)': {
+    backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 50%, transparent))',
+    color: 'var(--foreground)',
+  },
+  '&[aria-expanded="true"]': { backgroundColor: 'var(--muted)', color: 'var(--foreground)' },
+  '&:focus-visible': { borderColor: 'var(--ring)' },
+})
 const statusStyles = css({
   margin: 0,
   color: 'var(--muted-foreground)',
@@ -101,124 +122,6 @@ function FrameworkList(handle: Handle<{ disabled?: readonly string[] }>) {
   )
 }
 
-/** A combobox of frameworks: type to filter, then choose. */
-export const ComboboxBasic = clientEntry(import.meta.url, function ComboboxBasic() {
-  return () => (
-    <Combobox name="framework" items={frameworks}>
-      <ComboboxInput aria-label="Framework" placeholder="Select a framework" mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <FrameworkList />
-      </ComboboxContent>
-    </Combobox>
-  )
-})
-
-/** A disabled input turns the combobox off. */
-export const ComboboxDisabled = clientEntry(import.meta.url, function ComboboxDisabled() {
-  return () => (
-    <Combobox items={frameworks}>
-      <ComboboxInput aria-label="Framework, disabled" placeholder="Select a framework" disabled mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <FrameworkList />
-      </ComboboxContent>
-    </Combobox>
-  )
-})
-
-const sides = ['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const
-
-/** The list beside the input on every side. Inline start and end follow the text direction. */
-export const ComboboxSides = clientEntry(import.meta.url, function ComboboxSides() {
-  return () => (
-    <div mix={rowStyles}>
-      {sides.map((side) => (
-        <Combobox key={side} items={frameworks}>
-          <ComboboxInput
-            aria-label={`Framework, list on ${side.replace('-', ' ')}`}
-            placeholder={side.replace('-', ' ')}
-            mix={sideStyles}
-          />
-          <ComboboxContent side={side}>
-            <ComboboxEmpty>No items found.</ComboboxEmpty>
-            <FrameworkList />
-          </ComboboxContent>
-        </Combobox>
-      ))}
-    </div>
-  )
-})
-
-/** An invalid input, alone and in a Field with its description and error. */
-export const ComboboxInvalid = clientEntry(import.meta.url, function ComboboxInvalid(handle: Handle) {
-  let id = `${handle.id}-framework`
-
-  return () => (
-    <div mix={stackStyles}>
-      <Combobox items={frameworks}>
-        <ComboboxInput
-          aria-label="Framework, invalid"
-          placeholder="Select a framework"
-          aria-invalid="true"
-          mix={fieldWidth}
-        />
-        <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
-          <FrameworkList />
-        </ComboboxContent>
-      </Combobox>
-      <Field data-invalid="true">
-        <FieldLabel for={id}>Framework</FieldLabel>
-        <Combobox items={frameworks}>
-          <ComboboxInput
-            id={id}
-            placeholder="Select a framework"
-            aria-invalid="true"
-            aria-describedby={`${id}-description ${id}-error`}
-          />
-          <ComboboxContent>
-            <ComboboxEmpty>No items found.</ComboboxEmpty>
-            <FrameworkList />
-          </ComboboxContent>
-        </Combobox>
-        <FieldDescription id={`${id}-description`}>Please select a valid framework.</FieldDescription>
-        <FieldError id={`${id}-error`} errors={[{ message: 'This field is required.' }]} />
-      </Field>
-    </div>
-  )
-})
-
-/** A clear button takes the chevron's place while there is a value. */
-export const ComboboxWithClear = clientEntry(import.meta.url, function ComboboxWithClear() {
-  return () => (
-    <Combobox items={frameworks} defaultValue={frameworks[0]}>
-      <ComboboxInput aria-label="Framework, clearable" placeholder="Select a framework" showClear mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <FrameworkList />
-      </ComboboxContent>
-    </Combobox>
-  )
-})
-
-/** The first match lights up as you type, so Enter chooses it. */
-export const ComboboxAutoHighlight = clientEntry(import.meta.url, function ComboboxAutoHighlight() {
-  return () => (
-    <Combobox items={frameworks} autoHighlight>
-      <ComboboxInput
-        aria-label="Framework, first match highlighted"
-        placeholder="Select a framework"
-        mix={fieldWidth}
-      />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <FrameworkList />
-      </ComboboxContent>
-    </Combobox>
-  )
-})
-
 const timezones = [
   {
     value: 'Americas',
@@ -254,7 +157,7 @@ type Timezone = (typeof timezones)[number]
 function TimezoneGroups(handle: Handle<{ separators?: boolean }>) {
   return () => (
     <ComboboxList>
-      {(group: Timezone) => (
+      {(group: Timezone, index: number) => (
         <ComboboxGroup key={group.value} items={group.items}>
           <ComboboxLabel>{group.value}</ComboboxLabel>
           <ComboboxCollection>
@@ -264,19 +167,268 @@ function TimezoneGroups(handle: Handle<{ separators?: boolean }>) {
               </ComboboxItem>
             )}
           </ComboboxCollection>
-          {handle.props.separators ? <ComboboxSeparator /> : null}
+          {handle.props.separators && index < timezones.length - 1 ? <ComboboxSeparator /> : null}
         </ComboboxGroup>
       )}
     </ComboboxList>
   )
 }
 
-/** Time zones in groups; a group without a match leaves. */
+function GlobeIcon() {
+  return () => (
+    <Icon>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18" />
+      <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18" />
+    </Icon>
+  )
+}
+
+const countries = [
+  { code: '', value: '', label: 'Select country', continent: '' },
+  { code: 'ar', value: 'argentina', label: 'Argentina', continent: 'South America' },
+  { code: 'au', value: 'australia', label: 'Australia', continent: 'Oceania' },
+  { code: 'br', value: 'brazil', label: 'Brazil', continent: 'South America' },
+  { code: 'ca', value: 'canada', label: 'Canada', continent: 'North America' },
+  { code: 'cn', value: 'china', label: 'China', continent: 'Asia' },
+  { code: 'co', value: 'colombia', label: 'Colombia', continent: 'South America' },
+  { code: 'eg', value: 'egypt', label: 'Egypt', continent: 'Africa' },
+  { code: 'fr', value: 'france', label: 'France', continent: 'Europe' },
+  { code: 'de', value: 'germany', label: 'Germany', continent: 'Europe' },
+  { code: 'it', value: 'italy', label: 'Italy', continent: 'Europe' },
+  { code: 'jp', value: 'japan', label: 'Japan', continent: 'Asia' },
+  { code: 'ke', value: 'kenya', label: 'Kenya', continent: 'Africa' },
+  { code: 'mx', value: 'mexico', label: 'Mexico', continent: 'North America' },
+  { code: 'nz', value: 'new-zealand', label: 'New Zealand', continent: 'Oceania' },
+  { code: 'ng', value: 'nigeria', label: 'Nigeria', continent: 'Africa' },
+  { code: 'za', value: 'south-africa', label: 'South Africa', continent: 'Africa' },
+  { code: 'kr', value: 'south-korea', label: 'South Korea', continent: 'Asia' },
+  { code: 'gb', value: 'united-kingdom', label: 'United Kingdom', continent: 'Europe' },
+  { code: 'us', value: 'united-states', label: 'United States', continent: 'North America' },
+]
+
+const namedCountries = countries.filter((country) => country.code !== '')
+
+type Country = (typeof countries)[number]
+
+/** Chips for the chosen frameworks, and a search after them. The list lines up with the chips. */
+function FrameworkChips(
+  handle: Handle<{
+    label: string
+    defaultValue?: string[]
+    disabled?: boolean
+    invalid?: boolean
+    showRemove?: boolean
+    id?: string
+    describedBy?: string
+  }>,
+) {
+  return () => {
+    let { label, defaultValue, disabled, invalid, showRemove, id, describedBy } = handle.props
+    return (
+      <Combobox
+        name="frameworks"
+        multiple
+        autoHighlight
+        items={frameworks}
+        defaultValue={defaultValue}
+        disabled={disabled}
+      >
+        <ComboboxChips mix={chipsWidth}>
+          <ComboboxValue>
+            {(values: string[]) => (
+              <>
+                {values.map((value) => (
+                  <ComboboxChip key={value} showRemove={showRemove}>
+                    {value}
+                  </ComboboxChip>
+                ))}
+                <ComboboxChipsInput
+                  id={id}
+                  aria-label={id ? undefined : label}
+                  aria-invalid={invalid ? 'true' : undefined}
+                  aria-describedby={describedBy}
+                  placeholder={values.length === 0 ? 'Add framework' : undefined}
+                />
+              </>
+            )}
+          </ComboboxValue>
+        </ComboboxChips>
+        <ComboboxContent>
+          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <FrameworkList />
+        </ComboboxContent>
+      </Combobox>
+    )
+  }
+}
+
+const categories = [
+  { value: 'technology', label: 'التكنولوجيا' },
+  { value: 'design', label: 'التصميم' },
+  { value: 'business', label: 'الأعمال' },
+  { value: 'marketing', label: 'التسويق' },
+  { value: 'education', label: 'التعليم' },
+  { value: 'health', label: 'الصحة' },
+]
+
+type Category = (typeof categories)[number]
+
+/** A combobox of frameworks: type to filter, then choose. */
+export const ComboboxBasic = clientEntry(import.meta.url, function ComboboxBasic() {
+  return () => (
+    <Combobox name="framework" items={frameworks}>
+      <ComboboxInput aria-label="Framework" placeholder="Select a framework" mix={fieldWidth} />
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <FrameworkList />
+      </ComboboxContent>
+    </Combobox>
+  )
+})
+
+/** Several frameworks as chips. Backspace removes the last; the arrow keys reach the chips. */
+export const ComboboxMultiple = clientEntry(import.meta.url, function ComboboxMultiple() {
+  return () => <FrameworkChips label="Frameworks" defaultValue={[frameworks[0]]} />
+})
+
+/** A clear button takes the chevron's place while there is a value. */
+export const ComboboxWithClear = clientEntry(import.meta.url, function ComboboxWithClear() {
+  return () => (
+    <Combobox items={frameworks} defaultValue={frameworks[0]}>
+      <ComboboxInput aria-label="Framework, clearable" placeholder="Select a framework" showClear mix={fieldWidth} />
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <FrameworkList />
+      </ComboboxContent>
+    </Combobox>
+  )
+})
+
+/** Time zones in groups with a separator between them; a group without a match leaves. */
 export const ComboboxWithGroups = clientEntry(import.meta.url, function ComboboxWithGroups() {
   return () => (
     <Combobox items={timezones}>
       <ComboboxInput aria-label="Time zone" placeholder="Select a timezone" mix={fieldWidth} />
       <ComboboxContent>
+        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
+        <TimezoneGroups separators />
+      </ComboboxContent>
+    </Combobox>
+  )
+})
+
+/** Items with a title and a description, matched by the country's name. */
+export const ComboboxWithCustomItems = clientEntry(import.meta.url, function ComboboxWithCustomItems() {
+  return () => (
+    <Combobox items={namedCountries} itemToStringValue={(country: Country) => country.label}>
+      <ComboboxInput aria-label="Country, with details" placeholder="Search countries..." mix={fieldWidth} />
+      <ComboboxContent>
+        <ComboboxEmpty>No countries found.</ComboboxEmpty>
+        <ComboboxList>
+          {(country: Country) => (
+            <ComboboxItem key={country.code} value={country}>
+              <Item size="xs" mix={customItemStyles}>
+                <ItemContent>
+                  <ItemTitle>{country.label}</ItemTitle>
+                  <ItemDescription>
+                    {country.continent} ({country.code})
+                  </ItemDescription>
+                </ItemContent>
+              </Item>
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  )
+})
+
+/** An invalid input: its border and ring take the destructive color. */
+export const ComboboxInvalid = clientEntry(import.meta.url, function ComboboxInvalid() {
+  return () => (
+    <Combobox items={frameworks}>
+      <ComboboxInput
+        aria-label="Framework, invalid"
+        placeholder="Select a framework"
+        aria-invalid="true"
+        mix={fieldWidth}
+      />
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <FrameworkList />
+      </ComboboxContent>
+    </Combobox>
+  )
+})
+
+/** A disabled input turns the combobox off. */
+export const ComboboxDisabled = clientEntry(import.meta.url, function ComboboxDisabled() {
+  return () => (
+    <Combobox items={frameworks}>
+      <ComboboxInput aria-label="Framework, disabled" placeholder="Select a framework" disabled mix={fieldWidth} />
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <FrameworkList />
+      </ComboboxContent>
+    </Combobox>
+  )
+})
+
+/** The first match lights up as you type, so Enter chooses it. */
+export const ComboboxAutoHighlight = clientEntry(import.meta.url, function ComboboxAutoHighlight() {
+  return () => (
+    <Combobox items={frameworks} autoHighlight>
+      <ComboboxInput
+        aria-label="Framework, first match highlighted"
+        placeholder="Select a framework"
+        mix={fieldWidth}
+      />
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <FrameworkList />
+      </ComboboxContent>
+    </Combobox>
+  )
+})
+
+/**
+ * A button that shows the value and opens a popup with the search at its top,
+ * as shadcn's "Combobox in Popup". The button is the control, and focus moves
+ * to the search while the popup is open.
+ */
+export const ComboboxInPopup = clientEntry(import.meta.url, function ComboboxInPopup() {
+  return () => (
+    <Combobox name="country" items={countries} defaultValue={countries[0]}>
+      <ComboboxTrigger aria-label="Country" mix={triggerStyles}>
+        <ComboboxValue />
+      </ComboboxTrigger>
+      <ComboboxContent>
+        <ComboboxInput showTrigger={false} aria-label="Search countries" placeholder="Search" />
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxList>
+          {(country: Country) => (
+            <ComboboxItem key={country.code} value={country}>
+              {country.label}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  )
+})
+
+/** An icon before the text, as an InputGroupAddon in ComboboxInput. */
+export const ComboboxInputAddon = clientEntry(import.meta.url, function ComboboxInputAddon() {
+  return () => (
+    <Combobox items={timezones}>
+      <ComboboxInput aria-label="Time zone, with an icon" placeholder="Select a timezone" mix={fieldWidth}>
+        <InputGroupAddon>
+          <GlobeIcon />
+        </InputGroupAddon>
+      </ComboboxInput>
+      {/* shadcn's list lines up with the input and moves 28px back to the group's start. This one lines up with the group. */}
+      <ComboboxContent mix={addonListWidth}>
         <ComboboxEmpty>No timezones found.</ComboboxEmpty>
         <TimezoneGroups />
       </ComboboxContent>
@@ -284,16 +436,72 @@ export const ComboboxWithGroups = clientEntry(import.meta.url, function Combobox
   )
 })
 
-/** Groups with a separator after each. */
-export const ComboboxWithGroupsAndSeparator = clientEntry(import.meta.url, function ComboboxWithGroupsAndSeparator() {
+/** Right-to-left: the chips, the checks and the arrow keys follow the mirrored side. */
+export const ComboboxRtl = clientEntry(import.meta.url, function ComboboxRtl(handle: Handle) {
+  let id = `${handle.id}-categories`
+
   return () => (
-    <Combobox items={timezones}>
-      <ComboboxInput aria-label="Time zone, separated groups" placeholder="Select a timezone" mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
-        <TimezoneGroups separators />
-      </ComboboxContent>
-    </Combobox>
+    <div dir="rtl" lang="ar" mix={rtlStyles}>
+      <Field>
+        <FieldLabel for={id}>الفئات</FieldLabel>
+        <Combobox
+          name="categories"
+          multiple
+          autoHighlight
+          items={categories}
+          defaultValue={[categories[0]]}
+          itemToStringValue={(category: Category) => category.value}
+        >
+          <ComboboxChips>
+            <ComboboxValue>
+              {(values: Category[]) => (
+                <>
+                  {values.map((value) => (
+                    <ComboboxChip key={value.value} removeLabel={`إزالة ${value.label}`}>
+                      {value.label}
+                    </ComboboxChip>
+                  ))}
+                  <ComboboxChipsInput id={id} placeholder="أضف فئات" />
+                </>
+              )}
+            </ComboboxValue>
+          </ComboboxChips>
+          <ComboboxContent resultsLabel={(count) => `عدد النتائج: ${count}`}>
+            <ComboboxEmpty>لم يتم العثور على فئات.</ComboboxEmpty>
+            <ComboboxList>
+              {(category: Category) => (
+                <ComboboxItem key={category.value} value={category}>
+                  {category.label}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </Field>
+    </div>
+  )
+})
+
+const sides = ['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const
+
+/** The list beside the input on every side. Inline start and end follow the text direction. */
+export const ComboboxSides = clientEntry(import.meta.url, function ComboboxSides() {
+  return () => (
+    <div mix={rowStyles}>
+      {sides.map((side) => (
+        <Combobox key={side} items={frameworks}>
+          <ComboboxInput
+            aria-label={`Framework, list on ${side.replace('-', ' ')}`}
+            placeholder={side.replace('-', ' ')}
+            mix={sideStyles}
+          />
+          <ComboboxContent side={side}>
+            <ComboboxEmpty>No items found.</ComboboxEmpty>
+            <FrameworkList />
+          </ComboboxContent>
+        </Combobox>
+      ))}
+    </div>
   )
 })
 
@@ -310,98 +518,6 @@ export const ComboboxLargeList = clientEntry(import.meta.url, function ComboboxL
           {(item: string) => (
             <ComboboxItem key={item} value={item}>
               {item}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
-  )
-})
-
-function GlobeIcon() {
-  return () => (
-    <Icon>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18" />
-      <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18" />
-    </Icon>
-  )
-}
-
-/** An icon before the text, as an InputGroupAddon in ComboboxInput. */
-export const ComboboxInputAddon = clientEntry(import.meta.url, function ComboboxInputAddon() {
-  return () => (
-    <Combobox items={timezones}>
-      <ComboboxInput aria-label="Time zone, with an icon" placeholder="Select a timezone" mix={fieldWidth}>
-        <InputGroupAddon>
-          <GlobeIcon />
-        </InputGroupAddon>
-      </ComboboxInput>
-      <ComboboxContent>
-        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
-        <TimezoneGroups />
-      </ComboboxContent>
-    </Combobox>
-  )
-})
-
-const countries = [
-  { code: 'ar', value: 'argentina', label: 'Argentina', continent: 'South America' },
-  { code: 'au', value: 'australia', label: 'Australia', continent: 'Oceania' },
-  { code: 'at', value: 'austria', label: 'Austria', continent: 'Europe' },
-  { code: 'be', value: 'belgium', label: 'Belgium', continent: 'Europe' },
-  { code: 'br', value: 'brazil', label: 'Brazil', continent: 'South America' },
-  { code: 'ca', value: 'canada', label: 'Canada', continent: 'North America' },
-  { code: 'cl', value: 'chile', label: 'Chile', continent: 'South America' },
-  { code: 'cn', value: 'china', label: 'China', continent: 'Asia' },
-  { code: 'dk', value: 'denmark', label: 'Denmark', continent: 'Europe' },
-  { code: 'eg', value: 'egypt', label: 'Egypt', continent: 'Africa' },
-  { code: 'fi', value: 'finland', label: 'Finland', continent: 'Europe' },
-  { code: 'fr', value: 'france', label: 'France', continent: 'Europe' },
-  { code: 'de', value: 'germany', label: 'Germany', continent: 'Europe' },
-  { code: 'gh', value: 'ghana', label: 'Ghana', continent: 'Africa' },
-  { code: 'in', value: 'india', label: 'India', continent: 'Asia' },
-  { code: 'ie', value: 'ireland', label: 'Ireland', continent: 'Europe' },
-  { code: 'it', value: 'italy', label: 'Italy', continent: 'Europe' },
-  { code: 'jp', value: 'japan', label: 'Japan', continent: 'Asia' },
-  { code: 'ke', value: 'kenya', label: 'Kenya', continent: 'Africa' },
-  { code: 'mx', value: 'mexico', label: 'Mexico', continent: 'North America' },
-  { code: 'nl', value: 'netherlands', label: 'Netherlands', continent: 'Europe' },
-  { code: 'nz', value: 'new-zealand', label: 'New Zealand', continent: 'Oceania' },
-  { code: 'no', value: 'norway', label: 'Norway', continent: 'Europe' },
-  { code: 'pe', value: 'peru', label: 'Peru', continent: 'South America' },
-  { code: 'pt', value: 'portugal', label: 'Portugal', continent: 'Europe' },
-  { code: 'sn', value: 'senegal', label: 'Senegal', continent: 'Africa' },
-  { code: 'kr', value: 'south-korea', label: 'South Korea', continent: 'Asia' },
-  { code: 'es', value: 'spain', label: 'Spain', continent: 'Europe' },
-  { code: 'se', value: 'sweden', label: 'Sweden', continent: 'Europe' },
-  { code: 'ch', value: 'switzerland', label: 'Switzerland', continent: 'Europe' },
-  { code: 'th', value: 'thailand', label: 'Thailand', continent: 'Asia' },
-  { code: 'gb', value: 'united-kingdom', label: 'United Kingdom', continent: 'Europe' },
-  { code: 'us', value: 'united-states', label: 'United States', continent: 'North America' },
-  { code: 'uy', value: 'uruguay', label: 'Uruguay', continent: 'South America' },
-]
-
-type Country = (typeof countries)[number]
-
-/**
- * A button that shows the value and opens a popup with the search at its top,
- * as shadcn's "Combobox in Popup". The button is the control, and focus moves
- * to the search while the popup is open.
- */
-export const ComboboxInPopup = clientEntry(import.meta.url, function ComboboxInPopup() {
-  return () => (
-    <Combobox name="country" items={countries} defaultValue={countries[29]}>
-      <ComboboxTrigger aria-label="Country" mix={triggerStyles}>
-        <ComboboxValue placeholder="Select country" />
-      </ComboboxTrigger>
-      <ComboboxContent>
-        <ComboboxInput showTrigger={false} aria-label="Search countries" placeholder="Search" />
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <ComboboxList>
-          {(country: Country) => (
-            <ComboboxItem key={country.code} value={country}>
-              {country.label}
             </ComboboxItem>
           )}
         </ComboboxList>
@@ -448,63 +564,6 @@ export const ComboboxWithForm = clientEntry(import.meta.url, function ComboboxWi
   )
 })
 
-/** Chips for the chosen frameworks, and a search after them. The list lines up with the chips. */
-function FrameworkChips(
-  handle: Handle<{
-    label: string
-    defaultValue?: string[]
-    disabled?: boolean
-    invalid?: boolean
-    showRemove?: boolean
-    id?: string
-    describedBy?: string
-  }>,
-) {
-  return () => {
-    let { label, defaultValue, disabled, invalid, showRemove, id, describedBy } = handle.props
-    return (
-      <Combobox
-        name="frameworks"
-        multiple
-        autoHighlight
-        items={frameworks}
-        defaultValue={defaultValue}
-        disabled={disabled}
-      >
-        <ComboboxChips mix={fieldWidth}>
-          <ComboboxValue>
-            {(values: string[]) => (
-              <>
-                {values.map((value) => (
-                  <ComboboxChip key={value} showRemove={showRemove}>
-                    {value}
-                  </ComboboxChip>
-                ))}
-                <ComboboxChipsInput
-                  id={id}
-                  aria-label={id ? undefined : label}
-                  aria-invalid={invalid ? 'true' : undefined}
-                  aria-describedby={describedBy}
-                  placeholder={values.length === 0 ? 'Add framework' : undefined}
-                />
-              </>
-            )}
-          </ComboboxValue>
-        </ComboboxChips>
-        <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
-          <FrameworkList />
-        </ComboboxContent>
-      </Combobox>
-    )
-  }
-}
-
-/** Several frameworks as chips. Backspace removes the last; the arrow keys reach the chips. */
-export const ComboboxMultiple = clientEntry(import.meta.url, function ComboboxMultiple() {
-  return () => <FrameworkChips label="Frameworks" defaultValue={[frameworks[0]]} />
-})
-
 /** A disabled multiple combobox: its chips can't be removed, and it leaves the form. */
 export const ComboboxMultipleDisabled = clientEntry(import.meta.url, function ComboboxMultipleDisabled() {
   return () => <FrameworkChips label="Frameworks, disabled" defaultValue={[frameworks[0], frameworks[1]]} disabled />
@@ -541,32 +600,6 @@ export const ComboboxMultipleNoRemove = clientEntry(import.meta.url, function Co
       defaultValue={[frameworks[0], frameworks[1]]}
       showRemove={false}
     />
-  )
-})
-
-/** Items with a title and a description, matched by the country's name. */
-export const ComboboxWithCustomItems = clientEntry(import.meta.url, function ComboboxWithCustomItems() {
-  return () => (
-    <Combobox items={countries} itemToStringValue={(country: Country) => country.code}>
-      <ComboboxInput aria-label="Country, with details" placeholder="Search countries..." mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No countries found.</ComboboxEmpty>
-        <ComboboxList>
-          {(country: Country) => (
-            <ComboboxItem key={country.code} value={country}>
-              <Item size="xs" mix={customItemStyles}>
-                <ItemContent>
-                  <ItemTitle>{country.label}</ItemTitle>
-                  <ItemDescription>
-                    {country.continent} ({country.code})
-                  </ItemDescription>
-                </ItemContent>
-              </Item>
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
   )
 })
 
@@ -798,52 +831,4 @@ export const ComboboxAsync = clientEntry(import.meta.url, function ComboboxAsync
       </Field>
     )
   }
-})
-
-/** Right-to-left: the chevron, the checks, the chips and their keys sit on the mirrored side. */
-export const ComboboxRtl = clientEntry(import.meta.url, function ComboboxRtl() {
-  let fruits = ['تفاح', 'موز', 'توت أزرق', 'عنب', 'أناناس']
-  return () => (
-    <div dir="rtl" lang="ar" mix={stackStyles}>
-      <Combobox items={fruits} defaultValue={fruits[1]}>
-        <ComboboxInput aria-label="الفاكهة" placeholder="اختر فاكهة" triggerLabel="عرض الاقتراحات" mix={fieldWidth} />
-        <ComboboxContent resultsLabel={(count) => `عدد النتائج: ${count}`}>
-          <ComboboxEmpty>لا توجد نتائج.</ComboboxEmpty>
-          <ComboboxList>
-            {(fruit: string) => (
-              <ComboboxItem key={fruit} value={fruit}>
-                {fruit}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>
-      <Combobox multiple items={fruits} defaultValue={[fruits[0], fruits[2]]}>
-        <ComboboxChips mix={fieldWidth}>
-          <ComboboxValue>
-            {(values: string[]) => (
-              <>
-                {values.map((value) => (
-                  <ComboboxChip key={value} removeLabel={`إزالة ${value}`}>
-                    {value}
-                  </ComboboxChip>
-                ))}
-                <ComboboxChipsInput aria-label="الفواكه" />
-              </>
-            )}
-          </ComboboxValue>
-        </ComboboxChips>
-        <ComboboxContent resultsLabel={(count) => `عدد النتائج: ${count}`}>
-          <ComboboxEmpty>لا توجد نتائج.</ComboboxEmpty>
-          <ComboboxList>
-            {(fruit: string) => (
-              <ComboboxItem key={fruit} value={fruit}>
-                {fruit}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>
-    </div>
-  )
 })
