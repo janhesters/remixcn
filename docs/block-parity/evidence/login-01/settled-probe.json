@@ -1,0 +1,305 @@
+{
+ "links": [
+  {
+   "window": "1280×800",
+   "theme": "dark",
+   "link": "forgot",
+   "how": "pointer",
+   "reads": [
+    {
+     "ms": 100,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 1000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 3000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    }
+   ]
+  },
+  {
+   "window": "1280×800",
+   "theme": "dark",
+   "link": "forgot",
+   "how": "keyboard",
+   "reads": [
+    {
+     "ms": 100,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 1000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 3000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    }
+   ]
+  },
+  {
+   "window": "1280×800",
+   "theme": "dark",
+   "link": "signup",
+   "how": "keyboard",
+   "reads": [
+    {
+     "ms": 100,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Sign up"
+    },
+    {
+     "ms": 1000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Sign up"
+    },
+    {
+     "ms": 3000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Sign up"
+    }
+   ]
+  },
+  {
+   "window": "390×844",
+   "theme": "dark",
+   "link": "forgot",
+   "how": "pointer",
+   "reads": [
+    {
+     "ms": 100,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 1000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 3000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    }
+   ]
+  },
+  {
+   "window": "390×844",
+   "theme": "dark",
+   "link": "forgot",
+   "how": "keyboard",
+   "reads": [
+    {
+     "ms": 100,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 1000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 3000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    }
+   ]
+  },
+  {
+   "window": "390×844",
+   "theme": "dark",
+   "link": "signup",
+   "how": "keyboard",
+   "reads": [
+    {
+     "ms": 100,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Sign up"
+    },
+    {
+     "ms": 1000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Sign up"
+    },
+    {
+     "ms": 3000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Sign up"
+    }
+   ]
+  },
+  {
+   "window": "340×673",
+   "theme": "light",
+   "link": "forgot",
+   "how": "pointer",
+   "reads": [
+    {
+     "ms": 100,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 1000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 3000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    }
+   ]
+  },
+  {
+   "window": "340×673",
+   "theme": "light",
+   "link": "forgot",
+   "how": "keyboard",
+   "reads": [
+    {
+     "ms": 100,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 1000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    },
+    {
+     "ms": 3000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Forgot your password?"
+    }
+   ]
+  },
+  {
+   "window": "340×673",
+   "theme": "light",
+   "link": "signup",
+   "how": "keyboard",
+   "reads": [
+    {
+     "ms": 100,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Sign up"
+    },
+    {
+     "ms": 1000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Sign up"
+    },
+    {
+     "ms": 3000,
+     "href": "/view/new-york-v4/login-01",
+     "focus": "Sign up"
+    }
+   ]
+  }
+ ],
+ "wheel": [
+  {
+   "side": "shadcn",
+   "frameBox": {
+    "x": 41,
+    "y": 63.796875,
+    "width": 1186,
+    "height": 930
+   },
+   "styles": [
+    "html: overflow visible, overscroll none",
+    "body: overflow visible, overscroll none"
+   ],
+   "galleryStyles": [
+    "html: overflow visible, overscroll none, scroll-behavior auto",
+    "body: overflow visible, overscroll none, scroll-behavior auto"
+   ],
+   "trials": [
+    {
+     "label": "over the frame",
+     "pointer": "634,432",
+     "galleryBefore": 544,
+     "galleryAfter": 544,
+     "blockBefore": 0,
+     "blockAfter": 0,
+     "hit": "iframe.relative.z-20"
+    },
+    {
+     "label": "over the frame, again",
+     "pointer": "634,432",
+     "galleryBefore": 544,
+     "galleryAfter": 544,
+     "blockBefore": 0,
+     "blockAfter": 0,
+     "hit": "iframe.relative.z-20"
+    },
+    {
+     "label": "over the card",
+     "pointer": "634,392",
+     "galleryBefore": 544,
+     "galleryAfter": 544,
+     "blockBefore": 0,
+     "blockAfter": 0,
+     "hit": "iframe.relative.z-20"
+    }
+   ]
+  },
+  {
+   "side": "remixcn",
+   "frameBox": {
+    "x": 41,
+    "y": 79.796875,
+    "width": 1186,
+    "height": 930
+   },
+   "styles": [
+    "html: overflow visible, overscroll auto",
+    "body: overflow visible, overscroll auto"
+   ],
+   "galleryStyles": [
+    "html: overflow visible, overscroll auto, scroll-behavior auto",
+    "body: overflow visible, overscroll auto, scroll-behavior auto"
+   ],
+   "trials": [
+    {
+     "label": "over the frame",
+     "pointer": "634,440",
+     "galleryBefore": 521,
+     "galleryAfter": 761,
+     "blockBefore": 0,
+     "blockAfter": 0,
+     "hit": "iframe"
+    },
+    {
+     "label": "over the frame, again",
+     "pointer": "634,440",
+     "galleryBefore": 521,
+     "galleryAfter": 761,
+     "blockBefore": 0,
+     "blockAfter": 0,
+     "hit": "iframe"
+    },
+    {
+     "label": "over the card",
+     "pointer": "634,400",
+     "galleryBefore": 521,
+     "galleryAfter": 761,
+     "blockBefore": 0,
+     "blockAfter": 0,
+     "hit": "iframe"
+    }
+   ]
+  }
+ ]
+}
