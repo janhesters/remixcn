@@ -8,6 +8,7 @@ import type { Handle, Props } from 'remix/component'
 import { CheckIcon, MinusIcon } from '#remixcn/lib/icons.tsx'
 import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
+import { uncheckedEntry } from '#remixcn/lib/unchecked-value.ts'
 
 export interface CheckboxProps extends Omit<
   Props<'input'>,
@@ -26,6 +27,16 @@ export interface CheckboxProps extends Omit<
    * both are set.
    */
   readOnly?: boolean
+  /**
+   * The value the form submits under `name` while the box is unchecked, as
+   * Base UI's `uncheckedValue` does. A native box submits nothing then, so
+   * without it your action can't tell an unchecked box from a missing one.
+   * An empty string is a value too. The box's checked state when the form
+   * submits decides, and the usual rules apply: a disabled or unnamed box
+   * submits nothing either way. It needs the component running in the
+   * browser, apart from a read-only box, whose state can't change.
+   */
+  uncheckedValue?: string
 }
 
 // The input draws the box, and the indicators sit on top of it in the same
@@ -46,9 +57,10 @@ const keepState = on<HTMLInputElement, 'click'>('click', (event) => event.preven
 // Nothing cancels those clicks before the browser runs the component, so a
 // read-only box starts as a stand-in: a button with the checkbox role and the
 // box's id, which takes focus and its label but has nothing to change, beside
-// a hidden input that submits the box's value. Once the browser runs the
-// component, it renders the native box in its place and hands it the focus.
-// Outside a client entry the stand-in stays.
+// a hidden input that submits the box's value, or its unchecked value while
+// it's unchecked. Once the browser runs the component, it renders the native
+// box in its place and hands it the focus. Outside a client entry the
+// stand-in stays.
 const standInKeys = new Set(['id', 'class', 'style', 'title', 'lang', 'dir', 'tabIndex'])
 
 function standInProps(props: object) {
@@ -142,10 +154,11 @@ export function Checkbox(handle: Handle<CheckboxProps>) {
   }
 
   return () => {
-    let { indeterminate, readOnly, mix, ...props } = handle.props
+    let { indeterminate, readOnly, uncheckedValue, mix, ...props } = handle.props
     let readOnlyNow = Boolean(readOnly) && !props.disabled
     let standIn = readOnlyNow && !running
     let checked = Boolean(props.checked ?? props.defaultChecked)
+    let standInValue = checked ? (props.value ?? props.defaultValue ?? 'on') : uncheckedValue
     if (!running) handle.queueTask(run)
 
     return (
@@ -168,7 +181,13 @@ export function Checkbox(handle: Handle<CheckboxProps>) {
             data-slot="checkbox"
             data-readonly={readOnlyNow ? '' : undefined}
             aria-readonly={readOnlyNow ? 'true' : undefined}
-            mix={[boxStyles, indeterminate !== undefined && mixedState(indeterminate), readOnlyNow && keepState, mix]}
+            mix={[
+              boxStyles,
+              uncheckedEntry(uncheckedValue),
+              indeterminate !== undefined && mixedState(indeterminate),
+              readOnlyNow && keepState,
+              mix,
+            ]}
           />
         )}
         <span data-slot="checkbox-indicator" mix={checkedIndicatorStyles}>
@@ -177,12 +196,12 @@ export function Checkbox(handle: Handle<CheckboxProps>) {
         <span data-slot="checkbox-mixed-indicator" mix={mixedIndicatorStyles}>
           <MinusIcon />
         </span>
-        {standIn && checked && props.name != null ? (
+        {standIn && standInValue !== undefined && props.name != null ? (
           <input
             type="hidden"
             data-slot="checkbox-read-only-value"
             name={props.name}
-            value={props.value ?? props.defaultValue ?? 'on'}
+            value={standInValue}
             form={props.form}
           />
         ) : null}

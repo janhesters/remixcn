@@ -38,8 +38,15 @@ export const page = componentPage({
   forms: () => (
     <P>
       It submits like a checkbox: its <Code>value</Code> while on, nothing while off. Read a missing name as "off" on
-      the server.
+      the server, or set <Code>uncheckedValue</Code>: the form then submits that value under the switch's name while
+      it's off, from its state when the form builds its data. An empty string is a value too, and a disabled or unnamed
+      switch still submits nothing.
     </P>
   ),
-  withoutJavaScript: () => <P>Switch is a native checkbox: everything works before any script runs.</P>,
+  withoutJavaScript: () => (
+    <P>
+      Switch is a native checkbox: everything works before any script runs, apart from <Code>uncheckedValue</Code>,
+      which a switch that is off submits only once the browser runs it, unless it's read-only.
+    </P>
+  ),
 })

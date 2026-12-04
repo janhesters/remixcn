@@ -26,6 +26,28 @@ async function settle() {
   }
 }
 
+let sinks = 0
+
+// Submits the form as the browser does, into a frame of its own, and returns
+// the entries the browser sends, or undefined when validation blocks it.
+function submitNatively(form: HTMLFormElement) {
+  let sink = document.createElement('iframe')
+  sink.name = `checkbox-sink-${++sinks}`
+  document.body.append(sink)
+  form.target = sink.name
+  form.action = 'about:blank'
+  let sent: string[][] | undefined
+  let record = (event: FormDataEvent) => (sent = [...event.formData].map(([name, value]) => [name, String(value)]))
+  let quiet = (event: Event) => event.preventDefault()
+  form.addEventListener('formdata', record)
+  form.addEventListener('invalid', quiet, true)
+  form.requestSubmit()
+  form.removeEventListener('formdata', record)
+  form.removeEventListener('invalid', quiet, true)
+  sink.remove()
+  return sent
+}
+
 describe('Checkbox in the browser', () => {
   it('toggles from its label and shows the check only while checked', async (t) => {
     let { $, act, cleanup } = render(
@@ -360,5 +382,193 @@ describe('Checkbox in the browser', () => {
     assert.equal(input.checked, true)
     assert.equal(container.querySelectorAll('button, input[type="hidden"]').length, 0)
     assert.deepEqual([...new FormData(form)], [['paid', 'confirmed']])
+  })
+
+  describe('with an unchecked value', () => {
+    it('submits it once while unchecked and its value once while checked, natively and through FormData', async (t) => {
+      let { $, act, cleanup } = render(
+        <form>
+          <Checkbox name="paid" value="yes" uncheckedValue="no" />
+        </form>,
+      )
+      t.after(cleanup)
+      let form = $('form') as HTMLFormElement
+      let input = $('input') as HTMLInputElement
+
+      assert.deepEqual([...new FormData(form)], [['paid', 'no']])
+      assert.deepEqual(submitNatively(form), [['paid', 'no']])
+      assert.equal(input.hasAttribute('uncheckedvalue'), false)
+
+      await act(() => input.click())
+      assert.deepEqual([...new FormData(form)], [['paid', 'yes']])
+      assert.deepEqual(submitNatively(form), [['paid', 'yes']])
+
+      await act(() => input.click())
+      assert.deepEqual([...new FormData(form)], [['paid', 'no']])
+    })
+
+    it('takes an empty string as a value, and submits nothing without one', async (t) => {
+      let { $, cleanup } = render(
+        <form>
+          <Checkbox name="paid" uncheckedValue="" />
+          <Checkbox name="sent" />
+        </form>,
+      )
+      t.after(cleanup)
+
+      assert.deepEqual([...new FormData($('form') as HTMLFormElement)], [['paid', '']])
+    })
+
+    it('sends nothing for a disabled, unnamed or fieldset-disabled box', async (t) => {
+      let { $, act, cleanup } = render(
+        <form>
+          <Checkbox name="disabled" uncheckedValue="no" disabled />
+          <Checkbox uncheckedValue="no" />
+          <Checkbox name="" uncheckedValue="no" />
+          <fieldset disabled>
+            <Checkbox name="fieldset" uncheckedValue="no" />
+          </fieldset>
+        </form>,
+      )
+      t.after(cleanup)
+      let form = $('form') as HTMLFormElement
+
+      assert.deepEqual([...new FormData(form)], [])
+
+      await act(() => {
+        ;($('fieldset') as HTMLFieldSetElement).disabled = false
+      })
+      assert.deepEqual([...new FormData(form)], [['fieldset', 'no']])
+    })
+
+    it('submits through the form its form attribute names, and only there', async (t) => {
+      let { $, cleanup } = render(
+        <div>
+          <form id="invoice"></form>
+          <form id="other">
+            <Checkbox name="paid" uncheckedValue="no" form="invoice" />
+          </form>
+        </div>,
+      )
+      t.after(cleanup)
+
+      assert.deepEqual([...new FormData($('#invoice') as HTMLFormElement)], [['paid', 'no']])
+      assert.deepEqual([...new FormData($('#other') as HTMLFormElement)], [])
+      assert.deepEqual(submitNatively($('#invoice') as HTMLFormElement), [['paid', 'no']])
+    })
+
+    it('keeps the entries of other controls with the same name', async (t) => {
+      let { $, cleanup } = render(
+        <form>
+          <Checkbox name="days" value="mon" uncheckedValue="none" defaultChecked />
+          <Checkbox name="days" value="tue" uncheckedValue="none" />
+          <input type="hidden" name="days" value="always" />
+        </form>,
+      )
+      t.after(cleanup)
+
+      assert.deepEqual(new FormData($('form') as HTMLFormElement).getAll('days'), ['mon', 'always', 'none'])
+    })
+
+    it('follows a reset, a controlled update and a script that sets checked', async (t) => {
+      let box = (checked?: boolean) => (
+        <form>
+          <Checkbox name="paid" value="yes" uncheckedValue="no" defaultChecked />
+          <Checkbox name="sent" value="yes" uncheckedValue="no" checked={checked} />
+        </form>
+      )
+      let { $, $$, root, act, cleanup } = render(box(false))
+      t.after(cleanup)
+      let form = $('form') as HTMLFormElement
+      let [paid, sent] = [...$$('input')] as HTMLInputElement[]
+
+      await act(() => paid.click())
+      assert.deepEqual(
+        [...new FormData(form)],
+        [
+          ['paid', 'no'],
+          ['sent', 'no'],
+        ],
+      )
+
+      form.reset()
+      assert.deepEqual(new FormData(form).getAll('paid'), ['yes'])
+
+      root.render(box(true))
+      root.flush()
+      assert.deepEqual(new FormData(form).getAll('sent'), ['yes'])
+      root.render(box(false))
+      root.flush()
+      assert.deepEqual(new FormData(form).getAll('sent'), ['no'])
+
+      sent.checked = true
+      assert.deepEqual(new FormData(form).getAll('sent'), ['yes'])
+    })
+
+    it('follows a new unchecked value, and stops once it is gone', async (t) => {
+      let box = (uncheckedValue?: string) => (
+        <form>
+          <Checkbox name="paid" uncheckedValue={uncheckedValue} />
+        </form>
+      )
+      let { $, root, cleanup } = render(box('no'))
+      t.after(cleanup)
+      let form = $('form') as HTMLFormElement
+
+      root.render(box('later'))
+      root.flush()
+      assert.deepEqual([...new FormData(form)], [['paid', 'later']])
+
+      root.render(box(undefined))
+      root.flush()
+      assert.deepEqual([...new FormData(form)], [])
+    })
+
+    it('lets a required box block the submission while it is unchecked', async (t) => {
+      let { $, act, cleanup } = render(
+        <form>
+          <Checkbox name="terms" value="accepted" uncheckedValue="declined" required />
+        </form>,
+      )
+      t.after(cleanup)
+      let form = $('form') as HTMLFormElement
+
+      assert.equal(submitNatively(form), undefined)
+      await act(() => ($('input') as HTMLInputElement).click())
+      assert.deepEqual(submitNatively(form), [['terms', 'accepted']])
+    })
+
+    it('submits it for a read-only box, which keeps its state', async (t) => {
+      let { $, act, cleanup } = render(
+        <form>
+          <Checkbox name="paid" value="yes" uncheckedValue="no" readOnly />
+        </form>,
+      )
+      t.after(cleanup)
+      let form = $('form') as HTMLFormElement
+
+      await act(() => ($('input') as HTMLInputElement).click())
+      assert.deepEqual([...new FormData(form)], [['paid', 'no']])
+    })
+
+    it('submits it once from a read-only stand-in, before and after the box runs', async (t) => {
+      let node = (
+        <form id="invoice">
+          <Checkbox id="paid" name="paid" value="yes" uncheckedValue="no" form="invoice" readOnly />
+        </form>
+      )
+      let container = await serverHtml(t, node)
+      let form = container.querySelector('form') as HTMLFormElement
+
+      assert.ok(container.querySelector('button[role="checkbox"]'))
+      assert.deepEqual([...new FormData(form)], [['paid', 'no']])
+
+      let { act, cleanup } = render(node, { container })
+      t.after(cleanup)
+      await act(() => settle())
+
+      assert.equal(container.querySelector('button, input[type="hidden"]'), null)
+      assert.deepEqual([...new FormData(form)], [['paid', 'no']])
+    })
   })
 })

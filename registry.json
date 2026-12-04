@@ -150,7 +150,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "A native checkbox in shadcn's style, with a mixed state for partial selections.",
-      "registryDependencies": ["@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
+      "registryDependencies": ["@remixcn/icons", "@remixcn/styles", "@remixcn/theme", "@remixcn/unchecked-value"],
       "files": [{ "path": "registry/ui/checkbox.tsx", "type": "registry:ui", "target": "@ui/checkbox.tsx" }]
     },
     {
@@ -952,7 +952,7 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "A native checkbox with the switch role, drawn as a track and a thumb in two sizes.",
-      "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+      "registryDependencies": ["@remixcn/styles", "@remixcn/theme", "@remixcn/unchecked-value"],
       "files": [{ "path": "registry/ui/switch.tsx", "type": "registry:ui", "target": "@ui/switch.tsx" }]
     },
     {
@@ -1456,6 +1456,14 @@
       "description": "Light, dark or the system's theme, chosen by the user: a head bootstrap that applies a saved choice before the first paint, and a keeper that reads, sets and keeps it through in-place document updates.",
       "registryDependencies": ["@remixcn/licenses", "@remixcn/theme"],
       "files": [{ "path": "registry/lib/theme-keeper.ts", "type": "registry:lib", "target": "@lib/theme-keeper.ts" }]
+    },
+    {
+      "name": "unchecked-value",
+      "type": "registry:lib",
+      "title": "Unchecked value",
+      "description": "Submits a value for an unchecked checkbox or switch under its name, read from its state when the form builds its data, with the usual rules for disabled, unnamed and outside-form controls.",
+      "registryDependencies": ["@remixcn/licenses"],
+      "files": [{ "path": "registry/lib/unchecked-value.ts", "type": "registry:lib", "target": "@lib/unchecked-value.ts" }]
     },
     {
       "name": "use-mobile",

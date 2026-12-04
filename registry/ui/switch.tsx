@@ -7,6 +7,7 @@ import type { Handle, Props } from 'remix/component'
 
 import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
+import { uncheckedEntry } from '#remixcn/lib/unchecked-value.ts'
 
 export type SwitchSize = 'sm' | 'default'
 
@@ -22,6 +23,16 @@ export interface SwitchProps extends Omit<
    * both are set.
    */
   readOnly?: boolean
+  /**
+   * The value the form submits under `name` while the switch is off, as
+   * Base UI's `uncheckedValue` does. A native switch submits nothing then, so
+   * without it your action can't tell an off switch from a missing one. An
+   * empty string is a value too. The switch's state when the form submits
+   * decides, and the usual rules apply: a disabled or unnamed switch submits
+   * nothing either way. It needs the component running in the browser, apart
+   * from a read-only switch, whose state can't change.
+   */
+  uncheckedValue?: string
 }
 
 // shadcn's track is 32px by 18.4px with a 16px thumb, or 24px by 14px with a 12px thumb.
@@ -45,9 +56,10 @@ const keepState = on<HTMLInputElement, 'click'>('click', (event) => event.preven
 // Nothing cancels those clicks before the browser runs the component, so a
 // read-only switch starts as a stand-in: a button with the switch role and
 // the switch's id, which takes focus and its label but has nothing to change,
-// beside a hidden input that submits the switch's value. Once the browser runs
-// the component, it renders the native switch in its place and hands it the
-// focus. Outside a client entry the stand-in stays.
+// beside a hidden input that submits the switch's value, or its unchecked
+// value while it's off. Once the browser runs the component, it renders the
+// native switch in its place and hands it the focus. Outside a client entry
+// the stand-in stays.
 const standInKeys = new Set(['id', 'class', 'style', 'title', 'lang', 'dir', 'tabIndex'])
 
 function standInProps(props: object) {
@@ -135,10 +147,11 @@ export function Switch(handle: Handle<SwitchProps>) {
   }
 
   return () => {
-    let { size = 'default', readOnly, mix, ...props } = handle.props
+    let { size = 'default', readOnly, uncheckedValue, mix, ...props } = handle.props
     let readOnlyNow = Boolean(readOnly) && !props.disabled
     let standIn = readOnlyNow && !running
     let checked = Boolean(props.checked ?? props.defaultChecked)
+    let standInValue = checked ? (props.value ?? props.defaultValue ?? 'on') : uncheckedValue
     if (!running) handle.queueTask(run)
 
     return (
@@ -164,16 +177,16 @@ export function Switch(handle: Handle<SwitchProps>) {
             data-size={size}
             data-readonly={readOnlyNow ? '' : undefined}
             aria-readonly={readOnlyNow ? 'true' : undefined}
-            mix={[tracks[size], readOnlyNow && keepState, mix]}
+            mix={[tracks[size], uncheckedEntry(uncheckedValue), readOnlyNow && keepState, mix]}
           />
         )}
         <span data-slot="switch-thumb" aria-hidden="true" mix={thumbs[size]} />
-        {standIn && checked && props.name != null ? (
+        {standIn && standInValue !== undefined && props.name != null ? (
           <input
             type="hidden"
             data-slot="switch-read-only-value"
             name={props.name}
-            value={props.value ?? props.defaultValue ?? 'on'}
+            value={standInValue}
             form={props.form}
           />
         ) : null}
