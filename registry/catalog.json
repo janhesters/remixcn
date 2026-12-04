@@ -2704,6 +2704,7 @@
         "docs": "https://ui.shadcn.com/blocks/sidebar#sidebar-11",
         "dependsOn": [
           "breadcrumb",
+          "collapsible",
           "icons",
           "separator",
           "sidebar",

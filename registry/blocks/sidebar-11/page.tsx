@@ -20,7 +20,7 @@ import { AppSidebar } from '#remixcn/components/blocks/sidebar-11/app-sidebar.ts
 // A code editor's page whose sidebar lists the changed files and the
 // project's files as a tree of folders that open and close. Page is a client
 // entry, so the sidebar runs in the browser: render it in your document's
-// <body>, and give the sidebar's links your own URLs.
+// <body>, and open the file each row names with your own handler.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const wide = '@media (width >= 48rem)'

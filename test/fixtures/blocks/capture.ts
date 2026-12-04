@@ -128,7 +128,7 @@ const states: Record<string, State> = {
     name: 'tree-keyboard',
     width: desktop,
     async prepare(page) {
-      let lib = page.locator('summary', { hasText: /^lib$/ })
+      let lib = page.getByRole('button', { name: 'lib', exact: true })
       await lib.focus()
       await page.keyboard.press('Enter')
       await page.keyboard.press('Tab')
