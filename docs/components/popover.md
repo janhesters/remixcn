@@ -138,7 +138,7 @@ Dispatched on the content before the popover opens or closes, with `open`, the n
 | `Popover.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's popover doesn't draw them |
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; `w-72` stays, within the room on screen |
 | Fade and zoom in and out | A fade in | A transform would move the box the positioning measures; it closes at once |
-| Docs: Basic, Align, With Form, RTL | `PopoverBasic`, `PopoverAlignments`, `PopoverWithForm`, the fixture's right-to-left section | |
+| Docs: lead preview (`popover-demo`), Basic, Align, With Form, RTL | `PopoverDemo`, `PopoverBasic`, `PopoverAlignments`, `PopoverWithForm`, `PopoverRtl`, in the reference's order and with its text | The demo names its dialog with `PopoverTitle`, where the reference's has a plain heading and no name. The parity comparison is in `docs/component-parity/popover.md` (#252) |
 | Example: Sides | `PopoverSides` | |
 | Example: In Dialog | `PopoverNested`, `PopoverModal` | The dialog example waits for the Dialog port |
 | — | `PopoverControlled` | The open-change event and an outside button |

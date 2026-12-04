@@ -71,7 +71,8 @@ Dispatched on the card before it opens or closes, with `open`, `reason` and `cau
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; `w-64` stays within the room on screen |
 | Fade and zoom | A fade in | As in Popover |
 | `PreviewCard.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's hover card doesn't draw them |
-| Docs: Basic, Trigger Delays, Positioning, Sides, RTL | `HoverCardBasic`, `HoverCardDelays`, `HoverCardSides`, the fixture's right-to-left section | |
+| Docs: lead preview and Basic (`hover-card-demo`), Sides, RTL | `HoverCardBasic`, `HoverCardSides`, `HoverCardRtl`, in the reference's order and with its text | The demo's trigger is a Button styled as a link, as the reference renders it. The parity comparison is in `docs/component-parity/hover-card.md` (#252) |
+| Docs: Trigger Delays, Positioning | `HoverCardDelays`, and `side` and `align` on `HoverCardContent` | The reference shows these as code only; `HoverCardDelays` runs them |
 | Example: In Dialog | Not yet | Waits for the Dialog port. A hover card inside a popover is tested instead |
 
 ## Accessibility checks

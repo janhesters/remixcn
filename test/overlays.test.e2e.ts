@@ -124,42 +124,39 @@ describe('Popover, Hover Card and Tooltip examples', () => {
   it('open a popover from the keyboard with focus inside, keep what you typed, and return focus on Escape', async (t) => {
     let { page } = await open(t)
     let form = example(page, 'popover-form')
-    let trigger = form.getByRole('button', { name: 'Reminder schedule' })
+    let trigger = form.getByRole('button', { name: 'Open Popover' })
 
     await tabInto(page, 'popover-form')
-    assert.equal(await focused(page), 'Reminder schedule')
+    assert.equal(await focused(page), 'Open Popover')
     await page.keyboard.press('Enter')
-    let dialog = page
-      .getByRole('dialog', { name: 'Reminder schedule' })
-      .filter({ has: page.getByLabel('Repeat every') })
+    let dialog = form.getByRole('dialog', { name: 'Dimensions' })
     await dialog.waitFor()
     assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
     // Focus moves to the first field on the frame after the popover shows.
-    let days = dialog.getByLabel('Days after due')
-    await page.waitForFunction((field) => document.activeElement === field, await days.elementHandle())
-    assert.equal(await days.evaluate((field) => field === document.activeElement), true)
-    assert.equal(await days.inputValue(), '3')
+    let width = dialog.getByLabel('Width')
+    await page.waitForFunction((field) => document.activeElement === field, await width.elementHandle())
+    assert.equal(await width.evaluate((field) => field === document.activeElement), true)
+    assert.equal(await width.inputValue(), '100%')
 
     await page.keyboard.press('ControlOrMeta+A')
-    await page.keyboard.type('30')
+    await page.keyboard.type('50%')
     await page.keyboard.press('Tab')
-    await page.keyboard.press('Tab')
-    assert.equal(await focused(page), 'Save')
+    assert.equal(await dialog.getByLabel('Height').evaluate((field) => field === document.activeElement), true)
     await page.keyboard.press('Escape')
     await dialog.waitFor({ state: 'hidden' })
-    await waitFocused(page, 'Reminder schedule')
-    assert.equal(await focused(page), 'Reminder schedule')
+    await waitFocused(page, 'Open Popover')
+    assert.equal(await focused(page), 'Open Popover')
     assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
 
     await page.keyboard.press('Enter')
     await dialog.waitFor()
-    assert.equal(await dialog.getByLabel('Days after due').inputValue(), '30')
+    assert.equal(await dialog.getByLabel('Width').inputValue(), '50%')
   })
 
   it('close a popover on a click outside and on Tab out, and its close button returns focus', async (t) => {
     let { page } = await open(t)
     let basic = example(page, 'popover-basic')
-    let trigger = basic.getByRole('button', { name: 'Payment terms' })
+    let trigger = basic.getByRole('button', { name: 'Open Popover' })
     let content = '[data-example="popover-basic"] [data-slot="popover-content"]'
 
     await trigger.click()
@@ -174,12 +171,12 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     await waitOpen(page, content, false)
     assert.equal(await page.locator(content).evaluate((element) => element.contains(document.activeElement)), false)
 
-    let form = example(page, 'popover-form')
-    await form.getByRole('button', { name: 'Reminder schedule' }).click()
-    await form.getByRole('button', { name: 'Save' }).click()
-    await waitOpen(page, '[data-example="popover-form"] [data-slot="popover-content"]', false)
-    await waitFocused(page, 'Reminder schedule')
-    assert.equal(await focused(page), 'Reminder schedule')
+    let controlled = example(page, 'popover-controlled')
+    await controlled.getByRole('button', { name: 'Overdue invoices' }).click()
+    await controlled.getByRole('button', { name: 'Close' }).click()
+    await waitOpen(page, '[data-example="popover-controlled"] [data-slot="popover-content"]', false)
+    await waitFocused(page, 'Overdue invoices')
+    assert.equal(await focused(page), 'Overdue invoices')
   })
 
   it('close a popover when Shift+Tab leaves through its trigger', async (t) => {
@@ -190,7 +187,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     await page.keyboard.press('Enter')
     await waitFocusIn(page, content)
     await page.keyboard.press('Shift+Tab')
-    assert.equal(await focused(page), 'Reminder schedule')
+    assert.equal(await focused(page), 'Open Popover')
     assert.equal(await isOpen(page, content), true)
 
     await page.keyboard.press('Shift+Tab')
@@ -293,10 +290,10 @@ describe('Popover, Hover Card and Tooltip examples', () => {
 
   it('open a hover card under a resting pointer, keep it while the pointer crosses to its link, and close it after', async (t) => {
     let { page } = await open(t)
-    let basic = example(page, 'hover-card-basic')
-    let content = '[data-example="hover-card-basic"] [data-slot="hover-card-content"]'
+    let basic = example(page, 'hover-card-link')
+    let content = '[data-example="hover-card-link"] [data-slot="hover-card-content"]'
     let link = basic.getByRole('link', { name: '@acme-labs' })
-    let trigger = await box(page, '[data-example="hover-card-basic"] [data-slot="hover-card-trigger"]')
+    let trigger = await box(page, '[data-example="hover-card-link"] [data-slot="hover-card-trigger"]')
 
     await link.hover()
     await page.locator(`${content}[data-open]`).waitFor()
@@ -318,9 +315,9 @@ describe('Popover, Hover Card and Tooltip examples', () => {
 
   it('put focus back on the hover card link when Escape closes the card from inside', async (t) => {
     let { page } = await open(t)
-    let content = '[data-example="hover-card-basic"] [data-slot="hover-card-content"]'
+    let content = '[data-example="hover-card-link"] [data-slot="hover-card-content"]'
 
-    await tabInto(page, 'hover-card-basic')
+    await tabInto(page, 'hover-card-link')
     assert.equal(await focused(page), '@acme-labs')
     await waitOpen(page, content)
     await page.keyboard.press('Tab')
@@ -334,7 +331,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
   it('open a tooltip on hover and keyboard focus, close it on Escape, and describe the trigger', async (t) => {
     let { page } = await open(t)
     let basic = example(page, 'tooltip-basic')
-    let trigger = basic.getByRole('button', { name: 'Show tooltip' })
+    let trigger = basic.getByRole('button', { name: 'Hover' })
     let content = '[data-example="tooltip-basic"] [data-slot="tooltip-content"]'
 
     let description = await trigger.evaluate((element) =>
@@ -344,7 +341,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
         .map((id) => document.getElementById(id)?.textContent)
         .join(' '),
     )
-    assert.equal(description, 'Add to the reminder list')
+    assert.equal(description, 'Add to library')
 
     await trigger.hover()
     await page.locator(`${content}[data-open]`).waitFor()
@@ -361,7 +358,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     let { page } = await open(t)
     await tabInto(page, 'tooltip-disabled')
 
-    assert.equal(await focused(page), 'Refund')
+    assert.equal(await focused(page), 'Disabled')
     await page.locator('[data-example="tooltip-disabled"] [data-slot="tooltip-content"][data-open]').waitFor()
   })
 
@@ -400,9 +397,9 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     await touch.goto('/')
     await touch.locator('html[data-ready]').waitFor({ state: 'attached' })
 
-    await example(touch, 'hover-card-basic').getByRole('link', { name: '@acme-labs' }).tap()
+    await example(touch, 'hover-card-link').getByRole('link', { name: '@acme-labs' }).tap()
     assert.equal(new URL(touch.url()).hash, '#acme-labs')
-    assert.equal(await isOpen(touch, '[data-example="hover-card-basic"] [data-slot="hover-card-content"]'), false)
+    assert.equal(await isOpen(touch, '[data-example="hover-card-link"] [data-slot="hover-card-content"]'), false)
 
     await example(touch, 'tooltip-link').getByRole('link', { name: 'Payment terms' }).tap()
     assert.equal(new URL(touch.url()).hash, '#payment-terms')
@@ -457,16 +454,19 @@ describe('Popover, Hover Card and Tooltip examples', () => {
 
     let basic = example(page, 'popover-basic')
     let content = '[data-example="popover-basic"] [data-slot="popover-content"]'
-    await basic.getByRole('button', { name: 'Payment terms' }).click()
+    await basic.getByRole('button', { name: 'Open Popover' }).click()
     assert.equal(await isOpen(page, content), true)
 
     release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-    await page.locator(`${content}[data-open][data-side="bottom"]`).waitFor({ state: 'attached' })
+    await page.locator(`${content}[data-open][data-side]`).waitFor({ state: 'attached' })
     assert.equal(await isOpen(page, content), true)
-    assert.equal(await basic.getByRole('button', { name: 'Payment terms' }).getAttribute('aria-expanded'), 'true')
+    assert.equal(await basic.getByRole('button', { name: 'Open Popover' }).getAttribute('aria-expanded'), 'true')
+    // The trigger may sit at the window's bottom edge, where the popover flips above it.
     let trigger = await box(page, '[data-example="popover-basic"] [data-slot="popover-trigger"]')
-    assert.equal((await box(page, content)).top, trigger.bottom + 4)
+    let popup = await box(page, content)
+    if ((await page.locator(content).getAttribute('data-side')) === 'top') assert.equal(popup.bottom, trigger.top - 4)
+    else assert.equal(popup.top, trigger.bottom + 4)
   })
 
   it('fit an open popover into 320px with text at 200%, without scrolling sideways', async (t) => {
@@ -474,7 +474,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     await page.setViewportSize({ width: 320, height: 640 })
     await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
 
-    await example(page, 'popover-form').getByRole('button', { name: 'Reminder schedule' }).click()
+    await example(page, 'popover-form').getByRole('button', { name: 'Open Popover' }).click()
     let content = '[data-example="popover-form"] [data-slot="popover-content"]'
     await page.locator(`${content}[data-open]`).waitFor()
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
@@ -539,7 +539,8 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     assert.equal(content.right, trigger.right)
 
     let sides = example(page, 'rtl-tooltip-sides')
-    await sides.getByRole('button', { name: 'inline start' }).hover()
+    await sides.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    await sides.getByRole('button', { name: 'بداية السطر' }).hover()
     let tooltip = sides.locator('[data-slot="tooltip-content"][data-open]')
     await tooltip.waitFor()
     assert.equal(await tooltip.getAttribute('data-side'), 'right')

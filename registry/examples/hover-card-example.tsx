@@ -12,56 +12,70 @@ import { HoverCard, HoverCardContent, HoverCardTrigger, hoverCardTrigger } from 
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
-const cardStyles = css({ display: 'grid', gap: space(1) })
-const nameStyles = css({ margin: 0, fontWeight: 600 })
-const textStyles = css({ margin: 0 })
-const mutedStyles = css({
-  margin: 0,
-  color: 'var(--muted-foreground)',
-  fontSize: 'var(--text-xs)',
-  lineHeight: 'var(--text-xs--line-height)',
+const centeredRowStyles = css({
+  display: 'flex',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
+  gap: space(2),
 })
-const linkStyles = css({ color: 'var(--primary)', textUnderlineOffset: '4px' })
+const rowsStyles = css({ display: 'grid', gap: space(4) })
+const stack = (steps: number) => css({ display: 'flex', flexDirection: 'column', gap: space(steps) })
+const nameStyles = css({ margin: 0, fontWeight: 600 })
+const headingStyles = css({ margin: 0, fontSize: 'inherit', lineHeight: 'inherit', fontWeight: 500 })
+const textStyles = css({ margin: 0 })
+const mutedStyles = (size: 'xs' | 'sm') =>
+  css({
+    margin: 0,
+    color: 'var(--muted-foreground)',
+    fontSize: `var(--text-${size})`,
+    lineHeight: `var(--text-${size}--line-height)`,
+  })
+const joinedStyles = css({ marginTop: space(1) })
+const capitalize = css({ textTransform: 'capitalize' })
 
-/** A customer link that previews the customer. The link in the card works too. */
+/** A profile that opens 10ms after the pointer rests on the link, and closes 100ms after it leaves. */
 export const HoverCardBasic = clientEntry(import.meta.url, function HoverCardBasic() {
   return () => (
     <HoverCard>
-      <HoverCardTrigger href="#acme-labs" delay={100} closeDelay={200} mix={buttonVariants({ variant: 'link' })}>
-        @acme-labs
-      </HoverCardTrigger>
+      <button
+        type="button"
+        mix={[buttonVariants({ variant: 'link' }), hoverCardTrigger({ delay: 10, closeDelay: 100 })]}
+      >
+        Hover Here
+      </button>
       <HoverCardContent>
-        <div mix={cardStyles}>
-          <p mix={nameStyles}>Acme Labs</p>
-          <p mix={textStyles}>Lab equipment, billed monthly. Pays within 12 days on average.</p>
-          <p mix={mutedStyles}>Customer since March 2021</p>
-          <a href="#acme-labs-invoices" mix={linkStyles}>
-            Open invoices
-          </a>
+        <div mix={stack(0.5)}>
+          <div mix={nameStyles}>@nextjs</div>
+          <div>The React Framework – created and maintained by @vercel.</div>
+          <div mix={[mutedStyles('xs'), joinedStyles]}>Joined December 2021</div>
         </div>
       </HoverCardContent>
     </HoverCard>
   )
 })
 
-const sides = ['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const
+const sides = ['left', 'top', 'bottom', 'right'] as const
 
-/** Every side, on buttons that look like Buttons. Inline start and end follow the text direction. */
+/** A card on each side of its trigger. */
 export const HoverCardSides = clientEntry(import.meta.url, function HoverCardSides() {
   return () => (
-    <div mix={rowStyles}>
+    <div mix={centeredRowStyles}>
       {sides.map((side) => (
         <HoverCard key={side}>
           <button
             type="button"
-            mix={[buttonVariants({ variant: 'outline' }), hoverCardTrigger({ delay: 100, closeDelay: 100 })]}
+            mix={[
+              buttonVariants({ variant: 'outline' }),
+              capitalize,
+              hoverCardTrigger({ delay: 100, closeDelay: 100 }),
+            ]}
           >
-            {side.replace('-', ' ')}
+            {side}
           </button>
           <HoverCardContent side={side}>
-            <div mix={cardStyles}>
-              <p mix={nameStyles}>Hover Card</p>
-              <p mix={textStyles}>This hover card appears on the {side.replace('-', ' ')} side of the trigger.</p>
+            <div mix={stack(1)}>
+              <h4 mix={headingStyles}>Hover Card</h4>
+              <p mix={textStyles}>This hover card appears on the {side} side of the trigger.</p>
             </div>
           </HoverCardContent>
         </HoverCard>
@@ -70,9 +84,54 @@ export const HoverCardSides = clientEntry(import.meta.url, function HoverCardSid
   )
 })
 
+const arabic = {
+  name: 'سماعات لاسلكية',
+  price: '٩٩.٩٩ $',
+  'inline-start': 'بداية السطر',
+  left: 'يسار',
+  top: 'أعلى',
+  bottom: 'أسفل',
+  right: 'يمين',
+  'inline-end': 'نهاية السطر',
+}
+
+const sideRows = [
+  ['left', 'top', 'bottom', 'right'],
+  ['inline-start', 'inline-end'],
+] as const
+
+/** In right-to-left text, inline start is on the right and inline end on the left. */
+export const HoverCardRtl = clientEntry(import.meta.url, function HoverCardRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={rowsStyles}>
+      {sideRows.map((row) => (
+        <div key={row.join()} mix={centeredRowStyles}>
+          {row.map((side) => (
+            <HoverCard key={side}>
+              <button
+                type="button"
+                mix={[buttonVariants({ variant: 'outline' }), hoverCardTrigger({ delay: 10, closeDelay: 100 })]}
+              >
+                {arabic[side]}
+              </button>
+              <HoverCardContent side={side}>
+                <div mix={stack(1)}>
+                  <div mix={nameStyles}>{arabic.name}</div>
+                  <div mix={mutedStyles('sm')}>{arabic.price}</div>
+                </div>
+              </HoverCardContent>
+            </HoverCard>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+})
+
 /**
- * Open and close delays. Base UI's defaults wait 600ms to open and 300ms to
- * close, so moving the pointer across a list opens nothing by accident.
+ * Open and close delays on links. Base UI's defaults wait 600ms to open and
+ * 300ms to close, so moving the pointer across a list opens nothing by
+ * accident.
  */
 export const HoverCardDelays = clientEntry(import.meta.url, function HoverCardDelays() {
   return () => (

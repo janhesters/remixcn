@@ -3,6 +3,8 @@
 // neither takes focus when it opens on load nor puts it on its trigger when
 // a press elsewhere closes it. Each
 // tooltip has its own provider: tooltips that share one close each other.
+// LinkHoverCard starts closed: it has a link inside, which the pointer
+// crosses to.
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
@@ -38,6 +40,7 @@ const inputStyles = css({
 const actionsStyles = css({ display: 'flex', justifyContent: 'flex-end' })
 const cardStyles = css({ display: 'grid', gap: space(1), '& p': { margin: 0 } })
 const mutedStyles = css({ color: 'var(--muted-foreground)' })
+const linkStyles = css({ color: 'var(--primary)', textUnderlineOffset: '4px' })
 
 export const OpenPopover = clientEntry(import.meta.url, function OpenPopover(handle: Handle) {
   return () => {
@@ -77,6 +80,28 @@ export const OpenHoverCard = clientEntry(import.meta.url, function OpenHoverCard
           </p>
           <p>Lab equipment, billed monthly.</p>
           <p mix={mutedStyles}>Customer since March 2021</p>
+        </div>
+      </HoverCardContent>
+    </HoverCard>
+  )
+})
+
+export const LinkHoverCard = clientEntry(import.meta.url, function LinkHoverCard() {
+  return () => (
+    <HoverCard>
+      <HoverCardTrigger href="#acme-labs" delay={100} closeDelay={200} mix={buttonVariants({ variant: 'link' })}>
+        @acme-labs
+      </HoverCardTrigger>
+      <HoverCardContent>
+        <div mix={cardStyles}>
+          <p>
+            <strong>Acme Labs</strong>
+          </p>
+          <p>Lab equipment, billed monthly. Pays within 12 days on average.</p>
+          <p mix={mutedStyles}>Customer since March 2021</p>
+          <a href="#acme-labs-invoices" mix={linkStyles}>
+            Open invoices
+          </a>
         </div>
       </HoverCardContent>
     </HoverCard>

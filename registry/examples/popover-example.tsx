@@ -6,6 +6,9 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { Input } from '#remixcn/ui/input.tsx'
+import { Label } from '#remixcn/ui/label.tsx'
 import {
   Popover,
   PopoverClose,
@@ -35,21 +38,171 @@ const hintStyles = css({
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
 })
-const narrowStyles = css({ width: '10rem' })
+const width = (rem: number) => css({ width: `${rem}rem` })
+const narrowStyles = width(10)
 const textStyles = css({ margin: 0 })
 
-/** A title and a description name and describe the popover. */
+const demoGrid = (steps: number) => css({ display: 'grid', gap: space(steps) })
+const demoHeader = css({ gap: space(2) })
+const demoTitle = css({ lineHeight: 1 })
+const demoRow = css({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+  alignItems: 'center',
+  gap: space(4),
+})
+const demoInput = css({ gridColumn: 'span 2', height: space(8) })
+
+/** A popover with the dimensions of a layer, each in a field. */
+export const PopoverDemo = clientEntry(import.meta.url, function PopoverDemo(handle: Handle) {
+  let fields = [
+    ['width', 'Width', '100%'],
+    ['max-width', 'Max. width', '300px'],
+    ['height', 'Height', '25px'],
+    ['max-height', 'Max. height', 'none'],
+  ] as const
+
+  return () => (
+    <Popover>
+      <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Open popover</PopoverTrigger>
+      <PopoverContent mix={width(20)}>
+        <div mix={demoGrid(4)}>
+          <PopoverHeader mix={demoHeader}>
+            <PopoverTitle mix={demoTitle}>Dimensions</PopoverTitle>
+            <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+          </PopoverHeader>
+          <div mix={demoGrid(2)}>
+            {fields.map(([name, label, value]) => (
+              <div key={name} mix={demoRow}>
+                <Label for={`${handle.id}-${name}`}>{label}</Label>
+                <Input id={`${handle.id}-${name}`} defaultValue={value} mix={demoInput} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </PopoverContent>
+    </Popover>
+  )
+})
+
+const fitStyles = css({ width: 'fit-content' })
+
+/** A simple popover with a header, title, and description. */
 export const PopoverBasic = clientEntry(import.meta.url, function PopoverBasic() {
   return () => (
     <Popover>
-      <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Payment terms</PopoverTrigger>
+      <PopoverTrigger mix={[buttonVariants({ variant: 'outline' }), fitStyles]}>Open Popover</PopoverTrigger>
       <PopoverContent align="start">
         <PopoverHeader>
-          <PopoverTitle>Payment terms</PopoverTitle>
-          <PopoverDescription>Invoices are due 30 days after they are sent.</PopoverDescription>
+          <PopoverTitle>Dimensions</PopoverTitle>
+          <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
         </PopoverHeader>
       </PopoverContent>
     </Popover>
+  )
+})
+
+const alignRowStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(6) })
+
+/** The `align` prop aligns the popover to the start, center or end of its trigger. */
+export const PopoverAlignments = clientEntry(import.meta.url, function PopoverAlignments() {
+  return () => (
+    <div mix={alignRowStyles}>
+      {(['start', 'center', 'end'] as const).map((align) => (
+        <Popover key={align}>
+          <PopoverTrigger mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+            {align[0].toUpperCase() + align.slice(1)}
+          </PopoverTrigger>
+          <PopoverContent align={align} mix={narrowStyles}>
+            Aligned to {align}
+          </PopoverContent>
+        </Popover>
+      ))}
+    </div>
+  )
+})
+
+const formGroupStyles = css({ gap: space(4) })
+// The reference's 16rem popover fits each label and its input on one row: the
+// label asks for half the row and the input for all of it, and both shrink in
+// proportion, so the label takes about a third. A Field row would wrap its
+// parts onto lines of their own below 8rem, so this row keeps them on one, and
+// each one-word label stays as wide as its word, also with text at 200%.
+const oneRowStyles = css({ flexWrap: 'nowrap' })
+const halfStyles = css({ flex: '0 1 50%', minWidth: 'max-content' })
+const rowInputStyles = css({ flex: '0 1 100%', minWidth: 0 })
+
+/**
+ * A popover with form fields inside. They keep what you type while it's
+ * closed, because the popover stays in the document.
+ */
+export const PopoverWithForm = clientEntry(import.meta.url, function PopoverWithForm(handle: Handle) {
+  return () => (
+    <Popover>
+      <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Open Popover</PopoverTrigger>
+      <PopoverContent align="start" mix={width(16)}>
+        <PopoverHeader>
+          <PopoverTitle>Dimensions</PopoverTitle>
+          <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+        </PopoverHeader>
+        <FieldGroup mix={formGroupStyles}>
+          <Field orientation="horizontal" mix={oneRowStyles}>
+            <FieldLabel for={`${handle.id}-width`} mix={halfStyles}>
+              Width
+            </FieldLabel>
+            <Input id={`${handle.id}-width`} mix={rowInputStyles} defaultValue="100%" />
+          </Field>
+          <Field orientation="horizontal" mix={oneRowStyles}>
+            <FieldLabel for={`${handle.id}-height`} mix={halfStyles}>
+              Height
+            </FieldLabel>
+            <Input id={`${handle.id}-height`} mix={rowInputStyles} defaultValue="25px" />
+          </Field>
+        </FieldGroup>
+      </PopoverContent>
+    </Popover>
+  )
+})
+
+const centeredRowStyles = css({ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: space(2) })
+const rowsStyles = css({ display: 'grid', gap: space(4) })
+
+const arabic = {
+  title: 'الأبعاد',
+  description: 'تعيين الأبعاد للطبقة.',
+  'inline-start': 'بداية السطر',
+  left: 'يسار',
+  top: 'أعلى',
+  bottom: 'أسفل',
+  right: 'يمين',
+  'inline-end': 'نهاية السطر',
+}
+
+const sideRows = [
+  ['left', 'top', 'bottom', 'right'],
+  ['inline-start', 'inline-end'],
+] as const
+
+/** In right-to-left text, inline start is on the right and inline end on the left. */
+export const PopoverRtl = clientEntry(import.meta.url, function PopoverRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={rowsStyles}>
+      {sideRows.map((row) => (
+        <div key={row.join()} mix={centeredRowStyles}>
+          {row.map((side) => (
+            <Popover key={side}>
+              <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>{arabic[side]}</PopoverTrigger>
+              <PopoverContent side={side}>
+                <PopoverHeader>
+                  <PopoverTitle>{arabic.title}</PopoverTitle>
+                  <PopoverDescription>{arabic.description}</PopoverDescription>
+                </PopoverHeader>
+              </PopoverContent>
+            </Popover>
+          ))}
+        </div>
+      ))}
+    </div>
   )
 })
 
@@ -58,7 +211,7 @@ const sides = [
   ['bottom', 'right', 'inline-end'],
 ] as const
 
-/** Every side. Inline start and end follow the text direction. */
+/** Every side, in left-to-right text. Inline start and end follow the text direction. */
 export const PopoverSides = clientEntry(import.meta.url, function PopoverSides() {
   return () => (
     <div mix={stackStyles}>
@@ -78,77 +231,7 @@ export const PopoverSides = clientEntry(import.meta.url, function PopoverSides()
   )
 })
 
-/** Start, center and end alignment along the side. */
-export const PopoverAlignments = clientEntry(import.meta.url, function PopoverAlignments() {
-  return () => (
-    <div mix={rowStyles}>
-      {(['start', 'center', 'end'] as const).map((align) => (
-        <Popover key={align}>
-          <PopoverTrigger mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
-            {align[0].toUpperCase() + align.slice(1)}
-          </PopoverTrigger>
-          <PopoverContent align={align} mix={narrowStyles}>
-            Aligned to {align}
-          </PopoverContent>
-        </Popover>
-      ))}
-    </div>
-  )
-})
-
-const fieldsStyles = css({ display: 'grid', gap: space(3) })
-const fieldStyles = css({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 6rem), 1fr))',
-  alignItems: 'center',
-  gap: space(2),
-  '& label': { fontWeight: 500 },
-})
-const inputStyles = css({
-  minWidth: 0,
-  minHeight: space(8),
-  paddingInline: space(2.5),
-  border: '1px solid var(--input)',
-  borderRadius: 'var(--radius-md)',
-  backgroundColor: 'transparent',
-})
 const actionsStyles = css({ display: 'flex', justifyContent: 'flex-end', gap: space(2) })
-
-/**
- * Fields in a popover. They keep what you type while it's closed, because the
- * popover stays in the document. Save closes it and returns focus to the trigger.
- */
-export const PopoverWithForm = clientEntry(import.meta.url, function PopoverWithForm(handle: Handle) {
-  return () => {
-    let days = `${handle.id}-days`
-    let repeat = `${handle.id}-repeat`
-
-    return (
-      <Popover>
-        <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Reminder schedule</PopoverTrigger>
-        <PopoverContent align="start">
-          <PopoverHeader>
-            <PopoverTitle>Reminder schedule</PopoverTitle>
-            <PopoverDescription>When Acme Labs hears about an open invoice.</PopoverDescription>
-          </PopoverHeader>
-          <div mix={fieldsStyles}>
-            <div mix={fieldStyles}>
-              <label for={days}>Days after due</label>
-              <input id={days} type="number" min={1} defaultValue="3" mix={inputStyles} />
-            </div>
-            <div mix={fieldStyles}>
-              <label for={repeat}>Repeat every</label>
-              <input id={repeat} defaultValue="7 days" mix={inputStyles} />
-            </div>
-          </div>
-          <div mix={actionsStyles}>
-            <PopoverClose mix={buttonVariants({ size: 'sm' })}>Save</PopoverClose>
-          </div>
-        </PopoverContent>
-      </Popover>
-    )
-  }
-})
 
 /**
  * Opens when the pointer rests on its trigger for `delay`, stays open while

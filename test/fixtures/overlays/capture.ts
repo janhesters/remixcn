@@ -60,7 +60,7 @@ const shots: Shot[] = [
     colorScheme: 'light',
     example: 'hover-card-basic',
     async prepare(page) {
-      await page.locator('[data-example="hover-card-basic"] a').first().hover()
+      await page.locator('[data-example="hover-card-basic"] button').first().hover()
       await page.locator('[data-example="hover-card-basic"] [data-slot="hover-card-content"][data-open]').waitFor()
     },
   },
