@@ -20,7 +20,12 @@ const registryExamples = href('docs/registry/examples/')
 // Featured shows Sidebar 07 in the gallery's viewer without Sidebar 13, whose
 // preview opens a dialog that takes focus from the page when its frame loads
 // (https://github.com/janhesters/remixcn/issues/436#issuecomment-7400774589).
+// Its previews load as empty pages in the Code view test: WebKit runs each
+// same-origin frame on the page's main thread, and Dashboard 01 hydrating
+// there held the page for up to 15 seconds under shard load, past each step's
+// five-second wait (#542).
 const featured = href('blocks/')
+const featuredPreviews = featuredBlocks.map((block) => block.preview)
 
 type Scheme = 'light' | 'dark'
 type Locator = ReturnType<Page['locator']>
@@ -184,7 +189,7 @@ describe('the code colors', () => {
   })
 
   it("color a block's files once its Code view shows them by keyboard, in dark too, and copy each exactly", async (t) => {
-    let { page, problems } = await open(t, featured, { colorScheme: 'dark' })
+    let { page, problems } = await open(t, featured, { colorScheme: 'dark', empty: featuredPreviews })
     let block = featuredBlocks.find((candidate) => candidate.name === 'sidebar-07')!
     let entry = page.locator(`[data-docs-block="${block.name}"]`)
 
