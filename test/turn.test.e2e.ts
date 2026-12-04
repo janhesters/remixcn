@@ -1,4 +1,4 @@
-import type { BrowserContextOptions } from 'playwright'
+import type { BrowserContext, BrowserContextOptions } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe } from 'remix/test'
@@ -22,6 +22,11 @@ async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
   t.after(() => void examples.close())
 
   let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+  // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
+  // and server. So a context a test opens beside that page closes first: on Node 24.3.0 a connection
+  // it keeps open, even one that never sent a request, holds the server's close (#423).
+  let contexts: BrowserContext[] = []
+  t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
   let browser = page.context().browser()!
   /** Opens a page in a context of its own beside the runner's, recorded as `label`. */
@@ -29,7 +34,7 @@ async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
     let context = await step(t, `${label}: browser.newContext(${JSON.stringify(options)})`, () =>
       browser.newContext({ baseURL: server.baseUrl, ...options }),
     )
-    t.after(() => context.close())
+    contexts.push(context)
     return watchPage(t, await step(t, `${label}: context.newPage()`, () => context.newPage()), { label, watchdog })
   }
   await step(t, 'start the trace', () => trace.start(page))
