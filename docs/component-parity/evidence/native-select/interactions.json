@@ -1,0 +1,593 @@
+{
+ "component": "native-select",
+ "script": "docs/component-parity/batches/249/interactions.ts",
+ "fix": {
+  "inputs": {
+   "capturedAt": "2026-12-03T20:33:02.616Z",
+   "browser": "Chromium 156.0.8078.4, headless",
+   "theme": "light",
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "http://localhost:4749"
+   },
+   "remixcnBuild": "163d861b"
+  },
+  "steps": {
+   "lead · desktop": {
+    "shadcn": {
+     "start": {
+      "value": "",
+      "shown": "Select status",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Select status",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "todo",
+      "shown": "Todo",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "in-progress",
+      "shown": "In Progress",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "todo",
+      "shown": "Todo",
+      "focused": true,
+      "disabled": false
+     }
+    },
+    "remixcn": {
+     "start": {
+      "value": "",
+      "shown": "Select status",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Select status",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "todo",
+      "shown": "Todo",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "in-progress",
+      "shown": "In Progress",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "todo",
+      "shown": "Todo",
+      "focused": true,
+      "disabled": false
+     }
+    }
+   },
+   "groups · desktop": {
+    "shadcn": {
+     "start": {
+      "value": "",
+      "shown": "Select department",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Select department",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "frontend",
+      "shown": "Frontend",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "backend",
+      "shown": "Backend",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "frontend",
+      "shown": "Frontend",
+      "focused": true,
+      "disabled": false
+     }
+    },
+    "remixcn": {
+     "start": {
+      "value": "",
+      "shown": "Select department",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Select department",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "frontend",
+      "shown": "Frontend",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "backend",
+      "shown": "Backend",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "frontend",
+      "shown": "Frontend",
+      "focused": true,
+      "disabled": false
+     }
+    }
+   },
+   "disabled · desktop": {
+    "shadcn": {
+     "start": {
+      "value": "",
+      "shown": "Disabled",
+      "focused": false,
+      "disabled": true
+     }
+    },
+    "remixcn": {
+     "start": {
+      "value": "",
+      "shown": "Disabled",
+      "focused": false,
+      "disabled": true
+     }
+    }
+   },
+   "invalid · desktop": {
+    "shadcn": {
+     "start": {
+      "value": "",
+      "shown": "Error state",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Error state",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "apple",
+      "shown": "Apple",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "banana",
+      "shown": "Banana",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "apple",
+      "shown": "Apple",
+      "focused": true,
+      "disabled": false
+     }
+    },
+    "remixcn": {
+     "start": {
+      "value": "",
+      "shown": "Error state",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Error state",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "apple",
+      "shown": "Apple",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "banana",
+      "shown": "Banana",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "apple",
+      "shown": "Apple",
+      "focused": true,
+      "disabled": false
+     }
+    }
+   },
+   "rtl · desktop": {
+    "shadcn": {
+     "start": {
+      "value": "",
+      "shown": "اختر الحالة",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "اختر الحالة",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "todo",
+      "shown": "مهام",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "in-progress",
+      "shown": "قيد التنفيذ",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "todo",
+      "shown": "مهام",
+      "focused": true,
+      "disabled": false
+     }
+    },
+    "remixcn": {
+     "start": {
+      "value": "",
+      "shown": "اختر الحالة",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "اختر الحالة",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "todo",
+      "shown": "مهام",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "in-progress",
+      "shown": "قيد التنفيذ",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "todo",
+      "shown": "مهام",
+      "focused": true,
+      "disabled": false
+     }
+    }
+   },
+   "lead · mobile": {
+    "shadcn": {
+     "start": {
+      "value": "",
+      "shown": "Select status",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Select status",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "todo",
+      "shown": "Todo",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "in-progress",
+      "shown": "In Progress",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "todo",
+      "shown": "Todo",
+      "focused": true,
+      "disabled": false
+     }
+    },
+    "remixcn": {
+     "start": {
+      "value": "",
+      "shown": "Select status",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Select status",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "todo",
+      "shown": "Todo",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "in-progress",
+      "shown": "In Progress",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "todo",
+      "shown": "Todo",
+      "focused": true,
+      "disabled": false
+     }
+    }
+   },
+   "groups · mobile": {
+    "shadcn": {
+     "start": {
+      "value": "",
+      "shown": "Select department",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Select department",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "frontend",
+      "shown": "Frontend",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "backend",
+      "shown": "Backend",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "frontend",
+      "shown": "Frontend",
+      "focused": true,
+      "disabled": false
+     }
+    },
+    "remixcn": {
+     "start": {
+      "value": "",
+      "shown": "Select department",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Select department",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "frontend",
+      "shown": "Frontend",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "backend",
+      "shown": "Backend",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "frontend",
+      "shown": "Frontend",
+      "focused": true,
+      "disabled": false
+     }
+    }
+   },
+   "disabled · mobile": {
+    "shadcn": {
+     "start": {
+      "value": "",
+      "shown": "Disabled",
+      "focused": false,
+      "disabled": true
+     }
+    },
+    "remixcn": {
+     "start": {
+      "value": "",
+      "shown": "Disabled",
+      "focused": false,
+      "disabled": true
+     }
+    }
+   },
+   "invalid · mobile": {
+    "shadcn": {
+     "start": {
+      "value": "",
+      "shown": "Error state",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Error state",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "apple",
+      "shown": "Apple",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "banana",
+      "shown": "Banana",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "apple",
+      "shown": "Apple",
+      "focused": true,
+      "disabled": false
+     }
+    },
+    "remixcn": {
+     "start": {
+      "value": "",
+      "shown": "Error state",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "Error state",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "apple",
+      "shown": "Apple",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "banana",
+      "shown": "Banana",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "apple",
+      "shown": "Apple",
+      "focused": true,
+      "disabled": false
+     }
+    }
+   },
+   "rtl · mobile": {
+    "shadcn": {
+     "start": {
+      "value": "",
+      "shown": "اختر الحالة",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "اختر الحالة",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "todo",
+      "shown": "مهام",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "in-progress",
+      "shown": "قيد التنفيذ",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "todo",
+      "shown": "مهام",
+      "focused": true,
+      "disabled": false
+     }
+    },
+    "remixcn": {
+     "start": {
+      "value": "",
+      "shown": "اختر الحالة",
+      "focused": false,
+      "disabled": false
+     },
+     "focused": {
+      "value": "",
+      "shown": "اختر الحالة",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDown": {
+      "value": "todo",
+      "shown": "مهام",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowDownTwice": {
+      "value": "in-progress",
+      "shown": "قيد التنفيذ",
+      "focused": true,
+      "disabled": false
+     },
+     "arrowUp": {
+      "value": "todo",
+      "shown": "مهام",
+      "focused": true,
+      "disabled": false
+     }
+    }
+   }
+  },
+  "pairs": [
+   "interaction-pairs/lead-desktop-arrow-down.webp",
+   "interaction-pairs/groups-desktop-arrow-down.webp",
+   "interaction-pairs/invalid-desktop-arrow-down.webp",
+   "interaction-pairs/rtl-desktop-arrow-down.webp",
+   "interaction-pairs/lead-mobile-arrow-down.webp",
+   "interaction-pairs/groups-mobile-arrow-down.webp",
+   "interaction-pairs/invalid-mobile-arrow-down.webp",
+   "interaction-pairs/rtl-mobile-arrow-down.webp"
+  ]
+ }
+}
