@@ -4,27 +4,63 @@
   "rows": [
     {
       "name": "context-menu",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "RemixCN now shows the reference's eleven examples in its order, with its labels and dashed areas, measured the same size at 1280. After #260 the open menu matches its radius, padding and text; the shared styles that #410 checks still differ: the menu's 8rem minimum width against 9rem, its border against a ring, and the font. The area also takes focus, so Shift+F10 opens it.",
+      "evidence": [
+        "context-menu.md",
+        "evidence/context-menu/summary.md",
+        "evidence/context-menu/capture.json",
+        "evidence/context-menu/interactions.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/250"
+      ]
     },
     {
       "name": "dropdown-menu",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "RemixCN now shows the reference's thirteen examples in its order, with its labels, icons and submenus, nested ones placed and focused since #334, and menus that stay open on a radio choice. After #260 the trigger and open menu match its size and radius; the shared styles that #410 checks still differ: the trigger's padding and color, the menu's border against a ring, and the font.",
+      "evidence": [
+        "dropdown-menu.md",
+        "evidence/dropdown-menu/summary.md",
+        "evidence/dropdown-menu/capture.json",
+        "evidence/dropdown-menu/interactions.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/250"
+      ]
     },
     {
       "name": "menubar",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "RemixCN now shows the reference's six examples in its order, with its menus, submenus, checkbox and radio items. After #260 the bar's radius and the menus' radius, padding and text match; the shared styles that #410 checks still differ: the bar's 38px height, shadow and background, the triggers' padding, the menus' minimum width and the font.",
+      "evidence": [
+        "menubar.md",
+        "evidence/menubar/summary.md",
+        "evidence/menubar/capture.json",
+        "evidence/menubar/interactions.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/250"
+      ]
     },
     {
       "name": "navigation-menu",
-      "result": "not-started",
-      "summary": "",
-      "evidence": []
+      "result": "pending",
+      "summary": "RemixCN now shows the reference's demo and right-to-left menu with their panels and links, and its arrow keys skip the button hidden at 390px. After #260 the radius matches; the shared styles that #410 checks still differ: the triggers' 16px side padding wraps the list at 390px, the panel's padding and border, and the font.",
+      "evidence": [
+        "navigation-menu.md",
+        "evidence/navigation-menu/summary.md",
+        "evidence/navigation-menu/capture.json",
+        "evidence/navigation-menu/interactions.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/410",
+        "https://github.com/janhesters/remixcn/issues/250"
+      ]
     }
   ]
 }

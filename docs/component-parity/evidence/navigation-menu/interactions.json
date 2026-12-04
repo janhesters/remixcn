@@ -1,0 +1,4684 @@
+{
+ "component": "navigation-menu",
+ "script": "docs/component-parity/batches/250/interactions.ts",
+ "baseline": {
+  "inputs": {
+   "capturedAt": "2026-12-03T01:17:12.130Z",
+   "browser": "Chromium 156.0.8078.4, headless",
+   "theme": "light",
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "https://remixcn.com"
+   },
+   "remixcnBuild": "the deployed site"
+  },
+  "steps": {
+   "lead · desktop": {
+    "shadcn": {
+     "example": "lead",
+     "start": {
+      "control": {
+       "x": 430.5,
+       "y": 200,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 241
+     },
+     "visibleTriggers": [
+      "Getting started",
+      "Components",
+      "With Icon"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 430.5,
+       "y": 200,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 431,
+        "y": 244,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 241,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "392px",
+        "height": "170px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "4px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "384px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "8px",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "384px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-open data-slot=navigation-menu-content",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs",
+       "        div",
+       "          div \"Introduction\"",
+       "          div \"Re-usable components built wit\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/installation",
+       "        div",
+       "          div \"Installation\"",
+       "          div \"How to install dependencies an\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/primitives/typography",
+       "        div",
+       "          div \"Typography\"",
+       "          div \"Styles for headings, paragraph\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"Introduction Re-usable components built with Tailwind CSS.\":\n      - /url: /docs\n  - listitem:\n    - link \"Installation How to install dependencies and structure your app.\":\n      - /url: /docs/installation\n  - listitem:\n    - link \"Typography Styles for headings, paragraphs, lists...etc\":\n      - /url: /docs/primitives/typography"
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 572,
+        "y": 458,
+        "width": 608,
+        "height": 246,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 6
+       }
+      ],
+      "expandedTriggers": [
+       "Components"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 27
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 27
+     },
+     "click": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 431,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 27
+     },
+     "escape": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 27
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 431,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"IntroductionRe-usable components built w\"",
+      "focusInPopup": true,
+      "scrollY": 27
+     },
+     "arrowDown": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 431,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"InstallationHow to install dependencies \"",
+      "focusInPopup": true,
+      "scrollY": 27
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 27
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Components\"",
+      "focusInPopup": false,
+      "scrollY": 27
+     }
+    },
+    "remixcn": {
+     "example": "NavigationMenuBasic",
+     "start": {
+      "control": {
+       "x": 405.7,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "visibleTriggers": [
+      "Getting started",
+      "Reports",
+      "With icon"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 405.7,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 406,
+        "y": 244,
+        "width": 404,
+        "height": 208,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 190,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "404px",
+        "height": "208px",
+        "min-width": "0px",
+        "border-radius": "6px",
+        "padding": "8px 10px 8px 8px",
+        "gap": "normal",
+        "font-family": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(0, 0, 0, 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "384px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "2px",
+        "padding": "8px",
+        "gap": "6px",
+        "font-family": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "oklab(0.97 0 0 / 0.5)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "384px",
+        "height": "190px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "4px",
+        "font-family": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-slot=navigation-menu-content data-open data-side=bottom data-align=start",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link aria-current=page href=#introduction",
+       "        div",
+       "          strong \"Introduction\"",
+       "          span \"How billing works, from the fi\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#setup",
+       "        div",
+       "          strong \"Setup\"",
+       "          span \"Add your company, your bank ac\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#first-invoice",
+       "        div",
+       "          strong \"Your first invoice\"",
+       "          span \"Write an invoice and send it i\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"Introduction How billing works, from the first quote to the paid invoice.\":\n      - /url: \"#introduction\"\n      - strong: Introduction\n      - text: How billing works, from the first quote to the paid invoice.\n  - listitem:\n    - link \"Setup Add your company, your bank account and your tax numbers.\":\n      - /url: \"#setup\"\n      - strong: Setup\n      - text: Add your company, your bank account and your tax numbers.\n  - listitem:\n    - link \"Your first invoice Write an invoice and send it in under a minute.\":\n      - /url: \"#first-invoice\"\n      - strong: Your first invoice\n      - text: Write an invoice and send it in under a minute."
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 405.7,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 546,
+        "y": 244,
+        "width": 596,
+        "height": 174,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 4
+       }
+      ],
+      "expandedTriggers": [
+       "Reports"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 405.7,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "click": {
+      "control": {
+       "x": 405.7,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 406,
+        "y": 244,
+        "width": 404,
+        "height": 208,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "escape": {
+      "control": {
+       "x": 405.7,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 405.7,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 406,
+        "y": 244,
+        "width": 404,
+        "height": 208,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "arrowDown": {
+      "control": {
+       "x": 405.7,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 406,
+        "y": 244,
+        "width": 404,
+        "height": 208,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"IntroductionHow billing works, from the \"",
+      "focusInPopup": true,
+      "scrollY": 190
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 405.7,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 405.7,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Reports\"",
+      "focusInPopup": false,
+      "scrollY": 190
+     }
+    }
+   },
+   "rtl · desktop": {
+    "shadcn": {
+     "example": "rtl",
+     "start": {
+      "control": {
+       "x": 727.5,
+       "y": 212.9,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2844
+     },
+     "visibleTriggers": [
+      "البدء",
+      "المكونات",
+      "مع أيقونة"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 727.5,
+       "y": 212.9,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 257,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2844,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "392px",
+        "height": "170px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "4px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "384px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "8px",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "384px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-open data-slot=navigation-menu-content dir=rtl",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs",
+       "        div",
+       "          div \"مقدمة\"",
+       "          div \"مكونات قابلة لإعادة الاستخدام \"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/installation",
+       "        div",
+       "          div \"التثبيت\"",
+       "          div \"كيفية تثبيت التبعيات وتنظيم تط\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/primitives/typography",
+       "        div",
+       "          div \"الطباعة\"",
+       "          div \"أنماط للعناوين والفقرات والقوا\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"مقدمة مكونات قابلة لإعادة الاستخدام مبنية باستخدام Tailwind CSS.\":\n      - /url: /docs\n  - listitem:\n    - link \"التثبيت كيفية تثبيت التبعيات وتنظيم تطبيقك.\":\n      - /url: /docs/installation\n  - listitem:\n    - link \"الطباعة أنماط للعناوين والفقرات والقوائم...إلخ\":\n      - /url: /docs/primitives/typography"
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 120,
+        "y": 458,
+        "width": 608,
+        "height": 246,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 6
+       }
+      ],
+      "expandedTriggers": [
+       "المكونات"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2643
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2643
+     },
+     "click": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2643
+     },
+     "escape": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2643
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"مقدمةمكونات قابلة لإعادة الاستخدام مبنية\"",
+      "focusInPopup": true,
+      "scrollY": 2643
+     },
+     "arrowDown": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"التثبيتكيفية تثبيت التبعيات وتنظيم تطبيق\"",
+      "focusInPopup": true,
+      "scrollY": 2643
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2643
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2643
+     }
+    },
+    "remixcn": {
+     "missing": "no counterpart"
+    }
+   },
+   "lead · mobile": {
+    "shadcn": {
+     "example": "lead",
+     "start": {
+      "control": {
+       "x": 47.5,
+       "y": 200.2,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 212
+     },
+     "visibleTriggers": [
+      "Getting started",
+      "With Icon"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 47.5,
+       "y": 200.2,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 212,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "380px",
+        "height": "170px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "4px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "384px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "8px",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "384px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-open data-slot=navigation-menu-content",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs",
+       "        div",
+       "          div \"Introduction\"",
+       "          div \"Re-usable components built wit\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/installation",
+       "        div",
+       "          div \"Installation\"",
+       "          div \"How to install dependencies an\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/primitives/typography",
+       "        div",
+       "          div \"Typography\"",
+       "          div \"Styles for headings, paragraph\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"Introduction Re-usable components built with Tailwind CSS.\":\n      - /url: /docs\n  - listitem:\n    - link \"Installation How to install dependencies and structure your app.\":\n      - /url: /docs/installation\n  - listitem:\n    - link \"Typography Styles for headings, paragraphs, lists...etc\":\n      - /url: /docs/primitives/typography"
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 80,
+        "y": 456,
+        "width": 208,
+        "height": 116,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "With Icon"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 0
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 0
+     },
+     "click": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 456,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 0
+     },
+     "escape": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 0
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 456,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"IntroductionRe-usable components built w\"",
+      "focusInPopup": true,
+      "scrollY": 0
+     },
+     "arrowDown": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 456,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"InstallationHow to install dependencies \"",
+      "focusInPopup": true,
+      "scrollY": 0
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 0
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"With Icon\"",
+      "focusInPopup": false,
+      "scrollY": 0
+     }
+    },
+    "remixcn": {
+     "example": "NavigationMenuBasic",
+     "start": {
+      "control": {
+       "x": 76.6,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "visibleTriggers": [
+      "Getting started",
+      "Reports",
+      "With icon"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 76.6,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 228,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 234,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "380px",
+        "height": "228px",
+        "min-width": "0px",
+        "border-radius": "6px",
+        "padding": "8px 10px 8px 8px",
+        "gap": "normal",
+        "font-family": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(0, 0, 0, 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "360px",
+        "height": "74px",
+        "min-width": "0px",
+        "border-radius": "2px",
+        "padding": "8px",
+        "gap": "6px",
+        "font-family": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "oklab(0.97 0 0 / 0.5)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "360px",
+        "height": "210px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "4px",
+        "font-family": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-slot=navigation-menu-content data-open data-side=bottom data-align=start",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link aria-current=page href=#introduction",
+       "        div",
+       "          strong \"Introduction\"",
+       "          span \"How billing works, from the fi\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#setup",
+       "        div",
+       "          strong \"Setup\"",
+       "          span \"Add your company, your bank ac\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#first-invoice",
+       "        div",
+       "          strong \"Your first invoice\"",
+       "          span \"Write an invoice and send it i\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"Introduction How billing works, from the first quote to the paid invoice.\":\n      - /url: \"#introduction\"\n      - strong: Introduction\n      - text: How billing works, from the first quote to the paid invoice.\n  - listitem:\n    - link \"Setup Add your company, your bank account and your tax numbers.\":\n      - /url: \"#setup\"\n      - strong: Setup\n      - text: Add your company, your bank account and your tax numbers.\n  - listitem:\n    - link \"Your first invoice Write an invoice and send it in under a minute.\":\n      - /url: \"#first-invoice\"\n      - strong: Your first invoice\n      - text: Write an invoice and send it in under a minute."
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 76.6,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 278,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 4
+       }
+      ],
+      "expandedTriggers": [
+       "Reports"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 76.6,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "click": {
+      "control": {
+       "x": 76.6,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 228,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "escape": {
+      "control": {
+       "x": 76.6,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 76.6,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 228,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "arrowDown": {
+      "control": {
+       "x": 76.6,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 228,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"IntroductionHow billing works, from the \"",
+      "focusInPopup": true,
+      "scrollY": 234
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 76.6,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 76.6,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Reports\"",
+      "focusInPopup": false,
+      "scrollY": 234
+     }
+    }
+   },
+   "rtl · mobile": {
+    "shadcn": {
+     "example": "rtl",
+     "start": {
+      "control": {
+       "x": 238.5,
+       "y": 238.7,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 3022
+     },
+     "visibleTriggers": [
+      "البدء",
+      "مع أيقونة"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 238.5,
+       "y": 238.7,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 283,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 3022,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "380px",
+        "height": "170px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "4px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "384px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "8px",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "384px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-open data-slot=navigation-menu-content dir=rtl",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs",
+       "        div",
+       "          div \"مقدمة\"",
+       "          div \"مكونات قابلة لإعادة الاستخدام \"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/installation",
+       "        div",
+       "          div \"التثبيت\"",
+       "          div \"كيفية تثبيت التبعيات وتنظيم تط\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/primitives/typography",
+       "        div",
+       "          div \"الطباعة\"",
+       "          div \"أنماط للعناوين والفقرات والقوا\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"مقدمة مكونات قابلة لإعادة الاستخدام مبنية باستخدام Tailwind CSS.\":\n      - /url: /docs\n  - listitem:\n    - link \"التثبيت كيفية تثبيت التبعيات وتنظيم تطبيقك.\":\n      - /url: /docs/installation\n  - listitem:\n    - link \"الطباعة أنماط للعناوين والفقرات والقوائم...إلخ\":\n      - /url: /docs/primitives/typography"
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 31,
+        "y": 476,
+        "width": 208,
+        "height": 116,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "مع أيقونة"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2829
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2829
+     },
+     "click": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 476,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2829
+     },
+     "escape": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2829
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 476,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"مقدمةمكونات قابلة لإعادة الاستخدام مبنية\"",
+      "focusInPopup": true,
+      "scrollY": 2829
+     },
+     "arrowDown": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 476,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"التثبيتكيفية تثبيت التبعيات وتنظيم تطبيق\"",
+      "focusInPopup": true,
+      "scrollY": 2829
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2829
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2829
+     }
+    },
+    "remixcn": {
+     "missing": "no counterpart"
+    }
+   }
+  },
+  "pairs": [
+   "baseline/interaction-pairs/lead-desktop-open.webp",
+   "baseline/interaction-pairs/lead-desktop-switched.webp",
+   "baseline/interaction-pairs/lead-desktop-keyboard.webp",
+   "baseline/interaction-pairs/rtl-desktop-open.webp",
+   "baseline/interaction-pairs/rtl-desktop-switched.webp",
+   "baseline/interaction-pairs/rtl-desktop-keyboard.webp",
+   "baseline/interaction-pairs/lead-mobile-open.webp",
+   "baseline/interaction-pairs/lead-mobile-switched.webp",
+   "baseline/interaction-pairs/lead-mobile-keyboard.webp",
+   "baseline/interaction-pairs/rtl-mobile-open.webp",
+   "baseline/interaction-pairs/rtl-mobile-switched.webp",
+   "baseline/interaction-pairs/rtl-mobile-keyboard.webp"
+  ]
+ },
+ "fix": {
+  "inputs": {
+   "capturedAt": "2026-12-03T20:19:37.666Z",
+   "browser": "Chromium 156.0.8078.4, headless",
+   "theme": "light",
+   "reducedMotion": "no-preference",
+   "origins": {
+    "shadcn": "https://ui.shadcn.com",
+    "remixcn": "http://localhost:4441"
+   },
+   "remixcnBuild": "ba802b15987ecb18a0927501a9209acbfd6f56cf"
+  },
+  "steps": {
+   "lead · desktop": {
+    "shadcn": {
+     "example": "lead",
+     "start": {
+      "control": {
+       "x": 430.5,
+       "y": 200,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 241
+     },
+     "visibleTriggers": [
+      "Getting started",
+      "Components",
+      "With Icon"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 430.5,
+       "y": 200,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 431,
+        "y": 244,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 241,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "392px",
+        "height": "170px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "4px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "384px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "8px",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "384px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-open data-slot=navigation-menu-content",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs",
+       "        div",
+       "          div \"Introduction\"",
+       "          div \"Re-usable components built wit\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/installation",
+       "        div",
+       "          div \"Installation\"",
+       "          div \"How to install dependencies an\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/primitives/typography",
+       "        div",
+       "          div \"Typography\"",
+       "          div \"Styles for headings, paragraph\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"Introduction Re-usable components built with Tailwind CSS.\":\n      - /url: /docs\n  - listitem:\n    - link \"Installation How to install dependencies and structure your app.\":\n      - /url: /docs/installation\n  - listitem:\n    - link \"Typography Styles for headings, paragraphs, lists...etc\":\n      - /url: /docs/primitives/typography"
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 572,
+        "y": 458,
+        "width": 608,
+        "height": 246,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 6
+       }
+      ],
+      "expandedTriggers": [
+       "Components"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 27
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 27
+     },
+     "click": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 431,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 27
+     },
+     "escape": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 27
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 431,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"IntroductionRe-usable components built w\"",
+      "focusInPopup": true,
+      "scrollY": 27
+     },
+     "arrowDown": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 431,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"InstallationHow to install dependencies \"",
+      "focusInPopup": true,
+      "scrollY": 27
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 27
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 430.5,
+       "y": 414,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Components\"",
+      "focusInPopup": false,
+      "scrollY": 27
+     }
+    },
+    "remixcn": {
+     "example": "NavigationMenuDemo",
+     "start": {
+      "control": {
+       "x": 421.3,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "visibleTriggers": [
+      "Getting started",
+      "Components",
+      "With Icon"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 421.3,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 421,
+        "y": 244,
+        "width": 404,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 190,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "404px",
+        "height": "180px",
+        "min-width": "0px",
+        "border-radius": "10px",
+        "padding": "8px 10px 8px 8px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(0, 0, 0, 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "384px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "6px",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "384px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-slot=navigation-menu-content data-open data-side=bottom data-align=start",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#introduction",
+       "        div",
+       "          div \"Introduction\"",
+       "          div \"Re-usable components built wit\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#installation",
+       "        div",
+       "          div \"Installation\"",
+       "          div \"How to install dependencies an\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#typography",
+       "        div",
+       "          div \"Typography\"",
+       "          div \"Styles for headings, paragraph\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"Introduction Re-usable components built with Tailwind CSS.\":\n      - /url: \"#introduction\"\n  - listitem:\n    - link \"Installation How to install dependencies and structure your app.\":\n      - /url: \"#installation\"\n  - listitem:\n    - link \"Typography Styles for headings, paragraphs, lists...etc\":\n      - /url: \"#typography\""
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 421.3,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 561,
+        "y": 244,
+        "width": 620,
+        "height": 256,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 6
+       }
+      ],
+      "expandedTriggers": [
+       "Components"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 421.3,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "click": {
+      "control": {
+       "x": 421.3,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 421,
+        "y": 244,
+        "width": 404,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "escape": {
+      "control": {
+       "x": 421.3,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 421.3,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 421,
+        "y": 244,
+        "width": 404,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "arrowDown": {
+      "control": {
+       "x": 421.3,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 421,
+        "y": 244,
+        "width": 404,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"IntroductionRe-usable components built w\"",
+      "focusInPopup": true,
+      "scrollY": 190
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 421.3,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 190
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 421.3,
+       "y": 200,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Components\"",
+      "focusInPopup": false,
+      "scrollY": 190
+     }
+    }
+   },
+   "rtl · desktop": {
+    "shadcn": {
+     "example": "rtl",
+     "start": {
+      "control": {
+       "x": 727.5,
+       "y": 212.9,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2844
+     },
+     "visibleTriggers": [
+      "البدء",
+      "المكونات",
+      "مع أيقونة"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 727.5,
+       "y": 212.9,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 257,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2844,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "392px",
+        "height": "170px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "4px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "384px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "8px",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "384px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-open data-slot=navigation-menu-content dir=rtl",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs",
+       "        div",
+       "          div \"مقدمة\"",
+       "          div \"مكونات قابلة لإعادة الاستخدام \"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/installation",
+       "        div",
+       "          div \"التثبيت\"",
+       "          div \"كيفية تثبيت التبعيات وتنظيم تط\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/primitives/typography",
+       "        div",
+       "          div \"الطباعة\"",
+       "          div \"أنماط للعناوين والفقرات والقوا\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"مقدمة مكونات قابلة لإعادة الاستخدام مبنية باستخدام Tailwind CSS.\":\n      - /url: /docs\n  - listitem:\n    - link \"التثبيت كيفية تثبيت التبعيات وتنظيم تطبيقك.\":\n      - /url: /docs/installation\n  - listitem:\n    - link \"الطباعة أنماط للعناوين والفقرات والقوائم...إلخ\":\n      - /url: /docs/primitives/typography"
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 120,
+        "y": 458,
+        "width": 608,
+        "height": 246,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 6
+       }
+      ],
+      "expandedTriggers": [
+       "المكونات"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2643
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2643
+     },
+     "click": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2643
+     },
+     "escape": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2643
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"مقدمةمكونات قابلة لإعادة الاستخدام مبنية\"",
+      "focusInPopup": true,
+      "scrollY": 2643
+     },
+     "arrowDown": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 458,
+        "width": 392,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"التثبيتكيفية تثبيت التبعيات وتنظيم تطبيق\"",
+      "focusInPopup": true,
+      "scrollY": 2643
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2643
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 727.5,
+       "y": 413.9,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2643
+     }
+    },
+    "remixcn": {
+     "example": "NavigationMenuRtl",
+     "start": {
+      "control": {
+       "x": 731.4,
+       "y": 200.4,
+       "width": 71
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 1819
+     },
+     "visibleTriggers": [
+      "البدء",
+      "المكونات",
+      "مع أيقونة"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 731.4,
+       "y": 200.4,
+       "width": 71
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 244,
+        "width": 404,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 1819,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "404px",
+        "height": "180px",
+        "min-width": "0px",
+        "border-radius": "10px",
+        "padding": "8px 8px 8px 10px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(0, 0, 0, 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "384px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "6px",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "384px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-slot=navigation-menu-content data-open data-side=bottom data-align=start",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#introduction",
+       "        div",
+       "          div \"مقدمة\"",
+       "          div \"مكونات قابلة لإعادة الاستخدام \"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#installation",
+       "        div",
+       "          div \"التثبيت\"",
+       "          div \"كيفية تثبيت التبعيات وتنظيم تط\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#typography",
+       "        div",
+       "          div \"الطباعة\"",
+       "          div \"أنماط للعناوين والفقرات والقوا\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"مقدمة مكونات قابلة لإعادة الاستخدام مبنية باستخدام Tailwind CSS.\":\n      - /url: \"#introduction\"\n  - listitem:\n    - link \"التثبيت كيفية تثبيت التبعيات وتنظيم تطبيقك.\":\n      - /url: \"#installation\"\n  - listitem:\n    - link \"الطباعة أنماط للعناوين والفقرات والقوائم...إلخ\":\n      - /url: \"#typography\""
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 731.4,
+       "y": 200.4,
+       "width": 71
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 111,
+        "y": 244,
+        "width": 620,
+        "height": 256,
+        "side": "bottom",
+        "align": "start",
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 6
+       }
+      ],
+      "expandedTriggers": [
+       "المكونات"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 1819
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 731.4,
+       "y": 200.4,
+       "width": 71
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 1819
+     },
+     "click": {
+      "control": {
+       "x": 731.4,
+       "y": 200.4,
+       "width": 71
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 244,
+        "width": 404,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 1819
+     },
+     "escape": {
+      "control": {
+       "x": 731.4,
+       "y": 200.4,
+       "width": 71
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 1819
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 731.4,
+       "y": 200.4,
+       "width": 71
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 244,
+        "width": 404,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 1819
+     },
+     "arrowDown": {
+      "control": {
+       "x": 731.4,
+       "y": 200.4,
+       "width": 71
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 398,
+        "y": 244,
+        "width": 404,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"مقدمةمكونات قابلة لإعادة الاستخدام مبنية\"",
+      "focusInPopup": true,
+      "scrollY": 1819
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 731.4,
+       "y": 200.4,
+       "width": 71
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 1819
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 731.4,
+       "y": 200.4,
+       "width": 71
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"الوثائق\"",
+      "focusInPopup": false,
+      "scrollY": 1819
+     }
+    }
+   },
+   "lead · mobile": {
+    "shadcn": {
+     "example": "lead",
+     "start": {
+      "control": {
+       "x": 47.5,
+       "y": 200.2,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 212
+     },
+     "visibleTriggers": [
+      "Getting started",
+      "With Icon"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 47.5,
+       "y": 200.2,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 212,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "380px",
+        "height": "170px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "4px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "384px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "8px",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "384px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-open data-slot=navigation-menu-content",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs",
+       "        div",
+       "          div \"Introduction\"",
+       "          div \"Re-usable components built wit\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/installation",
+       "        div",
+       "          div \"Installation\"",
+       "          div \"How to install dependencies an\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/primitives/typography",
+       "        div",
+       "          div \"Typography\"",
+       "          div \"Styles for headings, paragraph\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"Introduction Re-usable components built with Tailwind CSS.\":\n      - /url: /docs\n  - listitem:\n    - link \"Installation How to install dependencies and structure your app.\":\n      - /url: /docs/installation\n  - listitem:\n    - link \"Typography Styles for headings, paragraphs, lists...etc\":\n      - /url: /docs/primitives/typography"
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 80,
+        "y": 456,
+        "width": 208,
+        "height": 116,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "With Icon"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 0
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 0
+     },
+     "click": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 456,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 0
+     },
+     "escape": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 0
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 456,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"IntroductionRe-usable components built w\"",
+      "focusInPopup": true,
+      "scrollY": 0
+     },
+     "arrowDown": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 456,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"InstallationHow to install dependencies \"",
+      "focusInPopup": true,
+      "scrollY": 0
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 0
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 47.5,
+       "y": 412.2,
+       "width": 141
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"With Icon\"",
+      "focusInPopup": false,
+      "scrollY": 0
+     }
+    },
+    "remixcn": {
+     "example": "NavigationMenuDemo",
+     "start": {
+      "control": {
+       "x": 71.9,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "visibleTriggers": [
+      "Getting started",
+      "With Icon"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 71.9,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 234,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "380px",
+        "height": "180px",
+        "min-width": "0px",
+        "border-radius": "10px",
+        "padding": "8px 10px 8px 8px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(0, 0, 0, 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "360px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "6px",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "360px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-slot=navigation-menu-content data-open data-side=bottom data-align=start",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#introduction",
+       "        div",
+       "          div \"Introduction\"",
+       "          div \"Re-usable components built wit\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#installation",
+       "        div",
+       "          div \"Installation\"",
+       "          div \"How to install dependencies an\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#typography",
+       "        div",
+       "          div \"Typography\"",
+       "          div \"Styles for headings, paragraph\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"Introduction Re-usable components built with Tailwind CSS.\":\n      - /url: \"#introduction\"\n  - listitem:\n    - link \"Installation How to install dependencies and structure your app.\":\n      - /url: \"#installation\"\n  - listitem:\n    - link \"Typography Styles for headings, paragraphs, lists...etc\":\n      - /url: \"#typography\""
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 71.9,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 98,
+        "y": 244,
+        "width": 220,
+        "height": 126,
+        "side": "bottom",
+        "align": "end",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "With Icon"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 71.9,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "click": {
+      "control": {
+       "x": 71.9,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "escape": {
+      "control": {
+       "x": 71.9,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 71.9,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "arrowDown": {
+      "control": {
+       "x": 71.9,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "ltr",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "Getting started"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"IntroductionRe-usable components built w\"",
+      "focusInPopup": true,
+      "scrollY": 234
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 71.9,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"Getting started\"",
+      "focusInPopup": false,
+      "scrollY": 234
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 71.9,
+       "y": 199.9,
+       "width": 139.8
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"With Icon\"",
+      "focusInPopup": false,
+      "scrollY": 234
+     }
+    }
+   },
+   "rtl · mobile": {
+    "shadcn": {
+     "example": "rtl",
+     "start": {
+      "control": {
+       "x": 238.5,
+       "y": 238.7,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 3022
+     },
+     "visibleTriggers": [
+      "البدء",
+      "مع أيقونة"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 238.5,
+       "y": 238.7,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 283,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 3022,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "380px",
+        "height": "170px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "4px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "384px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "8px",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "384px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "lab(0 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px solid lab(90.952 0 -0.0000119209)",
+        "box-shadow": "none",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-open data-slot=navigation-menu-content dir=rtl",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs",
+       "        div",
+       "          div \"مقدمة\"",
+       "          div \"مكونات قابلة لإعادة الاستخدام \"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/installation",
+       "        div",
+       "          div \"التثبيت\"",
+       "          div \"كيفية تثبيت التبعيات وتنظيم تط\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=/docs/primitives/typography",
+       "        div",
+       "          div \"الطباعة\"",
+       "          div \"أنماط للعناوين والفقرات والقوا\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"مقدمة مكونات قابلة لإعادة الاستخدام مبنية باستخدام Tailwind CSS.\":\n      - /url: /docs\n  - listitem:\n    - link \"التثبيت كيفية تثبيت التبعيات وتنظيم تطبيقك.\":\n      - /url: /docs/installation\n  - listitem:\n    - link \"الطباعة أنماط للعناوين والفقرات والقوائم...إلخ\":\n      - /url: /docs/primitives/typography"
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 31,
+        "y": 476,
+        "width": 208,
+        "height": 116,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "مع أيقونة"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2829
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2829
+     },
+     "click": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 476,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2829
+     },
+     "escape": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2829
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 476,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"مقدمةمكونات قابلة لإعادة الاستخدام مبنية\"",
+      "focusInPopup": true,
+      "scrollY": 2829
+     },
+     "arrowDown": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 476,
+        "width": 380,
+        "height": 170,
+        "side": null,
+        "align": null,
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity, transform, translate 0.35s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"التثبيتكيفية تثبيت التبعيات وتنظيم تطبيق\"",
+      "focusInPopup": true,
+      "scrollY": 2829
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2829
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 238.5,
+       "y": 431.7,
+       "width": 62
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2829
+     }
+    },
+    "remixcn": {
+     "example": "NavigationMenuRtl",
+     "start": {
+      "control": {
+       "x": 240.4,
+       "y": 200.2,
+       "width": 71
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2376
+     },
+     "visibleTriggers": [
+      "البدء",
+      "مع أيقونة"
+     ],
+     "hoverOpen": {
+      "control": {
+       "x": 240.4,
+       "y": 200.2,
+       "width": 71
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2376,
+      "openerMoved": {
+       "x": 0,
+       "y": 0
+      },
+      "firstFrame": []
+     },
+     "openParts": {
+      "styles": {
+       "content": {
+        "width": "380px",
+        "height": "180px",
+        "min-width": "0px",
+        "border-radius": "10px",
+        "padding": "8px 8px 8px 10px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(0, 0, 0, 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       },
+       "link": {
+        "width": "360px",
+        "height": "54px",
+        "min-width": "0px",
+        "border-radius": "8px",
+        "padding": "8px",
+        "gap": "6px",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "pointer"
+       },
+       "icon": null,
+       "list": {
+        "width": "360px",
+        "height": "162px",
+        "min-width": "0px",
+        "border-radius": "0px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-align": "start",
+        "color": "oklch(0.145 0 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px none oklch(0.145 0 0)",
+        "box-shadow": "none",
+        "outline": "oklch(0.145 0 0) none 3px",
+        "cursor": "auto"
+       }
+      },
+      "structure": [
+       "div data-slot=navigation-menu-content data-open data-side=bottom data-align=start",
+       "  ul",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#introduction",
+       "        div",
+       "          div \"مقدمة\"",
+       "          div \"مكونات قابلة لإعادة الاستخدام \"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#installation",
+       "        div",
+       "          div \"التثبيت\"",
+       "          div \"كيفية تثبيت التبعيات وتنظيم تط\"",
+       "    li",
+       "      a data-slot=navigation-menu-link href=#typography",
+       "        div",
+       "          div \"الطباعة\"",
+       "          div \"أنماط للعناوين والفقرات والقوا\""
+      ],
+      "accessibility": "- list:\n  - listitem:\n    - link \"مقدمة مكونات قابلة لإعادة الاستخدام مبنية باستخدام Tailwind CSS.\":\n      - /url: \"#introduction\"\n  - listitem:\n    - link \"التثبيت كيفية تثبيت التبعيات وتنظيم تطبيقك.\":\n      - /url: \"#installation\"\n  - listitem:\n    - link \"الطباعة أنماط للعناوين والفقرات والقوائم...إلخ\":\n      - /url: \"#typography\""
+     },
+     "hoverSecondTrigger": {
+      "control": {
+       "x": 240.4,
+       "y": 200.2,
+       "width": 71
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 20,
+        "y": 244,
+        "width": 220,
+        "height": 126,
+        "side": "bottom",
+        "align": "start",
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "مع أيقونة"
+      ],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2376
+     },
+     "pointerLeft": {
+      "control": {
+       "x": 240.4,
+       "y": 200.2,
+       "width": 71
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "body",
+      "focusInPopup": false,
+      "scrollY": 2376
+     },
+     "click": {
+      "control": {
+       "x": 240.4,
+       "y": 200.2,
+       "width": 71
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2376
+     },
+     "escape": {
+      "control": {
+       "x": 240.4,
+       "y": 200.2,
+       "width": 71
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2376
+     },
+     "keyOpen": {
+      "key": "Enter",
+      "control": {
+       "x": 240.4,
+       "y": 200.2,
+       "width": 71
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2376
+     },
+     "arrowDown": {
+      "control": {
+       "x": 240.4,
+       "y": 200.2,
+       "width": 71
+      },
+      "open": true,
+      "popups": [
+       {
+        "slot": "navigation-menu-content",
+        "x": 5,
+        "y": 244,
+        "width": 380,
+        "height": 180,
+        "side": "bottom",
+        "align": "start",
+        "direction": "rtl",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "opacity 0.1s",
+        "animation": "none 0s",
+        "items": 3
+       }
+      ],
+      "expandedTriggers": [
+       "البدء"
+      ],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"مقدمةمكونات قابلة لإعادة الاستخدام مبنية\"",
+      "focusInPopup": true,
+      "scrollY": 2376
+     },
+     "escapeAfterKeys": {
+      "control": {
+       "x": 240.4,
+       "y": 200.2,
+       "width": 71
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "button [navigation-menu-trigger] \"البدء\"",
+      "focusInPopup": false,
+      "scrollY": 2376
+     },
+     "arrowRightOnList": {
+      "control": {
+       "x": 240.4,
+       "y": 200.2,
+       "width": 71
+      },
+      "open": false,
+      "popups": [],
+      "expandedTriggers": [],
+      "highlighted": [],
+      "focus": "a [navigation-menu-link] \"الوثائق\"",
+      "focusInPopup": false,
+      "scrollY": 2376
+     }
+    }
+   }
+  },
+  "pairs": [
+   "interaction-pairs/lead-desktop-open.webp",
+   "interaction-pairs/lead-desktop-switched.webp",
+   "interaction-pairs/lead-desktop-keyboard.webp",
+   "interaction-pairs/rtl-desktop-open.webp",
+   "interaction-pairs/rtl-desktop-switched.webp",
+   "interaction-pairs/rtl-desktop-keyboard.webp",
+   "interaction-pairs/lead-mobile-open.webp",
+   "interaction-pairs/lead-mobile-switched.webp",
+   "interaction-pairs/lead-mobile-keyboard.webp",
+   "interaction-pairs/rtl-mobile-open.webp",
+   "interaction-pairs/rtl-mobile-switched.webp",
+   "interaction-pairs/rtl-mobile-keyboard.webp"
+  ]
+ }
+}
