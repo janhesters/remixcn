@@ -154,6 +154,7 @@ describe('navigation', () => {
       'llms.txt',
       'RTL',
       'Remix components',
+      'Forms',
       'Browser support',
       'Accessibility',
     ])

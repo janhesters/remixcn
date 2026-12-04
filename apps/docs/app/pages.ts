@@ -9,6 +9,7 @@ import { page as browserSupport } from './content/browser-support.tsx'
 import { page as cli } from './content/cli.tsx'
 import { componentPages, page as components } from './content/components.tsx'
 import { page as contributing } from './content/contributing.tsx'
+import { page as forms } from './content/forms.tsx'
 import { page as home } from './content/home.tsx'
 import { page as installation } from './content/installation.tsx'
 import { page as introduction } from './content/introduction.tsx'
@@ -38,6 +39,7 @@ export const pages: DocsPage[] = [
   skills,
   rtl,
   remixComponents,
+  forms,
   browserSupport,
   components,
   ...componentPages,
@@ -86,7 +88,7 @@ export const navigationGroups: PageGroup[] = [
       ...[installation, theming, typeset, cli, skills].map((page) => ({ page })),
       { title: 'llms.txt', file: catalogFiles.llms },
     ],
-    pages: [rtl, remixComponents, browserSupport, accessibility],
+    pages: [rtl, remixComponents, forms, browserSupport, accessibility],
   },
   { title: 'Registry', pages: [registryExamples, registryFaq] },
   { title: 'Project', pages: [contributing, licenses] },

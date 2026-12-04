@@ -144,6 +144,7 @@ describe('the AI Elements section', () => {
         ['Skills', 'Skills', 'docs/skills/'],
         ['RTL', 'Right to left', 'docs/rtl/'],
         ['Remix components', 'Remix components, events and refs', 'docs/remix-components/'],
+        ['Forms', 'Forms', 'docs/forms/'],
         ['Browser support', 'Browser and runtime support', 'docs/browser-support/'],
         ['Accessibility', 'Accessibility', 'docs/accessibility/'],
       ] as const
