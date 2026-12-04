@@ -7,7 +7,7 @@ import type { Handle, MixValue, Props } from 'remix/component'
 
 import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
 import type { Align, Side } from '#remixcn/lib/anchor-position.ts'
-import { getNextIndex } from '#remixcn/lib/composite.ts'
+import { getNextIndex, isFocusableItem } from '#remixcn/lib/composite.ts'
 import { getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
@@ -296,10 +296,10 @@ const listStyles = css({
 function listControls(list: Element) {
   return [
     ...list.querySelectorAll<HTMLElement>('[data-slot="navigation-menu-trigger"], [data-slot="navigation-menu-link"]'),
-  ].filter((control) => !control.closest('[data-slot="navigation-menu-content"]'))
+  ].filter((control) => !control.closest('[data-slot="navigation-menu-content"]') && isFocusableItem(control))
 }
 
-/** The list of items, a native `<ul>`. The arrow keys move between its buttons and links. */
+/** The list of items, a native `<ul>`. The arrow keys move between its buttons and links, past any the layout hides. */
 export function NavigationMenuList(handle: Handle<Props<'ul'>>) {
   return () => {
     let root = useRoot(handle, 'NavigationMenuList')
