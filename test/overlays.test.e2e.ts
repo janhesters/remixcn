@@ -371,19 +371,35 @@ describe('Popover, Hover Card and Tooltip examples', () => {
 
     await toolbar.getByRole('button', { name: 'Archive' }).hover()
     await contents.nth(0).and(page.locator('[data-open]')).waitFor()
-    // The page times the next tooltip, from the pointer reaching its trigger to the popover opening, so the round
-    // trips to the test, slow on a loaded machine, don't count against it.
-    await send.evaluate((trigger) =>
-      trigger.addEventListener('pointerenter', () => ((window as any).enteredAt = performance.now()), { once: true }),
-    )
-    await contents.nth(1).evaluate((content) =>
-      content.addEventListener('toggle', (event) => {
-        if ((event as ToggleEvent).newState === 'open') (window as any).openedAt = performance.now()
-      }),
+    // The page times the next tooltip on its own clock, from the pointer reaching its trigger to the popover opening,
+    // so the round trips to the test, slow on a loaded machine, don't count against it. The window's capture listener
+    // sees the pointer arrive before the trigger's own listener opens the tooltip, and `beforetoggle` fires as it
+    // opens, while the browser queues `toggle` as a later task that a read may beat (#540).
+    await send.evaluate(
+      (trigger, content) => {
+        let timing: { enteredAt?: number; openedAt?: number } = ((window as any).nextTooltip = {})
+        window.addEventListener(
+          'pointerenter',
+          (event) => {
+            if (event.target === trigger) timing.enteredAt ??= performance.now()
+          },
+          { capture: true },
+        )
+        content!.addEventListener('beforetoggle', (event: Event) => {
+          if ((event as ToggleEvent).newState === 'open') timing.openedAt ??= performance.now()
+        })
+      },
+      await contents.nth(1).elementHandle(),
     )
     await send.hover()
     await contents.nth(1).and(page.locator('[data-open]')).waitFor()
-    let waited = await page.evaluate(() => (window as any).openedAt - (window as any).enteredAt)
+    assert.equal(await contents.nth(1).evaluate((element) => element.matches(':popover-open')), true)
+    let { enteredAt, openedAt } = await page.evaluate(
+      () => (window as any).nextTooltip as { enteredAt?: number; openedAt?: number },
+    )
+    assert.ok(Number.isFinite(enteredAt), 'the page saw no pointerenter on Send')
+    assert.ok(Number.isFinite(openedAt), "the page saw no beforetoggle opening Send's tooltip")
+    let waited = openedAt! - enteredAt!
     // Faster than the provider's 400ms delay, which the first one waited for.
     assert.ok(waited >= 0 && waited < 400, `the next tooltip opened ${waited}ms after the pointer reached its trigger`)
     assert.equal(await contents.nth(0).evaluate((element) => element.matches(':popover-open')), false)
