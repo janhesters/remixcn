@@ -11,7 +11,7 @@ import { Card, CardContent } from '#remixcn/ui/card.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 
-import { AppleIcon, GoogleIcon, ImageIcon, MetaIcon } from '#remixcn/components/blocks/login-04/icons.tsx'
+import { AppleIcon, CoverImage, GoogleIcon, MetaIcon } from '#remixcn/components/blocks/login-04/icons.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const medium = '@media (width >= 48rem)'
@@ -51,12 +51,9 @@ const styles = {
   terms: css({ paddingInline: space(6), textAlign: 'center' }),
   cover: css({
     display: 'none',
-    alignItems: 'center',
-    justifyContent: 'center',
+    position: 'relative',
     backgroundColor: 'var(--muted)',
-    color: 'var(--muted-foreground)',
-    '& svg': { width: space(16), height: space(16), strokeWidth: 1 },
-    [medium]: { display: 'flex' },
+    [medium]: { display: 'block' },
   }),
   status: css({
     margin: 0,
@@ -90,8 +87,8 @@ export interface LoginFormProps {
  * A card with the login form beside a cover from 48rem: email and password,
  * with a link to recover the password, Login, then Apple, Google and Meta as
  * icon buttons, and the terms below it. The provider buttons do nothing
- * here: make each a link to your provider's sign-in route. The cover is a
- * drawn placeholder: put your own image there.
+ * here: make each a link to your provider's sign-in route. The cover is
+ * shadcn's placeholder: put your own image there.
  */
 export function LoginForm(handle: Handle<LoginFormProps>) {
   let status = ''
@@ -183,7 +180,7 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
               </FieldGroup>
             </form>
             <div aria-hidden="true" mix={styles.cover}>
-              <ImageIcon />
+              <CoverImage />
             </div>
           </CardContent>
         </Card>
