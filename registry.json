@@ -729,7 +729,7 @@
       "type": "registry:block",
       "title": "Sidebar 15",
       "description": "A left and right sidebar.",
-      "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/calendar", "@remixcn/civil-date", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+      "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/calendar", "@remixcn/civil-date", "@remixcn/collapsible", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
       "files": [
         { "path": "registry/blocks/sidebar-15/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/page.tsx" },
         { "path": "registry/blocks/sidebar-15/calendars.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-15/calendars.tsx" },

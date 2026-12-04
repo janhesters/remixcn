@@ -6,6 +6,7 @@ import { css, Fragment, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { CheckIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#remixcn/ui/collapsible.tsx'
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -22,23 +23,22 @@ export interface CalendarList {
 }
 
 const styles = {
-  // A native disclosure, so a list opens also before the script runs. Its
-  // label spans the sidebar, with a chevron at its end that points down
-  // while the list is open.
-  list: css({
-    '&[open] > summary > svg': { rotate: '90deg' },
-    '&[open] > summary > svg:dir(rtl)': { rotate: '-90deg' },
-  }),
+  // The label opens and closes its list, with a chevron at its end that
+  // points down while the list is open.
   label: css({
     width: '100%',
-    listStyle: 'none',
+    border: 0,
+    backgroundColor: 'transparent',
     color: 'var(--sidebar-foreground)',
     fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    textAlign: 'start',
     cursor: 'pointer',
-    '&::-webkit-details-marker': { display: 'none' },
     '&:hover': { backgroundColor: 'var(--sidebar-accent)', color: 'var(--sidebar-accent-foreground)' },
-    '& > svg': { marginInlineStart: 'auto', transition: 'rotate var(--duration-normal)' },
+    '& > svg': { marginInlineStart: 'auto', transition: 'rotate var(--duration-fast) var(--ease-in-out)' },
     '& > svg:dir(rtl)': { scale: '-1 1' },
+    '&[aria-expanded="true"] > svg': { rotate: '90deg' },
+    '&[aria-expanded="true"] > svg:dir(rtl)': { rotate: '-90deg' },
   }),
   separator: css({ marginInline: 0 }),
   // A box that fills and shows a check while the calendar shows.
@@ -71,32 +71,34 @@ export function Calendars(handle: Handle<{ calendars: CalendarList[] }>) {
       {handle.props.calendars.map((calendar, index) => (
         <Fragment key={calendar.name}>
           <SidebarGroup>
-            <details open={index === 0} mix={styles.list}>
-              <summary mix={[sidebarGroupLabelVariants(), styles.label]}>
+            <Collapsible defaultOpen={index === 0}>
+              <CollapsibleTrigger mix={[sidebarGroupLabelVariants(), styles.label]}>
                 {calendar.name}
                 <ChevronRightIcon />
-              </summary>
-              <SidebarGroupContent>
-                <SidebarMenu aria-label={calendar.name}>
-                  {calendar.items.map((item) => (
-                    <SidebarMenuItem key={item}>
-                      <SidebarMenuButton
-                        aria-pressed={shown.has(item) ? 'true' : 'false'}
-                        mix={on('click', () => {
-                          if (!shown.delete(item)) shown.add(item)
-                          handle.update()
-                        })}
-                      >
-                        <span mix={styles.box}>
-                          <CheckIcon />
-                        </span>
-                        <span>{item}</span>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </details>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <SidebarGroupContent>
+                  <SidebarMenu aria-label={calendar.name}>
+                    {calendar.items.map((item) => (
+                      <SidebarMenuItem key={item}>
+                        <SidebarMenuButton
+                          aria-pressed={shown.has(item) ? 'true' : 'false'}
+                          mix={on('click', () => {
+                            if (!shown.delete(item)) shown.add(item)
+                            handle.update()
+                          })}
+                        >
+                          <span mix={styles.box}>
+                            <CheckIcon />
+                          </span>
+                          <span>{item}</span>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    ))}
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </CollapsibleContent>
+            </Collapsible>
           </SidebarGroup>
           <SidebarSeparator mix={styles.separator} />
         </Fragment>

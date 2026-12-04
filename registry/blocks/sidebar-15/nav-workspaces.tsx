@@ -7,6 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { ChevronRightIcon, EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#remixcn/ui/collapsible.tsx'
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -30,28 +31,30 @@ export interface Workspace {
   pages: Array<{ name: string; emoji: string }>
 }
 
+// The collapsible sits between the row and its parts, so the row keeps room
+// for the add button, and both buttons show while the row is hovered or
+// focused, as the sidebar does for the actions of a row.
+const reveal = {
+  '@media (width >= 48rem) and (hover: hover)': {
+    ':where([data-slot="sidebar-menu-item"]:is(:hover, :focus-within)) &': { opacity: 1 },
+  },
+}
+
 const styles = {
-  // A native disclosure, so its pages open also before the script runs. Its
-  // summary covers the workspace's symbol: hidden until the row is hovered
-  // or focused where a pointer hovers, and always there elsewhere.
-  section: css({
-    '& > summary': {
-      insetInlineStart: 'calc(var(--spacing) * 2)',
-      insetInlineEnd: 'auto',
-      listStyle: 'none',
-      backgroundColor: 'var(--sidebar-accent)',
-      color: 'var(--sidebar-accent-foreground)',
-      '&::-webkit-details-marker': { display: 'none' },
-      '& > svg': { transition: 'rotate var(--duration-normal)' },
-      '& > svg:dir(rtl)': { scale: '-1 1' },
-      '@media (width >= 48rem) and (hover: hover)': {
-        opacity: 0,
-        ':where([data-slot="sidebar-menu-item"]:is(:hover, :focus-within)) &': { opacity: 1 },
-      },
-    },
-    '&[open] > summary > svg': { rotate: '90deg' },
-    '&[open] > summary > svg:dir(rtl)': { rotate: '-90deg' },
+  row: css({ paddingInlineEnd: 'calc(var(--spacing) * 8)' }),
+  // It covers the workspace's symbol, and points down while the pages show.
+  toggle: css({
+    ...reveal,
+    insetInlineStart: 'calc(var(--spacing) * 2)',
+    insetInlineEnd: 'auto',
+    backgroundColor: 'var(--sidebar-accent)',
+    color: 'var(--sidebar-accent-foreground)',
+    '& > svg': { transition: 'rotate var(--duration-fast) var(--ease-in-out)' },
+    '& > svg:dir(rtl)': { scale: '-1 1' },
+    '&[aria-expanded="true"] > svg': { rotate: '90deg' },
+    '&[aria-expanded="true"] > svg:dir(rtl)': { rotate: '-90deg' },
   }),
+  add: css(reveal),
   more: css({ color: 'color-mix(in oklab, var(--sidebar-foreground) 70%, transparent)' }),
   hidden: css(visuallyHidden),
 }
@@ -65,30 +68,32 @@ export function NavWorkspaces(handle: Handle<{ workspaces: Workspace[] }>) {
         <SidebarMenu aria-labelledby="nav-workspaces">
           {handle.props.workspaces.map((workspace) => (
             <SidebarMenuItem key={workspace.name}>
-              <SidebarMenuButton href="#">
-                <span aria-hidden="true">{workspace.emoji}</span>
-                <span>{workspace.name}</span>
-              </SidebarMenuButton>
-              <SidebarMenuAction showOnHover>
-                <PlusIcon />
-                <span mix={styles.hidden}>Add a page to {workspace.name}</span>
-              </SidebarMenuAction>
-              <details mix={styles.section}>
-                <summary mix={sidebarMenuActionVariants()}>
+              <Collapsible>
+                <SidebarMenuButton href="#" mix={styles.row}>
+                  <span aria-hidden="true">{workspace.emoji}</span>
+                  <span>{workspace.name}</span>
+                </SidebarMenuButton>
+                <CollapsibleTrigger mix={[sidebarMenuActionVariants({ showOnHover: true }), styles.toggle]}>
                   <ChevronRightIcon />
                   <span mix={styles.hidden}>{workspace.name} pages</span>
-                </summary>
-                <SidebarMenuSub>
-                  {workspace.pages.map((page) => (
-                    <SidebarMenuSubItem key={page.name}>
-                      <SidebarMenuSubButton href="#">
-                        <span aria-hidden="true">{page.emoji}</span>
-                        <span>{page.name}</span>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                  ))}
-                </SidebarMenuSub>
-              </details>
+                </CollapsibleTrigger>
+                <SidebarMenuAction showOnHover mix={styles.add}>
+                  <PlusIcon />
+                  <span mix={styles.hidden}>Add a page to {workspace.name}</span>
+                </SidebarMenuAction>
+                <CollapsibleContent>
+                  <SidebarMenuSub>
+                    {workspace.pages.map((page) => (
+                      <SidebarMenuSubItem key={page.name}>
+                        <SidebarMenuSubButton href="#">
+                          <span aria-hidden="true">{page.emoji}</span>
+                          <span>{page.name}</span>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </Collapsible>
             </SidebarMenuItem>
           ))}
           <SidebarMenuItem>
