@@ -54,6 +54,14 @@ const holding = (...slots: string[]) => {
   return `:has(> ${part} ~ ${part}), ${part}:not(${part} *)`
 }
 
+// Hover Card, Popover, Tooltip and Toast (#252) show their popups and toasts
+// outside the trigger, so the capture measures each example's triggers at rest
+// and batches/252/interactions.ts opens and closes them.
+const overlayParts = {
+  root: ':scope',
+  icon: 'svg',
+}
+
 export const specs: ComponentSpec[] = [
   {
     name: 'accordion',
@@ -731,6 +739,101 @@ export const specs: ComponentSpec[] = [
     ],
   },
   ...batch253,
+  {
+    name: 'hover-card',
+    shadcnPath: '/docs/components/base/hover-card',
+    remixcnPath: '/docs/components/hover-card/',
+    root: '[data-slot="hover-card-trigger"], [data-slot="button"]',
+    parts: overlayParts,
+    examples: [
+      { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('HoverCardBasic') },
+      {
+        id: 'basic',
+        title: 'Basic',
+        shadcn: shadcnPreview('basic'),
+        remixcn: remixcnPreview('HoverCardBasic'),
+        note: "The reference's Basic is its lead preview's demo, and RemixCN's Basic is its lead.",
+      },
+      { id: 'sides', title: 'Sides', shadcn: shadcnPreview('sides'), remixcn: remixcnPreview('HoverCardSides') },
+      { id: 'rtl', title: 'RTL', shadcn: shadcnPreview('rtl'), remixcn: remixcnPreview('HoverCardRtl') },
+      { id: 'delays', title: 'Delays', remixcn: remixcnPreview('HoverCardDelays') },
+    ],
+  },
+  {
+    name: 'popover',
+    shadcnPath: '/docs/components/base/popover',
+    remixcnPath: '/docs/components/popover/',
+    root: '[data-slot="popover-trigger"], [data-slot="button"]',
+    parts: overlayParts,
+    examples: [
+      { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('PopoverDemo') },
+      { id: 'basic', title: 'Basic', shadcn: shadcnPreview('basic'), remixcn: remixcnPreview('PopoverBasic') },
+      { id: 'align', title: 'Align', shadcn: shadcnPreview('align'), remixcn: remixcnPreview('PopoverAlignments') },
+      {
+        id: 'with-form',
+        title: 'With Form',
+        shadcn: shadcnPreview('with-form'),
+        remixcn: remixcnPreview('PopoverWithForm'),
+      },
+      { id: 'rtl', title: 'RTL', shadcn: shadcnPreview('rtl'), remixcn: remixcnPreview('PopoverRtl') },
+      { id: 'sides', title: 'Sides', remixcn: remixcnPreview('PopoverSides') },
+      { id: 'open-on-hover', title: 'Open on hover', remixcn: remixcnPreview('PopoverOpenOnHover') },
+      { id: 'controlled', title: 'Controlled', remixcn: remixcnPreview('PopoverControlled') },
+      { id: 'nested', title: 'Nested', remixcn: remixcnPreview('PopoverNested') },
+      { id: 'modal', title: 'Modal', remixcn: remixcnPreview('PopoverModal') },
+    ],
+  },
+  {
+    name: 'tooltip',
+    shadcnPath: '/docs/components/base/tooltip',
+    remixcnPath: '/docs/components/tooltip/',
+    root: '[data-slot="tooltip-trigger"], [data-slot="button"]',
+    parts: overlayParts,
+    examples: [
+      { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('TooltipBasic') },
+      { id: 'side', title: 'Side', shadcn: shadcnPreview('side'), remixcn: remixcnPreview('TooltipSides') },
+      {
+        id: 'keyboard',
+        title: 'With Keyboard Shortcut',
+        shadcn: shadcnPreview('with-keyboard-shortcut'),
+        remixcn: remixcnPreview('TooltipWithKeyboard'),
+      },
+      {
+        id: 'disabled',
+        title: 'Disabled Button',
+        shadcn: shadcnPreview('disabled-button'),
+        remixcn: remixcnPreview('TooltipDisabled'),
+      },
+      { id: 'rtl', title: 'RTL', shadcn: shadcnPreview('rtl'), remixcn: remixcnPreview('TooltipRtl') },
+      ...[
+        ['with-icon', 'With icon', 'TooltipWithIcon'],
+        ['long-content', 'Long content', 'TooltipLongContent'],
+        ['on-link', 'On a link', 'TooltipOnLink'],
+        ['formatted', 'Formatted', 'TooltipFormatted'],
+        ['toolbar', 'Toolbar', 'TooltipToolbar'],
+      ].map(([id, title, name]) => ({ id: id!, title: title!, remixcn: remixcnPreview(name!) })),
+    ],
+  },
+  {
+    name: 'toast',
+    shadcnPath: '/docs/components/base/toast',
+    remixcnPath: '/docs/components/toast/',
+    root: '[data-slot="button"]',
+    parts: { root: ':scope' },
+    examples: [
+      { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('ToastBasic') },
+      { id: 'types', title: 'Types', shadcn: shadcnPreview('types'), remixcn: remixcnPreview('ToastTypes') },
+      { id: 'promise', title: 'Promise', shadcn: shadcnPreview('promise'), remixcn: remixcnPreview('ToastPromise') },
+      ...[
+        ['with-action', 'With action', 'ToastWithAction'],
+        ['persistent', 'Persistent', 'ToastPersistent'],
+        ['deduplicated', 'Deduplicated', 'ToastDeduplicated'],
+        ['close-all', 'Close all', 'ToastCloseAll'],
+        ['own-provider', 'Own provider', 'ToastOwnProvider'],
+        ['right-to-left', 'Right to left', 'ToastRightToLeft'],
+      ].map(([id, title, name]) => ({ id: id!, title: title!, remixcn: remixcnPreview(name!) })),
+    ],
+  },
 ]
 
 // Batch #248: Collapsible, Tabs and Pagination. Tabs and Pagination open no
