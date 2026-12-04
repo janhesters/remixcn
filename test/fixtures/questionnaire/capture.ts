@@ -57,9 +57,9 @@ const shots: Shot[] = [
     name: 'async-check-refused-dark',
     width: desktop,
     colorScheme: 'dark',
-    clip: '[data-example="validation"]',
+    clip: '[data-example="async-validation"]',
     async prepare(page) {
-      let validation = example(page, 'validation')
+      let validation = example(page, 'async-validation')
       await validation.getByLabel('Project code').fill('INV-9999')
       await validation.getByRole('button', { name: 'Next' }).click()
       await validation.locator('[data-slot="questionnaire-error"]:not([hidden])').waitFor()
@@ -128,9 +128,9 @@ const shots: Shot[] = [
     width: desktop,
     colorScheme: 'dark',
     async prepare(page) {
-      await example(page, 'dialog').getByRole('button', { name: 'Open questionnaire' }).click()
-      let dialog = page.getByRole('dialog', { name: 'Plan an agent interface' })
-      await dialog.getByText('Both together').click()
+      await example(page, 'dialog').getByRole('button', { name: 'Open clarification' }).click()
+      let dialog = page.getByRole('dialog', { name: 'Clarify the task' })
+      await dialog.getByText('Complete feature directory').click()
       await dialog.getByRole('button', { name: 'Next' }).click()
     },
   },

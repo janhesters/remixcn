@@ -55,7 +55,37 @@ const items = [
       async checks. The parts run inside your client entry, since they take your functions and mixins.
     </P>
   ),
-  examples: { module: examples, props: { QuestionnaireNativeForm: { action: '/plans' } } },
+  examples: {
+    // Base UI's order, then the examples only RemixCN has.
+    order: [
+      'QuestionnaireMultiple',
+      'QuestionnaireFreeform',
+      'QuestionnaireSkipExample',
+      'QuestionnaireShortcuts',
+      'QuestionnaireValidation',
+      'QuestionnaireControlled',
+      'QuestionnaireResume',
+      'QuestionnaireConditional',
+      'QuestionnaireNavigationState',
+      'QuestionnaireCustomProgress',
+      'QuestionnaireAnimated',
+      'QuestionnaireCard',
+      'QuestionnaireDialog',
+      'QuestionnaireAsyncValidation',
+      'QuestionnaireSubmitting',
+      'QuestionnaireDisabled',
+      'QuestionnaireNativeForm',
+      'QuestionnaireRightToLeft',
+    ],
+    module: examples,
+    props: { QuestionnaireNativeForm: { action: '/plans' } },
+    // The reference shows each questionnaire at max-w-md. Dialog's preview is its trigger.
+    widths: Object.fromEntries(
+      Object.keys(examples)
+        .filter((name) => name.startsWith('Questionnaire') && name !== 'QuestionnaireDialog')
+        .map((name) => [name, '28rem']),
+    ),
+  },
   keyboard: [
     ['Tab, Shift+Tab', 'Move between the answers and the actions that show.'],
     ['Arrow Up, Arrow Down', 'Move between the answers. Radios also select, natively.'],

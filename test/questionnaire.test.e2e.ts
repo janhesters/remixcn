@@ -157,12 +157,12 @@ describe('Questionnaire examples', () => {
     })
     await page.goto('/', { waitUntil: 'commit' })
     let freeform = example(page, 'freeform')
-    await freeform.getByLabel('Another prototype direction').waitFor()
+    await freeform.getByLabel('Another refactoring approach').waitFor()
 
     await example(page, 'demo')
-      .getByRole('radio', { name: /Question prompts/ })
+      .getByRole('radio', { name: /Approval checkpoints/ })
       .check()
-    await freeform.getByLabel('Another prototype direction').fill('Inbox triage')
+    await freeform.getByLabel('Another refactoring approach').fill('Split the parser first')
     // Navigation needs the script, so it waits, disabled.
     assert.ok(await example(page, 'demo').getByRole('button', { name: 'Next' }).isDisabled())
     release()
@@ -172,8 +172,8 @@ describe('Questionnaire examples', () => {
     await example(page, 'demo').getByRole('button', { name: 'Next' }).click()
     assert.equal(await activeName(page, 'demo'), 'signals')
 
-    await freeform.getByRole('button', { name: 'Save answers' }).click()
-    assert.equal(await result(page, 'freeform').textContent(), 'Saved. prototype: Inbox triage')
+    await freeform.getByRole('button', { name: 'Use this approach' }).click()
+    assert.equal(await result(page, 'freeform').textContent(), 'Approach selected. approach: Split the parser first')
   })
 
   it('show every question without JavaScript, and let the browser check and post the form', async (t) => {
@@ -183,7 +183,7 @@ describe('Questionnaire examples', () => {
     for (let name of ['direction', 'signals', 'timing']) assert.ok(await question(page, 'demo', name).isVisible(), name)
     assert.ok(!(await demo.getByRole('button', { name: 'Next' }).isVisible()))
     assert.ok(!(await demo.getByRole('button', { name: 'Previous' }).isVisible()))
-    assert.ok(await demo.getByRole('button', { name: 'Save answers' }).isVisible())
+    assert.ok(await demo.getByRole('button', { name: 'Save plan' }).isVisible())
     assert.ok(!(await demo.locator('[data-slot="questionnaire-progress"]').isVisible()))
     assert.ok(!(await demo.locator('[data-slot="questionnaire-choice-shortcut"]').first().isVisible()))
     assert.ok(!(await question(page, 'conditional', 'environment').isVisible()), 'a disabled question stays out')
@@ -222,10 +222,10 @@ describe('Questionnaire examples', () => {
     await demo.getByRole('heading', { level: 3, name: 'Three questions' }).click()
     await demo.locator('[data-slot="questionnaire-progress"]').click()
     await page.keyboard.press('Tab')
-    assert.equal(await focused(page), 'choice:delegation')
+    assert.equal(await focused(page), 'choice:tool-calls')
     await page.keyboard.press('ArrowDown')
-    assert.equal(await focused(page), 'choice:questions')
-    assert.ok(await demo.getByRole('radio', { name: /Question prompts/ }).isChecked())
+    assert.equal(await focused(page), 'choice:approvals')
+    assert.ok(await demo.getByRole('radio', { name: /Approval checkpoints/ }).isChecked())
     await page.keyboard.press('Enter')
     assert.equal(await activeName(page, 'demo'), 'signals')
     assert.equal(await focused(page), 'item:signals')
@@ -249,22 +249,22 @@ describe('Questionnaire examples', () => {
 
     await demo.getByRole('button', { name: 'Next' }).focus()
     await page.keyboard.press('b')
-    assert.ok(await demo.getByRole('radio', { name: /Question prompts/ }).isChecked())
-    assert.equal(await focused(page), 'choice:questions')
+    assert.ok(await demo.getByRole('radio', { name: /Approval checkpoints/ }).isChecked())
+    assert.equal(await focused(page), 'choice:approvals')
 
     await demo.getByRole('button', { name: 'Next' }).focus()
     await page.keyboard.press('ArrowRight')
     assert.equal(await activeName(page, 'demo'), 'signals')
     await page.keyboard.press('ArrowLeft')
     assert.equal(await activeName(page, 'demo'), 'direction')
-    assert.ok(await demo.getByRole('radio', { name: /Question prompts/ }).isChecked(), 'answers stay')
+    assert.ok(await demo.getByRole('radio', { name: /Approval checkpoints/ }).isChecked(), 'answers stay')
 
     // Keys pause while typing.
-    await demo.getByLabel('Another direction').fill('')
-    await demo.getByLabel('Another direction').press('a')
-    assert.equal(await demo.getByLabel('Another direction').inputValue(), 'a')
-    assert.ok(!(await demo.getByRole('radio', { name: /Sub-agent delegation/ }).isChecked()))
-    assert.ok(!(await demo.getByRole('radio', { name: /Question prompts/ }).isChecked()), 'the text replaced it')
+    await demo.getByLabel('Another agent feature').fill('')
+    await demo.getByLabel('Another agent feature').press('a')
+    assert.equal(await demo.getByLabel('Another agent feature').inputValue(), 'a')
+    assert.ok(!(await demo.getByRole('radio', { name: /Tool call timeline/ }).isChecked()))
+    assert.ok(!(await demo.getByRole('radio', { name: /Approval checkpoints/ }).isChecked()), 'the text replaced it')
     await page.keyboard.press('ControlOrMeta+Enter')
     assert.equal(await activeName(page, 'demo'), 'signals')
   })
@@ -273,20 +273,20 @@ describe('Questionnaire examples', () => {
     let { page } = await open(t)
     let demo = example(page, 'demo')
 
-    await demo.getByText('Show choices while the agent waits for input.').click()
+    await demo.getByText('Ask before sensitive or destructive actions.').click()
     await demo.getByRole('button', { name: 'Next' }).click()
     await demo.getByText('Decisions').click()
     await demo.getByText('Risks').click()
     await demo.getByRole('button', { name: 'Next' }).click()
-    await demo.getByText('Next cycle').click()
+    await demo.getByText('Next development cycle').click()
     await demo.getByRole('button', { name: 'Previous' }).click()
     await demo.getByText('Decisions').click()
     await demo.getByRole('button', { name: 'Next' }).click()
-    await demo.getByRole('button', { name: 'Save answers' }).click()
+    await demo.getByRole('button', { name: 'Save plan' }).click()
 
     assert.equal(
       await result(page, 'demo').textContent(),
-      'Saved. direction: questions · signals: risks · timing: cycle',
+      'Agent plan saved. direction: approvals · signals: risks · timing: next-cycle',
     )
   })
 
@@ -298,7 +298,7 @@ describe('Questionnaire examples', () => {
     let error = question(page, 'demo', 'direction').locator('[data-slot="questionnaire-error"]')
     assert.equal(await error.getAttribute('role'), 'alert')
     assert.equal((await error.textContent())?.trim(), 'Choose an answer to continue.')
-    assert.equal(await focused(page), 'choice:delegation')
+    assert.equal(await focused(page), 'choice:tool-calls')
     assert.deepEqual(await checkReferences(page), [])
 
     await page.keyboard.press('Space')
@@ -317,9 +317,37 @@ describe('Questionnaire examples', () => {
     assert.equal(await question(page, 'demo', 'signals').getAttribute('data-status'), 'skipped')
   })
 
-  it('wait for an async check, and show the code it refused', async (t) => {
+  it('refuse a public summary on submit, go back to its question, and clear the message on a new answer', async (t) => {
     let { page } = await open(t)
     let validation = example(page, 'validation')
+
+    assert.equal(
+      (await validation.locator('[data-slot="questionnaire-progress"]:visible').textContent())?.trim(),
+      '1 / 2',
+    )
+    await validation.getByText('Concise summary').click()
+    await validation.getByRole('button', { name: 'Next' }).click()
+    await validation.getByText('Public audience').click()
+    await validation.getByRole('button', { name: 'Validate answers' }).click()
+
+    let error = question(page, 'validation', 'detail').locator('[data-slot="questionnaire-error"]')
+    await error.getByText('Public answers need enough context. Choose a complete answer.').waitFor()
+    assert.equal(await activeName(page, 'validation'), 'detail')
+    assert.equal(await result(page, 'validation').textContent(), '')
+
+    await validation.getByText('Complete answer', { exact: true }).click()
+    assert.ok(!(await error.isVisible()))
+    await validation.getByRole('button', { name: 'Next' }).click()
+    await validation.getByRole('button', { name: 'Validate answers' }).click()
+    assert.equal(
+      await result(page, 'validation').textContent(),
+      'Agent response configured. detail: complete · audience: public',
+    )
+  })
+
+  it('wait for an async check, and show the code it refused', async (t) => {
+    let { page } = await open(t)
+    let validation = example(page, 'async-validation')
     let next = validation.getByRole('button', { name: /Next|Checking/ })
 
     await validation.getByLabel('Project code').fill('INV-9999')
@@ -329,16 +357,16 @@ describe('Questionnaire examples', () => {
     assert.equal(await validation.locator('form').getAttribute('aria-busy'), 'true')
     await next.click({ force: true })
 
-    let error = question(page, 'validation', 'code').locator('[data-slot="questionnaire-error"]')
+    let error = question(page, 'async-validation', 'code').locator('[data-slot="questionnaire-error"]')
     await error.getByText('No project uses INV-9999.', { exact: false }).waitFor()
     assert.equal(await focused(page), 'questionnaire-input')
-    assert.equal(await activeName(page, 'validation'), 'code')
+    assert.equal(await activeName(page, 'async-validation'), 'code')
 
     await validation.getByLabel('Project code').fill('inv-2041')
     assert.ok(!(await error.isVisible()))
     await next.click()
-    await question(page, 'validation', 'detail').locator('legend').waitFor()
-    assert.equal(await activeName(page, 'validation'), 'detail')
+    await question(page, 'async-validation', 'detail').locator('legend').waitFor()
+    assert.equal(await activeName(page, 'async-validation'), 'detail')
   })
 
   it('send once while a submit runs, keep every answer when it fails, and send again', async (t) => {
@@ -393,16 +421,21 @@ describe('Questionnaire examples', () => {
   it('follow a caller that keeps the question, and move focus with it', async (t) => {
     let { page } = await open(t)
     let controlled = example(page, 'controlled')
+    let status = controlled.getByRole('status').first()
 
-    await controlled.getByRole('button', { name: 'Output' }).click()
-    assert.equal(await activeName(page, 'controlled'), 'output')
-    assert.equal(await focused(page), 'item:output')
-    assert.ok((await controlled.getByRole('status').first().textContent())?.includes('Current checkpoint: Output'))
+    assert.equal((await status.textContent())?.trim(), 'Current checkpoint: Change scope')
+    await controlled.getByText('Only the target component').click()
+    await controlled.getByRole('button', { name: 'Next' }).click()
+    assert.equal(await activeName(page, 'controlled'), 'checks')
+    assert.equal(await focused(page), 'item:checks')
+    assert.equal((await status.textContent())?.trim(), 'Current checkpoint: Verification')
 
-    await controlled.getByText('Concise summary').click()
-    assert.ok((await controlled.getByRole('status').first().textContent())?.includes('Answered: 1 of 3'))
-    await controlled.getByRole('button', { name: 'Save workflow' }).click()
-    assert.equal(await activeName(page, 'controlled'), 'scope', 'it goes back to the first question without an answer')
+    await controlled.getByText('Targeted tests').click()
+    await controlled.getByRole('button', { name: 'Next' }).click()
+    assert.equal((await status.textContent())?.trim(), 'Current checkpoint: Final output')
+    await controlled.getByRole('button', { name: 'Previous' }).click()
+    assert.equal(await activeName(page, 'controlled'), 'checks')
+    assert.equal((await status.textContent())?.trim(), 'Current checkpoint: Verification')
   })
 
   it('resume a saved draft, and reset to it', async (t) => {
@@ -461,17 +494,16 @@ describe('Questionnaire examples', () => {
     let { page } = await open(t)
     let dialog = example(page, 'dialog')
 
-    await dialog.getByRole('button', { name: 'Open questionnaire' }).click()
-    let popup = page.getByRole('dialog', { name: 'Plan an agent interface' })
+    await dialog.getByRole('button', { name: 'Open clarification' }).click()
+    let popup = page.getByRole('dialog', { name: 'Clarify the task' })
     await popup.waitFor()
-    await popup.getByText('Both together').click()
+    await popup.getByText('Complete feature directory').click()
     await popup.getByRole('button', { name: 'Next' }).click()
-    await popup.getByRole('button', { name: 'Skip' }).click()
-    await popup.getByText('This week').click()
-    await popup.getByRole('button', { name: 'Save answers' }).click()
+    await popup.getByText('Package tests').click()
+    await popup.getByRole('button', { name: 'Send answer' }).click()
 
     await popup.waitFor({ state: 'hidden' })
-    assert.equal(await result(page, 'dialog').textContent(), 'Saved. direction: both · signals: skipped · timing: week')
+    assert.equal(await result(page, 'dialog').textContent(), 'Clarification sent. scope: feature · tests: package')
   })
 
   it('keep questionnaires on one page apart', async (t) => {

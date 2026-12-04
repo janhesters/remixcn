@@ -9,6 +9,7 @@ import type { ImportMapData } from 'remix/component/server'
 
 import {
   QuestionnaireAnimated,
+  QuestionnaireAsyncValidation,
   QuestionnaireCard,
   QuestionnaireConditional,
   QuestionnaireControlled,
@@ -248,11 +249,18 @@ export function QuestionnaireExamples(handle: Handle<{ stylesheets: string[]; sc
           <Section
             id="checks"
             title="Checks and submits"
-            description="Your own async check, a submit that waits and fails, and a native post."
+            description="Your own checks, a submit that waits and fails, and a native post."
           >
             <div mix={gridStyles}>
-              <Example id="validation" title="Async check" description="Known codes: INV-2041, INV-2042, INV-2050.">
+              <Example id="validation" title="Custom validation" description="A public answer needs the complete one.">
                 <QuestionnaireValidation />
+              </Example>
+              <Example
+                id="async-validation"
+                title="Async check"
+                description="Known codes: INV-2041, INV-2042, INV-2050."
+              >
+                <QuestionnaireAsyncValidation />
               </Example>
               <Example id="submitting" title="Pending and failed submit">
                 <QuestionnaireSubmitting />

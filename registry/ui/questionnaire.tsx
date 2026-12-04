@@ -460,7 +460,7 @@ const unscripted = '@media (scripting: none)'
 const rootRule = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: space(6),
+  gap: space(4),
   width: '100%',
   minWidth: 0,
 })
@@ -1363,7 +1363,7 @@ export function QuestionnaireProgress(handle: Handle<QuestionnaireProgressProps>
 const itemRule = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: space(5),
+  gap: space(4),
   minWidth: 0,
   margin: 0,
   padding: 0,
@@ -1540,13 +1540,13 @@ export function QuestionnaireItem(handle: Handle<QuestionnaireItemProps, ItemCon
 const titleRule = css({
   padding: 0,
   fontSize: 'var(--text-base)',
-  lineHeight: 'var(--text-base--line-height)',
-  fontWeight: 600,
+  lineHeight: 1.375,
+  fontWeight: 500,
   textWrap: 'pretty',
   overflowWrap: 'anywhere',
   // A legend sits outside the fieldset's gaps, so it keeps its own space.
-  marginBlockEnd: space(5),
-  '&:has(~ [data-slot="questionnaire-description"])': { marginBlockEnd: space(1.5) },
+  marginBlockEnd: space(4),
+  '&:has(~ [data-slot="questionnaire-description"])': { marginBlockEnd: 0 },
 })
 
 /**
@@ -1586,7 +1586,7 @@ export function QuestionnaireDescription(handle: Handle<Props<'p'>>) {
 const choicesRule = css({
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr)',
-  gap: space(3),
+  gap: space(2),
   minWidth: 0,
 })
 
@@ -1616,15 +1616,14 @@ const choiceRule = css(
       position: 'relative',
       display: 'flex',
       alignItems: 'flex-start',
-      gap: space(3),
+      gap: space(2.5),
       minWidth: 0,
       minHeight: space(11),
-      paddingBlock: space(3.5),
-      paddingInline: space(4),
+      paddingBlock: space(2.5),
+      paddingInline: space(3),
       border: '1px solid var(--input)',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 20%, transparent))',
-      boxShadow: 'var(--shadow-xs)',
       textAlign: 'start',
       cursor: 'pointer',
       userSelect: 'none',
@@ -1719,7 +1718,6 @@ const shortcutRule = css({
   borderRadius: 'var(--radius-md)',
   backgroundColor: 'var(--background)',
   color: 'var(--muted-foreground)',
-  boxShadow: 'var(--shadow-xs)',
   fontFamily: 'var(--font-mono)',
   fontSize: '0.625rem',
   fontWeight: 500,
