@@ -2,8 +2,10 @@
 // gallery of every example in both themes, the documentation sidebar on a
 // wide and a narrow screen in both themes, its sheet open, the app sidebar
 // collapsed to icons with a label's tooltip, the variants, right-to-left
-// text, forced colors, the sheet at 320px with text at 200%, and the narrow
-// page without JavaScript. Run `bun run capture:sidebar-examples`.
+// text, forced colors, the sheet at 320px with text at 200%, the narrow page
+// without JavaScript, and a collapsed state the sidebar_state cookie keeps,
+// restored after a reload and without JavaScript. Run
+// `bun run capture:sidebar-examples`, or name shots after `--` to take only those.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -23,6 +25,8 @@ interface Shot {
   // The root font size, such as 32px for text at 200%.
   fontSize?: string
   javaScript?: boolean
+  // The sidebar_state cookie the browser holds before the page loads, as after a reload.
+  saved?: 'true' | 'false'
   // The whole page instead of the window, for the gallery and the page without JavaScript.
   fullPage?: boolean
   prepare?: (page: Page) => Promise<void>
@@ -122,7 +126,29 @@ const shots: Shot[] = [
     javaScript: false,
     fullPage: true,
   },
+  { name: 'icons-restored-collapsed-light', path: '/icons', width: desktop, colorScheme: 'light', saved: 'false' },
+  { name: 'docs-restored-collapsed-dark', path: '/docs', width: desktop, colorScheme: 'dark', saved: 'false' },
+  // A server that reads the cookie renders the collapsed state, as ?open=false does; without JavaScript it shows expanded.
+  {
+    name: 'without-javascript-saved-collapsed-desktop-light',
+    path: '/icons?open=false',
+    width: desktop,
+    colorScheme: 'light',
+    javaScript: false,
+    saved: 'false',
+  },
+  {
+    name: 'without-javascript-saved-collapsed-narrow-light',
+    path: '/docs?open=false',
+    width: narrow,
+    colorScheme: 'light',
+    javaScript: false,
+    saved: 'false',
+    fullPage: true,
+  },
 ]
+
+let only = process.argv.slice(2).filter((name) => name !== '--')
 
 const output = fileURLToPath(new URL('../../../docs/images/sidebar/', import.meta.url))
 mkdirSync(output, { recursive: true })
@@ -133,6 +159,7 @@ let browser = await chromium.launch()
 
 try {
   for (let shot of shots) {
+    if (only.length > 0 && !only.includes(shot.name)) continue
     let javaScript = shot.javaScript ?? true
     let page = await browser.newPage({
       viewport: { width: shot.width, height: shot.height ?? 800 },
@@ -143,6 +170,7 @@ try {
       forcedColors: shot.forcedColors ?? 'none',
       reducedMotion: 'reduce',
     })
+    if (shot.saved) await page.context().addCookies([{ name: 'sidebar_state', value: shot.saved, url: server.baseUrl }])
     await page.goto(new URL(shot.path, server.baseUrl).href)
     if (javaScript && shot.path !== '/' && !shot.path.startsWith('/?')) {
       await page.locator('html[data-ready]').waitFor({ state: 'attached' })
@@ -158,6 +186,13 @@ try {
     if (shot.fontSize) await page.locator('html').evaluate((html, size) => (html.style.fontSize = size), shot.fontSize)
     // Keeps the pointer off the rail at the window's corner.
     if (javaScript) await page.mouse.move(shot.width - 1, 1)
+    if (shot.saved && javaScript) {
+      await page
+        .locator(`[data-slot="sidebar"][data-state="${shot.saved === 'true' ? 'expanded' : 'collapsed'}"]`)
+        .waitFor({
+          state: 'attached',
+        })
+    }
     await shot.prepare?.(page)
     if (javaScript) {
       await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
