@@ -175,6 +175,14 @@ export interface InputOTPProps extends Omit<
   containerClass?: string
   /** Mixins for the box around the slots, such as css(). */
   containerMix?: Props<'div'>['mix']
+  /**
+   * What the input does about a password manager's badge, as input-otp's
+   * prop of the same name. With increase-width, the default, the input
+   * reaches 40px past the slots' right edge once it finds a badge over that
+   * edge and that room is free, so the badge sits beside the last slot
+   * instead of over it. none leaves the input the size of the slots.
+   */
+  pushPasswordManagerStrategy?: 'increase-width' | 'none'
   /** Groups, slots and separators that draw the code. */
   children?: RemixNode
   [data: `data-${string}`]: string | number | boolean | undefined
@@ -210,6 +218,18 @@ export interface InputOTPContext {
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const root = '[data-slot="input-otp"]'
 const invalidInput = `:where(${root}:has(> input[aria-invalid="true"]))`
+
+// input-otp's room for a password manager's badge, the distance from the
+// slots' right edge where badges sit, and the badges it knows by their markup:
+// LastPass, 1Password, Dashlane and Bitwarden.
+const badgeSpace = 40
+const badgeInset = 18
+const knownBadges = [
+  '[data-lastpass-icon-root]',
+  'com-1password-button',
+  '[data-dashlanecreated]',
+  '[style$="2147483647 !important;"]',
+].join(',')
 
 // The narrowest a slot gets, in rem, whatever font size a caller gives the slots.
 const slotMinWidth = '0.875rem'
@@ -289,6 +309,16 @@ const inputRule = css({
   '@media (forced-colors: active)': { '&:not([data-pending])': { opacity: 0 } },
   // Keeps iOS from drawing the squeezed text and its selection handles over the slots.
   '@supports (-webkit-touch-callout: none)': { letterSpacing: '-0.6em', fontWeight: 100 },
+  // input-otp's increase-width strategy. Password managers place their badge
+  // at the input's right edge, whatever the text direction, so the input
+  // reaches past the slots' right edge and clips what it adds: the badge
+  // moves beside the last slot, and the slots, their ring and the layout keep
+  // their size.
+  '&[data-badge-space]': {
+    right: 'auto',
+    width: `calc(100% + ${badgeSpace}px)`,
+    clipPath: `inset(0 ${badgeSpace}px 0 0)`,
+  },
   '&[data-pending]': { animation: 'remixcn-input-otp-fallback 0s 2s forwards' },
   '@media (scripting: none)': {
     '&[data-pending]': mergeStyles(fallbackLook, { animation: 'none' }),
@@ -425,6 +455,13 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
   let editing: InputOTPChangeReason | undefined
   // The custom validity message checkLength set, if any.
   let lengthError: string | undefined
+  // Whether a password manager's badge was found, whether the room beside
+  // the slots is free for it, and the searches a focus started.
+  let badge = false
+  let badgeRoom = false
+  let badgeSearchDone = false
+  let badgeSearches: Array<ReturnType<typeof setTimeout>> = []
+  handle.signal.addEventListener('abort', () => stopBadgeSearch(), { once: true })
 
   function maxLength() {
     return lengthOf(handle.props.maxLength)
@@ -670,7 +707,105 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
     lengthError = message
   }
 
+  function strategy() {
+    return handle.props.pushPasswordManagerStrategy ?? 'increase-width'
+  }
+
+  /**
+   * Looks for a password manager's badge as input-otp does: a badge it knows
+   * anywhere on the page, or anything but the code itself at the point where
+   * badges sit, 18px inside the slots' right edge and halfway down.
+   */
+  function findBadge() {
+    if (!box || !input || badge || strategy() === 'none') return
+    if (!document.querySelector(knownBadges)) {
+      let rect = box.getBoundingClientRect()
+      let hit = document.elementFromPoint(rect.right - badgeInset, rect.top + rect.height / 2)
+      if (!hit || hit === input || box.contains(hit)) return
+    }
+    badge = true
+    stopBadgeSearch()
+    watchBadgeRoom()
+  }
+
+  /**
+   * The room changes with the window, the slots' size and the size of each
+   * box that clips them, so those are watched as they change, before the
+   * next paint. Anything else that moves the code is caught within a second,
+   * as in input-otp.
+   */
+  function watchBadgeRoom() {
+    if (!box) return
+    window.addEventListener('resize', checkBadgeRoom, { signal: handle.signal })
+    let resized = new ResizeObserver(checkBadgeRoom)
+    for (let element of [document.documentElement, box, ...clippingBoxes()]) resized.observe(element)
+    let timer = setInterval(checkBadgeRoom, 1000)
+    handle.signal.addEventListener(
+      'abort',
+      () => {
+        clearInterval(timer)
+        resized.disconnect()
+      },
+      { once: true },
+    )
+    checkBadgeRoom()
+  }
+
+  /** The box and its ancestors up to the body that clip or scroll what overflows them. */
+  function clippingBoxes() {
+    let found: HTMLElement[] = []
+    for (let element = box ?? null; element && element !== document.body; element = element.parentElement) {
+      let style = getComputedStyle(element)
+      if (style.overflowX !== 'visible' || /paint|strict|content/.test(style.contain)) found.push(element)
+    }
+    return found
+  }
+
+  /**
+   * The badge's room is free when 40px past the slots' right edge stay in the
+   * window and inside the box and every ancestor that clips or scrolls, as
+   * input-otp 1.5.0 checks the nearest of them, so the wider input never
+   * makes the page or a container scroll sideways. Each is measured as if it
+   * weren't scrolled sideways, so overflow the wider input made already never
+   * counts as room. Without that room the input keeps the slots' size, and
+   * the badge stays where its manager put it, as in input-otp.
+   */
+  function hasBadgeRoom() {
+    if (!box) return false
+    let right = box.getBoundingClientRect().right
+    if (right + window.scrollX + badgeSpace > document.documentElement.clientWidth) return false
+    return clippingBoxes().every((element) => {
+      let start = element.getBoundingClientRect().left + element.clientLeft
+      return right - start + element.scrollLeft + badgeSpace <= element.clientWidth
+    })
+  }
+
+  function checkBadgeRoom() {
+    let room = hasBadgeRoom()
+    if (room === badgeRoom) return
+    badgeRoom = room
+    // The wider input leaves before the next paint, so no frame shows an
+    // overflow the page could scroll sideways in.
+    if (!room) input?.removeAttribute('data-badge-space')
+    void handle.update()
+  }
+
+  // As in input-otp, a focus looks for a badge at once, after 2 and after 5
+  // seconds, since managers add theirs late, and stops looking after 6.
+  function startBadgeSearch() {
+    stopBadgeSearch()
+    if (badge || badgeSearchDone || strategy() === 'none') return
+    badgeSearches = [0, 2000, 5000].map((delay) => setTimeout(findBadge, delay))
+    badgeSearches.push(setTimeout(() => (badgeSearchDone = true), 6000))
+  }
+
+  function stopBadgeSearch() {
+    badgeSearches.forEach(clearTimeout)
+    badgeSearches = []
+  }
+
   function onFocus() {
+    startBadgeSearch()
     if (!input) return
     let start = Math.min(input.value.length, Math.max(maxLength() - 1, 0))
     input.setSelectionRange(start, input.value.length)
@@ -680,6 +815,7 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
   }
 
   function onBlur() {
+    stopBadgeSearch()
     focused = false
     syncSelection()
     void handle.update()
@@ -766,6 +902,7 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
     document.addEventListener('reset', onReset, { capture: true, signal: handle.signal })
     checked = current
     focused = document.activeElement === input
+    if (focused) startBadgeSearch()
     if (input && input.value !== current) {
       let typed = sanitize(input.value)
       if (typed !== input.value) rewrite(typed, 'input')
@@ -790,6 +927,7 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
       autocomplete = 'one-time-code',
       autocapitalize = 'off',
       spellcheck = 'false',
+      pushPasswordManagerStrategy = 'increase-width',
       containerClass,
       containerMix,
       children,
@@ -828,6 +966,7 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
     handle.queueTask(running ? afterRender : start)
 
     let pending = running ? undefined : 'true'
+    let badgeSpaced = running && badge && badgeRoom && pushPasswordManagerStrategy !== 'none'
     let reset = value !== undefined ? initialControlled : defaultValue
     let keyboard = pattern === undefined || pattern === REGEXP_ONLY_DIGITS ? 'numeric' : 'text'
     // A browser-owned attribute stays out of the props when unset, since an undefined prop removes it on every render.
@@ -857,6 +996,7 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
           data-slot="input-otp-input"
           {...native}
           data-pending={pending}
+          data-badge-space={badgeSpaced ? 'true' : undefined}
           maxLength={max}
           pattern={pattern}
           inputMode={inputMode ?? keyboard}
