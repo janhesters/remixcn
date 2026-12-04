@@ -5,6 +5,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import {
@@ -17,6 +18,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '#remixcn/ui/dialog.tsx'
+import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import {
   Questionnaire,
   QuestionnaireActions,
@@ -36,7 +38,6 @@ import {
   QuestionnaireTitle,
 } from '#remixcn/ui/questionnaire.tsx'
 import type {
-  QuestionnaireAnswers,
   QuestionnaireItemDefinition,
   QuestionnaireItemStatus,
   QuestionnaireSnapshot,
@@ -56,7 +57,6 @@ const resultStyles = css({
   color: 'var(--muted-foreground)',
   overflowWrap: 'anywhere',
 })
-const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
 const labelStyles = css({ ...smallText, display: 'inline-flex', alignItems: 'center', gap: space(2) })
 const strongStyles = css({ fontWeight: 500 })
 const outline = buttonVariants({ variant: 'outline' })
@@ -93,66 +93,19 @@ function Navigation(handle: Handle<{ submit?: RemixNode; pendingLabel?: RemixNod
   )
 }
 
-const prototypeItems = [
+const planItems = [
   {
     name: 'direction',
     required: true,
-    choices: [{ value: 'delegation' }, { value: 'questions' }, { value: 'both' }],
+    choices: [{ value: 'tool-calls' }, { value: 'approvals' }, { value: 'handoffs' }],
   },
-  { name: 'signals', multiple: true, choices: [{ value: 'progress' }, { value: 'decisions' }, { value: 'risks' }] },
-  { name: 'timing', required: true, choices: [{ value: 'week' }, { value: 'cycle' }, { value: 'later' }] },
+  {
+    name: 'signals',
+    multiple: true,
+    choices: [{ value: 'progress' }, { value: 'decisions' }, { value: 'risks' }, { value: 'next-step' }],
+  },
+  { name: 'timing', required: true, choices: [{ value: 'now' }, { value: 'next-cycle' }, { value: 'backlog' }] },
 ] as const satisfies readonly QuestionnaireItemDefinition[]
-
-function PrototypeQuestions() {
-  return () => (
-    <>
-      <QuestionnaireItem name="direction">
-        <QuestionnaireTitle>What should we prototype next?</QuestionnaireTitle>
-        <QuestionnaireDescription>Choose one direction or write another answer.</QuestionnaireDescription>
-        <QuestionnaireChoices>
-          <QuestionnaireChoice value="delegation">
-            <span mix={strongStyles}>Sub-agent delegation</span>
-            <QuestionnaireChoiceDescription>
-              Show when work is delegated and what comes back.
-            </QuestionnaireChoiceDescription>
-          </QuestionnaireChoice>
-          <QuestionnaireChoice value="questions">
-            <span mix={strongStyles}>Question prompts</span>
-            <QuestionnaireChoiceDescription>
-              Show choices while the agent waits for input.
-            </QuestionnaireChoiceDescription>
-          </QuestionnaireChoice>
-          <QuestionnaireChoice value="both">
-            <span mix={strongStyles}>Both together</span>
-            <QuestionnaireChoiceDescription>Explore one unified interaction pattern.</QuestionnaireChoiceDescription>
-          </QuestionnaireChoice>
-          <QuestionnaireInput aria-label="Another direction" placeholder="Type another direction…" />
-        </QuestionnaireChoices>
-        <QuestionnaireError />
-      </QuestionnaireItem>
-      <QuestionnaireItem name="signals">
-        <QuestionnaireTitle>What should every progress update include?</QuestionnaireTitle>
-        <QuestionnaireDescription>Select all that apply, or skip this question.</QuestionnaireDescription>
-        <QuestionnaireChoices>
-          <QuestionnaireChoice value="progress">Progress</QuestionnaireChoice>
-          <QuestionnaireChoice value="decisions">Decisions</QuestionnaireChoice>
-          <QuestionnaireChoice value="risks">Risks</QuestionnaireChoice>
-        </QuestionnaireChoices>
-        <QuestionnaireError />
-      </QuestionnaireItem>
-      <QuestionnaireItem name="timing">
-        <QuestionnaireTitle>When should this be revisited?</QuestionnaireTitle>
-        <QuestionnaireDescription>Choose when this should be revisited.</QuestionnaireDescription>
-        <QuestionnaireChoices>
-          <QuestionnaireChoice value="week">This week</QuestionnaireChoice>
-          <QuestionnaireChoice value="cycle">Next cycle</QuestionnaireChoice>
-          <QuestionnaireChoice value="later">Revisit later</QuestionnaireChoice>
-        </QuestionnaireChoices>
-        <QuestionnaireError />
-      </QuestionnaireItem>
-    </>
-  )
-}
 
 /**
  * Three questions: one answer or your own, several or a skip, and one
@@ -164,31 +117,69 @@ export const QuestionnaireDemo = clientEntry(import.meta.url, function Questionn
   return () => (
     <div mix={exampleStyles}>
       <Questionnaire
-        aria-label="Plan the next prototype"
-        items={prototypeItems}
+        aria-label="Agent plan"
+        defaultItem="direction"
+        items={planItems}
         shortcuts="letters"
         onSubmit={({ answers }) => {
-          result = `Saved. ${describeAnswers(answers)}`
+          result = `Agent plan saved. ${describeAnswers(answers)}`
           void handle.update()
         }}
       >
         <QuestionnaireProgress />
-        <PrototypeQuestions />
-        <Navigation />
+        <QuestionnaireItem name="direction">
+          <QuestionnaireTitle>What should the agent build next?</QuestionnaireTitle>
+          <QuestionnaireDescription>Choose a direction or describe another task.</QuestionnaireDescription>
+          <QuestionnaireChoices>
+            <QuestionnaireChoice value="tool-calls">
+              <span mix={strongStyles}>Tool call timeline</span>
+              <QuestionnaireChoiceDescription>
+                Show what the agent ran and what came back.
+              </QuestionnaireChoiceDescription>
+            </QuestionnaireChoice>
+            <QuestionnaireChoice value="approvals">
+              <span mix={strongStyles}>Approval checkpoints</span>
+              <QuestionnaireChoiceDescription>
+                Ask before sensitive or destructive actions.
+              </QuestionnaireChoiceDescription>
+            </QuestionnaireChoice>
+            <QuestionnaireChoice value="handoffs">
+              <span mix={strongStyles}>Sub-agent handoffs</span>
+              <QuestionnaireChoiceDescription>
+                Make delegated work and results easier to follow.
+              </QuestionnaireChoiceDescription>
+            </QuestionnaireChoice>
+            <QuestionnaireInput aria-label="Another agent feature" placeholder="Describe another feature…" />
+          </QuestionnaireChoices>
+          <QuestionnaireError />
+        </QuestionnaireItem>
+        <QuestionnaireItem name="signals">
+          <QuestionnaireTitle>What should every progress update include?</QuestionnaireTitle>
+          <QuestionnaireDescription>Select all that apply, or skip this question.</QuestionnaireDescription>
+          <QuestionnaireChoices>
+            <QuestionnaireChoice value="progress">Progress</QuestionnaireChoice>
+            <QuestionnaireChoice value="decisions">Decisions</QuestionnaireChoice>
+            <QuestionnaireChoice value="risks">Risks</QuestionnaireChoice>
+            <QuestionnaireChoice value="next-step">Next step</QuestionnaireChoice>
+          </QuestionnaireChoices>
+          <QuestionnaireError />
+        </QuestionnaireItem>
+        <QuestionnaireItem name="timing">
+          <QuestionnaireTitle>When should work begin?</QuestionnaireTitle>
+          <QuestionnaireDescription>Choose when the agent should begin the work.</QuestionnaireDescription>
+          <QuestionnaireChoices>
+            <QuestionnaireChoice value="now">Start now</QuestionnaireChoice>
+            <QuestionnaireChoice value="next-cycle">Next development cycle</QuestionnaireChoice>
+            <QuestionnaireChoice value="backlog">Add it to the backlog</QuestionnaireChoice>
+          </QuestionnaireChoices>
+          <QuestionnaireError />
+        </QuestionnaireItem>
+        <Navigation submit="Save plan" />
       </Questionnaire>
       <Result>{result}</Result>
     </div>
   )
 })
-
-const multipleItems = [
-  {
-    name: 'signals',
-    required: true,
-    multiple: true,
-    choices: [{ value: 'progress' }, { value: 'decisions' }, { value: 'risks' }],
-  },
-] as const satisfies readonly QuestionnaireItemDefinition[]
 
 /** Checkboxes for several answers. The snapshot gives them as a list. */
 export const QuestionnaireMultiple = clientEntry(import.meta.url, function QuestionnaireMultiple(handle: Handle) {
@@ -197,24 +188,35 @@ export const QuestionnaireMultiple = clientEntry(import.meta.url, function Quest
   return () => (
     <div mix={exampleStyles}>
       <Questionnaire
-        aria-label="Update contents"
-        items={multipleItems}
+        aria-label="Agent context"
+        items={[
+          {
+            name: 'context',
+            required: true,
+            multiple: true,
+            choices: [{ value: 'source' }, { value: 'tests' }, { value: 'docs' }, { value: 'history' }],
+          },
+        ]}
+        shortcuts="letters"
         onSubmit={({ answers }) => {
-          result = `Saved. ${describeAnswers(answers)}`
+          result = `Context selected. ${describeAnswers(answers)}`
           void handle.update()
         }}
       >
-        <QuestionnaireItem name="signals">
-          <QuestionnaireTitle>What should every update include?</QuestionnaireTitle>
-          <QuestionnaireDescription>Select all that apply.</QuestionnaireDescription>
+        <QuestionnaireItem name="context">
+          <QuestionnaireTitle>What context should the agent inspect?</QuestionnaireTitle>
+          <QuestionnaireDescription>Select every source that may affect the implementation.</QuestionnaireDescription>
           <QuestionnaireChoices>
-            <QuestionnaireChoice value="progress">Progress</QuestionnaireChoice>
-            <QuestionnaireChoice value="decisions">Decisions</QuestionnaireChoice>
-            <QuestionnaireChoice value="risks">Risks</QuestionnaireChoice>
+            <QuestionnaireChoice value="source">Relevant source files</QuestionnaireChoice>
+            <QuestionnaireChoice value="tests">Existing tests</QuestionnaireChoice>
+            <QuestionnaireChoice value="docs">Architecture documentation</QuestionnaireChoice>
+            <QuestionnaireChoice value="history">Recent commit history</QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireError />
         </QuestionnaireItem>
-        <Navigation />
+        <QuestionnaireActions>
+          <QuestionnaireSubmit>Share context</QuestionnaireSubmit>
+        </QuestionnaireActions>
       </Questionnaire>
       <Result>{result}</Result>
     </div>
@@ -228,30 +230,41 @@ export const QuestionnaireFreeform = clientEntry(import.meta.url, function Quest
   return () => (
     <div mix={exampleStyles}>
       <Questionnaire
-        aria-label="Prototype direction"
-        items={[{ name: 'prototype', required: true, choices: [{ value: 'delegation' }, { value: 'questions' }] }]}
+        aria-label="Refactor approach"
+        items={[
+          {
+            name: 'approach',
+            required: true,
+            choices: [{ value: 'incremental' }, { value: 'module' }, { value: 'rewrite' }],
+          },
+        ]}
+        shortcuts="letters"
         onSubmit={({ answers }) => {
-          result = `Saved. ${describeAnswers(answers)}`
+          result = `Approach selected. ${describeAnswers(answers)}`
           void handle.update()
         }}
       >
-        <QuestionnaireItem name="prototype">
-          <QuestionnaireTitle>What should we prototype next?</QuestionnaireTitle>
+        <QuestionnaireItem name="approach">
+          <QuestionnaireTitle>How should the agent approach this refactor?</QuestionnaireTitle>
+          <QuestionnaireDescription>Choose a strategy or write a more specific instruction.</QuestionnaireDescription>
           <QuestionnaireChoices>
-            <QuestionnaireChoice value="delegation">Delegation</QuestionnaireChoice>
-            <QuestionnaireChoice value="questions">Question prompts</QuestionnaireChoice>
-            <QuestionnaireInput aria-label="Another prototype direction" placeholder="Type another direction…" />
+            <QuestionnaireChoice value="incremental">Make the smallest safe change</QuestionnaireChoice>
+            <QuestionnaireChoice value="module">Refactor one module at a time</QuestionnaireChoice>
+            <QuestionnaireChoice value="rewrite">Replace the implementation completely</QuestionnaireChoice>
+            <QuestionnaireInput aria-label="Another refactoring approach" placeholder="Describe another approach…" />
           </QuestionnaireChoices>
           <QuestionnaireError />
         </QuestionnaireItem>
-        <Navigation />
+        <QuestionnaireActions>
+          <QuestionnaireSubmit>Use this approach</QuestionnaireSubmit>
+        </QuestionnaireActions>
       </Questionnaire>
       <Result>{result}</Result>
     </div>
   )
 })
 
-/** An optional question that can be skipped on purpose. Its status shows below it. */
+/** An optional question that can be skipped on purpose. Its status shows below the questionnaire. */
 export const QuestionnaireSkipExample = clientEntry(import.meta.url, function QuestionnaireSkipExample(handle: Handle) {
   let status: QuestionnaireItemStatus = 'unanswered'
   let result = ''
@@ -259,81 +272,113 @@ export const QuestionnaireSkipExample = clientEntry(import.meta.url, function Qu
   return () => (
     <div mix={exampleStyles}>
       <Questionnaire
-        aria-label="Revisit timing"
-        defaultItem="timing"
-        items={[
-          { name: 'scope', required: true, choices: [{ value: 'component' }, { value: 'feature' }] },
-          { name: 'timing' },
-        ]}
-        defaultAnswers={{ scope: 'component' }}
+        aria-label="Agent brief"
+        defaultItem="task"
+        items={[{ name: 'task', required: true }, { name: 'constraints' }, { name: 'review', required: true }]}
         onSubmit={({ answers }) => {
-          result = `Saved. ${describeAnswers(answers)}`
-          void handle.update()
-        }}
-      >
-        <QuestionnaireProgress />
-        <QuestionnaireItem name="scope">
-          <QuestionnaireTitle>What may the agent change?</QuestionnaireTitle>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="component">Only the component</QuestionnaireChoice>
-            <QuestionnaireChoice value="feature">The whole feature</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem
-          name="timing"
-          onStatusChange={(next) => {
-            status = next
-            void handle.update()
-          }}
-        >
-          <QuestionnaireTitle>When should this be revisited?</QuestionnaireTitle>
-          <QuestionnaireDescription>Skip this if timing hasn’t been decided.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="week">This week</QuestionnaireChoice>
-            <QuestionnaireChoice value="cycle">Next cycle</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <Navigation />
-      </Questionnaire>
-      <Result>
-        Timing is {status}. {result}
-      </Result>
-    </div>
-  )
-})
-
-const taskItems = [
-  { name: 'task', required: true, choices: [{ value: 'inspect' }, { value: 'implement' }, { value: 'review' }] },
-] as const satisfies readonly QuestionnaireItemDefinition[]
-
-/** Number keys pick the answers of a question without a description. */
-export const QuestionnaireShortcuts = clientEntry(import.meta.url, function QuestionnaireShortcuts(handle: Handle) {
-  let result = ''
-
-  return () => (
-    <div mix={exampleStyles}>
-      <Questionnaire
-        aria-label="Next task"
-        items={taskItems}
-        shortcuts="numbers"
-        onSubmit={({ answers }) => {
-          result = `Saved. ${describeAnswers(answers)}`
+          result = `Agent brief submitted. ${describeAnswers(answers)}`
           void handle.update()
         }}
       >
         <QuestionnaireProgress />
         <QuestionnaireItem name="task">
-          <QuestionnaireTitle>What should the agent do next?</QuestionnaireTitle>
+          <QuestionnaireTitle>What kind of change is this?</QuestionnaireTitle>
+          <QuestionnaireDescription>Choose the category that best describes the work.</QuestionnaireDescription>
           <QuestionnaireChoices>
-            <QuestionnaireChoice value="inspect">Inspect the codebase</QuestionnaireChoice>
-            <QuestionnaireChoice value="implement">Implement the change</QuestionnaireChoice>
-            <QuestionnaireChoice value="review">Review the result</QuestionnaireChoice>
+            <QuestionnaireChoice value="feature">New feature</QuestionnaireChoice>
+            <QuestionnaireChoice value="fix">Bug fix</QuestionnaireChoice>
+            <QuestionnaireChoice value="refactor">Refactor</QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireError />
         </QuestionnaireItem>
-        <Navigation />
+        <QuestionnaireItem
+          name="constraints"
+          onStatusChange={(next) => {
+            status = next
+            void handle.update()
+          }}
+        >
+          <QuestionnaireTitle>Are there any implementation constraints?</QuestionnaireTitle>
+          <QuestionnaireDescription>Answer if needed, or intentionally skip this question.</QuestionnaireDescription>
+          <QuestionnaireChoices>
+            <QuestionnaireChoice value="no-dependencies">Do not add dependencies</QuestionnaireChoice>
+            <QuestionnaireChoice value="no-migrations">Do not change the database</QuestionnaireChoice>
+            <QuestionnaireChoice value="preserve-api">Preserve the public API</QuestionnaireChoice>
+            <QuestionnaireInput
+              aria-label="Another implementation constraint"
+              placeholder="Describe another constraint…"
+            />
+          </QuestionnaireChoices>
+        </QuestionnaireItem>
+        <QuestionnaireItem name="review">
+          <QuestionnaireTitle>How should the work be reviewed?</QuestionnaireTitle>
+          <QuestionnaireDescription>
+            Choose the checks the agent should complete before handoff.
+          </QuestionnaireDescription>
+          <QuestionnaireChoices>
+            <QuestionnaireChoice value="tests">Run the test suite</QuestionnaireChoice>
+            <QuestionnaireChoice value="diff">Review the final diff</QuestionnaireChoice>
+            <QuestionnaireChoice value="both">Tests and diff review</QuestionnaireChoice>
+          </QuestionnaireChoices>
+          <QuestionnaireError />
+        </QuestionnaireItem>
+        <Navigation submit="Submit brief" />
+      </Questionnaire>
+      <Result>
+        Constraints are {status}. {result}
+      </Result>
+    </div>
+  )
+})
+
+const shortcutStyles = css({ display: 'flex', justifyContent: 'flex-end' })
+
+/** Letter or number keys pick an answer; the select above switches between them, or turns them off. */
+export const QuestionnaireShortcuts = clientEntry(import.meta.url, function QuestionnaireShortcuts(handle: Handle) {
+  let shortcuts: 'letters' | 'numbers' | undefined = 'letters'
+  let result = ''
+
+  return () => (
+    <div mix={exampleStyles}>
+      <div mix={shortcutStyles}>
+        <NativeSelect
+          aria-label="Shortcut style"
+          value={shortcuts ?? 'none'}
+          mix={on('change', (event) => {
+            let value = (event.target as HTMLSelectElement).value
+            shortcuts = value === 'letters' || value === 'numbers' ? value : undefined
+            void handle.update()
+          })}
+        >
+          <NativeSelectOption value="none">No shortcuts</NativeSelectOption>
+          <NativeSelectOption value="letters">Letters</NativeSelectOption>
+          <NativeSelectOption value="numbers">Numbers</NativeSelectOption>
+        </NativeSelect>
+      </div>
+      <Questionnaire
+        aria-label="Next action"
+        items={[
+          { name: 'action', required: true, choices: [{ value: 'inspect' }, { value: 'tests' }, { value: 'patch' }] },
+        ]}
+        shortcuts={shortcuts}
+        onSubmit={({ answers }) => {
+          result = `Next action selected. ${describeAnswers(answers)} · shortcuts: ${shortcuts ?? 'none'}`
+          void handle.update()
+        }}
+      >
+        <QuestionnaireItem name="action">
+          <QuestionnaireTitle>What should the agent do next?</QuestionnaireTitle>
+          <QuestionnaireDescription>Use the displayed shortcut or navigate with the keyboard.</QuestionnaireDescription>
+          <QuestionnaireChoices>
+            <QuestionnaireChoice value="inspect">Inspect the implementation</QuestionnaireChoice>
+            <QuestionnaireChoice value="tests">Run the relevant tests</QuestionnaireChoice>
+            <QuestionnaireChoice value="patch">Prepare the patch</QuestionnaireChoice>
+          </QuestionnaireChoices>
+          <QuestionnaireError />
+        </QuestionnaireItem>
+        <QuestionnaireActions>
+          <QuestionnaireSubmit>Confirm action</QuestionnaireSubmit>
+        </QuestionnaireActions>
       </Questionnaire>
       <Result>{result}</Result>
     </div>
@@ -352,13 +397,92 @@ function wait(ms: number, signal?: AbortSignal) {
   })
 }
 
+const compactProgressStyles = css({ minWidth: 0 })
+
 /**
- * Your own async check: the project code is looked up, here after a pause,
- * as a server would. Next waits, and an unknown code shows its message.
+ * Your own check of the answers together: a public answer needs the
+ * complete one. A refused submit goes back to the question and shows why,
+ * and choosing another answer clears it.
  */
-export const QuestionnaireValidation = clientEntry(
+export const QuestionnaireValidation = clientEntry(import.meta.url, function QuestionnaireValidation(handle: Handle) {
+  let result = ''
+
+  return () => (
+    <div mix={exampleStyles}>
+      <Questionnaire
+        aria-label="Agent response"
+        items={[
+          { name: 'detail', required: true, choices: [{ value: 'summary' }, { value: 'complete' }] },
+          { name: 'audience', required: true, choices: [{ value: 'team' }, { value: 'public' }] },
+        ]}
+        onSubmit={({ answers }) => {
+          if (answers.audience === 'public' && answers.detail === 'summary') {
+            throw new QuestionnaireSubmitError('Public answers need enough context. Choose a complete answer.', {
+              item: 'detail',
+            })
+          }
+          result = `Agent response configured. ${describeAnswers(answers)}`
+          void handle.update()
+        }}
+      >
+        <Card mix={cardStyles}>
+          <QuestionnaireItem name="detail">
+            <CardHeader>
+              <QuestionnaireTitle>How much detail should the answer include?</QuestionnaireTitle>
+              <QuestionnaireDescription>Choose the response depth.</QuestionnaireDescription>
+              <CardAction>
+                <QuestionnaireProgress mix={compactProgressStyles}>
+                  {({ current, total }) => `${current} / ${total}`}
+                </QuestionnaireProgress>
+              </CardAction>
+            </CardHeader>
+            <CardContent>
+              <QuestionnaireChoices>
+                <QuestionnaireChoice value="summary">Concise summary</QuestionnaireChoice>
+                <QuestionnaireChoice value="complete">Complete answer</QuestionnaireChoice>
+              </QuestionnaireChoices>
+              <QuestionnaireError />
+            </CardContent>
+          </QuestionnaireItem>
+          <QuestionnaireItem name="audience">
+            <CardHeader>
+              <QuestionnaireTitle>Who will read the answer?</QuestionnaireTitle>
+              <QuestionnaireDescription>Public answers require complete context.</QuestionnaireDescription>
+              <CardAction>
+                <QuestionnaireProgress mix={compactProgressStyles}>
+                  {({ current, total }) => `${current} / ${total}`}
+                </QuestionnaireProgress>
+              </CardAction>
+            </CardHeader>
+            <CardContent>
+              <QuestionnaireChoices>
+                <QuestionnaireChoice value="team">My team</QuestionnaireChoice>
+                <QuestionnaireChoice value="public">Public audience</QuestionnaireChoice>
+              </QuestionnaireChoices>
+              <QuestionnaireError />
+            </CardContent>
+          </QuestionnaireItem>
+          <CardFooter>
+            <QuestionnaireActions>
+              <QuestionnairePrevious />
+              <QuestionnaireNext />
+              <QuestionnaireSubmit>Validate answers</QuestionnaireSubmit>
+            </QuestionnaireActions>
+          </CardFooter>
+        </Card>
+      </Questionnaire>
+      <Result>{result}</Result>
+    </div>
+  )
+})
+
+/**
+ * An async check of your own: the project code is looked up, here after a
+ * pause, as a server would. Next waits, and an unknown code shows its message.
+ */
+export const QuestionnaireAsyncValidation = clientEntry(
   import.meta.url,
-  function QuestionnaireValidation(handle: Handle<{ delay?: number }>) {
+  function QuestionnaireAsyncValidation(handle: Handle<{ delay?: number }>) {
     let result = ''
 
     return () => (
@@ -489,42 +613,25 @@ export const QuestionnaireSubmitting = clientEntry(
   },
 )
 
-const checkpointLabels: Record<string, string> = { scope: 'Scope', checks: 'Verification', output: 'Output' }
+const checkpointLabels: Record<string, string> = {
+  scope: 'Change scope',
+  checks: 'Verification',
+  output: 'Final output',
+}
 
-/**
- * The caller keeps the current question and the answers: the status line
- * reads them, and the buttons below jump to a question.
- */
+/** The caller keeps the current question: the status line reads it while the questionnaire navigates. */
 export const QuestionnaireControlled = clientEntry(import.meta.url, function QuestionnaireControlled(handle: Handle) {
   let item = 'scope'
-  let answers: QuestionnaireAnswers = {}
   let result = ''
 
   return () => (
     <div mix={exampleStyles}>
       <p role="status" mix={resultStyles}>
-        Current checkpoint: {checkpointLabels[item]}. Answered: {Object.values(answers).filter(Boolean).length} of 3.
+        Current checkpoint: {checkpointLabels[item]}
       </p>
-      <div mix={rowStyles}>
-        {Object.entries(checkpointLabels).map(([name, label]) => (
-          <Button
-            key={name}
-            size="sm"
-            variant="outline"
-            aria-pressed={item === name ? 'true' : 'false'}
-            mix={on('click', () => {
-              item = name
-              void handle.update()
-            })}
-          >
-            {label}
-          </Button>
-        ))}
-      </div>
       <Questionnaire
         aria-label="Agent workflow"
         item={item}
-        answers={answers}
         items={[
           { name: 'scope', required: true },
           { name: 'checks', required: true },
@@ -534,12 +641,8 @@ export const QuestionnaireControlled = clientEntry(import.meta.url, function Que
           item = next
           void handle.update()
         }}
-        onAnswersChange={(next) => {
-          answers = next
-          void handle.update()
-        }}
         onSubmit={(snapshot) => {
-          result = `Saved. ${describeAnswers(snapshot.answers)}`
+          result = `Agent workflow configured. ${describeAnswers(snapshot.answers)}`
           void handle.update()
         }}
       >
@@ -547,7 +650,7 @@ export const QuestionnaireControlled = clientEntry(import.meta.url, function Que
         <QuestionnaireItem name="scope">
           <QuestionnaireTitle>What may the agent change?</QuestionnaireTitle>
           <QuestionnaireDescription>
-            The page keeps the current checkpoint while the questionnaire navigates.
+            The host stores the active checkpoint while Questionnaire navigates.
           </QuestionnaireDescription>
           <QuestionnaireChoices>
             <QuestionnaireChoice value="component">Only the target component</QuestionnaireChoice>
@@ -574,7 +677,11 @@ export const QuestionnaireControlled = clientEntry(import.meta.url, function Que
           </QuestionnaireChoices>
           <QuestionnaireError />
         </QuestionnaireItem>
-        <Navigation submit="Save workflow" />
+        <QuestionnaireActions>
+          <QuestionnairePrevious />
+          <QuestionnaireNext />
+          <QuestionnaireSubmit>Save workflow</QuestionnaireSubmit>
+        </QuestionnaireActions>
       </Questionnaire>
       <Result>{result}</Result>
     </div>
@@ -633,13 +740,15 @@ export const QuestionnaireResume = clientEntry(import.meta.url, function Questio
           <QuestionnaireTitle>Anything else the agent should remember?</QuestionnaireTitle>
           <QuestionnaireDescription>This note was saved with the draft.</QuestionnaireDescription>
           <QuestionnaireInput aria-label="Saved migration note" />
-          <QuestionnaireError />
         </QuestionnaireItem>
-        <Navigation submit="Update draft">
-          <Button type="reset" variant="ghost">
+        <QuestionnaireActions>
+          <Button type="reset" variant="outline">
             Reset changes
           </Button>
-        </Navigation>
+          <QuestionnairePrevious />
+          <QuestionnaireNext />
+          <QuestionnaireSubmit>Update draft</QuestionnaireSubmit>
+        </QuestionnaireActions>
       </Questionnaire>
       <Result>{result}</Result>
     </div>
@@ -668,7 +777,7 @@ export const QuestionnaireConditional = clientEntry(import.meta.url, function Qu
           void handle.update()
         }}
         onSubmit={({ answers }) => {
-          result = `Saved. ${describeAnswers(answers)}`
+          result = `Execution plan saved. ${describeAnswers(answers)}`
           void handle.update()
         }}
       >
@@ -685,8 +794,9 @@ export const QuestionnaireConditional = clientEntry(import.meta.url, function Qu
         <QuestionnaireItem name="environment">
           <QuestionnaireTitle>Which cloud environment should it use?</QuestionnaireTitle>
           <QuestionnaireChoices>
+            <QuestionnaireChoice value="preview">Preview</QuestionnaireChoice>
+            <QuestionnaireChoice value="staging">Staging</QuestionnaireChoice>
             <QuestionnaireChoice value="isolated">Isolated sandbox</QuestionnaireChoice>
-            <QuestionnaireChoice value="staging">Shared staging</QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireError />
         </QuestionnaireItem>
@@ -699,7 +809,11 @@ export const QuestionnaireConditional = clientEntry(import.meta.url, function Qu
           </QuestionnaireChoices>
           <QuestionnaireError />
         </QuestionnaireItem>
-        <Navigation submit="Save plan" />
+        <QuestionnaireActions>
+          <QuestionnairePrevious />
+          <QuestionnaireNext />
+          <QuestionnaireSubmit>Save execution plan</QuestionnaireSubmit>
+        </QuestionnaireActions>
       </Questionnaire>
       <Result>{result}</Result>
     </div>
@@ -744,9 +858,12 @@ export const QuestionnaireNavigationState = clientEntry(
           >
             <QuestionnaireProgress />
             <QuestionnaireItem name="permission" onStatusChange={track('permission')}>
-              <QuestionnaireTitle>Which files may the agent edit?</QuestionnaireTitle>
-              <QuestionnaireDescription>Next stays disabled until an answer is selected.</QuestionnaireDescription>
+              <QuestionnaireTitle>What may the agent modify?</QuestionnaireTitle>
+              <QuestionnaireDescription>
+                Next is intentionally disabled until an answer is selected.
+              </QuestionnaireDescription>
               <QuestionnaireChoices>
+                <QuestionnaireChoice value="files">Project files</QuestionnaireChoice>
                 <QuestionnaireChoice value="tests">Project files and tests</QuestionnaireChoice>
                 <QuestionnaireChoice value="config">Files, tests, and configuration</QuestionnaireChoice>
               </QuestionnaireChoices>
@@ -754,6 +871,7 @@ export const QuestionnaireNavigationState = clientEntry(
             <QuestionnaireItem name="verification" onStatusChange={track('verification')}>
               <QuestionnaireTitle>What must pass before completion?</QuestionnaireTitle>
               <QuestionnaireChoices>
+                <QuestionnaireChoice value="tests">Tests</QuestionnaireChoice>
                 <QuestionnaireChoice value="types">Tests and types</QuestionnaireChoice>
                 <QuestionnaireChoice value="all">Tests, types, and visual QA</QuestionnaireChoice>
               </QuestionnaireChoices>
@@ -824,7 +942,7 @@ export const QuestionnaireCustomProgress = clientEntry(
           <QuestionnaireItem name="scope">
             <QuestionnaireTitle>How large is the change?</QuestionnaireTitle>
             <QuestionnaireChoices>
-              <QuestionnaireChoice value="small">A small fix</QuestionnaireChoice>
+              <QuestionnaireChoice value="small">Small patch</QuestionnaireChoice>
               <QuestionnaireChoice value="medium">Feature-sized change</QuestionnaireChoice>
               <QuestionnaireChoice value="large">Cross-package change</QuestionnaireChoice>
             </QuestionnaireChoices>
@@ -851,12 +969,17 @@ export const QuestionnaireCustomProgress = clientEntry(
           <QuestionnaireItem name="delivery">
             <QuestionnaireTitle>How should the work be delivered?</QuestionnaireTitle>
             <QuestionnaireChoices>
+              <QuestionnaireChoice value="patch">Patch only</QuestionnaireChoice>
               <QuestionnaireChoice value="commit">Committed locally</QuestionnaireChoice>
               <QuestionnaireChoice value="branch">Push a review branch</QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError />
           </QuestionnaireItem>
-          <Navigation submit="Save plan" />
+          <QuestionnaireActions>
+            <QuestionnairePrevious />
+            <QuestionnaireNext />
+            <QuestionnaireSubmit>Finish plan</QuestionnaireSubmit>
+          </QuestionnaireActions>
         </Questionnaire>
         <Result>{result}</Result>
       </div>
@@ -882,13 +1005,15 @@ export const QuestionnaireAnimated = clientEntry(import.meta.url, function Quest
   return () => (
     <div mix={exampleStyles}>
       <Questionnaire
-        aria-label="Agent run"
+        aria-label="Agent workflow"
+        defaultItem="task"
         items={[
           { name: 'task', required: true },
           { name: 'review', required: true },
+          { name: 'delivery', required: true },
         ]}
         onSubmit={({ answers }) => {
-          result = `Saved. ${describeAnswers(answers)}`
+          result = `Agent workflow saved. ${describeAnswers(answers)}`
           void handle.update()
         }}
       >
@@ -899,19 +1024,35 @@ export const QuestionnaireAnimated = clientEntry(import.meta.url, function Quest
           <QuestionnaireChoices>
             <QuestionnaireChoice value="implement">Implement the requested change</QuestionnaireChoice>
             <QuestionnaireChoice value="debug">Debug the current behavior</QuestionnaireChoice>
+            <QuestionnaireChoice value="review">Review the implementation</QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireError />
         </QuestionnaireItem>
         <QuestionnaireItem name="review" mix={animatedItemStyles}>
           <QuestionnaireTitle>How should the work be reviewed?</QuestionnaireTitle>
-          <QuestionnaireDescription>Choose who checks it.</QuestionnaireDescription>
+          <QuestionnaireDescription>Select the verification depth.</QuestionnaireDescription>
           <QuestionnaireChoices>
-            <QuestionnaireChoice value="self">The agent checks its own work</QuestionnaireChoice>
-            <QuestionnaireChoice value="person">A person reviews it</QuestionnaireChoice>
+            <QuestionnaireChoice value="targeted">Targeted checks</QuestionnaireChoice>
+            <QuestionnaireChoice value="complete">Complete test suite</QuestionnaireChoice>
+            <QuestionnaireChoice value="manual">Tests and manual QA</QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireError />
         </QuestionnaireItem>
-        <Navigation />
+        <QuestionnaireItem name="delivery" mix={animatedItemStyles}>
+          <QuestionnaireTitle>How should the result be delivered?</QuestionnaireTitle>
+          <QuestionnaireDescription>Choose the final handoff format.</QuestionnaireDescription>
+          <QuestionnaireChoices>
+            <QuestionnaireChoice value="summary">Concise summary</QuestionnaireChoice>
+            <QuestionnaireChoice value="diff">Summary and changed files</QuestionnaireChoice>
+            <QuestionnaireChoice value="handoff">Detailed review handoff</QuestionnaireChoice>
+          </QuestionnaireChoices>
+          <QuestionnaireError />
+        </QuestionnaireItem>
+        <QuestionnaireActions>
+          <QuestionnairePrevious />
+          <QuestionnaireNext />
+          <QuestionnaireSubmit>Save workflow</QuestionnaireSubmit>
+        </QuestionnaireActions>
       </Questionnaire>
       <Result>{result}</Result>
     </div>
@@ -921,54 +1062,62 @@ export const QuestionnaireAnimated = clientEntry(import.meta.url, function Quest
 const cardStyles = css({ width: '100%' })
 
 /**
- * Each question in a card. Its title is the card's heading, so the item
- * names it with aria-labelledby, and the description with aria-describedby.
+ * The questions in a card. Each title is the card's heading while its
+ * question shows, so the item names itself with aria-labelledby. Number
+ * keys pick an answer.
  */
 export const QuestionnaireCard = clientEntry(import.meta.url, function QuestionnaireCard(handle: Handle) {
   let result = ''
+  let questions = [
+    {
+      name: 'task',
+      title: 'What should the agent work on?',
+      description: 'Choose the task that should be handled next.',
+      choices: [
+        ['fix', 'Fix the failing tests'],
+        ['refactor', 'Refactor the data layer'],
+        ['docs', 'Update the integration guide'],
+      ],
+    },
+    {
+      name: 'output',
+      title: 'What should the final handoff include?',
+      description: 'Pick the level of detail needed for review.',
+      choices: [
+        ['summary', 'Summary only'],
+        ['files', 'Summary and changed files'],
+        ['review', 'Full review handoff'],
+      ],
+    },
+  ]
 
   return () => {
     let id = handle.id
-    let questions = [
-      {
-        name: 'direction',
-        title: 'What should we prototype next?',
-        description: 'Choose one direction.',
-        choices: [
-          ['delegation', 'Sub-agent delegation'],
-          ['questions', 'Question prompts'],
-        ],
-      },
-      {
-        name: 'timing',
-        title: 'When should this be revisited?',
-        description: 'Choose when this should be revisited.',
-        choices: [
-          ['week', 'This week'],
-          ['cycle', 'Next cycle'],
-        ],
-      },
-    ]
 
     return (
       <div mix={exampleStyles}>
         <Questionnaire
-          aria-label="Prototype plan"
-          items={questions.map(({ name }) => ({ name, required: true }))}
+          aria-label="Agent task"
+          defaultItem="task"
+          items={questions.map(({ name, choices }) => ({
+            name,
+            required: true,
+            choices: choices.map(([value]) => ({ value })),
+          }))}
           shortcuts="numbers"
           onSubmit={({ answers }) => {
-            result = `Saved. ${describeAnswers(answers)}`
+            result = `Agent task created. ${describeAnswers(answers)}`
             void handle.update()
           }}
         >
-          {questions.map((question) => (
-            <QuestionnaireItem
-              key={question.name}
-              name={question.name}
-              aria-labelledby={`${id}-${question.name}-title`}
-              aria-describedby={`${id}-${question.name}-description`}
-            >
-              <Card mix={cardStyles}>
+          <Card mix={cardStyles}>
+            {questions.map((question) => (
+              <QuestionnaireItem
+                key={question.name}
+                name={question.name}
+                aria-labelledby={`${id}-${question.name}-title`}
+                aria-describedby={`${id}-${question.name}-description`}
+              >
                 <CardHeader>
                   <CardTitle id={`${id}-${question.name}-title`} level={3}>
                     {question.title}
@@ -988,12 +1137,16 @@ export const QuestionnaireCard = clientEntry(import.meta.url, function Questionn
                   </QuestionnaireChoices>
                   <QuestionnaireError />
                 </CardContent>
-                <CardFooter>
-                  <Navigation />
-                </CardFooter>
-              </Card>
-            </QuestionnaireItem>
-          ))}
+              </QuestionnaireItem>
+            ))}
+            <CardFooter>
+              <QuestionnaireActions mix={fullWidthStyles}>
+                <QuestionnairePrevious />
+                <QuestionnaireNext />
+                <QuestionnaireSubmit>Create task</QuestionnaireSubmit>
+              </QuestionnaireActions>
+            </CardFooter>
+          </Card>
         </Questionnaire>
         <Result>{result}</Result>
       </div>
@@ -1001,9 +1154,16 @@ export const QuestionnaireCard = clientEntry(import.meta.url, function Questionn
   }
 })
 
+const visuallyHiddenStyles = css(visuallyHidden)
+
+const dialogActionsStyles = css({ '@media (min-width: 40rem)': { flex: '1 1 0%' } })
+
 /**
- * A questionnaire in a dialog. Cancel closes the dialog without an answer,
- * while Skip records one on purpose. Saving closes it.
+ * A questionnaire in a dialog. Each question leads with the progress, its
+ * title and its description. Cancel closes the dialog without an answer,
+ * and sending closes it. From 40rem, Cancel and the navigation share the
+ * footer's row. The dialog's own title and description are for screen
+ * readers.
  */
 export const QuestionnaireDialog = clientEntry(import.meta.url, function QuestionnaireDialog(handle: Handle) {
   let open = false
@@ -1019,30 +1179,61 @@ export const QuestionnaireDialog = clientEntry(import.meta.url, function Questio
             void handle.update()
           }}
         >
-          <DialogTrigger mix={outline}>Open questionnaire</DialogTrigger>
+          <DialogTrigger mix={outline}>Open clarification</DialogTrigger>
           <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Plan an agent interface</DialogTitle>
-              <DialogDescription>Answer three questions to shape the next prototype.</DialogDescription>
-            </DialogHeader>
+            <DialogTitle mix={visuallyHiddenStyles}>Clarify the task</DialogTitle>
+            <DialogDescription mix={visuallyHiddenStyles}>
+              Answer two questions before the agent starts.
+            </DialogDescription>
             <Questionnaire
-              aria-label="Plan an agent interface"
-              items={prototypeItems}
+              aria-label="Clarify the task"
+              defaultItem="scope"
+              items={[
+                { name: 'scope', required: true },
+                { name: 'tests', required: true },
+              ]}
               onSubmit={({ answers }) => {
-                result = `Saved. ${describeAnswers(answers)}`
+                result = `Clarification sent. ${describeAnswers(answers)}`
                 open = false
                 void handle.update()
               }}
             >
-              <QuestionnaireProgress />
-              <PrototypeQuestions />
+              <QuestionnaireItem name="scope">
+                <DialogHeader>
+                  <QuestionnaireProgress />
+                  <QuestionnaireTitle>Which files are in scope?</QuestionnaireTitle>
+                  <QuestionnaireDescription>
+                    Choose how broadly the agent can update the workspace.
+                  </QuestionnaireDescription>
+                </DialogHeader>
+                <QuestionnaireChoices>
+                  <QuestionnaireChoice value="component">Component only</QuestionnaireChoice>
+                  <QuestionnaireChoice value="feature">Complete feature directory</QuestionnaireChoice>
+                  <QuestionnaireChoice value="workspace">Any related workspace file</QuestionnaireChoice>
+                </QuestionnaireChoices>
+                <QuestionnaireError />
+              </QuestionnaireItem>
+              <QuestionnaireItem name="tests">
+                <DialogHeader>
+                  <QuestionnaireProgress />
+                  <QuestionnaireTitle>How much verification is needed?</QuestionnaireTitle>
+                  <QuestionnaireDescription>
+                    Choose the checks the agent should run before handoff.
+                  </QuestionnaireDescription>
+                </DialogHeader>
+                <QuestionnaireChoices>
+                  <QuestionnaireChoice value="targeted">Targeted tests</QuestionnaireChoice>
+                  <QuestionnaireChoice value="package">Package tests</QuestionnaireChoice>
+                  <QuestionnaireChoice value="full">Full workspace verification</QuestionnaireChoice>
+                </QuestionnaireChoices>
+                <QuestionnaireError />
+              </QuestionnaireItem>
               <DialogFooter>
-                <QuestionnaireActions>
-                  <DialogClose mix={outline}>Cancel</DialogClose>
+                <DialogClose mix={outline}>Cancel</DialogClose>
+                <QuestionnaireActions mix={dialogActionsStyles}>
                   <QuestionnairePrevious />
-                  <QuestionnaireSkip />
                   <QuestionnaireNext />
-                  <QuestionnaireSubmit>Save answers</QuestionnaireSubmit>
+                  <QuestionnaireSubmit>Send answer</QuestionnaireSubmit>
                 </QuestionnaireActions>
               </DialogFooter>
             </Questionnaire>
