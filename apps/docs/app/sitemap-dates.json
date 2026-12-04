@@ -113,6 +113,8 @@
   "charts/radar/": "2026-12-04",
   "charts/radial/": "2026-12-04",
   "charts/tooltip/": "2026-12-04",
+  "docs/utils/scroll-fade/": "2026-12-04",
+  "docs/utils/shimmer/": "2026-12-04",
   "docs/registry/": "2026-12-03",
   "docs/registry/examples/": "2026-12-03",
   "docs/registry/faq/": "2026-12-03",

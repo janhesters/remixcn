@@ -380,7 +380,17 @@ describe("the header and Sections in shadcn/ui's order (#229)", () => {
     'Registry',
     'Changelog',
   ]
-  let groups = ['Sections', 'Components', 'AI Elements', 'Blocks', 'Charts', 'Get Started', 'Registry', 'Project']
+  let groups = [
+    'Sections',
+    'Components',
+    'AI Elements',
+    'Blocks',
+    'Charts',
+    'Get Started',
+    'Utilities',
+    'Registry',
+    'Project',
+  ]
   let texts = (locator: ReturnType<Page['locator']>) =>
     locator.evaluateAll((nodes) => nodes.map((node) => node.textContent?.trim() ?? ''))
 
