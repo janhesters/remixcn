@@ -8,8 +8,23 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { mirrorInRtl } from '#remixcn/lib/styles.ts'
+import { keptRadius, mirrorInRtl } from '#remixcn/lib/styles.ts'
 import { Button, buttonSizes, buttonVariantNames, buttonVariants } from '#remixcn/ui/button.tsx'
+import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  dropdownMenuTrigger,
+} from '#remixcn/ui/dropdown-menu.tsx'
+import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
@@ -68,6 +83,397 @@ export function LoaderIcon(handle: Handle<IconProps>) {
   )
 }
 
+function ArrowUpIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="m5 12 7-7 7 7" />
+      <path d="M12 19V5" />
+    </Icon>
+  )
+}
+
+function ArrowUpRightIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
+    </Icon>
+  )
+}
+
+function CircleFadingArrowUpIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M12 2a10 10 0 0 1 7.38 16.75" />
+      <path d="m16 12-4-4-4 4" />
+      <path d="M12 16V8" />
+      <path d="M2.5 8.875a10 10 0 0 0-.5 3" />
+      <path d="M2.83 16a10 10 0 0 0 2.43 3.4" />
+      <path d="M4.636 5.235a10 10 0 0 1 .891-.857" />
+      <path d="M8.644 21.42a10 10 0 0 0 7.631-.38" />
+    </Icon>
+  )
+}
+
+function GitBranchIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <line x1="6" x2="6" y1="3" y2="15" />
+      <circle cx="18" cy="6" r="3" />
+      <circle cx="6" cy="18" r="3" />
+      <path d="M18 9a9 9 0 0 1-9 9" />
+    </Icon>
+  )
+}
+
+function GitForkIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <circle cx="12" cy="18" r="3" />
+      <circle cx="6" cy="6" r="3" />
+      <circle cx="18" cy="6" r="3" />
+      <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" />
+      <path d="M12 12v3" />
+    </Icon>
+  )
+}
+
+function ArrowLeftIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="m12 19-7-7 7-7" />
+      <path d="M19 12H5" />
+    </Icon>
+  )
+}
+
+function EllipsisIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="19" cy="12" r="1" />
+      <circle cx="5" cy="12" r="1" />
+    </Icon>
+  )
+}
+
+function MailCheckIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      <path d="m16 19 2 2 4-4" />
+    </Icon>
+  )
+}
+
+function ArchiveIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <rect width="20" height="5" x="2" y="3" rx="1" />
+      <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+      <path d="M10 12h4" />
+    </Icon>
+  )
+}
+
+function ClockIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </Icon>
+  )
+}
+
+function CalendarPlusIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M8 2v4" />
+      <path d="M16 2v4" />
+      <path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" />
+      <path d="M3 10h18" />
+      <path d="M16 19h6" />
+      <path d="M19 16v6" />
+    </Icon>
+  )
+}
+
+function ListFilterIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M3 6h18" />
+      <path d="M7 12h10" />
+      <path d="M10 18h4" />
+    </Icon>
+  )
+}
+
+function TagIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+      <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+    </Icon>
+  )
+}
+
+function Trash2Icon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M3 6h18" />
+      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+      <line x1="10" x2="10" y1="11" y2="17" />
+      <line x1="14" x2="14" y1="11" y2="17" />
+    </Icon>
+  )
+}
+
+const demoRowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
+const sizeStyles = css({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+  gap: space(8),
+  '@media (min-width: 40rem)': { flexDirection: 'row' },
+})
+const sizePairStyles = css({ display: 'flex', alignItems: 'flex-start', gap: space(2) })
+const pairStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2) })
+const roundStyles = css({ borderRadius: '9999px' })
+const hiddenOnPhoneStyles = css({ display: 'none', '@media (min-width: 40rem)': { display: 'flex' } })
+const menuStyles = css({ width: space(40) })
+// A popup's content stays in the group after its trigger, and the group's join rule counts it as a neighbor, so the trigger that ends a group takes back its outer corners.
+const groupEndStyles = css({
+  borderStartEndRadius: keptRadius('md', 'var(--radius-lg)'),
+  borderEndEndRadius: keptRadius('md', 'var(--radius-lg)'),
+})
+
+/** An outline button beside an icon button. */
+export function ButtonDemo() {
+  return () => (
+    <div mix={demoRowStyles}>
+      <Button variant="outline">Button</Button>
+      <Button variant="outline" size="icon" aria-label="Submit">
+        <ArrowUpIcon />
+      </Button>
+    </div>
+  )
+}
+
+/** The size prop: extra small, small, default and large, each beside its icon size. */
+export function ButtonSize() {
+  let sizes = [
+    ['xs', 'icon-xs', 'Extra Small'],
+    ['sm', 'icon-sm', 'Small'],
+    ['default', 'icon', 'Default'],
+    ['lg', 'icon-lg', 'Large'],
+  ] as const
+
+  return () => (
+    <div mix={sizeStyles}>
+      {sizes.map(([size, iconSize, label]) => (
+        <div key={size} mix={sizePairStyles}>
+          <Button size={size} variant="outline">
+            {label}
+          </Button>
+          <Button size={iconSize} aria-label="Submit" variant="outline">
+            <ArrowUpRightIcon />
+          </Button>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** The default variant: a filled primary action. */
+export function ButtonDefault() {
+  return () => <Button>Button</Button>
+}
+
+/** The outline variant. */
+export function ButtonOutline() {
+  return () => <Button variant="outline">Outline</Button>
+}
+
+/** The secondary variant. */
+export function ButtonSecondary() {
+  return () => <Button variant="secondary">Secondary</Button>
+}
+
+/** The ghost variant, which shows a background only on hover. */
+export function ButtonGhost() {
+  return () => <Button variant="ghost">Ghost</Button>
+}
+
+/** The destructive variant, for an action that deletes or can't be undone. */
+export function ButtonDestructive() {
+  return () => <Button variant="destructive">Destructive</Button>
+}
+
+/** The link variant: a button that looks like a link. */
+export function ButtonLink() {
+  return () => <Button variant="link">Link</Button>
+}
+
+/** An icon button. Its aria-label names the action, since no text shows. */
+export function ButtonIcon() {
+  return () => (
+    <Button variant="outline" size="icon" aria-label="Upgrade">
+      <CircleFadingArrowUpIcon />
+    </Button>
+  )
+}
+
+/** Icons before and after the label. data-icon tightens the padding on that side. */
+export function ButtonWithIcon() {
+  return () => (
+    <div mix={pairStyles}>
+      <Button variant="outline">
+        <GitBranchIcon data-icon="inline-start" /> New Branch
+      </Button>
+      <Button variant="outline">
+        Fork
+        <GitForkIcon data-icon="inline-end" />
+      </Button>
+    </div>
+  )
+}
+
+/** A css() passed with mix rounds the corners all the way. */
+export function ButtonRounded() {
+  return () => (
+    <div mix={pairStyles}>
+      <Button mix={roundStyles}>Get Started</Button>
+      <Button variant="outline" size="icon" aria-label="Scroll to top" mix={roundStyles}>
+        <ArrowUpIcon />
+      </Button>
+    </div>
+  )
+}
+
+/** A Spinner in a disabled button, before or after its label, which says what is pending. */
+export function ButtonSpinner() {
+  return () => (
+    <div mix={pairStyles}>
+      <Button variant="outline" disabled>
+        <Spinner decorative data-icon="inline-start" />
+        Generating
+      </Button>
+      <Button variant="secondary" disabled>
+        Downloading
+        <Spinner decorative data-icon="inline-end" />
+      </Button>
+    </div>
+  )
+}
+
+/**
+ * Buttons in a Button Group, with a menu of more actions behind the last
+ * one. The back button shows from 40rem.
+ */
+export const ButtonInGroup = clientEntry(import.meta.url, function ButtonInGroup() {
+  return () => (
+    <ButtonGroup aria-label="Message actions">
+      <ButtonGroup mix={hiddenOnPhoneStyles}>
+        <Button variant="outline" size="icon" aria-label="Go Back">
+          <ArrowLeftIcon />
+        </Button>
+      </ButtonGroup>
+      <ButtonGroup>
+        <Button variant="outline">Archive</Button>
+        <Button variant="outline">Report</Button>
+      </ButtonGroup>
+      <ButtonGroup>
+        <Button variant="outline">Snooze</Button>
+        <DropdownMenu>
+          <Button variant="outline" size="icon" aria-label="More Options" mix={[groupEndStyles, dropdownMenuTrigger()]}>
+            <EllipsisIcon />
+          </Button>
+          <DropdownMenuContent align="end" mix={menuStyles}>
+            <DropdownMenuGroup>
+              <DropdownMenuItem>
+                <MailCheckIcon />
+                Mark as Read
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <ArchiveIcon />
+                Archive
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem>
+                <ClockIcon />
+                Snooze
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <CalendarPlusIcon />
+                Add to Calendar
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <ListFilterIcon />
+                Add to List
+              </DropdownMenuItem>
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger>
+                  <TagIcon />
+                  Label As...
+                </DropdownMenuSubTrigger>
+                <DropdownMenuSubContent>
+                  <DropdownMenuRadioGroup defaultValue="personal" aria-label="Label">
+                    <DropdownMenuRadioItem value="personal">Personal</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="work">Work</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="other">Other</DropdownMenuRadioItem>
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem variant="destructive">
+                <Trash2Icon />
+                Trash
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </ButtonGroup>
+    </ButtonGroup>
+  )
+})
+
+/** A native link with a button's look from buttonVariants(). It stays a link and navigates without JavaScript. */
+export function ButtonLogin() {
+  return () => (
+    <a href="#login" mix={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+      Login
+    </a>
+  )
+}
+
+// Mirrors the arrow in right-to-left text, where onward points left.
+const onwardStyles = css({ '& svg': mirrorInRtl })
+
+/** Buttons in right-to-left text, with Arabic labels. The onward arrow mirrors. */
+export function ButtonRtl() {
+  return () => (
+    <div dir="rtl" lang="ar" mix={demoRowStyles}>
+      <Button variant="outline">زر</Button>
+      <Button variant="destructive">حذف</Button>
+      <Button variant="outline" mix={onwardStyles}>
+        إرسال <ArrowRightIcon data-icon="inline-end" />
+      </Button>
+      <Button variant="outline" size="icon" aria-label="إضافة">
+        <PlusIcon />
+      </Button>
+      <Button variant="secondary" disabled>
+        <Spinner decorative data-icon="inline-start" /> جاري التحميل
+      </Button>
+    </div>
+  )
+}
+
 /** Every variant at every text size. */
 export function ButtonVariantsAndSizes() {
   return () => (
@@ -84,9 +490,6 @@ export function ButtonVariantsAndSizes() {
     </div>
   )
 }
-
-// Mirrors the arrow in right-to-left text, where onward points left.
-const onwardStyles = css({ '& svg': mirrorInRtl })
 
 /** Icons before or after the label. data-icon tightens the padding on that side. */
 export function ButtonWithIcons() {

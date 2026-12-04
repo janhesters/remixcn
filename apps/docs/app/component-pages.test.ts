@@ -211,10 +211,14 @@ describe('the component pages', () => {
       ],
     )
     let button = componentPages.find((page) => page.reference!.name === 'button')!
-    assert.equal(button.reference!.lead, 'ButtonVariantsAndSizes')
+    // Base UI's Button, Button Group, Toggle and Toggle Group open with their demos (#242).
+    assert.equal(button.reference!.lead, 'ButtonDemo')
+    assert.equal(lead('button-group'), 'ButtonGroupDemo')
+    assert.equal(lead('toggle'), 'ToggleDemo')
+    assert.equal(lead('toggle-group'), 'ToggleGroupDemo')
     assert.deepEqual(button.sections.find((section) => section.id === 'examples')!.subsections!.slice(0, 2), [
-      { id: 'example-icon-only', title: 'Icon only' },
-      { id: 'example-with-icons', title: 'With icons' },
+      { id: 'example-size', title: 'Size' },
+      { id: 'example-default', title: 'Default' },
     ])
   })
 
@@ -249,9 +253,36 @@ describe('the component pages', () => {
     // RemixCN example. A page a parity batch compared follows the live page of
     // its capture instead (R-1229).
     let reference: Record<string, string[]> = {
-      button: ['icon-only', 'with-icons', 'loading', 'as-link'],
+      button: [
+        'size',
+        'default',
+        'outline',
+        'secondary',
+        'ghost',
+        'destructive',
+        'link',
+        'icon',
+        'with-icon',
+        'rounded',
+        'spinner',
+        'button-group',
+        'login-link',
+        'right-to-left',
+      ],
       checkbox: ['invalid', 'basic', 'with-description', 'disabled', 'group', 'select-all', 'rtl'],
-      'button-group': ['vertical', 'sizes', 'nested', 'split', 'with-input'],
+      'button-group': [
+        'orientation',
+        'size',
+        'nested',
+        'separator',
+        'split',
+        'with-input',
+        'input-group',
+        'dropdown-menu',
+        'select',
+        'popover',
+        'right-to-left',
+      ],
       combobox: [
         'multiple',
         'with-clear',
@@ -328,6 +359,8 @@ describe('the component pages', () => {
       select: ['item-aligned', 'with-groups', 'large-list', 'disabled', 'invalid', 'right-to-left'],
       switch: ['with-description', 'choice-card', 'disabled', 'invalid', 'sizes', 'rtl'],
       textarea: ['field', 'disabled', 'invalid', 'button', 'rtl'],
+      toggle: ['outline', 'with-text', 'sizes', 'disabled', 'right-to-left'],
+      'toggle-group': ['outline', 'sizes', 'spacing', 'vertical', 'disabled', 'custom', 'right-to-left'],
     }
     for (let [name, demos] of Object.entries(reference)) {
       let page = componentPages.find((candidate) => candidate.reference!.name === name)!

@@ -18,10 +18,30 @@ export const page = componentPage({
     </P>
   ),
   examples: {
-    // Base UI's order, for the demos it shows too.
-    order: ['ButtonIconOnly', 'ButtonWithIcons', 'ButtonLoading', 'ButtonAsLink'],
-
+    // Base UI's demo leads, then its examples in its order, then RemixCN's own (#242).
+    lead: 'ButtonDemo',
+    order: [
+      'ButtonSize',
+      'ButtonDefault',
+      'ButtonOutline',
+      'ButtonSecondary',
+      'ButtonGhost',
+      'ButtonDestructive',
+      'ButtonLink',
+      'ButtonIcon',
+      'ButtonWithIcon',
+      'ButtonRounded',
+      'ButtonSpinner',
+      'ButtonInGroup',
+      'ButtonLogin',
+      'ButtonRtl',
+    ],
     module: examples,
+    titles: {
+      ButtonInGroup: 'Button Group',
+      ButtonLogin: 'Login link',
+      ButtonRtl: 'Right to left',
+    },
     props: { ButtonForm: { action: '/invoices/reminders', draftAction: '/invoices/drafts' } },
   },
   keyboard: [

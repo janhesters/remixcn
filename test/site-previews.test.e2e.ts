@@ -67,7 +67,7 @@ async function toggleInPlace(page: Page, trigger: ReturnType<Page['locator']>, a
 
 describe('the lead preview', () => {
   for (let [path, name] of [
-    [button, 'ButtonVariantsAndSizes'],
+    [button, 'ButtonDemo'],
     [dialog, 'DialogWithForm'],
   ] as const) {
     it(`opens ${path} with ${name} running in the first screen, before Installation, and shows it once`, async (t) => {
