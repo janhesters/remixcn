@@ -35,7 +35,7 @@ import {
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '#remixcn/ui/input-group.tsx'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
-import { Overrides, RightToLeft, ThemePanel } from './islands.tsx'
+import { Overrides, PasswordManager, RightToLeft, ThemePanel } from './islands.tsx'
 
 interface ScriptEntry {
   href: string
@@ -129,6 +129,7 @@ const families = [
   ['themes', 'Themes'],
   ['right-to-left', 'Right to left'],
   ['overrides', 'Overrides'],
+  ['password-manager', 'Password manager'],
   ['without-script', 'Without its script'],
 ]
 
@@ -371,6 +372,14 @@ export function InputGroupExamples(handle: Handle<{ stylesheets: string[]; scrip
             description="Tokens and classes in @layer app, and a narrow container."
           >
             <Overrides />
+          </Section>
+
+          <Section
+            id="password-manager"
+            title="Password manager"
+            description="A simulated badge joins each code once it takes focus, as a password manager's extension adds one."
+          >
+            <PasswordManager />
           </Section>
 
           <Section

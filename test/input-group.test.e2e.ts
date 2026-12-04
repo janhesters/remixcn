@@ -749,6 +749,185 @@ describe('Input OTP', () => {
   })
 })
 
+/** Where a code's box, input, last slot and simulated badge are, and whether the input makes room for the badge. */
+function badgeLayout(page: Page, id: string) {
+  return page.evaluate((id) => {
+    let input = document.getElementById(id) as HTMLInputElement
+    let box = input.parentElement!
+    let slots = box.querySelectorAll('[data-slot="input-otp-slot"]')
+    let last = slots[slots.length - 1]!.getBoundingClientRect()
+    let badge = document.querySelector(`[data-simulated-badge="${id}"]`)?.getBoundingClientRect()
+    let hit = document.elementFromPoint(last.left + last.width / 2, last.top + last.height / 2)
+    let rect = box.getBoundingClientRect()
+    let beyond = document.elementFromPoint(rect.right + 4, rect.top + rect.height / 2)
+    return {
+      spaced: input.hasAttribute('data-badge-space'),
+      box: box.getBoundingClientRect().toJSON() as DOMRect,
+      input: input.getBoundingClientRect().toJSON() as DOMRect,
+      last: last.toJSON() as DOMRect,
+      badge: badge?.toJSON() as DOMRect | undefined,
+      // What a press on the last slot's middle reaches.
+      lastSlotTakes: hit === input ? 'input' : hit?.hasAttribute('data-simulated-badge') ? 'badge' : 'other',
+      // Whether the input takes presses just past the slots, where it reaches but clips itself.
+      beyondTakes: beyond === input ? 'input' : 'other',
+      pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }
+  }, id)
+}
+
+function overlaps(a: DOMRect, b: DOMRect) {
+  return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+}
+
+/** Waits until the simulated badge of a code sits beside its last slot. */
+function badgeBesideLastSlot(page: Page, id: string) {
+  return page.waitForFunction(
+    (id) => {
+      let input = document.getElementById(id)!
+      let slots = input.parentElement!.querySelectorAll('[data-slot="input-otp-slot"]')
+      let badge = document.querySelector(`[data-simulated-badge="${id}"]`)
+      return (
+        input.hasAttribute('data-badge-space') &&
+        badge !== null &&
+        badge.getBoundingClientRect().left >= slots[slots.length - 1]!.getBoundingClientRect().right
+      )
+    },
+    id,
+    { timeout: 5000 },
+  )
+}
+
+// A focus looks for a badge at once, again after 2 and 5 seconds, and makes room within a task of finding it.
+const firstBadgeSearch = 300
+
+describe('Input OTP beside a password manager badge', () => {
+  it('moves the badge beside the last slot when there is room, and keeps typing, paste and the form', async (t) => {
+    let { page, errors } = await open(t)
+    let input = page.locator('#badge-room')
+    // In view first, so the press scrolls nothing and the row's place compares.
+    await input.scrollIntoViewIfNeeded()
+    let before = await badgeLayout(page, 'badge-room')
+    assert.equal(before.spaced, false, 'no room is taken before a badge shows')
+    assert.equal(before.input.width, before.box.width)
+
+    await input.click()
+    await badgeBesideLastSlot(page, 'badge-room')
+    let after = await badgeLayout(page, 'badge-room')
+    assert.ok(after.badge && !overlaps(after.badge, after.last), 'the badge stays clear of the last slot')
+    assert.deepEqual(after.box, before.box, 'the slot row keeps its place and size')
+    assert.equal(after.input.width, after.box.width + 40, 'the input reaches 40px past the slots')
+    assert.equal(after.lastSlotTakes, 'input', 'a press on the last slot reaches the input')
+    assert.equal(after.pageOverflow, 0, 'the page does not scroll sideways')
+    assert.equal(after.beyondTakes, 'other', 'the room the input adds is clipped, so it takes no presses')
+
+    await page.keyboard.type('12')
+    await paste(page, '34-56')
+    assert.equal(await input.inputValue(), '123456')
+    assert.equal(await slots(page, 'badge-room'), '1|2|3|4|5|6')
+    assert.equal(await marks(page, 'badge-room'), '- - - - - on', 'the last slot shows its ring')
+    await page.locator('#badge-tight').fill('987654')
+    await page.locator('#badge-off').fill('000111')
+    await page.getByRole('button', { name: 'Send codes' }).click()
+    assert.deepEqual(await received(page), ['room=123456', 'tight=987654', 'off=000111'])
+    assert.deepEqual(errors, [])
+  })
+
+  it('leaves the badge over the last slot in a tight container, then makes room once the container has it', async (t) => {
+    let { page } = await open(t)
+
+    await page.locator('#badge-tight').click()
+    await page.waitForTimeout(firstBadgeSearch)
+    let tight = await badgeLayout(page, 'badge-tight')
+    assert.equal(tight.spaced, false, 'the input keeps the slots size')
+    assert.equal(tight.input.width, tight.box.width)
+    assert.ok(tight.badge && overlaps(tight.badge, tight.last), 'the badge stays where its manager put it')
+    assert.equal(tight.pageOverflow, 0)
+    assert.equal(
+      await page.locator('[data-tight]').evaluate((element) => element.scrollWidth - element.clientWidth),
+      0,
+      'the tight container does not scroll sideways',
+    )
+
+    // Its badge stays found: once the container stops clipping, the next room check makes room.
+    await page.locator('[data-tight]').evaluate((element) => {
+      ;(element as HTMLElement).style.overflowX = 'visible'
+    })
+    await badgeBesideLastSlot(page, 'badge-tight')
+  })
+
+  it('makes room only while the window has it', async (t) => {
+    let { page } = await open(t)
+    await page.locator('#badge-room').click()
+    await badgeBesideLastSlot(page, 'badge-room')
+
+    // At 320px, the window ends less than 40px past the slots.
+    await page.setViewportSize({ width: 320, height: 720 })
+    await page.waitForFunction(() => !document.getElementById('badge-room')!.hasAttribute('data-badge-space'))
+    let narrow = await badgeLayout(page, 'badge-room')
+    let room = await page.evaluate((right) => document.documentElement.clientWidth - right, narrow.box.right)
+    assert.ok(room < 40, `the window leaves ${room}px beside the slots`)
+    assert.equal(narrow.pageOverflow, 0, 'the page does not scroll sideways')
+    assert.ok(narrow.badge && overlaps(narrow.badge, narrow.last), 'the badge falls back over the last slot')
+
+    await page.setViewportSize({ width: 1280, height: 720 })
+    await badgeBesideLastSlot(page, 'badge-room')
+  })
+
+  it('gives the room back before the next paint when the layout tightens without a resize', async (t) => {
+    // Regression: at 320px, text back at 100% after a push left a 1px sideways scroll until the next second's
+    // check, and a scroll in that time counted the input's own overflow as room; https://github.com/janhesters/remixcn/pull/463
+    let { page } = await open(t)
+    await page.setViewportSize({ width: 320, height: 720 })
+    await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+    await page.locator('#badge-room').click()
+    await badgeBesideLastSlot(page, 'badge-room')
+
+    let next = await page.evaluate(async () => {
+      let root = document.documentElement
+      root.style.fontSize = ''
+      // The scroll the reviewer made before the room check, in the same task.
+      window.scrollBy(1, 0)
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+      return {
+        spaced: document.getElementById('badge-room')!.hasAttribute('data-badge-space'),
+        overflow: root.scrollWidth - root.clientWidth,
+        scrolled: window.scrollX,
+      }
+    })
+    assert.deepEqual(next, { spaced: false, overflow: 0, scrolled: 0 })
+    let layout = await badgeLayout(page, 'badge-room')
+    assert.ok(layout.badge && overlaps(layout.badge, layout.last), 'the badge falls back over the last slot')
+    await page.evaluate(() => window.scrollBy(40, 0))
+    assert.equal(await page.evaluate(() => window.scrollX), 0, 'the page still does not scroll sideways')
+  })
+
+  it('keeps the input at the slots size with the strategy off', async (t) => {
+    let { page } = await open(t)
+
+    await page.locator('#badge-off').click()
+    await page.waitForTimeout(firstBadgeSearch)
+    let off = await badgeLayout(page, 'badge-off')
+    assert.equal(off.spaced, false)
+    assert.equal(off.input.width, off.box.width)
+    assert.ok(off.badge && overlaps(off.badge, off.last), 'the badge stays over the last slot, as in input-otp')
+  })
+
+  it('takes no room for a code without a badge', async (t) => {
+    let { page } = await open(t)
+    let input = page.locator('#input-otp-demo-digits')
+
+    await input.click()
+    // Past the search at focus and the one two seconds later.
+    await page.waitForTimeout(2000 + firstBadgeSearch)
+    let plain = await badgeLayout(page, 'input-otp-demo-digits')
+    assert.equal(plain.spaced, false)
+    assert.equal(plain.badge, undefined)
+    assert.equal(plain.input.width, plain.box.width)
+    await page.keyboard.type('123')
+    assert.equal(await input.inputValue(), '123')
+  })
+})
+
 describe('Input Group and Input OTP styles', () => {
   it('keep text, addons, slots and placeholders at 4.5:1 or more, in both themes', async (t) => {
     let { page } = await open(t)

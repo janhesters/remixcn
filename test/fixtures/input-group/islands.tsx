@@ -2,7 +2,7 @@
 // panels, right-to-left text and the overrides compose the components with
 // ids of their own, and hydrate, so their codes run. The registry examples
 // use fixed ids, so the page can't show them twice.
-import { clientEntry, css } from 'remix/component'
+import { clientEntry, css, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
@@ -15,6 +15,7 @@ import {
   InputGroupTextarea,
 } from '#remixcn/ui/input-group.tsx'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
+import { Button } from '#remixcn/ui/button.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -228,5 +229,115 @@ export const Overrides = clientEntry(import.meta.url, function Overrides() {
         </Field>
       </div>
     </div>
+  )
+})
+
+const badgeSize = 24
+const badgeGap = 8
+// Hugs the slots and scrolls sideways, so the room beside them isn't free.
+const tightStyles = css({ width: 'fit-content', maxWidth: '100%', padding: space(1), overflowX: 'auto' })
+
+/**
+ * Stands in for a password manager's extension, without one: the first
+ * focus of a one-time-code input inside it adds a badge on top of the page,
+ * 8px inside the input's right edge and centered, and the badge follows the
+ * input as it resizes or moves, as LastPass's and 1Password's do.
+ */
+function simulateBadges(container: HTMLElement, signal: AbortSignal) {
+  let badges = new Map<HTMLInputElement, HTMLElement>()
+
+  function place(input: HTMLInputElement, badge: HTMLElement) {
+    let rect = input.getBoundingClientRect()
+    badge.style.left = `${rect.right + window.scrollX - badgeGap - badgeSize}px`
+    badge.style.top = `${rect.top + window.scrollY + (rect.height - badgeSize) / 2}px`
+  }
+  function placeAll() {
+    for (let [input, badge] of badges) place(input, badge)
+  }
+
+  let resized = new ResizeObserver(placeAll)
+  container.addEventListener(
+    'focusin',
+    (event) => {
+      let input = event.target
+      if (
+        !(input instanceof HTMLInputElement) ||
+        input.getAttribute('autocomplete') !== 'one-time-code' ||
+        badges.has(input)
+      )
+        return
+      let badge = document.createElement('div')
+      badge.dataset.simulatedBadge = input.id
+      badge.setAttribute('aria-hidden', 'true')
+      Object.assign(badge.style, {
+        position: 'absolute',
+        zIndex: '2147483646',
+        width: `${badgeSize}px`,
+        height: `${badgeSize}px`,
+        borderRadius: '6px',
+        background: '#c8102e',
+        boxShadow: '0 0 0 2px #ffffff',
+      })
+      document.body.append(badge)
+      badges.set(input, badge)
+      resized.observe(input)
+      place(input, badge)
+    },
+    { signal },
+  )
+  window.addEventListener('resize', placeAll, { signal })
+  window.addEventListener('scroll', placeAll, { capture: true, signal })
+  signal.addEventListener(
+    'abort',
+    () => {
+      resized.disconnect()
+      for (let badge of badges.values()) badge.remove()
+    },
+    { once: true },
+  )
+}
+
+/** Codes under a simulated password manager: with room beside them, in a tight container, and with the strategy off. */
+export const PasswordManager = clientEntry(import.meta.url, function PasswordManager() {
+  return () => (
+    <form
+      action="/echo"
+      method="post"
+      data-password-manager=""
+      mix={[panelStyles, ref((node, signal) => simulateBadges(node, signal))]}
+    >
+      <h3>Password manager</h3>
+      <FieldGroup>
+        <Field>
+          <FieldLabel for="badge-room">Code with room beside it</FieldLabel>
+          <InputOTP id="badge-room" name="room" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
+            <SixDigits />
+          </InputOTP>
+        </Field>
+        <Field>
+          <FieldLabel for="badge-tight">Code in a tight container</FieldLabel>
+          <div data-tight="" mix={tightStyles}>
+            <InputOTP id="badge-tight" name="tight" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
+              <SixDigits />
+            </InputOTP>
+          </div>
+        </Field>
+        <Field>
+          <FieldLabel for="badge-off">Code with the strategy off</FieldLabel>
+          <InputOTP
+            id="badge-off"
+            name="off"
+            maxLength={6}
+            pattern={REGEXP_ONLY_DIGITS}
+            pushPasswordManagerStrategy="none"
+          >
+            <SixDigits />
+          </InputOTP>
+        </Field>
+      </FieldGroup>
+      <div>
+        <Button type="submit">Send codes</Button>
+      </div>
+    </form>
   )
 })
