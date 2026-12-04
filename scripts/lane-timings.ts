@@ -77,11 +77,12 @@ const siteShard = "the passing runs of #366's WebKit assignment alone, until 20 
  *
  * Firefox's shards got other files in #526, from its refreshed file times. So
  * their steps come from runs of those files alone, in the same order, each with a
- * passing suite summary: PR #528's run 47279017894 at 33ee4dd, jobs 144862118687,
- * 144862118703 and 144862118756. Its shard 3/3 ran on a runner whose files took
- * 1.48 times their medians, and the other two on runners at 0.92 and 0.98. Add
- * each later complete passing run's steps until a shard has 20; until then the
- * shards get 50% headroom.
+ * passing suite summary, from PR #528's runs: 47279017894 at 33ee4dd, jobs
+ * 144862118687, 144862118703 and 144862118756, and 47281608472 at 9980a94, jobs
+ * 144868482782, 144868482774 and 144868482761. Shard 3/3's first job ran on a
+ * runner whose files took 1.48 times their medians, and every other job on one
+ * at 0.92 to 1.02. Add each later complete passing run's steps until a shard
+ * has 20; until then the shards get 50% headroom.
  */
 export const laneSteps: Record<string, StepSamples> = {
   format: { seconds: [14, 13, 19, 14, 15, 14, 14, 15, 15, 15, 20, 14, 15] },
@@ -109,9 +110,9 @@ export const laneSteps: Record<string, StepSamples> = {
   'e2e (chromium, shard 2/2)': {
     seconds: [235, 296, 307, 238, 297, 243, 237, 248, 249, 295, 290, 326, 251, 293, 242, 240, 252, 289, 251, 309],
   },
-  'e2e (firefox, shard 1/3)': { seconds: [279], estimate: firefoxShard },
-  'e2e (firefox, shard 2/3)': { seconds: [294], estimate: firefoxShard },
-  'e2e (firefox, shard 3/3)': { seconds: [465], estimate: firefoxShard },
+  'e2e (firefox, shard 1/3)': { seconds: [279, 290], estimate: firefoxShard },
+  'e2e (firefox, shard 2/3)': { seconds: [294, 281], estimate: firefoxShard },
+  'e2e (firefox, shard 3/3)': { seconds: [465, 319], estimate: firefoxShard },
   'e2e (webkit, shard 1/3)': { seconds: [257, 265, 410, 285, 414], estimate: siteShard },
   'e2e (webkit, shard 2/3)': { seconds: [229, 249, 236, 291, 191], estimate: siteShard },
   'e2e (webkit, shard 3/3)': { seconds: [271, 231, 343, 304, 359], estimate: siteShard },
