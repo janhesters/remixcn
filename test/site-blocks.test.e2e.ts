@@ -83,6 +83,14 @@ async function frameOf(page: Page, name: string) {
   assert.ok(document, `${name}'s frame has a document`)
   await document.waitForLoadState('load')
   await element.scrollIntoViewIfNeeded({ timeout: 30_000 })
+  await framesDrawn(element, name)
+  return { element, frame }
+}
+
+/** Waits, at most 30s, for a block's frame to run two animation frame callbacks, as `frameOf` explains. */
+async function framesDrawn(element: ReturnType<Page['locator']>, name: string) {
+  let document = await (await element.elementHandle())!.contentFrame()
+  assert.ok(document, `${name}'s frame has a document`)
   await document.evaluate(() => {
     let drawn = window as unknown as { framesDrawn: number }
     drawn.framesDrawn = 0
@@ -95,7 +103,6 @@ async function frameOf(page: Page, name: string) {
     polling: 50,
     timeout: 30_000,
   })
-  return { element, frame }
 }
 
 describe('the Blocks gallery', () => {
@@ -479,6 +486,43 @@ describe('the Blocks gallery', () => {
     assert.equal(await entry.getByRole('button', { name: 'Reload the Login 01 preview' }).isVisible(), false)
     assert.equal(await entry.getByRole('navigation', { name: 'Files of Login 01' }).isVisible(), false)
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 1280)
+  })
+
+  it("keeps the reader's place and focus when a later preview loads with Sidebar 10's popover open", async (t) => {
+    let { page } = await open(t, sidebar)
+    // Sidebar 13's preview opens its settings dialog at load, which takes focus too: a follow-up of #475.
+    await page.route(/\/blocks\/view\/sidebar-13\//, (route) => route.abort())
+    for (let width of [768, 390]) {
+      let release!: () => void
+      let held = new Promise<void>((resolve) => (release = resolve))
+      let requested = false
+      let preview = /\/blocks\/view\/sidebar-10\//
+      await page.route(preview, async (route) => {
+        requested = true
+        await held
+        await route.continue()
+      })
+      await page.setViewportSize({ width, height: 844 })
+      await page.goto(`${sidebar}#sidebar-09`, { waitUntil: 'domcontentloaded' })
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      let code = block(page, 'sidebar-09').getByRole('tab', { name: 'Code' })
+      await code.waitFor()
+      await code.focus()
+      let place = () => page.evaluate(() => window.scrollY)
+      let before = await place()
+      assert.ok(before > 0, `the link to Sidebar 09 scrolls the gallery at ${width}px`)
+
+      let waited = Date.now() + 10_000
+      while (!requested && Date.now() < waited) await page.waitForTimeout(100)
+      assert.ok(requested, `Sidebar 10's preview starts to load at ${width}px`)
+      release()
+      let frame = block(page, 'sidebar-10').locator('iframe').contentFrame()
+      await frame.locator('[aria-label="Page actions"]:popover-open').waitFor({ state: 'attached', timeout: 30_000 })
+      await framesDrawn(block(page, 'sidebar-10').locator('iframe'), 'Sidebar 10')
+
+      assert.ok(await isFocused(code), `Sidebar 09's Code tab keeps focus at ${width}px`)
+      assert.ok(Math.abs((await place()) - before) <= 2, `the gallery stays where the reader was at ${width}px`)
+    }
   })
 
   it("keeps a later block and the route guide where their links put them once the viewer's script is late", async (t) => {
