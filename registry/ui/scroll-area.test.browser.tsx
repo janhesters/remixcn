@@ -71,7 +71,7 @@ function Tall(handle: Handle<{ rows?: number; children?: RemixNode }>) {
   return () => (
     <ScrollArea style={box} aria-label="Tags">
       {Array.from({ length: handle.props.rows ?? 50 }, (_, index) => (
-        <div key={index} style="height: 20px">
+        <div key={index} style="height: 20px; line-height: 20px; overflow: hidden">
           Tag {index + 1}
         </div>
       ))}
