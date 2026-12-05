@@ -118,15 +118,21 @@ describe('the installation controls', () => {
     await commands(page).getByRole('button', { name: 'Copy the setup commands for bun' }).click()
     assert.deepEqual(await clipboardWrites(page), ['bunx remixcn init\nbunx remixcn add button'])
 
-    // In order after the setup: the theme, the browser runtime, then what to do when something goes wrong.
+    // shadcn's CLI first, by name and by URL, then the theme and the browser runtime it goes on to, then the other
+    // setups, and last what to do when something goes wrong.
     let order = await page.getByRole('heading', { level: 2 }).allTextContents()
     let at = (title: string) => {
       assert.ok(order.includes(title), title)
       return order.indexOf(title)
     }
-    assert.ok(at('Set up with the RemixCN CLI or by hand') < at('Link the theme and render Button'))
+    assert.ok(at('Add components with the shadcn CLI') < at('Add by URL'))
+    assert.ok(at('Add by URL') < at('Link the theme and render Button'))
     assert.ok(at('Link the theme and render Button') < at('Start the browser runtime'))
-    assert.ok(at('Start the browser runtime') < at('When something goes wrong'))
+    assert.ok(at('Start the browser runtime') < at('Set up with the RemixCN CLI or by hand'))
+    assert.ok(at('Set up with the RemixCN CLI or by hand') < at('When something goes wrong'))
+    // The RemixCN CLI's commands say they need the npm release before the reader reaches them.
+    let command = panel(page, 'command')
+    assert.ok(await command.getByRole('note').filter({ hasText: 'Needs the npm release' }).isVisible())
     assert.deepEqual(problems, [])
   })
 

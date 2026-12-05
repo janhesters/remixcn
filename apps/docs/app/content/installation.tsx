@@ -18,14 +18,26 @@ import {
 import type { DocsPage } from '../page.ts'
 import { CommandTabs } from '../public/install-tabs.tsx'
 import { installedSources } from '../reference.ts'
-import { A, Callout, Code, FileSource, InstallMethods, List, P, Section, Snippet, TaskCards } from '../ui.tsx'
+import {
+  A,
+  Callout,
+  Code,
+  FileSource,
+  InstallMethods,
+  List,
+  NeedsRelease,
+  P,
+  Section,
+  Snippet,
+  TaskCards,
+} from '../ui.tsx'
 
 const sections = {
   shadcn: { id: 'shadcn', title: 'Add components with the shadcn CLI' },
   url: { id: 'url', title: 'Add by URL' },
-  setup: { id: 'set-up', title: 'Set up with the RemixCN CLI or by hand' },
   theme: { id: 'theme', title: 'Link the theme and render Button' },
   entries: { id: 'client-entries', title: 'Start the browser runtime' },
+  setup: { id: 'set-up', title: 'Set up with the RemixCN CLI or by hand' },
   registry: { id: 'components-json', title: 'components.json and the registry' },
   trouble: { id: 'troubleshooting', title: 'When something goes wrong' },
 }
@@ -36,6 +48,10 @@ const baseFiles = installedSources(['theme'])
 function CommandSetup() {
   return () => (
     <>
+      <NeedsRelease>
+        Use <A to="docs/installation/#shadcn">shadcn's CLI</A> or the Manual setup today, or run remixcn from a clone of
+        its repository, as the <A to="docs/registry/examples/#build">Registry examples</A> do.
+      </NeedsRelease>
       <P>
         RemixCN's own CLI sets the app up for you and rewrites the copied imports to relative paths, so you don't change{' '}
         <Code>tsconfig.json</Code>.
@@ -91,7 +107,10 @@ function ManualSetup() {
           <Code>{relativeImportExample.file}</Code>, the registry's <Code>{relativeImportExample.from}</Code> is{' '}
           <Code>{relativeImportExample.to}</Code>. If you put a file somewhere else, update the imports that reach it.
         </li>
-        <li>Link the theme and start the browser runtime, as the next sections show.</li>
+        <li>
+          <A to="docs/installation/#theme">Link the theme</A> and{' '}
+          <A to="docs/installation/#client-entries">start the browser runtime</A>, as the sections above show.
+        </li>
       </List>
       <P>
         Import the copied files by relative paths in your own code too. A <Code>remix new</Code> app's{' '}
@@ -109,7 +128,7 @@ export const page: DocsPage = {
   path: 'docs/installation/',
   title: 'Installation',
   summary:
-    'Add RemixCN components to a Remix 3 app with the shadcn CLI, the RemixCN CLI or by hand, link the theme, and start the browser runtime.',
+    "Add RemixCN components to a Remix 3 app with shadcn's CLI or by hand, link the theme, and start the browser runtime. The RemixCN CLI joins them once it's on npm.",
   seo: { title: 'Install shadcn components in a Remix 3 app' },
   keywords: [
     'install',
@@ -131,6 +150,8 @@ export const page: DocsPage = {
     'overwrite',
     'tsconfig',
     'TS2877',
+    'npm',
+    '404',
   ],
   sections: Object.values(sections),
   Content: () => () => (
@@ -141,32 +162,37 @@ export const page: DocsPage = {
         the components import only <Code>remix/component</Code> and each other, so <Code>remix</Code> stays your only
         runtime dependency.
       </Callout>
-      <P>Choose the setup that matches how you add components.</P>
+      <P>
+        Start with shadcn's published CLI: once your app has the setup below, <Code>{shadcnCommands.namespaced}</Code>{' '}
+        copies Button into it. RemixCN's own CLI needs its npm release, which hasn't happened yet, and copying the files
+        by hand needs no CLI at all.
+      </P>
       <TaskCards
         label="Setups"
         columns={3}
         cards={[
           {
             title: 'shadcn CLI',
-            description: "Add RemixCN items with shadcn's own CLI, by name or by URL.",
+            description: "Works today. Add RemixCN items with shadcn's own CLI, by name or by URL.",
             to: 'docs/installation/#shadcn',
           },
           {
             title: 'RemixCN CLI',
-            description: 'Set your app up, and copy components with relative imports.',
+            description: 'Needs the npm release. Sets your app up and copies components with relative imports.',
             to: 'docs/installation/#cli',
           },
           {
             title: 'Manual',
-            description: 'Copy each file by hand, without a CLI.',
+            description: 'Works today. Copy each file by hand, without a CLI.',
             to: 'docs/installation/#manual',
           },
         ]}
       />
       <Section {...sections.shadcn}>
         <P>
-          RemixCN serves its items in shadcn's registry format at <Code>{registryUrl}</Code>, so shadcn's own CLI copies
-          a component and every file it imports into your app. Set up three files once:
+          RemixCN serves its items in shadcn's registry format at <Code>{registryUrl}</Code>, so shadcn's published CLI
+          copies a component and every file it imports into your app. It runs with <Code>npx</Code>, so you install
+          nothing. Set up three files in the app's root once, then add components and link the theme.
         </P>
         <P>
           <strong>1. components.json</strong> in your app's root. shadcn's CLI needs its <Code>style</Code> and{' '}
@@ -187,7 +213,10 @@ export const page: DocsPage = {
           <Code>.ts</Code> or <Code>.tsx</Code> extension. The app type-checks with <Code>noEmit</Code>, so the option
           changes nothing else.
         </P>
-        <P>Then add components:</P>
+        <P>
+          <strong>4. Add Button</strong> by its name in the <Code>@remixcn</Code> registry. The name needs the{' '}
+          <Code>registries</Code> entry of step 1, which tells shadcn's CLI where <Code>@remixcn</Code> items live:
+        </P>
         <Snippet title="Terminal" code={shadcnCommands.namespaced} label="the shadcn add command" />
         <List>
           <li>
@@ -200,6 +229,11 @@ export const page: DocsPage = {
             other.
           </li>
         </List>
+        <P>
+          <strong>5. Link the theme and render Button,</strong> as <A to="docs/installation/#theme">the next steps</A>{' '}
+          show, and <A to="docs/installation/#client-entries">start the browser runtime</A> for the parts that run in
+          the browser.
+        </P>
         <Callout label="Note">
           Use this <Code>components.json</Code> or the one <Code>remixcn init</Code> writes, not both: shadcn's CLI
           refuses the <Code>version</Code> and <Code>css</Code> fields RemixCN's adds, and <Code>remixcn</Code> needs
@@ -214,23 +248,11 @@ export const page: DocsPage = {
         <Snippet title="Terminal" code={shadcnCommands.url} label="the shadcn add command with a URL" />
         <P>
           The URL form needs the same <Code>components.json</Code>, aliases and <Code>tsconfig.json</Code> change as
-          above, but no <Code>registries</Code> entry: each item names the items it depends on by their URLs, so
-          shadcn's CLI finds them all without one.
+          steps 1 to 3, but no <Code>registries</Code> entry: each item names the items it depends on by their URLs, so
+          shadcn's CLI finds them all without one. Use the name when <Code>components.json</Code> maps{' '}
+          <Code>@remixcn</Code>, and the URL when it doesn't, such as in an app that keeps its own{' '}
+          <Code>registries</Code>.
         </P>
-      </Section>
-      <Section {...sections.setup}>
-        <P>
-          Instead of shadcn's CLI, set your app up with the RemixCN CLI, or copy the files by hand. Either way, each
-          file lands at the same path.
-        </P>
-        <InstallMethods
-          id="set-up-method"
-          label="Setup method"
-          methods={[
-            { value: 'command', title: 'Command', panel: 'cli', content: <CommandSetup /> },
-            { value: 'manual', title: 'Manual', panel: 'manual', content: <ManualSetup /> },
-          ]}
-        />
       </Section>
       <Section {...sections.theme}>
         <P>
@@ -267,7 +289,25 @@ export const page: DocsPage = {
           into a client entry.
         </P>
       </Section>
+      <Section {...sections.setup}>
+        <P>
+          Instead of shadcn's CLI, copy the files by hand, or set your app up with the RemixCN CLI once it's on npm.
+          Either way, each file lands at the same path, and you link the theme and start the browser runtime as the
+          sections above show.
+        </P>
+        <InstallMethods
+          id="set-up-method"
+          label="Setup method"
+          methods={[
+            { value: 'command', title: 'Command', panel: 'cli', content: <CommandSetup /> },
+            { value: 'manual', title: 'Manual', panel: 'manual', content: <ManualSetup /> },
+          ]}
+        />
+      </Section>
       <Section {...sections.registry}>
+        <NeedsRelease>
+          Until then, use the <A to="docs/installation/#shadcn">components.json for shadcn's CLI</A>.
+        </NeedsRelease>
         <P>
           <Code>remixcn init</Code> writes this <Code>components.json</Code> into a new app. It follows shadcn's format
           without its Tailwind and React settings, and <Code>registries</Code> names where <Code>@remixcn</Code> items
@@ -291,6 +331,14 @@ export const page: DocsPage = {
       <Section {...sections.trouble}>
         <List>
           <li>
+            <strong>
+              <Code>npx remixcn</Code> stops with a 404.
+            </strong>{' '}
+            npm can't find the <Code>remixcn</Code> package, because it isn't published yet. Use{' '}
+            <A to="docs/installation/#shadcn">shadcn's CLI</A> or <A to="docs/installation/#manual">copy the files</A>{' '}
+            by hand.
+          </li>
+          <li>
             <strong>shadcn says "Invalid configuration found".</strong> <Code>components.json</Code> lacks one of its
             settings, or holds a field it doesn't know, such as the <Code>version</Code> that <Code>remixcn init</Code>{' '}
             writes. Use the shadcn <Code>components.json</Code> above.
@@ -301,16 +349,18 @@ export const page: DocsPage = {
             option, or import by relative paths, as <Code>remixcn add</Code> writes them.
           </li>
           <li>
-            <strong>Another Remix version.</strong> <Code>init</Code> and <Code>add</Code> refuse an app whose{' '}
-            <Code>package.json</Code> lists no <Code>remix</Code>, or whose installed <Code>remix</Code>, or the version{' '}
-            <Code>package.json</Code> names when none is installed, has another major version. They write nothing:{' '}
+            <strong>Another Remix version.</strong> Once RemixCN is on npm, <Code>remixcn init</Code> and{' '}
+            <Code>remixcn add</Code> refuse an app whose <Code>package.json</Code> lists no <Code>remix</Code>, or whose
+            installed <Code>remix</Code>, or the version <Code>package.json</Code> names when none is installed, has
+            another major version. They write nothing:{' '}
             <Code>RemixCN supports Remix 3 apps, but package.json resolves remix to 2.17.0.</Code> RemixCN has no React
             or Remix 2 version.
           </li>
           <li>
             <strong>Unstyled components.</strong> The theme isn't linked, or loads after another stylesheet. Link it
-            first in <Code>{'<head>'}</Code>. A deleted theme comes back with the next <Code>remixcn add</Code>, since
-            every component depends on it.
+            first in <Code>{'<head>'}</Code>. A deleted theme comes back when you run a component's shadcn command
+            again, such as <Code>{shadcnCommands.namespaced}</Code>, since every component depends on it: it creates the
+            missing file and skips the ones that match.
           </li>
           <li>
             <strong>Nothing reacts.</strong> The browser entry never calls <Code>run()</Code>, or the component isn't
@@ -319,9 +369,9 @@ export const page: DocsPage = {
             serve: its <Code>allowFiles</Code> must cover <Code>app/**/public/**</Code>.
           </li>
           <li>
-            <strong>A file you changed.</strong> <Code>add</Code> never replaces a file you edited. It lists the files
-            and writes nothing; in a terminal it asks first. Pass <Code>--overwrite</Code> to replace them, or{' '}
-            <Code>--dry-run</Code> to see what would change.
+            <strong>A file you changed.</strong> Once RemixCN is on npm, <Code>remixcn add</Code> never replaces a file
+            you edited. It lists the files and writes nothing; in a terminal it asks first. Pass{' '}
+            <Code>--overwrite</Code> to replace them, or <Code>--dry-run</Code> to see what would change.
           </li>
         </List>
       </Section>
