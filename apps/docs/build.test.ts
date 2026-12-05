@@ -242,7 +242,8 @@ describe('the site build', () => {
       assert.equal(sitemap.filter((url) => url === canonicalUrl(path)).length, 1, `${path} in the sitemap once`)
     }
     let canvases = await createCanvases()
-    for (let url of [...allBlocks.map((block) => block.preview), ...canvases.map((canvas) => canvas.preview)]) {
+    let blockPages = allBlocks.flatMap((block) => [block.preview, ...(block.frame ? [block.frame.url] : [])])
+    for (let url of [...blockPages, ...canvases.map((canvas) => canvas.preview)]) {
       let html = read(staticFilePath(url, basePath))
       assert.ok(noindex(html), `${url} keeps noindex`)
       assert.ok(!sitemap.includes(new URL(url, homepage).href), `${url} stays out of the sitemap`)
@@ -889,7 +890,9 @@ describe('the site build', () => {
       let html = read(staticFilePath(href(category.path), basePath))
       let shown = html.replace(/<[^>]*>/g, '')
       for (let block of category.blocks) {
-        assert.match(html, new RegExp(`<iframe src="${block.preview}" title="${block.title} preview"`))
+        let frame = block.frame?.url ?? block.preview
+        assert.match(html, new RegExp(`<iframe src="${frame}" title="${block.title} preview"`))
+        assert.match(html, new RegExp(`<a href="${block.preview}" target="_blank"`), `${block.name} opens its preview`)
         assert.ok(shown.includes(block.command), `${block.name} lacks its add command`)
         for (let file of block.files) assert.ok(html.includes(file.installsTo), `${file.path} lacks its source`)
       }

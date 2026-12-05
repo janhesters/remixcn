@@ -105,6 +105,7 @@ function BlockSection(handle: Handle<{ block: SiteBlock; unsearched?: boolean }>
           title={block.title}
           description={block.description}
           src={block.preview}
+          frame={block.frame?.url}
           command={block.command}
         />
         <pre data-docs-block-command="" data-language="bash">

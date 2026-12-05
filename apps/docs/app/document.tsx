@@ -18,12 +18,11 @@ import { themeScript } from '../../../registry/lib/theme-keeper.ts'
 
 import { blockToday } from './blocks.ts'
 import { catalogFiles } from './catalog.ts'
-import type { SiteBlock } from './blocks.ts'
+import type { BlockPageProps } from './blocks.ts'
 import { iconLinks } from './brand.ts'
 import { createMetadata, createPath, createSummary, createTitle } from './create.tsx'
 import type { CreateCanvasPage } from './create.tsx'
 import {
-  blockPreviewMetadata,
   canvasPreviewMetadata,
   docsPageMetadata,
   notFoundMetadata,
@@ -54,7 +53,7 @@ export interface ScriptEntry {
 }
 
 /** A block's Page export. A block with a calendar takes today. */
-export type BlockPage = (handle: Handle<{ today?: string }>) => () => RemixNode
+export type BlockPage = (handle: Handle<{ today?: string } & BlockPageProps>) => () => RemixNode
 
 export interface SiteAssets {
   /** theme.css first, so its @layer statement orders the layers, then the site's own. */
@@ -314,21 +313,26 @@ export function DocsDocument(handle: Handle<{ page: DocsPage; assets: SiteAssets
   }
 }
 
-/** A block's preview page: the block alone, as an app would render it, in the reader's theme. Search engines skip it. */
+/**
+ * A block's preview page: the block alone, as an app would render it, in the
+ * reader's theme, or the page the gallery frames, with the props the gallery
+ * gives it. Search engines skip it.
+ */
 export function BlockViewDocument(
   handle: Handle<{
-    block: Pick<SiteBlock, 'title' | 'description' | 'previewPath'>
+    metadata: PageMetadata
     Page: BlockPage
+    props?: BlockPageProps
     assets: SiteAssets
   }>,
 ) {
   return () => {
-    let { block, Page, assets } = handle.props
+    let { metadata, Page, props, assets } = handle.props
 
     return (
       <html lang="en">
         <head>
-          <PageHead metadata={blockPreviewMetadata(block)} />
+          <PageHead metadata={metadata} />
           <link rel="stylesheet" href={assets.stylesheets[0]} />
           <ImportMap value={assets.script.importMap} />
           {assets.script.preloads.map((preload) => (
@@ -337,7 +341,7 @@ export function BlockViewDocument(
           <script type="module" src={assets.script.href}></script>
         </head>
         <body>
-          <Page today={blockToday} />
+          <Page {...props} today={blockToday} />
         </body>
       </html>
     )

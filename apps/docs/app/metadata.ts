@@ -166,6 +166,20 @@ export function blockPreviewMetadata(block: Pick<SiteBlock, 'title' | 'descripti
   }
 }
 
+/** The page the gallery frames in place of a block's preview page, which search engines skip too. */
+export function blockFrameMetadata(block: Pick<SiteBlock, 'title' | 'description'> & { path: string }): PageMetadata {
+  let title = withSiteName(`${block.title} block preview in the gallery`)
+  let description = `${block.description} The ${block.title} block as the Blocks gallery frames it, built from ${siteName} components for Remix V3.`
+  return {
+    title,
+    description,
+    url: publicUrl(href(block.path)),
+    markdown: markdownHref(block.path),
+    image: shareImage(shareImageFile(block.path), title),
+    structuredData: [],
+  }
+}
+
 const canvasKinds: Record<string, string> = { Components: 'component', 'AI Elements': 'pattern', Blocks: 'block' }
 
 /** A canvas of the Create editor alone, which its frame shows and search engines skip. Its kind keeps the base Message apart from the AI Elements one. */

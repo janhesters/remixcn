@@ -108,8 +108,10 @@ export interface BlockViewerProps {
   title: string
   /** What the block is, from its registry item. */
   description: string
-  /** The page that renders the block alone. */
+  /** The page that renders the block alone, which the new-tab link opens. */
   src: string
+  /** The page the frame shows, when it isn't `src`, such as one that keeps a dialog from opening on load. */
+  frame?: string
   /** The command that adds it, which the copy button copies. */
   command: string
 }
@@ -200,7 +202,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
   })
 
   return () => {
-    let { name, title, description, src, command } = handle.props
+    let { name, title, description, src, frame, command } = handle.props
     let frameId = `${name}-frame`
     let restId = `${name}-rest`
     let shown = command.replace('shadcn@latest', 'shadcn')
@@ -294,7 +296,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
             <ResizablePanel id={frameId} defaultSize={100} minSize={30} data-docs-block-frame-panel="">
               <iframe
                 key={reloads}
-                src={src}
+                src={frame ?? src}
                 title={`${title} preview`}
                 loading="lazy"
                 data-docs-block-frame=""
