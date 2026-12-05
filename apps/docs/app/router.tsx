@@ -11,7 +11,7 @@ import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
 import { allBlocks, blockCategories } from './blocks.ts'
-import type { SiteBlock } from './blocks.ts'
+import type { BlockPageProps, SiteBlock } from './blocks.ts'
 import { allCharts } from './charts.ts'
 import { brandFiles, faviconSvg, oneColourMarkSvg, rasterIcons, rootFileUrl, webManifest } from './brand.ts'
 import {
@@ -47,7 +47,14 @@ import { renderIcon, renderShareImage } from './images.ts'
 import { manualItems, manualSources } from './reference.ts'
 import { manualMarkdown, pageMarkdown } from './markdown.ts'
 import type { MarkdownRoot } from './markdown.ts'
-import { blockPreviewMetadata, canvasPreviewMetadata, docsPageMetadata, notFoundMetadata } from './metadata.ts'
+import {
+  blockFrameMetadata,
+  blockPreviewMetadata,
+  canvasPreviewMetadata,
+  docsPageMetadata,
+  notFoundMetadata,
+} from './metadata.ts'
+import type { PageMetadata } from './metadata.ts'
 import { navigationGroups, pages, searchEntries } from './pages.ts'
 import { createSearchIndex } from './search-index.ts'
 import { basePath, href, manualHref, markdownAliases, markdownHref, publicUrl, searchIndexUrl } from './site.ts'
@@ -142,6 +149,15 @@ function twinLink(path: string) {
   let title = path === createPath ? createTitle : pages.find((candidate) => candidate.path === path)?.title
   if (title === undefined) throw new Error(`No page has the path ${path}`)
   return `[${title}](${publicUrl(markdownHref(path))})`
+}
+
+/** A block's preview page, or the page the gallery frames in its place, with the props it gives the block. */
+interface PreviewPage {
+  url: string
+  block: SiteBlock
+  Page: BlockPage
+  metadata: PageMetadata
+  props?: BlockPageProps
 }
 
 /** What a block's preview twin adds: the command that adds the block, and the collection page that shows its source. */
@@ -258,15 +274,25 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
   for (let page of pages) {
     router.get(href(page.path), (context) => context.render(<DocsDocument page={page} assets={site} />))
   }
-  let previews = await Promise.all(
-    allBlocks.map(async (block) => {
-      let module = await import(new URL(`../../../${block.files[0]!.path}`, import.meta.url).href)
-      return { url: block.preview, block, Page: module.Page as BlockPage }
-    }),
-  )
+  // Each block's preview page, then the page the gallery frames in its place, where it has one.
+  let previews = (
+    await Promise.all(
+      allBlocks.map(async (block): Promise<PreviewPage[]> => {
+        let module = await import(new URL(`../../../${block.files[0]!.path}`, import.meta.url).href)
+        let Page = module.Page as BlockPage
+        let preview = { url: block.preview, block, Page, metadata: blockPreviewMetadata(block) }
+        let { frame } = block
+        if (!frame) return [preview]
+        let metadata = blockFrameMetadata({ ...block, path: frame.path })
+        return [preview, { url: frame.url, block, Page, metadata, props: frame.props }]
+      }),
+    )
+  ).flat()
   for (let preview of previews) {
     router.get(preview.url, (context) =>
-      context.render(<BlockViewDocument block={preview.block} Page={preview.Page} assets={site} />),
+      context.render(
+        <BlockViewDocument metadata={preview.metadata} Page={preview.Page} props={preview.props} assets={site} />,
+      ),
     )
   }
   let canvases = await createCanvases()
@@ -281,7 +307,7 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
     ...previews.map((preview) => ({
       url: preview.url,
       kind: 'block-preview' as const,
-      metadata: blockPreviewMetadata(preview.block),
+      metadata: preview.metadata,
       notes: blockNotes(preview.block),
     })),
     { url: href(createPath), kind: 'create', metadata: createMetadata },

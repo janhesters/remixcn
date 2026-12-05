@@ -44,6 +44,20 @@ export interface BlockFile {
   code: string
 }
 
+/** What a block's Page may take from the page that renders it, beside a calendar's `today`. */
+export interface BlockPageProps {
+  /** Whether the block's dialog starts open, as Sidebar 13's does as it installs. */
+  defaultOpen?: boolean
+}
+
+/** The page the gallery frames in place of a block's preview page: the same Page, given props. */
+export interface BlockFrame {
+  url: string
+  /** Its page path, under the site's base path. */
+  path: string
+  props: BlockPageProps
+}
+
 export interface SiteBlock {
   name: string
   title: string
@@ -58,10 +72,12 @@ export interface SiteBlock {
   command: string
   /** Its payload on the registry, which the command can name instead. */
   payload: string
-  /** The page that renders it alone, which its preview frames. */
+  /** The page that renders it alone, as it installs: direct visits and the toolbar's new tab open it, and the gallery frames it unless the block has a `frame`. */
   preview: string
   /** The page path of its preview, under the site's base path. */
   previewPath: string
+  /** The page the gallery frames, when it isn't the preview page. */
+  frame?: BlockFrame
   /** How tall its preview frame is on a wide screen, as shadcn's registry item gives it. */
   height: string
   upstream: { source: string; docs: string }
@@ -84,6 +100,15 @@ export interface SiteCategory {
 const frameHeights: Record<string, string> = { 'dashboard-01': '1000px' }
 
 const frameHeight = '930px'
+
+/**
+ * The props the gallery gives the blocks it frames on a page of their own. A
+ * block whose page opens a dialog as it loads would take the gallery's focus
+ * and scroll it to the frame, as Sidebar 13's did while a reader worked in
+ * another block (#584), so its frame starts at the dialog's button. Its
+ * preview page, which the toolbar's new tab opens, shows it as it installs.
+ */
+const framedProps: Record<string, BlockPageProps> = { 'sidebar-13': { defaultOpen: false } }
 
 /** The day the blocks with a calendar call today, so their previews and screenshots stay the same. */
 export const blockToday = '2026-10-08'
@@ -112,6 +137,8 @@ export function siteBlocks(
         if (block.category !== category.name || !item) return []
         let targets = new Map((item.files ?? []).map((file) => [file.path, file.target]))
         let previewPath = `blocks/view/${block.name}/`
+        let props = framedProps[block.name]
+        let framePath = `${previewPath}embedded/`
         return [
           {
             name: block.name,
@@ -128,6 +155,7 @@ export function siteBlocks(
             payload: itemUrl(block.name),
             preview: href(previewPath),
             previewPath,
+            frame: props && { url: href(framePath), path: framePath, props },
             height: frameHeights[block.name] ?? frameHeight,
             upstream: { source: block.source, docs: block.docs },
           },
