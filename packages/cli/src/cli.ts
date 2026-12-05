@@ -14,10 +14,10 @@ import { buildRegistryFolder } from './build.ts'
 import { registriesAt, search, view } from './discover.ts'
 import { CliError, exitCodes } from './errors.ts'
 import { homepage } from './homepage.ts'
-import { init, nextSteps, presetLinkStep } from './init.ts'
+import { init, nextSteps, presetFontsStep, presetLinkStep } from './init.ts'
 import { legacyVersion, modernVersion, serveMcp } from './mcp.ts'
 import { remixcnServer } from './mcp-tools.ts'
-import { createFetcher } from './network.ts'
+import { createByteFetcher, createFetcher } from './network.ts'
 import type { FetchJson } from './network.ts'
 import { mergePreset, parseOnly, presetStyleSheetFile, readPresetInput } from './preset-install.ts'
 import { presetCommands, resolvePreset } from './preset-theme.ts'
@@ -104,12 +104,13 @@ Examples:
 
 Brings an app remixcn set up to a preset from Create, such as b0. It keeps
 the preset in components.json and writes preset.css, the preset's tokens and
-fonts, beside the theme. The whole preset also installs the app's RemixCN
-components again from the preset's style family, so later adds match them;
-replacing a file that differs needs --overwrite or your yes. --only theme or
---only font changes only those settings and keeps the components. It checks
-the preset and every file before it writes any, and a failure undoes the
-whole change. Running it again changes nothing.
+fonts, beside the theme, with the font files and their licenses. The whole
+preset also puts the preset's icon library where icons.tsx goes, so the
+components and later adds draw it; replacing a file that differs needs
+--overwrite or your yes. --only theme or --only font changes only those
+settings and keeps the icons. It checks the preset and every file before it
+writes any, and a failure undoes the whole change. Running it again changes
+nothing.
 
 Options:
   -c, --cwd <dir>       The app's directory
@@ -317,11 +318,13 @@ function printError(error: CliError, json: boolean, environment: CliEnvironment)
 }
 
 function context(environment: CliEnvironment, json: boolean): Context {
-  let fetchJson: FetchJson = createFetcher({ fetch: environment.fetch, userAgent: `remixcn/${environment.version}` })
+  let options = { fetch: environment.fetch, userAgent: `remixcn/${environment.version}` }
+  let fetchJson: FetchJson = createFetcher(options)
   // A script that reads JSON can't answer a question, so --json never asks.
   return {
     cwd: environment.cwd ?? process.cwd(),
     fetchJson,
+    fetchBytes: createByteFetcher(options),
     confirm: json ? undefined : environment.confirm,
     fs: environment.fs,
   }
@@ -404,8 +407,11 @@ async function runCommand(
       )
       let text = describeFiles(result.files, result.dryRun)
       text += `${result.dryRun ? '•' : '✓'} Preset ${result.preset.code} (${result.preset.parts.join(', ')})\n`
-      let created = result.files.some((file) => file.path === result.stylesheet && file.action === 'create')
-      if (created && !result.dryRun) text += `\nNext step:\n  ${presetLinkStep(result.stylesheet)}\n`
+      let created = (path: string) => result.files.some((file) => file.path.endsWith(path) && file.action === 'create')
+      let fonts = result.preset.parts.includes('font')
+      if (!result.dryRun && created(result.stylesheet))
+        text += `\nNext step:\n  ${presetLinkStep(result.stylesheet, fonts)}\n`
+      else if (!result.dryRun && created('remixcn/presets/fonts.css')) text += `\nNext step:\n  ${presetFontsStep}\n`
       return print(text, result)
     }
 

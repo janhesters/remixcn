@@ -9,13 +9,15 @@ import type { Change, Context, FileResult, WriteOptions } from './add.ts'
 import { CliError } from './errors.ts'
 import { placeFiles } from './install.ts'
 import {
+  checkPresetIcons,
   mergePreset,
   presetField,
   presetFile,
+  presetFileChanges,
+  presetReplacements,
   presetStyleSheetFile,
   readPresetInput,
   storedPreset,
-  styledRegistries,
 } from './preset-install.ts'
 import type { StoredPreset } from './preset-install.ts'
 import {
@@ -118,10 +120,7 @@ function mergeConfig(
 
   config.aliases = withDefaults(config.aliases, defaultAliases)
   config.registries = withDefaults(config.registries, { [defaultNamespace]: defaultRegistryUrl })
-  if (preset) {
-    config.preset = presetField(preset)
-    config.registries = styledRegistries(config.registries, defaultRegistryUrl)
-  }
+  if (preset) config.preset = presetField(preset)
   return config
 }
 
@@ -165,13 +164,21 @@ export async function init(options: InitOptions, context: Context): Promise<Init
   let prepared = addImports(project, config)
   let directories = resolveDirectories(prepared, config)
 
+  let registries = registriesOf(config)
+  // Without --preset, the items keep drawing the icon library the app's saved preset names.
+  let effective = chosen ?? storedPreset(config)
   let { items, requested } = await resolveItems([themeItem, ...options.items], {
-    registries: registriesOf(config),
+    registries,
     cwd: context.cwd,
     fetchJson: context.fetchJson,
     remix: remixVersion(project),
+    replace: presetReplacements(effective),
   })
+  checkPresetIcons(items, effective)
   let files = placeFiles(items, { root: project.root, directories, requested })
+  let presetFiles = chosen
+    ? await presetFileChanges(chosen, { lib: directories.lib, registries, fetchBytes: context.fetchBytes })
+    : []
 
   let theme = files.find((file) => file.item === 'theme' && file.path.endsWith('.css'))
   if (config.css === undefined && theme) config.css = relative(project.root, theme.path).split(sep).join('/')
@@ -181,7 +188,7 @@ export async function init(options: InitOptions, context: Context): Promise<Init
     { path: join(project.root, 'components.json'), content: toJson(config, indent), merge: true },
   ]
   let stylesheet = chosen && join(directories.lib, presetFile)
-  if (chosen && stylesheet) changes.push({ path: stylesheet, content: presetStyleSheetFile(chosen) })
+  if (chosen && stylesheet) changes.push({ path: stylesheet, content: presetStyleSheetFile(chosen) }, ...presetFiles)
   if (prepared !== project) {
     changes.push({
       path: project.packageJson.path,
@@ -210,9 +217,14 @@ export async function init(options: InitOptions, context: Context): Promise<Init
   }
 }
 
-/** The step that links a preset's stylesheet, right after the theme. */
-export function presetLinkStep(stylesheet: string): string {
-  return `Link the preset right after the theme. Resolve its URL in app/assets.ts:\n     export const presetHref = await assetServer.getHref('${stylesheet}')\n   and render it after the theme's link:\n     <link rel="stylesheet" href={presetHref} />`
+/** The step that lets Remix's asset server serve a preset's font files, which preset.css loads from the app. */
+export const presetFontsStep =
+  "The preset loads its fonts from the app, so let the asset server serve them. In app/assets.ts, give createAssetServer:\n     files: { extensions: ['.woff2'] }"
+
+/** The step that links a preset's stylesheet, right after the theme, and with fonts, serves their files. */
+export function presetLinkStep(stylesheet: string, fonts = true): string {
+  let link = `Link the preset right after the theme. Resolve its URL in app/assets.ts:\n     export const presetHref = await assetServer.getHref('${stylesheet}')\n   and render it after the theme's link:\n     <link rel="stylesheet" href={presetHref} />`
+  return fonts ? `${link}\n   ${presetFontsStep}` : link
 }
 
 /** The steps that wire RemixCN into the app, following the Remix 3 guides. */

@@ -6,7 +6,6 @@ import { isAbsolute, resolve } from 'node:path'
 import { CliError } from './errors.ts'
 import { checkRegistryUrl, readJsonFile } from './network.ts'
 import type { FetchJson } from './network.ts'
-import { styledRegistryUrl } from './preset-install.ts'
 import { defaultNamespace, defaultRegistryUrl, majorVersion } from './project.ts'
 import { isSafeTarget, itemName, shippedTypes } from './registry.ts'
 
@@ -73,18 +72,26 @@ function urlSource(url: string): Source {
 /**
  * The name of an item on RemixCN's own registry, by its URL there. A built
  * payload names each dependency by such a URL, so shadcn's CLI finds the
- * whole graph from one item URL. A style family's URL, such as
- * r/styles/nova/button.json, names the item in the app's own style.
+ * whole graph from one item URL.
  */
 function defaultRegistryItem(url: string): string | undefined {
   let [prefix = '', suffix = ''] = defaultRegistryUrl.split('{name}')
   if (!url.startsWith(prefix) || !url.endsWith(suffix)) return undefined
   let name = url.slice(prefix.length, url.length - suffix.length)
-  if (itemName.test(name)) return name
+  return itemName.test(name) ? name : undefined
+}
 
-  let [stylePrefix = ''] = styledRegistryUrl.split('{style}')
-  let styled = /^([a-z]+)\/(.+)$/.exec(url.slice(stylePrefix.length, url.length - suffix.length))
-  return url.startsWith(stylePrefix) && styled && itemName.test(styled[2]) ? styled[2] : undefined
+/**
+ * The address that stands in for `address` under `replace`, which maps
+ * @remixcn names to the items an app installs in their place, such as a
+ * preset's icons-tabler for icons.
+ */
+function replacedAddress(address: string, replace: Readonly<Record<string, string>>, dependencyOf?: string) {
+  let name =
+    /^@remixcn\/(.+)$/.exec(address)?.[1] ??
+    (dependencyOf === undefined && itemName.test(address) ? address : undefined) ??
+    (dependencyOf !== undefined && /^https?:\/\//i.test(address) ? defaultRegistryItem(address) : undefined)
+  return name !== undefined && Object.hasOwn(replace, name) ? `${defaultNamespace}/${replace[name]}` : address
 }
 
 /**
@@ -232,6 +239,8 @@ export interface ResolveContext {
   fetchJson: FetchJson
   /** The app's remix version, which each item's meta.remix must match. */
   remix?: string
+  /** @remixcn items the app installs in place of others, such as a preset's icons-tabler for icons. */
+  replace?: Readonly<Record<string, string>>
 }
 
 /** Loads the JSON at `source`, as the registry serves it. */
@@ -279,7 +288,8 @@ export async function resolveItems(
 
     let dependencies = [...new Set(item.registryDependencies)].sort()
     for (let dependency of dependencies) {
-      let dependencySource = parseAddress(dependency, { ...context, dependencyOf: item.name })
+      let address = context.replace ? replacedAddress(dependency, context.replace, item.name) : dependency
+      let dependencySource = parseAddress(address, { ...context, dependencyOf: item.name })
       await visit(dependencySource, [...chain, { location: source.location, name: item.name }])
     }
 
@@ -290,7 +300,8 @@ export async function resolveItems(
 
   let requested = new Set<string>()
   for (let input of inputs) {
-    let item = await visit(parseAddress(input, context), [])
+    let address = context.replace ? replacedAddress(input, context.replace) : input
+    let item = await visit(parseAddress(address, context), [])
     requested.add(item.name)
   }
 

@@ -14,7 +14,8 @@ export type FileSystem = Pick<
 
 export interface Write {
   path: string
-  content: string
+  /** Text, or the bytes of a binary file, such as a preset's font. */
+  content: string | Uint8Array
 }
 
 interface Staged {

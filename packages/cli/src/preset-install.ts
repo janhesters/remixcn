@@ -1,19 +1,39 @@
 // What a preset means for an app's files: the preset components.json keeps,
-// how a new preset merges into it, whole or only its theme or fonts, the
-// registry URL of a style family, and preset.css, the stylesheet the Create
-// preview applies for the same preset.
+// how a new preset merges into it, whole or only its theme or fonts, the icons
+// item that draws its icon library, the font files and notices it copies, and
+// preset.css, the stylesheet the Create preview applies for the same preset.
+// Every style installs the same components: the style is kept in
+// components.json, for a registry URL that names {style}.
+import { createHash } from 'node:crypto'
+import { join } from 'node:path'
+
+import type { Change } from './add.ts'
 import { CliError } from './errors.ts'
+import type { FetchBytes } from './network.ts'
 import { defaultPreset, encodePreset, parsePresetCode, parsePresetText } from './preset.ts'
 import type { PresetAdjustment, PresetConfig } from './preset.ts'
+import {
+  checkPresetFile,
+  fontStyleSheet,
+  fontStyleSheetFile,
+  presetFilePath,
+  presetFilesFolder,
+  presetFontFiles,
+} from './preset-files.ts'
+import { presetIconFiles } from './preset-icon-files.ts'
+import { presetIconLibraries } from './preset-icons.ts'
 import { partFields, presetParts, presetStyleSheet, resolvePreset } from './preset-theme.ts'
 import type { PresetPart } from './preset-theme.ts'
+import { defaultNamespace } from './project.ts'
 import type { ComponentsConfig } from './project.ts'
-
-/** Where RemixCN serves each style family: one copy of every item per style, which the preset's settings layer onto. */
-export const styledRegistryUrl = 'https://remixcn.com/r/styles/{style}/{name}.json'
+import { iconsItem, iconVariantItem } from './registry.ts'
+import type { Item } from './resolve.ts'
 
 /** The stylesheet an install writes for the preset, in the lib directory beside theme.css. */
 export const presetFile = 'preset.css'
+
+/** Where the preset's fonts.css goes, from the lib directory. */
+const fontStyleSheetPath = `remixcn/${presetFilesFolder}/${fontStyleSheetFile}`
 
 /** The preset components.json keeps: its code, and the parts the app took from it. */
 export interface StoredPreset {
@@ -93,7 +113,7 @@ export function storedPreset(config: ComponentsConfig | undefined): StoredPreset
   return { config: parsed.config, code: parsed.code, parts: presetParts.filter((part) => parts.includes(part)) }
 }
 
-/** The style family components.json installs from, or undefined for RemixCN's unstyled registry. */
+/** The preset style components.json keeps, which fills in a registry URL's {style}, or undefined without one. */
 export function storedStyle(config: ComponentsConfig | undefined): string | undefined {
   let stored = storedPreset(config)
   return stored?.parts.includes('style') ? stored.config.style : undefined
@@ -125,7 +145,11 @@ export function mergePreset(
   return { config: parsed.config, code: parsed.code, parts: presetParts.filter((part) => parts.has(part)) }
 }
 
-/** preset.css for a preset: the Create preview's stylesheet for the parts the app took, under a header. */
+/**
+ * preset.css for a preset: the Create preview's stylesheet for the parts the
+ * app took, under a header, and with the fonts, an import of the fonts.css
+ * that loads their files from the app.
+ */
 export function presetStyleSheetFile(preset: StoredPreset): string {
   let only =
     preset.parts.length === presetParts.length
@@ -137,22 +161,122 @@ export function presetStyleSheetFile(preset: StoredPreset): string {
     ' * remixcn writes this file from the preset: link it right after theme.css.',
     ' */',
   ].join('\n')
-  return `${header}\n${presetStyleSheet(resolvePreset(preset.config), preset.parts)}`
+  let fonts = preset.parts.includes('font') ? `@import './${fontStyleSheetPath}';\n\n` : ''
+  return `${header}\n${fonts}${presetStyleSheet(resolvePreset(preset.config), preset.parts)}`
+}
+
+/** The icon library an app with this preset draws, or undefined for RemixCN's own icons. */
+export function presetIconLibrary(preset: StoredPreset | undefined) {
+  return preset?.parts.includes('style') ? preset.config.iconLibrary : undefined
+}
+
+/** The @remixcn items an app with this preset installs in place of others: its icon library's icons for icons. */
+export function presetReplacements(preset: StoredPreset | undefined): Record<string, string> | undefined {
+  let library = presetIconLibrary(preset)
+  return library === undefined ? undefined : { [iconsItem]: iconVariantItem(library) }
+}
+
+function sha256Problem(path: string, content: string) {
+  return checkPresetFile(path, new TextEncoder().encode(content))
+}
+
+function sha256(content: string) {
+  return `sha256-${createHash('sha256').update(content).digest('base64')}`
 }
 
 /**
- * The registries with @remixcn pointing at the style families, as a preset
- * with a style needs. RemixCN's own unstyled URL moves to the families; a
- * mirror must name {style} itself.
+ * Checks the icons item a preset installs before anything is written: its
+ * icons.tsx and each of its library's license texts are the ones RemixCN
+ * publishes, by their pinned SHA-256.
  */
-export function styledRegistries(registries: unknown, defaultUrl: string): Record<string, unknown> {
-  let current = isRecord(registries) ? registries : {}
-  let template = current['@remixcn']
-  if (template === undefined || template === defaultUrl) return { ...current, '@remixcn': styledRegistryUrl }
-  if (typeof template === 'string' && template.includes('{style}')) return current
-  throw new CliError(
-    'PROJECT',
-    `registries.@remixcn in components.json serves one style, so it can't install a preset's style. Put {style} in its URL, such as ${styledRegistryUrl}.`,
-    [`registries.@remixcn is ${JSON.stringify(template)}`],
-  )
+export function checkPresetIcons(items: Item[], preset: StoredPreset | undefined): void {
+  let library = presetIconLibrary(preset)
+  if (library === undefined) return
+  let item = items.find(({ name }) => name === iconVariantItem(library))
+  if (!item) return
+
+  let problems: string[] = []
+  let icons = item.files.find((file) => file.target === `@lib/${iconsItem}.tsx`)
+  if (!icons) problems.push(`${item.name} ships no ${iconsItem}.tsx`)
+  else if (sha256(icons.content) !== presetIconFiles[library]) {
+    problems.push(`${item.name}'s ${iconsItem}.tsx doesn't match the drawings RemixCN publishes`)
+  }
+  for (let notice of presetIconLibraries[library].notices) {
+    let target = `@lib/remixcn/${presetFilePath(notice)}`
+    let file = item.files.find((candidate) => candidate.target === target)
+    let problem = file ? sha256Problem(notice, file.content) : `${item.name} ships no ${presetFilePath(notice)}`
+    if (problem) problems.push(problem)
+  }
+  if (problems.length > 0) {
+    throw new CliError(
+      'REGISTRY',
+      `The preset's ${library} icons can't be installed, so nothing was written:`,
+      problems,
+    )
+  }
+}
+
+/**
+ * The URL of a preset file the @remixcn registry serves: beside its
+ * {name}.json payloads, where the build writes presets/, with the template's
+ * query string, so a mirror such as .../r/{name}.json?version=1 serves it too.
+ */
+function presetFileUrl(registries: Record<string, string>, path: string): string {
+  let template = registries[defaultNamespace] ?? ''
+  let marker = 'remixcn-preset-file'
+  let payload = URL.canParse(template.replaceAll('{name}', marker))
+    ? new URL(template.replaceAll('{name}', marker))
+    : undefined
+  if (!payload || template.split('{name}').length !== 2 || !payload.pathname.endsWith(`/${marker}.json`)) {
+    throw new CliError(
+      'PROJECT',
+      `registries.${defaultNamespace} in components.json must name its payloads as {name}.json at the end of the URL's path, so remixcn finds the preset's fonts beside the items.`,
+      [`registries.${defaultNamespace} is ${JSON.stringify(template)}`],
+    )
+  }
+  let url = new URL(path, payload)
+  url.search = payload.search
+  return url.href
+}
+
+export interface PresetFilesOptions {
+  /** The app's lib directory. */
+  lib: string
+  /** The app's registries, with {style} filled in. */
+  registries: Record<string, string>
+  fetchBytes?: FetchBytes
+}
+
+/**
+ * The font files, their licenses and fonts.css a preset with fonts installs
+ * under the lib directory's remixcn/presets/, downloaded beside the @remixcn
+ * registry's JSON and checked before anything is written. A preset without
+ * fonts installs none, and an app keeps the files of fonts it used before.
+ */
+export async function presetFileChanges(preset: StoredPreset, options: PresetFilesOptions): Promise<Change[]> {
+  if (!preset.parts.includes('font')) return []
+  let { fetchBytes } = options
+  if (!fetchBytes) throw new Error('A preset with fonts needs fetchBytes to download them')
+
+  let problems: string[] = []
+  let changes: Change[] = []
+  for (let path of presetFontFiles(preset.config)) {
+    let url = presetFileUrl(options.registries, presetFilePath(path))
+    let bytes: Uint8Array
+    try {
+      bytes = await fetchBytes(url)
+    } catch (error) {
+      if (!(error instanceof CliError) || error.code !== 'REGISTRY') throw error
+      problems.push(error.message)
+      continue
+    }
+    let problem = checkPresetFile(path, bytes)
+    if (problem) problems.push(`${problem}: ${url}`)
+    else changes.push({ path: join(options.lib, 'remixcn', presetFilePath(path)), content: bytes })
+  }
+  if (problems.length > 0) {
+    throw new CliError('REGISTRY', "The preset's fonts can't be installed, so nothing was written:", problems)
+  }
+
+  return [...changes, { path: join(options.lib, fontStyleSheetPath), content: fontStyleSheet(preset.config) }]
 }

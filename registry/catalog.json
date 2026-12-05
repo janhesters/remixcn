@@ -1727,6 +1727,76 @@
       "note": "Replaces shadcn's icon placeholder, which loads an icon library, with small original inline SVG icons and the Icon wrapper for your own."
     },
     {
+      "name": "icons-lucide",
+      "title": "Icons (Lucide)",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/app/(app)/(create)/components/icon-placeholder.tsx",
+      "dependsOn": [],
+      "upstreamImports": [
+        "lucide-react",
+        "react"
+      ],
+      "target": "registry/lib/icons-lucide.tsx",
+      "note": "Icons with the same exports and Icon wrapper, drawn from Lucide for a preset that names it. A preset install puts it where icons.tsx goes (C-3684), with the library's license texts."
+    },
+    {
+      "name": "icons-tabler",
+      "title": "Icons (Tabler Icons)",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/app/(app)/(create)/components/icon-placeholder.tsx",
+      "dependsOn": [],
+      "upstreamImports": [
+        "@tabler/icons-react",
+        "react"
+      ],
+      "target": "registry/lib/icons-tabler.tsx",
+      "note": "Icons with the same exports and Icon wrapper, drawn from Tabler Icons for a preset that names it. A preset install puts it where icons.tsx goes (C-3684), with the library's license texts."
+    },
+    {
+      "name": "icons-hugeicons",
+      "title": "Icons (HugeIcons)",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/app/(app)/(create)/components/icon-placeholder.tsx",
+      "dependsOn": [],
+      "upstreamImports": [
+        "@hugeicons/react",
+        "react"
+      ],
+      "target": "registry/lib/icons-hugeicons.tsx",
+      "note": "Icons with the same exports and Icon wrapper, drawn from HugeIcons for a preset that names it. A preset install puts it where icons.tsx goes (C-3684), with the library's license texts."
+    },
+    {
+      "name": "icons-phosphor",
+      "title": "Icons (Phosphor Icons)",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/app/(app)/(create)/components/icon-placeholder.tsx",
+      "dependsOn": [],
+      "upstreamImports": [
+        "@phosphor-icons/react",
+        "react"
+      ],
+      "target": "registry/lib/icons-phosphor.tsx",
+      "note": "Icons with the same exports and Icon wrapper, drawn from Phosphor Icons for a preset that names it. A preset install puts it where icons.tsx goes (C-3684), with the library's license texts."
+    },
+    {
+      "name": "icons-remixicon",
+      "title": "Icons (Remix Icon)",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/app/(app)/(create)/components/icon-placeholder.tsx",
+      "dependsOn": [],
+      "upstreamImports": [
+        "@remixicon/react",
+        "react"
+      ],
+      "target": "registry/lib/icons-remixicon.tsx",
+      "note": "Icons with the same exports and Icon wrapper, drawn from Remix Icon for a preset that names it. A preset install puts it where icons.tsx goes (C-3684), with the library's license texts."
+    },
+    {
       "name": "aria",
       "title": "ARIA states",
       "kind": "helper",

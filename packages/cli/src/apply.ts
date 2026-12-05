@@ -1,35 +1,30 @@
 // remixcn apply: brings an app remixcn set up to a preset, as one change that
-// a failure undoes. The whole preset also moves the app's components to the
-// preset's style family; --only theme or font changes just those settings
-// and keeps the components as they are.
+// a failure undoes. Every style installs the same components, so the whole
+// preset changes the app's settings, preset.css and fonts, and puts the
+// preset's icon library where icons.tsx goes; --only theme or font changes
+// just those settings and keeps the app's icons as they are.
 import { existsSync, readFileSync } from 'node:fs'
-import { join, relative, resolve, sep } from 'node:path'
+import { join, relative, sep } from 'node:path'
 
 import { commit, readSetUpProject } from './add.ts'
 import type { Change, Context, FileResult, WriteOptions } from './add.ts'
-import { CliError } from './errors.ts'
 import { placeFiles } from './install.ts'
 import {
+  checkPresetIcons,
   mergePreset,
   presetField,
   presetFile,
+  presetFileChanges,
+  presetIconLibrary,
+  presetReplacements,
   presetStyleSheetFile,
   readPresetInput,
   storedPreset,
-  styledRegistries,
 } from './preset-install.ts'
 import type { StoredPreset } from './preset-install.ts'
 import type { PresetPart } from './preset-theme.ts'
-import {
-  defaultNamespace,
-  defaultRegistryUrl,
-  isInside,
-  readComponentsConfig,
-  registriesOf,
-  remixVersion,
-} from './project.ts'
-import type { Directories } from './project.ts'
-import { isSafeTarget, itemName } from './registry.ts'
+import { defaultNamespace, readComponentsConfig, registriesOf, remixVersion } from './project.ts'
+import { iconsItem } from './registry.ts'
 import { resolveItems } from './resolve.ts'
 
 export interface ApplyOptions extends WriteOptions {
@@ -44,52 +39,14 @@ export interface ApplyResult {
   preset: { code: string; parts: PresetPart[] }
   /** The preset's stylesheet, relative to the app. */
   stylesheet: string
-  /** The items installed again from the preset's style family. */
+  /** The items installed again for the preset's icon library. */
   items: string[]
   files: FileResult[]
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-/** Whether the app's components come from another family than the one `next` names. */
-function switchesFamily(kept: StoredPreset | undefined, next: StoredPreset) {
-  if (!next.parts.includes('style')) return false
-  if (!kept?.parts.includes('style')) return true
-  return kept.config.style !== next.config.style || kept.config.iconLibrary !== next.config.iconLibrary
-}
-
-/**
- * The @remixcn items the app holds: each one of the family's index with a
- * file at the place its target installs to. Items placed elsewhere with
- * --path, and items of other registries, stay as they are.
- */
-async function installedItems(
-  registries: Record<string, string>,
-  directories: Directories,
-  context: Context,
-): Promise<string[]> {
-  let location = registries[defaultNamespace].replaceAll('{name}', 'registry')
-  let index = await context.fetchJson(location)
-  if (!isRecord(index) || !Array.isArray(index.items))
-    throw new CliError('REGISTRY', `${location} is not a registry index`)
-
-  return index.items.flatMap((item: unknown) => {
-    if (!isRecord(item) || typeof item.name !== 'string' || !itemName.test(item.name) || !Array.isArray(item.files))
-      return []
-    let installed = item.files.some((file: unknown) => {
-      if (!isRecord(file) || typeof file.target !== 'string' || !isSafeTarget(file.target)) return false
-      let [, alias, rest] = /^@(ui|lib|components)\/(.+)$/.exec(file.target) as unknown as [
-        string,
-        keyof Directories,
-        string,
-      ]
-      let path = resolve(directories[alias], rest)
-      return isInside(directories[alias], path) && existsSync(path)
-    })
-    return installed ? [item.name] : []
-  })
+/** Whether the app's icons come from another library than the one `next` names. */
+function switchesIcons(kept: StoredPreset | undefined, next: StoredPreset) {
+  return presetIconLibrary(next) !== undefined && presetIconLibrary(kept) !== presetIconLibrary(next)
 }
 
 function readText(path: string) {
@@ -105,8 +62,10 @@ export async function apply(options: ApplyOptions, context: Context): Promise<Ap
   let kept = storedPreset(config)
   let next = mergePreset(kept, chosen.config, options.only)
   let nextConfig = { ...config, preset: presetField(next) }
-  if (next.parts.includes('style')) nextConfig.registries = styledRegistries(config.registries, defaultRegistryUrl)
-  let registries = registriesOf(nextConfig)
+  // The registries follow the preset the app takes now, so a {style} URL fills in the incoming style.
+  let registries = () => registriesOf(nextConfig)
+  // Fonts change only when the command takes them; Theme only keeps the app's font files as they are.
+  let takesFonts = options.only === undefined || options.only.includes('font')
 
   // preset.css is remixcn's to replace while it holds what remixcn wrote for the kept preset; an edited one is a conflict.
   let stylesheet = join(directories.lib, presetFile)
@@ -121,19 +80,28 @@ export async function apply(options: ApplyOptions, context: Context): Promise<Ap
       merge: true,
     },
     { path: stylesheet, content, merge: !!written },
+    ...(takesFonts
+      ? await presetFileChanges(next, {
+          lib: directories.lib,
+          registries: registries(),
+          fetchBytes: context.fetchBytes,
+        })
+      : []),
   ]
 
+  // The app's icons move to the preset's library only where it has RemixCN's icons.tsx.
   let items: string[] = []
-  if (switchesFamily(kept, next)) {
-    let installed = await installedItems(registries, directories, context)
-    if (installed.length > 0) {
-      let resolved = await resolveItems(
-        installed.map((name) => `${defaultNamespace}/${name}`),
-        { registries, cwd: context.cwd, fetchJson: context.fetchJson, remix: remixVersion(project) },
-      )
-      items = resolved.items.map((item) => item.name)
-      changes.push(...placeFiles(resolved.items, { root: project.root, directories, requested: resolved.requested }))
-    }
+  if (switchesIcons(kept, next) && existsSync(join(directories.lib, `${iconsItem}.tsx`))) {
+    let resolved = await resolveItems([`${defaultNamespace}/${iconsItem}`], {
+      registries: registries(),
+      cwd: context.cwd,
+      fetchJson: context.fetchJson,
+      remix: remixVersion(project),
+      replace: presetReplacements(next),
+    })
+    checkPresetIcons(resolved.items, next)
+    items = resolved.items.map((item) => item.name)
+    changes.push(...placeFiles(resolved.items, { root: project.root, directories, requested: resolved.requested }))
   }
 
   return {

@@ -320,6 +320,52 @@ describe('checkRegistry', () => {
     })
   }
 
+  it('lets an icon library’s item install where icons.tsx goes, with its own license texts', () => {
+    let library = (source: RegistrySource, name: string, path: string) => {
+      source.catalog.helpers.push(catalogItem(name, name, 'helper', path))
+      source.files.set(path, 'export function Icon() {}\n')
+      source.registry.items.push({
+        name,
+        type: 'registry:lib',
+        title: name,
+        description: 'Icons.',
+        registryDependencies: ['@remixcn/licenses'],
+        files: [{ path, type: 'registry:lib', target: '@lib/icons.tsx' }],
+      })
+    }
+    let addIcons = (source: RegistrySource) => {
+      library(source, 'icons', 'registry/lib/icons.tsx')
+      library(source, 'icons-tabler', 'registry/lib/icons-tabler.tsx')
+      source.files.set('registry/presets/icons/tabler/LICENSE', 'MIT License\n')
+      item(source, 'icons-tabler').files?.push({
+        path: 'registry/presets/icons/tabler/LICENSE',
+        type: 'registry:file',
+        target: '@lib/remixcn/presets/icons/tabler/LICENSE',
+      })
+    }
+
+    assert.deepEqual(problemsAfter(addIcons), [])
+
+    let problems = problemsAfter((source) => {
+      addIcons(source)
+      library(source, 'other', 'registry/lib/other.tsx')
+      item(source, 'cx').files?.push({
+        path: 'registry/presets/icons/tabler/LICENSE',
+        type: 'registry:file',
+        target: '@lib/remixcn/presets/icons/tabler/LICENSE',
+      })
+    })
+    assert.ok(problems.includes('other: registry/lib/other.tsx installs to @lib/other.tsx'), problems.join('\n'))
+    assert.ok(
+      problems.includes('cx: ships registry/presets/icons/tabler/LICENSE, which only @remixcn/icons-tabler ships'),
+      problems.join('\n'),
+    )
+    assert.ok(
+      problems.some((problem) => problem.startsWith('@lib/remixcn/presets/icons/tabler/LICENSE: both')),
+      problems.join('\n'),
+    )
+  })
+
   it('ships the license texts only in the licenses item', () => {
     let problems = problemsAfter((source) => {
       item(source, 'cx').files?.push({ path: 'LICENSE', type: 'registry:file', target: '@lib/remixcn/LICENSE' })

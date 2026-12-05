@@ -1,9 +1,11 @@
 // Installs the whole workspace registry with the packed remixcn executable
 // into clean Remix 3.3.0 consumer apps: each item alone, with only its
-// dependency closure, and every item together in one app. Each app must
+// dependency closure, and every item together in one app, where icons.tsx is
+// RemixCN's own and each icon library's item installs only alone, since it
+// replaces that file. Each app must
 // type-check with the consumer fixture's settings, import every installed
 // module on the server, and compile it through Remix's asset server (#38).
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,6 +15,7 @@ import { createAssetServer } from 'remix/assets'
 import { after, before, describe, it } from 'remix/test'
 
 import { installedFiles } from '../apps/docs/app/reference.ts'
+import { isIconVariant } from '../packages/cli/src/registry.ts'
 import { tsc } from '../scripts/typescript.ts'
 import { inPool, installInto, packCli, runNode } from './packed-cli.ts'
 import { serveRegistry } from './static-server.ts'
@@ -23,6 +26,8 @@ const fixture = JSON.parse(readFileSync(join(root, 'test/fixtures/consumer-app/p
 const names: string[] = JSON.parse(readFileSync(join(root, 'registry.json'), 'utf8')).items.map(
   (item: { name: string }) => item.name,
 )
+/** The items one app takes together: every item but the icon libraries', which each replace icons.tsx. */
+const together = names.filter((name) => !isIconVariant(name))
 
 /** Imports each file given and prints the names of its runtime exports, as JSON keyed by the file. */
 const listExports = `let exports = {}
@@ -33,12 +38,12 @@ process.stdout.write(JSON.stringify(exports))
 function listInstalled(app: string): string[] {
   return readdirSync(join(app, installed), { recursive: true, encoding: 'utf8' })
     .map((file) => `${installed}/${file.replaceAll('\\', '/')}`)
-    .filter((file) => /\.[a-z]+$/.test(file) || file.endsWith('LICENSE'))
+    .filter((file) => statSync(join(app, file)).isFile())
     .sort()
 }
 
 /** The installed path of each registry file, such as `app/ui/public/lib/theme.css` for `registry/lib/theme.css`. */
-const installPaths = new Map(installedFiles(names).map((file) => [file.installsTo, file]))
+const installPaths = new Map(installedFiles(together).map((file) => [file.installsTo, file]))
 
 /** Type-checks `app` with its own tsconfig.json, the consumer fixture's settings, and returns tsc's errors. */
 async function typeErrors(app: string): Promise<string> {
@@ -67,7 +72,7 @@ describe('the full catalog in clean consumer apps', () => {
         installInto(bin, join(scratch, `alone-${name}`), registry.url, [name]),
       )
       alone = new Map(names.map((name, index) => [name, apps[index]!]))
-      combined = await installInto(bin, join(scratch, 'combined'), registry.url, names)
+      combined = await installInto(bin, join(scratch, 'combined'), registry.url, together)
       writeFileSync(join(scratch, 'list-exports.mjs'), listExports)
     },
     { timeout: 240_000 },
@@ -97,6 +102,8 @@ describe('the full catalog in clean consumer apps', () => {
 
     for (let [name, app] of alone) {
       for (let file of listInstalled(app)) {
+        // An icon library's item draws icons.tsx its own way, beside its license texts.
+        if (isIconVariant(name) && (file === `${installed}/lib/icons.tsx` || !installPaths.has(file))) continue
         assert.equal(
           readFileSync(join(app, file), 'utf8'),
           readFileSync(join(combined, file), 'utf8'),
