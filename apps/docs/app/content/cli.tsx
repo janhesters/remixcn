@@ -2,13 +2,14 @@ import type { RemixNode } from 'remix/component'
 
 import { exitCodes } from '../../../../packages/cli/src/errors.ts'
 import { presetCommands } from '../../../../packages/cli/src/preset-theme.ts'
-import { remixcnCommands } from '../install.ts'
+import { remixcnCommands, shadcnCommands, shadcnDiscoveryCommands } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { CommandTabs } from '../public/install-tabs.tsx'
 import { cliCommands, cliUsage, exitCodeTable, networkLimits } from '../tools.ts'
-import { A, Code, H3, Label, List, P, ReferenceTable, Rule, Section, Snippet } from '../ui.tsx'
+import { A, Code, H3, Label, List, NeedsRelease, P, ReferenceTable, Rule, Section, Snippet } from '../ui.tsx'
 
 const sections = {
+  shadcn: { id: 'shadcn', title: "Use shadcn's CLI today" },
   start: { id: 'get-started', title: 'Get started' },
   commands: {
     id: 'commands',
@@ -215,7 +216,7 @@ export const page: DocsPage = {
   path: 'docs/cli/',
   title: 'CLI',
   summary:
-    'remixcn sets up a Remix 3 app and copies components into it, with everything they depend on. Every command, option and error.',
+    "remixcn sets up a Remix 3 app and copies components into it, with everything they depend on. It needs its npm release; until then, shadcn's CLI installs the same items. Every command, option and error.",
   seo: { title: 'remixcn CLI: add shadcn components to Remix 3' },
   keywords: [
     'command line',
@@ -230,11 +231,47 @@ export const page: DocsPage = {
     'exit codes',
     'overwrite',
     'dry run',
+    'shadcn',
+    'npm',
   ],
   sections: Object.values(sections),
   Content: () => () => (
     <>
+      <Section {...sections.shadcn}>
+        <P>
+          The <Code>remixcn</Code> package isn't on npm yet. shadcn's published CLI reads the same registry, so it adds,
+          finds and shows RemixCN items today. It runs with <Code>npx</Code>, so you install nothing. It needs a Remix 3
+          app on Node 24.3 or later, set up once as <A to="docs/installation/#shadcn">Installation</A> shows: shadcn's{' '}
+          <Code>components.json</Code> with <Code>@remixcn</Code> under <Code>registries</Code>, the{' '}
+          <Code>#remixcn/</Code> import aliases in <Code>package.json</Code>, and <Code>tsconfig.json</Code> without{' '}
+          <Code>rewriteRelativeImportExtensions</Code>.
+        </P>
+        <P>
+          Add an item by its name, or by its URL, which needs no <Code>registries</Code> entry:
+        </P>
+        <Snippet
+          title="Terminal"
+          code={[shadcnCommands.namespaced, shadcnCommands.url].join('\n')}
+          label="the shadcn add commands"
+        />
+        <P>Find items by their names and descriptions, and read one as the registry serves it, before you add it:</P>
+        <Snippet
+          title="Terminal"
+          code={[shadcnDiscoveryCommands.search, shadcnDiscoveryCommands.view].join('\n')}
+          label="the shadcn search and view commands"
+        />
+        <P>
+          Then <A to="docs/installation/#theme">link the theme and render Button</A>. shadcn's CLI keeps the{' '}
+          <Code>#remixcn/</Code> imports, which <Code>remixcn add</Code> rewrites to relative paths, and leaves out each
+          file's license header, which <Code>remixcn add</Code> keeps. The rest of this page documents{' '}
+          <Code>remixcn</Code>.
+        </P>
+      </Section>
       <Section {...sections.start}>
+        <NeedsRelease>
+          Until then, use <A to="docs/cli/#shadcn">shadcn's CLI</A>, or run remixcn from a clone of its repository, as
+          the <A to="docs/registry/examples/#build">Registry examples</A> do.
+        </NeedsRelease>
         <P>
           <Code>remixcn</Code> needs Node 24.3 or later and runs with your package manager's runner, such as{' '}
           <Code>npx</Code>. It installs no npm package into your app: the components need only <Code>remix</Code>, which
@@ -252,6 +289,9 @@ export const page: DocsPage = {
         </P>
       </Section>
       <Section {...sections.commands}>
+        <NeedsRelease>
+          Each command below runs once it's published. Until then, use <A to="docs/cli/#shadcn">shadcn's CLI</A>.
+        </NeedsRelease>
         <P>
           This is what <Code>remixcn --help</Code> prints. <Code>remixcn help &lt;command&gt;</Code> prints each
           command's options, as below.
@@ -263,6 +303,9 @@ export const page: DocsPage = {
             <>
               <Rule />
               <H3 id={`command-${name}`}>{name}</H3>
+              <NeedsRelease>
+                Until then, use <A to="docs/cli/#shadcn">shadcn's CLI</A>.
+              </NeedsRelease>
               <P>{guide.use}</P>
               <CommandTabs
                 id={`command-${name}-tabs`}
@@ -340,6 +383,10 @@ export const page: DocsPage = {
             only with <Code>--overwrite</Code>.
           </li>
         </List>
+        <NeedsRelease>
+          These commands run once it's published. shadcn's CLI has <Code>--dry-run</Code> and <Code>--overwrite</Code>{' '}
+          too.
+        </NeedsRelease>
         <Snippet title="Terminal" code={overwriteCommands.join('\n')} label="preview and overwrite" />
       </Section>
       <Section {...sections.network}>
@@ -372,6 +419,9 @@ export const page: DocsPage = {
         <Snippet title="remixcn add button --yes --json" code={conflict} label="a JSON error" language="json" />
       </Section>
       <Section {...sections.troubleshooting}>
+        <NeedsRelease>
+          These are <Code>remixcn</Code>'s messages. Until then, use <A to="docs/cli/#shadcn">shadcn's CLI</A>.
+        </NeedsRelease>
         <ReferenceTable
           label="Common errors"
           columns={['Code', 'remixcn says', 'What to do']}

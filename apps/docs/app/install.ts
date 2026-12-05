@@ -47,6 +47,12 @@ export const shadcnCommands = {
   url: `npx shadcn@latest add ${itemUrl('button')}`,
 }
 
+/** The shadcn commands that find and read RemixCN items in an app whose components.json maps @remixcn. */
+export const shadcnDiscoveryCommands = {
+  search: 'npx shadcn@latest search @remixcn --query dialog',
+  view: 'npx shadcn@latest view @remixcn/button',
+}
+
 /** The tsconfig.json option a `remix new` app sets, which reports the #remixcn/ imports shadcn's CLI keeps. */
 export const rewriteOption = 'rewriteRelativeImportExtensions'
 

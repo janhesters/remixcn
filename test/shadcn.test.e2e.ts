@@ -37,6 +37,7 @@ import {
   rewriteOption,
   shadcnCommands,
   shadcnComponentsJson,
+  shadcnDiscoveryCommands,
   themePath,
 } from '../apps/docs/app/install.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
@@ -314,6 +315,23 @@ router.get('/${name}', (context) => context.render(<${component} />))
       },
     )
   }
+
+  it("finds Dialog and reads Button with the CLI guide's search and view commands, writing nothing", async () => {
+    let app = createApp('discovery', 'namespaced')
+    let run = async (command: string) => {
+      let [npx, cli, ...args] = command.split(' ')
+      assert.deepEqual([npx, cli], ['npx', 'shadcn@latest'])
+      let result = await runNode([shadcn, ...args], app)
+      assert.equal(result.status, 0, result.output)
+      return result.output
+    }
+
+    assert.ok((await run(shadcnDiscoveryCommands.search)).includes('@remixcn/dialog'))
+    let viewed = await run(shadcnDiscoveryCommands.view)
+    assert.ok(viewed.includes('"name": "button"'), viewed)
+    assert.ok(viewed.includes(`${origin}r/theme.json`), viewed)
+    assert.equal(existsSync(join(app, 'app/ui')), false, 'search and view wrote files')
+  })
 
   for (let form of ['namespaced', 'url'] as const) {
     it(

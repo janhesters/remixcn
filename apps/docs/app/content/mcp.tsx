@@ -10,12 +10,19 @@ import {
   shadcnMcpClients,
   toolCall,
 } from '../tools.ts'
-import { A, Callout, Code, H3, List, P, ReferenceTable, Section, Snippet } from '../ui.tsx'
+import { A, Callout, Code, H3, List, NeedsRelease, P, ReferenceTable, Section, Snippet } from '../ui.tsx'
 
 const sections = {
-  setup: { id: 'set-up-a-client', title: 'Set up a client' },
+  setup: {
+    id: 'set-up-a-client',
+    title: 'Set up a client',
+    subsections: [
+      { id: 'app-root', title: 'Map @remixcn in the app' },
+      { id: 'with-shadcn', title: "Add shadcn's server" },
+    ],
+  },
   walkthrough: { id: 'add-a-component', title: 'Add a component with an assistant' },
-  shadcn: { id: 'with-shadcn', title: "With shadcn's MCP server" },
+  remixcn: { id: 'remixcn-mcp', title: "RemixCN's own server" },
   tools: { id: 'tools', title: 'Tools' },
   protocol: { id: 'protocol', title: 'Protocol' },
   limits: { id: 'limits', title: 'Limits' },
@@ -26,7 +33,7 @@ export const page: DocsPage = {
   path: 'docs/mcp/',
   title: 'MCP server',
   summary:
-    "remixcn mcp lets an AI client find RemixCN components, read their source and get the command that installs them, with seven read-only tools. shadcn's MCP server finds them too.",
+    "shadcn's published MCP server lets an AI client find RemixCN components, read their source and get the command that installs them. remixcn mcp serves the same seven read-only tools once RemixCN is on npm.",
   seo: { title: 'RemixCN MCP server for AI clients' },
   keywords: [
     'mcp',
@@ -36,6 +43,7 @@ export const page: DocsPage = {
     'codex',
     'vs code',
     'model context protocol',
+    'shadcn',
     ...mcpTools.map((tool) => tool.name),
   ],
   sections: Object.values(sections),
@@ -43,46 +51,69 @@ export const page: DocsPage = {
     <>
       <Section {...sections.setup}>
         <P>
-          Add the server to your AI client in the app's root. It reads the registries in the app's{' '}
-          <Code>components.json</Code>, and <Code>@remixcn</Code>. <Code>remixcn help mcp</Code> prints these configs;
-          remixcn changes no client config itself.
+          shadcn's published MCP server finds RemixCN items today. It reads the <Code>registries</Code> of the app's{' '}
+          <Code>components.json</Code>, so it lists, searches and shows <Code>@remixcn</Code> items, and returns the
+          shadcn command that adds one. RemixCN's own server, <Code>remixcn mcp</Code>, needs its npm release; it's{' '}
+          <A to="docs/mcp/#remixcn-mcp">described below</A>.
         </P>
-        {mcpClients.map(({ client, file, language, config }) => (
-          <Snippet title={`${client}: ${file}`} code={config} label={`the ${client} config`} language={language} />
+        <H3 id="app-root">Map @remixcn in the app</H3>
+        <P>
+          The server runs in the app's root and reads its <Code>components.json</Code>. Use the one{' '}
+          <A to="docs/installation/#shadcn">Installation</A> sets up for shadcn's CLI, whose <Code>registries</Code>{' '}
+          maps <Code>@remixcn</Code> to <Code>{registryUrl}</Code>, the registry RemixCN publishes:
+        </P>
+        <Snippet
+          title="components.json"
+          code={json(shadcnComponentsJson)}
+          label="components.json for shadcn's server"
+        />
+        <P>
+          Finding items needs only that file. To install what the server finds, also map the <Code>#remixcn/</Code>{' '}
+          aliases in <Code>package.json</Code>, which the installed files import each other through, and delete{' '}
+          <Code>{`"${rewriteOption}": true`}</Code> from <Code>tsconfig.json</Code>, as{' '}
+          <A to="docs/installation/#shadcn">Installation</A> shows:
+        </P>
+        <Snippet
+          title="package.json"
+          code={json({ imports: packageImports })}
+          label="the import aliases for shadcn's server"
+        />
+        <H3 id="with-shadcn">Add shadcn's server</H3>
+        <P>
+          Add the server to your AI client in the app's root, as shadcn's MCP guide does. It runs with <Code>npx</Code>,
+          so you install nothing:
+        </P>
+        {shadcnMcpClients.map(({ client, file, language, config }) => (
+          <Snippet
+            title={`${client}: ${file}`}
+            code={config}
+            label={`the ${client} config for shadcn's server`}
+            language={language}
+          />
         ))}
-        <P>
-          A client that starts the server outside the app passes the app's directory:{' '}
-          <Code>"args": ["-y", "remixcn", "mcp", "--cwd", "/path/to/app"]</Code>.
-        </P>
-        <P>
-          The server needs the <Code>components.json</Code> and import aliases that <Code>npx remixcn init</Code>{' '}
-          writes, as the <A to="docs/installation/#cli">Installation guide</A> shows. To use shadcn's MCP server and CLI
-          instead, set the app up <A to="docs/mcp/#with-shadcn">as shadcn's</A>.
-        </P>
       </Section>
       <Section {...sections.walkthrough}>
         <P>
           The tools only read: they find an item, show its files and return the command that adds it. The command is
-          where they hand off. Your client runs it in the app's root, usually after asking you, and the installer copies
+          where they hand off. Your client runs it in the app's root, usually after asking you, and shadcn's CLI copies
           the files. This is how an assistant adds Dialog:
         </P>
         <List ordered>
           <li>
-            <strong>Set the app up once,</strong> with <Code>npx remixcn init</Code> for <Code>remixcn mcp</Code>, or
-            with shadcn's settings below for shadcn's server.
+            <strong>Set the app up once,</strong> as above.
           </li>
           <li>
             <strong>Find it.</strong> The client calls <Code>{mcpWalkthrough.search.name}</Code>, which lists{' '}
-            <Code>dialog</Code> with what it does. <Code>{mcpWalkthrough.view.name}</Code> shows its files and source.
+            <Code>dialog</Code> with what it does and its add command. <Code>{mcpWalkthrough.view.name}</Code> shows its
+            files.
           </li>
           <li>
             <strong>Get the command.</strong> <Code>{mcpWalkthrough.add.name}</Code> returns{' '}
-            <Code>{mcpWalkthrough.commands.remixcn}</Code> from <Code>remixcn mcp</Code>, or{' '}
-            <Code>{mcpWalkthrough.commands.shadcn}</Code> from shadcn's server.
+            <Code>{mcpWalkthrough.commands.shadcn}</Code>.
           </li>
           <li>
-            <strong>Run it in the app.</strong> The installer checks every file first, then copies Dialog with the
-            theme, the license texts and every file it imports. Nothing is written before this step.
+            <strong>Run it in the app.</strong> shadcn's CLI copies Dialog with the theme, the license texts and every
+            file it imports. Nothing is written before this step.
           </li>
           <li>
             <strong>Render it.</strong> Import Dialog in your own code, as the{' '}
@@ -102,46 +133,36 @@ export const page: DocsPage = {
           label="the add command call"
           language="json"
         />
-        <Snippet title="Terminal" code={mcpWalkthrough.commands.remixcn} label="the command remixcn mcp returns" />
-      </Section>
-      <Section {...sections.shadcn}>
+        <Snippet title="Terminal" code={mcpWalkthrough.commands.shadcn} label="the command shadcn's server returns" />
         <P>
-          shadcn's MCP server reads the <Code>registries</Code> map of the app's <Code>components.json</Code>, so it
-          lists, searches and shows <Code>@remixcn</Code> items too. Its add command runs shadcn's CLI, which installs
-          RemixCN items into an app set up as the <A to="docs/installation/#shadcn">Installation guide</A> shows. Add
-          the server as shadcn's registry guide does:
+          Its URL, <Code>npx shadcn@latest add {itemUrl('dialog')}</Code>, adds Dialog too, without a{' '}
+          <Code>registries</Code> entry.
         </P>
-        {shadcnMcpClients.map(({ client, file, language, config }) => (
-          <Snippet
-            title={`${client}: ${file}`}
-            code={config}
-            label={`the ${client} config for shadcn's server`}
-            language={language}
-          />
+      </Section>
+      <Section {...sections.remixcn}>
+        <NeedsRelease>
+          Until then, use <A to="docs/mcp/#with-shadcn">shadcn's server</A>. These configs and the sections below
+          describe <Code>remixcn mcp</Code>.
+        </NeedsRelease>
+        <P>
+          <Code>remixcn mcp</Code> serves the same seven tools, with shadcn's names and arguments, and its add tool
+          returns <Code>{mcpWalkthrough.commands.remixcn}</Code>. It reads the registries in the app's{' '}
+          <Code>components.json</Code>, and <Code>@remixcn</Code>. <Code>remixcn help mcp</Code> prints these configs;
+          remixcn changes no client config itself.
+        </P>
+        {mcpClients.map(({ client, file, language, config }) => (
+          <Snippet title={`${client}: ${file}`} code={config} label={`the ${client} config`} language={language} />
         ))}
         <P>
-          Then give the app shadcn's settings. <Code>components.json</Code> maps <Code>@remixcn</Code> to{' '}
-          <Code>{registryUrl}</Code>, the registry RemixCN publishes, and the aliases say where files land:
+          A client that starts the server outside the app passes the app's directory:{' '}
+          <Code>"args": ["-y", "remixcn", "mcp", "--cwd", "/path/to/app"]</Code>.
         </P>
-        <Snippet
-          title="components.json"
-          code={json(shadcnComponentsJson)}
-          label="components.json for shadcn's server"
-        />
         <P>
-          The installed files import each other through the <Code>#remixcn/</Code> aliases, which{' '}
-          <Code>package.json</Code> maps into directories the asset server serves:
+          The server needs the <Code>components.json</Code> and import aliases that <Code>npx remixcn init</Code>{' '}
+          writes, as the <A to="docs/installation/#cli">Installation guide</A> shows. The command its add tool returns
+          runs <Code>remixcn add</Code>:
         </P>
-        <Snippet
-          title="package.json"
-          code={json({ imports: packageImports })}
-          label="the import aliases for shadcn's server"
-        />
-        <P>
-          Delete <Code>{`"${rewriteOption}": true`}</Code> from <Code>tsconfig.json</Code>, or TypeScript reports error
-          TS2877 for those imports. With that, <Code>{mcpWalkthrough.commands.shadcn}</Code> adds Dialog, and so does
-          its URL, <Code>npx shadcn@latest add {itemUrl('dialog')}</Code>, which needs no <Code>registries</Code> entry.
-        </P>
+        <Snippet title="Terminal" code={mcpWalkthrough.commands.remixcn} label="the command remixcn mcp returns" />
         <Callout label="One setup per app">
           Use shadcn's <Code>components.json</Code> with shadcn's server and CLI, or the one <Code>remixcn init</Code>{' '}
           writes with <Code>remixcn mcp</Code> and <Code>remixcn add</Code>. shadcn's CLI refuses the{' '}
@@ -152,8 +173,9 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.tools}>
         <P>
-          The tools have the names, arguments, pagination and type filters of shadcn's MCP server. An item is a name,{' '}
-          <Code>@namespace/name</Code> or an item URL; a registry is a namespace or a <Code>registry.json</Code> URL.
+          These are <Code>remixcn mcp</Code>'s tools. They have the names, arguments, pagination and type filters of
+          shadcn's MCP server, so the calls above work with either. An item is a name, <Code>@namespace/name</Code> or
+          an item URL; a registry is a namespace or a <Code>registry.json</Code> URL.
         </P>
         {mcpTools.map((tool) => (
           <>
@@ -179,11 +201,17 @@ export const page: DocsPage = {
         ))}
       </Section>
       <Section {...sections.protocol}>
+        <NeedsRelease>
+          These sessions talk to <Code>remixcn mcp</Code>.
+        </NeedsRelease>
         <P>
           The server speaks newline-delimited JSON-RPC 2.0 on stdin and stdout, in two versions of MCP. It offers tools
           only: no resources, prompts, logging or sampling.
         </P>
         <H3 id="protocol-modern">MCP {mcpProtocol.modernVersion}</H3>
+        <NeedsRelease>
+          This session talks to <Code>remixcn mcp</Code>.
+        </NeedsRelease>
         <P>
           Each request names its version and the client's capabilities in <Code>_meta</Code>, so it needs no handshake.{' '}
           <Code>server/discover</Code> describes the server. A request with another version gets error{' '}
@@ -196,6 +224,9 @@ export const page: DocsPage = {
           language="json"
         />
         <H3 id="protocol-legacy">MCP {mcpProtocol.legacyVersion}</H3>
+        <NeedsRelease>
+          This session talks to <Code>remixcn mcp</Code>.
+        </NeedsRelease>
         <P>
           The client starts with <Code>initialize</Code>, and the server answers with {mcpProtocol.legacyVersion},
           whatever version the client asked for. After that, requests need no <Code>_meta</Code>.
