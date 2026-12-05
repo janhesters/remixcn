@@ -41,9 +41,13 @@ export const shadcnComponentsJson = {
   registries: { [defaultNamespace]: defaultRegistryUrl },
 }
 
+/** The shadcn command that adds registry items by their names in the @remixcn registry, such as `npx shadcn@latest add @remixcn/select @remixcn/field`. */
+export const shadcnAddCommand = (names: string[]) =>
+  `npx shadcn@latest add ${names.map((name) => `${defaultNamespace}/${name}`).join(' ')}`
+
 /** The shadcn commands that add Button: by its name in the @remixcn registry, or by its payload URL. */
 export const shadcnCommands = {
-  namespaced: 'npx shadcn@latest add @remixcn/button',
+  namespaced: shadcnAddCommand(['button']),
   url: `npx shadcn@latest add ${itemUrl('button')}`,
 }
 

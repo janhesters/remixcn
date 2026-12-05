@@ -1,7 +1,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { remixcnCommands } from '../apps/docs/app/install.ts'
+import { remixcnCommands, shadcnAddCommand } from '../apps/docs/app/install.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { button, open, useSiteBuild, waitForText } from './site.ts'
@@ -10,6 +10,7 @@ import type { Page } from './site.ts'
 useSiteBuild()
 
 const dialog = href('docs/components/dialog/')
+const select = href('docs/components/select/')
 const installation = href('docs/installation/')
 
 function panel(page: Page, value: 'command' | 'manual') {
@@ -52,6 +53,32 @@ describe('the installation controls', () => {
     await panel(page, 'command').waitFor()
     assert.ok(await panel(page, 'manual').isHidden())
 
+    // shadcn's command is the first to copy, after the link to the setup it needs and before the release note.
+    let command = panel(page, 'command')
+    let shadcn = command.locator('[data-docs-source]').first()
+    assert.equal(
+      await shadcn.locator('[data-slot="code-block-code"]').textContent(),
+      'npx shadcn@latest add @remixcn/button',
+    )
+    assert.equal(
+      await command
+        .getByRole('button', { name: /^Copy / })
+        .first()
+        .getAttribute('aria-label'),
+      'Copy the shadcn install command',
+    )
+    await shadcn.getByRole('button', { name: 'Copy the shadcn install command' }).click()
+    await waitForText(shadcn.getByRole('status'), 'Copied the shadcn install command')
+    let note = command.getByRole('note').filter({ hasText: 'Needs the npm release' })
+    assert.ok(await note.isVisible())
+    assert.ok(
+      await note.evaluate(
+        (node, tabs) => (node.compareDocumentPosition(tabs!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+        await commands(page).elementHandle(),
+      ),
+      "the release note comes before remixcn's commands",
+    )
+
     let expected = remixcnCommands(['add button'])
     for (let command of expected) {
       await selectByKeyboard(page, 'Package manager', command.label)
@@ -63,12 +90,35 @@ describe('the installation controls', () => {
         .click()
       await waitForText(commands(page).getByRole('status'), `Copied the install command for ${command.label}`)
     }
-    assert.deepEqual(
-      await clipboardWrites(page),
-      expected.map((command) => command.code),
-    )
+    assert.deepEqual(await clipboardWrites(page), [
+      'npx shadcn@latest add @remixcn/button',
+      ...expected.map((command) => command.code),
+    ])
     // Each runs the same installer for the same item.
     for (let command of expected) assert.match(command.code, /^(npx|pnpm dlx|yarn dlx|bunx) remixcn add button$/)
+
+    // The setup link opens the shadcn setup the command needs.
+    await command.getByRole('link', { name: 'installation guide' }).click()
+    await page.waitForURL((url) => url.pathname === installation && url.hash === '#shadcn')
+    await page.getByRole('heading', { level: 2, name: 'Add components with the shadcn CLI' }).waitFor()
+    await page.waitForFunction(() => {
+      let top = document.getElementById('shadcn')!.getBoundingClientRect().top
+      return top >= 0 && top < window.innerHeight / 2
+    })
+    assert.deepEqual(problems, [])
+  })
+
+  it("copies Select's shadcn command with Field, which its usage imports too, by keyboard", async (t) => {
+    let { page, problems } = await open(t, select)
+
+    let shadcn = panel(page, 'command').locator('[data-docs-source]').first()
+    let expected = shadcnAddCommand(['select', 'field'])
+    assert.equal(expected, 'npx shadcn@latest add @remixcn/select @remixcn/field')
+    assert.equal(await shadcn.locator('[data-slot="code-block-code"]').textContent(), expected)
+    await shadcn.getByRole('button', { name: 'Copy the shadcn install command' }).focus()
+    await page.keyboard.press('Enter')
+    await waitForText(shadcn.getByRole('status'), 'Copied the shadcn install command')
+    assert.deepEqual(await clipboardWrites(page), [expected])
     assert.deepEqual(problems, [])
   })
 
@@ -175,16 +225,17 @@ describe('the installation controls', () => {
   })
 
   it('read both ways to install without JavaScript, every command and every file', async (t) => {
-    for (let [path, names, command] of [
-      [installation, ['theme'], 'remixcn init'],
-      [button, ['button'], 'remixcn add button'],
-      [dialog, ['dialog'], 'remixcn add dialog'],
+    for (let [path, names, command, shadcn] of [
+      [installation, ['theme'], 'remixcn init', 'npx shadcn@latest add @remixcn/button'],
+      [button, ['button'], 'remixcn add button', 'npx shadcn@latest add @remixcn/button'],
+      [dialog, ['dialog'], 'remixcn add dialog', 'npx shadcn@latest add @remixcn/dialog'],
     ] as const) {
       let { page } = await open(t, path, { javaScript: false })
 
       assert.equal(await page.getByRole('tablist').count(), 0, path)
       assert.ok(await panel(page, 'command').getByRole('heading', { name: 'Command' }).isVisible(), path)
       assert.ok(await panel(page, 'manual').getByRole('heading', { name: 'Manual' }).isVisible(), path)
+      assert.ok(await page.getByText(shadcn, { exact: true }).first().isVisible(), `${path} shadcn`)
       for (let runner of ['npx', 'pnpm dlx', 'yarn dlx', 'bunx']) {
         assert.ok(await commands(page).getByText(`${runner} ${command}`).first().isVisible(), `${path} ${runner}`)
       }
