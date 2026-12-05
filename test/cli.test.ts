@@ -302,6 +302,53 @@ describe('the packed remixcn executable', () => {
       }))
       let icons = Object.keys(presetComponentIcons) as Array<keyof typeof presetComponentIcons>
       let installed = 'app/ui/public'
+      /** The app's asset server serves each face preset.css loads through fonts.css as RemixCN publishes it, beside its license. */
+      async function assertServedFonts(app: string, preset: PresetConfig) {
+        for (let face of presetFaces(preset)) {
+          assert.equal(
+            readFileSync(join(app, installed, 'lib/remixcn', face.notice.slice('registry/'.length)), 'utf8'),
+            readFileSync(join(root, face.notice), 'utf8'),
+            face.notice,
+          )
+        }
+        let assets = createAssetServer({
+          basePath: '/assets',
+          rootDir: app,
+          allowFiles: ['app/**/public/**'],
+          allowPackages: ['remix'],
+          files: { extensions: ['.woff2'] },
+          watch: false,
+        })
+        try {
+          let fetchText = async (path: string) => {
+            let response = await assets.fetch(new Request(`http://localhost${path}`))
+            assert.equal(response?.status, 200, path)
+            return response!.text()
+          }
+          let sheet = await fetchText(`/assets/${installed}/lib/preset.css`)
+          let fontsHref = /@import\s+(?:url\()?["']([^"']+)["']/.exec(sheet)?.[1]
+          assert.ok(fontsHref, sheet.slice(0, 300))
+          let fonts = await fetchText(
+            new URL(fontsHref!, `http://localhost/assets/${installed}/lib/preset.css`).pathname,
+          )
+          let faces = [...fonts.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map((match) => match[1]!)
+          let expected = presetFaces(preset).map((face) => face.file)
+          assert.equal(faces.length, expected.length, fonts)
+          for (let [index, face] of faces.entries()) {
+            let response = await assets.fetch(
+              new Request(new URL(face, `http://localhost${new URL(fontsHref!, 'http://localhost/').pathname}`)),
+            )
+            assert.equal(response?.status, 200, face)
+            assert.deepEqual(
+              new Uint8Array(await response!.arrayBuffer()),
+              new Uint8Array(readFileSync(join(root, expected[index]!))),
+              `${preset.style}: ${face}`,
+            )
+          }
+        } finally {
+          await assets.close()
+        }
+      }
       try {
         let apps = await inPool(presets, 4, async (preset) => {
           let app = createApp(`preset-${preset.style}`, {}, workspace.url)
@@ -383,45 +430,27 @@ describe('the packed remixcn executable', () => {
             }
           }
 
-          // preset.css loads fonts.css, whose faces the asset server serves as RemixCN publishes them.
-          let assets = createAssetServer({
-            basePath: '/assets',
-            rootDir: app,
-            allowFiles: ['app/**/public/**'],
-            allowPackages: ['remix'],
-            files: { extensions: ['.woff2'] },
-            watch: false,
-          })
-          try {
-            let fetchText = async (path: string) => {
-              let response = await assets.fetch(new Request(`http://localhost${path}`))
-              assert.equal(response?.status, 200, path)
-              return response!.text()
-            }
-            let sheet = await fetchText(`/assets/${installed}/lib/preset.css`)
-            let fontsHref = /@import\s+(?:url\()?["']([^"']+)["']/.exec(sheet)?.[1]
-            assert.ok(fontsHref, sheet.slice(0, 300))
-            let fonts = await fetchText(
-              new URL(fontsHref!, `http://localhost/assets/${installed}/lib/preset.css`).pathname,
-            )
-            let faces = [...fonts.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map((match) => match[1]!)
-            let expected = presetFaces(preset).map((face) => face.file)
-            assert.equal(faces.length, expected.length, fonts)
-            for (let [index, face] of faces.entries()) {
-              let response = await assets.fetch(
-                new Request(new URL(face, `http://localhost${new URL(fontsHref!, 'http://localhost/').pathname}`)),
-              )
-              assert.equal(response?.status, 200, face)
-              assert.deepEqual(
-                new Uint8Array(await response!.arrayBuffer()),
-                new Uint8Array(readFileSync(join(root, expected[index]!))),
-                `${preset.style}: ${face}`,
-              )
-            }
-          } finally {
-            await assets.close()
-          }
+          await assertServedFonts(app, preset)
         }
+
+        // An existing app takes another whole preset, then only another preset's fonts, and serves each one's faces.
+        let [first, second, , , fifth] = apps
+        await remixcn(['apply', '--preset', second!.code, '--cwd', first!.app, '--overwrite'])
+        assert.equal(
+          readFileSync(join(first!.app, installed, 'lib/icons.tsx'), 'utf8'),
+          readFileSync(join(root, `registry/lib/icons-${second!.preset.iconLibrary}.tsx`), 'utf8'),
+        )
+        await assertServedFonts(first!.app, second!.preset)
+        await remixcn(['apply', '--preset', fifth!.code, '--only', 'font', '--cwd', first!.app, '--overwrite'])
+        await assertServedFonts(first!.app, {
+          ...second!.preset,
+          font: fifth!.preset.font,
+          fontHeading: fifth!.preset.fontHeading,
+        })
+        assert.equal(
+          readFileSync(join(first!.app, installed, 'lib/icons.tsx'), 'utf8'),
+          readFileSync(join(root, `registry/lib/icons-${second!.preset.iconLibrary}.tsx`), 'utf8'),
+        )
       } finally {
         await workspace.close()
       }

@@ -3,7 +3,9 @@
 // drawn with the library's glyph for its role from preset-icons.ts. A preset
 // install puts the library's file where icons.tsx goes, so every component
 // draws that library without a change to its source.
+// It also writes packages/cli/src/preset-icon-files.ts, each file's SHA-256.
 // Usage: bun scripts/preset-icon-items.ts. scripts/preset-assets.ts runs it too.
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -98,7 +100,10 @@ export function presetIconsSource(library: PresetIconLibrary, iconsSource: strin
   ].join('\n')
 }
 
-/** Every library's icons.tsx, formatted as the workspace formats it, by its path from the repository root. */
+/**
+ * Every library's icons.tsx, formatted as the workspace formats it, and the
+ * module that pins their hashes, by their paths from the repository root.
+ */
 export async function presetIconItems(
   glyphs: IconGlyphs = presetIconGlyphs,
   iconsSource = readFileSync(join(root, 'registry/lib/icons.tsx'), 'utf8'),
@@ -112,8 +117,35 @@ export async function presetIconItems(
       await prettier.format(presetIconsSource(value, iconsSource, glyphs), { ...options, filepath: join(root, path) }),
     )
   }
+  let hashes = Object.fromEntries(
+    iconLibraryOptions.map(({ value }) => [
+      value,
+      `sha256-${createHash('sha256')
+        .update(files.get(presetIconsFile(value))!)
+        .digest('base64')}`,
+    ]),
+  )
+  files.set(
+    presetIconFilesModule,
+    await prettier.format(
+      [
+        "// The SHA-256 of each icon library's icons.tsx, registry/lib/icons-<library>.tsx.",
+        '// scripts/preset-icon-items.ts writes it with those files.',
+        "// Don't edit it by hand: change the script and run it again.",
+        "// The installer takes a preset's icons only when they match.",
+        "import type { PresetIconLibrary } from './preset.ts'",
+        '',
+        `export const presetIconFiles: Readonly<Record<PresetIconLibrary, string>> = ${JSON.stringify(hashes)}`,
+        '',
+      ].join('\n'),
+      { ...options, filepath: join(root, presetIconFilesModule) },
+    ),
+  )
   return files
 }
+
+/** The module that pins each library's icons.tsx, by its path from the repository root. */
+export const presetIconFilesModule = 'packages/cli/src/preset-icon-files.ts'
 
 if (import.meta.main) {
   for (let [path, content] of await presetIconItems()) writeFileSync(join(root, path), content)

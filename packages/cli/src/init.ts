@@ -165,14 +165,16 @@ export async function init(options: InitOptions, context: Context): Promise<Init
   let directories = resolveDirectories(prepared, config)
 
   let registries = registriesOf(config)
+  // Without --preset, the items keep drawing the icon library the app's saved preset names.
+  let effective = chosen ?? storedPreset(config)
   let { items, requested } = await resolveItems([themeItem, ...options.items], {
     registries,
     cwd: context.cwd,
     fetchJson: context.fetchJson,
     remix: remixVersion(project),
-    replace: presetReplacements(chosen),
+    replace: presetReplacements(effective),
   })
-  checkPresetIcons(items, chosen)
+  checkPresetIcons(items, effective)
   let files = placeFiles(items, { root: project.root, directories, requested })
   let presetFiles = chosen
     ? await presetFileChanges(chosen, { lib: directories.lib, registries, fetchBytes: context.fetchBytes })

@@ -8,7 +8,7 @@ import { describe, it } from 'remix/test'
 import { CliError } from './errors.ts'
 import { defaultPreset, encodePreset, parsePresetCode } from './preset.ts'
 import type { PresetConfig } from './preset.ts'
-import { fontStyleSheet, presetFilePath } from './preset-files.ts'
+import { fontStyleSheet, presetFilePath, presetFontFiles } from './preset-files.ts'
 import { presetIconLibraries } from './preset-icons.ts'
 import {
   checkPresetIcons,
@@ -220,13 +220,21 @@ describe('checkPresetIcons', () => {
     checkPresetIcons([item([iconsFile, ...notices])], tabler)
   })
 
-  it('refuses a missing icon, a changed license and a missing license', () => {
+  it('refuses a missing icon, a changed drawing, a changed license and a missing license', () => {
     let missing = { ...iconsFile, content: icons.replace('export function ClockIcon(', 'function ClockIcon(') }
     let changed = notices.map((notice) => ({ ...notice, content: `${notice.content}\nMore terms.` }))
     let error = failure(() => checkPresetIcons([item([missing, ...changed])], tabler))
     assert.equal(error.code, 'REGISTRY')
-    assert.ok(error.details.some((detail) => detail.includes('draws no ClockIcon')))
+    assert.ok(error.details.some((detail) => detail.includes("icons.tsx doesn't match the drawings RemixCN publishes")))
     assert.ok(error.details.some((detail) => detail.includes("doesn't match the file RemixCN publishes")))
+
+    // Every export and license kept, but one icon drawn as another.
+    let check = /export function CheckIcon[\s\S]*?<path d="([^"]+)"/.exec(icons)![1]!
+    let minus = /export function MinusIcon[\s\S]*?<path d="([^"]+)"/.exec(icons)![1]!
+    let redrawn = { ...iconsFile, content: icons.replace(`d="${check}"`, `d="${minus}"`) }
+    assert.notEqual(redrawn.content, icons)
+    let swapped = failure(() => checkPresetIcons([item([redrawn, ...notices])], tabler))
+    assert.deepEqual(swapped.details, ["icons-tabler's icons.tsx doesn't match the drawings RemixCN publishes"])
 
     let unlicensed = failure(() => checkPresetIcons([item([iconsFile])], tabler))
     assert.match(unlicensed.details[0]!, /ships no presets\/icons\/tabler\/LICENSE/)
@@ -262,6 +270,25 @@ describe('presetFileChanges', () => {
     assert.match(fontStyleSheet(fonts), /url\("\.\/fonts\/figtree\/figtree-latin-wght-normal\.woff2"\)/)
   })
 
+  it('downloads them beside a mirror whose URL keeps a query string, with that query', async () => {
+    let urls: string[] = []
+    let changes = await presetFileChanges(mergePreset(undefined, fonts), {
+      lib: '/app/lib',
+      registries: { '@remixcn': 'https://mirror.test/r/{name}.json?version=1' },
+      fetchBytes: (url) => {
+        urls.push(url)
+        return served(url.replace('?version=1', ''))
+      },
+    })
+    assert.equal(changes.length, 5)
+    assert.deepEqual(
+      urls.sort(),
+      presetFontFiles(fonts)
+        .map((path) => `https://mirror.test/r/${presetFilePath(path)}?version=1`)
+        .sort(),
+    )
+  })
+
   it('takes the body’s file for an inherited heading, and nothing without fonts', async () => {
     let inherited = await presetFileChanges(mergePreset(undefined, preset({ font: 'lora', fontHeading: 'inherit' })), {
       lib: '/app/lib',
@@ -293,6 +320,15 @@ describe('presetFileChanges', () => {
       }),
     )
     assert.equal(odd.code, 'PROJECT')
+
+    let elsewhere = await rejection(() =>
+      presetFileChanges(mergePreset(undefined, fonts), {
+        lib: '/app/lib',
+        registries: { '@remixcn': 'https://mirror.test/r/item.json?name={name}' },
+        fetchBytes: served,
+      }),
+    )
+    assert.equal(elsewhere.code, 'PROJECT')
   })
 })
 

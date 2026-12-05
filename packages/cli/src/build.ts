@@ -16,7 +16,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs'
-import { basename, dirname, join } from 'node:path'
+import { basename, dirname, join, relative, sep } from 'node:path'
 
 import { CliError } from './errors.ts'
 import { checkRegistryUrl } from './network.ts'
@@ -144,6 +144,23 @@ function readPresetFiles(root: string) {
   return { files, problems }
 }
 
+/** The files of a preset folder an earlier build wrote, relative to the output folder. */
+const builtPresetFiles = new Set(
+  presetFontFaces.flatMap((face) => [face.file, face.notice]).map((path) => presetFilePath(path)),
+)
+
+/** What an earlier build's presets folder holds beyond the font files and licenses it writes. */
+function unbuiltPresetEntries(out: string): string[] {
+  return readdirSync(join(out, presetFilesFolder), { recursive: true, withFileTypes: true, encoding: 'utf8' })
+    .map((entry) => ({ entry, path: relative(out, join(entry.parentPath, entry.name)).split(sep).join('/') }))
+    .filter(({ entry, path }) =>
+      entry.isFile()
+        ? !builtPresetFiles.has(path)
+        : !entry.isDirectory() || ![...builtPresetFiles].some((file) => file.startsWith(`${path}/`)),
+    )
+    .map(({ path }) => path)
+}
+
 /** The build replaces only an earlier build: a folder of JSON files and its preset files. Anything else stays. */
 function checkOutputFolder(out: string) {
   if (!existsSync(out)) return []
@@ -152,7 +169,8 @@ function checkOutputFolder(out: string) {
     .filter((entry) => !(entry.isFile() && entry.name.endsWith('.json')))
     .filter((entry) => !(entry.isDirectory() && entry.name === presetFilesFolder))
     .map((entry) => entry.name)
-    .sort()
+  if (others.length === 0 && existsSync(join(out, presetFilesFolder))) others = unbuiltPresetEntries(out)
+  others.sort()
   if (others.length === 0) return []
 
   return [`${out} holds ${others.join(' and ')}, not just a registry build, so the build won't replace it`]

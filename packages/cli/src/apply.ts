@@ -62,7 +62,10 @@ export async function apply(options: ApplyOptions, context: Context): Promise<Ap
   let kept = storedPreset(config)
   let next = mergePreset(kept, chosen.config, options.only)
   let nextConfig = { ...config, preset: presetField(next) }
-  let registries = registriesOf(nextConfig)
+  // The registries follow the preset the app takes now, so a {style} URL fills in the incoming style.
+  let registries = () => registriesOf(nextConfig)
+  // Fonts change only when the command takes them; Theme only keeps the app's font files as they are.
+  let takesFonts = options.only === undefined || options.only.includes('font')
 
   // preset.css is remixcn's to replace while it holds what remixcn wrote for the kept preset; an edited one is a conflict.
   let stylesheet = join(directories.lib, presetFile)
@@ -77,14 +80,20 @@ export async function apply(options: ApplyOptions, context: Context): Promise<Ap
       merge: true,
     },
     { path: stylesheet, content, merge: !!written },
-    ...(await presetFileChanges(next, { lib: directories.lib, registries, fetchBytes: context.fetchBytes })),
+    ...(takesFonts
+      ? await presetFileChanges(next, {
+          lib: directories.lib,
+          registries: registries(),
+          fetchBytes: context.fetchBytes,
+        })
+      : []),
   ]
 
   // The app's icons move to the preset's library only where it has RemixCN's icons.tsx.
   let items: string[] = []
   if (switchesIcons(kept, next) && existsSync(join(directories.lib, `${iconsItem}.tsx`))) {
     let resolved = await resolveItems([`${defaultNamespace}/${iconsItem}`], {
-      registries,
+      registries: registries(),
       cwd: context.cwd,
       fetchJson: context.fetchJson,
       remix: remixVersion(project),

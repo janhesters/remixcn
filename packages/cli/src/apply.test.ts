@@ -209,6 +209,27 @@ describe('remixcn init --preset', () => {
     assertFonts(app, vega, ['figtree', 'lora'])
   })
 
+  it('installs from a mirror whose URL keeps a query string, fonts included', async () => {
+    let app = createApp({ registries: { '@remixcn': `${plain}?version=1` } })
+
+    await ok(['init', '--preset', vegaCode, '--cwd', app])
+    await ok(['add', 'checkbox', '--cwd', app])
+    await ok(['apply', '--preset', novaCode, '--cwd', app, '--overwrite'])
+
+    assert.equal(read(app, `${lib}/icons.tsx`), payload('icons-phosphor', '@lib/icons.tsx'))
+    assertFonts(app, nova, ['inter'])
+  })
+
+  it('keeps drawing the saved icon library when init runs again without --preset', async () => {
+    let app = await vegaApp()
+
+    await ok(['init', 'checkbox', 'select', '--cwd', app, '--yes'])
+
+    assert.deepEqual(config(app).preset, { code: vegaCode, parts: ['style', 'theme', 'font'] })
+    assert.equal(read(app, `${lib}/icons.tsx`), payload('icons-tabler', '@lib/icons.tsx'))
+    assert.ok(exists(app, `${ui}/select.tsx`))
+  })
+
   it('changes nothing when it runs again', async () => {
     let app = await vegaApp()
     let before = snapshot(app)
@@ -305,6 +326,34 @@ describe('remixcn apply', () => {
 
     await ok(['add', 'select', '--cwd', app])
     assert.equal(read(app, `${lib}/icons.tsx`), icons)
+  })
+
+  it('takes only the theme without the registry, and keeps an edited fonts.css', async () => {
+    let app = await vegaApp()
+    writeFileSync(join(app, lib, 'remixcn/presets/fonts.css'), '/* the app’s own faces */\n')
+    let offline = { ...config(app), registries: { '@remixcn': 'http://127.0.0.1:9/r/{name}.json' } }
+    writeFileSync(join(app, 'components.json'), JSON.stringify(offline, null, 2))
+    let fonts = snapshot(join(app, lib, 'remixcn'))
+
+    await ok(['apply', '--preset', novaCode, '--only', 'theme', '--cwd', app, '--overwrite'])
+
+    assert.deepEqual(snapshot(join(app, lib, 'remixcn')), fonts)
+    assert.equal(read(app, `${lib}/remixcn/presets/fonts.css`), '/* the app’s own faces */\n')
+    assert.ok(read(app, `${lib}/preset.css`).includes("@import './remixcn/presets/fonts.css';"))
+  })
+
+  it('takes a whole preset in an app whose mirror names {style} before it has a style', async () => {
+    let app = createApp({ registries: { '@remixcn': plain } })
+    await ok(['init', '--cwd', app])
+    let styled = `${mirror.url.replace(`/${vega.style}/`, '/{style}/')}{name}.json`
+    writeFileSync(join(app, 'components.json'), JSON.stringify({ ...config(app), registries: { '@remixcn': styled } }))
+
+    await ok(['apply', '--preset', vegaCode, '--cwd', app])
+    await ok(['add', 'checkbox', '--cwd', app])
+
+    assert.equal(config(app).registries['@remixcn'], styled)
+    assert.equal(read(app, `${lib}/icons.tsx`), payload('icons-tabler', '@lib/icons.tsx'))
+    assertFonts(app, vega, ['figtree', 'lora'])
   })
 
   it('takes only the fonts in an app without a preset, which keeps RemixCN’s icons', async () => {

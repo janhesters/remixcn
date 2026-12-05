@@ -118,7 +118,11 @@ export async function commit(changes: Change[], options: WriteOptions, context: 
   }))
 }
 
-/** Reads an app that remixcn init set up: its project files, components.json, registries and install directories. */
+/**
+ * Reads an app that remixcn init set up: its project files, components.json
+ * and install directories. Its registries follow from the preset it keeps,
+ * which apply may be about to change.
+ */
 export function readSetUpProject(root: string) {
   let project = readProject(root)
   checkRemixProject(project)
@@ -129,16 +133,12 @@ export function readSetUpProject(root: string) {
   let problems = checkComponentsConfig(config.value)
   if (problems.length > 0) throw new CliError('PROJECT', "components.json isn't ready for remixcn add:", problems)
 
-  return {
-    project,
-    config: config.value,
-    registries: registriesOf(config.value),
-    directories: resolveDirectories(project, config.value),
-  }
+  return { project, config: config.value, directories: resolveDirectories(project, config.value) }
 }
 
 export async function add(options: AddOptions, context: Context): Promise<InstallResult> {
-  let { project, config, registries, directories } = readSetUpProject(options.root)
+  let { project, config, directories } = readSetUpProject(options.root)
+  let registries = registriesOf(config)
   // An app with a preset keeps drawing its icon library in every later add.
   let preset = storedPreset(config)
 

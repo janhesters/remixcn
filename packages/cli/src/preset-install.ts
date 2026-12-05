@@ -4,6 +4,7 @@
 // preset.css, the stylesheet the Create preview applies for the same preset.
 // Every style installs the same components: the style is kept in
 // components.json, for a registry URL that names {style}.
+import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 
 import type { Change } from './add.ts'
@@ -19,7 +20,8 @@ import {
   presetFilesFolder,
   presetFontFiles,
 } from './preset-files.ts'
-import { presetComponentIcons, presetIconLibraries } from './preset-icons.ts'
+import { presetIconFiles } from './preset-icon-files.ts'
+import { presetIconLibraries } from './preset-icons.ts'
 import { partFields, presetParts, presetStyleSheet, resolvePreset } from './preset-theme.ts'
 import type { PresetPart } from './preset-theme.ts'
 import { defaultNamespace } from './project.ts'
@@ -178,10 +180,14 @@ function sha256Problem(path: string, content: string) {
   return checkPresetFile(path, new TextEncoder().encode(content))
 }
 
+function sha256(content: string) {
+  return `sha256-${createHash('sha256').update(content).digest('base64')}`
+}
+
 /**
- * Checks the icons item a preset installs before anything is written: it
- * draws every icon RemixCN's components import, where icons.tsx goes, and
- * ships each of its library's license texts as RemixCN publishes them.
+ * Checks the icons item a preset installs before anything is written: its
+ * icons.tsx and each of its library's license texts are the ones RemixCN
+ * publishes, by their pinned SHA-256.
  */
 export function checkPresetIcons(items: Item[], preset: StoredPreset | undefined): void {
   let library = presetIconLibrary(preset)
@@ -192,11 +198,8 @@ export function checkPresetIcons(items: Item[], preset: StoredPreset | undefined
   let problems: string[] = []
   let icons = item.files.find((file) => file.target === `@lib/${iconsItem}.tsx`)
   if (!icons) problems.push(`${item.name} ships no ${iconsItem}.tsx`)
-  else {
-    for (let name of ['Icon', ...Object.keys(presetComponentIcons)]) {
-      if (!new RegExp(`^export function ${name}\\(`, 'm').test(icons.content))
-        problems.push(`${item.name} draws no ${name}`)
-    }
+  else if (sha256(icons.content) !== presetIconFiles[library]) {
+    problems.push(`${item.name}'s ${iconsItem}.tsx doesn't match the drawings RemixCN publishes`)
   }
   for (let notice of presetIconLibraries[library].notices) {
     let target = `@lib/remixcn/${presetFilePath(notice)}`
@@ -214,19 +217,26 @@ export function checkPresetIcons(items: Item[], preset: StoredPreset | undefined
 }
 
 /**
- * The folder URL the @remixcn registry serves its preset files from: the
- * folder of its {name}.json payloads, where the build writes presets/.
+ * The URL of a preset file the @remixcn registry serves: beside its
+ * {name}.json payloads, where the build writes presets/, with the template's
+ * query string, so a mirror such as .../r/{name}.json?version=1 serves it too.
  */
-function presetFilesUrl(registries: Record<string, string>): URL {
+function presetFileUrl(registries: Record<string, string>, path: string): string {
   let template = registries[defaultNamespace] ?? ''
-  if (!template.endsWith('{name}.json') || template.indexOf('{name}') !== template.length - '{name}.json'.length) {
+  let marker = 'remixcn-preset-file'
+  let payload = URL.canParse(template.replaceAll('{name}', marker))
+    ? new URL(template.replaceAll('{name}', marker))
+    : undefined
+  if (!payload || template.split('{name}').length !== 2 || !payload.pathname.endsWith(`/${marker}.json`)) {
     throw new CliError(
       'PROJECT',
-      `registries.${defaultNamespace} in components.json must end in {name}.json, so remixcn finds the preset's fonts beside the items.`,
+      `registries.${defaultNamespace} in components.json must name its payloads as {name}.json at the end of the URL's path, so remixcn finds the preset's fonts beside the items.`,
       [`registries.${defaultNamespace} is ${JSON.stringify(template)}`],
     )
   }
-  return new URL(template.slice(0, -'{name}.json'.length))
+  let url = new URL(path, payload)
+  url.search = payload.search
+  return url.href
 }
 
 export interface PresetFilesOptions {
@@ -247,12 +257,11 @@ export async function presetFileChanges(preset: StoredPreset, options: PresetFil
   if (!preset.parts.includes('font')) return []
   let { fetchBytes } = options
   if (!fetchBytes) throw new Error('A preset with fonts needs fetchBytes to download them')
-  let base = presetFilesUrl(options.registries)
 
   let problems: string[] = []
   let changes: Change[] = []
   for (let path of presetFontFiles(preset.config)) {
-    let url = new URL(presetFilePath(path), base).href
+    let url = presetFileUrl(options.registries, presetFilePath(path))
     let bytes: Uint8Array
     try {
       bytes = await fetchBytes(url)
