@@ -1,3 +1,4 @@
+import type { BrowserContext, BrowserContextOptions } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe } from 'remix/test'
@@ -21,7 +22,23 @@ async function open(t: TestContext, { reducedMotion = 'reduce' as 'reduce' | 'no
   t.after(() => void examples.close())
 
   let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+  // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
+  // and server. So a context a test opens beside that page closes first: on Node 24.3.0 a connection
+  // it keeps open, even one that never sent a request, holds the server's close (#327, #613).
+  let contexts: BrowserContext[] = []
+  t.after(function closeExtraContexts() {
+    return Promise.all(contexts.map((context) => context.close()))
+  })
   let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
+  let browser = page.context().browser()!
+  /** Opens a page in a context of its own beside the runner's, recorded as `label`. */
+  let newPage = async (label: string, options: BrowserContextOptions, { watchdog = true } = {}) => {
+    let context = await step(t, `${label}: browser.newContext(${JSON.stringify(options)})`, () =>
+      browser.newContext({ baseURL: server.baseUrl, ...options }),
+    )
+    contexts.push(context)
+    return watchPage(t, await step(t, `${label}: context.newPage()`, () => context.newPage()), { label, watchdog })
+  }
   await step(t, 'start the trace', () => trace.start(page))
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
   await page.goto('/')
@@ -30,24 +47,15 @@ async function open(t: TestContext, { reducedMotion = 'reduce' as 'reduce' | 'no
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     phase(t, 'open: hydrated')
   }
-  return { page, server }
+  return { page, newPage }
 }
 
-type Page = Awaited<ReturnType<typeof open>>['page']
+type Opened = Awaited<ReturnType<typeof open>>
+type Page = Opened['page']
 
-async function withoutJavaScript(t: TestContext, page: Page, baseURL: string) {
-  let browser = page.context().browser()!
-  let context = await step(t, 'static: browser.newContext({"javaScriptEnabled":false})', () =>
-    browser.newContext({ javaScriptEnabled: false, baseURL }),
-  )
-  t.after(function closeStaticContext() {
-    return context.close()
-  })
+async function withoutJavaScript(newPage: Opened['newPage']) {
   // A page without JavaScript never answers the watchdog's checks.
-  let staticPage = watchPage(t, await step(t, 'static: context.newPage()', () => context.newPage()), {
-    label: 'static',
-    watchdog: false,
-  })
+  let staticPage = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
   await staticPage.goto('/')
   return staticPage
 }
@@ -274,8 +282,8 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
   })
 
   it('render the first state without JavaScript, and keep it when they hydrate', async (t) => {
-    let { page, server } = await open(t)
-    let staticPage = await withoutJavaScript(t, page, server.baseUrl)
+    let { page, newPage } = await open(t)
+    let staticPage = await withoutJavaScript(newPage)
 
     assert.deepEqual(await states(staticPage), await states(page))
     assert.deepEqual(await expanded(staticPage, 'Rich content'), ['Which plans are there?'])
@@ -328,8 +336,8 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
   })
 
   it("follow pagination links to the caller's URLs, without JavaScript too", async (t) => {
-    let { page, server } = await open(t)
-    let staticPage = await withoutJavaScript(t, page, server.baseUrl)
+    let { page, newPage } = await open(t)
+    let staticPage = await withoutJavaScript(newPage)
 
     for (let current of [staticPage, page]) {
       let basic = example(current, 'Pagination basic')
