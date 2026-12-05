@@ -1,0 +1,376 @@
+// What an app composes from the components and preset files `remixcn init
+// --preset` installs, to set beside Create's canvases (#266): Canvas 01's
+// Preferences and Contribution History cards, Canvas 02's Traffic channels
+// card and its Button Group with an open Dropdown Menu, with the same content, on the grid both
+// canvases lay out. The style rules are the app's own, with Create's inputs:
+// the bar radius the shared Chart takes from its caller, square under Lyra and
+// Sera, the separators Preferences omits under Sera, and the smaller grid of
+// Lyra and Mira. capture.tsx copies it into each installed app, where the
+// `#remixcn/` imports resolve to the installed files. Invented data only.
+import { clientEntry, css } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  XAxis,
+} from '#remixcn/ui/chart.tsx'
+import type { ChartConfig } from '#remixcn/ui/chart.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '#remixcn/ui/dropdown-menu.tsx'
+import { Item, ItemContent, ItemDescription } from '#remixcn/ui/item.tsx'
+import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { Switch } from '#remixcn/ui/switch.tsx'
+import { ChevronDownIcon, XIcon } from '#remixcn/lib/icons.tsx'
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+
+/** Whether a style rounds a bar chart's bars, as Create's cards decide it: Lyra and Sera draw them square. */
+const barRadius = (style: string, radius: number): [number, number, number, number] | 0 =>
+  style === 'lyra' || style === 'sera' ? 0 : [radius, radius, 0, 0]
+
+/** Lyra and Mira lay the grid out smaller, as Create's canvases do. */
+const compact = (style: string) => style === 'lyra' || style === 'mira'
+
+const styles = {
+  shell: css({ backgroundColor: 'light-dark(var(--muted), var(--background))', color: 'var(--foreground)' }),
+  grid: (style: string) =>
+    css({
+      boxSizing: 'border-box',
+      display: 'grid',
+      width: compact(style) ? '2600px' : '3000px',
+      gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
+      alignItems: 'start',
+      gap: compact(style) ? space(6) : space(10),
+      padding: compact(style) ? space(6) : space(10),
+    }),
+  column: css({ display: 'flex', flexDirection: 'column', minWidth: 0, padding: '4px' }),
+  full: css({ width: '100%' }),
+  pushEnd: css({ marginInlineStart: 'auto' }),
+  dismiss: css({ backgroundColor: 'var(--muted)' }),
+  separatorTight: css({ marginBlock: `calc(var(--spacing) * -4)` }),
+  chart: (height: string) => css({ aspectRatio: 'auto', width: '100%', height, '--chart-min-height': '0px' }),
+  pairWide: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space(3), width: '100%' }),
+  stacked: css({ flexDirection: 'column', alignItems: 'stretch' }),
+  gap1: css({ gap: space(1) }),
+  overline: css({
+    fontSize: 'var(--text-xs)',
+    lineHeight: 'var(--text-xs--line-height)',
+    fontWeight: 500,
+    letterSpacing: '0.05em',
+    textTransform: 'uppercase',
+    color: 'var(--muted-foreground)',
+  }),
+  plan: css({
+    fontFamily: 'var(--font-heading, var(--font-sans))',
+    fontSize: 'var(--text-lg)',
+    lineHeight: 'var(--text-lg--line-height)',
+    fontWeight: 600,
+  }),
+  muted: css({
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    color: 'var(--muted-foreground)',
+  }),
+  lead: css({ fontSize: 'var(--text-lg)', lineHeight: 'var(--text-lg--line-height)' }),
+  clamp: css({
+    fontSize: 'var(--text-sm)',
+    lineHeight: 1.375,
+    overflow: 'hidden',
+    display: '-webkit-box',
+    WebkitLineClamp: 2,
+    WebkitBoxOrient: 'vertical',
+  }),
+  stack: css({ display: 'flex', flexDirection: 'column', gap: space(4), paddingBlockStart: 0 }),
+  totals: css({ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', width: '100%', margin: 0 }),
+  total: css({
+    paddingInline: space(2),
+    textAlign: 'center',
+    '& + &': { borderInlineStart: '1px solid color-mix(in oklab, var(--border) 60%, transparent)' },
+  }),
+  totalLabel: css({ fontSize: '0.65rem', textTransform: 'uppercase', color: 'var(--muted-foreground)' }),
+  totalValue: css({
+    margin: 0,
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    fontWeight: 500,
+    fontVariantNumeric: 'tabular-nums',
+  }),
+  row: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) }),
+  up: css({ display: 'inline-flex', rotate: '180deg' }),
+}
+
+const currencies = [
+  { label: 'USD — United States Dollar', value: 'usd' },
+  { label: 'EUR — Euro', value: 'eur' },
+  { label: 'GBP — British Pound', value: 'gbp' },
+  { label: 'JPY — Japanese Yen', value: 'jpy' },
+]
+
+const contributions = [
+  { month: 'Dec', amount: 800 },
+  { month: 'Jan', amount: 1200 },
+  { month: 'Feb', amount: 900 },
+  { month: 'Mar', amount: 1300 },
+  { month: 'Apr', amount: 750 },
+  { month: 'May', amount: 1400 },
+]
+const contributionConfig = { amount: { label: 'Contribution', color: 'var(--chart-2)' } } satisfies ChartConfig
+
+const traffic = [
+  { month: 'January', desktop: 186, mobile: 80 },
+  { month: 'February', desktop: 305, mobile: 200 },
+  { month: 'March', desktop: 237, mobile: 120 },
+  { month: 'April', desktop: 73, mobile: 190 },
+  { month: 'May', desktop: 209, mobile: 130 },
+  { month: 'June', desktop: 214, mobile: 140 },
+]
+const trafficConfig = {
+  desktop: { label: 'Desktop', color: 'var(--chart-1)' },
+  mobile: { label: 'Mobile', color: 'var(--chart-2)' },
+} satisfies ChartConfig
+const desktopTotal = traffic.reduce((sum, row) => sum + row.desktop, 0)
+const mobileTotal = traffic.reduce((sum, row) => sum + row.mobile, 0)
+const mixDelta = Math.round(((desktopTotal - mobileTotal) / mobileTotal) * 100)
+const totals = [
+  { label: 'Desktop', value: desktopTotal.toLocaleString('en-US') },
+  { label: 'Mobile', value: mobileTotal.toLocaleString('en-US') },
+  { label: 'Mix Delta', value: `${mixDelta > 0 ? '+' : ''}${mixDelta}%` },
+]
+const shortMonth = (value: unknown) => String(value).slice(0, 3)
+
+function Preferences(handle: Handle<{ style: string }>) {
+  return () => {
+    let separated = handle.props.style !== 'sera'
+    return (
+      <Card data-compare="preferences">
+        <CardHeader>
+          <CardTitle level={2}>Preferences</CardTitle>
+          <CardDescription>Manage your account settings and notifications.</CardDescription>
+          <CardAction>
+            <Button variant="ghost" size="icon-sm" aria-label="Dismiss preferences" mix={styles.dismiss}>
+              <XIcon />
+            </Button>
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <FieldGroup>
+            <Field>
+              <FieldLabel for="default-currency">Default Currency</FieldLabel>
+              <Select items={currencies} defaultValue="usd">
+                <SelectTrigger id="default-currency" mix={styles.full}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {currencies.map((item) => (
+                      <SelectItem key={item.value} value={item.value}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+            {separated ? <FieldSeparator mix={styles.separatorTight} /> : null}
+            <Field orientation="horizontal">
+              <FieldContent>
+                <FieldLabel for="public-statistics">Public Statistics</FieldLabel>
+                <FieldDescription>Allow others to see your total stream count and listening activity</FieldDescription>
+              </FieldContent>
+              <Switch id="public-statistics" defaultChecked />
+            </Field>
+            {separated ? <FieldSeparator mix={styles.separatorTight} /> : null}
+            <Field orientation="horizontal">
+              <FieldContent>
+                <FieldLabel for="email-notifications">Email Notifications</FieldLabel>
+                <FieldDescription>Monthly royalty reports and distribution updates</FieldDescription>
+              </FieldContent>
+              <Switch id="email-notifications" defaultChecked />
+            </Field>
+          </FieldGroup>
+        </CardContent>
+        <CardFooter>
+          <Button variant="outline">Reset</Button>
+          <Button mix={styles.pushEnd}>Save Preferences</Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+}
+
+function ContributionHistory(handle: Handle<{ style: string }>) {
+  return () => (
+    <Card data-compare="contribution-history">
+      <CardHeader>
+        <CardTitle level={2} id="contribution-title">
+          Contribution History
+        </CardTitle>
+        <CardDescription>Last 6 months of activity</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ChartContainer config={contributionConfig} mix={styles.chart('12.5rem')}>
+          <BarChart
+            data={contributions}
+            margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
+            aria-labelledby="contribution-title"
+          >
+            <XAxis dataKey="month" tickLine={false} tickMargin={8} axisLine={false} />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+            <Bar dataKey="amount" radius={barRadius(handle.props.style, 6)} />
+          </BarChart>
+        </ChartContainer>
+      </CardContent>
+      <CardContent>
+        <div mix={styles.pairWide}>
+          {[
+            { label: 'Upcoming', value: 'May 25, 2024', note: '$1,000 scheduled' },
+            { label: 'Auto-Save Plan', value: 'Accelerated', note: 'Recurring weekly' },
+          ].map((fact) => (
+            <Item key={fact.label} variant="muted" mix={styles.stacked}>
+              <ItemContent mix={styles.gap1}>
+                <ItemDescription mix={styles.overline}>{fact.label}</ItemDescription>
+                <span mix={styles.plan}>{fact.value}</span>
+                <span mix={styles.muted}>{fact.note}</span>
+              </ItemContent>
+            </Item>
+          ))}
+        </div>
+      </CardContent>
+      <CardFooter>
+        <Button mix={styles.full}>View Full Report</Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+function TrafficChannels(handle: Handle<{ style: string }>) {
+  return () => {
+    let radius = barRadius(handle.props.style, 6)
+    return (
+      <Card data-compare="traffic-channels">
+        <CardHeader>
+          <CardTitle id="traffic-title" mix={styles.lead}>
+            Traffic channels
+          </CardTitle>
+          <CardDescription mix={styles.clamp}>
+            Monthly desktop and mobile traffic for the last six months—compare volume and mix across platforms and
+            devices at a glance.
+          </CardDescription>
+        </CardHeader>
+        <CardContent mix={styles.stack}>
+          <ChartContainer config={trafficConfig} locale="en-US" mix={styles.chart('180px')}>
+            <BarChart data={traffic} margin={{ left: 0, right: 0, top: 8, bottom: 0 }} aria-labelledby="traffic-title">
+              <CartesianGrid vertical={false} strokeDasharray="3 3" />
+              <XAxis dataKey="month" tickLine={false} tickMargin={8} axisLine={false} tickFormatter={shortMonth} />
+              <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" />} />
+              <ChartLegend content={<ChartLegendContent />} />
+              <Bar dataKey="desktop" radius={radius} />
+              <Bar dataKey="mobile" radius={radius} />
+            </BarChart>
+          </ChartContainer>
+          <dl mix={styles.totals}>
+            {totals.map((total) => (
+              <div key={total.label} mix={styles.total}>
+                <dt mix={styles.totalLabel}>{total.label}</dt>
+                <dd mix={styles.totalValue}>{total.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </CardContent>
+        <CardFooter>
+          <Button mix={styles.full}>View report</Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+}
+
+function MenuCard() {
+  return () => (
+    <Card data-compare="menu">
+      <CardContent>
+        <div mix={styles.row}>
+          <ButtonGroup>
+            <Button variant="outline">Button Group</Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label="Conversation actions"
+                mix={buttonVariants({ variant: 'outline', size: 'icon' })}
+              >
+                <span mix={styles.up}>
+                  <ChevronDownIcon />
+                </span>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" side="top">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+                  <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
+                  <DropdownMenuItem>Mark as Read</DropdownMenuItem>
+                  <DropdownMenuItem>Block User</DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Conversation</DropdownMenuLabel>
+                  <DropdownMenuItem>Share Conversation</DropdownMenuItem>
+                  <DropdownMenuItem>Copy Conversation</DropdownMenuItem>
+                  <DropdownMenuItem>Report Conversation</DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuItem variant="destructive">Delete Conversation</DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </ButtonGroup>
+          <Switch defaultChecked aria-label="Notifications" mix={styles.pushEnd} />
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+/** The compositions on the canvases' grid, one per column, for the preset's `style`. */
+export const PresetComparison = clientEntry(
+  import.meta.url,
+  function PresetComparison(handle: Handle<{ style: string }>) {
+    return () => {
+      let { style } = handle.props
+      return (
+        <div data-compare="shell" mix={styles.shell}>
+          <div data-compare="grid" mix={styles.grid(style)}>
+            <div mix={styles.column}>
+              <Preferences style={style} />
+            </div>
+            <div mix={styles.column}>
+              <ContributionHistory style={style} />
+            </div>
+            <div mix={styles.column}>
+              <TrafficChannels style={style} />
+            </div>
+            <div mix={styles.column}>
+              <MenuCard />
+            </div>
+          </div>
+        </div>
+      )
+    }
+  },
+)
