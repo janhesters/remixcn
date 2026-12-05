@@ -8,6 +8,7 @@ import { describe, it } from 'remix/test'
 import { componentPages } from '../apps/docs/app/content/components.tsx'
 import { pages } from '../apps/docs/app/pages.ts'
 import { href } from '../apps/docs/app/site.ts'
+import { cliCommands } from '../apps/docs/app/tools.ts'
 import { readExample } from '../apps/docs/app/source.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import {
@@ -234,6 +235,27 @@ describe('the component pages', () => {
       'get_audit_checklist',
     ])
       assert.ok(await page.getByRole('heading', { level: 3, name }).isVisible(), name)
+  })
+
+  it('show the npm release note beside each remixcn command a link opens, before its command', async (t) => {
+    let { page, problems } = await open(t, href('docs/'))
+    let links = [
+      ...cliCommands.map(({ name }) => `docs/cli/#command-${name}`),
+      'docs/mcp/#protocol-modern',
+      'docs/mcp/#protocol-legacy',
+    ]
+    for (let link of links) {
+      let [path, id] = link.split('#') as [string, string]
+      await page.goto(`${href(path)}#${id}`)
+      // The note sits right under the heading the link opens, so it shows with it, above the commands.
+      let note = page.locator(`[id="${id}"] + [role="note"]`)
+      await waitForText(note, 'Needs the npm release')
+      await page.waitForFunction((target) => {
+        let box = document.querySelector(`[id="${target}"] + [role="note"]`)?.getBoundingClientRect()
+        return box !== undefined && box.top >= 0 && box.bottom <= window.innerHeight
+      }, id)
+    }
+    assert.deepEqual(problems, [])
   })
 
   it('find a component by the name of one of its parts', async (t) => {
