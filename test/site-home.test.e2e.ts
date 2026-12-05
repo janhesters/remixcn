@@ -42,6 +42,45 @@ function visibleColumns(page: Page) {
 }
 
 /**
+ * The labels of the gallery's sidebar cards, row by row from the top and
+ * each row from the left, as a reader scans them.
+ */
+function sidebarRows(page: Page) {
+  return card(page, 'sidebar-nav')
+    .locator('[data-slot="card"]')
+    .evaluateAll((cards) => {
+      let rows = new Map<number, { left: number; label: string }[]>()
+      for (let element of cards) {
+        let box = element.getBoundingClientRect()
+        let label = element.querySelector('[data-slot="sidebar-group-label"]')?.textContent ?? ''
+        rows.set(Math.round(box.top), [...(rows.get(Math.round(box.top)) ?? []), { left: box.left, label }])
+      }
+      return [...rows]
+        .sort(([top], [other]) => top - other)
+        .map(([, row]) => row.sort((a, b) => a.left - b.left).map(({ label }) => label))
+    })
+}
+
+/** The labels of the sidebar cards that break onto another line or reach past their row, which clips them. */
+function wrappedLabels(page: Page) {
+  return card(page, 'sidebar-nav')
+    .locator('[data-slot="sidebar-group-label"], [data-slot="sidebar-menu-button"] > span')
+    .evaluateAll((labels) =>
+      labels
+        .filter((label) => {
+          let range = document.createRange()
+          range.selectNodeContents(label)
+          let lines = new Set([...range.getClientRects()].map((rect) => Math.round(rect.top)))
+          let box = label.closest('[data-slot="sidebar-menu-button"], [data-slot="sidebar-group-label"]')!
+          let { left, right } = box.getBoundingClientRect()
+          let text = range.getBoundingClientRect()
+          return lines.size !== 1 || text.left < left || text.right > right
+        })
+        .map((label) => label.textContent),
+    )
+}
+
+/**
  * Whatever the reader hits first at the middle of an element, with the
  * bottom fade taking pointers as any other layer would. The fade lets
  * pointers through, so only this shows whether it lies above the element.
@@ -249,6 +288,59 @@ describe('the home page', () => {
     })
   }
 
+  // At 1440px the first column is 330px wide, and its four sidebar cards
+  // stacked into four rows while two fit side by side (#571). From 1400px
+  // it narrows to 320px, and at 1024px two would wrap the labels.
+  for (let [width, rows] of [
+    [
+      1440,
+      [
+        ['Planning', 'Support'],
+        ['Overview', 'Account'],
+      ],
+    ],
+    [
+      1400,
+      [
+        ['Planning', 'Support'],
+        ['Overview', 'Account'],
+      ],
+    ],
+    [1024, [['Planning'], ['Support'], ['Overview'], ['Account']]],
+    [
+      390,
+      [
+        ['Planning', 'Support'],
+        ['Overview', 'Account'],
+      ],
+    ],
+  ] as const) {
+    it(`lays out the sidebar cards in ${rows.length} rows at ${width}px, in the order Tab reaches them, each label on one line`, async (t) => {
+      let { page } = await open(t, home, { width })
+      let sidebars = card(page, 'sidebar-nav')
+
+      assert.deepEqual(await sidebarRows(page), rows)
+      assert.deepEqual(await wrappedLabels(page), [])
+      assert.equal(await overflows(page), false)
+
+      let buttons = sidebars.locator('[data-slot="sidebar-menu-button"]')
+      let count = await buttons.count()
+      await buttons.first().focus()
+      let reached: string[] = []
+      for (let index = 0; index < count; index++) {
+        let group = await page.evaluate(
+          () =>
+            document.activeElement
+              ?.closest('[data-slot="sidebar-group"]')
+              ?.querySelector('[data-slot="sidebar-group-label"]')?.textContent ?? '',
+        )
+        if (reached.at(-1) !== group) reached.push(group)
+        await page.keyboard.press('Tab')
+      }
+      assert.deepEqual(reached, rows.flat())
+    })
+  }
+
   for (let [width, fade] of [
     [1280, 256],
     [1100, 320],
@@ -268,24 +360,26 @@ describe('the home page', () => {
     })
   }
 
-  it('lets pointers through the fade and raises a card above it while it holds focus', async (t) => {
-    let { page } = await open(t, home)
-    let payments = card(page, 'payments')
-    let row = payments.getByRole('button', { name: /Recurring card payments/ })
+  for (let width of [1280, 1440]) {
+    it(`lets pointers through the fade and raises a card above it while it holds focus at ${width}px`, async (t) => {
+      let { page } = await open(t, home, { width })
+      let payments = card(page, 'payments')
+      let row = payments.getByRole('button', { name: /Recurring card payments/ })
 
-    await row.scrollIntoViewIfNeeded()
-    assert.equal(await topmostAt(page, row), 'fade')
-    await clickWithMouse(page, row)
-    await waitForText(status(payments), 'Recurring card payments opens its own page in an app.')
+      await row.scrollIntoViewIfNeeded()
+      assert.equal(await topmostAt(page, row), 'fade')
+      await clickWithMouse(page, row)
+      await waitForText(status(payments), 'Recurring card payments opens its own page in an app.')
 
-    await payments.getByRole('button', { name: /Scheduled transfers/ }).focus()
-    assert.equal(await topmostAt(page, row), 'element')
-    await page.keyboard.press('Tab')
-    assert.ok(await isFocused(row))
-    assert.equal(await topmostAt(page, row), 'element')
-    await row.blur()
-    assert.equal(await topmostAt(page, row), 'fade')
-  })
+      await payments.getByRole('button', { name: /Scheduled transfers/ }).focus()
+      assert.equal(await topmostAt(page, row), 'element')
+      await page.keyboard.press('Tab')
+      assert.ok(await isFocused(row))
+      assert.equal(await topmostAt(page, row), 'element')
+      await row.blur()
+      assert.equal(await topmostAt(page, row), 'fade')
+    })
+  }
 
   it('shows on the page what each action of the cards did, and leaves the site for none of them', async (t) => {
     let { page, departures } = await open(t, home, { width: 1440 })
