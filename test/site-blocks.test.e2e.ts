@@ -489,40 +489,50 @@ describe('the Blocks gallery', () => {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 1280)
   })
 
-  it("keeps the reader's place and focus when a later preview loads with Sidebar 10's popover open", async (t) => {
-    let { page } = await open(t, sidebar)
-    for (let width of [768, 390]) {
-      let release!: () => void
-      let held = new Promise<void>((resolve) => (release = resolve))
+  for (let width of [768, 390]) {
+    it(`keeps the reader's place and focus at ${width}px when a later preview loads with Sidebar 10's popover open`, async (t) => {
+      // Each width opens the gallery afresh, with Sidebar 10's page held from the first request, since its
+      // frame starts to load at once. The reader reaches Sidebar 09's Code tab once the gallery hydrated:
+      // until then the tab does nothing, and once a viewer's script is two seconds late its controls hide,
+      // which took a tab focused before hydration out of focus on a busy WebKit runner
+      // (https://github.com/janhesters/remixcn/actions/runs/47556019190/job/145786318022).
       let requested = false
-      let preview = /\/blocks\/view\/sidebar-10\//
-      await page.route(preview, async (route) => {
-        requested = true
-        await held
-        await route.continue()
+      let hold = createHold(t, { limitMs: 30_000, record: (step) => (requested ||= step.endsWith(' held')) })
+      let { page, problems } = await open(t, `${sidebar}#sidebar-09`, {
+        width,
+        height: 844,
+        hold,
+        holdPattern: '**/blocks/view/sidebar-10/**',
       })
-      await page.setViewportSize({ width, height: 844 })
-      await page.goto(`${sidebar}#sidebar-09`, { waitUntil: 'domcontentloaded' })
-      await page.reload({ waitUntil: 'domcontentloaded' })
+      await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
       let code = block(page, 'sidebar-09').getByRole('tab', { name: 'Code' })
-      await code.waitFor()
       await code.focus()
-      let place = () => page.evaluate(() => window.scrollY)
-      let before = await place()
-      assert.ok(before > 0, `the link to Sidebar 09 scrolls the gallery at ${width}px`)
-
       let waited = Date.now() + 10_000
       while (!requested && Date.now() < waited) await page.waitForTimeout(100)
-      assert.ok(requested, `Sidebar 10's preview starts to load at ${width}px`)
-      release()
-      let frame = block(page, 'sidebar-10').locator('iframe').contentFrame()
-      await frame.locator('[aria-label="Page actions"]:popover-open').waitFor({ state: 'attached', timeout: 30_000 })
-      await framesDrawn(block(page, 'sidebar-10').locator('iframe'), 'Sidebar 10')
+      assert.ok(requested, "Sidebar 10's preview starts to load")
+      let place = () => page.evaluate(() => window.scrollY)
+      let before = await place()
+      assert.ok(before > 0, 'the link to Sidebar 09 scrolls the gallery')
+      assert.ok(await isFocused(code), "Sidebar 09's Code tab has focus before Sidebar 10 loads")
 
-      assert.ok(await isFocused(code), `Sidebar 09's Code tab keeps focus at ${width}px`)
-      assert.ok(Math.abs((await place()) - before) <= 2, `the gallery stays where the reader was at ${width}px`)
-    }
-  })
+      hold.release()
+      let element = block(page, 'sidebar-10').locator('iframe')
+      await element
+        .contentFrame()
+        .locator('[aria-label="Page actions"]:popover-open')
+        .waitFor({ state: 'attached', timeout: 30_000 })
+      await framesDrawn(element, 'Sidebar 10')
+
+      let after = await place()
+      let active = await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80) ?? 'nothing')
+      let state = `focus on ${active}, scrolled from ${before} to ${after}`
+      assert.ok(await isFocused(code), `Sidebar 09's Code tab keeps focus: ${state}`)
+      assert.ok(Math.abs(after - before) <= 2, `the gallery stays where the reader was: ${state}`)
+      await page.keyboard.press('Enter')
+      await block(page, 'sidebar-09').locator('[data-docs-block-code]').waitFor()
+      assert.deepEqual(problems, [])
+    })
+  }
 
   it("keeps focus on a file of Sidebar 07's Code view and the reader's place while Sidebar 13 loads", async (t) => {
     let later = allBlocks.filter((entry) => entry.category === 'sidebar' && entry.name > 'sidebar-07')

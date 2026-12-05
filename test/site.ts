@@ -51,6 +51,8 @@ type Clipboard = 'resolve' | 'reject'
 
 interface OpenOptions {
   width?: number
+  /** The window's height, in CSS pixels: 800 unless given. */
+  height?: number
   javaScript?: boolean
   /** A context with a touch screen, so taps are touch input. */
   touch?: boolean
@@ -86,6 +88,7 @@ export async function open(
   path: string,
   {
     width = 1280,
+    height = 800,
     javaScript = true,
     touch = false,
     clipboard = 'resolve',
@@ -113,7 +116,7 @@ export async function open(
     contexts.push(context)
     page = await context.newPage()
   }
-  await page.setViewportSize({ width, height: 800 })
+  await page.setViewportSize({ width, height })
   await page.emulateMedia({ colorScheme, reducedMotion })
 
   if (block) await page.route(block, (route) => route.abort())
