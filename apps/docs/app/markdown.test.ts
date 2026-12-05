@@ -246,7 +246,24 @@ describe('the Markdown files', () => {
       assert.ok(button.startsWith('---\ntitle: "Button"\n'))
       assert.ok(button.includes(`url: "${canonicalUrl('docs/components/button/')}"`))
       assert.ok(button.includes('\n# Button\n'))
-      assert.ok(button.includes('\n```bash\nnpx remixcn add button\n```\n'))
+      // shadcn's command leads, after the setup it needs, and the release note comes before remixcn's commands.
+      let order = [
+        `(${canonicalUrl('docs/installation/#shadcn')})`,
+        '\n```bash\nnpx shadcn@latest add @remixcn/button\n```\n',
+        'Needs the npm release',
+        '\n```bash\nnpx remixcn add button\n```\n',
+        '\n```bash\nbunx remixcn add button\n```\n',
+      ].map((text) => button.indexOf(text))
+      assert.ok(
+        order.every((at) => at > -1),
+        `${order}`,
+      )
+      assert.deepEqual(
+        order,
+        [...order].sort((a, b) => a - b),
+      )
+      let select = await (await get(markdownHref('docs/components/select/'))).text()
+      assert.ok(select.includes('\n```bash\nnpx shadcn@latest add @remixcn/select @remixcn/field\n```\n'))
       assert.ok(button.includes('\n| Prop | Type | Description |\n| --- | --- | --- |\n'))
       assert.ok(button.includes(`(${canonicalUrl('docs/installation/#manual')})`))
       assert.ok(!button.includes('Copy Page') && !button.includes('Next:') && !button.includes('On this page'))

@@ -8,7 +8,7 @@ import * as formExamples from '../../../registry/examples/form.tsx'
 import { readModuleApi } from './api.ts'
 import { arrangeExamples, componentPage } from './component-page.tsx'
 import { pages, searchEntries } from './pages.ts'
-import { remixcnCommands } from './install.ts'
+import { remixcnCommands, shadcnAddCommand, shadcnCommands } from './install.ts'
 import {
   catalogNames,
   componentReference,
@@ -439,6 +439,17 @@ describe('the component pages', () => {
     assert.deepEqual(select.installs, ['select', 'field'])
     let checkbox = componentPages.find((page) => page.reference!.name === 'checkbox')!.reference!
     assert.deepEqual(checkbox.installs, ['checkbox'])
+  })
+
+  it("lead with shadcn's command for every item of the install list, in order, each in the @remixcn registry", () => {
+    let items = new Set(registry.items.map((item) => item.name))
+    for (let page of componentPages) {
+      let { installs } = page.reference!
+      for (let name of installs) assert.ok(items.has(name), `${name} isn't an item of registry.json`)
+    }
+    assert.equal(shadcnAddCommand(['button']), shadcnCommands.namespaced)
+    assert.equal(shadcnAddCommand(['button']), 'npx shadcn@latest add @remixcn/button')
+    assert.equal(shadcnAddCommand(['select', 'field']), 'npx shadcn@latest add @remixcn/select @remixcn/field')
   })
 
   it('offer the same remixcn command through npm, pnpm, yarn and bun', () => {
