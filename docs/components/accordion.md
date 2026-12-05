@@ -71,7 +71,8 @@ The panel: a `role="region"` named by its trigger through `aria-labelledby`. Tak
 
 ## Composition
 
-- **Keyboard.** Tab and Shift+Tab move between triggers, and Enter or Space opens and closes an item. Disabled triggers leave the tab order. The arrow keys don't move between triggers: the WAI-ARIA Authoring Practices dropped that pattern, and Base UI at the pinned commit deprecated it (`loopFocus` and `orientation` "no longer affect keyboard focus behavior").
+- **Keyboard.** Tab and Shift+Tab move between triggers, and Enter or Space opens and closes an item. Disabled triggers leave the tab order. The arrow keys don't move between triggers: the WAI-ARIA Authoring Practices dropped that pattern, and Base UI at the pinned commit deprecated it (`loopFocus` and `orientation` "no longer affect keyboard focus behavior"). A horizontal accordion keeps the same keys: arrows, Home and End do what the browser does.
+- **Orientation.** `orientation="horizontal"` only marks the accordion with `data-orientation="horizontal"`. Lay the items out in a row with your own styles, such as `'&[data-orientation="horizontal"]': { flexDirection: 'row' }` in a `css()` on the accordion.
 - **Headings.** Set `headingLevel` to fit your page, so the triggers land in the right place in the outline.
 - **Styles.** A `css()` on a part renders after its own rule and wins, such as `paddingInline` on the trigger and the panel for bordered items. The panel styles its own links and paragraphs: links are underlined, and paragraphs have space between them.
 - **Rich panels.** Panels hold any content, such as links and buttons. Focus inside a panel that closes moves to its trigger.
@@ -114,7 +115,8 @@ The panel: a `role="region"` named by its trigger through `aria-labelledby`. Tak
 Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `test:e2e`):
 
 - Each trigger is a native button inside a heading of the chosen level, with `aria-expanded`. An open panel is a region named by its trigger, and the trigger's `aria-controls` names it.
-- Tab moves between triggers and skips disabled ones. Enter and Space open and close items. Single mode closes the other item.
+- Tab and Shift+Tab move between triggers and skip disabled ones. Enter and Space open and close items. Single mode closes the other item.
+- A horizontal accordion keeps those keys and its open items, the arrows, Home and End leave focus where it is, and a click still opens an item.
 - Every `aria-controls` and `aria-labelledby` on the example page points at an element, ids are unique, and the server's ids pair up after hydration too.
 - The server renders the first state, and hydration keeps it. An accordion the page renders outside any client entry stays as the server rendered it.
 - Changes can be cancelled. A controlled accordion changes only when its owner renders it.

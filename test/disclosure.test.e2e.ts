@@ -113,6 +113,9 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
 
     await page.keyboard.press('Tab')
     assert.equal(await focusedText(page), 'Can I change my subscription plan?')
+    await page.keyboard.press('Shift+Tab')
+    assert.equal(await focusedText(page), 'How do I reset my password?')
+    await page.keyboard.press('Tab')
     await page.keyboard.press(' ')
     assert.deepEqual(await expanded(page, 'Basic'), ['Can I change my subscription plan?'])
     await page.keyboard.press(' ')
@@ -122,6 +125,39 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     await disabled.getByRole('button', { name: 'Can I access my account history?' }).focus()
     await page.keyboard.press('Tab')
     assert.equal(await focusedText(page), 'How do I update my email address?')
+  })
+
+  it('keep the browser keys and the disabled item out of the tab order in a horizontal accordion', async (t) => {
+    let { page } = await open(t)
+    let horizontal = example(page, 'Horizontal')
+    let accordion = horizontal.locator('[data-slot="accordion"]')
+
+    assert.equal(await accordion.getAttribute('data-orientation'), 'horizontal')
+    assert.equal(await accordion.evaluate((node) => getComputedStyle(node).flexDirection), 'row')
+    assert.deepEqual(await expanded(page, 'Horizontal'), ['Draft'])
+
+    await horizontal.getByRole('button', { name: 'Draft' }).focus()
+    for (let key of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End']) {
+      await page.keyboard.press(key)
+      assert.equal(await focusedText(page), 'Draft', key)
+    }
+    assert.deepEqual(await expanded(page, 'Horizontal'), ['Draft'])
+
+    await page.keyboard.press('Tab')
+    assert.equal(await focusedText(page), 'Paid')
+    await page.keyboard.press('Shift+Tab')
+    assert.equal(await focusedText(page), 'Draft')
+
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Enter')
+    assert.deepEqual(await expanded(page, 'Horizontal'), ['Paid'])
+    await page.keyboard.press(' ')
+    assert.deepEqual(await expanded(page, 'Horizontal'), [])
+
+    await horizontal.getByRole('button', { name: 'Draft' }).click()
+    assert.deepEqual(await expanded(page, 'Horizontal'), ['Draft'])
+    await horizontal.getByRole('button', { name: 'Sent' }).click({ force: true })
+    assert.deepEqual(await expanded(page, 'Horizontal'), ['Draft'])
   })
 
   it('keep one answer open in the controlled example and say so', async (t) => {
