@@ -62,6 +62,11 @@ interface OpenOptions {
   /** Holds the page's entry module, and with it hydration, until its release(). The page is read once it commits. */
   hold?: Hold
   /**
+   * The glob of the requests `hold` holds in place of the entry module, such as a frame's page, from the
+   * first load on. A held frame holds the load event too, so the page is read once it commits as well.
+   */
+  holdPattern?: string
+  /**
    * Gets the URL of every font file the page and its frames ask for, from the first load on. Routing
    * them turns off the browser's cache, so each load asks again, as no engine's own records promise:
    * Firefox fires no request event for a file its cache answers, and WebKit's resource timing can
@@ -88,6 +93,7 @@ export async function open(
     reducedMotion = 'reduce',
     block,
     hold,
+    holdPattern = '**/entry.ts*',
     fonts,
     empty,
   }: OpenOptions = {},
@@ -117,7 +123,7 @@ export async function open(
       (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Empty</title>' }),
     )
   }
-  if (hold) await hold.attach(page, '**/entry.ts*')
+  if (hold) await hold.attach(page, holdPattern)
   if (fonts) {
     await page.route(/\.(woff2?|ttf|otf)(\?|$)/, (route) => {
       fonts.push(route.request().url())
