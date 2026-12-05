@@ -82,6 +82,19 @@ function defaultRegistryItem(url: string): string | undefined {
 }
 
 /**
+ * The address that stands in for `address` under `replace`, which maps
+ * @remixcn names to the items an app installs in their place, such as a
+ * preset's icons-tabler for icons.
+ */
+function replacedAddress(address: string, replace: Readonly<Record<string, string>>, dependencyOf?: string) {
+  let name =
+    /^@remixcn\/(.+)$/.exec(address)?.[1] ??
+    (dependencyOf === undefined && itemName.test(address) ? address : undefined) ??
+    (dependencyOf !== undefined && /^https?:\/\//i.test(address) ? defaultRegistryItem(address) : undefined)
+  return name !== undefined && Object.hasOwn(replace, name) ? `${defaultNamespace}/${replace[name]}` : address
+}
+
+/**
  * Reads one address: a name in @remixcn, @namespace/name in a configured
  * registry, an item URL, or a local item file. Registry items may name only
  * namespaced items and URLs, so a remote item never reads a local file.
@@ -226,6 +239,8 @@ export interface ResolveContext {
   fetchJson: FetchJson
   /** The app's remix version, which each item's meta.remix must match. */
   remix?: string
+  /** @remixcn items the app installs in place of others, such as a preset's icons-tabler for icons. */
+  replace?: Readonly<Record<string, string>>
 }
 
 /** Loads the JSON at `source`, as the registry serves it. */
@@ -273,7 +288,8 @@ export async function resolveItems(
 
     let dependencies = [...new Set(item.registryDependencies)].sort()
     for (let dependency of dependencies) {
-      let dependencySource = parseAddress(dependency, { ...context, dependencyOf: item.name })
+      let address = context.replace ? replacedAddress(dependency, context.replace, item.name) : dependency
+      let dependencySource = parseAddress(address, { ...context, dependencyOf: item.name })
       await visit(dependencySource, [...chain, { location: source.location, name: item.name }])
     }
 
@@ -284,7 +300,8 @@ export async function resolveItems(
 
   let requested = new Set<string>()
   for (let input of inputs) {
-    let item = await visit(parseAddress(input, context), [])
+    let address = context.replace ? replacedAddress(input, context.replace) : input
+    let item = await visit(parseAddress(address, context), [])
     requested.add(item.name)
   }
 

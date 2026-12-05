@@ -33,12 +33,28 @@
         "components": { "description": "Recipes and examples: @components/ targets.", "type": "string", "minLength": 1 }
       }
     },
+    "preset": {
+      "description": "The preset from Create that remixcn init --preset or remixcn apply set the app in. With the style part, later adds draw its icon library, and a registry URL's {style} names its style.",
+      "type": "object",
+      "required": ["code", "parts"],
+      "properties": {
+        "code": { "description": "The preset code, such as b0.", "type": "string", "pattern": "^[ab][0-9A-Za-z]{1,9}$" },
+        "parts": {
+          "description": "The parts the app took from the preset: style (the component family and its icons), theme (colors, radius and menu) and font.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["style", "theme", "font"] }
+        }
+      },
+      "additionalProperties": false
+    },
     "registries": {
       "description": "Registry namespaces and their item URL templates. remixcn adds @remixcn.",
       "type": "object",
       "propertyNames": { "pattern": "^@[a-z0-9][a-z0-9-]*$" },
       "additionalProperties": {
-        "description": "An HTTPS URL with a {name} placeholder. Plain HTTP works only for localhost.",
+        "description": "An HTTPS URL with a {name} placeholder, and optionally a {style} placeholder, which remixcn fills in with the app's preset style. Plain HTTP works only for localhost.",
         "type": "string",
         "pattern": "^(https://|http://(localhost|127\\.0\\.0\\.1|\\[::1\\])[:/]).*\\{name\\}"
       }

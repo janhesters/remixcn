@@ -21,6 +21,7 @@ import type { TestContext } from 'remix/test'
 
 import { readModuleApi } from '../apps/docs/app/api.ts'
 import { pages } from '../apps/docs/app/pages.ts'
+import { isIconVariant } from '../packages/cli/src/registry.ts'
 import { inPool, installInto, packCli, runNode } from './packed-cli.ts'
 import { serveRegistry } from './static-server.ts'
 
@@ -165,7 +166,13 @@ describe('the catalog installed in clean apps', () => {
       assert.equal(build.status, 0, build.stdout + build.stderr)
       registry = await serveRegistry(out, '/remixcn/r/')
 
-      await installInto(bin, join(scratch, combinedApp), registry.url, names)
+      // Each icon library's item replaces icons.tsx, so it installs only alone.
+      await installInto(
+        bin,
+        join(scratch, combinedApp),
+        registry.url,
+        names.filter((name) => !isIconVariant(name)),
+      )
       await inPool(names, 8, (name) => installInto(bin, join(scratch, `alone-${name}`), registry!.url, [name]))
     },
     { timeout: 240_000 },

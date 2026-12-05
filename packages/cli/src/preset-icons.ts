@@ -246,6 +246,27 @@ export const presetIconRoles = {
   ),
   search: names('SearchIcon', 'IconSearch', 'Search01Icon', 'MagnifyingGlassIcon', 'RiSearchLine'),
   settings: names('SettingsIcon', 'IconSettings', 'Settings01Icon', 'GearIcon', 'RiSettingsLine'),
+  // RemixCN's components: the icons of registry/lib/icons.tsx that no canvas draws, as upstream's base
+  // components and their examples name them (#266).
+  'chevron-left': names('ChevronLeftIcon', 'IconChevronLeft', 'ArrowLeft01Icon', 'CaretLeftIcon', 'RiArrowLeftSLine'),
+  'arrow-down': names('ArrowDownIcon', 'IconArrowDown', 'ArrowDown02Icon', 'ArrowDownIcon', 'RiArrowDownLine'),
+  'circle-check': names(
+    'CircleCheckIcon',
+    'IconCircleCheck',
+    'CheckmarkCircle02Icon',
+    'CheckCircleIcon',
+    'RiCheckboxCircleLine',
+  ),
+  'info-circle': names('InfoIcon', 'IconInfoCircle', 'InformationCircleIcon', 'InfoIcon', 'RiInformationLine'),
+  'triangle-alert': names('TriangleAlertIcon', 'IconAlertTriangle', 'Alert02Icon', 'WarningIcon', 'RiErrorWarningLine'),
+  'octagon-x': names(
+    'OctagonXIcon',
+    'IconAlertOctagon',
+    'MultiplicationSignCircleIcon',
+    'XCircleIcon',
+    'RiCloseCircleLine',
+  ),
+  clock: names('ClockIcon', 'IconClock', 'Clock01Icon', 'ClockIcon', 'RiTimeLine'),
 } as const satisfies Record<string, RoleNames>
 
 export type PresetIconRole = keyof typeof presetIconRoles
@@ -271,6 +292,31 @@ export const presetIconGridRoles: readonly PresetIconRole[] = [
   'search',
   'settings',
 ]
+
+/**
+ * The role each icon of registry/lib/icons.tsx draws, so a preset's icon
+ * library can supply RemixCN's components with the same exports (C-3684).
+ */
+export const presetComponentIcons = {
+  CheckIcon: 'check',
+  ChevronDownIcon: 'chevron-down',
+  ChevronLeftIcon: 'chevron-left',
+  ChevronRightIcon: 'chevron-right',
+  XIcon: 'x',
+  MinusIcon: 'minus',
+  CircleAlertIcon: 'circle-alert',
+  CopyIcon: 'copy',
+  EllipsisIcon: 'more-horizontal',
+  ArrowDownIcon: 'arrow-down',
+  SearchIcon: 'search',
+  CircleCheckIcon: 'circle-check',
+  InfoIcon: 'info-circle',
+  TriangleAlertIcon: 'triangle-alert',
+  OctagonXIcon: 'octagon-x',
+  LoaderIcon: 'loader',
+  CalendarIcon: 'calendar',
+  ClockIcon: 'clock',
+} as const satisfies Record<string, PresetIconRole>
 
 /** What draws a role in a library: the glyph's name, the library's wrapping attributes and the glyph's elements. */
 export interface PresetIconDrawing {
