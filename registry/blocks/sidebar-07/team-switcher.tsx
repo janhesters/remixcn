@@ -9,13 +9,12 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
   dropdownMenuTrigger,
-  dropdownMenuValueChangeType,
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { getSidebarContext, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
 
@@ -60,18 +59,12 @@ const styles = {
     lineHeight: 1.25,
     '& > span': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
     '& > span:first-child': { fontWeight: 500 },
-    '& > span:last-child': { fontSize: 'var(--text-xs)' },
+    '& > span:last-child': { fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' },
   }),
   heading: css({ color: 'var(--muted-foreground)', fontSize: 'var(--text-xs)' }),
+  // Each team and Add team are actions, 40px tall with their mark.
   option: css({ gap: 'calc(var(--spacing) * 2)', padding: 'calc(var(--spacing) * 2)' }),
   mark: css({
-    ...square,
-    width: 'calc(var(--spacing) * 6)',
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-md)',
-  }),
-  add: css({ gap: 'calc(var(--spacing) * 2)', padding: 'calc(var(--spacing) * 2)' }),
-  addMark: css({
     ...square,
     width: 'calc(var(--spacing) * 6)',
     border: '1px solid var(--border)',
@@ -105,30 +98,36 @@ export function TeamSwitcher(handle: Handle<{ teams: Team[] }>) {
               <UpDownIcon />
             </SidebarMenuButton>
             <DropdownMenuContent align="start" side={sidebar.isMobile ? 'bottom' : 'inline-end'} sideOffset={4}>
-              <DropdownMenuRadioGroup
-                value={team.name}
-                mix={on(dropdownMenuValueChangeType, (event) => {
-                  active = event.value
-                  void handle.update()
-                })}
-              >
+              <DropdownMenuGroup>
                 <DropdownMenuLabel mix={styles.heading}>Teams</DropdownMenuLabel>
-                {teams.map((option) => (
-                  <DropdownMenuRadioItem key={option.name} value={option.name} mix={styles.option}>
+                {teams.map((option, index) => (
+                  <DropdownMenuItem
+                    key={option.name}
+                    mix={[
+                      styles.option,
+                      on('click', () => {
+                        active = option.name
+                        void handle.update()
+                      }),
+                    ]}
+                  >
                     <span mix={styles.mark}>
                       <option.logo />
                     </span>
                     {option.name}
-                  </DropdownMenuRadioItem>
+                    <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
+                  </DropdownMenuItem>
                 ))}
-              </DropdownMenuRadioGroup>
+              </DropdownMenuGroup>
               <DropdownMenuSeparator />
-              <DropdownMenuItem mix={styles.add}>
-                <span mix={styles.addMark}>
-                  <PlusIcon />
-                </span>
-                <span mix={styles.addText}>Add team</span>
-              </DropdownMenuItem>
+              <DropdownMenuGroup>
+                <DropdownMenuItem mix={styles.option}>
+                  <span mix={styles.mark}>
+                    <PlusIcon />
+                  </span>
+                  <span mix={styles.addText}>Add team</span>
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </SidebarMenuItem>
