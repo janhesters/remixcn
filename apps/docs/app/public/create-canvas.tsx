@@ -5,12 +5,14 @@
 // on this origin, and only one the shared parser reads. The frame keeps its
 // own focus, menus, dialogs and scroll apart from the editor, and passes
 // the editor's shortcuts pressed inside it on to the editor, as upstream's
-// preview page does.
+// preview page does. It draws the components' own icons, such as Select's
+// chevron, in the preset's icon library too, as an installed app does.
 import { clientEntry, ref } from 'remix/component'
 
 import { parsePresetSearchParams } from '../../../../packages/cli/src/preset.ts'
 import type { PresetConfig } from '../../../../packages/cli/src/preset.ts'
 import { resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
+import { followComponentIcons } from './create-component-icons.ts'
 import {
   commandMessage,
   isEditableTarget,
@@ -64,6 +66,7 @@ const overlayOpen = () => document.querySelector('dialog[open], [popover]:popove
 
 export const CreateCanvas = clientEntry(import.meta.url, function CreateCanvas() {
   let listen = ref((_node, signal) => {
+    followComponentIcons(document.body, signal)
     let initial = presetOf(window.location.search) ?? presetOf(editorSearch())
     if (initial) applyPreset(initial)
 
