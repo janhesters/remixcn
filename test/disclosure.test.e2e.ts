@@ -1,32 +1,53 @@
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createDisclosureExamples } from './fixtures/disclosure/server.tsx'
+import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#613).
+const it = probe('disclosure')
 
 // Pages open with reduced motion, so panels move in 0s and every read sees
 // the final state. The motion test opts back in.
 async function open(t: TestContext, { reducedMotion = 'reduce' as 'reduce' | 'no-preference', hydrate = true } = {}) {
-  let examples = await createDisclosureExamples()
+  phase(t, 'open: start')
+  // First, so its teardown keeps a failed test's trace before the page closes.
+  let trace = traceOnFailure(t)
+  let examples = await step(t, 'create the disclosure examples', createDisclosureExamples)
   t.after(() => void examples.close())
 
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
+  let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
+  await step(t, 'start the trace', () => trace.start(page))
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
   await page.goto('/')
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  phase(t, 'open: navigated')
+  if (hydrate) {
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    phase(t, 'open: hydrated')
+  }
   return { page, server }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
 
 async function withoutJavaScript(t: TestContext, page: Page, baseURL: string) {
-  let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL })
-  t.after(() => context.close())
-  let staticPage = await context.newPage()
+  let browser = page.context().browser()!
+  let context = await step(t, 'static: browser.newContext({"javaScriptEnabled":false})', () =>
+    browser.newContext({ javaScriptEnabled: false, baseURL }),
+  )
+  t.after(function closeStaticContext() {
+    return context.close()
+  })
+  // A page without JavaScript never answers the watchdog's checks.
+  let staticPage = watchPage(t, await step(t, 'static: context.newPage()', () => context.newPage()), {
+    label: 'static',
+    watchdog: false,
+  })
   await staticPage.goto('/')
   return staticPage
 }
