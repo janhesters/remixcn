@@ -84,6 +84,26 @@ async function watchSlashes(page: Page) {
   return () => page.evaluate(() => (window as unknown as { slashPresses: boolean[] }).slashPresses)
 }
 
+/**
+ * Waits until the search footer offers the install command, and checks it's
+ * exactly that one, not a command that only starts with it.
+ */
+async function searchInstall(search: ReturnType<Page['locator']>, expected: string) {
+  let code = search.locator('[data-docs-search-install] code')
+  await waitForText(code, expected)
+  assert.equal(await code.textContent(), expected)
+  return expected
+}
+
+/** The shadcn command the open component page's Installation panel shows. */
+function installationCommand(page: Page) {
+  return page
+    .locator('[data-docs-install-panel="command"] [data-docs-source]')
+    .first()
+    .locator('[data-slot="code-block-code"]')
+    .textContent()
+}
+
 /** Waits two animation frames, so a dialog a key press opened would have rendered. */
 function settle(page: Page) {
   return page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
@@ -98,12 +118,40 @@ describe('the search', () => {
     await page.keyboard.type('button')
     await waitForText(search.getByRole('option', { selected: true }), /^Button$/)
     assert.equal(await search.getByRole('option').first().textContent(), 'Button')
-    await waitForText(search.locator('[data-docs-search-install]'), 'npx remixcn add button')
+    let install = await searchInstall(search, 'npx shadcn@latest add @remixcn/button')
     await waitForText(search.getByRole('group', { name: 'In the articles' }), 'Button')
 
     await page.keyboard.press('Enter')
     await waitForText(heading(page), 'Button')
     assert.equal(new URL(page.url()).pathname, button)
+    assert.equal(await installationCommand(page), install)
+    assert.deepEqual(problems, [])
+  })
+
+  it("shows Select's command with Field, which its usage installs too, whole at a phone's width, and opens Select", async (t) => {
+    let { page, problems } = await open(t, href('docs/'), { width: 320 })
+
+    await page.keyboard.press('Control+k')
+    let search = await searchReady(page)
+    await page.keyboard.type('select')
+    await waitForText(search.getByRole('option', { selected: true }), /^Select$/)
+    let install = await searchInstall(search, 'npx shadcn@latest add @remixcn/select @remixcn/field')
+    let code = search.locator('[data-docs-search-install] code')
+    let fits = await code.evaluate((element) => {
+      let box = element.getBoundingClientRect()
+      let dialog = element.closest('dialog, [role="dialog"]')!.getBoundingClientRect()
+      return {
+        inDialog: box.left >= dialog.left && box.right <= dialog.right,
+        inWindow: box.left >= 0 && box.right <= window.innerWidth,
+        unclipped: element.scrollWidth <= element.clientWidth + 1,
+      }
+    })
+    assert.deepEqual(fits, { inDialog: true, inWindow: true, unclipped: true })
+
+    await page.keyboard.press('Enter')
+    await waitForText(heading(page), 'Select')
+    assert.equal(new URL(page.url()).pathname, href('docs/components/select/'))
+    assert.equal(await installationCommand(page), install)
     assert.deepEqual(problems, [])
   })
 
@@ -201,7 +249,7 @@ describe('the search', () => {
     let search = await searchReady(page)
     let install = search.locator('[data-docs-search-install]')
     await page.keyboard.type('button')
-    await waitForText(install, 'npx remixcn add button')
+    await searchInstall(search, 'npx shadcn@latest add @remixcn/button')
 
     await page.keyboard.press('Control+a')
     await page.keyboard.type('zzzz')
@@ -222,7 +270,15 @@ describe('the search', () => {
     await waitForText(selected, 'ButtonGroup')
     assert.equal(await selected.getAttribute('data-docs-search-result'), '')
     assert.equal(await selected.locator('mark').first().textContent(), 'ButtonGroup')
-    await waitForText(install, 'npx remixcn add button-group')
+    let command = await searchInstall(search, 'npx shadcn@latest add @remixcn/button-group @remixcn/button')
+
+    await page.keyboard.press('Enter')
+    await waitForText(heading(page), 'Button Group')
+    let opened = new URL(page.url())
+    assert.equal(opened.pathname, href('docs/components/button-group/'))
+    assert.notEqual(opened.hash, '', 'the section result opens its section, not the top of the page')
+    await waitForHeadingInView(page, decodeURIComponent(opened.hash.slice(1)))
+    assert.equal(await installationCommand(page), command)
   })
 
   it('says when nothing matches, and moves through the results with the arrow keys', async (t) => {

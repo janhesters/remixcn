@@ -1,6 +1,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { shadcnAddCommand } from './install.ts'
 import { crumbsFor, navigation, navigationGroups, neighborsFor, pages, searchEntries } from './pages.ts'
 import { findPages } from './public/search-match.ts'
 import { basePath, href } from './site.ts'
@@ -202,6 +203,17 @@ describe('searchEntries', () => {
       group: 'Components',
     })
     assert.ok(button?.keywords.includes('submit'))
+  })
+
+  it("gives a component page its Installation panel's shadcn command, with every item it installs in order, and a guide none", () => {
+    let install = (title: string) => searchEntries.find((entry) => entry.title === title)?.install
+    assert.equal(install('Button'), 'npx shadcn@latest add @remixcn/button')
+    assert.equal(install('Select'), 'npx shadcn@latest add @remixcn/select @remixcn/field')
+    for (let page of pages) {
+      let entry = searchEntries.find((candidate) => candidate.href === href(page.path))
+      if (!entry) continue
+      assert.equal(entry.install, page.reference ? shadcnAddCommand(page.reference.installs) : undefined, page.path)
+    }
   })
 
   it('finds the Message pattern by Message and by AI Message, and the base Message by Message, each under its group', () => {

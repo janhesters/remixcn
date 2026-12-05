@@ -27,7 +27,7 @@ import { page as shimmer } from './content/shimmer.tsx'
 import { page as skills } from './content/skills.tsx'
 import { page as theming } from './content/theming.tsx'
 import { page as typeset } from './content/typeset.tsx'
-import { installCommand } from './install.ts'
+import { shadcnAddCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
 import type { NavGroup, NavItem } from './public/chrome.tsx'
 import type { SearchEntry } from './public/search-match.ts'
@@ -163,7 +163,7 @@ export const searchEntries: SearchEntry[] = navigationGroups.flatMap((group) =>
     href: href(page.path),
     group: group.title,
     keywords: page.keywords ?? [],
-    ...(page.reference ? { install: installCommand(page.reference.installs) } : {}),
+    ...(page.reference ? { install: shadcnAddCommand(page.reference.installs) } : {}),
   })),
 )
 

@@ -10,7 +10,7 @@ export interface SearchEntry {
   href: string
   group: string
   keywords: string[]
-  /** The command that installs a component page's items, such as `npx remixcn add button`. */
+  /** The command that installs a component page's items, such as `npx shadcn@latest add @remixcn/button`. */
   install?: string
 }
 
