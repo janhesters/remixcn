@@ -1,7 +1,8 @@
 // Create's preset fonts and icons (C-3684, C-3685, #381) on the static build,
 // as GitHub Pages serves it: the style sample and Canvas 01 load a preset's
 // heading and body faces from the site itself, an inherited heading takes the
-// body's face, every icon library draws its pinned glyph, a reopened preset
+// body's face, every icon library draws its pinned glyph, also in the
+// components' own icons, such as Select's chevron, a reopened preset
 // brings back its fonts and icons, the preview links every notice, and a docs
 // page loads no font. test/site.ts holds the build and the helpers.
 import * as assert from 'remix/assert'
@@ -276,6 +277,25 @@ describe('the preset icons', () => {
       .evaluate((group) => [group.getAttribute('data-preset-icon-glyph'), group.firstElementChild?.getAttribute('d')])
     let plus = presetIconDrawing('plus', 'phosphor')
     assert.deepEqual(drawn, [plus.glyph, plus.nodes[0]![1].d])
+    assert.deepEqual(problems, [])
+  })
+
+  it('draw the components’ own icons, such as Select’s chevron, in the preset’s library, as an installed app does', async (t) => {
+    let { page, problems } = await open(t, canvas01)
+    let frame = page.mainFrame()
+    for (let library of libraries) {
+      await page.goto(`${canvas01}?preset=${code({ iconLibrary: library })}`)
+      await frame.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+      await until(() => frame.locator('html').getAttribute('data-preset-icon-library'), library, library)
+      let chevron = frame.locator('[data-slot="select-icon"] svg[data-preset-component-icon="chevron-down"]').first()
+      await chevron.waitFor({ state: 'attached' })
+      let painted = await chevron.evaluate((svg) =>
+        [...svg.children]
+          .filter((child) => getComputedStyle(child).display !== 'none')
+          .map((child) => [child.getAttribute('data-preset-icon'), child.getAttribute('data-preset-icon-glyph')]),
+      )
+      assert.deepEqual(painted, [[library, presetIconDrawing('chevron-down', library).glyph]], library)
+    }
     assert.deepEqual(problems, [])
   })
 

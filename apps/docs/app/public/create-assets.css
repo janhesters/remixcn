@@ -1,7 +1,8 @@
 /*
  * Create's preview documents load this sheet, and no other page does (C-3684,
  * C-3685). It shows the drawing of the icon library the frame's preset names
- * on the root, and Lucide before a preset applies, and it declares every
+ * on the root, and Lucide before a preset applies, also for the components'
+ * own icons that create-component-icons.ts draws, and it declares every
  * preset font's local face, which a browser downloads only once the preset's
  * stacks name it. The faces come from presetFontFaceRules() in
  * packages/cli/src/preset-fonts.ts, which apps/docs/app/create-assets.test.ts
@@ -13,6 +14,11 @@
   :root:not([data-preset-icon-library="phosphor"]) [data-preset-icon="phosphor"],
   :root:not([data-preset-icon-library="remixicon"]) [data-preset-icon="remixicon"],
   :root[data-preset-icon-library]:not([data-preset-icon-library="lucide"]) [data-preset-icon="lucide"] {
+    display: none;
+  }
+
+  /* A component's own icon, which create-component-icons.ts drew in every library beside it. */
+  [data-preset-component-icon] > :not([data-preset-icon]) {
     display: none;
   }
 }
