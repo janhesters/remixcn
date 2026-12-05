@@ -12,4 +12,4 @@ External sites stay out of required CI, so no lane runs the capture. Jan's recor
 
 ## Records
 
-Each block's page, such as [`dashboard-01.md`](dashboard-01.md), says what was compared, what changed, and each difference that stays with its reason. Its `evidence/<block>/` folder keeps the run's `capture.json`, `summary.md` and the screenshots.
+Each block's page, such as [`dashboard-01.md`](dashboard-01.md), says what was compared, what changed, and each difference that stays with its reason. Its `evidence/<block>/` folder keeps the run's `capture.json`, `summary.md` and the screenshots. Sidebar 05's record came from its own scripts in [`sidebar-05/`](sidebar-05/), which keep motion on to measure the collapse and the drawer frame by frame.
