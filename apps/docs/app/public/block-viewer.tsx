@@ -207,6 +207,9 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
     let restId = `${name}-rest`
     let shown = command.replace('shadcn@latest', 'shadcn')
     let status = copied ? `Copied ${command}` : copyFailed ? `Couldn't copy ${command}` : ''
+    // Until this entry runs, the views and widths do nothing, and the fallback hides them once it's two
+    // seconds late, which would take a keyboard reader's focus with them. So they take no focus until then.
+    let waiting = ready ? undefined : true
 
     return (
       <div
@@ -218,7 +221,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
         mix={start}
       >
         <div data-docs-block-toolbar="">
-          <Tabs value={view} data-docs-block-views="" mix={pickView}>
+          <Tabs value={view} inert={waiting} data-docs-block-views="" mix={pickView}>
             <TabsList aria-label={`View of ${title}`}>
               <TabsTrigger value="preview">Preview</TabsTrigger>
               <TabsTrigger value="code">Code</TabsTrigger>
@@ -236,6 +239,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
                 spacing={1}
                 value={[width]}
                 aria-label={`Preview width of ${title}`}
+                inert={waiting}
                 data-docs-block-widths=""
                 mix={pickWidth}
               >
