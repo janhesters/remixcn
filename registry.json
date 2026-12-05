@@ -1418,6 +1418,62 @@
       "files": [{ "path": "registry/lib/icons.tsx", "type": "registry:lib", "target": "@lib/icons.tsx" }]
     },
     {
+      "name": "icons-lucide",
+      "type": "registry:lib",
+      "title": "Icons (Lucide)",
+      "description": "RemixCN's icons and Icon wrapper drawn from Lucide, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+      "registryDependencies": ["@remixcn/licenses"],
+      "files": [
+        { "path": "registry/lib/icons-lucide.tsx", "type": "registry:lib", "target": "@lib/icons.tsx" },
+        { "path": "registry/presets/icons/lucide/FEATHER-LICENSE", "type": "registry:file", "target": "@lib/remixcn/presets/icons/lucide/FEATHER-LICENSE" },
+        { "path": "registry/presets/icons/lucide/LICENSE", "type": "registry:file", "target": "@lib/remixcn/presets/icons/lucide/LICENSE" }
+      ]
+    },
+    {
+      "name": "icons-tabler",
+      "type": "registry:lib",
+      "title": "Icons (Tabler Icons)",
+      "description": "RemixCN's icons and Icon wrapper drawn from Tabler Icons, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+      "registryDependencies": ["@remixcn/licenses"],
+      "files": [
+        { "path": "registry/lib/icons-tabler.tsx", "type": "registry:lib", "target": "@lib/icons.tsx" },
+        { "path": "registry/presets/icons/tabler/LICENSE", "type": "registry:file", "target": "@lib/remixcn/presets/icons/tabler/LICENSE" }
+      ]
+    },
+    {
+      "name": "icons-hugeicons",
+      "type": "registry:lib",
+      "title": "Icons (HugeIcons)",
+      "description": "RemixCN's icons and Icon wrapper drawn from HugeIcons, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+      "registryDependencies": ["@remixcn/licenses"],
+      "files": [
+        { "path": "registry/lib/icons-hugeicons.tsx", "type": "registry:lib", "target": "@lib/icons.tsx" },
+        { "path": "registry/presets/icons/hugeicons/LICENSE.md", "type": "registry:file", "target": "@lib/remixcn/presets/icons/hugeicons/LICENSE.md" }
+      ]
+    },
+    {
+      "name": "icons-phosphor",
+      "type": "registry:lib",
+      "title": "Icons (Phosphor Icons)",
+      "description": "RemixCN's icons and Icon wrapper drawn from Phosphor Icons, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+      "registryDependencies": ["@remixcn/licenses"],
+      "files": [
+        { "path": "registry/lib/icons-phosphor.tsx", "type": "registry:lib", "target": "@lib/icons.tsx" },
+        { "path": "registry/presets/icons/phosphor/LICENSE", "type": "registry:file", "target": "@lib/remixcn/presets/icons/phosphor/LICENSE" }
+      ]
+    },
+    {
+      "name": "icons-remixicon",
+      "type": "registry:lib",
+      "title": "Icons (Remix Icon)",
+      "description": "RemixCN's icons and Icon wrapper drawn from Remix Icon, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+      "registryDependencies": ["@remixcn/licenses"],
+      "files": [
+        { "path": "registry/lib/icons-remixicon.tsx", "type": "registry:lib", "target": "@lib/icons.tsx" },
+        { "path": "registry/presets/icons/remixicon/License", "type": "registry:file", "target": "@lib/remixcn/presets/icons/remixicon/License" }
+      ]
+    },
+    {
       "name": "layer",
       "type": "registry:lib",
       "title": "Dismissable layer",

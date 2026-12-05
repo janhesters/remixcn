@@ -6,7 +6,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { CliError } from './errors.ts'
-import { checkRegistryUrl, createFetcher, readJsonFile } from './network.ts'
+import { checkRegistryUrl, createByteFetcher, createFetcher, readJsonFile } from './network.ts'
 
 type Answer = (url: string, init: RequestInit) => Response | Promise<Response>
 
@@ -216,5 +216,28 @@ describe('readJsonFile', () => {
     } finally {
       rmSync(directory, { recursive: true, force: true })
     }
+  })
+})
+
+describe('createByteFetcher', () => {
+  it('returns a binary file as it was served, within the same bounds as JSON', async () => {
+    let font = new Uint8Array([0x77, 0x4f, 0x46, 0x32, 0xff, 0x00, 0xfe])
+    let { fetch, requests } = fakeFetch((url) =>
+      url.endsWith('missing.woff2')
+        ? new Response('', { status: 404 })
+        : url.endsWith('large.woff2')
+          ? new Response(new Uint8Array(32))
+          : new Response(font),
+    )
+    let fetchBytes = createByteFetcher({ fetch, userAgent: 'remixcn/1.2.3', limits: { maxBytes: 16 } })
+
+    assert.deepEqual(await fetchBytes('https://example.com/r/presets/fonts/inter/inter.woff2'), font)
+    assert.equal(new Headers(requests[0].init.headers).get('user-agent'), 'remixcn/1.2.3')
+    assert.equal(requests[0].init.redirect, 'manual')
+
+    assert.equal((await rejection(fetchBytes('https://example.com/r/missing.woff2'))).code, 'REGISTRY')
+    assert.match((await rejection(fetchBytes('https://example.com/r/large.woff2'))).message, /larger than 16 bytes/)
+    assert.match((await rejection(fetchBytes('http://example.com/r/inter.woff2'))).message, /HTTPS/)
+    assert.equal(requests.length, 3)
   })
 })

@@ -123,9 +123,9 @@ export const page: DocsPage = {
           </li>
           <li>
             A URL is a template string with <Code>{'{name}'}</Code>, and may keep a query string, such as{' '}
-            <Code>{'https://registry.example.com/r/{name}.json?version=1'}</Code>. RemixCN has one style, so{' '}
-            <Code>{'{style}'}</Code> is refused, and so is shadcn's object form with headers, params and environment
-            variables.
+            <Code>{'https://registry.example.com/r/{name}.json?version=1'}</Code>. Every preset style installs the same
+            components, so <Code>{'{style}'}</Code> only names the app's preset style, and an app without one refuses
+            it, as it refuses shadcn's object form with headers, params and environment variables.
           </li>
           <li>
             URLs use HTTPS. Plain <Code>http://</Code> works only for <Code>localhost</Code>, <Code>127.0.0.1</Code> and{' '}

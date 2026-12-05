@@ -1,6 +1,7 @@
 // RemixCN's registry engine: the contracts registry.json keeps, the order an
 // item's dependencies install in, and the build of shadcn-format payloads.
 // The remixcn executable and the workspace scripts share it.
+import { iconLibraryOptions } from './preset.ts'
 import { checkImport, findTailwindDirectives, tailwindDirectiveProblem } from './source.ts'
 
 export const registrySchemaUrl = 'https://ui.shadcn.com/schema/registry.json'
@@ -108,6 +109,24 @@ const fileName = '[a-z0-9]+(-[a-z0-9]+)*'
 const registrySource = new RegExp(`^registry/(ui|lib|examples)/${fileName}\\.(tsx?|css)$`)
 // A block keeps its files in a directory of its own, so blocks never share a file.
 const blockSource = new RegExp(`^registry/blocks/(${fileName})/${fileName}\\.tsx$`)
+// A preset's icon library ships its icons as icons-<library>, which installs
+// where icons.tsx goes, with the library's license texts (C-3684).
+const iconLibraries = iconLibraryOptions.map(({ value }) => value).join('|')
+const iconVariantSource = new RegExp(`^registry/lib/icons-(${iconLibraries})\\.tsx$`)
+const iconNotice = new RegExp(`^registry/presets/icons/(${iconLibraries})/[A-Za-z][A-Za-z.-]*$`)
+
+/** The item that draws RemixCN's own icons, which an icon library's item replaces. */
+export const iconsItem = 'icons'
+
+/** The item of a preset icon library's icons, such as icons-tabler. */
+export function iconVariantItem(library: string): string {
+  return `${iconsItem}-${library}`
+}
+
+/** Whether `name` is the item of a preset icon library's icons. */
+export function isIconVariant(name: string): boolean {
+  return iconLibraryOptions.some(({ value }) => iconVariantItem(value) === name)
+}
 const aliasDirectories = { ui: '@ui', lib: '@lib', examples: '@components' } as const
 // #remixcn/components/ names a recipe in registry/examples, which installs in
 // the app's components directory, and #remixcn/components/blocks/ a block's
@@ -140,7 +159,7 @@ export function isPlainPath(path: string): boolean {
 export function checkSourcePath(path: string): string | undefined {
   if (!isPlainPath(path)) return `"${path}" must be a plain relative path inside the workspace`
 
-  if (!licenseFiles.has(path) && !registrySource.test(path) && !blockSource.test(path)) {
+  if (!licenseFiles.has(path) && !registrySource.test(path) && !blockSource.test(path) && !iconNotice.test(path)) {
     return `"${path}" is not registry source: items ship registry/ui, registry/lib, registry/examples and registry/blocks/<block> files without tests, and the license texts`
   }
 }
@@ -152,6 +171,8 @@ export function checkSourcePath(path: string): string | undefined {
  */
 function expectedTarget(path: string) {
   if (licenseFiles.has(path)) return `@lib/remixcn/${path}`
+  if (iconNotice.test(path)) return `@lib/remixcn/${path.slice('registry/'.length)}`
+  if (iconVariantSource.test(path)) return `@lib/${iconsItem}.tsx`
   if (blockSource.test(path)) return `@components/${path.slice('registry/'.length)}`
   let [, directory, name] = path.split('/') as [string, keyof typeof aliasDirectories, string]
   return `${aliasDirectories[directory]}/${name}`
@@ -162,7 +183,7 @@ function expectedTarget(path: string) {
  * which rewrites the source of every other type.
  */
 function expectedFileType(path: string) {
-  if (licenseFiles.has(path) || path.endsWith('.css')) return 'registry:file'
+  if (licenseFiles.has(path) || iconNotice.test(path) || path.endsWith('.css')) return 'registry:file'
   if (path.startsWith('registry/ui/')) return 'registry:ui'
   if (path.startsWith('registry/examples/') || path.startsWith('registry/blocks/')) return 'registry:component'
   return 'registry:lib'
@@ -299,7 +320,12 @@ function checkCatalogEntry(item: RegistryItem, entry: CatalogItem | undefined): 
   }
 
   for (let file of item.files ?? []) {
-    if (file.path.startsWith('registry/') && file.path !== entry.target) {
+    let notice = iconNotice.exec(file.path)
+    if (notice) {
+      if (item.name !== iconVariantItem(notice[1]!)) {
+        problems.push(`${item.name}: ships ${file.path}, which only @remixcn/${iconVariantItem(notice[1]!)} ships`)
+      }
+    } else if (file.path.startsWith('registry/') && file.path !== entry.target) {
       problems.push(`${item.name}: ships ${file.path}, but registry/catalog.json gives it ${entry.target}`)
     }
   }
@@ -437,7 +463,9 @@ export function checkRegistry(source: RegistrySource): string[] {
     }
   }
   for (let [target, names] of installers) {
-    if (names.length > 1) problems.push(`${target}: both ${names.join(' and ')} install a file there`)
+    // An icon library's item replaces icons.tsx; an install takes one of them.
+    let shared = target === `@lib/${iconsItem}.tsx` && names.every((name) => name === iconsItem || isIconVariant(name))
+    if (names.length > 1 && !shared) problems.push(`${target}: both ${names.join(' and ')} install a file there`)
   }
 
   for (let cycle of findCycles(registry.items)) problems.push(`dependency cycle: ${cycle.join(' → ')}`)

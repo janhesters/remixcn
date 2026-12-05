@@ -5,22 +5,26 @@ import { join } from 'node:path'
 
 /**
  * Serves the JSON files of `directory` under `basePath` on a free local port,
- * as a static host such as GitHub Pages serves the built registry: GET only,
- * no listings, nothing outside the directory.
+ * and the preset font files and notices under presets/fonts/, as a static host
+ * such as GitHub Pages serves the built registry: GET only, no listings,
+ * nothing outside the directory.
  */
 export async function serveRegistry(directory: string, basePath: string) {
   let server = createServer(async (request, response) => {
     let { pathname } = new URL(request.url ?? '/', 'http://localhost')
     let name = pathname.startsWith(basePath) ? pathname.slice(basePath.length) : ''
 
-    if (request.method !== 'GET' || !/^(?:styles\/[a-z]+\/)?[a-z0-9-]+\.json$/.test(name)) {
+    let json = /^[a-z0-9-]+\.json$/.test(name)
+    let preset = /^presets\/fonts\/[a-z0-9-]+\/(?:[a-z0-9-]+\.woff2|LICENSE)$/.test(name)
+    if (request.method !== 'GET' || (!json && !preset)) {
       response.writeHead(404).end()
       return
     }
 
     try {
       let body = await readFile(join(directory, name))
-      response.writeHead(200, { 'content-type': 'application/json; charset=utf-8' }).end(body)
+      let type = json ? 'application/json; charset=utf-8' : name.endsWith('.woff2') ? 'font/woff2' : 'text/plain'
+      response.writeHead(200, { 'content-type': type }).end(body)
     } catch {
       response.writeHead(404).end()
     }
