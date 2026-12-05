@@ -15,13 +15,21 @@ const styles = {
   card: css({ gap: 'calc(var(--spacing) * 2)', boxShadow: 'none' }),
   fields: css({ display: 'grid', gap: 'calc(var(--spacing) * 2.5)' }),
   label: css(visuallyHidden),
+  // As shadcn's field: 32px tall on a phone too, where its text grows to 16px, and in the dark theme
+  // tinted as its 30% of a 15% white input paints.
+  input: css({
+    height: 'calc(var(--spacing) * 8)',
+    backgroundColor: 'light-dark(var(--background), color-mix(in oklab, var(--foreground) 4.5%, transparent))',
+  }),
   submit: css({
     width: '100%',
     backgroundColor: 'var(--sidebar-primary)',
     color: 'var(--sidebar-primary-foreground)',
     boxShadow: 'none',
   }),
+  // Outside the fields' grid, so it takes no room until it says something.
   status: css({ margin: 0, fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' }),
+  said: css({ marginBlockStart: 'calc(var(--spacing) * 2.5)' }),
 }
 
 /**
@@ -43,7 +51,7 @@ export function SidebarOptInForm(handle: Handle) {
     <Card size="sm" mix={styles.card}>
       <CardHeader>
         <CardTitle>Subscribe to our newsletter</CardTitle>
-        <CardDescription>Opt in to receive updates and news about the sidebar.</CardDescription>
+        <CardDescription>Opt-in to receive updates and news about the sidebar.</CardDescription>
       </CardHeader>
       <CardContent>
         <form
@@ -59,14 +67,21 @@ export function SidebarOptInForm(handle: Handle) {
             <label for="newsletter-email" mix={styles.label}>
               Email
             </label>
-            <SidebarInput id="newsletter-email" type="email" name="email" required placeholder="Email" />
+            <SidebarInput
+              id="newsletter-email"
+              type="email"
+              name="email"
+              required
+              placeholder="Email"
+              mix={styles.input}
+            />
             <Button type="submit" disabled={!listening} mix={styles.submit}>
               Subscribe
             </Button>
-            <p role="status" mix={styles.status}>
-              {thanks}
-            </p>
           </div>
+          <p role="status" mix={[styles.status, thanks ? styles.said : undefined]}>
+            {thanks}
+          </p>
         </form>
       </CardContent>
     </Card>
