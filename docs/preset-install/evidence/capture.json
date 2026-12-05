@@ -1,0 +1,1728 @@
+[
+  {
+    "style": "vega",
+    "code": "bIkeymG",
+    "iconLibrary": "lucide",
+    "font": "inter",
+    "fontHeading": "inherit",
+    "scheme": "light",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Inter Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Inter Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+          "traffic": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"m6 9 6 6 6-6\"},{}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Inter Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Inter Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z",
+          "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(1 0 0)",
+        "--foreground": "oklch(0.145 0 0)",
+        "--primary": "oklch(0.205 0 0)",
+        "--muted": "oklch(0.97 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"Inter Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "loadedFaces": [
+        "Inter Variable 100 900"
+      ],
+      "bars": {
+        "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+        "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"m6 9 6 6 6-6\"},{}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "vega",
+    "code": "bIkeymG",
+    "iconLibrary": "lucide",
+    "font": "inter",
+    "fontHeading": "inherit",
+    "scheme": "dark",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Inter Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Inter Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+          "traffic": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"m6 9 6 6 6-6\"},{}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Inter Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Inter Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z",
+          "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(0.145 0 0)",
+        "--foreground": "oklch(0.985 0 0)",
+        "--primary": "oklch(0.922 0 0)",
+        "--muted": "oklch(0.269 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"Inter Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "loadedFaces": [
+        "Inter Variable 100 900"
+      ],
+      "bars": {
+        "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+        "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"m6 9 6 6 6-6\"},{}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "nova",
+    "code": "b4BlSFTMn2",
+    "iconLibrary": "tabler",
+    "font": "figtree",
+    "fontHeading": "lora",
+    "scheme": "light",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Lora Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "loadedFaces": [
+          "Figtree Variable 300 900",
+          "Lora Variable 400 700"
+        ],
+        "bars": {
+          "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+          "traffic": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"M6 9l6 6l6 -6\"},{}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Figtree Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Figtree Variable 300 900",
+          "Lora Variable 400 700"
+        ],
+        "bars": {
+          "contribution": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z",
+          "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(1 0 0)",
+        "--foreground": "oklch(0.145 0 0)",
+        "--primary": "oklch(0.205 0 0)",
+        "--muted": "oklch(0.97 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"Lora Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "loadedFaces": [
+        "Figtree Variable 300 900",
+        "Lora Variable 400 700"
+      ],
+      "bars": {
+        "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+        "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"M6 9l6 6l6 -6\"},{}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "nova",
+    "code": "b4BlSFTMn2",
+    "iconLibrary": "tabler",
+    "font": "figtree",
+    "fontHeading": "lora",
+    "scheme": "dark",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Lora Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "loadedFaces": [
+          "Figtree Variable 300 900",
+          "Lora Variable 400 700"
+        ],
+        "bars": {
+          "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+          "traffic": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"M6 9l6 6l6 -6\"},{}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Figtree Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Figtree Variable 300 900",
+          "Lora Variable 400 700"
+        ],
+        "bars": {
+          "contribution": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z",
+          "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(0.145 0 0)",
+        "--foreground": "oklch(0.985 0 0)",
+        "--primary": "oklch(0.922 0 0)",
+        "--muted": "oklch(0.269 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"Lora Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "loadedFaces": [
+        "Figtree Variable 300 900",
+        "Lora Variable 400 700"
+      ],
+      "bars": {
+        "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+        "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"M6 9l6 6l6 -6\"},{}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "maia",
+    "code": "b4pjp1TfSC",
+    "iconLibrary": "hugeicons",
+    "font": "geist",
+    "fontHeading": "playfair-display",
+    "scheme": "light",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Playfair Display Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "loadedFaces": [
+          "Geist Variable 100 900",
+          "Playfair Display Variable 400 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+          "traffic": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\",\"stroke\":\"currentColor\",\"stroke-linecap\":\"round\",\"stroke-linejoin\":\"round\",\"stroke-width\":\"2\"},{\"stroke-linecap\":\"butt\",\"stroke-linejoin\":\"miter\"}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Geist Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Geist Variable 100 900",
+          "Playfair Display Variable 400 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z",
+          "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(1 0 0)",
+        "--foreground": "oklch(0.145 0 0)",
+        "--primary": "oklch(0.205 0 0)",
+        "--muted": "oklch(0.97 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"Playfair Display Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "loadedFaces": [
+        "Geist Variable 100 900",
+        "Playfair Display Variable 400 900"
+      ],
+      "bars": {
+        "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+        "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\",\"stroke\":\"currentColor\",\"stroke-linecap\":\"round\",\"stroke-linejoin\":\"round\",\"stroke-width\":\"2\"},{\"stroke-linecap\":\"butt\",\"stroke-linejoin\":\"miter\"}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "maia",
+    "code": "b4pjp1TfSC",
+    "iconLibrary": "hugeicons",
+    "font": "geist",
+    "fontHeading": "playfair-display",
+    "scheme": "dark",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Playfair Display Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "loadedFaces": [
+          "Geist Variable 100 900",
+          "Playfair Display Variable 400 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+          "traffic": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\",\"stroke\":\"currentColor\",\"stroke-linecap\":\"round\",\"stroke-linejoin\":\"round\",\"stroke-width\":\"2\"},{\"stroke-linecap\":\"butt\",\"stroke-linejoin\":\"miter\"}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Geist Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Geist Variable 100 900",
+          "Playfair Display Variable 400 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z",
+          "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(0.145 0 0)",
+        "--foreground": "oklch(0.985 0 0)",
+        "--primary": "oklch(0.922 0 0)",
+        "--muted": "oklch(0.269 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"Playfair Display Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "loadedFaces": [
+        "Geist Variable 100 900",
+        "Playfair Display Variable 400 900"
+      ],
+      "bars": {
+        "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+        "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\",\"stroke\":\"currentColor\",\"stroke-linecap\":\"round\",\"stroke-linejoin\":\"round\",\"stroke-width\":\"2\"},{\"stroke-linecap\":\"butt\",\"stroke-linejoin\":\"miter\"}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "lyra",
+    "code": "buFznc0",
+    "iconLibrary": "phosphor",
+    "font": "outfit",
+    "fontHeading": "inherit",
+    "scheme": "light",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "0px"
+        },
+        "titleFont": "\"Outfit Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Outfit Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M5.03,91.5H45.3V175H5.03Z",
+          "traffic": "M5.03,91.5H45.3V175H5.03Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "24px",
+          "column": 336
+        },
+        "chevron": "[\"path\",{\"d\":\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"},{\"fill\":\"currentColor\",\"stroke\":\"none\",\"transform\":\"scale(0.09375)\"}]",
+        "menu": {
+          "radius": "0px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "0px"
+        },
+        "titleFont": "\"Outfit Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Outfit Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M5.03,57.83H23.17V127H5.03Z",
+          "traffic": "M5.03,57.83H23.17V127H5.03Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "24px",
+          "column": 336
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "0px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(1 0 0)",
+        "--foreground": "oklch(0.145 0 0)",
+        "--primary": "oklch(0.205 0 0)",
+        "--muted": "oklch(0.97 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "0px"
+      },
+      "titleFont": "\"Outfit Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "loadedFaces": [
+        "Outfit Variable 100 900"
+      ],
+      "bars": {
+        "contribution": "M5.03,91.5H45.3V175H5.03Z",
+        "traffic": "M5.03,57.83H23.17V127H5.03Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "24px",
+        "column": 336
+      },
+      "chevron": "[\"path\",{\"d\":\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"},{\"fill\":\"currentColor\",\"stroke\":\"none\",\"transform\":\"scale(0.09375)\"}]",
+      "menu": {
+        "radius": "0px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "lyra",
+    "code": "buFznc0",
+    "iconLibrary": "phosphor",
+    "font": "outfit",
+    "fontHeading": "inherit",
+    "scheme": "dark",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "0px"
+        },
+        "titleFont": "\"Outfit Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Outfit Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M5.03,91.5H45.3V175H5.03Z",
+          "traffic": "M5.03,91.5H45.3V175H5.03Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "24px",
+          "column": 336
+        },
+        "chevron": "[\"path\",{\"d\":\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"},{\"fill\":\"currentColor\",\"stroke\":\"none\",\"transform\":\"scale(0.09375)\"}]",
+        "menu": {
+          "radius": "0px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "0px"
+        },
+        "titleFont": "\"Outfit Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Outfit Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M5.03,57.83H23.17V127H5.03Z",
+          "traffic": "M5.03,57.83H23.17V127H5.03Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "24px",
+          "column": 336
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "0px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(0.145 0 0)",
+        "--foreground": "oklch(0.985 0 0)",
+        "--primary": "oklch(0.922 0 0)",
+        "--muted": "oklch(0.269 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "0px"
+      },
+      "titleFont": "\"Outfit Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "loadedFaces": [
+        "Outfit Variable 100 900"
+      ],
+      "bars": {
+        "contribution": "M5.03,91.5H45.3V175H5.03Z",
+        "traffic": "M5.03,57.83H23.17V127H5.03Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "24px",
+        "column": 336
+      },
+      "chevron": "[\"path\",{\"d\":\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"},{\"fill\":\"currentColor\",\"stroke\":\"none\",\"transform\":\"scale(0.09375)\"}]",
+      "menu": {
+        "radius": "0px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "mira",
+    "code": "b8NY7Vaeh6",
+    "iconLibrary": "remixicon",
+    "font": "dm-sans",
+    "fontHeading": "instrument-serif",
+    "scheme": "light",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Instrument Serif\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "loadedFaces": [
+          "DM Sans Variable 100 1000",
+          "Instrument Serif 400"
+        ],
+        "bars": {
+          "contribution": "M11.03,91.5H39.3A6,6 0 0 1 45.3,97.5V175A0,0 0 0 1 45.3,175H5.03A0,0 0 0 1 5.03,175V97.5A6,6 0 0 1 11.03,91.5Z",
+          "traffic": "M11.03,91.5H39.3A6,6 0 0 1 45.3,97.5V175A0,0 0 0 1 45.3,175H5.03A0,0 0 0 1 5.03,175V97.5A6,6 0 0 1 11.03,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "24px",
+          "column": 336
+        },
+        "chevron": "[\"path\",{\"d\":\"M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z\"},{\"fill\":\"currentColor\",\"stroke\":\"none\"}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"DM Sans Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "DM Sans Variable 100 1000",
+          "Instrument Serif 400"
+        ],
+        "bars": {
+          "contribution": "M11.03,57.83H17.17A6,6 0 0 1 23.17,63.83V127A0,0 0 0 1 23.17,127H5.03A0,0 0 0 1 5.03,127V63.83A6,6 0 0 1 11.03,57.83Z",
+          "traffic": "M11.03,57.83H17.17A6,6 0 0 1 23.17,63.83V127A0,0 0 0 1 23.17,127H5.03A0,0 0 0 1 5.03,127V63.83A6,6 0 0 1 11.03,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "24px",
+          "column": 336
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(1 0 0)",
+        "--foreground": "oklch(0.145 0 0)",
+        "--primary": "oklch(0.205 0 0)",
+        "--muted": "oklch(0.97 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"Instrument Serif\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "loadedFaces": [
+        "DM Sans Variable 100 1000",
+        "Instrument Serif 400"
+      ],
+      "bars": {
+        "contribution": "M11.03,91.5H39.3A6,6 0 0 1 45.3,97.5V175A0,0 0 0 1 45.3,175H5.03A0,0 0 0 1 5.03,175V97.5A6,6 0 0 1 11.03,91.5Z",
+        "traffic": "M11.03,57.83H17.17A6,6 0 0 1 23.17,63.83V127A0,0 0 0 1 23.17,127H5.03A0,0 0 0 1 5.03,127V63.83A6,6 0 0 1 11.03,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "24px",
+        "column": 336
+      },
+      "chevron": "[\"path\",{\"d\":\"M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z\"},{\"fill\":\"currentColor\",\"stroke\":\"none\"}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "mira",
+    "code": "b8NY7Vaeh6",
+    "iconLibrary": "remixicon",
+    "font": "dm-sans",
+    "fontHeading": "instrument-serif",
+    "scheme": "dark",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Instrument Serif\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "loadedFaces": [
+          "DM Sans Variable 100 1000",
+          "Instrument Serif 400"
+        ],
+        "bars": {
+          "contribution": "M11.03,91.5H39.3A6,6 0 0 1 45.3,97.5V175A0,0 0 0 1 45.3,175H5.03A0,0 0 0 1 5.03,175V97.5A6,6 0 0 1 11.03,91.5Z",
+          "traffic": "M11.03,91.5H39.3A6,6 0 0 1 45.3,97.5V175A0,0 0 0 1 45.3,175H5.03A0,0 0 0 1 5.03,175V97.5A6,6 0 0 1 11.03,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "24px",
+          "column": 336
+        },
+        "chevron": "[\"path\",{\"d\":\"M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z\"},{\"fill\":\"currentColor\",\"stroke\":\"none\"}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"DM Sans Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "DM Sans Variable 100 1000",
+          "Instrument Serif 400"
+        ],
+        "bars": {
+          "contribution": "M11.03,57.83H17.17A6,6 0 0 1 23.17,63.83V127A0,0 0 0 1 23.17,127H5.03A0,0 0 0 1 5.03,127V63.83A6,6 0 0 1 11.03,57.83Z",
+          "traffic": "M11.03,57.83H17.17A6,6 0 0 1 23.17,63.83V127A0,0 0 0 1 23.17,127H5.03A0,0 0 0 1 5.03,127V63.83A6,6 0 0 1 11.03,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "24px",
+          "column": 336
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(0.145 0 0)",
+        "--foreground": "oklch(0.985 0 0)",
+        "--primary": "oklch(0.922 0 0)",
+        "--muted": "oklch(0.269 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"Instrument Serif\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "loadedFaces": [
+        "DM Sans Variable 100 1000",
+        "Instrument Serif 400"
+      ],
+      "bars": {
+        "contribution": "M11.03,91.5H39.3A6,6 0 0 1 45.3,97.5V175A0,0 0 0 1 45.3,175H5.03A0,0 0 0 1 5.03,175V97.5A6,6 0 0 1 11.03,91.5Z",
+        "traffic": "M11.03,57.83H17.17A6,6 0 0 1 23.17,63.83V127A0,0 0 0 1 23.17,127H5.03A0,0 0 0 1 5.03,127V63.83A6,6 0 0 1 11.03,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "24px",
+        "column": 336
+      },
+      "chevron": "[\"path\",{\"d\":\"M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z\"},{\"fill\":\"currentColor\",\"stroke\":\"none\"}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "luma",
+    "code": "b4Vlqe70CG",
+    "iconLibrary": "lucide",
+    "font": "noto-sans",
+    "fontHeading": "merriweather",
+    "scheme": "light",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Merriweather Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "loadedFaces": [
+          "Merriweather Variable 300 900",
+          "Noto Sans Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+          "traffic": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"m6 9 6 6 6-6\"},{}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Noto Sans Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Merriweather Variable 300 900",
+          "Noto Sans Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z",
+          "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(1 0 0)",
+        "--foreground": "oklch(0.145 0 0)",
+        "--primary": "oklch(0.205 0 0)",
+        "--muted": "oklch(0.97 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"Merriweather Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "loadedFaces": [
+        "Merriweather Variable 300 900",
+        "Noto Sans Variable 100 900"
+      ],
+      "bars": {
+        "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+        "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"m6 9 6 6 6-6\"},{}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "luma",
+    "code": "b4Vlqe70CG",
+    "iconLibrary": "lucide",
+    "font": "noto-sans",
+    "fontHeading": "merriweather",
+    "scheme": "dark",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Merriweather Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "loadedFaces": [
+          "Merriweather Variable 300 900",
+          "Noto Sans Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+          "traffic": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"m6 9 6 6 6-6\"},{}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"Noto Sans Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Merriweather Variable 300 900",
+          "Noto Sans Variable 100 900"
+        ],
+        "bars": {
+          "contribution": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z",
+          "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(0.145 0 0)",
+        "--foreground": "oklch(0.985 0 0)",
+        "--primary": "oklch(0.922 0 0)",
+        "--muted": "oklch(0.269 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"Merriweather Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "loadedFaces": [
+        "Merriweather Variable 300 900",
+        "Noto Sans Variable 100 900"
+      ],
+      "bars": {
+        "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+        "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"m6 9 6 6 6-6\"},{}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "sera",
+    "code": "b1oVyVYu",
+    "iconLibrary": "tabler",
+    "font": "manrope",
+    "fontHeading": "inherit",
+    "scheme": "light",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "0px"
+        },
+        "titleFont": "\"Manrope Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Manrope Variable 200 800"
+        ],
+        "bars": {
+          "contribution": "M5.68,91.5H51.15V175H5.68Z",
+          "traffic": "M5.68,91.5H51.15V175H5.68Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"M6 9l6 6l6 -6\"},{}]",
+        "menu": {
+          "radius": "0px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "0px"
+        },
+        "titleFont": "\"Manrope Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Manrope Variable 200 800"
+        ],
+        "bars": {
+          "contribution": "M5.68,57.83H26.42V127H5.68Z",
+          "traffic": "M5.68,57.83H26.42V127H5.68Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "0px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(1 0 0)",
+        "--foreground": "oklch(0.145 0 0)",
+        "--primary": "oklch(0.205 0 0)",
+        "--muted": "oklch(0.97 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "0px"
+      },
+      "titleFont": "\"Manrope Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "loadedFaces": [
+        "Manrope Variable 200 800"
+      ],
+      "bars": {
+        "contribution": "M5.68,91.5H51.15V175H5.68Z",
+        "traffic": "M5.68,57.83H26.42V127H5.68Z"
+      },
+      "separators": 0,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"M6 9l6 6l6 -6\"},{}]",
+      "menu": {
+        "radius": "0px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "sera",
+    "code": "b1oVyVYu",
+    "iconLibrary": "tabler",
+    "font": "manrope",
+    "fontHeading": "inherit",
+    "scheme": "dark",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "0px"
+        },
+        "titleFont": "\"Manrope Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Manrope Variable 200 800"
+        ],
+        "bars": {
+          "contribution": "M5.68,91.5H51.15V175H5.68Z",
+          "traffic": "M5.68,91.5H51.15V175H5.68Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"M6 9l6 6l6 -6\"},{}]",
+        "menu": {
+          "radius": "0px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "0px"
+        },
+        "titleFont": "\"Manrope Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "loadedFaces": [
+          "Manrope Variable 200 800"
+        ],
+        "bars": {
+          "contribution": "M5.68,57.83H26.42V127H5.68Z",
+          "traffic": "M5.68,57.83H26.42V127H5.68Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "0px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(0.145 0 0)",
+        "--foreground": "oklch(0.985 0 0)",
+        "--primary": "oklch(0.922 0 0)",
+        "--muted": "oklch(0.269 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "0px"
+      },
+      "titleFont": "\"Manrope Variable\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "loadedFaces": [
+        "Manrope Variable 200 800"
+      ],
+      "bars": {
+        "contribution": "M5.68,91.5H51.15V175H5.68Z",
+        "traffic": "M5.68,57.83H26.42V127H5.68Z"
+      },
+      "separators": 0,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"M6 9l6 6l6 -6\"},{}]",
+      "menu": {
+        "radius": "0px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "rhea",
+    "code": "b83a98DUXI",
+    "iconLibrary": "hugeicons",
+    "font": "jetbrains-mono",
+    "fontHeading": "eb-garamond",
+    "scheme": "light",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"EB Garamond Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "loadedFaces": [
+          "EB Garamond Variable 400 800",
+          "JetBrains Mono Variable 100 800"
+        ],
+        "bars": {
+          "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+          "traffic": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\",\"stroke\":\"currentColor\",\"stroke-linecap\":\"round\",\"stroke-linejoin\":\"round\",\"stroke-width\":\"2\"},{\"stroke-linecap\":\"butt\",\"stroke-linejoin\":\"miter\"}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(1 0 0)",
+          "--foreground": "oklch(0.145 0 0)",
+          "--primary": "oklch(0.205 0 0)",
+          "--muted": "oklch(0.97 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"JetBrains Mono Variable\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "loadedFaces": [
+          "EB Garamond Variable 400 800",
+          "JetBrains Mono Variable 100 800"
+        ],
+        "bars": {
+          "contribution": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z",
+          "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(1 0 0)",
+        "--foreground": "oklch(0.145 0 0)",
+        "--primary": "oklch(0.205 0 0)",
+        "--muted": "oklch(0.97 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"EB Garamond Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "loadedFaces": [
+        "EB Garamond Variable 400 800",
+        "JetBrains Mono Variable 100 800"
+      ],
+      "bars": {
+        "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+        "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\",\"stroke\":\"currentColor\",\"stroke-linecap\":\"round\",\"stroke-linejoin\":\"round\",\"stroke-width\":\"2\"},{\"stroke-linecap\":\"butt\",\"stroke-linejoin\":\"miter\"}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  },
+  {
+    "style": "rhea",
+    "code": "b83a98DUXI",
+    "iconLibrary": "hugeicons",
+    "font": "jetbrains-mono",
+    "fontHeading": "eb-garamond",
+    "scheme": "dark",
+    "create": {
+      "canvas01": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"EB Garamond Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "loadedFaces": [
+          "EB Garamond Variable 400 800",
+          "JetBrains Mono Variable 100 800"
+        ],
+        "bars": {
+          "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+          "traffic": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z"
+        },
+        "separators": 2,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "[\"path\",{\"d\":\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\",\"stroke\":\"currentColor\",\"stroke-linecap\":\"round\",\"stroke-linejoin\":\"round\",\"stroke-width\":\"2\"},{\"stroke-linecap\":\"butt\",\"stroke-linejoin\":\"miter\"}]",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      },
+      "canvas02": {
+        "tokens": {
+          "--background": "oklch(0.145 0 0)",
+          "--foreground": "oklch(0.985 0 0)",
+          "--primary": "oklch(0.922 0 0)",
+          "--muted": "oklch(0.269 0 0)",
+          "--chart-1": "oklch(0.87 0 0)",
+          "--chart-2": "oklch(0.556 0 0)",
+          "--radius": "10px"
+        },
+        "titleFont": "\"JetBrains Mono Variable\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "loadedFaces": [
+          "EB Garamond Variable 400 800",
+          "JetBrains Mono Variable 100 800"
+        ],
+        "bars": {
+          "contribution": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z",
+          "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+        },
+        "separators": 0,
+        "grid": {
+          "gap": "40px",
+          "column": 375
+        },
+        "chevron": "none",
+        "menu": {
+          "radius": "10px",
+          "padding": "4px",
+          "items": 7,
+          "side": "above",
+          "align": "end"
+        }
+      }
+    },
+    "installed": {
+      "tokens": {
+        "--background": "oklch(0.145 0 0)",
+        "--foreground": "oklch(0.985 0 0)",
+        "--primary": "oklch(0.922 0 0)",
+        "--muted": "oklch(0.269 0 0)",
+        "--chart-1": "oklch(0.87 0 0)",
+        "--chart-2": "oklch(0.556 0 0)",
+        "--radius": "10px"
+      },
+      "titleFont": "\"EB Garamond Variable\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "loadedFaces": [
+        "EB Garamond Variable 400 800",
+        "JetBrains Mono Variable 100 800"
+      ],
+      "bars": {
+        "contribution": "M11.68,91.5H45.15A6,6 0 0 1 51.15,97.5V175A0,0 0 0 1 51.15,175H5.68A0,0 0 0 1 5.68,175V97.5A6,6 0 0 1 11.68,91.5Z",
+        "traffic": "M11.68,57.83H20.42A6,6 0 0 1 26.42,63.83V127A0,0 0 0 1 26.42,127H5.68A0,0 0 0 1 5.68,127V63.83A6,6 0 0 1 11.68,57.83Z"
+      },
+      "separators": 2,
+      "grid": {
+        "gap": "40px",
+        "column": 375
+      },
+      "chevron": "[\"path\",{\"d\":\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\",\"stroke\":\"currentColor\",\"stroke-linecap\":\"round\",\"stroke-linejoin\":\"round\",\"stroke-width\":\"2\"},{\"stroke-linecap\":\"butt\",\"stroke-linejoin\":\"miter\"}]",
+      "menu": {
+        "radius": "10px",
+        "padding": "4px",
+        "items": 7,
+        "side": "above",
+        "align": "end"
+      }
+    }
+  }
+]
