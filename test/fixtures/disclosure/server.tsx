@@ -23,7 +23,7 @@ export async function createDisclosureExamples() {
     rootDir: root,
     basePath: '/assets',
     mounts: { registry: 'registry', fixture: 'test/fixtures/disclosure', npm: 'node_modules' },
-    allowFiles: [...stylesheets, entry, 'registry/**'],
+    allowFiles: [...stylesheets, entry, 'test/fixtures/disclosure/islands.tsx', 'registry/**'],
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
     watch: false,

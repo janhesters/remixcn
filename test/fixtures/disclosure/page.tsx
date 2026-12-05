@@ -42,6 +42,8 @@ import {
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#remixcn/ui/accordion.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
 
+import { AccordionHorizontal } from './islands.tsx'
+
 interface ScriptEntry {
   href: string
   importMap: ImportMapData
@@ -257,6 +259,13 @@ export function DisclosureExamples(handle: Handle<{ stylesheets: string[]; scrip
             </Example>
             <Example title="Hidden until found">
               <AccordionHiddenUntilFound />
+            </Example>
+            <Example
+              title="Horizontal"
+              description='orientation="horizontal" marks the root, and the row comes from its styles.'
+              wide
+            >
+              <AccordionHorizontal />
             </Example>
             <Example
               title="Server only"

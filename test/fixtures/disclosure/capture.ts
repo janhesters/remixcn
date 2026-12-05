@@ -1,9 +1,9 @@
 // Captures the Accordion, Collapsible, Tabs and Pagination examples in
 // headless Chromium for UI reviews: desktop and narrow pages in both themes,
 // then open and focused states: an open accordion item with keyboard focus
-// in dark mode, an expanded file tree, a focused line tab in forced colors,
-// right-to-left text in dark mode, and the Tabs section on a narrow screen
-// with text at 200%. Run `bun run capture:disclosure-examples`.
+// in dark mode, the horizontal accordion, an expanded file tree, a focused
+// line tab in forced colors, right-to-left text in dark mode, and the Tabs
+// section on a narrow screen with text at 200%. Run `bun run capture:disclosure-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -51,15 +51,21 @@ const shots: Shot[] = [
     },
   },
   {
+    name: 'accordion-horizontal-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[data-example="Horizontal"]',
+  },
+  {
     name: 'file-tree-expanded-light',
     width: desktop,
     colorScheme: 'light',
     clip: '[data-example="File tree"]',
     async prepare(page) {
       let tree = example(page, 'File tree')
-      await tree.getByRole('button', { name: 'invoices' }).click()
-      await tree.getByRole('button', { name: 'templates' }).click()
-      await tree.getByRole('button', { name: 'payments' }).click()
+      await tree.getByRole('button', { name: 'components' }).click()
+      await tree.getByRole('button', { name: 'ui' }).click()
+      await tree.getByRole('button', { name: 'hooks' }).click()
     },
   },
   {
@@ -67,10 +73,10 @@ const shots: Shot[] = [
     width: desktop,
     colorScheme: 'light',
     forcedColors: 'active',
-    clip: '[data-example="Line with content"]',
+    clip: '[data-example="Line"]',
     async prepare(page) {
-      let tabs = example(page, 'Line with content')
-      await tabs.getByRole('tab', { name: 'Account' }).focus()
+      let tabs = example(page, 'Line')
+      await tabs.getByRole('tab', { name: 'Overview' }).focus()
       await page.keyboard.press('ArrowRight')
     },
   },
@@ -104,6 +110,7 @@ let browser = await chromium.launch()
 try {
   for (let shot of shots) {
     let page = await browser.newPage({ viewport: { width: shot.width, height: 900 } })
+    page.setDefaultTimeout(15_000)
     await page.emulateMedia({
       colorScheme: shot.colorScheme,
       forcedColors: shot.forcedColors ?? 'none',
