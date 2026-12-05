@@ -20,7 +20,12 @@ export interface FileContent {
   item?: string
 }
 
-export interface PlannedFile extends FileContent {
+/** A file to write: text, or the bytes of a binary file, such as a preset's font. */
+export interface WriteContent extends Omit<FileContent, 'content'> {
+  content: string | Uint8Array
+}
+
+export interface PlannedFile extends WriteContent {
   action: 'create' | 'update' | 'unchanged'
 }
 
@@ -100,6 +105,10 @@ export function placeFiles(items: Item[], options: PlaceOptions): FileContent[] 
   return files
 }
 
+function sameContent(bytes: Buffer, content: string | Uint8Array) {
+  return typeof content === 'string' ? bytes.toString('utf8') === content : bytes.equals(content)
+}
+
 function lstat(path: string) {
   try {
     return lstatSync(path)
@@ -113,7 +122,7 @@ function lstat(path: string) {
  * regular file, and only through directories whose real path stays inside
  * the project, so a link can't send a write into another project.
  */
-export function inspectFiles(files: FileContent[], root: string): PlannedFile[] {
+export function inspectFiles(files: WriteContent[], root: string): PlannedFile[] {
   let realRoot = realpathSync(root)
   let unsafe: string[] = []
 
@@ -131,7 +140,8 @@ export function inspectFiles(files: FileContent[], root: string): PlannedFile[] 
     if (!stats) return { ...file, action: 'create' }
     if (stats.isSymbolicLink()) unsafe.push(`${shown} is a link; remixcn replaces only regular files`)
     else if (stats.isDirectory()) unsafe.push(`${shown} is a directory, not a file`)
-    else if (stats.isFile() && readFileSync(file.path, 'utf8') === file.content) return { ...file, action: 'unchanged' }
+    else if (stats.isFile() && sameContent(readFileSync(file.path), file.content))
+      return { ...file, action: 'unchanged' }
     return { ...file, action: 'update' }
   })
 

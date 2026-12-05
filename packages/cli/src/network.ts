@@ -1,4 +1,4 @@
-// Loads registry JSON over the network or from disk, within fixed bounds: HTTPS
+// Loads registry JSON, and a preset's font files, over the network or from disk, within fixed bounds: HTTPS
 // only (loopback HTTP for local fixtures), a time limit, a size limit and a few
 // redirects. It sends no credentials, cookies or telemetry and runs nothing.
 import { readFileSync, statSync } from 'node:fs'
@@ -14,6 +14,9 @@ export interface FetchLimits {
 export const defaultLimits: FetchLimits = { timeoutMs: 15_000, maxBytes: 5 * 1024 * 1024, maxRedirects: 5 }
 
 export type FetchJson = (url: string) => Promise<unknown>
+
+/** Loads a file a registry serves beside its JSON, such as a preset's font, as bytes. */
+export type FetchBytes = (url: string) => Promise<Uint8Array>
 
 const loopbackHosts = new Set(['localhost', '127.0.0.1', '[::1]'])
 
@@ -50,7 +53,7 @@ function parseJson(text: string, source: string): unknown {
   }
 }
 
-async function readBody(response: Response, url: string, maxBytes: number) {
+async function readBytes(response: Response, url: string, maxBytes: number) {
   if (Number(response.headers.get('content-length')) > maxBytes) throw tooLarge(url, maxBytes)
 
   let chunks: Uint8Array[] = []
@@ -66,9 +69,13 @@ async function readBody(response: Response, url: string, maxBytes: number) {
     }
     chunks.push(value)
   }
+  return new Uint8Array(Buffer.concat(chunks))
+}
 
+async function readBody(response: Response, url: string, maxBytes: number) {
+  let bytes = await readBytes(response, url, maxBytes)
   try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks))
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
   } catch {
     throw new CliError('REGISTRY', `${url} is not UTF-8 text`)
   }
@@ -91,20 +98,49 @@ function networkError(error: unknown, url: string, timeoutMs: number) {
   )
 }
 
+interface FetcherOptions {
+  fetch?: typeof globalThis.fetch
+  userAgent: string
+  limits?: Partial<FetchLimits>
+}
+
 /**
  * Creates the function that loads one registry JSON document. Each redirect
  * goes through the same URL check, and no redirect leads from a remote host to
  * the local machine.
  */
-export function createFetcher(options: {
-  fetch?: typeof globalThis.fetch
-  userAgent: string
-  limits?: Partial<FetchLimits>
-}): FetchJson {
+export function createFetcher(options: FetcherOptions): FetchJson {
+  let limits = { ...defaultLimits, ...options.limits }
+  let load = createLoader(options, 'application/json')
+  return async (input: string) => {
+    let { response, url } = await load(input)
+    try {
+      return parseJson(await readBody(response, url, limits.maxBytes), url)
+    } catch (error) {
+      throw networkError(error, url, limits.timeoutMs)
+    }
+  }
+}
+
+/** Creates the function that loads one file a registry serves beside its JSON, within the same bounds. */
+export function createByteFetcher(options: FetcherOptions): FetchBytes {
+  let limits = { ...defaultLimits, ...options.limits }
+  let load = createLoader(options, '*/*')
+  return async (input: string) => {
+    let { response, url } = await load(input)
+    try {
+      return await readBytes(response, url, limits.maxBytes)
+    } catch (error) {
+      throw networkError(error, url, limits.timeoutMs)
+    }
+  }
+}
+
+function createLoader(options: FetcherOptions, accept: string) {
   let fetch = options.fetch ?? globalThis.fetch
   let limits = { ...defaultLimits, ...options.limits }
 
-  return async function fetchJson(input: string) {
+  return async function load(input: string): Promise<{ response: Response; url: string }> {
     let problem = checkRegistryUrl(input)
     if (problem) throw new CliError('REGISTRY', problem)
 
@@ -117,7 +153,7 @@ export function createFetcher(options: {
           method: 'GET',
           redirect: 'manual',
           signal,
-          headers: { accept: 'application/json', 'user-agent': options.userAgent },
+          headers: { accept, 'user-agent': options.userAgent },
         })
 
         let location = response.headers.get('location')
@@ -156,7 +192,7 @@ export function createFetcher(options: {
           )
         }
 
-        return parseJson(await readBody(response, url, limits.maxBytes), url)
+        return { response, url }
       }
     } catch (error) {
       throw networkError(error, url, limits.timeoutMs)

@@ -2,9 +2,11 @@
 // checks each tarball against its pinned integrity, and writes what RemixCN
 // bundles: each font's Latin WOFF2 file and license, unmodified, under
 // registry/presets/fonts/, each icon set's license under registry/presets/icons/,
-// and the faces and drawings as data in packages/cli/src/preset-font-faces.ts
-// and preset-icon-glyphs.ts. It reaches npm and GitHub, so no check lane runs
-// it. Usage: bun run preset-assets
+// the faces and drawings as data in packages/cli/src/preset-font-faces.ts
+// and preset-icon-glyphs.ts, the SHA-256 of every file under registry/presets/
+// in preset-asset-files.ts, which the installer checks each download against,
+// and each icon library's registry/lib/icons-<library>.tsx. It reaches npm and
+// GitHub, so no check lane runs it. Usage: bun run preset-assets
 import { createHash } from 'node:crypto'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -15,6 +17,8 @@ import { fontOptions } from '../packages/cli/src/preset.ts'
 import type { PresetFont, PresetIconLibrary } from '../packages/cli/src/preset.ts'
 import { presetIconLibraries, presetIconRoles } from '../packages/cli/src/preset-icons.ts'
 import type { PresetIconNode } from '../packages/cli/src/preset-icons.ts'
+import { presetIconItems } from './preset-icon-items.ts'
+import type { IconGlyphs } from './preset-icon-items.ts'
 import { woff2Copyright } from './woff2.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -361,6 +365,18 @@ export async function presetAssets(): Promise<Map<string, string | Uint8Array>> 
     'packages/cli/src/preset-icon-glyphs.ts',
     `${generatedHeader("Each preset icon library's drawings of Create's icon roles")}// A drawing is a list of SVG elements, with the attributes its library's renderer gives them.\nimport type { PresetIconLibrary } from './preset.ts'\nimport type { PresetIconNode } from './preset-icons.ts'\n\nexport const presetIconGlyphs: Readonly<Record<PresetIconLibrary, Readonly<Record<string, readonly PresetIconNode[]>>>> = ${JSON.stringify(glyphs)}\n`,
   )
+
+  let hashes = Object.fromEntries(
+    [...out]
+      .filter(([path]) => path.startsWith('registry/presets/'))
+      .sort(([left], [right]) => (left < right ? -1 : 1))
+      .map(([path, body]) => [path, `sha256-${createHash('sha256').update(body).digest('base64')}`]),
+  )
+  out.set(
+    'packages/cli/src/preset-asset-files.ts',
+    `${generatedHeader('The SHA-256 of each file under registry/presets/, by its path from the repository root')}// The installer takes a preset's font and notice files only when they match.\n\nexport const presetAssetFiles: Readonly<Record<string, string>> = ${JSON.stringify(hashes)}\n`,
+  )
+  for (let [path, content] of await presetIconItems(glyphs as unknown as IconGlyphs)) out.set(path, content)
 
   return out
 }

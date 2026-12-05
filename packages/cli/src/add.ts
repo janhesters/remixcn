@@ -6,8 +6,8 @@ import { relative, resolve } from 'node:path'
 import { CliError } from './errors.ts'
 import { onlyHeaderMoved } from './homepage.ts'
 import { inspectFiles, placeFiles } from './install.ts'
-import type { FileContent, PlannedFile } from './install.ts'
-import type { FetchJson } from './network.ts'
+import type { PlannedFile, WriteContent } from './install.ts'
+import type { FetchBytes, FetchJson } from './network.ts'
 import {
   checkComponentsConfig,
   checkRemixProject,
@@ -20,6 +20,8 @@ import {
   resolveDirectories,
 } from './project.ts'
 import { readIndex } from './discover.ts'
+import { checkPresetIcons, presetReplacements, storedPreset } from './preset-install.ts'
+import { isIconVariant } from './registry.ts'
 import { resolveItems } from './resolve.ts'
 import type { FileSystem } from './transaction.ts'
 import { writeAll } from './transaction.ts'
@@ -28,6 +30,8 @@ export interface Context {
   /** The directory the user ran remixcn in. Local item paths resolve from here. */
   cwd: string
   fetchJson: FetchJson
+  /** Loads the files a registry serves beside its JSON, such as a preset's fonts. */
+  fetchBytes?: FetchBytes
   /** Asks the user a yes/no question, or is undefined when nobody can answer. */
   confirm?: (question: string) => Promise<boolean>
   fs?: FileSystem
@@ -63,7 +67,7 @@ export interface InstallResult {
 }
 
 /** A file that only gains fields, such as components.json in init, is no conflict. */
-export interface Change extends FileContent {
+export interface Change extends WriteContent {
   merge?: boolean
 }
 
@@ -77,7 +81,11 @@ export async function commit(changes: Change[], options: WriteOptions, context: 
   let merges = new Set(changes.filter((change) => change.merge).map((change) => change.path))
   let planned = inspectFiles(changes, root)
   for (let file of planned) {
-    if (file.action === 'update' && onlyHeaderMoved(readFileSync(file.path, 'utf8'), file.content))
+    if (
+      file.action === 'update' &&
+      typeof file.content === 'string' &&
+      onlyHeaderMoved(readFileSync(file.path, 'utf8'), file.content)
+    )
       merges.add(file.path)
   }
   let conflicts = planned
@@ -130,12 +138,16 @@ export function readSetUpProject(root: string) {
 }
 
 export async function add(options: AddOptions, context: Context): Promise<InstallResult> {
-  let { project, registries, directories } = readSetUpProject(options.root)
+  let { project, config, registries, directories } = readSetUpProject(options.root)
+  // An app with a preset keeps drawing its icon library in every later add.
+  let preset = storedPreset(config)
 
   let inputs = options.items
   if (options.all) {
+    // Each icon library's item replaces icons.tsx, so --all takes the icons the app draws.
     let index = await readIndex(defaultNamespace, { registries, cwd: context.cwd, fetchJson: context.fetchJson })
-    inputs = [...inputs, ...index.items.map((item) => `${defaultNamespace}/${item.name}`)]
+    let names = index.items.map((item) => item.name).filter((name) => !isIconVariant(name))
+    inputs = [...inputs, ...names.map((name) => `${defaultNamespace}/${name}`)]
   }
   if (inputs.length === 0)
     throw new CliError('USAGE', 'Name the items to add, such as remixcn add button, or pass --all.')
@@ -150,7 +162,9 @@ export async function add(options: AddOptions, context: Context): Promise<Instal
     cwd: context.cwd,
     fetchJson: context.fetchJson,
     remix: remixVersion(project),
+    replace: presetReplacements(preset),
   })
+  checkPresetIcons(items, preset)
   let files = placeFiles(items, { root: project.root, directories, requested, path })
 
   return {

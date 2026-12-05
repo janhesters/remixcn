@@ -1,6 +1,8 @@
 // Builds a RemixCN registry folder: <out>/registry.json, the index, and
-// <out>/<name>.json for each item. It checks everything first, so a failed
-// build writes nothing, and it swaps the new folder in whole.
+// <out>/<name>.json for each item, and for a registry that ships presets, the
+// preset font files and their licenses under <out>/presets/fonts/, which a
+// preset install downloads beside the JSON. It checks everything first, so a
+// failed build writes nothing, and it swaps the new folder in whole.
 import {
   chmodSync,
   existsSync,
@@ -18,6 +20,8 @@ import { basename, dirname, join } from 'node:path'
 
 import { CliError } from './errors.ts'
 import { checkRegistryUrl } from './network.ts'
+import { presetFontFaces } from './preset-fonts.ts'
+import { checkPresetFile, presetFilePath, presetFilesFolder } from './preset-files.ts'
 import { buildRegistry, checkRegistry, checkSourcePath, defaultServedUrl } from './registry.ts'
 import type { Catalog, Registry, RegistrySource } from './registry.ts'
 import { allowsJsx, findCssImports, findScriptImports } from './source.ts'
@@ -117,12 +121,36 @@ function readScriptImportsWithoutCompiler(_root: string, files: Map<string, stri
   )
 }
 
-/** The build replaces only an earlier build: a folder of JSON files. Anything else stays. */
+/**
+ * The preset files a registry with registry/presets/ serves: every font's
+ * WOFF2 file and license, each checked against its pinned SHA-256.
+ */
+function readPresetFiles(root: string) {
+  let files = new Map<string, Uint8Array>()
+  let problems: string[] = []
+  if (!existsSync(join(root, 'registry', presetFilesFolder))) return { files, problems }
+
+  for (let path of new Set(presetFontFaces.flatMap((face) => [face.file, face.notice]))) {
+    let file = join(root, path)
+    if (!existsSync(file) || !statSync(file).isFile()) {
+      problems.push(`${path} does not exist. Run bun run preset-assets.`)
+      continue
+    }
+    let bytes = new Uint8Array(readFileSync(file))
+    let problem = checkPresetFile(path, bytes)
+    if (problem) problems.push(`${problem}. Run bun run preset-assets.`)
+    else files.set(presetFilePath(path), bytes)
+  }
+  return { files, problems }
+}
+
+/** The build replaces only an earlier build: a folder of JSON files and its preset files. Anything else stays. */
 function checkOutputFolder(out: string) {
   if (!existsSync(out)) return []
 
   let others = readdirSync(out, { withFileTypes: true })
-    .filter((entry) => !entry.isFile() || !entry.name.endsWith('.json'))
+    .filter((entry) => !(entry.isFile() && entry.name.endsWith('.json')))
+    .filter((entry) => !(entry.isDirectory() && entry.name === presetFilesFolder))
     .map((entry) => entry.name)
     .sort()
   if (others.length === 0) return []
@@ -141,13 +169,16 @@ function checkServedUrl(url: string): string | undefined {
 }
 
 /** Writes the output beside its folder first, then swaps it in, so readers never see half a build. */
-function writeOutput(out: string, output: Map<string, string>) {
+function writeOutput(out: string, output: Map<string, string | Uint8Array>) {
   mkdirSync(dirname(out), { recursive: true })
   let staging = mkdtempSync(join(dirname(out), `.${basename(out)}-`))
   let previous = `${staging}-previous`
 
   try {
-    for (let [name, text] of output) writeFileSync(join(staging, name), text)
+    for (let [name, body] of output) {
+      mkdirSync(dirname(join(staging, name)), { recursive: true })
+      writeFileSync(join(staging, name), body)
+    }
     chmodSync(staging, 0o755)
     if (existsSync(out)) renameSync(out, previous)
     renameSync(staging, out)
@@ -199,6 +230,8 @@ export function buildRegistryFolder(build: RegistryBuild): string[] {
 
   let { files, problems: fileProblems } = readFiles(root, registry)
   if (fileProblems.length > 0) fail(fileProblems.map((problem) => `registry.json: ${problem}`))
+  let presetFiles = readPresetFiles(root)
+  if (presetFiles.problems.length > 0) fail(presetFiles.problems)
 
   let imports = (build.readScriptImports ?? readScriptImportsWithoutCompiler)(root, files)
   for (let [path, content] of files) {
@@ -217,6 +250,6 @@ export function buildRegistryFolder(build: RegistryBuild): string[] {
   let outputProblems = build.checkOutput?.(output) ?? []
   if (outputProblems.length > 0) fail(outputProblems)
 
-  writeOutput(out, output)
+  writeOutput(out, new Map<string, string | Uint8Array>([...output, ...presetFiles.files]))
   return registry.items.map((item) => item.name).sort()
 }

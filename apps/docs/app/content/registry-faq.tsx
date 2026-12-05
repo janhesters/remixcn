@@ -119,10 +119,11 @@ export const page: DocsPage = {
         </P>
         <List>
           <li>
-            <strong>remixcn</strong> needs <Code>{'{name}'}</Code> and accepts a query string. It refuses{' '}
-            <Code>{'{style}'}</Code> and shadcn's object form with headers, params and environment variables, and stops
-            with the <Code>PROJECT</Code> error (exit code {exitCodes.PROJECT}). It loads HTTPS, and plain HTTP only
-            from <Code>localhost</Code>, <Code>127.0.0.1</Code> and <Code>[::1]</Code>.
+            <strong>remixcn</strong> needs <Code>{'{name}'}</Code> and accepts a query string. It fills in{' '}
+            <Code>{'{style}'}</Code> with the app's preset style, and refuses it in an app without one. It refuses
+            shadcn's object form with headers, params and environment variables, and stops with the <Code>PROJECT</Code>{' '}
+            error (exit code {exitCodes.PROJECT}). It loads HTTPS, and plain HTTP only from <Code>localhost</Code>,{' '}
+            <Code>127.0.0.1</Code> and <Code>[::1]</Code>.
           </li>
           <li>
             <strong>shadcn's CLI</strong> reads the same map. RemixCN's tests use it only with a plain{' '}

@@ -40,6 +40,7 @@ import {
   themePath,
 } from '../apps/docs/app/install.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
+import { isIconVariant } from '../packages/cli/src/registry.ts'
 import { findCssImports, findScriptImports, findTailwindDirectives } from '../packages/cli/src/source.ts'
 import { tsc } from '../scripts/typescript.ts'
 
@@ -598,11 +599,12 @@ export function InstalledPage() {
   }
 
   it(
-    'adds every item of the index into a fresh app that type-checks and renders every example',
+    'adds every item of the index but the icon libraries’ into a fresh app that type-checks and renders every example',
     { timeout: 240_000 },
     async (t) => {
       let index = (await fetchPayload(`${origin}r/registry.json`)) as unknown as { items: Array<{ name: string }> }
-      let names = index.items.map((item) => item.name)
+      // Each icon library's item replaces icons.tsx, as remixcn apply installs it for a preset.
+      let names = index.items.map((item) => item.name).filter((name) => !isIconVariant(name))
       let app = createApp('all', 'namespaced')
       await add(app, 'namespaced', names)
 

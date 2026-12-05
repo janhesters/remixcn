@@ -62,10 +62,21 @@ import {
 } from '../apps/docs/app/registry-example.ts'
 import { cliCommands, cliUsage, exitCodeTable, mcpSessions, mcpTools, sessionLines } from '../apps/docs/app/tools.ts'
 import { defaultDirectories } from '../packages/cli/src/init.ts'
+import {
+  defaultPreset,
+  encodePreset,
+  iconLibraryOptions,
+  parsePresetCode,
+  styleOptions,
+} from '../packages/cli/src/preset.ts'
+import type { PresetConfig } from '../packages/cli/src/preset.ts'
+import { presetFaces } from '../packages/cli/src/preset-files.ts'
+import { presetComponentIcons, presetIconDrawing } from '../packages/cli/src/preset-icons.ts'
+import { presetStyleSheet, resolvePreset } from '../packages/cli/src/preset-theme.ts'
 import { rewriteOption, shadcnComponentsJson } from '../apps/docs/app/install.ts'
 import { tsc } from '../scripts/typescript.ts'
 import { startMcp } from './mcp-client.ts'
-import { createConsumerApp, packCli, runNode, typecheckApp } from './packed-cli.ts'
+import { createConsumerApp, inPool, packCli, runNode, typecheckApp } from './packed-cli.ts'
 import type { PackedCli } from './packed-cli.ts'
 import { serveRegistry } from './static-server.ts'
 
@@ -262,6 +273,160 @@ describe('the packed remixcn executable', () => {
       await assets.close()
     }
   })
+
+  it(
+    'installs a Create preset of every style from the built registry into clean apps that type-check, render its icons and serve its fonts',
+    { timeout: 240_000 },
+    async () => {
+      let out = join(scratch, 'preset-workspace/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stdout + build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      let libraries = iconLibraryOptions.map((option) => option.value)
+      let pairs: Array<[PresetConfig['font'], PresetConfig['fontHeading']]> = [
+        ['inter', 'inherit'],
+        ['figtree', 'lora'],
+        ['geist', 'playfair-display'],
+        ['outfit', 'inherit'],
+        ['dm-sans', 'instrument-serif'],
+        ['noto-sans', 'merriweather'],
+        ['manrope', 'inherit'],
+        ['jetbrains-mono', 'eb-garamond'],
+      ]
+      let presets = styleOptions.map(({ value: style }, index) => ({
+        ...defaultPreset,
+        style,
+        iconLibrary: libraries[index % libraries.length]!,
+        font: pairs[index]![0],
+        fontHeading: pairs[index]![1],
+      }))
+      let icons = Object.keys(presetComponentIcons) as Array<keyof typeof presetComponentIcons>
+      let installed = 'app/ui/public'
+      try {
+        let apps = await inPool(presets, 4, async (preset) => {
+          let app = createApp(`preset-${preset.style}`, {}, workspace.url)
+          let code = encodePreset(preset)
+          let setUp = await remixcn(['init', '--preset', code, '--cwd', app])
+          assert.ok(setUp.stdout.includes("files: { extensions: ['.woff2'] }"), setUp.stdout)
+          await remixcn(['add', 'button', 'select', 'checkbox', 'dialog', '--cwd', app])
+          let again = await remixcn(['add', 'button', 'select', 'checkbox', 'dialog', '--cwd', app])
+          assert.match(again.stdout, /Nothing to change/, preset.style)
+          return { app, code, preset }
+        })
+
+        let components = (app: string) =>
+          readdirSync(join(app, installed, 'components'), { recursive: true, encoding: 'utf8' })
+            .filter((file) => file.endsWith('.tsx'))
+            .sort()
+            .map((file) => [file, readFileSync(join(app, installed, 'components', file), 'utf8')])
+        for (let { app, code, preset } of apps) {
+          let config = JSON.parse(readFileSync(join(app, 'components.json'), 'utf8'))
+          assert.equal(config.preset.code, code, preset.style)
+          let parsed = parsePresetCode(config.preset.code)
+          assert.equal(parsed.ok && parsed.config.style, preset.style)
+          // preset.css holds exactly the stylesheet Create's preview frame applies for the preset.
+          assert.ok(parsed.ok)
+          assert.ok(
+            readFileSync(join(app, installed, 'lib/preset.css'), 'utf8').endsWith(
+              presetStyleSheet(resolvePreset(parsed.config)),
+            ),
+            preset.style,
+          )
+          // Every style installs the same components, and the icons of its library with their license texts.
+          assert.deepEqual(components(app), components(apps[0]!.app), preset.style)
+          assert.equal(
+            readFileSync(join(app, installed, 'lib/icons.tsx'), 'utf8'),
+            readFileSync(join(root, `registry/lib/icons-${preset.iconLibrary}.tsx`), 'utf8'),
+            preset.style,
+          )
+          let notices = readdirSync(join(root, 'registry/presets/icons', preset.iconLibrary)).sort()
+          assert.deepEqual(
+            readdirSync(join(app, installed, 'lib/remixcn/presets/icons', preset.iconLibrary)).sort(),
+            notices,
+          )
+          for (let notice of notices) {
+            assert.equal(
+              readFileSync(join(app, installed, 'lib/remixcn/presets/icons', preset.iconLibrary, notice), 'utf8'),
+              readFileSync(join(root, 'registry/presets/icons', preset.iconLibrary, notice), 'utf8'),
+              `${preset.iconLibrary}: ${notice}`,
+            )
+          }
+
+          mkdirSync(join(app, 'app/actions'), { recursive: true })
+          writeFileSync(
+            join(app, 'app/actions/render.tsx'),
+            `import { renderToString } from 'remix/component/server'\n\nimport * as icons from '../ui/public/lib/icons.tsx'\n\nlet names = ${JSON.stringify(icons)} as const\nlet rendered: Record<string, string> = {}\nfor (let name of names) {\n  let Icon = icons[name]\n  rendered[name] = await renderToString(<Icon />)\n}\nprocess.stdout.write(JSON.stringify(rendered))\n`,
+          )
+        }
+
+        let typeErrors = await inPool(apps, 4, async ({ app }) => {
+          let result = await runNode([tsc, '--noEmit', '--pretty', 'false', '-p', app], app)
+          return result.status === 0 ? '' : `${app}\n${result.stdout}${result.stderr}`
+        })
+        assert.deepEqual(typeErrors.filter(Boolean), [])
+
+        for (let { app, preset } of apps) {
+          // Each icon renders the drawing Create's preview gives its role in the preset's library.
+          let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
+          assert.equal(rendered.status, 0, rendered.stderr)
+          let svgs: Record<string, string> = JSON.parse(rendered.stdout)
+          for (let name of icons) {
+            let drawing = presetIconDrawing(presetComponentIcons[name], preset.iconLibrary)
+            for (let [tag, attributes] of drawing.nodes) {
+              let element = Object.entries(attributes)
+                .map(([attribute, value]) => `${attribute}="${value}"`)
+                .join(' ')
+              assert.ok(
+                svgs[name]!.includes(`<${tag} ${element}`),
+                `${preset.iconLibrary} ${name}: <${tag} ${element}>`,
+              )
+            }
+          }
+
+          // preset.css loads fonts.css, whose faces the asset server serves as RemixCN publishes them.
+          let assets = createAssetServer({
+            basePath: '/assets',
+            rootDir: app,
+            allowFiles: ['app/**/public/**'],
+            allowPackages: ['remix'],
+            files: { extensions: ['.woff2'] },
+            watch: false,
+          })
+          try {
+            let fetchText = async (path: string) => {
+              let response = await assets.fetch(new Request(`http://localhost${path}`))
+              assert.equal(response?.status, 200, path)
+              return response!.text()
+            }
+            let sheet = await fetchText(`/assets/${installed}/lib/preset.css`)
+            let fontsHref = /@import\s+(?:url\()?["']([^"']+)["']/.exec(sheet)?.[1]
+            assert.ok(fontsHref, sheet.slice(0, 300))
+            let fonts = await fetchText(
+              new URL(fontsHref!, `http://localhost/assets/${installed}/lib/preset.css`).pathname,
+            )
+            let faces = [...fonts.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map((match) => match[1]!)
+            let expected = presetFaces(preset).map((face) => face.file)
+            assert.equal(faces.length, expected.length, fonts)
+            for (let [index, face] of faces.entries()) {
+              let response = await assets.fetch(
+                new Request(new URL(face, `http://localhost${new URL(fontsHref!, 'http://localhost/').pathname}`)),
+              )
+              assert.equal(response?.status, 200, face)
+              assert.deepEqual(
+                new Uint8Array(await response!.arrayBuffer()),
+                new Uint8Array(readFileSync(join(root, expected[index]!))),
+                `${preset.style}: ${face}`,
+              )
+            }
+          } finally {
+            await assets.close()
+          }
+        }
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
 
   it('installs through aliases that resolve with tsconfig paths', { timeout: 120_000 }, async () => {
     let app = createApp('tsconfig-paths', {

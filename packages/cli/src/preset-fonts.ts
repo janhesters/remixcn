@@ -53,9 +53,12 @@ export function presetFontStack(font: PresetFont): string {
   return `'${presetFontFace(font).family}', ${systemFontStacks[option.type]}`
 }
 
-/** An @font-face rule for every face, in the font pickers' order, with each file's URL from urlOf. */
-export function presetFontFaceRules(urlOf: (face: PresetFontFace) => string): string {
-  return presetFontFaces
+/** An @font-face rule for each face, by default every face in the font pickers' order, with each file's URL from urlOf. */
+export function presetFontFaceRules(
+  urlOf: (face: PresetFontFace) => string,
+  faces: readonly PresetFontFace[] = presetFontFaces,
+): string {
+  return faces
     .map((face) =>
       [
         `/* ${face.family}: ${face.package}@${face.version}, ${face.license}. ${face.attribution} */`,

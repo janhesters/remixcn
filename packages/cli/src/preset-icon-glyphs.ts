@@ -22,6 +22,10 @@ export const presetIconGlyphs: Readonly<
       ['line', { x1: '12', x2: '12', y1: '8', y2: '12' }],
       ['line', { x1: '12', x2: '12.01', y1: '16', y2: '16' }],
     ],
+    ArrowDownIcon: [
+      ['path', { d: 'M12 5v14' }],
+      ['path', { d: 'm19 12-7 7-7-7' }],
+    ],
     ArrowLeftIcon: [
       ['path', { d: 'm12 19-7-7 7-7' }],
       ['path', { d: 'M19 12H5' }],
@@ -98,12 +102,17 @@ export const presetIconGlyphs: Readonly<
     ],
     CheckIcon: [['path', { d: 'M20 6 9 17l-5-5' }]],
     ChevronDownIcon: [['path', { d: 'm6 9 6 6 6-6' }]],
+    ChevronLeftIcon: [['path', { d: 'm15 18-6-6 6-6' }]],
     ChevronRightIcon: [['path', { d: 'm9 18 6-6-6-6' }]],
     ChevronUpIcon: [['path', { d: 'm18 15-6-6-6 6' }]],
     CircleAlertIcon: [
       ['circle', { cx: '12', cy: '12', r: '10' }],
       ['line', { x1: '12', x2: '12', y1: '8', y2: '12' }],
       ['line', { x1: '12', x2: '12.01', y1: '16', y2: '16' }],
+    ],
+    CircleCheckIcon: [
+      ['circle', { cx: '12', cy: '12', r: '10' }],
+      ['path', { d: 'm9 12 2 2 4-4' }],
     ],
     CircleHelpIcon: [
       ['circle', { cx: '12', cy: '12', r: '10' }],
@@ -114,6 +123,10 @@ export const presetIconGlyphs: Readonly<
       ['circle', { cx: '12', cy: '12', r: '10' }],
       ['path', { d: 'M8 12h8' }],
       ['path', { d: 'M12 8v8' }],
+    ],
+    ClockIcon: [
+      ['circle', { cx: '12', cy: '12', r: '10' }],
+      ['polyline', { points: '12 6 12 12 16 14' }],
     ],
     CloudIcon: [['path', { d: 'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z' }]],
     CoffeeIcon: [
@@ -207,6 +220,16 @@ export const presetIconGlyphs: Readonly<
       ['circle', { cx: '12', cy: '12', r: '1' }],
       ['circle', { cx: '19', cy: '12', r: '1' }],
       ['circle', { cx: '5', cy: '12', r: '1' }],
+    ],
+    OctagonXIcon: [
+      ['path', { d: 'm15 9-6 6' }],
+      [
+        'path',
+        {
+          d: 'M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z',
+        },
+      ],
+      ['path', { d: 'm9 9 6 6' }],
     ],
     PaintbrushIcon: [
       ['path', { d: 'm14.622 17.897-10.68-2.913' }],
@@ -323,6 +346,11 @@ export const presetIconGlyphs: Readonly<
       ['polyline', { points: '22 7 13.5 15.5 8.5 10.5 2 17' }],
       ['polyline', { points: '16 7 22 7 22 13' }],
     ],
+    TriangleAlertIcon: [
+      ['path', { d: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' }],
+      ['path', { d: 'M12 9v4' }],
+      ['path', { d: 'M12 17h.01' }],
+    ],
     TvIcon: [
       ['rect', { width: '20', height: '15', x: '2', y: '7', rx: '2', ry: '2' }],
       ['polyline', { points: '17 2 12 7 7 2' }],
@@ -374,6 +402,31 @@ export const presetIconGlyphs: Readonly<
       ['path', { d: 'M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0' }],
       ['path', { d: 'M12 8v4' }],
       ['path', { d: 'M12 16h.01' }],
+    ],
+    IconAlertOctagon: [
+      [
+        'path',
+        {
+          d: 'M12.802 2.165l5.575 2.389c.48 .206 .863 .589 1.07 1.07l2.388 5.574c.22 .512 .22 1.092 0 1.604l-2.389 5.575c-.206 .48 -.589 .863 -1.07 1.07l-5.574 2.388c-.512 .22 -1.092 .22 -1.604 0l-5.575 -2.389a2.036 2.036 0 0 1 -1.07 -1.07l-2.388 -5.574a2.036 2.036 0 0 1 0 -1.604l2.389 -5.575c.206 -.48 .589 -.863 1.07 -1.07l5.574 -2.388a2.036 2.036 0 0 1 1.604 0z',
+        },
+      ],
+      ['path', { d: 'M12 8v4' }],
+      ['path', { d: 'M12 16h.01' }],
+    ],
+    IconAlertTriangle: [
+      ['path', { d: 'M12 9v4' }],
+      [
+        'path',
+        {
+          d: 'M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z',
+        },
+      ],
+      ['path', { d: 'M12 16h.01' }],
+    ],
+    IconArrowDown: [
+      ['path', { d: 'M12 5l0 14' }],
+      ['path', { d: 'M18 13l-6 6' }],
+      ['path', { d: 'M6 13l6 6' }],
     ],
     IconArrowLeft: [
       ['path', { d: 'M5 12l14 0' }],
@@ -447,8 +500,13 @@ export const presetIconGlyphs: Readonly<
     ],
     IconCheck: [['path', { d: 'M5 12l5 5l10 -10' }]],
     IconChevronDown: [['path', { d: 'M6 9l6 6l6 -6' }]],
+    IconChevronLeft: [['path', { d: 'M15 6l-6 6l6 6' }]],
     IconChevronRight: [['path', { d: 'M9 6l6 6l-6 6' }]],
     IconChevronUp: [['path', { d: 'M6 15l6 -6l6 6' }]],
+    IconCircleCheck: [
+      ['path', { d: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0' }],
+      ['path', { d: 'M9 12l2 2l4 -4' }],
+    ],
     IconCircleCheckFilled: [
       [
         'path',
@@ -794,6 +852,38 @@ export const presetIconGlyphs: Readonly<
         },
       ],
     ],
+    Alert02Icon: [
+      [
+        'path',
+        {
+          d: 'M13.9248 21H10.0752C5.44476 21 3.12955 21 2.27636 19.4939C1.42317 17.9879 2.60736 15.9914 4.97574 11.9985L6.90057 8.75333C9.17559 4.91778 10.3131 3 12 3C13.6869 3 14.8244 4.91777 17.0994 8.75332L19.0243 11.9985C21.3926 15.9914 22.5768 17.9879 21.7236 19.4939C20.8704 21 18.5552 21 13.9248 21Z',
+          stroke: 'currentColor',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-width': '2',
+        },
+      ],
+      [
+        'path',
+        {
+          d: 'M12 9V13.5',
+          stroke: 'currentColor',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-width': '2',
+        },
+      ],
+      [
+        'path',
+        {
+          d: 'M12 16.9922V17.0022',
+          stroke: 'currentColor',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-width': '2',
+        },
+      ],
+    ],
     AlertCircleIcon: [
       [
         'circle',
@@ -877,6 +967,40 @@ export const presetIconGlyphs: Readonly<
         'path',
         {
           d: 'M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9',
+          stroke: 'currentColor',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-width': '2',
+        },
+      ],
+    ],
+    ArrowDown02Icon: [
+      [
+        'path',
+        {
+          d: 'M12 18.502V5.00195',
+          stroke: 'currentColor',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-width': '2',
+        },
+      ],
+      [
+        'path',
+        {
+          d: 'M18 13.002C18 13.002 13.5811 19.0019 12 19.002C10.4188 19.002 6 13.002 6 13.002',
+          stroke: 'currentColor',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-width': '2',
+        },
+      ],
+    ],
+    ArrowLeft01Icon: [
+      [
+        'path',
+        {
+          d: 'M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18',
           stroke: 'currentColor',
           'stroke-linecap': 'round',
           'stroke-linejoin': 'round',
@@ -1332,6 +1456,19 @@ export const presetIconGlyphs: Readonly<
         },
       ],
     ],
+    Clock01Icon: [
+      ['circle', { cx: '12', cy: '12', r: '10', stroke: 'currentColor', 'stroke-width': '2' }],
+      [
+        'path',
+        {
+          d: 'M12 8V12L14 14',
+          stroke: 'currentColor',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-width': '2',
+        },
+      ],
+    ],
     Clock03Icon: [
       [
         'path',
@@ -1740,6 +1877,40 @@ export const presetIconGlyphs: Readonly<
         { d: 'M5 21C9.37246 15.775 14.2741 8.88406 21.4975 13.5424', stroke: 'currentColor', 'stroke-width': '2' },
       ],
     ],
+    InformationCircleIcon: [
+      [
+        'circle',
+        {
+          cx: '12',
+          cy: '12',
+          r: '10',
+          stroke: 'currentColor',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-width': '2',
+        },
+      ],
+      [
+        'path',
+        {
+          d: 'M12 16V11.5',
+          stroke: 'currentColor',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-width': '2',
+        },
+      ],
+      [
+        'path',
+        {
+          d: 'M12 8.01172V8.00172',
+          stroke: 'currentColor',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-width': '2',
+        },
+      ],
+    ],
     Loading03Icon: [
       ['path', { d: 'M12 3V6', stroke: 'currentColor', 'stroke-linecap': 'round', 'stroke-width': '2' }],
       ['path', { d: 'M12 18V21', stroke: 'currentColor', 'stroke-linecap': 'round', 'stroke-width': '2' }],
@@ -1866,6 +2037,19 @@ export const presetIconGlyphs: Readonly<
           'stroke-width': '2',
         },
       ],
+    ],
+    MultiplicationSignCircleIcon: [
+      [
+        'path',
+        {
+          d: 'M15.5 8.5L12 12M12 12L8.5 15.5M12 12L15.5 15.5M12 12L8.5 8.5',
+          stroke: 'currentColor',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-width': '2',
+        },
+      ],
+      ['circle', { cx: '12', cy: '12', r: '10', stroke: 'currentColor', 'stroke-width': '2' }],
     ],
     Notification03Icon: [
       [
@@ -2419,6 +2603,14 @@ export const presetIconGlyphs: Readonly<
         },
       ],
     ],
+    ArrowDownIcon: [
+      [
+        'path',
+        {
+          d: 'M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z',
+        },
+      ],
+    ],
     ArrowLeftIcon: [
       [
         'path',
@@ -2515,6 +2707,12 @@ export const presetIconGlyphs: Readonly<
         },
       ],
     ],
+    CaretLeftIcon: [
+      [
+        'path',
+        { d: 'M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z' },
+      ],
+    ],
     CaretRightIcon: [
       [
         'path',
@@ -2568,6 +2766,14 @@ export const presetIconGlyphs: Readonly<
         'path',
         {
           d: 'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',
+        },
+      ],
+    ],
+    ClockIcon: [
+      [
+        'path',
+        {
+          d: 'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z',
         },
       ],
     ],
@@ -2916,6 +3122,22 @@ export const presetIconGlyphs: Readonly<
         },
       ],
     ],
+    WarningIcon: [
+      [
+        'path',
+        {
+          d: 'M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z',
+        },
+      ],
+    ],
+    XCircleIcon: [
+      [
+        'path',
+        {
+          d: 'M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
+        },
+      ],
+    ],
     XIcon: [
       [
         'path',
@@ -2935,6 +3157,14 @@ export const presetIconGlyphs: Readonly<
       ],
     ],
     RiAddLine: [['path', { d: 'M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z' }]],
+    RiArrowDownLine: [
+      [
+        'path',
+        {
+          d: 'M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z',
+        },
+      ],
+    ],
     RiArrowDownSLine: [
       [
         'path',
@@ -2956,6 +3186,14 @@ export const presetIconGlyphs: Readonly<
         'path',
         {
           d: 'M16.0503 12.0498L21 16.9996L16.0503 21.9493L14.636 20.5351L17.172 17.9988L4 17.9996V15.9996L17.172 15.9988L14.636 13.464L16.0503 12.0498ZM7.94975 2.0498L9.36396 3.46402L6.828 5.9988L20 5.99955V7.99955L6.828 7.9988L9.36396 10.5351L7.94975 11.9493L3 6.99955L7.94975 2.0498Z',
+        },
+      ],
+    ],
+    RiArrowLeftSLine: [
+      [
+        'path',
+        {
+          d: 'M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z',
         },
       ],
     ],
@@ -3069,6 +3307,14 @@ export const presetIconGlyphs: Readonly<
         'path',
         {
           d: 'M4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12ZM12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM17.4571 9.45711L16.0429 8.04289L11 13.0858L8.20711 10.2929L6.79289 11.7071L11 15.9142L17.4571 9.45711Z',
+        },
+      ],
+    ],
+    RiCloseCircleLine: [
+      [
+        'path',
+        {
+          d: 'M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM12 10.5858L14.8284 7.75736L16.2426 9.17157L13.4142 12L16.2426 14.8284L14.8284 16.2426L12 13.4142L9.17157 16.2426L7.75736 14.8284L10.5858 12L7.75736 9.17157L9.17157 7.75736L12 10.5858Z',
         },
       ],
     ],
@@ -3359,6 +3605,14 @@ export const presetIconGlyphs: Readonly<
         'path',
         {
           d: 'M20.5565 3.44367C22.1186 5.00576 22.1186 7.53842 20.5565 9.10052L12.3563 17.3008C11.714 17.943 10.8723 18.3476 9.96957 18.4479L6.59094 18.8221L4.29304 21.1213C3.90252 21.5119 3.26936 21.5119 2.87883 21.1213C2.48831 20.7308 2.48831 20.0976 2.87883 19.7071L5.17694 17.4081L5.55231 14.0306C5.65261 13.1279 6.05716 12.2862 6.69942 11.6439L14.8996 3.44367C16.4617 1.88157 18.9944 1.88157 20.5565 3.44367ZM16.3139 4.85788L8.11363 13.0581C7.7925 13.3792 7.59023 13.8001 7.54008 14.2515L7.264 16.7362L9.74871 16.4601C10.2001 16.4099 10.6209 16.2077 10.9421 15.8865L11.3639 15.4641L9.9499 14.0503L11.3641 12.6361L12.7779 14.0501L14.1919 12.6361L12.7783 11.2218L14.1925 9.80763L15.6069 11.2221L17.0209 9.8071L15.6068 8.39341L17.021 6.9792L18.4349 8.39309L19.1423 7.68631C19.9233 6.90526 19.9233 5.63893 19.1423 4.85788C18.3612 4.07683 17.0949 4.07683 16.3139 4.85788Z',
+        },
+      ],
+    ],
+    RiTimeLine: [
+      [
+        'path',
+        {
+          d: 'M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z',
         },
       ],
     ],

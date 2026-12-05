@@ -30,6 +30,7 @@ import { itemUrl, packageImports, registryUrl, rewriteOption, shadcnComponentsJs
 import { mcpWalkthrough } from '../apps/docs/app/tools.ts'
 import { homepage as siteHomepage } from '../apps/docs/app/site.ts'
 import { defaultDirectories } from '../packages/cli/src/init.ts'
+import { presetAssetFiles } from '../packages/cli/src/preset-asset-files.ts'
 import { configSchemaUrl, defaultRegistryUrl } from '../packages/cli/src/project.ts'
 import { startMcp } from './mcp-client.ts'
 import { createConsumerApp, packCli, runNode as runCli, typecheckApp } from './packed-cli.ts'
@@ -201,7 +202,7 @@ describe('the Pages artifact', () => {
     )
     assert.deepEqual(
       readdirSync(join(site, 'r')).sort(),
-      ['registry.json', ...names.map((name) => `${name}.json`)].sort(),
+      ['presets', 'registry.json', ...names.map((name) => `${name}.json`)].sort(),
     )
     assert.equal(payloads.size, names.length)
 
@@ -218,6 +219,23 @@ describe('the Pages artifact', () => {
     let home = await fetch(origin)
     assert.equal(home.status, 200)
     assert.match(await home.text(), /<title>RemixCN - shadcn components for Remix V3<\/title>/)
+  })
+
+  it('serves every preset font file and its license beside the payloads, as registry/presets holds them', async () => {
+    let fonts = Object.keys(presetAssetFiles).filter((path) => path.startsWith('registry/presets/fonts/'))
+    let served = readdirSync(join(site, 'r/presets'), { recursive: true, encoding: 'utf8' })
+      .map((file) => `registry/presets/${file.replaceAll('\\', '/')}`)
+      .filter((path) => path.split('/').length === 5)
+    assert.deepEqual(served.sort(), fonts.sort())
+    for (let path of fonts) {
+      let response = await fetch(`${origin}r/${path.slice('registry/'.length)}`)
+      assert.equal(response.status, 200, path)
+      assert.deepEqual(
+        new Uint8Array(await response.arrayBuffer()),
+        new Uint8Array(readFileSync(join(root, path))),
+        path,
+      )
+    }
   })
 
   it('ships every source file as it is, with the homepage, license and Remix version in its meta', () => {

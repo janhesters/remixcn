@@ -34,7 +34,7 @@
       }
     },
     "preset": {
-      "description": "The preset from Create that remixcn init --preset or remixcn apply set the app in. With the style part, @remixcn items install from the preset's style family.",
+      "description": "The preset from Create that remixcn init --preset or remixcn apply set the app in. With the style part, later adds draw its icon library, and a registry URL's {style} names its style.",
       "type": "object",
       "required": ["code", "parts"],
       "properties": {
@@ -54,7 +54,7 @@
       "type": "object",
       "propertyNames": { "pattern": "^@[a-z0-9][a-z0-9-]*$" },
       "additionalProperties": {
-        "description": "An HTTPS URL with a {name} placeholder, and a {style} placeholder for a registry that serves a style family per preset style. Plain HTTP works only for localhost.",
+        "description": "An HTTPS URL with a {name} placeholder, and optionally a {style} placeholder, which remixcn fills in with the app's preset style. Plain HTTP works only for localhost.",
         "type": "string",
         "pattern": "^(https://|http://(localhost|127\\.0\\.0\\.1|\\[::1\\])[:/]).*\\{name\\}"
       }
