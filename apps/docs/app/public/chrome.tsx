@@ -77,6 +77,12 @@ export interface DocsChromeProps {
   repository: string
   /** Whether the sidebar shows beside the page on a wide screen (defaults to `true`). A landing page leaves it out. */
   sidebar?: boolean
+  /**
+   * An app's one project action at the header's end, such as the Create
+   * editor's Get Code. The app handles its clicks, and docs.css shows it
+   * once the app marks itself ready with `data-docs-app-ready`.
+   */
+  action?: { name: string; label: string }
 }
 
 /** Where the sidebar shows beside the page, and the Menu button hides. */
@@ -370,7 +376,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
   }
 
   return () => {
-    let { current, navigation, links, brand, repository, search, searchIndex, sidebar = true } = handle.props
+    let { current, navigation, links, brand, repository, search, searchIndex, sidebar = true, action } = handle.props
 
     return (
       <SidebarProvider data-docs-chrome="" keyboardShortcut={false}>
@@ -385,7 +391,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
           />
           <a href={brand.href} data-docs-brand="" mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>
             <BrandMark />
-            {brand.name}
+            <span data-docs-brand-name="">{brand.name}</span>
           </a>
           <nav aria-label="Main" data-docs-main-nav="">
             {links.map((link) => (
@@ -408,6 +414,14 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
             </a>
             <Separator orientation="vertical" decorative data-docs-theme-separator="" />
             <ThemeToggle />
+            {action ? (
+              <>
+                <Separator orientation="vertical" decorative data-docs-action-separator="" />
+                <Button size="sm" aria-haspopup="dialog" data-docs-app-action={action.name}>
+                  {action.label}
+                </Button>
+              </>
+            ) : null}
           </div>
         </header>
         {sidebar ? <DocsSidebar current={current} navigation={navigation} /> : null}

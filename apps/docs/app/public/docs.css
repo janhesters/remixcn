@@ -125,6 +125,7 @@
   [data-docs-header-end] {
     display: flex;
     flex: 1 1 auto;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: calc(var(--spacing) * 2);
@@ -138,6 +139,27 @@
 
   [data-docs-search-separator] {
     margin-inline-start: calc(var(--spacing) * 2);
+  }
+
+  /* An app's project action, such as Get Code, shows once the app that answers it runs. */
+  body:not(:has([data-docs-app-ready])) :is([data-docs-app-action], [data-docs-action-separator]) {
+    display: none;
+  }
+
+  /* A phone's header keeps an app's action on its one row: a narrower inset, and the brand shows its mark while its name stays the link's text. */
+  @media (width < 40rem) {
+    body:has([data-docs-app-ready]) [data-docs-header] {
+      padding-inline: calc(var(--spacing) * 4);
+    }
+
+    body:has([data-docs-app-ready]) [data-docs-brand-name] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 
   /* Only a script can apply a theme. */

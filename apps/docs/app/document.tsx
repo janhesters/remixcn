@@ -20,7 +20,7 @@ import { blockToday } from './blocks.ts'
 import { catalogFiles } from './catalog.ts'
 import type { SiteBlock } from './blocks.ts'
 import { iconLinks } from './brand.ts'
-import { createMetadata, createPath, createSummary, createTitle } from './create.tsx'
+import { createMetadata, createPath, createSummary, createTitle, getCodeSetup } from './create.tsx'
 import type { CreateCanvasPage } from './create.tsx'
 import {
   blockPreviewMetadata,
@@ -35,9 +35,10 @@ import type { DocsPage } from './page.ts'
 import { crumbsFor, navigation, neighborsFor, searchEntries } from './pages.ts'
 import type { Neighbors } from './pages.ts'
 import { DocsChrome } from './public/chrome.tsx'
+import type { DocsChromeProps } from './public/chrome.tsx'
 import { CopyPage } from './public/copy-page.tsx'
 import { CreateCanvas } from './public/create-canvas.tsx'
-import { CreateEditor } from './public/create-editor.tsx'
+import { CreateEditor, getCodeAction } from './public/create-editor.tsx'
 import type { CreateItem } from './public/create-state.ts'
 import { CreateSample } from './public/create-sample.tsx'
 import type { CopyPageProps } from './public/copy-page.tsx'
@@ -216,6 +217,8 @@ interface LayoutProps {
   gallery?: boolean
   /** An app, such as the Create editor, that lays out the whole page below the header itself. */
   app?: boolean
+  /** The app's one project action in the header, such as Get Code. */
+  action?: DocsChromeProps['action']
   children?: RemixNode
 }
 
@@ -232,6 +235,7 @@ function Layout(handle: Handle<LayoutProps>) {
       landing = false,
       gallery = false,
       app = false,
+      action,
       children,
     } = handle.props
     let full = landing || gallery
@@ -260,6 +264,7 @@ function Layout(handle: Handle<LayoutProps>) {
             searchIndex={searchIndexUrl}
             repository={repository}
             sidebar={!full}
+            action={action}
           />
           <div data-docs-body="">
             <main id="main-content" tabIndex={-1} data-docs-main="">
@@ -362,9 +367,17 @@ const createStyles = {
 export function CreateDocument(handle: Handle<{ items: CreateItem[]; assets: SiteAssets }>) {
   return () => (
     <Document metadata={createMetadata} assets={handle.props.assets}>
-      <Layout current={href(createPath)} title={createTitle} summary={createSummary} crumbs={[]} sections={[]} app>
+      <Layout
+        current={href(createPath)}
+        title={createTitle}
+        summary={createSummary}
+        crumbs={[]}
+        sections={[]}
+        app
+        action={getCodeAction}
+      >
         <h1 mix={createStyles.heading}>{createTitle}</h1>
-        <CreateEditor items={handle.props.items} />
+        <CreateEditor items={handle.props.items} setup={getCodeSetup} />
       </Layout>
     </Document>
   )
