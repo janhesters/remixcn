@@ -102,13 +102,13 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" href="#">
-              <span mix={styles.logo}>
+              <div mix={styles.logo}>
                 <GalleryIcon />
-              </span>
-              <span mix={styles.text}>
+              </div>
+              <div mix={styles.text}>
                 <span mix={styles.strong}>Documentation</span>
                 <span>v1.0.0</span>
-              </span>
+              </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
