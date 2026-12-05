@@ -9,6 +9,7 @@ import { describe, it } from 'remix/test'
 
 import { allBlocks, blockCategories, featuredBlocks } from '../apps/docs/app/blocks.ts'
 import { href } from '../apps/docs/app/site.ts'
+import { createHold } from './held-entry.ts'
 import { heading, home, isFocused, open, themeButton, useSiteBuild } from './site.ts'
 import type { Page } from './site.ts'
 
@@ -490,8 +491,6 @@ describe('the Blocks gallery', () => {
 
   it("keeps the reader's place and focus when a later preview loads with Sidebar 10's popover open", async (t) => {
     let { page } = await open(t, sidebar)
-    // Sidebar 13's preview opens its settings dialog at load, which takes focus too: a follow-up of #475.
-    await page.route(/\/blocks\/view\/sidebar-13\//, (route) => route.abort())
     for (let width of [768, 390]) {
       let release!: () => void
       let held = new Promise<void>((resolve) => (release = resolve))
@@ -523,6 +522,111 @@ describe('the Blocks gallery', () => {
       assert.ok(await isFocused(code), `Sidebar 09's Code tab keeps focus at ${width}px`)
       assert.ok(Math.abs((await place()) - before) <= 2, `the gallery stays where the reader was at ${width}px`)
     }
+  })
+
+  it("keeps focus on a file of Sidebar 07's Code view and the reader's place while Sidebar 13 loads", async (t) => {
+    let later = allBlocks.filter((entry) => entry.category === 'sidebar' && entry.name > 'sidebar-07')
+    // Sidebar 13's page is held from the gallery's first load, since WebKit asks for it at once. A reload
+    // would let Chromium and WebKit restore the reload's scroll position once the held frame lets the load
+    // event through, as a script's scroll doesn't cancel that, so the test scrolls from a first visit.
+    let requested = false
+    let hold = createHold(t, { limitMs: 30_000, record: (step) => (requested ||= step.endsWith(' held')) })
+    let { page, problems } = await open(t, sidebar, {
+      empty: later.filter((entry) => entry.name !== 'sidebar-13').map((entry) => entry.preview),
+      hold,
+      holdPattern: '**/blocks/view/sidebar-13/**',
+    })
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+
+    let entry = block(page, 'sidebar-07')
+    let entryData = allBlocks.find((candidate) => candidate.name === 'sidebar-07')!
+    await entry.scrollIntoViewIfNeeded()
+    await entry.getByRole('tab', { name: 'Preview' }).focus()
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('Enter')
+    await entry.locator('[data-docs-block-code]').waitFor()
+    let last = entryData.files.length - 1
+    let file = entry
+      .getByRole('navigation', { name: 'Files of Sidebar 07' })
+      .getByRole('button', { name: entryData.files[last]!.installsTo })
+    await file.focus()
+
+    // The reader scrolls on towards Sidebar 13, keeping focus on the file, so its frame starts to load.
+    let frame = block(page, 'sidebar-13').locator('iframe')
+    await frame.evaluate((element) =>
+      window.scrollBy(0, element.getBoundingClientRect().top - window.innerHeight + 100),
+    )
+    let waited = Date.now() + 10_000
+    while (!requested && Date.now() < waited) await page.waitForTimeout(100)
+    assert.ok(requested, "Sidebar 13's preview starts to load")
+    let place = () => page.evaluate(() => window.scrollY)
+    let before = await place()
+    assert.ok(await isFocused(file), 'the file has focus before Sidebar 13 loads')
+
+    hold.release()
+    await frame.contentFrame().locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+    await (await (await frame.elementHandle())!.contentFrame())!.waitForLoadState('load')
+    await framesDrawn(frame, 'Sidebar 13')
+
+    let after = await place()
+    let active = await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80) ?? 'nothing')
+    let state = `focus on ${active}, scrolled from ${before} to ${after}`
+    assert.ok(await isFocused(file), `the file keeps focus once Sidebar 13 is ready: ${state}`)
+    assert.ok(Math.abs(after - before) <= 2, `the gallery stays where the reader was: ${state}`)
+    await page.keyboard.press('Enter')
+    assert.equal(await file.getAttribute('aria-current'), 'true')
+    await page.waitForFunction(
+      (id) => document.getElementById(id)!.getClientRects().length > 0,
+      `sidebar-07-file-${last}`,
+    )
+    assert.deepEqual(problems, [])
+  })
+
+  it("opens Sidebar 13's settings from its button in the gallery, and on its own page from the start", async (t) => {
+    let { page, problems } = await open(t, `${sidebar}#sidebar-13`, {
+      empty: allBlocks.filter((entry) => entry.name !== 'sidebar-13').map((entry) => entry.preview),
+    })
+    let { element, frame } = await frameOf(page, 'sidebar-13')
+    let trigger = frame.getByRole('button', { name: 'Open Dialog' })
+    let dialog = frame.getByRole('dialog', { name: 'Settings' })
+    assert.ok(await trigger.isVisible(), 'the frame starts at Open Dialog')
+    assert.equal(await dialog.isVisible(), false)
+    let inFrame = async (selector: string) =>
+      page.waitForFunction(
+        ([frame, selector]) => {
+          let active = (frame as HTMLIFrameElement).contentDocument?.activeElement
+          return Boolean(active?.matches(selector))
+        },
+        [await element.elementHandle(), selector] as const,
+        { timeout: 5_000 },
+      )
+
+    // By keyboard, then by pointer: focus moves into the dialog, and Escape gives it back to the button.
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    await dialog.waitFor()
+    await inFrame('dialog[open] *')
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+    await inFrame('[data-slot="dialog-trigger"]')
+
+    await trigger.click()
+    await dialog.waitFor()
+    await inFrame('dialog[open] *')
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+    await inFrame('[data-slot="dialog-trigger"]')
+
+    // The toolbar's new tab and a direct visit open the block as it installs, with its settings showing.
+    let newTab = block(page, 'sidebar-13').getByRole('link', { name: 'Open Sidebar 13 in a new tab' })
+    let [tab] = await Promise.all([page.context().waitForEvent('page'), newTab.click()])
+    await tab!.waitForLoadState('domcontentloaded')
+    assert.equal(new URL(tab!.url()).pathname, href('blocks/view/sidebar-13/'))
+    await tab!.getByRole('dialog', { name: 'Settings' }).waitFor()
+    await tab!.close()
+    await page.goto(href('blocks/view/sidebar-13/'))
+    await page.getByRole('dialog', { name: 'Settings' }).waitFor()
+    assert.deepEqual(problems, [])
   })
 
   it("keeps a later block and the route guide where their links put them once the viewer's script is late", async (t) => {
