@@ -239,12 +239,14 @@ export function isEditableTarget(target: EventTarget | null): boolean {
  * Shift+R asks to reset, and confirms it while the confirmation shows. A key
  * typed into a field is the field's, and while a dialog or menu is open the
  * keys are its own, apart from those that close the item search or confirm
- * the reset.
+ * the reset. With `characterKeys` off, the keys that type a character, O, R,
+ * D and Shift+R, run nothing, and Ctrl and ⌘ keep theirs.
  */
 export function shortcutCommand(
   event: ShortcutKey,
   editable: boolean,
   overlay: OpenOverlay,
+  characterKeys = true,
 ): EditorCommand | undefined {
   let mod = event.ctrlKey || event.metaKey
   let key = event.key.toLowerCase()
@@ -254,7 +256,7 @@ export function shortcutCommand(
   }
   if (editable) return undefined
   if (overlay === 'reset') {
-    return event.key === 'R' && event.shiftKey && !mod && !event.altKey ? 'reset' : undefined
+    return characterKeys && event.key === 'R' && event.shiftKey && !mod && !event.altKey ? 'reset' : undefined
   }
   if (overlay !== 'none') return undefined
 
@@ -263,13 +265,33 @@ export function shortcutCommand(
     if (key === 'z' && !event.shiftKey) return 'undo'
     return undefined
   }
-  if (event.altKey) return undefined
+  if (event.altKey || !characterKeys) return undefined
   if (event.key === 'R' && event.shiftKey) return 'reset'
   if (event.key === 'r' && !event.shiftKey) return 'shuffle'
   if (event.key === 'o' && !event.shiftKey) return 'open-preset'
   if (key === 'd') return 'toggle-theme'
   return undefined
 }
+
+/** The commands only a character key runs, which the reader can turn off (WCAG 2.2, 2.1.4). Their menu items and buttons stay. */
+export const characterCommands: readonly EditorCommand[] = ['open-preset', 'shuffle', 'toggle-theme', 'reset']
+
+/**
+ * Whether the editor runs a command a frame passed on: one a character key
+ * runs only while the editor's own setting has them on, so a key pressed in
+ * the frame before it heard of a change runs nothing.
+ */
+export const acceptsFrameCommand = (command: EditorCommand, characterKeys: boolean) =>
+  characterKeys || !characterCommands.includes(command)
+
+/** Where the browser keeps the reader's choice of single-key shortcuts, apart from the preset, the URL and the history. */
+export const shortcutsStorageKey = 'remixcn-create-shortcuts'
+
+/** The stored value that turns single-key shortcuts off. Anything else, or nothing, keeps them on. */
+export const shortcutsOff = 'off'
+
+/** Whether single-key shortcuts are on, from the stored value: on unless the reader turned them off. */
+export const readCharacterKeys = (stored: string | null | undefined) => stored !== shortcutsOff
 
 /** Every message between the editor and its preview frame carries this source, so other messages pass by. */
 export const messageSource = 'remixcn-create'
@@ -279,6 +301,13 @@ export interface PresetMessage {
   source: typeof messageSource
   type: 'preset'
   code: string
+}
+
+/** The editor tells the frame whether single-key shortcuts are on, so the frame passes on only the keys the editor runs. */
+export interface ShortcutsMessage {
+  source: typeof messageSource
+  type: 'shortcuts'
+  characterKeys: boolean
 }
 
 /** The frame tells the editor that it listens, so the editor sends it the preset to show. */
@@ -308,6 +337,12 @@ export const commandMessage = (command: EditorCommand): CommandMessage => ({
 
 export const readyMessage = (): ReadyMessage => ({ source: messageSource, type: 'ready' })
 
+export const shortcutsMessage = (characterKeys: boolean): ShortcutsMessage => ({
+  source: messageSource,
+  type: 'shortcuts',
+  characterKeys,
+})
+
 const isRecord = (data: unknown): data is Record<string, unknown> => typeof data === 'object' && data !== null
 
 /** The preset a message to the frame names, read with the shared parser, or undefined for any other message. */
@@ -316,6 +351,12 @@ export function readPresetMessage(data: unknown): PresetConfig | undefined {
   if (typeof data.code !== 'string') return undefined
   let parsed = parsePresetCode(data.code)
   return parsed.ok ? parsed.config : undefined
+}
+
+/** Whether a message to the frame turns single-key shortcuts on or off, or undefined for any other message. */
+export function readShortcutsMessage(data: unknown): boolean | undefined {
+  if (!isRecord(data) || data.source !== messageSource || data.type !== 'shortcuts') return undefined
+  return typeof data.characterKeys === 'boolean' ? data.characterKeys : undefined
 }
 
 /** What a message from the frame asks of the editor: the preset, or a command. Undefined for any other message. */

@@ -39,7 +39,8 @@
 // Markdown file as the browser shows it. The Create editor on a wide and a
 // narrow screen in both themes, its introduction, a picker previewing a
 // choice, a picker opened by touch on a phone, the item search, Open Preset
-// refusing a code, the reset's confirmation, Canvas 01 in the editor on both
+// refusing a code, the reset's confirmation, the menu with single-key
+// shortcuts on and off, Canvas 01 in the editor on both
 // screens in both themes and alone at its grid's width, a component canvas and a block
 // canvas, the editor at 320px with text at 200%, and Get Code's tabs on both screens
 // in both themes. The installation guide's setup,
@@ -428,6 +429,26 @@ const createShots: Shot[] = [
       await page.getByRole('alertdialog', { name: 'Reset to defaults?' }).waitFor()
     },
   },
+  ...(
+    [
+      ['on', 'light'],
+      ['off', 'dark'],
+    ] as const
+  ).map(([setting, colorScheme]): Shot => ({
+    name: `create-menu-shortcuts-${setting}-desktop-${colorScheme}`,
+    path: createShared,
+    width: desktop,
+    height: 800,
+    colorScheme,
+    async prepare(page) {
+      await startEditor(page)
+      await page.getByRole('button', { name: 'Editor menu' }).click()
+      let item = page.getByRole('menuitemcheckbox', { name: 'Single-key shortcuts' })
+      if (setting === 'off') await item.click()
+      await page.locator(`[role="menuitemcheckbox"][aria-checked="${setting === 'on'}"]`).waitFor()
+      await item.hover()
+    },
+  })),
   {
     name: 'create-canvas-button-desktop-light',
     path: `${createShared}&item=button`,
