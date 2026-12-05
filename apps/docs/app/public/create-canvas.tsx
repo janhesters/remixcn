@@ -5,7 +5,8 @@
 // on this origin, and only one the shared parser reads. The frame keeps its
 // own focus, menus, dialogs and scroll apart from the editor, and passes
 // the editor's shortcuts pressed inside it on to the editor, as upstream's
-// preview page does. It draws the components' own icons, such as Select's
+// preview page does, while the editor's setting keeps single-key shortcuts
+// on. It draws the components' own icons, such as Select's
 // chevron, in the preset's icon library too, as an installed app does.
 import { clientEntry, ref } from 'remix/component'
 
@@ -18,6 +19,7 @@ import {
   isEditableTarget,
   presetStyleSheet,
   readPresetMessage,
+  readShortcutsMessage,
   readyMessage,
   shortcutCommand,
 } from './create-state.ts'
@@ -72,6 +74,8 @@ export const CreateCanvas = clientEntry(import.meta.url, function CreateCanvas()
 
     let editor = window.parent === window ? undefined : window.parent
     if (!editor) return
+    // The editor's setting decides, and it sends it once the frame is ready; it also checks each command it gets.
+    let characterKeys = true
 
     window.addEventListener(
       'message',
@@ -79,6 +83,11 @@ export const CreateCanvas = clientEntry(import.meta.url, function CreateCanvas()
         if (event.origin !== window.location.origin || event.source !== editor) return
         let config = readPresetMessage(event.data)
         if (config) applyPreset(config)
+        let shortcuts = readShortcutsMessage(event.data)
+        if (shortcuts !== undefined) {
+          characterKeys = shortcuts
+          document.documentElement.dataset.createCharacterKeys = shortcuts ? 'on' : 'off'
+        }
       },
       { signal },
     )
@@ -87,7 +96,12 @@ export const CreateCanvas = clientEntry(import.meta.url, function CreateCanvas()
       'keydown',
       (event) => {
         if (event.defaultPrevented) return
-        let command = shortcutCommand(event, isEditableTarget(event.target), overlayOpen() ? 'other' : 'none')
+        let command = shortcutCommand(
+          event,
+          isEditableTarget(event.target),
+          overlayOpen() ? 'other' : 'none',
+          characterKeys,
+        )
         if (!command) return
         event.preventDefault()
         editor.postMessage(commandMessage(command), window.location.origin)

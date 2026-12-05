@@ -13,6 +13,7 @@ import type { PresetConfig, PresetField } from '../../../../packages/cli/src/pre
 import { presetFontStack, systemFontStacks } from '../../../../packages/cli/src/preset-fonts.ts'
 import { resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
 import {
+  acceptsFrameCommand,
   canRedo,
   canUndo,
   commandMessage,
@@ -20,14 +21,18 @@ import {
   historyCode,
   presetMessage,
   presetStyleSheet,
+  readCharacterKeys,
   readEditorUrl,
   readFrameMessage,
   readPresetMessage,
+  readShortcutsMessage,
   readyMessage,
   recordHistory,
   redoHistory,
   resetPreset,
   shortcutCommand,
+  shortcutsMessage,
+  shortcutsOff,
   shuffleCodes,
   shufflePreset,
   shufflePresets,
@@ -177,6 +182,43 @@ describe('shortcuts', () => {
     assert.equal(shortcutCommand(key('R', { shiftKey: true }), false, 'reset'), 'reset')
     assert.equal(shortcutCommand(key('r'), false, 'reset'), undefined)
   })
+
+  it('runs no key that types a character while single-key shortcuts are off', () => {
+    let characters = [key('r'), key('o'), key('d'), key('D', { shiftKey: true }), key('R', { shiftKey: true })]
+    for (let pressed of characters) {
+      assert.notEqual(shortcutCommand(pressed, false, 'none', true), undefined, `${pressed.key} runs while on`)
+      assert.equal(shortcutCommand(pressed, false, 'none', false), undefined, `${pressed.key} runs nothing while off`)
+    }
+    assert.equal(shortcutCommand(key('D', { shiftKey: true }), false, 'none'), 'toggle-theme')
+    assert.equal(shortcutCommand(key('R', { shiftKey: true }), false, 'reset', true), 'reset')
+    assert.equal(shortcutCommand(key('R', { shiftKey: true }), false, 'reset', false), undefined)
+  })
+
+  it('keeps the Ctrl and ⌘ keys while single-key shortcuts are off', () => {
+    assert.equal(shortcutCommand(key('p', { ctrlKey: true }), false, 'none', false), 'navigate')
+    assert.equal(shortcutCommand(key('p', { metaKey: true }), true, 'navigate', false), 'navigate')
+    assert.equal(shortcutCommand(key('z', { ctrlKey: true }), false, 'none', false), 'undo')
+    assert.equal(shortcutCommand(key('Z', { metaKey: true, shiftKey: true }), false, 'none', false), 'redo')
+    assert.equal(shortcutCommand(key('y', { ctrlKey: true }), false, 'none', false), 'redo')
+  })
+
+  it('starts with single-key shortcuts on unless the browser kept them off', () => {
+    assert.equal(readCharacterKeys(null), true)
+    assert.equal(readCharacterKeys(undefined), true)
+    assert.equal(readCharacterKeys('on'), true)
+    assert.equal(readCharacterKeys('garbage'), true)
+    assert.equal(readCharacterKeys(shortcutsOff), false)
+  })
+
+  it('runs a command a frame passed on only while the editor’s setting allows its key', () => {
+    for (let command of ['open-preset', 'shuffle', 'toggle-theme', 'reset'] as const) {
+      assert.equal(acceptsFrameCommand(command, true), true)
+      assert.equal(acceptsFrameCommand(command, false), false, `${command} runs nothing while off`)
+    }
+    for (let command of ['navigate', 'undo', 'redo'] as const) {
+      assert.equal(acceptsFrameCommand(command, false), true, `${command} keeps its Ctrl or ⌘ key`)
+    }
+  })
 })
 
 describe('frame messages', () => {
@@ -195,6 +237,15 @@ describe('frame messages', () => {
     assert.equal(readFrameMessage({ ...commandMessage('undo'), command: 'eval' }), undefined)
     assert.equal(readFrameMessage({ type: 'ready' }), undefined)
     assert.equal(readFrameMessage(null), undefined)
+  })
+
+  it('carry the editor’s single-key setting to the frame', () => {
+    assert.equal(readShortcutsMessage(shortcutsMessage(false)), false)
+    assert.equal(readShortcutsMessage(shortcutsMessage(true)), true)
+    assert.equal(readShortcutsMessage({ ...shortcutsMessage(false), characterKeys: 'false' }), undefined)
+    assert.equal(readShortcutsMessage({ ...shortcutsMessage(false), source: 'elsewhere' }), undefined)
+    assert.equal(readShortcutsMessage(presetMessage(defaultPreset)), undefined)
+    assert.equal(readFrameMessage(shortcutsMessage(false)), undefined)
   })
 })
 

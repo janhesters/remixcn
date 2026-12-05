@@ -5,8 +5,11 @@
 // closing the picker puts the preview back. Each picker has a lock that
 // shuffle keeps. The menu and the shortcuts undo, redo, shuffle, reset with a
 // confirmation, switch light and dark, open a pasted preset and search the
-// canvases. The URL holds the preset and the canvas, so a shared link or a
-// reload shows the same, and Back and Forward step through the changes.
+// canvases. The menu turns the single-key shortcuts off and on for the editor
+// and its preview, and the browser keeps that choice apart from the preset
+// (WCAG 2.2, 2.1.4). The URL holds the preset and the canvas, so a shared
+// link or a reload shows the same, and Back and Forward step through the
+// changes.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn): the create page's
 // components/customizer.tsx, picker.tsx, each *-picker.tsx, main-menu.tsx,
 // copy-preset.tsx, share-button.tsx, open-preset.tsx, reset-button.tsx,
@@ -68,6 +71,7 @@ import {
 } from '../../../../registry/ui/dialog.tsx'
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
@@ -77,12 +81,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
+  dropdownMenuCheckedChangeType,
   dropdownMenuOpenChangeType,
   dropdownMenuValueChangeType,
 } from '../../../../registry/ui/dropdown-menu.tsx'
 import { Field, FieldError, FieldLabel, describedBy } from '../../../../registry/ui/field.tsx'
 import { Input } from '../../../../registry/ui/input.tsx'
 import {
+  acceptsFrameCommand,
   canRedo,
   canUndo,
   defaultItem,
@@ -92,12 +98,16 @@ import {
   menuChoices,
   menuColorOf,
   presetMessage,
+  readCharacterKeys,
   readEditorUrl,
   readFrameMessage,
   recordHistory,
   redoHistory,
   resetPreset,
   shortcutCommand,
+  shortcutsMessage,
+  shortcutsOff,
+  shortcutsStorageKey,
   shufflePreset,
   startHistory,
   undoHistory,
@@ -634,6 +644,8 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
   let scheme: Scheme = 'light'
   let apple = false
   let running = false
+  /** Whether O, R, D and Shift+R run their commands, in the editor and its preview. */
+  let characterKeys = true
   let frame: HTMLIFrameElement | null = null
   /** The URL the editor wrote last, so its own history entries don't read as Back or Forward. */
   let writtenHref = ''
@@ -643,6 +655,22 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
 
   let sendPreset = () => {
     frame?.contentWindow?.postMessage(presetMessage(shown()), window.location.origin)
+  }
+
+  let sendShortcuts = () => {
+    frame?.contentWindow?.postMessage(shortcutsMessage(characterKeys), window.location.origin)
+  }
+
+  let setCharacterKeys = (next: boolean) => {
+    characterKeys = next
+    try {
+      if (next) window.localStorage.removeItem(shortcutsStorageKey)
+      else window.localStorage.setItem(shortcutsStorageKey, shortcutsOff)
+    } catch {
+      // A blocked storage keeps the choice for this visit only.
+    }
+    sendShortcuts()
+    void handle.update()
   }
 
   let say = (kind: 'info' | 'error', text: string) => {
@@ -906,7 +934,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
       'keydown',
       (event) => {
         if (event.defaultPrevented) return
-        let command = shortcutCommand(event, isEditableTarget(event.target), overlay())
+        let command = shortcutCommand(event, isEditableTarget(event.target), overlay(), characterKeys)
         if (!command) return
         event.preventDefault()
         run(command)
@@ -919,8 +947,12 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
       (event) => {
         if (event.origin !== window.location.origin || !frame || event.source !== frame.contentWindow) return
         let message = readFrameMessage(event.data)
-        if (message?.type === 'ready') sendPreset()
-        else if (message?.type === 'command') run(message.command)
+        if (message?.type === 'ready') {
+          sendShortcuts()
+          sendPreset()
+        } else if (message?.type === 'command' && acceptsFrameCommand(message.command, characterKeys)) {
+          run(message.command)
+        }
       },
       { signal },
     )
@@ -929,6 +961,12 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
       if (previewTimer !== undefined) clearTimeout(previewTimer)
       if (copiedTimer !== undefined) clearTimeout(copiedTimer)
     })
+
+    try {
+      characterKeys = readCharacterKeys(window.localStorage.getItem(shortcutsStorageKey))
+    } catch {
+      characterKeys = true
+    }
 
     let welcomed = false
     try {
@@ -942,14 +980,23 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
 
   let keepFrame = ref((node, signal) => {
     frame = node as HTMLIFrameElement
-    // A frame that loads again, such as after a reload inside it, gets the preset again.
-    frame.addEventListener('load', sendPreset, { signal })
+    // A frame that loads again, such as after a reload inside it, gets the setting and the preset again.
+    frame.addEventListener(
+      'load',
+      () => {
+        sendShortcuts()
+        sendPreset()
+      },
+      { signal },
+    )
     signal.addEventListener('abort', () => {
       if (frame === node) frame = null
     })
   })
 
   let modKey = (key: string) => (apple ? `⌘${key}` : `Ctrl+${key}`)
+  /** A single key's hint, shown only while single-key shortcuts are on. */
+  let characterKey = (key: string) => (characterKeys ? <DropdownMenuShortcut>{key}</DropdownMenuShortcut> : null)
 
   function Picker(pickerHandle: Handle<{ spec: PickerSpec }>) {
     return () => {
@@ -1071,13 +1118,11 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
               Navigate… <DropdownMenuShortcut>{modKey('P')}</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem mix={on('click', () => run('open-preset'))}>
-              Open Preset… <DropdownMenuShortcut>O</DropdownMenuShortcut>
+              Open Preset… {characterKey('O')}
             </DropdownMenuItem>
-            <DropdownMenuItem mix={on('click', () => run('shuffle'))}>
-              Shuffle <DropdownMenuShortcut>R</DropdownMenuShortcut>
-            </DropdownMenuItem>
+            <DropdownMenuItem mix={on('click', () => run('shuffle'))}>Shuffle {characterKey('R')}</DropdownMenuItem>
             <DropdownMenuItem mix={on('click', () => run('toggle-theme'))}>
-              Light/Dark <DropdownMenuShortcut>D</DropdownMenuShortcut>
+              Light/Dark {characterKey('D')}
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
@@ -1091,9 +1136,15 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
             <DropdownMenuItem mix={on('click', share)}>Copy Link</DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem mix={on('click', () => run('reset'))}>
-            Reset… <DropdownMenuShortcut>⇧R</DropdownMenuShortcut>
-          </DropdownMenuItem>
+          <DropdownMenuItem mix={on('click', () => run('reset'))}>Reset… {characterKey('⇧R')}</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuCheckboxItem
+            checked={characterKeys}
+            data-create-character-keys=""
+            mix={on(dropdownMenuCheckedChangeType, (event) => setCharacterKeys(event.checked))}
+          >
+            Single-key shortcuts
+          </DropdownMenuCheckboxItem>
         </DropdownMenuContent>
       </DropdownMenu>
     )

@@ -4,8 +4,9 @@
 // shuffle, undo and redo on the current canvas with the share link updated in
 // place, Back and Forward through visited canvases (C-3628), the reset's
 // confirmation, Open Preset, Copy and Share, an inherited heading font, the
-// item search, the frame's messages, touch on a phone's width, text at 200%,
-// the theme and axe-core. test/site.ts holds the build and the helpers.
+// item search, the frame's messages, single-key shortcuts turned off and on
+// from the menu in the editor and its preview, keys typed into fields, touch
+// on a phone's width, text at 200%, the theme and axe-core. test/site.ts holds the build and the helpers.
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -111,6 +112,55 @@ async function chooseTheme(page: Page, name: string) {
   await page.getByRole('menu', { name: 'Theme' }).getByRole('menuitemradio', { name }).click()
   await page.keyboard.press('Escape')
   await showsPreset(page, encodePreset(preset({ theme: name.toLowerCase() })), `choosing ${name}`)
+}
+
+const shortcutsItem = (page: Page) => page.getByRole('menuitemcheckbox', { name: 'Single-key shortcuts' })
+const theme = (page: Page) => page.locator('html').getAttribute('data-theme')
+const frameSetting = (page: Page) => frame(page).locator('html').getAttribute('data-create-character-keys')
+
+/** Opens the editor menu and reads whether single-key shortcuts are on, and the hints its items show. */
+async function readMenu(page: Page) {
+  let menu = page.getByRole('menu')
+  await menu.waitFor()
+  let hints = await menu.locator('[data-slot="dropdown-menu-shortcut"]').allTextContents()
+  return { checked: await shortcutsItem(page).getAttribute('aria-checked'), hints: hints.join(' ') }
+}
+
+/**
+ * Waits until every key pressed before it was handled: Ctrl+P, which stays
+ * on, opens the item search after them, from the editor or the frame, whose
+ * messages arrive in order. Closes the search again.
+ */
+async function settleKeys(page: Page) {
+  await page.keyboard.press('Control+p')
+  let search = page.getByRole('dialog', { name: 'Open a canvas' })
+  await search.waitFor()
+  await page.keyboard.press('Escape')
+  await search.waitFor({ state: 'hidden' })
+}
+
+/** Presses the character keys where focus is and checks that none of them ran its command. */
+async function pressRunsNothing(page: Page, where: string) {
+  let before = { preset: urlPreset(page), theme: await theme(page) }
+  for (let pressed of ['r', 'o', 'd', 'Shift+D', 'Shift+R']) await page.keyboard.press(pressed)
+  await settleKeys(page)
+  assert.equal(urlPreset(page), before.preset, `${where}: R shuffles nothing`)
+  assert.equal(await theme(page), before.theme, `${where}: D switches no theme`)
+  assert.equal(await page.getByRole('dialog', { name: 'Open Preset' }).count(), 0, `${where}: O opens nothing`)
+  assert.equal(await page.getByRole('alertdialog').count(), 0, `${where}: Shift+R asks nothing`)
+}
+
+/** Adds a textarea and an editable region to a document, beside its own fields. */
+async function addFields(target: ReturnType<Page['locator']>) {
+  await target.evaluate((body) => {
+    let area = document.createElement('textarea')
+    area.setAttribute('aria-label', 'Notes')
+    let region = document.createElement('div')
+    region.contentEditable = 'true'
+    region.setAttribute('aria-label', 'Draft')
+    region.setAttribute('role', 'textbox')
+    body.append(area, region)
+  })
 }
 
 describe('the Create editor', () => {
@@ -392,6 +442,118 @@ describe('the Create editor', () => {
     })
     await new Promise((resolve) => setTimeout(resolve, 300))
     assert.equal(await framePreset(page), encodePreset(blue), 'the frame takes presets only from the editor')
+  })
+
+  it('starts with single-key shortcuts on, and turns them off and on from the menu in the editor and its preview', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`)
+    let body = page.locator('body')
+    let sample = frame(page).locator('[data-create-sample]')
+
+    let trigger = page.getByRole('button', { name: 'Editor menu' })
+    await trigger.click()
+    let menu = await readMenu(page)
+    assert.equal(menu.checked, 'true', 'a fresh browser starts with them on')
+    assert.match(menu.hints, /O .*R .*D .*⇧R/, 'the menu shows the single-key hints')
+    await page.keyboard.press('Escape')
+    await until(() => frameSetting(page), 'on', 'the frame hears the setting once it is ready')
+
+    await body.press('Shift+D')
+    await until(() => theme(page), 'dark', 'Shift+D switches the theme while on')
+    await body.press('d')
+    await until(() => theme(page), 'light', 'D switches it back')
+
+    // Off by keyboard: the menu stays open and announces the new state.
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    await page.getByRole('menu').waitFor()
+    await page.keyboard.press('End')
+    assert.ok(await isFocused(shortcutsItem(page)), 'End reaches the setting')
+    await page.keyboard.press('Enter')
+    await until(() => shortcutsItem(page).getAttribute('aria-checked'), 'false', 'Enter turns them off')
+    menu = await readMenu(page)
+    assert.doesNotMatch(menu.hints, /(^|\s)(O|R|D|⇧R)(\s|$)/, 'the single-key hints hide while off')
+    assert.match(menu.hints, /Ctrl\+P|⌘P/, 'the Ctrl and ⌘ hints stay')
+    await page.keyboard.press('Escape')
+    await page.getByRole('menu').waitFor({ state: 'hidden' })
+    await until(() => frameSetting(page), 'off', 'the frame hears the change')
+
+    await pressRunsNothing(page, 'the editor')
+    await sample.click({ position: { x: 4, y: 4 } })
+    await pressRunsNothing(page, 'the frame')
+
+    // A command a frame sends after the change, as a key pressed before it would, runs nothing either.
+    await sample.evaluate(() => {
+      for (let command of ['shuffle', 'toggle-theme', 'open-preset', 'reset']) {
+        window.parent.postMessage({ source: 'remixcn-create', type: 'command', command }, window.location.origin)
+      }
+    })
+    await settleKeys(page)
+    assert.equal(urlPreset(page), encodePreset(blue), 'the editor checks its own setting first')
+    assert.equal(await page.getByRole('alertdialog').count(), 0)
+
+    // The visible controls and the Ctrl keys stay.
+    await page.getByRole('button', { name: 'Shuffle', exact: true }).click()
+    await until(async () => urlPreset(page) !== encodePreset(blue), true, 'the Shuffle button still shuffles')
+    await sample.click({ position: { x: 4, y: 4 } })
+    await page.keyboard.press('Control+z')
+    await until(async () => urlPreset(page), encodePreset(blue), 'Ctrl+Z in the frame still undoes')
+    await trigger.click()
+    await page.getByRole('menuitem', { name: /^Reset/ }).click()
+    let confirm = page.getByRole('alertdialog', { name: 'Reset to defaults?' })
+    await confirm.waitFor()
+    await page.keyboard.press('Shift+R')
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    assert.ok(await confirm.isVisible(), 'Shift+R confirms no reset while off')
+    await confirm.getByRole('button', { name: 'Cancel' }).click()
+    await confirm.waitFor({ state: 'hidden' })
+    assert.equal(urlPreset(page), encodePreset(blue))
+
+    // Another canvas and a reload keep the choice, which stays out of the URL.
+    await openCanvas(page, 'Button')
+    await showsCanvas(page, 'button', 'the item search')
+    await frameReady(page)
+    await until(() => frameSetting(page), 'off', 'a new canvas hears the setting')
+    assert.equal(new URL(page.url()).search.includes('shortcut'), false, 'the URL holds no setting')
+    await page.reload()
+    await frameReady(page)
+    await until(() => frameSetting(page), 'off', 'a reload keeps the setting for the frame')
+    await pressRunsNothing(page, 'the editor after a reload')
+    await trigger.click()
+    assert.equal((await readMenu(page)).checked, 'false', 'a reload keeps the setting in the menu')
+
+    // On by pointer brings the keys back in both documents.
+    await shortcutsItem(page).click()
+    await until(() => shortcutsItem(page).getAttribute('aria-checked'), 'true', 'a click turns them on')
+    assert.match((await readMenu(page)).hints, /O .*R .*D .*⇧R/, 'the hints come back')
+    await page.keyboard.press('Escape')
+    await page.getByRole('menu').waitFor({ state: 'hidden' })
+    await until(() => frameSetting(page), 'on', 'the frame hears it')
+    await body.press('r')
+    await until(async () => urlPreset(page) !== encodePreset(blue), true, 'R shuffles again')
+    await frame(page)
+      .locator('body')
+      .click({ position: { x: 4, y: 4 } })
+    await page.keyboard.press('d')
+    await until(() => theme(page), 'dark', 'D in the frame switches the theme again')
+  })
+
+  it('runs no single-key shortcut while a field in the editor or the frame takes the keys', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`)
+    await addFields(page.locator('body'))
+    await addFields(frame(page).locator('body'))
+
+    let fields = [
+      page.getByRole('textbox', { name: 'Notes' }),
+      page.getByRole('textbox', { name: 'Draft' }),
+      frame(page).getByRole('textbox', { name: 'Project name' }),
+      frame(page).getByRole('textbox', { name: 'Notes' }),
+      frame(page).getByRole('textbox', { name: 'Draft' }),
+    ]
+    for (let field of fields) {
+      await field.click()
+      await pressRunsNothing(page, `typing into ${field}`)
+    }
+    assert.equal(await frame(page).getByRole('textbox', { name: 'Project name' }).inputValue(), 'rodDR')
   })
 
   it('works by touch on a phone’s width, also with text at 200%, without scrolling sideways', async (t) => {
