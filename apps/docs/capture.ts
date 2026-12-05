@@ -719,6 +719,14 @@ const shots: Shot[] = [
   { name: 'search-desktop-light', path: button, width: desktop, colorScheme: 'light', prepare: search },
   { name: 'search-narrow-dark', path: button, width: narrow, colorScheme: 'dark', prepare: search },
   {
+    name: 'search-select-desktop-light',
+    path: button,
+    width: desktop,
+    colorScheme: 'light',
+    prepare: searchFor('select'),
+  },
+  { name: 'search-select-narrow-dark', path: button, width: narrow, colorScheme: 'dark', prepare: searchFor('select') },
+  {
     name: 'search-article-desktop-light',
     path: button,
     width: desktop,
