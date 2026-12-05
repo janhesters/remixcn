@@ -129,11 +129,18 @@ const styles = {
   rowWide: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(4) }),
   choices: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(3), marginInlineStart: 'auto' }),
   noResize: css({ resize: 'none' }),
+  // From 48rem, a track is as narrow as the longest label lets it be: the
+  // 58px of a row's icon, gap, paddings and the card's border, and the text
+  // of Transactions, 89px in DejaVu Sans, which CI draws and which is wider
+  // than Liberation Sans. So the gallery's first column, 330px wide at 1440px and
+  // 320px from 1400px, holds two cards side by side whose labels stay on one
+  // line, and one card where two would wrap them (#571).
   sidebars: css({
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 10rem), 1fr))',
     gap: space(4),
     width: '100%',
+    '@media (width >= 48rem)': { gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr))' },
     '@media (width >= 80rem)': { gap: space(6) },
   }),
   sidebarCard: css({ overflow: 'hidden', paddingBlock: 0, borderRadius: 'var(--radius-xl)' }),
