@@ -534,6 +534,56 @@ describe('the Blocks gallery', () => {
     })
   }
 
+  it("keeps a keyboard reader's focus while a viewer's script is late, and lets Tab reach its views once it runs", async (t) => {
+    // Regression: Tab reached Sidebar 09's Code tab before the gallery hydrated, and once the script was two
+    // seconds late the fallback hid the toolbar and focus fell to the page;
+    // https://github.com/janhesters/remixcn/pull/607#pullrequestreview-6205767167
+    // Only the viewer's module waits. A held entry module would hold the end of parsing too, where Chromium
+    // and WebKit focus the fragment's target or clear focus, as on any page a link opens on a fragment, so
+    // the title takes focus only to start Tab there.
+    let hold = createHold(t, { limitMs: 30_000 })
+    let { page, problems } = await open(t, `${sidebar}#sidebar-09`, {
+      width: 390,
+      height: 844,
+      hold,
+      holdPattern: '**/block-viewer.tsx.js',
+    })
+    await page.waitForLoadState('domcontentloaded')
+    let entry = block(page, 'sidebar-09')
+    await page.locator('#sidebar-09').evaluate((title: HTMLElement) => {
+      title.tabIndex = -1
+      title.focus()
+    })
+    await page.keyboard.press('Tab')
+    await page.locator('#sidebar-09').evaluate((title) => title.removeAttribute('tabindex'))
+    let focused = await page.evaluate(() => {
+      let active = document.activeElement
+      return {
+        inControls: Boolean(active?.closest('[data-docs-block-views], [data-docs-block-widths]')),
+        name: active?.outerHTML.slice(0, 80) ?? 'nothing',
+      }
+    })
+    assert.equal(focused.inControls, false, `Tab skips the views and widths before they work: ${focused.name}`)
+    let target = await page.locator(':focus').elementHandle()
+    assert.ok(target, 'Tab reaches a control after the views')
+
+    // Once the script is two seconds late, the command shows in place of the toolbar's controls.
+    await entry.locator('[data-docs-block-command]').waitFor({ timeout: 10_000 })
+    let kept = () => page.evaluate((element) => element === document.activeElement, target)
+    assert.ok(await kept(), 'the control keeps focus once the fallback shows')
+
+    hold.release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+    let now = await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 120) ?? 'nothing')
+    assert.ok(await kept(), `${focused.name} keeps focus once the gallery hydrated, not ${now}`)
+    await page.keyboard.press('Shift+Tab')
+    assert.ok(
+      await isFocused(entry.getByRole('tab', { name: 'Preview' })),
+      'Shift+Tab reaches the views once they work',
+    )
+    assert.deepEqual(problems, [])
+  })
+
   it("keeps focus on a file of Sidebar 07's Code view and the reader's place while Sidebar 13 loads", async (t) => {
     let later = allBlocks.filter((entry) => entry.category === 'sidebar' && entry.name > 'sidebar-07')
     // Sidebar 13's page is held from the gallery's first load, since WebKit asks for it at once. A reload
