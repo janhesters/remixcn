@@ -1,0 +1,322 @@
+// The Create editor's Get Code (#267) on the static build, as GitHub Pages
+// serves it: the header's one project action on wide and phone windows, each
+// tab's and mode's copy for the committed preset, a shared preset after a
+// reload and a canvas change, a preview that never reaches the commands, the
+// keyboard's way through the dialog and back to its button, a clipboard that
+// refuses, reflow at 320px with text at 200%, axe-core in both themes, and the
+// header without JavaScript. test/site.ts holds the build and the helpers.
+import { readFileSync } from 'node:fs'
+
+import * as assert from 'remix/assert'
+import { describe, it } from 'remix/test'
+import type { TestContext } from 'remix/test'
+
+import { defaultPreset, encodePreset, updatePreset } from '../packages/cli/src/preset.ts'
+import type { PresetConfig, PresetField } from '../packages/cli/src/preset.ts'
+import { presetStyleSheet, resolvePreset } from '../packages/cli/src/preset-theme.ts'
+import { getCodeSetup } from '../apps/docs/app/create.tsx'
+import { applyCommands, newProjectCommands, themeCss } from '../apps/docs/app/public/create-get-code.ts'
+import { href } from '../apps/docs/app/site.ts'
+import { findAccessibilityViolations } from './accessibility.ts'
+import { hydrated, isFocused, open } from './site.ts'
+import type { Page } from './site.ts'
+import { useSiteBuild } from './site.ts'
+
+useSiteBuild()
+
+const create = href('create/')
+
+function preset(changes: Partial<Record<PresetField, string>>): PresetConfig {
+  let applied = updatePreset(defaultPreset, changes)
+  assert.ok(applied.ok)
+  return applied.config
+}
+
+const blue = preset({ theme: 'blue', chartColor: 'blue', radius: 'large', font: 'figtree' })
+const blueCode = encodePreset(blue)
+const command = (manager: string, code = blueCode) =>
+  newProjectCommands(getCodeSetup, code).find((entry) => entry.id === manager)!.code
+
+/** Polls until `read` gives `expected`, then returns it; fails with the last value after five seconds. */
+async function until<T>(read: () => Promise<T>, expected: T, what: string): Promise<T> {
+  let last: T | undefined
+  for (let started = Date.now(); Date.now() - started < 5_000;) {
+    last = await read()
+    if (last === expected) return last
+    await new Promise((resolve) => setTimeout(resolve, 50))
+  }
+  assert.equal(last, expected, what)
+  return last as T
+}
+
+const frame = (page: Page) => page.locator('iframe[data-create-frame]').contentFrame()
+const framePreset = (page: Page) => frame(page).locator('html').getAttribute('data-preset')
+
+/** Opens the editor past its introduction, once its preview frame runs. */
+async function openEditor(t: TestContext, path: string, options: Parameters<typeof open>[2] = {}) {
+  let opened = await open(t, path, options)
+  await closeWelcome(opened.page)
+  return opened
+}
+
+async function closeWelcome(page: Page) {
+  let welcome = page.getByRole('dialog', { name: 'Build your own RemixCN' })
+  if (await welcome.isVisible()) {
+    await welcome.getByRole('button', { name: 'Get Started' }).click()
+    await welcome.waitFor({ state: 'hidden' })
+  }
+  await frame(page).locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+}
+
+const getCodeButton = (page: Page) => page.locator('[data-docs-header]').getByRole('button', { name: 'Get Code' })
+const dialog = (page: Page) => page.getByRole('dialog', { name: 'Get Code' })
+const status = (page: Page) => dialog(page).locator('[data-get-code-status]')
+const writes = (page: Page) =>
+  page.evaluate(() => [...(window as unknown as { clipboardWrites: string[] }).clipboardWrites])
+
+async function openGetCode(page: Page) {
+  await getCodeButton(page).click()
+  await dialog(page).waitFor()
+}
+
+/** Copies with the panel's Copy button and returns what reached the clipboard. */
+async function copyFrom(page: Page, label: string) {
+  let before = (await writes(page)).length
+  await dialog(page).getByRole('button', { name: label, exact: true }).click()
+  await until(
+    () => dialog(page).getByRole('button', { name: 'Copied', exact: true }).isVisible(),
+    true,
+    `${label} says Copied`,
+  )
+  let after = await writes(page)
+  assert.equal(after.length, before + 1, `${label} copies once`)
+  return after.at(-1)!
+}
+
+/** The header's buttons and links after the navigation, which an app's action joins. */
+const headerEnd = (page: Page) =>
+  page
+    .locator('[data-docs-header-end]')
+    .locator('a:visible, button:visible')
+    .evaluateAll((nodes) => nodes.map((node) => node.textContent?.trim() || node.getAttribute('aria-label')))
+
+describe('Get Code in the Create editor', () => {
+  it('is the header’s one project action on a wide window and a phone’s, and only on the editor', async (t) => {
+    for (let width of [1280, 375]) {
+      let { page, problems } = await openEditor(t, `${create}?preset=${blueCode}`, { width })
+      let end = await headerEnd(page)
+      assert.equal(end.at(-1), 'Get Code', `Get Code ends the header at ${width}px`)
+      assert.equal(await page.locator('[data-docs-app-action]').count(), 1, `one project action at ${width}px`)
+      let rows = await page.evaluate(
+        () =>
+          new Set(
+            ['[data-docs-brand]', '[data-docs-app-action]'].map((selector) =>
+              Math.round(document.querySelector(selector)!.getBoundingClientRect().top),
+            ),
+          ).size,
+      )
+      assert.equal(rows, 1, `the brand and Get Code share the header's one row at ${width}px`)
+      assert.equal(
+        await page.getByRole('link', { name: 'RemixCN', exact: true }).count(),
+        1,
+        'the brand keeps its name',
+      )
+      await openGetCode(page)
+      assert.equal(await dialog(page).getAttribute('data-preset'), blueCode)
+      assert.deepEqual(problems, [])
+    }
+
+    let { page } = await open(t, href('docs/'))
+    assert.equal(await page.locator('[data-docs-app-action]').count(), 0, 'the docs have no project action')
+  })
+
+  it('copies each tab’s and mode’s output for the committed preset', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${blueCode}`)
+    await openGetCode(page)
+
+    assert.equal(await dialog(page).locator('[data-get-code-command="new-project"]').textContent(), command('npm'))
+    assert.equal(await copyFrom(page, 'Copy Command'), command('npm'))
+    assert.match((await status(page).textContent()) ?? '', /^Copied the npm command/)
+
+    await dialog(page).getByRole('tab', { name: 'bun' }).click()
+    assert.equal(await dialog(page).locator('[data-get-code-command="new-project"]').textContent(), command('bun'))
+    let icon = await writes(page)
+    await dialog(page).getByRole('button', { name: 'Copy the bun command' }).click()
+    await until(async () => (await writes(page)).length, icon.length + 1, 'the icon button copies')
+    assert.equal((await writes(page)).at(-1), command('bun'))
+
+    await dialog(page).getByRole('tab', { name: 'Existing Project' }).click()
+    for (let [title, mode] of [
+      ['Full preset', 'full'],
+      ['Theme only', 'theme'],
+      ['Fonts only', 'font'],
+    ] as const) {
+      await dialog(page)
+        .getByRole('radio', { name: new RegExp(`^${title}`) })
+        .check()
+      let expected = applyCommands(getCodeSetup, blueCode)[mode]
+      assert.equal(await dialog(page).locator('[data-get-code-command="existing-project"]').textContent(), expected)
+      assert.equal(await copyFrom(page, 'Copy Command'), expected, title)
+    }
+
+    await dialog(page).getByRole('tab', { name: 'Theme Tokens' }).click()
+    assert.equal(await dialog(page).locator('[data-get-code-theme]').textContent(), themeCss(blue))
+    assert.equal(await copyFrom(page, 'Copy Theme'), themeCss(blue))
+    assert.match((await status(page).textContent()) ?? '', /^Copied the theme CSS/)
+  })
+
+  it('gives Theme Tokens that take effect where the panel says to link them, also after an installed preset', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${blueCode}`)
+    await openGetCode(page)
+    await dialog(page).getByRole('tab', { name: 'Theme Tokens' }).click()
+    let copied = await copyFrom(page, 'Copy Theme')
+
+    // An app remixcn set up with another preset links theme.css, then its preset.css; the copied CSS comes last.
+    let theme = readFileSync(new URL('../registry/lib/theme.css', import.meta.url), 'utf8')
+    let installed = presetStyleSheet(resolvePreset(preset({ theme: 'violet', chartColor: 'emerald', radius: 'none' })))
+    let tokens = ['--primary', '--chart-1', '--radius', '--font-sans']
+    // The editor's page, done with its copy, renders each order of stylesheets.
+    let app = page
+    let read = async (sheets: string[]) => {
+      await app.setContent(
+        `<!doctype html><html><head>${sheets.map((sheet) => `<style>${sheet}</style>`).join('')}</head><body></body></html>`,
+      )
+      return app.evaluate(
+        (names) => names.map((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()),
+        tokens,
+      )
+    }
+    let alone = await read([theme, copied])
+    let before = await read([theme, installed])
+    let after = await read([theme, installed, copied])
+    assert.deepEqual(after, alone, 'the copied tokens win over the installed preset')
+    for (let [index, name] of tokens.entries()) assert.notEqual(before[index], alone[index], `${name} changes`)
+  })
+
+  it('keeps a shared preset’s output after a reload and a canvas change, and leaves previews out', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${blueCode}&item=card`)
+    await openGetCode(page)
+    assert.equal(await dialog(page).locator('[data-get-code-command="new-project"]').textContent(), command('npm'))
+    await page.keyboard.press('Escape')
+    await dialog(page).waitFor({ state: 'hidden' })
+
+    await page.reload()
+    await hydrated(page)
+    await closeWelcome(page)
+    await openGetCode(page)
+    assert.equal(await dialog(page).getAttribute('data-preset'), blueCode, 'after a reload')
+    await page.keyboard.press('Escape')
+    await dialog(page).waitFor({ state: 'hidden' })
+
+    await page.locator('body').press('Control+p')
+    let search = page.getByRole('dialog', { name: 'Open a canvas' })
+    await search.waitFor()
+    await page.keyboard.type('button')
+    await search.getByRole('option', { name: 'Button', exact: true }).click()
+    await search.waitFor({ state: 'hidden' })
+    await until(async () => new URL(page.url()).searchParams.get('item'), 'button', 'the canvas changed')
+    await openGetCode(page)
+    assert.equal(await dialog(page).getAttribute('data-preset'), blueCode, 'on another canvas')
+    await page.keyboard.press('Escape')
+    await dialog(page).waitFor({ state: 'hidden' })
+
+    // A choice under the pointer previews in the frame, but Get Code keeps the committed preset.
+    await page
+      .locator('[data-create-picker]')
+      .getByRole('button', { name: /^Theme / })
+      .click()
+    let menu = page.getByRole('menu', { name: 'Theme' })
+    await menu.getByRole('menuitemradio', { name: 'Violet' }).hover()
+    let violet = encodePreset({ ...blue, theme: 'violet' })
+    await until(() => framePreset(page), violet, 'the frame previews Violet')
+    // The open picker keeps pointers from the page, so the button's own click opens Get Code.
+    await getCodeButton(page).evaluate((button: HTMLButtonElement) => button.click())
+    await dialog(page).waitFor()
+    assert.equal(await dialog(page).getAttribute('data-preset'), blueCode, 'a preview never reaches Get Code')
+    assert.equal(await dialog(page).locator('[data-get-code-command="new-project"]').textContent(), command('npm'))
+    await until(() => framePreset(page), blueCode, 'the frame puts the committed preset back')
+  })
+
+  it('works from the keyboard, and gives focus back to its header button', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${blueCode}`)
+    await getCodeButton(page).focus()
+    await page.keyboard.press('Enter')
+    await dialog(page).waitFor()
+    assert.equal(
+      await isFocused(dialog(page).getByRole('tab', { name: 'New Project' })),
+      true,
+      'focus starts on the tabs',
+    )
+
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('Enter')
+    let existing = dialog(page).getByRole('tab', { name: 'Existing Project' })
+    assert.equal(await existing.getAttribute('aria-selected'), 'true')
+
+    await page.keyboard.press('Tab')
+    assert.equal(
+      await isFocused(dialog(page).getByRole('radio', { name: /^Full preset/ })),
+      true,
+      'Tab reaches the modes',
+    )
+    await page.keyboard.press('ArrowDown')
+    let theme = dialog(page).getByRole('radio', { name: /^Theme only/ })
+    assert.equal(await theme.isChecked(), true, 'the arrow keys pick a mode')
+    let expected = applyCommands(getCodeSetup, blueCode).theme
+    await until(
+      () => dialog(page).locator('[data-get-code-command="existing-project"]').textContent(),
+      expected,
+      'the command follows the mode',
+    )
+
+    let copy = dialog(page).locator('[data-get-code-copy="existing-project"]')
+    await copy.focus()
+    await page.keyboard.press('Enter')
+    await until(async () => (await writes(page)).at(-1), expected, 'Enter copies')
+    assert.equal(await isFocused(copy), true, 'focus stays on the button that copied')
+
+    await page.keyboard.press('Escape')
+    await dialog(page).waitFor({ state: 'hidden' })
+    await until(() => isFocused(getCodeButton(page)), true, 'focus returns to Get Code')
+  })
+
+  it('selects the text and says how to copy it when the clipboard refuses', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${blueCode}`, { clipboard: 'reject' })
+    await openGetCode(page)
+    await dialog(page).getByRole('button', { name: 'Copy Command', exact: true }).click()
+    await until(() => status(page).getAttribute('data-kind'), 'error', 'a refused copy is an error')
+    assert.match((await status(page).textContent()) ?? '', /didn’t let|didn't let/)
+    assert.equal(
+      await page.evaluate(() => document.getSelection()?.toString()),
+      command('npm'),
+      'the command is selected',
+    )
+    assert.equal(await dialog(page).getByRole('button', { name: 'Copied', exact: true }).count(), 0)
+  })
+
+  it('fits a phone at 320px with text at 200%, passes axe-core in both themes, and hides without JavaScript', async (t) => {
+    let { page, problems } = await openEditor(t, create, { width: 320 })
+    await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+    await openGetCode(page)
+    for (let tab of ['New Project', 'Existing Project', 'Theme Tokens']) {
+      await dialog(page).getByRole('tab', { name: tab }).click()
+      let overflow = await dialog(page).evaluate((node) => node.scrollWidth - node.clientWidth)
+      assert.equal(overflow, 0, `${tab} doesn't scroll sideways`)
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320, `${tab}: the page`)
+    }
+    assert.deepEqual(problems, [])
+
+    for (let colorScheme of ['light', 'dark'] as const) {
+      // The default preset, as the editor's own axe-core check uses: the frame's canvas belongs to its own checks.
+      let opened = await openEditor(t, create, { colorScheme })
+      await openGetCode(opened.page)
+      for (let tab of ['New Project', 'Existing Project', 'Theme Tokens']) {
+        await dialog(opened.page).getByRole('tab', { name: tab }).click()
+        assert.deepEqual(await findAccessibilityViolations(opened.page), [], `${tab} in ${colorScheme}`)
+      }
+    }
+
+    let { page: still } = await open(t, create, { javaScript: false })
+    assert.equal(await still.locator('[data-docs-app-action]').isVisible(), false, 'Get Code waits for the editor')
+  })
+})

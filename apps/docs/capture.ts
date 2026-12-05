@@ -41,7 +41,8 @@
 // choice, a picker opened by touch on a phone, the item search, Open Preset
 // refusing a code, the reset's confirmation, Canvas 01 in the editor on both
 // screens in both themes and alone at its grid's width, a component canvas and a block
-// canvas, and the editor at 320px with text at 200%. The installation guide's setup,
+// canvas, the editor at 320px with text at 200%, and Get Code's tabs on both screens
+// in both themes. The installation guide's setup,
 // Dialog's Installation and its Manual panel with a file open show on both
 // screens in both themes, and Dialog's without JavaScript. It builds the site
 // into dist/site first and reads it back as GitHub Pages would serve it. Run
@@ -538,6 +539,29 @@ const createShots: Shot[] = [
       await page.waitForTimeout(300)
     },
   },
+  ...(
+    [
+      ['desktop', 'light', 'New Project'],
+      ['desktop', 'dark', 'Existing Project'],
+      ['narrow', 'dark', 'New Project'],
+      ['narrow', 'light', 'Theme Tokens'],
+    ] as const
+  ).map(([screen, colorScheme, tab]): Shot => ({
+    name: `create-get-code-${tab.toLowerCase().replace(' ', '-')}-${screen}-${colorScheme}`,
+    path: createShared,
+    width: screen === 'desktop' ? desktop : narrow,
+    height: 800,
+    colorScheme,
+    async prepare(page) {
+      await startEditor(page)
+      await page.locator('[data-docs-header]').getByRole('button', { name: 'Get Code' }).click()
+      let dialog = page.getByRole('dialog', { name: 'Get Code' })
+      await dialog.getByRole('tab', { name: tab }).click()
+      if (tab === 'Existing Project') await dialog.getByRole('radio', { name: /^Theme only/ }).check()
+      if (tab === 'New Project') await dialog.getByRole('button', { name: 'Copy Command', exact: true }).click()
+      await page.waitForTimeout(400)
+    },
+  })),
   {
     name: 'create-320-text-200-light',
     path: createShared,

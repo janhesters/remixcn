@@ -10,6 +10,7 @@ import type { RemixNode } from 'remix/component'
 
 import { presetFontFaces } from '../../../packages/cli/src/preset-fonts.ts'
 import { presetIconLibraries } from '../../../packages/cli/src/preset-icons.ts'
+import { supportedRemix } from '../../../packages/cli/src/project.ts'
 import { allBlocks, blockToday } from './blocks.ts'
 import type { BlockPage } from './document.tsx'
 import { aiElementPages } from './content/ai-elements.tsx'
@@ -20,6 +21,8 @@ import { canvasName, DefaultCanvas } from './public/canvas-01.tsx'
 import { AlternateCanvas, alternateCanvasName, alternateCanvasTitle } from './public/create-alternate.tsx'
 import type { CreateItem } from './public/create-state.ts'
 import { defaultItem } from './public/create-state.ts'
+import type { GetCodeSetup } from './public/create-get-code.ts'
+import { cliSetup, remixcnCommand } from './registry-example.ts'
 import { basePath, href } from './site.ts'
 
 /** The editor's page path. */
@@ -82,6 +85,13 @@ export const createMetadata = standalonePageMetadata({
   seoTitle: 'Create a RemixCN theme preset',
   summary: createSummary,
 })
+
+/**
+ * How Get Code's commands reach Remix and remixcn: the Remix version
+ * remixcn supports, and remixcn run from a clone, as the Registry examples
+ * run it, since it isn't on npm yet.
+ */
+export const getCodeSetup: GetCodeSetup = { remixVersion: supportedRemix, cli: cliSetup, run: remixcnCommand }
 
 /** A canvas and what its preview page renders. */
 export interface CreateCanvasPage extends CreateItem {
