@@ -1,6 +1,7 @@
 // Client entries only this fixture needs: a chart with long translated
-// labels, and a chart whose data a form-free button replaces, empties and
-// fills with zeros, so the browser tests see one chart take new props.
+// labels, a reversed axis with more days than its labels fit, and a chart
+// whose data a form-free button replaces, empties and fills with zeros, so
+// the browser tests see one chart take new props.
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
@@ -65,6 +66,30 @@ export const LongLabels = clientEntry(import.meta.url, function LongLabels() {
         <Bar dataKey="arbeitsplatz" radius={2} />
         <Bar dataKey="mobil" radius={2} />
       </BarChart>
+    </ChartContainer>
+  )
+})
+
+const daysConfig = {
+  day: { label: 'Day' },
+  visitors: { label: 'Visitors', color: 'var(--chart-1)' },
+} satisfies ChartConfig
+
+const aprilDays = Array.from({ length: 30 }, (_, index) => ({
+  day: `Apr ${index + 1}`,
+  visitors: 120 + ((index * 37) % 90),
+}))
+
+/** Thirty days along a reversed axis, so the labels it keeps make room from the left edge, where Apr 30 sits. */
+export const ReversedDays = clientEntry(import.meta.url, function ReversedDays() {
+  return () => (
+    <ChartContainer config={daysConfig}>
+      <LineChart data={aprilDays} aria-label="Visitors in April, newest first">
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} minTickGap={32} reversed />
+        <ChartTooltip content={<ChartTooltipContent />} />
+        <Line dataKey="visitors" dot={false} strokeWidth={2} />
+      </LineChart>
     </ChartContainer>
   )
 })
