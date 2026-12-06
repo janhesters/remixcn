@@ -3,6 +3,8 @@ import { posix } from 'node:path'
 
 import { homepage } from '../packages/cli/src/homepage.ts'
 
+export { checkSourceHeader } from '../packages/cli/src/header.ts'
+
 export { checkImport, findCssImports, findFontFaces, findTailwindDirectives } from '../packages/cli/src/source.ts'
 
 export const seoPhrase = 'shadcn components for Remix V3'
@@ -42,50 +44,6 @@ export function parseResolutionTrace(trace: string): Map<string, string[]> {
   }
 
   return imports
-}
-
-const noticesUrl = 'https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md'
-const copyrightLine = 'Copyright (c) 2026 Jan Hesters. MIT License.'
-const licenseLine = `License texts: ${noticesUrl}`
-
-/** Reads the comment a file starts with: its `//` lines, or its first `/* *\/` block. */
-function readLeadingComment(source: string): string[] {
-  let text = source.trimStart()
-
-  if (text.startsWith('/*')) {
-    let end = text.indexOf('*/')
-    return text
-      .slice(2, end === -1 ? text.length : end)
-      .split('\n')
-      .map((line) => line.replace(/^\s*\*?\s?/, '').trimEnd())
-      .filter((line) => line !== '')
-  }
-
-  let lines: string[] = []
-  for (let line of text.split('\n')) {
-    if (!line.startsWith('//')) break
-    lines.push(line.replace(/^\/\/\s?/, '').trimEnd())
-  }
-  return lines
-}
-
-/**
- * Checks that a registry file starts with the installed-source header that
- * SOURCES.md defines, naming the catalog entry's title, so the copyright and
- * license notices travel with every copied file.
- */
-export function checkSourceHeader(source: string, title: string): string[] {
-  let lines = readLeadingComment(source)
-  if (lines.length === 0) return ['must start with the installed-source header from SOURCES.md']
-
-  let problems: string[] = []
-  let firstLine = `RemixCN ${title}: ${homepage}`
-
-  if (lines[0] !== firstLine) problems.push(`header must start with "${firstLine}"`)
-  if (lines[1] !== copyrightLine) problems.push(`header must carry "${copyrightLine}"`)
-  if (lines.at(-1) !== licenseLine) problems.push(`header must end with "${licenseLine}"`)
-
-  return problems
 }
 
 export interface CatalogItem {

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 
 import { CliError } from './errors.ts'
-import { onlyHeaderMoved } from './homepage.ts'
+import { onlyHeaderMoved } from './header.ts'
 import { inspectFiles, placeFiles } from './install.ts'
 import type { PlannedFile, WriteContent } from './install.ts'
 import type { FetchBytes, FetchJson } from './network.ts'
