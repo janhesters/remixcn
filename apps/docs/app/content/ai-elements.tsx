@@ -1,6 +1,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { shadcnAddCommand } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { href } from '../site.ts'
 import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
@@ -169,10 +170,11 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.install}>
         <P>
-          Add a pattern by its name. The command copies it into your components directory, with the components and
-          helpers it builds on.
+          Add a pattern by its name in the <Code>@remixcn</Code> registry, with shadcn's CLI in an app set up as{' '}
+          <A to="docs/installation/#shadcn">Installation</A> shows. The command copies it into your components
+          directory, with the components and helpers it builds on.
         </P>
-        <Snippet title="Terminal" code="npx remixcn add chat" label="the install command" />
+        <Snippet title="Terminal" code={shadcnAddCommand(['chat'])} label="the install command" />
         <P>
           The Message pattern installs as <Code>ai-message</Code>, so the base{' '}
           <A to="docs/components/message/">Message component</A> it builds on keeps its name.

@@ -1,5 +1,5 @@
-import { componentsSchemaUrl, registryIndexUrl } from '../catalog.ts'
-import { componentsJson, json } from '../install.ts'
+import { registryIndexUrl } from '../catalog.ts'
+import { namespace, registriesEntry, registryUrl } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { exampleItem } from '../tools.ts'
 import { A, Callout, Code, H3, List, P, ReferenceTable, Section, Snippet, TaskCards } from '../ui.tsx'
@@ -13,7 +13,9 @@ const sections = {
   limits: { id: 'what-a-registry-cant-do', title: "What a registry can't do" },
 }
 
-const itemUrl = componentsJson.registries['@remixcn']
+const itemUrl = registryUrl
+
+const buildExample = 'node "$REMIXCN" build registry.json --output dist/r'
 
 const ownRegistry = `{
   "registries": {
@@ -48,9 +50,9 @@ export const page: DocsPage = {
   Content: () => () => (
     <>
       <P>
-        RemixCN serves its components as a registry in shadcn's format, so <Code>remixcn</Code> and shadcn's CLI and MCP
-        server install them. <Code>remixcn build</Code> builds a registry of your own the same way, for the components,
-        helpers and recipes you share between your Remix 3 apps.
+        RemixCN serves its components as a registry in shadcn's format, so shadcn's CLI and MCP server install them. The
+        registry build of RemixCN's repository builds a registry of your own the same way, for the components, helpers
+        and recipes you share between your Remix 3 apps.
       </P>
       <Callout label="Note">
         A RemixCN registry serves source for Remix 3 apps. Its items add no npm package, Tailwind config or CSS
@@ -87,7 +89,7 @@ export const page: DocsPage = {
           },
           {
             title: 'FAQ',
-            description: 'Schemas, URLs, targets, license files and the errors each installer gives.',
+            description: "Schemas, URLs, targets, license files and the errors shadcn's CLI gives.",
             to: 'docs/registry/faq/',
           },
         ]}
@@ -105,39 +107,36 @@ export const page: DocsPage = {
           </li>
         </List>
         <P>
-          <Code>@remixcn/button</Code> names that file. <Code>remixcn add button</Code> reads it, with every item it
-          depends on, and so do shadcn's tools once your <Code>components.json</Code> maps the namespace.
+          <Code>@remixcn/button</Code> names that file. shadcn's CLI and MCP server read it, with every item it depends
+          on, once your <Code>components.json</Code> maps the namespace.
         </P>
       </Section>
       <Section {...sections.config}>
         <P>
-          <Code>remixcn init</Code> writes this <Code>components.json</Code>. The <Code>registries</Code> map turns a
-          namespace into a URL: <Code>{'{name}'}</Code> becomes the item's name.
+          shadcn's CLI and MCP server read <Code>registries</Code> in the app's <Code>components.json</Code>. The map
+          turns a namespace into a URL: <Code>{'{name}'}</Code> becomes the item's name. RemixCN's entry is one line:
         </P>
-        <Snippet title="components.json" code={json(componentsJson)} label="the components.json init writes" />
-        <P>Add your own registry beside it, and address its items as @acme/name:</P>
+        <Snippet title="components.json" code={registriesEntry} label="the registries entry" />
+        <P>
+          Add your own registry beside it in the same object, and address its items as <Code>@acme/name</Code>:
+        </P>
         <Snippet title="components.json" code={ownRegistry} label="two registries" />
         <List>
           <li>
-            A namespace starts with <Code>@</Code> and holds lowercase letters, digits and dashes.
+            A namespace starts with <Code>@</Code> and holds lowercase letters, digits and dashes. Each appears once.
           </li>
           <li>
             A URL is a template string with <Code>{'{name}'}</Code>, and may keep a query string, such as{' '}
-            <Code>{'https://registry.example.com/r/{name}.json?version=1'}</Code>. Every preset style installs the same
-            components, so <Code>{'{style}'}</Code> only names the app's preset style, and an app without one refuses
-            it, as it refuses shadcn's object form with headers, params and environment variables.
+            <Code>{'https://registry.example.com/r/{name}.json?version=1'}</Code>.
           </li>
           <li>
-            URLs use HTTPS. Plain <Code>http://</Code> works only for <Code>localhost</Code>, <Code>127.0.0.1</Code> and{' '}
-            <Code>[::1]</Code>, for a registry you serve while you build it.
-          </li>
-          <li>
-            <Code>@remixcn</Code> is always there: without an entry, it resolves to the URL above.
+            Without a <Code>{namespace}</Code> entry, shadcn's CLI doesn't know the namespace; add items by their URLs
+            instead.
           </li>
         </List>
         <P>
-          <A href={componentsSchemaUrl}>The components.json schema</A> lists every field. A config remixcn can't use
-          stops a command with the <A to="docs/cli/#exit-codes">PROJECT</A> error, which names each field to fix.
+          The rest of <Code>components.json</Code>, its settings and aliases, is the one{' '}
+          <A to="docs/installation/#shadcn">Installation</A> shows.
         </P>
       </Section>
       <Section {...sections.format}>
@@ -157,8 +156,8 @@ export const page: DocsPage = {
           rows={itemTypes.map(([type, use, example]) => [<Code>{type}</Code>, use, example])}
         />
         <P>
-          A TypeScript file has its item's type. CSS and the license texts are <Code>registry:file</Code>, so every
-          installer copies them byte for byte.
+          A TypeScript file has its item's type. CSS and the license texts are <Code>registry:file</Code>, so shadcn's
+          CLI copies them byte for byte.
         </P>
         <H3 id="targets">Targets</H3>
         <ReferenceTable
@@ -181,17 +180,20 @@ export const page: DocsPage = {
           </li>
           <li>
             Source imports only <Code>remix/component</Code> and the <Code>#remixcn/ui/</Code>,{' '}
-            <Code>#remixcn/lib/</Code> and <Code>#remixcn/components/</Code> aliases. The installer rewrites each alias
-            to a relative path.
+            <Code>#remixcn/lib/</Code> and <Code>#remixcn/components/</Code> aliases. shadcn's CLI keeps each alias as
+            it is, and the <Code>package.json</Code> imports of the <A to="docs/installation/#shadcn">shadcn setup</A>{' '}
+            resolve it.
           </li>
         </List>
       </Section>
       <Section {...sections.build}>
         <P>
-          <Code>remixcn build</Code> turns a <Code>registry.json</Code> in this format, with the{' '}
-          <Code>registry/catalog.json</Code> beside it, into the folder a static host serves:
+          The registry build turns a <Code>registry.json</Code> in this format, with the{' '}
+          <Code>registry/catalog.json</Code> beside it, into the folder a static host serves. It's a tool of RemixCN's
+          repository: run it from a clone, as <A to="docs/registry/examples/#build">Registry examples</A> shows, with
+          the clone's path in <Code>REMIXCN</Code>:
         </P>
-        <Snippet title="Terminal" code="npx remixcn build registry.json --output dist/r" label="the build command" />
+        <Snippet title="Terminal" code={buildExample} label="the build command" />
         <P>It checks everything before it writes, and a failed build leaves the last output as it was. It fails on:</P>
         <List>
           <li>invalid JSON, an item without a title or description, or a type RemixCN doesn't ship;</li>
@@ -211,8 +213,8 @@ export const page: DocsPage = {
         </P>
         <P>
           <A to="docs/registry/examples/">Registry examples</A> walks through a whole registry, from its files to a
-          component that renders in an app, with both installers. The <A to="docs/registry/faq/">Registry FAQ</A>{' '}
-          answers questions about schemas, URLs, targets and license files, and shows the errors each installer gives.
+          component that renders in an app, with shadcn's CLI. The <A to="docs/registry/faq/">Registry FAQ</A> answers
+          questions about schemas, URLs, targets and license files, and shows the errors shadcn's CLI gives.
         </P>
       </Section>
       <Section {...sections.shadcn}>
@@ -228,25 +230,22 @@ export const page: DocsPage = {
             <Code>@remixcn</Code> items.
           </li>
           <li>
-            shadcn's <Code>add</Code> can install them, once <Code>components.json</Code> also has the{' '}
-            <Code>style</Code>, <Code>tailwind</Code> and <Code>aliases.utils</Code> fields its schema requires.{' '}
-            <Code>remixcn init</Code> doesn't write them, since a Remix app needs no Tailwind.
+            shadcn's <Code>add</Code> installs them with the <Code>components.json</Code> Installation shows, whose{' '}
+            <Code>style</Code>, <Code>tailwind</Code> and <Code>aliases.utils</Code> fields its schema requires, though
+            a Remix app needs no Tailwind.
           </li>
         </List>
         <H3 id="what-doesnt">What shadcn's installer doesn't do for Remix</H3>
-        <P>
-          shadcn's installer is made for React and Tailwind apps. Two of its steps don't fit a Remix app, and{' '}
-          <A to="docs/cli/">remixcn add</A> does them instead:
-        </P>
+        <P>shadcn's installer is made for React and Tailwind apps. Two of its steps work differently in a Remix app:</P>
         <List>
           <li>
             <strong>Imports.</strong> shadcn keeps the <Code>#remixcn/…ts</Code> imports. A <Code>remix new</Code> app
-            sets <Code>rewriteRelativeImportExtensions</Code>, and TypeScript then rejects them (TS2877).{' '}
-            <Code>remixcn add</Code> rewrites them to relative paths.
+            sets <Code>rewriteRelativeImportExtensions</Code>, and TypeScript then rejects them (TS2877), so the
+            Installation setup deletes that option, and the <Code>package.json</Code> imports resolve the aliases.
           </li>
           <li>
             <strong>License header.</strong> shadcn drops the comment at the top of each TypeScript file, which holds
-            the license header. <Code>remixcn add</Code> keeps it. The license texts arrive either way.
+            the license header. The license texts arrive beside the files, and a file you copy by hand keeps its header.
           </li>
         </List>
         <P>
@@ -261,14 +260,14 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.limits}>
         <P>
-          A RemixCN registry ships source and nothing else. The installer refuses an item that would change your app in
-          any other way:
+          A RemixCN registry ships source and nothing else. The registry build refuses an item that would change your
+          app in any other way:
         </P>
         <List>
           <li>no npm package, Tailwind config, CSS variables or environment variables;</li>
           <li>no script to run, and no file outside the ui, lib and components directories;</li>
           <li>
-            no item whose <Code>meta.remix</Code> names another major version of Remix.
+            no <Code>meta</Code> of its own: the build writes it, with the Remix version the item was tested with.
           </li>
         </List>
       </Section>

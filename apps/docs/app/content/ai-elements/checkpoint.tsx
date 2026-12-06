@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'checkpoint',
   keywords: ['restore', 'undo', 'history', 'turn', 'marker', 'conversation', 'ai'],
-  usage: `// remixcn add checkpoint installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/checkpoint installs it in your components directory.
 import { Checkpoint } from '#remixcn/components/checkpoint.tsx'
 
 <Checkpoint

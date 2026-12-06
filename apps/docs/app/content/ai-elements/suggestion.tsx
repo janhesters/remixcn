@@ -5,7 +5,7 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'suggestion',
   keywords: ['suggestions', 'prompts', 'chips', 'starter', 'quick replies', 'chat', 'ai'],
-  usage: `// remixcn add suggestion installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/suggestion installs it in your components directory.
 import { Suggestion, Suggestions } from '#remixcn/components/suggestion.tsx'
 
 <Suggestions aria-label="Suggestions">

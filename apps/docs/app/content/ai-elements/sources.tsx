@@ -5,7 +5,7 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'sources',
   keywords: ['citations', 'links', 'references', 'web search', 'source-url', 'trace', 'ai'],
-  usage: `// remixcn add sources installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/sources installs it in your components directory.
 import { SourceList } from '#remixcn/components/sources.tsx'
 
 // Inside your client entry, with the AI SDK's source-url parts:

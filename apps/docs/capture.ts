@@ -132,7 +132,7 @@ function installShots(): Shot[] {
   ] as const
   let schemes = ['light', 'dark'] as const
   let views = [
-    { name: 'installation-setup', path: href('docs/installation/'), prepare: scrollTo('#set-up') },
+    { name: 'installation-setup', path: href('docs/installation/'), prepare: scrollTo('#shadcn') },
     { name: 'dialog-install-command', path: dialog, prepare: scrollTo('#installation') },
     {
       name: 'dialog-install-manual',
@@ -589,7 +589,7 @@ const createShots: Shot[] = [
       let dialog = page.getByRole('dialog', { name: 'Get Code' })
       await dialog.getByRole('tab', { name: tab }).click()
       if (tab === 'Existing Project') await dialog.getByRole('radio', { name: /^Theme only/ }).check()
-      if (tab === 'New Project') await dialog.getByRole('button', { name: 'Copy Command', exact: true }).click()
+      if (tab === 'New Project') await dialog.getByRole('button', { name: 'Copy Commands', exact: true }).click()
       await page.waitForTimeout(400)
     },
   })),
@@ -612,7 +612,7 @@ const createShots: Shot[] = [
       })
       await page.locator('[data-docs-header]').getByRole('button', { name: 'Get Code' }).click()
       let dialog = page.getByRole('dialog', { name: 'Get Code' })
-      await dialog.getByRole('button', { name: 'Copy Command', exact: true }).click()
+      await dialog.getByRole('button', { name: 'Copy Commands', exact: true }).click()
       await dialog.getByRole('tab', { name: 'bun' }).click()
       await page.evaluate(() => (window as unknown as { answerClipboard: () => void }).answerClipboard())
       await page.waitForTimeout(400)
@@ -1246,15 +1246,14 @@ const shots: Shot[] = [
     path: href('docs/cli/'),
     width: narrow,
     colorScheme: 'dark',
-    // The paragraph before the name form's command, so both add commands show with their notes.
-    prepare: scrollTo('#shadcn ~ p:nth-of-type(2)'),
+    prepare: scrollTo('#get-started'),
   },
   {
-    name: 'cli-exit-codes-narrow-dark',
+    name: 'cli-troubleshooting-narrow-dark',
     path: href('docs/cli/'),
     width: narrow,
     colorScheme: 'dark',
-    prepare: scrollTo('#exit-codes'),
+    prepare: scrollTo('#troubleshooting'),
   },
   { name: 'typeset-desktop-light', path: href('docs/typeset/'), width: desktop, colorScheme: 'light' },
   { name: 'typeset-desktop-dark', path: href('docs/typeset/'), width: desktop, colorScheme: 'dark' },

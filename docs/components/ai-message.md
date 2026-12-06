@@ -11,7 +11,7 @@ An AI Elements pattern: one turn of a conversation. The person's message is a mu
 Render it inside your client entry, where it can call you back. Key each message by its id:
 
 ```tsx
-// remixcn add ai-message installs it in your components directory.
+// npx shadcn@latest add @remixcn/ai-message installs it in your components directory.
 import { AiMessage } from './ai-message.tsx'
 
 {messages.map((message) => (

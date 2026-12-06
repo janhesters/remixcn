@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'reasoning',
   keywords: ['thinking', 'thought', 'duration', 'stream', 'trace', 'ai'],
-  usage: `// remixcn add reasoning installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/reasoning installs it in your components directory.
 import { Reasoning, ReasoningContent, ReasoningTrigger } from '#remixcn/components/reasoning.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
 

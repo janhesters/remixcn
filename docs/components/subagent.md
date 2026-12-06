@@ -3,13 +3,13 @@
 Work the agent hands to another agent: a row for the run that opens to the task it was given, its model and tools, the tool calls it made, the runs it handed on in turn, and what it found. Subagent is an AI Elements pattern: a recipe built on Trace, Code Block and Badge.
 
 - Source: `registry/examples/subagent.tsx`, a recipe. Needs `registry/ui/trace.tsx`, `collapsible.tsx`, `code-block.tsx`, `badge.tsx`, `spinner.tsx` and `button.tsx`, and `registry/lib/icons.tsx`.
-- Install it with `remixcn add subagent`. Run the examples with `bun run agent-work-examples`.
+- Install it with `npx shadcn@latest add @remixcn/subagent`. Run the examples with `bun run agent-work-examples`.
 - Upstream: shadcn/ui's [Subagent docs](https://ui.shadcn.com/docs/ai-elements/base/subagent), their [source](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/subagent.mdx) and [demo](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/subagent-demo.tsx), with `subagent-running` and `subagent-details` beside it.
 
 ## Usage
 
 ```tsx
-// remixcn add subagent installs it in your components directory.
+// npx shadcn@latest add @remixcn/subagent installs it in your components directory.
 import { SubagentList } from './subagent.tsx'
 
 // Inside your client entry, rendered again as the run streams:

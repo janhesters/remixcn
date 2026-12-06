@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'tool',
   keywords: ['tool call', 'command', 'input', 'output', 'approval', 'agent', 'trace', 'ai'],
-  usage: `// remixcn add tool installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/tool installs it in your components directory.
 import { Tool } from '#remixcn/components/tool.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
 

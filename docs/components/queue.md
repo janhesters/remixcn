@@ -3,13 +3,13 @@
 The agent's todo list, in two sections: what is left and what is done. Queue is an AI Elements pattern: a recipe built on Trace, with a row for each section that opens to its todos. The icon on each todo shows its status, and a todo moves to the completed section once it is done.
 
 - Source: `registry/examples/queue.tsx`, a recipe. Needs `registry/ui/trace.tsx`, `collapsible.tsx` and `button.tsx`, and `registry/lib/icons.tsx`.
-- Install it with `remixcn add queue`. Run the examples with `bun run agent-work-examples`.
+- Install it with `npx shadcn@latest add @remixcn/queue`. Run the examples with `bun run agent-work-examples`.
 - Upstream: shadcn/ui's [Queue docs](https://ui.shadcn.com/docs/ai-elements/base/queue), their [source](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/queue.mdx) and [demo](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/queue-demo.tsx).
 
 ## Usage
 
 ```tsx
-// remixcn add queue installs it in your components directory.
+// npx shadcn@latest add @remixcn/queue installs it in your components directory.
 import { Queue } from './queue.tsx'
 
 // Inside your client entry, rendered again with each new list:

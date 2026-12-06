@@ -1,9 +1,9 @@
 // The Create editor's Get Code dialog, after shadcn/create's project form at
 // the commit SOURCES.md pins (MIT, Copyright (c) 2023 shadcn):
 // components/project-form.tsx. Three tabs show what the committed preset
-// installs: New Project's command for each package manager, Existing
-// Project's command for the full preset, its theme or its fonts, and Theme
-// Tokens' CSS. A preview that a picker shows while the pointer rests on a
+// installs: New Project's steps for each package manager, Existing Project's
+// steps for the full preset, its theme or its fonts, both with shadcn's CLI
+// and the registry's files, and Theme Tokens' CSS. A preview that a picker shows while the pointer rests on a
 // choice never reaches it. Each copy says in a status whether it worked, and
 // when the browser refuses it, selects the text so the keyboard copies it.
 // Built from RemixCN's Dialog, Tabs, Radio Group, Field and Button.
@@ -26,7 +26,15 @@ import {
 } from '../../../../registry/ui/field.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
-import { applyModes, getCodeOutput, getCodeTabs, packageManagers } from './create-get-code.ts'
+import {
+  applyModes,
+  getCodeOutput,
+  getCodeTabs,
+  linkedStyleSheets,
+  linkSnippet,
+  packageManagers,
+  presetStyleSheets,
+} from './create-get-code.ts'
 import type { ApplyMode, GetCodeSetup, GetCodeTab, PackageManager } from './create-get-code.ts'
 
 export interface GetCodeDialogProps {
@@ -39,8 +47,8 @@ export interface GetCodeDialogProps {
   returnFocus: () => HTMLElement | null
 }
 
-/** What a copy copied: a command or the theme. */
-type CopyTarget = 'new-project' | 'existing-project' | 'theme'
+/** What a copy copied: a project's steps, the links to its stylesheets, or the theme. */
+type CopyTarget = 'new-project' | 'new-project-links' | 'existing-project' | 'existing-project-links' | 'theme'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const isMac = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)
@@ -113,7 +121,6 @@ const styles = {
     '&[data-wrap]': { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' },
     '&[data-tall]': { maxHeight: '45svh' },
   }),
-  setupCode: css({ fontSize: 'var(--text-xs)' }),
   copy: css({ width: '100%' }),
   status: css({
     margin: 0,
@@ -273,26 +280,46 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
     let current = output.newProject.find((command) => command.id === manager) ?? output.newProject[0]!
     let applied = output.apply[mode]
     let modeTitle = applyModes.find((option) => option.value === mode)!.title
+    let newLinks = linkSnippet(setup, linkedStyleSheets('full'), true)
+    let appliedLinks = linkSnippet(setup, linkedStyleSheets(mode))
+    let written = linkedStyleSheets(mode).map((sheet) => `${setup.lib}/${sheet}`)
     let what: Record<CopyTarget, string> = {
-      'new-project': `the ${current.label} command`,
-      'existing-project': `the ${modeTitle.toLowerCase()} command`,
+      'new-project': `the ${current.label} commands`,
+      'new-project-links': 'the stylesheet links',
+      'existing-project': `the ${modeTitle.toLowerCase()} commands`,
+      'existing-project-links': 'the stylesheet links',
       theme: 'the theme CSS',
     }
     let copyNewProject = () => void copy('new-project', current.code, what['new-project'])
+    let copyNewLinks = () => void copy('new-project-links', newLinks, what['new-project-links'])
     let copyApply = () => void copy('existing-project', applied, what['existing-project'])
+    let copyAppliedLinks = () => void copy('existing-project-links', appliedLinks, what['existing-project-links'])
     let copyTheme = () => void copy('theme', output.theme, what.theme)
     let copyLabel = (target: CopyTarget, label: string) => (copied === target ? 'Copied' : label)
 
-    let setupNote = (
-      <div mix={styles.setup} data-get-code-setup="">
-        <FieldDescription>
-          remixcn isn't on npm yet. Run this once in the folder you keep your projects in, so the command can start it
-          from a clone:
-        </FieldDescription>
-        <pre mix={[styles.code, styles.pane, styles.setupCode]} tabIndex={0} aria-label="Setup" data-wrap="">
-          {setup.cli}
+    let linksPane = (target: 'new-project-links' | 'existing-project-links', code: string, onCopy: () => void) => (
+      <div mix={styles.pane}>
+        <div mix={styles.paneHead}>
+          <span mix={styles.paneTitle}>TSX</span>
+          <CopyIconButton target={target} label="Copy the stylesheet links" onCopy={onCopy} />
+        </div>
+        <pre
+          mix={[styles.code, keepPane(target)]}
+          tabIndex={0}
+          aria-label="Stylesheet links"
+          data-get-code-links={target}
+          data-wrap=""
+        >
+          {code}
         </pre>
       </div>
+    )
+
+    let iconsNote = (
+      <FieldDescription data-get-code-icons="">
+        @remixcn/{output.icons} draws every component's icons in the preset's library: it replaces icons.tsx. A later
+        add of a component asks before it replaces icons.tsx with RemixCN's own icons: answer no to keep the preset's.
+      </FieldDescription>
     )
 
     let status = (
@@ -336,7 +363,11 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
             </TabsList>
 
             <TabsContent value="new-project" tabindex={-1} mix={styles.panel} data-get-code-panel="new-project">
-              {setupNote}
+              <FieldDescription>
+                Run these in the folder you keep your projects in. They start a Remix 3 app, set it up for shadcn's CLI
+                as the <a href={setup.guide}>installation guide</a> shows, add the theme and the preset's icons, and
+                write its fonts and theme.
+              </FieldDescription>
               <Tabs
                 value={current.id}
                 mix={[
@@ -359,7 +390,7 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
                   </TabsList>
                   <CopyIconButton
                     target="new-project"
-                    label={`Copy the ${current.label} command`}
+                    label={`Copy the ${current.label} commands`}
                     onCopy={copyNewProject}
                   />
                 </div>
@@ -368,9 +399,10 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
                     <pre
                       mix={[styles.code, keepPane('new-project')]}
                       tabIndex={0}
-                      aria-label={`${command.label} command`}
+                      aria-label={`${command.label} commands`}
                       data-get-code-command="new-project"
                       data-wrap=""
+                      data-tall=""
                     >
                       {command.code}
                     </pre>
@@ -378,8 +410,11 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
                 ))}
               </Tabs>
               <Button data-get-code-copy="new-project" mix={[styles.copy, on('click', copyNewProject)]}>
-                {copyLabel('new-project', 'Copy Command')}
+                {copyLabel('new-project', 'Copy Commands')}
               </Button>
+              <FieldDescription>Then link the stylesheets in the app's document, the theme's first:</FieldDescription>
+              {linksPane('new-project-links', newLinks, copyNewLinks)}
+              {iconsNote}
               {status}
             </TabsContent>
 
@@ -394,30 +429,44 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
                 <FieldDescription>Pick which parts of the preset to apply.</FieldDescription>
                 <ApplyModes initial={mode} onChange={(next) => change(() => (mode = next))} />
               </FieldSet>
-              {setupNote}
-              <FieldDescription>Then run this in the folder of an app that remixcn init set up:</FieldDescription>
+              <FieldDescription>
+                Run these in the root of an app set up for shadcn's CLI as the{' '}
+                <a href={setup.guide}>installation guide</a> shows. They write {written.join(' and ')}, and replace
+                {written.length === 1 ? ' it' : ' them'} if the app has {written.length === 1 ? 'it' : 'them'}
+                {mode === 'theme' ? '' : ', with the font files and their licenses under remixcn/presets/'}.
+              </FieldDescription>
+              {mode === 'full' ? (
+                <FieldDescription data-get-code-replace="">
+                  Your app has its own icons.tsx, so shadcn asks whether to overwrite {output.icons}.tsx, the preset's
+                  drawing of it: answer y to take the preset's icons, or n to keep yours.
+                </FieldDescription>
+              ) : null}
               <div mix={styles.pane}>
                 <div mix={styles.paneHead}>
                   <span mix={styles.paneTitle}>Terminal</span>
                   <CopyIconButton
                     target="existing-project"
-                    label={`Copy the ${modeTitle.toLowerCase()} command`}
+                    label={`Copy the ${modeTitle.toLowerCase()} commands`}
                     onCopy={copyApply}
                   />
                 </div>
                 <pre
                   mix={[styles.code, keepPane('existing-project')]}
                   tabIndex={0}
-                  aria-label={`${modeTitle} command`}
+                  aria-label={`${modeTitle} commands`}
                   data-get-code-command="existing-project"
                   data-wrap=""
+                  data-tall=""
                 >
                   {applied}
                 </pre>
               </div>
               <Button data-get-code-copy="existing-project" mix={[styles.copy, on('click', copyApply)]}>
-                {copyLabel('existing-project', 'Copy Command')}
+                {copyLabel('existing-project', 'Copy Commands')}
               </Button>
+              <FieldDescription>Then link what they wrote right after the theme's stylesheet:</FieldDescription>
+              {linksPane('existing-project-links', appliedLinks, copyAppliedLinks)}
+              {mode === 'full' ? iconsNote : null}
               {status}
             </TabsContent>
 
@@ -426,7 +475,8 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
                 <FieldLegend variant="label">Theme Tokens</FieldLegend>
                 <FieldDescription>
                   Copy the CSS variables for this preset into a stylesheet your app links last: after theme.css, and
-                  after preset.css when remixcn installed a preset, since the last one wins.
+                  after {presetStyleSheets.theme} and {presetStyleSheets.font} when Get Code wrote them, since the last
+                  one wins.
                 </FieldDescription>
               </FieldSet>
               <div mix={styles.pane}>

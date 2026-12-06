@@ -89,7 +89,10 @@ describe('AI Message, Checkpoint and Suggestion examples', () => {
     assert.equal(await focusedLabel(page), 'Retry')
     // Markup in the text shows as text, and fenced code sits in a Code Block.
     assert.ok((await body.textContent())?.includes('Wrap the button in a <DialogTrigger>'))
-    assert.equal((await body.locator('[data-slot="ai-message-code"] pre').textContent())?.trim(), 'remixcn add dialog')
+    assert.equal(
+      (await body.locator('[data-slot="ai-message-code"] pre').textContent())?.trim(),
+      'npx shadcn@latest add @remixcn/dialog',
+    )
 
     await page.keyboard.press('Shift+Tab')
     await page.keyboard.press('Shift+Tab')
@@ -105,7 +108,7 @@ describe('AI Message, Checkpoint and Suggestion examples', () => {
     let writes = await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
     assert.equal(writes.length, 2)
     assert.ok(writes[0] && writes[1]?.startsWith(writes[0]) && writes[1] !== writes[0], JSON.stringify(writes))
-    assert.ok(writes[1]?.includes('remixcn add dialog'), writes[1])
+    assert.ok(writes[1]?.includes('npx shadcn@latest add @remixcn/dialog'), writes[1])
 
     await demo.locator('[data-from="user"]').getByRole('button', { name: 'Edit' }).click()
     let field = demo.getByRole('textbox', { name: 'Message' })

@@ -9,7 +9,7 @@ A native Remix form that you install and change. shadcn's [Forms guide](https://
 ## Install
 
 ```sh
-npx remixcn add form
+npx shadcn@latest add @remixcn/form
 ```
 
 It copies `form.tsx` into your components directory, and Field, Input, Native Select, Textarea, Alert, Button, the icons and the theme into your ui and lib directories, if they aren't there yet. Your app needs only `remix`. Without the CLI, copy `registry/examples/form.tsx` and the files it imports, and change each `#remixcn/` import to a relative path.

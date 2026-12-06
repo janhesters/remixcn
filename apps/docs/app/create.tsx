@@ -22,7 +22,8 @@ import { AlternateCanvas, alternateCanvasName, alternateCanvasTitle } from './pu
 import type { CreateItem } from './public/create-state.ts'
 import { defaultItem } from './public/create-state.ts'
 import type { GetCodeSetup } from './public/create-get-code.ts'
-import { cliSetup, remixcnCommand } from './registry-example.ts'
+import { registryBase, setupCommands } from './install.ts'
+import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import { basePath, href } from './site.ts'
 
 /** The editor's page path. */
@@ -87,11 +88,18 @@ export const createMetadata = standalonePageMetadata({
 })
 
 /**
- * How Get Code's commands reach Remix and remixcn: the Remix version
- * remixcn supports, and remixcn run from a clone, as the Registry examples
- * run it, since it isn't on npm yet.
+ * What Get Code's steps need: the Remix version RemixCN supports, the lib
+ * directory and setup the installation guide shows, the registry's folder,
+ * whose presets/ serves the font files, and shadcn's CLI.
  */
-export const getCodeSetup: GetCodeSetup = { remixVersion: supportedRemix, cli: cliSetup, run: remixcnCommand }
+export const getCodeSetup: GetCodeSetup = {
+  remixVersion: supportedRemix,
+  lib: defaultDirectories.lib,
+  registry: registryBase,
+  setup: setupCommands,
+  shadcn: 'shadcn@latest',
+  guide: href('docs/installation/'),
+}
 
 /** A canvas and what its preview page renders. */
 export interface CreateCanvasPage extends CreateItem {

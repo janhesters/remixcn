@@ -786,14 +786,14 @@ describe('Copy Page', () => {
       assert.ok(text.startsWith(`---\ntitle: "${title}"\n`), text.slice(0, 80))
       assert.ok(text.includes(`\n# ${title}\n`))
       if (title === 'Button') {
-        assert.ok(text.includes('\n```bash\nnpx remixcn add button\n```\n'), 'a command keeps its fence')
+        assert.ok(text.includes('\n```bash\nnpx shadcn@latest add @remixcn/button\n```\n'), 'a command keeps its fence')
         assert.ok(text.includes('\n| Prop | Type | Description |\n| --- | --- | --- |\n'), 'a table keeps its columns')
         assert.ok(text.includes('[Manual](https://remixcn.com/docs/installation/#manual)'))
       } else {
         assert.ok(text.includes('\n```json title="components.json"\n{\n'), 'a file keeps its fence and name')
         assert.ok(text.includes('[CLI page](https://remixcn.com/docs/cli/)'), 'a link resolves on the public site')
         assert.ok(
-          /\n### Manual\n[\s\S]*\n1\. Open the component's page, choose Manual/.test(text),
+          /\n## Copy the files by hand\n[\s\S]*\n1\. Open the component's page, choose Manual/.test(text),
           'a heading and its steps',
         )
       }
@@ -833,12 +833,12 @@ describe('Copy Page', () => {
     assert.equal(await copyPage(refused.page).getAttribute('data-copy-failed'), '')
 
     let { page } = await open(t, button)
-    await page.getByRole('button', { name: 'Copy the install command' }).click()
-    await waitForText(page.getByRole('status').filter({ hasText: 'Copied the install command' }), 'Copied')
+    await page.getByRole('button', { name: 'Copy the shadcn install command', exact: true }).click()
+    await waitForText(page.getByRole('status').filter({ hasText: 'Copied the shadcn install command' }), 'Copied')
     await copyPage(page).click()
     await waitForText(copyStatus(page), 'Copied the page as Markdown')
     let [command, markdown = ''] = await copied(page)
-    assert.equal(command, 'npx remixcn add button')
+    assert.equal(command, 'npx shadcn@latest add @remixcn/button')
     assert.ok(markdown.startsWith('---\ntitle: "Button"\n'))
   })
 

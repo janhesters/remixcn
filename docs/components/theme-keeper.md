@@ -2,12 +2,12 @@
 
 Lets the user pick Light, Dark or System, applies a saved Light or Dark choice before the first paint, and keeps it through Remix's in-place document updates. It owns the storage and the document state; your app owns the control, its text and its place.
 
-- Source: `registry/lib/theme-keeper.ts`. Needs `registry/lib/theme.css`. Install it with `npx remixcn add theme-keeper`.
+- Source: `registry/lib/theme-keeper.ts`. Needs `registry/lib/theme.css`. Install it with `npx shadcn@latest add @remixcn/theme-keeper`.
 - Upstream: shadcn/ui [`theme-provider.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/components/theme-provider.tsx) and [`mode-toggle.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/new-york-v4/examples/mode-toggle.tsx), the [Vite](https://github.com/shadcn-ui/ui/blob/055aa6b7837b1808456a24beb4c97a677864aa82/apps/v4/content/docs/dark-mode/vite.mdx) and [Remix](https://github.com/shadcn-ui/ui/blob/055aa6b7837b1808456a24beb4c97a677864aa82/apps/v4/content/docs/dark-mode/remix.mdx) dark mode guides, and the behavior of [next-themes 0.4.6](https://github.com/pacocoursey/next-themes/blob/3a43743798db3008a0fc59e8bcc9d6e1bb5d4752/next-themes/src/script.ts).
 
 ## Usage
 
-These files show an app set up the way `npx remixcn init` sets up a `remix new` app, with the helper installed at `app/ui/public/lib/theme-keeper.ts`. They import it with a relative path, as the installer writes the imports of the files it installs. With `rewriteRelativeImportExtensions` on, as in a `remix new` app, TypeScript refuses a `#remixcn/` alias import that ends in `.ts` (TS2877). Change the paths if your files live elsewhere.
+These files show an app set up the way the installation guide sets up a `remix new` app, with the helper installed at `app/ui/public/lib/theme-keeper.ts`. They import it with a relative path, as the installer writes the imports of the files it installs. With `rewriteRelativeImportExtensions` on, as in a `remix new` app, TypeScript refuses a `#remixcn/` alias import that ends in `.ts` (TS2877). Change the paths if your files live elsewhere.
 
 Put the bootstrap first in `<head>`, before the stylesheets and the runtime's scripts. It's a fixed string from the module, with no user input in it, so it's safe as inline script text.
 

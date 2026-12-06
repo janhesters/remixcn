@@ -33,7 +33,7 @@ const index: SearchIndex = {
         {
           id: 'manual',
           heading: 'Copy by hand',
-          text: 'Copy each file where remixcn init puts it, then map the aliases in your package.json imports, so the browser can reach every copied file. The asset server then serves them, and its import map names each module the page may load.',
+          text: 'Copy each file where the shadcn CLI puts it, then map the aliases in your package.json imports, so the browser can reach every copied file. The asset server then serves them, and its import map names each module the page may load.',
         },
         { id: 'registry', heading: 'The registry', text: 'Point shadcn at the registry URL.' },
       ],
@@ -108,7 +108,7 @@ describe('findArticles', () => {
     assert.deepEqual(result?.heading, { before: '', match: 'Copy by hand', after: '' })
     assert.equal(result?.snippet.before, '')
     assert.equal(result?.snippet.match, '')
-    assert.ok(result!.snippet.after.startsWith('Copy each file where remixcn init puts it'), result!.snippet.after)
+    assert.ok(result!.snippet.after.startsWith('Copy each file where the shadcn CLI puts it'), result!.snippet.after)
     assert.ok(result!.snippet.after.endsWith('…'))
   })
 
@@ -145,7 +145,9 @@ describe('findArticles', () => {
 
 describe('installFor', () => {
   let withInstalls = entries.map((entry) =>
-    entry.href.includes('/components/') ? { ...entry, install: `npx remixcn add ${entry.title.toLowerCase()}` } : entry,
+    entry.href.includes('/components/')
+      ? { ...entry, install: `npx shadcn@latest add @remixcn/${entry.title.toLowerCase()}` }
+      : entry,
   )
   let pages = findPages(withInstalls, 'button')
   let sectionIndex = prepareIndex({
@@ -161,11 +163,14 @@ describe('installFor', () => {
   let articles = findArticles(sectionIndex, 'buttongroup')
 
   it("gives a highlighted component page's install command, and a highlighted section's from its page", () => {
-    assert.equal(installFor(pageValue('/docs/components/button/'), withInstalls, pages, []), 'npx remixcn add button')
+    assert.equal(
+      installFor(pageValue('/docs/components/button/'), withInstalls, pages, []),
+      'npx shadcn@latest add @remixcn/button',
+    )
     assert.equal(articles[0]?.pageHref, '/docs/components/button-group/')
     assert.equal(
       installFor(articleValue('/docs/components/button-group/#api-buttongroup'), withInstalls, [], articles),
-      'npx remixcn add button group',
+      'npx shadcn@latest add @remixcn/button group',
     )
   })
 

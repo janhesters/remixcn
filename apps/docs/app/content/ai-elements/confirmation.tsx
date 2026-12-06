@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'confirmation',
   keywords: ['approval', 'approve', 'deny', 'human in the loop', 'tool call', 'ai'],
-  usage: `// remixcn add confirmation installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/confirmation installs it in your components directory.
 import { Confirmation } from '#remixcn/components/confirmation.tsx'
 
 <Confirmation

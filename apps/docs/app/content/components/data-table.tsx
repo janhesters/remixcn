@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'data-table',
   keywords: ['table', 'sort', 'filter', 'pagination', 'selection', 'columns', 'tanstack', 'server', 'recipe'],
-  usage: `// remixcn add data-table installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/data-table installs it in your components directory.
 import { clientEntry } from 'remix/component'
 import type { Handle } from 'remix/component'
 

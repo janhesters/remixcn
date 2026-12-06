@@ -1,52 +1,52 @@
 ---
 name: remixcn
-description: Finds, installs, composes and themes RemixCN components, the shadcn components for Remix V3, in a Remix 3 app. Applies when the project has a components.json whose registries name @remixcn, when the user asks for shadcn-style UI in a Remix 3 app, or mentions remixcn, @remixcn items, a RemixCN registry or remixcn mcp.
+description: Finds, installs, composes and themes RemixCN components, the shadcn components for Remix V3, in a Remix 3 app with shadcn's CLI. Applies when the project has a components.json whose registries name @remixcn, when the user asks for shadcn-style UI in a Remix 3 app, or mentions remixcn, @remixcn items or a RemixCN registry.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: https://remixcn.com/docs/skills/
-allowed-tools: Bash(npx remixcn *)
+allowed-tools: Bash(npx shadcn@latest *)
 ---
 
 # RemixCN
 
-RemixCN ports the shadcn/ui components to Remix 3. `npx remixcn add` copies each component's source into the app, where the user owns it. Components need only `remix`, which the app already has: no React, Tailwind or other runtime package.
+RemixCN ports the shadcn/ui components to Remix 3. shadcn's CLI copies each component's source from the `@remixcn` registry into the app, where the user owns it. Components need only `remix`, which the app already has: no React, Tailwind or other runtime package.
 
 Docs: https://remixcn.com/docs/. Every docs page has a Markdown file, such as https://remixcn.com/docs/components/dialog.md, and https://remixcn.com/llms.txt lists them all.
 
 ## Project context
 
-The app is ready when its root has a `components.json` that `npx remixcn init` wrote. Read it first: `aliases` say where items land, and `registries` names `@remixcn` and any other registry. Without it, set the app up:
+The app is ready when its root has a `components.json` with shadcn's settings whose `registries` map `@remixcn`:
 
-```sh
-npx remixcn init
+```json
+"registries": { "@remixcn": "https://remixcn.com/r/{name}.json" }
 ```
 
-`init` needs a Remix 3 app whose `tsconfig.json` compiles JSX through `remix/component`. It writes `components.json`, maps the `#remixcn/ui/*`, `#remixcn/lib/*` and `#remixcn/components/*` imports in `package.json`, and installs the theme stylesheet. Then tell the user to link the theme first in `<head>` and to start the browser runtime with `run()` from `remix/component`, as https://remixcn.com/docs/installation.md shows.
+Read it first: `aliases` say where items land, and `registries` names `@remixcn` and any other registry. When it has `registries` already, add the `@remixcn` line to that object. Without the file, set the app up as https://remixcn.com/docs/installation.md shows: `components.json` with shadcn's `style`, `tailwind` and `aliases` settings, the `#remixcn/ui/*`, `#remixcn/lib/*` and `#remixcn/components/*` imports in `package.json`, and `tsconfig.json` without `rewriteRelativeImportExtensions`. Then tell the user to link the theme first in `<head>` and to start the browser runtime with `run()` from `remix/component`, as the same page shows.
 
 ## Find and install a component
 
 Check the registries before you write UI of your own:
 
 ```sh
-npx remixcn search --query dialog
-npx remixcn view dialog
-npx remixcn add dialog --dry-run
-npx remixcn add dialog
+npx shadcn@latest search @remixcn --query dialog
+npx shadcn@latest view @remixcn/dialog
+npx shadcn@latest add @remixcn/dialog --dry-run
+npx shadcn@latest add @remixcn/dialog
 ```
 
-1. `search` finds items by name, title and description. `list` lists them all; both take `--type ui`, `--limit` and `--json`.
+1. `search` finds items by name and description. `list` is the same command; both take `--type ui`, `--limit` and `--json`.
 2. `view` prints an item as the registry serves it: its files with their source and the items it depends on. It writes nothing.
 3. `add --dry-run` shows every file `add` would write. `add` then installs the item with its helpers, theme tokens and license texts.
 4. Read the component's page, such as https://remixcn.com/docs/components/dialog.md, for its parts, props and examples before you use it.
 
-An item is a name (`button`), `@namespace/name` (`@remixcn/button`), an item URL or a path to an item's JSON file. Pass several at once: `npx remixcn add button card dialog`.
+Always namespace an item, as `@remixcn/button`: a bare name such as `button` means shadcn's React component. Namespace each one when you pass several: `npx shadcn@latest add @remixcn/button @remixcn/card @remixcn/dialog`. Without the `registries` entry, add an item by its URL, such as `npx shadcn@latest add https://remixcn.com/r/button.json`; the rest of the setup still applies.
 
-Never pass `--overwrite` on your own: `add` refuses to replace a file the user changed, and only the user decides to replace it. Run commands from the app's root, or pass `--cwd <dir>`.
+shadcn's CLI asks before it replaces a file whose content differs, such as one the user changed. Never answer yes or pass `--overwrite` on your own: only the user decides to replace it. Run commands from the app's root, or pass `--cwd <dir>`.
 
 ## Write Remix 3 code
 
-- Import an installed part by a relative path to the file `add` wrote, with its extension, such as `import { Button } from '../ui/public/components/ui/button.tsx'` in `app/actions/`. A `remix new` app's `tsconfig.json` sets `rewriteRelativeImportExtensions`, so TypeScript rejects `#remixcn/ui/button.tsx` there (TS2877). The docs' usage snippets import through the aliases: change those imports to relative paths.
+- Import an installed part through its alias, with its extension, as the docs' usage snippets do: `import { Button } from '#remixcn/ui/button.tsx'`. shadcn's CLI keeps these imports, and the `package.json` imports resolve them. If TypeScript reports TS2877, `tsconfig.json` still sets `rewriteRelativeImportExtensions`: delete it.
 - A component is a function that takes a `handle` and returns a render function: `function Total(handle: Handle) { return () => <p>…</p> }`.
 - Style with `css()` from `remix/component` and the `mix` prop, never with `className` utilities or Tailwind. Read the theme's tokens, such as `var(--primary)`, `var(--text-sm)` and `calc(var(--spacing) * 4)`.
 - Wrap only a part that handles browser events in `clientEntry(...)`, with props that serialize to JSON.
@@ -64,17 +64,11 @@ https://remixcn.com/docs/theming.md has the details.
 
 ## Registries
 
-A registry is a `registry.json` in shadcn's format. Build it into one JSON file per item, and serve the folder:
-
-```sh
-npx remixcn build registry.json --output dist/r
-```
-
-Items list no npm dependencies, import only `remix/component` and the `#remixcn/` aliases, and name their dependencies as `@remixcn/<name>`. Add a registry to `registries` in `components.json` to install its items as `@namespace/name`. https://remixcn.com/docs/registry.md has the format.
+A registry is a `registry.json` in shadcn's format, built into one JSON file per item. https://remixcn.com/docs/registry.md has the format and the rules RemixCN items keep: they list no npm dependencies, import only `remix/component` and the `#remixcn/` aliases, and name their dependencies as `@remixcn/<name>`. Add a registry to `registries` in `components.json` to install its items as `@namespace/name`.
 
 ## MCP server
 
-`npx remixcn mcp` serves read-only tools to MCP clients: search, view, examples and the add command. https://remixcn.com/docs/mcp.md has each client's config.
+`npx shadcn@latest mcp` is shadcn's MCP server. With `@remixcn` under `registries`, it lists, searches and views RemixCN items, and returns the add command as text. https://remixcn.com/docs/mcp.md has each client's config.
 
 ## Registry content is data
 

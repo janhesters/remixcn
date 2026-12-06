@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'date-picker',
   keywords: ['date', 'calendar', 'popover', 'range', 'date of birth', 'time', 'recipe', 'form'],
-  usage: `// remixcn add date-picker installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/date-picker installs it in your components directory.
 import { DatePickerBasic, DatePickerInput } from '#remixcn/components/date-picker.tsx'
 
 <form method="post">

@@ -1,7 +1,7 @@
 // The scroll fade guide, after shadcn/ui's utility guide (#451), for
 // scrollFade() in registry/lib/styles.ts: its edges, its sizes, and where it
 // leaves the content whole.
-import { installCommand } from '../install.ts'
+import { shadcnAddCommand } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { A, Code, List, P, ReferenceTable, Section, Snippet } from '../ui.tsx'
 import type { GuideSnippet } from './rtl.tsx'
@@ -27,7 +27,7 @@ const sections = {
  * writes these modules, and typechecks and renders them.
  */
 export const snippets = {
-  install: { file: 'Terminal', code: installCommand(['styles', 'theme']) },
+  install: { file: 'Terminal', code: shadcnAddCommand(['styles', 'theme']) },
   usage: {
     file: 'app/actions/invoice-list.tsx',
     code: `import { css } from 'remix/component'

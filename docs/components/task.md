@@ -3,13 +3,13 @@
 The steps an agent takes on a piece of work, as it takes them. Task is an AI Elements pattern: a recipe built on Trace, with a row for each task that opens to its steps. Use it when the steps come from the work itself; when the agent knows every step before it starts, list them as a plan.
 
 - Source: `registry/examples/task.tsx`, a recipe. Needs `registry/ui/trace.tsx`, `collapsible.tsx`, `spinner.tsx` and `button.tsx`, and `registry/lib/icons.tsx`.
-- Install it with `remixcn add task`. Run the examples with `bun run agent-work-examples`.
+- Install it with `npx shadcn@latest add @remixcn/task`. Run the examples with `bun run agent-work-examples`.
 - Upstream: shadcn/ui's [Task docs](https://ui.shadcn.com/docs/ai-elements/base/task), their [source](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/task.mdx) and [demo](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/task-demo.tsx).
 
 ## Usage
 
 ```tsx
-// remixcn add task installs it in your components directory.
+// npx shadcn@latest add @remixcn/task installs it in your components directory.
 import { clientEntry } from 'remix/component'
 import type { Handle } from 'remix/component'
 

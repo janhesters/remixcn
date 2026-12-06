@@ -6,6 +6,8 @@ import { highlightColors } from '../apps/docs/app/public/highlight.ts'
 import type { Tone } from '../apps/docs/app/public/highlight.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
 import { href } from '../apps/docs/app/site.ts'
+import { guideCommands } from '../apps/docs/app/content/cli.tsx'
+import { registriesEntry } from '../apps/docs/app/install.ts'
 import { createHold } from './held-entry.ts'
 import { button, hydrated, open, useSiteBuild, visit } from './site.ts'
 import type { Page } from './site.ts'
@@ -47,9 +49,12 @@ function pane(scope: Page | Locator, title: string | RegExp) {
     .first()
 }
 
-/** The command the package-manager tabs show, npm's at first, also without scripting. */
+/** The shadcn command a component page's Command panel shows first, also without scripting. */
 function command(page: Page) {
-  return page.locator('[data-docs-commands] [data-docs-command][data-selected]').first()
+  return page
+    .locator('[data-docs-source]')
+    .filter({ has: page.getByRole('button', { name: 'Copy the shadcn install command', exact: true }) })
+    .first()
 }
 
 /** Each tone a pane or a peek shows, with the color it paints, and the color of its plain text. */
@@ -160,20 +165,23 @@ describe('the code colors', () => {
   it('color the CLI, MCP and registry guides by language, keep help text plain, and copy each pane exactly', async (t) => {
     let { page, problems } = await open(t, cli)
     await assertColored(pane(page, /^Terminal$/), ['name'], 'light', 'a CLI command')
-    await assertColored(pane(page, 'remixcn add button --yes --json'), ['attribute', 'string'], 'light', 'JSON output')
-    let help = pane(page, 'remixcn --help')
-    assert.equal(await toneCount(help), 0, 'the help text stays plain: colors would mean nothing there')
-    await help.getByRole('button', { name: 'Copy the help text' }).click()
-    let json = pane(page, 'remixcn add button --yes --json')
-    await json.getByRole('button', { name: 'Copy a JSON error' }).click()
-    let [helpText, jsonText] = await clipboardWrites(page)
-    assert.equal(helpText, await help.locator('[data-slot="code-block-code"]').textContent())
-    assert.equal(jsonText, await json.locator('[data-slot="code-block-code"]').textContent())
-    assert.doesNotThrow(() => JSON.parse(jsonText!))
+    let entry = pane(page, /^components\.json$/)
+    await assertColored(entry, ['attribute', 'string'], 'light', 'the registries entry')
+    await entry.getByRole('button', { name: 'Copy the registries entry' }).click()
+    let add = page
+      .locator('[data-docs-source]')
+      .filter({ has: page.getByRole('button', { name: 'Copy the add command', exact: true }) })
+      .first()
+    await add.getByRole('button', { name: 'Copy the add command', exact: true }).click()
+    let [entryText, addText] = await clipboardWrites(page)
+    assert.equal(entryText, await entry.locator('[data-slot="code-block-code"]').textContent())
+    assert.equal(entryText, registriesEntry)
+    assert.equal(addText, await add.locator('[data-slot="code-block-code"]').textContent())
+    assert.equal(addText, guideCommands.add)
 
     await page.goto(mcp)
     await assertColored(pane(page, 'Codex: ~/.codex/config.toml'), ['tag', 'attribute', 'string'], 'light', 'TOML')
-    await assertColored(pane(page, /^stdin, MCP/), ['attribute', 'string'], 'light', 'a session')
+    await assertColored(pane(page, /^tools\/call: find Dialog$/), ['attribute', 'string'], 'light', 'a tool call')
 
     await page.goto(registry)
     await assertColored(pane(page, /^registry\.json, one item$/), ['attribute', 'string'], 'light', 'registry.json')

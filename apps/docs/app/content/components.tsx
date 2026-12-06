@@ -1,6 +1,7 @@
 import type { Handle } from 'remix/component'
 import { css } from 'remix/component'
 
+import { shadcnAddCommand } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { catalogFiles, registryIndexUrl } from '../catalog.ts'
 import { homepage, href } from '../site.ts'
@@ -254,8 +255,12 @@ export const page: DocsPage = {
         <NameList pages={componentPages} />
       </Section>
       <Section {...sections.install}>
-        <P>Add any component by its name. The command copies it with everything it needs into your app.</P>
-        <Snippet title="Terminal" code="npx remixcn add button" label="the install command" />
+        <P>
+          Add any component by its name in the <Code>@remixcn</Code> registry, with shadcn's CLI in an app set up as{' '}
+          <A to="docs/installation/#shadcn">Installation</A> shows. The command copies it with everything it needs into
+          your app.
+        </P>
+        <Snippet title="Terminal" code={shadcnAddCommand(['button'])} label="the install command" />
       </Section>
       <Section {...sections.machine}>
         <List>

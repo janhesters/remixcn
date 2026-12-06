@@ -11,7 +11,7 @@ An AI Elements pattern: a prompt the person sends without typing. Each one is an
 Render them inside your client entry, where they can call you back. The label is the message:
 
 ```tsx
-// remixcn add suggestion installs it in your components directory.
+// npx shadcn@latest add @remixcn/suggestion installs it in your components directory.
 import { Suggestion, Suggestions } from './suggestion.tsx'
 
 <Suggestions aria-label="Suggestions">

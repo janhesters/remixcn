@@ -1,15 +1,19 @@
 // What the Create editor's Get Code dialog shows and copies, apart from any
-// DOM: the commands that set up a new Remix 3 app or apply a preset to an
-// existing one, and the theme CSS of a preset. Everything comes from the
-// committed preset's code, through the installer's own commands and the
-// stylesheet the preview frame applies and the installer writes, so the
-// dialog copies what the visitor sees and what remixcn installs. Adapted from shadcn/ui's create
-// page (MIT, Copyright (c) 2023 shadcn) at the commit SOURCES.md pins:
-// components/project-form.tsx.
+// DOM: the shell steps that set up a new Remix 3 app with a preset or apply
+// one to an existing app with shadcn's CLI, and the theme CSS of a preset.
+// Everything comes from the committed preset, resolved as the preview frame
+// resolves it: the icon library's @remixcn registry item, the font files and
+// licenses the registry serves under presets/fonts/, and the stylesheets of
+// the preset's theme and fonts. The theme and the fonts get a stylesheet each,
+// so applying one part leaves the other as the app has it. Adapted from
+// shadcn/ui's create page (MIT, Copyright (c) 2023 shadcn) at the commit
+// SOURCES.md pins: components/project-form.tsx.
 import type { PresetConfig } from '../../../../packages/cli/src/preset.ts'
 import { encodePreset } from '../../../../packages/cli/src/preset.ts'
+import type { PresetFontFace } from '../../../../packages/cli/src/preset-fonts.ts'
+import { presetFontFace, presetFontFaceRules } from '../../../../packages/cli/src/preset-fonts.ts'
 import type { ApplyMode } from '../../../../packages/cli/src/preset-theme.ts'
-import { presetCommands, presetStyleSheet, resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
+import { presetStyleSheet, resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
 
 export type { ApplyMode }
 
@@ -21,7 +25,7 @@ export const getCodeTabs = [
 ] as const
 export type GetCodeTab = (typeof getCodeTabs)[number]['value']
 
-/** The parts of a preset the existing-project command applies, with upstream's titles, and descriptions of what remixcn changes. */
+/** The parts of a preset the existing-project steps apply, with upstream's titles, and descriptions of what they change. */
 export const applyModes: readonly { value: ApplyMode; title: string; description: string }[] = [
   {
     value: 'full',
@@ -31,12 +35,12 @@ export const applyModes: readonly { value: ApplyMode; title: string; description
   {
     value: 'theme',
     title: 'Theme only',
-    description: 'Theme tokens only, like colors, radii, and shadows. Components stay as they are.',
+    description: 'Theme tokens only, like colors, radii, and shadows. Fonts, icons and components stay as they are.',
   },
   {
     value: 'font',
     title: 'Fonts only',
-    description: 'Only preset fonts for body and headings. Components stay as they are.',
+    description: 'Only preset fonts for body and headings. Theme, icons and components stay as they are.',
   },
 ]
 
@@ -50,20 +54,45 @@ export const packageManagers = [
 export type PackageManager = (typeof packageManagers)[number]['id']
 
 /**
- * How the commands reach Remix and remixcn, which the server knows: the
- * Remix version remixcn supports, the setup that makes the remixcn
- * executable runnable before it's on npm, and how a command starts it.
+ * What the steps need from the server, which knows the installation guide's
+ * setup: the Remix version RemixCN is tested with, the lib directory the
+ * default aliases install helpers in, the registry's URL, the commands that
+ * set up a new app's root for shadcn's CLI, and how a command starts it.
  */
 export interface GetCodeSetup {
   /** The Remix version a new app starts with, such as 3.4.0. */
   remixVersion: string
-  /** The commands to run once before the others, such as a clone of the repository. */
-  cli: string
-  /** How a command starts remixcn, such as `node "$REMIXCN"`. */
-  run: string
+  /** The lib directory of the default aliases, such as app/ui/public/lib. */
+  lib: string
+  /** Where the registry serves its items and presets/, such as https://remixcn.com/r/. */
+  registry: string
+  /** The commands that write components.json, the #remixcn/ imports and the tsconfig.json change in a new app. */
+  setup: string[]
+  /** The package of shadcn's CLI a runner starts, such as `shadcn@latest`. */
+  shadcn: string
+  /** The installation guide's URL, which shows the setup an existing app needs. */
+  guide: string
 }
 
-/** The name of the folder the new-project command creates. */
+/** How an existing app's steps start shadcn's CLI, the same in every package manager. */
+const shadcnIn = (setup: GetCodeSetup, run = 'npx') => `${run} ${setup.shadcn}`
+
+/**
+ * Steps joined into one list that stops at the first failure. A shell reads
+ * the whole list, heredocs too, before it runs a step, so a pasted list
+ * leaves nothing in the terminal for a prompt, such as shadcn's question
+ * before it replaces a file, to read as its answer.
+ */
+export const joinSteps = (steps: readonly string[]) =>
+  steps
+    .map((step, index) => {
+      if (index === steps.length - 1) return step
+      let end = step.indexOf('\n')
+      return end === -1 ? `${step} &&` : `${step.slice(0, end)} &&${step.slice(end)}`
+    })
+    .join('\n')
+
+/** The name of the folder the new-project steps create. */
 export const newAppName = 'my-app'
 
 /** A command as a package manager runs it. */
@@ -73,31 +102,152 @@ export interface PackageCommand {
   code: string
 }
 
-/**
- * The command that sets up a new Remix 3 app with a preset, for each
- * package manager: Remix's own `remix new`, the app's install, then
- * remixcn's setup with the preset's code.
- */
-export function newProjectCommands(setup: GetCodeSetup, code: string): PackageCommand[] {
-  let init = `${setup.run} ${presetCommands(code).init}`
-  return packageManagers.map(({ id, label, run, install }) => ({
-    id,
-    label,
-    code: [`${run} remix@${setup.remixVersion} new ${newAppName}`, `cd ${newAppName}`, install, init].join(' && '),
+/** The stylesheets the steps write in the lib directory: the preset's theme, and its fonts. */
+export const presetStyleSheets = { theme: 'preset-theme.css', font: 'preset-fonts.css' } as const
+
+/** Where the font files and their @font-face rules land, below the lib directory. */
+const fontsFolder = 'remixcn/presets'
+
+/** The registry item that draws a preset's icon library, such as icons-tabler. */
+export const iconsItemOf = (config: PresetConfig) => `icons-${config.iconLibrary}`
+
+/** The faces a preset loads: the body's, and the heading's unless it takes the body's. */
+function presetFaces(config: PresetConfig): PresetFontFace[] {
+  let body = presetFontFace(config.font)
+  if (config.fontHeading === 'inherit' || config.fontHeading === config.font) return [body]
+  return [body, presetFontFace(config.fontHeading)]
+}
+
+/** A preset file's path below the registry folder, such as presets/fonts/inter/LICENSE. */
+const servedPath = (file: string) => file.replace(/^registry\//, '')
+
+/** Each font file and license a preset needs: where the registry serves it, and where it lands in the app. */
+export function presetFontDownloads(setup: GetCodeSetup, config: PresetConfig): Array<{ url: string; path: string }> {
+  let files = [...new Set(presetFaces(config).flatMap((face) => [face.file, face.notice]))]
+  return files.map((file) => ({
+    url: new URL(servedPath(file), setup.registry).href,
+    path: `${setup.lib}/remixcn/${servedPath(file)}`,
   }))
 }
 
-/** The commands that apply a preset, or a part of it, to an existing app. They run the same in every package manager. */
-export function applyCommands(setup: GetCodeSetup, code: string): Record<ApplyMode, string> {
-  let { apply } = presetCommands(code)
+/** The @font-face rules of a preset's faces, each loading its file from beside the stylesheet. */
+export function fontFacesCss(config: PresetConfig): string {
+  let header = [
+    '/*',
+    ' * The fonts of a RemixCN preset, from the files beside this stylesheet.',
+    ' * ../../preset-fonts.css imports it. Each font keeps its license beside its file.',
+    ' */',
+  ].join('\n')
+  let rules = presetFontFaceRules((face) => `./${servedPath(face.file).slice('presets/'.length)}`, presetFaces(config))
+  return `${header}\n${rules}\n`
+}
+
+const sheetHeader = (code: string, part: string) =>
+  ['/*', ` * The ${part} of RemixCN preset ${code}.`, ' * Link it right after theme.css.', ' */'].join('\n')
+
+/** preset-theme.css: the preset's colors, radius and menu, as the preview frame applies them. */
+export function presetThemeCss(config: PresetConfig): string {
+  return `${sheetHeader(encodePreset(config), 'theme')}\n${presetStyleSheet(resolvePreset(config), ['theme'])}`
+}
+
+/** preset-fonts.css: the preset's font stacks, with the @font-face rules of their files. */
+export function presetFontsCss(config: PresetConfig): string {
+  let rules = presetStyleSheet(resolvePreset(config), ['font'])
+  return `${sheetHeader(encodePreset(config), 'fonts')}\n@import './${fontsFolder}/fonts.css';\n\n${rules}`
+}
+
+/** A shell command that writes `content` to `path` byte for byte, through a quoted heredoc. */
+const writeFile = (path: string, content: string) =>
+  `cat > ${path} <<'EOF'\n${content.endsWith('\n') ? content : `${content}\n`}EOF`
+
+/** The steps that add the preset's icons, which replace icons.tsx, the file every component draws its icons from. */
+const iconSteps = (setup: GetCodeSetup, config: PresetConfig) => [
+  `${shadcnIn(setup)} add @remixcn/${iconsItemOf(config)}`,
+]
+
+const fontSteps = (setup: GetCodeSetup, config: PresetConfig) => [
+  ...presetFontDownloads(setup, config).map(({ url, path }) => `curl --create-dirs -fsSLo ${path} ${url}`),
+  writeFile(`${setup.lib}/${fontsFolder}/fonts.css`, fontFacesCss(config)),
+  writeFile(`${setup.lib}/${presetStyleSheets.font}`, presetFontsCss(config)),
+]
+
+const themeSteps = (setup: GetCodeSetup, config: PresetConfig) => [
+  writeFile(`${setup.lib}/${presetStyleSheets.theme}`, presetThemeCss(config)),
+]
+
+/** The steps that apply a preset, or a part of it, to an app set up for shadcn's CLI. They run the same in every package manager. */
+export function applySteps(setup: GetCodeSetup, config: PresetConfig): Record<ApplyMode, string> {
   return {
-    full: `${setup.run} ${apply.full}`,
-    theme: `${setup.run} ${apply.theme}`,
-    font: `${setup.run} ${apply.font}`,
+    full: joinSteps([...iconSteps(setup, config), ...fontSteps(setup, config), ...themeSteps(setup, config)]),
+    theme: joinSteps(themeSteps(setup, config)),
+    font: joinSteps(fontSteps(setup, config)),
   }
 }
 
-/** The theme CSS of a preset: the stylesheet the preview frame applies for it, which remixcn installs as `preset.css`. */
+/** The steps that set up an app `remix new` just made: the installation guide's setup for shadcn's CLI, the theme, and the whole preset. */
+export function newAppSteps(setup: GetCodeSetup, config: PresetConfig, run = 'npx'): string[] {
+  return [
+    ...setup.setup,
+    // The icons come first: shadcn asks before it installs a style, such as the theme, it was named first.
+    `${shadcnIn(setup, run)} add @remixcn/${iconsItemOf(config)} @remixcn/theme`,
+    ...fontSteps(setup, config),
+    ...themeSteps(setup, config),
+  ]
+}
+
+/** The steps that start a new Remix 3 app with a preset, for each package manager: Remix's own `remix new`, the app's install, then the app's steps. */
+export function newProjectSteps(setup: GetCodeSetup, config: PresetConfig): PackageCommand[] {
+  return packageManagers.map(({ id, label, run, install }) => ({
+    id,
+    label,
+    code: joinSteps([
+      `${run} remix@${setup.remixVersion} new ${newAppName}`,
+      `cd ${newAppName}`,
+      install,
+      ...newAppSteps(setup, config, run),
+    ]),
+  }))
+}
+
+/** The stylesheets a mode writes, which the app links right after theme.css. */
+export function linkedStyleSheets(mode: ApplyMode): string[] {
+  if (mode === 'theme') return [presetStyleSheets.theme]
+  if (mode === 'font') return [presetStyleSheets.font]
+  return [presetStyleSheets.theme, presetStyleSheets.font]
+}
+
+const hrefName = (sheet: string) =>
+  `${sheet.replace(/\.css$/, '').replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase())}Href`
+
+/**
+ * How the app links the stylesheets: their URLs from the asset server in
+ * app/assets.ts, as a `remix new` app names it, and a link for each right
+ * after the theme's in the document's head. A new app links the theme too.
+ * With the fonts, the asset server serves their files, which their
+ * stylesheet's @font-face rules load.
+ */
+export function linkSnippet(setup: GetCodeSetup, sheets: string[], withTheme = false): string {
+  let all = withTheme ? ['theme.css', ...sheets] : sheets
+  let fonts = sheets.includes(presetStyleSheets.font)
+    ? [
+        '// app/assets.ts, in the options of createAssetServer, so it serves the font files',
+        "files: { extensions: ['.woff2'] },",
+        '',
+      ]
+    : []
+  return [
+    ...fonts,
+    '// app/assets.ts',
+    ...all.map((sheet) => `export const ${hrefName(sheet)} = await assets.getHref('${setup.lib}/${sheet}')`),
+    '',
+    withTheme
+      ? '// app/actions/document.tsx, first in <head>'
+      : "// app/actions/document.tsx, right after the theme's link",
+    ...all.map((sheet) => `<link rel="stylesheet" href={${hrefName(sheet)}} />`),
+  ].join('\n')
+}
+
+/** The theme CSS of a preset: the stylesheet the preview frame applies for it, its theme and fonts. */
 export const themeCss = (config: PresetConfig) => presetStyleSheet(resolvePreset(config))
 
 /** Everything the dialog shows for a preset. */
@@ -106,14 +256,16 @@ export interface GetCodeOutput {
   newProject: PackageCommand[]
   apply: Record<ApplyMode, string>
   theme: string
+  /** The icons item a full preset adds, which replaces the app's icons.tsx. */
+  icons: string
 }
 
 export function getCodeOutput(setup: GetCodeSetup, config: PresetConfig): GetCodeOutput {
-  let code = encodePreset(config)
   return {
-    code,
-    newProject: newProjectCommands(setup, code),
-    apply: applyCommands(setup, code),
+    code: encodePreset(config),
+    newProject: newProjectSteps(setup, config),
+    apply: applySteps(setup, config),
     theme: themeCss(config),
+    icons: iconsItemOf(config),
   }
 }

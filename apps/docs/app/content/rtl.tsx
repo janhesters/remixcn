@@ -1,3 +1,4 @@
+import { shadcnAddCommand } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { repository } from '../site.ts'
 import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
@@ -31,7 +32,7 @@ export const snippets = {
   <body>…</body>
 </html>`,
   },
-  install: { file: 'Terminal', code: 'npx remixcn init\nnpx remixcn add direction' },
+  install: { file: 'Terminal', code: shadcnAddCommand(['direction']) },
   scope: {
     file: 'app/actions/arabic-section.tsx',
     code: `import { DirectionProvider } from '../ui/public/components/ui/direction.tsx'
@@ -55,7 +56,7 @@ export const note = css({
   textAlign: 'start',
 })`,
   },
-  helpers: { file: 'Terminal', code: 'npx remixcn add styles icons' },
+  helpers: { file: 'Terminal', code: shadcnAddCommand(['styles', 'icons']) },
   mirror: {
     file: 'app/actions/onward-icon.tsx',
     code: `import { css } from 'remix/component'
@@ -145,16 +146,16 @@ export const page: DocsPage = {
       <Section {...sections.scope}>
         <P>
           For one right-to-left section on a left-to-right page, or the other way round, add the{' '}
-          <A to="docs/components/direction/">Direction</A> component. <Code>init</Code> sets your app up first, as the{' '}
-          <A to="docs/installation/">Installation</A> guide shows; skip it if you ran it already, or copy the files by
-          hand as that guide's manual steps say.
+          <A to="docs/components/direction/">Direction</A> component. Set your app up for shadcn's CLI first, as the{' '}
+          <A to="docs/installation/#shadcn">Installation</A> guide shows, or copy the files by hand as its manual steps
+          say.
         </P>
         <Snippet title={snippets.install.file} code={snippets.install.code} label="the Direction install command" />
         <P>
           Wrap the section in <Code>DirectionProvider</Code>, with a <Code>lang</Code> that matches its text. Import it
-          by its relative path, as every file <Code>remixcn add</Code> installs is imported in your own code. The paths
-          here are the default ones, from a file in <Code>app/actions/</Code>, and <Code>InvoiceToolbar</Code> stands
-          for your own content:
+          by its relative path, which works whether shadcn's CLI installed it or you copied it by hand. The paths here
+          are the default ones, from a file in <Code>app/actions/</Code>, and <Code>InvoiceToolbar</Code> stands for
+          your own content:
         </P>
         <Snippet title={snippets.scope.file} code={snippets.scope.code} label="the scoped direction" />
         <List>

@@ -259,19 +259,6 @@ function codeBlock(element: ElementNode) {
   return codeFence(textContent(code), fenceInfo(title ? textContent(title).trim() : '', language || undefined))
 }
 
-/** The command for each package manager under its tabs, each a bash fence of its own, since a reader runs one of them. */
-function commands(element: ElementNode) {
-  let found: ElementNode[] = []
-  let collect = (node: ElementNode) => {
-    for (let child of node.children.filter(isElement)) {
-      if (child.attributes.has('data-docs-command')) found.push(child)
-      else collect(child)
-    }
-  }
-  collect(element)
-  return found.map((command) => codeFence(textContent(command), 'bash'))
-}
-
 function list(element: ElementNode, context: Context) {
   let ordered = element.name === 'ol'
   let start = Number(element.attributes.get('start') ?? 1)
@@ -354,7 +341,6 @@ function cards(element: ElementNode, context: Context) {
 
 function element(node: ElementNode, context: Context): string[] {
   if (skipped(node, context)) return []
-  if (node.attributes.has('data-docs-commands')) return commands(node)
   if (node.attributes.has('data-docs-callout')) return quote(renderBlocks(node.children, context))
   if (node.attributes.has('data-docs-cards')) return cards(node, context)
   if (node.attributes.has('data-docs-question')) {
@@ -487,8 +473,8 @@ export function articleMarkdown(html: string, info: ArticleInfo): string {
 
 /**
  * The Markdown file of an item's own files, as a Manual shows them: each at
- * the path `remixcn add` writes it to with `remixcn init`'s defaults, with its
- * relative imports, as a fence a reader copies whole.
+ * the path the default aliases install it at, with its relative imports, as a
+ * fence a reader copies whole.
  */
 export function manualMarkdown(
   item: { name: string; title: string; url: string },
@@ -497,13 +483,13 @@ export function manualMarkdown(
   let front = [
     '---',
     `title: ${yaml(`${item.title} files to copy`)}`,
-    `description: ${yaml(`The files remixcn add ${item.name} writes, ready to copy into a Remix 3 app by hand.`)}`,
+    `description: ${yaml(`The files of @remixcn/${item.name}, ready to copy into a Remix 3 app by hand.`)}`,
     `url: ${yaml(item.url)}`,
     '---',
   ]
   let blocks = [
     `# ${escapeText(item.title)} files to copy`,
-    `The files ${codeSpan(`remixcn add ${item.name}`)} writes for ${codeSpan(`@remixcn/${item.name}`)}, at the paths of ${codeSpan('remixcn init')}'s defaults, exactly as every component's Manual has them. Their code imports only ${codeSpan('remix/component')} and other installed files, by relative paths, so copy each to the path above it.`,
+    `The files of ${codeSpan(`@remixcn/${item.name}`)}, at the paths of the default aliases, exactly as every component's Manual has them. Their code imports only ${codeSpan('remix/component')} and other installed files, by relative paths, so copy each to the path above it.`,
     ...files.flatMap((file) => [codeSpan(file.installsTo), codeFence(file.code, fenceInfo(file.installsTo))]),
   ]
   return `${[front.join('\n'), ...blocks].join('\n\n')}\n`

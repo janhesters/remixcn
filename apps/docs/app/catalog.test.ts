@@ -139,7 +139,7 @@ describe("the site's machine-readable files", () => {
       publicUrl(markdownHref('docs/mcp/')),
       publicUrl(markdownHref('docs/installation/')),
       registryIndexUrl,
-      'https://remixcn.com/schema/components.json',
+      'https://remixcn.com/docs/installation/#shadcn',
       'https://remixcn.com/llms-full.txt',
     ]) {
       assert.ok(install.includes(`(${url})`), url)

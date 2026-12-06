@@ -6,7 +6,7 @@ export const page = componentPage({
   name: 'ai-message',
   title: 'Message',
   keywords: ['ai message', 'message', 'reply', 'copy', 'retry', 'rating', 'feedback', 'edit', 'stream', 'chat', 'ai'],
-  usage: `// remixcn add ai-message installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/ai-message installs it in your components directory.
 import { AiMessage } from '#remixcn/components/ai-message.tsx'
 
 {messages.map((message) => (

@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'stack-trace',
   keywords: ['error', 'stack', 'frames', 'exception', 'debug', 'tool call', 'ai'],
-  usage: `// remixcn add stack-trace installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/stack-trace installs it in your components directory.
 import { StackTrace } from '#remixcn/components/stack-trace.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
 

@@ -17,9 +17,10 @@ import { Button } from '#remixcn/ui/button.tsx'
 </Alert>`,
   usageNotes: () => (
     <P>
-      Put an icon first, such as one from <Code>icons.tsx</Code>, which <Code>remixcn add icons</Code> installs: it
-      takes a column of its own and the alert's color. Change the colors with a <Code>css()</Code> in <Code>mix</Code>,
-      or set <Code>--card</Code>, <Code>--card-foreground</Code> and <Code>--destructive</Code> on an ancestor.
+      Put an icon first, such as one from <Code>icons.tsx</Code>, which{' '}
+      <Code>npx shadcn@latest add @remixcn/icons</Code> installs: it takes a column of its own and the alert's color.
+      Change the colors with a <Code>css()</Code> in <Code>mix</Code>, or set <Code>--card</Code>,{' '}
+      <Code>--card-foreground</Code> and <Code>--destructive</Code> on an ancestor.
     </P>
   ),
   // shadcn's alerts are 28rem wide (max-w-md), and its examples lead, in its order (#235).

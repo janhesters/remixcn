@@ -9,7 +9,7 @@ A Table with a text filter, sortable headers, a checkbox per row, the rows per p
 ## Usage
 
 ```tsx
-// remixcn add data-table installs it in your components directory.
+// npx shadcn@latest add @remixcn/data-table installs it in your components directory.
 import { clientEntry } from 'remix/component'
 import type { Handle } from 'remix/component'
 

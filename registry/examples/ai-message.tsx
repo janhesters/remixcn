@@ -565,7 +565,7 @@ const settingsQuestion = 'How do I add a settings dialog? It should open from th
 const settingsReply = `Install Dialog, then open it from the gear button in site-header.tsx.
 
 \`\`\`bash
-remixcn add dialog
+npx shadcn@latest add @remixcn/dialog
 \`\`\`
 
 Wrap the button in a <DialogTrigger> and put the settings form in <DialogContent>. Focus moves into the dialog when it opens, and Esc closes it.`

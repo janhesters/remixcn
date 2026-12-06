@@ -111,23 +111,6 @@ Ported from [shadcn/ui](https://github.com/shadcn-ui/ui).
     )
   })
 
-  it("writes each package manager's command as a fence of its own, without the tabs that pick one", () => {
-    let markdown = articleMarkdown(
-      `<div data-docs-page=""><h3>Command</h3><div data-docs-commands=""><div data-slot="code-block">
-        <div data-slot="code-block-header"><div role="tablist"><button role="tab">npm</button><button role="tab">bun</button></div><button>Copy</button></div>
-        <pre data-docs-command="" data-label="npm"><code>npx remixcn add button</code></pre>
-        <pre data-docs-command="" data-label="bun"><code>bunx remixcn add button</code></pre>
-      </div></div></div>`,
-      info,
-    )
-    assert.ok(
-      markdown.endsWith(
-        '### Command\n\n```bash\nnpx remixcn add button\n```\n\n```bash\nbunx remixcn add button\n```\n',
-      ),
-      markdown,
-    )
-  })
-
   it("quotes a guide's callout, lists its task cards as links with their descriptions, and keeps a question with its answer", () => {
     let markdown = articleMarkdown(
       `<div data-docs-page=""><h2 id="setup">Setup</h2>
@@ -211,12 +194,12 @@ describe('fenceInfo', () => {
     assert.equal(fenceInfo('Claude Code: .mcp.json'), 'json title="Claude Code: .mcp.json"')
     assert.equal(fenceInfo('app/assets.ts'), 'ts title="app/assets.ts"')
     assert.equal(fenceInfo('ButtonWithIcons'), 'tsx title="ButtonWithIcons"')
-    assert.equal(fenceInfo('remixcn --help'), 'text title="remixcn --help"')
+    assert.equal(fenceInfo('shadcn --help'), 'text title="shadcn --help"')
     assert.equal(fenceInfo('LICENSE'), 'text title="LICENSE"')
   })
 
   it('takes the language the page colors the block in over its title', () => {
-    assert.equal(fenceInfo('remixcn add button --yes --json', 'json'), 'json title="remixcn add button --yes --json"')
+    assert.equal(fenceInfo('shadcn search --json', 'json'), 'json title="shadcn search --json"')
     assert.equal(fenceInfo('Install', 'bash'), 'bash title="Install"')
     assert.equal(fenceInfo('Terminal', 'bash'), 'bash')
   })
@@ -246,13 +229,12 @@ describe('the Markdown files', () => {
       assert.ok(button.startsWith('---\ntitle: "Button"\n'))
       assert.ok(button.includes(`url: "${canonicalUrl('docs/components/button/')}"`))
       assert.ok(button.includes('\n# Button\n'))
-      // shadcn's command leads, after the setup it needs, and the release note comes before remixcn's commands.
+      // The setup it needs comes first, then shadcn's command by name, the registries entry it needs, and the URL form.
       let order = [
         `(${canonicalUrl('docs/installation/#shadcn')})`,
         '\n```bash\nnpx shadcn@latest add @remixcn/button\n```\n',
-        'Needs the npm release',
-        '\n```bash\nnpx remixcn add button\n```\n',
-        '\n```bash\nbunx remixcn add button\n```\n',
+        '`"registries": { "@remixcn": "https://remixcn.com/r/{name}.json" }`',
+        '\n```bash\nnpx shadcn@latest add https://remixcn.com/r/button.json\n```\n',
       ].map((text) => button.indexOf(text))
       assert.ok(
         order.every((at) => at > -1),
@@ -305,14 +287,15 @@ describe('the Markdown files', () => {
       let usage = (await fences('docs/components/button/')).find((fence) => fence.startsWith('tsx title="Usage"\n'))
       assert.ok(usage?.includes("from '../ui/button.tsx'") || usage?.includes('<Button'), 'the usage is a tsx fence')
       assert.ok(
-        (await fences('docs/cli/')).some((fence) =>
-          fence.startsWith('json title="remixcn add button --yes --json"\n{'),
-        ),
+        (await fences('docs/cli/')).some((fence) => fence.startsWith('json title="components.json"\n"registries": {')),
       )
+      assert.ok(!button.includes('remixcn add') && !button.includes('Needs the npm release'))
       assert.ok(
         (await fences('docs/mcp/')).some((fence) => fence.startsWith('toml title="Codex: ~/.codex/config.toml"\n')),
       )
-      assert.ok((await fences('docs/mcp/')).some((fence) => /^json title="stdin, MCP [\d-]+"\n\{"jsonrpc"/.test(fence)))
+      assert.ok(
+        (await fences('docs/mcp/')).some((fence) => fence.startsWith('json title="tools/call: find Dialog"\n{')),
+      )
       assert.ok(
         (await fences('blocks/sidebar/')).some((fence) =>
           fence.startsWith('bash\nnpx shadcn@latest add @remixcn/sidebar-'),

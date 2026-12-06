@@ -358,21 +358,21 @@ describe('the search', () => {
   })
 
   it("opens an installation method's result on its tab, also when its fragment is in the URL already and another tab shows", async (t) => {
-    let { page, problems } = await open(t, href('docs/installation/'))
-    let methods = page.getByRole('tablist', { name: 'Setup method' })
+    let { page, problems } = await open(t, href('docs/components/accordion/'))
+    let methods = page.getByRole('tablist', { name: 'Installation method' })
     let choose = async () => {
       await page.keyboard.press('Control+k')
       let search = await searchReady(page)
-      await page.keyboard.type('every component needs the theme stylesheet')
+      await page.keyboard.type('components/ui/accordion.tsx')
       let result = search.getByRole('option', { selected: true })
-      await waitForText(result, 'Installation')
+      await waitForText(result, 'Accordion')
       await waitForText(result, 'Manual')
       await page.keyboard.press('Enter')
       await search.waitFor({ state: 'hidden' })
     }
 
     await choose()
-    await page.waitForURL((url) => url.hash === '#manual')
+    await page.waitForURL((url) => url.hash === '#installation-manual')
     await methods.getByRole('tab', { name: 'Manual', selected: true }).waitFor()
     await waitForPanelInView(page, 'manual')
 
@@ -384,7 +384,7 @@ describe('the search', () => {
     await choose()
     await methods.getByRole('tab', { name: 'Manual', selected: true }).waitFor()
     await waitForPanelInView(page, 'manual')
-    assert.equal(new URL(page.url()).hash, '#manual')
+    assert.equal(new URL(page.url()).hash, '#installation-manual')
     assert.deepEqual(problems, [])
   })
 

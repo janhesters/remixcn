@@ -9,7 +9,7 @@ The model's thinking as one row: "Thinking" while it streams, then "Thought" wit
 ## Usage
 
 ```tsx
-// remixcn add reasoning installs it in your components directory.
+// npx shadcn@latest add @remixcn/reasoning installs it in your components directory.
 import { Reasoning, ReasoningContent, ReasoningTrigger } from './reasoning.tsx'
 import { Trace } from './ui/trace.tsx'
 

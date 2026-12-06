@@ -9,7 +9,7 @@ A summary row, such as "Researched in 3 steps", that opens into the steps an age
 ## Usage
 
 ```tsx
-// remixcn add chain-of-thought installs it in your components directory.
+// npx shadcn@latest add @remixcn/chain-of-thought installs it in your components directory.
 import { ChainOfThought, ChainOfThoughtContent, ChainOfThoughtHeader, ChainOfThoughtStep } from './chain-of-thought.tsx'
 import { Trace } from './ui/trace.tsx'
 

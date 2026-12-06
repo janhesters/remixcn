@@ -13,7 +13,7 @@ import { allCharts, chartCategories } from '../charts.ts'
 import type { SiteChart, SiteChartCategory } from '../charts.ts'
 import { Hero } from '../hero.tsx'
 import { defaultDirectories } from '../../../../packages/cli/src/init.ts'
-import { installCommand } from '../install.ts'
+import { shadcnAddCommand } from '../install.ts'
 import { aliasImports, copiedSource, entryOfImport, installedFiles } from '../reference.ts'
 import type { DocsPage } from '../page.ts'
 import { href } from '../site.ts'
@@ -41,7 +41,7 @@ const components = new Map<string, ChartComponent>(
 )
 
 /**
- * What `remixcn add` needs for the given chart files: every component and
+ * What the category's shadcn command adds for the given chart files: every component and
  * helper they import, such as `chart`, `card` and `icons`, without one another
  * of them installs already.
  */
@@ -54,7 +54,7 @@ export function chartInstalls(codes: string[]): string[] {
 
 /** The command a category's page shows, which adds what its charts import. */
 export function categoryCommand(category: SiteChartCategory): string {
-  return installCommand(chartInstalls(category.charts.map((chart) => chart.code)))
+  return shadcnAddCommand(chartInstalls(category.charts.map((chart) => chart.code)))
 }
 
 /** Where a chart's file goes under the app's components directory, such as `charts/chart-area-default.tsx`. */
@@ -62,8 +62,8 @@ export const chartPath = (chart: SiteChart) => `charts/${chart.name}.tsx`
 
 /**
  * Each chart's file as its View Code shows it and the reader copies it, by
- * its name: at its path once its category's command ran with `remixcn init`'s
- * defaults, with its imports relative to the files the command installs.
+ * its name: at its path under the default aliases once its category's command
+ * ran, with its imports relative to the files the command installs.
  */
 export const copiedCharts = new Map(
   chartCategories.flatMap((category) => {

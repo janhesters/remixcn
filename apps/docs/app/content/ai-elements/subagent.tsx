@@ -5,7 +5,7 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'subagent',
   keywords: ['agent', 'nested', 'tool calls', 'run', 'delegate', 'trace', 'ai'],
-  usage: `// remixcn add subagent installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/subagent installs it in your components directory.
 import { SubagentList } from '#remixcn/components/subagent.tsx'
 
 // Inside your client entry, rendered again as the run streams:

@@ -26,19 +26,15 @@ import * as assert from 'remix/assert'
 import { createAssetServer } from 'remix/assets'
 import { after, before, describe, it } from 'remix/test'
 
-import { agentPromptCommands } from '../apps/docs/app/agent-prompt.ts'
 import { chartCategories } from '../apps/docs/app/charts.ts'
 import { categoryCommand, chartPath, copiedCharts } from '../apps/docs/app/content/charts.tsx'
-import { discoveryCommands, overwriteCommands, quickStart } from '../apps/docs/app/content/cli.tsx'
 import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
 import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
 import { snippets as scrollFadeGuide } from '../apps/docs/app/content/scroll-fade.tsx'
 import { snippets as shimmerGuide } from '../apps/docs/app/content/shimmer.tsx'
 import { snippets as typesetGuide } from '../apps/docs/app/content/typeset.tsx'
-import { repository } from '../apps/docs/app/site.ts'
-import { skill, skillCommands } from '../apps/docs/app/skill.ts'
-import { componentsJson, packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
+import { packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
 import {
   appImports,
@@ -49,7 +45,6 @@ import {
   installCommands,
   installedFiles,
   remixcnCommand,
-  remixcnConfig,
   renderCommand,
   renderedButton,
   renderFile,
@@ -58,11 +53,9 @@ import {
   servedUrl,
   serveScript,
   shadcnConfig,
-  sourceExecutable,
   sourceFiles,
   typecheckCommand,
 } from '../apps/docs/app/registry-example.ts'
-import { cliCommands, cliUsage, exitCodeTable, mcpSessions, mcpTools, sessionLines } from '../apps/docs/app/tools.ts'
 import { defaultDirectories } from '../packages/cli/src/init.ts'
 import {
   defaultPreset,
@@ -86,32 +79,6 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const fixture = join(root, 'test/fixtures/registries/installable')
 const shadcn = join(root, 'node_modules/shadcn/dist/index.js')
 
-/** Sends a session's lines to an MCP server process and collects one answer per request, then closes its input. */
-function mcpSession(args: string[], cwd: string, messages: ReadonlyArray<{ id?: number }>) {
-  let expected = messages.filter((message) => message.id !== undefined).length
-  return new Promise<Array<{ id: number; result?: any; error?: any }>>((resolve, reject) => {
-    let child = spawn(process.execPath, args, { cwd, stdio: ['pipe', 'pipe', 'pipe'] })
-    let answers: Array<{ id: number; result?: any; error?: any }> = []
-    let buffer = ''
-    let timer = setTimeout(() => {
-      child.kill()
-      reject(new Error(`The MCP server answered ${answers.length} of ${expected} requests`))
-    }, 20_000)
-    child.stdout.setEncoding('utf8').on('data', (chunk: string) => {
-      buffer += chunk
-      let lines = buffer.split('\n')
-      buffer = lines.pop()!
-      answers.push(...lines.filter(Boolean).map((line) => JSON.parse(line)))
-      if (answers.length >= expected) child.stdin.end()
-    })
-    child.on('close', () => {
-      clearTimeout(timer)
-      resolve(answers)
-    })
-    child.stdin.write(`${sessionLines(messages)}\n`)
-  })
-}
-
 /** A port nothing listens on right now, for a server the test starts in another process. */
 function freePort(): Promise<number> {
   return new Promise((resolve, reject) => {
@@ -124,7 +91,12 @@ function freePort(): Promise<number> {
   })
 }
 
-/** The arguments a documented command passes after its program, such as `add @acme/button` after `npx remixcn`. */
+/**
+ * The arguments a documented command passes after its program, such as
+ * `add @remixcn/button` after `npx shadcn@latest`. The guides' shadcn add
+ * commands run here with the executable in shadcn's place: it installs the
+ * same items, and test/shadcn.test.e2e.ts runs shadcn's own CLI.
+ */
 function argumentsOf(command: string, program: string) {
   assert.ok(command.startsWith(`${program} `), command)
   return command.slice(program.length + 1).split(' ')
@@ -623,7 +595,7 @@ describe('the packed remixcn executable', () => {
         assert.equal(rendered.status, 0, rendered.stderr)
         for (let text of [
           'How do I add a settings dialog?',
-          'remixcn add dialog',
+          'npx shadcn@latest add @remixcn/dialog',
           'Release <strong>2.4</strong> adds three things:',
           'Restore to Button renamed',
           'Fix the failing build',
@@ -1360,259 +1332,9 @@ describe('the packed remixcn executable', () => {
       }
     },
   )
-  it(
-    'prints the help the CLI guide shows, and runs its commands, errors and MCP sessions with the workspace registry',
-    { timeout: 180_000 },
-    async () => {
-      assert.equal((await remixcn(['--help'])).stdout, cliUsage)
-      for (let { name, help } of cliCommands) assert.equal((await remixcn(['help', name])).stdout, help, name)
-
-      let out = join(scratch, 'cli-guide-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
-      assert.equal(build.status, 0, build.stderr)
-      let workspace = await serveRegistry(out, '/remixcn/r/')
-      try {
-        let app = createApp('cli-guide', {}, workspace.url)
-        let run = (command: string) =>
-          runNode([bin, ...command.replace(/^npx remixcn /, '').split(' '), '--cwd', app], app)
-
-        for (let command of [...quickStart, ...discoveryCommands]) {
-          let result = await run(command)
-          assert.equal(result.status, 0, `${command}\n${result.stdout}${result.stderr}`)
-        }
-        assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, { remix: '3.4.0' })
-        assert.match((await run('npx remixcn search --query dialog')).stdout, /alert-dialog/)
-
-        let [dryRun, overwrite, json] = overwriteCommands
-        let button = join(app, defaultDirectories.ui, 'button.tsx')
-        let original = readFileSync(button, 'utf8')
-        writeFileSync(button, `${original}// Mine\n`)
-
-        let conflict = await run(json!)
-        let codes = Object.fromEntries(exitCodeTable.map(([code, name]) => [name, code]))
-        assert.equal(conflict.status, codes.CONFLICT)
-        let error = JSON.parse(conflict.stdout).error
-        assert.deepEqual(Object.keys(error), ['code', 'exitCode', 'message', 'details'])
-        assert.equal(error.code, 'CONFLICT')
-        assert.deepEqual(error.details, [`${defaultDirectories.ui}/button.tsx`])
-
-        let preview = await run(dryRun!)
-        assert.equal(preview.status, 0, preview.stderr)
-        assert.match(preview.stdout, /Dry run: nothing was written\./)
-        assert.ok(readFileSync(button, 'utf8').endsWith('// Mine\n'))
-        assert.equal((await run(overwrite!)).status, 0)
-        assert.equal(readFileSync(button, 'utf8'), original)
-
-        let missing = await runNode([bin, 'add', 'button', '--cwd', join(scratch, 'no-app')], scratch)
-        assert.equal(missing.status, codes.PROJECT, missing.stderr)
-
-        // The registry guide's rules: a template may keep a query string, the index lists files without their contents.
-        let query = createApp('cli-guide-query', {
-          registries: {
-            '@remixcn': `${workspace.url}{name}.json`,
-            '@acme': `${workspace.url}{name}.json?version=1`,
-          },
-        })
-        let viewed = await runNode([bin, 'view', '@acme/kbd', '--cwd', query], query)
-        assert.equal(viewed.status, 0, viewed.stderr)
-        assert.equal(JSON.parse(viewed.stdout)[0].name, 'kbd')
-        let index = JSON.parse(readFileSync(join(out, 'registry.json'), 'utf8'))
-        let kbd = index.items.find((item: { name: string }) => item.name === 'kbd')
-        assert.deepEqual(Object.keys(kbd.files[0]).sort(), ['path', 'target', 'type'])
-
-        // The CLI guide's troubleshooting: a missing item and an oversized file exit with REGISTRY, not NETWORK.
-        let absent = await run('npx remixcn view no-such-item')
-        assert.equal(absent.status, codes.REGISTRY, absent.stderr)
-        assert.match(absent.stderr, /Nothing at .*no-such-item\.json \(404\)/)
-        writeFileSync(join(out, 'huge.json'), `{"name":"huge","padding":"${'x'.repeat(6 * 1024 * 1024)}"}`)
-        let huge = await run('npx remixcn view huge')
-        assert.equal(huge.status, codes.REGISTRY, huge.stderr)
-        assert.match(huge.stderr, /is larger than 5242880 bytes/)
-
-        for (let mode of ['modern', 'legacy'] as const) {
-          let answers = await mcpSession([bin, 'mcp'], app, mcpSessions[mode])
-          assert.ok(
-            answers.every((answer) => answer.error === undefined),
-            JSON.stringify(answers),
-          )
-          let tools = answers.find((answer) => answer.id === 2)!.result.tools as Array<{ name: string }>
-          assert.deepEqual(
-            tools.map((tool) => tool.name),
-            mcpTools.map((tool) => tool.name),
-            mode,
-          )
-        }
-      } finally {
-        await workspace.close()
-      }
-    },
-  )
 
   it(
-    "runs the home page's prompt for your agent in clean Remix 3 apps, with npx and from a clone: sets each up once, adds Button and serves the MCP tools",
-    { timeout: 240_000 },
-    async () => {
-      let out = join(scratch, 'agent-prompt-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
-      assert.equal(build.status, 0, build.stderr)
-      let workspace = await serveRegistry(out, '/remixcn/r/')
-      // The prompt runs remixcn with npx, or from a clone with the same arguments and --cwd, since it isn't on npm yet.
-      let fromClone = agentPromptCommands.fromSource.split(' ').slice(0, 2).join(' ')
-      assert.equal(fromClone, `node /path/to/remixcn/${sourceExecutable}`)
-      assert.equal(agentPromptCommands.clone, `git clone ${repository}.git`)
-      assert.deepEqual(argumentsOf(agentPromptCommands.fromSource, fromClone), [
-        ...argumentsOf(agentPromptCommands.init, 'npx remixcn'),
-        '--cwd',
-        '/path/to/app',
-      ])
-      try {
-        for (let [name, executable] of [
-          ['npx', bin],
-          ['clone', join(root, sourceExecutable)],
-        ] as const) {
-          let app = createApp(`agent-prompt-${name}`, {}, workspace.url)
-          let run = (command: string) =>
-            runNode([executable, ...argumentsOf(command, 'npx remixcn'), '--cwd', app], app)
-
-          // The fixture's components.json only points @remixcn at the local registry, as a mirror would: init sets the rest up.
-          let config = () => JSON.parse(readFileSync(join(app, 'components.json'), 'utf8'))
-          assert.equal(config().version, undefined)
-          for (let command of [
-            agentPromptCommands.init,
-            `${agentPromptCommands.add} --dry-run`,
-            agentPromptCommands.add,
-          ]) {
-            let result = await run(command)
-            assert.equal(result.status, 0, `${name}: ${command}\n${result.stdout}${result.stderr}`)
-          }
-          assert.equal(config().version, 1)
-          assert.equal(config().css, themePath)
-          assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, {
-            remix: '3.4.0',
-          })
-          assert.ok(existsSync(join(app, themePath)), themePath)
-
-          mkdirSync(join(app, 'app/actions'), { recursive: true })
-          writeFileSync(
-            join(app, 'app/actions/render.tsx'),
-            "import { renderToString } from 'remix/component/server'\n\nimport { Button } from '../ui/public/components/ui/button.tsx'\n\nprocess.stdout.write(await renderToString(<Button>Save</Button>))\n",
-          )
-          typecheck(app)
-          let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
-          assert.equal(rendered.status, 0, rendered.stderr)
-          assert.match(rendered.stdout, /<button[^>]*>Save<\/button>/)
-
-          let answers = await mcpSession(
-            [executable, ...argumentsOf(agentPromptCommands.mcp, 'npx -y remixcn')],
-            app,
-            mcpSessions.legacy,
-          )
-          let tools = answers.find((answer) => answer.id === 2)!.result.tools as Array<{ name: string }>
-          assert.deepEqual(
-            tools.map((tool) => tool.name),
-            mcpTools.map((tool) => tool.name),
-            name,
-          )
-        }
-      } finally {
-        await workspace.close()
-      }
-    },
-  )
-
-  it(
-    'finds the theme where the prompt for your agent links it, through a RemixCN components.json with its own directories',
-    { timeout: 120_000 },
-    async () => {
-      // A valid RemixCN components.json whose aliases and css name other directories than init's defaults.
-      let css = 'app/styles/public/lib/theme.css'
-      let app = createApp('agent-prompt-custom', {
-        $schema: componentsJson.$schema,
-        version: componentsJson.version,
-        rsc: false,
-        tsx: true,
-        css,
-        aliases: {
-          ui: '~/styles/public/components/ui',
-          lib: '~/styles/public/lib',
-          components: '~/styles/public/components',
-        },
-      })
-      let tsconfig = JSON.parse(readFileSync(join(app, 'tsconfig.json'), 'utf8'))
-      tsconfig.compilerOptions.paths = { '~/*': ['./app/*'] }
-      writeFileSync(join(app, 'tsconfig.json'), JSON.stringify(tsconfig, null, 2))
-
-      for (let command of [agentPromptCommands.init, agentPromptCommands.add]) {
-        let result = await runNode([bin, ...argumentsOf(command, 'npx remixcn'), '--cwd', app], app)
-        assert.equal(result.status, 0, `${command}\n${result.stdout}${result.stderr}`)
-      }
-
-      // The prompt links the path the css field names, which is where the theme landed, not the default.
-      let config = JSON.parse(readFileSync(join(app, 'components.json'), 'utf8'))
-      assert.equal(config.css, css)
-      assert.notEqual(config.css, themePath)
-      assert.ok(existsSync(join(app, css)), css)
-      assert.equal(existsSync(join(app, themePath)), false, 'nothing landed at the default path')
-      typecheck(app)
-    },
-  )
-
-  it(
-    'follows the RemixCN skill in a clean Remix 3 app: sets it up, finds, previews and installs Dialog, and builds a registry',
-    { timeout: 180_000 },
-    async () => {
-      assert.equal(skill.name, 'remixcn')
-      assert.match(skill.version, /^\d+\.\d+\.\d+$/)
-      let commands = cliCommands.map(({ name }) => name)
-      for (let command of skillCommands) {
-        assert.match(command, /^npx remixcn [a-z]+( |$)/, 'the skill may run only remixcn, as allowed-tools says')
-        assert.ok(commands.includes(command.split(' ')[2]!), `${command} names a remixcn command`)
-      }
-
-      let out = join(scratch, 'skill-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
-      assert.equal(build.status, 0, build.stderr)
-      let workspace = await serveRegistry(out, '/remixcn/r/')
-      try {
-        let app = createApp('skill', {}, workspace.url)
-        let author = join(scratch, 'skill-registry')
-        cpSync(fixture, author, { recursive: true })
-        let outputs: string[] = []
-        for (let command of skillCommands) {
-          let args = command.replace(/^npx remixcn /, '').split(' ')
-          // A registry author builds in their registry's folder; every other command runs in the app.
-          let result =
-            args[0] === 'build'
-              ? await runNode([bin, ...args], author)
-              : await runNode([bin, ...args, '--cwd', app], app)
-          assert.equal(result.status, 0, `${command}\n${result.stdout}${result.stderr}`)
-          outputs.push(result.stdout)
-        }
-
-        let ran = (command: string) => outputs[skillCommands.indexOf(command)]!
-        assert.match(ran('npx remixcn search --query dialog'), /\bdialog\b/)
-        assert.equal(JSON.parse(ran('npx remixcn view dialog'))[0].name, 'dialog')
-        assert.match(ran('npx remixcn add dialog --dry-run'), /Dry run: nothing was written\./)
-        assert.ok(existsSync(join(app, defaultDirectories.ui, 'dialog.tsx')))
-        assert.ok(existsSync(join(author, 'dist/r/button.json')))
-
-        mkdirSync(join(app, 'app/actions'), { recursive: true })
-        writeFileSync(
-          join(app, 'app/actions/render.tsx'),
-          "import { renderToString } from 'remix/component/server'\n\nimport { Dialog, DialogContent, DialogTitle, DialogTrigger } from '../ui/public/components/ui/dialog.tsx'\n\nprocess.stdout.write(\n  await renderToString(\n    <Dialog>\n      <DialogTrigger>Delete invoice</DialogTrigger>\n      <DialogContent>\n        <DialogTitle>Delete INV-2026-0001?</DialogTitle>\n      </DialogContent>\n    </Dialog>,\n  ),\n)\n",
-        )
-        typecheck(app)
-        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
-        assert.equal(rendered.status, 0, rendered.stderr)
-        assert.match(rendered.stdout, /<dialog\b[^>]*>[\s\S]*Delete INV-2026-0001\?/)
-      } finally {
-        await workspace.close()
-      }
-    },
-  )
-
-  it(
-    'follows the installation guide with the workspace registry: only remix at runtime, a missing theme, a server-only render, a changed file and another Remix',
+    'installs from the workspace registry with only remix at runtime, a missing theme, a server-only render, a changed file and another Remix',
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'guide-site/r')
@@ -1725,10 +1447,9 @@ describe('the packed remixcn executable', () => {
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
         let app = createApp('right-to-left', {}, workspace.url)
-        for (let command of [rtlGuide.install, rtlGuide.helpers].flatMap((snippet) => snippet.code.split('\n'))) {
-          let [npx, name, ...args] = command.split(' ')
-          assert.deepEqual([npx, name], ['npx', 'remixcn'], command)
-          await remixcn([...args, '--cwd', app])
+        await remixcn(['init', '--cwd', app])
+        for (let command of [rtlGuide.install, rtlGuide.helpers].map((snippet) => snippet.code)) {
+          await remixcn([...argumentsOf(command, 'npx shadcn@latest'), '--cwd', app])
         }
 
         // The guide's modules, in the files it names, with the reader's own toolbar beside them.
@@ -1913,11 +1634,8 @@ describe('the packed remixcn executable', () => {
         )
 
         // Its CLI commands write the same files, so they change none of them.
-        for (let command of formsGuide.install.code.split('\n')) {
-          let [npx, name, ...args] = command.split(' ')
-          assert.deepEqual([npx, name], ['npx', 'remixcn'], command)
-          await remixcn([...args, '--cwd', app])
-        }
+        await remixcn(['init', '--cwd', app])
+        await remixcn([...argumentsOf(formsGuide.install.code, 'npx shadcn@latest'), '--cwd', app])
         for (let file of manual)
           assert.equal(readFileSync(join(app, file.installsTo), 'utf8'), file.code, file.installsTo)
       } finally {
@@ -2028,9 +1746,7 @@ describe('the packed remixcn executable', () => {
         let app = createApp('utilities', {}, workspace.url)
         await remixcn(['init', '--cwd', app])
         for (let command of [shimmerGuide.install, scrollFadeGuide.install].map((snippet) => snippet.code)) {
-          let [npx, name, ...args] = command.split(' ')
-          assert.deepEqual([npx, name], ['npx', 'remixcn'], command)
-          await remixcn([...args, '--cwd', app])
+          await remixcn([...argumentsOf(command, 'npx shadcn@latest'), '--cwd', app])
         }
 
         let { install: _shimmerInstall, ...shimmerFiles } = shimmerGuide
@@ -2101,7 +1817,7 @@ describe('the packed remixcn executable', () => {
         for (let category of chartCategories) {
           let app = createApp(`charts-${category.name}`, {}, workspace.url)
           await remixcn(['init', '--cwd', app])
-          await remixcn([...argumentsOf(categoryCommand(category), 'npx remixcn'), '--cwd', app])
+          await remixcn([...argumentsOf(categoryCommand(category), 'npx shadcn@latest'), '--cwd', app])
           for (let chart of category.charts) {
             let file = join(app, defaultDirectories.components, chartPath(chart))
             mkdirSync(dirname(file), { recursive: true })
@@ -2269,8 +1985,8 @@ describe('the packed remixcn executable', () => {
           return app
         }
         let installed = (app: string, path: string) => readFileSync(join(app, path), 'utf8')
-        let renders = async (app: string, installer: 'remixcn' | 'shadcn') => {
-          writeFileSync(join(app, renderFile), renderScript(installer))
+        let renders = async (app: string) => {
+          writeFileSync(join(app, renderFile), renderScript)
           let checked = spawnSync(process.execPath, [tsc, ...typecheckArgs, '-p', app], { encoding: 'utf8' })
           assert.equal(checked.status, 0, checked.stdout + checked.stderr)
           let rendered = await runNode(renderArgs, app)
@@ -2279,33 +1995,6 @@ describe('the packed remixcn executable', () => {
         }
         let cx = installedFiles.find((file) => file.item === 'cx')!.path
         let buttonFile = installedFiles.find((file) => file.item === 'button')!.path
-
-        let withRemixcn = createApp('with-remixcn', remixcnConfig(origin))
-        let added = await walk(
-          [...argumentsOf(commands.remixcn.namespaced, remixcnCommand), '--cwd', withRemixcn],
-          folder,
-        )
-        assert.match(added.stdout, new RegExp(`✓ Created ${installedFiles.length} files:`))
-        for (let file of installedFiles) {
-          let content = source(file.source)
-          let expectedContent =
-            file.item === 'button' ? content.replace("'#remixcn/lib/cx.ts'", "'../../lib/cx.ts'") : content
-          assert.equal(installed(withRemixcn, file.path), expectedContent, file.path)
-        }
-        let again = await walk([...argumentsOf(commands.remixcn.url, remixcnCommand), '--cwd', withRemixcn], folder)
-        assert.match(again.stdout, new RegExp(`Nothing to change: ${installedFiles.length} files already up to date`))
-        await renders(withRemixcn, 'remixcn')
-
-        let missing = await runNode([fromSource, 'add', '@acme/buton', '--cwd', withRemixcn], folder)
-        assert.equal(missing.status, 5, missing.stderr)
-        assert.match(missing.stderr, new RegExp(`Nothing at ${servedUrl(origin)}buton\\.json \\(404\\)`))
-
-        writeFileSync(join(withRemixcn, cx), `${source('registry/lib/cx.ts')}// mine\n`)
-        let conflict = await runNode([fromSource, 'add', '@acme/button', '--cwd', withRemixcn], folder)
-        assert.equal(conflict.status, 7, conflict.stderr)
-        assert.match(installed(withRemixcn, cx), /\/\/ mine\n$/)
-        await walk(['add', '@acme/button', '--overwrite', '--cwd', withRemixcn], folder)
-        assert.equal(installed(withRemixcn, cx), source('registry/lib/cx.ts'))
 
         let withoutHeader = (content: string) => content.replace(/^(\/\/.*\n)+/, '')
         let shadcnAdd = async (command: string, app: string, ...options: string[]) => {
@@ -2330,7 +2019,7 @@ describe('the packed remixcn executable', () => {
           }
           assert.match(installed(app, buttonFile), /from '#remixcn\/lib\/cx\.ts'/)
           assert.equal(readFileSync(join(app, 'package.json'), 'utf8'), packageJson)
-          await renders(app, 'shadcn')
+          await renders(app)
         }
 
         let withShadcn = join(folder, 'shadcn-namespaced')
@@ -2341,6 +2030,13 @@ describe('the packed remixcn executable', () => {
         assert.equal(installed(withShadcn, cx), changed)
         await shadcnAdd(commands.shadcn.namespaced, withShadcn, '--overwrite')
         assert.equal(installed(withShadcn, cx), withoutHeader(source('registry/lib/cx.ts')))
+
+        let missing = await runNode([shadcn, 'add', '@acme/buton', '--yes'], withShadcn)
+        assert.equal(missing.status, 1, missing.stdout + missing.stderr)
+        assert.match(
+          missing.stdout + missing.stderr,
+          new RegExp(`The item at ${servedUrl(origin)}buton\\.json was not found`),
+        )
       } finally {
         server.kill()
       }

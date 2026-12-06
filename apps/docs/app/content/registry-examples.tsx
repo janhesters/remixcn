@@ -11,7 +11,6 @@ import {
   installCommands,
   installedFiles,
   remixcnCommand,
-  remixcnConfig,
   renderCommand,
   renderedButton,
   renderFile,
@@ -31,7 +30,6 @@ const sections = {
   files: { id: 'source-files', title: 'Write the source files' },
   build: { id: 'build', title: 'Build the payloads' },
   serve: { id: 'serve', title: 'Serve the folder' },
-  remixcn: { id: 'install-with-remixcn', title: 'Install with remixcn' },
   shadcn: { id: 'install-with-shadcn', title: "Install with shadcn's CLI" },
   installed: { id: 'installed-files', title: 'The installed files' },
   render: { id: 'type-check-and-render', title: 'Type-check and render' },
@@ -46,13 +44,13 @@ export const page: DocsPage = {
   title: 'Registry examples',
   navTitle: 'Examples',
   summary:
-    'Build a small registry with remixcn build: a Button that imports a helper, served from a local folder and installed into a Remix 3 app with remixcn or shadcn.',
+    "Build a small registry with RemixCN's registry build: a Button that imports a helper, served from a local folder and installed into a Remix 3 app with shadcn's CLI.",
   seo: { title: 'Build a shadcn registry for Remix 3' },
   keywords: [
     'registry',
     'example',
     'walkthrough',
-    'remixcn build',
+    'registry build',
     'registry.json',
     'catalog.json',
     'payload',
@@ -85,9 +83,9 @@ export const page: DocsPage = {
           </li>
         </List>
         <P>
-          You build it with <Code>remixcn build</Code>, serve it on your machine, and install Button into a Remix 3 app
-          with <Code>remixcn add</Code> or with shadcn's CLI. Each install brings all four items. The app then
-          type-checks and renders the button with its helper.
+          You build it with the registry build of RemixCN's repository, serve it on your machine, and install Button
+          into a Remix 3 app with shadcn's CLI. The install brings all four items. The app then type-checks and renders
+          the button with its helper.
         </P>
         <P>
           RemixCN's tests follow these steps with the same files and commands, in a clean folder and a fresh Remix app:
@@ -107,7 +105,7 @@ export const page: DocsPage = {
         <Snippet title="registry.json" code={source('registry.json')} label="the example registry.json" />
         <H3 id="catalog-json">registry/catalog.json</H3>
         <P>
-          <Code>remixcn build</Code> also reads this catalog. It gives each component or helper its title, its kind, the
+          The registry build also reads this catalog. It gives each component or helper its title, its kind, the
           upstream file it adapts, and its file. The build copies <Code>source</Code> into the item's <Code>meta</Code>.
           The <Code>licenses</Code> item ships no registry file, so it needs no entry.
         </P>
@@ -135,11 +133,11 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.build}>
         <P>
-          remixcn isn't on npm yet, so run it from a clone of its repository. It uses only Node's built-ins, so the
-          clone needs no install, and Node {checkedWith.node} or later runs its TypeScript as it is. Clone it beside
-          your registry, and keep its path in <Code>REMIXCN</Code>:
+          The registry build is a tool of RemixCN's repository, so run it from a clone. It uses only Node's built-ins,
+          so the clone needs no install, and Node {checkedWith.node} or later runs its TypeScript as it is. Clone it
+          beside your registry, and keep its path in <Code>REMIXCN</Code>:
         </P>
-        <Snippet title="Terminal" code={cliSetup} label="get remixcn" />
+        <Snippet title="Terminal" code={cliSetup} label="get the registry build" />
         <P>
           Every <Code>{remixcnCommand}</Code> command below runs that executable. Then run the build in the registry's
           folder. <Code>--url</Code> names where you serve the output, so each dependency can name its payload by URL:
@@ -167,42 +165,16 @@ export const page: DocsPage = {
         </P>
         <Snippet title="serve.mjs" code={serveScript} label="the serve script" />
         <Snippet title="Terminal" code={serveCommand} label="the serve command" />
-        <P>
-          <Code>remixcn</Code> loads plain <Code>http://</Code> only from <Code>localhost</Code>, <Code>127.0.0.1</Code>{' '}
-          and <Code>[::1]</Code>, so a registry on another host needs HTTPS. shadcn's CLI loads this local URL too.
-        </P>
-      </Section>
-      <Section {...sections.remixcn}>
-        <P>
-          Set up a Remix 3 app for <Code>remixcn</Code> by hand, with the <Code>components.json</Code> and aliases the{' '}
-          <A to="docs/installation/#components-json">Installation guide</A> shows. Skip <Code>remixcn init</Code> here:
-          it installs RemixCN's theme where this registry's theme lands too, and the next install would stop on that
-          conflict. Map the <Code>#remixcn/</Code> aliases in <Code>package.json</Code>:
-        </P>
-        <Snippet title="package.json" code={json({ imports: appImports })} label="the import aliases" />
-        <P>
-          Then add your registry to <Code>components.json</Code> under a namespace of your choice, here{' '}
-          <Code>{exampleNamespace}</Code>:
-        </P>
-        <Snippet title="components.json" code={json(remixcnConfig())} label="components.json for remixcn" />
-        <P>Install Button by its name in the namespace, or by its payload's URL. Both install the same files:</P>
-        <Snippet
-          title="Terminal"
-          code={`${commands.remixcn.namespaced}\n${commands.remixcn.url}`}
-          label="the remixcn add commands"
-        />
-        <P>
-          The first command creates five files. The second finds them up to date and changes nothing.{' '}
-          <Code>remixcn add</Code> rewrites the <Code>#remixcn/lib/cx.ts</Code> import to a relative path and keeps each
-          file's license header.
-        </P>
+        <P>Leave it running, and install from another terminal. A registry on another host needs HTTPS.</P>
       </Section>
       <Section {...sections.shadcn}>
         <P>
-          Or use an app set up for shadcn's CLI, as the <A to="docs/installation/#shadcn">Installation guide</A> shows:
-          the same <Code>package.json</Code> aliases, <Code>{`"${rewriteOption}"`}</Code> deleted from{' '}
-          <Code>tsconfig.json</Code>, and shadcn's <Code>components.json</Code> with your namespace:
+          Set up a Remix 3 app for shadcn's CLI, as the <A to="docs/installation/#shadcn">Installation guide</A> shows:
+          the <Code>#remixcn/</Code> aliases in <Code>package.json</Code>, <Code>{`"${rewriteOption}"`}</Code> deleted
+          from <Code>tsconfig.json</Code>, and shadcn's <Code>components.json</Code>. Add your registry to its{' '}
+          <Code>registries</Code> under a namespace of your choice, here <Code>{exampleNamespace}</Code>:
         </P>
+        <Snippet title="package.json" code={json({ imports: appImports })} label="the import aliases" />
         <Snippet title="components.json" code={json(shadcnConfig())} label="components.json for shadcn" />
         <Snippet
           title="Terminal"
@@ -210,14 +182,14 @@ export const page: DocsPage = {
           label="the shadcn add commands"
         />
         <P>
-          The URL form needs no <Code>{exampleNamespace}</Code> entry: shadcn's CLI follows the dependency URLs in the
-          payload. It keeps the <Code>#remixcn/lib/cx.ts</Code> import, which the aliases resolve, and drops the
-          comments at the top of each TypeScript file, its license header among them. Your <Code>package.json</Code>{' '}
-          stays as it was.
+          Install Button by its name in the namespace, or by its payload's URL. Both install the same files. The URL
+          form needs no <Code>{exampleNamespace}</Code> entry: shadcn's CLI follows the dependency URLs in the payload.
+          It keeps the <Code>#remixcn/lib/cx.ts</Code> import, which the aliases resolve, and drops the comments at the
+          top of each TypeScript file, its license header among them. Your <Code>package.json</Code> stays as it was.
         </P>
       </Section>
       <Section {...sections.installed}>
-        <P>Both installers put the same files in the same places:</P>
+        <P>shadcn's CLI puts each file at its alias's path:</P>
         <ReferenceTable
           label="The installed files"
           columns={['Item', 'Source', 'Installed at']}
@@ -229,27 +201,19 @@ export const page: DocsPage = {
         />
         <List>
           <li>
-            The theme and the license texts are <Code>registry:file</Code>, so both copy them byte for byte.
+            The theme and the license texts are <Code>registry:file</Code>, so it copies them byte for byte.
           </li>
           <li>
-            With <Code>remixcn add</Code>, <Code>button.tsx</Code> imports <Code>'../../lib/cx.ts'</Code>, and every
-            file keeps its header.
-          </li>
-          <li>
-            With shadcn's CLI, <Code>button.tsx</Code> imports <Code>'#remixcn/lib/cx.ts'</Code>, and the TypeScript
-            files start at their first line of code, without the license header.
+            <Code>button.tsx</Code> imports <Code>'#remixcn/lib/cx.ts'</Code>, and the TypeScript files start at their
+            first line of code, without the license header.
           </li>
         </List>
       </Section>
       <Section {...sections.render}>
         <P>Type-check the app:</P>
         <Snippet title="Terminal" code={typecheckCommand} label="the type-check command" />
-        <P>
-          Then render the button on the server. After <Code>remixcn add</Code>, import it by its relative path:
-        </P>
-        <Snippet title={renderFile} code={renderScript('remixcn')} label="the render script for remixcn" />
-        <P>After shadcn's CLI, import it through the alias:</P>
-        <Snippet title={renderFile} code={renderScript('shadcn')} label="the render script for shadcn" />
+        <P>Then render the button on the server. Import it through the alias:</P>
+        <Snippet title={renderFile} code={renderScript} label="the render script" />
         <Snippet title="Terminal" code={renderCommand} label="the render command" />
         <P>
           It prints the style tag of the button's <Code>css()</Code>, then the button, whose classes <Code>cx</Code>{' '}

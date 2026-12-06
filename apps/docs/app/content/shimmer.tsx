@@ -2,7 +2,7 @@
 // in registry/lib/styles.ts: what it takes, the custom properties it reads,
 // and how it steps aside for reduced motion, forced colors and right-to-left
 // text.
-import { installCommand } from '../install.ts'
+import { shadcnAddCommand } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { A, Code, List, P, ReferenceTable, Section, Snippet } from '../ui.tsx'
 import type { GuideSnippet } from './rtl.tsx'
@@ -25,7 +25,7 @@ const sections = {
  * writes these modules, and typechecks and renders them.
  */
 export const snippets = {
-  install: { file: 'Terminal', code: installCommand(['styles']) },
+  install: { file: 'Terminal', code: shadcnAddCommand(['styles']) },
   usage: {
     file: 'app/actions/reply-status.tsx',
     code: `import { css } from 'remix/component'

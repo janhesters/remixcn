@@ -496,47 +496,9 @@ describe('the Pages artifact', () => {
   )
 
   it(
-    "follows the MCP guide in two clean apps: finds Dialog, gets its add command and runs it, with remixcn's server and with shadcn's",
+    "follows the MCP guide in a clean app: lists, finds and views Dialog with shadcn's server, gets its add command and runs it",
     { timeout: 240_000 },
     async () => {
-      let packing = join(scratch, 'mcp-cli')
-      mkdirSync(packing)
-      let { bin } = packCli(packing)
-
-      // RemixCN's server, in an app remixcn init set up with the registry URL components.json names.
-      let app = createConsumerApp(join(scratch, 'mcp-remixcn'), `${origin}r/`)
-      let init = await runCli([bin, 'init', '--cwd', app], app)
-      assert.equal(init.status, 0, init.stdout + init.stderr)
-      let client = new Client(
-        { name: 'remixcn-guide-test', version: '1.0.0' },
-        { versionNegotiation: { mode: 'auto' } },
-      )
-      await client.connect(
-        new StdioClientTransport({ command: process.execPath, args: [bin, 'mcp'], cwd: app, stderr: 'pipe' }),
-      )
-      let command = ''
-      try {
-        let call = async ({ name, arguments: args }: { name: string; arguments: Record<string, unknown> }) => {
-          let result = await client.callTool({ name, arguments: args })
-          assert.equal(result.isError, false, JSON.stringify(result))
-          return (result.content as Array<{ text: string }>)[0]!.text
-        }
-        assert.match(await call(mcpWalkthrough.search), /- dialog \(registry:ui\) - A native dialog/)
-        assert.match(await call(mcpWalkthrough.view), /export function Dialog\(/)
-        command = await call(mcpWalkthrough.add)
-      } finally {
-        await client.close()
-      }
-      assert.equal(command, mcpWalkthrough.commands.remixcn)
-      let added = await runCli([bin, ...command.replace(/^npx remixcn /, '').split(' '), '--cwd', app], app)
-      assert.equal(added.status, 0, added.stdout + added.stderr)
-      writeFileSync(join(app, 'app/render.tsx'), dialogRender('./ui/public/components/ui/dialog.tsx'))
-      let typecheck = typecheckApp(app)
-      assert.equal(typecheck.status, 0, typecheck.stdout + typecheck.stderr)
-      let rendered = await runCli(['--import', 'remix/node-tsx', 'app/render.tsx'], app)
-      assert.equal(rendered.status, 0, rendered.stderr)
-      assert.match(rendered.stdout, /<dialog\b[^>]*>[\s\S]*Delete INV-2026-0001\?/)
-
       // shadcn's server and CLI, in an app with the Installation guide's shadcn settings, naming the preview as @remixcn.
       let other = createConsumerApp(join(scratch, 'mcp-shadcn'), `${origin}r/`)
       let { registries: _registries, ...settings } = shadcnComponentsJson
@@ -555,13 +517,17 @@ describe('the Pages artifact', () => {
       let shadcnCommand = ''
       try {
         await mcp.initialize()
+        assert.match(await mcp.callTool(mcpWalkthrough.list.name, mcpWalkthrough.list.arguments), /@remixcn\//)
         assert.match(await mcp.callTool(mcpWalkthrough.search.name, mcpWalkthrough.search.arguments), /dialog/)
+        let view = await mcp.callTool(mcpWalkthrough.view.name, mcpWalkthrough.view.arguments)
+        assert.match(view, /## dialog\n/)
+        assert.match(view, /\*\*Type:\*\* registry:ui\n\*\*Files:\*\* 1 file/)
         shadcnCommand = await mcp.callTool(mcpWalkthrough.add.name, mcpWalkthrough.add.arguments)
       } finally {
         mcp.close()
       }
-      assert.ok(shadcnCommand.includes(mcpWalkthrough.commands.shadcn), shadcnCommand)
-      let args = mcpWalkthrough.commands.shadcn.replace(/^npx shadcn@latest /, '').split(' ')
+      assert.ok(shadcnCommand.includes(mcpWalkthrough.command), shadcnCommand)
+      let args = mcpWalkthrough.command.replace(/^npx shadcn@latest /, '').split(' ')
       let installed = await runCli([shadcn, ...args, '--yes'], other)
       assert.equal(installed.status, 0, installed.stdout + installed.stderr)
       writeFileSync(join(other, 'app/render.tsx'), dialogRender('#remixcn/ui/dialog.tsx'))

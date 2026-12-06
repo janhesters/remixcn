@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'plan',
   keywords: ['steps', 'todo', 'progress', 'approval', 'agent', 'trace', 'ai'],
-  usage: `// remixcn add plan installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/plan installs it in your components directory.
 import {
   Plan,
   PlanContent,

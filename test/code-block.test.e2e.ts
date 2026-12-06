@@ -228,7 +228,7 @@ describe('Code Block examples', () => {
     await page.keyboard.press(' ')
     await form.getByRole('status').getByText('Copied').waitFor()
     assert.equal(new URL(page.url()).pathname, '/')
-    assert.deepEqual(await clipboardWrites(page), Array(3).fill('npx remixcn add code-block'))
+    assert.deepEqual(await clipboardWrites(page), Array(3).fill('npx shadcn@latest add @remixcn/code-block'))
 
     await form.getByRole('button', { name: 'Send steps' }).click()
     assert.deepEqual(await received(page), {

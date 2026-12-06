@@ -11,7 +11,7 @@ An AI Elements pattern: asks the person to approve or deny a tool call before it
 Render it inside your client entry, where it can call you back:
 
 ```tsx
-// remixcn add confirmation installs it in your components directory.
+// npx shadcn@latest add @remixcn/confirmation installs it in your components directory.
 import { Confirmation } from './confirmation.tsx'
 
 <Confirmation

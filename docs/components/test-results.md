@@ -9,7 +9,7 @@ A test run an agent starts, as a Trace row. The line counts what passed and fail
 ## Usage
 
 ```tsx
-// remixcn add test-results installs it in your components directory.
+// npx shadcn@latest add @remixcn/test-results installs it in your components directory.
 import { Trace } from './ui/trace.tsx'
 import { TestResults } from './test-results.tsx'
 import type { TestSuiteResult } from './test-results.tsx'

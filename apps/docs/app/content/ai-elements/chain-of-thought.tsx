@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'chain-of-thought',
   keywords: ['agent', 'steps', 'research', 'search results', 'thinking', 'trace', 'ai'],
-  usage: `// remixcn add chain-of-thought installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/chain-of-thought installs it in your components directory.
 import {
   ChainOfThought,
   ChainOfThoughtContent,

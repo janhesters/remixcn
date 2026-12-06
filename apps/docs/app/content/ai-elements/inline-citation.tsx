@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'inline-citation',
   keywords: ['citation', 'source', 'footnote', 'hover card', 'quote', 'reference', 'ai'],
-  usage: `// remixcn add inline-citation installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/inline-citation installs it in your components directory.
 import { Citation } from '#remixcn/components/inline-citation.tsx'
 
 // Inside your client entry:
