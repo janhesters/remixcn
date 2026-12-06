@@ -541,7 +541,7 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
         if (press === controller) press = null
       }
       let options = { capture: true, signal: controller.signal }
-      let ours = (event: PointerEvent) => event.pointerId === down.pointerId
+      let ours = (event: PointerEvent) => samePointer(event, down)
       let held = down.button === 2 ? 2 : 1
       document.addEventListener(
         'pointerup',
@@ -646,6 +646,11 @@ function openingKey(api: MenuApi, event: KeyboardEvent): 'first' | 'last' | unde
   return undefined
 }
 
+/** Whether two pointer events come from one pointer: the same ID and type, since engines number each type apart. */
+function samePointer(a: PointerEvent, b: PointerEvent) {
+  return a.pointerId === b.pointerId && a.pointerType === b.pointerType
+}
+
 /** Whether a trigger is disabled now, natively, such as by a disabled fieldset around it, or with aria-disabled. */
 function isTriggerDisabled(trigger: Element) {
   return trigger.matches(':disabled') || trigger.getAttribute('aria-disabled') === 'true'
@@ -657,22 +662,56 @@ const triggerMixin = createMixin<HTMLElement>((handle, type) => {
 
   // Whether the pointer opened the menu by moving onto the trigger, as in a menubar with another menu open.
   let openedByHover = false
-  // Whether a mouse press already opened or closed the menu, so the click that ends it doesn't again.
-  let pressed = false
+  // The mouse press that already opened or closed the menu, until the click that ends it, so that click doesn't again.
+  let pressed: AbortController | null = null
+  // That press while its button is still down. Another pointer's press or click meanwhile leaves the trigger to it.
+  let holding: PointerEvent | null = null
+
+  function endPressed(which = pressed) {
+    if (!which || which !== pressed) return
+    which.abort()
+    pressed = null
+    holding = null
+  }
+
+  /** Follows only the press that began on this trigger, until its click, its cancel or the trigger leaves. */
+  function followPress(down: PointerEvent, trigger: HTMLElement) {
+    let controller = new AbortController()
+    pressed = controller
+    holding = down
+    let document = trigger.ownerDocument
+    let options = { capture: true, signal: controller.signal }
+    let ours = (event: PointerEvent) => samePointer(event, down)
+    // The click that ends this press comes in the same task as its release.
+    document.addEventListener(
+      'pointerup',
+      (up) => {
+        if (!ours(up)) return
+        holding = null
+        document.defaultView?.setTimeout(() => endPressed(controller))
+      },
+      options,
+    )
+    document.addEventListener('pointercancel', (event) => ours(event) && endPressed(controller), options)
+    // A release outside the window never arrives here, and sends no click; the next move without the button ends it.
+    document.addEventListener(
+      'pointermove',
+      (event) => ours(event) && (event.buttons & 1) === 0 && endPressed(controller),
+      options,
+    )
+  }
+
+  handle.addEventListener('remove', () => endPressed())
 
   /** Opens the menu on a mouse press, before the release, so the press can go on to an item. */
   function onPointerDown(api: MenuApi, event: PointerEvent) {
-    pressed = false
+    // A touch or another pointer that comes down while a press is held, and ends or cancels, changes nothing.
+    if (holding && !samePointer(event, holding)) return
+    endPressed()
     let trigger = event.currentTarget as HTMLElement
     if (event.pointerType === 'touch' || event.button !== 0 || event.defaultPrevented || !api.running) return
     if (api.disabled || isTriggerDisabled(trigger)) return
-    pressed = true
-    let document = trigger.ownerDocument
-    // The click that ends this press comes in the same task as its release.
-    document.addEventListener('pointerup', () => document.defaultView?.setTimeout(() => (pressed = false)), {
-      capture: true,
-      once: true,
-    })
+    followPress(event, trigger)
     // Unlike Select's, the press stays the browser's: its mousedown focuses the trigger as a mouse does, so the
     // items the press passes draw no keyboard ring.
     // A menu that opened as the pointer moved onto its trigger stays open, and the press goes on into it.
@@ -709,7 +748,8 @@ const triggerMixin = createMixin<HTMLElement>((handle, type) => {
           on('click', (event) => {
             // Enter and Space click without a pointer, and never end a press.
             if (pressed && event.detail !== 0) {
-              pressed = false
+              // While the press is held, its own click is still to come: this one is another pointer's, such as a tap.
+              if (!holding) endPressed()
               return
             }
             if (event.defaultPrevented || blocked(event)) return

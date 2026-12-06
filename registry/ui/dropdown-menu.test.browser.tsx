@@ -1192,6 +1192,13 @@ function mouse(type: string, element: Element, init: PointerEventInit = {}) {
   return event
 }
 
+/** Every open change the menu's content is told about from now on, as `open:reason`. */
+function recordChanges(content: HTMLElement) {
+  let changes: string[] = []
+  content.addEventListener(dropdownMenuOpenChangeType, (event) => changes.push(`${event.open}:${event.reason}`))
+  return changes
+}
+
 describe('Dropdown Menu on a mouse press', () => {
   it('opens before the press ends, and runs the item the press ends on once', async (t) => {
     let log: string[] = []
@@ -1303,6 +1310,130 @@ describe('Dropdown Menu on a mouse press', () => {
     await settle()
     assert.deepEqual(log, ['Edit'])
     assert.equal(isOpen(content), false)
+  })
+
+  it('lets only its own press keep the click that ends it from toggling the menu again', async (t) => {
+    let { container } = mount(t, <Actions log={[]} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let changes = recordChanges(content)
+    let click = () =>
+      trigger.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, ...center(trigger) }))
+
+    // A pen opens the menu while the mouse lets go elsewhere; the pen's own quick click keeps it open.
+    mouse('pointerdown', trigger, { pointerId: 2, pointerType: 'pen' })
+    mouse('pointerup', document.body, { pointerId: 1, clientX: 700, clientY: 500 })
+    await settle()
+    mouse('pointerup', trigger, { pointerId: 2, pointerType: 'pen' })
+    click()
+    await settle()
+    assert.equal(isOpen(content), true, "another pointer's release ends no press of the trigger")
+    assert.deepEqual(changes, ['true:trigger-press'])
+    key('Escape')
+    await settle()
+
+    // A touch that starts and cancels on the trigger while the mouse is held ends nothing either.
+    changes.length = 0
+    mouse('pointerdown', trigger)
+    await settle()
+    mouse('pointerdown', trigger, { pointerId: 7, pointerType: 'touch', isPrimary: true })
+    mouse('pointercancel', trigger, { pointerId: 7, pointerType: 'touch', isPrimary: true })
+    await settle()
+    mouse('pointerup', trigger)
+    click()
+    await settle()
+    assert.equal(isOpen(content), true, "the mouse's own click keeps the menu its press opened")
+    assert.deepEqual(changes, ['true:trigger-press'])
+    key('Escape')
+    await settle()
+
+    // Taps that end with their clicks while the mouse is held change nothing either, also with the mouse's ID, as
+    // Firefox numbers them.
+    changes.length = 0
+    mouse('pointerdown', trigger, { pointerId: 0 })
+    await settle()
+    for (let tap of [1, 2]) {
+      mouse('pointerdown', trigger, { pointerId: 0, pointerType: 'touch' })
+      mouse('pointerup', trigger, { pointerId: 0, pointerType: 'touch' })
+      click()
+      await settle()
+      assert.equal(isOpen(content), true, `tap ${tap} leaves the menu to the held mouse`)
+    }
+    mouse('pointerup', trigger, { pointerId: 0 })
+    click()
+    await settle()
+    assert.equal(isOpen(content), true, "the mouse's own click keeps it open")
+    assert.deepEqual(changes, ['true:trigger-press'])
+    click()
+    await settle()
+    assert.equal(isOpen(content), false, 'and the next click closes it once')
+    assert.deepEqual(changes, ['true:trigger-press', 'false:trigger-press'])
+
+    // A canceled press sends no click, so the next click is a press of its own.
+    changes.length = 0
+    mouse('pointerdown', trigger)
+    await settle()
+    mouse('pointercancel', trigger)
+    click()
+    await settle()
+    assert.equal(isOpen(content), false, 'the click after a canceled press closes the menu')
+    assert.deepEqual(changes, ['true:trigger-press', 'false:trigger-press'])
+    click()
+    await settle()
+    assert.equal(isOpen(content), true, 'and the next opens it once')
+
+    trigger.focus()
+    key('Escape')
+    await settle()
+    changes.length = 0
+    mouse('pointerdown', trigger)
+    await settle()
+    mouse('pointercancel', trigger)
+    key('Escape')
+    await settle()
+    trigger.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 }))
+    await settle()
+    assert.equal(isOpen(content), true, 'Enter or Space opens it after a canceled press')
+    assert.deepEqual(changes, ['true:trigger-press', 'false:escape-key', 'true:trigger-press'])
+  })
+
+  it('lets a later press and the keys open and close a menu once after a pressed trigger left', async (t) => {
+    let controls = { show: (_shown: boolean) => {} }
+    function Removable(handle: Handle) {
+      let shown = true
+      controls.show = (next) => {
+        shown = next
+        void handle.update()
+      }
+      return () => (shown ? <Actions log={[]} /> : null)
+    }
+    let { container } = mount(t, <Removable />)
+    await settle()
+
+    mouse('pointerdown', parts(container).trigger)
+    await settle()
+    controls.show(false)
+    await settle()
+    assert.equal(container.querySelector('[data-slot="dropdown-menu-trigger"]'), null)
+    mouse('pointerup', document.body)
+    controls.show(true)
+    await settle()
+
+    let { trigger, content } = parts(container)
+    let changes = recordChanges(content)
+    press(trigger)
+    await settle()
+    assert.equal(isOpen(content), true, 'a press on the new trigger opens its menu')
+    press(trigger)
+    await settle()
+    assert.equal(isOpen(content), false, 'and the next closes it')
+    trigger.focus()
+    key('ArrowDown', trigger)
+    await settle()
+    assert.equal(isOpen(content), true, 'the keys open it')
+    key('Escape')
+    await settle()
+    assert.deepEqual(changes, ['true:trigger-press', 'false:trigger-press', 'true:list-navigation', 'false:escape-key'])
   })
 
   it('leaves a touch to the tap, which opens the menu on its click', async (t) => {
