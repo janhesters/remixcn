@@ -1,6 +1,19 @@
 import * as examples from '../../../../../registry/examples/field-example.tsx'
 import { componentPage } from '../../component-page.tsx'
-import { Code, List, P } from '../../ui.tsx'
+import { Code, List, P, Snippet } from '../../ui.tsx'
+
+const namedRadioGroup = `<FieldSet>
+  <FieldLegend id="plan-legend" variant="label">
+    Subscription Plan
+  </FieldLegend>
+  <FieldDescription id="plan-description">Yearly and lifetime plans offer significant savings.</FieldDescription>
+  <RadioGroup name="plan" defaultValue="monthly" aria-labelledby="plan-legend" aria-describedby="plan-description">
+    <Field orientation="horizontal">
+      <RadioGroupItem value="monthly" id="plan-monthly" />
+      <FieldLabel for="plan-monthly">Monthly</FieldLabel>
+    </Field>
+  </RadioGroup>
+</FieldSet>`
 
 export const page = componentPage({
   name: 'field',
@@ -60,17 +73,30 @@ let invalid = fieldErrorMessages(errors.email).length > 0
   },
   keyboard: [['Tab', 'Follows the document order, skips disabled fields and stops on read-only ones.']],
   accessibility: () => (
-    <List>
-      <li>
-        <Code>aria-invalid</Code> is always <Code>"true"</Code> or <Code>"false"</Code>, and an error alert renders only
-        with a message, never empty.
-      </li>
-      <li>A click on a label or anywhere on a choice card focuses or toggles its control.</li>
-      <li>
-        Group radios in a <Code>FieldSet</Code> with a <Code>FieldLegend</Code>, so the legend names the group.
-      </li>
-      <li>Labels, descriptions and errors are 4.5:1 or more in both themes, and errors carry an icon besides color.</li>
-    </List>
+    <>
+      <List>
+        <li>
+          <Code>aria-invalid</Code> is always <Code>"true"</Code> or <Code>"false"</Code>, and an error alert renders
+          only with a message, never empty.
+        </li>
+        <li>A click on a label or anywhere on a choice card focuses or toggles its control.</li>
+        <li>
+          Group radios in a <Code>FieldSet</Code> with a <Code>FieldLegend</Code>. The legend names the fieldset, but
+          not the radio group inside it, so give the legend an <Code>id</Code> and point the <Code>RadioGroup</Code>'s{' '}
+          <Code>aria-labelledby</Code> at it. The group then takes its name from the visible legend, as the snippet
+          below shows.
+        </li>
+        <li>
+          Labels, descriptions and errors are 4.5:1 or more in both themes, and errors carry an icon besides color.
+        </li>
+      </List>
+      <Snippet
+        title="Subscription Plan"
+        code={namedRadioGroup}
+        label="a radio group named by its legend"
+        language="tsx"
+      />
+    </>
   ),
   forms: () => (
     <P>

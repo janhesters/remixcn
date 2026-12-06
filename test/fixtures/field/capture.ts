@@ -3,9 +3,10 @@
 // narrow page in both themes in three parts, and the important non-default
 // states: the browser's validation messages in the invoice form, a save the
 // server refused, recipient rows that changed, keyboard focus on an invalid
-// field in forced colors, a theme panel with text at 200%, right-to-left
-// text, and the invoice form typed into without JavaScript after theme.css
-// failed to load. Run `bun run capture:field-examples`.
+// field in forced colors, a theme panel with text at 200%, the Subscription
+// Plan radio group its legend names, right-to-left text, and the invoice form
+// typed into without JavaScript after theme.css failed to load. Run
+// `bun run capture:field-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -111,6 +112,12 @@ const shots: Shot[] = [
     colorScheme: 'light',
     fontSize: '32px',
     clip: '[data-theme="light"]',
+  },
+  {
+    name: 'subscription-plan-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[data-example="field-subscription-plan"]',
   },
   { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: '#right-to-left' },
   {

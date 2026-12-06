@@ -478,11 +478,18 @@ const billing = [
 export function FieldRadios() {
   return () => (
     <FieldSet mix={styles.xs}>
-      <FieldLegend variant="label">Subscription Plan</FieldLegend>
+      <FieldLegend id="field-plan-legend" variant="label">
+        Subscription Plan
+      </FieldLegend>
       <FieldDescription id="field-plan-description">
         Yearly and lifetime plans offer significant savings.
       </FieldDescription>
-      <RadioGroup name="field-plan" defaultValue="monthly" aria-describedby="field-plan-description">
+      <RadioGroup
+        name="field-plan"
+        defaultValue="monthly"
+        aria-labelledby="field-plan-legend"
+        aria-describedby="field-plan-description"
+      >
         {billing.map((option) => (
           <Field key={option.value} orientation="horizontal">
             <RadioGroupItem value={option.value} id={`field-plan-${option.value}`} />

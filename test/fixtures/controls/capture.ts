@@ -1,8 +1,9 @@
 // Captures the controls showcase in headless Chromium for UI reviews: the
 // desktop and narrow pages in both themes, keyboard focus in a toggle group
-// in dark mode, the page in forced colors, right-to-left text in dark mode,
-// the native form at 200% text, and the read-only controls with keyboard
-// focus on a radio the arrow keys reached. Run `bun run capture:controls`.
+// in dark mode, the Radio Group examples, the page in forced colors,
+// right-to-left text in dark mode, the native form at 200% text, and the
+// read-only controls with keyboard focus on a radio the arrow keys reached.
+// Run `bun run capture:controls`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -44,6 +45,7 @@ const shots: Shot[] = [
       await page.keyboard.press('Space')
     },
   },
+  { name: 'radio-group-light', width: desktop, colorScheme: 'light', section: 'radio-group' },
   { name: 'forced-colors', width: desktop, colorScheme: 'light', forcedColors: 'active' },
   { name: 'right-to-left-dark', width: narrow, colorScheme: 'dark', section: 'right-to-left' },
   {

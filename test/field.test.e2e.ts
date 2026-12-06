@@ -58,6 +58,29 @@ function example(page: Page, id: string) {
   return page.locator(`[data-example="${id}"]`)
 }
 
+// Where a group's aria-labelledby points: the element, whether it sits in the
+// group's own fieldset, and whether it shows.
+function nameSource(group: ReturnType<Page['locator']>) {
+  return group.evaluate((element) => {
+    let source = document.getElementById(element.getAttribute('aria-labelledby') ?? '')
+    return {
+      tag: source?.tagName,
+      inSameFieldset: source?.parentElement === element.closest('fieldset'),
+      visible: source?.checkVisibility() ?? false,
+    }
+  })
+}
+
+// The text of the elements a group's aria-describedby names, in order.
+function describedText(group: ReturnType<Page['locator']>) {
+  return group.evaluate((element) =>
+    (element.getAttribute('aria-describedby') ?? '')
+      .split(/\s+/)
+      .map((id) => document.getElementById(id)?.textContent?.trim())
+      .join(' '),
+  )
+}
+
 function invoice(page: Page) {
   return example(page, 'field-invoice')
 }
@@ -198,6 +221,32 @@ describe('Field examples', () => {
         .evaluateAll((radios) => radios.map((radio) => (radio as HTMLInputElement).value)),
       ['kubernetes', 'vm'],
     )
+  })
+
+  it("name the Subscription Plan radio group from its fieldset's visible legend", async (t) => {
+    let { page } = await open(t)
+    let plan = example(page, 'field-subscription-plan').getByRole('radiogroup', { name: 'Subscription Plan' })
+
+    assert.equal(await plan.count(), 1)
+    assert.deepEqual(await nameSource(plan), { tag: 'LEGEND', inSameFieldset: true, visible: true })
+    assert.equal(await describedText(plan), 'Yearly and lifetime plans offer significant savings.')
+    assert.deepEqual(
+      await plan
+        .getByRole('radio')
+        .evaluateAll((radios) =>
+          radios.map((radio) => [(radio as HTMLInputElement).value, (radio as HTMLInputElement).checked]),
+        ),
+      [
+        ['monthly', true],
+        ['yearly', false],
+        ['lifetime', false],
+      ],
+    )
+
+    await plan.getByRole('radio', { name: 'Monthly ($9.99/month)' }).focus()
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await plan.getByRole('radio', { name: 'Yearly ($99.99/year)' }).isChecked(), true)
+    assert.equal(await page.evaluate(() => (document.activeElement as HTMLInputElement).name), 'field-plan')
   })
 
   it('move through a form with Tab in document order, skipping disabled fields and stopping on read-only ones', async (t) => {

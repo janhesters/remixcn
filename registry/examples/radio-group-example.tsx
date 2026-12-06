@@ -124,11 +124,18 @@ const billing = [
 export function RadioGroupWithFieldset() {
   return () => (
     <FieldSet mix={styles.small}>
-      <FieldLegend variant="label">Subscription Plan</FieldLegend>
+      <FieldLegend id="subscription-plan-legend" variant="label">
+        Subscription Plan
+      </FieldLegend>
       <FieldDescription id="subscription-plan-description">
         Yearly and lifetime plans offer significant savings.
       </FieldDescription>
-      <RadioGroup name="subscription" defaultValue="monthly" aria-describedby="subscription-plan-description">
+      <RadioGroup
+        name="subscription"
+        defaultValue="monthly"
+        aria-labelledby="subscription-plan-legend"
+        aria-describedby="subscription-plan-description"
+      >
         {billing.map((option) => (
           <Field key={option.value} orientation="horizontal">
             <RadioGroupItem value={option.value} id={`plan-${option.value}`} />
@@ -178,9 +185,17 @@ const channels = [
 export function RadioGroupInvalid() {
   return () => (
     <FieldSet mix={styles.small}>
-      <FieldLegend variant="label">Notification Preferences</FieldLegend>
+      <FieldLegend id="notify-legend" variant="label">
+        Notification Preferences
+      </FieldLegend>
       <FieldDescription id="notify-description">Choose how you want to receive notifications.</FieldDescription>
-      <RadioGroup name="notify" defaultValue="email" required aria-describedby="notify-description notify-error">
+      <RadioGroup
+        name="notify"
+        defaultValue="email"
+        required
+        aria-labelledby="notify-legend"
+        aria-describedby="notify-description notify-error"
+      >
         {channels.map((channel) => (
           <Field key={channel.value} orientation="horizontal" invalid>
             <RadioGroupItem
