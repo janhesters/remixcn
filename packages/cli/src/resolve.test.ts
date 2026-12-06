@@ -28,7 +28,7 @@ function item(name: string, registryDependencies: string[] = [], extra: Record<s
         content: `export const ${name} = 1\n`,
       },
     ],
-    meta: { remix: '3.3.0' },
+    meta: { remix: '3.4.0' },
     ...extra,
   }
 }
@@ -110,7 +110,7 @@ describe('parseAddress', () => {
 
 describe('checkItem', () => {
   it('returns a valid item with its dependencies', () => {
-    let checked = checkItem(item('cx', ['@remixcn/licenses']), remixcn('cx'), { remix: '3.3.0' })
+    let checked = checkItem(item('cx', ['@remixcn/licenses']), remixcn('cx'), { remix: '3.4.0' })
 
     assert.equal(checked.name, 'cx')
     assert.deepEqual(checked.registryDependencies, ['@remixcn/licenses'])
@@ -168,18 +168,24 @@ describe('checkItem', () => {
   })
 
   it('accepts an item written for a later Remix 3 release than the app runs', () => {
-    let checked = checkItem(item('cx', [], { meta: { remix: '3.3.0' } }), remixcn('cx'), { remix: '3.0.0' })
+    let checked = checkItem(item('cx', [], { meta: { remix: '3.4.0' } }), remixcn('cx'), { remix: '3.0.0' })
+
+    assert.equal(checked.name, 'cx')
+  })
+
+  it('accepts an item written for an earlier Remix 3 release than the app runs', () => {
+    let checked = checkItem(item('cx', [], { meta: { remix: '3.3.0' } }), remixcn('cx'), { remix: '3.4.0' })
 
     assert.equal(checked.name, 'cx')
   })
 
   it('rejects an item written for another Remix major', () => {
     let error = failure(() =>
-      checkItem(item('cx', [], { meta: { remix: '4.0.0' } }), remixcn('cx'), { remix: '3.3.0' }),
+      checkItem(item('cx', [], { meta: { remix: '4.0.0' } }), remixcn('cx'), { remix: '3.4.0' }),
     )
 
     assert.equal(error.code, 'REGISTRY')
-    assert.match(error.message, /cx is written for remix 4\.0\.0, but the app runs remix 3\.3\.0/)
+    assert.match(error.message, /cx is written for remix 4\.0\.0, but the app runs remix 3\.4\.0/)
   })
 })
 

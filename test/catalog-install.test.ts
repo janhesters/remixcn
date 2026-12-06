@@ -1,5 +1,5 @@
 // Installs the whole workspace registry with the packed remixcn executable
-// into clean Remix 3.3.0 consumer apps: each item alone, with only its
+// into clean Remix 3.4.0 consumer apps: each item alone, with only its
 // dependency closure, and every item together in one app, where icons.tsx is
 // RemixCN's own and each icon library's item installs only alone, since it
 // replaces that file. Each app must

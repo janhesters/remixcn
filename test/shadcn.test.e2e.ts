@@ -1,5 +1,5 @@
 // Installs RemixCN items with shadcn's pinned CLI into fresh copies of the
-// Remix 3.3.0 consumer fixture, set up as the Installation guide says, from a
+// Remix 3.4.0 consumer fixture, set up as the Installation guide says, from a
 // registry build served at the root of a local static host, as GitHub Pages
 // serves it. Each app type-checks, renders through its own router, asset
 // server and browser entry, and loads every module and stylesheet it needs.
@@ -633,7 +633,7 @@ export function InstalledPage() {
       let payloads = await closure(names.map((name) => `${origin}r/${name}.json`))
       assert.deepEqual([...payloads.keys()].sort(), [...names].sort())
       checkInstalled(app, payloads)
-      assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, { remix: '3.3.0' })
+      assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, { remix: '3.4.0' })
       for (let upstream of ['react', 'react-dom', 'tailwindcss', '@base-ui/react', 'radix-ui']) {
         assert.equal(existsSync(join(app, 'node_modules', upstream)), false, upstream)
       }

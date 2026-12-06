@@ -57,7 +57,7 @@ let plain = ''
 before(async () => {
   scratch = mkdtempSync(join(tmpdir(), 'remixcn-apply-'))
   let out = join(scratch, 'r')
-  buildRegistryFolder({ root, out, remix: '3.3.0' })
+  buildRegistryFolder({ root, out, remix: '3.4.0' })
   registry = await serveRegistry(out, '/remixcn/r/')
   plain = `${registry.url}{name}.json`
   mirror = await serveRegistry(out, `/mirror/${vega.style}/`)

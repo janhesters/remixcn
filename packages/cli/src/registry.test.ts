@@ -529,7 +529,7 @@ describe('blocks', () => {
   })
 
   it('builds a block as a registry:block whose payloads shadcn accepts', () => {
-    let output = buildRegistry(withBlock(makeSource()), { remix: '3.3.0' })
+    let output = buildRegistry(withBlock(makeSource()), { remix: '3.4.0' })
     let block = JSON.parse(output.get('sidebar-01.json')!)
     assert.ok(registryItemSchema.safeParse(block).success)
     assert.ok(registrySchema.safeParse(JSON.parse(output.get('registry.json')!)).success)
@@ -603,7 +603,7 @@ describe('dependencyClosure', () => {
 })
 
 describe('buildRegistry', () => {
-  let remix = '3.3.0'
+  let remix = '3.4.0'
 
   it('writes the index and one payload per item, sorted by name', () => {
     let output = buildRegistry(makeSource(), { remix })
@@ -640,7 +640,7 @@ describe('buildRegistry', () => {
           content: "import { cx } from '#remixcn/lib/cx.ts'\n\nexport function Button() {}\n",
         },
       ],
-      meta: { remix: '3.3.0', license: 'MIT', homepage, source: `${shadcnFile}/ui/button.tsx` },
+      meta: { remix: '3.4.0', license: 'MIT', homepage, source: `${shadcnFile}/ui/button.tsx` },
     })
     assert.deepEqual(index.items[0].files, [
       { path: 'registry/ui/button.tsx', type: 'registry:ui', target: '@ui/button.tsx' },
@@ -650,14 +650,14 @@ describe('buildRegistry', () => {
   it('credits RemixCN without an upstream source on items outside the catalog', () => {
     let licensesPayload = JSON.parse(buildRegistry(makeSource(), { remix }).get('licenses.json') ?? '')
 
-    assert.deepEqual(licensesPayload.meta, { remix: '3.3.0', license: 'MIT', homepage })
+    assert.deepEqual(licensesPayload.meta, { remix: '3.4.0', license: 'MIT', homepage })
     assert.equal(licensesPayload.registryDependencies, undefined)
   })
 
   it("credits a pattern's upstream page", () => {
     let tool = JSON.parse(buildRegistry(withToolPattern(makeSource()), { remix }).get('tool.json') ?? '')
 
-    assert.deepEqual(tool.meta, { remix: '3.3.0', license: 'MIT', homepage, source: `${aiElementsPage}/tool.mdx` })
+    assert.deepEqual(tool.meta, { remix: '3.4.0', license: 'MIT', homepage, source: `${aiElementsPage}/tool.mdx` })
   })
 
   it('names each dependency by its payload URL where the build is served', () => {

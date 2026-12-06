@@ -43,7 +43,7 @@ describe('buildRegistryFolder without a compiler', () => {
   it('builds a helper whose string holds import text', () => {
     let { workspace, out } = workspaceWith(`export const example = "import('react')"`)
 
-    let names = buildRegistryFolder({ root: workspace, out, remix: '3.3.0' })
+    let names = buildRegistryFolder({ root: workspace, out, remix: '3.4.0' })
 
     assert.deepEqual(names, ['button', 'cx', 'licenses', 'theme'])
   })
@@ -57,7 +57,7 @@ describe('buildRegistryFolder without a compiler', () => {
       ].join('\n'),
     )
 
-    assert.deepEqual(buildRegistryFolder({ root: workspace, out, remix: '3.3.0' }), [
+    assert.deepEqual(buildRegistryFolder({ root: workspace, out, remix: '3.4.0' }), [
       'button',
       'cx',
       'licenses',
@@ -72,7 +72,7 @@ describe('buildRegistryFolder without a compiler', () => {
 
     let error: unknown
     try {
-      buildRegistryFolder({ root: workspace, out, remix: '3.3.0' })
+      buildRegistryFolder({ root: workspace, out, remix: '3.4.0' })
     } catch (caught) {
       error = caught
     }
@@ -88,7 +88,7 @@ describe('buildRegistryFolder without a compiler', () => {
 
     let error: unknown
     try {
-      buildRegistryFolder({ root: workspace, out, remix: '3.3.0' })
+      buildRegistryFolder({ root: workspace, out, remix: '3.4.0' })
     } catch (caught) {
       error = caught
     }
@@ -108,7 +108,7 @@ describe('buildRegistryFolder without a compiler', () => {
     writeFileSync(license, 'An earlier build\n')
     writeFileSync(join(out, 'button.json'), '{}\n')
 
-    buildRegistryFolder({ root: workspace, out, remix: '3.3.0' })
+    buildRegistryFolder({ root: workspace, out, remix: '3.4.0' })
     assert.ok(!readdirSync(out).includes('presets'))
 
     for (let own of ['presets/project-notes.txt', 'presets/fonts/inter/notes.txt', 'presets/icons/LICENSE']) {
@@ -116,7 +116,7 @@ describe('buildRegistryFolder without a compiler', () => {
       writeFileSync(join(out, own), 'The project’s own file\n')
       let error: unknown
       try {
-        buildRegistryFolder({ root: workspace, out, remix: '3.3.0' })
+        buildRegistryFolder({ root: workspace, out, remix: '3.4.0' })
       } catch (caught) {
         error = caught
       }

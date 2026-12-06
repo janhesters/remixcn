@@ -9,7 +9,7 @@ import { homepage, previousHomepages } from './homepage.ts'
 import { checkRegistryUrl } from './network.ts'
 import { checkStoredPreset, storedStyle } from './preset-install.ts'
 
-export const supportedRemix = '3.3.0'
+export const supportedRemix = '3.4.0'
 export const configVersion = 1
 export const configSchemaUrl = new URL('schema/components.json', homepage).href
 /** Schema URLs earlier versions of remixcn init wrote, which init moves to configSchemaUrl as its own. */

@@ -1,5 +1,5 @@
 // Installs the workspace registry with the packed remixcn executable into
-// clean Remix 3.3.0 apps, each item alone and every item together, then serves
+// clean Remix 3.4.0 apps, each item alone and every item together, then serves
 // them: each browser imports every installed module of every app, and renders
 // every example of the installed recipes and AI Elements patterns together on
 // one page, where no two elements share an ID, each example keeps the styles it

@@ -55,7 +55,7 @@ export type PackageManager = (typeof packageManagers)[number]['id']
  * executable runnable before it's on npm, and how a command starts it.
  */
 export interface GetCodeSetup {
-  /** The Remix version a new app starts with, such as 3.3.0. */
+  /** The Remix version a new app starts with, such as 3.4.0. */
   remixVersion: string
   /** The commands to run once before the others, such as a clone of the repository. */
   cli: string

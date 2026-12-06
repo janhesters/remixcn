@@ -52,7 +52,7 @@ const loginForm = {
       ].join('\n'),
     },
   ],
-  meta: { remix: '3.3.0', license: 'MIT' },
+  meta: { remix: '3.4.0', license: 'MIT' },
 }
 
 /** An item whose text tries to pass as instructions and to break out of its code fence. */
@@ -104,7 +104,7 @@ function addItem(folder: string, item: { name: string; files: Array<Record<strin
 
 before(async () => {
   scratch = mkdtempSync(join(tmpdir(), 'remixcn-mcp-'))
-  buildRegistryFolder({ root: fixture, out: join(scratch, 'r'), remix: '3.3.0' })
+  buildRegistryFolder({ root: fixture, out: join(scratch, 'r'), remix: '3.4.0' })
   addItem(join(scratch, 'r'), loginForm)
   addItem(join(scratch, 'r'), notes)
   // Items the index doesn't list, which no installer accepts and whose fields try to pass as instructions.
@@ -399,7 +399,7 @@ describe('the RemixCN MCP tools', () => {
           '**Type:** registry:ui',
           '**Add command:** `npx remixcn add button`',
           '**Registry dependencies:** https://remixcn.com/r/cx.json, https://remixcn.com/r/theme.json',
-          '**Remix:** 3.3.0',
+          '**Remix:** 3.4.0',
           '**License:** MIT',
           `**Upstream:** ${button.meta.source}`,
           '**Files:** 1',
