@@ -10,6 +10,7 @@ import { describe, it } from 'remix/test'
 import { allBlocks, blockCategories, featuredBlocks } from '../apps/docs/app/blocks.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { createHold } from './held-entry.ts'
+import { reportMetric } from './metrics.ts'
 import { heading, home, isFocused, open, themeButton, useSiteBuild } from './site.ts'
 import type { Page } from './site.ts'
 
@@ -88,8 +89,8 @@ async function frameOf(page: Page, name: string) {
   return { element, frame }
 }
 
-/** Waits, at most 30s, for a block's frame to run two animation frame callbacks, as `frameOf` explains. */
-async function framesDrawn(element: ReturnType<Page['locator']>, name: string) {
+/** Waits, at most `timeout` ms, for a block's frame to run two animation frame callbacks, as `frameOf` explains. */
+async function framesDrawn(element: ReturnType<Page['locator']>, name: string, timeout = 30_000) {
   let document = await (await element.elementHandle())!.contentFrame()
   assert.ok(document, `${name}'s frame has a document`)
   await document.evaluate(() => {
@@ -102,7 +103,114 @@ async function framesDrawn(element: ReturnType<Page['locator']>, name: string) {
   })
   await document.waitForFunction(() => (window as unknown as { framesDrawn: number }).framesDrawn >= 2, undefined, {
     polling: 50,
-    timeout: 30_000,
+    timeout,
+  })
+}
+
+/** What a gallery focus test watches: the block holding focus, and the later block whose frame loads. */
+interface Watched {
+  focused: string
+  later?: string
+  /** Whether the test saw the later block's preview requested. */
+  requested?: () => boolean
+}
+
+/**
+ * What a gallery focus test found, for a failure message: the focused element, the window's scroll,
+ * whether the page hydrated, whether the test saw the later preview requested, and for the focused
+ * block whether its viewer hydrated, whether the test still holds the late-script fallback, and which
+ * controls and fallback content show. For the later block, whether its frame hydrated, loaded, opened
+ * its popover, drew its frames and shows. So a run tells a setup that wasn't ready from a reader who
+ * lost focus.
+ */
+async function galleryState(page: Page, { focused, later, requested }: Watched) {
+  let shown = await page.evaluate(
+    ([focusedName, laterName]) => {
+      let visible = (element: Element | null | undefined) =>
+        element ? element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden' : 'absent'
+      let entry = document.querySelector(`[data-docs-block="${focusedName}"]`)
+      let part = (name: string) => visible(entry?.querySelector(`[data-docs-block-${name}]`))
+      let { heldFallback } = window as unknown as { heldFallback?: CSSStyleSheet }
+      let state: Record<string, unknown> = {
+        focus: document.activeElement?.outerHTML.slice(0, 80) ?? 'nothing',
+        scrollY: Math.round(window.scrollY),
+        hydrated: document.documentElement.hasAttribute('data-ready'),
+        [focusedName]: {
+          hydrated: Boolean(entry?.querySelector('[data-docs-block-viewer][data-docs-ready]')),
+          fallbackHeld: heldFallback ? document.adoptedStyleSheets.includes(heldFallback) : false,
+          shows: { views: part('views'), widths: part('widths'), open: part('open'), command: part('command') },
+          codeShows: part('code'),
+        },
+      }
+      if (laterName) {
+        let frame = document.querySelector<HTMLIFrameElement>(`[data-docs-block="${laterName}"] iframe`)
+        let inner = frame?.contentDocument
+        let rect = frame?.getBoundingClientRect()
+        state[laterName] = {
+          hydrated: Boolean(inner?.documentElement.hasAttribute('data-ready')),
+          readyState: inner?.readyState ?? 'no document',
+          popoverOpen: Boolean(inner?.querySelector('[aria-label="Page actions"]:popover-open')),
+          framesDrawn: (frame?.contentWindow as unknown as { framesDrawn?: number } | null)?.framesDrawn ?? 0,
+          inView: rect ? rect.top < window.innerHeight && rect.bottom > 0 : false,
+        }
+      }
+      return state
+    },
+    [focused, later] as const,
+  )
+  return JSON.stringify(requested ? { requested: requested(), ...shown } : shown)
+}
+
+/** Reads the gallery's state for a failure message, and says so when the page can't answer. */
+function stateOf(page: Page, watched: Watched) {
+  return galleryState(page, watched).catch((reason: unknown) => `state unreadable: ${String(reason)}`)
+}
+
+/** Fails with what was expected and the gallery's state, read only once the check fails. */
+async function check(passed: boolean, what: string, page: Page, watched: Watched) {
+  if (!passed) assert.fail(`${what}: ${await stateOf(page, watched)}`)
+}
+
+/** Awaits a bounded wait, and once it fails, says what it waited for and the gallery's state then. */
+async function explained<T>(wait: Promise<T>, what: string, page: Page, watched: Watched) {
+  try {
+    return await wait
+  } catch (error) {
+    throw new Error(`${what}: ${await stateOf(page, watched)}`, { cause: error })
+  }
+}
+
+/**
+ * Holds the gallery's late-script fallback from the start of every document the page opens, until
+ * `runFallback`. The fallback is a CSS animation in docs.css that hides a waiting viewer's controls
+ * and shows its source two seconds after the page shows, so on a slow runner it ran before a test
+ * read the state before it, or reached its Tab step
+ * (https://github.com/janhesters/remixcn/pull/607#pullrequestreview-6206006038). Held, its two
+ * seconds start when the test says.
+ */
+function holdFallback(page: Page) {
+  return page.addInitScript(() => {
+    let sheet = new CSSStyleSheet()
+    sheet.replaceSync(`
+      [data-docs-block-viewer] :is(
+        [data-docs-block-views], [data-docs-block-separator], [data-docs-block-widths],
+        [data-docs-block-reload], [data-docs-block-copy]
+      ),
+      [data-docs-block] > :is([data-docs-block-command], [data-docs-block-code]) {
+        animation-play-state: paused !important;
+      }
+    `)
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]
+    Object.assign(window, { heldFallback: sheet })
+  })
+}
+
+/** Lets the held fallback run its two seconds. */
+function runFallback(page: Page) {
+  return page.evaluate(() => {
+    let { heldFallback } = window as unknown as { heldFallback?: CSSStyleSheet }
+    if (!heldFallback) throw new Error('The fallback was never held')
+    document.adoptedStyleSheets = document.adoptedStyleSheets.filter((sheet) => sheet !== heldFallback)
   })
 }
 
@@ -535,14 +643,27 @@ describe('the Blocks gallery', () => {
   })
 
   it("shows the frame, the command and every file once the viewer's script is two seconds late", async (t) => {
-    let { page } = await open(t, login, { block: '**/block-viewer.tsx.js' })
+    let { page } = await open(t, login, { block: '**/block-viewer.tsx.js', before: holdFallback })
     let entry = block(page, 'login-01')
     let data = allBlocks.find((candidate) => candidate.name === 'login-01')!
     let command = entry.locator('[data-docs-block-command]')
 
     // Until then, the toolbar waits for its script and the source stays out of the way.
-    assert.equal(await command.isVisible(), false)
-    await command.waitFor({ timeout: 10_000 })
+    let watched = { focused: 'login-01' }
+    await check(!(await command.isVisible()), 'Setup: the command waits while the fallback is held', page, watched)
+    await check(
+      await entry.getByRole('tab', { name: 'Code' }).isVisible(),
+      'Setup: the views show while the fallback is held',
+      page,
+      watched,
+    )
+    await runFallback(page)
+    await explained(
+      command.waitFor({ timeout: 10_000 }),
+      'The command shows within 10s once the fallback runs',
+      page,
+      watched,
+    )
     assert.equal((await command.textContent())?.trim(), 'npx shadcn@latest add @remixcn/login-01')
     assert.ok(await entry.locator('iframe').isVisible())
     await assertFilesShown(entry, data.files)
@@ -569,85 +690,216 @@ describe('the Blocks gallery', () => {
         hold,
         holdPattern: '**/blocks/view/sidebar-10/**',
       })
-      await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+      let watched = { focused: 'sidebar-09', later: 'sidebar-10', requested: () => requested }
       let code = block(page, 'sidebar-09').getByRole('tab', { name: 'Code' })
+      await explained(
+        block(page, 'sidebar-09')
+          .locator('[data-docs-block-viewer][data-docs-ready]')
+          .waitFor({ state: 'attached', timeout: 30_000 }),
+        "Setup: Sidebar 09's viewer hydrates",
+        page,
+        watched,
+      )
+      await check(
+        await code.isVisible(),
+        "Setup: Sidebar 09's Code tab shows before the reader focuses it",
+        page,
+        watched,
+      )
       await code.focus()
       let waited = Date.now() + 10_000
       while (!requested && Date.now() < waited) await page.waitForTimeout(100)
-      assert.ok(requested, "Sidebar 10's preview starts to load")
+      await check(requested, "Setup: Sidebar 10's preview starts to load within 10s", page, watched)
       let place = () => page.evaluate(() => window.scrollY)
       let before = await place()
-      assert.ok(before > 0, 'the link to Sidebar 09 scrolls the gallery')
-      assert.ok(await isFocused(code), "Sidebar 09's Code tab has focus before Sidebar 10 loads")
+      await check(before > 0, 'Setup: the link to Sidebar 09 scrolls the gallery', page, watched)
+      await check(
+        await isFocused(code),
+        "Setup: Sidebar 09's Code tab has focus before Sidebar 10 loads",
+        page,
+        watched,
+      )
 
+      // Sidebar 10's frame is ready once its page hydrated and loaded and its Page actions popover opened.
+      // The wait reads it from the gallery on a timer: WebKit doesn't run the animation frames of a frame
+      // below the window, and drew this one's first two 16 to 19 seconds later
+      // (https://github.com/janhesters/remixcn/issues/606#issuecomment-7444749010).
       hold.release()
-      let element = block(page, 'sidebar-10').locator('iframe')
-      await element
-        .contentFrame()
-        .locator('[aria-label="Page actions"]:popover-open')
-        .waitFor({ state: 'attached', timeout: 30_000 })
-      await framesDrawn(element, 'Sidebar 10')
-
+      let released = Date.now()
+      await explained(
+        page.waitForFunction(
+          () => {
+            let inner = document.querySelector<HTMLIFrameElement>(
+              '[data-docs-block="sidebar-10"] iframe',
+            )?.contentDocument
+            return (
+              inner?.readyState === 'complete' &&
+              inner.documentElement.hasAttribute('data-ready') &&
+              inner.querySelector('[aria-label="Page actions"]:popover-open') !== null
+            )
+          },
+          undefined,
+          { polling: 50, timeout: 30_000 },
+        ),
+        "Sidebar 10's frame hydrates, loads and opens Page actions within 30s",
+        page,
+        watched,
+      )
+      reportMetric({
+        name: `Sidebar 10's frame ready at ${width}px`,
+        budgetMs: 30_000,
+        observedMs: Date.now() - released,
+        project: page.context().browser()?.browserType().name(),
+      })
       let after = await place()
-      let active = await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80) ?? 'nothing')
-      let state = `focus on ${active}, scrolled from ${before} to ${after}`
-      assert.ok(await isFocused(code), `Sidebar 09's Code tab keeps focus: ${state}`)
-      assert.ok(Math.abs(after - before) <= 2, `the gallery stays where the reader was: ${state}`)
+      await check(await isFocused(code), "Sidebar 09's Code tab keeps focus once Sidebar 10 is ready", page, watched)
+      await check(Math.abs(after - before) <= 2, 'the gallery stays where the reader was', page, watched)
+
+      // The reader scrolls on to Sidebar 10 by wheel, which ends the link's hold on Sidebar 09's place, so
+      // its frame runs the work it left for an animation frame, such as its popover's initial focus.
+      let frame = block(page, 'sidebar-10').locator('iframe')
+      let distance = await frame.evaluate((element) => element.getBoundingClientRect().top - 100)
+      await page.mouse.move(5, 5)
+      await page.mouse.wheel(0, distance)
+      await explained(
+        page.waitForFunction(
+          () => {
+            let last = window as unknown as { lastScrollY?: number }
+            let rect = document.querySelector('[data-docs-block="sidebar-10"] iframe')!.getBoundingClientRect()
+            let still = last.lastScrollY === window.scrollY
+            last.lastScrollY = window.scrollY
+            return still && rect.top < window.innerHeight && rect.bottom > 0
+          },
+          undefined,
+          { polling: 100, timeout: 10_000 },
+        ),
+        "The wheel brings Sidebar 10's frame into the window within 10s",
+        page,
+        watched,
+      )
+      let shown = Date.now()
+      let landed = await place()
+      await explained(
+        framesDrawn(frame, 'Sidebar 10', 10_000),
+        "Sidebar 10's frame draws two frames within 10s once it shows",
+        page,
+        watched,
+      )
+      reportMetric({
+        name: `Sidebar 10's two frames once it shows at ${width}px`,
+        budgetMs: 10_000,
+        observedMs: Date.now() - shown,
+        project: page.context().browser()?.browserType().name(),
+      })
+      await check(await isFocused(code), "Sidebar 09's Code tab keeps focus once Sidebar 10 draws", page, watched)
+      await check(Math.abs((await place()) - landed) <= 2, 'the gallery stays where the wheel left it', page, watched)
       await page.keyboard.press('Enter')
       await block(page, 'sidebar-09').locator('[data-docs-block-code]').waitFor()
       assert.deepEqual(problems, [])
     })
   }
 
-  it("keeps a keyboard reader's focus while a viewer's script is late, and lets Tab reach its views once it runs", async (t) => {
-    // Regression: Tab reached Sidebar 09's Code tab before the gallery hydrated, and once the script was two
-    // seconds late the fallback hid the toolbar and focus fell to the page;
-    // https://github.com/janhesters/remixcn/pull/607#pullrequestreview-6205767167
-    // Only the viewer's module waits. A held entry module would hold the end of parsing too, where Chromium
-    // and WebKit focus the fragment's target or clear focus, as on any page a link opens on a fragment, so
-    // the title takes focus only to start Tab there.
-    let hold = createHold(t, { limitMs: 30_000 })
-    let { page, problems } = await open(t, `${sidebar}#sidebar-09`, {
+  const lateKeyboard = [
+    {
       width: 390,
-      height: 844,
-      hold,
-      holdPattern: '**/block-viewer.tsx.js',
-    })
-    await page.waitForLoadState('domcontentloaded')
-    let entry = block(page, 'sidebar-09')
-    await page.locator('#sidebar-09').evaluate((title: HTMLElement) => {
-      title.tabIndex = -1
-      title.focus()
-    })
-    await page.keyboard.press('Tab')
-    await page.locator('#sidebar-09').evaluate((title) => title.removeAttribute('tabindex'))
-    let focused = await page.evaluate(() => {
-      let active = document.activeElement
-      return {
-        inControls: Boolean(active?.closest('[data-docs-block-views], [data-docs-block-widths]')),
-        name: active?.outerHTML.slice(0, 80) ?? 'nothing',
+      controls: ['[data-docs-block-views]'],
+      presses: 1,
+      back: (entry: ReturnType<typeof block>) => entry.getByRole('tab', { name: 'Preview' }),
+      backName: 'the views',
+    },
+    {
+      width: 1280,
+      controls: ['[data-docs-block-views]', '[data-docs-block-widths]'],
+      presses: 2,
+      back: (entry: ReturnType<typeof block>) =>
+        entry.getByRole('group', { name: 'Preview width of Sidebar 09' }).getByRole('button', { name: 'Desktop' }),
+      backName: 'the widths',
+    },
+  ]
+
+  for (let { width, controls, presses, back, backName } of lateKeyboard) {
+    it(`keeps a keyboard reader's focus at ${width}px while a viewer's script is late, and lets Shift+Tab reach ${backName} once it runs`, async (t) => {
+      // Regression: Tab reached Sidebar 09's Code tab before the gallery hydrated, and once the script was two
+      // seconds late the fallback hid the toolbar and focus fell to the page;
+      // https://github.com/janhesters/remixcn/pull/607#pullrequestreview-6205767167
+      // Only the viewer's module waits. A held entry module would hold the end of parsing too, where Chromium
+      // and WebKit focus the fragment's target or clear focus, as on any page a link opens on a fragment, so
+      // the title takes focus only to start Tab there.
+      let hold = createHold(t, { limitMs: 30_000 })
+      let { page, problems } = await open(t, `${sidebar}#sidebar-09`, {
+        width,
+        height: 844,
+        hold,
+        holdPattern: '**/block-viewer.tsx.js',
+        before: holdFallback,
+      })
+      let watched = { focused: 'sidebar-09' }
+      await explained(
+        page.waitForLoadState('domcontentloaded'),
+        'Setup: the gallery parses while its viewer waits',
+        page,
+        watched,
+      )
+      let entry = block(page, 'sidebar-09')
+      for (let selector of controls) {
+        await check(
+          await entry.locator(selector).isVisible(),
+          `Setup: ${selector} shows at the Tab step`,
+          page,
+          watched,
+        )
       }
+      await page.locator('#sidebar-09').evaluate((title: HTMLElement) => {
+        title.tabIndex = -1
+        title.focus()
+      })
+      for (let press = 0; press < presses; press++) {
+        await page.keyboard.press('Tab')
+        let inControls = await page.evaluate(() =>
+          Boolean(document.activeElement?.closest('[data-docs-block-views], [data-docs-block-widths]')),
+        )
+        await check(!inControls, `Tab ${press + 1} skips the views and widths before they work`, page, watched)
+      }
+      await page.locator('#sidebar-09').evaluate((title) => title.removeAttribute('tabindex'))
+      let target = entry.locator('[data-docs-block-open]')
+      await check(
+        await isFocused(target),
+        'Tab reaches the link to the preview page after the views and widths',
+        page,
+        watched,
+      )
+
+      // Once the script is two seconds late, the command shows in place of the toolbar's controls.
+      await runFallback(page)
+      await explained(
+        entry.locator('[data-docs-block-command]').waitFor({ timeout: 10_000 }),
+        'The command shows within 10s once the fallback runs',
+        page,
+        watched,
+      )
+      for (let selector of controls) {
+        await explained(
+          entry.locator(selector).waitFor({ state: 'hidden', timeout: 10_000 }),
+          `${selector} hides within 10s once the fallback runs`,
+          page,
+          watched,
+        )
+      }
+      await check(await isFocused(target), 'the link keeps focus once the fallback shows', page, watched)
+
+      hold.release()
+      await explained(
+        page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 }),
+        'The gallery hydrates within 30s once its viewer loads',
+        page,
+        watched,
+      )
+      await check(await isFocused(target), 'the link keeps focus once the gallery hydrated', page, watched)
+      await page.keyboard.press('Shift+Tab')
+      await check(await isFocused(back(entry)), `Shift+Tab reaches ${backName} once they work`, page, watched)
+      assert.deepEqual(problems, [])
     })
-    assert.equal(focused.inControls, false, `Tab skips the views and widths before they work: ${focused.name}`)
-    let target = await page.locator(':focus').elementHandle()
-    assert.ok(target, 'Tab reaches a control after the views')
-
-    // Once the script is two seconds late, the command shows in place of the toolbar's controls.
-    await entry.locator('[data-docs-block-command]').waitFor({ timeout: 10_000 })
-    let kept = () => page.evaluate((element) => element === document.activeElement, target)
-    assert.ok(await kept(), 'the control keeps focus once the fallback shows')
-
-    hold.release()
-    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
-    let now = await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 120) ?? 'nothing')
-    assert.ok(await kept(), `${focused.name} keeps focus once the gallery hydrated, not ${now}`)
-    await page.keyboard.press('Shift+Tab')
-    assert.ok(
-      await isFocused(entry.getByRole('tab', { name: 'Preview' })),
-      'Shift+Tab reaches the views once they work',
-    )
-    assert.deepEqual(problems, [])
-  })
+  }
 
   it("keeps focus on a file of Sidebar 07's Code view and the reader's place while Sidebar 13 loads", async (t) => {
     let later = allBlocks.filter((entry) => entry.category === 'sidebar' && entry.name > 'sidebar-07')
