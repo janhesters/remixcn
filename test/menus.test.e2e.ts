@@ -194,6 +194,25 @@ async function slipOff(page: Page, target: ReturnType<Page['locator']>, button: 
   await page.mouse.up({ button })
 }
 
+/** Records every context-menu event the window hears from now on. */
+async function recordContextMenuEvents(page: Page) {
+  await page.evaluate(() => {
+    let events: MouseEvent[] = []
+    Object.assign(window, { contextMenuEvents: events })
+    window.addEventListener('contextmenu', (event) => events.push(event), true)
+  })
+}
+
+/** Whether each context-menu event so far could be canceled, and was, so the browser showed no menu for it. */
+function contextMenuEvents(page: Page) {
+  return page.evaluate(() =>
+    (window as unknown as { contextMenuEvents: MouseEvent[] }).contextMenuEvents.map((event) => ({
+      cancelable: event.cancelable,
+      prevented: event.defaultPrevented,
+    })),
+  )
+}
+
 function frames(page: Page) {
   return page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 }
@@ -537,11 +556,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
   it('open a context menu on a right press, run the item it ends on once, and keep the browser menu away', async (t) => {
     let { page } = await open(t)
     await countItemClicks(page)
-    await page.evaluate(() => {
-      let events: MouseEvent[] = []
-      Object.assign(window, { contextMenuEvents: events })
-      window.addEventListener('contextmenu', (event) => events.push(event), true)
-    })
+    await recordContextMenuEvents(page)
     let rows = example(page, 'context-rows')
     let status = rows.getByRole('status')
     let row = rows.getByRole('row', { name: /INV-2042/ })
@@ -590,16 +605,114 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await waitOpen(page, content, false)
     assert.equal(await status.textContent(), 'Last chosen: Mark as paid: INV-2042')
     assert.deepEqual(await itemClicks(page), ['Send reminder', 'Mark as paid'])
-    let shown = await page.evaluate(() =>
-      (window as unknown as { contextMenuEvents: MouseEvent[] }).contextMenuEvents.map(
-        (event) => event.defaultPrevented,
-      ),
-    )
+    let shown = await contextMenuEvents(page)
+    assert.ok(shown.length > 0, 'the right clicks sent the page no context-menu event')
     assert.deepEqual(
-      shown.filter((prevented) => !prevented),
+      shown.filter((event) => !event.cancelable || !event.prevented),
       [],
-      `the browser showed its menu for ${shown.length} context-menu events`,
+      `the browser showed its menu for some of ${shown.length} context-menu events`,
     )
+  })
+
+  it('keep a held mouse press on a dropdown trigger through taps on it', async (t) => {
+    let { page, newPage } = await open(t)
+    // WebKit's mix of a held mouse and taps isn't checked here; the browser tests send its events in every engine.
+    if (page.context().browser()?.browserType().name() === 'webkit') return
+    let touch = await newPage('touch', { hasTouch: true })
+    await touch.emulateMedia({ reducedMotion: 'reduce' })
+    await touch.goto('/')
+    await touch.locator('html[data-ready]').waitFor({ state: 'attached' })
+    let trigger = example(touch, 'dropdown-parts').getByRole('button', { name: 'Invoice INV-2041' })
+    let content = '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]'
+    await trigger.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    let from = await middle(trigger)
+    let changes = await recordOpenChanges(touch, content)
+
+    await pressOn(touch, from)
+    await waitOpen(touch, content)
+    for (let tap of [1, 2]) {
+      await touch.touchscreen.tap(from.x, from.y)
+      await frames(touch)
+      assert.equal(await isOpen(touch, content), true, `tap ${tap} leaves the menu to the held mouse`)
+    }
+    await touch.mouse.up()
+    await frames(touch)
+    assert.equal(await isOpen(touch, content), true, "the mouse's own click keeps it open")
+    assert.deepEqual(await changes(), ['true:trigger-press'])
+
+    await trigger.click()
+    await waitOpen(touch, content, false)
+    assert.deepEqual(await changes(), ['false:trigger-press'], 'a later click closes it once')
+  })
+
+  it('open and close a dropdown once for each later click or key after a press the browser canceled', async (t) => {
+    let { page } = await open(t)
+    let parts = example(page, 'dropdown-parts')
+    let trigger = parts.getByRole('button', { name: 'Invoice INV-2041' })
+    let content = '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]'
+    await trigger.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    let from = await middle(trigger)
+    // A trigger the page lets the mouse drag, so the browser cancels a press that drags it.
+    await trigger.evaluate((element) => {
+      element.setAttribute('draggable', 'true')
+      let canceled: number[] = []
+      Object.assign(window, { canceledPresses: canceled })
+      element.addEventListener('pointercancel', (event) => {
+        if ((event as PointerEvent).pointerType === 'mouse') canceled.push((event as PointerEvent).pointerId)
+      })
+    })
+    await trigger.click()
+    await waitOpen(page, content)
+
+    // A press on the open menu's trigger closes it and drags the trigger away.
+    let changes = await recordOpenChanges(page, content)
+    await pressOn(page, from)
+    await waitOpen(page, content, false)
+    await glide(page, from, { x: from.x + 120, y: from.y + 80 })
+    await page.mouse.up()
+    await frames(page)
+    assert.deepEqual(await changes(), ['false:trigger-press'])
+
+    await trigger.click()
+    await waitOpen(page, content)
+    await frames(page)
+    assert.deepEqual(await changes(), ['true:trigger-press'], 'a later click opens it once')
+    await trigger.click()
+    await waitOpen(page, content, false)
+    await frames(page)
+    assert.deepEqual(await changes(), ['false:trigger-press'], 'and the next closes it once')
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    await waitOpen(page, content)
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+    assert.deepEqual(await changes(), ['true:trigger-press', 'false:escape-key'], 'Enter opens it once')
+    // Playwright cancels a touch only through Chromium's CDP; the browser tests cancel one in every engine.
+    if (page.context().browser()?.browserType().name() === 'chromium') {
+      let cdp = await step(t, 'CDP: newCDPSession()', () => page.context().newCDPSession(page))
+      await pressOn(page, from)
+      await waitOpen(page, content)
+      await step(t, 'CDP Input.dispatchTouchEvent touchStart', () =>
+        cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] }),
+      )
+      await step(t, 'CDP Input.dispatchTouchEvent touchCancel', () =>
+        cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] }),
+      )
+      await page.mouse.up()
+      await frames(page)
+      assert.equal(await isOpen(page, content), true, "a touch canceled during the mouse's press leaves it the mouse's")
+      assert.deepEqual(await changes(), ['true:trigger-press'])
+      await page.keyboard.press('Escape')
+      await waitOpen(page, content, false)
+      await changes()
+    }
+
+    let canceled = await page.evaluate(() => (window as unknown as { canceledPresses: number[] }).canceledPresses)
+    phase(t, `the browser canceled ${canceled.length} presses on the trigger`)
+    // Chromium and Firefox cancel a press that drags; WebKit's own choice is only recorded.
+    if (page.context().browser()?.browserType().name() !== 'webkit') {
+      assert.equal(canceled.length, 1, 'the drag canceled the mouse press')
+    }
   })
 
   it('open a context menu on a held touch, and follow a link on a tap', async (t) => {

@@ -269,7 +269,7 @@ const triggerMixin = createMixin<HTMLElement>((handle) => {
             view.addEventListener('scroll', cancelPress, { capture: true, passive: true, signal: scroll.signal })
           }),
           on('pointermove', (event) => {
-            if (!press || event.pointerId !== press.pointerId) return
+            if (!press || event.pointerType !== 'touch' || event.pointerId !== press.pointerId) return
             if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > longPressSlop) cancelPress()
           }),
           on('pointerup', () => cancelPress()),
