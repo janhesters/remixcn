@@ -163,6 +163,12 @@ export interface ComboboxFilters {
   endsWith<Item>(item: Item, query: string, itemToString?: (item: Item) => string): boolean
 }
 
+const placeholderSlot = 'combobox-native-placeholder'
+
+function isPlaceholder(option: HTMLOptionElement) {
+  return option.getAttribute('data-slot') === placeholderSlot
+}
+
 function defaultLabel(item: unknown): string {
   if (item === null || item === undefined) return ''
   if (typeof item === 'object' && 'label' in item) return String((item as { label: unknown }).label ?? '')
@@ -772,19 +778,30 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
 
   function readNative(): unknown[] {
     if (!native) return currentValues()
-    let wanted = [...native.selectedOptions].map((option) => option.value).filter((value) => value !== '')
-    let known = [...flatten(handle.props.items), ...currentValues(), ...api.defaults]
+    let wanted = [...native.selectedOptions].filter((option) => !isPlaceholder(option)).map((option) => option.value)
+    // The items the native select offered: from items, or else those the list registered.
+    let offered = api.allItems ?? sortedRecords().map((record) => record.item)
+    let known = [...offered, ...currentValues(), ...api.defaults]
     return wanted.map((value) => known.find((item) => valueOf(item) === value) ?? value)
+  }
+
+  /**
+   * Which options of the native select hold the values. The placeholder holds no value, or an
+   * empty one that no option of its own holds, as an item whose value is empty has.
+   */
+  function nativeSelection(select: HTMLSelectElement, values: readonly unknown[]) {
+    let wanted = new Set(values.map(valueOf))
+    let options = [...select.options]
+    let emptyHeld = options.some((option) => !isPlaceholder(option) && option.value === '')
+    let placeholder = !select.multiple && (wanted.size === 0 || (wanted.has('') && !emptyHeld))
+    return (option: HTMLOptionElement) => (isPlaceholder(option) ? placeholder : wanted.has(option.value))
   }
 
   function writeNative(values: readonly unknown[]) {
     if (!native) return
-    let wanted = new Set(values.map(valueOf))
-    let placeholderTaken = false
+    let selection = nativeSelection(native, values)
     for (let option of native.options) {
-      let selected =
-        option.value === '' ? !native.multiple && wanted.size === 0 && !placeholderTaken : wanted.has(option.value)
-      if (option.value === '' && selected) placeholderTaken = true
+      let selected = selection(option)
       if (option.selected !== selected) option.selected = selected
     }
   }
@@ -792,12 +809,9 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
   /** Brings the native select in line with the value, and its defaults with the reset value, after a render. */
   function syncNative() {
     if (!native) return
-    let defaults = new Set(api.defaults.map(valueOf))
-    let placeholderTaken = false
+    let selection = nativeSelection(native, api.defaults)
     for (let option of native.options) {
-      let wanted =
-        option.value === '' ? !native.multiple && defaults.size === 0 && !placeholderTaken : defaults.has(option.value)
-      if (option.value === '' && wanted) placeholderTaken = true
+      let wanted = selection(option)
       if (option.defaultSelected !== wanted) option.defaultSelected = wanted
     }
     // A new default can move the choice of an option the user never touched, so the choice comes last.
@@ -2963,6 +2977,7 @@ function ComboboxNative(handle: Handle<{}>) {
       children.push(
         <option
           key="placeholder"
+          data-slot={placeholderSlot}
           value=""
           hidden
           {...(onServer ? { selected: placeholderSelected } : {})}
@@ -3007,10 +3022,11 @@ function ComboboxNative(handle: Handle<{}>) {
       }
     }
     // The chosen values, and the reset values, that have no option yet: hidden, so the form still
-    // submits what the input shows, and a reset still finds its value.
+    // submits what the input shows, and a reset still finds its value. An empty value keeps an option
+    // of its own when it's an item's, or several values are chosen; otherwise the placeholder holds it.
     for (let item of [...values, ...api.defaults]) {
       let value = api.valueOf(item)
-      if (seen.has(value) || value === '') continue
+      if (seen.has(value) || (value === '' && !multiple && !emptyItem)) continue
       children.push(option(value, api.labelOf(item) || value, !running, false))
     }
 
