@@ -265,7 +265,10 @@ async function focusSecondCopy(page: Page) {
 }
 
 /** The blocks with a cover that also show twice in one document, light and dark, at `/<block>/pair`. */
-const pairs = new Set(['login-04', 'signup-04'])
+const pairs = new Set(['login-04', 'signup-02', 'signup-04'])
+
+/** The paired blocks whose second form's labels focus its own fields, which a shot shows. */
+const pairedFields = new Set(['login-04', 'signup-04'])
 
 const only = process.argv.slice(2)
 const chosen = blocks.filter((block) => only.length === 0 || only.includes(block.name) || only.includes(block.category))
@@ -321,7 +324,9 @@ try {
     }
     if (pairs.has(block.name)) {
       await capture(`${block.name}-pair-desktop`, `/${block.name}/pair`, desktop, 'light', undefined, true)
-      await capture(`${block.name}-pair-second-focus`, `/${block.name}/pair`, desktop, 'light', focusSecondCopy, true)
+      if (pairedFields.has(block.name)) {
+        await capture(`${block.name}-pair-second-focus`, `/${block.name}/pair`, desktop, 'light', focusSecondCopy, true)
+      }
     }
   }
 } finally {

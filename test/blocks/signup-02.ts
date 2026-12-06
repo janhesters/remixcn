@@ -1,7 +1,8 @@
 // Signup 02's parameters and own cases, which test/signup-blocks.test.e2e.ts runs.
 import * as assert from 'remix/assert'
 
-import type { SignupBlockTests } from '../block-tests.ts'
+import type { BlockCase, FormKit, SignupBlockTests } from '../block-tests.ts'
+import { assertPairedCovers, readCover } from '../paired-covers.ts'
 
 export default {
   params: { fields: ['name', 'email', 'password', 'confirmation'], providers: ['Sign up with GitHub'] },
@@ -53,5 +54,21 @@ export default {
         assert.equal(await base(), dimmed)
       },
     },
+    ...[true, false].map((javaScript): BlockCase<FormKit> => ({
+      title: `gives each of two Signup 02 covers in one document its own gradients and clip, painted as the block alone ${javaScript ? 'once hydrated' : 'without JavaScript'}`,
+      async run(t, { open }) {
+        let { page } = await open(t, '/signup-02/pair', { javaScript })
+        let paired = await assertPairedCovers(page, {
+          references: 5,
+          stops: 16,
+          gray: { light: 'rgb(201, 201, 201)', dark: 'rgb(40, 40, 40)' },
+        })
+        for (let { theme, paint } of paired) {
+          await page.goto(`/signup-02?theme=${theme}`, { waitUntil: javaScript ? 'domcontentloaded' : 'load' })
+          if (javaScript) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+          assert.deepEqual(paint, (await readCover(page)).paint, `the paired ${theme} cover paints as the block alone`)
+        }
+      },
+    })),
   ],
 } satisfies SignupBlockTests
