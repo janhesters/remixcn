@@ -60,7 +60,8 @@ export const Page = clientEntry(import.meta.url, function Page() {
           </div>
         </div>
       </SidebarInset>
-      <Toaster />
+      {/* The save notices show at the top, where they never cover the table's pager. */}
+      <Toaster position="top-center" />
     </SidebarProvider>
   )
 })

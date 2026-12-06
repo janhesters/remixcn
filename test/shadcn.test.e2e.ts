@@ -571,8 +571,8 @@ export function InstalledPage() {
             // The installed dashboard runs its chart's ranges, its table's selection, a keyboard reorder and a row's drawer.
             let chart = page.locator('[data-slot="chart-area-interactive"]')
             await chart.getByRole('group', { name: 'Time range' }).getByRole('button', { name: 'Last 7 days' }).click()
-            await chart.locator('[data-slot="chart-table"] tbody tr:nth-child(9)').waitFor({ state: 'detached' })
-            assert.equal(await chart.locator('[data-slot="chart-table"] tbody tr').count(), 8, block.name)
+            await chart.locator('[data-slot="chart-table"] tbody tr:nth-child(8)').waitFor({ state: 'detached' })
+            assert.equal(await chart.locator('[data-slot="chart-table"] tbody tr').count(), 7, block.name)
             let table = page.getByRole('table', { name: 'Document sections' })
             await table.getByRole('checkbox', { name: 'Select Cover page' }).check()
             await page.getByText('1 of 68 row(s) selected.').waitFor()

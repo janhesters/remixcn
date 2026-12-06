@@ -128,8 +128,9 @@ const chartConfig = {
 
 type TimeRange = '90d' | '30d' | '7d'
 
+// Each range counts its dates through the last day, which it counts once. The last 3 months are April, May and June.
 const ranges: Array<{ value: TimeRange; days: number; label: string }> = [
-  { value: '90d', days: 90, label: 'Last 3 months' },
+  { value: '90d', days: 91, label: 'Last 3 months' },
   { value: '30d', days: 30, label: 'Last 30 days' },
   { value: '7d', days: 7, label: 'Last 7 days' },
 ]
@@ -138,10 +139,10 @@ const rangeLabels = Object.fromEntries(ranges.map((range) => [range.value, range
 
 const isRange = (value: unknown): value is TimeRange => ranges.some((range) => range.value === value)
 
-/** The days of a range: those from `days` before the last day on. */
+/** The days of a range: its number of dates, through the last day. */
 export function daysInRange(range: TimeRange) {
   let days = ranges.find((entry) => entry.value === range)!.days
-  let first = addDays(lastDay, -days)
+  let first = addDays(lastDay, 1 - days)
   return chartData.filter((row) => compareDates(row.date, first) >= 0)
 }
 
