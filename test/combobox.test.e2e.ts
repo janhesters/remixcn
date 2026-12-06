@@ -220,6 +220,129 @@ describe('Combobox examples', () => {
     assert.deepEqual(errors, [])
   })
 
+  it('keep an item with an empty value chosen in the native selects before hydration, apart from the placeholder', async (t) => {
+    let release!: () => void
+    let hold = new Promise<void>((resolve) => (release = resolve))
+    let { page, errors } = await open(t, { hold })
+    let form = example(page, 'Empty values')
+    let status = form.getByLabel('Status')
+    let labels = form.getByLabel('Labels')
+    await status.waitFor()
+
+    // The server chose Open and Urgent. None and Unlabelled send an empty value, as the placeholder does.
+    await status.selectOption({ label: 'None' })
+    await labels.selectOption([{ label: 'Unlabelled' }, { label: 'Urgent' }, { label: 'Billing' }])
+    release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+    await input(page, 'Empty values').waitFor({ state: 'visible' })
+
+    let field = input(page, 'Empty values')
+    assert.equal(await field.inputValue(), 'None')
+    assert.deepEqual(await chipTexts(page, 'Empty values'), ['Unlabelled', 'Urgent', 'Billing'])
+    let chosen = (name: string) =>
+      form
+        .locator(`select[name="${name}"]`)
+        .evaluate((select: HTMLSelectElement) =>
+          [...select.selectedOptions].map((option) => [option.value, option.textContent]),
+        )
+    assert.deepEqual(await chosen('status'), [['', 'None']])
+    assert.deepEqual(await chosen('labels'), [
+      ['', 'Unlabelled'],
+      ['urgent', 'Urgent'],
+      ['billing', 'Billing'],
+    ])
+
+    await field.click()
+    await waitOpen(page, 'Empty values')
+    assert.equal(
+      await content(page, 'Empty values').getByRole('option', { name: 'None' }).getAttribute('aria-selected'),
+      'true',
+    )
+    await page.keyboard.press('Escape')
+    await waitOpen(page, 'Empty values', false)
+
+    await form.getByRole('button', { name: 'Submit' }).click()
+    assert.deepEqual(await echoed(page), [
+      ['status', ''],
+      ['labels', ''],
+      ['labels', 'urgent'],
+      ['labels', 'billing'],
+    ])
+    assert.deepEqual(errors, [])
+  })
+
+  it('keep an item with an empty value that the list registers, written by hand or only filtered, through hydration', async (t) => {
+    let release!: () => void
+    let hold = new Promise<void>((resolve) => (release = resolve))
+    let { page, errors } = await open(t, { hold })
+    let form = example(page, 'Empty values, listed')
+    await form.getByLabel('Owner').waitFor()
+
+    // The server chose Ada and Today; None sends an empty value, as the placeholder does.
+    await form.getByLabel('Owner').selectOption({ label: 'None' })
+    await form.getByLabel('Due').selectOption({ label: 'None' })
+    release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+    await input(page, 'Empty values, listed').waitFor({ state: 'visible' })
+
+    for (let index of [0, 1]) {
+      assert.equal(await input(page, 'Empty values, listed', index).inputValue(), 'None')
+      await input(page, 'Empty values, listed', index).click()
+      await waitOpen(page, 'Empty values, listed', true, index)
+      assert.equal(
+        await content(page, 'Empty values, listed', index)
+          .getByRole('option', { name: 'None' })
+          .getAttribute('aria-selected'),
+        'true',
+      )
+      await page.keyboard.press('Escape')
+      await waitOpen(page, 'Empty values, listed', false, index)
+    }
+
+    await form.getByRole('button', { name: 'Submit' }).click()
+    assert.deepEqual(await echoed(page), [
+      ['owner', ''],
+      ['due', ''],
+    ])
+    assert.deepEqual(errors, [])
+  })
+
+  it('clear the choice when the native select went back to its placeholder before hydration', async (t) => {
+    let release!: () => void
+    let hold = new Promise<void>((resolve) => (release = resolve))
+    let { page, errors } = await open(t, { hold })
+    let form = example(page, 'Empty values')
+    let status = form.getByLabel('Status')
+    await status.waitFor()
+
+    // The placeholder is hidden from the list, so the browser reaches it only as a restored or scripted choice.
+    assert.equal(
+      await status.evaluate((select: HTMLSelectElement) => {
+        select.selectedIndex = 0
+        return select.selectedOptions[0]?.textContent
+      }),
+      'Select a status',
+    )
+    release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+    await input(page, 'Empty values').waitFor({ state: 'visible' })
+
+    let field = input(page, 'Empty values')
+    assert.equal(await field.inputValue(), '')
+    await field.click()
+    await waitOpen(page, 'Empty values')
+    assert.equal(await content(page, 'Empty values').locator('[role="option"][aria-selected="true"]').count(), 0)
+    await page.keyboard.press('Escape')
+    await waitOpen(page, 'Empty values', false)
+
+    await form.getByRole('button', { name: 'Submit' }).click()
+    assert.deepEqual(await echoed(page), [
+      ['status', ''],
+      ['labels', 'urgent'],
+    ])
+    assert.deepEqual(errors, [])
+  })
+
   it('filter as you type, choose with the keys, and send the chosen value, not the typed text', async (t) => {
     let { page, errors } = await open(t)
     let form = example(page, 'Required')

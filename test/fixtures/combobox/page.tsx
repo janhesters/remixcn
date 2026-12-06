@@ -1,6 +1,6 @@
 // The Combobox examples on one synthetic page, with both themes side by side,
-// right-to-left text, and a combobox the page renders outside any client
-// entry. It is a test fixture for browser tests and UI reviews, not the
+// right-to-left text, a combobox the page renders outside any client entry,
+// and the fixture's own items with empty values in islands.tsx. It is a test fixture for browser tests and UI reviews, not the
 // public site.
 import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
@@ -39,6 +39,8 @@ import {
   ComboboxItem,
   ComboboxList,
 } from '#remixcn/ui/combobox.tsx'
+
+import { EmptyValueChoices, ListedEmptyValueChoices } from './islands.tsx'
 
 interface ScriptEntry {
   href: string
@@ -321,6 +323,18 @@ export function ComboboxExamples(handle: Handle<{ stylesheets: string[]; script:
                   </ComboboxList>
                 </ComboboxContent>
               </Combobox>
+            </Example>
+            <Example
+              title="Empty values"
+              description="None and Unlabelled send an empty value, as the placeholder does, and stay chosen."
+            >
+              <EmptyValueChoices />
+            </Example>
+            <Example
+              title="Empty values, listed"
+              description="The same None choices, written by hand in the list and passed only as filteredItems."
+            >
+              <ListedEmptyValueChoices />
             </Example>
           </div>
         </Section>
