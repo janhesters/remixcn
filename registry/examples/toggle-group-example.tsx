@@ -78,7 +78,7 @@ export const ToggleGroupDemo = clientEntry(import.meta.url, function ToggleGroup
       <ToggleGroupItem value="italic" aria-label="Toggle italic">
         <ItalicIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem value="strikethrough" aria-label="Toggle strikethrough">
+      <ToggleGroupItem value="underline" aria-label="Toggle underline">
         <UnderlineIcon />
       </ToggleGroupItem>
     </ToggleGroup>
@@ -162,7 +162,7 @@ export const ToggleGroupDisabled = clientEntry(import.meta.url, function ToggleG
       <ToggleGroupItem value="italic" aria-label="Toggle italic">
         <ItalicIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem value="strikethrough" aria-label="Toggle strikethrough">
+      <ToggleGroupItem value="underline" aria-label="Toggle underline">
         <UnderlineIcon />
       </ToggleGroupItem>
     </ToggleGroup>

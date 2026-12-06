@@ -61,7 +61,7 @@ function computed(locator: ReturnType<Page['locator']>, property: string) {
 async function states(page: Page) {
   let checkbox = section(page, 'checkbox')
   let switches = section(page, 'switch')
-  let radios = section(page, 'radio-group')
+  let density = page.getByRole('radiogroup', { name: 'Density' })
   let toggles = section(page, 'toggle')
   let groups = section(page, 'toggle-group')
 
@@ -73,7 +73,7 @@ async function states(page: Page) {
     rows: await checkbox
       .getByRole('checkbox', { name: /^Select / })
       .evaluateAll((inputs) => inputs.map((input) => (input as HTMLInputElement).checked)),
-    comfortable: await radios.getByRole('radio', { name: 'Comfortable' }).first().isChecked(),
+    comfortable: await density.getByRole('radio', { name: 'Comfortable' }).isChecked(),
     bluetooth: await switches.getByRole('switch', { name: 'Bluetooth' }).isChecked(),
     airplane: await switches.getByRole('switch', { name: 'Airplane mode' }).isChecked(),
     bold: await toggles.getByRole('button', { name: 'Bold', exact: true }).first().getAttribute('aria-pressed'),
@@ -335,7 +335,7 @@ describe('controls', () => {
   it("fills checked controls with each theme's primary color", async (t) => {
     let page = await open(t)
     let box = example(page, 'With description').getByRole('checkbox')
-    let radio = page.getByRole('radio', { name: 'Comfortable' })
+    let radio = page.getByRole('radiogroup', { name: 'Density' }).getByRole('radio', { name: 'Comfortable' })
     let track = page.getByRole('switch', { name: 'Bluetooth' })
 
     // Engines write oklch() colors differently, so compare with the engine's
@@ -358,7 +358,7 @@ describe('controls', () => {
     let page = await open(t)
     let controls = [
       section(page, 'checkbox').getByRole('checkbox', { name: 'Accept terms and conditions' }).first(),
-      section(page, 'radio-group').getByRole('radio', { name: 'Comfortable' }).first(),
+      page.getByRole('radiogroup', { name: 'Density' }).getByRole('radio', { name: 'Comfortable' }),
       page.getByRole('switch', { name: 'Bluetooth' }),
       section(page, 'toggle').getByRole('button', { name: 'Bold', exact: true }).first(),
     ]
@@ -393,7 +393,8 @@ describe('controls', () => {
       await computed(example(page, 'With description').locator('[data-slot="checkbox-indicator"]'), 'display'),
       'none',
     )
-    assert.equal(await computed(page.getByRole('radio', { name: 'Comfortable' }), 'appearance'), 'auto')
+    let density = page.getByRole('radiogroup', { name: 'Density' })
+    assert.equal(await computed(density.getByRole('radio', { name: 'Comfortable' }), 'appearance'), 'auto')
 
     let track = page.getByRole('switch', { name: 'Bluetooth' })
     let thumb = example(page, 'With label').locator('[data-slot="switch-thumb"]')

@@ -8,6 +8,7 @@ import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
 import {
+  FieldChoiceCard,
   FieldDemo,
   FieldHorizontal,
   FieldInvoiceForm,
@@ -465,6 +466,9 @@ export function FieldExamples(handle: Handle<{ stylesheets: string[]; script: Sc
               </Example>
               <Example id="field-radios" title="Radios">
                 <FieldRadios />
+              </Example>
+              <Example id="field-choice-card" title="Choice card">
+                <FieldChoiceCard />
               </Example>
               <Example id="field-switches" title="Switches">
                 <FieldSwitches />
