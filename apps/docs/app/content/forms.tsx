@@ -247,6 +247,15 @@ router.map(routes.invoices, invoicesController)`,
   },
 } satisfies Record<string, GuideSnippet>
 
+/**
+ * Posts the browser refuses but the server's checks accept, as the guide
+ * describes them. forms.test.ts runs them through the form fixture's checks.
+ */
+export const browserOnly = {
+  amount: { value: '10.03', step: '0.05' },
+  due: { value: '2026-02-30', min: '2026-01-01' },
+}
+
 const fixture = `${repository}/tree/main/test/fixtures/form`
 
 export const page: DocsPage = {
@@ -376,6 +385,23 @@ export const page: DocsPage = {
             <Code>formError</Code> with status 409. It shows above the form and marks no field invalid.
           </li>
         </List>
+        <P>
+          The server checks every field again, but not always with the browser's exact rule. Two fields differ in the
+          recipe as it ships:
+        </P>
+        <List>
+          <li>
+            Amount: the field's <Code>step</Code> is {browserOnly.amount.step}, so the browser refuses{' '}
+            {browserOnly.amount.value}. The schema checks only that the amount is at least 1 and at most 10,000, so a
+            post that skips the browser saves {browserOnly.amount.value}.
+          </li>
+          <li>
+            Due date: the browser's date field sends only days that exist, from {browserOnly.due.min} on. The schema
+            checks that the text has the <Code>YYYY-MM-DD</Code> shape and doesn't sort before {browserOnly.due.min}, so
+            it accepts {browserOnly.due.value}, a day that doesn't exist.
+          </li>
+        </List>
+        <P>If your app relies on either rule, add it to the schema too.</P>
       </Section>
       <Section {...sections.action}>
         <P>
@@ -402,8 +428,10 @@ export const page: DocsPage = {
             doesn't post the invoice again.
           </li>
           <li>
-            The in-memory <Code>Map</Code> only keeps the example short. Save the invoice in your database, and check
-            that the user may create it, before you redirect.
+            The in-memory <Code>Map</Code> only keeps the example short. Every visitor shares it, and <Code>index</Code>{' '}
+            shows the notice of any saved invoice whose number is in the link, whoever created it. When you save
+            invoices in your database instead, record who owns each one. Check that the user may create the invoice
+            before you save it and redirect, and that the visitor may see it before <Code>index</Code> shows its notice.
           </li>
         </List>
         <P>

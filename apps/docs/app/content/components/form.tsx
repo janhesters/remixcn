@@ -2,17 +2,35 @@ import * as examples from '../../../../../registry/examples/form.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { A, Code, List, P } from '../../ui.tsx'
 
+/** The page `npx remix new` writes at app/actions/home-page.tsx, with the form. test/cli.test.ts installs and renders it. */
+export const usage = `// app/actions/home-page.tsx, the page npx remix new renders at /.
+import type { Handle } from 'remix/component'
+
+// remixcn add form installs the recipe in app/ui/public/components/.
+import { InvoiceForm } from '../ui/public/components/form.tsx'
+import type { InvoiceFormProps } from '../ui/public/components/form.tsx'
+import { Document } from './document.tsx'
+
+export function HomePage(handle: Handle<Omit<InvoiceFormProps, 'action'>>) {
+  return () => {
+    // GET: no props for an empty form, or the notice of the last save.
+    // A refused POST: the values the user sent, the field errors, or an error for the whole form.
+    let { values, errors, formError, notice } = handle.props
+
+    return (
+      <Document title="New invoice">
+        <main>
+          <InvoiceForm action="/invoices" values={values} errors={errors} formError={formError} notice={notice} />
+        </main>
+      </Document>
+    )
+  }
+}`
+
 export const page = componentPage({
   name: 'form',
   keywords: ['validation', 'server validation', 'react hook form', 'zod', 'data-schema', 'errors', 'recipe', 'action'],
-  usage: `// remixcn add form installs it in your components directory.
-import { InvoiceForm } from '#remixcn/components/form.tsx'
-
-// GET: an empty form, or the notice of the last save.
-<InvoiceForm action="/invoices" notice={notice} />
-
-// A refused POST: the values the user sent, the field errors, or an error for the whole form.
-<InvoiceForm action="/invoices" values={values} errors={errors} formError={formError} />`,
+  usage,
   usageNotes: () => (
     <>
       <P>
@@ -20,6 +38,13 @@ import { InvoiceForm } from '#remixcn/components/form.tsx'
         <A to="docs/components/field/">Field</A> with React Hook Form and Zod. RemixCN's recipe builds the same flows
         with what the browser and Remix already have: <Code>{'<form method="post">'}</Code>, HTML constraints,{' '}
         <Code>FormData</Code>, and an action that checks the post again on the server.
+      </P>
+      <P>
+        The usage is <Code>app/actions/home-page.tsx</Code> of an app that <Code>npx remix new</Code> set up, with the
+        form in place of the welcome page. The starter's controller renders it at <Code>/</Code> unchanged. Your own
+        files import the installed <Code>form.tsx</Code> by its relative path: TypeScript refuses a{' '}
+        <Code>#remixcn/</Code> import with a <Code>.tsx</Code> extension in such an app. The{' '}
+        <A to="docs/forms/">Forms</A> guide adds the <Code>/invoices</Code> action the form posts to.
       </P>
       <P>Three places hold the form. Change them together:</P>
       <List ordered>

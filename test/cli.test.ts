@@ -13,6 +13,7 @@ import {
   symlinkSync,
   writeFileSync,
 } from 'node:fs'
+import { createRequire } from 'node:module'
 import { createServer } from 'node:net'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -29,6 +30,7 @@ import { agentPromptCommands } from '../apps/docs/app/agent-prompt.ts'
 import { chartCategories } from '../apps/docs/app/charts.ts'
 import { categoryCommand, chartPath, copiedCharts } from '../apps/docs/app/content/charts.tsx'
 import { discoveryCommands, overwriteCommands, quickStart } from '../apps/docs/app/content/cli.tsx'
+import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
 import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
 import { snippets as scrollFadeGuide } from '../apps/docs/app/content/scroll-fade.tsx'
@@ -1881,6 +1883,58 @@ describe('the packed remixcn executable', () => {
         }
         for (let file of manual)
           assert.equal(readFileSync(join(app, file.installsTo), 'utf8'), file.code, file.installsTo)
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
+    "installs the Form recipe in a fresh remix new app, where the Form reference's usage is the home page: it typechecks and renders the form at /",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'form-usage-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        // The app remix 3.3.0's `remix new` writes, with the consumer fixture's package.json for its pinned versions.
+        let fromRemix = createRequire(fileURLToPath(import.meta.resolve('remix/package.json')))
+        let template = join(dirname(fromRemix.resolve('@remix-run/cli/package.json')), 'template')
+        let app = join(scratch, 'form-usage')
+        cpSync(template, app, { recursive: true })
+        cpSync(join(root, 'test/fixtures/consumer-app/package.json'), join(app, 'package.json'))
+        symlinkSync(join(root, 'node_modules'), join(app, 'node_modules'), 'dir')
+        writeFileSync(
+          join(app, 'components.json'),
+          JSON.stringify({ registries: { '@remixcn': `${workspace.url}{name}.json` } }),
+        )
+        await remixcn(['init', '--cwd', app])
+        await remixcn(['add', 'form', '--cwd', app])
+
+        let file = formUsage.match(/^\/\/ (app\/\S+\.tsx)\b/)?.[1]
+        assert.equal(file, 'app/actions/home-page.tsx')
+        assert.ok(existsSync(join(app, file)), `remix new writes ${file}`)
+        writeFileSync(join(app, file), `${formUsage}\n`)
+        writeFileSync(
+          join(app, 'app/try-home.ts'),
+          [
+            "import { router } from './router.ts'",
+            '',
+            "let response = await router.fetch(new Request('http://localhost/'))",
+            'let page = { status: response.status, html: await response.text() }',
+            'process.stdout.write(JSON.stringify(page), () => process.exit(0))',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+        let result = await runNode(['--import', 'remix/node-tsx', 'app/try-home.ts'], app)
+        assert.equal(result.status, 0, result.stderr)
+        let { status, html } = JSON.parse(result.stdout)
+        assert.equal(status, 200)
+        assert.match(html, /<title>New invoice<\/title>/)
+        assert.match(html, /<form[^>]*action="\/invoices"/)
+        assert.match(html, /<input[^>]*name="amount"[^>]*>/)
       } finally {
         await workspace.close()
       }
