@@ -125,6 +125,35 @@ async function until(page: Page, condition: () => boolean | Promise<boolean>, me
   assert.fail(message)
 }
 
+// Records where a viewport stands when the wheel reaches it. The listener
+// isn't passive, so every engine runs it before the wheel scrolls the view.
+function recordWheelStart(locator: Locator) {
+  return locator.evaluate((element) => {
+    let record = () => Object.assign(window, { wheelStart: element.scrollTop })
+    element.addEventListener('wheel', record, { once: true, passive: false })
+  })
+}
+
+// Waits up to 5 seconds for the wheel's scroll to land `distance` above where
+// it started. WebKit animates it over several frames, later on a busy machine,
+// and its scrollend can fire before the scroll is over.
+async function wheelLanded(locator: Locator, distance: number) {
+  let start = () => locator.page().evaluate(() => (window as unknown as { wheelStart?: number }).wheelStart)
+  try {
+    await locator.page().waitForFunction(
+      ({ element, distance }) => {
+        let start = (window as unknown as { wheelStart?: number }).wheelStart
+        return start !== undefined && Math.abs(element.scrollTop - (start - distance)) <= 1
+      },
+      { element: await locator.elementHandle(), distance },
+      { timeout: 5_000, polling: 30 },
+    )
+  } catch (error) {
+    let message = `the wheel's scroll never landed ${distance}px above ${await start()}: it stands at ${await scrollTop(locator)}`
+    throw new Error(message, { cause: error })
+  }
+}
+
 // Waits until no reply is on its way: the content drops aria-busy.
 function settled(page: Page, name: string) {
   return example(page, name).locator('[data-slot="message-scroller-content"]:not([aria-busy])').waitFor()
@@ -286,10 +315,12 @@ describe('Message Scroller examples', () => {
     await streaming.locator('[data-message-id="chat-2-assistant"]').waitFor()
     let { x, y } = await center(transcript)
     await page.mouse.move(x, y)
+    await recordWheelStart(transcript)
     await page.mouse.wheel(0, -120)
     // Regression: the view kept following the reply between reading its position and the wheel, so a fixed start missed the scroll; https://github.com/janhesters/remixcn/pull/287
     await until(page, async () => (await fromEnd(transcript)) > 60, 'the wheel scrolls up from the live edge')
-    await page.waitForTimeout(100)
+    // Regression: WebKit's wheel scroll landed after a fixed wait read the position; https://github.com/janhesters/remixcn/actions/runs/47216631840/job/144648277521
+    await wheelLanded(transcript, 120)
     let reading = await scrollTop(transcript)
 
     await settled(page, 'message-scroller-streaming')
