@@ -1,12 +1,16 @@
 import * as assert from 'remix/assert'
-import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { paintColors, toRgba } from './paint.ts'
 import { createDisplayExamples } from './fixtures/display/server.tsx'
+import { probe } from './phases.ts'
+import { serveExamples } from './serve-examples.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#655).
+const it = probe('display')
 
 // Pages open with reduced motion, so transitions take 0s and animations stay
 // still. The motion test opts back in.
@@ -14,16 +18,12 @@ async function open(
   t: TestContext,
   { reducedMotion = 'reduce' as 'reduce' | 'no-preference', clock = false, hydrate = true } = {},
 ) {
-  let examples = await createDisplayExamples()
-  t.after(() => void examples.close())
-
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let { page, server, newPage } = await serveExamples(t, 'display', createDisplayExamples)
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
   if (clock) await page.clock.install()
   await page.goto('/')
   if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server }
+  return { page, server, newPage }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -116,10 +116,9 @@ describe('Display and feedback examples', () => {
   })
 
   it('keep avatars safe as plain HTML: the fallback names each one, and the box keeps its size', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let static_ = await context.newPage()
+    let { newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.goto('/')
 
     let state = await avatarState(static_, '[data-example-avatar="broken"]')
@@ -474,10 +473,9 @@ describe('Display and feedback styles', () => {
   })
 
   it('keep the Typography lead 24px below the title wherever the plain paragraph example renders', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let static_ = await context.newPage()
+    let { newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.emulateMedia({ colorScheme: 'light' })
 
     for (let order of ['alone', 'after-p', 'before-p']) {

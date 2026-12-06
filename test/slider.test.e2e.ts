@@ -1,13 +1,12 @@
-import type { BrowserContext } from 'playwright'
 import * as assert from 'remix/assert'
-import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio, parseColor } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createSliderExamples } from './fixtures/slider/server.tsx'
-import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
+import { phase, probe, step } from './phases.ts'
+import { serveExamples } from './serve-examples.ts'
 
 // Each test records its phases, so one that fails or never finishes says where it was (#524).
 const it = probe('slider')
@@ -15,33 +14,11 @@ const it = probe('slider')
 // Pages open with reduced motion, so the thumb's halo takes 0s and every read
 // sees the final style.
 async function open(t: TestContext, { javaScriptEnabled = true } = {}) {
-  phase(t, 'open: start')
-  // First, so their teardown keeps a failed test's traces before the pages close.
-  let trace = traceOnFailure(t)
-  let plainTrace = javaScriptEnabled ? undefined : traceOnFailure(t, { label: 'plain' })
-  let examples = await step(t, 'create the slider examples', createSliderExamples)
-  t.after(() => void examples.close())
-
-  let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
-  // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
-  // and server. So the no-JavaScript context closes first: on Node 24.3.0 a connection it keeps open,
-  // even one that never sent a request, holds the server's close (#524).
-  let plainContext: BrowserContext | undefined
-  t.after(function closePlainContext() {
-    return plainContext?.close()
-  })
-  let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
-  await step(t, 'start the trace', () => trace.start(page))
-  if (!javaScriptEnabled) {
-    let browser = page.context().browser()!
-    let context = await step(t, 'plain: browser.newContext({"javaScriptEnabled":false})', () =>
-      browser.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl }),
-    )
-    plainContext = context
-    let plain = await step(t, 'plain: context.newPage()', () => context.newPage())
-    page = watchPage(t, plain, { label: 'plain', watchdog: false })
-    await step(t, 'start the trace (plain)', () => plainTrace!.start(plain))
-  }
+  let opened = await serveExamples(t, 'slider', createSliderExamples)
+  // A page without JavaScript never answers the watchdog's checks.
+  let page = javaScriptEnabled
+    ? opened.page
+    : await opened.newPage('plain', { javaScriptEnabled: false }, { watchdog: false })
 
   let errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -96,7 +73,9 @@ function computed(page: Page, selector: string, property: string) {
 describe('Slider examples', () => {
   it('renders native thumbs on the server and hydrates them without errors', async (t) => {
     let { page, errors } = await open(t)
-    let html = await (await fetch(new URL('/', page.url()))).text()
+    // Steps of their own, so a stalled request or body read isn't left behind hydration as the last record (#533).
+    let response = await step(t, "fetch('/') outside the browser", () => fetch(new URL('/', page.url())))
+    let html = await step(t, "read the body of '/'", () => response.text())
 
     assert.match(html, /<input[^>]*type="range"[^>]*data-slot="slider-thumb"/)
     assert.equal(await page.getByRole('slider').count(), 30)
@@ -170,13 +149,7 @@ describe('Slider examples', () => {
   })
 
   it('keeps a value the user set before hydration', async (t) => {
-    phase(t, 'open: start, with the entry held')
-    let trace = traceOnFailure(t)
-    let examples = await step(t, 'create the slider examples', createSliderExamples)
-    t.after(() => void examples.close())
-    let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
-    let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
-    await step(t, 'start the trace', () => trace.start(page))
+    let { page } = await serveExamples(t, 'slider', createSliderExamples)
     let release!: () => void
     let held = new Promise<void>((resolve) => (release = resolve))
     await page.route(/entry\.ts/, async (route) => {

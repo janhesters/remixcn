@@ -1,10 +1,14 @@
 import * as assert from 'remix/assert'
-import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createCarouselExamples } from './fixtures/carousel/server.tsx'
+import { probe } from './phases.ts'
+import { serveExamples } from './serve-examples.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#655).
+const it = probe('carousel')
 
 // Pages open with reduced motion, so the carousel jumps instead of scrolling
 // smoothly and every read sees the final position. Tests about motion opt back in.
@@ -13,11 +17,7 @@ async function open(
   t: TestContext,
   { reducedMotion = 'reduce' as 'reduce' | 'no-preference', clock = false as boolean | 'paused', hydrate = true } = {},
 ) {
-  let examples = await createCarouselExamples()
-  t.after(() => void examples.close())
-
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let { page, server, newPage } = await serveExamples(t, 'carousel', createCarouselExamples)
   let errors: string[] = []
   page.on('console', (message) => {
     if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text())
@@ -28,7 +28,7 @@ async function open(
   if (clock === 'paused') await page.clock.pauseAt(Date.now() + 1000)
   await page.goto('/')
   if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server, errors }
+  return { page, server, newPage, errors }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -252,7 +252,7 @@ function pressAndRecord(button: ReturnType<Page['locator']>, step: number) {
 
 describe('Carousel examples', () => {
   it('hydrate without errors and pass the axe-core WCAG checks before and after, in both themes', async (t) => {
-    let { page, server, errors } = await open(t)
+    let { page, server, newPage, errors } = await open(t)
 
     for (let colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
@@ -262,9 +262,7 @@ describe('Carousel examples', () => {
     assert.equal(await page.locator('[data-slot="carousel"]:not([data-ready])').count(), 1, 'only the static one')
 
     // axe needs JavaScript in the page, so the page's own modules are blocked instead: it never hydrates.
-    let context = await page.context().browser()!.newContext()
-    t.after(() => context.close())
-    let unhydrated = await context.newPage()
+    let unhydrated = await newPage('unhydrated')
     await unhydrated.route(
       (url) => url.pathname.startsWith('/assets/') && !url.pathname.endsWith('.css'),
       (route) => route.abort(),
@@ -294,10 +292,9 @@ describe('Carousel examples', () => {
   })
 
   it('scroll natively without JavaScript, with a scrollbar and disabled buttons', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let unhydrated = await context.newPage()
+    let { newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let unhydrated = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await unhydrated.goto('/')
 
     let basic = carouselIn(unhydrated, 'Basic')
