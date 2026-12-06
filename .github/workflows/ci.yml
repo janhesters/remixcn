@@ -64,18 +64,20 @@ jobs:
         timeout-minutes: 12
         run: bun run check $LANES --diagnostics .diagnostics
 
-      # Diagnostics come from fixtures with invented data. They are uploaded
-      # only after a check finds no credentials in them.
+      # Diagnostics come from fixtures with invented data. The check reads
+      # every file and each entry of every trace, copies the bytes it passed
+      # into a new folder, and leaves out a trace it can't check. Only that
+      # folder is uploaded, and only when the check finds no credentials.
       - name: Check the diagnostics for credentials
         id: scan
         if: failure() && hashFiles('.diagnostics/**') != ''
-        run: node scripts/check-secrets.ts .diagnostics
+        run: node scripts/check-secrets.ts --stage .diagnostics-upload .diagnostics
       - name: Upload the diagnostics
         if: failure() && steps.scan.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: diagnostics-static
-          path: .diagnostics
+          path: .diagnostics-upload
           retention-days: 7
           if-no-files-found: ignore
           # The folder's name starts with a dot, which the action skips unless told.
@@ -131,14 +133,14 @@ jobs:
       - name: Check the diagnostics for credentials
         id: scan
         if: failure() && hashFiles('.diagnostics/**') != ''
-        run: node scripts/check-secrets.ts .diagnostics
+        run: node scripts/check-secrets.ts --stage .diagnostics-upload .diagnostics
       - name: Upload the diagnostics
         if: failure() && steps.scan.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           # Each job's own name, so every failed job keeps its diagnostics.
           name: ${{ env.ARTIFACT }}
-          path: .diagnostics
+          path: .diagnostics-upload
           retention-days: 7
           if-no-files-found: ignore
           include-hidden-files: true
