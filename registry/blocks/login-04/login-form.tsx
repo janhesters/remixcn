@@ -91,6 +91,8 @@ export interface LoginFormProps {
  * shadcn's placeholder: put your own image there.
  */
 export function LoginForm(handle: Handle<LoginFormProps>) {
+  // Ids from the form's own handle, so each of two forms on a page keeps its labels.
+  let id = (name: string) => `login-04-${handle.id}-${name}`
   let status = ''
   let listening = false
   handle.queueTask(() => {
@@ -132,9 +134,9 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                   <p mix={styles.lead}>Login to your Acme Inc account</p>
                 </div>
                 <Field>
-                  <FieldLabel for="email">Email</FieldLabel>
+                  <FieldLabel for={id('email')}>Email</FieldLabel>
                   <Input
-                    id="email"
+                    id={id('email')}
                     name="email"
                     type="email"
                     autocomplete="username"
@@ -144,12 +146,12 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                 </Field>
                 <Field>
                   <div mix={styles.labelRow}>
-                    <FieldLabel for="password">Password</FieldLabel>
+                    <FieldLabel for={id('password')}>Password</FieldLabel>
                     <a href={forgotPasswordHref} mix={styles.recover}>
                       Forgot your password?
                     </a>
                   </div>
-                  <Input id="password" name="password" type="password" autocomplete="current-password" required />
+                  <Input id={id('password')} name="password" type="password" autocomplete="current-password" required />
                 </Field>
                 <Field>
                   <Button type="submit" disabled={!action && !listening}>

@@ -2,6 +2,7 @@
 import * as assert from 'remix/assert'
 
 import type { BlockCase, FormKit, LoginBlockTests } from '../block-tests.ts'
+import { assertPairedFields } from '../paired-forms.ts'
 
 export default {
   params: { providers: ['Login with Apple', 'Login with Google', 'Login with Meta'], password: true },
@@ -63,6 +64,16 @@ export default {
           light!.every((id) => !dark!.includes(id)),
           'the two covers share no id',
         )
+      },
+    })),
+    ...[true, false].map((javaScript): BlockCase<FormKit> => ({
+      title: `keeps the labels of each of two Login 04 forms in one document with its own fields ${javaScript ? 'once hydrated' : 'without JavaScript'}`,
+      async run(t, { open }) {
+        let { page } = await open(t, '/login-04/pair', { width: 1000, javaScript })
+        await assertPairedFields(page, [
+          { label: 'Email', name: 'email' },
+          { label: 'Password', name: 'password' },
+        ])
       },
     })),
   ],
