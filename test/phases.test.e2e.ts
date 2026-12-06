@@ -1,5 +1,5 @@
-import { spawn } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { spawn, spawnSync } from 'node:child_process'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -10,6 +10,8 @@ import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
+
+import { traceLimits } from '../scripts/trace-scan.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const remix = fileURLToPath(new URL('../node_modules/remix/dist/cli-entry.js', import.meta.url))
@@ -247,4 +249,42 @@ describe('phase records', () => {
     assert.ok(records.indexOf(`${serve}: start`) < records.indexOf('page: closed'), log)
     assert.ok(!records.includes('teardown done'), log)
   })
+
+  it(
+    "pass CI's credential check, which stages both contexts' traces with the log and leaves out a trace it can't check",
+    runTimeout,
+    async (t) => {
+      let test = 'fails an assertion in a page without JavaScript beside the runner'
+      let { engine, status, output, diagnostics } = await runFixture(t, 'fails-beside')
+      assert.equal(status, 1, output)
+      let traces = ['page', 'static'].map(
+        (label) => `traces/fixture--${test.toLowerCase().replaceAll(' ', '-')}--${label}--${engine}.zip`,
+      )
+      let beside = readFileSync(join(diagnostics, traces[1]!))
+      writeFileSync(join(diagnostics, 'traces/cut.zip'), beside.subarray(0, beside.length - 40))
+      writeFileSync(
+        join(diagnostics, 'traces/large.zip'),
+        Buffer.concat([beside, Buffer.alloc(traceLimits.archiveBytes - beside.length + 1)]),
+      )
+      let stage = `${diagnostics}-upload`
+      t.after(() => rmSync(stage, { recursive: true, force: true }))
+
+      let scan = spawnSync(process.execPath, ['scripts/check-secrets.ts', '--stage', stage, diagnostics], {
+        cwd: root,
+        encoding: 'utf8',
+      })
+
+      assert.equal(scan.status, 0, scan.stderr)
+      assert.match(scan.stderr, /traces\/cut\.zip: can't be checked, since it is damaged or isn't a ZIP archive/)
+      assert.match(scan.stderr, /traces\/large\.zip: can't be checked, since it is larger than 64 MiB/)
+      let staged = readdirSync(stage, { recursive: true, withFileTypes: true })
+        .filter((entry) => entry.isFile())
+        .map((entry) => join(entry.parentPath, entry.name).slice(stage.length + 1))
+        .toSorted()
+      assert.deepEqual(staged, ['phases-fixture.log', ...traces].toSorted())
+      for (let trace of traces) {
+        assert.ok(readFileSync(join(stage, trace)).equals(readFileSync(join(diagnostics, trace))), trace)
+      }
+    },
+  )
 })
