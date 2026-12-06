@@ -166,7 +166,9 @@ export function recordActions<T extends object>(t: TestContext, target: T, label
   return new Proxy(target, {
     get(object, key) {
       let value: unknown = Reflect.get(object, key, object)
-      if (typeof key === 'symbol') return value
+      // Playwright's own fields stay as they are: locator.and() and or() compare the other locator's _frame with
+      // their own, so a wrapped frame fails with "Locators must belong to the same frame" (#655).
+      if (typeof key === 'symbol' || key.startsWith('_')) return value
       if (typeof value !== 'function') return follow(t, value, `${label}.${key}`)
       let method = value as (...args: unknown[]) => unknown
       return (...args: unknown[]) => {
@@ -257,6 +259,36 @@ function slug(text: string) {
 /** How long stopping a trace may take, as long as a navigation may. */
 const traceStopMs = 10_000
 
+/** Stops tracing `context`, and keeps the trace in traces/ when the test failed. */
+async function keepTrace(t: TestContext, context: BrowserContext, label: string) {
+  let recorder = recorders.get(t)
+  if (!recorder) return
+  let record = (name: string) => phase(t, `trace (${label}): ${name}`)
+  let folder = directory()
+  let engine = context.browser()?.browserType().name() ?? 'browser'
+  let path =
+    recorder.failed && folder
+      ? join(folder, 'traces', `${recorder.file}--${slug(recorder.test)}--${label}--${engine}.zip`)
+      : undefined
+  try {
+    if (path) mkdirSync(join(folder!, 'traces'), { recursive: true })
+    // Bounded like a navigation, so a browser that stopped answering can't hold the teardown.
+    let stopped = await Promise.race([
+      context.tracing.stop(path ? { path } : {}).then(() => true),
+      delay(traceStopMs, false, { ref: false }),
+    ])
+    if (!stopped) record(`not saved: stopping it took longer than ${traceStopMs / 1000} s`)
+    else if (path) record(`saved to traces/${path.split('/').at(-1)}`)
+  } catch (error) {
+    record(`not saved: ${firstLine(error)}`)
+  }
+}
+
+async function startTrace(t: TestContext, context: BrowserContext, label: string) {
+  let title = `${recorders.get(t)?.test ?? 'test'} (${label})`
+  await context.tracing.start({ title, screenshots: true, snapshots: true })
+}
+
 /**
  * Traces one browser context of the test, and keeps the trace of a failed test
  * in the diagnostics folder's traces/, named by the test and the `label`. Call
@@ -269,38 +301,30 @@ const traceStopMs = 10_000
  */
 export function traceOnFailure(t: TestContext, { label = 'page' } = {}) {
   let context: BrowserContext | undefined
-  let record = (name: string) => phase(t, `trace (${label}): ${name}`)
   t.after(async function stopTrace() {
-    let recorder = recorders.get(t)
-    if (!context || !recorder) return
-    let folder = directory()
-    let engine = context.browser()?.browserType().name() ?? 'browser'
-    let path =
-      recorder.failed && folder
-        ? join(folder, 'traces', `${recorder.file}--${slug(recorder.test)}--${label}--${engine}.zip`)
-        : undefined
-    try {
-      if (path) mkdirSync(join(folder!, 'traces'), { recursive: true })
-      // Bounded like a navigation, so a browser that stopped answering can't hold the teardown.
-      let stopped = await Promise.race([
-        context.tracing.stop(path ? { path } : {}).then(() => true),
-        delay(traceStopMs, false, { ref: false }),
-      ])
-      if (!stopped) record(`not saved: stopping it took longer than ${traceStopMs / 1000} s`)
-      else if (path) record(`saved to traces/${path.split('/').at(-1)}`)
-    } catch (error) {
-      record(`not saved: ${firstLine(error)}`)
-    }
+    if (context) await keepTrace(t, context, label)
   })
   return {
     /** Starts tracing the page's context, when there is a diagnostics folder to keep a trace in. */
     async start(page: Page) {
       if (!directory()) return
       context = page.context()
-      let title = `${recorders.get(t)?.test ?? 'test'} (${label})`
-      await context.tracing.start({ title, screenshots: true, snapshots: true })
+      await startTrace(t, context, label)
     },
   }
+}
+
+/**
+ * Traces `context` as `label`, when there is a diagnostics folder to keep a
+ * trace in, for a context whose cleanup was registered before it opened, such
+ * as one of several a single cleanup closes. Returns the function that stops
+ * the trace and keeps a failed test's: call it in that cleanup, before the
+ * context closes.
+ */
+export async function traceContext(t: TestContext, context: BrowserContext, label: string) {
+  if (!directory()) return async () => {}
+  await startTrace(t, context, label)
+  return () => keepTrace(t, context, label)
 }
 
 /** Where a cleanup was registered: the file and line of the call to t.after. */

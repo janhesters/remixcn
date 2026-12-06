@@ -60,7 +60,7 @@ export async function fillCard(form: PaymentForm, within: Locator) {
  */
 export async function openPaymentForms(t: TestContext, { javaScriptEnabled = true } = {}) {
   let examples = await createFieldExamples()
-  t.after(() => void examples.close())
+  t.after(() => examples.close())
   let server = await createTestServer((request) => examples.fetch(request))
   // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page and
   // server. So the context without JavaScript closes first: on Node 24.3.0 a connection it keeps open,

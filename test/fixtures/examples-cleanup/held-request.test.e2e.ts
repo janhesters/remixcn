@@ -1,0 +1,68 @@
+// Runs test/serve-examples.ts with a request held open from each kind of context a test opens beside
+// the runner's page, touch and without JavaScript, and once with an exit before t.serve() took its
+// server. test/serve-examples.test.e2e.ts runs it through remix test and checks that every cleanup
+// ends, so the file reports (#655).
+import * as assert from 'remix/assert'
+import { describe } from 'remix/test'
+import type { TestContext } from 'remix/test'
+
+import { holdRequest, listens } from '../../held-request.ts'
+import { probe } from '../../phases.ts'
+import { serveExamples } from '../../serve-examples.ts'
+
+const it = probe('fixture')
+
+const html = `<!doctype html><html lang="en"><head><title>Cleanup</title></head><body><p>Examples</p></body></html>`
+
+/**
+ * A page small enough that a loaded browser opens it at once, and the close the cases check. A post
+ * waits for its body, as a form's handler does, so a request whose body never comes stays in progress.
+ */
+function createExamples(onClose = () => {}) {
+  return async () => ({
+    async fetch(request: Request) {
+      if (request.method === 'POST') await request.text()
+      return new Response(html, { headers: { 'Content-Type': 'text/html' } })
+    },
+    close: onClose,
+  })
+}
+
+describe('Examples cleanup fixture', () => {
+  for (let [label, options] of [
+    ['touch', { hasTouch: true }],
+    ['static', { javaScriptEnabled: false }],
+  ] as const) {
+    it(`holds a request open from a ${label} context beside the runner's page`, async (t) => {
+      let { server, newPage } = await serveExamples(t, 'cleanup', createExamples())
+      let page = await newPage(label, options, { watchdog: false })
+      await page.goto('/')
+      await holdRequest(server.baseUrl, page.context())
+    })
+  }
+
+  it('ends before t.serve() took its server, and leaves nothing listening', async (t) => {
+    let closed = new Error('browser.newPage: Target page, context or browser has been closed')
+    let baseUrl: string | undefined
+    let examplesClosed = false
+    let failingServe = new Proxy(t, {
+      get: (target, key) =>
+        key === 'serve'
+          ? (server: { baseUrl: string }) => {
+              baseUrl = server.baseUrl
+              return Promise.reject(closed)
+            }
+          : Reflect.get(target, key, target),
+    }) as TestContext
+    let create = createExamples(() => void (examplesClosed = true))
+    await assert.rejects(serveExamples(failingServe, 'cleanup', create), (error: unknown) => error === closed)
+    assert.ok(baseUrl, 't.serve() got the server')
+    assert.equal(await listens(baseUrl), true, 'the server listens until the teardown')
+
+    // Cleanups run in the order they were added, so this one runs after the setup's own.
+    t.after(async function checkNothingListens() {
+      assert.equal(await listens(baseUrl!), false, 'the server stopped listening')
+      assert.equal(examplesClosed, true, 'the examples closed')
+    })
+  })
+})
