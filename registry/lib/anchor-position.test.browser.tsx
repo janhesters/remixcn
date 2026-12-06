@@ -8,11 +8,13 @@ import type { TestContext } from 'remix/test'
 import { anchorPosition, positionFloating } from '#remixcn/lib/anchor-position.ts'
 import type { AnchorPoint, FloatingOptions, VirtualAnchor } from '#remixcn/lib/anchor-position.ts'
 
-function nextFrame() {
-  return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+import { openFrame } from '../../test/frame.ts'
+
+function nextFrame(view: Window = window) {
+  return new Promise((resolve) => view.requestAnimationFrame(() => view.requestAnimationFrame(resolve)))
 }
 
-function setup(t: TestContext, anchorStyle: string) {
+function setup(t: TestContext, anchorStyle: string, document = globalThis.document) {
   let anchor = document.createElement('button')
   anchor.textContent = 'Anchor'
   anchor.style.cssText = `position: fixed; width: 40px; height: 20px; padding: 0; border: 0; ${anchorStyle}`
@@ -219,24 +221,27 @@ for (let strategy of ['auto', 'measure'] as const) {
     })
 
     it('repositions when the window resizes and the anchor changes size', async (t) => {
-      let frame = window.frameElement as HTMLIFrameElement
-      let width = frame.width
-      t.after(() => {
-        frame.width = width
-      })
-      let { anchor, floating } = setup(t, 'right: 10px; top: 50px')
-      start(t, floating, anchor, { strategy, align: 'end' })
-      await nextFrame()
-      assert.equal(box(floating).right, innerWidth - 10)
+      // A window of its own to resize, running its own copy of the module.
+      let frame = await openFrame<typeof import('#remixcn/lib/anchor-position.ts')>(
+        t,
+        new URL('./anchor-position.ts', import.meta.url),
+        { width: 600, height: 400 },
+      )
+      let { anchor, floating } = setup(t, 'right: 10px; top: 50px', frame.document)
+      t.after(frame.module.positionFloating(floating, anchor, { strategy, align: 'end' }))
+      await nextFrame(frame.view)
+      assert.equal(frame.view.innerWidth, 600)
+      assert.equal(box(floating).right, 590)
 
-      frame.width = String(innerWidth - 100)
-      await nextFrame()
-      await nextFrame()
-      assert.equal(box(floating).right, innerWidth - 10)
+      frame.element.style.width = '500px'
+      await nextFrame(frame.view)
+      await nextFrame(frame.view)
+      assert.equal(frame.view.innerWidth, 500)
+      assert.equal(box(floating).right, 490)
 
       anchor.style.width = '60px'
-      await nextFrame()
-      await nextFrame()
+      await nextFrame(frame.view)
+      await nextFrame(frame.view)
       assert.equal(floating.style.getPropertyValue('--anchor-width'), '60px')
     })
 

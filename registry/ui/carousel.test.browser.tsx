@@ -16,6 +16,8 @@ import {
 } from './carousel.tsx'
 import type { CarouselApi, CarouselProps } from './carousel.tsx'
 
+import { openFrame } from '../../test/frame.ts'
+
 // Browser tests run without theme.css, so the frame sets the one token the
 // carousel measures with: --spacing, for the 1rem gap between slides.
 const frame = css({ '--spacing': '0.25rem', width: '300px', fontSize: '16px' })
@@ -41,6 +43,18 @@ async function until(check: () => boolean, message: string | (() => string), tim
     if (performance.now() - start > timeout) assert.fail(typeof message === 'string' ? message : message())
     await new Promise((resolve) => requestAnimationFrame(resolve))
   }
+}
+
+/**
+ * A frame of the given width, 300px tall, whose own window runs the carousels
+ * of test/fixtures/carousel/framed.tsx, so a test can resize that window.
+ */
+function openCarouselFrame(t: TestContext, width: number) {
+  return openFrame<typeof import('../../test/fixtures/carousel/framed.tsx')>(
+    t,
+    new URL('../../test/fixtures/carousel/framed.tsx', import.meta.url),
+    { width, height: 300 },
+  )
 }
 
 function part(container: HTMLElement, slot: string, index = 0) {
@@ -439,46 +453,26 @@ describe('Carousel in the browser', () => {
   })
 
   it('keeps the selected slide when a window resize re-snaps before the resize is observed', async (t) => {
-    // The test runs in a frame: resizing the frame resizes its window. The
-    // browser re-snaps at once and sends that scroll event before any
-    // ResizeObserver callback, so the carousel must measure again first.
-    let frame = window.frameElement as HTMLElement | null
-    assert.ok(frame, 'browser tests run in a frame')
-    let width = frame.style.width
-    t.after(() => (frame.style.width = width))
-    frame.style.width = '600px'
-
-    let events: number[] = []
-    let api: CarouselApi | undefined
-    let { container, cleanup } = render(
-      <div mix={css({ '--spacing': '0.25rem', width: '50vw' })}>
-        <Carousel
-          aria-label="Invoices"
-          setApi={(value) => (api = value)}
-          mix={on(carouselSelectType, (event) => void events.push(event.index))}
-        >
-          <CarouselContent>
-            {[1, 2, 3, 4, 5].map((number) => (
-              <CarouselItem key={number}>{number}</CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
-      </div>,
-    )
-    t.after(cleanup)
-    await until(() => api !== undefined, 'the carousel never ran')
-    let viewport = part(container, 'carousel-content')
-    let current = api as CarouselApi
+    // Resizing the frame resizes its window. The browser re-snaps at once and
+    // sends that scroll event before any ResizeObserver callback, so the
+    // carousel must measure again first.
+    let frame = await openCarouselFrame(t, 600)
+    let carousel = frame.module.mountHalfWindowCarousel()
+    t.after(carousel.cleanup)
+    await until(() => carousel.api() !== undefined, 'the carousel never ran')
+    let viewport = part(carousel.container, 'carousel-content')
+    let current = carousel.api() as CarouselApi
     current.scrollTo(2, { instant: true })
     await until(() => Math.abs(viewport.scrollLeft - 2 * 316) < 1, `scrollLeft ${viewport.scrollLeft}`)
     await new Promise((resolve) => setTimeout(resolve, 200))
 
-    frame.style.width = '400px'
+    frame.element.style.width = '400px'
     await until(() => viewport.clientWidth === 200, `width ${viewport.clientWidth}`)
     await new Promise((resolve) => setTimeout(resolve, 300))
     assert.equal(current.selectedIndex, 2)
     assert.equal(Math.round(viewport.scrollLeft), 2 * 216)
-    assert.deepEqual(events, [0, 2])
+    // The frame's array has the frame's prototype, so compare a copy made here.
+    assert.deepEqual([...carousel.events], [0, 2])
   })
 
   it('counts snaps from the slides, not from content that overflows the last one', async (t) => {
@@ -547,45 +541,25 @@ describe('Carousel in the browser', () => {
   })
 
   it('measures again when a style for a narrower window moves the slides without resizing them', async (t) => {
-    let frame = window.frameElement as HTMLElement | null
-    assert.ok(frame, 'browser tests run in a frame')
-    let width = frame.style.width
-    t.after(() => (frame.style.width = width))
-    frame.style.width = '600px'
-
-    let api: CarouselApi | undefined
-    let { container } = mount(
-      t,
-      <Carousel
-        aria-label="Invoices"
-        align="start"
-        setApi={(value) => (api = value)}
-        mix={css({ '--carousel-item-size': '90px', '--carousel-gap': '0px' })}
-      >
-        <CarouselContent mix={css({ '@media (max-width: 500px)': { gap: '30px' } })}>
-          {[1, 2, 3].map((number) => (
-            <CarouselItem key={number}>{number}</CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselNext />
-      </Carousel>,
-    )
-    await until(() => api !== undefined, 'the carousel never ran')
+    let frame = await openCarouselFrame(t, 600)
+    let carousel = frame.module.mountNarrowWindowGapCarousel()
+    t.after(carousel.cleanup)
+    await until(() => carousel.api() !== undefined, 'the carousel never ran')
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-    let current = api as CarouselApi
+    let current = carousel.api() as CarouselApi
     assert.equal(current.snapCount, 1)
 
     // A track style for narrow windows widens the gap, which the gap probe doesn't see. The frame
     // stays wider than the 300px carousel, so nothing the carousel observes changes size.
-    frame.style.width = '450px'
-    let viewport = part(container, 'carousel-content')
-    let track = part(container, 'carousel-track')
+    frame.element.style.width = '450px'
+    let viewport = part(carousel.container, 'carousel-content')
+    let track = part(carousel.container, 'carousel-track')
     await until(
       () => current.snapCount === 2,
       () =>
         `snapCount ${current.snapCount}, scrollWidth ${viewport.scrollWidth}, gap ${getComputedStyle(track).columnGap}`,
     )
-    await until(() => !part(container, 'carousel-next').hasAttribute('aria-disabled'), 'Next stayed disabled')
+    await until(() => !part(carousel.container, 'carousel-next').hasAttribute('aria-disabled'), 'Next stayed disabled')
   })
 
   it('marks the slides of the selected snap again when the alignment changes', async (t) => {
