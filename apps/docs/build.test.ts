@@ -491,7 +491,7 @@ describe('the site build', () => {
     let button = body('/docs/components/button.md')
     assert.ok(
       button.includes(
-        '`app/ui/public/lib/theme.css`: copy it from [the files of `@remixcn/theme`](https://remixcn.com/manual/theme.md)',
+        '\n`app/ui/public/lib/theme.css`: copy it from [`@remixcn/theme`](https://remixcn.com/manual/theme.md).\n',
       ),
     )
     let styles = read(staticFilePath('/manual/styles.md', basePath))
