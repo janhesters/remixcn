@@ -44,10 +44,14 @@ export default {
             }),
           )
         }
-        // Firefox makes every scroll container a Tab stop, so there the list that scrolls comes before its first page.
+        // Firefox makes every scroll container a Tab stop, so there the list that scrolls is one of its own,
+        // between the search field and its first page.
+        let pages = ['Installation', 'Project Structure', 'Routing']
         assert.deepEqual(
-          stops.filter((stop) => stop !== 'sidebar-content').slice(0, 4),
-          ['sidebar-input', 'Installation', 'Project Structure', 'Routing'],
+          stops,
+          page.context().browser()?.browserType().name() === 'firefox'
+            ? ['sidebar-input', 'sidebar-content', ...pages]
+            : ['sidebar-input', ...pages, 'Data Fetching'],
           JSON.stringify(stops),
         )
       },
