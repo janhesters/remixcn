@@ -126,6 +126,10 @@ function changedFields(row: Section, changes: Partial<Omit<Section, 'id'>>): Par
   )
 }
 
+function draftKey(id: number, field: 'target' | 'limit') {
+  return `${id}:${field}`
+}
+
 export function moveRow(rows: readonly Section[], id: number, to: number): Section[] {
   let from = rows.findIndex((row) => row.id === id)
   let target = rows.findIndex((row) => row.id === to)
@@ -322,6 +326,10 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
   // While a row moves, its handle loses focus for a moment: that's no drop.
   let moving = false
 
+  // The text typed into a table field and not saved yet, by row and field, apart from the saved rows,
+  // so paging recreates a field with its draft and never saves it.
+  let drafts = new Map<string, string>()
+
   // Both editors save here, so an edit stays through paging and shows when its drawer opens again.
   // A saved number shows in its table field at once, also after a user typed there or the drawer saved it,
   // since a re-render changes only an input's default value. A field the save didn't touch keeps what's typed.
@@ -329,9 +337,10 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
     rows = updateRow(rows, id, changes)
     let row = rows.find((entry) => entry.id === id)
     for (let field of ['target', 'limit'] as const) {
+      if (!(field in changes || field === submitted)) continue
+      drafts.delete(draftKey(id, field))
       let input = document.getElementById(`${handle.id}-${id}-${field}`)
-      if (row && input instanceof HTMLInputElement && (field in changes || field === submitted))
-        input.value = row[field]
+      if (row && input instanceof HTMLInputElement) input.value = row[field]
     }
     void handle.update()
     announceSave(headerOf(id))
@@ -553,9 +562,14 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
             id={`${handle.id}-${row.id}-${field}`}
             name={field}
             inputMode="numeric"
-            defaultValue={row[field]}
+            defaultValue={drafts.get(draftKey(row.id, field)) ?? row[field]}
             disabled={!running}
-            mix={styles.number}
+            mix={[
+              styles.number,
+              on('input', (event) => {
+                drafts.set(draftKey(row.id, field), event.currentTarget.value)
+              }),
+            ]}
           />
         </form>
       ),

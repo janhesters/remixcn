@@ -213,6 +213,23 @@ const states: Record<string, State | State[]> = {
       },
     },
     {
+      // A row's target and limit typed in the table and left unsaved, the limit emptied, then Next and Previous:
+      // the row shows what was typed again, and no save notice shows.
+      name: 'paged-draft',
+      width: desktop,
+      async prepare(page) {
+        let table = page.getByRole('table', { name: 'Document sections' })
+        await table.getByLabel('Target of Cover page').fill('33')
+        await table.getByLabel('Limit of Cover page').fill('')
+        let pages = page.locator('[data-slot="data-table-page"]')
+        await page.getByRole('button', { name: 'Go to next page' }).click()
+        await pages.getByText('Page 2 of 7').waitFor()
+        await page.getByRole('button', { name: 'Go to previous page' }).click()
+        await pages.getByText('Page 1 of 7').waitFor()
+        await table.getByLabel('Target of Cover page').scrollIntoViewIfNeeded()
+      },
+    },
+    {
       // The account's initials, as they show while its picture loads or when it fails.
       name: 'avatar-fallback',
       width: desktop,
