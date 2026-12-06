@@ -6,7 +6,7 @@ import * as dropdownMenu from '../../../../../registry/ui/dropdown-menu.tsx'
 import * as sidebar from '../../../../../registry/ui/sidebar.tsx'
 import { createDocsSite } from '../../router.tsx'
 import { href } from '../../site.ts'
-import { page, partSnippets, partUsage } from './sidebar.tsx'
+import { cookieRoute, page, partSnippets, partUsage } from './sidebar.tsx'
 
 const sources: Array<[RegExp, Record<string, unknown>, string]> = [
   [/^(?:get)?[Ss]idebar/, sidebar, 'registry/ui/sidebar.tsx'],
@@ -64,6 +64,34 @@ describe("the Sidebar page's usage sections", () => {
     assert.ok(checked > 20, `checked only ${checked} names`)
   })
 
+  it('import each name from the registry file that exports it', async () => {
+    let checked = 0
+    for (let [name, code] of Object.entries({ ...partSnippets, cookieRoute })) {
+      for (let [, names, file] of code.matchAll(
+        /import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*'#remixcn\/ui\/([\w-]+\.tsx)'/g,
+      )) {
+        let source: Record<string, unknown> = await import(`../../../../../registry/ui/${file}`)
+        for (let imported of names!
+          .split(',')
+          .map((part) => part.trim())
+          .filter(Boolean)) {
+          assert.ok(imported in source, `${name} imports ${imported} from ${file}, which doesn't export it`)
+          checked++
+        }
+      }
+    }
+    assert.ok(checked > 5, `checked only ${checked} imports`)
+  })
+
+  it('name each labelled list with a label the snippet itself renders', () => {
+    for (let [name, code] of Object.entries(partSnippets)) {
+      let ids = new Set([...code.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id))
+      for (let [, id] of code.matchAll(/aria-labelledby="([^"]+)"/g)) {
+        assert.ok(ids.has(id), `${name} names its list with #${id}, which it doesn't render`)
+      }
+    }
+  })
+
   it('render each section with its heading, and link only to parts of the page that exist', async () => {
     let site = await createDocsSite()
     try {
@@ -77,6 +105,12 @@ describe("the Sidebar page's usage sections", () => {
         // The examples' own placeholder links are `#`, which names no part.
         .filter((fragment) => fragment !== '' && !ids.has(fragment))
       assert.deepEqual(missing, [], 'fragments without a target on the Sidebar page')
+      let triggerSection = html.slice(html.indexOf('id="sidebartrigger"'), html.indexOf('id="sidebarrail"'))
+      assert.match(
+        triggerSection,
+        /href="#example-demo"/,
+        'the trigger section links the Demo, which shows the trigger',
+      )
     } finally {
       await site.close()
     }
