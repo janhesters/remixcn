@@ -557,6 +557,99 @@ export default {
       },
     },
     {
+      title:
+        "keeps each row's unsaved Target and Limit through paging, apart from its saved values, until a save replaces them",
+      async run(t, { open, visit }) {
+        let { page, sent } = await open(t, path)
+        let pages = page.locator('[data-slot="data-table-page"]')
+        let notices = page.getByRole('region', { name: /Notifications/ }).getByText(/^Saving /)
+        let field = (name: string, header: string) => table(page).getByLabel(`${name} of ${header}`)
+        async function roundTrip() {
+          await page.getByRole('button', { name: 'Go to next page' }).click()
+          await waitForText(pages, 'Page 2 of 7')
+          await page.getByRole('button', { name: 'Go to previous page' }).click()
+          await waitForText(pages, 'Page 1 of 7')
+        }
+        async function inDrawer(header: string, save?: { label: 'Target' | 'Limit'; value: string }) {
+          let drawer = page.getByRole('dialog', { name: header, exact: true })
+          await table(page).getByRole('button', { name: header, exact: true }).click()
+          await drawer.waitFor()
+          let values = [await drawer.getByLabel('Target').inputValue(), await drawer.getByLabel('Limit').inputValue()]
+          if (save) {
+            await drawer.getByLabel(save.label).fill(save.value)
+            await drawer.getByRole('button', { name: 'Submit' }).click()
+            await page
+              .getByRole('region', { name: /Notifications/ })
+              .getByText(`Saving ${header}`)
+              .first()
+              .waitFor()
+          }
+          await drawer.getByRole('button', { name: 'Done' }).click()
+          await drawer.waitFor({ state: 'hidden' })
+          return values
+        }
+
+        // Drafts on the first page, an empty one included, and one on the second page.
+        await field('Target', 'Cover page').fill('33')
+        await field('Limit', 'Cover page').fill('')
+        await field('Target', 'Table of contents').fill('44')
+        await page.getByRole('button', { name: 'Go to next page' }).click()
+        await waitForText(pages, 'Page 2 of 7')
+        assert.equal(await field('Target', 'Past Performance').inputValue(), '22')
+        await field('Limit', 'Past Performance').fill('7')
+        await page.getByRole('button', { name: 'Go to previous page' }).click()
+        await waitForText(pages, 'Page 1 of 7')
+
+        // Each field shows its own row's draft, and the fields without one their saved values.
+        assert.equal(await field('Target', 'Cover page').inputValue(), '33')
+        assert.equal(await field('Limit', 'Cover page').inputValue(), '')
+        assert.equal(await field('Target', 'Table of contents').inputValue(), '44')
+        assert.equal(await field('Limit', 'Table of contents').inputValue(), '24')
+        assert.equal(await field('Target', 'Executive summary').inputValue(), '10')
+        await page.getByRole('button', { name: 'Go to next page' }).click()
+        await waitForText(pages, 'Page 2 of 7')
+        assert.equal(await field('Limit', 'Past Performance').inputValue(), '7')
+        assert.equal(await field('Target', 'Past Performance').inputValue(), '22')
+
+        // Paging saved nothing: no notice, and the drawer opens with the saved values.
+        assert.equal(await notices.count(), 0)
+        assert.deepEqual(await inDrawer('Past Performance'), ['22', '33'])
+
+        // Enter saves a restored draft, which then stays through paging and shows in the drawer.
+        await field('Limit', 'Past Performance').press('Enter')
+        await page.getByRole('button', { name: 'Go to previous page' }).click()
+        await waitForText(pages, 'Page 1 of 7')
+        assert.deepEqual(await inDrawer('Cover page'), ['18', '5'])
+        await page.getByRole('button', { name: 'Go to next page' }).click()
+        await waitForText(pages, 'Page 2 of 7')
+        assert.equal(await field('Limit', 'Past Performance').inputValue(), '7')
+        assert.deepEqual(await inDrawer('Past Performance'), ['22', '7'])
+        await page.getByRole('button', { name: 'Go to previous page' }).click()
+        await waitForText(pages, 'Page 1 of 7')
+
+        // A blank draft submitted keeps the saved value.
+        await field('Limit', 'Cover page').press('Enter')
+        assert.equal(await field('Limit', 'Cover page').inputValue(), '5')
+        await roundTrip()
+        assert.equal(await field('Limit', 'Cover page').inputValue(), '5')
+
+        // A drawer save of another field keeps the draft, and one of the drafted field replaces it.
+        assert.deepEqual(await inDrawer('Table of contents', { label: 'Limit', value: '30' }), ['29', '24'])
+        assert.deepEqual(await inDrawer('Cover page', { label: 'Target', value: '40' }), ['18', '5'])
+        await roundTrip()
+        assert.equal(await field('Target', 'Table of contents').inputValue(), '44')
+        assert.equal(await field('Limit', 'Table of contents').inputValue(), '30')
+        assert.equal(await field('Target', 'Cover page').inputValue(), '40')
+        assert.deepEqual(await inDrawer('Table of contents'), ['29', '30'])
+        assert.deepEqual(sent, [])
+
+        // A fresh load starts with the sample values.
+        await visit(page, path)
+        assert.equal(await field('Target', 'Cover page').inputValue(), '18')
+        assert.equal(await field('Target', 'Table of contents').inputValue(), '29')
+      },
+    },
+    {
       title: 'switches the view with the tabs on a wide page and the select on a narrow one',
       async run(t, { open }) {
         let { page } = await open(t, path)

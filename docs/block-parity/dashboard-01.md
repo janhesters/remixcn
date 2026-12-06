@@ -156,6 +156,7 @@ The block doesn't override them, so it stays in step with RemixCN's other compon
 - Each range shows exactly the dates it names, through June 30, counted once: Last 7 days shows 7 dates and Last 30 days 30. The reference's filter counts back from June 30 and keeps the day it reaches too, so it shows one date more. Last 3 months shows April to June, 91 days, as before.
 - The save notices show at the top center, so they never cover the table's pager. The reference's show at the bottom right, over its Previous, Next and Last buttons on a desktop window.
 - A drawer save changes only the fields the drawer changed, so an unsaved edit in the row's table field stays as typed.
+- Unsaved Target and Limit text stays through paging: the table keeps each field's draft in memory by row and field, apart from the saved rows, so a recreated field shows its draft, an empty one too, and paging saves nothing. Enter, or a drawer save of that field, replaces the draft with the saved value. The reference's table recreates the fields with the data's values, so the typed text is gone.
 - The chart's description follows the range shown, such as "Total for the last 30 days" after picking it, and "Last 7 days" on a phone. The reference's keeps saying "Last 3 months" whatever the range.
 - Rows reorder by dragging the handle or from the keyboard (Space, the arrow keys, Space or Escape) with a spoken status, without dnd-kit.
 - The invented account is Alex Morgan. Every link but GitHub points at `#`.
