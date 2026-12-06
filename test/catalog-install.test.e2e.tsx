@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
+import type { BrowserContext, BrowserContextOptions } from 'playwright'
 import * as assert from 'remix/assert'
 import { createAssetServer } from 'remix/assets'
 import type { Handle } from 'remix/component'
@@ -294,11 +295,31 @@ document.documentElement.dataset.failed = JSON.stringify(failed)
     router.get('/examples', (context) => context.render(<ExamplesPage only={context.url.searchParams.get('only')} />))
 
     let server = await step(t, 'start the server', () => createTestServer(router.fetch))
-    let page = watchPage(t, await step(t, "open t.serve's page", () => t.serve(server)))
+    // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
+    // and server. So a context a test opens beside that page closes first: on Node 24.3.0 a connection
+    // it keeps open, even one that never sent a request, holds the server's close (#620). A test that
+    // ends before it opens a context has nothing to close.
+    let contexts: BrowserContext[] = []
+    t.after(function closeContexts() {
+      return Promise.all(contexts.map((context) => context.close()))
+    })
+    // t.serve() adds its cleanup only once it opened its page, so a server it never took closes here.
+    let served = await step(t, "open t.serve's page", () => t.serve(server)).catch(async (error: unknown) => {
+      await server.close()
+      throw error
+    })
+    let page = watchPage(t, served)
+    let browser = page.context().browser()!
+    /** Opens a context of its own on the same server, which closes before the server does. */
+    let newContext = async (options: BrowserContextOptions = {}) => {
+      let context = await browser.newContext({ baseURL: server.baseUrl, ...options })
+      contexts.push(context)
+      return context
+    }
     let errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
-    return { page, errors, baseUrl: server.baseUrl }
+    return { page, errors, newContext }
   }
 
   /** Opens `/imports/<app>` and returns the modules it imported and the imports that failed. */
@@ -368,13 +389,8 @@ document.documentElement.dataset.failed = JSON.stringify(failed)
     'gives each example the same computed styles beside every other example as alone',
     { timeout: 240_000 },
     async (t) => {
-      let { page, baseUrl } = await serveApps(t)
-      let context = await step(t, 'open the context without JavaScript', () =>
-        page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: baseUrl }),
-      )
-      t.after(function closeContext() {
-        return context.close()
-      })
+      let { newContext } = await serveApps(t)
+      let context = await step(t, 'open the context without JavaScript', () => newContext({ javaScriptEnabled: false }))
       let server = watchPage(t, await step(t, 'open the page without JavaScript', () => context.newPage()), {
         label: 'no-JavaScript page',
         watchdog: false,
