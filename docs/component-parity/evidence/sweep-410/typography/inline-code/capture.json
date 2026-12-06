@@ -1,0 +1,553 @@
+{
+ "component": "typography-inline-code",
+ "inputs": {
+  "capturedAt": "2026-12-06T07:26:41.938Z",
+  "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+  "viewports": [
+   {
+    "name": "desktop",
+    "width": 1280,
+    "height": 800
+   },
+   {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   }
+  ],
+  "themes": "prefers-color-scheme light and dark, in a fresh context without cookies or storage",
+  "reducedMotion": "no-preference",
+  "deviceScaleFactor": 1,
+  "triggerTop": 200,
+  "urls": {
+   "shadcn": "https://ui.shadcn.com/view/new-york-v4/typography-inline-code",
+   "remixcn": "http://localhost:4851/docs/components/typography/"
+  },
+  "builds": {
+   "shadcn": "dpl_87PzVxBBYyDfz8tGQbUoCNqSr8oS",
+   "remixcn": "unknown"
+  },
+  "remixcnBuild": "e41a89e9",
+  "root": ":scope > [data-docs-canvas] > *, :scope:not([data-docs-preview]) > :not(noscript, script, style, template, link, meta)"
+ },
+ "examples": [
+  {
+   "id": "lead",
+   "title": "typography-inline-code",
+   "shadcn": {
+    "selector": "body > div.bg-background"
+   },
+   "remixcn": {
+    "selector": "[data-docs-example=\"TypographyInlineCode\"] [data-docs-preview]"
+   },
+   "viewports": {
+    "desktop": {
+     "shadcn": {
+      "structure": [
+       "code"
+      ],
+      "accessibility": "- code: \"@radix-ui/react-alert-dialog\"",
+      "focusOrder": [],
+      "darkMatches": true
+     },
+     "remixcn": {
+      "structure": [
+       "code"
+      ],
+      "accessibility": "- code: remix/component",
+      "focusOrder": [],
+      "darkMatches": true
+     }
+    },
+    "mobile": {
+     "shadcn": {
+      "structure": [
+       "code"
+      ],
+      "accessibility": "- code: \"@radix-ui/react-alert-dialog\"",
+      "focusOrder": [],
+      "darkMatches": true
+     },
+     "remixcn": {
+      "structure": [
+       "code"
+      ],
+      "accessibility": "- code: remix/component",
+      "focusOrder": [],
+      "darkMatches": true
+     }
+    }
+   },
+   "combos": {
+    "desktop-light": {
+     "pairs": {
+      "rest": "pairs/lead-desktop-light-rest.webp"
+     },
+     "theme": {
+      "shadcn": "light",
+      "remixcn": "light"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "auto",
+        "height": "auto",
+        "border-radius": "4px",
+        "padding": "3.2px 4.8px",
+        "gap": "normal",
+        "font-family": "\"Geist Mono\", \"Geist Mono Fallback\"",
+        "font-size": "14px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(245, 245, 245)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "h1": null,
+       "h2": null,
+       "h3": null,
+       "h4": null,
+       "p": null,
+       "blockquote": null,
+       "list": null,
+       "item": null,
+       "table": null,
+       "head": null,
+       "cell": null,
+       "code": null,
+       "small": null
+      },
+      "remixcn": {
+       "root": {
+        "width": "auto",
+        "height": "auto",
+        "border-radius": "6px",
+        "padding": "3.2px 4.8px",
+        "gap": "normal",
+        "font-family": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "font-size": "14px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgb(245, 245, 245)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "h1": null,
+       "h2": null,
+       "h3": null,
+       "h4": null,
+       "p": null,
+       "blockquote": null,
+       "list": null,
+       "item": null,
+       "table": null,
+       "head": null,
+       "cell": null,
+       "code": null,
+       "small": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "border-radius",
+       "shadcn": "4px",
+       "remixcn": "6px"
+      },
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "\"Geist Mono\", \"Geist Mono Fallback\"",
+       "remixcn": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+      },
+      {
+       "part": "root",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "typography-inline-code has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "typography-inline-code has no trigger to open"
+      }
+     }
+    },
+    "desktop-dark": {
+     "pairs": {
+      "rest": "pairs/lead-desktop-dark-rest.webp"
+     },
+     "theme": {
+      "shadcn": "dark",
+      "remixcn": "dark"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "auto",
+        "height": "auto",
+        "border-radius": "4px",
+        "padding": "3.2px 4.8px",
+        "gap": "normal",
+        "font-family": "\"Geist Mono\", \"Geist Mono Fallback\"",
+        "font-size": "14px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "text-align": "left",
+        "color": "rgb(255, 255, 255)",
+        "background-color": "rgb(38, 38, 38)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "h1": null,
+       "h2": null,
+       "h3": null,
+       "h4": null,
+       "p": null,
+       "blockquote": null,
+       "list": null,
+       "item": null,
+       "table": null,
+       "head": null,
+       "cell": null,
+       "code": null,
+       "small": null
+      },
+      "remixcn": {
+       "root": {
+        "width": "auto",
+        "height": "auto",
+        "border-radius": "6px",
+        "padding": "3.2px 4.8px",
+        "gap": "normal",
+        "font-family": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "font-size": "14px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgb(38, 38, 38)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "h1": null,
+       "h2": null,
+       "h3": null,
+       "h4": null,
+       "p": null,
+       "blockquote": null,
+       "list": null,
+       "item": null,
+       "table": null,
+       "head": null,
+       "cell": null,
+       "code": null,
+       "small": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "border-radius",
+       "shadcn": "4px",
+       "remixcn": "6px"
+      },
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "\"Geist Mono\", \"Geist Mono Fallback\"",
+       "remixcn": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+      },
+      {
+       "part": "root",
+       "property": "color",
+       "shadcn": "rgb(255, 255, 255)",
+       "remixcn": "rgb(250, 250, 250)"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "typography-inline-code has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "typography-inline-code has no trigger to open"
+      }
+     }
+    },
+    "mobile-light": {
+     "pairs": {
+      "rest": "pairs/lead-mobile-light-rest.webp"
+     },
+     "theme": {
+      "shadcn": "light",
+      "remixcn": "light"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "auto",
+        "height": "auto",
+        "border-radius": "4px",
+        "padding": "3.2px 4.8px",
+        "gap": "normal",
+        "font-family": "\"Geist Mono\", \"Geist Mono Fallback\"",
+        "font-size": "14px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(245, 245, 245)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "h1": null,
+       "h2": null,
+       "h3": null,
+       "h4": null,
+       "p": null,
+       "blockquote": null,
+       "list": null,
+       "item": null,
+       "table": null,
+       "head": null,
+       "cell": null,
+       "code": null,
+       "small": null
+      },
+      "remixcn": {
+       "root": {
+        "width": "auto",
+        "height": "auto",
+        "border-radius": "6px",
+        "padding": "3.2px 4.8px",
+        "gap": "normal",
+        "font-family": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "font-size": "14px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgb(245, 245, 245)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "h1": null,
+       "h2": null,
+       "h3": null,
+       "h4": null,
+       "p": null,
+       "blockquote": null,
+       "list": null,
+       "item": null,
+       "table": null,
+       "head": null,
+       "cell": null,
+       "code": null,
+       "small": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "border-radius",
+       "shadcn": "4px",
+       "remixcn": "6px"
+      },
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "\"Geist Mono\", \"Geist Mono Fallback\"",
+       "remixcn": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+      },
+      {
+       "part": "root",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "typography-inline-code has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "typography-inline-code has no trigger to open"
+      }
+     }
+    },
+    "mobile-dark": {
+     "pairs": {
+      "rest": "pairs/lead-mobile-dark-rest.webp"
+     },
+     "theme": {
+      "shadcn": "dark",
+      "remixcn": "dark"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "auto",
+        "height": "auto",
+        "border-radius": "4px",
+        "padding": "3.2px 4.8px",
+        "gap": "normal",
+        "font-family": "\"Geist Mono\", \"Geist Mono Fallback\"",
+        "font-size": "14px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "text-align": "left",
+        "color": "rgb(255, 255, 255)",
+        "background-color": "rgb(38, 38, 38)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "h1": null,
+       "h2": null,
+       "h3": null,
+       "h4": null,
+       "p": null,
+       "blockquote": null,
+       "list": null,
+       "item": null,
+       "table": null,
+       "head": null,
+       "cell": null,
+       "code": null,
+       "small": null
+      },
+      "remixcn": {
+       "root": {
+        "width": "auto",
+        "height": "auto",
+        "border-radius": "6px",
+        "padding": "3.2px 4.8px",
+        "gap": "normal",
+        "font-family": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+        "font-size": "14px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgb(38, 38, 38)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "h1": null,
+       "h2": null,
+       "h3": null,
+       "h4": null,
+       "p": null,
+       "blockquote": null,
+       "list": null,
+       "item": null,
+       "table": null,
+       "head": null,
+       "cell": null,
+       "code": null,
+       "small": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "border-radius",
+       "shadcn": "4px",
+       "remixcn": "6px"
+      },
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "\"Geist Mono\", \"Geist Mono Fallback\"",
+       "remixcn": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+      },
+      {
+       "part": "root",
+       "property": "color",
+       "shadcn": "rgb(255, 255, 255)",
+       "remixcn": "rgb(250, 250, 250)"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "typography-inline-code has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "typography-inline-code has no trigger to open"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

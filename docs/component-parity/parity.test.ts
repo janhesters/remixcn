@@ -1,12 +1,12 @@
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { basename, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { checkChecklist, countResults, readChecklist, runParity, upstreamTotal } from './parity.ts'
+import { checkChecklist, countResults, latestSweep, readChecklist, runParity, upstreamTotal } from './parity.ts'
 import type { Inventory, Row, RowFile } from './parity.ts'
 
 const folder = fileURLToPath(new URL('.', import.meta.url))
@@ -83,6 +83,33 @@ describe('the component parity checklist', () => {
   it('holds one valid row for each of the 66 components', () => {
     let checklist = readChecklist(folder)
     assert.deepEqual(checkChecklist(checklist.inventory, checklist.files, checklist.exists), [])
+  })
+
+  it('links the latest sweep, which sits beside the checklist', () => {
+    let run = runIn(folder, [])
+
+    assert.ok(existsSync(join(folder, latestSweep)), `no ${latestSweep}`)
+    assert.match(run.out, new RegExp(`docs/component-parity/${latestSweep.replace('.', '\\.')}\\n`))
+  })
+
+  it("links only files that exist from the latest sweep's record and its evidence", () => {
+    let evidence = join(folder, 'evidence', latestSweep.replace(/\.md$/, ''))
+    let pages = [
+      join(folder, latestSweep),
+      join(folder, '..', 'block-parity', latestSweep),
+      ...readdirSync(evidence, { recursive: true, encoding: 'utf8' })
+        .filter((file) => file.endsWith('.md'))
+        .map((file) => join(evidence, file)),
+    ]
+    let broken = pages.flatMap((page) =>
+      [...readFileSync(page, 'utf8').matchAll(/\]\(([^)\s]+)\)/g)]
+        .map((match) => match[1])
+        .filter((target) => !/^[a-z]+:/.test(target) && !target.startsWith('#'))
+        .filter((target) => !existsSync(join(dirname(page), target.split('#')[0])))
+        .map((target) => `${page.slice(folder.length)}: ${target}`),
+    )
+
+    assert.deepEqual(broken, [])
   })
 
   it('accepts a complete checklist', () => {

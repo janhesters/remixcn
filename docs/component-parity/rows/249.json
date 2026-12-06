@@ -5,66 +5,78 @@
     {
       "name": "combobox",
       "result": "pending",
-      "summary": "The docs' lead and eleven examples now come first in their order, with their data, widths and separators. The lists open on the item Base UI highlights, Popup keeps Select country as its value, and Popup's trigger, list width and place, the chevron, the clear icon, the chips and the input's padding match. The 36px group, its shadow and the chips box's spacing are Vega's measures that R-1228 keeps, which #410 checks.",
+      "summary": "The docs' lead and eleven examples now come first in their order, with their data, widths and separators. The lists open on the item Base UI highlights, Popup keeps Select country as its value, and Popup's trigger, list width and place, the chevron, the clear icon, the chips and the input's padding match. The 36px group, its shadow and the chips box's spacing are Vega's measures that R-1228 keeps, which #410 checks. The #410 sweep, on main after #260, still finds: Input 34px against 32px inside a 36px group; borders 3:1 for contrast.",
       "evidence": [
         "combobox.md",
         "evidence/combobox/summary.md",
         "evidence/combobox/capture.json",
         "evidence/combobox/interactions.json",
-        "evidence/combobox/baseline/summary.md"
+        "evidence/combobox/baseline/summary.md",
+        "sweep-410.md#combobox",
+        "evidence/sweep-410/combobox/summary.md",
+        "evidence/sweep-410/combobox/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
         "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/issues/253"
+        "https://github.com/janhesters/remixcn/issues/253",
+        "sweep-410.md#combobox"
       ]
     },
     {
       "name": "command",
       "result": "pending",
-      "summary": "The lead and RTL are now the docs' bordered 24rem menu with Calculator disabled, so the keys skip it as the reference's do, and the dialog examples use the docs' items and stay open after a pick. With #232's look, the corners, the 384px dialog and the 32px opener match. The docs preview's width at 390 and the lead's height while filtering come from the site's preview, which #410 checks.",
+      "summary": "The lead and RTL are now the docs' bordered 24rem menu with Calculator disabled, so the keys skip it as the reference's do, and the dialog examples use the docs' items and stay open after a pick. With #232's look, the corners, the 384px dialog and the 32px opener match. The docs preview's width at 390 and the lead's height while filtering come from the site's preview, which #410 checks. The #410 sweep, on main after #260, still finds: Search input 30px against 20px tall; icon weight. Port differences from #249.",
       "evidence": [
         "command.md",
         "evidence/command/summary.md",
         "evidence/command/capture.json",
         "evidence/command/interactions.json",
-        "evidence/command/baseline/summary.md"
+        "evidence/command/baseline/summary.md",
+        "sweep-410.md#command",
+        "evidence/sweep-410/command/summary.md",
+        "evidence/sweep-410/command/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/232"
+        "https://github.com/janhesters/remixcn/issues/232",
+        "sweep-410.md#command"
       ]
     },
     {
       "name": "select",
       "result": "pending",
-      "summary": "The docs' seven examples now come first in their order, with their data and widths, so no choice moves a trigger. A pointer opens each list on the item Base UI highlights, so the keys land on the same items, and the lists scroll, close and return focus as the reference's do. The 36px trigger, its shadow and the 32px items are Vega's measures that R-1228 keeps, which #410 checks.",
+      "summary": "The docs' seven examples now come first in their order, with their data and widths, so no choice moves a trigger. A pointer opens each list on the item Base UI highlights, so the keys land on the same items, and the lists scroll, close and return focus as the reference's do. The 36px trigger, its shadow and the 32px items are Vega's measures that R-1228 keeps, which #410 checks. The #410 sweep, on main after #260, still finds: Trigger 36px against 32px with 4px block padding (Vega).",
       "evidence": [
         "select.md",
         "evidence/select/summary.md",
         "evidence/select/capture.json",
         "evidence/select/interactions.json",
-        "evidence/select/baseline/summary.md"
+        "evidence/select/baseline/summary.md",
+        "sweep-410.md#select",
+        "evidence/sweep-410/select/summary.md",
+        "evidence/sweep-410/select/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/232"
+        "https://github.com/janhesters/remixcn/issues/232",
+        "sweep-410.md#select"
       ]
     },
     {
       "name": "native-select",
       "result": "pending",
-      "summary": "The docs' five examples now come first with their options, including the RTL example RemixCN lacked, the widths match within 5px, and the arrow keys pick the same values on the closed select. The 36px height and the shadow are Vega's measures that R-1228 keeps, which #410 checks.",
+      "summary": "The docs' five examples now come first with their options, including the RTL example RemixCN lacked, the widths match within 5px, and the arrow keys pick the same values on the closed select. The 36px height and the shadow are Vega's measures that R-1228 keeps, which #410 checks. The #410 sweep, on main after #260, still finds: Select 36px against 32px (Vega).",
       "evidence": [
         "native-select.md",
         "evidence/native-select/summary.md",
         "evidence/native-select/capture.json",
         "evidence/native-select/interactions.json",
-        "evidence/native-select/baseline/summary.md"
+        "evidence/native-select/baseline/summary.md",
+        "sweep-410.md#native-select",
+        "evidence/sweep-410/native-select/summary.md",
+        "evidence/sweep-410/native-select/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/232"
+        "https://github.com/janhesters/remixcn/issues/232",
+        "sweep-410.md#native-select"
       ]
     }
   ]

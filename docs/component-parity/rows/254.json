@@ -5,16 +5,19 @@
     {
       "name": "attachment",
       "result": "pending",
-      "summary": "All of shadcn's examples are present, in order, at its width, with the same focus order in States, Sizes and Group. Image opens its picture in a dialog because RemixCN's pictures are data URLs, Group's Remove works and hands focus on where shadcn's does nothing, and decorative icons are hidden. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260.",
+      "summary": "All of shadcn's examples are present, in order, at its width, with the same focus order in States, Sizes and Group. Image opens its picture in a dialog because RemixCN's pictures are data URLs, Group's Remove works and hands focus on where shadcn's does nothing, and decorative icons are hidden. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Action and attachment corners 8px and 14px against 18px; port differences from #254.",
       "evidence": [
         "attachment.md",
         "evidence/attachment/summary.md",
         "evidence/attachment/steps.md",
         "evidence/attachment/capture.json",
-        "https://github.com/janhesters/remixcn/pull/287"
+        "https://github.com/janhesters/remixcn/pull/287",
+        "sweep-410.md#attachment",
+        "evidence/sweep-410/attachment/summary.md",
+        "evidence/sweep-410/attachment/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#attachment"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/287"
@@ -23,16 +26,19 @@
     {
       "name": "bubble",
       "result": "pending",
-      "summary": "All of shadcn's examples are present, in order. The links, reactions, Show more and popover steps end the same way, and the tooltip opens and closes the same way on hover and focus; it differs only in its role and the button's name. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260.",
+      "summary": "All of shadcn's examples are present, in order. The links, reactions, Show more and popover steps end the same way, and the tooltip opens and closes the same way on hover and focus; it differs only in its role and the button's name. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Bubble corners 14px against 22px and padding 8px against 10px; port differences from #254.",
       "evidence": [
         "bubble.md",
         "evidence/bubble/summary.md",
         "evidence/bubble/steps.md",
         "evidence/bubble/capture.json",
-        "https://github.com/janhesters/remixcn/pull/287"
+        "https://github.com/janhesters/remixcn/pull/287",
+        "sweep-410.md#bubble",
+        "evidence/sweep-410/bubble/summary.md",
+        "evidence/sweep-410/bubble/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#bubble"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/287"
@@ -41,16 +47,19 @@
     {
       "name": "marker",
       "result": "pending",
-      "summary": "All of shadcn's examples are present, in order, with the same structure, accessibility tree and focus order, and Revert shows the same toast. The link stays on the page under the docs guard, where shadcn's follows its fragment, and the icons are drawn and hidden. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260.",
+      "summary": "All of shadcn's examples are present, in order, with the same structure, accessibility tree and focus order, and Revert shows the same toast. The link stays on the page under the docs guard, where shadcn's follows its fragment, and the icons are drawn and hidden. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260. The #410 sweep found only differences kept on purpose at rest: No measured difference at rest.",
       "evidence": [
         "marker.md",
         "evidence/marker/summary.md",
         "evidence/marker/steps.md",
         "evidence/marker/capture.json",
-        "https://github.com/janhesters/remixcn/pull/287"
+        "https://github.com/janhesters/remixcn/pull/287",
+        "sweep-410.md#marker",
+        "evidence/sweep-410/marker/summary.md",
+        "evidence/sweep-410/marker/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#marker"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/287"
@@ -59,16 +68,19 @@
     {
       "name": "message",
       "result": "pending",
-      "summary": "All of shadcn's examples are present, in order, with the same accessibility tree and focus order apart from the actions, which work and say so where shadcn's are static. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260.",
+      "summary": "All of shadcn's examples are present, in order, with the same accessibility tree and focus order apart from the actions, which work and say so where shadcn's are static. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Bubbles 4px shorter from their padding; port difference from #254.",
       "evidence": [
         "message.md",
         "evidence/message/summary.md",
         "evidence/message/steps.md",
         "evidence/message/capture.json",
-        "https://github.com/janhesters/remixcn/pull/287"
+        "https://github.com/janhesters/remixcn/pull/287",
+        "sweep-410.md#message",
+        "evidence/sweep-410/message/summary.md",
+        "evidence/sweep-410/message/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#message"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/287"
@@ -77,16 +89,19 @@
     {
       "name": "message-scroller",
       "result": "pending",
-      "summary": "All eleven of shadcn's demos are present, in order. In the scripted steps the same layers open and toasts show, and each animation preset starts from the same frame; 3 of 22 steps match exactly, and the rest differ in focus, names, portals, three transcript positions and animation timing, each explained on its page. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260.",
+      "summary": "All eleven of shadcn's demos are present, in order. In the scripted steps the same layers open and toasts show, and each animation preset starts from the same frame; 3 of 22 steps match exactly, and the rest differ in focus, names, portals, three transcript positions and animation timing, each explained on its page. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Content padding 16px against 20px, button and root corners; port differences from #254.",
       "evidence": [
         "message-scroller.md",
         "evidence/message-scroller/summary.md",
         "evidence/message-scroller/steps.md",
         "evidence/message-scroller/capture.json",
-        "https://github.com/janhesters/remixcn/pull/287"
+        "https://github.com/janhesters/remixcn/pull/287",
+        "sweep-410.md#message-scroller",
+        "evidence/sweep-410/message-scroller/summary.md",
+        "evidence/sweep-410/message-scroller/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#message-scroller"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/287"

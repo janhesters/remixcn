@@ -215,6 +215,9 @@ function links(list: string[] = []) {
     .join(', ')
 }
 
+/** The aggregate of the latest sweep over every component and block (#410), beside this file. */
+export const latestSweep = 'sweep-410.md'
+
 /** The progress and the checklist as Markdown, in the inventory's order. */
 export function renderChecklist(inventory: Inventory, files: { file: string; data: RowFile }[]): string {
   let rows = new Map(files.flatMap(({ data }) => data.rows.map((row) => [row.name, row])))
@@ -226,6 +229,8 @@ export function renderChecklist(inventory: Inventory, files: { file: string; dat
     '| --- | ---: |',
     ...results.map((result) => `| ${labels[result]} | ${totals.counts[result]} |`),
     `| **Total** | **${totals.total}** |`,
+    '',
+    `The latest sweep of every component and block: [${latestSweep}](${latestSweep}).`,
     '',
     `Inventory checked ${inventory.checkedAt}: ${Object.values(inventory.sources)
       .map((source) => `[${new URL(source.url).host}${new URL(source.url).pathname}](${source.url}) ${source.count}`)
@@ -295,6 +300,7 @@ export function runParity(
   io.out(
     `Identical ${totals.identical} of ${totals.total}. ${results.map((result) => `${labels[result]} ${totals.counts[result]}`).join(', ')}.\n`,
   )
+  io.out(`The latest sweep of every component and block, with its findings: docs/component-parity/${latestSweep}\n`)
   if (args.includes('--table')) io.out(`\n${renderChecklist(inventory, files)}\n`)
   return 0
 }

@@ -5,61 +5,73 @@
     {
       "name": "context-menu",
       "result": "pending",
-      "summary": "RemixCN now shows the reference's eleven examples in its order, with its labels and dashed areas, measured the same size at 1280. After #260 the open menu matches its radius, padding and text; the shared styles that #410 checks still differ: the menu's 8rem minimum width against 9rem, its border against a ring, and the font. The area also takes focus, so Shift+F10 opens it.",
+      "summary": "RemixCN now shows the reference's eleven examples in its order, with its labels and dashed areas, measured the same size at 1280. After #260 the open menu matches its radius, padding and text; the shared styles that #410 checks still differ: the menu's 8rem minimum width against 9rem, its border against a ring, and the font. The area also takes focus, so Shift+F10 opens it. The #410 sweep, on main after #260, still finds: At 390px the right-click area is 308px wide and 173px tall against 260px and 146px.",
       "evidence": [
         "context-menu.md",
         "evidence/context-menu/summary.md",
         "evidence/context-menu/capture.json",
-        "evidence/context-menu/interactions.json"
+        "evidence/context-menu/interactions.json",
+        "sweep-410.md#context-menu",
+        "evidence/sweep-410/context-menu/summary.md",
+        "evidence/sweep-410/context-menu/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/250"
+        "https://github.com/janhesters/remixcn/issues/250",
+        "sweep-410.md#context-menu"
       ]
     },
     {
       "name": "dropdown-menu",
       "result": "pending",
-      "summary": "RemixCN now shows the reference's thirteen examples in its order, with its labels, icons and submenus, nested ones placed and focused since #334, and menus that stay open on a radio choice. After #260 the trigger and open menu match its size and radius; the shared styles that #410 checks still differ: the trigger's padding and color, the menu's border against a ring, and the font.",
+      "summary": "RemixCN now shows the reference's thirteen examples in its order, with its labels, icons and submenus, nested ones placed and focused since #334, and menus that stay open on a radio choice. After #260 the trigger and open menu match its size and radius; the shared styles that #410 checks still differ: the trigger's padding and color, the menu's border against a ring, and the font. The #410 sweep found only differences kept on purpose at rest: Only the trigger's 4px block padding differs at rest.",
       "evidence": [
         "dropdown-menu.md",
         "evidence/dropdown-menu/summary.md",
         "evidence/dropdown-menu/capture.json",
-        "evidence/dropdown-menu/interactions.json"
+        "evidence/dropdown-menu/interactions.json",
+        "sweep-410.md#dropdown-menu",
+        "evidence/sweep-410/dropdown-menu/summary.md",
+        "evidence/sweep-410/dropdown-menu/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/250"
+        "https://github.com/janhesters/remixcn/issues/250",
+        "sweep-410.md#dropdown-menu"
       ]
     },
     {
       "name": "menubar",
       "result": "pending",
-      "summary": "RemixCN now shows the reference's six examples in its order, with its menus, submenus, checkbox and radio items. After #260 the bar's radius and the menus' radius, padding and text match; the shared styles that #410 checks still differ: the bar's 38px height, shadow and background, the triggers' padding, the menus' minimum width and the font.",
+      "summary": "RemixCN now shows the reference's six examples in its order, with its menus, submenus, checkbox and radio items. After #260 the bar's radius and the menus' radius, padding and text match; the shared styles that #410 checks still differ: the bar's 38px height, shadow and background, the triggers' padding, the menus' minimum width and the font. The #410 sweep, on main after #260, still finds: Bar 38px against 32px, triggers 28px against 24px, gap and padding (Vega).",
       "evidence": [
         "menubar.md",
         "evidence/menubar/summary.md",
         "evidence/menubar/capture.json",
-        "evidence/menubar/interactions.json"
+        "evidence/menubar/interactions.json",
+        "sweep-410.md#menubar",
+        "evidence/sweep-410/menubar/summary.md",
+        "evidence/sweep-410/menubar/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/250"
+        "https://github.com/janhesters/remixcn/issues/250",
+        "sweep-410.md#menubar"
       ]
     },
     {
       "name": "navigation-menu",
       "result": "pending",
-      "summary": "RemixCN now shows the reference's demo and right-to-left menu with their panels and links, and its arrow keys skip the button hidden at 390px. After #260 the radius matches; the shared styles that #410 checks still differ: the triggers' 16px side padding wraps the list at 390px, the panel's padding and border, and the font.",
+      "summary": "RemixCN now shows the reference's demo and right-to-left menu with their panels and links, and its arrow keys skip the button hidden at 390px. After #260 the radius matches; the shared styles that #410 checks still differ: the triggers' 16px side padding wraps the list at 390px, the panel's padding and border, and the font. The #410 sweep, on main after #260, still finds: Triggers and links padded 8px 16px against 6px 10px (Vega), so the list wraps at 390px.",
       "evidence": [
         "navigation-menu.md",
         "evidence/navigation-menu/summary.md",
         "evidence/navigation-menu/capture.json",
-        "evidence/navigation-menu/interactions.json"
+        "evidence/navigation-menu/interactions.json",
+        "sweep-410.md#navigation-menu",
+        "evidence/sweep-410/navigation-menu/summary.md",
+        "evidence/sweep-410/navigation-menu/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/250"
+        "https://github.com/janhesters/remixcn/issues/250",
+        "sweep-410.md#navigation-menu"
       ]
     }
   ]
