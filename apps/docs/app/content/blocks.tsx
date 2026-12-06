@@ -15,7 +15,7 @@ import { blockCategories, featuredBlocks, fileTree, hiddenCategories } from '../
 import type { SiteBlock, SiteCategory } from '../blocks.ts'
 import { Hero } from '../hero.tsx'
 import type { DocsPage } from '../page.ts'
-import { BlockFiles, BlockViewer, filePaneId } from '../public/block-viewer.tsx'
+import { BlockFiles, BlockViewer, blockViewIds, filePaneId } from '../public/block-viewer.tsx'
 import { languageOf } from '../public/highlight.ts'
 import { href } from '../site.ts'
 import { A, Code, CodePane, P, Section, Snippet } from '../ui.tsx'
@@ -86,6 +86,7 @@ function BlockSection(handle: Handle<{ block: SiteBlock; unsearched?: boolean }>
   return () => {
     let { block, unsearched } = handle.props
     let paths = block.files.map((file) => file.installsTo)
+    let views = blockViewIds(block.name)
 
     return (
       <section
@@ -111,7 +112,13 @@ function BlockSection(handle: Handle<{ block: SiteBlock; unsearched?: boolean }>
         <pre data-docs-block-command="" data-language="bash">
           <code>{block.command}</code>
         </pre>
-        <div data-docs-block-code="" mix={panesRule(block.files.length)}>
+        <div
+          id={views.panel('code')}
+          role="tabpanel"
+          aria-labelledby={views.tab('code')}
+          data-docs-block-code=""
+          mix={panesRule(block.files.length)}
+        >
           <BlockFiles name={block.name} title={block.title} files={paths} tree={fileTree(paths)} />
           <div data-docs-block-panes="">
             {block.files.map((file, index) => (

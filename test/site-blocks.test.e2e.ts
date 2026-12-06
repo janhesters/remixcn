@@ -332,6 +332,71 @@ describe('the Blocks gallery', () => {
     assert.deepEqual(problems, [])
   })
 
+  it('ties each view tab to its own panel, with ids no two blocks share, in step by keyboard and pointer', async (t) => {
+    let { page, problems } = await open(t, login)
+    let names = namesIn('login')
+    await page
+      .locator('[data-docs-block-viewer][data-docs-ready]')
+      .nth(names.length - 1)
+      .waitFor({ state: 'attached', timeout: 30_000 })
+
+    let ids = await page.locator('[id]').evaluateAll((nodes) => nodes.map((node) => node.id))
+    assert.deepEqual(
+      ids.filter((id, index) => ids.indexOf(id) !== index),
+      [],
+    )
+    for (let name of names) {
+      let links = await block(page, name)
+        .getByRole('tab')
+        .evaluateAll((tabs) =>
+          tabs.map((tab) => {
+            let panel = document.getElementById(tab.getAttribute('aria-controls') ?? '')
+            return {
+              tab: tab.textContent,
+              role: panel?.getAttribute('role'),
+              labelledBy: panel?.getAttribute('aria-labelledby') === tab.id,
+              inBlock: panel?.closest('[data-docs-block]')?.getAttribute('data-docs-block'),
+            }
+          }),
+        )
+      assert.deepEqual(
+        links,
+        ['Preview', 'Code'].map((tab) => ({ tab, role: 'tabpanel', labelledBy: true, inBlock: name })),
+      )
+    }
+
+    let entry = block(page, 'login-02')
+    let other = block(page, 'login-01')
+    let preview = entry.getByRole('tab', { name: 'Preview' })
+    let code = entry.getByRole('tab', { name: 'Code' })
+    let shows = async (view: 'Preview' | 'Code') => {
+      let hidden = view === 'Preview' ? 'Code' : 'Preview'
+      await entry.getByRole('tabpanel', { name: view }).waitFor()
+      assert.equal(await entry.getByRole('tabpanel', { name: hidden }).count(), 0)
+      assert.equal(await entry.getByRole('tab', { name: view }).getAttribute('aria-selected'), 'true')
+      assert.equal(await entry.getByRole('tab', { name: hidden }).getAttribute('aria-selected'), 'false')
+    }
+    await entry.scrollIntoViewIfNeeded()
+    await shows('Preview')
+
+    await preview.focus()
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('Enter')
+    await shows('Code')
+    assert.ok(await isFocused(code))
+    assert.ok(await other.getByRole('tabpanel', { name: 'Preview' }).isVisible())
+    assert.equal(await other.getByRole('tabpanel', { name: 'Code' }).count(), 0)
+
+    await preview.click()
+    await shows('Preview')
+    await code.click()
+    await shows('Code')
+    await page.keyboard.press('ArrowLeft')
+    await page.keyboard.press('Space')
+    await shows('Preview')
+    assert.deepEqual(problems, [])
+  })
+
   it('runs a login in its frame from the keyboard, sending nothing, and shows how to give it your routes', async (t) => {
     let { page, problems } = await open(t, login)
     let posts: string[] = []

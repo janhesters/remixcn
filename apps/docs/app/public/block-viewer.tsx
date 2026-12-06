@@ -14,7 +14,7 @@
 // show the one it marks while this entry shows Code.
 // Without scripting, the frame keeps the whole width, the command and every
 // file show, and only the controls that need a script hide.
-import { clientEntry, css, on, ref } from 'remix/component'
+import { attrs, clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { CheckIcon, Icon } from '../../../../registry/lib/icons.tsx'
@@ -42,6 +42,21 @@ export const previewWidths = {
 export type PreviewWidth = keyof typeof previewWidths
 
 export type BlockView = 'preview' | 'code'
+
+/**
+ * The ids of a block's views, from its name, so blocks on one page never
+ * share one: the tabs' own, which Tabs derives each tab's id from, each
+ * tab's, and each view's panel, which its tab controls and which its tab
+ * names. The Code panel is the page's own content beside the viewer.
+ */
+export function blockViewIds(name: string) {
+  let tabs = `${name}-views`
+  return {
+    tabs,
+    tab: (view: BlockView) => `${tabs}-tab-${view}`,
+    panel: (view: BlockView) => `${name}-${view}`,
+  }
+}
 
 /** How long the copy button shows that it copied, as Code Block's does. */
 const copiedFor = 2000
@@ -205,6 +220,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
     let { name, title, description, src, frame, command } = handle.props
     let frameId = `${name}-frame`
     let restId = `${name}-rest`
+    let views = blockViewIds(name)
     let shown = command.replace('shadcn@latest', 'shadcn')
     let status = copied ? `Copied ${command}` : copyFailed ? `Couldn't copy ${command}` : ''
     // Until this entry runs, the views and widths do nothing, and the fallback hides them once it's two
@@ -221,10 +237,14 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
         mix={start}
       >
         <div data-docs-block-toolbar="">
-          <Tabs value={view} inert={waiting} data-docs-block-views="" mix={pickView}>
+          <Tabs id={views.tabs} value={view} inert={waiting} data-docs-block-views="" mix={pickView}>
             <TabsList aria-label={`View of ${title}`}>
-              <TabsTrigger value="preview">Preview</TabsTrigger>
-              <TabsTrigger value="code">Code</TabsTrigger>
+              <TabsTrigger value="preview" mix={attrs({ 'aria-controls': views.panel('preview') })}>
+                Preview
+              </TabsTrigger>
+              <TabsTrigger value="code" mix={attrs({ 'aria-controls': views.panel('code') })}>
+                Code
+              </TabsTrigger>
             </TabsList>
           </Tabs>
           <Separator orientation="vertical" decorative data-docs-block-separator="views" />
@@ -295,7 +315,12 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
             </span>
           </div>
         </div>
-        <div data-docs-block-stage="">
+        <div
+          id={views.panel('preview')}
+          role="tabpanel"
+          aria-labelledby={views.tab('preview')}
+          data-docs-block-stage=""
+        >
           <ResizablePanelGroup layout={{ [frameId]: size, [restId]: 100 - size }} mix={drag}>
             <ResizablePanel id={frameId} defaultSize={100} minSize={30} data-docs-block-frame-panel="">
               <iframe
