@@ -212,9 +212,15 @@ function DocsMenu(
     if (!starting && typeof document !== 'undefined') {
       starting = true
       handle.queueTask(() => {
-        // A Menu the browser opened before the script ran stays open.
-        if (content?.matches(':popover-open')) setOpen(true)
-        window.matchMedia(wideQuery).addEventListener(
+        let wide = window.matchMedia(wideQuery)
+        // A Menu the browser opened before the script ran stays open on a narrow
+        // screen. A wide one shows the sidebar instead, so it closes there and
+        // keeps the page free of its panel, focus scope and scroll lock.
+        if (content?.matches(':popover-open')) {
+          if (wide.matches) content.hidePopover()
+          else setOpen(true)
+        }
+        wide.addEventListener(
           'change',
           (event) => {
             if (event.matches) setOpen(false)
