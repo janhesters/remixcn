@@ -587,6 +587,50 @@ describe('BarChart on the server', () => {
     }
   })
 
+  it('keeps the label it preserves inside the chart along a reversed axis, mirroring the forward axis', async () => {
+    let days = Array.from({ length: 30 }, (_, index) => ({ day: `Apr ${index + 1}`, desktop: index }))
+    let labelsOf = async (interval: 'preserveEnd' | 'preserveStart', reversed: boolean) =>
+      textTags(
+        fromSlot(
+          await chart(
+            <AreaChart data={days}>
+              <XAxis dataKey="day" interval={interval} minTickGap={12} reversed={reversed} />
+              <Area dataKey="desktop" />
+            </AreaChart>,
+          ),
+          'chart-x-axis',
+        ),
+      ).map((tag) => ({ label: tag.content, x: Number(tag.attributes.get('x')) }))
+    let width = (label: string) => label.length * 12 * 0.6
+
+    for (let interval of ['preserveEnd', 'preserveStart'] as const) {
+      let [forward, reversed] = await Promise.all([labelsOf(interval, false), labelsOf(interval, true)])
+      let kept = interval === 'preserveEnd' ? 'Apr 30' : 'Apr 1'
+      let preserved = reversed.find((tick) => tick.label === kept)
+      assert.ok(preserved, `${interval} keeps ${kept}`)
+      assert.ok(
+        preserved.x - width(kept) / 2 >= -0.01 && preserved.x + width(kept) / 2 <= 320.01,
+        `${interval}: ${kept} stays on the chart`,
+      )
+      assert.deepEqual(
+        reversed.map((tick) => tick.label),
+        forward.map((tick) => tick.label),
+        `${interval} shows the same labels in reverse`,
+      )
+      reversed.forEach((tick, index) => {
+        assert.ok(Math.abs(tick.x - (320 - forward[index]!.x)) < 0.01, `${interval}: ${tick.label} mirrors its place`)
+        assert.ok(tick.x - width(tick.label) / 2 >= -0.01, `${interval}: ${tick.label} starts on the chart`)
+        assert.ok(tick.x + width(tick.label) / 2 <= 320.01, `${interval}: ${tick.label} ends on the chart`)
+      })
+      let byPlace = reversed.toSorted((a, b) => a.x - b.x)
+      for (let index = 1; index < byPlace.length; index++) {
+        let [left, right] = [byPlace[index - 1]!, byPlace[index]!]
+        let room = right.x - width(right.label) / 2 - (left.x + width(left.label) / 2)
+        assert.ok(room >= 12 - 0.01, `${interval}: ${left.label} and ${right.label} keep the gap`)
+      }
+    }
+  })
+
   it('gives each chart its own ids, so several on a page keep their descriptions apart', async () => {
     let html = await renderToString(
       <>
