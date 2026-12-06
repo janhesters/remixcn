@@ -11,6 +11,8 @@ import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { alignBusyFixture, readSignal, trace, waitForSignal } from './search-busy-signal.ts'
+
 const root = fileURLToPath(new URL('..', import.meta.url))
 const remix = fileURLToPath(new URL('../node_modules/remix/dist/cli-entry.js', import.meta.url))
 const fixtures = 'test/fixtures/phases'
@@ -79,6 +81,8 @@ function recordsOf(log: string, test: string) {
 }
 
 const runTimeout = { timeout: 60_000 }
+// Diagnostic for #616: room to wait for the search fallback test first.
+const busyRun = { timeout: 240_000 }
 
 const serveCleanup = "t.serve's own, which closes its page and server"
 
@@ -163,8 +167,23 @@ describe('phase records', () => {
     assert.ok(!records.includes('test end'), log)
   })
 
-  it('keep the pending operation apart from the watchdog that finds its page silent', runTimeout, async (t) => {
+  it('keep the pending operation apart from the watchdog that finds its page silent', busyRun, async (t) => {
+    let waited = alignBusyFixture ? await waitForSignal('search-waiting', 150_000) : undefined
+    let launched = Date.now()
     let { status, output, log } = await runFixture(t, 'busy')
+    let exited = Date.now()
+    let origin = readSignal('search-start')?.at
+    let when = (at: number | undefined) =>
+      at === undefined ? 'not seen' : `${new Date(at).toISOString()}${origin ? ` (search +${at - origin}ms)` : ''}`
+    trace(
+      `busy fixture: aligned=${alignBusyFixture} search waiting ${alignBusyFixture ? when(waited?.at) : 'not awaited'}`,
+    )
+    trace(`busy fixture: launched ${when(launched)}`)
+    trace(`busy fixture: evaluate sent ${when(readSignal('busy-sent')?.at)}`)
+    trace(`busy fixture: page said busy ${when(readSignal('busy-console')?.at)}`)
+    trace(`busy fixture: 7 s timer fired ${when(readSignal('busy-timer')?.at)}`)
+    trace(`busy fixture: page closed ${when(readSignal('busy-closed')?.at)}`)
+    trace(`busy fixture: run exited ${when(exited)}`)
     let records = recordsOf(log, 'fails while its page is stuck in an evaluation')
     let pending = 'action: page.evaluate(fn) start'
 

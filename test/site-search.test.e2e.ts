@@ -18,6 +18,7 @@ import {
   waitForText,
 } from './site.ts'
 import type { Page } from './site.ts'
+import { alignBusyFixture, readSignal, signal, waitForSignal } from './search-busy-signal.ts'
 
 useSiteBuild()
 
@@ -187,9 +188,15 @@ async function traceSearchFallback(t: TestContext, page: Page) {
  */
 async function observeIndexLoad(t: TestContext, page: Page) {
   let start = Date.now()
+  signal('search-start')
   let lines: string[] = []
   let note = (event: string, at = Date.now()) => lines.push(`${String(at - start).padStart(6)}ms ${event}`)
   t.after(() => {
+    for (let name of alignBusyFixture ? ['busy-timer', 'busy-closed'] : ['busy-sent', 'busy-console']) {
+      let seen = readSignal(name)
+      if (seen) note(`busy fixture signal ${name} (as of the test's end)`, seen.at)
+    }
+    lines.sort((a, b) => parseInt(a) - parseInt(b))
     process.stderr.write(
       `[search-fallback-trace] ${new Date(start).toISOString()}\n${lines.map((line) => `[search-fallback-trace] ${line}`).join('\n')}\n`,
     )
@@ -217,19 +224,24 @@ async function observeIndexLoad(t: TestContext, page: Page) {
     say(
       `observing; ready=${document.documentElement.hasAttribute('data-ready')} active=${active()} visibility=${document.visibilityState} focus=${document.hasFocus()}`,
     )
-    document.addEventListener(
-      'keydown',
-      (event) => say(`keydown capture ${event.ctrlKey ? 'Ctrl+' : ''}${event.key} active=${active()}`),
-      true,
-    )
-    window.addEventListener('keydown', (event) =>
-      say(`keydown bubbled ${event.ctrlKey ? 'Ctrl+' : ''}${event.key} handled=${event.defaultPrevented}`),
-    )
+    let captured = (event: KeyboardEvent) => {
+      say(`keydown capture ${event.ctrlKey ? 'Ctrl+' : ''}${event.key} active=${active()}`)
+      if (event.key === 'k') document.removeEventListener('keydown', captured, true)
+    }
+    let bubbled = (event: KeyboardEvent) => {
+      say(`keydown bubbled ${event.ctrlKey ? 'Ctrl+' : ''}${event.key} handled=${event.defaultPrevented}`)
+      if (event.key === 'k') window.removeEventListener('keydown', bubbled)
+    }
+    document.addEventListener('keydown', captured, true)
+    window.addEventListener('keydown', bubbled)
     let fetchOf = window.fetch
     window.fetch = function (input: RequestInfo | URL, init?: RequestInit) {
       let url = new URL(input instanceof Request ? input.url : String(input), location.href)
       let index = url.pathname === indexPath
-      if (index) say(`fetch called ${url.pathname}`)
+      if (index) {
+        say(`fetch called ${url.pathname}`)
+        window.fetch = fetchOf
+      }
       let result = fetchOf.call(this, input, init)
       if (index)
         result.then(
@@ -239,7 +251,7 @@ async function observeIndexLoad(t: TestContext, page: Page) {
       return result
     }
     let seen = new Set<string>()
-    new MutationObserver(() => {
+    let observer = new MutationObserver(() => {
       let dialog = document.querySelector('[role="dialog"][aria-label="Search the docs"], dialog[open]')
       let state = document.querySelector('[data-docs-search-index]')?.getAttribute('data-docs-search-index') ?? 'none'
       let footer = document.querySelector('[data-docs-search-footer]')?.textContent?.includes('didn’t load') ?? false
@@ -248,17 +260,12 @@ async function observeIndexLoad(t: TestContext, page: Page) {
         seen.add(key)
         say(`dom ${key} active=${active()}`)
       }
-    }).observe(document, { subtree: true, childList: true, attributes: true, characterData: true })
-    let frames = 0
-    let beat = () => {
-      frames++
-      if (frames % 60 === 0) say(`frame ${frames}`)
-      requestAnimationFrame(beat)
-    }
-    requestAnimationFrame(beat)
+      if (footer) observer.disconnect()
+    })
+    observer.observe(document, { subtree: true, childList: true, attributes: true, characterData: true })
   }, searchIndexUrl)
-  note('observing')
-  return { note: (event: string) => note(event) }
+  note(`observing; aligned with the busy fixture=${alignBusyFixture}`)
+  return { note: (event: string, at?: number) => note(event, at) }
 }
 
 /**
@@ -567,6 +574,14 @@ describe('the search', () => {
       timeline.note('route.fulfill resolved')
     })
     timeline.note('route registered')
+    if (alignBusyFixture) {
+      signal('search-waiting')
+      timeline.note('waiting for the busy fixture')
+      let sent = await waitForSignal('busy-sent', 150_000)
+      timeline.note(sent ? 'busy fixture evaluate sent' : 'busy fixture never started', sent?.at)
+      let busy = await waitForSignal('busy-console', 1_000)
+      timeline.note(busy ? 'busy fixture page said busy' : 'busy fixture page said nothing within 1 s', busy?.at)
+    }
     await trace.run(async () => {
       // The notice can only show once the page has the 404, so its five seconds
       // start there: a stall before the answer fails on the response, a notice
