@@ -33,7 +33,12 @@ async function settle(ms = 20) {
 }
 
 /** A right click at (x, y), as the browser sends its contextmenu event. Returns whether the native menu would show. */
-function rightClick(x: number, y: number, target: Element = document.elementFromPoint(x, y) ?? document.body) {
+function rightClick(
+  x: number,
+  y: number,
+  target: Element = document.elementFromPoint(x, y) ?? document.body,
+  init: PointerEventInit = {},
+) {
   return target.dispatchEvent(
     new PointerEvent('contextmenu', {
       bubbles: true,
@@ -43,6 +48,7 @@ function rightClick(x: number, y: number, target: Element = document.elementFrom
       pointerType: 'mouse',
       clientX: x,
       clientY: y,
+      ...init,
     }),
   )
 }
@@ -343,7 +349,7 @@ describe('ContextMenu in the browser', () => {
 })
 
 /** A pointer event of a right mouse press at (x, y). Returns the event. */
-function right(type: string, target: Element, x: number, y: number) {
+function right(type: string, target: Element, x: number, y: number, init: PointerEventInit = {}) {
   let event = new PointerEvent(type, {
     bubbles: true,
     cancelable: true,
@@ -355,6 +361,7 @@ function right(type: string, target: Element, x: number, y: number) {
     buttons: type === 'pointerdown' || type === 'pointermove' ? 2 : 0,
     clientX: x,
     clientY: y,
+    ...init,
   })
   target.dispatchEvent(event)
   return event
@@ -454,5 +461,46 @@ describe('ContextMenu on a right press', () => {
     await settle()
     assert.equal(isOpen(content), true)
     assert.equal(Math.round(content.getBoundingClientRect().left), 400)
+  })
+
+  it("leaves Shift+right-click to the browser's context-menu event, which Firefox keeps for its own menu", async (t) => {
+    let { container } = mount(t, <Invoice />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let shift = { shiftKey: true }
+
+    // Firefox shows its own menu and sends the page no context-menu event.
+    assert.equal(right('pointerdown', trigger, 200, 150, shift).defaultPrevented, false)
+    await settle()
+    right('pointerup', trigger, 200, 150, shift)
+    await settle()
+    assert.equal(isOpen(content), false, 'the press alone opens nothing')
+
+    // Every other browser sends the event, which opens it at the pointer.
+    right('pointerdown', trigger, 200, 150, shift)
+    assert.equal(rightClick(200, 150, undefined, shift), false)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(Math.round(content.getBoundingClientRect().left), 200)
+
+    // While it's open, a Shift press elsewhere in the area moves it only with the event.
+    right('pointerup', trigger, 200, 150, shift)
+    right('pointerdown', document.body, 400, 250, shift)
+    right('pointerup', document.body, 400, 250, shift)
+    await settle()
+    assert.equal(Math.round(content.getBoundingClientRect().left), 200, 'the press alone moves nothing')
+    assert.equal(rightClick(400, 250, document.body, shift), false)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(Math.round(content.getBoundingClientRect().left), 400)
+    key('Escape')
+    await settle()
+
+    // An ordinary right press still opens it as it starts.
+    right('pointerdown', trigger, 250, 180)
+    await settle()
+    assert.equal(isOpen(content), true)
+    right('pointerup', trigger, 250, 180)
+    assert.equal(rightClick(250, 180, document.body), false)
   })
 })
