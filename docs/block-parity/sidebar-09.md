@@ -109,4 +109,4 @@ So RemixCN's drawer moves as the pinned Base block's does, not as New York's: a 
 ## Follow-ups
 
 - `registry/blocks/dashboard-01/nav-user.tsx` passes the avatar's own style to its fallback, as this block did, so its fallback may stay round inside a square avatar. A rule of its own fixes it, as fix 5 did here.
-- Right after Ctrl+B opens the sidebar again, the list stops being `inert` while the sidebar still widens, so a Tab in that moment reaches Unreads and scrolls the icon column sideways until the transition ends (DB-Kent II's review of [#428](https://github.com/janhesters/remixcn/pull/428)). Keeping the list inert until the sidebar has finished opening would close that gap.
+- Fixed in [#647](https://github.com/janhesters/remixcn/issues/647): right after Ctrl+B opened the sidebar again, a Tab reached Unreads while the sidebar still widened and scrolled the icon column sideways until the transition ended (DB-Kent II's review of [#428](https://github.com/janhesters/remixcn/pull/428)). The two columns' wrapper now clips with `overflow: clip`, which nothing can scroll, so the icons stay in place and focus still reaches Unreads.
