@@ -8,11 +8,13 @@ import { describe, it } from 'remix/test'
 
 import { snippets as typeset } from '../apps/docs/app/content/typeset.tsx'
 import { canonicalUrl, href } from '../apps/docs/app/site.ts'
+import { createHold } from './held-entry.ts'
 import {
   button,
   example,
   exampleStatus,
   heading,
+  hydrated,
   isFocused,
   open,
   searchReady,
@@ -638,6 +640,42 @@ function menuTookFocus(page: Page) {
   })
 }
 
+const dialogPage = href('docs/components/dialog/')
+
+/** What the Menu holds of the page: its panel, the article's inertness, the root's scroll lock and focus. */
+function menuHold(page: Page) {
+  return page.evaluate(() => {
+    let menu = document.querySelector('#docs-menu')!
+    return {
+      open: menu.matches(':popover-open'),
+      inert: Boolean(document.querySelector('#main-content')?.closest('[inert]')),
+      locked: document.documentElement.style.overflowY === 'hidden',
+      focused: menu.contains(document.activeElement),
+    }
+  })
+}
+
+/** Waits until the closed Menu holds nothing of the page, then says what still holds it if anything does. */
+async function menuLetGo(page: Page) {
+  let free = { open: false, inert: false, locked: false, focused: false }
+  await page
+    .waitForFunction(
+      () => {
+        let menu = document.querySelector('#docs-menu')!
+        return (
+          !menu.matches(':popover-open') &&
+          !document.querySelector('#main-content')?.closest('[inert]') &&
+          document.documentElement.style.overflowY !== 'hidden' &&
+          !menu.contains(document.activeElement)
+        )
+      },
+      null,
+      { timeout: 5_000 },
+    )
+    .catch(() => {})
+  assert.deepEqual(await menuHold(page), free)
+}
+
 describe('the previous and next links', () => {
   let lastSection = href('docs/changelog/')
   let accordion = href('docs/components/accordion/')
@@ -1001,6 +1039,72 @@ describe('the narrow layout', () => {
       await menu.waitFor()
       await menuTookFocus(page)
     }
+    assert.deepEqual(problems, [])
+  })
+
+  it('hides the Menu opened without JavaScript once the window widens, so the article takes clicks again', async (t) => {
+    let { page } = await open(t, dialogPage, { width: 390, javaScript: false })
+
+    let menu = page.locator('#docs-menu')
+    await page.getByRole('button', { name: 'Menu' }).click()
+    await menu.waitFor()
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await menu.waitFor({ state: 'hidden' })
+
+    await page.locator('[data-docs-toc]').getByRole('link', { name: 'API reference' }).click()
+    await page.waitForURL((url) => url.hash === '#api-reference')
+  })
+
+  it('closes a Menu opened before the script ran when it runs on a window widened since, and holds nothing of the article', async (t) => {
+    // Created before anything awaits, so its teardown settles the held entry even if the test fails first.
+    let hold = createHold(t)
+    let { page, problems } = await open(t, dialogPage, { hold, width: 390 })
+
+    let trigger = page.getByRole('button', { name: 'Menu' })
+    let menu = page.locator('#docs-menu')
+    await trigger.click()
+    await menu.waitFor()
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await menu.waitFor({ state: 'hidden' })
+    assert.equal(await page.locator('html[data-ready]').count(), 0, 'the page has not hydrated yet')
+
+    hold.release()
+    await hydrated(page)
+    await menuLetGo(page)
+    await page.locator('[data-docs-toc]').getByRole('link', { name: 'API reference' }).click()
+    await page.waitForURL((url) => url.hash === '#api-reference')
+
+    await page.setViewportSize({ width: 390, height: 800 })
+    assert.equal(await menu.isVisible(), false)
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+    await trigger.click()
+    await menu.waitFor()
+    await menuTookFocus(page)
+    assert.deepEqual(problems, [])
+  })
+
+  it('closes the open Menu when the window widens, frees the article, and opens it again back at 390px', async (t) => {
+    let { page, problems } = await open(t, dialogPage, { width: 390 })
+
+    let trigger = page.getByRole('button', { name: 'Menu' })
+    let menu = page.locator('#docs-menu')
+    await trigger.click()
+    await menu.waitFor()
+    await menuTookFocus(page)
+    assert.deepEqual(await menuHold(page), { open: true, inert: true, locked: true, focused: true })
+
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await menu.waitFor({ state: 'hidden' })
+    await menuLetGo(page)
+    await page.locator('[data-docs-toc]').getByRole('link', { name: 'API reference' }).click()
+    await page.waitForURL((url) => url.hash === '#api-reference')
+
+    await page.setViewportSize({ width: 390, height: 800 })
+    assert.equal(await menu.isVisible(), false)
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+    await trigger.click()
+    await menu.waitFor()
+    await menuTookFocus(page)
     assert.deepEqual(problems, [])
   })
 

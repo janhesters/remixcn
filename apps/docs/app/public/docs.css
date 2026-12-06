@@ -762,6 +762,15 @@
       display: none;
     }
 
+    /*
+     * A Menu the browser opened natively, before the script ran or without
+     * it, stays open when the window widens: it hides with its button, so
+     * the page beside the sidebar takes pointers and focus again.
+     */
+    [data-docs-menu]:popover-open {
+      display: none;
+    }
+
     [data-docs-main-nav] {
       display: flex;
     }
