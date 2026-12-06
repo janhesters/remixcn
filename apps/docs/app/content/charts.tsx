@@ -140,8 +140,10 @@ function Notes(handle: Handle<{ category: SiteChartCategory; unsearched?: boolea
             Each chart is one file to copy into your app, built from <A to="docs/components/chart/">Chart</A> and the
             components it imports. Add them with the CLI, set up as the{' '}
             <A to="docs/installation/">Installation guide</A> shows, then copy the chart's file to <Code>charts/</Code>{' '}
-            under your components directory, <Code>{defaultDirectories.components}</Code> by default. Its imports point
-            at the files the CLI installs there.
+            under your components directory, <Code>{defaultDirectories.components}</Code> by default. Its imports are
+            relative paths to the files the CLI installs in the default directories,{' '}
+            <Code>{defaultDirectories.ui}</Code> and <Code>{defaultDirectories.lib}</Code>. If your{' '}
+            <Code>components.json</Code> names other directories, change those paths to match.
           </P>
           <Snippet
             title="Terminal"

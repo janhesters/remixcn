@@ -349,6 +349,14 @@ describe('the Markdown files', () => {
       assert.ok(preview.includes('npx shadcn@latest add @remixcn/login-01'), preview)
       assert.match(preview, /Password/)
 
+      let gallery = await (await get(markdownHref('blocks/'))).text()
+      assert.ok(
+        gallery.includes(
+          `[Browse Blocks](${canonicalUrl('blocks/')}#blocks) [View Components](${canonicalUrl('docs/components/')})`,
+        ),
+        "the hero's two links stay apart",
+      )
+
       let notFound = await (await get('/404.md')).text()
       assert.ok(notFound.includes('\n# Page not found\n'))
       assert.ok(notFound.includes(`[Browse the components](${canonicalUrl('docs/components/')})`))

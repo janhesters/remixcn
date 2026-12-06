@@ -56,7 +56,10 @@ export interface AccordionProps extends Omit<Props<'div'>, 'defaultValue'> {
   multiple?: boolean
   /** Disables every item. */
   disabled?: boolean
-  /** How the items are laid out, which the accordion marks with `data-orientation`. */
+  /**
+   * How the items are laid out, which the accordion marks with `data-orientation` (defaults to `vertical`).
+   * It changes no styles or keys: lay out a horizontal accordion with your own styles.
+   */
   orientation?: AccordionOrientation
   /** The level of the headings around the triggers. */
   headingLevel?: AccordionHeadingLevel
