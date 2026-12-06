@@ -84,20 +84,30 @@ describe('exactUtf8', () => {
 })
 
 describe('check:secrets', () => {
-  function checkSecrets(args: string[], cwd = root) {
-    return spawnSync(process.execPath, [join(root, 'scripts/check-secrets.ts'), ...args], { cwd, encoding: 'utf8' })
+  function checkSecrets(args: string[], cwd = root, env: NodeJS.ProcessEnv = process.env) {
+    return spawnSync(process.execPath, [join(root, 'scripts/check-secrets.ts'), ...args], {
+      cwd,
+      env,
+      encoding: 'utf8',
+    })
   }
 
-  function gitRepository(t: { after(cleanup: () => void): void }) {
+  /**
+   * A new repository in a temporary folder. Its git commands and its scan run
+   * without the caller's Git variables, such as a hook's GIT_DIR, so both read
+   * this repository and no other.
+   */
+  function gitRepository(t: { after(cleanup: () => void): void }, callerEnv: NodeJS.ProcessEnv = process.env) {
     let directory = mkdtempSync(join(tmpdir(), 'remixcn-secrets-git-'))
     t.after(() => rmSync(directory, { recursive: true, force: true }))
-    let env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
+    let env = Object.fromEntries(Object.entries(callerEnv).filter(([key]) => !key.startsWith('GIT_')))
     let git = (...args: string[]) => {
       let result = spawnSync('git', args, { cwd: directory, env, encoding: 'utf8' })
       assert.equal(result.status, 0, result.stderr)
     }
     git('init', '--quiet')
-    return { directory, git }
+    let scan = () => checkSecrets([], directory, env)
+    return { directory, git, scan }
   }
 
   function bytePath(directory: string, ...name: number[][]) {
@@ -113,17 +123,32 @@ describe('check:secrets', () => {
     assert.match(result.stdout, /^✓ \d+ repository files hold no credentials$/m)
   })
 
+  it("scans its own repository when the caller's Git variables name another one", (t) => {
+    let other = gitRepository(t)
+    writeFileSync(join(other.directory, 'other.txt'), `ok\n${examples['a GitHub token']}\n`)
+    other.git('add', 'other.txt')
+    let callerEnv = { ...process.env, GIT_DIR: join(other.directory, '.git'), GIT_WORK_TREE: other.directory }
+    let { directory, git, scan } = gitRepository(t, callerEnv)
+    writeFileSync(join(directory, 'own.txt'), 'invented data\n')
+    git('add', 'own.txt')
+
+    let result = scan()
+
+    assert.equal(result.status, 0, result.stderr)
+    assert.match(result.stdout, /^✓ 1 repository files hold no credentials$/m)
+  })
+
   it(
     'scans a tracked or untracked file whose name is outside UTF-8',
     { skip: process.platform === 'linux' ? false : 'only Linux keeps any filename bytes' },
     (t) => {
-      let { directory, git } = gitRepository(t)
+      let { directory, git, scan } = gitRepository(t)
       writeFileSync(join(directory, 'tracked.txt'), 'invented data\n')
       writeFileSync(join(directory, 'Ünïcode 名前.txt'), 'invented data\n')
       writeFileSync(bytePath(directory, latin1Name), 'invented data\n')
       git('add', 'tracked.txt')
 
-      let result = checkSecrets([], directory)
+      let result = scan()
 
       assert.equal(result.status, 0, result.stderr)
       assert.match(result.stdout, /^✓ 3 repository files hold no credentials$/m)
@@ -134,10 +159,10 @@ describe('check:secrets', () => {
     'reads a credential in a file whose name is outside UTF-8, and escapes the name',
     { skip: process.platform === 'linux' ? false : 'only Linux keeps any filename bytes' },
     (t) => {
-      let { directory } = gitRepository(t)
+      let { directory, scan } = gitRepository(t)
       writeFileSync(bytePath(directory, latin1Name), `ok\n${examples['a GitHub token']}\n`)
 
-      let result = checkSecrets([], directory)
+      let result = scan()
 
       assert.equal(result.status, 1)
       assert.match(result.stderr, /caf\\xe9\.txt:2: looks like a GitHub token/)
@@ -146,7 +171,7 @@ describe('check:secrets', () => {
   )
 
   it('fails each listed path missing from disk, and names each one apart', (t) => {
-    let { directory, git } = gitRepository(t)
+    let { directory, git, scan } = gitRepository(t)
     let missing: Array<[number[], string]> = [
       [[...Buffer.from('\u0085.txt')], '\\u{85}.txt'],
       [[...Buffer.from('gone⁠.txt')], 'gone\\u{2060}.txt'],
@@ -162,7 +187,7 @@ describe('check:secrets', () => {
     git('add', '--all')
     for (let [name] of missing) rmSync(bytePath(directory, name))
 
-    let result = checkSecrets([], directory)
+    let result = scan()
 
     assert.equal(result.status, 1)
     let lines = result.stderr.split('\n')
