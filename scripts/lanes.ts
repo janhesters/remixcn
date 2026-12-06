@@ -153,30 +153,101 @@ function median(values: number[]) {
   return sorted.length % 2 === 1 ? sorted[middle]! : (sorted[middle - 1]! + sorted[middle]!) / 2
 }
 
+/** The time a planned file without a time counts as, and the files it comes from. */
+export interface Fallback {
+  /** The median of the sample's times, or one second for an empty sample. */
+  seconds: number
+  /** The planned files with a time, in name order: the sample the median takes. */
+  sample: string[]
+  /** The planned files without a time, in name order, which each count as `seconds`. */
+  unmeasured: string[]
+  /** The timed files that aren't planned, in name order, which neither the sample nor a shard counts. */
+  unused: string[]
+}
+
+/** A planned shard: its files in run order and the seconds they're expected to take. */
+export interface ShardLoad {
+  files: string[]
+  /** The setup runs it starts with, by their `setupSeconds`. */
+  setupSeconds: number
+  /** Its files' measured times. */
+  measuredSeconds: number
+  /** Its files without a time, in run order. */
+  unmeasured: string[]
+  /** The fallback for each of `unmeasured`: a projection, not a measure. */
+  estimatedSeconds: number
+  /** All three together: the load the planner balances. */
+  seconds: number
+}
+
+export interface ShardPlan {
+  fallback: Fallback
+  shards: ShardLoad[]
+}
+
+/** The time a file without one counts as: the median of the given files' times. */
+export function fallbackSeconds(files: string[], seconds: Record<string, number>): Fallback {
+  let unique = [...new Set(files)].sort()
+  let sample = unique.filter((file) => file in seconds)
+  return {
+    seconds: median(sample.map((file) => seconds[file]!)),
+    sample,
+    unmeasured: unique.filter((file) => !(file in seconds)),
+    unused: Object.keys(seconds)
+      .filter((file) => !unique.includes(file))
+      .sort(),
+  }
+}
+
+interface Load {
+  setupSeconds: number
+  measuredSeconds: number
+  unmeasured: string[]
+  estimatedSeconds: number
+  seconds: number
+}
+
+const noLoad: Load = { setupSeconds: 0, measuredSeconds: 0, unmeasured: [], estimatedSeconds: 0, seconds: 0 }
+
+function addLoad(a: Load, b: Load): Load {
+  return {
+    setupSeconds: a.setupSeconds + b.setupSeconds,
+    measuredSeconds: a.measuredSeconds + b.measuredSeconds,
+    unmeasured: [...a.unmeasured, ...b.unmeasured],
+    estimatedSeconds: a.estimatedSeconds + b.estimatedSeconds,
+    seconds: a.seconds + b.seconds,
+  }
+}
+
 /**
- * Splits files into `count` shards by whole file, the same way for the same
- * files. The longest file goes first, each to the shard with the least time so
- * far, the first on a tie. The files of each `together` entry, in the first
- * entry that names them, split into its `parts` shares, one unless given and
- * at most `count`, the same way, each share starting at its `setupSeconds`.
- * Each share counts as one file of its total time, goes to a shard that holds
- * no other share of its entry, and starts that shard, longest first. A file
- * without a time counts as the median of the files that have one, and comes
- * after them in name order. Each shard lists its other files longest first,
- * then by name, so the runner starts the longest first.
+ * Plans `count` shards by whole file, the same way for the same files, and
+ * gives each its load. The longest file goes first, each to the shard with the
+ * least time so far, the first on a tie. The files of each `together` entry, in
+ * the first entry that names them, split into its `parts` shares, one unless
+ * given and at most `count`, the same way, each share starting at its
+ * `setupSeconds`. Each share counts as one file of its total time, goes to a
+ * shard that holds no other share of its entry, and starts that shard, longest
+ * first. A file without a time counts as the fallback, the median of the files
+ * that have one, and comes after them in name order. Each shard lists its other
+ * files longest first, then by name, so the runner starts the longest first.
+ * A shard's load keeps its setup, measured and estimated seconds apart.
  */
-export function splitFiles(
+export function planShards(
   files: string[],
   count: number,
   seconds: Record<string, number>,
   together: (RegExp | SharedSetup)[] = [],
-): string[][] {
-  let typical = median(files.flatMap((file) => (file in seconds ? [seconds[file]!] : [])))
-  let weight = (file: string) => seconds[file] ?? typical
+): ShardPlan {
+  let fallback = fallbackSeconds(files, seconds)
+  let weight = (file: string) => seconds[file] ?? fallback.seconds
+  let fileLoad = (file: string): Load =>
+    file in seconds
+      ? { ...noLoad, measuredSeconds: seconds[file]!, seconds: seconds[file]! }
+      : { ...noLoad, unmeasured: [file], estimatedSeconds: fallback.seconds, seconds: fallback.seconds }
   let byTime = (a: string, b: string) => weight(b) - weight(a) || (a < b ? -1 : a > b ? 1 : 0)
   let unique = [...new Set(files)].sort()
-  let lightest = <T extends { seconds: number }>(each: T[]) =>
-    each.reduce((best, item) => (item.seconds < best.seconds ? item : best))
+  let lightest = <T extends { load: Load }>(each: T[]) =>
+    each.reduce((best, item) => (item.load.seconds < best.load.seconds ? item : best))
 
   let grouped = new Set<string>()
   let shares = together.flatMap((entry, setup) => {
@@ -185,20 +256,20 @@ export function splitFiles(
     let split = Array.from({ length: Math.max(1, Math.min(parts, count)) }, () => ({
       setup,
       files: [] as string[],
-      seconds: setupSeconds,
+      load: { ...noLoad, setupSeconds, seconds: setupSeconds },
     }))
     for (let file of group) {
       grouped.add(file)
       let share = lightest(split)
       share.files.push(file)
-      share.seconds += weight(file)
+      share.load = addLoad(share.load, fileLoad(file))
     }
     return split.filter((share) => share.files.length > 0)
   })
   let alone = unique.filter((file) => !grouped.has(file))
-  let unit = (file: string) => ({ setup: undefined, files: [file], seconds: weight(file) })
+  let unit = (file: string) => ({ setup: undefined, files: [file], load: fileLoad(file) })
   let timed = [...shares, ...alone.filter((file) => file in seconds).map(unit)].sort(
-    (a, b) => b.seconds - a.seconds || byTime(a.files[0]!, b.files[0]!),
+    (a, b) => b.load.seconds - a.load.seconds || byTime(a.files[0]!, b.files[0]!),
   )
   let untimed = alone.filter((file) => !(file in seconds)).map(unit)
 
@@ -206,18 +277,48 @@ export function splitFiles(
     lead: [] as string[],
     files: [] as string[],
     setups: new Set<number>(),
-    seconds: 0,
+    load: noLoad,
   }))
-  for (let { setup, files: placed, seconds: time } of [...timed, ...untimed]) {
+  for (let { setup, files: placed, load } of [...timed, ...untimed]) {
     let shard = lightest(setup === undefined ? shards : shards.filter((each) => !each.setups.has(setup)))
     if (setup === undefined) shard.files.push(...placed)
     else {
       shard.lead.push(...placed)
       shard.setups.add(setup)
     }
-    shard.seconds += time
+    shard.load = addLoad(shard.load, load)
   }
-  return shards.map((shard) => [...shard.lead, ...shard.files.sort(byTime)])
+  return {
+    fallback,
+    shards: shards.map(({ lead, files: rest, load }) => {
+      let ordered = [...lead, ...rest.sort(byTime)]
+      return {
+        files: ordered,
+        setupSeconds: load.setupSeconds,
+        measuredSeconds: load.measuredSeconds,
+        unmeasured: ordered.filter((file) => load.unmeasured.includes(file)),
+        estimatedSeconds: load.estimatedSeconds,
+        seconds: load.seconds,
+      }
+    }),
+  }
+}
+
+/** The files of each shard `planShards()` plans, in run order. */
+export function splitFiles(
+  files: string[],
+  count: number,
+  seconds: Record<string, number>,
+  together: (RegExp | SharedSetup)[] = [],
+): string[][] {
+  return planShards(files, count, seconds, together).shards.map((shard) => shard.files)
+}
+
+/** The plan of a sharded lane's test files in `count` shards, by the project's times and shared setups. */
+export function laneShardPlan(lane: Lane, files: string[], options: { project?: string; count: number }): ShardPlan {
+  let project = lane.perProject ? options.project : undefined
+  let together = project === undefined ? [] : (lane.shards?.together?.[project] ?? [])
+  return planShards(testFiles(lane, files), options.count, fileSeconds(lane, project), together)
 }
 
 /**
@@ -228,12 +329,9 @@ export function splitFiles(
  */
 export function laneFiles(lane: Lane, files: string[], options: { project?: string; shard?: Shard } = {}): string[] {
   if (!lane.shards) return []
-  let project = lane.perProject ? options.project : undefined
-  let seconds = fileSeconds(lane, project)
-  let together = project === undefined ? [] : (lane.shards.together?.[project] ?? [])
-  let tests = testFiles(lane, files)
-  if (options.shard) return splitFiles(tests, options.shard.count, seconds, together)[options.shard.index - 1] ?? []
-  return [...splitFiles(tests, 1, seconds, together)[0]!, lane.shards.glob]
+  let { project, shard } = options
+  if (shard) return laneShardPlan(lane, files, { project, count: shard.count }).shards[shard.index - 1]?.files ?? []
+  return [...laneShardPlan(lane, files, { project, count: 1 }).shards[0]!.files, lane.shards.glob]
 }
 
 /** Decides which lanes are built from the root package scripts and the workspace's files. */

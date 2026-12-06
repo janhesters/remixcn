@@ -10,8 +10,10 @@ import {
   laneArgs,
   laneFiles,
   lanes,
+  laneShardPlan,
   parseShard,
   planLanes,
+  planShards,
   readPassCount,
   siteBuildFiles,
   splitFiles,
@@ -184,6 +186,84 @@ describe('splitFiles', () => {
   })
 })
 
+describe('planShards', () => {
+  let seconds = { 'a.ts': 100, 'b.ts': 60, 'c.ts': 50, 'd.ts': 10 }
+  let files = ['a.ts', 'b.ts', 'c.ts', 'd.ts', 'new.ts']
+
+  it('names the measured files its fallback is the median of, and the files it leaves out of that sample', () => {
+    let { fallback } = planShards([...files].reverse(), 2, { ...seconds, 'gone.ts': 900 })
+
+    assert.deepEqual(fallback, {
+      seconds: 55,
+      sample: ['a.ts', 'b.ts', 'c.ts', 'd.ts'],
+      unmeasured: ['new.ts'],
+      unused: ['gone.ts'],
+    })
+  })
+
+  it("counts a file without a time as the fallback in its shard's load, apart from the measured seconds", () => {
+    let plan = planShards(files, 2, seconds)
+
+    assert.deepEqual(plan.shards, [
+      {
+        files: ['a.ts', 'new.ts', 'd.ts'],
+        setupSeconds: 0,
+        measuredSeconds: 110,
+        unmeasured: ['new.ts'],
+        estimatedSeconds: 55,
+        seconds: 165,
+      },
+      {
+        files: ['b.ts', 'c.ts'],
+        setupSeconds: 0,
+        measuredSeconds: 110,
+        unmeasured: [],
+        estimatedSeconds: 0,
+        seconds: 110,
+      },
+    ])
+    assert.deepEqual(
+      plan.shards.map((shard) => shard.files),
+      splitFiles(files, 2, seconds),
+    )
+  })
+
+  it("adds a setup's seconds once to each shard that runs it, and the fallback of its unmeasured files", () => {
+    let together = [{ files: /^[an]/, setupSeconds: 20 }]
+    let plan = planShards(files, 2, seconds, together)
+
+    assert.deepEqual(plan.shards, [
+      {
+        files: ['a.ts', 'new.ts'],
+        setupSeconds: 20,
+        measuredSeconds: 100,
+        unmeasured: ['new.ts'],
+        estimatedSeconds: 55,
+        seconds: 175,
+      },
+      {
+        files: ['b.ts', 'c.ts', 'd.ts'],
+        setupSeconds: 0,
+        measuredSeconds: 120,
+        unmeasured: [],
+        estimatedSeconds: 0,
+        seconds: 120,
+      },
+    ])
+    assert.deepEqual(
+      plan.shards.map((shard) => shard.files),
+      splitFiles(files, 2, seconds, together),
+    )
+  })
+
+  it('falls back to one second when no file has a time', () => {
+    let plan = planShards(['x.ts', 'y.ts'], 1, {})
+
+    assert.deepEqual(plan.fallback, { seconds: 1, sample: [], unmeasured: ['x.ts', 'y.ts'], unused: [] })
+    assert.equal(plan.shards[0]!.estimatedSeconds, 2)
+  })
+})
+
 describe('the end-to-end shards', () => {
   let e2e = lanes.find((lane) => lane.name === 'e2e')!
   let projects = ['chromium', 'firefox', 'webkit']
@@ -281,13 +361,33 @@ describe('the end-to-end shards', () => {
       assert.ok(own.length >= 4, 'enough site files to fill the four workers while the build runs')
       assert.deepEqual(shard.slice(0, own.length), own)
     }
-    let load = shards.map((shard) =>
-      shard.reduce(
-        (sum, file) => sum + (seconds[file] ?? 0),
-        building.includes(shard) ? webkitSiteBuild.setupSeconds! : 0,
-      ),
+    let plan = laneShardPlan(e2e, workspace, { project: 'webkit', count: 4 })
+    assert.deepEqual(
+      plan.shards.map((shard) => shard.files),
+      shards,
     )
-    assert.ok(Math.max(...load) - Math.min(...load) <= 120, `WebKit's shards carry ${load.join(', ')} seconds`)
+    assert.deepEqual(
+      plan.shards.map((shard) => shard.setupSeconds),
+      shards.map((shard) => (building.includes(shard) ? webkitSiteBuild.setupSeconds : 0)),
+    )
+    let measured = suite.filter((file) => file in seconds)
+    assert.deepEqual(plan.fallback.sample, measured)
+    assert.deepEqual(
+      plan.fallback.unmeasured,
+      suite.filter((file) => !measured.includes(file)),
+    )
+    let load = plan.shards.map((shard) => shard.seconds)
+    let explained = plan.shards
+      .map(
+        (shard, i) =>
+          `shard ${i + 1}: ${shard.seconds} s = ${shard.setupSeconds} setup + ${shard.measuredSeconds} measured` +
+          ` + ${shard.estimatedSeconds} estimated for ${shard.unmeasured.length} unmeasured files`,
+      )
+      .join('; ')
+    let sample =
+      `each unmeasured file counts as the ${plan.fallback.seconds}-second median of the` +
+      ` ${plan.fallback.sample.length} measured files; unmeasured: ${plan.fallback.unmeasured.join(', ') || 'none'}`
+    assert.ok(Math.max(...load) - Math.min(...load) <= 120, `WebKit's ${explained}; ${sample}`)
   })
 
   it("split each project's files the same way, whatever the workspace's order", () => {
