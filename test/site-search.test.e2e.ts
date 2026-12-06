@@ -1,7 +1,6 @@
 // The site search on the static build, as GitHub Pages serves it: titles,
 // headings and article text, the article index it loads once, its shortcuts
 // and its focus. test/site.ts holds the build and the helpers.
-import type { Response } from 'playwright'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -181,71 +180,85 @@ async function traceSearchFallback(t: TestContext, page: Page) {
   }
 }
 
-/** A stage of a load that a listener settles, which never rejects. */
-function stage<T>() {
-  let settle!: (value: T) => void
-  let reached = new Promise<T>((resolve) => (settle = resolve))
-  return { reached, settle }
-}
-
 /**
- * Follows the page's load of the article index stage by stage, from listeners
- * attached before anything asks for it: the request, the route's answer, then
- * the response or the failure the page gets. `response()` waits for the stages
- * in order, each for five seconds after the one before it came, and fails with
- * the first stage that didn't come and the time of each stage that did.
+ * Diagnostic for #616, observation only: records the fallback test's stages,
+ * from the test, the browser's network events and the page itself, and writes
+ * the timeline to the log once the test ends, whether it passed or failed.
  */
-function watchIndexLoad(page: Page) {
+async function observeIndexLoad(t: TestContext, page: Page) {
   let start = Date.now()
-  let seen: string[] = []
-  let record = (event: string) => seen.push(`${event} at +${Date.now() - start}ms`)
+  let lines: string[] = []
+  let note = (event: string, at = Date.now()) => lines.push(`${String(at - start).padStart(6)}ms ${event}`)
+  t.after(() => {
+    process.stderr.write(
+      `[search-fallback-trace] ${new Date(start).toISOString()}\n${lines.map((line) => `[search-fallback-trace] ${line}`).join('\n')}\n`,
+    )
+  })
+  page.on('console', (message) => {
+    let text = message.text()
+    if (!text.startsWith('[trace] ')) return
+    let [at, ...rest] = text.slice(8).split(' ')
+    note(`page: ${rest.join(' ')}`, Math.round(Number(at)))
+  })
   let isIndex = (url: string) => new URL(url).pathname === searchIndexUrl
-  let requested = stage<void>()
-  let answered = stage<void>()
-  let settled = stage<Response | string>()
-  page.on('request', (request) => {
-    if (!isIndex(request.url())) return
-    record('request')
-    requested.settle()
-  })
-  page.on('response', (response) => {
-    if (!isIndex(response.url())) return
-    record(`response ${response.status()}`)
-    settled.settle(response)
-  })
-  page.on('requestfailed', (request) => {
-    if (!isIndex(request.url())) return
-    let reason = request.failure()?.errorText ?? 'without a reason'
-    record(`failure ${reason}`)
-    settled.settle(`The article index request failed: ${reason}`)
-  })
-
-  async function next<T>(reached: Promise<T>, missing: string) {
-    let timer: ReturnType<typeof setTimeout> | undefined
-    let late = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => reject(new Error(`${missing} within 5s (seen: ${seen.join(', ') || 'nothing'})`)), 5_000)
-    })
-    try {
-      return await Promise.race([reached, late])
-    } finally {
-      clearTimeout(timer)
+  page.on('request', (request) => isIndex(request.url()) && note(`request ${new URL(request.url()).pathname}`))
+  page.on('response', (response) => isIndex(response.url()) && note(`response ${response.status()}`))
+  page.on('requestfailed', (request) => isIndex(request.url()) && note(`requestfailed ${request.failure()?.errorText}`))
+  page.on('requestfinished', (request) => isIndex(request.url()) && note('requestfinished'))
+  page.on('pageerror', (error) => note(`pageerror ${error.message}`))
+  page.on('crash', () => note('page crashed'))
+  page.on('close', () => note('page closed'))
+  await page.evaluate((indexPath) => {
+    let say = (what: string) => console.log(`[trace] ${performance.timeOrigin + performance.now()} ${what}`)
+    let active = () => {
+      let element = document.activeElement
+      return element ? `${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}` : 'none'
     }
-  }
-
-  return {
-    /** Records that the route answered the request. */
-    answered() {
-      record('route answered')
-      answered.settle()
-    },
-    async response() {
-      await next(requested.reached, 'The search sent no request for the article index')
-      await next(answered.reached, "The route didn't answer the article index request")
-      let result = await next(settled.reached, 'The page got no response for the article index')
-      if (typeof result === 'string') throw new Error(`${result} (seen: ${seen.join(', ')})`)
+    say(
+      `observing; ready=${document.documentElement.hasAttribute('data-ready')} active=${active()} visibility=${document.visibilityState} focus=${document.hasFocus()}`,
+    )
+    document.addEventListener(
+      'keydown',
+      (event) => say(`keydown capture ${event.ctrlKey ? 'Ctrl+' : ''}${event.key} active=${active()}`),
+      true,
+    )
+    window.addEventListener('keydown', (event) =>
+      say(`keydown bubbled ${event.ctrlKey ? 'Ctrl+' : ''}${event.key} handled=${event.defaultPrevented}`),
+    )
+    let fetchOf = window.fetch
+    window.fetch = function (input: RequestInfo | URL, init?: RequestInit) {
+      let url = new URL(input instanceof Request ? input.url : String(input), location.href)
+      let index = url.pathname === indexPath
+      if (index) say(`fetch called ${url.pathname}`)
+      let result = fetchOf.call(this, input, init)
+      if (index)
+        result.then(
+          (response) => say(`fetch resolved ${response.status}`),
+          (error) => say(`fetch rejected ${error}`),
+        )
       return result
-    },
-  }
+    }
+    let seen = new Set<string>()
+    new MutationObserver(() => {
+      let dialog = document.querySelector('[role="dialog"][aria-label="Search the docs"], dialog[open]')
+      let state = document.querySelector('[data-docs-search-index]')?.getAttribute('data-docs-search-index') ?? 'none'
+      let footer = document.querySelector('[data-docs-search-footer]')?.textContent?.includes('didn’t load') ?? false
+      for (let key of [`dialog=${Boolean(dialog)}`, `index=${state}`, `notice=${footer}`]) {
+        if (seen.has(key)) continue
+        seen.add(key)
+        say(`dom ${key} active=${active()}`)
+      }
+    }).observe(document, { subtree: true, childList: true, attributes: true, characterData: true })
+    let frames = 0
+    let beat = () => {
+      frames++
+      if (frames % 60 === 0) say(`frame ${frames}`)
+      requestAnimationFrame(beat)
+    }
+    requestAnimationFrame(beat)
+  }, searchIndexUrl)
+  note('observing')
+  return { note: (event: string) => note(event) }
 }
 
 /**
@@ -545,27 +558,33 @@ describe('the search', () => {
   it('finds pages by their titles when the index fails to load, and says so', async (t) => {
     let { page, problems } = await open(t, button)
     let trace = await traceSearchFallback(t, page)
-    let index = watchIndexLoad(page)
+    let timeline = await observeIndexLoad(t, page)
     await page.route(`**${searchIndexUrl}`, async (route) => {
       trace.note(`route got the index request ${searchIndexUrl}`)
+      timeline.note('route handler entered')
       await route.fulfill({ status: 404, body: 'Not found' })
       trace.note('route fulfilled the 404')
-      index.answered()
+      timeline.note('route.fulfill resolved')
     })
+    timeline.note('route registered')
     await trace.run(async () => {
-      // Each stage is observed before the shortcut, so a fast 404 is never missed,
-      // and each gets its own five seconds once the one before it came, so a
-      // failure names the first stage that didn't (#616).
+      // The notice can only show once the page has the 404, so its five seconds
+      // start there: a stall before the answer fails on the response, a notice
+      // that never renders fails on the footer (PR #270's CI run 46936221644).
+      let refused = page.waitForResponse((response) => new URL(response.url()).pathname === searchIndexUrl)
       trace.note('response wait started')
+      timeline.note('waitForResponse started')
 
       trace.note('test sends Ctrl+K')
       await page.keyboard.press('Control+k')
       trace.note('Ctrl+K press returned')
+      timeline.note('keyboard.press resolved')
       let search = await searchReady(page)
       trace.note('search ready')
-      let refused = await index.response()
-      assert.equal(refused.status(), 404)
+      timeline.note('searchReady resolved')
+      assert.equal((await refused).status(), 404)
       trace.note('response wait returned')
+      timeline.note('response awaited')
       await waitForText(search.locator('[data-docs-search-footer]'), 'the article index didn’t load')
       trace.note('test saw the fallback notice')
       await page.keyboard.type('select')
@@ -579,6 +598,7 @@ describe('the search', () => {
         problems.map((problem) => problem.replace(/ https?:\/\/[^/]+/, ' ')),
         [`404 ${searchIndexUrl}`],
       )
+      timeline.note('test body done')
     })
   })
 })
