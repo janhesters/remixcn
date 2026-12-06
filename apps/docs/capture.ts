@@ -14,7 +14,8 @@
 // at 200%, and the narrow page and an example without JavaScript, then the
 // introduction, installation and Dialog pages on a wide and a narrow screen
 // in both themes, Dialog scrolled halfway with the header still on top, and
-// the narrow Menu open, also without JavaScript, then the previous and next
+// the narrow Menu open, also without JavaScript, and the wide page the window
+// shows once it widens with that Menu open, then the previous and next
 // links at the top and the end of a middle, the first and the last page, on a
 // wide and a narrow screen in both themes, and the installation page at 320px
 // with text at 200% and focus in its content in both themes. Then the data and
@@ -198,6 +199,14 @@ function showBlock(name: string) {
 async function openMenu(page: Page) {
   await page.getByRole('button', { name: 'Menu' }).click()
   await page.getByRole('dialog', { name: 'Menu' }).waitFor()
+}
+
+/** Opens the Menu with its button, with or without scripting, then widens the window to a desktop's. */
+async function widenWithMenuOpen(page: Page) {
+  await page.getByRole('button', { name: 'Menu' }).click()
+  await page.locator('#docs-menu').waitFor()
+  await page.setViewportSize({ width: desktop, height: 844 })
+  await page.locator('#docs-menu').waitFor({ state: 'hidden' })
 }
 
 /** Opens Copy Page's menu from the keyboard, or its popover on a narrow screen, where it lists the same links. */
@@ -749,6 +758,15 @@ const shots: Shot[] = [
     async prepare(page) {
       await page.getByRole('button', { name: 'Menu' }).click()
     },
+  },
+  { name: 'menu-widened-desktop-light', path: dialog, width: narrow, colorScheme: 'light', prepare: widenWithMenuOpen },
+  {
+    name: 'menu-widened-without-javascript-desktop-light',
+    path: dialog,
+    width: narrow,
+    colorScheme: 'light',
+    javaScript: false,
+    prepare: widenWithMenuOpen,
   },
   { name: 'search-desktop-light', path: button, width: desktop, colorScheme: 'light', prepare: search },
   { name: 'search-narrow-dark', path: button, width: narrow, colorScheme: 'dark', prepare: search },
