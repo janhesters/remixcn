@@ -29,8 +29,12 @@ function readFolder(directory: string): { files: string[]; refused: string[] } {
   return { files, refused }
 }
 
-/** A file to check: its name in the log, the name its filename rules read, and the path that opens it. */
-type Listed = { name: string; rules: string; path: string | Buffer | undefined }
+/**
+ * A file to check: how its name reads in the log, the name its filename rules
+ * read, and the path that opens it. The log's name is made only for a problem
+ * the check reports, so a clean scan of many files formats none.
+ */
+type Listed = { show: () => string; rules: string; path: string | Buffer | undefined }
 
 /**
  * Takes a path from git as the bytes it named. Most systems open those bytes
@@ -40,7 +44,7 @@ type Listed = { name: string; rules: string; path: string | Buffer | undefined }
 function gitFile(bytes: Buffer): Listed {
   let path = process.platform === 'win32' ? exactUtf8(bytes) : bytes
   // Latin-1 keeps each byte as one character, so the filename rules see every byte git named.
-  return { name: showPath(bytes), rules: bytes.toString('latin1'), path }
+  return { show: () => showPath(bytes), rules: bytes.toString('latin1'), path }
 }
 
 type Problem = { kind: 'credential' | 'missing' | 'unreadable'; message: string }
@@ -50,12 +54,12 @@ function check(file: Listed): Problem[] {
     return [
       {
         kind: 'credential',
-        message: `${file.name}: environment, key and certificate files must not be committed or uploaded`,
+        message: `${file.show()}: environment, key and certificate files must not be committed or uploaded`,
       },
     ]
   }
   if (file.path === undefined) {
-    return [{ kind: 'unreadable', message: `${file.name}: git names it with bytes this system can't open as a path` }]
+    return [{ kind: 'unreadable', message: `${file.show()}: git names it with bytes this system can't open as a path` }]
   }
 
   // Every file is read, binary or not. Latin-1 keeps each byte as one
@@ -66,14 +70,14 @@ function check(file: Listed): Problem[] {
   } catch (error) {
     let code = (error as NodeJS.ErrnoException).code ?? 'an unknown error'
     if (code === 'ENOENT' || code === 'ENOTDIR') {
-      return [{ kind: 'missing', message: `${file.name}: is listed, but missing from disk` }]
+      return [{ kind: 'missing', message: `${file.show()}: is listed, but missing from disk` }]
     }
-    return [{ kind: 'unreadable', message: `${file.name}: can't be read (${code})` }]
+    return [{ kind: 'unreadable', message: `${file.show()}: can't be read (${code})` }]
   }
 
   return findSecrets(content).map(({ kind, line }) => ({
     kind: 'credential',
-    message: `${file.name}:${line}: looks like ${kind}`,
+    message: `${file.show()}:${line}: looks like ${kind}`,
   }))
 }
 
@@ -83,7 +87,7 @@ let refused = folders.flatMap((folder) => folder.refused)
 let files: Listed[] =
   directories.length > 0
     ? folders.flatMap((folder) =>
-        folder.files.map((file) => ({ name: relative(process.cwd(), file), rules: file, path: file })),
+        folder.files.map((file) => ({ show: () => relative(process.cwd(), file), rules: file, path: file })),
       )
     : splitGitPaths(
         execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
