@@ -354,13 +354,17 @@ function recordCleanups(t: TestContext, recorder: Recorder): TestContext {
   })
 }
 
+/** Each file's log writer, so its tests and its suite hooks share one header and one file. */
+const logs = new Map<string, (line: string) => void>()
+
 /**
- * Wraps remix test's `it` for one test file, so each test records its start,
- * its end or its error with the assertion's full output and the operations
- * still pending, each cleanup, and its teardown, and a failure names its last
- * phase. The log starts with the revision, the Node version and the command.
+ * The writer of `file`'s log, phases-<file>.log in the diagnostics folder, which
+ * starts with the revision, the Node version and the command. Without a
+ * diagnostics folder it writes nothing.
  */
-export function probe(file: string): typeof runnerIt {
+function logOf(file: string) {
+  let known = logs.get(file)
+  if (known) return known
   let folder = directory()
   let path = folder ? join(folder, `phases-${file}.log`) : undefined
   let headed = false
@@ -375,6 +379,89 @@ export function probe(file: string): typeof runnerIt {
     }
     appendFileSync(path, `${line}\n`)
   }
+  logs.set(file, write)
+  return write
+}
+
+/** How long a suite hook may go without a step starting or ending before its log names the steps it waits on. */
+const quietMs = 15_000
+
+/** Records the steps of one suite hook, which, unlike a test, gets no test context. */
+export interface HookSteps {
+  /**
+   * Records a step the hook awaits, such as packing a package or starting a
+   * server: its start before it waits, then its end or its error. Steps may
+   * run side by side; a hook stuck on one leaves its start as the step's last
+   * record, and a failed hook names every step still pending.
+   */
+  step<T>(name: string, run: () => T | Promise<T>): Promise<T>
+}
+
+/**
+ * Wraps a suite hook of `file`, such as its beforeAll or afterAll, so it records
+ * its start, each step it awaits, and its end or its error with the steps
+ * still pending, in the same log as the file's tests, under `name`, such as
+ * "beforeAll (suite setup)". A hook that times out or never finishes says
+ * where it was, apart from any test or cleanup: once no step has started or
+ * ended for 15 seconds, the log names the steps still pending.
+ */
+export function probeHook(file: string, name: string, fn: (hook: HookSteps) => Promise<void>): () => Promise<void> {
+  let write = logOf(file)
+  return async () => {
+    let pending = new Map<number, string>()
+    let steps = 0
+    let lastRecord = Date.now()
+    let quietNoted = false
+    let line = (text: string) => {
+      lastRecord = Date.now()
+      quietNoted = false
+      write(`${new Date().toISOString()} ${file} > ${name}: ${text}`)
+    }
+    let quiet = setInterval(() => {
+      if (quietNoted || pending.size === 0 || Date.now() - lastRecord < quietMs) return
+      line(`no step started or ended for ${quietMs / 1000} s; pending: ${[...pending.values()].join(', ')}`)
+      quietNoted = true
+    }, 1_000)
+    quiet.unref()
+    let hook: HookSteps = {
+      async step(step, run) {
+        let number = (steps += 1)
+        pending.set(number, step)
+        line(`step: ${step} start`)
+        try {
+          let result = await run()
+          line(`step: ${step} done`)
+          return result
+        } catch (error) {
+          line(`step: ${step} failed: ${firstLine(error)}`)
+          throw error
+        } finally {
+          pending.delete(number)
+        }
+      },
+    }
+    line('hook start')
+    try {
+      await fn(hook)
+      line('hook end')
+    } catch (error) {
+      let still = pending.size > 0 ? `; pending: ${[...pending.values()].join(', ')}` : ''
+      line(`hook failed${still}: ${firstLine(error)}`)
+      throw error
+    } finally {
+      clearInterval(quiet)
+    }
+  }
+}
+
+/**
+ * Wraps remix test's `it` for one test file, so each test records its start,
+ * its end or its error with the assertion's full output and the operations
+ * still pending, each cleanup, and its teardown, and a failure names its last
+ * phase. The log starts with the revision, the Node version and the command.
+ */
+export function probe(file: string): typeof runnerIt {
+  let write = logOf(file)
 
   let wrap =
     (name: string, fn: TestFn): TestFn =>
