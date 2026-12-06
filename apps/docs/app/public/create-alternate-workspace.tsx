@@ -871,7 +871,7 @@ export const FileUpload = clientEntry(import.meta.url, function FileUpload(handl
     <Card>
       <CardHeader>
         <CardTitle>File Upload</CardTitle>
-        <CardDescription>Drag and drop or browse</CardDescription>
+        <CardDescription>Browse files on your device</CardDescription>
       </CardHeader>
       <CardContent>
         <Empty mix={styles.bordered}>

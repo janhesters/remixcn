@@ -169,7 +169,7 @@ export const LiveWaveformCard = clientEntry(import.meta.url, function LiveWavefo
       <Card>
         <CardHeader>
           <CardTitle>Live Audio Waveform</CardTitle>
-          <CardDescription>Real-time microphone input visualization with audio reactivity</CardDescription>
+          <CardDescription>Real-time visualization of a made-up voice with audio reactivity</CardDescription>
         </CardHeader>
         <CardContent>
           <div
