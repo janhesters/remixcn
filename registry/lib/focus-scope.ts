@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { createMixin } from 'remix/component'
+import { createMixin, on } from 'remix/component'
 import type { MixinFactory } from 'remix/component'
 
 // Initial and return focus for popups. A native modal <dialog> already moves
@@ -74,6 +74,43 @@ export function getTabbableElements(root: ParentNode): HTMLElement[] {
         (other) => other !== element && isSameStop(other, element) && (other as HTMLInputElement).checked,
       ),
   )
+}
+
+const scrolls = (element: Element) => {
+  let { overflowY } = getComputedStyle(element)
+  return (overflowY === 'auto' || overflowY === 'scroll') && element.scrollHeight > element.clientHeight
+}
+
+function revealRing(event: FocusEvent & { currentTarget: HTMLElement }) {
+  let container = event.currentTarget
+  let target = event.target
+  if (!(target instanceof Element) || target === container) return
+  if (!target.matches(':focus-visible') || !scrolls(container)) return
+  for (let parent = target.parentElement; parent && parent !== container; parent = parent.parentElement) {
+    if (scrolls(parent)) return
+  }
+  let style = getComputedStyle(target)
+  let ring =
+    style.outlineStyle === 'none' ? 0 : parseFloat(style.outlineWidth) + Math.max(parseFloat(style.outlineOffset), 0)
+  let box = target.getBoundingClientRect()
+  let top = container.getBoundingClientRect().top + container.clientTop
+  let start = box.top - ring - top
+  let end = box.bottom + ring - (top + container.clientHeight)
+  let shift = start < 0 ? start : end > 0 ? Math.min(end, start) : 0
+  if (shift !== 0) container.scrollTop += shift
+}
+
+/**
+ * For the `mix` of a scrolling container, such as a sidebar's content:
+ * when a control in it takes keyboard focus, it scrolls so the control shows
+ * whole, with its focus ring. The browser brings in only the control's own
+ * box, which cuts off the ring at the container's edge, and Firefox leaves a
+ * control it shows in part where it is. It runs before the browser's own
+ * scroll, which then finds the control in view. A scrolling part inside the
+ * container keeps its own, and pointer focus moves nothing.
+ */
+export function revealFocusRing() {
+  return on<HTMLElement, 'focusin'>('focusin', revealRing)
 }
 
 type FocusTarget = HTMLElement | null | (() => HTMLElement | null)

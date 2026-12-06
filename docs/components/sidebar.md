@@ -131,7 +131,7 @@ The page, a `<main>`. Beside the inset variant on a wide screen it sits in a rou
 
 ### `SidebarHeader`, `SidebarFooter`, `SidebarContent`, `SidebarSeparator`, `SidebarInput`
 
-A padded column at the top, one at the bottom, the part between them that scrolls, a Separator in the sidebar's border color, and an Input with the page's background. Give the input a label, such as `aria-label`.
+A padded column at the top, one at the bottom, the part between them that scrolls, a Separator in the sidebar's border color, and an Input with the page's background. Give the input a label, such as `aria-label`. When a control in `SidebarContent` takes keyboard focus near the edge of its scroll area, the content scrolls so the whole focus ring shows. The browser alone brings in only the control's box, and Firefox can leave the control partly hidden.
 
 ### `SidebarGroup`, `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarGroupContent`
 
@@ -217,6 +217,7 @@ Automated, in Chromium, Firefox and WebKit:
 - The shortcut skips text fields, an editable element, an input method that composes, Shift and Alt; it takes another key or none and follows a change; the sidebar around focus owns it, also a nested one without a shortcut or with another key, and outside every sidebar the first one takes it; it stops once the provider unmounts, as does the viewport listener.
 - Collapsed off the screen, Tab skips its links and focus inside moves to the trigger; collapsed to icons, focus stays on a row and moves from an action that hides to its row.
 - Collapsed to icons, each label shows in a tooltip on hover and keyboard focus, also for rows added later, without `aria-describedby`; expanded, none opens.
+- Tab to the last link of a sheet whose content scrolls shows that link's whole focus ring (Sidebar 08's Feedback at 390 by 673, `test/blocks/sidebar-08.ts`).
 - On a narrow screen the sheet is modal, keeps Tab inside, and Escape returns focus to the trigger; the wide and narrow states stay apart; a link that navigates in place closes it, a modified click doesn't; resizing moves between the column and the sheet with focus on the trigger, and leaves nothing inert.
 - Rows added and removed keep their tooltips and focus; the current page follows `isActive`; several providers on a page run on their own; nothing is written to storage.
 - The wide state lasts across reloads in the `sidebar_state` cookie at `path=/` for seven days, after a collapse and after an expand, with the visible sidebar and the trigger's `aria-expanded` in step, also on a block that renders the provider without props, as an installed app does; a missing or invalid cookie keeps `defaultOpen`, a blocked one keeps toggling for the page; a canceled change, a controlled request its caller ignores, a change the page makes itself, the first render and the narrow sheet write nothing, and a controlled `open` beats the cookie; the sheet closes on a reload and leaves the saved wide state; without scripting the links stay reachable at 1280px and 320px with a collapsed state saved.

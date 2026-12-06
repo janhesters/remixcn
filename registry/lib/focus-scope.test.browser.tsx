@@ -4,7 +4,7 @@ import { render } from 'remix/component/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { createFocusScope, focusScope, getTabbableElements } from '#remixcn/lib/focus-scope.ts'
+import { createFocusScope, focusScope, getTabbableElements, revealFocusRing } from '#remixcn/lib/focus-scope.ts'
 
 function nextFrame() {
   return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
@@ -419,5 +419,60 @@ describe('focusScope', () => {
     await act(() => root.render(<span />))
     await settle()
     assert.equal(focused(), 'Open')
+  })
+})
+
+describe('revealFocusRing', () => {
+  const ring = 'outline: 2px solid; outline-offset: 2px'
+
+  /** A 100px scrolling list, padded as a sidebar group is, whose last button sits past its end, with an inner scroller of its own. */
+  function List() {
+    return () => (
+      <div data-list mix={revealFocusRing()} style="height: 100px; overflow: auto; padding-bottom: 8px">
+        <button type="button" style={ring}>
+          First
+        </button>
+        <div style="height: 150px" />
+        <div data-inner style="height: 40px; overflow: auto">
+          <div style="height: 80px" />
+          <button type="button" style={ring}>
+            Nested
+          </button>
+        </div>
+        <button type="button" style={`${ring}; display: block; height: 28px`}>
+          Last
+        </button>
+      </div>
+    )
+  }
+
+  function setupList(t: TestContext) {
+    let { container, cleanup } = render(<List />)
+    t.after(cleanup)
+    let list = container.querySelector<HTMLElement>('[data-list]')!
+    let button = (name: string) => [...list.querySelectorAll('button')].find((node) => node.textContent === name)!
+    return { list, button }
+  }
+
+  it('scrolls a control that takes keyboard focus into view with its whole ring, and leaves pointer focus alone', (t) => {
+    let { list, button } = setupList(t)
+    button('Last').focus({ preventScroll: true, focusVisible: false } as FocusOptions)
+    assert.equal(list.scrollTop, 0, 'pointer focus moves nothing')
+
+    button('First').focus({ preventScroll: true })
+    button('Last').focus({ preventScroll: true, focusVisible: true } as FocusOptions)
+    assert.ok(button('Last').matches(':focus-visible'))
+    let box = button('Last').getBoundingClientRect()
+    let edge = list.getBoundingClientRect().bottom
+    assert.equal(Math.round(edge - box.bottom), 4, 'the 4px ring shows below the button, and no more')
+
+    button('First').focus({ preventScroll: true, focusVisible: true } as FocusOptions)
+    assert.equal(list.scrollTop, 0, 'back up to the first button, with its ring above it')
+  })
+
+  it('leaves a control in a scrolling part of its own to that part', (t) => {
+    let { list, button } = setupList(t)
+    button('Nested').focus({ preventScroll: true, focusVisible: true } as FocusOptions)
+    assert.equal(list.scrollTop, 0)
   })
 })
