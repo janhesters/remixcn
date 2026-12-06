@@ -81,6 +81,8 @@ interface OpenOptions {
    * hydrates there can hold the page past an action's timeout (#542).
    */
   empty?: string[]
+  /** Runs before the page's first navigation, such as to add an init script every document runs first. */
+  before?: (page: Page) => Promise<unknown>
 }
 
 export async function open(
@@ -99,6 +101,7 @@ export async function open(
     holdPattern = '**/entry.ts*',
     fonts,
     empty,
+    before,
   }: OpenOptions = {},
 ) {
   let server = await createTestServer(createStaticSite(site))
@@ -169,6 +172,8 @@ export async function open(
     let { pathname } = new URL(request.url())
     if (!pathname.startsWith(href())) departures.push(`${request.method()} ${pathname}`)
   })
+
+  await before?.(page)
 
   // A held entry module also holds the load event.
   if (hold) await page.goto(path, { waitUntil: 'commit' })
