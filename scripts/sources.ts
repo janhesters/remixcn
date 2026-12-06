@@ -2,10 +2,11 @@
 // each block's row from sources/blocks/<block>.md in the table between its
 // block-sources markers, in the catalog's order. A block PR then changes only
 // its own file. The conformance matrix and the workspace tests read the same
-// assembled text, and `bun run build:sources` writes it to dist/sources/.
+// assembled text, and `bun run build:sources` writes it to dist/sources/,
+// with its relative links pointing back at the workspace's files.
 // Usage: node scripts/sources.ts [--out directory]
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, relative, resolve } from 'node:path'
+import { join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
@@ -112,6 +113,19 @@ export function assembleSources({ root, blocks, fragments }: SourcesInput): { te
   return { text: root.slice(0, from + begin.length) + table + root.slice(to), problems }
 }
 
+/**
+ * The text with each relative link target, such as `sources/blocks/`, read
+ * from `base`, the path from the folder the text is written to back to the
+ * workspace, such as `../..` for dist/sources/. URLs, fragments and absolute
+ * paths stay as they are.
+ */
+export function rebaseLinks(text: string, base: string): string {
+  if (base === '' || base === '.') return text
+  return text.replace(/\]\(([^()\s]+)\)/g, (link, target: string) =>
+    /^(?:[a-z][a-z\d+.-]*:|#|\/)/i.test(target) ? link : `](${base}/${target})`,
+  )
+}
+
 /** Reads the tracked SOURCES.md, the catalog's blocks and their files from a workspace. */
 export function readSourcesInput(directory = workspaceRoot): SourcesInput {
   let read = (file: string) => readFileSync(join(directory, file), 'utf8')
@@ -140,7 +154,7 @@ if (import.meta.main) {
     process.exitCode = 1
   } else {
     mkdirSync(out, { recursive: true })
-    writeFileSync(join(out, 'SOURCES.md'), text)
+    writeFileSync(join(out, 'SOURCES.md'), rebaseLinks(text, relative(out, workspaceRoot).split(sep).join('/')))
     console.log(`✓ Wrote ${relative(process.cwd(), join(out, 'SOURCES.md')) || 'SOURCES.md'}`)
   }
 }

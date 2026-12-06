@@ -1,13 +1,13 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { assembleSources, begin, end, readSources, readSourcesInput, tableHeader } from './sources.ts'
+import { assembleSources, begin, end, readSources, readSourcesInput, rebaseLinks, tableHeader } from './sources.ts'
 
 const root = [
   '# Sources',
@@ -119,7 +119,23 @@ describe('the assembled SOURCES.md', () => {
     for (let block of input.blocks) assert.ok(text.includes(`| \`registry/blocks/${block}/\` |`), block)
   })
 
-  it('writes the same bytes every time build:sources runs', () => {
+  it('reads relative links from the folder the text moves to, and keeps URLs and fragments', () => {
+    let text = [
+      'Rows in [`sources/blocks/`](sources/blocks/), such as [one](sources/blocks/sidebar-07.md).',
+      'Upstream at [a page](https://example.com/a/(app)/b), [a heading](#blocks) and [the root](/docs/).',
+    ].join('\n')
+
+    assert.equal(
+      rebaseLinks(text, '../..'),
+      [
+        'Rows in [`sources/blocks/`](../../sources/blocks/), such as [one](../../sources/blocks/sidebar-07.md).',
+        'Upstream at [a page](https://example.com/a/(app)/b), [a heading](#blocks) and [the root](/docs/).',
+      ].join('\n'),
+    )
+    assert.equal(rebaseLinks(text, ''), text)
+  })
+
+  it('writes the same bytes every time build:sources runs, with every relative link resolving from its folder', () => {
     let out = mkdtempSync(join(tmpdir(), 'remixcn-sources-'))
     try {
       let script = fileURLToPath(new URL('./sources.ts', import.meta.url))
@@ -129,7 +145,14 @@ describe('the assembled SOURCES.md', () => {
       }
       let first = build()
       assert.equal(build(), first)
-      assert.equal(first, readSources().text)
+      let workspace = fileURLToPath(new URL('..', import.meta.url))
+      assert.equal(first, rebaseLinks(readSources().text, relative(out, workspace)))
+
+      let links = [...first.matchAll(/\]\(([^()\s]+)\)/g)]
+        .map((match) => match[1]!)
+        .filter((target) => !/^(?:[a-z][a-z\d+.-]*:|#|\/)/i.test(target))
+      assert.ok(links.length > 0)
+      for (let target of links) assert.ok(existsSync(resolve(out, target)), target)
     } finally {
       rmSync(out, { recursive: true, force: true })
     }
