@@ -11,8 +11,9 @@ import type { DropdownMenuProps, MenuApi, MenuFocus } from '#remixcn/ui/dropdown
 
 // A context menu opens at the pointer on a right press inside its trigger
 // area, before the button comes up, so letting go over an item runs it, as
-// a desktop's context menu does. The keys open it at the focused element:
-// the Context Menu key or Shift+F10.
+// a desktop's context menu does. Shift+right-click opens it on the browser's
+// context-menu event instead, which Firefox keeps for its own menu. The keys
+// open it at the focused element: the Context Menu key or Shift+F10.
 // On touch, a press held for half a second opens it; a press that moves or
 // scrolls the page doesn't, and a short tap still follows a link. Everything
 // else, from the keys to the submenus, is the Dropdown Menu's engine, so the
@@ -157,8 +158,16 @@ const triggerMixin = createMixin<HTMLElement>((handle) => {
     api.trackPress(event, () => area)
   }
 
+  /**
+   * Whether a right mouse press opens or moves the menu as it starts. Shift
+   * leaves it to the context-menu event that follows: Firefox keeps
+   * Shift+right-click for its own menu and sends the page none, so the menu
+   * stays closed there, and every other browser opens it from that event.
+   */
   function isRightPress(event: PointerEvent) {
-    return event.pointerType !== 'touch' && event.button === 2 && !event.defaultPrevented && !api.disabled
+    return (
+      event.pointerType !== 'touch' && event.button === 2 && !event.shiftKey && !event.defaultPrevented && !api.disabled
+    )
   }
 
   // While open, the area is inert, so its presses reach the document: a right press in it moves the menu there.

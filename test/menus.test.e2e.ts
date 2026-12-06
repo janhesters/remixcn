@@ -645,6 +645,49 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     assert.deepEqual(await changes(), ['false:trigger-press'], 'a later click closes it once')
   })
 
+  it("leave Shift+right-click to Firefox's own menu, and open on its context-menu event elsewhere", async (t) => {
+    let { page } = await open(t)
+    await recordContextMenuEvents(page)
+    let firefox = page.context().browser()?.browserType().name() === 'firefox'
+    let rows = example(page, 'context-rows')
+    let row = rows.getByRole('row', { name: /INV-2042/ })
+    let content = '[data-example="context-rows"] tr:nth-child(2) [data-slot="context-menu-content"]'
+    await row.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    let found = await row.boundingBox()
+    assert.ok(found)
+    let at = { x: found.x + 20, y: found.y + found.height / 2 }
+
+    await page.mouse.move(at.x, at.y)
+    await page.keyboard.down('Shift')
+    await page.mouse.down({ button: 'right' })
+    await frames(page)
+    if (firefox) {
+      assert.equal(await isOpen(page, content), false, 'the press opens nothing while Firefox shows its own menu')
+    }
+    await page.mouse.up({ button: 'right' })
+    await page.keyboard.up('Shift')
+    await frames(page)
+    let shifted = await contextMenuEvents(page)
+    if (firefox) {
+      assert.deepEqual(shifted, [], 'Firefox keeps Shift+right-click and sends the page no context-menu event')
+      assert.equal(await isOpen(page, content), false)
+    } else {
+      await waitOpen(page, content)
+      assert.ok(Math.abs((await box(page, content)).left - at.x) <= 1, 'it opens at the pointer')
+      assert.deepEqual(shifted, [{ cancelable: true, prevented: true }])
+      await page.keyboard.press('Escape')
+      await waitOpen(page, content, false)
+    }
+
+    await page.mouse.click(at.x, at.y, { button: 'right' })
+    await waitOpen(page, content)
+    let ordinary = (await contextMenuEvents(page)).slice(shifted.length)
+    assert.deepEqual(ordinary, [{ cancelable: true, prevented: true }], 'an ordinary right click still keeps it')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+  })
+
   it('open and close a dropdown once for each later click or key after a press the browser canceled', async (t) => {
     let { page } = await open(t)
     let parts = example(page, 'dropdown-parts')
