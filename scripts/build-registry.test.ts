@@ -78,7 +78,7 @@ describe('build:registry', () => {
     assert.equal(theme.files[0].content, readFileSync(join(fixture, 'registry/lib/theme.css'), 'utf8'))
     assert.deepEqual(theme.registryDependencies, ['https://remixcn.com/r/licenses.json'])
     assert.deepEqual(theme.meta, {
-      remix: '3.3.0',
+      remix: '3.4.0',
       license: 'MIT',
       homepage: 'https://remixcn.com/',
       source:

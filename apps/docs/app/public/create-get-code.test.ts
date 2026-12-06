@@ -6,7 +6,7 @@ import { resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
 import { presetStyleSheet } from './create-state.ts'
 import { applyModes, getCodeOutput, packageManagers } from './create-get-code.ts'
 
-const setup = { remixVersion: '3.3.0', cli: 'git clone https://example.com/remixcn.git', run: 'node "$REMIXCN"' }
+const setup = { remixVersion: '3.4.0', cli: 'git clone https://example.com/remixcn.git', run: 'node "$REMIXCN"' }
 
 function violet() {
   let applied = updatePreset(defaultPreset, { theme: 'violet', font: 'figtree' })
@@ -23,10 +23,10 @@ describe('Get Code’s output', () => {
     assert.deepEqual(
       newProject.map((command) => command.code),
       [
-        `npx remix@3.3.0 new my-app && cd my-app && npm install && node "$REMIXCN" init --preset ${code}`,
-        `pnpm dlx remix@3.3.0 new my-app && cd my-app && pnpm install && node "$REMIXCN" init --preset ${code}`,
-        `yarn dlx remix@3.3.0 new my-app && cd my-app && yarn install && node "$REMIXCN" init --preset ${code}`,
-        `bunx remix@3.3.0 new my-app && cd my-app && bun install && node "$REMIXCN" init --preset ${code}`,
+        `npx remix@3.4.0 new my-app && cd my-app && npm install && node "$REMIXCN" init --preset ${code}`,
+        `pnpm dlx remix@3.4.0 new my-app && cd my-app && pnpm install && node "$REMIXCN" init --preset ${code}`,
+        `yarn dlx remix@3.4.0 new my-app && cd my-app && yarn install && node "$REMIXCN" init --preset ${code}`,
+        `bunx remix@3.4.0 new my-app && cd my-app && bun install && node "$REMIXCN" init --preset ${code}`,
       ],
     )
     assert.deepEqual(

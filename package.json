@@ -141,7 +141,7 @@
   "engines": {
     "node": ">=24.3.0"
   },
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.4.3",
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
     "@modelcontextprotocol/client": "2.4.0",
@@ -151,7 +151,7 @@
     "oxlint": "1.90.0",
     "playwright": "1.64.1",
     "prettier": "3.9.10",
-    "remix": "3.3.0",
+    "remix": "3.4.0",
     "shadcn": "4.23.0",
     "typescript": "7.0.2"
   }

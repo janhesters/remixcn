@@ -456,19 +456,24 @@ export default {
       title: "draws the account's initials with its avatar's corners when its picture doesn't load",
       async run(t, { open, visit }) {
         let { page } = await open(t, path)
-        // The picture is a data URL, which no route can refuse, so the page gets one that fails to load instead.
-        await page.addInitScript(() => {
-          let source = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!
-          Object.defineProperty(HTMLImageElement.prototype, 'src', {
-            get() {
-              return source.get!.call(this)
-            },
-            set(value: string) {
-              source.set!.call(this, value.startsWith('data:image/svg') ? 'data:,broken' : value)
-            },
+        // The picture is a data URL, which no route can refuse, so the page's own policy refuses every image, and the
+        // browser fails to load the picture whether the server's HTML or the script sets it.
+        await page.route(`**${path}`, async (route) => {
+          let response = await route.fetch()
+          await route.fulfill({
+            response,
+            headers: { ...response.headers(), 'content-security-policy': "img-src 'none'" },
           })
         })
         await visit(page, path)
+        assert.equal(
+          await page
+            .locator('[data-slot="avatar-image"]')
+            .first()
+            .evaluate((image) => (image as HTMLImageElement).src.startsWith('data:image/svg')),
+          true,
+          'the page still names the picture',
+        )
         let fallbacks = page.locator('[data-slot="avatar-fallback"]')
         await fallbacks.first().waitFor()
         let corners = await fallbacks.evaluateAll((elements) =>

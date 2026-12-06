@@ -70,7 +70,7 @@ export function packCli(scratch: string): PackedCli {
 }
 
 /**
- * Copies the Remix 3.3.0 consumer fixture to `app`, next to the workspace's
+ * Copies the Remix 3.4.0 consumer fixture to `app`, next to the workspace's
  * installed packages, with a components.json that names `registryUrl` and `config`.
  */
 export function createConsumerApp(app: string, registryUrl: string, config: Record<string, unknown> = {}) {

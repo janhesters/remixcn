@@ -1,6 +1,6 @@
 // Checks the remixcn package as npm would ship it: packs packages/cli, runs
 // the packed executable against a fixture registry on a local host, and
-// proves that the Remix 3.3.0 app it sets up compiles and renders the component.
+// proves that the Remix 3.4.0 app it sets up compiles and renders the component.
 import { spawn, spawnSync } from 'node:child_process'
 import {
   cpSync,
@@ -142,7 +142,7 @@ describe('the packed remixcn executable', () => {
     return result
   }
 
-  /** Copies the Remix 3.3.0 consumer fixture next to the workspace's installed packages. */
+  /** Copies the Remix 3.4.0 consumer fixture next to the workspace's installed packages. */
   function createApp(name: string, config: Record<string, unknown>, registryUrl = registry.url) {
     return createConsumerApp(join(scratch, name), registryUrl, config)
   }
@@ -1380,7 +1380,7 @@ describe('the packed remixcn executable', () => {
           let result = await run(command)
           assert.equal(result.status, 0, `${command}\n${result.stdout}${result.stderr}`)
         }
-        assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, { remix: '3.3.0' })
+        assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, { remix: '3.4.0' })
         assert.match((await run('npx remixcn search --query dialog')).stdout, /alert-dialog/)
 
         let [dryRun, overwrite, json] = overwriteCommands
@@ -1488,7 +1488,7 @@ describe('the packed remixcn executable', () => {
           assert.equal(config().version, 1)
           assert.equal(config().css, themePath)
           assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, {
-            remix: '3.3.0',
+            remix: '3.4.0',
           })
           assert.ok(existsSync(join(app, themePath)), themePath)
 
@@ -1622,13 +1622,13 @@ describe('the packed remixcn executable', () => {
       try {
         let app = createApp('getting-started', {}, workspace.url)
         let dependencies = () => JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies
-        assert.deepEqual(dependencies(), { remix: '3.3.0' })
+        assert.deepEqual(dependencies(), { remix: '3.4.0' })
 
         let init = await remixcn(['init', '--cwd', app])
         assert.match(init.stdout, /Link the theme in <head>, before any other stylesheet/)
         assert.match(init.stdout, /run\(\) in app\/actions\/public\/entry\.ts/)
         await remixcn(['add', 'switch', 'native-select', 'toggle-group', '--cwd', app])
-        assert.deepEqual(dependencies(), { remix: '3.3.0' }, 'the components add no dependency')
+        assert.deepEqual(dependencies(), { remix: '3.4.0' }, 'the components add no dependency')
         assert.deepEqual(
           JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).imports,
           packageImports,
@@ -1935,7 +1935,7 @@ describe('the packed remixcn executable', () => {
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
-        // The app remix 3.3.0's `remix new` writes, with the consumer fixture's package.json for its pinned versions.
+        // The app remix 3.4.0's `remix new` writes, with the consumer fixture's package.json for its pinned versions.
         let fromRemix = createRequire(fileURLToPath(import.meta.resolve('remix/package.json')))
         let template = join(dirname(fromRemix.resolve('@remix-run/cli/package.json')), 'template')
         let app = join(scratch, 'form-usage')
@@ -2138,7 +2138,7 @@ describe('the packed remixcn executable', () => {
           .code.includes(relativeImportExample.to),
         'the guide shows the import remixcn add writes',
       )
-      assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, { remix: '3.3.0' })
+      assert.deepEqual(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).dependencies, { remix: '3.4.0' })
 
       mkdirSync(join(app, 'app/actions'), { recursive: true })
       writeFileSync(
