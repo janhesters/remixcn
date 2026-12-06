@@ -459,6 +459,9 @@ describe('Carousel examples', () => {
         })
       await touch('touchStart', box.x + box.width - 20)
       for (let step = 1; step <= 8; step++) await touch('touchMove', box.x + box.width - 20 - step * 20)
+      // The finger rests before it lifts, so moves that reach Chromium close together can't fling
+      // the swipe past the next snap (#709). Under 150ms, so the scroll still settles after the release.
+      await new Promise((resolve) => setTimeout(resolve, 100))
       await touch('touchEnd', box.x + 20)
     } else {
       // Playwright drives real touch only in Chromium. A sideways wheel scrolls the same way.
