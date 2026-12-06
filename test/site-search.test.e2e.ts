@@ -1,6 +1,7 @@
 // The site search on the static build, as GitHub Pages serves it: titles,
 // headings and article text, the article index it loads once, its shortcuts
 // and its focus. test/site.ts holds the build and the helpers.
+import type { Response } from 'playwright'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -176,6 +177,73 @@ async function traceSearchFallback(t: TestContext, page: Page) {
         fail()
         throw error
       }
+    },
+  }
+}
+
+/** A stage of a load that a listener settles, which never rejects. */
+function stage<T>() {
+  let settle!: (value: T) => void
+  let reached = new Promise<T>((resolve) => (settle = resolve))
+  return { reached, settle }
+}
+
+/**
+ * Follows the page's load of the article index stage by stage, from listeners
+ * attached before anything asks for it: the request, the route's answer, then
+ * the response or the failure the page gets. `response()` waits for the stages
+ * in order, each for five seconds after the one before it came, and fails with
+ * the first stage that didn't come and the time of each stage that did.
+ */
+function watchIndexLoad(page: Page) {
+  let start = Date.now()
+  let seen: string[] = []
+  let record = (event: string) => seen.push(`${event} at +${Date.now() - start}ms`)
+  let isIndex = (url: string) => new URL(url).pathname === searchIndexUrl
+  let requested = stage<void>()
+  let answered = stage<void>()
+  let settled = stage<Response | string>()
+  page.on('request', (request) => {
+    if (!isIndex(request.url())) return
+    record('request')
+    requested.settle()
+  })
+  page.on('response', (response) => {
+    if (!isIndex(response.url())) return
+    record(`response ${response.status()}`)
+    settled.settle(response)
+  })
+  page.on('requestfailed', (request) => {
+    if (!isIndex(request.url())) return
+    let reason = request.failure()?.errorText ?? 'without a reason'
+    record(`failure ${reason}`)
+    settled.settle(`The article index request failed: ${reason}`)
+  })
+
+  async function next<T>(reached: Promise<T>, missing: string) {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let late = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`${missing} within 5s (seen: ${seen.join(', ') || 'nothing'})`)), 5_000)
+    })
+    try {
+      return await Promise.race([reached, late])
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
+  return {
+    /** Records that the route answered the request. */
+    answered() {
+      record('route answered')
+      answered.settle()
+    },
+    async response() {
+      await next(requested.reached, 'The search sent no request for the article index')
+      await next(answered.reached, "The route didn't answer the article index request")
+      let result = await next(settled.reached, 'The page got no response for the article index')
+      if (typeof result === 'string') throw new Error(`${result} (seen: ${seen.join(', ')})`)
+      return result
     },
   }
 }
@@ -477,15 +545,17 @@ describe('the search', () => {
   it('finds pages by their titles when the index fails to load, and says so', async (t) => {
     let { page, problems } = await open(t, button)
     let trace = await traceSearchFallback(t, page)
-    await page.route(`**${searchIndexUrl}`, (route) => {
+    let index = watchIndexLoad(page)
+    await page.route(`**${searchIndexUrl}`, async (route) => {
       trace.note(`route got the index request ${searchIndexUrl}`)
-      return route.fulfill({ status: 404, body: 'Not found' }).then(() => trace.note('route fulfilled the 404'))
+      await route.fulfill({ status: 404, body: 'Not found' })
+      trace.note('route fulfilled the 404')
+      index.answered()
     })
     await trace.run(async () => {
-      // The notice can only show once the page has the 404, so its five seconds
-      // start there: a stall before the answer fails on the response, a notice
-      // that never renders fails on the footer (PR #270's CI run 46936221644).
-      let refused = page.waitForResponse((response) => new URL(response.url()).pathname === searchIndexUrl)
+      // Each stage is observed before the shortcut, so a fast 404 is never missed,
+      // and each gets its own five seconds once the one before it came, so a
+      // failure names the first stage that didn't (#616).
       trace.note('response wait started')
 
       trace.note('test sends Ctrl+K')
@@ -493,7 +563,8 @@ describe('the search', () => {
       trace.note('Ctrl+K press returned')
       let search = await searchReady(page)
       trace.note('search ready')
-      assert.equal((await refused).status(), 404)
+      let refused = await index.response()
+      assert.equal(refused.status(), 404)
       trace.note('response wait returned')
       await waitForText(search.locator('[data-docs-search-footer]'), 'the article index didn’t load')
       trace.note('test saw the fallback notice')
