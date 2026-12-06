@@ -80,7 +80,7 @@ const missingValueStyles = css({
   pointerEvents: 'none',
 })
 
-const standInKeys = new Set(['id', 'class', 'style', 'title', 'lang', 'dir', 'tabIndex'])
+const standInKeys = new Set(['id', 'class', 'style', 'title', 'lang', 'dir', 'tabIndex', 'hidden', 'inert'])
 
 function standInProps(props: object) {
   return Object.fromEntries(
@@ -181,7 +181,7 @@ export function Checkbox(handle: Handle<CheckboxProps>) {
     if (!running) handle.queueTask(run)
 
     return (
-      <span data-slot="checkbox-root" mix={[rootStyles, ref((node) => (root = node))]}>
+      <span data-slot="checkbox-root" hidden={props.hidden} mix={[rootStyles, ref((node) => (root = node))]}>
         {standIn ? (
           <button
             {...standInProps(props)}

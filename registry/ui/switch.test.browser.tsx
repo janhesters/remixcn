@@ -31,6 +31,19 @@ async function styledServerHtml(t: { after(fn: () => void): void }, node: RemixN
   return container
 }
 
+// The theme's rule that lets hidden win over a component's own display.
+function hiddenRule(t: { after(fn: () => void): void }) {
+  let style = document.createElement('style')
+  style.textContent = '[hidden]:where(:not([hidden="until-found"])) { display: none !important; }'
+  document.head.append(style)
+  t.after(() => style.remove())
+}
+
+// Whether the element or any part inside it has a box on the page.
+function paints(element: Element) {
+  return [element, ...element.querySelectorAll('*')].some((part) => part.getClientRects().length > 0)
+}
+
 async function settle() {
   for (let index = 0; index < 3; index++) {
     await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)))
@@ -314,6 +327,56 @@ describe('Switch in the browser', () => {
     assert.equal(container.querySelectorAll('button, input[type="hidden"]').length, 0)
     assert.deepEqual([...new FormData(form)], [['paid', 'confirmed']])
   })
+  it('lets a required, unchecked read-only switch without an unchecked value block the form once it runs, and not as a stand-in', async (t) => {
+    let node = (
+      <form>
+        <Switch name="terms" required readOnly />
+      </form>
+    )
+    let container = await serverHtml(t, node)
+    let form = container.querySelector('form') as HTMLFormElement
+
+    assert.equal(form.checkValidity(), true)
+
+    let { act, cleanup } = render(node, { container })
+    t.after(cleanup)
+    await act(() => settle())
+
+    assert.equal(form.checkValidity(), false)
+    await act(() => (container.querySelector('input') as HTMLInputElement).click())
+    assert.equal(form.checkValidity(), false)
+  })
+
+  it('serves a hidden or inert read-only switch as a stand-in that stays unavailable, and still submits its value', async (t) => {
+    hiddenRule(t)
+    let node = (
+      <form>
+        <Switch name="paid" value="yes" defaultChecked readOnly hidden />
+        <Switch name="sent" value="yes" defaultChecked readOnly inert />
+      </form>
+    )
+    let container = await styledServerHtml(t, node)
+    let [hidden, inert] = [...container.querySelectorAll('button')] as HTMLButtonElement[]
+    let [hiddenRoot] = [...container.querySelectorAll('[data-slot="switch-root"]')]
+
+    assert.deepEqual([hidden.hidden, paints(hiddenRoot!)], [true, false])
+    assert.equal(inert.inert, true)
+    inert.focus()
+    assert.notEqual(document.activeElement, inert)
+    assert.deepEqual(
+      [...new FormData(container.querySelector('form') as HTMLFormElement)],
+      [
+        ['paid', 'yes'],
+        ['sent', 'yes'],
+      ],
+    )
+
+    let { act, cleanup } = render(node, { container })
+    t.after(cleanup)
+    await act(() => settle())
+    assert.equal(paints(container.querySelector('[data-slot="switch-root"]')!), false)
+  })
+
   describe('with an unchecked value', () => {
     it('submits it once while unchecked and its value once while checked, natively and through FormData', async (t) => {
       let { $, act, cleanup } = render(

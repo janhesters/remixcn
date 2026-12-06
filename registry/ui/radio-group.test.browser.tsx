@@ -24,6 +24,28 @@ async function serverHtml(t: { after(fn: () => void): void }, node: RemixNode) {
   return container
 }
 
+// The server's HTML with the style tags of its head, for tests that measure its layout.
+async function styledServerHtml(t: { after(fn: () => void): void }, node: RemixNode) {
+  let container = document.createElement('div')
+  container.innerHTML = (await renderToString(node)).replace(/<head>([\s\S]*?)<\/head>/, '$1')
+  document.body.append(container)
+  t.after(() => container.remove())
+  return container
+}
+
+// The theme's rule that lets hidden win over a component's own display.
+function hiddenRule(t: { after(fn: () => void): void }) {
+  let style = document.createElement('style')
+  style.textContent = '[hidden]:where(:not([hidden="until-found"])) { display: none !important; }'
+  document.head.append(style)
+  t.after(() => style.remove())
+}
+
+// Whether the element or any part inside it has a box on the page.
+function paints(element: Element) {
+  return [element, ...element.querySelectorAll('*')].some((part) => part.getClientRects().length > 0)
+}
+
 async function settle() {
   for (let index = 0; index < 3; index++) {
     await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)))
@@ -315,6 +337,71 @@ describe('Radio Group in the browser', () => {
     assert.deepEqual(checkedValues(container), ['a', 'x'])
   })
 
+  it('keeps the selection of a read-only group when a caller stops the click or key from bubbling', async (t) => {
+    let events: string[] = []
+    let stop = [
+      on<HTMLInputElement, 'click'>('click', (event) => event.stopPropagation()),
+      on<HTMLInputElement, 'keydown'>('keydown', (event) => event.stopPropagation()),
+    ]
+    let { $, act, container, cleanup } = render(
+      <RadioGroup defaultValue="monthly" readOnly aria-label="Billing">
+        <RadioGroupItem value="monthly" mix={stop} />
+        <RadioGroupItem
+          value="yearly"
+          id="stopped-yearly"
+          mix={[...stop, on('change', () => void events.push('change')), on('input', () => void events.push('input'))]}
+        />
+        <label for="stopped-yearly">Yearly</label>
+      </RadioGroup>,
+    )
+    t.after(cleanup)
+    let monthly = $('[value="monthly"]') as HTMLInputElement
+
+    await act(() => {
+      ;($('[value="yearly"]') as HTMLInputElement).click()
+      ;($('label') as HTMLLabelElement).click()
+    })
+    monthly.focus()
+    let arrow = new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
+    await act(() => void monthly.dispatchEvent(arrow))
+
+    assert.deepEqual(checkedValues(container), ['monthly'])
+    assert.deepEqual(events, [])
+    assert.equal(arrow.defaultPrevented, true)
+    assert.equal(document.activeElement, $('[value="yearly"]'))
+  })
+
+  it('skips hidden, inert and fieldset-disabled radios with the arrow keys of a read-only group', async (t) => {
+    let { $, act, cleanup } = render(
+      <RadioGroup defaultValue="a" readOnly aria-label="Letters">
+        <RadioGroupItem value="a" />
+        <div hidden>
+          <RadioGroupItem value="b" />
+        </div>
+        <RadioGroupItem value="c" hidden />
+        <fieldset disabled>
+          <RadioGroupItem value="d" />
+        </fieldset>
+        <div inert>
+          <RadioGroupItem value="e" />
+        </div>
+        <RadioGroupItem value="f" />
+      </RadioGroup>,
+    )
+    t.after(cleanup)
+    let radio = (value: string) => $(`[value="${value}"]`) as HTMLInputElement
+    let press = (from: HTMLInputElement, key: string) =>
+      act(() => void from.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })))
+
+    radio('a').focus()
+    await press(radio('a'), 'ArrowDown')
+    assert.equal(document.activeElement, radio('f'))
+    await press(radio('f'), 'ArrowDown')
+    assert.equal(document.activeElement, radio('a'))
+    await press(radio('a'), 'ArrowUp')
+    assert.equal(document.activeElement, radio('f'))
+  })
+
   it('submits the selection of a read-only group as usual, also through a form outside it', async (t) => {
     let { $, cleanup } = render(
       <div>
@@ -447,5 +534,76 @@ describe('Radio Group in the browser', () => {
     assert.deepEqual(checkedValues(container), ['yearly'])
     assert.equal(container.querySelectorAll('button, input[type="hidden"]').length, 0)
     assert.deepEqual([...new FormData(form)], [['period', 'yearly']])
+  })
+
+  it('serves hidden and inert read-only stand-ins as unavailable, gives Tab to the others, and still submits the selection', async (t) => {
+    let node = (
+      <form>
+        <RadioGroup name="period" defaultValue="yearly" readOnly aria-label="Billing">
+          <RadioGroupItem value="monthly" />
+          <RadioGroupItem value="yearly" hidden />
+          <RadioGroupItem value="weekly" inert />
+        </RadioGroup>
+      </form>
+    )
+    hiddenRule(t)
+    let container = await styledServerHtml(t, node)
+    let form = container.querySelector('form') as HTMLFormElement
+    let [monthly, yearly, weekly] = [...container.querySelectorAll('button[role="radio"]')] as HTMLButtonElement[]
+    let yearlyRoot = () => container.querySelectorAll('[data-slot="radio-group-item-root"]')[1]!
+
+    assert.deepEqual(
+      [monthly, yearly, weekly].map((radio) => [radio.hidden, radio.inert, radio.getClientRects().length > 0]),
+      [
+        [false, false, true],
+        [true, false, false],
+        [false, true, true],
+      ],
+    )
+    weekly.focus()
+    assert.notEqual(document.activeElement, weekly)
+    assert.equal(monthly.tabIndex, 0)
+    assert.equal(paints(yearlyRoot()), false)
+    assert.deepEqual([...new FormData(form)], [['period', 'yearly']])
+
+    let { act, cleanup } = render(node, { container })
+    t.after(cleanup)
+    await act(() => settle())
+
+    let radios = [...container.querySelectorAll('input[type="radio"]')] as HTMLInputElement[]
+    assert.deepEqual(
+      radios.map((radio) => [radio.value, radio.hidden, radio.inert]),
+      [
+        ['monthly', false, false],
+        ['yearly', true, false],
+        ['weekly', false, true],
+      ],
+    )
+    assert.equal(paints(yearlyRoot()), false)
+    assert.deepEqual([...new FormData(form)], [['period', 'yearly']])
+  })
+
+  it('lets a required read-only group without a selection block the form once it runs, and not as a stand-in', async (t) => {
+    let node = (
+      <form>
+        <RadioGroup name="period" required readOnly aria-label="Billing">
+          <RadioGroupItem value="monthly" />
+          <RadioGroupItem value="yearly" />
+        </RadioGroup>
+      </form>
+    )
+    let container = await serverHtml(t, node)
+    let form = container.querySelector('form') as HTMLFormElement
+
+    assert.equal(form.checkValidity(), true)
+
+    let { act, cleanup } = render(node, { container })
+    t.after(cleanup)
+    await act(() => settle())
+
+    assert.equal(form.checkValidity(), false)
+    await act(() => (container.querySelector('[value="yearly"]') as HTMLInputElement).click())
+    assert.equal(form.checkValidity(), false)
+    assert.deepEqual(checkedValues(container), [])
   })
 })

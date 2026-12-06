@@ -65,35 +65,34 @@ function radiosOf(group: HTMLElement) {
   )
 }
 
-function radioOf(group: HTMLElement, target: EventTarget | null) {
-  return target instanceof HTMLInputElement && target.matches(itemSelector) && radiosOf(group).includes(target)
-    ? target
-    : undefined
-}
-
-// Browsers ignore `readonly` on a radio, so a read-only group cancels the
-// click that a press, a label or Space sends to one of its radios: the browser
-// then puts the old selection back and fires no change or input event.
-const keepSelection = on<HTMLDivElement, 'click'>('click', (event) => {
-  if (radioOf(event.currentTarget, event.target)) event.preventDefault()
-})
+// Browsers ignore `readonly` on a radio, so a read-only radio cancels the
+// click that a press, a label or Space sends it, where no caller can stop it:
+// the browser then puts the old selection back and fires no change event.
+const keepSelection = on<HTMLInputElement, 'click'>('click', (event) => event.preventDefault())
 
 const steps: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
 
 // The browser's arrow keys select the radio they move to, so a read-only
-// group moves focus itself, through the radios that can take it, wrapping at
-// the ends, with left and right mirrored in right-to-left text.
-const moveFocusOnly = on<HTMLDivElement, 'keydown'>('keydown', (event) => {
+// radio moves focus itself, through its group's radios that can take it,
+// wrapping at the ends, with left and right mirrored in right-to-left text.
+const moveFocusOnly = on<HTMLInputElement, 'keydown'>('keydown', (event) => {
   let step = steps[event.key]
-  let radio = radioOf(event.currentTarget, event.target)
-  if (step === undefined || !radio) return
+  let radio = event.currentTarget
+  let group = radio.closest<HTMLElement>('[data-slot="radio-group"]')
+  if (step === undefined || !group) return
 
   event.preventDefault()
   if (event.altKey || event.ctrlKey || event.metaKey) return
 
   let horizontal = event.key === 'ArrowLeft' || event.key === 'ArrowRight'
   if (horizontal && getComputedStyle(radio).direction === 'rtl') step = -step
-  let radios = radiosOf(event.currentTarget).filter((item) => !item.disabled)
+  let radios = radiosOf(group).filter(
+    (item) =>
+      !item.matches(':disabled') &&
+      !item.closest('[inert]') &&
+      item.getClientRects().length > 0 &&
+      getComputedStyle(item).visibility === 'visible',
+  )
   let index = radios.indexOf(radio)
   radios[(index + step + radios.length) % radios.length]?.focus()
 })
@@ -105,7 +104,7 @@ const moveFocusOnly = on<HTMLDivElement, 'keydown'>('keydown', (event) => {
 // the group's value, and holds the group's one tab stop. Once the browser runs
 // the component, it renders the native radios in their place and hands them
 // the focus. Outside a client entry the stand-ins stay.
-const standInKeys = new Set(['id', 'class', 'style', 'title', 'lang', 'dir'])
+const standInKeys = new Set(['id', 'class', 'style', 'title', 'lang', 'dir', 'hidden', 'inert'])
 
 function standInProps(props: object) {
   return Object.fromEntries(
@@ -114,10 +113,10 @@ function standInProps(props: object) {
 }
 
 // The selected stand-in holds the group's one tab stop only when the group
-// sees an enabled radio with the selected value among its children, through
-// host elements and fragments. Otherwise, such as when the selected radio is
-// disabled, every stand-in takes Tab, so the group never drops out of the tab
-// order before the browser runs it.
+// sees an enabled, shown radio with the selected value among its children,
+// through host elements and fragments. Otherwise, such as when the selected
+// radio is disabled, every stand-in takes Tab, so the group never drops out of
+// the tab order before the browser runs it.
 function isElement(node: unknown): node is RemixElement {
   return typeof node === 'object' && node !== null && '$rmx' in node
 }
@@ -127,7 +126,7 @@ function hasEnabledItem(node: unknown, value: string): boolean {
   if (!isElement(node)) return false
   if (node.type === RadioGroupItem) {
     let props = node.props as RadioGroupItemProps
-    return props.value === value && !props.disabled
+    return props.value === value && !props.disabled && !props.hidden && !props.inert
   }
   if (typeof node.type === 'string' || node.type === Fragment) return hasEnabledItem(node.props.children, value)
   return false
@@ -186,12 +185,7 @@ export function RadioGroup(handle: Handle<RadioGroupProps, RadioGroupContext>) {
         data-readonly={readOnlyNow ? '' : undefined}
         aria-readonly={readOnlyNow ? 'true' : undefined}
         aria-required={required ? 'true' : undefined}
-        mix={[
-          groupStyles,
-          ...(readOnlyNow ? [keepSelection, moveFocusOnly] : []),
-          mix,
-          on('change', (event) => restoreControlledValue(event.currentTarget)),
-        ]}
+        mix={[groupStyles, mix, on('change', (event) => restoreControlledValue(event.currentTarget))]}
       >
         {children}
       </div>
@@ -282,7 +276,11 @@ export function RadioGroupItem(handle: Handle<RadioGroupItemProps>) {
     if (!running) handle.queueTask(run)
 
     return (
-      <span data-slot="radio-group-item-root" mix={[itemRootStyles, ref((node) => (root = node))]}>
+      <span
+        data-slot="radio-group-item-root"
+        hidden={props.hidden}
+        mix={[itemRootStyles, ref((node) => (root = node))]}
+      >
         {standIn ? (
           <button
             {...standInProps(props)}
@@ -306,7 +304,7 @@ export function RadioGroupItem(handle: Handle<RadioGroupItemProps>) {
             data-readonly={readOnlyNow ? '' : undefined}
             disabled={disabled}
             required={group?.required || props.required}
-            mix={[itemStyles, mix]}
+            mix={[itemStyles, readOnlyNow && keepSelection, readOnlyNow && moveFocusOnly, mix]}
           />
         )}
         <span data-slot="radio-group-indicator" aria-hidden="true" mix={indicatorStyles} />
