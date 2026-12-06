@@ -516,11 +516,18 @@ export function FieldChoiceCard() {
   return () => (
     <FieldGroup mix={styles.xs}>
       <FieldSet>
-        <FieldLegend variant="label">Compute Environment</FieldLegend>
+        <FieldLegend id="field-compute-legend" variant="label">
+          Compute Environment
+        </FieldLegend>
         <FieldDescription id="field-compute-description">
           Select the compute environment for your cluster.
         </FieldDescription>
-        <RadioGroup name="compute" defaultValue="kubernetes" aria-describedby="field-compute-description">
+        <RadioGroup
+          name="compute"
+          defaultValue="kubernetes"
+          aria-labelledby="field-compute-legend"
+          aria-describedby="field-compute-description"
+        >
           {environments.map((environment) => (
             <FieldLabel key={environment.value} for={`field-compute-${environment.value}`}>
               <Field orientation="horizontal">

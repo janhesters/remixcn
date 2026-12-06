@@ -485,6 +485,9 @@ export function ControlsPage(handle: Handle<{ stylesheets: string[]; script: Scr
                 <Example title="Vertical">
                   <toggleGroup.ToggleGroupVertical />
                 </Example>
+                <Example title="Outline icons">
+                  <toggleGroup.ToggleGroupDemo />
+                </Example>
                 <Example title="Disabled">
                   <toggleGroup.ToggleGroupDisabled />
                 </Example>

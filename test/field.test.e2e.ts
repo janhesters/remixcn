@@ -190,6 +190,14 @@ describe('Field examples', () => {
       await radios.getByRole('group', { name: 'Delivery' }).getAttribute('aria-describedby'),
       'field-demo-delivery-error',
     )
+
+    let environments = example(page, 'field-choice-card').getByRole('radiogroup', { name: 'Compute Environment' })
+    assert.deepEqual(
+      await environments
+        .getByRole('radio')
+        .evaluateAll((radios) => radios.map((radio) => (radio as HTMLInputElement).value)),
+      ['kubernetes', 'vm'],
+    )
   })
 
   it('move through a form with Tab in document order, skipping disabled fields and stopping on read-only ones', async (t) => {
