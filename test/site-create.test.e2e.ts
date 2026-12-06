@@ -551,6 +551,9 @@ describe('the Create editor', () => {
     ]
     for (let field of fields) {
       await field.click()
+      // Playwright's Firefox focuses only the frame, not the field, when a click moves focus from a field in the editor into it (#618).
+      if (!(await isFocused(field))) await field.click()
+      assert.equal(await isFocused(field), true, `${field} takes the keys`)
       await pressRunsNothing(page, `typing into ${field}`)
     }
     assert.equal(await frame(page).getByRole('textbox', { name: 'Project name' }).inputValue(), 'rodDR')
