@@ -2,7 +2,8 @@
 // desktop and narrow pages in both themes, a search that filters the list, a
 // search without results, groups browsed with the keyboard, chips with their
 // list open, results loaded for a search, the search in a popup, a combobox
-// in a dialog, a required combobox the browser stops, forced colors,
+// in a dialog, a required combobox the browser stops, an item with an empty
+// value chosen with its list open again, forced colors,
 // right-to-left text, a list at 320px with text at 200%, and the native
 // selects a page without JavaScript shows. Run
 // `bun run capture:combobox-examples`.
@@ -207,6 +208,19 @@ const shots: Shot[] = [
       await input(page, 'Custom items').click()
       await page.keyboard.type('new')
       await waitOpen(page, 'Custom items')
+    },
+  },
+  {
+    name: 'empty-values-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'Empty values',
+    async prepare(page) {
+      await input(page, 'Empty values').click()
+      await waitOpen(page, 'Empty values')
+      await page.locator('[data-example="Empty values"] [role="option"]', { hasText: 'None' }).click()
+      await input(page, 'Empty values').click()
+      await waitOpen(page, 'Empty values')
     },
   },
   { name: 'without-javascript-light', width: desktop, colorScheme: 'light', javaScript: false, section: 'forms' },

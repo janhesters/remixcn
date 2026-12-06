@@ -17,6 +17,7 @@ const root = fileURLToPath(new URL('../../..', import.meta.url))
 // theme.css comes first, so its @layer statement orders the layers.
 const stylesheets = ['registry/lib/theme.css']
 const entry = 'test/fixtures/combobox/entry.ts'
+const islands = 'test/fixtures/combobox/islands.tsx'
 
 async function fieldsOf(request: Request) {
   let data = request.method === 'GET' ? new URL(request.url).searchParams : await request.formData()
@@ -28,7 +29,7 @@ export async function createComboboxExamples() {
     rootDir: root,
     basePath: '/assets',
     mounts: { registry: 'registry', fixture: 'test/fixtures/combobox', npm: 'node_modules' },
-    allowFiles: [...stylesheets, entry, 'registry/**'],
+    allowFiles: [...stylesheets, entry, islands, 'registry/**'],
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
     watch: false,
