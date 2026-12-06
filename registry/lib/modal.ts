@@ -67,8 +67,8 @@ function canScroll(element: Element, delta: number, vertical: boolean) {
  * document can't take it: it cancels a wheel over a modal dialog's backdrop,
  * and, in a frame, a wheel inside a modal dialog that no scrolling part
  * between its target and the dialog can take the wheel's way. A wheel that
- * such a part can take, or one with Ctrl held, which zooms, stays the
- * browser's.
+ * such a part can take stays the browser's, and so does one with Ctrl held,
+ * which zooms, over the backdrop too.
  */
 export function lockScroll(document: Document = globalThis.document): () => void {
   let view = document.defaultView
@@ -97,8 +97,8 @@ export function lockScroll(document: Document = globalThis.document): () => void
     // page around the frame whatever the root's overscroll-behavior says.
     let framed = view.parent !== view
     let onWheel = (event: WheelEvent) => {
-      if (!event.cancelable) return
-      if (overBackdrop(event) || (framed && !event.ctrlKey && strandedInDialog(event))) event.preventDefault()
+      if (!event.cancelable || event.ctrlKey) return
+      if (overBackdrop(event) || (framed && strandedInDialog(event))) event.preventDefault()
     }
     document.addEventListener('wheel', onWheel, { capture: true, passive: false })
 

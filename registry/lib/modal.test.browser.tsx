@@ -74,13 +74,14 @@ describe('lockScroll', () => {
     })
     dialog.showModal()
     let box = dialog.getBoundingClientRect()
-    let wheel = (target: Element, clientX: number) => {
+    let wheel = (target: Element, clientX: number, init: WheelEventInit = {}) => {
       let event = new WheelEvent('wheel', {
         deltaY: 100,
         clientX,
         clientY: box.top + 10,
         bubbles: true,
         cancelable: true,
+        ...init,
       })
       target.dispatchEvent(event)
       return event.defaultPrevented
@@ -90,6 +91,7 @@ describe('lockScroll', () => {
     t.after(unlock)
     assert.equal(getComputedStyle(root).overscrollBehaviorY, 'contain')
     assert.equal(wheel(dialog, box.right + 20), true)
+    assert.equal(wheel(dialog, box.right + 20, { ctrlKey: true }), false, 'Ctrl and the wheel zoom')
 
     unlock()
     assert.equal(getComputedStyle(root).overscrollBehaviorY, 'auto')
