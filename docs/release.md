@@ -35,7 +35,7 @@ It stops at the first failure and says why. It checks that:
 - the site holds its home page, nested routes such as `docs/components/button/`, `404.html`, `.nojekyll`, `sitemap.xml`, `llms.txt`, the registry and the schema, and no test, TypeScript, source map, hidden file, environment file or key;
 - every canonical link, sitemap entry, registry homepage and dependency URL, the schema's `$id`, and the executable's default registry and schema start at https://remixcn.com/;
 - no file in `dist/release/` looks like a credential, as `bun run check:secrets` checks;
-- in a new folder outside the repository, `npm install --offline` of the tarball adds `remixcn` and nothing else, and the installed `remixcn` prints its version, runs `init` and `add button dialog` in a copy of the Remix 3.3.0 consumer fixture from the site served locally, rewrites every `#remixcn/` import, installs the license texts, and answers MCP's `initialize`, `tools/list` and a registry search.
+- in a new folder outside the repository, `npm install --offline` of the tarball adds `remixcn` and nothing else, and the installed `remixcn` prints its version, runs `init` and `add button dialog` in a copy of the Remix 3.4.0 consumer fixture from the site served locally, rewrites every `#remixcn/` import, installs the license texts, and answers MCP's `initialize`, `tools/list` and a registry search.
 
 The site build doesn't publish the site: the Pages workflow builds it again from the same commit, and its run summary shows the checksums to compare. CI's checks on the commit cover the type, server, browser and end-to-end tests; `bun run release` doesn't run them again.
 
@@ -85,8 +85,8 @@ A run for a commit that isn't on main, or a SHA that isn't 40 lowercase hexadeci
 - https://remixcn.com/r/registry.json returns JSON whose `homepage` is `https://remixcn.com/`.
 - https://remixcn.com/r/button.json returns JSON whose `meta.homepage` is `https://remixcn.com/`. An item keeps its homepage under `meta`, the index at the top.
 - https://remixcn.com/schema/components.json returns the schema with `$id` `https://remixcn.com/schema/components.json`.
-- In a fresh Remix 3.3.0 app with the Installation guide's `components.json`: `npx shadcn@latest add @remixcn/button`.
-- After the npm release: `npx remixcn@<version> init`, then `npx remixcn@<version> add button`, in a fresh Remix 3.3.0 app.
+- In a fresh Remix 3.4.0 app with the Installation guide's `components.json`: `npx shadcn@latest add @remixcn/button`.
+- After the npm release: `npx remixcn@<version> init`, then `npx remixcn@<version> add button`, in a fresh Remix 3.4.0 app.
 
 ## 6. Publish to npm
 
@@ -106,7 +106,7 @@ The repository's `packages/cli/package.json` keeps `"private": true`, so nobody 
 - `remixcn` follows semver. While it's `0.x`, a minor version may change commands or options, and a patch only fixes them. `bun run release` refuses `0.0.0`.
 - A new version comes in a reviewed PR that sets `version` in `packages/cli/package.json`. After it merges, build the release from main's commit and publish that tarball. A published version number can never be used again.
 - The site and registry change with each deployment, apart from the npm version. Users keep the source they copied: an update reaches their app only when they run `remixcn add <name> --overwrite` or shadcn's `add` again.
-- Each registry item names the Remix version it's written for in `meta.remix`, now `3.3.0`. The installer refuses another major version.
+- Each registry item names the Remix version it's written for in `meta.remix`, now `3.4.0`. The installer refuses another major version.
 
 ## Rollback and withdrawal
 

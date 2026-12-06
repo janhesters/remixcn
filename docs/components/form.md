@@ -59,7 +59,7 @@ router.post('/invoices', async (context) => {
 })
 ```
 
-The fixture keeps its invoices in memory and puts the invoice number in the redirect's URL. In an app, save to your database, and pass the notice through [session flash data](https://unpkg.com/remix@3.3.0/guides/10-auth-sessions-security.md).
+The fixture keeps its invoices in memory and puts the invoice number in the redirect's URL. In an app, save to your database, and pass the notice through [session flash data](https://unpkg.com/remix@3.4.0/guides/10-auth-sessions-security.md).
 
 ## Behavior
 

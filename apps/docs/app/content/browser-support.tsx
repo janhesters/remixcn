@@ -37,7 +37,7 @@ export const page: DocsPage = {
         <List>
           <li>
             <strong>Remix.</strong> Remix 3. Each registry item records the version it was built with,{' '}
-            <Code>remix@3.3.0</Code>, and the CLI refuses an app on another major version.
+            <Code>remix@3.4.0</Code>, and the CLI refuses an app on another major version.
           </li>
           <li>
             <strong>Node.</strong> 24.3.0 or later, to run the CLI and to render on the server. CI tests the oldest
