@@ -79,7 +79,7 @@ const missingValueStyles = css({
   pointerEvents: 'none',
 })
 
-const standInKeys = new Set(['id', 'class', 'style', 'title', 'lang', 'dir', 'tabIndex'])
+const standInKeys = new Set(['id', 'class', 'style', 'title', 'lang', 'dir', 'tabIndex', 'hidden', 'inert'])
 
 function standInProps(props: object) {
   return Object.fromEntries(
@@ -174,7 +174,12 @@ export function Switch(handle: Handle<SwitchProps>) {
     if (!running) handle.queueTask(run)
 
     return (
-      <span data-slot="switch-root" data-size={size} mix={[rootStyles, ref((node) => (root = node))]}>
+      <span
+        data-slot="switch-root"
+        data-size={size}
+        hidden={props.hidden}
+        mix={[rootStyles, ref((node) => (root = node))]}
+      >
         {standIn ? (
           <button
             {...standInProps(props)}

@@ -529,6 +529,36 @@ describe('controls', () => {
     assert.equal(await invoice.locator('[data-changes]').innerText(), 'Change events: 0')
   })
 
+  it("keeps a read-only radio group's selection when the page stops its radios' clicks and keys from bubbling", async (t) => {
+    let page = await open(t)
+    let invoice = example(page, 'In a client entry')
+    let group = invoice.getByRole('radiogroup', { name: 'Billing period' })
+    let checked = () =>
+      group
+        .getByRole('radio')
+        .evaluateAll((radios) =>
+          radios
+            .filter((radio) => (radio as HTMLInputElement).checked)
+            .map((radio) => (radio as HTMLInputElement).value),
+        )
+    let focused = () => page.evaluate(() => (document.activeElement as HTMLInputElement).value)
+
+    await group.getByRole('radio').evaluateAll((radios) => {
+      for (let radio of radios) {
+        for (let type of ['click', 'keydown']) radio.addEventListener(type, (event) => event.stopPropagation())
+      }
+    })
+    await group.getByRole('radio', { name: 'Monthly' }).click()
+    await invoice.getByText('Yearly', { exact: true }).click()
+    await group.getByRole('radio', { name: 'Quarterly' }).focus()
+    await page.keyboard.press('Space')
+    await page.keyboard.press('ArrowDown')
+    assert.deepEqual([await checked(), await focused()], [['quarterly'], 'yearly'])
+    await page.keyboard.press('ArrowUp')
+    assert.deepEqual([await checked(), await focused()], [['quarterly'], 'quarterly'])
+    assert.equal(await invoice.locator('[data-changes]').innerText(), 'Change events: 0')
+  })
+
   it('submits read-only values, also from outside the form, changes them once allowed, and resets', async (t) => {
     let page = await open(t)
     let invoice = example(page, 'In a client entry')
