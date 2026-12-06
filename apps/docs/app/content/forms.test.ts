@@ -1,9 +1,14 @@
 import { readFileSync } from 'node:fs'
 
 import * as assert from 'remix/assert'
+import { jsx } from 'remix/component/jsx-runtime'
+import { renderToString } from 'remix/component/server'
 import { describe, it } from 'remix/test'
 
-import { snippets } from './forms.tsx'
+import { InvoiceForm } from '../../../../registry/examples/form.tsx'
+import { tags } from '../../../../test/html.ts'
+import { checkInvoice } from '../../../../test/fixtures/form/invoice.ts'
+import { browserOnly, snippets } from './forms.tsx'
 
 const read = (file: string) =>
   readFileSync(new URL(`../../../../${file}`, import.meta.url), 'utf8')
@@ -82,5 +87,31 @@ describe('the forms guide', () => {
         assert.ok(fixtureModules.has(source), `${source} isn't imported by the form fixture`)
       }
     }
+  })
+
+  it("describes the amount and date posts the browser refuses but the fixture's server checks accept", async () => {
+    let html = await renderToString(jsx(InvoiceForm, { action: '/invoices' }))
+    let control = (name: string) => tags(html, 'input').find((tag) => tag.attributes.get('name') === name)?.attributes
+    assert.equal(control('amount')?.get('step'), browserOnly.amount.step)
+    assert.equal(control('amount')?.get('min'), '1')
+    assert.equal(control('due')?.get('type'), 'date')
+    assert.equal(control('due')?.get('min'), browserOnly.due.min)
+
+    let post = (fields: Record<string, string>) => {
+      let data = new FormData()
+      let valid = {
+        customer: 'Fixture Co.',
+        email: 'billing@example.com',
+        amount: '250',
+        currency: 'CHF',
+        due: '2026-12-31',
+      }
+      for (let [name, value] of Object.entries({ ...valid, ...fields })) data.set(name, value)
+      return checkInvoice(data)
+    }
+    assert.ok('invoice' in post({ amount: browserOnly.amount.value }))
+    assert.ok('invoice' in post({ due: browserOnly.due.value }))
+    assert.ok('result' in post({ amount: '0.5' }))
+    assert.ok('result' in post({ due: '2025-12-31' }))
   })
 })
