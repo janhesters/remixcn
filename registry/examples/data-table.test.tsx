@@ -388,6 +388,58 @@ describe('Data Table on the server', () => {
     assert.equal(custom[0].attributes.has('href'), false)
   })
 
+  it('asks pageHref only for the pages that exist, so a route builder of real pages can render every page', async () => {
+    let render = async (rows: Payment[], page: number) => {
+      let pageCount = Math.max(1, Math.ceil(rows.length / 2))
+      let asked: number[] = []
+      let pageHref = (index: number) => {
+        asked.push(index)
+        if (!Number.isInteger(index) || index < 0 || index >= pageCount) throw new RangeError(`No page ${index}`)
+        return `/payments/${index}`
+      }
+      let links = tags(
+        await renderToString(paymentsTable({ rows, pageHref, defaultState: { pageSize: 2, page } })),
+        'a',
+      )
+      return {
+        asked,
+        links: links.map((link) => [
+          link.attributes.get('data-page-link'),
+          link.attributes.get('href') ?? null,
+          link.attributes.get('aria-disabled') ?? null,
+        ]),
+      }
+    }
+
+    assert.deepEqual(await render(payments, 0), {
+      asked: [1],
+      links: [
+        ['previous', null, 'true'],
+        ['next', '/payments/1', null],
+      ],
+    })
+    assert.deepEqual(await render(payments, 1), {
+      asked: [0, 2],
+      links: [
+        ['previous', '/payments/0', null],
+        ['next', '/payments/2', null],
+      ],
+    })
+    assert.deepEqual(await render(payments, 2), {
+      asked: [1],
+      links: [
+        ['previous', '/payments/1', null],
+        ['next', null, 'true'],
+      ],
+    })
+    let disabled = [
+      ['previous', null, 'true'],
+      ['next', null, 'true'],
+    ]
+    assert.deepEqual(await render(payments.slice(0, 2), 0), { asked: [], links: disabled })
+    assert.deepEqual(await render([], 0), { asked: [], links: disabled })
+  })
+
   it('shows the empty, loading and error states across every column', async () => {
     let empty = await renderToString(paymentsTable({ rows: [] }))
     assert.equal(attributes(empty, 'slot:data-table-empty').get('data-slot'), 'data-table-empty')

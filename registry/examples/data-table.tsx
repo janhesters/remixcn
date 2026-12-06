@@ -478,7 +478,7 @@ export interface DataTableProps<Row> {
   filterColumn?: string
   /** The choices of rows per page. */
   pageSizes?: readonly number[]
-  /** The URL of a page, from 0, for the Previous and Next links before the script runs. Defaults to `?page=<n + 1>`. */
+  /** The URL of a page, from 0, for the Previous and Next links before the script runs, asked only for a page that exists. Defaults to `?page=<n + 1>`. */
   pageHref?: (page: number) => string
   /** The locale text is sorted and matched in. Defaults to 'en-US'. */
   locale?: string
@@ -974,7 +974,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                 <PaginationPrevious
                   data-page-link="previous"
                   text={labels.previous}
-                  href={pageHref(model.page - 1)}
+                  href={canPrevious ? pageHref(model.page - 1) : undefined}
                   disabled={!canPrevious}
                   mix={on('click', (event) => void goTo(event, 'previous'))}
                 />
@@ -983,7 +983,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                 <PaginationNext
                   data-page-link="next"
                   text={labels.next}
-                  href={pageHref(model.page + 1)}
+                  href={canNext ? pageHref(model.page + 1) : undefined}
                   disabled={!canNext}
                   mix={on('click', (event) => void goTo(event, 'next'))}
                 />
