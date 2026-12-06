@@ -7,6 +7,8 @@ import type { TestContext } from 'remix/test'
 
 import { inertOthers, lockScroll, modal } from '#remixcn/lib/modal.ts'
 
+import { openFrame } from '../../test/frame.ts'
+
 const root = document.documentElement
 
 function makeScrollable(t: TestContext) {
@@ -98,8 +100,14 @@ describe('lockScroll', () => {
     assert.equal(wheel(dialog, box.right + 20), false)
   })
 
-  it('cancels a wheel inside a framed modal dialog only when no part of it can scroll that way', (t) => {
-    assert.notEqual(window.parent, window, 'the browser runner runs this file in a frame')
+  it('cancels a wheel inside a framed modal dialog only when no part of it can scroll that way', async (t) => {
+    // The page in a frame of its own, such as a gallery's preview, with its own copy of the module.
+    let frame = await openFrame<typeof import('#remixcn/lib/modal.ts')>(t, new URL('./modal.ts', import.meta.url), {
+      width: 400,
+      height: 300,
+    })
+    let { lockScroll } = frame.module
+    let document = frame.document
     let dialog = document.createElement('dialog')
     dialog.innerHTML =
       '<p data-still>Still</p>' +
@@ -113,7 +121,7 @@ describe('lockScroll', () => {
     dialog.showModal()
     let $ = (selector: string) => dialog.querySelector<HTMLElement>(selector)!
     let wheel = (target: Element, init: WheelEventInit) => {
-      let event = new WheelEvent('wheel', { bubbles: true, cancelable: true, composed: true, ...init })
+      let event = new frame.view.WheelEvent('wheel', { bubbles: true, cancelable: true, composed: true, ...init })
       target.dispatchEvent(event)
       return event.defaultPrevented
     }
