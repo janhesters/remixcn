@@ -109,4 +109,5 @@ So RemixCN's drawer moves as the pinned Base block's does, not as New York's: a 
 ## Follow-ups
 
 - `registry/blocks/dashboard-01/nav-user.tsx` passes the avatar's own style to its fallback, as this block did, so its fallback may stay round inside a square avatar. A rule of its own fixes it, as fix 5 did here.
+- Fixed in [#715](https://github.com/janhesters/remixcn/issues/715): in Firefox, a wheel over the open drawer itself, not its backdrop, scrolled the page around the gallery's frame when nothing in the drawer could scroll that way. The shared scroll lock now cancels such a wheel inside a framed modal dialog, and leaves it to the drawer's list while that list can still scroll its way.
 - Fixed in [#647](https://github.com/janhesters/remixcn/issues/647): right after Ctrl+B opened the sidebar again, a Tab reached Unreads while the sidebar still widened and scrolled the icon column sideways until the transition ended (DB-Kent II's review of [#428](https://github.com/janhesters/remixcn/pull/428)). The two columns' wrapper now clips with `overflow: clip`, which nothing can scroll, so the icons stay in place and focus still reaches Unreads.

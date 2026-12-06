@@ -90,12 +90,70 @@ describe('lockScroll', () => {
     t.after(unlock)
     assert.equal(getComputedStyle(root).overscrollBehaviorY, 'contain')
     assert.equal(wheel(dialog, box.right + 20), true)
-    assert.equal(wheel(dialog, box.left + 10), false)
-    assert.equal(wheel(dialog.querySelector('p')!, box.left + 10), false)
 
     unlock()
     assert.equal(getComputedStyle(root).overscrollBehaviorY, 'auto')
     assert.equal(wheel(dialog, box.right + 20), false)
+  })
+
+  it('cancels a wheel inside a framed modal dialog only when no part of it can scroll that way', (t) => {
+    assert.notEqual(window.parent, window, 'the browser runner runs this file in a frame')
+    let dialog = document.createElement('dialog')
+    dialog.innerHTML =
+      '<p data-still>Still</p>' +
+      '<div data-list style="height: 4rem; overflow: auto"><p style="height: 12rem">List</p></div>' +
+      '<div data-row dir="rtl" style="width: 4rem; overflow-x: auto"><p style="width: 12rem; margin: 0">Row</p></div>'
+    document.body.append(dialog)
+    t.after(() => {
+      dialog.close()
+      dialog.remove()
+    })
+    dialog.showModal()
+    let $ = (selector: string) => dialog.querySelector<HTMLElement>(selector)!
+    let wheel = (target: Element, init: WheelEventInit) => {
+      let event = new WheelEvent('wheel', { bubbles: true, cancelable: true, composed: true, ...init })
+      target.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+    let list = $('[data-list]')
+    let row = $('[data-row]')
+
+    let unlock = lockScroll()
+    t.after(unlock)
+    assert.equal(wheel($('[data-still]'), { deltaY: 100 }), true, 'nothing scrolls down')
+    assert.equal(wheel($('[data-still]'), { deltaY: -100 }), true, 'nothing scrolls up')
+    let box = dialog.getBoundingClientRect()
+    let padding = { clientX: box.left + 4, clientY: box.top + 4 }
+    assert.equal(wheel(dialog, { deltaY: 100, ...padding }), true, "the dialog's own padding scrolls nothing")
+    assert.equal(wheel($('[data-still]'), { deltaY: 100, ctrlKey: true }), false, 'Ctrl and the wheel zoom')
+
+    let at = (element: HTMLElement, position: { top?: number; left?: number }) => {
+      if (position.top !== undefined) element.scrollTop = position.top
+      if (position.left !== undefined) element.scrollLeft = position.left
+      return element.firstElementChild!
+    }
+    let end = list.scrollHeight
+    assert.equal(wheel(at(list, { top: 0 }), { deltaY: 100 }), false, 'the list scrolls down')
+    assert.equal(wheel(at(list, { top: 0 }), { deltaY: -100 }), true, 'at its top, the list takes no wheel up')
+    assert.equal(wheel(at(list, { top: end }), { deltaY: -100 }), false, 'the list scrolls up')
+    assert.equal(wheel(at(list, { top: end }), { deltaY: 100 }), true, 'at its end, the list takes no wheel down')
+    assert.equal(wheel(at(list, { top: 0 }), { deltaX: 100 }), true, 'the list scrolls no wheel sideways')
+    assert.equal(
+      wheel(at(list, { top: 0 }), { deltaX: 100, deltaY: 80 }),
+      false,
+      'a diagonal wheel scrolls the list down, though it moves more sideways',
+    )
+    let last = list.scrollHeight - list.clientHeight - 1
+    assert.equal(wheel(at(list, { top: last }), { deltaY: 100 }), false, 'one pixel of room still takes a wheel down')
+
+    let left = -row.scrollWidth
+    assert.equal(wheel(at(row, { left: 0 }), { deltaX: 100 }), true, 'right to left, the row starts at its right end')
+    assert.equal(wheel(at(row, { left: 0 }), { deltaX: -100 }), false, 'and scrolls on to the left')
+    assert.equal(wheel(at(row, { left }), { deltaX: -100 }), true, 'at its left end it takes no wheel left')
+    assert.equal(wheel(at(row, { left }), { deltaX: 100 }), false, 'and scrolls back right')
+
+    unlock()
+    assert.equal(wheel($('[data-still]'), { deltaY: 100 }), false, 'once released, the browser has every wheel')
   })
 
   it('keeps the layout from shifting when it hides a scrollbar', (t) => {
