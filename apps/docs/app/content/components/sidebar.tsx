@@ -4,7 +4,8 @@ import * as examples from '../../../../../registry/examples/sidebar-example.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { A, Code, H3, List, P, Snippet } from '../../ui.tsx'
 
-const requestRendered = `import { readSidebarCookie } from '#remixcn/ui/sidebar.tsx'
+/** The route that starts the sidebar from its cookie, as the usage notes show it. */
+export const cookieRoute = `import { readSidebarCookie } from '#remixcn/ui/sidebar.tsx'
 
 import { AppLayout } from './public/app-layout.tsx'
 import { Document } from './document.tsx'
@@ -130,14 +131,17 @@ const menuBadge = `<SidebarMenuItem>
   </SidebarMenuBadge>
 </SidebarMenuItem>`
 
-const menuSkeleton = `<SidebarMenu aria-labelledby="teams-label" aria-busy="true">
-  {[0, 1, 2, 3, 4].map((index) => (
-    <SidebarMenuItem key={index}>
-      <SidebarMenuSkeleton showIcon />
-    </SidebarMenuItem>
-  ))}
-</SidebarMenu>
-<p mix={css(visuallyHidden)}>Loading teams</p>`
+const menuSkeleton = `<SidebarGroup>
+  <SidebarGroupLabel id="teams-label">Teams</SidebarGroupLabel>
+  <SidebarMenu aria-labelledby="teams-label" aria-busy="true">
+    {[0, 1, 2, 3, 4].map((index) => (
+      <SidebarMenuItem key={index}>
+        <SidebarMenuSkeleton showIcon />
+      </SidebarMenuItem>
+    ))}
+  </SidebarMenu>
+  <p mix={css(visuallyHidden)}>Loading teams</p>
+</SidebarGroup>`
 
 const trigger = `<SidebarInset>
   <header>
@@ -183,8 +187,8 @@ import type { Handle } from 'remix/component'
 
 import { getSidebarContext, Sidebar, SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
 
-export const AppLayout = clientEntry(import.meta.url, function AppLayout(handle: Handle) {
-  let open = false
+export const AppLayout = clientEntry(import.meta.url, function AppLayout(handle: Handle<{ defaultOpen?: boolean }>) {
+  let open = handle.props.defaultOpen ?? true
 
   return () => (
     <SidebarProvider
@@ -304,10 +308,12 @@ export const partUsage: PartUsage[] = [
         </P>
         <Snippet title="SidebarMenuAction" code={menuAction} label="a row with an action" />
         <P>
-          With <Code>showOnHover</Code>, the action shows only while its row is hovered or holds focus, or while the
-          menu it opens is open, on a wide screen with a pointer that hovers; on a touch screen it always shows. A menu
-          opens from it with <Code>dropdownMenuTrigger()</Code>. The projects of the <A href="#example-demo">Demo</A>{' '}
-          open a menu this way, and those of the <A href="#example-icons">Icons</A> example remove a project.
+          With <Code>showOnHover</Code>, the action shows only while its row is hovered or holds focus, or while its
+          menu is open, on a wide screen whose primary pointer can hover. Only the pointer the browser treats as primary
+          counts: a laptop with a trackpad and a touchscreen usually hides the action, and a tablet with a mouse
+          attached shows or hides it depending on which pointer its browser treats as primary. A menu opens from it with{' '}
+          <Code>dropdownMenuTrigger()</Code>. The projects of the <A href="#example-demo">Demo</A> open a menu this way,
+          and those of the <A href="#example-icons">Icons</A> example remove a project.
         </P>
         <Snippet title="SidebarMenuActionOnHover" code={menuActionOnHover} label="an action that shows on hover" />
       </>
@@ -324,9 +330,15 @@ export const partUsage: PartUsage[] = [
           <Code>SidebarMenuSubButton</Code>, which marks the page on screen with <Code>isActive</Code>. It hides while
           the sidebar is collapsed to icons. To open and close it, put the row in a native <Code>&lt;details&gt;</Code>{' '}
           whose <Code>&lt;summary&gt;</Code> takes <Code>sidebarMenuButtonVariants()</Code>, as Settings in the{' '}
-          <A href="#example-icons">Icons</A> example does.
+          <A href="#example-icons">Icons</A> example does. It opens before scripting runs too.
         </P>
         <Snippet title="SidebarMenuSub" code={menuSub} label="a row with a submenu" />
+        <P>
+          A <A to="docs/components/collapsible/">Collapsible</A> whose trigger takes{' '}
+          <Code>sidebarMenuButtonVariants()</Code> works too, as the folders of{' '}
+          <A to="blocks/sidebar/#sidebar-11">Sidebar 11</A> do, but opens only once its client entry runs, in Sidebar 11
+          its <Code>Page</Code>. Until then each folder stays as the server rendered it.
+        </P>
       </>
     ),
   },
@@ -353,8 +365,9 @@ export const partUsage: PartUsage[] = [
       <>
         <P>
           <Code>SidebarMenuSkeleton</Code> holds the place of a row while the menu loads; <Code>showIcon</Code> draws an
-          icon's place too. It's hidden from assistive technology, so mark the menu <Code>aria-busy="true"</Code> and
-          say what loads in text. The Teams group of the <A href="#example-settings">Settings</A> example still loads.
+          icon's place too. It's hidden from assistive technology, so label the menu, mark it{' '}
+          <Code>aria-busy="true"</Code> and say what loads in text. The Teams group of the{' '}
+          <A href="#example-settings">Settings</A> example still loads.
         </P>
         <Snippet title="SidebarMenuSkeleton" code={menuSkeleton} label="a menu that still loads" />
       </>
@@ -368,8 +381,8 @@ export const partUsage: PartUsage[] = [
       <>
         <P>
           <Code>SidebarTrigger</Code> is the button that toggles the sidebar: the sheet on a narrow screen, the column
-          on a wide one. Put it in the page beside the sidebar, usually the header of <Code>SidebarInset</Code>, as
-          every example does. Its children replace its icon and its name.
+          on a wide one. Put it in the page beside the sidebar, usually the header of <Code>SidebarInset</Code>, as the{' '}
+          <A href="#example-demo">Demo</A> does. Its children replace its icon and its name.
         </P>
         <Snippet title="SidebarTrigger" code={trigger} label="the trigger in the page" />
         <P>
@@ -409,6 +422,14 @@ export const partUsage: PartUsage[] = [
           value, or call <Code>details.cancel()</Code> to keep the sidebar as it is. The details name the reason, such
           as <Code>'trigger-press'</Code> or <Code>'keyboard-shortcut'</Code>. <Code>openMobile</Code> and{' '}
           <Code>onOpenMobileChange</Code> do the same for the narrow sheet.
+        </P>
+        <P>
+          To keep an accepted change across reloads, set your state in <Code>onOpenChange</Code> itself and update, as
+          below: the provider saves the cookie only when the render that answers the request shows the new value. A
+          value you render later, such as after a fetch, changes the sidebar but saves nothing. The provider never
+          restores a controlled <Code>open</Code> from the cookie, so start your state from it: read it with{' '}
+          <Code>readSidebarCookie()</Code> in the route and pass it in, as the route above passes{' '}
+          <Code>defaultOpen</Code>.
         </P>
         <P>
           A part inside the provider reads the state with <Code>getSidebarContext(handle)</Code>, in place of shadcn's{' '}
@@ -512,7 +533,7 @@ export const AppLayout = clientEntry(import.meta.url, function AppLayout(handle:
         restores it when it starts in the browser. A server that renders each request can start the page in that state:
         read the cookie with <Code>readSidebarCookie()</Code> and pass it on as <Code>defaultOpen</Code>.
       </P>
-      <Snippet title="app/router.tsx" code={requestRendered} label="a route that starts the sidebar from its cookie" />
+      <Snippet title="app/router.tsx" code={cookieRoute} label="a route that starts the sidebar from its cookie" />
       <PartSections />
     </>
   ),
@@ -556,10 +577,11 @@ export const AppLayout = clientEntry(import.meta.url, function AppLayout(handle:
     <List>
       <li>
         The cookie is written once a wide change takes effect: not for a change <Code>onOpenChange</Code> canceled, and
-        for a controlled sidebar only once its <Code>open</Code> renders the state it was asked for. A change the page
-        makes itself and the narrow sheet write nothing. A controlled <Code>open</Code> wins over the cookie, a missing
-        or invalid one keeps <Code>defaultOpen</Code>, and a browser that blocks cookies keeps the state for the page.{' '}
-        <Code>onOpenChange</Code> gets a reason, such as <Code>'keyboard-shortcut'</Code>.
+        for a controlled sidebar only when its <Code>open</Code> renders the state it was asked for in the render that
+        answers the request. A change the page makes itself and the narrow sheet write nothing. A controlled{' '}
+        <Code>open</Code> wins over the cookie, a missing or invalid one keeps <Code>defaultOpen</Code>, and a browser
+        that blocks cookies keeps the state for the page. <Code>onOpenChange</Code> gets a reason, such as{' '}
+        <Code>'keyboard-shortcut'</Code>.
       </li>
       <li>
         The wide and narrow states are separate: opening the sheet leaves <Code>open</Code> alone, and leaving the

@@ -1326,7 +1326,7 @@ const menuActionRule = css(
       '&[data-show-on-hover]': {
         ':where([data-sidebar="menu-button"][data-active]) ~ &': { color: 'var(--sidebar-accent-foreground)' },
       },
-      // Hidden until the row is hovered or focused, only where a pointer can hover.
+      // Hidden until the row is hovered or focused, only where the primary pointer can hover.
       [`${wide} and (hover: hover)` as const]: {
         '&[data-show-on-hover]': { opacity: 0 },
         ':where([data-slot="sidebar-menu-item"]:is(:hover, :focus-within)) > &[data-show-on-hover], &[data-show-on-hover]:is([aria-expanded="true"], [data-popup-open])':
@@ -1338,7 +1338,7 @@ const menuActionRule = css(
 )
 
 export interface SidebarMenuActionVariantOptions {
-  /** Shows the action only while its row is hovered or has focus, on a wide screen with a pointer that hovers. */
+  /** Shows the action only while its row is hovered or has focus, on a wide screen whose primary pointer can hover. */
   showOnHover?: boolean
 }
 
