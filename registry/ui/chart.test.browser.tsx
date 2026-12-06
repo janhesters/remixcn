@@ -916,6 +916,49 @@ describe('Chart in the browser', () => {
     assert.equal(firstTick(1).text, 'Feb')
   })
 
+  it('draws the category labels of a narrow chart whole and apart, along a forward or a reversed axis', async (t) => {
+    let days = Array.from({ length: 30 }, (_, index) => ({ day: `Apr ${index + 1}`, desktop: index }))
+    let line = (interval: 'preserveEnd' | 'preserveStart', reversed: boolean) => (
+      <ChartContainer config={config}>
+        <LineChart data={days}>
+          <XAxis dataKey="day" interval={interval} reversed={reversed} />
+          <Line dataKey="desktop" />
+        </LineChart>
+      </ChartContainer>
+    )
+    let cases = [
+      ['preserveEnd', false],
+      ['preserveEnd', true],
+      ['preserveStart', false],
+      ['preserveStart', true],
+    ] as const
+    let { container } = mount(t, <>{cases.map(([interval, reversed]) => line(interval, reversed))}</>, 200)
+    await settle()
+    cases.forEach(([interval, reversed], index) => {
+      let name = `${interval}${reversed ? ', reversed' : ''}`
+      let surface = surfaceOf(container, index)
+      let bounds = surface.getBoundingClientRect()
+      let labels = [...surface.querySelectorAll('[data-slot="chart-x-axis"] text')].map((label) => ({
+        text: label.textContent,
+        rect: label.getBoundingClientRect(),
+      }))
+      let kept = interval === 'preserveEnd' ? 'Apr 30' : 'Apr 1'
+      assert.ok(
+        labels.some((label) => label.text === kept),
+        `${name}: ${kept} shows`,
+      )
+      assert.ok(labels.length > 1, `${name}: more labels than the one it keeps`)
+      for (let { text, rect } of labels) {
+        assert.ok(rect.left >= bounds.left - 0.5 && rect.right <= bounds.right + 0.5, `${name}: ${text} on the chart`)
+      }
+      let byPlace = labels.toSorted((a, b) => a.rect.left - b.rect.left)
+      for (let place = 1; place < byPlace.length; place++) {
+        let [left, right] = [byPlace[place - 1]!, byPlace[place]!]
+        assert.ok(left.rect.right <= right.rect.left, `${name}: ${left.text} and ${right.text} apart`)
+      }
+    })
+  })
+
   it('wraps long labels inside the chart’s width', async (t) => {
     let long = {
       desktop: { label: 'Arbeitsplatzrechner, Notebooks und andere Geräte mit großem Bildschirm', color: 'red' },

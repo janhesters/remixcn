@@ -1197,6 +1197,7 @@ export function XAxis(handle: Handle<XAxisProps>) {
       handle.props.interval ?? 'preserveEnd',
       handle.props.minTickGap ?? 4,
       [model.tickBounds.left, model.tickBounds.right],
+      handle.props.reversed === true,
     )
 
     return (
@@ -1232,6 +1233,7 @@ function visibleTicks(
   interval: XAxisProps['interval'],
   gap: number,
   [start, end]: [number, number],
+  reversed: boolean,
 ): Array<number | undefined> {
   if (typeof interval === 'number') {
     let every = Math.max(0, Math.round(interval)) + 1
@@ -1239,14 +1241,14 @@ function visibleTicks(
   }
   let order = positions.map((_, index) => index)
   if (interval !== 'preserveStart') order.reverse()
+  let left = (interval === 'preserveStart') !== reversed
   let shown: Array<number | undefined> = positions.map(() => undefined)
   let kept: { at: number; width: number } | undefined
   for (let index of order) {
     let width = at(widths, index)
     let position = at(positions, index)
     if (kept === undefined) {
-      position =
-        interval === 'preserveStart' ? Math.max(position, start + width / 2) : Math.min(position, end - width / 2)
+      position = left ? Math.max(position, start + width / 2) : Math.min(position, end - width / 2)
     } else {
       let fits = position - width / 2 >= start - 0.5 && position + width / 2 <= end + 0.5
       if (!fits || Math.abs(position - kept.at) < (width + kept.width) / 2 + gap) continue
