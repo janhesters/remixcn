@@ -2,6 +2,7 @@
 // inventory in the reference's order, and the parts it measures. A batch adds
 // its components here.
 import { batch253 } from './batches/253/specs.ts'
+import { batch410, typography410 } from './batches/410/specs.ts'
 
 /**
  * Where an example's preview sits: the first match of `selector` after the
@@ -817,6 +818,8 @@ export const specs: ComponentSpec[] = [
     ],
   },
   ...batch253,
+  ...batch410,
+  ...typography410,
   {
     name: 'hover-card',
     shadcnPath: '/docs/components/base/hover-card',
