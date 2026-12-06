@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 
-export const alignBusyFixture = false
+export const alignBusyFixture = true
 
 const signalDir = process.env.REMIXCN_616_SIGNALS ?? join(tmpdir(), `remixcn-616-${process.ppid}`)
 process.env.REMIXCN_616_SIGNALS = signalDir
