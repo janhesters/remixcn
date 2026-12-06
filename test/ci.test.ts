@@ -291,7 +291,7 @@ describe('CI', () => {
     assert.ok(gateJob.includes("RESULTS: ${{ join(needs.*.result, ' ') }}\n"))
   })
 
-  it('uploads only diagnostics without credentials, from the folder whose name starts with a dot', () => {
+  it('uploads only the diagnostics the credential check staged, from the folder whose name starts with a dot', () => {
     for (let key of ['static', 'tests']) {
       let steps = job(key).split(/^ {6}- /m)
       let scan = steps.findIndex((step) => step.startsWith('name: Check the diagnostics for credentials'))
@@ -299,9 +299,9 @@ describe('CI', () => {
 
       assert.ok(scan > 0 && upload > scan, key)
       assert.match(steps[scan]!, /^ {8}if: failure\(\) && hashFiles\('\.diagnostics\/\*\*'\) != ''$/m)
-      assert.match(steps[scan]!, /run: node scripts\/check-secrets\.ts \.diagnostics$/m)
+      assert.match(steps[scan]!, /run: node scripts\/check-secrets\.ts --stage \.diagnostics-upload \.diagnostics$/m)
       assert.match(steps[upload]!, /^ {8}if: failure\(\) && steps\.scan\.outcome == 'success'$/m)
-      assert.match(steps[upload]!, /^ {10}path: \.diagnostics$/m)
+      assert.match(steps[upload]!, /^ {10}path: \.diagnostics-upload$/m)
       assert.match(steps[upload]!, /^ {10}include-hidden-files: true$/m)
     }
   })
