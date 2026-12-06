@@ -1,7 +1,8 @@
 // Signup 04's parameters and own cases, which test/signup-blocks.test.e2e.ts runs.
 import * as assert from 'remix/assert'
 
-import type { SignupBlockTests } from '../block-tests.ts'
+import type { BlockCase, FormKit, SignupBlockTests } from '../block-tests.ts'
+import { assertPairedFields } from '../paired-forms.ts'
 
 export default {
   params: {
@@ -90,5 +91,21 @@ export default {
         ])
       },
     },
+    ...[true, false].map((javaScript): BlockCase<FormKit> => ({
+      title: `keeps the labels and help text of each of two Signup 04 forms in one document with its own fields ${javaScript ? 'once hydrated' : 'without JavaScript'}`,
+      async run(t, { open }) {
+        let { page } = await open(t, '/signup-04/pair', { width: 1000, javaScript })
+        let passwordHelp = ['Must be at least 8 characters long.']
+        await assertPairedFields(page, [
+          {
+            label: 'Email',
+            name: 'email',
+            help: ["We'll use this to contact you. We will not share your email with anyone else."],
+          },
+          { label: 'Password', name: 'password', help: passwordHelp },
+          { label: 'Confirm Password', name: 'confirm-password', help: passwordHelp },
+        ])
+      },
+    })),
   ],
 } satisfies SignupBlockTests

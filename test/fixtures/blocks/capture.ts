@@ -2,7 +2,8 @@
 // and a narrow window in both themes, and in the interaction that sets it
 // apart, such as a menu, a popover, a sheet, a collapsed sidebar, a
 // submitted login or signup or a dashboard row's drawer, and a block with a
-// cover twice in one document, light and dark. Run `bun run capture:blocks-examples`; it writes
+// cover twice in one document, light and dark, also with a label of the
+// second copy clicked. Run `bun run capture:blocks-examples`; it writes
 // docs/images/blocks/. Name categories or blocks after `--`, such as `-- login`,
 // to capture only those.
 import { mkdirSync } from 'node:fs'
@@ -236,6 +237,16 @@ const states: Record<string, State | State[]> = {
   ],
 }
 
+/** Clicks the second copy's Password label, so its own field shows the focus ring. */
+async function focusSecondCopy(page: Page) {
+  let form = page.locator('[data-pair]').nth(1).locator('form')
+  await form
+    .locator('label')
+    .filter({ hasText: /^Password$/ })
+    .click()
+  await form.locator('input[name="password"]:focus').waitFor()
+}
+
 /** The blocks with a cover that also show twice in one document, light and dark, at `/<block>/pair`. */
 const pairs = new Set(['login-04', 'signup-04'])
 
@@ -293,6 +304,7 @@ try {
     }
     if (pairs.has(block.name)) {
       await capture(`${block.name}-pair-desktop`, `/${block.name}/pair`, desktop, 'light', undefined, true)
+      await capture(`${block.name}-pair-second-focus`, `/${block.name}/pair`, desktop, 'light', focusSecondCopy, true)
     }
   }
 } finally {
