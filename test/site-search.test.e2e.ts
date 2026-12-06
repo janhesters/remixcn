@@ -18,6 +18,7 @@ import {
   waitForText,
 } from './site.ts'
 import type { Page } from './site.ts'
+import { alignBusyFixture, readSignal, signal, waitForSignal } from './search-busy-signal.ts'
 
 useSiteBuild()
 
@@ -178,6 +179,93 @@ async function traceSearchFallback(t: TestContext, page: Page) {
       }
     },
   }
+}
+
+/**
+ * Diagnostic for #616, observation only: records the fallback test's stages,
+ * from the test, the browser's network events and the page itself, and writes
+ * the timeline to the log once the test ends, whether it passed or failed.
+ */
+async function observeIndexLoad(t: TestContext, page: Page) {
+  let start = Date.now()
+  signal('search-start')
+  let lines: string[] = []
+  let note = (event: string, at = Date.now()) => lines.push(`${String(at - start).padStart(6)}ms ${event}`)
+  t.after(() => {
+    for (let name of alignBusyFixture ? ['busy-timer', 'busy-closed'] : ['busy-sent', 'busy-console']) {
+      let seen = readSignal(name)
+      if (seen) note(`busy fixture signal ${name} (as of the test's end)`, seen.at)
+    }
+    lines.sort((a, b) => parseInt(a) - parseInt(b))
+    process.stderr.write(
+      `[search-fallback-trace] ${new Date(start).toISOString()}\n${lines.map((line) => `[search-fallback-trace] ${line}`).join('\n')}\n`,
+    )
+  })
+  page.on('console', (message) => {
+    let text = message.text()
+    if (!text.startsWith('[trace] ')) return
+    let [at, ...rest] = text.slice(8).split(' ')
+    note(`page: ${rest.join(' ')}`, Math.round(Number(at)))
+  })
+  let isIndex = (url: string) => new URL(url).pathname === searchIndexUrl
+  page.on('request', (request) => isIndex(request.url()) && note(`request ${new URL(request.url()).pathname}`))
+  page.on('response', (response) => isIndex(response.url()) && note(`response ${response.status()}`))
+  page.on('requestfailed', (request) => isIndex(request.url()) && note(`requestfailed ${request.failure()?.errorText}`))
+  page.on('requestfinished', (request) => isIndex(request.url()) && note('requestfinished'))
+  page.on('pageerror', (error) => note(`pageerror ${error.message}`))
+  page.on('crash', () => note('page crashed'))
+  page.on('close', () => note('page closed'))
+  await page.evaluate((indexPath) => {
+    let say = (what: string) => console.log(`[trace] ${performance.timeOrigin + performance.now()} ${what}`)
+    let active = () => {
+      let element = document.activeElement
+      return element ? `${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}` : 'none'
+    }
+    say(
+      `observing; ready=${document.documentElement.hasAttribute('data-ready')} active=${active()} visibility=${document.visibilityState} focus=${document.hasFocus()}`,
+    )
+    let captured = (event: KeyboardEvent) => {
+      say(`keydown capture ${event.ctrlKey ? 'Ctrl+' : ''}${event.key} active=${active()}`)
+      if (event.key === 'k') document.removeEventListener('keydown', captured, true)
+    }
+    let bubbled = (event: KeyboardEvent) => {
+      say(`keydown bubbled ${event.ctrlKey ? 'Ctrl+' : ''}${event.key} handled=${event.defaultPrevented}`)
+      if (event.key === 'k') window.removeEventListener('keydown', bubbled)
+    }
+    document.addEventListener('keydown', captured, true)
+    window.addEventListener('keydown', bubbled)
+    let fetchOf = window.fetch
+    window.fetch = function (input: RequestInfo | URL, init?: RequestInit) {
+      let url = new URL(input instanceof Request ? input.url : String(input), location.href)
+      let index = url.pathname === indexPath
+      if (index) {
+        say(`fetch called ${url.pathname}`)
+        window.fetch = fetchOf
+      }
+      let result = fetchOf.call(this, input, init)
+      if (index)
+        result.then(
+          (response) => say(`fetch resolved ${response.status}`),
+          (error) => say(`fetch rejected ${error}`),
+        )
+      return result
+    }
+    let seen = new Set<string>()
+    let observer = new MutationObserver(() => {
+      let dialog = document.querySelector('[role="dialog"][aria-label="Search the docs"], dialog[open]')
+      let state = document.querySelector('[data-docs-search-index]')?.getAttribute('data-docs-search-index') ?? 'none'
+      let footer = document.querySelector('[data-docs-search-footer]')?.textContent?.includes('didn’t load') ?? false
+      for (let key of [`dialog=${Boolean(dialog)}`, `index=${state}`, `notice=${footer}`]) {
+        if (seen.has(key)) continue
+        seen.add(key)
+        say(`dom ${key} active=${active()}`)
+      }
+      if (footer) observer.disconnect()
+    })
+    observer.observe(document, { subtree: true, childList: true, attributes: true, characterData: true })
+  }, searchIndexUrl)
+  note(`observing; aligned with the busy fixture=${alignBusyFixture}`)
+  return { note: (event: string, at?: number) => note(event, at) }
 }
 
 /**
@@ -477,24 +565,41 @@ describe('the search', () => {
   it('finds pages by their titles when the index fails to load, and says so', async (t) => {
     let { page, problems } = await open(t, button)
     let trace = await traceSearchFallback(t, page)
-    await page.route(`**${searchIndexUrl}`, (route) => {
+    let timeline = await observeIndexLoad(t, page)
+    await page.route(`**${searchIndexUrl}`, async (route) => {
       trace.note(`route got the index request ${searchIndexUrl}`)
-      return route.fulfill({ status: 404, body: 'Not found' }).then(() => trace.note('route fulfilled the 404'))
+      timeline.note('route handler entered')
+      await route.fulfill({ status: 404, body: 'Not found' })
+      trace.note('route fulfilled the 404')
+      timeline.note('route.fulfill resolved')
     })
+    timeline.note('route registered')
+    if (alignBusyFixture) {
+      signal('search-waiting')
+      timeline.note('waiting for the busy fixture')
+      let sent = await waitForSignal('busy-sent', 150_000)
+      timeline.note(sent ? 'busy fixture evaluate sent' : 'busy fixture never started', sent?.at)
+      let busy = await waitForSignal('busy-console', 1_000)
+      timeline.note(busy ? 'busy fixture page said busy' : 'busy fixture page said nothing within 1 s', busy?.at)
+    }
     await trace.run(async () => {
       // The notice can only show once the page has the 404, so its five seconds
       // start there: a stall before the answer fails on the response, a notice
       // that never renders fails on the footer (PR #270's CI run 46936221644).
       let refused = page.waitForResponse((response) => new URL(response.url()).pathname === searchIndexUrl)
       trace.note('response wait started')
+      timeline.note('waitForResponse started')
 
       trace.note('test sends Ctrl+K')
       await page.keyboard.press('Control+k')
       trace.note('Ctrl+K press returned')
+      timeline.note('keyboard.press resolved')
       let search = await searchReady(page)
       trace.note('search ready')
+      timeline.note('searchReady resolved')
       assert.equal((await refused).status(), 404)
       trace.note('response wait returned')
+      timeline.note('response awaited')
       await waitForText(search.locator('[data-docs-search-footer]'), 'the article index didn’t load')
       trace.note('test saw the fallback notice')
       await page.keyboard.type('select')
@@ -508,6 +613,7 @@ describe('the search', () => {
         problems.map((problem) => problem.replace(/ https?:\/\/[^/]+/, ' ')),
         [`404 ${searchIndexUrl}`],
       )
+      timeline.note('test body done')
     })
   })
 })
