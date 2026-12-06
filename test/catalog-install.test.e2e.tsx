@@ -16,16 +16,20 @@ import { ImportMap } from 'remix/component/server'
 import { render } from 'remix/middleware/render'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { createRouter } from 'remix/router'
-import { afterAll, beforeAll, describe, it } from 'remix/test'
+import { afterAll, beforeAll, describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { readModuleApi } from '../apps/docs/app/api.ts'
 import { pages } from '../apps/docs/app/pages.ts'
 import { isIconVariant } from '../packages/cli/src/registry.ts'
 import { inPool, installInto, packCli, runNode } from './packed-cli.ts'
+import { probe, probeHook, step, watchPage } from './phases.ts'
 import { serveRegistry } from './static-server.ts'
 
 type Page = Awaited<ReturnType<TestContext['serve']>>
+
+const records = 'catalog-install'
+const it = probe(records)
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const installed = 'app/ui/public'
@@ -158,30 +162,42 @@ describe('the catalog installed in clean apps', () => {
   let registry: Awaited<ReturnType<typeof serveRegistry>> | undefined
 
   beforeAll(
-    async () => {
+    probeHook(records, 'beforeAll (suite setup)', async (hook) => {
       scratch = mkdtempSync(join(tmpdir(), 'remixcn-catalog-e2e-'))
-      let { bin } = packCli(scratch)
+      let { bin } = await hook.step('pack the CLI', () => packCli(scratch))
       let out = join(scratch, 'site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await hook.step('build the temporary registry', () =>
+        runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch),
+      )
       assert.equal(build.status, 0, build.stdout + build.stderr)
-      registry = await serveRegistry(out, '/remixcn/r/')
+      registry = await hook.step('serve the temporary registry', () => serveRegistry(out, '/remixcn/r/'))
 
       // Each icon library's item replaces icons.tsx, so it installs only alone.
-      await installInto(
-        bin,
-        join(scratch, combinedApp),
-        registry.url,
-        names.filter((name) => !isIconVariant(name)),
+      await hook.step('install every item but the icon libraries together', () =>
+        installInto(
+          bin,
+          join(scratch, combinedApp),
+          registry!.url,
+          names.filter((name) => !isIconVariant(name)),
+        ),
       )
-      await inPool(names, 8, (name) => installInto(bin, join(scratch, `alone-${name}`), registry!.url, [name]))
-    },
+      await inPool(names, 8, (name) =>
+        hook.step(`install ${name} alone`, () =>
+          installInto(bin, join(scratch, `alone-${name}`), registry!.url, [name]),
+        ),
+      )
+    }),
     { timeout: 240_000 },
   )
 
-  afterAll(async () => {
-    await registry?.close()
-    if (scratch) rmSync(scratch, { recursive: true, force: true })
-  })
+  afterAll(
+    probeHook(records, 'afterAll (suite cleanup)', async (hook) => {
+      await hook.step('close the temporary registry', async () => registry?.close())
+      await hook.step('remove the scratch folder', async () => {
+        if (scratch) rmSync(scratch, { recursive: true, force: true })
+      })
+    }),
+  )
 
   /** The installed TypeScript modules of `app`, as paths from the scratch folder. */
   function modulesOf(app: string): string[] {
@@ -209,15 +225,21 @@ describe('the catalog installed in clean apps', () => {
       allowPackages: ['remix'],
       watch: false,
     })
-    t.after(() => assets.close())
+    t.after(function closeAssets() {
+      return assets.close()
+    })
 
-    let theme = await assets.getHref(`${combinedApp}/${installed}/lib/theme.css`)
-    let entry = await assets.getScriptEntry(`${combinedApp}/app/public/entry.ts`)
-    let examples = await Promise.all(
-      shownExamples.map(async ({ file, name, key }) => ({
-        key,
-        Component: (await import(pathToFileURL(join(scratch, combinedApp, file)).href))[name],
-      })),
+    let theme = await step(t, 'resolve the theme', () => assets.getHref(`${combinedApp}/${installed}/lib/theme.css`))
+    let entry = await step(t, 'resolve the script entry', () =>
+      assets.getScriptEntry(`${combinedApp}/app/public/entry.ts`),
+    )
+    let examples = await step(t, 'import the examples on the server', () =>
+      Promise.all(
+        shownExamples.map(async ({ file, name, key }) => ({
+          key,
+          Component: (await import(pathToFileURL(join(scratch, combinedApp, file)).href))[name],
+        })),
+      ),
     )
 
     function ExamplesPage(handle: Handle<{ only: string | null }>) {
@@ -271,8 +293,8 @@ document.documentElement.dataset.failed = JSON.stringify(failed)
     })
     router.get('/examples', (context) => context.render(<ExamplesPage only={context.url.searchParams.get('only')} />))
 
-    let server = await createTestServer(router.fetch)
-    let page = await t.serve(server)
+    let server = await step(t, 'start the server', () => createTestServer(router.fetch))
+    let page = watchPage(t, await step(t, "open t.serve's page", () => t.serve(server)))
     let errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
@@ -347,9 +369,16 @@ document.documentElement.dataset.failed = JSON.stringify(failed)
     { timeout: 240_000 },
     async (t) => {
       let { page, baseUrl } = await serveApps(t)
-      let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: baseUrl })
-      t.after(() => context.close())
-      let server = await context.newPage()
+      let context = await step(t, 'open the context without JavaScript', () =>
+        page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: baseUrl }),
+      )
+      t.after(function closeContext() {
+        return context.close()
+      })
+      let server = watchPage(t, await step(t, 'open the page without JavaScript', () => context.newPage()), {
+        label: 'no-JavaScript page',
+        watchdog: false,
+      })
 
       await server.goto('/examples')
       let together = await examplesStyles(server)
