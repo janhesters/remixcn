@@ -42,8 +42,9 @@
 // refusing a code, the reset's confirmation, the menu with single-key
 // shortcuts on and off, Canvas 01 in the editor on both
 // screens in both themes and alone at its grid's width, a component canvas and a block
-// canvas, the editor at 320px with text at 200%, and Get Code's tabs on both screens
-// in both themes. The installation guide's setup,
+// canvas, the editor at 320px with text at 200%, Get Code's tabs on both screens
+// in both themes and a copy the clipboard answers after another package manager
+// shows, and a link that names only the Stone base gray. The installation guide's setup,
 // Dialog's Installation and its Manual panel with a file open show on both
 // screens in both themes, and Dialog's without JavaScript. It builds the site
 // into dist/site first and reads it back as GitHub Pages would serve it. Run
@@ -583,6 +584,39 @@ const createShots: Shot[] = [
       await page.waitForTimeout(400)
     },
   })),
+  {
+    name: 'create-get-code-late-copy-desktop-light',
+    path: createShared,
+    width: desktop,
+    height: 800,
+    colorScheme: 'light',
+    async prepare(page) {
+      await startEditor(page)
+      // The clipboard answers the npm copy only after bun shows, so its result belongs to no command on screen.
+      await page.evaluate(() => {
+        let answers: (() => void)[] = []
+        Object.assign(window, { answerClipboard: () => answers.shift()?.() })
+        Object.defineProperty(navigator, 'clipboard', {
+          configurable: true,
+          value: { writeText: () => new Promise<void>((resolve) => answers.push(resolve)) },
+        })
+      })
+      await page.locator('[data-docs-header]').getByRole('button', { name: 'Get Code' }).click()
+      let dialog = page.getByRole('dialog', { name: 'Get Code' })
+      await dialog.getByRole('button', { name: 'Copy Command', exact: true }).click()
+      await dialog.getByRole('tab', { name: 'bun' }).click()
+      await page.evaluate(() => (window as unknown as { answerClipboard: () => void }).answerClipboard())
+      await page.waitForTimeout(400)
+    },
+  },
+  {
+    name: 'create-stone-link-desktop-light',
+    path: `${create}?baseColor=stone`,
+    width: desktop,
+    height: 800,
+    colorScheme: 'light',
+    prepare: startEditor,
+  },
   {
     name: 'create-320-text-200-light',
     path: createShared,
