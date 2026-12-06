@@ -143,6 +143,48 @@ describe('phase records', () => {
     },
   )
 
+  it(
+    "keep the trace of a context opened beside the runner's page, and close it before the server, then the examples",
+    runTimeout,
+    async (t) => {
+      let test = 'fails an assertion in a page without JavaScript beside the runner'
+      let { engine, status, output, log, diagnostics } = await runFixture(t, 'fails-beside')
+      let records = recordsOf(log, test)
+
+      assert.equal(status, 1, output)
+      assert.ok(
+        records.some((record) => new RegExp(`^static: opened in ${engine} \\d`).test(record)),
+        log,
+      )
+      for (let label of ['page', 'static']) {
+        // A trace's name is lowercase.
+        let file = `fixture--${test.toLowerCase().replaceAll(' ', '-')}--${label}--${engine}.zip`
+        assert.ok(records.includes(`trace (${label}): saved to traces/${file}`), `${label} trace saved\n${log}`)
+        let trace = readFileSync(join(diagnostics, 'traces', file))
+        assert.equal(trace.subarray(0, 2).toString('latin1'), 'PK', 'a zip file')
+      }
+      // The context beside the page keeps its trace, then closes, before the runner closes its page and server,
+      // and the examples close last.
+      let order = [
+        'trace (static): saved to traces/',
+        'step: static: context.close() start',
+        'step: static: context.close() done',
+        `(${serveCleanup}): start`,
+        `(${serveCleanup}): done`,
+        'step: close the phases examples start',
+        'step: close the phases examples done',
+      ].map((part) => records.findIndex((record) => record.includes(part)))
+      assert.ok(!order.includes(-1), `${JSON.stringify(order)}\n${log}`)
+      assert.deepEqual(
+        order,
+        order.toSorted((a, b) => a - b),
+        log,
+      )
+      for (let [name, steps] of cleanupsOf(records)) assert.deepEqual(steps, ['start', 'done'], `${name}\n${log}`)
+      assert.equal(records.at(-1), 'teardown done', log)
+    },
+  )
+
   it("name a stuck test's last browser operation while it still waits", runTimeout, async (t) => {
     let stuck = 'action: page.evaluate(fn) start'
     let { log } = await runFixture(t, 'stuck', (log) => log.includes(stuck))
