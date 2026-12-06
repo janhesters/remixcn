@@ -66,7 +66,7 @@ Groups one menu: its `MenubarTrigger` and `MenubarContent`. It renders no elemen
 
 ### `MenubarTrigger`
 
-A native `<button type="button" role="menuitem">` with the menubar's button style. A click opens its menu with focus on the menu; Enter, Space and Arrow Down open it at its first item, and Arrow Up at its last. In a vertical menubar, the arrow toward the menu opens it. It renders Dropdown Menu's trigger attributes.
+A native `<button type="button" role="menuitem">` with the menubar's button style. A mouse press opens its menu with focus on the menu, and the press can go on to an item, as on [Dropdown Menu](dropdown-menu.md#dropdownmenutrigger-and-dropdownmenutrigger)'s trigger; Enter, Space and Arrow Down open it at its first item, and Arrow Up at its last. In a vertical menubar, the arrow toward the menu opens it. It renders Dropdown Menu's trigger attributes.
 
 ### `MenubarContent` and the other parts
 
@@ -83,7 +83,7 @@ A native `<button type="button" role="menuitem">` with the menubar's button styl
 - **Keys.** In the menubar, Arrow Left and Right (Up and Down when vertical), Home and End move between the buttons, mirrored in right-to-left text. Inside a menu, Arrow Left and Right first open or close a submenu, then move to the menu beside it, at its first item, wrapping past disabled menus. Escape closes the menu with focus back on its button. Tab leaves the menubar.
 - **Switching menus.** Moving from File to Edit, by the arrows or the pointer, first asks Edit to open with its usual reason. If Edit declines, by canceling its event, calling `cancel()`, or, for an Edit you control, keeping `open` as `false` in the render that follows, nothing else happens: File keeps its focus, its layer and its open state. A controlled Edit stays closed until that render shows it open. Only then is File asked to close with `'sibling-open'`. If File closes, only Edit is open. If File cancels, or its owner keeps `open` as `true`, File stays the only open menu, with its layer and focus on its button, and Edit stays closed, also when its owner already set its `open` to `true`. Edit then hears `onOpenChange(false)` once with `'sibling-close-refused'`, so its owner can reset its state. A controlled Edit whose owner keeps `true` stays closed until it asks to open again.
 - **Menus that change.** A menu that leaves the page while open is gone with its state, so it comes back closed. An uncontrolled menu that is disabled closes and stays closed once enabled again, as Dropdown Menu's does.
-- **Pointer.** With a menu open, moving onto another button opens its menu at once and closes the first. A click on a button whose menu the pointer opened keeps it open; a second click closes it.
+- **Pointer.** With a menu open, moving onto another button opens its menu at once and closes the first. A press on a button whose menu the pointer opened keeps it open, and can go on to an item; a second press closes it.
 - **Modal.** By default, the page around the menubar is inert and doesn't scroll while a menu is open; the menubar's buttons stay usable, so you can switch menus. A menu the pointer opened leaves the page alone.
 - **Without JavaScript.** Each button opens its menu natively, as Dropdown Menu's does.
 
@@ -111,6 +111,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - The menubar has role `menubar` with `aria-orientation` and one tab stop; its buttons have role `menuitem` with `aria-haspopup="menu"` and name their menus, in the server HTML too.
 - The arrows, Home and End move between the buttons past a disabled one; Arrow Down opens a menu at its first item; Escape returns focus to its button.
 - Arrow Left and Right move between the open menus, wrapping and skipping a disabled menu, after opening or closing a submenu first.
+- A press opens a menu before the release, and letting go over an item after moving there runs it once.
 - The pointer switches menus once one is open, and a click keeps a menu it opened.
 - The page waits behind an open menu while the menubar stays usable; a disabled menubar opens nothing.
 - A refused switch, by the keys and the pointer, keeps one open menu, its layer and focus on its button, also when the other menu's owner took the opening; a retry opens only the other menu.

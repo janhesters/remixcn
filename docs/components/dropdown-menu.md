@@ -1,6 +1,6 @@
 # Dropdown Menu
 
-A button that opens a menu: actions, such as a row's Edit and Delete, options that turn on and off, such as a table's columns, or choices of which one is chosen, such as a theme picker with Light, Dark and System. The menu is a native `popover` element in the top layer. A click, Enter, Space or an arrow key opens it. The arrow keys, Home, End and typed letters move between its items, skipping disabled ones, and Enter, Space or a click activates one. An action, a choice and Escape close it and return focus to the trigger; an option keeps it open. Tab closes it and moves on from the trigger, and a press elsewhere closes it.
+A button that opens a menu: actions, such as a row's Edit and Delete, options that turn on and off, such as a table's columns, or choices of which one is chosen, such as a theme picker with Light, Dark and System. The menu is a native `popover` element in the top layer. A mouse press, a tap, Enter, Space or an arrow key opens it. The arrow keys, Home, End and typed letters move between its items, skipping disabled ones, and Enter, Space or a click activates one. A press can go on to an item: letting go over it activates it, and letting go elsewhere closes the menu. An action, a choice and Escape close it and return focus to the trigger; an option keeps it open. Tab closes it and moves on from the trigger, and a press elsewhere closes it.
 
 The port covers the single-choice picker approved on #83, the actions and options the Table and Data Table examples need (#21), and the parts [Context Menu](context-menu.md) and [Menubar](menubar.md) share with it (#16): the root, a trigger that composes with Button, the popup, actions, links, options, a radio group and its choices, groups with labels, separators, shortcuts and submenus. This file also holds the menu engine those two build on, and each part takes its `data-slot` from the menu it's in, such as `context-menu-item` inside a Context Menu.
 
@@ -63,7 +63,7 @@ Groups the parts and holds whether the menu is open. It renders no element.
 
 `dropdownMenuTrigger()` makes any element the trigger, such as `<button type="button" mix={[buttonVariants(), dropdownMenuTrigger()]}>`. It keeps the element's own `id` and `data-slot`.
 
-A click toggles the menu. Enter and Space open it with focus on the first choice; ArrowDown opens it on the first choice and ArrowUp on the last. The trigger renders `aria-haspopup="menu"`, `aria-controls` with the content's id, `aria-expanded` once the menu runs, and `data-popup-open` while open.
+A mouse press toggles the menu before the button comes up, and the click that ends a quick press keeps it as it is. Held on, the press goes on into the menu: letting go over an item after the pointer moved more than 4 pixels or rested 300 ms activates the item through its own click, once, so its listeners, link and closing run as on a click. Letting go over a disabled item, a submenu's item that opens it, a label or the trigger leaves the menu open, and letting go anywhere else closes it with `'outside-press'`. A canceled pointer, the menu closing and its removal end the press. A tap opens it on its click, and a `pointerdown` listener of yours that calls `preventDefault()` first leaves the trigger to its click. Enter and Space open it with focus on the first choice; ArrowDown opens it on the first choice and ArrowUp on the last. The trigger renders `aria-haspopup="menu"`, `aria-controls` with the content's id, `aria-expanded` once the menu runs, and `data-popup-open` while open.
 
 ### `DropdownMenuContent`
 
@@ -180,7 +180,7 @@ The types `DropdownMenuProps`, `DropdownMenuContentProps`, `DropdownMenuItemProp
 | Root `disabled` | Same | |
 | Root `loopFocus`, `orientation`, `highlightItemOnHover`, `actionsRef`, `onOpenChangeComplete`, `handle`, `triggerId` | Not ported | A vertical menu with one trigger that loops, focused under the pointer; no exit animation to wait for |
 | `DropdownMenuTrigger` on `Menu.Trigger` | `DropdownMenuTrigger` and `dropdownMenuTrigger()` | `dropdownMenuTrigger()` replaces `render` and `nativeButton` |
-| Trigger opens on press and drags to an item | Opens on click | Choosing by releasing the pointer over a choice isn't ported |
+| Trigger opens on press and drags to an item | Same | Select's guard decides a release: the pointer moved more than 4 pixels or rested 300 ms, where Base UI waits 200 ms. A release outside the menu and trigger closes it, as Base UI's `'cancel-open'` does, with `'outside-press'` |
 | Trigger `openOnHover`, `delay`, `closeDelay` | On `DropdownMenuSubTrigger` only | A root menu opens on press; Menubar opens its menus under the pointer once one is open |
 | Trigger `data-popup-open` | Same | `data-pressed` isn't ported |
 | `DropdownMenuContent` on `Portal`, `Positioner` and `Popup` | `DropdownMenuContent`, a native popover | The top layer replaces the portal and its `container` |
@@ -218,6 +218,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Touch opens it, chooses and closes it with a tap elsewhere.
 - Two pickers keep their own choice and ids.
 - An action is a `menuitem`: a click, Enter or Space runs it once, closes the menu and puts focus back on the trigger; a listener that cancels keeps it open. A disabled action is skipped by the arrow keys and the pointer and never runs. When the action removes the trigger, focus stays on the page's controls, not the page itself.
+- A mouse press opens it before the release in Chromium, Firefox and WebKit. Letting go over an action, an option or a link after moving there runs it once, with its own closing; a quick click keeps the menu open; letting go outside closes it without a choice, and over a disabled item runs nothing. A canceled press, one the menu closed under and one let go outside the window run nothing, and the next press opens and chooses as before.
 - An option is a `menuitemcheckbox` with `aria-checked`: a click, Enter or Space turns it on or off and keeps the menu open; a controlled option the owner declines keeps its state; Escape closes the menu with focus on the trigger.
 - Without JavaScript, the trigger opens the menu natively, and neither it nor a choice submits a form.
 - It stays beside its trigger at both edges of a phone screen, and fits 320px with text at 200%.
