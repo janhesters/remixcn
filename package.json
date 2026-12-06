@@ -58,6 +58,7 @@
     "parity:inventory": "node docs/component-parity/inventory.ts",
     "parity:capture": "node docs/component-parity/capture.ts",
     "parity:blocks": "node docs/block-parity/capture.ts",
+    "parity:blocks-sweep": "node docs/block-parity/sweep.ts",
     "check:build": "node scripts/check-build.ts",
     "conformance": "node --import remix/node-tsx scripts/conformance.ts",
     "style-reference": "node --import remix/node-tsx test/fixtures/style-reference/server.tsx",
