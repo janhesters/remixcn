@@ -892,6 +892,18 @@ const shots: Shot[] = [
       for (let step = 0; step < 4; step++) await page.keyboard.press('Tab')
     },
   },
+  ...(
+    [
+      ['desktop', 'light'],
+      ['narrow', 'dark'],
+    ] as const
+  ).map(([size, colorScheme]) => ({
+    name: `introduction-how-it-works-${size}-${colorScheme}`,
+    path: href('docs/'),
+    width: size === 'desktop' ? desktop : narrow,
+    colorScheme,
+    prepare: scrollTo('#how-it-works'),
+  })),
   {
     name: 'introduction-320-text-200-light',
     path: href('docs/'),
@@ -1212,6 +1224,14 @@ const shots: Shot[] = [
   },
   { name: 'cli-desktop-light', path: href('docs/cli/'), width: desktop, colorScheme: 'light' },
   {
+    name: 'cli-shadcn-narrow-dark',
+    path: href('docs/cli/'),
+    width: narrow,
+    colorScheme: 'dark',
+    // The paragraph before the name form's command, so both add commands show with their notes.
+    prepare: scrollTo('#shadcn ~ p:nth-of-type(2)'),
+  },
+  {
     name: 'cli-exit-codes-narrow-dark',
     path: href('docs/cli/'),
     width: narrow,
@@ -1244,6 +1264,13 @@ const shots: Shot[] = [
     prepare: openMenu,
   },
   { name: 'mcp-desktop-dark', path: href('docs/mcp/'), width: desktop, colorScheme: 'dark' },
+  {
+    name: 'mcp-client-configs-desktop-light',
+    path: href('docs/mcp/'),
+    width: desktop,
+    colorScheme: 'light',
+    prepare: scrollTo('#with-shadcn'),
+  },
   {
     name: 'mcp-tools-narrow-light',
     path: href('docs/mcp/'),
