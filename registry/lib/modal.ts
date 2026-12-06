@@ -29,10 +29,46 @@ function overBackdrop(event: WheelEvent) {
 }
 
 /**
+ * Whether a wheel inside a modal <dialog> finds nothing between its target and
+ * the dialog that can still scroll its way, along either axis it moves on, so
+ * it would pass on past the dialog.
+ */
+function strandedInDialog(event: WheelEvent) {
+  let path = event.composedPath()
+  let dialog = path.find(
+    (node): node is HTMLDialogElement => node instanceof HTMLDialogElement && node.matches(':modal'),
+  )
+  if (!dialog) return false
+  if (event.deltaX === 0 && event.deltaY === 0) return false
+  for (let node of path) {
+    if (!(node instanceof Element)) continue
+    if (canScroll(node, event.deltaX, false) || canScroll(node, event.deltaY, true)) return false
+    if (node === dialog) return true
+  }
+  return false
+}
+
+/** Whether an element scrolls along one axis and has any room left in the delta's direction. */
+function canScroll(element: Element, delta: number, vertical: boolean) {
+  if (delta === 0) return false
+  let style = getComputedStyle(element)
+  if (!/auto|scroll/.test(vertical ? style.overflowY : style.overflowX)) return false
+  let range = vertical ? element.scrollHeight - element.clientHeight : element.scrollWidth - element.clientWidth
+  let position = vertical ? element.scrollTop : element.scrollLeft
+  // In right-to-left text, scrollLeft runs from -range to 0.
+  if (!vertical && style.direction === 'rtl') position += range
+  return delta > 0 ? position < range - 0.5 : position > 0.5
+}
+
+/**
  * Stops the document from scrolling until every returned unlock function has
  * run. In a frame, such as a gallery's preview, it also keeps scrolling from
  * passing on to the page around the frame, as it would once the locked
- * document can't take it.
+ * document can't take it: it cancels a wheel over a modal dialog's backdrop,
+ * and, in a frame, a wheel inside a modal dialog that no scrolling part
+ * between its target and the dialog can take the wheel's way. A wheel that
+ * such a part can take, or one with Ctrl held, which zooms, stays the
+ * browser's.
  */
 export function lockScroll(document: Document = globalThis.document): () => void {
   let view = document.defaultView
@@ -57,9 +93,12 @@ export function lockScroll(document: Document = globalThis.document): () => void
     root.style.setProperty('overscroll-behavior-x', 'contain')
     root.style.setProperty('overscroll-behavior-y', 'contain')
 
-    // Firefox passes a wheel over a backdrop on to the page around the frame whatever the root's overscroll-behavior says.
+    // Firefox passes a wheel over a backdrop, or one inside a modal dialog that nothing there can scroll, on to the
+    // page around the frame whatever the root's overscroll-behavior says.
+    let framed = view.parent !== view
     let onWheel = (event: WheelEvent) => {
-      if (event.cancelable && overBackdrop(event)) event.preventDefault()
+      if (!event.cancelable) return
+      if (overBackdrop(event) || (framed && !event.ctrlKey && strandedInDialog(event))) event.preventDefault()
     }
     document.addEventListener('wheel', onWheel, { capture: true, passive: false })
 

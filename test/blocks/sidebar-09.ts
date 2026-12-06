@@ -1,7 +1,38 @@
 // Sidebar 09's parameters and own cases, which test/blocks.test.e2e.ts runs.
+import type { Page } from 'playwright'
 import * as assert from 'remix/assert'
 
 import type { SidebarBlockTests } from '../block-tests.ts'
+
+/**
+ * Serves a gallery page that shows Sidebar 09 in a same-origin frame of the
+ * given height, scrolls the gallery to 60px, and opens the frame's drawer.
+ */
+async function openInGallery(page: Page, height: number) {
+  await page.route('**/gallery', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<!doctype html><title>Gallery</title><body style="margin: 0"><p style="height: 120px">Blocks</p><iframe title="Sidebar 09" src="/sidebar-09" style="display: block; width: 360px; height: ${height}px; border: 0"></iframe><p style="height: 3000px">More blocks</p></body>`,
+    }),
+  )
+  await page.goto('/gallery')
+  let frame = page.frameLocator('iframe')
+  await frame.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+  await page.evaluate(() => window.scrollTo(0, 60))
+  await frame.getByRole('button', { name: 'Toggle Sidebar' }).click()
+  let drawer = frame.getByRole('dialog')
+  await drawer.waitFor()
+  await page.waitForTimeout(300)
+  let box = await page.locator('iframe').boundingBox()
+  assert.ok(box)
+  let wheel = async (x: number, y: number, deltaY: number, steps = 4) => {
+    await page.mouse.move(box.x + x, box.y + y)
+    for (let step = 0; step < steps; step++) await page.mouse.wheel(0, deltaY)
+    await page.waitForTimeout(500)
+  }
+  let galleryY = () => page.evaluate(() => window.scrollY)
+  return { frame, drawer, wheel, galleryY }
+}
 
 export default {
   params: { trigger: true },
@@ -92,6 +123,84 @@ export default {
           'the Tab reached the messages while the sidebar opened',
         )
         assert.deepEqual([...new Set(moved)], [resting], 'the folder icons stay where they rest')
+      },
+    },
+    {
+      title:
+        "keeps a wheel over Sidebar 09's open drawer, which has nothing to scroll, from moving a gallery around its frame",
+      async run(t, { open }) {
+        let page = await open(t, '/sidebar-09', { width: 390 })
+        let { frame, drawer, wheel, galleryY } = await openInGallery(page, 673)
+        assert.ok(
+          await drawer.evaluate((dialog) =>
+            [dialog, ...dialog.querySelectorAll('*')]
+              .filter((node) => /auto|scroll/.test(getComputedStyle(node).overflowY))
+              .every((node) => node.scrollHeight <= node.clientHeight + 1),
+          ),
+          'nothing in the drawer scrolls at 673px',
+        )
+
+        await wheel(150, 300, 200)
+        assert.equal(await galleryY(), 60, 'a wheel down leaves the gallery still')
+        await wheel(150, 300, -200)
+        assert.equal(await galleryY(), 60, 'a wheel up leaves the gallery still')
+        assert.ok(await drawer.isVisible(), 'the drawer stays open')
+
+        await frame.locator('body').press('Escape')
+        await drawer.waitFor({ state: 'hidden' })
+        await page.waitForTimeout(1000)
+        await wheel(150, 300, -200)
+        await page.waitForFunction(() => window.scrollY < 60, undefined, { timeout: 5000 })
+      },
+    },
+    {
+      title:
+        "lets the scrolling list of Sidebar 09's open drawer take a wheel both ways, and the gallery around its frame stays still",
+      async run(t, { open }) {
+        let page = await open(t, '/sidebar-09', { width: 390 })
+        let { drawer, wheel, galleryY } = await openInGallery(page, 240)
+        let contents = drawer.locator('[data-slot="sidebar-content"]')
+        let scrolling = await contents.evaluateAll((nodes) =>
+          nodes.findIndex((node) => node.scrollHeight > node.clientHeight + 1),
+        )
+        let list = contents.nth(scrolling)
+        let scrollTop = () => list.evaluate((node) => node.scrollTop)
+        assert.ok(scrolling >= 0, "the drawer's folder list scrolls at 240px")
+        let listBox = await list.boundingBox()
+        let frameBox = await page.locator('iframe').boundingBox()
+        assert.ok(listBox && frameBox)
+        let x = listBox.x - frameBox.x + 40
+        let y = listBox.y - frameBox.y + Math.min(listBox.height / 2, 60)
+
+        await wheel(x, y, 200, 8)
+        let bottom = await scrollTop()
+        assert.ok(bottom > 0, 'a wheel down scrolls the list')
+        assert.equal(await galleryY(), 60, 'and leaves the gallery still')
+        await wheel(x, y, -200, 8)
+        assert.ok((await scrollTop()) < bottom, 'a wheel up scrolls the list back')
+        assert.equal(await galleryY(), 60, 'and leaves the gallery still')
+        await wheel(x, y, -200)
+        assert.equal(await scrollTop(), 0)
+        assert.equal(await galleryY(), 60, 'a wheel up at its top leaves the gallery still')
+
+        await page.waitForTimeout(1000)
+        await page.mouse.move(frameBox.x + x, frameBox.y + y)
+        await page.mouse.wheel(100, 80)
+        await page.waitForFunction((node) => node!.scrollTop > 0, await list.elementHandle(), { timeout: 5000 })
+        assert.equal(await galleryY(), 60, 'a diagonal wheel scrolls the list down and leaves the gallery still')
+
+        let range = await list.evaluate((node) => {
+          node.scrollTop = node.scrollHeight - node.clientHeight - 1
+          return node.scrollHeight - node.clientHeight
+        })
+        await page.waitForTimeout(1000)
+        await page.mouse.wheel(0, 100)
+        await page.waitForFunction(
+          ([node, end]) => node!.scrollTop >= end - 0.5,
+          [await list.elementHandle(), range] as const,
+          { timeout: 5000 },
+        )
+        assert.equal(await galleryY(), 60, "a wheel down takes the list's last pixel and leaves the gallery still")
       },
     },
   ],
