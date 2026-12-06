@@ -450,6 +450,135 @@ describe('Switch in the browser', () => {
       assert.deepEqual(submitNatively($('#invoice') as HTMLFormElement), [['paid', 'no']])
     })
 
+    it('submits it once to a form inside a shadow root, also after a reset and beside a field of the same name', async (t) => {
+      let host = document.createElement('div')
+      document.body.append(host)
+      t.after(() => host.remove())
+      let container = document.createElement('div')
+      host.attachShadow({ mode: 'open' }).append(container)
+      let { $, act, cleanup } = render(
+        <form>
+          <Switch name="paid" value="yes" uncheckedValue="no" defaultChecked />
+          <input type="hidden" name="paid" value="always" />
+        </form>,
+        { container },
+      )
+      t.after(cleanup)
+      let form = $('form') as HTMLFormElement
+
+      assert.deepEqual(new FormData(form).getAll('paid'), ['yes', 'always'])
+      await act(() => ($('input') as HTMLInputElement).click())
+      assert.deepEqual(new FormData(form).getAll('paid'), ['always', 'no'])
+      assert.deepEqual(submitNatively(form), [
+        ['paid', 'always'],
+        ['paid', 'no'],
+      ])
+
+      form.reset()
+      assert.deepEqual(new FormData(form).getAll('paid'), ['yes', 'always'])
+    })
+
+    it('submits it once to a form outside the document, rendered there or detached later', async (t) => {
+      let detached = document.createElement('div')
+      let early = render(
+        <form>
+          <Switch name="paid" uncheckedValue="no" />
+        </form>,
+        { container: detached },
+      )
+      t.after(early.cleanup)
+      assert.deepEqual([...new FormData(early.$('form') as HTMLFormElement)], [['paid', 'no']])
+
+      let later = render(
+        <form>
+          <Switch name="sent" uncheckedValue="no" />
+          <Switch name="seen" uncheckedValue="no" disabled />
+        </form>,
+      )
+      t.after(later.cleanup)
+      let form = later.$('form') as HTMLFormElement
+      form.remove()
+      assert.deepEqual([...new FormData(form)], [['sent', 'no']])
+    })
+
+    it('follows the form its form attribute names once that form appears, then the forms it moves to, also once they leave the document, once the browser reports the move', async (t) => {
+      let { $, cleanup } = render(
+        <div>
+          <form id="first">
+            <Switch name="paid" uncheckedValue="no" form="later" />
+          </form>
+          <form id="second"></form>
+        </div>,
+      )
+      t.after(cleanup)
+      let first = $('#first') as HTMLFormElement
+      let second = $('#second') as HTMLFormElement
+      let later = document.createElement('form')
+      later.id = 'later'
+      first.after(later)
+      t.after(() => later.remove())
+
+      assert.deepEqual([...new FormData(later)], [['paid', 'no']])
+      assert.deepEqual([...new FormData(first)], [])
+
+      ;($('input') as HTMLInputElement).removeAttribute('form')
+      assert.deepEqual([...new FormData(later)], [])
+      assert.deepEqual([...new FormData(first)], [['paid', 'no']])
+      let root = $('[data-slot="switch-root"]') as HTMLElement
+      second.append(root)
+      assert.deepEqual([...new FormData(second)], [['paid', 'no']])
+      assert.deepEqual([...new FormData(first)], [])
+
+      second.remove()
+      assert.deepEqual([...new FormData(second)], [['paid', 'no']])
+      let third = document.createElement('form')
+      document.body.append(third)
+      t.after(() => third.remove())
+      third.append(root)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      third.remove()
+      assert.deepEqual([...new FormData(third)], [['paid', 'no']])
+
+      let assembled = document.createElement('form')
+      assembled.innerHTML = '<input type="hidden" name="ticket" value="1">'
+      document.body.append(assembled)
+      assembled.append(root)
+      assembled.remove()
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      assert.deepEqual(
+        [...new FormData(assembled)],
+        [
+          ['ticket', '1'],
+          ['paid', 'no'],
+        ],
+      )
+    })
+
+    it("gives the form's input handler and its own change handler one entry as it turns on and off", async (t) => {
+      let form: HTMLFormElement | undefined
+      let reads: FormDataEntryValue[][] = []
+      let read = () => void reads.push(new FormData(form).getAll('paid'))
+      let { $, act, cleanup } = render(
+        <form mix={on('input', read)}>
+          <Switch name="paid" value="yes" uncheckedValue="no" mix={on('change', read)} />
+          <input type="hidden" name="paid" value="always" />
+        </form>,
+      )
+      t.after(cleanup)
+      form = $('form') as HTMLFormElement
+      let input = $('input') as HTMLInputElement
+
+      await act(() => input.click())
+      await act(() => input.click())
+      assert.deepEqual(reads, [
+        ['yes', 'always'],
+        ['yes', 'always'],
+        ['always', 'no'],
+        ['always', 'no'],
+      ])
+      assert.equal(new FormData(form).get('paid'), 'always')
+    })
+
     it('keeps the entries of other controls with the same name', async (t) => {
       let { $, cleanup } = render(
         <form>
