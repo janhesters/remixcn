@@ -50,11 +50,12 @@ const styles = {
 export function NavDocuments(handle: Handle<{ items: DocumentLink[] }>) {
   return () => {
     let sidebar = getSidebarContext(handle)
+    let labelId = `${handle.id}-label`
 
     return (
       <SidebarGroup mix={styles.group}>
-        <SidebarGroupLabel id="nav-documents">Documents</SidebarGroupLabel>
-        <SidebarMenu aria-labelledby="nav-documents">
+        <SidebarGroupLabel id={labelId}>Documents</SidebarGroupLabel>
+        <SidebarMenu aria-labelledby={labelId}>
           {handle.props.items.map((item) => (
             <SidebarMenuItem key={item.name}>
               <SidebarMenuButton href={item.url}>

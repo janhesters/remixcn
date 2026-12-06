@@ -119,6 +119,13 @@ export function readChanges(form: FormData, fields: ReadonlyArray<keyof Omit<Sec
   return changes
 }
 
+/** The changes whose value differs from the row's, so a save leaves the fields it didn't change alone. */
+function changedFields(row: Section, changes: Partial<Omit<Section, 'id'>>): Partial<Omit<Section, 'id'>> {
+  return Object.fromEntries(
+    Object.entries(changes).filter(([field, value]) => row[field as keyof Omit<Section, 'id'>] !== value),
+  )
+}
+
 export function moveRow(rows: readonly Section[], id: number, to: number): Section[] {
   let from = rows.findIndex((row) => row.id === id)
   let target = rows.findIndex((row) => row.id === to)
@@ -1107,7 +1114,8 @@ function TableCellViewer(
                   on('submit', (event) => {
                     event.preventDefault()
                     let fields = ['header', 'type', 'status', 'target', 'limit', 'reviewer'] as const
-                    onSave(item.id, readChanges(new FormData(event.currentTarget), fields))
+                    // Only what changed is saved, so a field's unsaved edit in the table stays as typed.
+                    onSave(item.id, changedFields(item, readChanges(new FormData(event.currentTarget), fields)))
                   }),
                 ]}
               >

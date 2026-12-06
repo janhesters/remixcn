@@ -395,8 +395,8 @@ describe('the Blocks gallery', () => {
     // At the Desktop width, the frame's chart card is wider than 48rem, so it picks its range with buttons.
     let card = frame.locator('[data-slot="chart-area-interactive"]')
     await card.getByRole('group', { name: 'Time range' }).getByRole('button', { name: 'Last 7 days' }).click()
-    await card.locator('[data-slot="chart-table"] tbody tr:nth-child(9)').waitFor({ state: 'detached' })
-    assert.equal(await card.locator('[data-slot="chart-table"] tbody tr').count(), 8)
+    await card.locator('[data-slot="chart-table"] tbody tr:nth-child(8)').waitFor({ state: 'detached' })
+    assert.equal(await card.locator('[data-slot="chart-table"] tbody tr').count(), 7)
 
     let table = frame.getByRole('table', { name: 'Document sections' })
     await table.getByRole('checkbox', { name: 'Select Cover page' }).check()

@@ -20,6 +20,12 @@ function announced(page: Page) {
   return page.locator('[data-slot="tabs-content"] > p[role="status"]')
 }
 
+/** The first and last date the chart's table lists. */
+async function firstAndLastDay(card: Locator) {
+  let days = await card.locator('[data-slot="chart-table"] tbody th').allInnerTexts()
+  return [days[0], days.at(-1)]
+}
+
 async function waitForText(locator: Locator, text: string) {
   await locator
     .page()
@@ -143,9 +149,10 @@ export default {
         await page.waitForFunction(
           () =>
             document.querySelectorAll('[data-slot="chart-area-interactive"] [data-slot="chart-table"] tbody tr')
-              .length === 31,
+              .length === 30,
         )
         assert.equal(await ranges.getByRole('button', { name: 'Last 30 days' }).getAttribute('aria-pressed'), 'true')
+        assert.deepEqual(await firstAndLastDay(card), ['2024-06-01', '2024-06-30'])
         assert.match(await card.locator('[data-slot="card-description"]').innerText(), /Total for the last 30 days/)
         // Pressing the range that shows keeps it.
         await ranges.getByRole('button', { name: 'Last 30 days' }).click()
@@ -157,8 +164,9 @@ export default {
         await page.waitForFunction(
           () =>
             document.querySelectorAll('[data-slot="chart-area-interactive"] [data-slot="chart-table"] tbody tr')
-              .length === 8,
+              .length === 7,
         )
+        assert.deepEqual(await firstAndLastDay(card), ['2024-06-24', '2024-06-30'])
         let select = card.getByRole('combobox', { name: 'Time range' })
         assert.ok(await select.isVisible())
         assert.ok(await ranges.isHidden())
@@ -391,6 +399,93 @@ export default {
     },
     {
       title:
+        "saves only the drawer's changed fields, keeps the row's unsaved table edit, and leaves the pager clickable under its toast",
+      async run(t, { open }) {
+        let { page, sent } = await open(t, path)
+        let limit = table(page).getByLabel('Limit of Cover page')
+        await limit.fill('9')
+        let trigger = table(page).getByRole('button', { name: 'Cover page', exact: true })
+        let drawer = page.getByRole('dialog', { name: 'Cover page', exact: true })
+        await trigger.click()
+        await drawer.waitFor()
+        await drawer.getByLabel('Target').fill('20')
+        await drawer.getByRole('button', { name: 'Submit' }).click()
+        let toast = page.getByRole('region', { name: /Notifications/ }).getByText('Saving Cover page')
+        await toast.waitFor()
+        await drawer.getByRole('button', { name: 'Done' }).click()
+        await drawer.waitFor({ state: 'hidden' })
+
+        // The saved target shows, and the limit typed in the table but never saved stays as typed.
+        assert.equal(await table(page).getByLabel('Target of Cover page').inputValue(), '20')
+        assert.equal(await limit.inputValue(), '9')
+
+        // While the save's toast shows, nothing covers a pager button, and Next and Previous take real clicks.
+        let pages = page.locator('[data-slot="data-table-page"]')
+        let next = page.getByRole('button', { name: 'Go to next page' })
+        await next.scrollIntoViewIfNeeded()
+        assert.ok(
+          await page
+            .getByRole('region', { name: /Notifications/ })
+            .getByRole('dialog')
+            .first()
+            .isVisible(),
+        )
+        for (let name of ['Go to first page', 'Go to previous page', 'Go to next page', 'Go to last page']) {
+          let button = page.getByRole('button', { name })
+          let box = (await button.boundingBox())!
+          let hit = await page.evaluate(
+            ([x, y]) => document.elementFromPoint(x!, y!)?.closest('button')?.textContent?.trim() ?? null,
+            [box.x + box.width / 2, box.y + box.height / 2],
+          )
+          assert.equal(hit, name, `${name} is the element under its center`)
+        }
+        await next.click()
+        await waitForText(pages, 'Page 2 of 7')
+        await page.getByRole('button', { name: 'Go to previous page' }).click()
+        await waitForText(pages, 'Page 1 of 7')
+
+        // The row saved only its target: its drawer opens with the limit it had.
+        await trigger.click()
+        await drawer.waitFor()
+        assert.equal(await drawer.getByLabel('Target').inputValue(), '20')
+        assert.equal(await drawer.getByLabel('Limit').inputValue(), '5')
+        assert.deepEqual(sent, [])
+      },
+    },
+    {
+      title: "draws the account's initials with its avatar's corners when its picture doesn't load",
+      async run(t, { open, visit }) {
+        let { page } = await open(t, path)
+        // The picture is a data URL, which no route can refuse, so the page gets one that fails to load instead.
+        await page.addInitScript(() => {
+          let source = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!
+          Object.defineProperty(HTMLImageElement.prototype, 'src', {
+            get() {
+              return source.get!.call(this)
+            },
+            set(value: string) {
+              source.set!.call(this, value.startsWith('data:image/svg') ? 'data:,broken' : value)
+            },
+          })
+        })
+        await visit(page, path)
+        let fallbacks = page.locator('[data-slot="avatar-fallback"]')
+        await fallbacks.first().waitFor()
+        let corners = await fallbacks.evaluateAll((elements) =>
+          elements.map((element) => [
+            getComputedStyle(element.parentElement!).borderTopLeftRadius,
+            getComputedStyle(element).borderTopLeftRadius,
+          ]),
+        )
+        assert.equal(corners.length, 2)
+        for (let [avatar, fallback] of corners) {
+          assert.notEqual(avatar, '9999px')
+          assert.equal(fallback, avatar)
+        }
+      },
+    },
+    {
+      title:
         "saves a row's target from the table with Enter, assigns a reviewer, and keeps both through paging and in its drawer",
       async run(t, { open, waitForFocus }) {
         let { page, sent } = await open(t, path)
@@ -409,10 +504,9 @@ export default {
 
         // Both edits stay through paging, and the row's drawer opens with them.
         let pages = page.locator('[data-slot="data-table-page"]')
-        // The toasts cover the page buttons' corner, so it pages from the keyboard.
-        await page.getByRole('button', { name: 'Go to next page' }).press('Enter')
+        await page.getByRole('button', { name: 'Go to next page' }).click()
         await waitForText(pages, 'Page 2 of 7')
-        await page.getByRole('button', { name: 'Go to previous page' }).press('Enter')
+        await page.getByRole('button', { name: 'Go to previous page' }).click()
         await waitForText(pages, 'Page 1 of 7')
         assert.equal(await table(page).getByLabel('Target of Cover page').inputValue(), '21')
         assert.equal(await reviewer.innerText(), 'Eddie Lake')

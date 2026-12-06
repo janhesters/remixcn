@@ -40,6 +40,8 @@ const styles = {
     '& > svg:last-child': { marginInlineStart: 'auto', width: '1rem', height: '1rem' },
   }),
   avatar: css({ borderRadius: 'var(--radius-lg)' }),
+  // The initials take the avatar's corners, as Sidebar 09's do.
+  fallback: css({ borderRadius: 'inherit' }),
   // The trigger's photo in grays, as in shadcn.
   gray: css({ filter: 'grayscale(1)' }),
   person: css({
@@ -78,7 +80,7 @@ export function NavUser(handle: Handle<{ user: User }>) {
             <SidebarMenuButton size="lg" mix={[styles.trigger, dropdownMenuTrigger()]}>
               <Avatar mix={[styles.avatar, styles.gray]}>
                 {user.avatar ? <AvatarImage src={user.avatar} alt="" /> : null}
-                <AvatarFallback mix={styles.avatar}>{user.initials}</AvatarFallback>
+                <AvatarFallback mix={styles.fallback}>{user.initials}</AvatarFallback>
               </Avatar>
               <span mix={styles.person}>
                 <span>{user.name}</span>
@@ -96,7 +98,7 @@ export function NavUser(handle: Handle<{ user: User }>) {
                 <DropdownMenuLabel mix={styles.label}>
                   <Avatar mix={styles.avatar}>
                     {user.avatar ? <AvatarImage src={user.avatar} alt="" /> : null}
-                    <AvatarFallback mix={styles.avatar}>{user.initials}</AvatarFallback>
+                    <AvatarFallback mix={styles.fallback}>{user.initials}</AvatarFallback>
                   </Avatar>
                   <span mix={styles.person}>
                     <span>{user.name}</span>
