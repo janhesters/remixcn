@@ -79,7 +79,7 @@ export const Invoices = clientEntry(import.meta.url, function Invoices(handle: H
 | `selectable` | `boolean` | `false` | Adds a column of checkboxes and the page's checkbox |
 | `filterColumn` | `string` | | The column the toolbar's text field filters; without it, there is no filter |
 | `pageSizes` | `readonly number[]` | `[10, 20, 30, 40, 50]` | The choices of rows per page |
-| `pageHref` | `(page) => string` | `?page=<page + 1>` | The URL of a page, from 0, for the links before the script runs |
+| `pageHref` | `(page) => string` | `?page=<page + 1>` | The URL of a page, from 0, for the links before the script runs. The table asks it only for a page that exists, so a disabled Previous or Next never calls it |
 | `locale` | `string` | `'en-US'` | The locale text sorts and matches in |
 | `labels` | `Partial<DataTableLabels>` | English | Every text the table writes, for another language |
 | `columnsMenu` | `boolean` | `false` | Adds the Columns menu, which shows and hides the hideable columns |

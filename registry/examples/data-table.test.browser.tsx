@@ -281,6 +281,50 @@ describe('Data Table in the browser', () => {
     assert.deepEqual(unhandled, [])
   })
 
+  it('pages to both ends with a route builder that knows only the real pages', async (t) => {
+    let asked: number[] = []
+    let pageHref = (index: number) => {
+      asked.push(index)
+      if (index < 0 || index > 2) throw new RangeError(`No page ${index}`)
+      return `/payments/${index}`
+    }
+    let { container, unhandled } = mount(
+      t,
+      <DataTable
+        caption="Payments"
+        rows={many}
+        columns={paymentColumns()}
+        getRowId={(row) => row.id}
+        pageSizes={[5]}
+        defaultState={{ pageSize: 5 }}
+        pageHref={pageHref}
+      />,
+    )
+    await frames()
+    let next = container.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!
+    let previous = container.querySelector<HTMLAnchorElement>('[data-page-link="previous"]')!
+    assert.equal(next.getAttribute('href'), '/payments/1')
+    assert.equal(previous.hasAttribute('href'), false)
+
+    next.click()
+    await frames()
+    assert.equal(previous.getAttribute('href'), '/payments/0')
+    assert.equal(next.getAttribute('href'), '/payments/2')
+    next.click()
+    await frames()
+    assert.equal(text(container, 'data-table-page'), 'Page 3 of 3')
+    assert.equal(previous.getAttribute('href'), '/payments/1')
+    assert.equal(next.hasAttribute('href'), false)
+    previous.click()
+    await frames()
+    previous.click()
+    await frames()
+    assert.equal(text(container, 'data-table-page'), 'Page 1 of 3')
+    assert.equal(previous.hasAttribute('href'), false)
+    assert.ok(asked.every((index) => index >= 0 && index <= 2))
+    assert.deepEqual(unhandled, [])
+  })
+
   it('changes the rows per page and keeps the first row of the page on the page that shows', async (t) => {
     let { container } = mount(t, <Uncontrolled rows={many} defaultState={{ pageSize: 2, page: 4 }} />)
     await frames()
