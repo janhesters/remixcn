@@ -12,7 +12,6 @@ import {
   buttonGroupItem,
   disabledState,
   invalidState,
-  keptRadius,
   mergeStyles,
   mirrorInRtl,
   transition,
@@ -338,13 +337,6 @@ const roundStyles = css({
   '--radius-md': '9999rem',
   '--radius-lg': '9999rem',
 })
-// A popup's content stays in the group after its trigger, and the group's join rule counts it as a neighbor, so the trigger that ends a group takes back its outer corners.
-const groupEndStyles = css({
-  borderStartEndRadius: keptRadius('md', 'var(--radius-lg)'),
-  borderEndEndRadius: keptRadius('md', 'var(--radius-lg)'),
-})
-// An Input fills its row, and a Button Group row wraps: at its own width, it stays on the row beside the group's other parts.
-const inlineInputStyles = css({ width: 'auto' })
 const monoStyles = css({ fontFamily: 'var(--font-mono)' })
 const mutedTextStyles = css({ color: 'var(--muted-foreground)' })
 const tightStartStyles = css({ paddingInlineStart: `${space(2)} !important` })
@@ -434,7 +426,7 @@ function MessageActions(handle: Handle<{ labels: MessageActionLabels }>) {
         <ButtonGroup>
           <Button variant="outline">{t.snooze}</Button>
           <DropdownMenu>
-            <Button variant="outline" size="icon" aria-label={t.more} mix={[groupEndStyles, dropdownMenuTrigger()]}>
+            <Button variant="outline" size="icon" aria-label={t.more} mix={dropdownMenuTrigger()}>
               <EllipsisIcon />
             </Button>
             <DropdownMenuContent align="end" mix={menuStyles}>
@@ -600,7 +592,7 @@ export function ButtonGroupWithInput(handle: Handle<{ action: string }>) {
   return () => (
     <form role="search" action={handle.props.action} method="get" mix={stackStyles}>
       <ButtonGroup>
-        <Input type="search" name="q" aria-label="Search invoices" placeholder="Search..." mix={inlineInputStyles} />
+        <Input type="search" name="q" aria-label="Search invoices" placeholder="Search..." />
         <Button type="submit" variant="outline" aria-label="Search">
           <SearchIcon />
         </Button>
@@ -660,11 +652,7 @@ export const ButtonGroupDropdown = clientEntry(import.meta.url, function ButtonG
     <ButtonGroup>
       <Button variant="outline">Follow</Button>
       <DropdownMenu>
-        <Button
-          variant="outline"
-          aria-label="More options"
-          mix={[tightStartStyles, groupEndStyles, dropdownMenuTrigger()]}
-        >
+        <Button variant="outline" aria-label="More options" mix={[tightStartStyles, dropdownMenuTrigger()]}>
           <ChevronDownIcon />
         </Button>
         <DropdownMenuContent align="end" mix={wideMenuStyles}>
@@ -732,7 +720,7 @@ export const ButtonGroupSelect = clientEntry(import.meta.url, function ButtonGro
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Input aria-label="Amount" placeholder="10.00" pattern="[0-9]*" mix={inlineInputStyles} />
+        <Input aria-label="Amount" placeholder="10.00" pattern="[0-9]*" />
       </ButtonGroup>
       <ButtonGroup>
         <Button aria-label="Send" size="icon" variant="outline" mix={onwardStyles}>
@@ -754,7 +742,7 @@ export const ButtonGroupPopover = clientEntry(import.meta.url, function ButtonGr
           <BotIcon /> Copilot
         </Button>
         <Popover>
-          <Button variant="outline" size="icon" aria-label="Open Popover" mix={[groupEndStyles, popoverTrigger()]}>
+          <Button variant="outline" size="icon" aria-label="Open Popover" mix={popoverTrigger()}>
             <ChevronDownIcon />
           </Button>
           <PopoverContent align="end" mix={popoverStyles}>

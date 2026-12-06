@@ -141,7 +141,7 @@ function Order(handle: Handle<{ text: OrderText; dir?: 'rtl'; lang?: string }>) 
       <Collapsible dir={dir} lang={lang} mix={orderStyles}>
         <div mix={orderHeaderStyles}>
           <h4 mix={orderTitleStyles}>{text.order}</h4>
-          <CollapsibleTrigger mix={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}>
+          <CollapsibleTrigger mix={buttonVariants({ variant: 'ghost', size: 'icon' })}>
             <ChevronsUpDownIcon />
             <span mix={hiddenText}>Toggle details</span>
           </CollapsibleTrigger>

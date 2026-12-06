@@ -92,6 +92,7 @@ const titleRule = css({
   lineHeight: 'inherit',
   fontWeight: 500,
   overflowWrap: 'anywhere',
+  gridColumnStart: '1',
   [besideIcon]: { gridColumnStart: '2' },
   ...links,
 })
@@ -112,6 +113,7 @@ const descriptionRule = css({
   lineHeight: 'var(--text-sm--line-height)',
   textWrap: 'pretty',
   overflowWrap: 'anywhere',
+  gridColumnStart: '1',
   [besideIcon]: { gridColumnStart: '2' },
   // A destructive alert keeps its description red, mixed with the foreground so it stays at 4.5:1 or more.
   ':where([data-slot="alert"][data-variant="destructive"]) > &': {

@@ -201,7 +201,11 @@ const buttonSizes: Record<InputGroupButtonSize, Styles> = {
     '& > svg': { width: '0.875rem', height: '0.875rem' },
   },
   sm: {},
-  'icon-xs': { borderRadius: keptRadius('sm', 'calc(var(--radius) - 3px)'), padding: 0 },
+  'icon-xs': {
+    borderRadius: keptRadius('sm', 'calc(var(--radius) - 3px)'),
+    padding: 0,
+    '& svg': { width: '1rem', height: '1rem' },
+  },
   'icon-sm': { padding: 0 },
 }
 
@@ -243,10 +247,12 @@ function buttonRule(variant: ButtonVariant, size: InputGroupButtonSize) {
  */
 export function InputGroupButton(handle: Handle<InputGroupButtonProps>) {
   return () => {
-    let { size = 'xs', variant = 'ghost', type = 'button', mix, ...props } = handle.props
-    let buttonSize: ButtonSize = size
+    let { size = 'xs', variant = 'ghost', mix, ...props } = handle.props
+    let buttonSize: ButtonSize = size === 'sm' ? 'default' : size === 'icon-sm' ? 'icon' : size
 
-    return <Button {...props} type={type} variant={variant} size={buttonSize} mix={[buttonRule(variant, size), mix]} />
+    return (
+      <Button {...props} variant={variant} size={buttonSize} data-size={size} mix={[buttonRule(variant, size), mix]} />
+    )
   }
 }
 
