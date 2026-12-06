@@ -1,7 +1,6 @@
-import { remixcnCommands } from '../install.ts'
+import { shadcnCommands } from '../install.ts'
 import type { DocsPage } from '../page.ts'
-import { CommandTabs } from '../public/install-tabs.tsx'
-import { A, Callout, Code, List, P, Question, Section, TaskCards } from '../ui.tsx'
+import { A, Callout, Code, List, NeedsRelease, P, Question, Section, Snippet, TaskCards } from '../ui.tsx'
 
 const sections = {
   what: { id: 'what-it-is', title: 'What it is' },
@@ -73,33 +72,33 @@ export const page: DocsPage = {
         </Callout>
         <Question question="How do I get upstream changes once I've changed a component?">
           <P>
-            Run <Code>npx remixcn add button --dry-run</Code> first. It lists each file that would be created, updated
+            Run <Code>{`${shadcnCommands.namespaced} --dry-run`}</Code> first. It lists each file that would be created
             or overwritten, and writes nothing. Compare those files with your own, and merge the changes you want by
             hand, as with any code you own.
           </P>
           <P>
-            A plain <Code>add</Code> never asks file by file. In a terminal, it lists every file that differs and asks
-            once whether to overwrite them all. A yes, like <Code>--overwrite</Code>, replaces your changes in each of
-            them. A no writes nothing. The <A to="docs/cli/#safe-overwrite">CLI guide</A> has the details.
+            After its npm release, a plain <Code>remixcn add</Code> never asks file by file. In a terminal, it lists
+            every file that differs and asks once whether to overwrite them all. A yes, like <Code>--overwrite</Code>,
+            replaces your changes in each of them. A no writes nothing. The{' '}
+            <A to="docs/cli/#safe-overwrite">CLI guide</A> has the details.
           </P>
         </Question>
       </Section>
       <Section {...sections.how}>
         <List ordered>
           <li>
-            <Code>remixcn init</Code> prepares your app: the import aliases, the theme stylesheet and the license texts.
+            Set up your app's root once, as the <A to="docs/installation/#shadcn">installation guide</A> shows: shadcn's{' '}
+            <Code>components.json</Code> with the <Code>@remixcn</Code> registry, the import aliases and{' '}
+            <Code>tsconfig.json</Code>.
           </li>
-          <li>
-            <Code>remixcn add button</Code> copies a component and everything it imports into your app.
-          </li>
-          <li>The files are yours. Change them like any other file of your app.</li>
+          <li>shadcn's CLI copies a component and everything it imports, the theme and license texts too:</li>
         </List>
-        <CommandTabs
-          id="introduction-command-tabs"
-          title="Setup commands"
-          label="the setup commands"
-          commands={remixcnCommands(['init', 'add button'])}
-        />
+        <Snippet title="Terminal" code={shadcnCommands.namespaced} label="the shadcn add command" />
+        <P>The files are yours. Change them like any other file of your app.</P>
+        <NeedsRelease>
+          Then <Code>remixcn init</Code> and <Code>remixcn add</Code> do the same with relative imports, as the{' '}
+          <A to="docs/installation/#cli">RemixCN CLI setup</A> shows.
+        </NeedsRelease>
       </Section>
       <Section {...sections.needs}>
         <List>
@@ -180,9 +179,10 @@ export const page: DocsPage = {
         </Question>
         <Question question={faq.license}>
           <P>
-            The MIT license, as are shadcn/ui, Base UI and Remix, whose code RemixCN adapts. Each installed file keeps
-            its license header, and the license texts install beside the files. The <A to="docs/licenses/">Licenses</A>{' '}
-            page has the full texts.
+            The MIT license, as are shadcn/ui, Base UI and Remix, whose code RemixCN adapts. The license texts install
+            beside the files with every installer. A file you copy by hand, or install with <Code>remixcn add</Code>,
+            keeps its license header; shadcn's CLI leaves the header out. The <A to="docs/licenses/">Licenses</A> page
+            has the full texts.
           </P>
         </Question>
       </Section>

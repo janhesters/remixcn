@@ -34,12 +34,27 @@ export const discoveryCommands = [
   'npx remixcn view button',
 ]
 
-/** The ways to preview or force a change this guide shows. */
-export const overwriteCommands = [
-  'npx remixcn add button --dry-run',
-  'npx remixcn add button --overwrite',
-  'npx remixcn add button --yes --json',
+/** The ways to preview or force a change this guide shows: each command, what it does, and how its copy button names it. */
+const overwriteGuide = [
+  {
+    command: 'npx remixcn add button --dry-run',
+    use: 'See what adding Button would write, and write nothing:',
+    label: 'the preview command',
+  },
+  {
+    command: 'npx remixcn add button --overwrite',
+    use: "Replace the files you changed with the registry's:",
+    label: 'the overwrite command',
+  },
+  {
+    command: 'npx remixcn add button --yes --json',
+    use: 'Never ask, and print the result or the error as JSON, as a script reads it:',
+    label: 'the JSON command',
+  },
 ]
+
+/** The ways to preview or force a change this guide shows. */
+export const overwriteCommands = overwriteGuide.map(({ command }) => command)
 
 /** The commands that install the default preset, as Create's Get Code shows them for any preset. */
 const presetExample = presetCommands('b0')
@@ -247,19 +262,20 @@ export const page: DocsPage = {
           <Code>rewriteRelativeImportExtensions</Code>.
         </P>
         <P>
-          Add an item by its name, or by its URL, which needs no <Code>registries</Code> entry:
+          Add an item by its name. The name needs <Code>@remixcn</Code> under <Code>registries</Code>, the{' '}
+          <A to="docs/installation/#shadcn">registry mapping</A> that tells shadcn's CLI where its items live:
         </P>
-        <Snippet
-          title="Terminal"
-          code={[shadcnCommands.namespaced, shadcnCommands.url].join('\n')}
-          label="the shadcn add commands"
-        />
-        <P>Find items by their names and descriptions, and read one as the registry serves it, before you add it:</P>
-        <Snippet
-          title="Terminal"
-          code={[shadcnDiscoveryCommands.search, shadcnDiscoveryCommands.view].join('\n')}
-          label="the shadcn search and view commands"
-        />
+        <Snippet title="Terminal" code={shadcnCommands.namespaced} label="the shadcn add command by name" />
+        <P>
+          Or add it by its URL, which works without that <Code>registries</Code> entry. It still needs the rest of the
+          same setup, as <A to="docs/installation/#url">Add by URL</A> explains: shadcn's <Code>components.json</Code>,
+          the import aliases and the <Code>tsconfig.json</Code> change.
+        </P>
+        <Snippet title="Terminal" code={shadcnCommands.url} label="the shadcn add command by URL" />
+        <P>Find items by their names and descriptions:</P>
+        <Snippet title="Terminal" code={shadcnDiscoveryCommands.search} label="the shadcn search command" />
+        <P>Read one as the registry serves it, before you add it:</P>
+        <Snippet title="Terminal" code={shadcnDiscoveryCommands.view} label="the shadcn view command" />
         <P>
           Then <A to="docs/installation/#theme">link the theme and render Button</A>. shadcn's CLI keeps the{' '}
           <Code>#remixcn/</Code> imports, which <Code>remixcn add</Code> rewrites to relative paths, and leaves out each
@@ -387,7 +403,12 @@ export const page: DocsPage = {
           These commands run once it's published. shadcn's CLI has <Code>--dry-run</Code> and <Code>--overwrite</Code>{' '}
           too.
         </NeedsRelease>
-        <Snippet title="Terminal" code={overwriteCommands.join('\n')} label="preview and overwrite" />
+        {overwriteGuide.map(({ command, use, label }) => (
+          <>
+            <P>{use}</P>
+            <Snippet title="Terminal" code={command} label={label} />
+          </>
+        ))}
       </Section>
       <Section {...sections.network}>
         <List>

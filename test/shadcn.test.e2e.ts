@@ -311,6 +311,10 @@ router.get('/${name}', (context) => context.render(<${component} />))
 
         assert.equal(result.status, 0, result.output)
         checkInstalled(app, await closure([`${origin}r/button.json`]))
+        // shadcn's components.json names no stylesheet, so the prompt links the default path, where the theme landed.
+        let config = JSON.parse(readFileSync(join(app, 'components.json'), 'utf8'))
+        assert.equal(config.css, undefined)
+        assert.ok(existsSync(join(app, themePath)), themePath)
         typecheck(app)
       },
     )

@@ -750,7 +750,7 @@ describe('Copy Page', () => {
       if (title === 'Button') {
         assert.ok(text.includes('\n```bash\nnpx remixcn add button\n```\n'), 'a command keeps its fence')
         assert.ok(text.includes('\n| Prop | Type | Description |\n| --- | --- | --- |\n'), 'a table keeps its columns')
-        assert.ok(text.includes('[manual installation](https://remixcn.com/docs/installation/#manual)'))
+        assert.ok(text.includes('[Manual](https://remixcn.com/docs/installation/#manual)'))
       } else {
         assert.ok(text.includes('\n```json title="components.json"\n{\n'), 'a file keeps its fence and name')
         assert.ok(text.includes('[CLI page](https://remixcn.com/docs/cli/)'), 'a link resolves on the public site')

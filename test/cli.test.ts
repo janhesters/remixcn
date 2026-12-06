@@ -38,7 +38,7 @@ import { snippets as shimmerGuide } from '../apps/docs/app/content/shimmer.tsx'
 import { snippets as typesetGuide } from '../apps/docs/app/content/typeset.tsx'
 import { repository } from '../apps/docs/app/site.ts'
 import { skill, skillCommands } from '../apps/docs/app/skill.ts'
-import { packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
+import { componentsJson, packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
 import {
   appImports,
@@ -1517,6 +1517,43 @@ describe('the packed remixcn executable', () => {
       } finally {
         await workspace.close()
       }
+    },
+  )
+
+  it(
+    'finds the theme where the prompt for your agent links it, through a RemixCN components.json with its own directories',
+    { timeout: 120_000 },
+    async () => {
+      // A valid RemixCN components.json whose aliases and css name other directories than init's defaults.
+      let css = 'app/styles/public/lib/theme.css'
+      let app = createApp('agent-prompt-custom', {
+        $schema: componentsJson.$schema,
+        version: componentsJson.version,
+        rsc: false,
+        tsx: true,
+        css,
+        aliases: {
+          ui: '~/styles/public/components/ui',
+          lib: '~/styles/public/lib',
+          components: '~/styles/public/components',
+        },
+      })
+      let tsconfig = JSON.parse(readFileSync(join(app, 'tsconfig.json'), 'utf8'))
+      tsconfig.compilerOptions.paths = { '~/*': ['./app/*'] }
+      writeFileSync(join(app, 'tsconfig.json'), JSON.stringify(tsconfig, null, 2))
+
+      for (let command of [agentPromptCommands.init, agentPromptCommands.add]) {
+        let result = await runNode([bin, ...argumentsOf(command, 'npx remixcn'), '--cwd', app], app)
+        assert.equal(result.status, 0, `${command}\n${result.stdout}${result.stderr}`)
+      }
+
+      // The prompt links the path the css field names, which is where the theme landed, not the default.
+      let config = JSON.parse(readFileSync(join(app, 'components.json'), 'utf8'))
+      assert.equal(config.css, css)
+      assert.notEqual(config.css, themePath)
+      assert.ok(existsSync(join(app, css)), css)
+      assert.equal(existsSync(join(app, themePath)), false, 'nothing landed at the default path')
+      typecheck(app)
     },
   )
 

@@ -44,7 +44,7 @@ export const agentPrompt = `Add RemixCN components to this Remix 3 app. RemixCN 
    - One with "version" and "css" fields: the app is set up. Don't run init again.
    - One with "style" and "tailwind" fields: it's set up for shadcn's CLI. Keep it, and add items with shadcn's CLI instead of step 3: \`${agentPromptCommands.shadcn.namespaced}\` when its "registries" map "@remixcn", otherwise \`${agentPromptCommands.shadcn.url}\`.
 3. Add components with \`${installCommand(['<name>'])}\`, such as \`${agentPromptCommands.add}\`. Add --dry-run first to see what it writes. It never replaces a file I changed; ask me before you pass --overwrite.
-4. Link ${themePath} first in <head> and start the browser runtime, as the installation guide shows.
+4. Link the theme stylesheet first in <head>, and start the browser runtime, as the installation guide shows. The stylesheet is the path in the "css" field of the app's RemixCN components.json, the one init writes. When components.json has no "css" field, as shadcn's doesn't, use the default, ${themePath}.
 
 The remixcn package isn't on npm yet. If npx can't find it, run the same command from a clone with Node 24.3 or later: \`${agentPromptCommands.clone}\` outside the app, then \`node /path/to/remixcn/${sourceExecutable}\` with the same arguments and --cwd pointing at the app, such as \`${agentPromptCommands.fromSource}\`. The clone needs no install.
 

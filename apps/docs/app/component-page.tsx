@@ -523,11 +523,14 @@ function Installation(
                   and start the browser runtime, as the guide goes on to show. You own the copied source from then on.
                 </P>
                 <Snippet title="Terminal" code={shadcnAddCommand(installs)} label="the shadcn install command" />
-                <P>
-                  RemixCN's own CLI installs the same items into an app set up with <Code>remixcn init</Code>, and
-                  rewrites their imports to relative paths.
-                </P>
                 <NeedsRelease>Use the shadcn command above or the Manual tab today.</NeedsRelease>
+                <P>
+                  Once it's released, RemixCN's own CLI installs them into an app{' '}
+                  <A to="docs/installation/#cli">
+                    set up with <Code>remixcn init</Code>
+                  </A>{' '}
+                  instead, with relative imports.
+                </P>
                 <CommandTabs
                   id="installation-command-tabs"
                   title="Install command"
@@ -898,10 +901,10 @@ export function componentPage(content: ComponentPageContent): DocsPage {
           {content.usageNotes?.()}
           {aliasImports(content.usage).length > 0 ? (
             <P>
-              The snippet imports through the <Code>#remixcn/</Code> aliases, as the registry source does, and as
-              shadcn's CLI keeps them in an app with the{' '}
-              <A to="docs/installation/#shadcn">installation guide's setup</A>. If you copied the files by hand, import
-              them by relative paths, as the <A to="docs/installation/#manual">manual installation</A> explains.
+              The snippet imports through the <Code>#remixcn/</Code> aliases, which shadcn's CLI keeps with the{' '}
+              <A to="docs/installation/#shadcn">installation guide's setup</A>. After a copy by hand or{' '}
+              <Code>remixcn add</Code>, import by relative paths, as <A to="docs/installation/#manual">Manual</A>{' '}
+              explains.
             </P>
           ) : null}
         </Section>
