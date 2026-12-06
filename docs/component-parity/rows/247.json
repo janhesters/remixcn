@@ -5,86 +5,101 @@
     {
       "name": "checkbox",
       "result": "pending",
-      "summary": "The examples match the reference's lead and seven examples in order, and the box draws no shadow, as Nova's doesn't. Rerun after #260's shared styles, the box's corner, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; native inputs, a hidden icon, title-named choice cards, an error message and named table rows differ for Remix or accessibility.",
+      "summary": "The examples match the reference's lead and seven examples in order, and the box draws no shadow, as Nova's doesn't. Rerun after #260's shared styles, the box's corner, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; native inputs, a hidden icon, title-named choice cards, an error message and named table rows differ for Remix or accessibility. The #410 sweep, on main after #260, still finds: Box corners 8px against 4px; field gap 12px against 8px and group gap 28px against 20px (Vega).",
       "evidence": [
         "checkbox.md",
         "evidence/checkbox/summary.md",
         "evidence/checkbox/capture.json",
         "evidence/checkbox/baseline/summary.md",
         "evidence/checkbox/interactions.json",
-        "https://github.com/janhesters/remixcn/pull/308"
+        "https://github.com/janhesters/remixcn/pull/308",
+        "sweep-410.md#checkbox",
+        "evidence/sweep-410/checkbox/summary.md",
+        "evidence/sweep-410/checkbox/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869"
+        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869",
+        "sweep-410.md#checkbox"
       ]
     },
     {
       "name": "radio-group",
       "result": "pending",
-      "summary": "The examples match the reference's lead and six examples in order, and the radio draws no shadow or transition, as the reference's doesn't. Rerun after #260's shared styles, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; native radios, named groups, title-named choice cards and an error message differ for Remix or accessibility.",
+      "summary": "The examples match the reference's lead and six examples in order, and the radio draws no shadow or transition, as the reference's doesn't. Rerun after #260's shared styles, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; native radios, named groups, title-named choice cards and an error message differ for Remix or accessibility. The #410 sweep, on main after #260, still finds: Indicator 8px against 16px; field gap 12px against 8px (Vega).",
       "evidence": [
         "radio-group.md",
         "evidence/radio-group/summary.md",
         "evidence/radio-group/capture.json",
         "evidence/radio-group/baseline/summary.md",
         "evidence/radio-group/interactions.json",
-        "https://github.com/janhesters/remixcn/pull/308"
+        "https://github.com/janhesters/remixcn/pull/308",
+        "sweep-410.md#radio-group",
+        "evidence/sweep-410/radio-group/summary.md",
+        "evidence/sweep-410/radio-group/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869"
+        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869",
+        "sweep-410.md#radio-group"
       ]
     },
     {
       "name": "switch",
       "result": "pending",
-      "summary": "The examples match the reference's lead and six examples in order, and the track draws no shadow, as Nova's doesn't. Rerun after #260's shared styles, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; the native input, a darker unchecked track for contrast, title-named choice cards and an error alert differ for Remix or accessibility.",
+      "summary": "The examples match the reference's lead and six examples in order, and the track draws no shadow, as Nova's doesn't. Rerun after #260's shared styles, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; the native input, a darker unchecked track for contrast, title-named choice cards and an error alert differ for Remix or accessibility. The #410 sweep, on main after #260, still finds: Field gap 12px against 8px and group gap 28px against 20px (Vega).",
       "evidence": [
         "switch.md",
         "evidence/switch/summary.md",
         "evidence/switch/capture.json",
         "evidence/switch/baseline/summary.md",
         "evidence/switch/interactions.json",
-        "https://github.com/janhesters/remixcn/pull/308"
+        "https://github.com/janhesters/remixcn/pull/308",
+        "sweep-410.md#switch",
+        "evidence/sweep-410/switch/summary.md",
+        "evidence/sweep-410/switch/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869"
+        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869",
+        "sweep-410.md#switch"
       ]
     },
     {
       "name": "label",
       "result": "pending",
-      "summary": "The examples match the reference's lead, Label in Field and RTL in order, and the label's type and gap match. Rerun after #260's shared styles, which matched the inputs' corners, the theme's colors, the inputs' shadow, the checkbox's corner and Field's Vega spacing still differ and wait for the #410 sweep; the RTL example shows Arabic without the docs site's language picker.",
+      "summary": "The examples match the reference's lead, Label in Field and RTL in order, and the label's type and gap match. Rerun after #260's shared styles, which matched the inputs' corners, the theme's colors, the inputs' shadow, the checkbox's corner and Field's Vega spacing still differ and wait for the #410 sweep; the RTL example shows Arabic without the docs site's language picker. The #410 sweep, on main after #260, still finds: The paired checkbox's corners 8px against 4px.",
       "evidence": [
         "label.md",
         "evidence/label/summary.md",
         "evidence/label/capture.json",
         "evidence/label/baseline/summary.md",
         "evidence/label/interactions.json",
-        "https://github.com/janhesters/remixcn/pull/308"
+        "https://github.com/janhesters/remixcn/pull/308",
+        "sweep-410.md#label",
+        "evidence/sweep-410/label/summary.md",
+        "evidence/sweep-410/label/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869"
+        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869",
+        "sweep-410.md#label"
       ]
     },
     {
       "name": "field",
       "result": "pending",
-      "summary": "The examples match the reference's lead and twelve examples in order. Rerun after #260's shared styles, which matched the inputs' and choice cards' corners, Field's Vega gaps, the inputs' shadow, the checkbox's corner and the theme's colors still differ and wait for the #410 sweep; a Native Select, named slider thumbs, legends for Field Group, title-named choice cards, Arabic-only RTL and payment forms that send nothing differ for Remix, accessibility or privacy.",
+      "summary": "The examples match the reference's lead and twelve examples in order. Rerun after #260's shared styles, which matched the inputs' and choice cards' corners, Field's Vega gaps, the inputs' shadow, the checkbox's corner and the theme's colors still differ and wait for the #410 sweep; a Native Select, named slider thumbs, legends for Field Group, title-named choice cards, Arabic-only RTL and payment forms that send nothing differ for Remix, accessibility or privacy. The #410 sweep, on main after #260, still finds: Field gap 12px against 8px, group gap 28px against 20px, set gap 24px against 16px, controls 36px against 32px (Vega).",
       "evidence": [
         "field.md",
         "evidence/field/summary.md",
         "evidence/field/capture.json",
         "evidence/field/baseline/summary.md",
         "evidence/field/interactions.json",
-        "https://github.com/janhesters/remixcn/pull/308"
+        "https://github.com/janhesters/remixcn/pull/308",
+        "sweep-410.md#field",
+        "evidence/sweep-410/field/summary.md",
+        "evidence/sweep-410/field/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869"
+        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869",
+        "sweep-410.md#field"
       ]
     }
   ]

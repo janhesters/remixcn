@@ -5,46 +5,71 @@
     {
       "name": "calendar",
       "result": "pending",
-      "summary": "Every example of shadcn's page but Persian / Hijri has its counterpart, in shadcn's order, and the same clicks and picks give the same days on both sites. The shared font, day radius and grays still differ until #232 lands.",
+      "summary": "Every example of shadcn's page but Persian / Hijri has its counterpart, in shadcn's order, and the same clicks and picks give the same days on both sites. The shared font, day radius and grays still differ until #232 lands. The #410 sweep, on main after #260, still finds: Day corners 8px against 10px; the Persian/Hijri/Jalali example has no counterpart. Recorded in #243.",
       "evidence": [
         "rows/243-calendar-date-picker-direction.md#calendar",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
         "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md",
         "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/interact-after.json",
-        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/states/states.json"
+        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/states/states.json",
+        "sweep-410.md#calendar",
+        "evidence/sweep-410/calendar/summary.md",
+        "evidence/sweep-410/calendar/capture.json"
       ],
-      "findings": ["https://github.com/janhesters/remixcn/issues/232"],
-      "fix": ["https://github.com/janhesters/remixcn/pull/291"]
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/232",
+        "sweep-410.md#calendar"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/291"
+      ]
     },
     {
       "name": "date-picker",
       "result": "pending",
-      "summary": "Each picker has shadcn's width, label and layout, and opens, closes and picks as shadcn's. Natural Language waits for DB-Remo's decision, and the control heights and Popover still differ until #232 lands.",
+      "summary": "Each picker has shadcn's width, label and layout, and opens, closes and picks as shadcn's. Natural Language waits for DB-Remo's decision, and the control heights and Popover still differ until #232 lands. The #410 sweep, on main after #260, still finds: Field gap 12px against 8px and the Input example's group 36px against 32px (Vega); the Input example types YYYY-MM-DD and writes the day below it, as the Dates rule asks, so it's 100px tall against 59px; Natural Language has no counterpart.",
       "evidence": [
         "rows/243-calendar-date-picker-direction.md#date-picker",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
         "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md",
         "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/interact-after.json",
-        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/states/states.json"
+        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/states/states.json",
+        "sweep-410.md#date-picker",
+        "evidence/sweep-410/date-picker/summary.md",
+        "evidence/sweep-410/date-picker/capture.json"
       ],
-      "findings": ["https://github.com/janhesters/remixcn/issues/232", "https://github.com/janhesters/remixcn/pull/291"],
-      "fix": ["https://github.com/janhesters/remixcn/pull/291"]
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/232",
+        "https://github.com/janhesters/remixcn/pull/291",
+        "sweep-410.md#date-picker"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/291"
+      ]
     },
     {
       "name": "direction",
       "result": "pending",
-      "summary": "The page leads with shadcn's Arabic login card, right to left and 384px wide. Its button submits the form, where shadcn's sits outside it, and the type and control heights still differ until #232 lands.",
+      "summary": "The page leads with shadcn's Arabic login card, right to left and 384px wide. Its button submits the form, where shadcn's sits outside it, and the type and control heights still differ until #232 lands. The #410 sweep, on main after #260, still finds: The demo card renders without shadcn's 14px corners and 16px padding at its root. Recorded in #243.",
       "evidence": [
         "rows/243-calendar-date-picker-direction.md#direction",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
         "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md",
-        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/states/states.json"
+        "https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/states/states.json",
+        "sweep-410.md#direction",
+        "evidence/sweep-410/direction/summary.md",
+        "evidence/sweep-410/direction/capture.json"
       ],
-      "findings": ["https://github.com/janhesters/remixcn/issues/232"],
-      "fix": ["https://github.com/janhesters/remixcn/pull/291"]
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/232",
+        "sweep-410.md#direction"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/291"
+      ]
     }
   ]
 }

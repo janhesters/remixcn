@@ -5,63 +5,73 @@
     {
       "name": "dialog",
       "result": "pending",
-      "summary": "Every example of shadcn's page has its counterpart, in shadcn's order with its text, RTL added, and on #232's styles the dialog has shadcn's 384px width, padding, radius and footer band. The forms are 26px taller, from the Field and Input measures R-1228 kept, which the #410 sweep checks.",
+      "summary": "Every example of shadcn's page has its counterpart, in shadcn's order with its text, RTL added, and on #232's styles the dialog has shadcn's 384px width, padding, radius and footer band. The forms are 26px taller, from the Field and Input measures R-1228 kept, which the #410 sweep checks. The #410 sweep found only differences kept on purpose at rest: Only the trigger's 4px block padding differs at rest; #251's record holds the open dialogs.",
       "evidence": [
         "rows/251-dialog-drawer-sheet-sidebar.md#dialog",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
-        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/interact-after.json"
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/interact-after.json",
+        "sweep-410.md#dialog",
+        "evidence/sweep-410/dialog/summary.md",
+        "evidence/sweep-410/dialog/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#dialog"
       ]
     },
     {
       "name": "drawer",
       "result": "pending",
-      "summary": "Every example has its counterpart, in shadcn's order with its text: the delivery time confirmed in a toast at the top center, four nested drawers and 31rem snap points, with the same steps and focus. RemixCN's drawer follows Nova on the edge where shadcn's page renders Rhea's floating one; Field's and Toast's measures wait for the #410 sweep.",
+      "summary": "Every example has its counterpart, in shadcn's order with its text: the delivery time confirmed in a toast at the top center, four nested drawers and 31rem snap points, with the same steps and focus. RemixCN's drawer follows Nova on the edge where shadcn's page renders Rhea's floating one; Field's and Toast's measures wait for the #410 sweep. The #410 sweep, on main after #260, still finds: Trigger corners 10px against 18px and padding 4px 10px against 0 12px at rest; #251's record holds the open drawers.",
       "evidence": [
         "rows/251-dialog-drawer-sheet-sidebar.md#drawer",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/interact-after.json",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-states",
-        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/states/states.json"
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/states/states.json",
+        "sweep-410.md#drawer",
+        "evidence/sweep-410/drawer/summary.md",
+        "evidence/sweep-410/drawer/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#drawer"
       ]
     },
     {
       "name": "sheet",
       "result": "pending",
-      "summary": "Every example has its counterpart, in shadcn's order with its text, RTL added from the left edge, and every sheet opens with shadcn's box on each edge at both sizes, with the same focus. The close button's corner and the field heights keep Sheet's and Input's Vega measures, which the #410 sweep checks.",
+      "summary": "Every example has its counterpart, in shadcn's order with its text, RTL added from the left edge, and every sheet opens with shadcn's box on each edge at both sizes, with the same focus. The close button's corner and the field heights keep Sheet's and Input's Vega measures, which the #410 sweep checks. The #410 sweep found only differences kept on purpose at rest: Trigger only at rest; #251's record holds the open sheets.",
       "evidence": [
         "rows/251-dialog-drawer-sheet-sidebar.md#sheet",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/interact-after.json",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-states",
-        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/states/states.json"
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/states/states.json",
+        "sweep-410.md#sheet",
+        "evidence/sweep-410/sheet/summary.md",
+        "evidence/sweep-410/sheet/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#sheet"
       ]
     },
     {
       "name": "sidebar",
       "result": "pending",
-      "summary": "The page leads with shadcn's demo, the Sidebar 07 layout: it collapses to icons with the team switcher a 32px icon, opens as a sheet on a phone with its team menu, and its menus are shadcn's 224px and 192px. Its rows sit 4px apart, Sidebar's Vega measure, which the #410 sweep checks.",
+      "summary": "The page leads with shadcn's demo, the Sidebar 07 layout: it collapses to icons with the team switcher a 32px icon, opens as a sheet on a phone with its team menu, and its menus are shadcn's 224px and 192px. Its rows sit 4px apart, Sidebar's Vega measure, which the #410 sweep checks. The #410 sweep found only differences kept on purpose at rest: Compared as the Sidebar 07 block, whose RemixCN values didn't change in #410; #251's record holds the demo's other states.",
       "evidence": [
         "rows/251-dialog-drawer-sheet-sidebar.md#sidebar",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/interact-after.json",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-states",
-        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/states/states.json"
+        "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/states/states.json",
+        "sweep-410.md#sidebar"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#sidebar"
       ]
     }
   ]

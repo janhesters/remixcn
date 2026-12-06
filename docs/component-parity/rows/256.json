@@ -5,38 +5,45 @@
     {
       "name": "table",
       "result": "pending",
-      "summary": "The lead, With Footer, Actions and RTL examples have shadcn's rows, totals, row heights and menu, and behave as shadcn's. Tables that may scroll, the Arabic one too, sit in a caption-named region with a tab stop. The shared font, weights, grays and icons still differ until the shared styles land (#232, rechecked in #410).",
+      "summary": "The lead, With Footer, Actions and RTL examples have shadcn's rows, totals, row heights and menu, and behave as shadcn's. Tables that may scroll, the Arabic one too, sit in a caption-named region with a tab stop. The shared font, weights, grays and icons still differ until the shared styles land (#232, rechecked in #410). The #410 sweep fixed a regression here, checked on e96ad073: The Actions trigger was 28px with 8px corners against 32px with 10px since #260. Fixed here. Cell weight 400 against 500 in the footer.",
       "evidence": [
         "rows/256-table-data-table-typography.md#table",
         "https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/pairs-after",
         "https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/measured-after.md#table-demo-lead-light",
         "https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/interact-after.json",
         "https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after.json",
-        "https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after"
+        "https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after",
+        "sweep-410.md#table",
+        "evidence/sweep-410/table/after/summary.md",
+        "evidence/sweep-410/table/after/capture.json"
       ],
       "findings": [
         "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#table"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/280"
+        "https://github.com/janhesters/remixcn/pull/280",
+        "https://github.com/janhesters/remixcn/pull/630"
       ]
     },
     {
       "name": "data-table",
       "result": "pending",
-      "summary": "Both examples have shadcn's plain-text status, sort arrows, menu widths and placement, the 24px row button and, in Arabic, the Columns menu and row actions; filter, sort, select, Columns and row menus behave as shadcn's. Paging by links and the shared control sizes, type and icons still differ (#232, rechecked in #410).",
+      "summary": "Both examples have shadcn's plain-text status, sort arrows, menu widths and placement, the 24px row button and, in Arabic, the Columns menu and row actions; filter, sort, select, Columns and row menus behave as shadcn's. Paging by links and the shared control sizes, type and icons still differ (#232, rechecked in #410). The #410 sweep, on main after #260, still finds: Filter input 36px against 32px (Vega); toolbar gap 12px against normal.",
       "evidence": [
         "rows/256-table-data-table-typography.md#data-table",
         "https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/pairs-after",
         "https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/measured-after.md#data-table-demo-lead-light",
         "https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/interact-after.json",
         "https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after.json",
-        "https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after"
+        "https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after",
+        "sweep-410.md#data-table",
+        "evidence/sweep-410/data-table/summary.md",
+        "evidence/sweep-410/data-table/capture.json"
       ],
       "findings": [
         "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#data-table"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/280"
@@ -45,17 +52,20 @@
     {
       "name": "typography",
       "result": "pending",
-      "summary": "shadcn's Base UI page redirects to Typeset, so the reference is the examples the retired page showed. RemixCN leads with the demo article, has every style in shadcn's text and an Arabic article, and wraps the demo into the same lines at a matched width but the lead. The shared font and weights still differ (#232, rechecked in #410).",
+      "summary": "shadcn's Base UI page redirects to Typeset, so the reference is the examples the retired page showed. RemixCN leads with the demo article, has every style in shadcn's text and an Arabic article, and wraps the demo into the same lines at a matched width but the lead. The shared font and weights still differ (#232, rechecked in #410). The #410 sweep, on main after #260, still finds: Compared with each standalone view, as #256 did, inline code's corners are 6px against shadcn's fixed 4px; sizes, weights and margins match, and heights differ only where shadcn's view wraps less.",
       "evidence": [
         "rows/256-table-data-table-typography.md#typography",
         "https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/pairs-after",
         "https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/measured-after.md#typography-demo-lead-upstream-light",
         "https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/interact-after.json",
-        "https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after"
+        "https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after",
+        "sweep-410.md#typography",
+        "evidence/sweep-410/typography/demo/summary.md",
+        "evidence/sweep-410/typography/demo/capture.json"
       ],
       "findings": [
         "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#typography"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/280"

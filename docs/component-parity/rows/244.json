@@ -5,17 +5,20 @@
     {
       "name": "card",
       "result": "pending",
-      "summary": "PR #306 ports shadcn's six Card examples and matches the Card's Nova spacing, corner, header, footer, shadow and title on the current base. The text colors, fonts and input height still differ in the shared styles that #410 checks; the border and the focusable terms box differ for accessibility, and every footer carries data-border for styles written for a bordered footer, with the same look.",
+      "summary": "PR #306 ports shadcn's six Card examples and matches the Card's Nova spacing, corner, header, footer, shadow and title on the current base. The text colors, fonts and input height still differ in the shared styles that #410 checks; the border and the focusable terms box differ for accessibility, and every footer carries data-border for styles written for a bordered footer, with the same look. The #410 sweep found only differences kept on purpose at rest: A 1px border where shadcn draws a ring; both paint the same line. Content 8px taller from its inputs (Vega).",
       "evidence": [
         "card.md",
         "evidence/card/summary.md",
         "evidence/card/capture.json",
         "evidence/card/baseline/summary.md",
         "evidence/card/interactions.json",
-        "evidence/card/footers.json"
+        "evidence/card/footers.json",
+        "sweep-410.md#card",
+        "evidence/sweep-410/card/summary.md",
+        "evidence/sweep-410/card/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#card"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/306"
@@ -24,15 +27,18 @@
     {
       "name": "empty",
       "result": "pending",
-      "summary": "PR #306 ports shadcn's seven Empty examples, lets them fill their preview, and matches Empty's Nova padding, corner, icon tile, icon, gap and title on the current base. The text colors, inherited type, docs preview size and input height still differ in the shared styles that #410 checks.",
+      "summary": "PR #306 ports shadcn's seven Empty examples, lets them fill their preview, and matches Empty's Nova padding, corner, icon tile, icon, gap and title on the current base. The text colors, inherited type, docs preview size and input height still differ in the shared styles that #410 checks. The #410 sweep, on main after #260, still finds: Header 23px shorter: the description wraps to one line against two. Port difference from #244.",
       "evidence": [
         "empty.md",
         "evidence/empty/summary.md",
         "evidence/empty/capture.json",
-        "evidence/empty/baseline/summary.md"
+        "evidence/empty/baseline/summary.md",
+        "sweep-410.md#empty",
+        "evidence/sweep-410/empty/summary.md",
+        "evidence/sweep-410/empty/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#empty"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/306"
@@ -41,15 +47,18 @@
     {
       "name": "separator",
       "result": "pending",
-      "summary": "PR #306 ports shadcn's five Separator examples; the separator's role, attributes, size and color match on the current base. It's drawn as a border, which forced colors keeps, and the fonts and text colors still differ in the shared styles that #410 checks.",
+      "summary": "PR #306 ports shadcn's five Separator examples; the separator's role, attributes, size and color match on the current base. It's drawn as a border, which forced colors keeps, and the fonts and text colors still differ in the shared styles that #410 checks. The #410 sweep found only differences kept on purpose at rest: A border where shadcn paints a background; both draw the same 1px line.",
       "evidence": [
         "separator.md",
         "evidence/separator/summary.md",
         "evidence/separator/capture.json",
-        "evidence/separator/baseline/summary.md"
+        "evidence/separator/baseline/summary.md",
+        "sweep-410.md#separator",
+        "evidence/sweep-410/separator/summary.md",
+        "evidence/sweep-410/separator/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#separator"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/306"
@@ -58,16 +67,19 @@
     {
       "name": "skeleton",
       "result": "pending",
-      "summary": "PR #306 ports shadcn's seven Skeleton examples at their sizes; the pulse and the shapes' corners match on the current base. RemixCN stops the pulse under reduced motion and hides the shapes from screen readers; the type and text colors still differ in the shared styles that #410 checks.",
+      "summary": "PR #306 ports shadcn's seven Skeleton examples at their sizes; the pulse and the shapes' corners match on the current base. RemixCN stops the pulse under reduced motion and hides the shapes from screen readers; the type and text colors still differ in the shared styles that #410 checks. The #410 sweep found only differences kept on purpose at rest: A transparent border and full corners written as 9999px; both paint the same.",
       "evidence": [
         "skeleton.md",
         "evidence/skeleton/summary.md",
         "evidence/skeleton/capture.json",
         "evidence/skeleton/baseline/summary.md",
-        "evidence/skeleton/interactions.json"
+        "evidence/skeleton/interactions.json",
+        "sweep-410.md#skeleton",
+        "evidence/sweep-410/skeleton/summary.md",
+        "evidence/sweep-410/skeleton/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#skeleton"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/306"
@@ -76,19 +88,23 @@
     {
       "name": "spinner",
       "result": "pending",
-      "summary": "PR #306 ports shadcn's eight Spinner examples; the spinner's role, name, size and turn match on the current base. RemixCN draws its own ring and stops it under reduced motion; the Button and Input Group around it and the theme's type and colors still differ in the shared styles that #410 checks.",
+      "summary": "PR #306 ports shadcn's eight Spinner examples; the spinner's role, name, size and turn match on the current base. RemixCN draws its own ring and stops it under reduced motion; the Button and Input Group around it and the theme's type and colors still differ in the shared styles that #410 checks. The #410 sweep fixed a regression here, checked on e96ad073: In a small Button it was 14px against 16px since #260's smaller icon sizes; Button now keeps a Spinner's own size, as shadcn's does.",
       "evidence": [
         "spinner.md",
         "evidence/spinner/summary.md",
         "evidence/spinner/capture.json",
         "evidence/spinner/baseline/summary.md",
-        "evidence/spinner/interactions.json"
+        "evidence/spinner/interactions.json",
+        "sweep-410.md#spinner",
+        "evidence/sweep-410/spinner/after/summary.md",
+        "evidence/sweep-410/spinner/after/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#spinner"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/306"
+        "https://github.com/janhesters/remixcn/pull/306",
+        "https://github.com/janhesters/remixcn/pull/630"
       ]
     }
   ]

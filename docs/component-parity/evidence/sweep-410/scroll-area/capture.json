@@ -1,0 +1,4240 @@
+{
+ "component": "scroll-area",
+ "inputs": {
+  "capturedAt": "2026-12-06T07:28:21.011Z",
+  "browser": "Chromium 156.0.8078.4, headless, Playwright 1.64.1",
+  "viewports": [
+   {
+    "name": "desktop",
+    "width": 1280,
+    "height": 800
+   },
+   {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   }
+  ],
+  "themes": "prefers-color-scheme light and dark, in a fresh context without cookies or storage",
+  "reducedMotion": "no-preference",
+  "deviceScaleFactor": 1,
+  "triggerTop": 200,
+  "urls": {
+   "shadcn": "https://ui.shadcn.com/docs/components/base/scroll-area",
+   "remixcn": "http://localhost:4851/docs/components/scroll-area/"
+  },
+  "builds": {
+   "shadcn": "dpl_87PzVxBBYyDfz8tGQbUoCNqSr8oS",
+   "remixcn": "unknown"
+  },
+  "remixcnBuild": "e41a89e9",
+  "root": ":scope > [data-docs-canvas] > *, :scope:not([data-docs-preview]) > :not(noscript, script, style, template, link, meta)"
+ },
+ "examples": [
+  {
+   "id": "lead",
+   "title": "Lead preview",
+   "shadcn": {
+    "selector": ".preview"
+   },
+   "remixcn": {
+    "selector": "[data-docs-example=\"ScrollAreaVertical\"] [data-docs-preview]"
+   },
+   "viewports": {
+    "desktop": {
+     "shadcn": {
+      "structure": [
+       "div role=presentation data-slot=scroll-area",
+       "  div role=presentation tabindex=0 data-slot=scroll-area-viewport",
+       "    div",
+       "      h4",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "  div data-orientation=vertical data-slot=scroll-area-scrollbar",
+       "    div data-orientation=vertical data-slot=scroll-area-thumb"
+      ],
+      "accessibility": "- heading \"Tags\" [level=4]\n- text: v1.2.0-beta.50\n- separator\n- text: v1.2.0-beta.49\n- separator\n- text: v1.2.0-beta.48\n- separator\n- text: v1.2.0-beta.47\n- separator\n- text: v1.2.0-beta.46\n- separator\n- text: v1.2.0-beta.45\n- separator\n- text: v1.2.0-beta.44\n- separator\n- text: v1.2.0-beta.43\n- separator\n- text: v1.2.0-beta.42\n- separator\n- text: v1.2.0-beta.41\n- separator\n- text: v1.2.0-beta.40\n- separator\n- text: v1.2.0-beta.39\n- separator\n- text: v1.2.0-beta.38\n- separator\n- text: v1.2.0-beta.37\n- separator\n- text: v1.2.0-beta.36\n- separator\n- text: v1.2.0-beta.35\n- separator\n- text: v1.2.0-beta.34\n- separator\n- text: v1.2.0-beta.33\n- separator\n- text: v1.2.0-beta.32\n- separator\n- text: v1.2.0-beta.31\n- separator\n- text: v1.2.0-beta.30\n- separator\n- text: v1.2.0-beta.29\n- separator\n- text: v1.2.0-beta.28\n- separator\n- text: v1.2.0-beta.27\n- separator\n- text: v1.2.0-beta.26\n- separator\n- text: v1.2.0-beta.25\n- separator\n- text: v1.2.0-beta.24\n- separator\n- text: v1.2.0-beta.23\n- separator\n- text: v1.2.0-beta.22\n- separator\n- text: v1.2.0-beta.21\n- separator\n- text: v1.2.0-beta.20\n- separator\n- text: v1.2.0-beta.19\n- separator\n- text: v1.2.0-beta.18\n- separator\n- text: v1.2.0-beta.17\n- separator\n- text: v1.2.0-beta.16\n- separator\n- text: v1.2.0-beta.15\n- separator\n- text: v1.2.0-beta.14\n- separator\n- text: v1.2.0-beta.13\n- separator\n- text: v1.2.0-beta.12\n- separator\n- text: v1.2.0-beta.11\n- separator\n- text: v1.2.0-beta.10\n- separator\n- text: v1.2.0-beta.9\n- separator\n- text: v1.2.0-beta.8\n- separator\n- text: v1.2.0-beta.7\n- separator\n- text: v1.2.0-beta.6\n- separator\n- text: v1.2.0-beta.5\n- separator\n- text: v1.2.0-beta.4\n- separator\n- text: v1.2.0-beta.3\n- separator\n- text: v1.2.0-beta.2\n- separator\n- text: v1.2.0-beta.1\n- separator",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"Tagsv1.2.0-beta.50v1.2.0-beta.49v1.2.0-b\""
+      ],
+      "darkMatches": true
+     },
+     "remixcn": {
+      "structure": [
+       "div data-slot=scroll-area",
+       "  div data-slot=scroll-area-viewport tabindex=0 role=region aria-label=Tags",
+       "    div data-slot=scroll-area-content",
+       "      div",
+       "        h4",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "  div data-slot=scroll-area-scrollbar data-orientation=vertical aria-hidden=true",
+       "    div data-slot=scroll-area-thumb data-orientation=vertical",
+       "  div data-slot=scroll-area-corner aria-hidden=true"
+      ],
+      "accessibility": "- region \"Tags\":\n  - heading \"Tags\" [level=4]\n  - text: v1.2.0-beta.50\n  - separator\n  - text: v1.2.0-beta.49\n  - separator\n  - text: v1.2.0-beta.48\n  - separator\n  - text: v1.2.0-beta.47\n  - separator\n  - text: v1.2.0-beta.46\n  - separator\n  - text: v1.2.0-beta.45\n  - separator\n  - text: v1.2.0-beta.44\n  - separator\n  - text: v1.2.0-beta.43\n  - separator\n  - text: v1.2.0-beta.42\n  - separator\n  - text: v1.2.0-beta.41\n  - separator\n  - text: v1.2.0-beta.40\n  - separator\n  - text: v1.2.0-beta.39\n  - separator\n  - text: v1.2.0-beta.38\n  - separator\n  - text: v1.2.0-beta.37\n  - separator\n  - text: v1.2.0-beta.36\n  - separator\n  - text: v1.2.0-beta.35\n  - separator\n  - text: v1.2.0-beta.34\n  - separator\n  - text: v1.2.0-beta.33\n  - separator\n  - text: v1.2.0-beta.32\n  - separator\n  - text: v1.2.0-beta.31\n  - separator\n  - text: v1.2.0-beta.30\n  - separator\n  - text: v1.2.0-beta.29\n  - separator\n  - text: v1.2.0-beta.28\n  - separator\n  - text: v1.2.0-beta.27\n  - separator\n  - text: v1.2.0-beta.26\n  - separator\n  - text: v1.2.0-beta.25\n  - separator\n  - text: v1.2.0-beta.24\n  - separator\n  - text: v1.2.0-beta.23\n  - separator\n  - text: v1.2.0-beta.22\n  - separator\n  - text: v1.2.0-beta.21\n  - separator\n  - text: v1.2.0-beta.20\n  - separator\n  - text: v1.2.0-beta.19\n  - separator\n  - text: v1.2.0-beta.18\n  - separator\n  - text: v1.2.0-beta.17\n  - separator\n  - text: v1.2.0-beta.16\n  - separator\n  - text: v1.2.0-beta.15\n  - separator\n  - text: v1.2.0-beta.14\n  - separator\n  - text: v1.2.0-beta.13\n  - separator\n  - text: v1.2.0-beta.12\n  - separator\n  - text: v1.2.0-beta.11\n  - separator\n  - text: v1.2.0-beta.10\n  - separator\n  - text: v1.2.0-beta.9\n  - separator\n  - text: v1.2.0-beta.8\n  - separator\n  - text: v1.2.0-beta.7\n  - separator\n  - text: v1.2.0-beta.6\n  - separator\n  - text: v1.2.0-beta.5\n  - separator\n  - text: v1.2.0-beta.4\n  - separator\n  - text: v1.2.0-beta.3\n  - separator\n  - text: v1.2.0-beta.2\n  - separator\n  - text: v1.2.0-beta.1\n  - separator",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"Tags\""
+      ],
+      "darkMatches": true
+     }
+    },
+    "mobile": {
+     "shadcn": {
+      "structure": [
+       "div role=presentation data-slot=scroll-area",
+       "  div role=presentation tabindex=0 data-slot=scroll-area-viewport",
+       "    div",
+       "      h4",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "  div data-orientation=vertical data-slot=scroll-area-scrollbar",
+       "    div data-orientation=vertical data-slot=scroll-area-thumb"
+      ],
+      "accessibility": "- heading \"Tags\" [level=4]\n- text: v1.2.0-beta.50\n- separator\n- text: v1.2.0-beta.49\n- separator\n- text: v1.2.0-beta.48\n- separator\n- text: v1.2.0-beta.47\n- separator\n- text: v1.2.0-beta.46\n- separator\n- text: v1.2.0-beta.45\n- separator\n- text: v1.2.0-beta.44\n- separator\n- text: v1.2.0-beta.43\n- separator\n- text: v1.2.0-beta.42\n- separator\n- text: v1.2.0-beta.41\n- separator\n- text: v1.2.0-beta.40\n- separator\n- text: v1.2.0-beta.39\n- separator\n- text: v1.2.0-beta.38\n- separator\n- text: v1.2.0-beta.37\n- separator\n- text: v1.2.0-beta.36\n- separator\n- text: v1.2.0-beta.35\n- separator\n- text: v1.2.0-beta.34\n- separator\n- text: v1.2.0-beta.33\n- separator\n- text: v1.2.0-beta.32\n- separator\n- text: v1.2.0-beta.31\n- separator\n- text: v1.2.0-beta.30\n- separator\n- text: v1.2.0-beta.29\n- separator\n- text: v1.2.0-beta.28\n- separator\n- text: v1.2.0-beta.27\n- separator\n- text: v1.2.0-beta.26\n- separator\n- text: v1.2.0-beta.25\n- separator\n- text: v1.2.0-beta.24\n- separator\n- text: v1.2.0-beta.23\n- separator\n- text: v1.2.0-beta.22\n- separator\n- text: v1.2.0-beta.21\n- separator\n- text: v1.2.0-beta.20\n- separator\n- text: v1.2.0-beta.19\n- separator\n- text: v1.2.0-beta.18\n- separator\n- text: v1.2.0-beta.17\n- separator\n- text: v1.2.0-beta.16\n- separator\n- text: v1.2.0-beta.15\n- separator\n- text: v1.2.0-beta.14\n- separator\n- text: v1.2.0-beta.13\n- separator\n- text: v1.2.0-beta.12\n- separator\n- text: v1.2.0-beta.11\n- separator\n- text: v1.2.0-beta.10\n- separator\n- text: v1.2.0-beta.9\n- separator\n- text: v1.2.0-beta.8\n- separator\n- text: v1.2.0-beta.7\n- separator\n- text: v1.2.0-beta.6\n- separator\n- text: v1.2.0-beta.5\n- separator\n- text: v1.2.0-beta.4\n- separator\n- text: v1.2.0-beta.3\n- separator\n- text: v1.2.0-beta.2\n- separator\n- text: v1.2.0-beta.1\n- separator",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"Tagsv1.2.0-beta.50v1.2.0-beta.49v1.2.0-b\""
+      ],
+      "darkMatches": true
+     },
+     "remixcn": {
+      "structure": [
+       "div data-slot=scroll-area",
+       "  div data-slot=scroll-area-viewport tabindex=0 role=region aria-label=Tags",
+       "    div data-slot=scroll-area-content",
+       "      div",
+       "        h4",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "        div",
+       "        hr",
+       "  div data-slot=scroll-area-scrollbar data-orientation=vertical aria-hidden=true",
+       "    div data-slot=scroll-area-thumb data-orientation=vertical",
+       "  div data-slot=scroll-area-corner aria-hidden=true"
+      ],
+      "accessibility": "- region \"Tags\":\n  - heading \"Tags\" [level=4]\n  - text: v1.2.0-beta.50\n  - separator\n  - text: v1.2.0-beta.49\n  - separator\n  - text: v1.2.0-beta.48\n  - separator\n  - text: v1.2.0-beta.47\n  - separator\n  - text: v1.2.0-beta.46\n  - separator\n  - text: v1.2.0-beta.45\n  - separator\n  - text: v1.2.0-beta.44\n  - separator\n  - text: v1.2.0-beta.43\n  - separator\n  - text: v1.2.0-beta.42\n  - separator\n  - text: v1.2.0-beta.41\n  - separator\n  - text: v1.2.0-beta.40\n  - separator\n  - text: v1.2.0-beta.39\n  - separator\n  - text: v1.2.0-beta.38\n  - separator\n  - text: v1.2.0-beta.37\n  - separator\n  - text: v1.2.0-beta.36\n  - separator\n  - text: v1.2.0-beta.35\n  - separator\n  - text: v1.2.0-beta.34\n  - separator\n  - text: v1.2.0-beta.33\n  - separator\n  - text: v1.2.0-beta.32\n  - separator\n  - text: v1.2.0-beta.31\n  - separator\n  - text: v1.2.0-beta.30\n  - separator\n  - text: v1.2.0-beta.29\n  - separator\n  - text: v1.2.0-beta.28\n  - separator\n  - text: v1.2.0-beta.27\n  - separator\n  - text: v1.2.0-beta.26\n  - separator\n  - text: v1.2.0-beta.25\n  - separator\n  - text: v1.2.0-beta.24\n  - separator\n  - text: v1.2.0-beta.23\n  - separator\n  - text: v1.2.0-beta.22\n  - separator\n  - text: v1.2.0-beta.21\n  - separator\n  - text: v1.2.0-beta.20\n  - separator\n  - text: v1.2.0-beta.19\n  - separator\n  - text: v1.2.0-beta.18\n  - separator\n  - text: v1.2.0-beta.17\n  - separator\n  - text: v1.2.0-beta.16\n  - separator\n  - text: v1.2.0-beta.15\n  - separator\n  - text: v1.2.0-beta.14\n  - separator\n  - text: v1.2.0-beta.13\n  - separator\n  - text: v1.2.0-beta.12\n  - separator\n  - text: v1.2.0-beta.11\n  - separator\n  - text: v1.2.0-beta.10\n  - separator\n  - text: v1.2.0-beta.9\n  - separator\n  - text: v1.2.0-beta.8\n  - separator\n  - text: v1.2.0-beta.7\n  - separator\n  - text: v1.2.0-beta.6\n  - separator\n  - text: v1.2.0-beta.5\n  - separator\n  - text: v1.2.0-beta.4\n  - separator\n  - text: v1.2.0-beta.3\n  - separator\n  - text: v1.2.0-beta.2\n  - separator\n  - text: v1.2.0-beta.1\n  - separator",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"Tags\""
+      ],
+      "darkMatches": true
+     }
+    }
+   },
+   "combos": {
+    "desktop-light": {
+     "pairs": {
+      "rest": "pairs/lead-desktop-light-rest.webp"
+     },
+     "theme": {
+      "shadcn": "light",
+      "remixcn": "light"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": {
+        "width": "158px",
+        "height": "1px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(229, 229, 229)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       }
+      },
+      "remixcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "root",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "viewport",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      },
+      {
+       "part": "separator",
+       "property": "*",
+       "shadcn": "present",
+       "remixcn": "missing"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "desktop-dark": {
+     "pairs": {
+      "rest": "pairs/lead-desktop-dark-rest.webp"
+     },
+     "theme": {
+      "shadcn": "dark",
+      "remixcn": "dark"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": {
+        "width": "158px",
+        "height": "1px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(245, 255, 255, 0.1)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       }
+      },
+      "remixcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "separator",
+       "property": "*",
+       "shadcn": "present",
+       "remixcn": "missing"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "mobile-light": {
+     "pairs": {
+      "rest": "pairs/lead-mobile-light-rest.webp"
+     },
+     "theme": {
+      "shadcn": "light",
+      "remixcn": "light"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": {
+        "width": "158px",
+        "height": "1px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(229, 229, 229)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       }
+      },
+      "remixcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "root",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "viewport",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      },
+      {
+       "part": "separator",
+       "property": "*",
+       "shadcn": "present",
+       "remixcn": "missing"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "mobile-dark": {
+     "pairs": {
+      "rest": "pairs/lead-mobile-dark-rest.webp"
+     },
+     "theme": {
+      "shadcn": "dark",
+      "remixcn": "dark"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": {
+        "width": "158px",
+        "height": "1px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(245, 255, 255, 0.1)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       }
+      },
+      "remixcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "separator",
+       "property": "*",
+       "shadcn": "present",
+       "remixcn": "missing"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "horizontal",
+   "title": "Horizontal",
+   "shadcn": {
+    "selector": ".preview",
+    "heading": "horizontal"
+   },
+   "remixcn": {
+    "selector": "[data-docs-example=\"ScrollAreaHorizontal\"] [data-docs-preview]"
+   },
+   "viewports": {
+    "desktop": {
+     "shadcn": {
+      "structure": [
+       "div role=presentation data-slot=scroll-area",
+       "  div role=presentation tabindex=0 data-slot=scroll-area-viewport",
+       "    div",
+       "      figure",
+       "        div",
+       "          img",
+       "        figcaption",
+       "          span",
+       "      figure",
+       "        div",
+       "          img",
+       "        figcaption",
+       "          span",
+       "      figure",
+       "        div",
+       "          img",
+       "        figcaption",
+       "          span",
+       "    div data-orientation=horizontal data-slot=scroll-area-scrollbar",
+       "      div data-orientation=horizontal data-slot=scroll-area-thumb"
+      ],
+      "accessibility": "- figure \"Photo by Ornella Binni\":\n  - img \"Photo by Ornella Binni\"\n  - text: Photo by Ornella Binni\n- figure \"Photo by Tom Byrom\":\n  - img \"Photo by Tom Byrom\"\n  - text: Photo by Tom Byrom\n- figure \"Photo by Vladimir Malyavko\":\n  - img \"Photo by Vladimir Malyavko\"\n  - text: Photo by Vladimir Malyavko",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"Photo by Ornella BinniPhoto by Tom Byrom\""
+      ],
+      "darkMatches": true
+     },
+     "remixcn": {
+      "structure": [
+       "div data-slot=scroll-area",
+       "  div data-slot=scroll-area-viewport tabindex=0 role=region aria-label=Photos",
+       "    div data-slot=scroll-area-content",
+       "      div",
+       "        figure",
+       "          div role=img aria-label=Photo by Mira Okafor",
+       "          figcaption",
+       "            b",
+       "        figure",
+       "          div role=img aria-label=Photo by Jonas Lindqvist",
+       "          figcaption",
+       "            b",
+       "        figure",
+       "          div role=img aria-label=Photo by Amara Reyes",
+       "          figcaption",
+       "            b",
+       "  div data-slot=scroll-area-scrollbar data-orientation=vertical aria-hidden=true",
+       "    div data-slot=scroll-area-thumb data-orientation=vertical",
+       "  div data-slot=scroll-area-scrollbar data-orientation=horizontal aria-hidden=true",
+       "    div data-slot=scroll-area-thumb data-orientation=horizontal",
+       "  div data-slot=scroll-area-corner aria-hidden=true"
+      ],
+      "accessibility": "- region \"Photos\":\n  - figure \"Photo by Mira Okafor\":\n    - img \"Photo by Mira Okafor\"\n    - text: Photo by Mira Okafor\n  - figure \"Photo by Jonas Lindqvist\":\n    - img \"Photo by Jonas Lindqvist\"\n    - text: Photo by Jonas Lindqvist\n  - figure \"Photo by Amara Reyes\":\n    - img \"Photo by Amara Reyes\"\n    - text: Photo by Amara Reyes",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"Photos\""
+      ],
+      "darkMatches": true
+     }
+    },
+    "mobile": {
+     "shadcn": {
+      "structure": [
+       "div role=presentation data-slot=scroll-area",
+       "  div role=presentation tabindex=0 data-slot=scroll-area-viewport",
+       "    div",
+       "      figure",
+       "        div",
+       "          img",
+       "        figcaption",
+       "          span",
+       "      figure",
+       "        div",
+       "          img",
+       "        figcaption",
+       "          span",
+       "      figure",
+       "        div",
+       "          img",
+       "        figcaption",
+       "          span",
+       "    div data-orientation=horizontal data-slot=scroll-area-scrollbar",
+       "      div data-orientation=horizontal data-slot=scroll-area-thumb"
+      ],
+      "accessibility": "- figure \"Photo by Ornella Binni\":\n  - img \"Photo by Ornella Binni\"\n  - text: Photo by Ornella Binni\n- figure \"Photo by Tom Byrom\":\n  - img \"Photo by Tom Byrom\"\n  - text: Photo by Tom Byrom\n- figure \"Photo by Vladimir Malyavko\":\n  - img \"Photo by Vladimir Malyavko\"\n  - text: Photo by Vladimir Malyavko",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"Photo by Ornella BinniPhoto by Tom Byrom\""
+      ],
+      "darkMatches": true
+     },
+     "remixcn": {
+      "structure": [
+       "div data-slot=scroll-area",
+       "  div data-slot=scroll-area-viewport tabindex=0 role=region aria-label=Photos",
+       "    div data-slot=scroll-area-content",
+       "      div",
+       "        figure",
+       "          div role=img aria-label=Photo by Mira Okafor",
+       "          figcaption",
+       "            b",
+       "        figure",
+       "          div role=img aria-label=Photo by Jonas Lindqvist",
+       "          figcaption",
+       "            b",
+       "        figure",
+       "          div role=img aria-label=Photo by Amara Reyes",
+       "          figcaption",
+       "            b",
+       "  div data-slot=scroll-area-scrollbar data-orientation=vertical aria-hidden=true",
+       "    div data-slot=scroll-area-thumb data-orientation=vertical",
+       "  div data-slot=scroll-area-scrollbar data-orientation=horizontal aria-hidden=true",
+       "    div data-slot=scroll-area-thumb data-orientation=horizontal",
+       "  div data-slot=scroll-area-corner aria-hidden=true"
+      ],
+      "accessibility": "- region \"Photos\":\n  - figure \"Photo by Mira Okafor\":\n    - img \"Photo by Mira Okafor\"\n    - text: Photo by Mira Okafor\n  - figure \"Photo by Jonas Lindqvist\":\n    - img \"Photo by Jonas Lindqvist\"\n    - text: Photo by Jonas Lindqvist\n  - figure \"Photo by Amara Reyes\":\n    - img \"Photo by Amara Reyes\"\n    - text: Photo by Amara Reyes",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"Photos\""
+      ],
+      "darkMatches": true
+     }
+    }
+   },
+   "combos": {
+    "desktop-light": {
+     "pairs": {
+      "rest": "pairs/horizontal-desktop-light-rest.webp"
+     },
+     "theme": {
+      "shadcn": "light",
+      "remixcn": "light"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "384px",
+        "height": "458px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "382px",
+        "height": "456px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      },
+      "remixcn": {
+       "root": {
+        "width": "384px",
+        "height": "458px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "382px",
+        "height": "456px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "root",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "viewport",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "desktop-dark": {
+     "pairs": {
+      "rest": "pairs/horizontal-desktop-dark-rest.webp"
+     },
+     "theme": {
+      "shadcn": "dark",
+      "remixcn": "dark"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "384px",
+        "height": "458px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "382px",
+        "height": "456px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      },
+      "remixcn": {
+       "root": {
+        "width": "384px",
+        "height": "458px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "382px",
+        "height": "456px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "mobile-light": {
+     "pairs": {
+      "rest": "pairs/horizontal-mobile-light-rest.webp"
+     },
+     "theme": {
+      "shadcn": "light",
+      "remixcn": "light"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "384px",
+        "height": "458px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "382px",
+        "height": "456px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "left",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      },
+      "remixcn": {
+       "root": {
+        "width": "308px",
+        "height": "458px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "306px",
+        "height": "456px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "width",
+       "shadcn": "384px",
+       "remixcn": "308px"
+      },
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "root",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      },
+      {
+       "part": "viewport",
+       "property": "width",
+       "shadcn": "382px",
+       "remixcn": "306px"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "viewport",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "mobile-dark": {
+     "pairs": {
+      "rest": "pairs/horizontal-mobile-dark-rest.webp"
+     },
+     "theme": {
+      "shadcn": "dark",
+      "remixcn": "dark"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "384px",
+        "height": "458px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "382px",
+        "height": "456px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Geist, \"Geist Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      },
+      "remixcn": {
+       "root": {
+        "width": "308px",
+        "height": "458px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "306px",
+        "height": "456px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "width",
+       "shadcn": "384px",
+       "remixcn": "308px"
+      },
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "viewport",
+       "property": "width",
+       "shadcn": "382px",
+       "remixcn": "306px"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "Geist, \"Geist Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "rtl",
+   "title": "RTL",
+   "shadcn": {
+    "selector": ".preview",
+    "heading": "rtl"
+   },
+   "remixcn": {
+    "selector": "[data-docs-example=\"ScrollAreaRightToLeft\"] [data-docs-preview]"
+   },
+   "viewports": {
+    "desktop": {
+     "shadcn": {
+      "structure": [
+       "div role=presentation data-slot=scroll-area dir=rtl",
+       "  div role=presentation tabindex=0 data-slot=scroll-area-viewport",
+       "    div",
+       "      h4",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "  div data-orientation=vertical data-slot=scroll-area-scrollbar",
+       "    div data-orientation=vertical data-slot=scroll-area-thumb"
+      ],
+      "accessibility": "- heading \"العلامات\" [level=4]\n- text: v1.2.0-beta.50\n- separator\n- text: v1.2.0-beta.49\n- separator\n- text: v1.2.0-beta.48\n- separator\n- text: v1.2.0-beta.47\n- separator\n- text: v1.2.0-beta.46\n- separator\n- text: v1.2.0-beta.45\n- separator\n- text: v1.2.0-beta.44\n- separator\n- text: v1.2.0-beta.43\n- separator\n- text: v1.2.0-beta.42\n- separator\n- text: v1.2.0-beta.41\n- separator\n- text: v1.2.0-beta.40\n- separator\n- text: v1.2.0-beta.39\n- separator\n- text: v1.2.0-beta.38\n- separator\n- text: v1.2.0-beta.37\n- separator\n- text: v1.2.0-beta.36\n- separator\n- text: v1.2.0-beta.35\n- separator\n- text: v1.2.0-beta.34\n- separator\n- text: v1.2.0-beta.33\n- separator\n- text: v1.2.0-beta.32\n- separator\n- text: v1.2.0-beta.31\n- separator\n- text: v1.2.0-beta.30\n- separator\n- text: v1.2.0-beta.29\n- separator\n- text: v1.2.0-beta.28\n- separator\n- text: v1.2.0-beta.27\n- separator\n- text: v1.2.0-beta.26\n- separator\n- text: v1.2.0-beta.25\n- separator\n- text: v1.2.0-beta.24\n- separator\n- text: v1.2.0-beta.23\n- separator\n- text: v1.2.0-beta.22\n- separator\n- text: v1.2.0-beta.21\n- separator\n- text: v1.2.0-beta.20\n- separator\n- text: v1.2.0-beta.19\n- separator\n- text: v1.2.0-beta.18\n- separator\n- text: v1.2.0-beta.17\n- separator\n- text: v1.2.0-beta.16\n- separator\n- text: v1.2.0-beta.15\n- separator\n- text: v1.2.0-beta.14\n- separator\n- text: v1.2.0-beta.13\n- separator\n- text: v1.2.0-beta.12\n- separator\n- text: v1.2.0-beta.11\n- separator\n- text: v1.2.0-beta.10\n- separator\n- text: v1.2.0-beta.9\n- separator\n- text: v1.2.0-beta.8\n- separator\n- text: v1.2.0-beta.7\n- separator\n- text: v1.2.0-beta.6\n- separator\n- text: v1.2.0-beta.5\n- separator\n- text: v1.2.0-beta.4\n- separator\n- text: v1.2.0-beta.3\n- separator\n- text: v1.2.0-beta.2\n- separator\n- text: v1.2.0-beta.1\n- separator",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"العلاماتv1.2.0-beta.50v1.2.0-beta.49v1.2\""
+      ],
+      "darkMatches": true
+     },
+     "remixcn": {
+      "structure": [
+       "div dir=rtl",
+       "  div data-slot=scroll-area",
+       "    div data-slot=scroll-area-viewport tabindex=0 role=region aria-label=العلامات",
+       "      div data-slot=scroll-area-content",
+       "        div",
+       "          h4",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "    div data-slot=scroll-area-scrollbar data-orientation=vertical aria-hidden=true",
+       "      div data-slot=scroll-area-thumb data-orientation=vertical",
+       "    div data-slot=scroll-area-corner aria-hidden=true"
+      ],
+      "accessibility": "- region \"العلامات\":\n  - heading \"العلامات\" [level=4]\n  - text: v1.2.0-beta.50\n  - separator\n  - text: v1.2.0-beta.49\n  - separator\n  - text: v1.2.0-beta.48\n  - separator\n  - text: v1.2.0-beta.47\n  - separator\n  - text: v1.2.0-beta.46\n  - separator\n  - text: v1.2.0-beta.45\n  - separator\n  - text: v1.2.0-beta.44\n  - separator\n  - text: v1.2.0-beta.43\n  - separator\n  - text: v1.2.0-beta.42\n  - separator\n  - text: v1.2.0-beta.41\n  - separator\n  - text: v1.2.0-beta.40\n  - separator\n  - text: v1.2.0-beta.39\n  - separator\n  - text: v1.2.0-beta.38\n  - separator\n  - text: v1.2.0-beta.37\n  - separator\n  - text: v1.2.0-beta.36\n  - separator\n  - text: v1.2.0-beta.35\n  - separator\n  - text: v1.2.0-beta.34\n  - separator\n  - text: v1.2.0-beta.33\n  - separator\n  - text: v1.2.0-beta.32\n  - separator\n  - text: v1.2.0-beta.31\n  - separator\n  - text: v1.2.0-beta.30\n  - separator\n  - text: v1.2.0-beta.29\n  - separator\n  - text: v1.2.0-beta.28\n  - separator\n  - text: v1.2.0-beta.27\n  - separator\n  - text: v1.2.0-beta.26\n  - separator\n  - text: v1.2.0-beta.25\n  - separator\n  - text: v1.2.0-beta.24\n  - separator\n  - text: v1.2.0-beta.23\n  - separator\n  - text: v1.2.0-beta.22\n  - separator\n  - text: v1.2.0-beta.21\n  - separator\n  - text: v1.2.0-beta.20\n  - separator\n  - text: v1.2.0-beta.19\n  - separator\n  - text: v1.2.0-beta.18\n  - separator\n  - text: v1.2.0-beta.17\n  - separator\n  - text: v1.2.0-beta.16\n  - separator\n  - text: v1.2.0-beta.15\n  - separator\n  - text: v1.2.0-beta.14\n  - separator\n  - text: v1.2.0-beta.13\n  - separator\n  - text: v1.2.0-beta.12\n  - separator\n  - text: v1.2.0-beta.11\n  - separator\n  - text: v1.2.0-beta.10\n  - separator\n  - text: v1.2.0-beta.9\n  - separator\n  - text: v1.2.0-beta.8\n  - separator\n  - text: v1.2.0-beta.7\n  - separator\n  - text: v1.2.0-beta.6\n  - separator\n  - text: v1.2.0-beta.5\n  - separator\n  - text: v1.2.0-beta.4\n  - separator\n  - text: v1.2.0-beta.3\n  - separator\n  - text: v1.2.0-beta.2\n  - separator\n  - text: v1.2.0-beta.1\n  - separator",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"العلامات\""
+      ],
+      "darkMatches": true
+     }
+    },
+    "mobile": {
+     "shadcn": {
+      "structure": [
+       "div role=presentation data-slot=scroll-area dir=rtl",
+       "  div role=presentation tabindex=0 data-slot=scroll-area-viewport",
+       "    div",
+       "      h4",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "      div",
+       "      div data-orientation=horizontal role=separator aria-orientation=horizontal data-slot=separator",
+       "  div data-orientation=vertical data-slot=scroll-area-scrollbar",
+       "    div data-orientation=vertical data-slot=scroll-area-thumb"
+      ],
+      "accessibility": "- heading \"العلامات\" [level=4]\n- text: v1.2.0-beta.50\n- separator\n- text: v1.2.0-beta.49\n- separator\n- text: v1.2.0-beta.48\n- separator\n- text: v1.2.0-beta.47\n- separator\n- text: v1.2.0-beta.46\n- separator\n- text: v1.2.0-beta.45\n- separator\n- text: v1.2.0-beta.44\n- separator\n- text: v1.2.0-beta.43\n- separator\n- text: v1.2.0-beta.42\n- separator\n- text: v1.2.0-beta.41\n- separator\n- text: v1.2.0-beta.40\n- separator\n- text: v1.2.0-beta.39\n- separator\n- text: v1.2.0-beta.38\n- separator\n- text: v1.2.0-beta.37\n- separator\n- text: v1.2.0-beta.36\n- separator\n- text: v1.2.0-beta.35\n- separator\n- text: v1.2.0-beta.34\n- separator\n- text: v1.2.0-beta.33\n- separator\n- text: v1.2.0-beta.32\n- separator\n- text: v1.2.0-beta.31\n- separator\n- text: v1.2.0-beta.30\n- separator\n- text: v1.2.0-beta.29\n- separator\n- text: v1.2.0-beta.28\n- separator\n- text: v1.2.0-beta.27\n- separator\n- text: v1.2.0-beta.26\n- separator\n- text: v1.2.0-beta.25\n- separator\n- text: v1.2.0-beta.24\n- separator\n- text: v1.2.0-beta.23\n- separator\n- text: v1.2.0-beta.22\n- separator\n- text: v1.2.0-beta.21\n- separator\n- text: v1.2.0-beta.20\n- separator\n- text: v1.2.0-beta.19\n- separator\n- text: v1.2.0-beta.18\n- separator\n- text: v1.2.0-beta.17\n- separator\n- text: v1.2.0-beta.16\n- separator\n- text: v1.2.0-beta.15\n- separator\n- text: v1.2.0-beta.14\n- separator\n- text: v1.2.0-beta.13\n- separator\n- text: v1.2.0-beta.12\n- separator\n- text: v1.2.0-beta.11\n- separator\n- text: v1.2.0-beta.10\n- separator\n- text: v1.2.0-beta.9\n- separator\n- text: v1.2.0-beta.8\n- separator\n- text: v1.2.0-beta.7\n- separator\n- text: v1.2.0-beta.6\n- separator\n- text: v1.2.0-beta.5\n- separator\n- text: v1.2.0-beta.4\n- separator\n- text: v1.2.0-beta.3\n- separator\n- text: v1.2.0-beta.2\n- separator\n- text: v1.2.0-beta.1\n- separator",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"العلاماتv1.2.0-beta.50v1.2.0-beta.49v1.2\""
+      ],
+      "darkMatches": true
+     },
+     "remixcn": {
+      "structure": [
+       "div dir=rtl",
+       "  div data-slot=scroll-area",
+       "    div data-slot=scroll-area-viewport tabindex=0 role=region aria-label=العلامات",
+       "      div data-slot=scroll-area-content",
+       "        div",
+       "          h4",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "          div",
+       "          hr",
+       "    div data-slot=scroll-area-scrollbar data-orientation=vertical aria-hidden=true",
+       "      div data-slot=scroll-area-thumb data-orientation=vertical",
+       "    div data-slot=scroll-area-corner aria-hidden=true"
+      ],
+      "accessibility": "- region \"العلامات\":\n  - heading \"العلامات\" [level=4]\n  - text: v1.2.0-beta.50\n  - separator\n  - text: v1.2.0-beta.49\n  - separator\n  - text: v1.2.0-beta.48\n  - separator\n  - text: v1.2.0-beta.47\n  - separator\n  - text: v1.2.0-beta.46\n  - separator\n  - text: v1.2.0-beta.45\n  - separator\n  - text: v1.2.0-beta.44\n  - separator\n  - text: v1.2.0-beta.43\n  - separator\n  - text: v1.2.0-beta.42\n  - separator\n  - text: v1.2.0-beta.41\n  - separator\n  - text: v1.2.0-beta.40\n  - separator\n  - text: v1.2.0-beta.39\n  - separator\n  - text: v1.2.0-beta.38\n  - separator\n  - text: v1.2.0-beta.37\n  - separator\n  - text: v1.2.0-beta.36\n  - separator\n  - text: v1.2.0-beta.35\n  - separator\n  - text: v1.2.0-beta.34\n  - separator\n  - text: v1.2.0-beta.33\n  - separator\n  - text: v1.2.0-beta.32\n  - separator\n  - text: v1.2.0-beta.31\n  - separator\n  - text: v1.2.0-beta.30\n  - separator\n  - text: v1.2.0-beta.29\n  - separator\n  - text: v1.2.0-beta.28\n  - separator\n  - text: v1.2.0-beta.27\n  - separator\n  - text: v1.2.0-beta.26\n  - separator\n  - text: v1.2.0-beta.25\n  - separator\n  - text: v1.2.0-beta.24\n  - separator\n  - text: v1.2.0-beta.23\n  - separator\n  - text: v1.2.0-beta.22\n  - separator\n  - text: v1.2.0-beta.21\n  - separator\n  - text: v1.2.0-beta.20\n  - separator\n  - text: v1.2.0-beta.19\n  - separator\n  - text: v1.2.0-beta.18\n  - separator\n  - text: v1.2.0-beta.17\n  - separator\n  - text: v1.2.0-beta.16\n  - separator\n  - text: v1.2.0-beta.15\n  - separator\n  - text: v1.2.0-beta.14\n  - separator\n  - text: v1.2.0-beta.13\n  - separator\n  - text: v1.2.0-beta.12\n  - separator\n  - text: v1.2.0-beta.11\n  - separator\n  - text: v1.2.0-beta.10\n  - separator\n  - text: v1.2.0-beta.9\n  - separator\n  - text: v1.2.0-beta.8\n  - separator\n  - text: v1.2.0-beta.7\n  - separator\n  - text: v1.2.0-beta.6\n  - separator\n  - text: v1.2.0-beta.5\n  - separator\n  - text: v1.2.0-beta.4\n  - separator\n  - text: v1.2.0-beta.3\n  - separator\n  - text: v1.2.0-beta.2\n  - separator\n  - text: v1.2.0-beta.1\n  - separator",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"العلامات\""
+      ],
+      "darkMatches": true
+     }
+    }
+   },
+   "combos": {
+    "desktop-light": {
+     "pairs": {
+      "rest": "pairs/rtl-desktop-light-rest.webp"
+     },
+     "theme": {
+      "shadcn": "light",
+      "remixcn": "light"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "right",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "right",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": {
+        "width": "158px",
+        "height": "1px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "right",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(229, 229, 229)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       }
+      },
+      "remixcn": {
+       "root": {
+        "width": "590px",
+        "height": "288px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "width",
+       "shadcn": "192px",
+       "remixcn": "590px"
+      },
+      {
+       "part": "root",
+       "property": "border-radius",
+       "shadcn": "8px",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "root",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      },
+      {
+       "part": "root",
+       "property": "border-top",
+       "shadcn": "1px solid rgb(229, 229, 229)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-right",
+       "shadcn": "1px solid rgb(229, 229, 229)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-bottom",
+       "shadcn": "1px solid rgb(229, 229, 229)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-left",
+       "shadcn": "1px solid rgb(229, 229, 229)",
+       "remixcn": "none"
+      },
+      {
+       "part": "area",
+       "property": "*",
+       "shadcn": "missing",
+       "remixcn": "present"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "viewport",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      },
+      {
+       "part": "separator",
+       "property": "*",
+       "shadcn": "present",
+       "remixcn": "missing"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "desktop-dark": {
+     "pairs": {
+      "rest": "pairs/rtl-desktop-dark-rest.webp"
+     },
+     "theme": {
+      "shadcn": "dark",
+      "remixcn": "dark"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": {
+        "width": "158px",
+        "height": "1px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "26.25px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(245, 255, 255, 0.1)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       }
+      },
+      "remixcn": {
+       "root": {
+        "width": "590px",
+        "height": "288px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "width",
+       "shadcn": "192px",
+       "remixcn": "590px"
+      },
+      {
+       "part": "root",
+       "property": "border-radius",
+       "shadcn": "8px",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "root",
+       "property": "border-top",
+       "shadcn": "1px solid rgba(245, 255, 255, 0.1)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-right",
+       "shadcn": "1px solid rgba(245, 255, 255, 0.1)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-bottom",
+       "shadcn": "1px solid rgba(245, 255, 255, 0.1)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-left",
+       "shadcn": "1px solid rgba(245, 255, 255, 0.1)",
+       "remixcn": "none"
+      },
+      {
+       "part": "area",
+       "property": "*",
+       "shadcn": "missing",
+       "remixcn": "present"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "15px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "26.25px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "separator",
+       "property": "*",
+       "shadcn": "present",
+       "remixcn": "missing"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "mobile-light": {
+     "pairs": {
+      "rest": "pairs/rtl-mobile-light-rest.webp"
+     },
+     "theme": {
+      "shadcn": "light",
+      "remixcn": "light"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "right",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "right",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": {
+        "width": "158px",
+        "height": "1px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "right",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(229, 229, 229)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       }
+      },
+      "remixcn": {
+       "root": {
+        "width": "308px",
+        "height": "288px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "width",
+       "shadcn": "192px",
+       "remixcn": "308px"
+      },
+      {
+       "part": "root",
+       "property": "border-radius",
+       "shadcn": "8px",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "root",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      },
+      {
+       "part": "root",
+       "property": "border-top",
+       "shadcn": "1px solid rgb(229, 229, 229)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-right",
+       "shadcn": "1px solid rgb(229, 229, 229)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-bottom",
+       "shadcn": "1px solid rgb(229, 229, 229)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-left",
+       "shadcn": "1px solid rgb(229, 229, 229)",
+       "remixcn": "none"
+      },
+      {
+       "part": "area",
+       "property": "*",
+       "shadcn": "missing",
+       "remixcn": "present"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "viewport",
+       "property": "color",
+       "shadcn": "rgb(0, 0, 0)",
+       "remixcn": "rgb(10, 10, 10)"
+      },
+      {
+       "part": "separator",
+       "property": "*",
+       "shadcn": "present",
+       "remixcn": "missing"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "mobile-dark": {
+     "pairs": {
+      "rest": "pairs/rtl-mobile-dark-rest.webp"
+     },
+     "theme": {
+      "shadcn": "dark",
+      "remixcn": "dark"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "shadcn": {
+       "root": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": {
+        "width": "158px",
+        "height": "1px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+        "font-size": "18.9px",
+        "font-weight": "400",
+        "line-height": "33.075px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(245, 255, 255, 0.1)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       }
+      },
+      "remixcn": {
+       "root": {
+        "width": "308px",
+        "height": "288px",
+        "border-radius": "none",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": {
+        "width": "192px",
+        "height": "288px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "viewport": {
+        "width": "190px",
+        "height": "286px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "right",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": [
+      {
+       "part": "root",
+       "property": "width",
+       "shadcn": "192px",
+       "remixcn": "308px"
+      },
+      {
+       "part": "root",
+       "property": "border-radius",
+       "shadcn": "8px",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "font-family",
+       "shadcn": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "root",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "root",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "root",
+       "property": "border-top",
+       "shadcn": "1px solid rgba(245, 255, 255, 0.1)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-right",
+       "shadcn": "1px solid rgba(245, 255, 255, 0.1)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-bottom",
+       "shadcn": "1px solid rgba(245, 255, 255, 0.1)",
+       "remixcn": "none"
+      },
+      {
+       "part": "root",
+       "property": "border-left",
+       "shadcn": "1px solid rgba(245, 255, 255, 0.1)",
+       "remixcn": "none"
+      },
+      {
+       "part": "area",
+       "property": "*",
+       "shadcn": "missing",
+       "remixcn": "present"
+      },
+      {
+       "part": "viewport",
+       "property": "font-family",
+       "shadcn": "\"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\"",
+       "remixcn": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+       "part": "viewport",
+       "property": "font-size",
+       "shadcn": "18.9px",
+       "remixcn": "16px"
+      },
+      {
+       "part": "viewport",
+       "property": "line-height",
+       "shadcn": "33.075px",
+       "remixcn": "24px"
+      },
+      {
+       "part": "separator",
+       "property": "*",
+       "shadcn": "present",
+       "remixcn": "missing"
+      }
+     ],
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "both",
+   "title": "Both axes",
+   "remixcn": {
+    "selector": "[data-docs-example=\"ScrollAreaBothAxes\"] [data-docs-preview]"
+   },
+   "viewports": {
+    "desktop": {
+     "shadcn": {
+      "found": false,
+      "reason": "no counterpart"
+     },
+     "remixcn": {
+      "structure": [
+       "div data-slot=scroll-area",
+       "  div data-slot=scroll-area-viewport tabindex=0 role=region aria-label=Invoices",
+       "    div data-slot=scroll-area-content",
+       "      table",
+       "        thead",
+       "          tr",
+       "            th",
+       "            th",
+       "            th",
+       "            th",
+       "            th",
+       "            th",
+       "        tbody",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "  div data-slot=scroll-area-scrollbar data-orientation=vertical aria-hidden=true",
+       "    div data-slot=scroll-area-thumb data-orientation=vertical",
+       "  div data-slot=scroll-area-scrollbar data-orientation=horizontal aria-hidden=true",
+       "    div data-slot=scroll-area-thumb data-orientation=horizontal",
+       "  div data-slot=scroll-area-corner aria-hidden=true"
+      ],
+      "accessibility": "- region \"Invoices\":\n  - table:\n    - rowgroup:\n      - row \"Invoice Customer Issued Status Amount Reference\":\n        - columnheader \"Invoice\"\n        - columnheader \"Customer\"\n        - columnheader \"Issued\"\n        - columnheader \"Status\"\n        - columnheader \"Amount\"\n        - columnheader \"Reference\"\n    - rowgroup:\n      - row \"INV-2026-001 Northwind Studio 2026-01-01 Paid 1237.50 CHF Project retainer, Northwind Studio\":\n        - cell \"INV-2026-001\":\n          - link \"INV-2026-001\":\n            - /url: \"#INV-2026-001\"\n        - cell \"Northwind Studio\"\n        - cell \"2026-01-01\"\n        - cell \"Paid\"\n        - cell \"1237.50 CHF\"\n        - cell \"Project retainer, Northwind Studio\"\n      - row \"INV-2026-002 Lumen Labs 2026-02-02 Open 1650.00 CHF Project retainer, Lumen Labs\":\n        - cell \"INV-2026-002\":\n          - link \"INV-2026-002\":\n            - /url: \"#INV-2026-002\"\n        - cell \"Lumen Labs\"\n        - cell \"2026-02-02\"\n        - cell \"Open\"\n        - cell \"1650.00 CHF\"\n        - cell \"Project retainer, Lumen Labs\"\n      - row \"INV-2026-003 Harbor & Pine 2026-03-03 Overdue 2062.50 CHF Project retainer, Harbor & Pine\":\n        - cell \"INV-2026-003\":\n          - link \"INV-2026-003\":\n            - /url: \"#INV-2026-003\"\n        - cell \"Harbor & Pine\"\n        - cell \"2026-03-03\"\n        - cell \"Overdue\"\n        - cell \"2062.50 CHF\"\n        - cell \"Project retainer, Harbor & Pine\"\n      - row \"INV-2026-004 Atlas Freight 2026-04-04 Paid 2475.00 CHF Project retainer, Atlas Freight\":\n        - cell \"INV-2026-004\":\n          - link \"INV-2026-004\":\n            - /url: \"#INV-2026-004\"\n        - cell \"Atlas Freight\"\n        - cell \"2026-04-04\"\n        - cell \"Paid\"\n        - cell \"2475.00 CHF\"\n        - cell \"Project retainer, Atlas Freight\"\n      - row \"INV-2026-005 Quill Analytics 2026-05-05 Open 2887.50 CHF Project retainer, Quill Analytics\":\n        - cell \"INV-2026-005\":\n          - link \"INV-2026-005\":\n            - /url: \"#INV-2026-005\"\n        - cell \"Quill Analytics\"\n        - cell \"2026-05-05\"\n        - cell \"Open\"\n        - cell \"2887.50 CHF\"\n        - cell \"Project retainer, Quill Analytics\"\n      - row \"INV-2026-006 Northwind Studio 2026-06-06 Overdue 3300.00 CHF Project retainer, Northwind Studio\":\n        - cell \"INV-2026-006\":\n          - link \"INV-2026-006\":\n            - /url: \"#INV-2026-006\"\n        - cell \"Northwind Studio\"\n        - cell \"2026-06-06\"\n        - cell \"Overdue\"\n        - cell \"3300.00 CHF\"\n        - cell \"Project retainer, Northwind Studio\"\n      - row \"INV-2026-007 Lumen Labs 2026-07-07 Paid 3712.50 CHF Project retainer, Lumen Labs\":\n        - cell \"INV-2026-007\":\n          - link \"INV-2026-007\":\n            - /url: \"#INV-2026-007\"\n        - cell \"Lumen Labs\"\n        - cell \"2026-07-07\"\n        - cell \"Paid\"\n        - cell \"3712.50 CHF\"\n        - cell \"Project retainer, Lumen Labs\"\n      - row \"INV-2026-008 Harbor & Pine 2026-08-08 Open 4125.00 CHF Project retainer, Harbor & Pine\":\n        - cell \"INV-2026-008\":\n          - link \"INV-2026-008\":\n            - /url: \"#INV-2026-008\"\n        - cell \"Harbor & Pine\"\n        - cell \"2026-08-08\"\n        - cell \"Open\"\n        - cell \"4125.00 CHF\"\n        - cell \"Project retainer, Harbor & Pine\"\n      - row \"INV-2026-009 Atlas Freight 2026-09-09 Overdue 4537.50 CHF Project retainer, Atlas Freight\":\n        - cell \"INV-2026-009\":\n          - link \"INV-2026-009\":\n            - /url: \"#INV-2026-009\"\n        - cell \"Atlas Freight\"\n        - cell \"2026-09-09\"\n        - cell \"Overdue\"\n        - cell \"4537.50 CHF\"\n        - cell \"Project retainer, Atlas Freight\"\n      - row \"INV-2026-010 Quill Analytics 2026-01-10 Paid 4950.00 CHF Project retainer, Quill Analytics\":\n        - cell \"INV-2026-010\":\n          - link \"INV-2026-010\":\n            - /url: \"#INV-2026-010\"\n        - cell \"Quill Analytics\"\n        - cell \"2026-01-10\"\n        - cell \"Paid\"\n        - cell \"4950.00 CHF\"\n        - cell \"Project retainer, Quill Analytics\"\n      - row \"INV-2026-011 Northwind Studio 2026-02-11 Open 5362.50 CHF Project retainer, Northwind Studio\":\n        - cell \"INV-2026-011\":\n          - link \"INV-2026-011\":\n            - /url: \"#INV-2026-011\"\n        - cell \"Northwind Studio\"\n        - cell \"2026-02-11\"\n        - cell \"Open\"\n        - cell \"5362.50 CHF\"\n        - cell \"Project retainer, Northwind Studio\"\n      - row \"INV-2026-012 Lumen Labs 2026-03-12 Overdue 5775.00 CHF Project retainer, Lumen Labs\":\n        - cell \"INV-2026-012\":\n          - link \"INV-2026-012\":\n            - /url: \"#INV-2026-012\"\n        - cell \"Lumen Labs\"\n        - cell \"2026-03-12\"\n        - cell \"Overdue\"\n        - cell \"5775.00 CHF\"\n        - cell \"Project retainer, Lumen Labs\"\n      - row \"INV-2026-013 Harbor & Pine 2026-04-13 Paid 6187.50 CHF Project retainer, Harbor & Pine\":\n        - cell \"INV-2026-013\":\n          - link \"INV-2026-013\":\n            - /url: \"#INV-2026-013\"\n        - cell \"Harbor & Pine\"\n        - cell \"2026-04-13\"\n        - cell \"Paid\"\n        - cell \"6187.50 CHF\"\n        - cell \"Project retainer, Harbor & Pine\"\n      - row \"INV-2026-014 Atlas Freight 2026-05-14 Open 6600.00 CHF Project retainer, Atlas Freight\":\n        - cell \"INV-2026-014\":\n          - link \"INV-2026-014\":\n            - /url: \"#INV-2026-014\"\n        - cell \"Atlas Freight\"\n        - cell \"2026-05-14\"\n        - cell \"Open\"\n        - cell \"6600.00 CHF\"\n        - cell \"Project retainer, Atlas Freight\"\n      - row \"INV-2026-015 Quill Analytics 2026-06-15 Overdue 7012.50 CHF Project retainer, Quill Analytics\":\n        - cell \"INV-2026-015\":\n          - link \"INV-2026-015\":\n            - /url: \"#INV-2026-015\"\n        - cell \"Quill Analytics\"\n        - cell \"2026-06-15\"\n        - cell \"Overdue\"\n        - cell \"7012.50 CHF\"\n        - cell \"Project retainer, Quill Analytics\"\n      - row \"INV-2026-016 Northwind Studio 2026-07-16 Paid 7425.00 CHF Project retainer, Northwind Studio\":\n        - cell \"INV-2026-016\":\n          - link \"INV-2026-016\":\n            - /url: \"#INV-2026-016\"\n        - cell \"Northwind Studio\"\n        - cell \"2026-07-16\"\n        - cell \"Paid\"\n        - cell \"7425.00 CHF\"\n        - cell \"Project retainer, Northwind Studio\"\n      - row \"INV-2026-017 Lumen Labs 2026-08-17 Open 7837.50 CHF Project retainer, Lumen Labs\":\n        - cell \"INV-2026-017\":\n          - link \"INV-2026-017\":\n            - /url: \"#INV-2026-017\"\n        - cell \"Lumen Labs\"\n        - cell \"2026-08-17\"\n        - cell \"Open\"\n        - cell \"7837.50 CHF\"\n        - cell \"Project retainer, Lumen Labs\"\n      - row \"INV-2026-018 Harbor & Pine 2026-09-18 Overdue 8250.00 CHF Project retainer, Harbor & Pine\":\n        - cell \"INV-2026-018\":\n          - link \"INV-2026-018\":\n            - /url: \"#INV-2026-018\"\n        - cell \"Harbor & Pine\"\n        - cell \"2026-09-18\"\n        - cell \"Overdue\"\n        - cell \"8250.00 CHF\"\n        - cell \"Project retainer, Harbor & Pine\"",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"Invoices\"",
+       "a \"INV-2026-001\"",
+       "a \"INV-2026-002\"",
+       "a \"INV-2026-003\"",
+       "a \"INV-2026-004\"",
+       "a \"INV-2026-005\"",
+       "a \"INV-2026-006\"",
+       "a \"INV-2026-007\"",
+       "a \"INV-2026-008\"",
+       "a \"INV-2026-009\"",
+       "a \"INV-2026-010\"",
+       "a \"INV-2026-011\"",
+       "a \"INV-2026-012\"",
+       "a \"INV-2026-013\"",
+       "a \"INV-2026-014\"",
+       "a \"INV-2026-015\"",
+       "a \"INV-2026-016\"",
+       "a \"INV-2026-017\"",
+       "a \"INV-2026-018\""
+      ],
+      "darkMatches": true
+     }
+    },
+    "mobile": {
+     "shadcn": {
+      "found": false,
+      "reason": "no counterpart"
+     },
+     "remixcn": {
+      "structure": [
+       "div data-slot=scroll-area",
+       "  div data-slot=scroll-area-viewport tabindex=0 role=region aria-label=Invoices",
+       "    div data-slot=scroll-area-content",
+       "      table",
+       "        thead",
+       "          tr",
+       "            th",
+       "            th",
+       "            th",
+       "            th",
+       "            th",
+       "            th",
+       "        tbody",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "          tr",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "            td",
+       "  div data-slot=scroll-area-scrollbar data-orientation=vertical aria-hidden=true",
+       "    div data-slot=scroll-area-thumb data-orientation=vertical",
+       "  div data-slot=scroll-area-scrollbar data-orientation=horizontal aria-hidden=true",
+       "    div data-slot=scroll-area-thumb data-orientation=horizontal",
+       "  div data-slot=scroll-area-corner aria-hidden=true"
+      ],
+      "accessibility": "- region \"Invoices\":\n  - table:\n    - rowgroup:\n      - row \"Invoice Customer Issued Status Amount Reference\":\n        - columnheader \"Invoice\"\n        - columnheader \"Customer\"\n        - columnheader \"Issued\"\n        - columnheader \"Status\"\n        - columnheader \"Amount\"\n        - columnheader \"Reference\"\n    - rowgroup:\n      - row \"INV-2026-001 Northwind Studio 2026-01-01 Paid 1237.50 CHF Project retainer, Northwind Studio\":\n        - cell \"INV-2026-001\":\n          - link \"INV-2026-001\":\n            - /url: \"#INV-2026-001\"\n        - cell \"Northwind Studio\"\n        - cell \"2026-01-01\"\n        - cell \"Paid\"\n        - cell \"1237.50 CHF\"\n        - cell \"Project retainer, Northwind Studio\"\n      - row \"INV-2026-002 Lumen Labs 2026-02-02 Open 1650.00 CHF Project retainer, Lumen Labs\":\n        - cell \"INV-2026-002\":\n          - link \"INV-2026-002\":\n            - /url: \"#INV-2026-002\"\n        - cell \"Lumen Labs\"\n        - cell \"2026-02-02\"\n        - cell \"Open\"\n        - cell \"1650.00 CHF\"\n        - cell \"Project retainer, Lumen Labs\"\n      - row \"INV-2026-003 Harbor & Pine 2026-03-03 Overdue 2062.50 CHF Project retainer, Harbor & Pine\":\n        - cell \"INV-2026-003\":\n          - link \"INV-2026-003\":\n            - /url: \"#INV-2026-003\"\n        - cell \"Harbor & Pine\"\n        - cell \"2026-03-03\"\n        - cell \"Overdue\"\n        - cell \"2062.50 CHF\"\n        - cell \"Project retainer, Harbor & Pine\"\n      - row \"INV-2026-004 Atlas Freight 2026-04-04 Paid 2475.00 CHF Project retainer, Atlas Freight\":\n        - cell \"INV-2026-004\":\n          - link \"INV-2026-004\":\n            - /url: \"#INV-2026-004\"\n        - cell \"Atlas Freight\"\n        - cell \"2026-04-04\"\n        - cell \"Paid\"\n        - cell \"2475.00 CHF\"\n        - cell \"Project retainer, Atlas Freight\"\n      - row \"INV-2026-005 Quill Analytics 2026-05-05 Open 2887.50 CHF Project retainer, Quill Analytics\":\n        - cell \"INV-2026-005\":\n          - link \"INV-2026-005\":\n            - /url: \"#INV-2026-005\"\n        - cell \"Quill Analytics\"\n        - cell \"2026-05-05\"\n        - cell \"Open\"\n        - cell \"2887.50 CHF\"\n        - cell \"Project retainer, Quill Analytics\"\n      - row \"INV-2026-006 Northwind Studio 2026-06-06 Overdue 3300.00 CHF Project retainer, Northwind Studio\":\n        - cell \"INV-2026-006\":\n          - link \"INV-2026-006\":\n            - /url: \"#INV-2026-006\"\n        - cell \"Northwind Studio\"\n        - cell \"2026-06-06\"\n        - cell \"Overdue\"\n        - cell \"3300.00 CHF\"\n        - cell \"Project retainer, Northwind Studio\"\n      - row \"INV-2026-007 Lumen Labs 2026-07-07 Paid 3712.50 CHF Project retainer, Lumen Labs\":\n        - cell \"INV-2026-007\":\n          - link \"INV-2026-007\":\n            - /url: \"#INV-2026-007\"\n        - cell \"Lumen Labs\"\n        - cell \"2026-07-07\"\n        - cell \"Paid\"\n        - cell \"3712.50 CHF\"\n        - cell \"Project retainer, Lumen Labs\"\n      - row \"INV-2026-008 Harbor & Pine 2026-08-08 Open 4125.00 CHF Project retainer, Harbor & Pine\":\n        - cell \"INV-2026-008\":\n          - link \"INV-2026-008\":\n            - /url: \"#INV-2026-008\"\n        - cell \"Harbor & Pine\"\n        - cell \"2026-08-08\"\n        - cell \"Open\"\n        - cell \"4125.00 CHF\"\n        - cell \"Project retainer, Harbor & Pine\"\n      - row \"INV-2026-009 Atlas Freight 2026-09-09 Overdue 4537.50 CHF Project retainer, Atlas Freight\":\n        - cell \"INV-2026-009\":\n          - link \"INV-2026-009\":\n            - /url: \"#INV-2026-009\"\n        - cell \"Atlas Freight\"\n        - cell \"2026-09-09\"\n        - cell \"Overdue\"\n        - cell \"4537.50 CHF\"\n        - cell \"Project retainer, Atlas Freight\"\n      - row \"INV-2026-010 Quill Analytics 2026-01-10 Paid 4950.00 CHF Project retainer, Quill Analytics\":\n        - cell \"INV-2026-010\":\n          - link \"INV-2026-010\":\n            - /url: \"#INV-2026-010\"\n        - cell \"Quill Analytics\"\n        - cell \"2026-01-10\"\n        - cell \"Paid\"\n        - cell \"4950.00 CHF\"\n        - cell \"Project retainer, Quill Analytics\"\n      - row \"INV-2026-011 Northwind Studio 2026-02-11 Open 5362.50 CHF Project retainer, Northwind Studio\":\n        - cell \"INV-2026-011\":\n          - link \"INV-2026-011\":\n            - /url: \"#INV-2026-011\"\n        - cell \"Northwind Studio\"\n        - cell \"2026-02-11\"\n        - cell \"Open\"\n        - cell \"5362.50 CHF\"\n        - cell \"Project retainer, Northwind Studio\"\n      - row \"INV-2026-012 Lumen Labs 2026-03-12 Overdue 5775.00 CHF Project retainer, Lumen Labs\":\n        - cell \"INV-2026-012\":\n          - link \"INV-2026-012\":\n            - /url: \"#INV-2026-012\"\n        - cell \"Lumen Labs\"\n        - cell \"2026-03-12\"\n        - cell \"Overdue\"\n        - cell \"5775.00 CHF\"\n        - cell \"Project retainer, Lumen Labs\"\n      - row \"INV-2026-013 Harbor & Pine 2026-04-13 Paid 6187.50 CHF Project retainer, Harbor & Pine\":\n        - cell \"INV-2026-013\":\n          - link \"INV-2026-013\":\n            - /url: \"#INV-2026-013\"\n        - cell \"Harbor & Pine\"\n        - cell \"2026-04-13\"\n        - cell \"Paid\"\n        - cell \"6187.50 CHF\"\n        - cell \"Project retainer, Harbor & Pine\"\n      - row \"INV-2026-014 Atlas Freight 2026-05-14 Open 6600.00 CHF Project retainer, Atlas Freight\":\n        - cell \"INV-2026-014\":\n          - link \"INV-2026-014\":\n            - /url: \"#INV-2026-014\"\n        - cell \"Atlas Freight\"\n        - cell \"2026-05-14\"\n        - cell \"Open\"\n        - cell \"6600.00 CHF\"\n        - cell \"Project retainer, Atlas Freight\"\n      - row \"INV-2026-015 Quill Analytics 2026-06-15 Overdue 7012.50 CHF Project retainer, Quill Analytics\":\n        - cell \"INV-2026-015\":\n          - link \"INV-2026-015\":\n            - /url: \"#INV-2026-015\"\n        - cell \"Quill Analytics\"\n        - cell \"2026-06-15\"\n        - cell \"Overdue\"\n        - cell \"7012.50 CHF\"\n        - cell \"Project retainer, Quill Analytics\"\n      - row \"INV-2026-016 Northwind Studio 2026-07-16 Paid 7425.00 CHF Project retainer, Northwind Studio\":\n        - cell \"INV-2026-016\":\n          - link \"INV-2026-016\":\n            - /url: \"#INV-2026-016\"\n        - cell \"Northwind Studio\"\n        - cell \"2026-07-16\"\n        - cell \"Paid\"\n        - cell \"7425.00 CHF\"\n        - cell \"Project retainer, Northwind Studio\"\n      - row \"INV-2026-017 Lumen Labs 2026-08-17 Open 7837.50 CHF Project retainer, Lumen Labs\":\n        - cell \"INV-2026-017\":\n          - link \"INV-2026-017\":\n            - /url: \"#INV-2026-017\"\n        - cell \"Lumen Labs\"\n        - cell \"2026-08-17\"\n        - cell \"Open\"\n        - cell \"7837.50 CHF\"\n        - cell \"Project retainer, Lumen Labs\"\n      - row \"INV-2026-018 Harbor & Pine 2026-09-18 Overdue 8250.00 CHF Project retainer, Harbor & Pine\":\n        - cell \"INV-2026-018\":\n          - link \"INV-2026-018\":\n            - /url: \"#INV-2026-018\"\n        - cell \"Harbor & Pine\"\n        - cell \"2026-09-18\"\n        - cell \"Overdue\"\n        - cell \"8250.00 CHF\"\n        - cell \"Project retainer, Harbor & Pine\"",
+      "focusOrder": [
+       "div[scroll-area-viewport] \"Invoices\"",
+       "a \"INV-2026-001\"",
+       "a \"INV-2026-002\"",
+       "a \"INV-2026-003\"",
+       "a \"INV-2026-004\"",
+       "a \"INV-2026-005\"",
+       "a \"INV-2026-006\"",
+       "a \"INV-2026-007\"",
+       "a \"INV-2026-008\"",
+       "a \"INV-2026-009\"",
+       "a \"INV-2026-010\"",
+       "a \"INV-2026-011\"",
+       "a \"INV-2026-012\"",
+       "a \"INV-2026-013\"",
+       "a \"INV-2026-014\"",
+       "a \"INV-2026-015\"",
+       "a \"INV-2026-016\"",
+       "a \"INV-2026-017\"",
+       "a \"INV-2026-018\""
+      ],
+      "darkMatches": true
+     }
+    }
+   },
+   "combos": {
+    "desktop-light": {
+     "pairs": {
+      "rest": "pairs/both-desktop-light-rest.webp"
+     },
+     "theme": {
+      "remixcn": "light"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "remixcn": {
+       "root": {
+        "width": "590px",
+        "height": "256px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "588px",
+        "height": "254px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": null,
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "found": false,
+       "reason": "no counterpart"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "desktop-dark": {
+     "pairs": {
+      "rest": "pairs/both-desktop-dark-rest.webp"
+     },
+     "theme": {
+      "remixcn": "dark"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "remixcn": {
+       "root": {
+        "width": "590px",
+        "height": "256px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "588px",
+        "height": "254px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": null,
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "found": false,
+       "reason": "no counterpart"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "mobile-light": {
+     "pairs": {
+      "rest": "pairs/both-mobile-light-rest.webp"
+     },
+     "theme": {
+      "remixcn": "light"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "remixcn": {
+       "root": {
+        "width": "308px",
+        "height": "256px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(229, 229, 229)",
+        "border-right": "1px solid rgb(229, 229, 229)",
+        "border-bottom": "1px solid rgb(229, 229, 229)",
+        "border-left": "1px solid rgb(229, 229, 229)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "306px",
+        "height": "254px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(10, 10, 10)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": null,
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "found": false,
+       "reason": "no counterpart"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    },
+    "mobile-dark": {
+     "pairs": {
+      "rest": "pairs/both-mobile-dark-rest.webp"
+     },
+     "theme": {
+      "remixcn": "dark"
+     },
+     "matched": {
+      "none": "no trigger at the same place is enabled on both sites"
+     },
+     "styles": {
+      "remixcn": {
+       "root": {
+        "width": "308px",
+        "height": "256px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-right": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-bottom": "1px solid rgba(245, 255, 255, 0.1)",
+        "border-left": "1px solid rgba(245, 255, 255, 0.1)",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "area": null,
+       "viewport": {
+        "width": "306px",
+        "height": "254px",
+        "border-radius": "8px",
+        "padding": "0px",
+        "gap": "normal",
+        "font-family": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left",
+        "color": "rgb(250, 250, 250)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "none",
+        "border-right": "none",
+        "border-bottom": "none",
+        "border-left": "none",
+        "box-shadow": "none",
+        "outline": "none",
+        "text-decoration-line": "none",
+        "cursor": "auto"
+       },
+       "separator": null
+      }
+     },
+     "styleDifferences": null,
+     "openStyleDifferences": null,
+     "behavior": {
+      "shadcn": {
+       "found": false,
+       "reason": "no counterpart"
+      },
+      "remixcn": {
+       "notApplicable": "scroll-area has no trigger to open"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

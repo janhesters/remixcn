@@ -5,43 +5,52 @@
     {
       "name": "code-block",
       "result": "pending",
-      "summary": "On #232's default look, the examples, their order, widths at 1280, placement and Show more caps match the reference, and wrapping, copying, Show more, tabs, the colored Languages and Terminal Output and the Markdown fence behave the same. The reference renders this page in Rhea, a filled 18px block, and Geist, which RemixCN doesn't load; those shared-style differences are recorded for the sweep in #410.",
+      "summary": "On #232's default look, the examples, their order, widths at 1280, placement and Show more caps match the reference, and wrapping, copying, Show more, tabs, the colored Languages and Terminal Output and the Markdown fence behave the same. The reference renders this page in Rhea, a filled 18px block, and Geist, which RemixCN doesn't load; those shared-style differences are recorded for the sweep in #410. The #410 sweep, on main after #260, still finds: Corners 10px against 18px and a border against a ring. The reference page renders in another style (Rhea, Geist).",
       "evidence": [
         "code-block.md",
         "evidence/code-block/summary.md",
-        "batches/255/README.md"
+        "batches/255/README.md",
+        "sweep-410.md#code-block",
+        "evidence/sweep-410/code-block/summary.md",
+        "evidence/sweep-410/code-block/capture.json"
       ],
       "findings": [
         "https://github.com/janhesters/remixcn/pull/310",
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#code-block"
       ]
     },
     {
       "name": "trace",
       "result": "pending",
-      "summary": "On #232's default look, the finished demo leads, the examples follow the reference's order and widths, rows open without moving anything, and the Dialog and Sheet rows return focus on Escape, on both sites. The reference renders this page in Rhea and Geist; those shared-style differences are recorded for the sweep in #410.",
+      "summary": "On #232's default look, the finished demo leads, the examples follow the reference's order and widths, rows open without moving anything, and the Dialog and Sheet rows return focus on Escape, on both sites. The reference renders this page in Rhea and Geist; those shared-style differences are recorded for the sweep in #410. The #410 sweep, on main after #260, still finds: Icons 20px against 16px, trigger corners 8px against 10px; the reference page renders in another style.",
       "evidence": [
         "trace.md",
         "evidence/trace/summary.md",
-        "batches/255/README.md"
+        "batches/255/README.md",
+        "sweep-410.md#trace",
+        "evidence/sweep-410/trace/summary.md",
+        "evidence/sweep-410/trace/capture.json"
       ],
       "findings": [
         "https://github.com/janhesters/remixcn/pull/310",
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#trace"
       ]
     },
     {
       "name": "questionnaire",
       "result": "pending",
-      "summary": "On #232's default look, the examples, widths, radius and dialog match the reference, and Next, Skip and the dialog, opened and closed, move focus and progress the same way. Geist, which RemixCN doesn't load, is recorded for the sweep in #410, and the reference's end-aligned, taller previews are open for DB-Remo on the PR.",
+      "summary": "On #232's default look, the examples, widths, radius and dialog match the reference, and Next, Skip and the dialog, opened and closed, move focus and progress the same way. Geist, which RemixCN doesn't load, is recorded for the sweep in #410, and the reference's end-aligned, taller previews are open for DB-Remo on the PR. The #410 sweep, on main after #260, still finds: Actions 36px against 32px; the reference page renders in another style (Rhea, Geist).",
       "evidence": [
         "questionnaire.md",
         "evidence/questionnaire/summary.md",
-        "batches/255/README.md"
+        "batches/255/README.md",
+        "sweep-410.md#questionnaire",
+        "evidence/sweep-410/questionnaire/summary.md",
+        "evidence/sweep-410/questionnaire/capture.json"
       ],
       "findings": [
         "https://github.com/janhesters/remixcn/pull/310",
-        "https://github.com/janhesters/remixcn/issues/410"
+        "sweep-410.md#questionnaire"
       ]
     }
   ]

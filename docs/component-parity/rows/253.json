@@ -5,66 +5,84 @@
     {
       "name": "input",
       "result": "pending",
-      "summary": "The public page lacked 8 of the reference's 14 examples, and most others showed other content; #253 ports them all and the lead in the reference's order, with the same content and layout. On #260's shared styles the radius and buttons match, and on #307's Badge sizes the badge does; the input's height, shadow, Field spacing and colors belong to the shared styles, which the sweep in #410 verifies.",
+      "summary": "The public page lacked 8 of the reference's 14 examples, and most others showed other content; #253 ports them all and the lead in the reference's order, with the same content and layout. On #260's shared styles the radius and buttons match, and on #307's Badge sizes the badge does; the input's height, shadow, Field spacing and colors belong to the shared styles, which the sweep in #410 verifies. The #410 sweep fixed a regression here, checked on e96ad073: Inputs 36px against 32px with shadow-xs (Vega). The Button Group example's input no longer needs its own width, since the shared group rule grows it as shadcn's flex-1.",
       "evidence": [
         "input.md",
         "evidence/input/summary.md",
         "evidence/input/capture.json",
         "evidence/input/interactions.json",
-        "evidence/input/baseline/summary.md"
+        "evidence/input/baseline/summary.md",
+        "sweep-410.md#input",
+        "evidence/sweep-410/input/after/summary.md",
+        "evidence/sweep-410/input/after/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/pull/311"
+        "https://github.com/janhesters/remixcn/pull/311",
+        "sweep-410.md#input"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/630"
       ]
     },
     {
       "name": "input-group",
       "result": "pending",
-      "summary": "The public page lacked 8 of the reference's 13 examples, and the rest showed other content; #253 ports them all and the lead in the reference's order, with the same content and layout. On #260's shared styles the radii match; the group's height and shadow, the addons' padding, the small icons, sm buttons, Field spacing and colors belong to the shared styles, which the sweep in #410 verifies.",
+      "summary": "The public page lacked 8 of the reference's 13 examples, and the rest showed other content; #253 ports them all and the lead in the reference's order, with the same content and layout. On #260's shared styles the radii match; the group's height and shadow, the addons' padding, the small icons, sm buttons, Field spacing and colors belong to the shared styles, which the sweep in #410 verifies. The #410 sweep fixed a regression here, checked on e96ad073: Since #260, sm buttons were 28px with 8px corners against 32px with 10px, and icon-xs icons 12px against 16px. Fixed here. The group stays 36px against 32px (Vega), with 34px controls.",
       "evidence": [
         "input-group.md",
         "evidence/input-group/summary.md",
         "evidence/input-group/capture.json",
         "evidence/input-group/interactions.json",
-        "evidence/input-group/baseline/summary.md"
+        "evidence/input-group/baseline/summary.md",
+        "sweep-410.md#input-group",
+        "evidence/sweep-410/input-group/after/summary.md",
+        "evidence/sweep-410/input-group/after/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/pull/311"
+        "https://github.com/janhesters/remixcn/pull/311",
+        "sweep-410.md#input-group"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/630"
       ]
     },
     {
       "name": "input-otp",
       "result": "pending",
-      "summary": "#253 ports the reference's examples in its order, drops RemixCN's extra labels and hints while keeping accessible names, and makes Separator, Controlled, Digits Only and the Form behave as the reference's do. The Form's Verify sends the code on purpose. On #260's shared styles the radius matches; slot size, the space around separators and the shadow belong to the sweep in #410, and #306's Card brought the Form card's padding and footer band; its border against the reference's ring is Card's row, #244.",
+      "summary": "#253 ports the reference's examples in its order, drops RemixCN's extra labels and hints while keeping accessible names, and makes Separator, Controlled, Digits Only and the Form behave as the reference's do. The Form's Verify sends the code on purpose. On #260's shared styles the radius matches; slot size, the space around separators and the shadow belong to the sweep in #410, and #306's Card brought the Form card's padding and footer band; its border against the reference's ring is Card's row, #244. The #410 sweep, on main after #260, still finds: Slots 36px against 32px (Vega).",
       "evidence": [
         "input-otp.md",
         "evidence/input-otp/summary.md",
         "evidence/input-otp/capture.json",
         "evidence/input-otp/interactions.json",
-        "evidence/input-otp/baseline/summary.md"
+        "evidence/input-otp/baseline/summary.md",
+        "sweep-410.md#input-otp",
+        "evidence/sweep-410/input-otp/summary.md",
+        "evidence/sweep-410/input-otp/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
         "https://github.com/janhesters/remixcn/issues/244",
-        "https://github.com/janhesters/remixcn/pull/311"
+        "https://github.com/janhesters/remixcn/pull/311",
+        "sweep-410.md#input-otp"
       ]
     },
     {
       "name": "textarea",
       "result": "pending",
-      "summary": "The public page lacked the reference's Button and RTL examples, and Field and Invalid showed other content; #253 ports all six in the reference's order, with the same content and layout. On #260's shared styles the radius and the Button example match; the shadow, Field spacing, backgrounds and colors belong to the shared styles, which the sweep in #410 verifies.",
+      "summary": "The public page lacked the reference's Button and RTL examples, and Field and Invalid showed other content; #253 ports all six in the reference's order, with the same content and layout. On #260's shared styles the radius and the Button example match; the shadow, Field spacing, backgrounds and colors belong to the shared styles, which the sweep in #410 verifies. The #410 sweep, on main after #260, still finds: Field gap 12px against 8px and shadow-xs (Vega).",
       "evidence": [
         "textarea.md",
         "evidence/textarea/summary.md",
         "evidence/textarea/capture.json",
         "evidence/textarea/interactions.json",
-        "evidence/textarea/baseline/summary.md"
+        "evidence/textarea/baseline/summary.md",
+        "sweep-410.md#textarea",
+        "evidence/sweep-410/textarea/summary.md",
+        "evidence/sweep-410/textarea/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/410",
-        "https://github.com/janhesters/remixcn/pull/311"
+        "https://github.com/janhesters/remixcn/pull/311",
+        "sweep-410.md#textarea"
       ]
     }
   ]

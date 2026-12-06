@@ -5,59 +5,87 @@
     {
       "name": "accordion",
       "result": "pending",
-      "summary": "On a Pages build after #232 landed, every example has its counterpart in shadcn's order, with its text, starting state, width, trigger height, radius and padding, and the accordion no longer moves when a panel opens or closes: 0px, where the public site moved up to 52.5px. Disabled items stay native for Remix and accessibility. The pointer cursor and the text color and size of shadcn's docs page belong to the shared styles, which the sweep in #410 verifies.",
+      "summary": "On a Pages build after #232 landed, every example has its counterpart in shadcn's order, with its text, starting state, width, trigger height, radius and padding, and the accordion no longer moves when a panel opens or closes: 0px, where the public site moved up to 52.5px. Disabled items stay native for Remix and accessibility. The pointer cursor and the text color and size of shadcn's docs page belong to the shared styles, which the sweep in #410 verifies. The #410 sweep, on main after #260, still finds: Trigger gap 16px against shadcn's normal; panels 20px shorter at rest. Port difference from #235.",
       "evidence": [
         "accordion.md",
         "evidence/accordion/after/summary.md",
         "evidence/accordion/after/capture.json",
         "evidence/accordion/baseline/summary.md",
-        "evidence/accordion/baseline/capture.json"
+        "evidence/accordion/baseline/capture.json",
+        "sweep-410.md#accordion",
+        "evidence/sweep-410/accordion/summary.md",
+        "evidence/sweep-410/accordion/capture.json"
       ],
-      "findings": ["https://github.com/janhesters/remixcn/issues/410"],
-      "fix": ["https://github.com/janhesters/remixcn/issues/231", "https://github.com/janhesters/remixcn/issues/235"]
+      "findings": [
+        "sweep-410.md#accordion"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/issues/231",
+        "https://github.com/janhesters/remixcn/issues/235"
+      ]
     },
     {
       "name": "alert",
       "result": "pending",
-      "summary": "On a Pages build after #232 landed, the page leads with shadcn's demo and shows its examples in its order, with its text, icons, widths, padding, radius and amber colors, both notices measured, and RTL is new. Only the destructive alert is announced, the icons are hidden, the muted and destructive text keep their contrast fixes, and Action's button keeps its own column, for accessibility. The theme's text and primary colors against shadcn's docs page belong to the shared styles, which the sweep in #410 verifies.",
+      "summary": "On a Pages build after #232 landed, the page leads with shadcn's demo and shows its examples in its order, with its text, icons, widths, padding, radius and amber colors, both notices measured, and RTL is new. Only the destructive alert is announced, the icons are hidden, the muted and destructive text keep their contrast fixes, and Action's button keeps its own column, for accessibility. The theme's text and primary colors against shadcn's docs page belong to the shared styles, which the sweep in #410 verifies. The #410 sweep fixed a regression here, checked on e96ad073: A narrow alert with an action and no icon wrapped its title one letter per line (492px tall against 80px at 390px). Fixed here. The action now moves under the text, 114px against 80px, as #235 chose.",
       "evidence": [
         "alert.md",
         "evidence/alert/after/summary.md",
         "evidence/alert/after/capture.json",
         "evidence/alert/after/every/alerts.json",
         "evidence/alert/baseline/summary.md",
-        "evidence/alert/baseline/capture.json"
+        "evidence/alert/baseline/capture.json",
+        "sweep-410.md#alert",
+        "evidence/sweep-410/alert/after/summary.md",
+        "evidence/sweep-410/alert/after/capture.json"
       ],
-      "findings": ["https://github.com/janhesters/remixcn/issues/410"],
-      "fix": ["https://github.com/janhesters/remixcn/issues/235"]
+      "findings": [
+        "sweep-410.md#alert"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/issues/235",
+        "https://github.com/janhesters/remixcn/pull/630"
+      ]
     },
     {
       "name": "alert-dialog",
       "result": "pending",
-      "summary": "On a Pages build after #232 landed, every example has its counterpart in shadcn's order, Show Dialog leads, and each dialog has shadcn's role, name, description, buttons, width, padding, radius, media and footer band, fades and scales in and out in 100ms, hovers as shadcn's do, opens from the keyboard on Cancel and gives focus back to its trigger. The action closes the dialog and focus skips a leading link, for Remix and accessibility. Button's label padding and pointer cursor and the theme's colors, also in hover, belong to the shared styles, which the sweep in #410 verifies.",
+      "summary": "On a Pages build after #232 landed, every example has its counterpart in shadcn's order, Show Dialog leads, and each dialog has shadcn's role, name, description, buttons, width, padding, radius, media and footer band, fades and scales in and out in 100ms, hovers as shadcn's do, opens from the keyboard on Cancel and gives focus back to its trigger. The action closes the dialog and focus skips a leading link, for Remix and accessibility. Button's label padding and pointer cursor and the theme's colors, also in hover, belong to the shared styles, which the sweep in #410 verifies. The #410 sweep found only differences kept on purpose at rest: Only Button's 4px block padding differs.",
       "evidence": [
         "alert-dialog.md",
         "evidence/alert-dialog/after/summary.md",
         "evidence/alert-dialog/after/capture.json",
         "evidence/alert-dialog/after/opened/dialogs.json",
         "evidence/alert-dialog/baseline/summary.md",
-        "evidence/alert-dialog/baseline/opened/dialogs.json"
+        "evidence/alert-dialog/baseline/opened/dialogs.json",
+        "sweep-410.md#alert-dialog",
+        "evidence/sweep-410/alert-dialog/summary.md",
+        "evidence/sweep-410/alert-dialog/capture.json"
       ],
-      "findings": ["https://github.com/janhesters/remixcn/issues/410"],
-      "fix": ["https://github.com/janhesters/remixcn/issues/235"]
+      "findings": [
+        "sweep-410.md#alert-dialog"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/issues/235"
+      ]
     },
     {
       "name": "aspect-ratio",
       "result": "justified",
-      "summary": "On a Pages build after #232 landed, the page leads with shadcn's 16:9 photo and shows Square, Portrait and RTL at shadcn's sizes and radius, and the full-width preview fills its panel at both window sizes. RTL's photo has Arabic alt text, so a screen reader reads it in the figure's language.",
+      "summary": "On a Pages build after #232 landed, the page leads with shadcn's 16:9 photo and shows Square, Portrait and RTL at shadcn's sizes and radius, and the full-width preview fills its panel at both window sizes. RTL's photo has Arabic alt text, so a screen reader reads it in the figure's language. The #410 sweep found only differences kept on purpose at rest: No difference beyond the recorded RTL alt text.",
       "evidence": [
         "aspect-ratio.md",
         "evidence/aspect-ratio/after/summary.md",
         "evidence/aspect-ratio/after/capture.json",
         "evidence/aspect-ratio/baseline/summary.md",
-        "evidence/aspect-ratio/baseline/capture.json"
+        "evidence/aspect-ratio/baseline/capture.json",
+        "sweep-410.md#aspect-ratio",
+        "evidence/sweep-410/aspect-ratio/summary.md",
+        "evidence/sweep-410/aspect-ratio/capture.json"
       ],
-      "fix": ["https://github.com/janhesters/remixcn/issues/235"]
+      "fix": [
+        "https://github.com/janhesters/remixcn/issues/235"
+      ]
     }
   ]
 }
