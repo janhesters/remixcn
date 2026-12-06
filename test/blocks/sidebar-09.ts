@@ -58,5 +58,41 @@ export default {
         assert.ok(await account.getByText('alex@example.com').isVisible())
       },
     },
+    {
+      title: "keeps Sidebar 09's folder icons in place when Tab comes while the sidebar opens again",
+      async run(t, { open }) {
+        let page = await open(t, '/sidebar-09')
+        await page.emulateMedia({ reducedMotion: 'no-preference' })
+        let folders = page.getByRole('list', { name: 'Folders' })
+        let resting = await folders.evaluate((list) => list.getBoundingClientRect().left)
+        let account = page.getByRole('button', { name: 'AM Alex Morgan alex@example.com' })
+        await account.focus()
+        await page.keyboard.press('Control+b')
+        await page.waitForFunction(() => document.querySelector('[data-state="collapsed"]'))
+        await page.waitForTimeout(400)
+
+        await account.focus()
+        await page.keyboard.press('Control+b')
+        await page.keyboard.press('Tab')
+        let moved = await folders.evaluate(
+          (list) =>
+            new Promise<number[]>((resolve) => {
+              let lefts: number[] = []
+              let started = performance.now()
+              let sample = () => {
+                lefts.push(list.getBoundingClientRect().left)
+                if (performance.now() - started < 500) setTimeout(sample, 16)
+                else resolve(lefts)
+              }
+              sample()
+            }),
+        )
+        assert.ok(
+          await page.getByRole('switch', { name: 'Unreads' }).evaluate((node) => node === document.activeElement),
+          'the Tab reached the messages while the sidebar opened',
+        )
+        assert.deepEqual([...new Set(moved)], [resting], 'the folder icons stay where they rest')
+      },
+    },
   ],
 } satisfies SidebarBlockTests
