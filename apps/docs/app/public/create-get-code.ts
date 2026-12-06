@@ -21,12 +21,12 @@ export const getCodeTabs = [
 ] as const
 export type GetCodeTab = (typeof getCodeTabs)[number]['value']
 
-/** The parts of a preset the existing-project command applies, with upstream's titles and descriptions. */
+/** The parts of a preset the existing-project command applies, with upstream's titles, and descriptions of what remixcn changes. */
 export const applyModes: readonly { value: ApplyMode; title: string; description: string }[] = [
   {
     value: 'full',
     title: 'Full preset',
-    description: 'Everything from the preset, including components, theme, and fonts.',
+    description: 'Everything from the preset: theme, fonts, and icons. Components stay as they are.',
   },
   {
     value: 'theme',

@@ -67,7 +67,7 @@ npx remixcn preset b0                        # show its choices, these commands 
 - `preset.css`, beside the theme, holds the preset's tokens and fonts: the stylesheet the Create preview applies. Link it right after the theme.
 - With fonts, `remixcn` copies each font's file and license into `remixcn/presets/fonts/` under the lib directory, and `preset.css` loads them through `remixcn/presets/fonts.css`. It downloads them from beside the `@remixcn` registry's JSON, so a mirror serves them too, and takes each only when it matches the file RemixCN publishes. Let Remix's asset server serve them with `files: { extensions: ['.woff2'] }` in `createAssetServer`. An inherited heading loads the body's file.
 - The whole preset draws the preset's icon library: `@remixcn/icons-<library>` installs where `icons.tsx` goes, with the same exports and the library's license texts, so every component draws it, also in later adds. An `icons.tsx` you have is replaced only with `--overwrite` or your yes.
-- `--only theme` and `--only font` change only those settings. The icons, the installed fonts and every other setting stay.
+- `--only theme` changes only the theme's settings: the icons, the installed fonts and every other setting stay. `--only font` changes only the font settings and keeps the icons: it copies the chosen faces' files and rewrites `fonts.css` to load just those, which needs `--overwrite` or your yes once `fonts.css` differs. A font file an earlier preset installed stays, unloaded, until you delete it.
 - Without a preset, `init` keeps the system fonts and RemixCN's own icons.
 - `remixcn` checks the preset and every file before it writes any, and a failure undoes the whole change. A dry run writes nothing, and the same command again changes nothing.
 
