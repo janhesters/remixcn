@@ -76,15 +76,19 @@ const commandGuide: Record<
   apply: {
     use: (
       <>
-        Use <Code>apply</Code> to bring an app <Code>init</Code> set up to a preset from Create: it keeps the preset in{' '}
-        <Code>components.json</Code>, writes its tokens and fonts to <Code>preset.css</Code>, and installs the app's
-        components again in the preset's style. A file that differs needs <Code>--overwrite</Code> or your yes.
+        Use <Code>apply</Code> to bring an app <Code>init</Code> set up to a preset from Create. It saves the preset in{' '}
+        <Code>components.json</Code> and writes its tokens and fonts to <Code>preset.css</Code>. With fonts, it copies
+        the font files, their licenses and the <Code>fonts.css</Code> that loads them. When the preset changes the icon
+        library and your app has <Code>icons.tsx</Code>, it replaces that file with the new library's; without one, the
+        next <Code>add</Code> that needs icons installs it. Your component files stay as they are. It asks, or needs{' '}
+        <Code>--overwrite</Code>, before it replaces <Code>icons.tsx</Code>, a <Code>fonts.css</Code> that loads other
+        faces, or a <Code>preset.css</Code> you edited.
       </>
     ),
     lines: [presetExample.apply.full],
     more: [
       {
-        say: 'Take only the theme or only the fonts, and keep the components and every other setting:',
+        say: 'Take only the theme or only the fonts, and keep the icons and every other setting:',
         lines: [presetExample.apply.theme, presetExample.apply.font],
       },
       { say: 'Set up a new app in the preset instead:', lines: [presetExample.init] },
