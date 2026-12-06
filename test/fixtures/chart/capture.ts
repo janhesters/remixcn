@@ -1,8 +1,9 @@
 // Captures the Chart examples in headless Chromium for UI reviews: the
 // desktop and narrow pages in both themes, a bar chart read from the
 // keyboard, a donut slice under the pointer, forced colors, right-to-left
-// text, the long labels at 320px with text at 200%, and the charts as the
-// server draws them without JavaScript. Run `bun run capture:chart-examples`.
+// text, a reversed axis of thirty days on a narrow page, the long labels at
+// 320px with text at 200%, and the charts as the server draws them without
+// JavaScript. Run `bun run capture:chart-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -108,6 +109,7 @@ const shots: Shot[] = [
       await page.keyboard.press('ArrowLeft')
     },
   },
+  { name: 'reversed-days-narrow-light', width: narrow, colorScheme: 'light', example: 'reversed-days' },
   { name: 'stacked-negative-interactive-light', width: desktop, colorScheme: 'light', section: 'more' },
   {
     name: 'long-labels-320-text-200-light',

@@ -23,7 +23,7 @@ import {
   ChartTooltipExample,
 } from '../../../registry/examples/chart-example.tsx'
 import { Bar, BarChart, CartesianGrid, ChartContainer, XAxis } from '#remixcn/ui/chart.tsx'
-import { ChangingData, LongLabels } from './islands.tsx'
+import { ChangingData, LongLabels, ReversedDays } from './islands.tsx'
 
 interface ScriptEntry {
   href: string
@@ -268,11 +268,14 @@ export function ChartExamples(handle: Handle<{ stylesheets: string[]; script: Sc
         <Section
           id="right-to-left"
           title="Right to left"
-          description="The categories run from right to left with reversed, and the config translates every label."
+          description="The categories run from right to left with reversed, and the config translates every label. Along a reversed axis, the labels that fit make room from the left edge, where the last day sits."
         >
           <div mix={gridStyles}>
             <Example name="rtl" title="Right to left">
               <ChartRtlExample />
+            </Example>
+            <Example name="reversed-days" title="Reversed days">
+              <ReversedDays />
             </Example>
           </div>
         </Section>
