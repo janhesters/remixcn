@@ -2,7 +2,8 @@
 // would in an app, and `/` links them all. A query string picks the theme
 // (`theme=dark`), right-to-left text (`dir=rtl`), today (`today=2026-10-08`,
 // the default, so a calendar's page stays the same) and the route a login or
-// signup form posts to (`action=/echo`, which lists what it got). It is a
+// signup form posts to (`action=/echo`, which lists what it got), and
+// `/<block>/pair` shows a block twice in one document, light and dark. It is a
 // test fixture for browser tests and UI reviews, not the public site.
 import { readFileSync } from 'node:fs'
 
@@ -97,6 +98,33 @@ export function BlockPage(
     return (
       <Document title={`RemixCN ${block.title}`} stylesheets={stylesheets} script={script} theme={theme} dir={dir}>
         <Page today={search.get('today') ?? fixtureToday} action={search.get('action') ?? undefined} />
+      </Document>
+    )
+  }
+}
+
+/**
+ * Two of a block in one document, the first in a light section and the second in a dark one, as an app that shows
+ * a block twice would render them: `/<block>/pair`.
+ */
+export function PairPage(
+  handle: Handle<{
+    block: FixtureBlock
+    Page: BlockComponent
+    stylesheets: string[]
+    script: ScriptEntry
+  }>,
+) {
+  return () => {
+    let { block, Page, stylesheets, script } = handle.props
+
+    return (
+      <Document title={`RemixCN ${block.title}: two in one document`} stylesheets={stylesheets} script={script}>
+        {(['light', 'dark'] as const).map((theme) => (
+          <section key={theme} data-theme={theme} data-pair={theme}>
+            <Page today={fixtureToday} />
+          </section>
+        ))}
       </Document>
     )
   }

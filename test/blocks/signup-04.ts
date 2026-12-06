@@ -62,5 +62,33 @@ export default {
         await image.waitFor({ state: 'hidden' })
       },
     },
+    {
+      title: 'keeps each of two Signup 04 covers in one document its own picture, dimmed by its own theme',
+      async run(t, { open }) {
+        let { page } = await open(t, '/signup-04/pair', { width: 1000 })
+        await page
+          .locator('[data-pair] img')
+          .evaluateAll((images) => Promise.all(images.map((img) => (img as HTMLImageElement).decode())))
+        let covers = await page.locator('[data-pair]').evaluateAll((sections) =>
+          sections.map((section) => {
+            let img = section.querySelector('img')!
+            let cover = img.parentElement!
+            return {
+              theme: section.getAttribute('data-pair'),
+              drawn: img.complete && img.naturalWidth === 1200,
+              layers: [
+                getComputedStyle(cover, '::before').backgroundColor,
+                getComputedStyle(cover, '::after').backgroundColor,
+              ],
+            }
+          }),
+        )
+        // The picture is an image of its own document, so its gradient and clip ids can't meet another cover's.
+        assert.deepEqual(covers, [
+          { theme: 'light', drawn: true, layers: ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)'] },
+          { theme: 'dark', drawn: true, layers: ['rgb(0, 0, 0)', 'rgb(51, 51, 51)'] },
+        ])
+      },
+    },
   ],
 } satisfies SignupBlockTests

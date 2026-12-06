@@ -1,7 +1,8 @@
 // Captures every block in headless Chromium for UI reviews: each on a wide
 // and a narrow window in both themes, and in the interaction that sets it
 // apart, such as a menu, a popover, a sheet, a collapsed sidebar, a
-// submitted login or signup or a dashboard row's drawer. Run `bun run capture:blocks-examples`; it writes
+// submitted login or signup or a dashboard row's drawer, and a block with a
+// cover twice in one document, light and dark. Run `bun run capture:blocks-examples`; it writes
 // docs/images/blocks/. Name categories or blocks after `--`, such as `-- login`,
 // to capture only those.
 import { mkdirSync } from 'node:fs'
@@ -235,6 +236,9 @@ const states: Record<string, State | State[]> = {
   ],
 }
 
+/** The blocks with a cover that also show twice in one document, light and dark, at `/<block>/pair`. */
+const pairs = new Set(['login-04', 'signup-04'])
+
 const only = process.argv.slice(2)
 const chosen = blocks.filter((block) => only.length === 0 || only.includes(block.name) || only.includes(block.category))
 
@@ -286,6 +290,9 @@ try {
         state.prepare,
         wholeState,
       )
+    }
+    if (pairs.has(block.name)) {
+      await capture(`${block.name}-pair-desktop`, `/${block.name}/pair`, desktop, 'light', undefined, true)
     }
   }
 } finally {

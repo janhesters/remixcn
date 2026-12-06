@@ -81,9 +81,12 @@ function Fade(handle: Handle<{ id: string; x1: string; x2: string; y1: string; y
   }
 }
 
-/** The cover's picture: shadcn's placeholder, filling its box as object-fit: cover would. */
-export function CoverImage() {
-  let id = (name: string) => `login-04-cover-${name}`
+/**
+ * The cover's picture: shadcn's placeholder, filling its box as object-fit: cover would. Its gradients and clip
+ * take ids from its own handle, so each cover on a page draws with its own definitions and theme.
+ */
+export function CoverImage(handle: Handle) {
+  let id = (name: string) => `login-04-cover-${handle.id}-${name}`
   let ref = (name: string) => `url(#${id(name)})`
   return () => (
     <svg
