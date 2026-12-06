@@ -159,7 +159,7 @@ const wide = '@media (width >= 48rem)'
 
 const styles = {
   // The two sidebars sit side by side inside the outer one, which clips the second while it's collapsed to icons.
-  pair: css({ display: 'flex', flex: '1 1 auto', minHeight: 0, overflow: 'hidden' }),
+  pair: css({ display: 'flex', flex: '1 1 auto', minHeight: 0, overflow: 'clip' }),
   // Wide, the first sidebar is a column as wide as an icon. In the narrow sheet it fills the sheet, with its labels,
   // as shadcn's does.
   icons: css({

@@ -78,7 +78,7 @@ const styles = {
     '@media (width >= 48rem)': { display: 'inline-block' },
   }),
   open: css({ '&[aria-expanded="true"]': { backgroundColor: 'var(--accent)' } }),
-  content: css({ width: '14rem', overflow: 'hidden', padding: 0, borderRadius: 'var(--radius-lg)' }),
+  content: css({ width: '14rem', padding: 0, borderRadius: 'var(--radius-lg)' }),
   list: css({ backgroundColor: 'transparent' }),
   group: css({ borderBottom: '1px solid var(--border)', '&:last-child': { borderBottom: 0 } }),
 }
