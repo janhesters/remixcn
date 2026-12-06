@@ -178,9 +178,9 @@ export interface InputOTPProps extends Omit<
   /**
    * What the input does about a password manager's badge, as input-otp's
    * prop of the same name. With increase-width, the default, the input
-   * reaches 40px past the slots' right edge once it finds a badge over that
-   * edge and that room is free, so the badge sits beside the last slot
-   * instead of over it. none leaves the input the size of the slots.
+   * reaches 40px past the slots' right edge once it finds its own badge
+   * and that room is free, so the badge sits beside the last slot instead
+   * of over it. none leaves the input the size of the slots.
    */
   pushPasswordManagerStrategy?: 'increase-width' | 'none'
   /** Groups, slots and separators that draw the code. */
@@ -230,6 +230,26 @@ const knownBadges = [
   '[data-dashlanecreated]',
   '[style$="2147483647 !important;"]',
 ].join(',')
+
+// The inputs a known badge sits beside, as LastPass's icon does: its fields.
+function badgeFields(known: Element) {
+  let parent = known.parentElement
+  if (!parent || parent === document.body) return []
+  return [...parent.children].filter((child) => child instanceof HTMLInputElement)
+}
+
+// A known badge counts beside this input only. Others count where badges sit,
+// 18px inside the slots' right edge, halfway down.
+function hasBadge(box: HTMLElement, input: HTMLInputElement) {
+  for (let known of document.querySelectorAll(knownBadges)) {
+    if (badgeFields(known).includes(input)) return true
+  }
+  let rect = box.getBoundingClientRect()
+  let hit = document.elementFromPoint(rect.right - badgeInset, rect.top + rect.height / 2)
+  if (!hit || hit === input || box.contains(hit)) return false
+  let known = hit.closest(knownBadges)
+  return !known || badgeFields(known).length === 0
+}
 
 // The narrowest a slot gets, in rem, whatever font size a caller gives the slots.
 const slotMinWidth = '0.875rem'
@@ -711,18 +731,8 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
     return handle.props.pushPasswordManagerStrategy ?? 'increase-width'
   }
 
-  /**
-   * Looks for a password manager's badge as input-otp does: a badge it knows
-   * anywhere on the page, or anything but the code itself at the point where
-   * badges sit, 18px inside the slots' right edge and halfway down.
-   */
   function findBadge() {
-    if (!box || !input || badge || strategy() === 'none') return
-    if (!document.querySelector(knownBadges)) {
-      let rect = box.getBoundingClientRect()
-      let hit = document.elementFromPoint(rect.right - badgeInset, rect.top + rect.height / 2)
-      if (!hit || hit === input || box.contains(hit)) return
-    }
+    if (!box || !input || badge || strategy() === 'none' || !hasBadge(box, input)) return
     badge = true
     stopBadgeSearch()
     watchBadgeRoom()
@@ -762,13 +772,10 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
   }
 
   /**
-   * The badge's room is free when 40px past the slots' right edge stay in the
-   * window and inside the box and every ancestor that clips or scrolls, as
-   * input-otp 1.5.0 checks the nearest of them, so the wider input never
-   * makes the page or a container scroll sideways. Each is measured as if it
-   * weren't scrolled sideways, so overflow the wider input made already never
-   * counts as room. Without that room the input keeps the slots' size, and
-   * the badge stays where its manager put it, as in input-otp.
+   * The room is free when 40px past the slots' right edge stay in the window
+   * and in every box that clips or scrolls (input-otp 1.5.0 checks the
+   * nearest), each measured unscrolled, so the input's own overflow never
+   * counts as room and nothing scrolls sideways.
    */
   function hasBadgeRoom() {
     if (!box) return false
@@ -781,13 +788,13 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
   }
 
   function checkBadgeRoom() {
-    let room = hasBadgeRoom()
-    if (room === badgeRoom) return
-    badgeRoom = room
-    // The wider input leaves before the next paint, so no frame shows an
-    // overflow the page could scroll sideways in.
-    if (!room) input?.removeAttribute('data-badge-space')
-    void handle.update()
+    badgeRoom = hasBadgeRoom()
+    syncBadgeSpace()
+  }
+
+  // The room's one owner. It acts at once, so no painted frame overflows.
+  function syncBadgeSpace() {
+    input?.toggleAttribute('data-badge-space', running && badge && badgeRoom && strategy() !== 'none')
   }
 
   // As in input-otp, a focus looks for a badge at once, after 2 and after 5
@@ -885,6 +892,7 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
 
   function afterRender() {
     syncInput()
+    syncBadgeSpace()
     checkLength()
     let max = maxLength()
     if (checked !== undefined && current !== checked && checked.length < max && current.length === max && input) {
@@ -927,7 +935,7 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
       autocomplete = 'one-time-code',
       autocapitalize = 'off',
       spellcheck = 'false',
-      pushPasswordManagerStrategy = 'increase-width',
+      pushPasswordManagerStrategy: _pushPasswordManagerStrategy,
       containerClass,
       containerMix,
       children,
@@ -966,7 +974,6 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
     handle.queueTask(running ? afterRender : start)
 
     let pending = running ? undefined : 'true'
-    let badgeSpaced = running && badge && badgeRoom && pushPasswordManagerStrategy !== 'none'
     let reset = value !== undefined ? initialControlled : defaultValue
     let keyboard = pattern === undefined || pattern === REGEXP_ONLY_DIGITS ? 'numeric' : 'text'
     // A browser-owned attribute stays out of the props when unset, since an undefined prop removes it on every render.
@@ -996,7 +1003,6 @@ export function InputOTP(handle: Handle<InputOTPProps, InputOTPContext>) {
           data-slot="input-otp-input"
           {...native}
           data-pending={pending}
-          data-badge-space={badgeSpaced ? 'true' : undefined}
           maxLength={max}
           pattern={pattern}
           inputMode={inputMode ?? keyboard}
