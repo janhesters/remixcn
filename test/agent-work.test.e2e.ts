@@ -1,23 +1,23 @@
 import * as assert from 'remix/assert'
-import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createAgentWorkExamples } from './fixtures/agent-work/server.tsx'
+import { probe } from './phases.ts'
+import { serveExamples } from './serve-examples.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#655).
+const it = probe('agent-work')
 
 // Pages open with reduced motion, so panels move in 0s and running titles
 // don't shimmer.
 async function open(t: TestContext, { hydrate = true } = {}) {
-  let examples = await createAgentWorkExamples()
-  t.after(() => void examples.close())
-
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let { page, server, newPage } = await serveExamples(t, 'agent work', createAgentWorkExamples)
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.goto('/', { waitUntil: hydrate ? 'domcontentloaded' : 'commit' })
   if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
-  return { page, server }
+  return { page, server, newPage }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -229,15 +229,14 @@ describe('Task, Queue and Subagent examples', () => {
   })
 
   it('render the first state on the server, keep it through hydration, and do nothing without JavaScript', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
+    let { page, server, newPage } = await open(t, { hydrate: false })
     await page.waitForLoadState('domcontentloaded')
     let before = await states(page)
     await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
     assert.deepEqual(await states(page), before)
 
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let staticPage = await context.newPage()
+    // A page without JavaScript never answers the watchdog's checks.
+    let staticPage = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await staticPage.goto('/')
     let running = staticPage
       .locator('[data-example="Task states"]')

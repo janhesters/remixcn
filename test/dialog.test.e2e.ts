@@ -1,12 +1,11 @@
-import type { BrowserContext, BrowserContextOptions } from 'playwright'
 import * as assert from 'remix/assert'
-import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createDialogExamples } from './fixtures/dialog/server.tsx'
-import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
+import { phase, probe } from './phases.ts'
+import { serveExamples } from './serve-examples.ts'
 
 // Each test records its phases, so one that fails or never finishes says where it was (#423).
 const it = probe('dialog')
@@ -17,29 +16,7 @@ async function open(
   t: TestContext,
   { reducedMotion = 'reduce' as 'reduce' | 'no-preference', path = '/', hydrate = true } = {},
 ) {
-  phase(t, 'open: start')
-  // First, so its teardown keeps a failed test's trace before the page closes.
-  let trace = traceOnFailure(t)
-  let examples = await step(t, 'create the dialog examples', createDialogExamples)
-  t.after(() => void examples.close())
-
-  let server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
-  // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
-  // and server. So a context a test opens beside that page closes first: on Node 24.3.0 a connection
-  // it keeps open, even one that never sent a request, holds the server's close (#423).
-  let contexts: BrowserContext[] = []
-  t.after(() => Promise.all(contexts.map((context) => context.close())))
-  let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
-  let browser = page.context().browser()!
-  /** Opens a page in a context of its own beside the runner's, recorded as `label`. */
-  let newPage = async (label: string, options: BrowserContextOptions, { watchdog = true } = {}) => {
-    let context = await step(t, `${label}: browser.newContext(${JSON.stringify(options)})`, () =>
-      browser.newContext({ baseURL: server.baseUrl, ...options }),
-    )
-    contexts.push(context)
-    return watchPage(t, await step(t, `${label}: context.newPage()`, () => context.newPage()), { label, watchdog })
-  }
-  await step(t, 'start the trace', () => trace.start(page))
+  let { page, newPage } = await serveExamples(t, 'dialog', createDialogExamples)
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
   await page.goto(path)
   phase(t, 'open: navigated')

@@ -1,10 +1,14 @@
 import * as assert from 'remix/assert'
-import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createDrawerExamples } from './fixtures/drawer/server.tsx'
+import { probe } from './phases.ts'
+import { serveExamples } from './serve-examples.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#655).
+const it = probe('drawer')
 
 // Pages open with reduced motion, so transitions take 0s and every read sees
 // the final style. The motion test opts back in.
@@ -12,15 +16,11 @@ async function open(
   t: TestContext,
   { reducedMotion = 'reduce' as 'reduce' | 'no-preference', path = '/', hydrate = true } = {},
 ) {
-  let examples = await createDrawerExamples()
-  t.after(() => void examples.close())
-
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let { page, server, newPage } = await serveExamples(t, 'drawer', createDrawerExamples)
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
   await page.goto(path)
   if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server }
+  return { page, server, newPage }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -265,10 +265,9 @@ describe('Drawer examples', () => {
   })
 
   it('open and close natively without JavaScript, with Escape and the close buttons, and still submit', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let static_ = await context.newPage()
+    let { page, newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.emulateMedia({ reducedMotion: 'reduce' })
     await static_.goto('/')
     assert.equal(await static_.locator('dialog[open]').count(), 0)
@@ -298,10 +297,9 @@ describe('Drawer examples', () => {
   })
 
   it('keep snap buttons disabled until the drawer runs', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let static_ = await context.newPage()
+    let { page, newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.goto('/')
     let buttons = example(static_, 'Snap points').locator('[data-slot="drawer-snap-point-button"]')
     assert.deepEqual(await buttons.evaluateAll((all) => all.map((button) => (button as HTMLButtonElement).disabled)), [
@@ -327,10 +325,9 @@ describe('Drawer examples', () => {
   })
 
   it('read a drawer that starts open before any script runs, and make it modal once hydrated', async (t) => {
-    let { page, server } = await open(t, { path: '/starts-open' })
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let static_ = await context.newPage()
+    let { page, newPage } = await open(t, { path: '/starts-open' })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.goto('/starts-open')
     assert.equal(await static_.getByRole('heading', { name: 'New payment terms' }).isVisible(), true)
     assert.equal(await openDrawer(static_).evaluate((dialog) => dialog.matches(':modal')), false)

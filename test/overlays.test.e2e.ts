@@ -1,11 +1,15 @@
 import * as assert from 'remix/assert'
-import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createOverlayExamples } from './fixtures/overlays/server.tsx'
 import { reportMetric } from './metrics.ts'
+import { phase, probe } from './phases.ts'
+import { serveExamples } from './serve-examples.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#655).
+const it = probe('overlays')
 
 // Pages open with reduced motion, so popups appear without a fade and every
 // read sees the final style. The motion test opts back in.
@@ -17,15 +21,15 @@ async function open(
     colorScheme = 'light' as 'light' | 'dark',
   } = {},
 ) {
-  let examples = await createOverlayExamples()
-  t.after(() => void examples.close())
-
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
+  let { page, newPage } = await serveExamples(t, 'overlay', createOverlayExamples)
   await page.emulateMedia({ colorScheme, reducedMotion })
   await page.goto('/')
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server }
+  phase(t, 'open: navigated')
+  if (hydrate) {
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    phase(t, 'open: hydrated')
+  }
+  return { page, newPage }
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -462,10 +466,8 @@ describe('Popover, Hover Card and Tooltip examples', () => {
   })
 
   it('follow a link on the first tap, opening no hover card or tooltip on touch', async (t) => {
-    let { page, server } = await open(t, { hydrate: false })
-    let context = await page.context().browser()!.newContext({ hasTouch: true, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let touch = await context.newPage()
+    let { newPage } = await open(t, { hydrate: false })
+    let touch = await newPage('touch', { hasTouch: true })
     await touch.goto('/')
     await touch.locator('html[data-ready]').waitFor({ state: 'attached' })
 
@@ -479,10 +481,9 @@ describe('Popover, Hover Card and Tooltip examples', () => {
   })
 
   it('open a popover natively without JavaScript, and from the server outside a client entry', async (t) => {
-    let { page, server } = await open(t)
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let static_ = await context.newPage()
+    let { page, newPage } = await open(t)
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.goto('/')
 
     for (let current of [static_, page]) {
@@ -508,10 +509,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
   })
 
   it('keep a popover the browser opened before the script ran, now beside its trigger', async (t) => {
-    let examples = await createOverlayExamples()
-    t.after(() => void examples.close())
-    let server = await createTestServer(examples.fetch)
-    let page = await t.serve(server)
+    let { page } = await serveExamples(t, 'overlay', createOverlayExamples)
     let release!: () => void
     let released = new Promise<void>((resolve) => (release = resolve))
     await page.route(

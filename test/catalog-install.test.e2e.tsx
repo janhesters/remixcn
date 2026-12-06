@@ -305,7 +305,7 @@ document.documentElement.dataset.failed = JSON.stringify(failed)
     })
     // t.serve() adds its cleanup only once it opened its page, so a server it never took closes here.
     let served = await step(t, "open t.serve's page", () => t.serve(server)).catch(async (error: unknown) => {
-      await server.close()
+      await step(t, 'close the server t.serve() never took', () => server.close())
       throw error
     })
     let page = watchPage(t, served)
