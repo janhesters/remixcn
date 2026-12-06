@@ -27,10 +27,12 @@ interface OpenOptions {
   contextTrace?: string
   // Runs in the page before its own scripts.
   init?: () => void
+  // Installs Playwright's clock before the page loads, so runFor drives its timers.
+  clock?: boolean
 }
 
 // Pages open with reduced motion, so transitions take 0s and every read sees the final style.
-async function open(t: TestContext, { javaScript = 'on', hold, answer, contextTrace, init }: OpenOptions = {}) {
+async function open(t: TestContext, { javaScript = 'on', hold, answer, contextTrace, init, clock }: OpenOptions = {}) {
   phase(t, 'open: start')
   // First, so its teardown keeps a failed test's trace before the page closes.
   let trace = traceOnFailure(t)
@@ -67,6 +69,7 @@ async function open(t: TestContext, { javaScript = 'on', hold, answer, contextTr
   }
   if (hold) await hold.attach(page, '**/entry.ts*')
   if (init) await page.addInitScript(init)
+  if (clock) await page.clock.install()
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   // A held entry module also holds the load event, so such a page is read once it commits.
   await page.goto('/', { waitUntil: hold ? 'commit' : 'load' })
@@ -820,6 +823,42 @@ function badgeBesideLastSlot(page: Page, id: string) {
 
 // A focus looks for a badge at once, again after 2 and 5 seconds, and makes room within a task of finding it.
 const firstBadgeSearch = 300
+// Past the last search, 5 seconds after the focus, and the end of the search a second later.
+const wholeBadgeSearch = 6100
+
+/**
+ * Adds a badge over a code's last slot, 8px inside its input's right edge,
+ * that follows the input as a manager's does. A LastPass badge sits beside
+ * its field in the field's parent, which names that field; any other badge
+ * sits on the page's body and names none.
+ */
+function addBadge(page: Page, id: string, { besideField = false } = {}) {
+  return page.evaluate(
+    ({ id, besideField }) => {
+      let input = document.getElementById(id)!
+      let badge = document.createElement('div')
+      badge.dataset.simulatedBadge = id
+      if (besideField) badge.setAttribute('data-lastpass-icon-root', 'true')
+      Object.assign(badge.style, {
+        position: 'fixed',
+        zIndex: '2147483646',
+        width: '24px',
+        height: '24px',
+        background: '#c8102e',
+      })
+      let place = () => {
+        let rect = input.getBoundingClientRect()
+        badge.style.left = `${rect.right - 32}px`
+        badge.style.top = `${rect.top + (rect.height - 24) / 2}px`
+      }
+      new ResizeObserver(place).observe(input)
+      if (besideField) input.after(badge)
+      else document.body.append(badge)
+      place()
+    },
+    { id, besideField },
+  )
+}
 
 describe('Input OTP beside a password manager badge', () => {
   it('moves the badge beside the last slot when there is room, and keeps typing, paste and the form', async (t) => {
@@ -923,10 +962,10 @@ describe('Input OTP beside a password manager badge', () => {
   })
 
   it('keeps the input at the slots size with the strategy off', async (t) => {
-    let { page } = await open(t)
+    let { page } = await open(t, { clock: true })
 
     await page.locator('#badge-off').click()
-    await page.waitForTimeout(firstBadgeSearch)
+    await page.clock.runFor(wholeBadgeSearch)
     let off = await badgeLayout(page, 'badge-off')
     assert.equal(off.spaced, false)
     assert.equal(off.input.width, off.box.width)
@@ -934,18 +973,129 @@ describe('Input OTP beside a password manager badge', () => {
   })
 
   it('takes no room for a code without a badge', async (t) => {
-    let { page } = await open(t)
+    let { page } = await open(t, { clock: true })
     let input = page.locator('#input-otp-demo-digits')
 
     await input.click()
-    // Past the search at focus and the one two seconds later.
-    await page.waitForTimeout(2000 + firstBadgeSearch)
+    await page.clock.runFor(wholeBadgeSearch)
     let plain = await badgeLayout(page, 'input-otp-demo-digits')
     assert.equal(plain.spaced, false)
     assert.equal(plain.badge, undefined)
     assert.equal(plain.input.width, plain.box.width)
     await page.keyboard.type('123')
     assert.equal(await input.inputValue(), '123')
+  })
+
+  it('takes no room for a known badge that names another field', async (t) => {
+    let { page } = await open(t, { clock: true })
+    // A LastPass badge beside a field of another form, which names that field.
+    await page.evaluate(() => {
+      let row = document.createElement('div')
+      let field = Object.assign(document.createElement('input'), { id: 'other-field' })
+      field.setAttribute('aria-label', 'Another field')
+      let badge = document.createElement('div')
+      badge.setAttribute('data-lastpass-icon-root', 'true')
+      row.append(field, badge)
+      document.body.append(row)
+    })
+    let input = page.locator('#input-otp-demo-digits')
+
+    await input.click()
+    await page.clock.runFor(wholeBadgeSearch)
+    let layout = await badgeLayout(page, 'input-otp-demo-digits')
+    assert.equal(layout.spaced, false)
+    assert.equal(layout.input.width, layout.box.width)
+    await page.keyboard.type('123')
+    assert.equal(await input.inputValue(), '123')
+  })
+
+  for (let { name, besideField, after } of [
+    { name: 'a LastPass badge beside the code, two seconds after the focus', besideField: true, after: 1000 },
+    { name: 'a badge on the page over the code, five seconds after the focus', besideField: false, after: 4000 },
+  ]) {
+    it(`makes room for ${name}`, async (t) => {
+      let { page } = await open(t, { clock: true })
+      let input = page.locator('#input-otp-demo-digits')
+
+      await input.click()
+      await page.keyboard.type('12')
+      await page.clock.runFor(after)
+      await addBadge(page, 'input-otp-demo-digits', { besideField })
+      assert.equal((await badgeLayout(page, 'input-otp-demo-digits')).spaced, false, 'no search ran since it came')
+
+      await page.clock.runFor(1100)
+      await badgeBesideLastSlot(page, 'input-otp-demo-digits')
+      let layout = await badgeLayout(page, 'input-otp-demo-digits')
+      assert.equal(layout.input.width, layout.box.width + 40)
+      assert.equal(layout.pageOverflow, 0)
+      assert.ok(layout.badge && !overlaps(layout.badge, layout.last), 'the badge stays clear of the last slot')
+      assert.equal(await page.evaluate(() => document.activeElement?.id), 'input-otp-demo-digits', 'focus stays')
+      await page.keyboard.type('34')
+      assert.equal(await input.inputValue(), '1234')
+      assert.equal(await slots(page, 'input-otp-demo-digits'), '1|2|3|4||')
+    })
+  }
+
+  it('follows room that leaves and comes back within one task, and never overflows', async (t) => {
+    // Regression: two room checks in one task removed the room and left it out once it came back;
+    // https://github.com/janhesters/remixcn/issues/638
+    let { page } = await open(t)
+    await page.locator('#badge-room').click()
+    await page.keyboard.type('12')
+    await badgeBesideLastSlot(page, 'badge-room')
+
+    let states = await page.evaluate(async () => {
+      let input = document.getElementById('badge-room')!
+      let box = input.parentElement!
+      let holder = box.parentElement!
+      let root = document.documentElement
+      let read = () => ({
+        spaced: input.hasAttribute('data-badge-space'),
+        overflow: root.scrollWidth - root.clientWidth,
+      })
+      let frame = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+      let tighten = () => {
+        holder.style.overflowX = 'hidden'
+        holder.style.maxWidth = `${box.getBoundingClientRect().width}px`
+      }
+      let loosen = () => {
+        holder.style.overflowX = ''
+        holder.style.maxWidth = ''
+      }
+      let notify = () => window.dispatchEvent(new Event('resize'))
+
+      let seen: Array<ReturnType<typeof read>> = []
+      tighten()
+      notify()
+      seen.push(read())
+      loosen()
+      notify()
+      seen.push(read())
+      await frame()
+      seen.push(read())
+      tighten()
+      notify()
+      notify()
+      seen.push(read())
+      await frame()
+      seen.push(read())
+      loosen()
+      notify()
+      await frame()
+      seen.push(read())
+      return seen
+    })
+    assert.deepEqual(states, [
+      { spaced: false, overflow: 0 },
+      { spaced: true, overflow: 0 },
+      { spaced: true, overflow: 0 },
+      { spaced: false, overflow: 0 },
+      { spaced: false, overflow: 0 },
+      { spaced: true, overflow: 0 },
+    ])
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'badge-room', 'focus stays')
+    assert.equal(await page.locator('#badge-room').inputValue(), '12')
+    assert.equal(await slots(page, 'badge-room'), '1|2||||')
   })
 })
 
