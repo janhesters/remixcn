@@ -179,10 +179,15 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
   let copiedTimer: ReturnType<typeof setTimeout> | undefined
   let notice: { kind: 'info' | 'error'; text: string } | undefined
   let panes = new Map<CopyTarget, HTMLElement>()
+  /** Counts every change of what the dialog shows, so a copy that ends after one reports nothing. */
+  let shown = 0
+  /** The preset the dialog showed last. Back or Forward can change it while the dialog stays open. */
+  let shownCode: string | undefined
 
   handle.signal.addEventListener('abort', () => clearTimeout(copiedTimer))
 
   let clearCopy = () => {
+    shown += 1
     clearTimeout(copiedTimer)
     copiedTimer = undefined
     copied = undefined
@@ -202,13 +207,17 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
 
   let copy = async (target: CopyTarget, text: string, what: string) => {
     clearCopy()
+    let started = shown
+    // A tab, package manager, mode, preset or another copy since the click shows other text: the result isn't its.
+    let stale = () => handle.signal.aborted || shown !== started
     // Clears the last status first, so the same one twice is announced twice.
     await handle.update()
+    if (stale()) return
     try {
       if (!navigator.clipboard) throw new Error('No clipboard')
       await navigator.clipboard.writeText(text)
     } catch {
-      if (handle.signal.aborted) return
+      if (stale()) return
       selectPane(target)
       notice = {
         kind: 'error',
@@ -217,7 +226,7 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
       void handle.update()
       return
     }
-    if (handle.signal.aborted) return
+    if (stale()) return
     copied = target
     notice = { kind: 'info', text: `Copied ${what} to the clipboard.` }
     copiedTimer = setTimeout(() => {
@@ -258,6 +267,9 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
   return () => {
     let { open, onOpenChange, config, setup, returnFocus } = handle.props
     let output = getCodeOutput(setup, config)
+    // Another preset shows other commands: what the earlier one copied, or still copies, isn't theirs.
+    if (shownCode !== undefined && shownCode !== output.code) clearCopy()
+    shownCode = output.code
     let current = output.newProject.find((command) => command.id === manager) ?? output.newProject[0]!
     let applied = output.apply[mode]
     let modeTitle = applyModes.find((option) => option.value === mode)!.title

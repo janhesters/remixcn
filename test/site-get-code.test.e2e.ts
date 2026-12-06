@@ -93,6 +93,54 @@ async function copyFrom(page: Page, label: string) {
   return after.at(-1)!
 }
 
+/**
+ * Makes each clipboard write wait until the test answers it, with a refusal or a success, and gives
+ * what a test of a late answer reads: how many copies show Copied, and a wait for the writes started.
+ */
+async function holdClipboard(page: Page) {
+  await page.evaluate(() => {
+    let writes = (window as unknown as { clipboardWrites: string[] }).clipboardWrites
+    let answers: ((refuse: boolean) => void)[] = []
+    Object.assign(window, {
+      answerClipboard: (refuse: boolean) => answers.shift()?.(refuse),
+    })
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: (text: string) =>
+          new Promise<void>((resolve, reject) => {
+            writes.push(text)
+            answers.push((refuse) =>
+              refuse ? reject(new DOMException('Write permission denied.', 'NotAllowedError')) : resolve(),
+            )
+          }),
+      },
+    })
+  })
+  return {
+    answer: (refuse = false) =>
+      page.evaluate(
+        (value) => (window as unknown as { answerClipboard: (refuse: boolean) => void }).answerClipboard(value),
+        refuse,
+      ),
+    copied: () => dialog(page).getByRole('button', { name: 'Copied', exact: true }).count(),
+    pending: (count: number) => until(async () => (await writes(page)).length, count, 'the write started'),
+    settled: () => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 100)))),
+  }
+}
+
+/** Commits a theme in its picker, and waits until the frame shows it. */
+async function chooseTheme(page: Page, name: string) {
+  await page
+    .locator('[data-create-picker]')
+    .getByRole('button', { name: /^Theme / })
+    .click()
+  await page.getByRole('menu', { name: 'Theme' }).getByRole('menuitemradio', { name }).click()
+  await page.keyboard.press('Escape')
+  let code = encodePreset(preset({ theme: name.toLowerCase() }))
+  await until(() => framePreset(page), code, `the frame shows ${name}`)
+}
+
 /** The header's buttons and links after the navigation, which an app's action joins. */
 const headerEnd = (page: Page) =>
   page
@@ -166,12 +214,23 @@ describe('Get Code in the Create editor', () => {
   })
 
   it('gives Theme Tokens that take effect where the panel says to link them, also after an installed preset', async (t) => {
-    let { page } = await openEditor(t, `${create}?preset=${blueCode}`)
+    // A monospace body font, whose stack the body's --font-sans takes, not the theme's own --font-mono.
+    let mono = preset({ theme: 'blue', chartColor: 'blue', radius: 'large', font: 'jetbrains-mono' })
+    let { page } = await openEditor(t, `${create}?preset=${encodePreset(mono)}`)
     await openGetCode(page)
     await dialog(page).getByRole('tab', { name: 'Theme Tokens' }).click()
+    let instructions = await dialog(page)
+      .locator('[data-get-code-panel="theme"] [data-slot="field-description"]')
+      .innerText()
+    assert.match(
+      instructions.replace(/\s+/g, ' '),
+      /a stylesheet your app links last: after theme\.css, and after preset\.css when remixcn installed a preset/,
+      'the panel says to link the copy after theme.css and preset.css',
+    )
     let copied = await copyFrom(page, 'Copy Theme')
+    assert.equal(copied, themeCss(mono))
 
-    // An app remixcn set up with another preset links theme.css, then its preset.css; the copied CSS comes last.
+    // An app remixcn set up with another preset links theme.css, then its preset.css; the copied CSS comes last, as the panel says.
     let theme = readFileSync(new URL('../registry/lib/theme.css', import.meta.url), 'utf8')
     let installed = presetStyleSheet(resolvePreset(preset({ theme: 'violet', chartColor: 'emerald', radius: 'none' })))
     let tokens = ['--primary', '--chart-1', '--radius', '--font-sans']
@@ -182,7 +241,10 @@ describe('Get Code in the Create editor', () => {
         `<!doctype html><html><head>${sheets.map((sheet) => `<style>${sheet}</style>`).join('')}</head><body></body></html>`,
       )
       return app.evaluate(
-        (names) => names.map((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()),
+        (names) => [
+          ...names.map((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()),
+          getComputedStyle(document.body).fontFamily,
+        ],
         tokens,
       )
     }
@@ -191,6 +253,7 @@ describe('Get Code in the Create editor', () => {
     let after = await read([theme, installed, copied])
     assert.deepEqual(after, alone, 'the copied tokens win over the installed preset')
     for (let [index, name] of tokens.entries()) assert.notEqual(before[index], alone[index], `${name} changes`)
+    assert.match(after.at(-1)!, /^["']?JetBrains Mono Variable/, 'the body text takes the chosen body font')
   })
 
   it('keeps a shared preset’s output after a reload and a canvas change, and leaves previews out', async (t) => {
@@ -278,6 +341,100 @@ describe('Get Code in the Create editor', () => {
     await page.keyboard.press('Escape')
     await dialog(page).waitFor({ state: 'hidden' })
     await until(() => isFocused(getCodeButton(page)), true, 'focus returns to Get Code')
+  })
+
+  it('reports a copy only for the command still on screen when the clipboard answers late', async (t) => {
+    let { page, problems } = await openEditor(t, `${create}?preset=${blueCode}`)
+    let { answer, copied, pending, settled } = await holdClipboard(page)
+
+    await openGetCode(page)
+    let copyCommand = dialog(page).getByRole('button', { name: 'Copy Command', exact: true })
+
+    // Another package manager before the answer: the bun command on screen isn't marked copied.
+    await copyCommand.click()
+    await pending(1)
+    await dialog(page).getByRole('tab', { name: 'bun' }).click()
+    await answer()
+    await settled()
+    assert.equal(await copied(), 0, 'the bun command is not marked copied')
+    assert.equal(await status(page).textContent(), '', 'no status for the npm copy')
+    assert.equal(await dialog(page).locator('[data-get-code-copy-icon="new-project"] svg').count(), 1)
+    assert.equal(await copyCommand.textContent(), 'Copy Command')
+
+    // Another pane before a refusal: nothing in the new pane is selected or reported.
+    await copyCommand.click()
+    await pending(2)
+    await dialog(page).getByRole('tab', { name: 'Existing Project' }).click()
+    await answer(true)
+    await settled()
+    assert.equal(await status(page).getAttribute('data-kind'), null, 'no error for the earlier pane')
+    assert.equal(await page.evaluate(() => document.getSelection()?.toString() ?? ''), '', 'nothing is selected')
+
+    // A second copy while the first waits: only the second reports.
+    let theme = applyCommands(getCodeSetup, blueCode).theme
+    await copyCommand.click()
+    await pending(3)
+    await dialog(page)
+      .getByRole('radio', { name: /^Theme only/ })
+      .check()
+    await copyCommand.click()
+    await pending(4)
+    assert.equal((await writes(page)).at(-1), theme)
+    await answer()
+    await settled()
+    assert.equal(await copied(), 0, 'the full preset copy reports nothing')
+    await answer()
+    await until(copied, 1, 'the theme copy says Copied')
+    assert.match((await status(page).textContent()) ?? '', /^Copied the theme only command/)
+    assert.deepEqual(problems, [])
+  })
+
+  it('reports no late copy once Back or Forward shows another preset in the open dialog', async (t) => {
+    let { page, problems } = await openEditor(t, create)
+    let [blueTheme, greenTheme] = ['blue', 'green'].map((theme) => encodePreset(preset({ theme })))
+    await chooseTheme(page, 'Blue')
+    await page.locator('body').press('Control+p')
+    let search = page.getByRole('dialog', { name: 'Open a canvas' })
+    await search.waitFor()
+    await page.keyboard.type('button')
+    await search.getByRole('option', { name: 'Button', exact: true }).click()
+    await search.waitFor({ state: 'hidden' })
+    await until(async () => new URL(page.url()).searchParams.get('item'), 'button', 'the canvas changed')
+    await chooseTheme(page, 'Green')
+
+    let { answer, copied, pending, settled } = await holdClipboard(page)
+    await openGetCode(page)
+    let copyCommand = dialog(page).getByRole('button', { name: 'Copy Command', exact: true })
+    let shownCommand = () => dialog(page).locator('[data-get-code-command="new-project"]').textContent()
+
+    // Back shows Blue while the Green copy waits: its success doesn't mark the Blue command copied.
+    await copyCommand.click()
+    await pending(1)
+    await page.goBack()
+    await until(() => dialog(page).getAttribute('data-preset'), blueTheme, 'Back shows Blue in the dialog')
+    assert.equal(await shownCommand(), command('npm', blueTheme))
+    await answer()
+    await settled()
+    assert.equal(await copied(), 0, 'the Blue command is not marked copied')
+    assert.equal(await status(page).textContent(), '', 'no status for the Green copy')
+
+    // Forward shows Green while the Blue copy waits: its refusal selects nothing and reports nothing.
+    await copyCommand.click()
+    await pending(2)
+    await page.goForward()
+    await until(() => dialog(page).getAttribute('data-preset'), greenTheme, 'Forward shows Green in the dialog')
+    assert.equal(await shownCommand(), command('npm', greenTheme))
+    await answer(true)
+    await settled()
+    assert.equal(await status(page).getAttribute('data-kind'), null, 'no error for the Blue copy')
+    assert.equal(await page.evaluate(() => document.getSelection()?.toString() ?? ''), '', 'nothing is selected')
+
+    // A copy of the preset on screen still reports.
+    await copyCommand.click()
+    await pending(3)
+    await answer()
+    await until(copied, 1, 'the Green copy says Copied')
+    assert.deepEqual(problems, [])
   })
 
   it('selects the text and says how to copy it when the clipboard refuses', async (t) => {
