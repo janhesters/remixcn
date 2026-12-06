@@ -16,6 +16,11 @@ export interface ChangelogEntry {
 /** The user-facing changes on main, newest day first, from the merged pull requests (#449). */
 export const entries: ChangelogEntry[] = [
   {
+    day: '2026-12-06',
+    change: 'Registry items are built and tested with Remix 3.4.0',
+    prs: [736],
+  },
+  {
     day: '2026-12-04',
     change: 'The Forms guide, which builds a form with browser and server checks in a Remix 3 app',
     prs: [466],

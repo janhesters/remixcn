@@ -45,7 +45,7 @@ const resolutionErrors: Array<[installer: string, says: string, fix: string]> = 
   ],
   [
     'remixcn',
-    'button is written for remix 4.0.0, but the app runs remix 3.3.0',
+    'button is written for remix 4.0.0, but the app runs remix 3.4.0',
     "The payload's meta.remix has another major version than the app's remix.",
   ],
   [

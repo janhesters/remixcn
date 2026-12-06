@@ -308,7 +308,7 @@ export const page: DocsPage = {
           <li>A saved post redirects with status 303 to a page that says what was saved.</li>
         </List>
         <P>
-          The code below is written for <Code>remix@3.3.0</Code>, in the files of an app that <Code>npx remix new</Code>{' '}
+          The code below is written for <Code>remix@3.4.0</Code>, in the files of an app that <Code>npx remix new</Code>{' '}
           set up.
         </P>
       </Section>

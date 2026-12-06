@@ -187,7 +187,7 @@ const troubles: Array<[code: keyof typeof exitCodes, says: string, fix: string]>
   [
     'PROJECT',
     'RemixCN supports Remix 3 apps, but package.json resolves remix to 2.x.',
-    'Install remix 3 in the app. RemixCN is tested with remix 3.3.0.',
+    'Install remix 3 in the app. RemixCN is tested with remix 3.4.0.',
   ],
   [
     'PROJECT',
