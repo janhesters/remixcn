@@ -1,13 +1,25 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { crc32 } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 
+import { Uint8ArrayReader, Uint8ArrayWriter, ZipWriter } from '@zip.js/zip.js'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { exactUtf8, findSecrets, isSecretFile, showPath } from './secrets.ts'
+import { traceLimits } from './trace-scan.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
@@ -265,5 +277,300 @@ describe('check:secrets', () => {
     assert.equal(result.status, 1)
     assert.match(result.stderr, /browser\.log:1: looks like a GitHub token/)
     assert.match(result.stderr, /trace\.zip:2: looks like an npm token/)
+  })
+})
+
+/**
+ * A ZIP archive made at runtime, as Playwright writes a trace: each entry
+ * deflated, or stored where `level` says 0.
+ */
+async function zipOf(
+  entries: Array<[string, string | Uint8Array, { level?: number; extraField?: Map<number, Uint8Array> }?]>,
+) {
+  let writer = new ZipWriter(new Uint8ArrayWriter(), { useWebWorkers: false })
+  for (let [name, content, options] of entries) {
+    let bytes = typeof content === 'string' ? Buffer.from(content) : content
+    await writer.add(name, new Uint8ArrayReader(bytes), { level: 6, ...options })
+  }
+  return Buffer.from(await writer.close())
+}
+
+/**
+ * Marks a ZIP's first entry as a folder in its central directory record, as a
+ * Unix writer does in the record's external attributes, and leaves its data.
+ */
+function markFirstEntryAsFolder(zip: Buffer) {
+  let record = zip.indexOf(Buffer.from([0x50, 0x4b, 0x01, 0x02]))
+  zip.writeUInt16LE(0o040755, record + 40)
+  return zip
+}
+
+/** The Unicode path field that gives an entry stored as `stored` the name `shown`. */
+function unicodePath(stored: string, shown: string) {
+  let data = Buffer.alloc(5)
+  data.writeUInt8(1, 0)
+  data.writeUInt32LE(crc32(Buffer.from(stored)), 1)
+  return new Map([[0x7075, Buffer.concat([data, Buffer.from(shown)])]])
+}
+
+/** A record of Playwright's network log, with an invented header value. */
+function networkRecord(authorization: string) {
+  return JSON.stringify({
+    type: 'resource-snapshot',
+    snapshot: {
+      request: {
+        method: 'GET',
+        url: 'http://localhost/invoices',
+        headers: [{ name: 'Authorization', value: authorization }],
+      },
+    },
+  })
+}
+
+/** Every file under a folder, as sorted relative paths with slashes. */
+function filesIn(directory: string) {
+  return readdirSync(directory, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name).slice(directory.length + 1))
+    .toSorted()
+}
+
+describe('check:secrets --stage', () => {
+  function stageSecrets(diagnostics: string, stage: string) {
+    return spawnSync(process.execPath, [join(root, 'scripts/check-secrets.ts'), '--stage', stage, diagnostics], {
+      cwd: root,
+      env: { ...process.env, GITHUB_ACTIONS: 'true' },
+      encoding: 'utf8',
+    })
+  }
+
+  /** A diagnostics folder and a staging path beside it, which the check makes. */
+  function folders(t: { after(cleanup: () => void): void }) {
+    let parent = mkdtempSync(join(tmpdir(), 'remixcn-stage-'))
+    t.after(() => rmSync(parent, { recursive: true, force: true }))
+    let diagnostics = join(parent, '.diagnostics')
+    mkdirSync(join(diagnostics, 'traces'), { recursive: true })
+    return { diagnostics, stage: join(parent, 'upload') }
+  }
+
+  it('stages each clean file from the bytes it checked, at its own path', async (t) => {
+    let { diagnostics, stage } = folders(t)
+    let trace = await zipOf([
+      ['trace.trace', '{"type":"before","callId":"call@1"}\n'],
+      ['trace.network', `${networkRecord('Bearer invented')}\n`],
+      ['resources/page.html', '<p>Invoice INV-0001</p>'],
+    ])
+    writeFileSync(join(diagnostics, 'e2e.log'), 'ok\n')
+    writeFileSync(join(diagnostics, '.hidden.log'), 'ok\n')
+    writeFileSync(join(diagnostics, 'traces/clean.zip'), trace)
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 0, result.stderr)
+    assert.match(result.stdout, /✓ 3 files in .*\.diagnostics hold no credentials, staged in /)
+    assert.deepEqual(filesIn(stage), ['.hidden.log', 'e2e.log', 'traces/clean.zip'])
+    assert.ok(readFileSync(join(stage, 'traces/clean.zip')).equals(trace))
+  })
+
+  it('blocks the upload for a credential in a deflated trace record, without printing it or the record', async (t) => {
+    let { diagnostics, stage } = folders(t)
+    let token = examples['a GitHub token']
+    let record = networkRecord(`token ${token}`)
+    let trace = await zipOf([['trace.network', `${networkRecord('Bearer invented')}\n${record}\n`]])
+    assert.ok(!trace.includes(token), 'the record is deflated, so only its entry shows the token')
+    writeFileSync(join(diagnostics, 'e2e.log'), 'ok\n')
+    writeFileSync(join(diagnostics, 'traces/page.zip'), trace)
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /traces\/page\.zip: trace\.network:2: looks like a GitHub token/)
+    for (let output of [result.stdout, result.stderr]) {
+      assert.ok(!output.includes(token))
+      assert.ok(!output.includes('/invoices'))
+    }
+    assert.ok(!existsSync(stage), 'nothing is staged')
+  })
+
+  it('blocks the upload for an entry named as a key file', async (t) => {
+    let { diagnostics, stage } = folders(t)
+    writeFileSync(join(diagnostics, 'traces/page.zip'), await zipOf([['resources/id_ed25519', 'invented data\n']]))
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 1)
+    assert.match(
+      result.stderr,
+      /traces\/page\.zip: resources\/id_ed25519: environment, key and certificate files must not be committed or uploaded/,
+    )
+    assert.ok(!existsSync(stage))
+  })
+
+  it("keeps a credential it found before an entry it can't check", async (t) => {
+    let { diagnostics, stage } = folders(t)
+    let token = examples['an npm token']
+    let trace = await zipOf([
+      ['trace.trace', `${token}\n`],
+      ['trace.network', 'stored record '.repeat(20), { level: 0 }],
+    ])
+    trace[trace.indexOf('stored record') + 3] ^= 0xff
+    writeFileSync(join(diagnostics, 'traces/page.zip'), trace)
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /traces\/page\.zip: trace\.trace:1: looks like an npm token/)
+    assert.match(result.stderr, /traces\/page\.zip: can't be checked, since it is damaged or isn't a ZIP archive/)
+    assert.ok(!result.stderr.includes(token))
+    assert.ok(!existsSync(stage))
+  })
+
+  it('leaves out a damaged trace or one past a limit, warns, and stages what it checked', async (t) => {
+    let { diagnostics, stage } = folders(t)
+    let clean = await zipOf([['trace.trace', '{"type":"before"}\n']])
+    let bomb = await zipOf([['trace.trace', new Uint8Array(traceLimits.contentBytes + 1), { level: 9 }]])
+    writeFileSync(join(diagnostics, 'e2e.log'), 'ok\n')
+    writeFileSync(join(diagnostics, 'traces/clean.zip'), clean)
+    writeFileSync(join(diagnostics, 'traces/cut.zip'), clean.subarray(0, clean.length - 10))
+    writeFileSync(join(diagnostics, 'traces/bomb.zip'), bomb)
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 0, result.stderr)
+    assert.match(
+      result.stderr,
+      /^! .*traces\/cut\.zip: can't be checked, since it is damaged or isn't a ZIP archive, so it stays out of the upload$/m,
+    )
+    assert.match(
+      result.stderr,
+      /^! .*traces\/bomb\.zip: can't be checked, since it unpacks to more than 256 MiB, so it stays out of the upload$/m,
+    )
+    assert.match(result.stdout, /^::warning::.*traces\/cut\.zip: can't be checked/m)
+    assert.match(result.stdout, /✓ 2 files in .* hold no credentials/)
+    assert.deepEqual(filesIn(stage), ['e2e.log', 'traces/clean.zip'])
+  })
+
+  it('blocks the whole upload for a credential in a plain log', async (t) => {
+    let { diagnostics, stage } = folders(t)
+    writeFileSync(join(diagnostics, 'a.log'), 'ok\n')
+    writeFileSync(join(diagnostics, 'traces/clean.zip'), await zipOf([['trace.trace', '{}\n']]))
+    writeFileSync(join(diagnostics, 'z.log'), `Authorization: ${examples['a GitHub token']}\n`)
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /z\.log:1: looks like a GitHub token/)
+    assert.ok(!existsSync(stage), 'the files staged before it are gone')
+  })
+
+  it('stages only into a new folder outside the one it checks', (t) => {
+    let { diagnostics, stage } = folders(t)
+    writeFileSync(join(diagnostics, 'e2e.log'), 'ok\n')
+    mkdirSync(stage)
+    writeFileSync(join(stage, 'stale.log'), 'from an earlier run\n')
+
+    let existing = stageSecrets(diagnostics, stage)
+    let inside = stageSecrets(diagnostics, join(diagnostics, 'upload'))
+
+    assert.equal(existing.status, 1)
+    assert.match(existing.stderr, /can't be made as a new folder \(EEXIST\)/)
+    assert.deepEqual(filesIn(stage), ['stale.log'])
+    assert.equal(inside.status, 1)
+    assert.match(inside.stderr, /the staging folder must be outside/)
+    assert.ok(!existsSync(join(diagnostics, 'upload')))
+  })
+
+  it('checks every file in the traces tree as a ZIP, whatever its folder or file is named', async (t) => {
+    let { diagnostics, stage } = folders(t)
+    let token = examples['a GitHub token']
+    let trace = await zipOf([['trace.network', `${networkRecord(`token ${token}`)}\n`]])
+    mkdirSync(join(diagnostics, 'traces/line\nbreak'))
+    writeFileSync(join(diagnostics, 'traces/line\nbreak/page.zip'), trace)
+    writeFileSync(join(diagnostics, 'traces/page.trace'), trace)
+    writeFileSync(join(diagnostics, 'traces/notes.txt'), 'not an archive\n')
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /traces\/line\\u\{a\}break\/page\.zip: trace\.network:1: looks like a GitHub token/)
+    assert.match(result.stderr, /traces\/page\.trace: trace\.network:1: looks like a GitHub token/)
+    assert.match(result.stderr, /traces\/notes\.txt: can't be checked, since it is damaged or isn't a ZIP archive/)
+    assert.ok(!result.stderr.includes(token))
+    assert.ok(!existsSync(stage))
+  })
+
+  it('reads an entry marked as a folder, so its mark hides none of its bytes', async (t) => {
+    let { diagnostics, stage } = folders(t)
+    let token = examples['an npm token']
+    let hidden = markFirstEntryAsFolder(await zipOf([['trace.network', `${token}\n`]]))
+    let folder = await zipOf([
+      ['resources/', new Uint8Array(), { level: 0 }],
+      ['trace.trace', '{}\n'],
+    ])
+    writeFileSync(join(diagnostics, 'traces/hidden.zip'), hidden)
+    writeFileSync(join(diagnostics, 'traces/folder.zip'), folder)
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /traces\/hidden\.zip: trace\.network:1: looks like an npm token/)
+    assert.doesNotMatch(result.stderr, /folder\.zip/)
+  })
+
+  it('applies the filename rules to the name a Unicode path field gives an entry', async (t) => {
+    let { diagnostics, stage } = folders(t)
+    let trace = await zipOf([
+      ['resources/page.txt', 'invented data\n', { extraField: unicodePath('resources/page.txt', 'resources/id_rsa') }],
+    ])
+    writeFileSync(join(diagnostics, 'traces/page.zip'), trace)
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 1)
+    assert.match(
+      result.stderr,
+      /traces\/page\.zip: resources\/page\.txt: environment, key and certificate files must not be committed or uploaded/,
+    )
+  })
+
+  it('names a file or entry whose name looks like a credential by its place, and escapes control characters', async (t) => {
+    let { diagnostics, stage } = folders(t)
+    let token = examples['a GitHub token']
+    let entryNamed = await zipOf([[`resources/${token}.pem`, 'invented data\n']])
+    writeFileSync(join(diagnostics, 'traces/named.zip'), entryNamed)
+    writeFileSync(join(diagnostics, 'traces/\u001b[2Kcut.zip'), entryNamed.subarray(0, 30))
+    writeFileSync(join(diagnostics, `${token}.log`), `${examples['an npm token']}\n`)
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /traces\/named\.zip:1: looks like a GitHub token/)
+    assert.match(result.stderr, /traces\/named\.zip: entry 1, whose name looks like a GitHub token: environment, key/)
+    assert.match(result.stderr, /file \d+ in .*, whose name looks like a GitHub token:1: looks like an npm token/)
+    assert.match(result.stderr, /traces\/\\u\{1b\}\[2Kcut\.zip: can't be checked/)
+    assert.ok(!result.stderr.includes('\u001b'))
+    assert.ok(!result.stderr.includes(token))
+    assert.ok(!result.stdout.includes(token))
+  })
+
+  it('refuses a link or a pipe whose name looks like a credential by its place, and escapes control characters', (t) => {
+    let { diagnostics, stage } = folders(t)
+    let token = examples['a GitHub token']
+    writeFileSync(join(diagnostics, 'clean.log'), 'invented data\n')
+    symlinkSync(join(diagnostics, 'clean.log'), join(diagnostics, `traces/${token}.zip`))
+    symlinkSync(join(diagnostics, 'clean.log'), join(diagnostics, 'traces/\u001b[2Klinked.zip'))
+    let pipe = spawnSync('mkfifo', [join(diagnostics, `${token}.pipe`)])
+    assert.equal(pipe.status, 0)
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /entry \d+ in .*, whose name looks like a GitHub token: is a link, not a regular file/)
+    assert.match(result.stderr, /entry \d+ in .*, whose name looks like a GitHub token: is not a regular file/)
+    assert.match(result.stderr, /traces\/\\u\{1b\}\[2Klinked\.zip: is a link, not a regular file/)
+    assert.ok(!result.stderr.includes('\u001b'))
+    assert.ok(!result.stderr.includes(token))
+    assert.ok(!result.stdout.includes(token))
+    assert.equal(existsSync(stage), false)
   })
 })

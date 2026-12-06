@@ -59,6 +59,17 @@ export function showPath(bytes: Buffer): string {
   })
 }
 
+/**
+ * Shows a name a check reports, such as a file's path or a ZIP entry's name,
+ * as `showPath` does. A name that itself looks like a credential, in its bytes
+ * or in another form a reader shows, such as a ZIP entry's Unicode name,
+ * shows as the fallback with its kind instead, so the log never repeats it.
+ */
+export function showName(bytes: Buffer, fallback: string, ...forms: string[]): string {
+  let found = [bytes.toString('latin1'), ...forms].flatMap((text) => findSecrets(text))
+  return found.length > 0 ? `${fallback}, whose name looks like ${found[0]!.kind}` : showPath(bytes)
+}
+
 /** The UTF-8 text that names exactly these bytes, a leading byte order mark too, or undefined when none does. */
 export function exactUtf8(bytes: Buffer): string | undefined {
   let text = bytes.toString('utf8')
