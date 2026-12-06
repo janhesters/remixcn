@@ -386,6 +386,31 @@ describe('the Create editor', () => {
     assert.deepEqual(problems, [])
   })
 
+  it('opens a link that names only a base gray with that gray throughout, and refuses one whose theme conflicts', async (t) => {
+    let stone = encodePreset({ ...defaultPreset, baseColor: 'stone', theme: 'stone', chartColor: 'stone' })
+    let { page, problems } = await openEditor(t, `${create}?baseColor=stone`)
+    await until(() => framePreset(page), stone, 'the frame shows Stone')
+    await until(async () => urlPreset(page), stone, 'the URL names the Stone preset')
+    for (let name of ['Base Color Stone', 'Theme Stone']) {
+      assert.equal(await page.getByRole('button', { name, exact: true }).count(), 1, name)
+    }
+    assert.equal(await status(page).getAttribute('data-kind'), null, 'no error')
+    assert.deepEqual(problems, [])
+
+    let conflict = await openEditor(t, `${create}?baseColor=stone&theme=neutral`)
+    await until(
+      async () =>
+        /theme "neutral" isn't available with base color "stone"/.test(
+          (await status(conflict.page).textContent()) ?? '',
+        ),
+      true,
+      'the status names the conflict',
+    )
+    assert.equal(await status(conflict.page).getAttribute('data-kind'), 'error')
+    assert.equal(await framePreset(conflict.page), encodePreset(defaultPreset))
+    assert.deepEqual(conflict.problems, [])
+  })
+
   it('copies the preset and a link to it, and says so when the clipboard refuses', async (t) => {
     let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}&item=card`)
     let code = `--preset ${encodePreset(blue)}`

@@ -547,13 +547,20 @@ export function parsePresetText(text: string): PresetResult {
 /** The URL parameters a preset reads. Every other parameter, such as the canvas or the color mode, is the editor's. */
 export const presetParams = ['preset', ...presetFields] as const
 
+/** The default theme where the base gray offers it, or else the base's own gray. */
+function defaultThemeFor(baseColor: string | undefined): string {
+  let base = baseColorOptions.find((option) => option.value === baseColor)?.value ?? defaultPreset.baseColor
+  return themesForBaseColor(base).includes(defaultPreset.theme) ? defaultPreset.theme : base
+}
+
 /**
  * Parses shadcn/create's URL state. With `preset`, the code's choices apply,
  * and an explicit `fontHeading` or `chartColor` overrides them, as upstream's
  * share links do. Every other field the URL names must still be a known,
- * supported value, or the URL fails. Without it, each named field applies over the defaults, and
- * a missing chart color follows the theme. `base` names shadcn's component
- * library, which RemixCN replaces, so it's ignored.
+ * supported value, or the URL fails. Without it, each named field applies over the defaults, a
+ * missing theme is one the named base gray offers, and a missing chart color follows the theme,
+ * so `?baseColor=stone` opens Stone throughout. A theme or chart color the URL names against its
+ * base gray still fails. `base` names shadcn's component library, which RemixCN replaces, so it's ignored.
  */
 export function parsePresetSearchParams(params: Pick<URLSearchParams, 'get'>): PresetResult {
   let code = params.get('preset')
@@ -564,7 +571,8 @@ export function parsePresetSearchParams(params: Pick<URLSearchParams, 'get'>): P
   }
 
   if (code === null) {
-    return validate({ ...explicit, chartColor: explicit.chartColor ?? explicit.theme ?? defaultPreset.chartColor })
+    let theme = explicit.theme ?? defaultThemeFor(explicit.baseColor)
+    return validate({ ...explicit, theme, chartColor: explicit.chartColor ?? theme })
   }
 
   let read = codeFields(code)
@@ -596,13 +604,15 @@ export function presetFromSearchParams(
 /**
  * Applies a picker's change as shadcn/create does: a new base gray moves a
  * theme or chart color it doesn't offer to its own gray, and the source rules
- * apply. A value outside the catalog fails and changes nothing.
+ * apply. A field the change leaves undefined keeps its current value, as an
+ * omitted one does. A value outside the catalog fails and changes nothing.
  */
 export function updatePreset(current: PresetConfig, changes: Partial<Record<PresetField, string>>): PresetResult {
   let unknown = checkValues(changes)
   if (unknown) return fail(unknown)
 
-  let config = { ...current, ...changes } as PresetConfig
+  let given = Object.fromEntries(Object.entries(changes).filter(([, value]) => value !== undefined))
+  let config = { ...current, ...given } as PresetConfig
   let adjustments: PresetAdjustment[] = []
   for (let field of ['theme', 'chartColor'] as const) {
     if (!incompatible(field, config)) continue

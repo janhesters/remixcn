@@ -219,6 +219,50 @@ describe('presets', () => {
     })
   })
 
+  it('opens a URL that names only some fields with the defaults its base gray offers, and keeps refusing an explicit conflict', () => {
+    for (let { value } of baseColorOptions) {
+      assert.deepEqual(
+        config(parsePresetSearchParams(params(`baseColor=${value}`))),
+        { ...defaultPreset, baseColor: value, theme: value, chartColor: value },
+        value,
+      )
+    }
+    assert.deepEqual(config(parsePresetSearchParams(params('baseColor=stone&radius=small&font=lora'))), {
+      ...defaultPreset,
+      baseColor: 'stone',
+      theme: 'stone',
+      chartColor: 'stone',
+      radius: 'small',
+      font: 'lora',
+    })
+    assert.deepEqual(config(parsePresetSearchParams(params('baseColor=stone&theme=blue'))), {
+      ...defaultPreset,
+      baseColor: 'stone',
+      theme: 'blue',
+      chartColor: 'blue',
+    })
+    assert.equal(config(parsePresetSearchParams(params('baseColor=stone&chartColor=teal'))).theme, 'stone')
+    assert.deepEqual(failure(parsePresetSearchParams(params('baseColor=stone&theme=neutral'))), {
+      kind: 'incompatible-value',
+      field: 'theme',
+      value: 'neutral',
+      baseColor: 'stone',
+      message: `theme "neutral" isn't available with base color "stone": only its own gray or a color is.`,
+    })
+    assert.deepEqual(
+      { ...failure(parsePresetSearchParams(params('baseColor=stone&chartColor=zinc'))), message: '' },
+      { kind: 'incompatible-value', field: 'chartColor', value: 'zinc', baseColor: 'stone', message: '' },
+    )
+    assert.equal(failure(parsePresetSearchParams(params('theme=stone'))).kind, 'incompatible-value')
+  })
+
+  it('keeps the current value for a picker change whose field is undefined', () => {
+    let lora = { ...defaultPreset, font: 'lora', fontHeading: 'figtree' } as const
+    let result = updatePreset(lora, { font: undefined, fontHeading: undefined, radius: 'small' })
+    assert.deepEqual(config(result), { ...lora, radius: 'small' })
+    assert.equal(result.ok && result.code, encodePreset({ ...lora, radius: 'small' }))
+  })
+
   it('keeps theme and chart color independent', () => {
     let preset = config(parsePresetSearchParams(params('theme=rose&chartColor=teal')))
     assert.equal(preset.theme, 'rose')
