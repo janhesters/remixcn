@@ -39,7 +39,7 @@ Groups the parts and holds whether the menu is open. It renders no element. It t
 
 `ContextMenuTrigger` is the area, a `<div>` that takes every `div` prop and `mix`. `contextMenuTrigger()` makes any element the area, such as a table row: `<tr tabIndex={0} mix={contextMenuTrigger()}>`.
 
-- A right click opens the menu at the pointer, instead of the browser's menu, with focus on the menu. A `contextmenu` listener of yours that calls `preventDefault()` before it, such as on an ancestor in the capture phase, keeps the menu closed.
+- A right press opens the menu at the pointer, before the button comes up, instead of the browser's menu, with focus on the menu. The press can go on to an item: letting go over it after the pointer moved more than 4 pixels or rested 300 ms runs it once, as in [Dropdown Menu](dropdown-menu.md#dropdownmenutrigger-and-dropdownmenutrigger), and letting go outside both the menu and its area closes it. The browser's `contextmenu` event that follows the press, at once on macOS and Linux or after the release on Windows, is canceled before any other listener hears it. A `pointerdown` listener of yours that calls `preventDefault()` before it, such as on an ancestor in the capture phase, keeps that press for the `contextmenu` event, and a `contextmenu` listener that calls `preventDefault()` before it then keeps the menu closed.
 - Shift+F10 and the Context Menu key open it below the start of the focused element in the area, at its first item. Make the area or something in it focusable, as with `tabIndex={0}`.
 - A touch held still for half a second opens it at the finger. A touch that moves more than 10 pixels, scrolls the page or ends sooner is an ordinary touch, so the page scrolls and a tap follows a link; the tap that ends a held touch is swallowed.
 
@@ -53,7 +53,7 @@ The area renders `data-popup-open` and `data-pressed` while the menu is open, an
 
 ### Events
 
-`DropdownMenuOpenChangeEvent`, `DropdownMenuCheckedChangeEvent` and `DropdownMenuValueChangeEvent`, with their type constants, are re-exported. A right click or the keys open the menu with `reason: 'trigger-press'`.
+`DropdownMenuOpenChangeEvent`, `DropdownMenuCheckedChangeEvent` and `DropdownMenuValueChangeEvent`, with their type constants, are re-exported. A right press or click or the keys open the menu with `reason: 'trigger-press'`, and a right press let go outside closes it with `'outside-press'`.
 
 ### Also exported
 
@@ -61,7 +61,7 @@ The types `ContextMenuProps`, `DropdownMenuOpenChangeReason`, and the props of e
 
 ## Composition
 
-- **While open.** The rest of the page waits, as behind a native context menu: it doesn't scroll, and a press elsewhere only closes the menu. Another right click inside the area moves the menu there; one outside closes it and lets the browser show its own menu.
+- **While open.** The rest of the page waits, as behind a native context menu: it doesn't scroll, and a press elsewhere only closes the menu. Another right press inside the area moves the menu there, and can go on to an item; one outside closes it and lets the browser show its own menu.
 - **A menu inside its area.** A menu can sit inside its area, such as in a table cell when the area is a row, since a row holds only cells. Its own right clicks, keys and touches don't reopen it.
 - **Focus.** Escape and a chosen item return focus to the element focused when the menu opened. Tab and Shift+Tab close it and move focus on from there.
 - **Without JavaScript.** A right click shows the browser's menu. Nothing in the area depends on the menu.
@@ -74,6 +74,7 @@ The types `ContextMenuProps`, `DropdownMenuOpenChangeReason`, and the props of e
 | `ContextMenu` on Base UI's `ContextMenu.Root` | `ContextMenu` on Dropdown Menu's `MenuRoot` | Root props as in [Dropdown Menu](dropdown-menu.md#source-and-behavior-map); `onOpenChange` becomes `DropdownMenuOpenChangeEvent` |
 | `ContextMenuTrigger` on `ContextMenu.Trigger` | `ContextMenuTrigger` and `contextMenuTrigger()` | The mixin replaces `render` |
 | Right click, long press | Same | The long press waits 500ms and gives way to scrolling and moving, as Base UI's does |
+| Right press let go over an item | Same, on every system | Base UI opens on the browser's `contextmenu` event, which Windows sends only after the release; RemixCN opens on the press itself and cancels that event. Select's guard decides a release, as on Dropdown Menu's trigger |
 | — | Shift+F10 and the Context Menu key | Base UI waits for the browser's own `contextmenu` event, which not every browser sends for them |
 | Trigger `data-popup-open`, `data-pressed` | Same | |
 | `ContextMenuContent` on `Portal`, `Positioner` and `Popup` | Dropdown Menu's content, a native popover at the pointer | shadcn's defaults; `side="right"` becomes `'inline-end'`, so it opens to the left in right-to-left text |
@@ -92,6 +93,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 
 - A right click opens the menu at the pointer instead of the browser's menu; near the window's edges it flips and shifts to stay in view; in right-to-left text it opens to the left of the pointer.
 - Shift+F10 and the Context Menu key open it below the focused element at its first item, and Escape returns focus there. The `contextmenu` event a browser sends after those keys changes nothing.
+- A right press opens it before the release in Chromium, Firefox and WebKit on Linux; letting go over an item after moving there runs it once, letting go outside the menu and its area closes it without a choice, and an ordinary right click keeps it open. Every `contextmenu` event of those presses is canceled, in either order of the browser's events.
 - A right click elsewhere in the area moves the menu; one outside closes it and leaves the browser's menu.
 - A held touch opens it at the finger and swallows the tap that ends it; a touch that moves, scrolls or ends early doesn't, and a tap follows a link. The held touch runs through Chromium's real touch input in the end-to-end tests, and through pointer events in every engine in the browser tests.
 - A disabled context menu leaves the browser's menu alone, and a right click a listener canceled first opens nothing and leaves no modal layer.

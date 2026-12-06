@@ -341,3 +341,118 @@ describe('ContextMenu in the browser', () => {
     ])
   })
 })
+
+/** A pointer event of a right mouse press at (x, y). Returns the event. */
+function right(type: string, target: Element, x: number, y: number) {
+  let event = new PointerEvent(type, {
+    bubbles: true,
+    cancelable: true,
+    composed: true,
+    pointerId: 1,
+    isPrimary: true,
+    pointerType: 'mouse',
+    button: 2,
+    buttons: type === 'pointerdown' || type === 'pointermove' ? 2 : 0,
+    clientX: x,
+    clientY: y,
+  })
+  target.dispatchEvent(event)
+  return event
+}
+
+function centerOf(element: Element) {
+  let rect = element.getBoundingClientRect()
+  return [rect.left + rect.width / 2, rect.top + rect.height / 2] as const
+}
+
+describe('ContextMenu on a right press', () => {
+  it('opens before the press ends, runs the item it ends on once, and keeps the browser menu away', async (t) => {
+    let { container } = mount(t, <Invoice />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let clicks: string[] = []
+    content.addEventListener('click', (event) => {
+      let item = (event.target as Element).closest('[role="menuitem"]')
+      if (item) clicks.push(item.textContent?.trim() ?? '')
+    })
+
+    right('pointerdown', trigger, 250, 180)
+    await settle()
+    assert.equal(isOpen(content), true, 'open while the button is still down')
+    assert.equal(Math.round(content.getBoundingClientRect().left), 250)
+    // macOS and Linux send the context-menu event after the press: it neither shows the browser menu nor moves this one.
+    assert.equal(rightClick(250, 180, document.body), false)
+    await settle()
+    assert.equal(Math.round(content.getBoundingClientRect().left), 250)
+
+    let duplicate = [...content.querySelectorAll('[role="menuitem"]')].find(
+      (item) => item.textContent?.trim() === 'Duplicate',
+    )!
+    right('pointermove', duplicate, ...centerOf(duplicate))
+    right('pointerup', duplicate, ...centerOf(duplicate))
+    await settle()
+    assert.deepEqual(clicks, ['Duplicate'])
+    assert.equal(isOpen(content), false)
+  })
+
+  it('stays open after an ordinary right click, in either order of its events, and closes when the press ends outside', async (t) => {
+    let { container } = mount(t, <Invoice />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    // Windows sends the context-menu event after the release.
+    right('pointerdown', trigger, 200, 150)
+    right('pointerup', trigger, 200, 150)
+    assert.equal(rightClick(200, 150, document.body), false)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(Math.round(content.getBoundingClientRect().left), 200)
+    key('Escape')
+    await settle()
+    assert.equal(isOpen(content), false)
+
+    right('pointerdown', trigger, 200, 150)
+    await settle()
+    right('pointermove', document.body, 700, 500)
+    right('pointerup', document.body, 700, 500)
+    await settle()
+    assert.equal(isOpen(content), false, 'a press ended away from the menu and its area closes it')
+
+    // A quick, short press that slips off the area's edge still ends outside.
+    right('pointerdown', trigger, 200, 101)
+    await settle()
+    assert.equal(isOpen(content), true)
+    right('pointerup', document.body, 200, 98)
+    await settle()
+    assert.equal(isOpen(content), false, 'a release 3 pixels outside within 300 ms closes it')
+
+    // Once that press is over, a right click outside belongs to the browser again.
+    assert.equal(right('pointerdown', document.body, 700, 500).defaultPrevented, false)
+    assert.equal(rightClick(700, 500, document.body), true)
+  })
+
+  it('moves an open menu to a right press elsewhere in its area, and opens nothing for a press a listener canceled', async (t) => {
+    let { container } = mount(
+      t,
+      <div mix={on('pointerdown', (event) => event.preventDefault(), true)}>
+        <Invoice />
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    right('pointerdown', trigger, 200, 150)
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(rightClick(200, 150), false, 'the contextmenu event still opens it, as before')
+    await settle()
+    assert.equal(isOpen(content), true)
+
+    // The area waits behind the menu, so its presses reach the page.
+    right('pointerdown', document.body, 400, 250)
+    right('pointerup', document.body, 400, 250)
+    assert.equal(rightClick(400, 250, document.body), false)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(Math.round(content.getBoundingClientRect().left), 400)
+  })
+})
