@@ -3,6 +3,7 @@
 // and its focus. test/site.ts holds the build and the helpers.
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
+import type { TestContext } from 'remix/test'
 
 import { href, searchIndexUrl } from '../apps/docs/app/site.ts'
 import {
@@ -31,6 +32,151 @@ function watchRequests(page: Page) {
   return {
     urls,
     indexLoads: () => urls.filter((url) => new URL(url).pathname === searchIndexUrl),
+  }
+}
+
+const fallbackTracePrefix = '[search-fallback-trace]'
+const fallbackTraceLimit = 40
+const fallbackStages = [
+  'page observers listening',
+  'response wait started',
+  'test sends Ctrl+K',
+  'page got Ctrl+K',
+  'Ctrl+K press returned',
+  'dialog opened',
+  'search ready',
+  'browser sent the index request',
+  'route got the index request',
+  'route fulfilled the 404',
+  'browser saw the index response',
+  'response wait returned',
+  'fallback notice shown',
+  'test saw the fallback notice',
+]
+
+/**
+ * Temporary: remove with the repair of the fallback test's CI timeout,
+ * https://github.com/janhesters/remixcn/issues/616.
+ *
+ * Records when the fallback test's stages happen, from listeners that only
+ * watch: the test's own steps, the Ctrl+K and dialog the page sees, the index
+ * request, the route's 404 and the response the browser gets. A try that
+ * fails, also one that ends its worker process, prints the timeline to stderr
+ * once, where the job log keeps it even when the retry passes. A try that
+ * passes prints nothing. An observation that fails becomes a stage of its own,
+ * so the test's own error stays its result.
+ */
+async function traceSearchFallback(t: TestContext, page: Page) {
+  let start = Date.now()
+  let stages: { at: number; name: string }[] = []
+  let passed = false
+  let printed = false
+  let failedAt: number | undefined
+  let note = (name: string, at = Date.now()) => {
+    if (stages.length < fallbackTraceLimit) stages.push({ at: Number.isFinite(at) ? at : Date.now(), name })
+  }
+  let fail = () => {
+    if (failedAt !== undefined) return
+    failedAt = Date.now()
+    note('try failed', failedAt)
+  }
+  let isIndex = (url: string) => {
+    try {
+      return new URL(url).pathname === searchIndexUrl
+    } catch {
+      return false
+    }
+  }
+
+  let print = () => {
+    if (passed || printed) return
+    printed = true
+    try {
+      let ordered = stages.toSorted((a, b) => a.at - b.at)
+      let before = ordered.filter((stage) => stage.name !== 'try failed' && stage.at <= (failedAt ?? Infinity))
+      let missing = fallbackStages.filter((name) => !stages.some((stage) => stage.name.startsWith(name)))
+      let lines = [
+        `the fallback test's try failed; temporary trace for #616, ms since it started`,
+        ...ordered.map((stage) => `+${Math.round(stage.at - start)}ms ${stage.name}`),
+        `last stage reached: ${before.at(-1)?.name ?? 'none'}`,
+        `stages not reached: ${missing.join(', ') || 'none'}`,
+      ]
+      process.stderr.write(lines.map((line) => `${fallbackTracePrefix} ${line}\n`).join(''))
+    } catch {}
+  }
+  // A wait that rejects while the test awaits another ends the worker process
+  // before any cleanup runs. The monitor only watches: the process still ends.
+  let crashed = () => {
+    fail()
+    print()
+  }
+  process.on('uncaughtExceptionMonitor', crashed)
+  t.signal.addEventListener('abort', fail, { once: true })
+  t.after(() => {
+    process.off('uncaughtExceptionMonitor', crashed)
+    print()
+  })
+
+  page.on('console', (message) => {
+    let [prefix, at, ...name] = message.text().split(' ')
+    if (prefix === fallbackTracePrefix) note(`${name.join(' ')} (page)`, Number(at))
+  })
+  page.on('request', (request) => {
+    if (isIndex(request.url())) note(`browser sent the index request ${searchIndexUrl}`)
+  })
+  page.on('response', (response) => {
+    if (isIndex(response.url())) note(`browser saw the index response ${response.status()}`)
+  })
+  page.on('requestfailed', (request) => {
+    if (isIndex(request.url())) note(`index request failed ${request.failure()?.errorText ?? 'without a reason'}`)
+  })
+
+  try {
+    await page.evaluate((prefix) => {
+      let say = (name: string) => console.log(`${prefix} ${performance.timeOrigin + performance.now()} ${name}`)
+      let pressed = (event: KeyboardEvent) => {
+        if (!event.ctrlKey || event.key.toLowerCase() !== 'k') return
+        say('page got Ctrl+K')
+        document.removeEventListener('keydown', pressed, true)
+      }
+      document.addEventListener('keydown', pressed, true)
+      let opened = false
+      let observer = new MutationObserver(() => {
+        let footer = document.querySelector('[data-docs-search-footer]')
+        if (!opened && footer?.closest('dialog')?.open) {
+          opened = true
+          say('dialog opened')
+        }
+        if (footer?.textContent?.includes('didn’t load')) {
+          say('fallback notice shown')
+          observer.disconnect()
+        }
+      })
+      observer.observe(document.documentElement, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ['open'],
+      })
+    }, fallbackTracePrefix)
+    note('page observers listening')
+  } catch {
+    note('page observers failed to start')
+  }
+
+  return {
+    note,
+    /** Wraps the try, so a failure gets its time in the timeline and keeps its own error. */
+    async run(body: () => Promise<void>) {
+      try {
+        await body()
+        passed = true
+      } catch (error) {
+        fail()
+        throw error
+      }
+    },
   }
 }
 
@@ -330,27 +476,39 @@ describe('the search', () => {
 
   it('finds pages by their titles when the index fails to load, and says so', async (t) => {
     let { page, problems } = await open(t, button)
-    await page.route(`**${searchIndexUrl}`, (route) => route.fulfill({ status: 404, body: 'Not found' }))
-    // The notice can only show once the page has the 404, so its five seconds
-    // start there: a stall before the answer fails on the response, a notice
-    // that never renders fails on the footer (PR #270's CI run 46936221644).
-    let refused = page.waitForResponse((response) => new URL(response.url()).pathname === searchIndexUrl)
+    let trace = await traceSearchFallback(t, page)
+    await page.route(`**${searchIndexUrl}`, (route) => {
+      trace.note(`route got the index request ${searchIndexUrl}`)
+      return route.fulfill({ status: 404, body: 'Not found' }).then(() => trace.note('route fulfilled the 404'))
+    })
+    await trace.run(async () => {
+      // The notice can only show once the page has the 404, so its five seconds
+      // start there: a stall before the answer fails on the response, a notice
+      // that never renders fails on the footer (PR #270's CI run 46936221644).
+      let refused = page.waitForResponse((response) => new URL(response.url()).pathname === searchIndexUrl)
+      trace.note('response wait started')
 
-    await page.keyboard.press('Control+k')
-    let search = await searchReady(page)
-    assert.equal((await refused).status(), 404)
-    await waitForText(search.locator('[data-docs-search-footer]'), 'the article index didn’t load')
-    await page.keyboard.type('select')
-    await waitForText(search.getByRole('option', { selected: true }), /^Select$/)
-    assert.equal(await search.locator('[data-docs-search-result]').count(), 0)
+      trace.note('test sends Ctrl+K')
+      await page.keyboard.press('Control+k')
+      trace.note('Ctrl+K press returned')
+      let search = await searchReady(page)
+      trace.note('search ready')
+      assert.equal((await refused).status(), 404)
+      trace.note('response wait returned')
+      await waitForText(search.locator('[data-docs-search-footer]'), 'the article index didn’t load')
+      trace.note('test saw the fallback notice')
+      await page.keyboard.type('select')
+      await waitForText(search.getByRole('option', { selected: true }), /^Select$/)
+      assert.equal(await search.locator('[data-docs-search-result]').count(), 0)
 
-    await page.keyboard.press('Control+a')
-    await page.keyboard.type('the cascade layers')
-    await waitForText(search.getByRole('status'), 'No results found.')
-    assert.deepEqual(
-      problems.map((problem) => problem.replace(/ https?:\/\/[^/]+/, ' ')),
-      [`404 ${searchIndexUrl}`],
-    )
+      await page.keyboard.press('Control+a')
+      await page.keyboard.type('the cascade layers')
+      await waitForText(search.getByRole('status'), 'No results found.')
+      assert.deepEqual(
+        problems.map((problem) => problem.replace(/ https?:\/\/[^/]+/, ' ')),
+        [`404 ${searchIndexUrl}`],
+      )
+    })
   })
 })
 
