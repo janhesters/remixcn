@@ -79,18 +79,9 @@ async function isFocused(locator: ReturnType<Page['locator']>) {
 }
 
 async function waitForFocus(locator: ReturnType<Page['locator']>) {
-  await locator.evaluate(
-    (element) =>
-      new Promise<void>((resolve, reject) => {
-        let started = performance.now()
-        let check = () => {
-          if (element === document.activeElement) resolve()
-          else if (performance.now() - started > 5_000) reject(new Error('It never took focus'))
-          else requestAnimationFrame(check)
-        }
-        check()
-      }),
-  )
+  await locator.page().waitForFunction((element) => element === document.activeElement, await locator.elementHandle(), {
+    timeout: 5_000,
+  })
 }
 
 const blocks = catalogBlocks.filter((block) => block.category === 'sidebar')

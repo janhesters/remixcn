@@ -90,20 +90,16 @@ function names(page: Page) {
 /**
  * Waits up to 5 seconds for an element to take focus. A menu shows before its
  * focus scope moves focus into it, which WebKit can paint a frame apart.
+ * Playwright keeps the deadline, so it ends on time also when the page stops
+ * drawing frames.
  */
 async function waitForFocus(locator: ReturnType<Page['locator']>) {
-  await locator.evaluate(
-    (element) =>
-      new Promise<void>((resolve, reject) => {
-        let started = performance.now()
-        let check = () => {
-          if (element === document.activeElement) resolve()
-          else if (performance.now() - started > 5_000) reject(new Error(`${element.textContent} never took focus`))
-          else requestAnimationFrame(check)
-        }
-        check()
-      }),
-  )
+  let element = await locator.elementHandle()
+  try {
+    await locator.page().waitForFunction((target) => target === document.activeElement, element, { timeout: 5_000 })
+  } catch (error) {
+    throw new Error(`${await locator.textContent()} never took focus`, { cause: error })
+  }
 }
 
 /**
