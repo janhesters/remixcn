@@ -1,7 +1,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { remixcnCommands, shadcnAddCommand } from '../apps/docs/app/install.ts'
+import { remixcnCommands, shadcnAddCommand, shadcnCommands, shadcnDiscoveryCommands } from '../apps/docs/app/install.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { button, open, useSiteBuild, waitForText } from './site.ts'
@@ -12,6 +12,8 @@ useSiteBuild()
 const dialog = href('docs/components/dialog/')
 const select = href('docs/components/select/')
 const installation = href('docs/installation/')
+const cli = href('docs/cli/')
+const mcp = href('docs/mcp/')
 
 function panel(page: Page, value: 'command' | 'manual') {
   return page.locator(`[data-docs-install-panel="${value}"]`)
@@ -78,6 +80,18 @@ describe('the installation controls', () => {
       ),
       "the release note comes before remixcn's commands",
     )
+    let mention = command.locator('p').filter({ hasText: 'remixcn init' })
+    assert.ok(
+      await note.evaluate(
+        (node, mention) => (node.compareDocumentPosition(mention!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+        await mention.elementHandle(),
+      ),
+      'the release note comes before the remixcn init mention',
+    )
+    assert.equal(
+      await mention.getByRole('link', { name: 'set up with remixcn init' }).getAttribute('href'),
+      `${installation}#cli`,
+    )
 
     let expected = remixcnCommands(['add button'])
     for (let command of expected) {
@@ -119,6 +133,78 @@ describe('the installation controls', () => {
     await page.keyboard.press('Enter')
     await waitForText(shadcn.getByRole('status'), 'Copied the shadcn install command')
     assert.deepEqual(await clipboardWrites(page), [expected])
+    assert.deepEqual(problems, [])
+  })
+
+  it("leads the Introduction's setup with shadcn's command, which it copies alone, and puts remixcn's behind the release note", async (t) => {
+    let { page, problems } = await open(t, href('docs/'))
+    let how = page.getByRole('region', { name: 'How it works' })
+
+    assert.deepEqual(
+      await how
+        .getByRole('button', { name: /^Copy / })
+        .evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label'))),
+      ['Copy the shadcn add command'],
+      'no remixcn command to copy',
+    )
+    let copy = how.getByRole('button', { name: 'Copy the shadcn add command' })
+    await copy.focus()
+    await page.keyboard.press('Enter')
+    await waitForText(how.getByRole('status'), 'Copied the shadcn add command')
+    assert.deepEqual(await clipboardWrites(page), [shadcnCommands.namespaced])
+
+    // remixcn's commands sit inside the release note, which links the setup they need.
+    let note = how.getByRole('note').filter({ hasText: 'Needs the npm release' })
+    await waitForText(note, 'remixcn init')
+    assert.equal(
+      await how.getByText('remixcn init', { exact: true }).evaluate((code) => code.closest('[role="note"]') !== null),
+      true,
+    )
+    assert.equal(
+      await note.getByRole('link', { name: 'RemixCN CLI setup' }).getAttribute('href'),
+      `${installation}#cli`,
+    )
+
+    await how.getByRole('link', { name: 'installation guide' }).click()
+    await page.waitForURL((url) => url.pathname === installation && url.hash === '#shadcn')
+    assert.deepEqual(problems, [])
+  })
+
+  it("copies each of the CLI guide's shadcn commands on its own, and links the name and URL forms to the setup each needs", async (t) => {
+    let { page, problems } = await open(t, cli)
+    let section = page.getByRole('region', { name: "Use shadcn's CLI today" })
+    let shown = [
+      ['the shadcn add command by name', shadcnCommands.namespaced],
+      ['the shadcn add command by URL', shadcnCommands.url],
+      ['the shadcn search command', shadcnDiscoveryCommands.search],
+      ['the shadcn view command', shadcnDiscoveryCommands.view],
+    ] as const
+    for (let [label] of shown) {
+      let copy = section.getByRole('button', { name: `Copy ${label}` })
+      await copy.focus()
+      await page.keyboard.press('Enter')
+      await waitForText(section.getByRole('status'), `Copied ${label}`)
+    }
+    assert.deepEqual(
+      await clipboardWrites(page),
+      shown.map(([, code]) => code),
+    )
+
+    // The name form points to the registry mapping it needs, and the URL form to what it still shares with it.
+    await section.getByRole('link', { name: 'registry mapping' }).click()
+    await page.waitForURL((url) => url.pathname === installation && url.hash === '#shadcn')
+    await page.goBack()
+    await section.getByRole('link', { name: 'Add by URL' }).click()
+    await page.waitForURL((url) => url.pathname === installation && url.hash === '#url')
+
+    // A link to the client configs leads back to the setup above them.
+    await page.goto(`${mcp}#with-shadcn`)
+    await page.getByRole('link', { name: 'components.json above' }).click()
+    await page.waitForURL((url) => url.pathname === mcp && url.hash === '#app-root')
+    await page.waitForFunction(() => {
+      let top = document.getElementById('app-root')!.getBoundingClientRect().top
+      return top >= 0 && top < window.innerHeight / 2
+    })
     assert.deepEqual(problems, [])
   })
 

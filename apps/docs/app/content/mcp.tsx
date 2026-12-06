@@ -81,7 +81,9 @@ export const page: DocsPage = {
         <H3 id="with-shadcn">Add shadcn's server</H3>
         <P>
           Add the server to your AI client in the app's root, as shadcn's MCP guide does. It runs with <Code>npx</Code>,
-          so you install nothing:
+          so you install nothing. It finds <Code>@remixcn</Code> items only once the app's root has the{' '}
+          <A to="docs/mcp/#app-root">components.json above</A>, and the commands it returns install only with the
+          aliases and <Code>tsconfig.json</Code> change there too:
         </P>
         {shadcnMcpClients.map(({ client, file, language, config }) => (
           <Snippet
@@ -158,9 +160,11 @@ export const page: DocsPage = {
           <Code>"args": ["-y", "remixcn", "mcp", "--cwd", "/path/to/app"]</Code>.
         </P>
         <P>
-          The server needs the <Code>components.json</Code> and import aliases that <Code>npx remixcn init</Code>{' '}
-          writes, as the <A to="docs/installation/#cli">Installation guide</A> shows. The command its add tool returns
-          runs <Code>remixcn add</Code>:
+          Without a <Code>components.json</Code>, the server still lists, searches and shows <Code>@remixcn</Code>{' '}
+          items. <Code>npx remixcn init</Code> prepares the app for installing them: it writes{' '}
+          <Code>components.json</Code> and maps the import aliases, as the{' '}
+          <A to="docs/installation/#cli">Installation guide</A> shows. The command the add tool returns runs{' '}
+          <Code>remixcn add</Code>, which needs that setup:
         </P>
         <Snippet title="Terminal" code={mcpWalkthrough.commands.remixcn} label="the command remixcn mcp returns" />
         <Callout label="One setup per app">

@@ -286,7 +286,10 @@ describe('the component pages', () => {
   it('link the manual installation, which shows the configuration the CLI writes', async (t) => {
     let { page } = await open(t, href('docs/components/select/'))
 
-    await page.getByRole('link', { name: 'manual installation' }).click()
+    await page
+      .getByRole('region', { name: 'Usage', exact: true })
+      .getByRole('link', { name: 'Manual', exact: true })
+      .click()
     await waitForText(heading(page), 'Installation')
     assert.equal(new URL(page.url()).hash, '#manual')
     await page
