@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { keptRadius, mirrorInRtl } from '#remixcn/lib/styles.ts'
+import { mirrorInRtl } from '#remixcn/lib/styles.ts'
 import { Button, buttonSizes, buttonVariantNames, buttonVariants } from '#remixcn/ui/button.tsx'
 import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
 import {
@@ -243,11 +243,6 @@ const pairStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2) })
 const roundStyles = css({ borderRadius: '9999px' })
 const hiddenOnPhoneStyles = css({ display: 'none', '@media (min-width: 40rem)': { display: 'flex' } })
 const menuStyles = css({ width: space(40) })
-// A popup's content stays in the group after its trigger, and the group's join rule counts it as a neighbor, so the trigger that ends a group takes back its outer corners.
-const groupEndStyles = css({
-  borderStartEndRadius: keptRadius('md', 'var(--radius-lg)'),
-  borderEndEndRadius: keptRadius('md', 'var(--radius-lg)'),
-})
 
 /** An outline button beside an icon button. */
 export function ButtonDemo() {
@@ -387,7 +382,7 @@ export const ButtonInGroup = clientEntry(import.meta.url, function ButtonInGroup
       <ButtonGroup>
         <Button variant="outline">Snooze</Button>
         <DropdownMenu>
-          <Button variant="outline" size="icon" aria-label="More Options" mix={[groupEndStyles, dropdownMenuTrigger()]}>
+          <Button variant="outline" size="icon" aria-label="More Options" mix={dropdownMenuTrigger()}>
             <EllipsisIcon />
           </Button>
           <DropdownMenuContent align="end" mix={menuStyles}>

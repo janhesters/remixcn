@@ -16,11 +16,11 @@ function box(container: HTMLElement, slot: string) {
   return container.querySelector(`[data-slot="${slot}"]`)!.getBoundingClientRect()
 }
 
-function alertWithAction(width: string) {
+function alertWithAction(width: string, { icon = true } = {}) {
   return (
     <div style={{ width, '--spacing': '4px', fontSize: '14px' }}>
       <Alert>
-        <svg width="16" height="16" aria-hidden="true" />
+        {icon ? <svg width="16" height="16" aria-hidden="true" /> : null}
         <AlertTitle>Bank feed disconnected</AlertTitle>
         <AlertDescription>New payments won't match their invoices until you reconnect.</AlertDescription>
         <AlertAction>
@@ -53,6 +53,23 @@ describe('Alert in the browser', () => {
     let alert = box(container, 'alert')
     // Only the alert's padding and the icon column sit beside the text.
     assert.ok(alert.right - title.right <= 17, `${alert.right - title.right}px after the title`)
+  })
+
+  it('keeps the title and the description full width in a narrow alert without an icon', async (t) => {
+    let { container } = mount(t, alertWithAction('240px', { icon: false }))
+    let alert = box(container, 'alert')
+    let title = box(container, 'alert-title')
+    let description = box(container, 'alert-description')
+    let action = box(container, 'alert-action')
+
+    assert.ok(
+      title.bottom <= description.top,
+      `title ends at ${title.bottom}, description starts at ${description.top}`,
+    )
+    assert.ok(description.bottom <= action.top, `description ends at ${description.bottom}, action at ${action.top}`)
+    for (let part of [title, description, action]) assert.equal(Math.round(part.left), Math.round(title.left))
+    // Only the alert's padding sits beside the text.
+    assert.ok(alert.right - title.right <= 11, `${alert.right - title.right}px after the title`)
   })
 
   it('breaks a long word instead of letting it run out of the alert', async (t) => {

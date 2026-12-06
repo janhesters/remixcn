@@ -430,7 +430,7 @@ export const TableWithActions = clientEntry(import.meta.url, function TableWithA
                     aria-label={`Actions for ${product.name}`}
                     disabled={!running}
                     mix={[
-                      buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+                      buttonVariants({ variant: 'ghost', size: 'icon' }),
                       ref((element, signal) => {
                         triggers.set(product.id, element as HTMLElement)
                         signal.addEventListener('abort', () => triggers.delete(product.id))

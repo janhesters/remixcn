@@ -297,21 +297,26 @@ export const fieldItem: Styles = {
 const inGroup = ':where([data-slot="button-group"])'
 const inRow = ':where([data-slot="button-group"][data-orientation="horizontal"])'
 const inColumn = ':where([data-slot="button-group"][data-orientation="vertical"])'
+// A popup's content, such as a menu or a popover, renders in place after its
+// trigger as a native popover in the top layer, so it's no part of the row.
+const part = '[data-slot]:not([popover])'
 
 /**
  * Joins a control to its neighbors when it sits directly in a ButtonGroup:
  * it drops the corners and the leading border it shares with another part,
  * an input grows into the room a wider group gives it and shrinks on a narrow
  * screen, and a focused part draws its ring above its neighbors. Only parts
- * with a data-slot attribute count as neighbors. Merge it into the control's
+ * with a data-slot attribute count as neighbors, and a popup's content, which
+ * shows in the top layer, doesn't. Merge it into the control's
  * own css(), as Button does, so the group never styles its children from
  * outside. Logical corners follow right-to-left text.
  */
 export const buttonGroupItem: Styles = {
   [`${inGroup} > &:focus-visible`]: { position: 'relative', zIndex: 1 },
-  [`${inGroup} > &:where(input)`]: { flex: '1 1 auto', minWidth: 0 },
-  [`${inRow} > &:has(~ [data-slot])`]: { borderStartEndRadius: 0, borderEndEndRadius: 0 },
-  [`${inRow} > [data-slot] ~ &`]: { borderStartStartRadius: 0, borderEndStartRadius: 0, borderInlineStartWidth: 0 },
-  [`${inColumn} > &:has(~ [data-slot])`]: { borderEndStartRadius: 0, borderEndEndRadius: 0 },
-  [`${inColumn} > [data-slot] ~ &`]: { borderStartStartRadius: 0, borderStartEndRadius: 0, borderBlockStartWidth: 0 },
+  // shadcn's flex-1: a full-width input shares the row instead of wrapping below its neighbors.
+  [`${inGroup} > &:where(input)`]: { flex: '1 1 0%', minWidth: 0 },
+  [`${inRow} > &:has(~ ${part})`]: { borderStartEndRadius: 0, borderEndEndRadius: 0 },
+  [`${inRow} > ${part} ~ &`]: { borderStartStartRadius: 0, borderEndStartRadius: 0, borderInlineStartWidth: 0 },
+  [`${inColumn} > &:has(~ ${part})`]: { borderEndStartRadius: 0, borderEndEndRadius: 0 },
+  [`${inColumn} > ${part} ~ &`]: { borderStartStartRadius: 0, borderStartEndRadius: 0, borderBlockStartWidth: 0 },
 }

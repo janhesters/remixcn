@@ -208,6 +208,42 @@ describe('ButtonGroup in the browser', () => {
     assert.deepEqual(corners(more), { topLeft: square, topRight: rounded, bottomRight: rounded, bottomLeft: square })
   })
 
+  it("keeps a trigger's outer corners when its popup's content renders after it", async (t) => {
+    let { container } = mount(
+      t,
+      <ButtonGroup aria-label="Follow">
+        <Button variant="outline">Follow</Button>
+        <Button variant="outline" aria-label="More options">
+          ⋯
+        </Button>
+        <div data-slot="dropdown-menu-content" popover="manual">
+          Mute
+        </div>
+      </ButtonGroup>,
+    )
+    let [follow, more] = container.querySelectorAll('button')
+
+    assert.deepEqual(corners(follow), { topLeft: rounded, topRight: square, bottomRight: square, bottomLeft: rounded })
+    assert.deepEqual(corners(more), { topLeft: square, topRight: rounded, bottomRight: rounded, bottomLeft: square })
+  })
+
+  it('keeps a full-width input in the row beside its neighbors', async (t) => {
+    let { container } = mount(
+      t,
+      <div style={{ width: '320px' }}>
+        <ButtonGroup aria-label="Search">
+          <input data-slot="input" aria-label="Query" style={{ width: '100%' }} mix={css(buttonGroupItem)} />
+          <Button variant="outline">Search</Button>
+        </ButtonGroup>
+      </div>,
+    )
+    let input = container.querySelector('input')!
+    let button = container.querySelector('button')!
+
+    assert.equal(button.getBoundingClientRect().top, input.getBoundingClientRect().top)
+    assert.ok(button.getBoundingClientRect().right <= 320.5, 'the button stays inside the group')
+  })
+
   it('spaces nested groups apart instead of joining them', async (t) => {
     let { container } = mount(
       t,

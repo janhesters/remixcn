@@ -6,6 +6,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { Button, buttonVariants } from './button.tsx'
+import { Spinner } from './spinner.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -31,6 +32,31 @@ function recordSubmissions(form: HTMLFormElement) {
 }
 
 describe('Button in the browser', () => {
+  it("draws a small size's icons smaller, but keeps a spinner at its own size", async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <Button size="sm">
+          <svg data-icon="inline-start" viewBox="0 0 24 24" aria-hidden="true" />
+          Save
+        </Button>
+        <Button size="sm" disabled>
+          <Spinner decorative data-icon="inline-start" />
+          Saving
+        </Button>
+        <Button size="xs" disabled>
+          <Spinner decorative data-icon="inline-start" />
+          Saving
+        </Button>
+      </div>,
+    )
+    let [icon, small, extraSmall] = container.querySelectorAll('svg')
+
+    assert.equal(icon.getBoundingClientRect().width, 14)
+    assert.equal(small.getBoundingClientRect().width, 16)
+    assert.equal(extraSmall.getBoundingClientRect().width, 16)
+  })
+
   it("runs the caller's events, refs and mixins on the native button", async (t) => {
     let clicks = 0
     let node: HTMLButtonElement | undefined

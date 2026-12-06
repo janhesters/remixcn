@@ -316,6 +316,45 @@ describe('InputGroup in the browser', () => {
     assert.equal(getComputedStyle(link).paddingInlineStart, '6px')
   })
 
+  it("sizes its buttons as shadcn's: sm at Button's default height, the icon sizes square with 16px icons", async (t) => {
+    let icon = (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14" />
+      </svg>
+    )
+    let { container } = mount(
+      t,
+      <div style={tokens} mix={reset}>
+        <InputGroup>
+          <InputGroupInput aria-label="Search" />
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton size="xs">Clear</InputGroupButton>
+            <InputGroupButton size="sm">Search</InputGroupButton>
+            <InputGroupButton size="icon-xs" aria-label="Copy">
+              {icon}
+            </InputGroupButton>
+            <InputGroupButton size="icon-sm" aria-label="Send">
+              {icon}
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+      </div>,
+    )
+    let [xs, sm, iconXs, iconSm] = container.querySelectorAll('button')
+
+    assert.deepEqual(
+      [xs, sm, iconXs, iconSm].map((button) => button.dataset.size),
+      ['xs', 'sm', 'icon-xs', 'icon-sm'],
+    )
+    assert.equal(rect(sm).height, 32)
+    assert.deepEqual([rect(iconXs).width, rect(iconXs).height], [24, 24])
+    assert.deepEqual([rect(iconSm).width, rect(iconSm).height], [32, 32])
+    assert.deepEqual(
+      [iconXs, iconSm].map((button) => rect(button.querySelector('svg')!).width),
+      [16, 16],
+    )
+  })
+
   it('places each addon by its alignment, and mirrors the line in right-to-left text', async (t) => {
     let { container } = mount(
       t,

@@ -48,7 +48,7 @@ const enabled = ':not(:disabled, [aria-disabled="true"])'
 const hover = `&:hover${enabled}`
 const expanded = '&[aria-expanded="true"]'
 const inGroup = ':where([data-slot="button-group"]) > &'
-const iconSize = (size: string): Styles => ({ '& svg': { width: size, height: size } })
+const iconSize = (size: string): Styles => ({ '& svg:not([data-slot="spinner"])': { width: size, height: size } })
 // Tightens the padding beside an icon marked data-icon="inline-start" or "inline-end".
 const iconPadding = (steps: number): Styles => ({
   '&:has([data-icon="inline-start"])': { paddingInlineStart: space(steps) },
