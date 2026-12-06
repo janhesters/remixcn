@@ -3,6 +3,7 @@ import * as assert from 'remix/assert'
 
 import type { BlockCase, FormKit, SignupBlockTests } from '../block-tests.ts'
 import { assertPairedCovers, readCover } from '../paired-covers.ts'
+import { assertPairedFields } from '../paired-forms.ts'
 
 export default {
   params: { fields: ['name', 'email', 'password', 'confirmation'], providers: ['Sign up with GitHub'] },
@@ -68,6 +69,22 @@ export default {
           if (javaScript) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
           assert.deepEqual(paint, (await readCover(page)).paint, `the paired ${theme} cover paints as the block alone`)
         }
+      },
+    })),
+    ...[true, false].map((javaScript): BlockCase<FormKit> => ({
+      title: `keeps the labels and help text of each of two Signup 02 forms in one document with its own fields ${javaScript ? 'once hydrated' : 'without JavaScript'}`,
+      async run(t, { open }) {
+        let { page } = await open(t, '/signup-02/pair', { javaScript })
+        await assertPairedFields(page, [
+          { label: 'Full Name', name: 'name' },
+          {
+            label: 'Email',
+            name: 'email',
+            help: ["We'll use this to contact you. We will not share your email with anyone else."],
+          },
+          { label: 'Password', name: 'password', help: ['Must be at least 8 characters long.'] },
+          { label: 'Confirm Password', name: 'confirm-password', help: ['Please confirm your password.'] },
+        ])
       },
     })),
   ],

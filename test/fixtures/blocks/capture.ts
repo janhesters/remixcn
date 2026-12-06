@@ -268,7 +268,7 @@ async function focusSecondCopy(page: Page) {
 const pairs = new Set(['login-04', 'signup-02', 'signup-04'])
 
 /** The paired blocks whose second form's labels focus its own fields, which a shot shows. */
-const pairedFields = new Set(['login-04', 'signup-04'])
+const pairedFields = new Set(['login-04', 'signup-02', 'signup-04'])
 
 const only = process.argv.slice(2)
 const chosen = blocks.filter((block) => only.length === 0 || only.includes(block.name) || only.includes(block.category))

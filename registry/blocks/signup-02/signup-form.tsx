@@ -74,6 +74,8 @@ export interface SignupFormProps {
  * does nothing here: make it a link to your provider's sign-up route.
  */
 export function SignupForm(handle: Handle<SignupFormProps>) {
+  // Ids from the form's own handle, so each of two forms on a page keeps its labels and help text.
+  let id = (name: string) => `signup-02-${handle.id}-${name}`
   let status = ''
   let listening = false
   let form: HTMLFormElement | null = null
@@ -113,49 +115,49 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
             <p mix={styles.lead}>Fill in the form below to create your account</p>
           </div>
           <Field>
-            <FieldLabel for="name">Full Name</FieldLabel>
-            <Input id="name" name="name" type="text" autocomplete="name" placeholder="John Doe" required />
+            <FieldLabel for={id('name')}>Full Name</FieldLabel>
+            <Input id={id('name')} name="name" type="text" autocomplete="name" placeholder="John Doe" required />
           </Field>
           <Field>
-            <FieldLabel for="email">Email</FieldLabel>
+            <FieldLabel for={id('email')}>Email</FieldLabel>
             <Input
-              id="email"
+              id={id('email')}
               name="email"
               type="email"
               autocomplete="email"
               placeholder="m@example.com"
-              aria-describedby="email-description"
+              aria-describedby={id('email-description')}
               required
             />
-            <FieldDescription id="email-description">
+            <FieldDescription id={id('email-description')}>
               We'll use this to contact you. We will not share your email with anyone else.
             </FieldDescription>
           </Field>
           <Field>
-            <FieldLabel for="password">Password</FieldLabel>
+            <FieldLabel for={id('password')}>Password</FieldLabel>
             <Input
-              id="password"
+              id={id('password')}
               name="password"
               type="password"
               autocomplete="new-password"
               minLength={8}
-              aria-describedby="password-description"
+              aria-describedby={id('password-description')}
               required
             />
-            <FieldDescription id="password-description">Must be at least 8 characters long.</FieldDescription>
+            <FieldDescription id={id('password-description')}>Must be at least 8 characters long.</FieldDescription>
           </Field>
           <Field>
-            <FieldLabel for="confirm-password">Confirm Password</FieldLabel>
+            <FieldLabel for={id('confirm-password')}>Confirm Password</FieldLabel>
             <Input
-              id="confirm-password"
+              id={id('confirm-password')}
               name="confirm-password"
               type="password"
               autocomplete="new-password"
               minLength={8}
-              aria-describedby="confirm-password-description"
+              aria-describedby={id('confirm-password-description')}
               required
             />
-            <FieldDescription id="confirm-password-description">Please confirm your password.</FieldDescription>
+            <FieldDescription id={id('confirm-password-description')}>Please confirm your password.</FieldDescription>
           </Field>
           <Field>
             <Button type="submit" disabled={!action && !listening}>
