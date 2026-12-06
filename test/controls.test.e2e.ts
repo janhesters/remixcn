@@ -53,6 +53,29 @@ function section(page: Page, id: string) {
   return page.locator(`section[aria-labelledby="${id}"]`)
 }
 
+// Where a group's aria-labelledby points: the element, whether it sits in the
+// group's own fieldset, and whether it shows.
+function nameSource(group: ReturnType<Page['locator']>) {
+  return group.evaluate((element) => {
+    let source = document.getElementById(element.getAttribute('aria-labelledby') ?? '')
+    return {
+      tag: source?.tagName,
+      inSameFieldset: source?.parentElement === element.closest('fieldset'),
+      visible: source?.checkVisibility() ?? false,
+    }
+  })
+}
+
+// The text of the elements a group's aria-describedby names, in order.
+function describedText(group: ReturnType<Page['locator']>) {
+  return group.evaluate((element) =>
+    (element.getAttribute('aria-describedby') ?? '')
+      .split(/\s+/)
+      .map((id) => document.getElementById(id)?.textContent?.trim())
+      .join(' '),
+  )
+}
+
 function computed(locator: ReturnType<Page['locator']>, property: string) {
   return locator.first().evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property)
 }
@@ -188,6 +211,45 @@ describe('controls', () => {
     await notify.focus()
     await page.keyboard.press('Space')
     assert.equal(await notify.isChecked(), true)
+  })
+
+  it("names the fieldset examples' radio groups from their visible legends", async (t) => {
+    let page = await open(t)
+    let radioGroups = section(page, 'radio-group')
+    let plan = radioGroups
+      .locator('[data-example="With fieldset"]')
+      .getByRole('radiogroup', { name: 'Subscription Plan' })
+    let notify = radioGroups
+      .locator('[data-example="Invalid"]')
+      .getByRole('radiogroup', { name: 'Notification Preferences' })
+
+    assert.equal(await plan.count(), 1)
+    assert.equal(await notify.count(), 1)
+    assert.deepEqual(await nameSource(plan), { tag: 'LEGEND', inSameFieldset: true, visible: true })
+    assert.deepEqual(await nameSource(notify), { tag: 'LEGEND', inSameFieldset: true, visible: true })
+
+    assert.equal(await describedText(plan), 'Yearly and lifetime plans offer significant savings.')
+    assert.equal(
+      await describedText(notify),
+      "Choose how you want to receive notifications. Email can't reach you yet. Confirm your address or choose SMS.",
+    )
+    assert.equal(await notify.getAttribute('aria-required'), 'true')
+    assert.deepEqual(
+      await notify
+        .getByRole('radio')
+        .evaluateAll((radios) =>
+          radios.map((radio) => [radio.getAttribute('aria-invalid'), (radio as HTMLInputElement).checked]),
+        ),
+      [
+        ['true', true],
+        ['true', false],
+        ['true', false],
+      ],
+    )
+
+    await plan.getByRole('radio', { name: 'Monthly ($9.99/month)' }).focus()
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await plan.getByRole('radio', { name: 'Yearly ($99.99/year)' }).isChecked(), true)
   })
 
   it("moves a toggle group's tab stop off an item a style sheet hides, so Tab still enters the group", async (t) => {

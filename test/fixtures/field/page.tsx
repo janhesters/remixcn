@@ -12,6 +12,7 @@ import {
   FieldDemo,
   FieldHorizontal,
   FieldInvoiceForm,
+  FieldRadios as FieldSubscriptionPlan,
   FieldRecipients,
   FieldResponsive,
   FieldRtl,
@@ -469,6 +470,9 @@ export function FieldExamples(handle: Handle<{ stylesheets: string[]; script: Sc
               </Example>
               <Example id="field-choice-card" title="Choice card">
                 <FieldChoiceCard />
+              </Example>
+              <Example id="field-subscription-plan" title="Subscription plan">
+                <FieldSubscriptionPlan />
               </Example>
               <Example id="field-switches" title="Switches">
                 <FieldSwitches />
