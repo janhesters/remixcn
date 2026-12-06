@@ -74,8 +74,8 @@ function signedUp(width: number): State {
   }
 }
 
-/** Each block's own interaction. */
-const states: Record<string, State> = {
+/** Each block's own interactions. */
+const states: Record<string, State | State[]> = {
   'sidebar-01': { name: 'version-menu', width: desktop, prepare: (page) => openMenu(page, 'Documentation v1.0.1') },
   'sidebar-02': sheet,
   'sidebar-03': sheet,
@@ -178,17 +178,61 @@ const states: Record<string, State> = {
     },
   },
   'signup-05': signedUp(narrow),
-  'dashboard-01': {
-    name: 'row-drawer',
-    width: desktop,
-    async prepare(page) {
-      await page
-        .getByRole('table', { name: 'Document sections' })
-        .getByRole('button', { name: 'Cover page', exact: true })
-        .click()
-      await page.getByRole('dialog', { name: 'Cover page' }).waitFor()
+  'dashboard-01': [
+    {
+      name: 'row-drawer',
+      width: desktop,
+      async prepare(page) {
+        await page
+          .getByRole('table', { name: 'Document sections' })
+          .getByRole('button', { name: 'Cover page', exact: true })
+          .click()
+        await page.getByRole('dialog', { name: 'Cover page', exact: true }).waitFor()
+      },
     },
-  },
+    {
+      // A row's limit typed in the table and left unsaved, then its target saved in the drawer: the notice shows
+      // above the page, clear of the pager, and the typed limit stays.
+      name: 'saved',
+      width: desktop,
+      async prepare(page) {
+        let table = page.getByRole('table', { name: 'Document sections' })
+        await table.getByLabel('Limit of Cover page').fill('9')
+        await table.getByRole('button', { name: 'Cover page', exact: true }).click()
+        let drawer = page.getByRole('dialog', { name: 'Cover page', exact: true })
+        await drawer.getByLabel('Target').fill('20')
+        await drawer.getByRole('button', { name: 'Submit' }).click()
+        await drawer.getByRole('button', { name: 'Done' }).click()
+        await drawer.waitFor({ state: 'hidden' })
+        await page.getByRole('button', { name: 'Go to last page' }).scrollIntoViewIfNeeded()
+        await page
+          .getByRole('region', { name: /Notifications/ })
+          .getByText('Done')
+          .waitFor()
+      },
+    },
+    {
+      // The account's initials, as they show while its picture loads or when it fails.
+      name: 'avatar-fallback',
+      width: desktop,
+      async prepare(page) {
+        await page.addInitScript(() => {
+          let source = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!
+          Object.defineProperty(HTMLImageElement.prototype, 'src', {
+            get() {
+              return source.get!.call(this)
+            },
+            set(value: string) {
+              source.set!.call(this, value.startsWith('data:image/svg') ? 'data:,broken' : value)
+            },
+          })
+        })
+        await page.reload()
+        await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+        await page.locator('[data-slot="avatar-fallback"]').first().waitFor()
+      },
+    },
+  ],
 }
 
 const only = process.argv.slice(2)
@@ -230,17 +274,19 @@ try {
       await capture(`${block.name}-desktop-${colorScheme}`, `/${block.name}`, desktop, colorScheme, undefined, fullPage)
       await capture(`${block.name}-narrow-${colorScheme}`, `/${block.name}`, narrow, colorScheme, undefined, fullPage)
     }
-    let state = states[block.name]
-    if (!state) throw new Error(`${block.name} has no interactive state to capture`)
+    let own = states[block.name]
+    if (!own) throw new Error(`${block.name} has no interactive state to capture`)
     let wholeState = block.category === 'signup'
-    await capture(
-      `${block.name}-${state.name}-light`,
-      `/${block.name}`,
-      state.width,
-      'light',
-      state.prepare,
-      wholeState,
-    )
+    for (let state of [own].flat()) {
+      await capture(
+        `${block.name}-${state.name}-light`,
+        `/${block.name}`,
+        state.width,
+        'light',
+        state.prepare,
+        wholeState,
+      )
+    }
   }
 } finally {
   await browser.close()
