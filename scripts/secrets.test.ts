@@ -281,13 +281,20 @@ describe('check:secrets', () => {
 })
 
 /**
+ * A time whose DOS date and time hold no newline byte, read in any time zone:
+ * each entry's header stores them before its name, so the scan's line numbers
+ * in an archive stay the same from run to run.
+ */
+const zipEntryTime = new Date(2026, 0, 2, 3, 4, 6)
+
+/**
  * A ZIP archive made at runtime, as Playwright writes a trace: each entry
- * deflated, or stored where `level` says 0.
+ * deflated, or stored where `level` says 0, and stamped with `zipEntryTime`.
  */
 async function zipOf(
   entries: Array<[string, string | Uint8Array, { level?: number; extraField?: Map<number, Uint8Array> }?]>,
 ) {
-  let writer = new ZipWriter(new Uint8ArrayWriter(), { useWebWorkers: false })
+  let writer = new ZipWriter(new Uint8ArrayWriter(), { useWebWorkers: false, lastModDate: zipEntryTime })
   for (let [name, content, options] of entries) {
     let bytes = typeof content === 'string' ? Buffer.from(content) : content
     await writer.add(name, new Uint8ArrayReader(bytes), { level: 6, ...options })
