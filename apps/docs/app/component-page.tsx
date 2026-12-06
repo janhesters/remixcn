@@ -13,6 +13,7 @@ import { remixcnCommands, shadcnAddCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
 import { CommandTabs } from './public/install-tabs.tsx'
 import {
+  aliasImports,
   componentReference,
   installedSources,
   installNames,
@@ -895,12 +896,14 @@ export function componentPage(content: ComponentPageContent): DocsPage {
         <Section {...s.usage}>
           <Snippet title="Usage" code={content.usage} label="the usage example" />
           {content.usageNotes?.()}
-          <P>
-            The snippet imports through the <Code>#remixcn/</Code> aliases, as the registry source does, and as shadcn's
-            CLI keeps them in an app with the <A to="docs/installation/#shadcn">installation guide's setup</A>. If you
-            copied the files by hand, import them by relative paths, as the{' '}
-            <A to="docs/installation/#manual">manual installation</A> explains.
-          </P>
+          {aliasImports(content.usage).length > 0 ? (
+            <P>
+              The snippet imports through the <Code>#remixcn/</Code> aliases, as the registry source does, and as
+              shadcn's CLI keeps them in an app with the{' '}
+              <A to="docs/installation/#shadcn">installation guide's setup</A>. If you copied the files by hand, import
+              them by relative paths, as the <A to="docs/installation/#manual">manual installation</A> explains.
+            </P>
+          ) : null}
         </Section>
         {below.length > 0 ? (
           <Section {...s.examples}>

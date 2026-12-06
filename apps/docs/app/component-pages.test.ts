@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 
 import * as assert from 'remix/assert'
+import { jsx } from 'remix/component/jsx-runtime'
+import { renderToString } from 'remix/component/server'
 import { describe, it } from 'remix/test'
 
 import * as dialogExamples from '../../../registry/examples/dialog-example.tsx'
@@ -424,6 +426,20 @@ describe('the component pages', () => {
       for (let file of reference.files) assert.match(file.installsTo, /^app\/ui\/public\//, file.path)
       assert.equal(reference.payload, `https://remixcn.com/r/${reference.name}.json`)
     }
+  })
+
+  it('explain the #remixcn/ aliases only under a usage that imports through them, so Form keeps its relative import', async () => {
+    let usageText = async (name: string) => {
+      let page = componentPages.find((candidate) => candidate.reference!.name === name)!
+      let html = await renderToString(jsx(page.Content, {}))
+      return html.slice(html.indexOf('id="usage"'), html.indexOf('id="api-reference"'))
+    }
+    let aliasNote = 'The snippet imports through the'
+
+    assert.ok((await usageText('button')).includes(aliasNote))
+    let form = await usageText('form')
+    assert.ok(form.includes('../ui/public/components/form.tsx'))
+    assert.ok(!form.includes(aliasNote), form)
   })
 
   it('install every file their usage imports, and name each extra item in the command', () => {
