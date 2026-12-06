@@ -831,40 +831,16 @@
 
   /*
    * The installation tabs. Their panels hide by these rules, not the hidden
-   * attribute, so without scripting every panel and command shows, and the
-   * tabs, which need a script, hide.
+   * attribute, so without scripting every panel shows, and the tabs, which
+   * need a script, hide.
    */
-  [data-docs-commands] [data-slot="code-block-header"] {
-    padding-block-start: calc(var(--spacing) * 1);
-    padding-inline-start: calc(var(--spacing) * 2);
-    border-block-end: 1px solid var(--border);
-  }
-
   @media (scripting: none) {
-    [data-docs-install-tabs],
-    [data-docs-commands] [data-slot="code-block-header"] {
+    [data-docs-install-tabs] {
       display: none;
-    }
-
-    [data-docs-command]::before {
-      content: attr(data-label);
-      display: block;
-      margin-block-end: calc(var(--spacing) * 1);
-      font-family: var(--font-sans);
-      font-weight: 500;
-      color: var(--muted-foreground);
-    }
-
-    [data-docs-command]:not(:last-child) {
-      border-block-end: 1px solid var(--border);
     }
   }
 
   @media (scripting: enabled) {
-    [data-docs-command]:not([data-selected]) {
-      display: none;
-    }
-
     /* Tabs that still don't run two seconds after the page shows hide, as their panels show. */
     [data-docs-install-tabs]:not([data-docs-ready]) {
       animation: remixcn-docs-install-tabs-pending 0s 2s forwards;

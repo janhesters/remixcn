@@ -8,7 +8,7 @@ import { describe, it } from 'remix/test'
 import { componentPages } from '../apps/docs/app/content/components.tsx'
 import { pages } from '../apps/docs/app/pages.ts'
 import { href } from '../apps/docs/app/site.ts'
-import { cliCommands } from '../apps/docs/app/tools.ts'
+import { mcpTools } from '../apps/docs/app/tools.ts'
 import { readExample } from '../apps/docs/app/source.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import {
@@ -74,8 +74,8 @@ describe('the examples', () => {
   it('say when the browser refuses a copy', async (t) => {
     let { page } = await open(t, button, { clipboard: 'reject' })
 
-    await page.getByRole('button', { name: 'Copy the install command' }).click()
-    await waitForText(page.getByRole('status'), "Couldn't copy the install command")
+    await page.getByRole('button', { name: 'Copy the shadcn install command', exact: true }).click()
+    await waitForText(page.getByRole('status'), "Couldn't copy the shadcn install command")
   })
 })
 
@@ -86,7 +86,7 @@ describe('without JavaScript', () => {
 
       assert.equal(await page.getByRole('button', { name: /Search the docs/ }).isVisible(), false)
       assert.equal(await page.locator('[data-docs-theme-toggle]').isVisible(), false)
-      assert.equal(await page.getByText('npx remixcn add button').first().isVisible(), true)
+      assert.equal(await page.getByText('npx shadcn@latest add @remixcn/button').first().isVisible(), true)
 
       if (width === 390) {
         await page.getByRole('button', { name: 'Menu' }).click()
@@ -125,7 +125,7 @@ describe('without JavaScript', () => {
     await page.locator('#docs-navigation').getByRole('link', { name: 'RTL', exact: true }).click()
     await waitForText(heading(page), 'Right to left')
     assert.equal(new URL(page.url()).pathname, rtl)
-    assert.ok(await page.getByText('npx remixcn add direction').first().isVisible())
+    assert.ok(await page.getByText('npx shadcn@latest add @remixcn/direction').first().isVisible())
 
     await page.getByRole('main').getByRole('link', { name: 'Direction', exact: true }).click()
     await waitForText(heading(page), 'Direction')
@@ -217,45 +217,17 @@ describe('the component pages', () => {
     }
   })
 
-  it('read the tool guides without JavaScript: every command, exit code and MCP tool', async (t) => {
+  it("read the tool guides without JavaScript: shadcn's commands, their options and errors, and every MCP tool", async (t) => {
     let { page } = await open(t, href('docs/cli/'), { javaScript: false })
-    for (let name of ['init', 'add', 'list', 'search', 'view', 'build', 'mcp'])
+    for (let name of ['add', 'search', 'view'])
       assert.ok(await page.getByRole('heading', { level: 3, name, exact: true }).isVisible(), name)
-    let codes = page.getByRole('region', { name: 'Exit codes' })
-    assert.equal(await codes.getByRole('row').count(), 11)
+    for (let table of ['add options', 'search options', 'Common errors'])
+      assert.ok((await page.getByRole('region', { name: table }).getByRole('row').count()) > 1, table)
+    assert.equal(await page.getByText(/npx remixcn|Needs the npm release/).count(), 0)
 
     await page.goto(href('docs/mcp/'))
-    for (let name of [
-      'get_project_registries',
-      'list_items_in_registries',
-      'search_items_in_registries',
-      'view_items_in_registries',
-      'get_item_examples_from_registries',
-      'get_add_command_for_items',
-      'get_audit_checklist',
-    ])
-      assert.ok(await page.getByRole('heading', { level: 3, name }).isVisible(), name)
-  })
-
-  it('show the npm release note beside each remixcn command a link opens, before its command', async (t) => {
-    let { page, problems } = await open(t, href('docs/'))
-    let links = [
-      ...cliCommands.map(({ name }) => `docs/cli/#command-${name}`),
-      'docs/mcp/#protocol-modern',
-      'docs/mcp/#protocol-legacy',
-    ]
-    for (let link of links) {
-      let [path, id] = link.split('#') as [string, string]
-      await page.goto(`${href(path)}#${id}`)
-      // The note sits right under the heading the link opens, so it shows with it, above the commands.
-      let note = page.locator(`[id="${id}"] + [role="note"]`)
-      await waitForText(note, 'Needs the npm release')
-      await page.waitForFunction((target) => {
-        let box = document.querySelector(`[id="${target}"] + [role="note"]`)?.getBoundingClientRect()
-        return box !== undefined && box.top >= 0 && box.bottom <= window.innerHeight
-      }, id)
-    }
-    assert.deepEqual(problems, [])
+    let tools = page.getByRole('region', { name: 'MCP tools' })
+    for (let { name } of mcpTools) assert.ok(await tools.getByRole('cell', { name, exact: true }).isVisible(), name)
   })
 
   it('find a component by the name of one of its parts', async (t) => {
@@ -292,12 +264,8 @@ describe('the component pages', () => {
       .click()
     await waitForText(heading(page), 'Installation')
     assert.equal(new URL(page.url()).hash, '#manual')
-    await page
-      .getByRole('tablist', { name: 'Setup method' })
-      .getByRole('tab', { name: 'Manual', selected: true })
-      .waitFor()
-    assert.ok(await page.locator('[data-docs-install-panel="manual"]').isVisible())
-    let configuration = page.locator('#components-json').locator('..')
+    assert.ok(await page.getByRole('heading', { level: 2, name: 'Copy the files by hand' }).isVisible())
+    let configuration = page.locator('#shadcn').locator('..')
     await waitForText(configuration, 'https://remixcn.com/r/{name}.json')
     await waitForText(configuration, '"#remixcn/ui/*": "./app/ui/public/components/ui/*"')
   })
@@ -308,7 +276,7 @@ describe('the component pages', () => {
     for (let name of ['Installation', 'Usage', 'API reference', 'Keyboard and focus', 'Forms', 'Source and credits'])
       assert.ok(await page.getByRole('heading', { level: 2, name }).isVisible(), name)
     assert.ok(await page.getByRole('heading', { level: 3, name: 'SelectTrigger' }).isVisible())
-    assert.ok(await page.getByText('npx remixcn add select field').first().isVisible())
+    assert.ok(await page.getByText('npx shadcn@latest add @remixcn/select @remixcn/field').first().isVisible())
 
     let examples = pages.find((candidate) => candidate.reference?.name === 'select')!.reference!.examples
     assert.equal(await page.getByText('This example runs with JavaScript.').count(), examples.length)

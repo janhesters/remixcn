@@ -9,7 +9,7 @@ A Popover with a Calendar inside. There is no `DatePicker` part: the recipe comp
 ## Usage
 
 ```tsx
-// remixcn add date-picker installs it in your components directory.
+// npx shadcn@latest add @remixcn/date-picker installs it in your components directory.
 import { DatePickerBasic, DatePickerInput } from './date-picker.tsx'
 
 <form method="post">

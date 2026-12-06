@@ -10,7 +10,7 @@ Copy accessible components into your app and own their source.
 <br />
 
 <a href="https://remixcn.com/">
-  <img alt="RemixCN's link preview: the title “RemixCN - shadcn components for Remix V3” in large white type on a dark background, over the line “shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry, CLI and MCP server.”, with the RemixCN mark in the corner." src="https://remixcn.com/og/home.png" width="800">
+  <img alt="RemixCN's link preview: the title “RemixCN - shadcn components for Remix V3” in large white type on a dark background, over the line “shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry for shadcn's CLI and MCP server.”, with the RemixCN mark in the corner." src="https://remixcn.com/og/home.png" width="800">
 </a>
 
 </div>
@@ -27,7 +27,7 @@ In a Remix V3 app, add Button with shadcn's CLI:
 npx shadcn@latest add @remixcn/button
 ```
 
-The command works after a one-time setup: a `components.json`, the `#remixcn/` imports in `package.json`, and one change to `tsconfig.json`. The [Installation guide](https://remixcn.com/docs/installation/) shows each step and how to link the theme.
+The command works after a one-time setup: a `components.json` whose `registries` map `"@remixcn": "https://remixcn.com/r/{name}.json"`, the `#remixcn/` imports in `package.json`, and one change to `tsconfig.json`. The [Installation guide](https://remixcn.com/docs/installation/) shows each step and how to link the theme.
 
 ## Design principles
 
@@ -42,8 +42,8 @@ The command works after a one-time setup: a `components.json`, the `#remixcn/` i
 - [Components](https://remixcn.com/docs/components/): the shadcn/ui catalog, ported to Remix V3.
 - [Blocks](https://remixcn.com/blocks/): whole layouts to copy, such as sidebars and login pages.
 - [AI Elements](https://remixcn.com/docs/ai-elements/): patterns for AI apps, such as chat, reasoning and tool calls.
-- [CLI](https://remixcn.com/docs/cli/): `remixcn` sets up an app and adds components with everything they need. It isn't on npm yet.
-- [MCP server](https://remixcn.com/docs/mcp/): lets AI coding tools search the registry and read its source. It ships with the CLI.
+- [CLI](https://remixcn.com/docs/cli/): shadcn's CLI adds, finds and shows RemixCN items, with everything they need.
+- [MCP server](https://remixcn.com/docs/mcp/): shadcn's MCP server lets AI coding tools search the registry and read its source.
 - [Registry](https://remixcn.com/docs/registry/): every item in shadcn's registry format, and how to build your own.
 
 ## Contributing

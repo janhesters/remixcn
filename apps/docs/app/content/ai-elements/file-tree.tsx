@@ -5,7 +5,7 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'file-tree',
   keywords: ['files', 'folders', 'tree', 'explorer', 'changes', 'diff', 'treeview', 'ai'],
-  usage: `// remixcn add file-tree installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/file-tree installs it in your components directory.
 import { FileTree, FileTreeItems, folderPaths } from '#remixcn/components/file-tree.tsx'
 
 // Inside your client entry:

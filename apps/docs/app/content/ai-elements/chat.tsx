@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'chat',
   keywords: ['conversation', 'assistant', 'chatbot', 'stream', 'transcript', 'useChat', 'ai'],
-  usage: `// remixcn add chat installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/chat installs it in your components directory.
 import { Chat } from '#remixcn/components/chat.tsx'
 
 <div style="height: 36rem">

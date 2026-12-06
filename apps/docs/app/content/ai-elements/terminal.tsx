@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'terminal',
   keywords: ['command', 'shell', 'output', 'exit code', 'stream', 'logs', 'trace', 'ai'],
-  usage: `// remixcn add terminal installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/terminal installs it in your components directory.
 import { Terminal } from '#remixcn/components/terminal.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
 

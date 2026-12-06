@@ -3,13 +3,13 @@
 The links an agent used for a reply. Sources is an AI Elements pattern: a recipe built on Trace, with one row that says how many sources there are, such as "Used 3 sources", and opens into a link for each one.
 
 - Source: `registry/examples/sources.tsx`, a recipe. Needs `registry/ui/trace.tsx` and `button.tsx`, and `registry/lib/icons.tsx` and `styles.ts`.
-- Install it with `remixcn add sources`. Run the examples with `bun run references-examples`.
+- Install it with `npx shadcn@latest add @remixcn/sources`. Run the examples with `bun run references-examples`.
 - Upstream: shadcn/ui's [Sources docs](https://ui.shadcn.com/docs/ai-elements/base/sources), their [source](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/sources.mdx) and [demo](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/sources-demo.tsx).
 
 ## Usage
 
 ```tsx
-// remixcn add sources installs it in your components directory.
+// npx shadcn@latest add @remixcn/sources installs it in your components directory.
 import { SourceList } from './sources.tsx'
 
 // Inside your client entry, with the AI SDK's source-url parts:

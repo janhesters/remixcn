@@ -1214,10 +1214,10 @@ export const CodeBlockSingleLine = clientEntry(import.meta.url, function CodeBlo
         <CodeBlockHeader>
           <CodeBlockTitle>Install</CodeBlockTitle>
           <CodeBlockActions>
-            <CodeBlockCopyButton value="npx remixcn add code-block" />
+            <CodeBlockCopyButton value="npx shadcn@latest add @remixcn/code-block" />
           </CodeBlockActions>
         </CodeBlockHeader>
-        <CodeBlockContent>npx remixcn add code-block</CodeBlockContent>
+        <CodeBlockContent>npx shadcn@latest add @remixcn/code-block</CodeBlockContent>
       </CodeBlock>
       <CodeBlock>
         <CodeBlockHeader>
@@ -1343,7 +1343,7 @@ export const CodeBlockInForm = clientEntry(
   function CodeBlockInForm(handle: Handle<{ action: string }>) {
     return () => {
       let email = `${handle.id}-email`
-      let command = 'npx remixcn add code-block'
+      let command = 'npx shadcn@latest add @remixcn/code-block'
 
       return (
         <form action={handle.props.action} method="post" mix={stackStyles}>

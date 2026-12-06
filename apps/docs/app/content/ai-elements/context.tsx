@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'context',
   keywords: ['tokens', 'context window', 'usage', 'limit', 'cost', 'model', 'hover card', 'ai'],
-  usage: `// remixcn add context installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/context installs it in your components directory.
 import { Context } from '#remixcn/components/context.tsx'
 
 <Context

@@ -4,12 +4,20 @@ shadcn components for Remix V3. `remixcn` copies component source from a registr
 
 Site: https://remixcn.com/
 
+> [!NOTE]
+> This package isn't published to npm, and no publication is planned. To add RemixCN components to an app, use shadcn's CLI with the `@remixcn` registry, as https://remixcn.com/docs/installation/ shows. To run this executable, clone the repository and start its source with Node 24.3 or later; it needs no install. The examples below call it `remixcn`:
+>
+> ```sh
+> git clone https://github.com/janhesters/remixcn.git
+> alias remixcn="node $PWD/remixcn/packages/cli/src/bin.ts"
+> ```
+
 ## Set up an app
 
 Run `init` in the root of an existing Remix 3 app, such as one from `npx remix new`:
 
 ```sh
-npx remixcn init
+remixcn init
 ```
 
 `init` checks that `package.json` lists Remix 3 and that `tsconfig.json` compiles JSX through `remix/component`. Then it:
@@ -23,9 +31,9 @@ It prints the next steps: link the theme first in `<head>`, let the asset server
 ## Add components
 
 ```sh
-npx remixcn add button
-npx remixcn add button card dialog
-npx remixcn add --all
+remixcn add button
+remixcn add button card dialog
+remixcn add --all
 ```
 
 `add` installs each item with everything it depends on: helpers, theme tokens, and license texts. Each `#remixcn/ui/...`, `#remixcn/lib/...` or `#remixcn/components/...` import becomes a relative path to the installed file, so the app compiles with `rewriteRelativeImportExtensions` and Remix's asset server.
@@ -56,11 +64,11 @@ Registries load over HTTPS. Plain `http://` works only for `localhost`, `127.0.0
 Create, on the RemixCN site, previews a preset: a style, colors, fonts, icons, radius and menu, in one code such as `b0`. Its Get Code shows the commands that install it:
 
 ```sh
-npx remixcn init --preset b0                 # set up a Remix 3 app in the preset
-npx remixcn apply --preset b0                # bring an app remixcn set up to the whole preset
-npx remixcn apply --preset b0 --only theme   # take only its colors, radius and menu
-npx remixcn apply --preset b0 --only font    # take only its fonts
-npx remixcn preset b0                        # show its choices, these commands and its stylesheet
+remixcn init --preset b0                 # set up a Remix 3 app in the preset
+remixcn apply --preset b0                # bring an app remixcn set up to the whole preset
+remixcn apply --preset b0 --only theme   # take only its colors, radius and menu
+remixcn apply --preset b0 --only font    # take only its fonts
+remixcn preset b0                        # show its choices, these commands and its stylesheet
 ```
 
 - `components.json` keeps the preset as `"preset": { "code", "parts" }`, so a later `add` uses it too. Every style installs the same components; a registry URL may name `{style}`, which `remixcn` fills in with the preset's style.
@@ -83,9 +91,9 @@ npx remixcn preset b0                        # show its choices, these commands 
 ## Discover items
 
 ```sh
-npx remixcn list
-npx remixcn search --query dialog
-npx remixcn view button
+remixcn list
+remixcn search --query dialog
+remixcn view button
 ```
 
 `list` and `search` read every registry in `components.json` plus `@remixcn`, or the registries you name. They take `-q, --query`, `-t, --type` (such as `ui` or `ui,lib`), `-l, --limit`, `-o, --offset`, and `--json`. `view` prints the items as JSON, as the registry serves them.
@@ -101,7 +109,7 @@ Claude Code, in `.mcp.json`, and Cursor, in `.cursor/mcp.json`:
 ```json
 {
   "mcpServers": {
-    "remixcn": { "command": "npx", "args": ["-y", "remixcn", "mcp"] }
+    "remixcn": { "command": "node", "args": ["/path/to/remixcn/packages/cli/src/bin.ts", "mcp"] }
   }
 }
 ```
@@ -111,7 +119,7 @@ VS Code, in `.vscode/mcp.json`:
 ```json
 {
   "servers": {
-    "remixcn": { "command": "npx", "args": ["-y", "remixcn", "mcp"] }
+    "remixcn": { "command": "node", "args": ["/path/to/remixcn/packages/cli/src/bin.ts", "mcp"] }
   }
 }
 ```
@@ -120,11 +128,11 @@ Codex, in `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.remixcn]
-command = "npx"
-args = ["-y", "remixcn", "mcp"]
+command = "node"
+args = ["/path/to/remixcn/packages/cli/src/bin.ts", "mcp"]
 ```
 
-A client that starts the server outside the app passes the app's directory: `"args": ["-y", "remixcn", "mcp", "--cwd", "/path/to/app"]`. `remixcn help mcp` prints these examples.
+A client that starts the server outside the app passes the app's directory: `"args": ["/path/to/remixcn/packages/cli/src/bin.ts", "mcp", "--cwd", "/path/to/app"]`. `remixcn help mcp` prints the configs of a published package, which start it with `npx`.
 
 The tools have the names and arguments of shadcn's MCP server:
 
@@ -135,7 +143,7 @@ The tools have the names and arguments of shadcn's MCP server:
 | `search_items_in_registries` | Items whose name, title or description holds every word of `query` |
 | `view_items_in_registries` | Each item's metadata and the full source of its files |
 | `get_item_examples_from_registries` | Recipes, then components, that match `query`, with their full source |
-| `get_add_command_for_items` | The `npx remixcn add` command for the items, quoted for the shell |
+| `get_add_command_for_items` | The `remixcn add` command for the items, quoted for the shell |
 | `get_audit_checklist` | What to check once the components are in the app |
 
 - The tools only read `components.json`, registry indexes and items, with the limits of `add`. They write no file, run no command and open no port. `get_add_command_for_items` returns the command, and the client decides whether to run it.
@@ -147,7 +155,7 @@ The tools have the names and arguments of shadcn's MCP server:
 ## Build a registry
 
 ```sh
-npx remixcn build [registry.json] --output dist/r --url https://example.com/r/
+remixcn build [registry.json] --output dist/r --url https://example.com/r/
 ```
 
 `build` checks a RemixCN-format `registry.json` and the `registry/catalog.json` next to it, then writes `registry.json` and one `<name>.json` per item. A failed build writes nothing, and it replaces only an earlier build.

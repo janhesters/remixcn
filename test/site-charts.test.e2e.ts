@@ -304,7 +304,7 @@ describe('charts gallery', () => {
     await page.getByRole('button', { name: 'Copy the radar charts add command' }).click()
     let writes = await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
     assert.equal(writes[0], file)
-    assert.equal(writes[1], 'npx remixcn add card chart icons')
+    assert.equal(writes[1], 'npx shadcn@latest add @remixcn/card @remixcn/chart @remixcn/icons')
   })
 
   it('fits a phone’s width with every category, each chart’s labels inside its card and apart, also with text at 200%, and shows each chart as the server drew it without JavaScript', async (t) => {

@@ -2,7 +2,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { agentPrompt, agentPromptCommands, agentPromptLinks } from './agent-prompt.ts'
-import { remixcnCommands, shadcnCommands } from './install.ts'
+import { registriesEntry, shadcnCommands } from './install.ts'
 import { pages } from './pages.ts'
 import { homepage } from './site.ts'
 import { mcpClients } from './tools.ts'
@@ -25,24 +25,23 @@ describe('the prompt for your agent', () => {
     assert.ok(agentPromptLinks.some(({ url }) => url === `${homepage}r/registry.json`))
   })
 
-  it('gives the commands the installation and MCP guides show', () => {
-    let [init, add] = remixcnCommands(['init', 'add button'])
-      .find((command) => command.id === 'npm')!
-      .code.split('\n')
-    assert.equal(agentPromptCommands.init, init)
-    assert.equal(agentPromptCommands.add, add)
-    for (let form of ['namespaced', 'url'] as const) {
-      assert.equal(agentPromptCommands.shadcn[form].replace('<name>', 'button'), shadcnCommands[form], form)
-    }
+  it('gives the shadcn commands and registry entry the installation and MCP guides show', () => {
+    assert.equal(agentPromptCommands.add, shadcnCommands.namespaced)
+    assert.equal(agentPromptCommands.namespaced.replace('<name>', 'button'), shadcnCommands.namespaced)
+    assert.equal(agentPromptCommands.url.replace('<name>', 'button'), shadcnCommands.url)
+    assert.ok(agentPrompt.includes(registriesEntry))
 
     for (let { client, config } of mcpClients.filter(({ language }) => language === 'json')) {
       let entry = Object.values(JSON.parse(config))[0] as Record<string, { command: string; args: string[] }>
-      let { command, args } = entry.remixcn!
+      let { command, args } = entry.shadcn!
       assert.equal(agentPromptCommands.mcp, [command, ...args].join(' '), client)
     }
-    let { shadcn, ...rest } = agentPromptCommands
-    for (let command of [...Object.values(rest), ...Object.values(shadcn)]) {
+    for (let command of Object.values(agentPromptCommands)) {
       assert.ok(agentPrompt.includes(command), command)
     }
+  })
+
+  it('names no command of the unpublished remixcn package', () => {
+    assert.doesNotMatch(agentPrompt, /(npx|bunx|dlx) remixcn|remixcn (init|add|mcp)/)
   })
 })

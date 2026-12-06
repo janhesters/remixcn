@@ -3,13 +3,13 @@
 A source in the sentence it supports. Inline Citation is an AI Elements pattern: a chip with the source's host name, after the words it supports, and a Hover Card with the source's title, description, quote and link.
 
 - Source: `registry/examples/inline-citation.tsx`, a recipe. Needs `registry/ui/hover-card.tsx` and `button.tsx`, and `registry/lib/styles.ts`.
-- Install it with `remixcn add inline-citation`. Run the examples with `bun run references-examples`.
+- Install it with `npx shadcn@latest add @remixcn/inline-citation`. Run the examples with `bun run references-examples`.
 - Upstream: shadcn/ui's [Inline Citation docs](https://ui.shadcn.com/docs/ai-elements/base/inline-citation), their [source](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/inline-citation.mdx) and [demo](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/inline-citation-demo.tsx).
 
 ## Usage
 
 ```tsx
-// remixcn add inline-citation installs it in your components directory.
+// npx shadcn@latest add @remixcn/inline-citation installs it in your components directory.
 import { Citation } from './inline-citation.tsx'
 
 // Inside your client entry:

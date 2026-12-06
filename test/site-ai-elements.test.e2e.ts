@@ -341,14 +341,14 @@ describe('the AI Elements section without JavaScript', () => {
 
     let cards = page.locator('#patterns').locator('..').getByRole('listitem')
     assert.equal(await cards.locator(`a[href^="${index}"]`).count(), patterns.length - 1)
-    assert.ok(await page.getByText('npx remixcn add chat').first().isVisible())
+    assert.ok(await page.getByText('npx shadcn@latest add @remixcn/chat').first().isVisible())
 
     await cards.getByRole('link', { name: /^Prompt Input\b/ }).click()
     await waitForText(heading(page), 'Prompt Input')
     for (let name of ['Installation', 'Usage', 'API reference', 'Keyboard and focus', 'Forms', 'Source and credits'])
       assert.ok(await page.getByRole('heading', { level: 2, name }).isVisible(), name)
     assert.ok(await page.getByRole('heading', { level: 3, name: 'PromptInput', exact: true }).isVisible())
-    assert.ok(await page.getByText('npx remixcn add prompt-input').first().isVisible())
+    assert.ok(await page.getByText('npx shadcn@latest add @remixcn/prompt-input').first().isVisible())
     assert.equal(await page.getByText('This example runs with JavaScript.').count(), 2)
 
     let form = example(page, 'PromptInputForm')

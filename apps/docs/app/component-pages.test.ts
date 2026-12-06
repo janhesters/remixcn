@@ -10,7 +10,7 @@ import * as formExamples from '../../../registry/examples/form.tsx'
 import { readModuleApi } from './api.ts'
 import { arrangeExamples, componentPage } from './component-page.tsx'
 import { pages, searchEntries } from './pages.ts'
-import { remixcnCommands, shadcnAddCommand, shadcnCommands } from './install.ts'
+import { shadcnAddCommand, shadcnCommands, shadcnUrlCommand } from './install.ts'
 import {
   catalogNames,
   componentReference,
@@ -468,20 +468,15 @@ describe('the component pages', () => {
     assert.equal(shadcnAddCommand(['select', 'field']), 'npx shadcn@latest add @remixcn/select @remixcn/field')
   })
 
-  it('offer the same remixcn command through npm, pnpm, yarn and bun', () => {
-    let runners = { npm: 'npx', pnpm: 'pnpm dlx', yarn: 'yarn dlx', bun: 'bunx' }
-    let commands = remixcnCommands(['init', 'add select field'])
-    assert.deepEqual(
-      commands.map((command) => command.id),
-      Object.keys(runners),
+  it("offer shadcn's command with each item's URL for an app without the @remixcn registry", () => {
+    assert.equal(shadcnUrlCommand(['button']), shadcnCommands.url)
+    assert.equal(
+      shadcnUrlCommand(['select', 'field']),
+      'npx shadcn@latest add https://remixcn.com/r/select.json https://remixcn.com/r/field.json',
     )
-    for (let command of commands) {
-      let run = runners[command.id as keyof typeof runners]
-      assert.deepEqual(command.code.split('\n'), [`${run} remixcn init`, `${run} remixcn add select field`])
-    }
   })
 
-  it('show each file to copy by hand as remixcn add writes it: imports relative, everything else as the registry holds it', () => {
+  it('show each file to copy by hand with its imports relative and everything else as the registry holds it', () => {
     for (let names of [['button'], ['dialog'], ['select', 'field']]) {
       let sources = installedSources(names)
       assert.deepEqual(

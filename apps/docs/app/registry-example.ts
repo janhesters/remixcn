@@ -1,6 +1,7 @@
 // The walkthrough the Registry examples page shows: the installable fixture
-// registry, a Button that imports a helper, built with `remixcn build`, served
-// from a local folder, and installed into a Remix 3 app with both installers.
+// registry, a Button that imports a helper, built with the repository's
+// registry build, served from a local folder, and installed into a Remix 3 app
+// with shadcn's CLI.
 // test/cli.test.ts follows these steps with the same values, in a clean folder
 // and fresh copies of the consumer fixture, and registry-example.test.ts
 // checks that the build refuses each mistake the Registry FAQ quotes.
@@ -11,7 +12,7 @@ import type { Catalog, CatalogItem, Registry } from '../../../packages/cli/src/r
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import { supportedRemix } from '../../../packages/cli/src/project.ts'
 import { allowsJsx, findCssImports, findScriptImports } from '../../../packages/cli/src/source.ts'
-import { componentsJson, packageImports, shadcnComponentsJson } from './install.ts'
+import { packageImports, shadcnComponentsJson, shadcnRun } from './install.ts'
 import { repository } from './site.ts'
 
 const fixture = new URL('../../../test/fixtures/registries/installable/', import.meta.url)
@@ -101,14 +102,14 @@ export const cloneUrl = `${repository}.git`
 export const sourceExecutable = 'packages/cli/src/bin.ts'
 
 /**
- * remixcn isn't on npm yet, so readers run it from a clone of the
- * repository. The executable uses only Node's built-ins, so the clone needs
- * no install, and Node runs its TypeScript as it is.
+ * The registry build is a tool of the repository, so readers run it from a
+ * clone. The executable uses only Node's built-ins, so the clone needs no
+ * install, and Node runs its TypeScript as it is.
  */
 export const cliSetup = `git clone ${cloneUrl}
 export REMIXCN="$PWD/remixcn/${sourceExecutable}"`
 
-/** How every walkthrough command starts remixcn. */
+/** How the walkthrough's build command starts the repository's executable. */
 export const remixcnCommand = 'node "$REMIXCN"'
 
 /** Builds the registry for the folder it's served from. */
@@ -142,30 +143,20 @@ export function builtFiles(origin = exampleOrigin): Map<string, string> {
 
 const appRegistries = (origin: string) => ({ [exampleNamespace]: `${servedUrl(origin)}{name}.json` })
 
-/** The components.json of an app that installs with remixcn: RemixCN's, with the namespace added. */
-export const remixcnConfig = (origin = exampleOrigin) => ({
-  ...componentsJson,
-  registries: { ...componentsJson.registries, ...appRegistries(origin) },
-})
-
 /** The components.json of an app that installs with shadcn's CLI: the Installation guide's, with the namespace added. */
 export const shadcnConfig = (origin = exampleOrigin) => ({
   ...shadcnComponentsJson,
   registries: { ...shadcnComponentsJson.registries, ...appRegistries(origin) },
 })
 
-/** The #remixcn/ aliases both apps map in package.json. */
+/** The #remixcn/ aliases the app maps in package.json. */
 export const appImports = packageImports
 
 /** The commands that install Button with its dependencies, by namespace and by URL. */
 export const installCommands = (origin = exampleOrigin) => ({
-  remixcn: {
-    namespaced: `${remixcnCommand} add ${exampleNamespace}/button`,
-    url: `${remixcnCommand} add ${servedUrl(origin)}button.json`,
-  },
   shadcn: {
-    namespaced: `npx shadcn@latest add ${exampleNamespace}/button`,
-    url: `npx shadcn@latest add ${servedUrl(origin)}button.json`,
+    namespaced: `${shadcnRun} add ${exampleNamespace}/button`,
+    url: `${shadcnRun} add ${servedUrl(origin)}button.json`,
   },
 })
 
@@ -191,12 +182,10 @@ export const installedFiles = [...exampleRegistry.items]
 
 export const typecheckCommand = 'npx tsc --noEmit'
 
-/** A script that renders Button on the server, with the import each installer leaves. */
-export const renderScript = (
-  installer: 'remixcn' | 'shadcn',
-) => `import { renderToString } from 'remix/component/server'
+/** A script that renders Button on the server, through the alias shadcn's CLI leaves. */
+export const renderScript = `import { renderToString } from 'remix/component/server'
 
-import { Button } from '${installer === 'remixcn' ? './ui/public/components/ui/button.tsx' : '#remixcn/ui/button.tsx'}'
+import { Button } from '#remixcn/ui/button.tsx'
 
 console.log(await renderToString(<Button label="Save" variant="outline" />))
 `

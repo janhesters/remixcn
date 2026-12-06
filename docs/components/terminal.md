@@ -9,7 +9,7 @@ A shell command an agent runs, such as a lint, a test run or a build, as a Trace
 ## Usage
 
 ```tsx
-// remixcn add terminal installs it in your components directory.
+// npx shadcn@latest add @remixcn/terminal installs it in your components directory.
 import { Trace } from './ui/trace.tsx'
 import { Terminal } from './terminal.tsx'
 

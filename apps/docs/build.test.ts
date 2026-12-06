@@ -420,7 +420,7 @@ describe('the site build', () => {
       }
     }
     for (let [, link] of read('llms.txt').matchAll(/\((https:[^)]*)\)/g)) {
-      if (link!.startsWith(homepage)) assert.ok(exists(local(link!)), `llms.txt links to ${link}`)
+      if (link!.startsWith(homepage)) assert.ok(exists(local(link!.split('#')[0]!)), `llms.txt links to ${link}`)
     }
   })
 
@@ -469,7 +469,7 @@ describe('the site build', () => {
       let page = pages.find((candidate) => candidate.reference?.name === name)!
       let text = body(markdownHref(page.path))
       assert.ok(text.startsWith(`# ${page.title}\n\n${referenceSummary(componentReference(name))}\n`), name)
-      assert.ok(text.includes(`\n\`\`\`bash\nnpx remixcn add ${name}\n\`\`\`\n`), name)
+      assert.ok(text.includes(`\n\`\`\`bash\nnpx shadcn@latest add @remixcn/${name}\n\`\`\`\n`), name)
       assert.ok(text.includes(`\n## API reference\n`), name)
     }
     let plan = body('/docs/ai-elements/plan.md')
@@ -478,7 +478,7 @@ describe('the site build', () => {
         "# Plan\n\nRemixCN's Plan ports the Plan pattern of shadcn/ui's AI Elements to Remix V3, as source you copy into your app: a plan on Trace",
       ),
     )
-    assert.ok(plan.includes('npx remixcn add plan'))
+    assert.ok(plan.includes('npx shadcn@latest add @remixcn/plan'))
     let sidebar = body('/blocks/sidebar.md')
     assert.ok(sidebar.includes('\n# Building Blocks for the Web\n') && sidebar.includes('\n## Sidebar 07\n'), sidebar)
     assert.ok(sidebar.includes('npx shadcn@latest add @remixcn/sidebar-07'))
@@ -584,10 +584,12 @@ describe('the site build', () => {
       publicUrl(markdownHref('docs/mcp/')),
       `${homepage}r/registry.json`,
       `${homepage}llms-full.txt`,
-      `${homepage}schema/components.json`,
+      `${homepage}docs/installation/#shadcn`,
     ]) {
       assert.ok(llms.includes(`(${url})`), url)
-      assert.ok(exists(basePath + url.slice(homepage.length)), url)
+      let [path, fragment] = url.slice(homepage.length).split('#')
+      assert.ok(exists(basePath + path), url)
+      if (fragment) assert.ok(read(staticFilePath(basePath + path, basePath)).includes(`id="${fragment}"`), url)
     }
     assert.ok(llms.includes(`${homepage}r/{name}.json`))
   })
@@ -755,7 +757,10 @@ describe('the site build', () => {
   })
 
   it('holds every page and Markdown file the RemixCN skill sends an assistant to', () => {
-    let urls = [...skillText.matchAll(/https:\/\/remixcn\.com\/[^\s`)]*/g)].map(([url]) => url.replace(/[.,]$/, ''))
+    // The registries entry's {name} template names no file itself; the skill's item URLs, such as r/button.json, do.
+    let urls = [...skillText.matchAll(/https:\/\/remixcn\.com\/[^\s`)"]*/g)]
+      .map(([url]) => url.replace(/[.,]$/, ''))
+      .filter((url) => !url.includes('{name}'))
     assert.ok(urls.length > 5)
     for (let url of urls) assert.ok(exists(basePath + url.slice(homepage.length)), `the skill links ${url}`)
   })
@@ -906,17 +911,42 @@ describe('the site build', () => {
     )
   })
 
+  it('tells readers to install with shadcn: no page, twin, search entry, llms file or payload names the unpublished package', () => {
+    let retired = [
+      /\b(?:npx|bunx|pnpm dlx|pnpm exec|yarn dlx|npm exec|npm (?:i|install)(?: -g)?) remixcn\b/,
+      /Needs the npm release/,
+      /["']remixcn["']\s*,\s*["']mcp["']/,
+      /npmjs\.com\/package\/remixcn/,
+      /schema\/components\.json/,
+    ]
+    let audited = files.filter((file) => /\.(?:html|md|txt|json)$/.test(file) && file !== schemaFile)
+    assert.ok(audited.includes('llms.txt') && audited.includes('llms-full.txt'))
+    assert.ok(audited.some((file) => file.endsWith('search-index.json')))
+    assert.ok(audited.includes(`${registryFolder}/button.json`))
+    let found = audited.flatMap((file) => {
+      let content = decode(read(file))!
+      return retired.flatMap((pattern) => {
+        let match = pattern.exec(content)
+        return match ? [`${file}: ${match[0]}`] : []
+      })
+    })
+    assert.deepEqual(found, [])
+  })
+
   it('links each component page to its source, its registry payload and the upstream it adapts', () => {
     for (let page of pages.filter((candidate) => candidate.reference)) {
       let { name, installs } = page.reference!
       let html = read(staticFilePath(href(page.path), basePath))
       assert.ok(html.includes(`href="https://remixcn.com/r/${name}.json"`), `${name} payload link`)
-      assert.ok(html.includes(`npx remixcn add ${installs.join(' ')}`), `${name} install command`)
+      assert.ok(
+        html.includes(`npx shadcn@latest add ${installs.map((item) => `@remixcn/${item}`).join(' ')}`),
+        `${name} install command`,
+      )
     }
     let html = read('docs/components/select/index.html')
     assert.match(html, /href="https:\/\/github\.com\/janhesters\/remixcn\/blob\/main\/registry\/ui\/select\.tsx"/)
     assert.match(html, /href="https:\/\/github\.com\/shadcn-ui\/ui\/blob\/[0-9a-f]{40}\/[^"]*select[^"]*"/)
-    assert.match(html, /npx remixcn add select field/)
+    assert.match(html, /npx shadcn@latest add @remixcn\/select @remixcn\/field/)
   })
 
   it('lists every AI Elements pattern on its index, credits its AI Elements page, and installs it from the built registry', () => {
@@ -932,14 +962,11 @@ describe('the site build', () => {
         /href="https:\/\/github\.com\/shadcn-ui\/ui\/blob\/[0-9a-f]{40}\/apps\/v4\/examples\/base\/[a-z-]+-demo\.tsx"/,
       )
       for (let name of page.reference!.installs) {
-        assert.ok(
-          files.includes(`${registryFolder}/${name}.json`),
-          `npx remixcn add ${name} finds no item in the build`,
-        )
+        assert.ok(files.includes(`${registryFolder}/${name}.json`), `@remixcn/${name} finds no item in the build`)
       }
     }
     let message = read('docs/ai-elements/ai-message/index.html')
-    assert.ok(message.includes('npx remixcn add ai-message'))
+    assert.ok(message.includes('npx shadcn@latest add @remixcn/ai-message'))
     assert.ok(message.includes(`href="${href('docs/components/message/')}"`), 'AI Message links the base Message')
   })
 

@@ -3,7 +3,7 @@
 A native table, styled like shadcn's, in a container that scrolls sideways when the table is wider than its room. Every part is a plain component: it needs no JavaScript, so a table works the same on the server, in a client entry and without scripting.
 
 - Source: `registry/ui/table.tsx`. Needs `registry/lib/theme.css` and `styles.ts`.
-- Examples: `registry/examples/table-example.tsx`. Run them with `bun run table-examples`. They also use Badge, Button, Dropdown Menu, Input, Native Select and the icons, so the item depends on them and one `remixcn add @remixcn/table` installs everything a copied example imports. The catalog's `dependsOn` lists only what `table.tsx` imports, since Table lands in batch 1 and Dropdown Menu in batch 5.
+- Examples: `registry/examples/table-example.tsx`. Run them with `bun run table-examples`. They also use Badge, Button, Dropdown Menu, Input, Native Select and the icons, so the item depends on them and one `npx shadcn@latest add @remixcn/table` installs everything a copied example imports. The catalog's `dependsOn` lists only what `table.tsx` imports, since Table lands in batch 1 and Dropdown Menu in batch 5.
 - Upstream: shadcn/ui [`table.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/table.tsx), its [examples](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/table-example.tsx) and [docs](https://ui.shadcn.com/docs/components/base/table).
 - For sorting, filtering, pages and selection, see the [Data Table](data-table.md) recipe, which builds on these parts.
 

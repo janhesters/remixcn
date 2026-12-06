@@ -1,6 +1,6 @@
 import { shadcnCommands } from '../install.ts'
 import type { DocsPage } from '../page.ts'
-import { A, Callout, Code, List, NeedsRelease, P, Question, Section, Snippet, TaskCards } from '../ui.tsx'
+import { A, Callout, Code, List, P, Question, Section, Snippet, TaskCards } from '../ui.tsx'
 
 const sections = {
   what: { id: 'what-it-is', title: 'What it is' },
@@ -27,7 +27,7 @@ export const page: DocsPage = {
   seo: {
     title: 'RemixCN docs: shadcn/ui for Remix',
     description:
-      'Get started with RemixCN, shadcn components for Remix V3: Remix 3 UI components you copy into your app, a Remix 3 shadcn registry, a CLI and an MCP server.',
+      "Get started with RemixCN, shadcn components for Remix V3: Remix 3 UI components you copy into your app, a Remix 3 shadcn registry you install from with shadcn's CLI and MCP server.",
   },
   keywords: ['getting started', 'overview', 'source', 'copy', 'own', 'updates', 'principles'],
   sections: Object.values(sections),
@@ -50,15 +50,16 @@ export const page: DocsPage = {
           <Code>css()</Code> styles, with no React, Tailwind or headless UI kit.
         </li>
         <li>
-          <strong>Distribution:</strong> a Remix 3 shadcn registry in shadcn's format, and a command line that copies an
-          item with every file it imports.
+          <strong>Distribution:</strong> a Remix 3 shadcn registry in shadcn's format, so shadcn's CLI copies an item
+          with every file it imports.
         </li>
         <li>
           <strong>Accessible defaults:</strong> shadcn's Neutral theme in light and dark, with text and focus contrast
           checked against WCAG 2.2 AA.
         </li>
         <li>
-          <strong>Ready for AI tools:</strong> an MCP server, <Code>llms.txt</Code>, and a Markdown file of every page.
+          <strong>Ready for AI tools:</strong> shadcn's MCP server finds RemixCN items, and <Code>llms.txt</Code> and a
+          Markdown file of every page.
         </li>
       </List>
       <Section {...sections.what}>
@@ -77,9 +78,8 @@ export const page: DocsPage = {
             hand, as with any code you own.
           </P>
           <P>
-            After its npm release, a plain <Code>remixcn add</Code> never asks file by file. In a terminal, it lists
-            every file that differs and asks once whether to overwrite them all. A yes, like <Code>--overwrite</Code>,
-            replaces your changes in each of them. A no writes nothing. The{' '}
+            Without <Code>--dry-run</Code>, shadcn's CLI asks before it replaces each file that differs, and keeps yours
+            unless you answer yes. <Code>--overwrite</Code> replaces them all without asking. The{' '}
             <A to="docs/cli/#safe-overwrite">CLI guide</A> has the details.
           </P>
         </Question>
@@ -95,10 +95,6 @@ export const page: DocsPage = {
         </List>
         <Snippet title="Terminal" code={shadcnCommands.namespaced} label="the shadcn add command" />
         <P>The files are yours. Change them like any other file of your app.</P>
-        <NeedsRelease>
-          Then <Code>remixcn init</Code> and <Code>remixcn add</Code> do the same with relative imports, as the{' '}
-          <A to="docs/installation/#cli">RemixCN CLI setup</A> shows.
-        </NeedsRelease>
       </Section>
       <Section {...sections.needs}>
         <List>
@@ -120,7 +116,7 @@ export const page: DocsPage = {
           cards={[
             {
               title: 'Installation',
-              description: 'Add components with the shadcn CLI, the RemixCN CLI or by hand.',
+              description: 'Add components with the shadcn CLI or by hand.',
               to: 'docs/installation/',
             },
             { title: 'Theming', description: 'Tokens, light and dark, and style overrides.', to: 'docs/theming/' },
@@ -140,7 +136,7 @@ export const page: DocsPage = {
               description: 'The versions and browsers RemixCN is tested with.',
               to: 'docs/browser-support/',
             },
-            { title: 'CLI', description: 'Every remixcn command, option and error.', to: 'docs/cli/' },
+            { title: 'CLI', description: 'The shadcn CLI commands that add and find RemixCN items.', to: 'docs/cli/' },
             {
               title: 'Registry',
               description: "The registry in shadcn's format, and how to build your own.",
@@ -156,8 +152,8 @@ export const page: DocsPage = {
         <Question question={faq.what}>
           <P>
             RemixCN is a Remix V3 component library: shadcn/ui's components, ported to Remix 3 as source you copy into
-            your app and own. It comes with a registry in shadcn's format, a CLI that copies a component with every file
-            it imports, and an MCP server that lets AI clients find and add components.
+            your app and own. It comes with a registry in shadcn's format, so shadcn's CLI copies a component with every
+            file it imports, and shadcn's MCP server lets AI clients find and add components.
           </P>
         </Question>
         <Question question={faq.frameworks}>
@@ -180,9 +176,8 @@ export const page: DocsPage = {
         <Question question={faq.license}>
           <P>
             The MIT license, as are shadcn/ui, Base UI and Remix, whose code RemixCN adapts. The license texts install
-            beside the files with every installer. A file you copy by hand, or install with <Code>remixcn add</Code>,
-            keeps its license header; shadcn's CLI leaves the header out. The <A to="docs/licenses/">Licenses</A> page
-            has the full texts.
+            beside the files, whether shadcn's CLI copies them or you do. A file you copy by hand keeps its license
+            header; shadcn's CLI leaves the header out. The <A to="docs/licenses/">Licenses</A> page has the full texts.
           </P>
         </Question>
       </Section>

@@ -1,3 +1,4 @@
+import { shadcnAddCommand } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { repository } from '../site.ts'
 import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
@@ -23,7 +24,7 @@ const sections = {
  * action.
  */
 export const snippets = {
-  install: { file: 'Terminal', code: 'npx remixcn init\nnpx remixcn add form' },
+  install: { file: 'Terminal', code: shadcnAddCommand(['form']) },
   field: {
     file: 'app/ui/public/components/form.tsx',
     code: `let control = (name: InvoiceFormField, hint?: 'hint') => ({
@@ -325,8 +326,8 @@ export const page: DocsPage = {
           <A to="docs/installation/#theme">Installation</A> guide shows. Skip that if your app does it already.
         </P>
         <P>
-          The RemixCN CLI writes the same files with two commands, once its <Code>remixcn</Code> package is on npm.
-          Until then, copy them from Manual:
+          Or let shadcn's CLI write the same files, in an app set up as{' '}
+          <A to="docs/installation/#shadcn">Installation</A> shows:
         </P>
         <Snippet title={snippets.install.file} code={snippets.install.code} label="the Form install command" />
         <P>

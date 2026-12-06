@@ -9,7 +9,7 @@ The steps an agent plans to take, and how far it got: a row such as "Plan: migra
 ## Usage
 
 ```tsx
-// remixcn add plan installs it in your components directory.
+// npx shadcn@latest add @remixcn/plan installs it in your components directory.
 import { Plan, PlanContent, PlanDescription, PlanHeader, planProgress, PlanStep, PlanTitle } from './plan.tsx'
 import { Trace } from './ui/trace.tsx'
 

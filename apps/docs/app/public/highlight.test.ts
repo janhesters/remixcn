@@ -107,8 +107,11 @@ describe('highlight', () => {
 
   it('colors shell commands, their flags, strings, variables and comments', () => {
     assert.equal(
-      marked('# Set up\nnpx remixcn add button --yes\nPORT=4440 bun run docs && echo "ready" | tee log.txt', 'bash'),
-      '[comment:# Set up]\n[name:npx] remixcn add button [attribute:--yes]\n[attribute:PORT]=4440 [name:bun] run docs && [name:echo] [string:"ready"] | [name:tee] log.txt',
+      marked(
+        '# Set up\nnpx shadcn@latest add @remixcn/button --yes\nPORT=4440 bun run docs && echo "ready" | tee log.txt',
+        'bash',
+      ),
+      '[comment:# Set up]\n[name:npx] shadcn@latest add @remixcn/button [attribute:--yes]\n[attribute:PORT]=4440 [name:bun] run docs && [name:echo] [string:"ready"] | [name:tee] log.txt',
     )
   })
 

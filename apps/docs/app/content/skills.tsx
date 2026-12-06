@@ -60,20 +60,20 @@ export const page: DocsPage = {
         <H3 id="project-context">Project context</H3>
         <P>
           It reads your <Code>components.json</Code>: where the <Code>ui</Code>, <Code>lib</Code> and{' '}
-          <Code>components</Code> aliases put each file, and which registries it can install from. Without one, it sets
-          up the app with <Code>npx remixcn init</Code>.
+          <Code>components</Code> aliases put each file, and which registries it can install from, with{' '}
+          <Code>@remixcn</Code> mapped under <Code>registries</Code>. Without one, it sets up the app as{' '}
+          <A to="docs/installation/#shadcn">Installation</A> shows.
         </P>
         <H3 id="cli-commands">CLI commands</H3>
         <P>
-          The <A to="docs/cli/">remixcn</A> commands that find and install items: <Code>search</Code>, <Code>list</Code>
-          , <Code>view</Code>, <Code>add</Code> with <Code>--dry-run</Code>, and <Code>build</Code> for a registry of
-          your own.
+          The <A to="docs/cli/">shadcn CLI</A> commands that find and install <Code>@remixcn</Code> items:{' '}
+          <Code>search</Code>, <Code>list</Code>, <Code>view</Code>, and <Code>add</Code> with <Code>--dry-run</Code>.
         </P>
         <H3 id="remix-3-code">Remix 3 code</H3>
         <P>
-          How components look in a Remix 3 app: relative imports of the installed files, styles with <Code>css()</Code>{' '}
-          and <Code>mix</Code>, client entries for the parts that handle browser events, and the components to use
-          before custom markup.
+          How components look in a Remix 3 app: imports of the installed files through the aliases, styles with{' '}
+          <Code>css()</Code> and <Code>mix</Code>, client entries for the parts that handle browser events, and the
+          components to use before custom markup.
         </P>
         <H3 id="theming">Theming</H3>
         <P>
@@ -82,8 +82,8 @@ export const page: DocsPage = {
         </P>
         <H3 id="registries">Registries</H3>
         <P>
-          The <A to="docs/registry/">registry format</A>: what an item may import and depend on, how to build one, and
-          how <Code>components.json</Code> names another registry.
+          The <A to="docs/registry/">registry format</A>: what an item may import and depend on, and how{' '}
+          <Code>components.json</Code> names another registry.
         </P>
       </Section>
       <Section {...sections.works}>
@@ -99,7 +99,7 @@ export const page: DocsPage = {
           </li>
           <li>
             <strong>Safe installs.</strong> It previews an install with <Code>--dry-run</Code>, then adds the item with
-            everything it depends on. It never overwrites a file you changed.
+            everything it depends on. It never replaces a file you changed without asking you.
           </li>
           <li>
             <strong>Remix 3 rules.</strong> It writes components, styles and themes the way the docs describe, and
@@ -111,8 +111,8 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.file}>
         <P>
-          This is <Code>{skillPath}</Code>, version {skill.version}. It may run only <Code>npx remixcn</Code> commands (
-          <Code>{skill.allowedTools}</Code>), and it's MIT licensed like the rest of RemixCN.
+          This is <Code>{skillPath}</Code>, version {skill.version}. It may run only <Code>npx shadcn@latest</Code>{' '}
+          commands (<Code>{skill.allowedTools}</Code>), and it's MIT licensed like the rest of RemixCN.
         </P>
         <Snippet title="SKILL.md" code={skillText} label="the skill" />
       </Section>

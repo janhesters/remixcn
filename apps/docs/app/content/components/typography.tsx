@@ -5,7 +5,7 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'typography',
   keywords: ['text', 'headings', 'prose', 'paragraph', 'blockquote', 'list', 'inline code', 'recipe'],
-  usage: `// remixcn add typography installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/typography installs it in your components directory.
 import { typography } from '#remixcn/components/typography.tsx'
 
 <h2 mix={typography.h2}>Payment terms</h2>

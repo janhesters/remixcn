@@ -15,7 +15,7 @@ import { defaultPreset, encodePreset, updatePreset } from '../packages/cli/src/p
 import type { PresetConfig, PresetField } from '../packages/cli/src/preset.ts'
 import { presetStyleSheet, resolvePreset } from '../packages/cli/src/preset-theme.ts'
 import { getCodeSetup } from '../apps/docs/app/create.tsx'
-import { applyCommands, newProjectCommands, themeCss } from '../apps/docs/app/public/create-get-code.ts'
+import { getCodeOutput, linkedStyleSheets, linkSnippet, themeCss } from '../apps/docs/app/public/create-get-code.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { hydrated, isFocused, open } from './site.ts'
@@ -34,8 +34,9 @@ function preset(changes: Partial<Record<PresetField, string>>): PresetConfig {
 
 const blue = preset({ theme: 'blue', chartColor: 'blue', radius: 'large', font: 'figtree' })
 const blueCode = encodePreset(blue)
-const command = (manager: string, code = blueCode) =>
-  newProjectCommands(getCodeSetup, code).find((entry) => entry.id === manager)!.code
+const command = (manager: string, config = blue) =>
+  getCodeOutput(getCodeSetup, config).newProject.find((entry) => entry.id === manager)!.code
+const applied = (config = blue) => getCodeOutput(getCodeSetup, config).apply
 
 /** Polls until `read` gives `expected`, then returns it; fails with the last value after five seconds. */
 async function until<T>(read: () => Promise<T>, expected: T, what: string): Promise<T> {
@@ -183,15 +184,22 @@ describe('Get Code in the Create editor', () => {
     await openGetCode(page)
 
     assert.equal(await dialog(page).locator('[data-get-code-command="new-project"]').textContent(), command('npm'))
-    assert.equal(await copyFrom(page, 'Copy Command'), command('npm'))
-    assert.match((await status(page).textContent()) ?? '', /^Copied the npm command/)
+    assert.equal(await copyFrom(page, 'Copy Commands'), command('npm'))
+    assert.match((await status(page).textContent()) ?? '', /^Copied the npm commands/)
 
     await dialog(page).getByRole('tab', { name: 'bun' }).click()
     assert.equal(await dialog(page).locator('[data-get-code-command="new-project"]').textContent(), command('bun'))
     let icon = await writes(page)
-    await dialog(page).getByRole('button', { name: 'Copy the bun command' }).click()
+    await dialog(page).getByRole('button', { name: 'Copy the bun commands' }).click()
     await until(async () => (await writes(page)).length, icon.length + 1, 'the icon button copies')
     assert.equal((await writes(page)).at(-1), command('bun'))
+    let links = dialog(page).locator('[data-get-code-links="new-project-links"]')
+    assert.equal(await links.textContent(), linkSnippet(getCodeSetup, linkedStyleSheets('full'), true))
+    await dialog(page)
+      .locator('[data-get-code-panel="new-project"]')
+      .getByRole('button', { name: 'Copy the stylesheet links' })
+      .click()
+    await until(async () => (await writes(page)).at(-1), await links.textContent(), 'the links copy')
 
     await dialog(page).getByRole('tab', { name: 'Existing Project' }).click()
     for (let [title, mode] of [
@@ -202,9 +210,16 @@ describe('Get Code in the Create editor', () => {
       await dialog(page)
         .getByRole('radio', { name: new RegExp(`^${title}`) })
         .check()
-      let expected = applyCommands(getCodeSetup, blueCode)[mode]
+      let expected = applied()[mode]
       assert.equal(await dialog(page).locator('[data-get-code-command="existing-project"]').textContent(), expected)
-      assert.equal(await copyFrom(page, 'Copy Command'), expected, title)
+      assert.equal(await copyFrom(page, 'Copy Commands'), expected, title)
+      assert.equal(
+        await dialog(page).locator('[data-get-code-links="existing-project-links"]').textContent(),
+        linkSnippet(getCodeSetup, linkedStyleSheets(mode)),
+        title,
+      )
+      // Only the full preset replaces the app's icons.tsx, which shadcn asks about first.
+      assert.equal(await dialog(page).locator('[data-get-code-replace]').count(), mode === 'full' ? 1 : 0, title)
     }
 
     await dialog(page).getByRole('tab', { name: 'Theme Tokens' }).click()
@@ -224,13 +239,13 @@ describe('Get Code in the Create editor', () => {
       .innerText()
     assert.match(
       instructions.replace(/\s+/g, ' '),
-      /a stylesheet your app links last: after theme\.css, and after preset\.css when remixcn installed a preset/,
-      'the panel says to link the copy after theme.css and preset.css',
+      /a stylesheet your app links last: after theme\.css, and after preset-theme\.css and preset-fonts\.css when Get Code wrote them/,
+      'the panel says to link the copy after theme.css and the preset stylesheets',
     )
     let copied = await copyFrom(page, 'Copy Theme')
     assert.equal(copied, themeCss(mono))
 
-    // An app remixcn set up with another preset links theme.css, then its preset.css; the copied CSS comes last, as the panel says.
+    // An app with another preset's stylesheets from Get Code links theme.css, then them; the copied CSS comes last, as the panel says.
     let theme = readFileSync(new URL('../registry/lib/theme.css', import.meta.url), 'utf8')
     let installed = presetStyleSheet(resolvePreset(preset({ theme: 'violet', chartColor: 'emerald', radius: 'none' })))
     let tokens = ['--primary', '--chart-1', '--radius', '--font-sans']
@@ -325,7 +340,7 @@ describe('Get Code in the Create editor', () => {
     await page.keyboard.press('ArrowDown')
     let theme = dialog(page).getByRole('radio', { name: /^Theme only/ })
     assert.equal(await theme.isChecked(), true, 'the arrow keys pick a mode')
-    let expected = applyCommands(getCodeSetup, blueCode).theme
+    let expected = applied().theme
     await until(
       () => dialog(page).locator('[data-get-code-command="existing-project"]').textContent(),
       expected,
@@ -348,7 +363,7 @@ describe('Get Code in the Create editor', () => {
     let { answer, copied, pending, settled } = await holdClipboard(page)
 
     await openGetCode(page)
-    let copyCommand = dialog(page).getByRole('button', { name: 'Copy Command', exact: true })
+    let copyCommand = dialog(page).getByRole('button', { name: 'Copy Commands', exact: true })
 
     // Another package manager before the answer: the bun command on screen isn't marked copied.
     await copyCommand.click()
@@ -359,7 +374,7 @@ describe('Get Code in the Create editor', () => {
     assert.equal(await copied(), 0, 'the bun command is not marked copied')
     assert.equal(await status(page).textContent(), '', 'no status for the npm copy')
     assert.equal(await dialog(page).locator('[data-get-code-copy-icon="new-project"] svg').count(), 1)
-    assert.equal(await copyCommand.textContent(), 'Copy Command')
+    assert.equal(await copyCommand.textContent(), 'Copy Commands')
 
     // Another pane before a refusal: nothing in the new pane is selected or reported.
     await copyCommand.click()
@@ -371,7 +386,7 @@ describe('Get Code in the Create editor', () => {
     assert.equal(await page.evaluate(() => document.getSelection()?.toString() ?? ''), '', 'nothing is selected')
 
     // A second copy while the first waits: only the second reports.
-    let theme = applyCommands(getCodeSetup, blueCode).theme
+    let theme = applied().theme
     await copyCommand.click()
     await pending(3)
     await dialog(page)
@@ -385,13 +400,14 @@ describe('Get Code in the Create editor', () => {
     assert.equal(await copied(), 0, 'the full preset copy reports nothing')
     await answer()
     await until(copied, 1, 'the theme copy says Copied')
-    assert.match((await status(page).textContent()) ?? '', /^Copied the theme only command/)
+    assert.match((await status(page).textContent()) ?? '', /^Copied the theme only commands/)
     assert.deepEqual(problems, [])
   })
 
   it('reports no late copy once Back or Forward shows another preset in the open dialog', async (t) => {
     let { page, problems } = await openEditor(t, create)
-    let [blueTheme, greenTheme] = ['blue', 'green'].map((theme) => encodePreset(preset({ theme })))
+    let [blueConfig, greenConfig] = ['blue', 'green'].map((theme) => preset({ theme })) as [PresetConfig, PresetConfig]
+    let [blueTheme, greenTheme] = [blueConfig, greenConfig].map(encodePreset)
     await chooseTheme(page, 'Blue')
     await page.locator('body').press('Control+p')
     let search = page.getByRole('dialog', { name: 'Open a canvas' })
@@ -404,7 +420,7 @@ describe('Get Code in the Create editor', () => {
 
     let { answer, copied, pending, settled } = await holdClipboard(page)
     await openGetCode(page)
-    let copyCommand = dialog(page).getByRole('button', { name: 'Copy Command', exact: true })
+    let copyCommand = dialog(page).getByRole('button', { name: 'Copy Commands', exact: true })
     let shownCommand = () => dialog(page).locator('[data-get-code-command="new-project"]').textContent()
 
     // Back shows Blue while the Green copy waits: its success doesn't mark the Blue command copied.
@@ -412,7 +428,7 @@ describe('Get Code in the Create editor', () => {
     await pending(1)
     await page.goBack()
     await until(() => dialog(page).getAttribute('data-preset'), blueTheme, 'Back shows Blue in the dialog')
-    assert.equal(await shownCommand(), command('npm', blueTheme))
+    assert.equal(await shownCommand(), command('npm', blueConfig))
     await answer()
     await settled()
     assert.equal(await copied(), 0, 'the Blue command is not marked copied')
@@ -423,7 +439,7 @@ describe('Get Code in the Create editor', () => {
     await pending(2)
     await page.goForward()
     await until(() => dialog(page).getAttribute('data-preset'), greenTheme, 'Forward shows Green in the dialog')
-    assert.equal(await shownCommand(), command('npm', greenTheme))
+    assert.equal(await shownCommand(), command('npm', greenConfig))
     await answer(true)
     await settled()
     assert.equal(await status(page).getAttribute('data-kind'), null, 'no error for the Blue copy')
@@ -440,7 +456,7 @@ describe('Get Code in the Create editor', () => {
   it('selects the text and says how to copy it when the clipboard refuses', async (t) => {
     let { page } = await openEditor(t, `${create}?preset=${blueCode}`, { clipboard: 'reject' })
     await openGetCode(page)
-    await dialog(page).getByRole('button', { name: 'Copy Command', exact: true }).click()
+    await dialog(page).getByRole('button', { name: 'Copy Commands', exact: true }).click()
     await until(() => status(page).getAttribute('data-kind'), 'error', 'a refused copy is an error')
     assert.match((await status(page).textContent()) ?? '', /didn’t let|didn't let/)
     assert.equal(

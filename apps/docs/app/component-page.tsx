@@ -9,9 +9,8 @@ import type { Handle, RemixNode } from 'remix/component'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
 import { readExportDescription, readModuleApi } from './api.ts'
 import type { BaseDoc, MemberDoc, ModuleApi, PartDoc, PropsDoc, ReexportDoc } from './api.ts'
-import { remixcnCommands, shadcnAddCommand } from './install.ts'
+import { registriesEntry, shadcnAddCommand, shadcnUrlCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
-import { CommandTabs } from './public/install-tabs.tsx'
 import {
   aliasImports,
   componentReference,
@@ -31,7 +30,6 @@ import {
   FileSource,
   InstallMethods,
   List,
-  NeedsRelease,
   P,
   ReferenceTable,
   Section,
@@ -523,19 +521,14 @@ function Installation(
                   and start the browser runtime, as the guide goes on to show. You own the copied source from then on.
                 </P>
                 <Snippet title="Terminal" code={shadcnAddCommand(installs)} label="the shadcn install command" />
-                <NeedsRelease>Use the shadcn command above or the Manual tab today.</NeedsRelease>
                 <P>
-                  Once it's released, RemixCN's own CLI installs them into an app{' '}
-                  <A to="docs/installation/#cli">
-                    set up with <Code>remixcn init</Code>
-                  </A>{' '}
-                  instead, with relative imports.
+                  The name needs <Code>{registriesEntry}</Code> in <Code>components.json</Code>. Without it, add the
+                  same items by their URLs; the rest of the setup stays the same:
                 </P>
-                <CommandTabs
-                  id="installation-command-tabs"
-                  title="Install command"
-                  label="the install command"
-                  commands={remixcnCommands([`add ${installs.join(' ')}`])}
+                <Snippet
+                  title="Terminal"
+                  code={shadcnUrlCommand(installs)}
+                  label="the shadcn install command with URLs"
                 />
               </>
             ),
@@ -548,8 +541,8 @@ function Installation(
               <>
                 <P>
                   Copy each file to the path above it, in a Remix 3 app. Your app needs nothing else: the files import
-                  only <Code>remix/component</Code> and each other, by relative paths, as <Code>remixcn add</Code> will
-                  write them once it's on npm. Skip a file you copied for another component already: it's the same file.
+                  only <Code>remix/component</Code> and each other, by relative paths. Skip a file you copied for
+                  another component already: it's the same file.
                 </P>
                 {sources.map((file) => (
                   <FileSource
@@ -902,9 +895,8 @@ export function componentPage(content: ComponentPageContent): DocsPage {
           {aliasImports(content.usage).length > 0 ? (
             <P>
               The snippet imports through the <Code>#remixcn/</Code> aliases, which shadcn's CLI keeps with the{' '}
-              <A to="docs/installation/#shadcn">installation guide's setup</A>. After a copy by hand or{' '}
-              <Code>remixcn add</Code>, import by relative paths, as <A to="docs/installation/#manual">Manual</A>{' '}
-              explains.
+              <A to="docs/installation/#shadcn">installation guide's setup</A>. After a copy by hand, import by relative
+              paths, as <A to="docs/installation/#manual">Manual</A> explains.
             </P>
           ) : null}
         </Section>

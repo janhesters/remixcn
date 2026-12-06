@@ -702,20 +702,6 @@ export function Callout(handle: Handle<{ id?: string; label?: string; children?:
   }
 }
 
-/**
- * The note that marks a `remixcn` command or config that runs only once the
- * remixcn package is on npm, where a reader meets it: until then npx can't
- * find the package. Its children say what works today.
- */
-export function NeedsRelease(handle: Handle<{ children?: RemixNode }>) {
-  return () => (
-    <Callout label="Needs the npm release">
-      <Code>remixcn</Code> isn't on npm yet, so <Code>npx remixcn</Code> stops with a 404 until its first release.{' '}
-      {handle.props.children}
-    </Callout>
-  )
-}
-
 export interface TaskCard {
   title: string
   description: string

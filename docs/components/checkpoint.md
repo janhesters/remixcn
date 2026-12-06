@@ -11,7 +11,7 @@ An AI Elements pattern: a point in the conversation you can return to. It is a s
 Render it after the turn, inside your client entry, where it can call you back:
 
 ```tsx
-// remixcn add checkpoint installs it in your components directory.
+// npx shadcn@latest add @remixcn/checkpoint installs it in your components directory.
 import { Checkpoint } from './checkpoint.tsx'
 
 <Checkpoint

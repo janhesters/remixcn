@@ -1,7 +1,7 @@
 // The catalog and registry metadata the component pages are generated from,
 // read at build time on the server: each entry's title, files, upstream
-// sources, the registry item that ships it, and the files `remixcn add`
-// installs with it, in the order it installs them.
+// sources, the registry item that ships it, and the files an install
+// copies with it, in the order it copies them.
 import { readFileSync } from 'node:fs'
 
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
@@ -33,7 +33,7 @@ const catalog = readJson<
 >('registry/catalog.json')
 const registry = readJson<{ items: RegistryItem[] }>('registry.json')
 
-/** A file `remixcn add` installs: where it comes from, and where it lands with `remixcn init`'s defaults. */
+/** A file an install copies: where it comes from, and where it lands with the default aliases. */
 export interface InstalledFile {
   item: string
   path: string
@@ -59,9 +59,9 @@ export interface ComponentReference {
   exampleTarget?: string
   /** The `@remixcn` items it imports from. */
   dependencies: string[]
-  /** Every file `remixcn add <name>` installs, dependencies first. */
+  /** Every file an install of the item copies, dependencies first. */
   files: InstalledFile[]
-  /** The registry payload shadcn's tools and `remixcn add` read. */
+  /** The registry payload shadcn's tools read. */
   payload: string
   /** The page in the repository with its API, its composition notes and its source and behavior map. */
   notes: string
@@ -90,7 +90,7 @@ export function repositoryFile(path: string): string {
   return `${repository}/blob/main/${path}`
 }
 
-/** Every file `remixcn add <names…>` installs, each once, the dependencies of each name first. */
+/** Every file an install of the names copies, each once, the dependencies of each name first. */
 export function installedFiles(names: string[]): InstalledFile[] {
   let byName = new Map(registry.items.map((candidate) => [candidate.name, candidate]))
   let items = [...new Set(names.flatMap((name) => dependencyClosure(registry.items, name)))]
@@ -103,9 +103,9 @@ export function installedFiles(names: string[]): InstalledFile[] {
   )
 }
 
-/** A file `remixcn add` installs, with the content it gets in the app. */
+/** A file an install copies, with the content a copy by hand gets in the app. */
 export interface InstalledSource extends InstalledFile {
-  /** The file as `remixcn add` writes it with `remixcn init`'s defaults: its `#remixcn/` imports relative. */
+  /** The file as Manual shows it at the default aliases' path: its `#remixcn/` imports relative. */
   code: string
 }
 
@@ -135,7 +135,7 @@ const appDirectories = {
   components: `${appRoot}/${defaultDirectories.components}`,
 }
 
-/** Every file `remixcn add <names…>` installs, as it writes them into an app with `remixcn init`'s defaults. */
+/** Every file an install of the names copies, as Manual shows them at the default aliases' paths. */
 export function installedSources(names: string[]): InstalledSource[] {
   let files = installedFiles(names)
   let placed = placeFiles(itemsOf(files), { root: appRoot, directories: appDirectories })
@@ -150,8 +150,8 @@ export function installedSources(names: string[]): InstalledSource[] {
 
 /**
  * A file to copy by hand under the app's components directory, such as a
- * chart at `charts/chart-area-default.tsx`, as it reads there once
- * `remixcn add <names…>` ran with `remixcn init`'s defaults: its `#remixcn/`
+ * chart at `charts/chart-area-default.tsx`, as it reads there once the
+ * names' files sit at the default aliases' paths: its `#remixcn/`
  * imports relative to the installed files. An import none of them installs
  * fails, so the command it's shown with can't miss one.
  */
@@ -204,7 +204,7 @@ export const manualItems: ReadonlyArray<{ name: string; title: string }> = regis
 
 /**
  * An item's own files, as every Manual that lists them shows them: where
- * `remixcn add` writes them with `remixcn init`'s defaults, with relative
+ * they sit at the default aliases' paths, with relative
  * imports. Where a file lands doesn't depend on the item that asks for it.
  */
 export function manualSources(name: string): InstalledSource[] {

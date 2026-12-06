@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'test-results',
   keywords: ['tests', 'suites', 'failed', 'passed', 'skipped', 'ci', 'trace', 'ai'],
-  usage: `// remixcn add test-results installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/test-results installs it in your components directory.
 import { TestResults } from '#remixcn/components/test-results.tsx'
 import type { TestSuiteResult } from '#remixcn/components/test-results.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'

@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'model-selector',
   keywords: ['model', 'effort', 'provider', 'menu', 'picker', 'dropdown', 'ai'],
-  usage: `// remixcn add model-selector installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/model-selector installs it in your components directory.
 import { ModelEffortSelector, ModelSelector } from '#remixcn/components/model-selector.tsx'
 
 const providers = [

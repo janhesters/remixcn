@@ -60,7 +60,7 @@ export function readFrontMatter(text: string): SkillFrontMatter {
   }
 }
 
-/** The commands the skill's shell blocks give, one per line, such as `npx remixcn add dialog`. */
+/** The commands the skill's shell blocks give, one per line, such as `npx shadcn@latest add @remixcn/dialog`. */
 export function readCommands(text: string): string[] {
   return [...text.matchAll(/^```sh\n([\s\S]*?)^```$/gm)].flatMap(([, block]) =>
     block!.split('\n').filter((line) => line.trim() !== ''),

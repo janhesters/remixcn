@@ -9,7 +9,7 @@ Styles for long-form text: headings, paragraphs, quotes, lists, inline code, lin
 ## Usage
 
 ```tsx
-// remixcn add typography installs it in your components directory.
+// npx shadcn@latest add @remixcn/typography installs it in your components directory.
 import { typography } from './typography.tsx'
 
 <h2 mix={typography.h2}>Payment terms</h2>

@@ -4,6 +4,7 @@
 // serves it. Each app type-checks, renders through its own router, asset
 // server and browser entry, and loads every module and stylesheet it needs.
 import { spawn, spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import {
   cpSync,
   existsSync,
@@ -28,19 +29,34 @@ import { after, before, describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { agentPromptCommands } from '../apps/docs/app/agent-prompt.ts'
+import { guideCommands } from '../apps/docs/app/content/cli.tsx'
+import { getCodeSetup } from '../apps/docs/app/create.tsx'
+import {
+  getCodeOutput,
+  iconsItemOf,
+  joinSteps,
+  linkedStyleSheets,
+  linkSnippet,
+  newAppSteps,
+  presetFontDownloads,
+  presetStyleSheets,
+  presetThemeCss,
+} from '../apps/docs/app/public/create-get-code.ts'
+import { skill, skillCommands } from '../apps/docs/app/skill.ts'
 import { readModuleApi } from '../apps/docs/app/api.ts'
 import { exportPrefix } from '../apps/docs/app/component-page.tsx'
 import {
   buttonSnippet,
   packageImports,
+  registryBase,
   registryUrl,
   rewriteOption,
   shadcnCommands,
   shadcnComponentsJson,
-  shadcnDiscoveryCommands,
   themePath,
 } from '../apps/docs/app/install.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
+import { defaultPreset, updatePreset } from '../packages/cli/src/preset.ts'
 import { isIconVariant } from '../packages/cli/src/registry.ts'
 import { findCssImports, findScriptImports, findTailwindDirectives } from '../packages/cli/src/source.ts'
 import { tsc } from '../scripts/typescript.ts'
@@ -301,8 +317,8 @@ router.get('/${name}', (context) => context.render(<${component} />))
         let app = createApp('agent-prompt', form)
         // The prompt's rule: the name form needs components.json to map @remixcn, the URL form needs nothing more.
         let { registries } = JSON.parse(readFileSync(join(app, 'components.json'), 'utf8'))
-        let command = agentPromptCommands.shadcn[registries?.['@remixcn'] ? 'namespaced' : 'url']
-        assert.equal(command, agentPromptCommands.shadcn[form])
+        let command = agentPromptCommands[registries?.['@remixcn'] ? 'namespaced' : 'url']
+        assert.equal(command, agentPromptCommands[form])
 
         let [npx, cli, verb, address, ...rest] = command.split(' ')
         assert.deepEqual([npx, cli, verb, rest], ['npx', 'shadcn@latest', 'add', []])
@@ -320,21 +336,331 @@ router.get('/${name}', (context) => context.render(<${component} />))
     )
   }
 
-  it("finds Dialog and reads Button with the CLI guide's search and view commands, writing nothing", async () => {
-    let app = createApp('discovery', 'namespaced')
-    let run = async (command: string) => {
-      let [npx, cli, ...args] = command.split(' ')
-      assert.deepEqual([npx, cli], ['npx', 'shadcn@latest'])
-      let result = await runNode([shadcn, ...args], app)
-      assert.equal(result.status, 0, result.output)
-      return result.output
-    }
+  /** Runs a documented shadcn command, such as `npx shadcn@latest add @remixcn/button`, with the pinned CLI against the local registry. */
+  async function runShadcn(command: string, app: string, ...options: string[]) {
+    let [npx, cli, ...args] = command.split(' ')
+    assert.deepEqual([npx, cli], ['npx', 'shadcn@latest'], command)
+    let local = args.map((arg) => arg.replace(registryUrl.replace('{name}.json', ''), `${origin}r/`))
+    let result = await runNode([shadcn, ...local, ...options], app)
+    assert.equal(result.status, 0, `${command}\n${result.output}`)
+    return result.output
+  }
 
-    assert.ok((await run(shadcnDiscoveryCommands.search)).includes('@remixcn/dialog'))
-    let viewed = await run(shadcnDiscoveryCommands.view)
+  it("runs the CLI guide's commands: list, search and view, a dry run and a diff that write nothing, several items, and an overwrite", async () => {
+    let app = createApp('cli-guide', 'namespaced')
+
+    assert.ok((await runShadcn(guideCommands.list, app)).includes('@remixcn/button'))
+    assert.ok((await runShadcn(guideCommands.listLib, app)).includes('@remixcn/'))
+    assert.ok((await runShadcn(guideCommands.search, app)).includes('@remixcn/dialog'))
+    assert.ok((await runShadcn(guideCommands.searchJson, app)).includes('"@remixcn/dialog"'))
+    let viewed = await runShadcn(guideCommands.view, app)
     assert.ok(viewed.includes('"name": "button"'), viewed)
     assert.ok(viewed.includes(`${origin}r/theme.json`), viewed)
-    assert.equal(existsSync(join(app, 'app/ui')), false, 'search and view wrote files')
+    await runShadcn(guideCommands.dryRun, app)
+    await runShadcn(guideCommands.diff, app)
+    assert.equal(existsSync(join(app, 'app/ui')), false, 'list, search, view, --dry-run and --diff wrote files')
+
+    await runShadcn(guideCommands.addSeveral, app, '--yes')
+    checkInstalled(app, await closure([`${origin}r/card.json`, `${origin}r/dialog.json`]))
+
+    await runShadcn(guideCommands.add, app, '--yes')
+    let button = join(app, installPath('@ui/button.tsx'))
+    let installed = readFileSync(button, 'utf8')
+    writeFileSync(button, `${installed}// My change\n`)
+    await runShadcn(guideCommands.overwrite, app, '--yes')
+    assert.equal(readFileSync(button, 'utf8'), installed)
+
+    let withUrls = createApp('cli-guide-urls', 'url')
+    await runShadcn(guideCommands.addUrls, withUrls, '--yes')
+    checkInstalled(withUrls, await closure([`${origin}r/card.json`, `${origin}r/dialog.json`]))
+    typecheck(withUrls)
+  })
+
+  it('follows the RemixCN skill in a clean app: finds, previews and installs Dialog, which compiles and renders', async () => {
+    assert.equal(skill.name, 'remixcn')
+    assert.equal(skill.allowedTools, 'Bash(npx shadcn@latest *)')
+    assert.ok(skillCommands.length > 0)
+    for (let command of skillCommands) assert.match(command, /^npx shadcn@latest (search|list|view|add) /)
+
+    let app = createApp('skill', 'namespaced')
+    let outputs = new Map<string, string>()
+    for (let command of skillCommands) {
+      outputs.set(command, await runShadcn(command, app, ...(command.includes(' add ') ? ['--yes'] : [])))
+      if (command.endsWith('--dry-run')) assert.equal(existsSync(join(app, 'app/ui')), false, command)
+    }
+    assert.ok([...outputs.values()][0]!.includes('@remixcn/dialog'))
+    checkInstalled(app, await closure([`${origin}r/dialog.json`]))
+    writeFileSync(
+      join(app, 'app/render.tsx'),
+      "import { renderToString } from 'remix/component/server'\n\nimport { Dialog, DialogContent, DialogTitle, DialogTrigger } from '#remixcn/ui/dialog.tsx'\n\nprocess.stdout.write(\n  await renderToString(\n    <Dialog>\n      <DialogTrigger>Delete invoice</DialogTrigger>\n      <DialogContent>\n        <DialogTitle>Delete INV-2026-0001?</DialogTitle>\n      </DialogContent>\n    </Dialog>,\n  ),\n)\n",
+    )
+    typecheck(app)
+    let rendered = await runNode(['--import', 'remix/node-tsx', 'app/render.tsx'], app)
+    assert.equal(rendered.status, 0, rendered.output)
+    assert.match(rendered.output, /<dialog\b[^>]*>[\s\S]*Delete INV-2026-0001\?/)
+  })
+
+  describe("Create's Get Code", () => {
+    /** Get Code's setup with the local registry in place of the published one. */
+    let localSetup = () => ({
+      ...getCodeSetup,
+      registry: `${origin}r/`,
+      setup: getCodeSetup.setup.map((command) => command.replaceAll(registryBase, `${origin}r/`)),
+    })
+
+    function presetOf(changes: Record<string, string>) {
+      let result = updatePreset(defaultPreset, changes)
+      assert.ok(result.ok, JSON.stringify(result))
+      return result.config
+    }
+
+    /**
+     * Runs a list of Get Code's steps with sh in `app`, where `npx shadcn@latest`
+     * starts the pinned CLI. `answer` is what the reader types at shadcn's prompts.
+     */
+    function runSteps(app: string, code: string, answer?: string): Promise<{ status: number | null; output: string }> {
+      let bin = join(app, '.bin')
+      mkdirSync(bin, { recursive: true })
+      writeFileSync(
+        join(bin, 'npx'),
+        `#!/bin/sh\n[ "$1" = shadcn@latest ] || { echo "unexpected npx $*" >&2; exit 64; }\nshift\nexec "${process.execPath}" "${shadcn}" "$@"\n`,
+        { mode: 0o755 },
+      )
+      return new Promise((resolve) => {
+        let child = spawn('sh', ['-c', code], {
+          cwd: app,
+          env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
+          stdio: [answer === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'],
+        })
+        let output = ''
+        child.stdout!.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
+        child.stderr!.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
+        if (answer !== undefined) child.stdin!.end(answer)
+        child.on('close', (status) => resolve({ status, output }))
+      })
+    }
+
+    /** Every file under app/ui with its content's hash. */
+    function snapshot(app: string) {
+      return new Map(
+        filesUnder(app, 'app/ui').map((path) => [
+          path,
+          createHash('sha256')
+            .update(readFileSync(join(app, path)))
+            .digest('hex'),
+        ]),
+      )
+    }
+
+    /** The files that changed, appeared or went away between two snapshots. */
+    function changed(before: Map<string, string>, after: Map<string, string>) {
+      return [...new Set([...before.keys(), ...after.keys()])]
+        .filter((path) => before.get(path) !== after.get(path))
+        .sort()
+    }
+
+    /** Links the stylesheets as the dialog's snippet shows, and adds a page with a heading, text and an icon. */
+    function linkAndRoute(app: string, snippet: string) {
+      let assetsFile = join(app, 'app/assets.ts')
+      let assetsSource = readFileSync(assetsFile, 'utf8')
+      let lines = snippet.split('\n')
+      let files = lines.find((line) => line.startsWith('files: '))
+      if (files)
+        assetsSource = assetsSource.replace(
+          "  allowPackages: ['remix'],\n",
+          `  allowPackages: ['remix'],\n  ${files}\n`,
+        )
+      let exports = lines.filter((line) => line.startsWith('export const '))
+      writeFileSync(assetsFile, `${assetsSource}\n${exports.join('\n')}\n`)
+      let links = lines.filter((line) => line.startsWith('<link '))
+      let names = links.map((line) => /href=\{(\w+)\}/.exec(line)![1]!)
+      // An existing app links its theme already; this one gets its link here, before the preset's.
+      let ownTheme = !names.includes('themeHref')
+      addRoute(
+        app,
+        `import { CheckIcon } from '#remixcn/lib/icons.tsx'
+
+import { assets, ${names.join(', ')} } from './assets.ts'
+import { Document } from './document.tsx'
+${ownTheme ? `\nconst themeHref = await assets.getHref('${themePath}')\n` : ''}
+export function InstalledPage() {
+  return () => (
+    <Document
+      title="Preset"
+      head={
+        <>
+          ${(ownTheme ? ['<link rel="stylesheet" href={themeHref} />', ...links] : links).join('\n          ')}
+        </>
+      }
+    >
+      <main>
+        <h1>Invoices</h1>
+        <p>Two invoices are due.</p>
+        <p data-saved="">
+          <CheckIcon /> Saved
+        </p>
+      </main>
+    </Document>
+  )
+}
+`,
+      )
+    }
+
+    /** Opens the page and reads the fonts, the primary color and the icon it shows. */
+    async function readPage(t: TestContext, app: string, theme: string) {
+      let { page, requested, failures } = await openInstalled(t, app)
+      let expected = { primary: declared(theme, '--primary')!, radius: declared(theme, '--radius')! }
+      let shown = await page.evaluate(async (expected) => {
+        await document.fonts.ready
+        // The asset server rewrites the stylesheet's numbers, so compare what the browser computes from each.
+        let computed = (color: string) => {
+          let probe = document.body.appendChild(document.createElement('span'))
+          probe.style.color = color
+          let value = getComputedStyle(probe).color
+          probe.remove()
+          return value
+        }
+        let length = (value: string) => {
+          let probe = document.body.appendChild(document.createElement('span'))
+          probe.style.display = 'block'
+          probe.style.width = value
+          let width = getComputedStyle(probe).width
+          probe.remove()
+          return width
+        }
+        let font = (selector: string) => getComputedStyle(document.querySelector(selector)!).fontFamily
+        return {
+          heading: font('h1'),
+          body: font('p'),
+          loaded: [...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family),
+          primary: [computed('var(--primary)'), computed(expected.primary)],
+          radius: [length('var(--radius)'), length(expected.radius)],
+          icon: document.querySelector('[data-saved] svg')?.innerHTML ?? '',
+        }
+      }, expected)
+      return { ...shown, requested, failures }
+    }
+
+    /** The value a stylesheet gives a custom property, as written. */
+    const declared = (css: string, property: string) => new RegExp(`${property}: ([^;]+);`).exec(css)?.[1]?.trim()
+
+    it(
+      'sets up a new app with a non-default preset: theme, icons, fonts and preset theme, which render',
+      { timeout: 180_000 },
+      async (t) => {
+        let config = presetOf({
+          baseColor: 'stone',
+          theme: 'blue',
+          iconLibrary: 'tabler',
+          font: 'figtree',
+          fontHeading: 'dm-sans',
+          radius: 'large',
+        })
+        let setup = localSetup()
+        let app = join(scratch, `${++apps}-create-new`)
+        cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })
+        symlinkSync(join(root, 'node_modules'), join(app, 'node_modules'), 'dir')
+
+        let ran = await runSteps(app, joinSteps(newAppSteps(setup, config)))
+        assert.equal(ran.status, 0, ran.output)
+        let icons = await closure([`${origin}r/${iconsItemOf(config)}.json`, `${origin}r/theme.json`])
+        let fonts = presetFontDownloads(setup, config).map(({ path }) => path)
+        checkInstalled(app, icons, [
+          ...fonts,
+          `${setup.lib}/remixcn/presets/fonts.css`,
+          `${setup.lib}/${presetStyleSheets.font}`,
+          `${setup.lib}/${presetStyleSheets.theme}`,
+        ])
+        for (let { url, path } of presetFontDownloads(setup, config)) {
+          assert.deepEqual(readFileSync(join(app, path)), Buffer.from(await (await fetch(url)).arrayBuffer()), path)
+        }
+
+        linkAndRoute(app, linkSnippet(setup, linkedStyleSheets('full'), true))
+        typecheck(app)
+        let shown = await readPage(t, app, presetThemeCss(config))
+        assert.match(shown.heading, /^"?DM Sans Variable/)
+        assert.match(shown.body, /^"?Figtree Variable/)
+        assert.ok(
+          shown.loaded.includes('DM Sans Variable') && shown.loaded.includes('Figtree Variable'),
+          shown.loaded.join(', '),
+        )
+        assert.equal(shown.primary[0], shown.primary[1])
+        assert.equal(shown.radius[0], shown.radius[1])
+        assert.notEqual(shown.icon, '')
+        for (let path of fonts.filter((file) => file.endsWith('.woff2'))) assert.ok(shown.requested.has(path), path)
+        assert.deepEqual(shown.failures, [])
+      },
+    )
+
+    it(
+      "applies a preset to an existing app: the full preset after the reader agrees to replace its icons, then only another's theme and only its fonts",
+      { timeout: 180_000 },
+      async (t) => {
+        let first = presetOf({
+          baseColor: 'stone',
+          theme: 'blue',
+          iconLibrary: 'tabler',
+          font: 'figtree',
+          fontHeading: 'dm-sans',
+        })
+        let second = presetOf({
+          baseColor: 'zinc',
+          theme: 'amber',
+          iconLibrary: 'hugeicons',
+          font: 'outfit',
+          fontHeading: 'inherit',
+          radius: 'none',
+        })
+        let setup = localSetup()
+        let app = createApp('create-existing', 'namespaced')
+        await add(app, 'namespaced', ['button', 'select'])
+        let components = filesUnder(app, 'app/ui/public/components')
+        let before = snapshot(app)
+
+        let full = await runSteps(app, getCodeOutput(setup, first).apply.full, 'y\n')
+        assert.equal(full.status, 0, full.output)
+        assert.match(
+          full.output,
+          new RegExp(`${iconsItemOf(first)}\\.tsx already exists\\. Would you like to overwrite\\?`),
+        )
+        let tabler = (await fetchPayload(`${origin}r/${iconsItemOf(first)}.json`)).files.find(
+          (file) => file.target === '@lib/icons.tsx',
+        )!
+        assert.equal(readFileSync(join(app, installPath('@lib/icons.tsx')), 'utf8'), withoutHeader(tabler.content))
+        for (let path of components) assert.equal(snapshot(app).get(path), before.get(path), `${path} changed`)
+
+        let applied = snapshot(app)
+        let theme = await runSteps(app, getCodeOutput(setup, second).apply.theme)
+        assert.equal(theme.status, 0, theme.output)
+        let themed = snapshot(app)
+        assert.deepEqual(changed(applied, themed), [`${setup.lib}/${presetStyleSheets.theme}`])
+
+        let fonts = await runSteps(app, getCodeOutput(setup, second).apply.font)
+        assert.equal(fonts.status, 0, fonts.output)
+        let fontsChanged = changed(themed, snapshot(app))
+        assert.deepEqual(
+          fontsChanged,
+          [
+            ...presetFontDownloads(setup, second).map(({ path }) => path),
+            `${setup.lib}/${presetStyleSheets.font}`,
+            `${setup.lib}/remixcn/presets/fonts.css`,
+          ].sort(),
+        )
+
+        linkAndRoute(app, linkSnippet(setup, linkedStyleSheets('full')))
+        typecheck(app)
+        let shown = await readPage(t, app, presetThemeCss(second))
+        assert.match(shown.heading, /^"?Outfit Variable/)
+        assert.match(shown.body, /^"?Outfit Variable/)
+        assert.ok(shown.loaded.includes('Outfit Variable'), shown.loaded.join(', '))
+        assert.equal(shown.primary[0], shown.primary[1])
+        assert.equal(shown.radius[0], shown.radius[1])
+        assert.equal(shown.radius[0], '0px')
+        assert.notEqual(shown.icon, '')
+        assert.deepEqual(shown.failures, [])
+      },
+    )
   })
 
   for (let form of ['namespaced', 'url'] as const) {

@@ -6,7 +6,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const usage = `// app/actions/home-page.tsx, the page npx remix new renders at /.
 import type { Handle } from 'remix/component'
 
-// remixcn add form installs the recipe in app/ui/public/components/.
+// npx shadcn@latest add @remixcn/form installs the recipe in app/ui/public/components/.
 import { InvoiceForm } from '../ui/public/components/form.tsx'
 import type { InvoiceFormProps } from '../ui/public/components/form.tsx'
 import { Document } from './document.tsx'

@@ -103,7 +103,7 @@ const banner = css({
       />
       <P>
         Components never set a token, so a token you set on any element reaches every component inside it. The tokens
-        live in <Code>theme.css</Code>, which <Code>remixcn init</Code> installs and your document links first.
+        live in <Code>theme.css</Code>, which every component installs with it and your document links first.
       </P>
       <Section {...sections.tokens}>
         <P>
@@ -278,7 +278,7 @@ const wide = css({ width: '100%' })
       </Section>
       <Section {...sections.keeper}>
         <P>
-          <Code>remixcn add theme-keeper</Code> adds the theme keeper this site uses. Its script in{' '}
+          <Code>npx shadcn@latest add @remixcn/theme-keeper</Code> adds the theme keeper this site uses. Its script in{' '}
           <Code>{'<head>'}</Code> applies a saved Light or Dark choice before the page paints, and its keeper sets the
           choice from a control, keeps it in <Code>localStorage</Code>, and holds <Code>data-theme</Code> on{' '}
           <Code>{'<html>'}</Code> when Remix's runtime opens a page in place. System clears the attribute, so CSS alone
@@ -288,8 +288,8 @@ const wide = css({ width: '100%' })
       </Section>
       <Section {...sections.css}>
         <P>
-          This is the whole <Code>theme.css</Code>, as <Code>remixcn init</Code> installs it. Copy it into your app and
-          change the tokens you need.
+          This is the whole <Code>theme.css</Code>, as <Code>npx shadcn@latest add @remixcn/theme</Code> installs it.
+          Copy it into your app and change the tokens you need.
         </P>
         <FileSource path={theme.installsTo} code={theme.code} />
       </Section>

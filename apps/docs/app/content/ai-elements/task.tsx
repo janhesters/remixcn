@@ -5,7 +5,7 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'task',
   keywords: ['tasks', 'steps', 'progress', 'agent', 'status', 'cancelled', 'trace', 'ai'],
-  usage: `// remixcn add task installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/task installs it in your components directory.
 import { clientEntry } from 'remix/component'
 import type { Handle } from 'remix/component'
 

@@ -3,13 +3,13 @@
 The files an agent changed, as folders that open. File Tree is an AI Elements pattern: each folder is a Collapsible and each file a native button that calls your `onSelect` with its path.
 
 - Source: `registry/examples/file-tree.tsx`, a recipe. Needs `registry/ui/collapsible.tsx`, and `registry/lib/composite.ts`, `icons.tsx` and `styles.ts`.
-- Install it with `remixcn add file-tree`. Run the examples with `bun run references-examples`.
+- Install it with `npx shadcn@latest add @remixcn/file-tree`. Run the examples with `bun run references-examples`.
 - Upstream: shadcn/ui's [File Tree docs](https://ui.shadcn.com/docs/ai-elements/base/file-tree), their [source](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/file-tree.mdx) and [demo](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/file-tree-demo.tsx).
 
 ## Usage
 
 ```tsx
-// remixcn add file-tree installs it in your components directory.
+// npx shadcn@latest add @remixcn/file-tree installs it in your components directory.
 import { FileTree, FileTreeItems, folderPaths } from './file-tree.tsx'
 
 // Inside your client entry:

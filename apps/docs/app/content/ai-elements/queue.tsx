@@ -5,7 +5,7 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'queue',
   keywords: ['todo', 'todos', 'to do', 'completed', 'agent', 'trace', 'ai'],
-  usage: `// remixcn add queue installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/queue installs it in your components directory.
 import { Queue } from '#remixcn/components/queue.tsx'
 
 // Inside your client entry, rendered again with each new list:

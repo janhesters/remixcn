@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs'
 
 import { typography } from '../../../../registry/examples/typography.tsx'
-import { installCommand } from '../install.ts'
+import { shadcnAddCommand } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { A, Code, H3, List, P, ReferenceTable, Section, Snippet } from '../ui.tsx'
 
@@ -137,7 +137,7 @@ export const page: DocsPage = {
             component and the recipe read them, so one change reaches all of them.
           </li>
           <li>
-            <strong>The Typography recipe.</strong> <Code>{installCommand(['typography'])}</Code> installs{' '}
+            <strong>The Typography recipe.</strong> <Code>{shadcnAddCommand(['typography'])}</Code> installs{' '}
             <Code>typography.tsx</Code> in your components directory. It exports one style for each element, and styles
             nothing you don't give a style to.
           </li>
@@ -172,10 +172,10 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.recipe}>
         <P>
-          Give each element the style that matches it with <Code>mix</Code>. Import the recipe by its relative path, as
-          every file <Code>remixcn add</Code> installs is imported in your own code. The path here is the default one,
-          from a file in <Code>app/actions/</Code>. The recipe's <A to="docs/components/typography/">reference page</A>{' '}
-          shows each style.
+          Give each element the style that matches it with <Code>mix</Code>. Import the recipe by its relative path,
+          which works whether shadcn's CLI installed it or you copied it by hand. The path here is the default one, from
+          a file in <Code>app/actions/</Code>. The recipe's <A to="docs/components/typography/">reference page</A> shows
+          each style.
         </P>
         <Snippet title={snippets.article.file} code={snippets.article.code} label="an article styled with the recipe" />
         <P>The recipe has these styles:</P>

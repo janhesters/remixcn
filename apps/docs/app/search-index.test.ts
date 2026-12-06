@@ -66,8 +66,8 @@ describe('the search index', () => {
       assert.ok(installation.sections.some((section) => section.id === 'manual' && section.text.length > 100))
       let button = index.pages.find((page) => page.href === href('docs/components/button/'))!
       let install = button.sections.find((section) => section.id === 'installation-command')
-      assert.ok(install?.text.includes('remixcn init'), 'inline code stays in')
-      assert.ok(!install?.text.includes('remixcn add button'), 'code blocks stay out')
+      assert.ok(install?.text.includes('components.json'), 'inline code stays in')
+      assert.ok(!install?.text.includes('add @remixcn/button'), 'code blocks stay out')
       let manual = button.sections.find((section) => section.id === 'installation-manual')
       assert.ok(manual?.text.includes('remix/component'), "the Manual panel's text is its own section")
       assert.ok(!manual?.text.includes('export function Button'), 'the files it shows stay out')

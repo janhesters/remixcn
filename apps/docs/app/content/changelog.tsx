@@ -16,6 +16,12 @@ export interface ChangelogEntry {
 /** The user-facing changes on main, newest day first, from the merged pull requests (#449). */
 export const entries: ChangelogEntry[] = [
   {
+    day: '2026-12-07',
+    change:
+      "Every install instruction uses shadcn's CLI with the @remixcn registry, by name or by URL, and the CLI and MCP guides document shadcn's commands and MCP server",
+    prs: [738],
+  },
+  {
     day: '2026-12-06',
     change: 'Registry items are built and tested with Remix 3.4.0',
     prs: [736],
@@ -425,9 +431,9 @@ export const page: DocsPage = {
     <>
       <Section {...status}>
         <P>
-          RemixCN has no published release yet. The <Code>remixcn</Code> package is prepared as version 0.1.0 (
-          <A href={pullRequestUrl(369)}>#369</A>), but it isn't on npm, and the repository has no release tags. Every
-          change below is on main and unreleased as a package.
+          RemixCN ships through its registry at https://remixcn.com/r/, which shadcn's CLI and MCP server install from.
+          It publishes no npm package, and none is planned: the <Code>remixcn</Code> package prepared as version 0.1.0 (
+          <A href={pullRequestUrl(369)}>#369</A>) was never published. The repository has no release tags.
         </P>
         <P>
           The site and the registry at https://remixcn.com/ are deployed by hand from a reviewed commit on main, as{' '}

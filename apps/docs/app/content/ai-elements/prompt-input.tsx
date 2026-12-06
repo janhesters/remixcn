@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'prompt-input',
   keywords: ['composer', 'message field', 'attachments', 'files', 'send', 'textarea', 'chat input', 'ai'],
-  usage: `// remixcn add prompt-input installs it in your components directory.
+  usage: `// npx shadcn@latest add @remixcn/prompt-input installs it in your components directory.
 import { ModelEffortSelector, ModelSelector } from '#remixcn/components/model-selector.tsx'
 import { PromptInput } from '#remixcn/components/prompt-input.tsx'
 

@@ -19,8 +19,8 @@ export const page: DocsPage = {
       <Section {...sections.license}>
         <P>
           RemixCN is MIT licensed, Copyright (c) 2026 Jan Hesters:{' '}
-          <A href="https://github.com/janhesters/remixcn/blob/main/LICENSE">LICENSE</A>. Every component you install
-          keeps its license header, and <Code>remixcn add</Code> installs the license texts with it.
+          <A href="https://github.com/janhesters/remixcn/blob/main/LICENSE">LICENSE</A>. Every component you copy by
+          hand keeps its license header, and shadcn's CLI installs the license texts with it.
         </P>
       </Section>
       <Section {...sections.credits}>
@@ -38,12 +38,12 @@ export const page: DocsPage = {
       <Section {...sections.copies}>
         <List>
           <li>
-            Every installed file starts with a header that names it, RemixCN's license, and the projects it adapts. Keep
-            it when you change the file.
+            Every registry file starts with a header that names it, RemixCN's license, and the projects it adapts. A
+            copy by hand keeps it; shadcn's CLI leaves it out of TypeScript files. Keep it when you have it.
           </li>
           <li>
-            <Code>remixcn add</Code> installs <Code>LICENSE</Code> and <Code>THIRD_PARTY_NOTICES.md</Code> in{' '}
-            <Code>app/ui/public/lib/remixcn/</Code>. Copy both when you install by hand.
+            shadcn's CLI installs <Code>LICENSE</Code> and <Code>THIRD_PARTY_NOTICES.md</Code> in{' '}
+            <Code>app/ui/public/lib/remixcn/</Code>, with every item. Copy both when you install by hand.
           </li>
           <li>
             Each component page ends with its sources: the shadcn/ui file, docs and example it adapts, and the Base UI
