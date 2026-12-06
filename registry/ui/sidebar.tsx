@@ -5,7 +5,7 @@
 import { attrs, css, Fragment, on, ref } from 'remix/component'
 import type { Handle, MixValue, Props, RemixElement, RemixNode } from 'remix/component'
 
-import { isFocusable } from '#remixcn/lib/focus-scope.ts'
+import { isFocusable, revealFocusRing } from '#remixcn/lib/focus-scope.ts'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import { mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
@@ -989,7 +989,9 @@ const contentRule = css(
 export function SidebarContent(handle: Handle<Props<'div'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return <div data-slot="sidebar-content" data-sidebar="content" {...props} mix={[contentRule, mix]} />
+    return (
+      <div data-slot="sidebar-content" data-sidebar="content" {...props} mix={[contentRule, revealFocusRing(), mix]} />
+    )
   }
 }
 

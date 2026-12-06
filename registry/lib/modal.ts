@@ -18,7 +18,22 @@ interface ScrollLock {
 
 const scrollLocks = new WeakMap<Document, ScrollLock>()
 
-/** Stops the document from scrolling until every returned unlock function has run. */
+/** Whether a wheel over a modal <dialog> lands on its backdrop, outside the dialog's own box. */
+function overBackdrop(event: WheelEvent) {
+  let target = event.target
+  if (!(target instanceof HTMLDialogElement) || !target.matches(':modal')) return false
+  let box = target.getBoundingClientRect()
+  return (
+    event.clientX < box.left || event.clientX >= box.right || event.clientY < box.top || event.clientY >= box.bottom
+  )
+}
+
+/**
+ * Stops the document from scrolling until every returned unlock function has
+ * run. In a frame, such as a gallery's preview, it also keeps scrolling from
+ * passing on to the page around the frame, as it would once the locked
+ * document can't take it.
+ */
 export function lockScroll(document: Document = globalThis.document): () => void {
   let view = document.defaultView
   if (!view) return () => {}
@@ -28,7 +43,7 @@ export function lockScroll(document: Document = globalThis.document): () => void
     let root = document.documentElement
     let { scrollX, scrollY } = view
     let scrollbarWidth = view.innerWidth - root.clientWidth
-    let saved = ['overflow-x', 'overflow-y', 'scrollbar-gutter'].map(
+    let saved = ['overflow-x', 'overflow-y', 'scrollbar-gutter', 'overscroll-behavior-x', 'overscroll-behavior-y'].map(
       (property) =>
         [property, root.style.getPropertyValue(property), root.style.getPropertyPriority(property)] as const,
     )
@@ -39,10 +54,19 @@ export function lockScroll(document: Document = globalThis.document): () => void
     }
     root.style.setProperty('overflow-x', 'hidden')
     root.style.setProperty('overflow-y', 'hidden')
+    root.style.setProperty('overscroll-behavior-x', 'contain')
+    root.style.setProperty('overscroll-behavior-y', 'contain')
+
+    // Firefox passes a wheel over a backdrop on to the page around the frame whatever the root's overscroll-behavior says.
+    let onWheel = (event: WheelEvent) => {
+      if (event.cancelable && overBackdrop(event)) event.preventDefault()
+    }
+    document.addEventListener('wheel', onWheel, { capture: true, passive: false })
 
     lock = {
       count: 0,
       restore() {
+        document.removeEventListener('wheel', onWheel, { capture: true })
         for (let [property, value, priority] of saved) {
           if (value) root.style.setProperty(property, value, priority)
           else root.style.removeProperty(property)

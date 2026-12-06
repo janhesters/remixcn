@@ -63,6 +63,41 @@ describe('lockScroll', () => {
     assert.equal(scrollY, 200)
   })
 
+  it("keeps a wheel over a modal dialog's backdrop from scrolling the page around a frame, while it holds", (t) => {
+    let dialog = document.createElement('dialog')
+    dialog.style.cssText = 'margin: 0; inset: 0 auto 0 0; width: 10rem; height: 10rem'
+    dialog.innerHTML = '<p>Inside</p>'
+    document.body.append(dialog)
+    t.after(() => {
+      dialog.close()
+      dialog.remove()
+    })
+    dialog.showModal()
+    let box = dialog.getBoundingClientRect()
+    let wheel = (target: Element, clientX: number) => {
+      let event = new WheelEvent('wheel', {
+        deltaY: 100,
+        clientX,
+        clientY: box.top + 10,
+        bubbles: true,
+        cancelable: true,
+      })
+      target.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+
+    let unlock = lockScroll()
+    t.after(unlock)
+    assert.equal(getComputedStyle(root).overscrollBehaviorY, 'contain')
+    assert.equal(wheel(dialog, box.right + 20), true)
+    assert.equal(wheel(dialog, box.left + 10), false)
+    assert.equal(wheel(dialog.querySelector('p')!, box.left + 10), false)
+
+    unlock()
+    assert.equal(getComputedStyle(root).overscrollBehaviorY, 'auto')
+    assert.equal(wheel(dialog, box.right + 20), false)
+  })
+
   it('keeps the layout from shifting when it hides a scrollbar', (t) => {
     makeScrollable(t)
     let width = root.clientWidth
