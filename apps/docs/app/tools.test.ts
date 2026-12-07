@@ -31,5 +31,6 @@ describe('what the MCP guide shows', () => {
     }
     assert.deepEqual(mcpWalkthrough.add.arguments.items, [mcpWalkthrough.item])
     assert.equal(mcpWalkthrough.command, `npx shadcn@latest add ${mcpWalkthrough.item}`)
+    assert.equal(mcpWalkthrough.source, `npx shadcn@latest view ${mcpWalkthrough.item}`)
   })
 })

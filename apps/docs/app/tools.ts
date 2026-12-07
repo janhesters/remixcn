@@ -70,7 +70,7 @@ export const mcpTools: Array<{ name: string; does: string }> = [
   },
   {
     name: 'view_items_in_registries',
-    does: "Shows each item's details: what it does, its type and how many files it has.",
+    does: "Shows each item's details: what it does, its type and how many files it has, but not the files' source.",
   },
   {
     name: 'get_item_examples_from_registries',
@@ -82,8 +82,8 @@ export const mcpTools: Array<{ name: string; does: string }> = [
 
 /**
  * How an assistant adds Dialog through shadcn's MCP server: the tool calls the
- * MCP guide shows, and the command its add tool returns, which the assistant
- * runs in the app's root.
+ * MCP guide shows, the command its add tool returns, which the assistant runs
+ * in the app's root, and the shadcn command that prints Dialog's source first.
  */
 export const mcpWalkthrough = {
   item: itemAddress('dialog'),
@@ -92,6 +92,7 @@ export const mcpWalkthrough = {
   view: { name: 'view_items_in_registries', arguments: { items: [itemAddress('dialog')] } },
   add: { name: 'get_add_command_for_items', arguments: { items: [itemAddress('dialog')] } },
   command: shadcnAddCommand(['dialog']),
+  source: `${shadcnRun} view ${itemAddress('dialog')}`,
 }
 
 /** A tool call as an MCP client sends it in `tools/call`. */
