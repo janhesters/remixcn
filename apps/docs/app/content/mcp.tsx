@@ -100,7 +100,7 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.walkthrough}>
         <P>
-          The tools only read: they find an item, show its files and return the command that adds it, as text. The
+          The tools only read: they find an item, show its details and return the command that adds it, as text. The
           command is where they hand off. Your client may run it in the app's root, usually after asking you, and
           shadcn's CLI copies the files. This is how an assistant adds Dialog:
         </P>
@@ -110,8 +110,12 @@ export const page: DocsPage = {
           </li>
           <li>
             <strong>Find it.</strong> The client calls <Code>{mcpWalkthrough.search.name}</Code>, which lists{' '}
-            <Code>dialog</Code> with what it does and its add command. <Code>{mcpWalkthrough.view.name}</Code> shows its
-            type and how many files it has.
+            <Code>dialog</Code> with what it does and its add command. <Code>{mcpWalkthrough.view.name}</Code> returns
+            its details: what it does, its type and how many files it has, but not their source.
+          </li>
+          <li>
+            <strong>Read its source.</strong> <Code>{mcpWalkthrough.source}</Code> prints Dialog's item with the source
+            of each file, and writes nothing. Your client may run it, or you can.
           </li>
           <li>
             <strong>Get the command.</strong> <Code>{mcpWalkthrough.add.name}</Code> returns{' '}
@@ -133,6 +137,18 @@ export const page: DocsPage = {
           label="the search call"
           language="json"
         />
+        <Snippet
+          title="tools/call: show Dialog's details"
+          code={toolCall(mcpWalkthrough.view)}
+          label="the view call"
+          language="json"
+        />
+        <Snippet title="Terminal" code={mcpWalkthrough.source} label="the command that prints Dialog's source" />
+        <P>
+          Run it in the app's root: it finds <Code>{mcpWalkthrough.item}</Code> through the <Code>registries</Code>{' '}
+          entry of the app's <Code>components.json</Code>, which <A to="docs/installation/#shadcn">Installation</A> sets
+          up and <A to="docs/mcp/#app-root">Map @remixcn in the app</A> shows.
+        </P>
         <Snippet
           title="tools/call: get the add command"
           code={toolCall(mcpWalkthrough.add)}

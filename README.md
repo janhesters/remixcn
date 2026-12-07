@@ -29,6 +29,12 @@ npx shadcn@latest add @remixcn/button
 
 The command works after a one-time setup: a `components.json` whose `registries` map `"@remixcn": "https://remixcn.com/r/{name}.json"`, the `#remixcn/` imports in `package.json`, and one change to `tsconfig.json`. The [Installation guide](https://remixcn.com/docs/installation/) shows each step and how to link the theme.
 
+To read a component's source before you add it, print its registry item, which holds each file's source. The command writes nothing and finds `@remixcn/dialog` through the same `registries` mapping in `components.json`:
+
+```sh
+npx shadcn@latest view @remixcn/dialog
+```
+
 ## Design principles
 
 1. **You own the source.** Adding a component copies its files into your app. You change them like any other file, and no package update replaces them.
@@ -43,7 +49,7 @@ The command works after a one-time setup: a `components.json` whose `registries`
 - [Blocks](https://remixcn.com/blocks/): whole layouts to copy, such as sidebars and login pages.
 - [AI Elements](https://remixcn.com/docs/ai-elements/): patterns for AI apps, such as chat, reasoning and tool calls.
 - [CLI](https://remixcn.com/docs/cli/): shadcn's CLI adds, finds and shows RemixCN items, with everything they need.
-- [MCP server](https://remixcn.com/docs/mcp/): shadcn's MCP server lets AI coding tools search the registry and read its source.
+- [MCP server](https://remixcn.com/docs/mcp/): shadcn's MCP server lets AI coding tools search the registry and get add commands. Its `view_items_in_registries` tool returns an item's details, such as its type and file count, not its source; `npx shadcn@latest view @remixcn/dialog` prints that.
 - [Registry](https://remixcn.com/docs/registry/): every item in shadcn's registry format, and how to build your own.
 
 ## Contributing

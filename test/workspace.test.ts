@@ -8,6 +8,7 @@ import { describe, it } from 'remix/test'
 
 import { projectDescription } from '../apps/docs/app/content/home.tsx'
 import { homepage as siteHomepage } from '../apps/docs/app/site.ts'
+import { mcpWalkthrough } from '../apps/docs/app/tools.ts'
 import { checkCatalog, checkInventory, checkPackageMetadata, seoPhrase } from '../scripts/contracts.ts'
 import type { Catalog } from '../scripts/contracts.ts'
 import { readSources } from '../scripts/sources.ts'
@@ -129,6 +130,13 @@ describe('metadata', () => {
       projectDescription,
       'shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry and MCP server.',
     )
+  })
+
+  it("gives the README the MCP guide's command that prints a component's source", () => {
+    let readme = read('README.md')
+
+    assert.ok(readme.includes(`\n\`\`\`sh\n${mcpWalkthrough.source}\n\`\`\`\n`))
+    assert.ok(readme.includes("`view_items_in_registries` tool returns an item's details"))
   })
 
   it('keeps the CLI unpublished until Jan releases it', () => {

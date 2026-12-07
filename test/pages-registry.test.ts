@@ -9,7 +9,17 @@
 // a build of its own beside that one kept this setup past its three minutes on
 // CI's four cores (#328), and on a slow runner the shared build alone took
 // longer (#214). The site lane runs build:site's command itself.
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
 import * as http from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -496,7 +506,7 @@ describe('the Pages artifact', () => {
   )
 
   it(
-    "follows the MCP guide in a clean app: lists, finds and views Dialog with shadcn's server, gets its add command and runs it",
+    "follows the MCP guide in a clean app: lists, finds and views Dialog with shadcn's server, reads its source with shadcn's CLI, gets its add command and runs it",
     { timeout: 240_000 },
     async () => {
       // shadcn's server and CLI, in an app with the Installation guide's shadcn settings, naming the preview as @remixcn.
@@ -522,11 +532,20 @@ describe('the Pages artifact', () => {
         let view = await mcp.callTool(mcpWalkthrough.view.name, mcpWalkthrough.view.arguments)
         assert.match(view, /## dialog\n/)
         assert.match(view, /\*\*Type:\*\* registry:ui\n\*\*Files:\*\* 1 file/)
+        assert.doesNotMatch(
+          view,
+          /export function Dialog\(/,
+          'the guide says the view tool returns details, not source',
+        )
         shadcnCommand = await mcp.callTool(mcpWalkthrough.add.name, mcpWalkthrough.add.arguments)
       } finally {
         mcp.close()
       }
       assert.ok(shadcnCommand.includes(mcpWalkthrough.command), shadcnCommand)
+      let source = await runCli([shadcn, ...mcpWalkthrough.source.replace(/^npx shadcn@latest /, '').split(' ')], other)
+      assert.equal(source.status, 0, source.stdout + source.stderr)
+      assert.match(source.stdout, /export function Dialog\(/)
+      assert.equal(existsSync(join(other, defaultDirectories.ui)), false, 'reading the source installed files')
       let args = mcpWalkthrough.command.replace(/^npx shadcn@latest /, '').split(' ')
       let installed = await runCli([shadcn, ...args, '--yes'], other)
       assert.equal(installed.status, 0, installed.stdout + installed.stderr)
