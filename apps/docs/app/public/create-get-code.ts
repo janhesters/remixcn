@@ -185,10 +185,17 @@ type Placing = 'write' | 'ask'
 /** Makes the temporary file a step writes the preset's file to. */
 const temporary = 'remixcn_tmp=$(mktemp)'
 
+/**
+ * Downloads a preset file. In an existing app, a failed download removes its
+ * temporary file and stops the list with curl's own status, before
+ * `remixcn_place` touches the app.
+ */
 const download = (placing: Placing, { url, path }: { url: string; path: string }) =>
   placing === 'write'
     ? `curl --create-dirs -fsSLo ${path} ${url}`
-    : `${temporary} && curl -fsSLo "$remixcn_tmp" ${url} && remixcn_place "$remixcn_tmp" ${path}`
+    : `${temporary} && { curl -fsSLo "$remixcn_tmp" ${url} || ` +
+      `{ remixcn_status=$?; rm -f "$remixcn_tmp"; (exit "$remixcn_status"); }; } && ` +
+      `remixcn_place "$remixcn_tmp" ${path}`
 
 const place = (placing: Placing, path: string, content: string) =>
   placing === 'write'

@@ -573,12 +573,13 @@ const createShots: Shot[] = [
   ...(
     [
       ['desktop', 'light', 'New Project'],
-      ['desktop', 'dark', 'Existing Project'],
+      ['desktop', 'dark', 'Existing Project', 'Theme only'],
+      ['desktop', 'light', 'Existing Project', 'Fonts only'],
       ['narrow', 'dark', 'New Project'],
       ['narrow', 'light', 'Theme Tokens'],
     ] as const
-  ).map(([screen, colorScheme, tab]): Shot => ({
-    name: `create-get-code-${tab.toLowerCase().replace(' ', '-')}-${screen}-${colorScheme}`,
+  ).map(([screen, colorScheme, tab, mode]): Shot => ({
+    name: `create-get-code-${tab.toLowerCase().replace(' ', '-')}${mode === 'Fonts only' ? '-fonts' : ''}-${screen}-${colorScheme}`,
     path: createShared,
     width: screen === 'desktop' ? desktop : narrow,
     height: 800,
@@ -588,7 +589,23 @@ const createShots: Shot[] = [
       await page.locator('[data-docs-header]').getByRole('button', { name: 'Get Code' }).click()
       let dialog = page.getByRole('dialog', { name: 'Get Code' })
       await dialog.getByRole('tab', { name: tab }).click()
-      if (tab === 'Existing Project') await dialog.getByRole('radio', { name: /^Theme only/ }).check()
+      if (mode) await dialog.getByRole('radio', { name: new RegExp(`^${mode}`) }).check()
+      // Fonts only shows its command, with the steps that download the font files.
+      if (mode === 'Fonts only') {
+        let command = dialog.locator('[data-get-code-command]')
+        await command.scrollIntoViewIfNeeded()
+        await command.evaluate((pane) => {
+          let walker = document.createTreeWalker(pane, NodeFilter.SHOW_TEXT)
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            let offset = node.textContent!.indexOf('remixcn_tmp')
+            if (offset === -1) continue
+            let range = document.createRange()
+            range.setStart(node, offset)
+            pane.scrollTop += range.getBoundingClientRect().top - pane.getBoundingClientRect().top - 12
+            return
+          }
+        })
+      }
       if (tab === 'New Project') await dialog.getByRole('button', { name: 'Copy Commands', exact: true }).click()
       await page.waitForTimeout(400)
     },

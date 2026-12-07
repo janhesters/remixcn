@@ -1,5 +1,15 @@
 import { spawnSync } from 'node:child_process'
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, posix } from 'node:path'
 
@@ -93,11 +103,15 @@ describe('Get Code’s output', () => {
     let config = violet()
     let { apply } = getCodeOutput(setup, config)
     let lib = setup.lib
+    let fetched = (file: string) =>
+      `remixcn_tmp=$(mktemp) && { curl -fsSLo "$remixcn_tmp" https://registry.example.com/r/presets/fonts/${file} || ` +
+      `{ remixcn_status=$?; rm -f "$remixcn_tmp"; (exit "$remixcn_status"); }; } && ` +
+      `remixcn_place "$remixcn_tmp" ${lib}/remixcn/presets/fonts/${file}`
     let fonts = [
-      `remixcn_tmp=$(mktemp) && curl -fsSLo "$remixcn_tmp" https://registry.example.com/r/presets/fonts/figtree/figtree-latin-wght-normal.woff2 && remixcn_place "$remixcn_tmp" ${lib}/remixcn/presets/fonts/figtree/figtree-latin-wght-normal.woff2`,
-      `remixcn_tmp=$(mktemp) && curl -fsSLo "$remixcn_tmp" https://registry.example.com/r/presets/fonts/figtree/LICENSE && remixcn_place "$remixcn_tmp" ${lib}/remixcn/presets/fonts/figtree/LICENSE`,
-      `remixcn_tmp=$(mktemp) && curl -fsSLo "$remixcn_tmp" https://registry.example.com/r/presets/fonts/dm-sans/dm-sans-latin-wght-normal.woff2 && remixcn_place "$remixcn_tmp" ${lib}/remixcn/presets/fonts/dm-sans/dm-sans-latin-wght-normal.woff2`,
-      `remixcn_tmp=$(mktemp) && curl -fsSLo "$remixcn_tmp" https://registry.example.com/r/presets/fonts/dm-sans/LICENSE && remixcn_place "$remixcn_tmp" ${lib}/remixcn/presets/fonts/dm-sans/LICENSE`,
+      fetched('figtree/figtree-latin-wght-normal.woff2'),
+      fetched('figtree/LICENSE'),
+      fetched('dm-sans/dm-sans-latin-wght-normal.woff2'),
+      fetched('dm-sans/LICENSE'),
       `remixcn_tmp=$(mktemp) && cat > "$remixcn_tmp" <<'EOF' && remixcn_place "$remixcn_tmp" ${lib}/remixcn/presets/fonts.css`,
       `remixcn_tmp=$(mktemp) && cat > "$remixcn_tmp" <<'EOF' && remixcn_place "$remixcn_tmp" ${lib}/preset-fonts.css`,
     ]
@@ -165,6 +179,71 @@ describe('Get Code’s output', () => {
     } finally {
       rmSync(app, { recursive: true, force: true })
       rmSync(temporary, { recursive: true, force: true })
+    }
+  })
+
+  it('stops at a failed download with its status, removes its temporary file and leaves the app as it was', () => {
+    let config = violet()
+    let { font } = getCodeOutput(setup, config).apply
+    let fonts = join(setup.lib, 'remixcn/presets/fonts')
+    let placed = join(fonts, 'figtree/figtree-latin-wght-normal.woff2')
+    let failed = join(fonts, 'figtree/LICENSE')
+    let sheet = join(setup.lib, 'preset-fonts.css')
+    let bin = mkdtempSync(join(tmpdir(), 'get-code-bin-'))
+    writeFileSync(
+      join(bin, 'curl'),
+      [
+        '#!/bin/sh',
+        'for argument; do output=$url; url=$argument; done',
+        'case "$url" in',
+        '  */figtree/LICENSE) printf partial > "$output"; echo "curl: (22) 503" >&2; exit 22 ;;',
+        '  *) printf "bytes of %s" "$url" > "$output" ;;',
+        'esac',
+      ].join('\n'),
+    )
+    chmodSync(join(bin, 'curl'), 0o755)
+    let run = (app: string, temporary: string) =>
+      spawnSync('sh', ['-c', font], {
+        cwd: app,
+        input: '',
+        encoding: 'utf8',
+        env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, TMPDIR: temporary },
+      })
+    let scratch: string[] = [bin]
+    let made = (prefix: string) => {
+      let directory = mkdtempSync(join(tmpdir(), prefix))
+      scratch.push(directory)
+      return directory
+    }
+    try {
+      for (let destination of ["the app's own license\n", undefined]) {
+        let app = made('get-code-')
+        let temporary = made('get-code-tmp-')
+        mkdirSync(join(app, fonts, 'figtree'), { recursive: true })
+        writeFileSync(join(app, sheet), "/* the app's own fonts */\n")
+        if (destination !== undefined) writeFileSync(join(app, failed), destination)
+
+        let ran = run(app, temporary)
+
+        assert.equal(ran.status, 22, ran.stderr)
+        assert.match(ran.stderr, /curl: \(22\) 503/)
+        assert.deepEqual(readdirSync(temporary), [], 'it removes the failed download’s temporary file')
+        assert.equal(
+          readFileSync(join(app, placed), 'utf8'),
+          `bytes of ${setup.registry}presets/fonts/figtree/figtree-latin-wght-normal.woff2`,
+        )
+        assert.equal(readFileSync(join(app, sheet), 'utf8'), "/* the app's own fonts */\n")
+        if (destination === undefined) assert.equal(existsSync(join(app, failed)), false)
+        else assert.equal(readFileSync(join(app, failed), 'utf8'), destination)
+        assert.equal(existsSync(join(app, fonts, 'dm-sans')), false, 'it stops before the next download')
+        assert.equal(
+          existsSync(join(app, setup.lib, 'remixcn/presets/fonts.css')),
+          false,
+          'it stops before the next file',
+        )
+      }
+    } finally {
+      for (let directory of scratch) rmSync(directory, { recursive: true, force: true })
     }
   })
 
