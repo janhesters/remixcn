@@ -68,9 +68,22 @@ jobs:
         with:
           node-version: 24.3.0
           package-manager-cache: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          bun-version-file: package.json
+          version: 2026.12.3
+          install: false
+          cache: false
+      # The commit's own package.json names its Bun, also in a commit from
+      # before mise.toml, so a rollback builds with the Bun it was reviewed on.
+      - name: Install the commit's Bun
+        run: |
+          bun="$(node -p 'require("./package.json").packageManager')"
+          if [[ ! "$bun" =~ ^bun@[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::package.json names \"$bun\" as its packageManager, not an exact Bun."
+            exit 1
+          fi
+          mise install "$bun"
+          echo "$(mise where "$bun")/bin" >> "$GITHUB_PATH"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.bun/install/cache

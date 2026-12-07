@@ -135,19 +135,21 @@ describe('CI', () => {
     )
   })
 
-  it('installs the pinned Bun from the frozen lockfile', () => {
+  it('installs the Bun mise pins from the frozen lockfile', () => {
     let { packageManager } = JSON.parse(read('package.json'))
-    let lines = (pattern: RegExp) => [...ci.matchAll(pattern)].map((match) => match[1])
+    let mise = /^\[tools\]\nbun = "(\d+\.\d+\.\d+)"$/m.exec(read('mise.toml'))?.[1]
+    let lines = (text: string, pattern: RegExp) => [...text.matchAll(pattern)].map((match) => match[1])
 
-    assert.match(packageManager, /^bun@\d+\.\d+\.\d+$/)
-    assert.equal(lines(/^ {10}(npm install --global .*)$/gm).length, 2)
-    assert.deepEqual(
-      [...new Set(lines(/^ {10}(npm install --global .*)$/gm))],
-      [
-        `npm install --global --prefix "$HOME/.bun-cli" --no-audit --no-fund "$(node -p 'require("./package.json").packageManager')"`,
-      ],
-    )
-    assert.deepEqual([...new Set(lines(/^\s*- run: (bun install.*)$/gm))], ['bun install --frozen-lockfile'])
+    assert.ok(mise, 'mise.toml pins an exact Bun')
+    assert.equal(packageManager, `bun@${mise}`)
+    for (let key of ['static', 'tests']) {
+      assert.match(
+        job(key),
+        /- name: Install Bun\n {8}uses: jdx\/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5\.6\.0\n {8}with:\n {10}version: 2026\.12\.3\n {10}cache: false\n {6}- run: bun install --frozen-lockfile\n/,
+      )
+      assert.deepEqual(lines(job(key), /^\s*(?:- )?run: (bun install.*)$/gm), ['bun install --frozen-lockfile'])
+    }
+    assert.doesNotMatch(ci, /npm install --global|setup-bun/)
   })
 
   it('runs the static job, the test matrix and the CI job, and nothing else', () => {
