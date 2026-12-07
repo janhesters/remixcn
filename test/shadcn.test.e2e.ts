@@ -311,14 +311,13 @@ router.get('/${name}', (context) => context.render(<${component} />))
 
   for (let form of ['namespaced', 'url'] as const) {
     it(
-      `follows the home page's prompt for your agent in an app set up ${form === 'url' ? 'without' : 'with'} the @remixcn registry`,
+      `follows the home page's prompt for your agent with its ${form === 'url' ? 'URL' : 'named'} command`,
       { timeout: 120_000 },
       async () => {
+        // The prompt recommends the named command and keeps the URL form as an option, so the test picks each one.
+        // The named app maps @remixcn to the local registry, as shadcn saves the directory's mapping on a named install.
         let app = createApp('agent-prompt', form)
-        // The prompt's rule: the name form needs components.json to map @remixcn, the URL form needs nothing more.
-        let { registries } = JSON.parse(readFileSync(join(app, 'components.json'), 'utf8'))
-        let command = agentPromptCommands[registries?.['@remixcn'] ? 'namespaced' : 'url']
-        assert.equal(command, agentPromptCommands[form])
+        let command = agentPromptCommands[form]
 
         let [npx, cli, verb, address, ...rest] = command.split(' ')
         assert.deepEqual([npx, cli, verb, rest], ['npx', 'shadcn@latest', 'add', []])

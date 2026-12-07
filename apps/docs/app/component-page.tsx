@@ -9,7 +9,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
 import { readExportDescription, readModuleApi } from './api.ts'
 import type { BaseDoc, MemberDoc, ModuleApi, PartDoc, PropsDoc, ReexportDoc } from './api.ts'
-import { registriesEntry, shadcnAddCommand, shadcnUrlCommand } from './install.ts'
+import { namespace, registryMappingLine, shadcnAddCommand, shadcnUrlCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
 import {
   aliasImports,
@@ -515,21 +515,29 @@ function Installation(
                   {extra.length > 0
                     ? `, and ${extra.map((name) => componentReference(name).title).join(' and ')}, which the usage below uses too,`
                     : ''}{' '}
-                  with shadcn's CLI. Set up your app's root first, as the{' '}
-                  <A to="docs/installation/#shadcn">installation guide</A> shows: <Code>components.json</Code> with the{' '}
-                  <Code>@remixcn</Code> registry, the import aliases and <Code>tsconfig.json</Code>. Then link the theme
-                  and start the browser runtime, as the guide goes on to show. You own the copied source from then on.
+                  with shadcn's CLI. Set up your Remix app's root once, as the{' '}
+                  <A to="docs/installation/#shadcn">installation guide</A> shows: <Code>components.json</Code> with
+                  shadcn's settings and RemixCN's aliases, the import aliases in <Code>package.json</Code> and{' '}
+                  <Code>tsconfig.json</Code>. Then add {extra.length > 0 ? 'them' : 'it'} by name:
                 </P>
                 <Snippet title="Terminal" code={shadcnAddCommand(installs)} label="the shadcn install command" />
                 <P>
-                  The name needs <Code>{registriesEntry}</Code> in <Code>components.json</Code>. Without it, add the
-                  same items by their URLs; the rest of the setup stays the same:
+                  shadcn's CLI finds <Code>{namespace}</Code> in its registry directory. Once the install succeeds, it
+                  saves the mapping in <Code>components.json</Code>, as <Code>{registryMappingLine}</Code> under{' '}
+                  <Code>registries</Code>, so later commands read it from there. If it says it doesn't know the
+                  registry, <A to="docs/installation/#map-registry">map it by hand</A>. Or add the same items by their
+                  URLs, which needs no mapping; the rest of the setup stays the same:
                 </P>
                 <Snippet
                   title="Terminal"
                   code={shadcnUrlCommand(installs)}
                   label="the shadcn install command with URLs"
                 />
+                <P>
+                  Then <A to="docs/installation/#theme">link the theme</A> and{' '}
+                  <A to="docs/installation/#client-entries">start the browser runtime</A>, as the guide goes on to show.
+                  You own the copied source from then on.
+                </P>
               </>
             ),
           },
