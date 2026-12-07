@@ -1042,17 +1042,18 @@ describe('the narrow layout', () => {
     assert.deepEqual(problems, [])
   })
 
-  it('hides the Menu opened without JavaScript once the window widens, so the article takes clicks again', async (t) => {
+  it("hides the Menu opened without JavaScript once the window widens to the header's 1024px, so the header's links take clicks again", async (t) => {
     let { page } = await open(t, dialogPage, { width: 390, javaScript: false })
 
     let menu = page.locator('#docs-menu')
     await page.getByRole('button', { name: 'Menu' }).click()
     await menu.waitFor()
-    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.setViewportSize({ width: 1024, height: 800 })
     await menu.waitFor({ state: 'hidden' })
+    assert.equal(await page.locator('[data-docs-toc]').isVisible(), false, 'the outline shows only from 1280px')
 
-    await page.locator('[data-docs-toc]').getByRole('link', { name: 'API reference' }).click()
-    await page.waitForURL((url) => url.hash === '#api-reference')
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Blocks', exact: true }).click()
+    await page.waitForURL((url) => url.pathname === href('blocks/'))
   })
 
   it('closes a Menu opened before the script ran when it runs on a window widened since, and holds nothing of the article', async (t) => {
