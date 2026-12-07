@@ -220,6 +220,8 @@ describe('Get Code in the Create editor', () => {
       )
       // Only the full preset replaces the app's icons.tsx, which shadcn asks about first.
       assert.equal(await dialog(page).locator('[data-get-code-replace]').count(), mode === 'full' ? 1 : 0, title)
+      // Every mode asks before it replaces a preset file the app has with other content.
+      assert.match((await dialog(page).locator('[data-get-code-keep]').textContent()) ?? '', /answer y/, title)
     }
 
     await dialog(page).getByRole('tab', { name: 'Theme Tokens' }).click()

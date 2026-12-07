@@ -1,5 +1,7 @@
 import { spawnSync } from 'node:child_process'
-import { posix } from 'node:path'
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, posix } from 'node:path'
 
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
@@ -16,6 +18,7 @@ import {
   linkedStyleSheets,
   newAppSteps,
   packageManagers,
+  placeFunction,
   presetFontDownloads,
   presetFontsCss,
   presetThemeCss,
@@ -23,7 +26,7 @@ import {
 import type { GetCodeSetup } from './create-get-code.ts'
 
 const setup: GetCodeSetup = {
-  remixVersion: '3.3.0',
+  remixVersion: '3.4.0',
   lib: 'app/ui/public/lib',
   registry: 'https://registry.example.com/r/',
   setup: ['echo components.json', "cat > a.json <<'EOF'\n{}\nEOF"],
@@ -42,13 +45,16 @@ const violet = () => preset({ theme: 'violet', iconLibrary: 'tabler', font: 'fig
 /** The commands a list runs, without the heredocs' text. */
 const commandsOf = (code: string) =>
   code
-    .replace(/<<'EOF'( &&)?\n[\s\S]*?\nEOF/g, "<<'EOF'$1")
+    .replace(/<<'EOF'([^\n]*)\n[\s\S]*?\nEOF/g, "<<'EOF'$1")
     .split('\n')
     .map((line) => line.replace(/ &&$/, ''))
 
 /** What a heredoc in the list writes to `path`. */
 function written(code: string, path: string) {
-  let match = new RegExp(`cat > ${path.replaceAll('.', '\\.')} <<'EOF'(?: &&)?\\n([\\s\\S]*?)\\nEOF`).exec(code)
+  let escaped = path.replaceAll('.', '\\.')
+  let match = new RegExp(
+    `(?:cat > ${escaped} <<'EOF'|<<'EOF' && remixcn_place "\\$remixcn_tmp" ${escaped})(?: &&)?\\n([\\s\\S]*?)\\nEOF`,
+  ).exec(code)
   assert.ok(match, `nothing writes ${path}`)
   return `${match[1]}\n`
 }
@@ -76,7 +82,7 @@ describe('Get Code’s output', () => {
     )
     for (let [index, { run, install }] of packageManagers.entries()) {
       let commands = commandsOf(newProject[index]!.code)
-      assert.deepEqual(commands.slice(0, 3), [`${run} remix@3.3.0 new my-app`, 'cd my-app', install])
+      assert.deepEqual(commands.slice(0, 3), [`${run} remix@3.4.0 new my-app`, 'cd my-app', install])
       assert.deepEqual(commands.slice(3, 5), ['echo components.json', "cat > a.json <<'EOF'"])
       assert.equal(commands[5], `${run} shadcn@latest add @remixcn/icons-tabler @remixcn/theme`)
       assert.equal(newProject[index]!.code.endsWith(joinSteps(newAppSteps(setup, config, run).slice(-1))), true)
@@ -88,18 +94,25 @@ describe('Get Code’s output', () => {
     let { apply } = getCodeOutput(setup, config)
     let lib = setup.lib
     let fonts = [
-      `curl --create-dirs -fsSLo ${lib}/remixcn/presets/fonts/figtree/figtree-latin-wght-normal.woff2 https://registry.example.com/r/presets/fonts/figtree/figtree-latin-wght-normal.woff2`,
-      `curl --create-dirs -fsSLo ${lib}/remixcn/presets/fonts/figtree/LICENSE https://registry.example.com/r/presets/fonts/figtree/LICENSE`,
-      `curl --create-dirs -fsSLo ${lib}/remixcn/presets/fonts/dm-sans/dm-sans-latin-wght-normal.woff2 https://registry.example.com/r/presets/fonts/dm-sans/dm-sans-latin-wght-normal.woff2`,
-      `curl --create-dirs -fsSLo ${lib}/remixcn/presets/fonts/dm-sans/LICENSE https://registry.example.com/r/presets/fonts/dm-sans/LICENSE`,
-      `cat > ${lib}/remixcn/presets/fonts.css <<'EOF'`,
-      `cat > ${lib}/preset-fonts.css <<'EOF'`,
+      `remixcn_tmp=$(mktemp) && curl -fsSLo "$remixcn_tmp" https://registry.example.com/r/presets/fonts/figtree/figtree-latin-wght-normal.woff2 && remixcn_place "$remixcn_tmp" ${lib}/remixcn/presets/fonts/figtree/figtree-latin-wght-normal.woff2`,
+      `remixcn_tmp=$(mktemp) && curl -fsSLo "$remixcn_tmp" https://registry.example.com/r/presets/fonts/figtree/LICENSE && remixcn_place "$remixcn_tmp" ${lib}/remixcn/presets/fonts/figtree/LICENSE`,
+      `remixcn_tmp=$(mktemp) && curl -fsSLo "$remixcn_tmp" https://registry.example.com/r/presets/fonts/dm-sans/dm-sans-latin-wght-normal.woff2 && remixcn_place "$remixcn_tmp" ${lib}/remixcn/presets/fonts/dm-sans/dm-sans-latin-wght-normal.woff2`,
+      `remixcn_tmp=$(mktemp) && curl -fsSLo "$remixcn_tmp" https://registry.example.com/r/presets/fonts/dm-sans/LICENSE && remixcn_place "$remixcn_tmp" ${lib}/remixcn/presets/fonts/dm-sans/LICENSE`,
+      `remixcn_tmp=$(mktemp) && cat > "$remixcn_tmp" <<'EOF' && remixcn_place "$remixcn_tmp" ${lib}/remixcn/presets/fonts.css`,
+      `remixcn_tmp=$(mktemp) && cat > "$remixcn_tmp" <<'EOF' && remixcn_place "$remixcn_tmp" ${lib}/preset-fonts.css`,
     ]
-    let theme = [`cat > ${lib}/preset-theme.css <<'EOF'`]
+    let theme = [
+      `remixcn_tmp=$(mktemp) && cat > "$remixcn_tmp" <<'EOF' && remixcn_place "$remixcn_tmp" ${lib}/preset-theme.css`,
+    ]
 
-    assert.deepEqual(commandsOf(apply.full), ['npx shadcn@latest add @remixcn/icons-tabler', ...fonts, ...theme])
-    assert.deepEqual(commandsOf(apply.theme), theme)
-    assert.deepEqual(commandsOf(apply.font), fonts)
+    assert.deepEqual(commandsOf(apply.full), [
+      placeFunction,
+      'npx shadcn@latest add @remixcn/icons-tabler',
+      ...fonts,
+      ...theme,
+    ])
+    assert.deepEqual(commandsOf(apply.theme), [placeFunction, ...theme])
+    assert.deepEqual(commandsOf(apply.font), [placeFunction, ...fonts])
 
     assert.equal(written(apply.theme, `${lib}/preset-theme.css`), presetThemeCss(config))
     assert.equal(written(apply.font, `${lib}/preset-fonts.css`), presetFontsCss(config))
@@ -108,6 +121,51 @@ describe('Get Code’s output', () => {
       applyModes.map((mode) => mode.title),
       ['Full preset', 'Theme only', 'Fonts only'],
     )
+  })
+
+  it('asks before it replaces a preset file the app has with other content, keeps it without a yes, and touches no other file', () => {
+    let config = violet()
+    let { theme } = getCodeOutput(setup, config).apply
+    let app = mkdtempSync(join(tmpdir(), 'get-code-'))
+    let temporary = mkdtempSync(join(tmpdir(), 'get-code-tmp-'))
+    let path = join(app, setup.lib, 'preset-theme.css')
+    let draft = `${path}.new`
+    let run = (input: string) => {
+      let ran = spawnSync('sh', ['-c', theme], {
+        cwd: app,
+        input,
+        encoding: 'utf8',
+        env: { ...process.env, TMPDIR: temporary },
+      })
+      assert.equal(ran.status, 0, ran.stderr)
+      assert.deepEqual(readdirSync(temporary), [], 'it removes its temporary file')
+      return ran.stdout
+    }
+    try {
+      mkdirSync(join(app, setup.lib), { recursive: true })
+      assert.equal(run(''), '')
+      assert.equal(readFileSync(path, 'utf8'), presetThemeCss(config))
+      let placed = statSync(path).mtimeMs
+      assert.equal(run(''), '')
+      assert.equal(statSync(path).mtimeMs, placed, 'a file with the same bytes stays as it is')
+
+      writeFileSync(path, ':root { --primary: red; }\n')
+      chmodSync(path, 0o600)
+      writeFileSync(draft, "a draft of the reader's own\n")
+      for (let input of ['', '\n', 'n\n', 'no\n']) {
+        assert.match(run(input), /preset-theme\.css differs from the preset\. Replace it\? \[y\/N\] [\s\S]*Kept /)
+        assert.equal(readFileSync(path, 'utf8'), ':root { --primary: red; }\n')
+        assert.equal(readFileSync(draft, 'utf8'), "a draft of the reader's own\n")
+      }
+      run('y\n')
+      assert.equal(readFileSync(path, 'utf8'), presetThemeCss(config))
+      assert.equal(statSync(path).mode & 0o777, 0o600, 'the replaced file keeps its permissions')
+      assert.equal(readFileSync(draft, 'utf8'), "a draft of the reader's own\n")
+      assert.deepEqual(readdirSync(join(app, setup.lib)).sort(), ['preset-theme.css', 'preset-theme.css.new'])
+    } finally {
+      rmSync(app, { recursive: true, force: true })
+      rmSync(temporary, { recursive: true, force: true })
+    }
   })
 
   it("splits the preview frame's stylesheet into the theme's part and the fonts' part", () => {

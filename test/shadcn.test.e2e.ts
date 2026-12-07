@@ -594,7 +594,7 @@ export function InstalledPage() {
     )
 
     it(
-      "applies a preset to an existing app: the full preset after the reader agrees to replace its icons, then only another's theme and only its fonts",
+      "applies a preset to an existing app: the full preset after the reader agrees to replace its icons, then only another's theme and only its fonts, keeping each file the reader doesn't agree to replace",
       { timeout: 180_000 },
       async (t) => {
         let first = presetOf({
@@ -630,13 +630,35 @@ export function InstalledPage() {
         assert.equal(readFileSync(join(app, installPath('@lib/icons.tsx')), 'utf8'), withoutHeader(tabler.content))
         for (let path of components) assert.equal(snapshot(app).get(path), before.get(path), `${path} changed`)
 
+        let themePath = join(app, setup.lib, presetStyleSheets.theme)
+        let edited = `${readFileSync(themePath, 'utf8')}\n:root { --radius: 0.75rem; }\n`
+        writeFileSync(themePath, edited)
+        // A file of the reader's own beside it, at a name a fixed temporary path could take.
+        writeFileSync(`${themePath}.new`, "a draft of the reader's own\n")
         let applied = snapshot(app)
-        let theme = await runSteps(app, getCodeOutput(setup, second).apply.theme)
+        for (let answer of [undefined, 'n\n']) {
+          let kept = await runSteps(app, getCodeOutput(setup, second).apply.theme, answer)
+          assert.equal(kept.status, 0, kept.output)
+          assert.match(kept.output, /preset-theme\.css differs from the preset\. Replace it\? \[y\/N\][\s\S]*Kept /)
+          assert.equal(readFileSync(themePath, 'utf8'), edited)
+          assert.equal(readFileSync(`${themePath}.new`, 'utf8'), "a draft of the reader's own\n")
+          assert.deepEqual(changed(applied, snapshot(app)), [])
+        }
+        let theme = await runSteps(app, getCodeOutput(setup, second).apply.theme, 'y\n')
         assert.equal(theme.status, 0, theme.output)
         let themed = snapshot(app)
         assert.deepEqual(changed(applied, themed), [`${setup.lib}/${presetStyleSheets.theme}`])
 
-        let fonts = await runSteps(app, getCodeOutput(setup, second).apply.font)
+        let unanswered = await runSteps(app, getCodeOutput(setup, second).apply.font)
+        assert.equal(unanswered.status, 0, unanswered.output)
+        assert.deepEqual(
+          changed(themed, snapshot(app)),
+          presetFontDownloads(setup, second)
+            .map(({ path }) => path)
+            .sort(),
+          'only the files the app lacked',
+        )
+        let fonts = await runSteps(app, getCodeOutput(setup, second).apply.font, 'y\ny\n')
         assert.equal(fonts.status, 0, fonts.output)
         let fontsChanged = changed(themed, snapshot(app))
         assert.deepEqual(
