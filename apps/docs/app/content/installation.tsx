@@ -6,18 +6,19 @@ import {
   namespace,
   packageImports,
   registriesEntry,
+  registryMappingLine,
   registryUrl,
   relativeImportExample,
   rewriteOption,
   shadcnCommands,
-  shadcnComponentsJson,
+  shadcnSetupComponentsJson,
   themeHrefSnippet,
   themeLinkSnippet,
   themePath,
 } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { installedSources } from '../reference.ts'
-import { A, Callout, Code, FileSource, List, P, Section, Snippet, TaskCards } from '../ui.tsx'
+import { A, Callout, Code, FileSource, H3, List, P, Section, Snippet, TaskCards } from '../ui.tsx'
 
 const sections = {
   shadcn: { id: 'shadcn', title: 'Add components with the shadcn CLI' },
@@ -26,7 +27,14 @@ const sections = {
   entries: { id: 'client-entries', title: 'Start the browser runtime' },
   manual: { id: 'manual', title: 'Copy the files by hand' },
   registry: { id: 'components-json', title: 'components.json and the registry' },
-  trouble: { id: 'troubleshooting', title: 'When something goes wrong' },
+  trouble: {
+    id: 'troubleshooting',
+    title: 'When something goes wrong',
+    subsections: [
+      { id: 'map-registry', title: 'Map @remixcn by hand' },
+      { id: 'common-errors', title: 'Common errors' },
+    ],
+  },
 }
 
 // Every component imports the theme, and the theme the license texts.
@@ -86,6 +94,8 @@ export const page: DocsPage = {
     'copy',
     'components.json',
     'registries',
+    'registry directory',
+    'unknown registry',
     'namespace',
     'aliases',
     'imports',
@@ -132,20 +142,16 @@ export const page: DocsPage = {
           nothing. Set up three files in the app's root once, then add components and link the theme.
         </P>
         <P>
-          <strong>1. components.json</strong> in your app's root. Its <Code>registries</Code> entry maps the{' '}
-          <Code>{namespace}</Code> namespace to RemixCN's registry, in one line:
+          <strong>1. components.json</strong> in your app's root. It holds shadcn's settings and the aliases that say
+          where files land. shadcn's CLI needs its <Code>style</Code> and <Code>tailwind</Code> settings even without
+          Tailwind; RemixCN items set no Tailwind config or CSS variables, so the empty values change nothing. The whole
+          file:
         </P>
-        <Snippet title="components.json" code={registriesEntry} label="the registries entry" />
+        <Snippet title="components.json" code={json(shadcnSetupComponentsJson)} label="components.json for shadcn" />
         <P>
-          shadcn's CLI also needs its <Code>style</Code> and <Code>tailwind</Code> settings even without Tailwind;
-          RemixCN items set no Tailwind config or CSS variables, so the empty values change nothing. The aliases say
-          where files land. The whole file:
-        </P>
-        <Snippet title="components.json" code={json(shadcnComponentsJson)} label="components.json for shadcn" />
-        <P>
-          If your <Code>components.json</Code> has <Code>registries</Code> already, add the <Code>{namespace}</Code>{' '}
-          line inside that object, beside the namespaces it maps, and keep the rest of the file. Each namespace may
-          appear once.
+          It needs no <Code>registries</Code> entry: shadcn's registry directory lists <Code>{namespace}</Code>, so the
+          CLI finds RemixCN's registry by itself. If your app has a <Code>components.json</Code> already, keep its other
+          fields, its <Code>registries</Code> too, and give it these settings and aliases.
         </P>
         <P>
           <strong>2. The #remixcn/ aliases</strong> in <Code>package.json</Code>. The installed files import each other
@@ -160,11 +166,16 @@ export const page: DocsPage = {
           changes nothing else.
         </P>
         <P>
-          <strong>4. Add Button</strong> by its name in the <Code>{namespace}</Code> registry. The name needs the{' '}
-          <Code>registries</Code> entry of step 1, which tells shadcn's CLI where <Code>{namespace}</Code> items live:
+          <strong>4. Add Button</strong> by its name in the <Code>{namespace}</Code> namespace:
         </P>
         <Snippet title="Terminal" code={shadcnCommands.namespaced} label="the shadcn add command" />
         <List>
+          <li>
+            shadcn's CLI finds <Code>{namespace}</Code> in its registry directory and saves the mapping in{' '}
+            <Code>components.json</Code>, as <Code>{registryMappingLine}</Code> under <Code>registries</Code>, so later
+            commands read it from there. If it says it doesn't know the registry,{' '}
+            <A to="docs/installation/#map-registry">map it by hand</A>.
+          </li>
           <li>
             The files are copied as they are: imports, client entries and styles stay what the registry serves. shadcn's
             CLI leaves out the comments at the top of each TypeScript file, its license header among them. The license
@@ -193,11 +204,11 @@ export const page: DocsPage = {
         </P>
         <Snippet title="Terminal" code={shadcnCommands.url} label="the shadcn add command with a URL" />
         <P>
-          The URL form needs no <Code>registries</Code> entry: each item names the items it depends on by their URLs, so
-          shadcn's CLI finds them all without one. It still needs the rest of the setup: the{' '}
-          <Code>components.json</Code> settings and aliases of step 1, the <Code>package.json</Code> aliases of step 2,
-          the <Code>tsconfig.json</Code> change of step 3, the theme link and the browser runtime. Use the name when{' '}
-          <Code>components.json</Code> maps <Code>{namespace}</Code>, and the URL when it doesn't.
+          The URL form doesn't use the <Code>{namespace}</Code> namespace: each item names the items it depends on by
+          their URLs, so shadcn's CLI finds them all without the registry directory or a <Code>registries</Code> entry.
+          It still needs the rest of the setup: the <Code>components.json</Code> settings and aliases of step 1, the{' '}
+          <Code>package.json</Code> aliases of step 2, the <Code>tsconfig.json</Code> change of step 3, the theme link
+          and the browser runtime. The name is shorter; the URL works when the CLI can't find <Code>{namespace}</Code>.
         </P>
       </Section>
       <Section {...sections.theme}>
@@ -240,10 +251,12 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.registry}>
         <P>
-          <Code>registries</Code> in <Code>components.json</Code> names where <Code>{namespace}</Code> items come from:{' '}
-          <Code>{registryUrl}</Code>. shadcn's CLI puts each item's name in place of <Code>{'{name}'}</Code>, so{' '}
-          <Code>{namespace}/button</Code> loads <Code>{itemUrl('button')}</Code>. Set it to another URL template to
-          install from a copy of the registry that serves the same items.
+          <Code>registries</Code> in <Code>components.json</Code> names where each namespace's items come from. You
+          don't write <Code>{namespace}</Code> there yourself: shadcn's registry directory maps it to{' '}
+          <Code>{registryUrl}</Code>, and the CLI saves that line the first time it adds an item by name. It puts each
+          item's name in place of <Code>{'{name}'}</Code>, so <Code>{namespace}/button</Code> loads{' '}
+          <Code>{itemUrl('button')}</Code>. Set it to another URL template to install from a copy of the registry that
+          serves the same items; the entry in <Code>components.json</Code> comes before the directory's.
         </P>
         <P>
           The aliases in <Code>components.json</Code> say where each kind of file lands, and the{' '}
@@ -253,12 +266,21 @@ export const page: DocsPage = {
         </P>
       </Section>
       <Section {...sections.trouble}>
+        <H3 id="map-registry">Map @remixcn by hand</H3>
+        <P>
+          shadcn's CLI finds <Code>{namespace}</Code> in its registry directory. When it says{' '}
+          <Code>Unknown registry "{namespace}"</Code>, such as when it can't reach the directory, write the mapping into{' '}
+          <Code>components.json</Code> yourself, under <Code>registries</Code>:
+        </P>
+        <Snippet title="components.json" code={registriesEntry} label="the registries entry" />
+        <P>
+          If your <Code>components.json</Code> has <Code>registries</Code> already, add only the{' '}
+          <Code>{registryMappingLine}</Code> line inside that object, beside the namespaces it maps, with a comma
+          between entries. Each namespace may appear once. Then run the command again, or{' '}
+          <A to="docs/installation/#url">add the item by its URL</A>, which needs no mapping.
+        </P>
+        <H3 id="common-errors">Common errors</H3>
         <List>
-          <li>
-            <strong>shadcn says Unknown registry "{namespace}".</strong> <Code>components.json</Code> has no{' '}
-            <Code>registries</Code> entry for <Code>{namespace}</Code>. Add <Code>{registriesEntry}</Code>, as step 1
-            shows, or add the item by its URL.
-          </li>
           <li>
             <strong>shadcn asks to create components.json.</strong> The app's root has none yet. Answer no, then write
             the one step 1 shows, with the settings and aliases a Remix 3 app needs, and run the command again.

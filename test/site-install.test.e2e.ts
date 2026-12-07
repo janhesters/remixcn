@@ -2,7 +2,14 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { guideCommands } from '../apps/docs/app/content/cli.tsx'
-import { registriesEntry, shadcnAddCommand, shadcnCommands, shadcnUrlCommand } from '../apps/docs/app/install.ts'
+import {
+  json,
+  registriesEntry,
+  shadcnAddCommand,
+  shadcnCommands,
+  shadcnSetupComponentsJson,
+  shadcnUrlCommand,
+} from '../apps/docs/app/install.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { button, open, useSiteBuild, waitForText } from './site.ts'
@@ -113,33 +120,65 @@ describe('the installation controls', () => {
     assert.deepEqual(problems, [])
   })
 
-  it("copies each of the CLI guide's shadcn commands on its own, and links the name and URL forms to the setup each needs", async (t) => {
+  it("copies each of the CLI guide's shadcn commands on its own, and links the name form, the URL form and the hand mapping to the setup each needs", async (t) => {
     let { page, problems } = await open(t, cli)
     let start = page.getByRole('region', { name: 'Get started' })
-    for (let label of ['the registries entry', 'the add command']) {
-      let copy = start.getByRole('button', { name: `Copy ${label}`, exact: true })
-      await copy.focus()
-      await page.keyboard.press('Enter')
-      await waitForText(start.getByRole('status'), `Copied ${label}`)
-    }
+    assert.equal(await start.getByText('"registries"').count(), 0, 'the setup maps no registry by hand')
+    let add = start.getByRole('button', { name: 'Copy the add command', exact: true })
+    await add.focus()
+    await page.keyboard.press('Enter')
+    await waitForText(start.getByRole('status'), 'Copied the add command')
     let commands = page.getByRole('region', { name: 'Commands' })
     for (let label of ['the add command with URLs', 'the search command', 'the view command']) {
       await commands.getByRole('button', { name: `Copy ${label}`, exact: true }).click()
     }
+    let troubleshooting = page.getByRole('region', { name: 'Troubleshooting' })
+    await troubleshooting.getByRole('button', { name: 'Copy the registries entry', exact: true }).click()
     assert.deepEqual(await clipboardWrites(page), [
-      registriesEntry,
       guideCommands.add,
       guideCommands.addUrls,
       guideCommands.search,
       guideCommands.view,
+      registriesEntry,
     ])
     assert.equal(guideCommands.addUrls, shadcnUrlCommand(['card', 'dialog']))
 
-    // The name form points to the setup it needs, and the URL form to what it still shares with it.
-    await start.getByRole('link', { name: 'Installation' }).click()
-    await page.waitForURL((url) => url.pathname === installation && url.hash === '#shadcn')
-    await page.goBack()
-    await commands.getByRole('link', { name: 'Add by URL' }).click()
+    // The name form points to the setup it needs and to the hand mapping, and the URL form to what it still shares with it.
+    for (let [region, name, hash] of [
+      [start, 'Installation', '#shadcn'],
+      [start, 'map it by hand', '#map-registry'],
+      [troubleshooting, 'Installation', '#map-registry'],
+      [commands, 'Add by URL', '#url'],
+    ] as const) {
+      await region.getByRole('link', { name, exact: true }).click()
+      await page.waitForURL((url) => url.pathname === installation && url.hash === hash)
+      await page.locator(hash).waitFor()
+      await page.goBack()
+      await page.waitForURL((url) => url.pathname === cli)
+    }
+    assert.deepEqual(problems, [])
+  })
+
+  it("sets up the installation guide's components.json without registries, and maps @remixcn by hand only in its troubleshooting", async (t) => {
+    let { page, problems } = await open(t, installation)
+    let shadcn = page.getByRole('region', { name: 'Add components with the shadcn CLI' })
+    let file = shadcn
+      .locator('[data-docs-source]')
+      .filter({ has: page.getByRole('button', { name: 'Copy components.json for shadcn', exact: true }) })
+    assert.equal(await file.locator('[data-slot="code-block-code"]').textContent(), json(shadcnSetupComponentsJson))
+    assert.equal(await shadcn.getByText(registriesEntry, { exact: true }).count(), 0)
+
+    await shadcn.getByRole('link', { name: 'map it by hand', exact: true }).click()
+    await page.waitForURL((url) => url.pathname === installation && url.hash === '#map-registry')
+    await page.waitForFunction(() => {
+      let top = document.getElementById('map-registry')!.getBoundingClientRect().top
+      return top >= 0 && top < window.innerHeight / 2
+    })
+    let trouble = page.getByRole('region', { name: 'When something goes wrong' })
+    await trouble.getByRole('button', { name: 'Copy the registries entry', exact: true }).click()
+    await waitForText(trouble.getByRole('status'), 'Copied the registries entry')
+    assert.deepEqual(await clipboardWrites(page), [registriesEntry])
+    await trouble.getByRole('link', { name: 'add the item by its URL', exact: true }).click()
     await page.waitForURL((url) => url.pathname === installation && url.hash === '#url')
     assert.deepEqual(problems, [])
   })

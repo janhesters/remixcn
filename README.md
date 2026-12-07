@@ -27,7 +27,7 @@ In a Remix V3 app, add Button with shadcn's CLI:
 npx shadcn@latest add @remixcn/button
 ```
 
-The command works after a one-time setup: a `components.json` whose `registries` map `"@remixcn": "https://remixcn.com/r/{name}.json"`, the `#remixcn/` imports in `package.json`, and one change to `tsconfig.json`. The [Installation guide](https://remixcn.com/docs/installation/) shows each step and how to link the theme.
+The command works after a one-time Remix setup: shadcn's settings and RemixCN's aliases in `components.json`, the `#remixcn/` imports in `package.json`, and one change to `tsconfig.json`. You don't map the registry yourself: shadcn's registry directory lists `@remixcn`, and the CLI saves the mapping in `components.json`. The [Installation guide](https://remixcn.com/docs/installation/) shows each step, how to link the theme, and [how to map `@remixcn` by hand](https://remixcn.com/docs/installation/#map-registry) when the CLI doesn't know it.
 
 ## Design principles
 

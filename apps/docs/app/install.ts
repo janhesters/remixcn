@@ -20,15 +20,20 @@ export const registryBase = new URL('.', itemUrl('index')).href
 /** The namespace RemixCN items take in shadcn's CLI, such as `@remixcn/button`. */
 export const namespace = defaultNamespace
 
-/** The one line of components.json that maps the @remixcn namespace to the registry. */
+/** The one line of components.json that maps the @remixcn namespace to the registry, for a setup that names it by hand. */
 export const registriesEntry = `"registries": { "${defaultNamespace}": "${defaultRegistryUrl}" }`
 
+/** The @remixcn line inside a components.json `registries` object that already maps other namespaces. */
+export const registryMappingLine = `"${defaultNamespace}": "${defaultRegistryUrl}"`
+
 /**
- * The components.json shadcn's CLI reads. It needs its own settings, Tailwind
- * too, and refuses fields it doesn't know. RemixCN items set no Tailwind
- * config or CSS variables, so the empty Tailwind settings change nothing.
+ * The components.json the standard install writes. shadcn's CLI needs its own
+ * settings, Tailwind too, and refuses fields it doesn't know. RemixCN items
+ * set no Tailwind config or CSS variables, so the empty Tailwind settings
+ * change nothing. It names no registries: shadcn's registry directory lists
+ * @remixcn, so the CLI finds it and saves the mapping on the first add.
  */
-export const shadcnComponentsJson = {
+export const shadcnSetupComponentsJson = {
   $schema: 'https://ui.shadcn.com/schema.json',
   style: 'new-york',
   rsc: false,
@@ -40,6 +45,15 @@ export const shadcnComponentsJson = {
     ui: defaultAliases.ui,
     lib: defaultAliases.lib,
   },
+}
+
+/**
+ * The same components.json with @remixcn mapped by hand, for the flows that
+ * name the registry themselves: the MCP server, a copy of the registry, and
+ * an app whose CLI can't reach shadcn's registry directory.
+ */
+export const shadcnComponentsJson = {
+  ...shadcnSetupComponentsJson,
   registries: { [defaultNamespace]: defaultRegistryUrl },
 }
 
@@ -64,7 +78,7 @@ export const shadcnCommands = {
   url: shadcnUrlCommand(['button']),
 }
 
-/** The shadcn commands that find and read RemixCN items in an app whose components.json maps @remixcn. */
+/** The shadcn commands that find and read RemixCN items by the @remixcn namespace. */
 export const shadcnDiscoveryCommands = {
   list: `${shadcnRun} list ${defaultNamespace}`,
   search: `${shadcnRun} search ${defaultNamespace} --query dialog`,

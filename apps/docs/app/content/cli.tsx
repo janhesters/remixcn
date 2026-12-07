@@ -73,11 +73,11 @@ const searchOptions: Array<[option: string, does: string]> = [
 const troubles: Array<[says: string, fix: string]> = [
   [
     `Unknown registry "${namespace}". Make sure it is defined under "registries" in your components.json or package.json file`,
-    `Add ${registriesEntry} to components.json, as Installation shows, or add the item by its URL.`,
+    `The CLI found no ${namespace} in components.json or in shadcn's registry directory. Map it by hand, as the entry below the table shows, or add the item by its URL.`,
   ],
   [
     `The item at ${itemUrl('nope')} was not found. It may not exist at the registry.`,
-    `Check the item's name with ${shadcnDiscoveryCommands.search}, and the registry URL in components.json.`,
+    `Check the item's name with ${shadcnDiscoveryCommands.search}, and any ${namespace} URL under registries in components.json.`,
   ],
   [
     'Invalid configuration found in <app>/components.json.',
@@ -108,6 +108,7 @@ export const page: DocsPage = {
     'search',
     'view',
     'registries',
+    'registry directory',
     'namespace',
     'url',
     'overwrite',
@@ -124,14 +125,16 @@ export const page: DocsPage = {
       <Section {...sections.start}>
         <P>
           shadcn's CLI needs a Remix 3 app on Node 24.3 or later, set up once as{' '}
-          <A to="docs/installation/#shadcn">Installation</A> shows: shadcn's <Code>components.json</Code> with{' '}
-          <Code>{namespace}</Code> under <Code>registries</Code>, the <Code>#remixcn/</Code> import aliases in{' '}
-          <Code>package.json</Code>, and <Code>tsconfig.json</Code> without <Code>rewriteRelativeImportExtensions</Code>
-          . The registry mapping is one line of <Code>components.json</Code>:
+          <A to="docs/installation/#shadcn">Installation</A> shows: shadcn's settings and RemixCN's aliases in{' '}
+          <Code>components.json</Code>, the <Code>#remixcn/</Code> import aliases in <Code>package.json</Code>, and{' '}
+          <Code>tsconfig.json</Code> without <Code>rewriteRelativeImportExtensions</Code>. Then add an item by its name:
         </P>
-        <Snippet title="components.json" code={registriesEntry} label="the registries entry" />
-        <P>Then add an item by its name:</P>
         <Snippet title="Terminal" code={guideCommands.add} label="the add command" />
+        <P>
+          shadcn's CLI finds <Code>{namespace}</Code> in its registry directory and saves the mapping in{' '}
+          <Code>components.json</Code>, so you don't write one. If it says it doesn't know the registry,{' '}
+          <A to="docs/installation/#map-registry">map it by hand</A>.
+        </P>
         <P>
           Then <A to="docs/installation/#theme">link the theme and render Button</A>. shadcn's CLI keeps the{' '}
           <Code>#remixcn/</Code> imports, and leaves out the comments at the top of each TypeScript file, its license
@@ -154,8 +157,8 @@ export const page: DocsPage = {
         <P>Add several items at once, each with its namespace:</P>
         <Snippet title="Terminal" code={guideCommands.addSeveral} label="the add command for several items" />
         <P>
-          Or add items by their URLs, which needs no <Code>registries</Code> entry. The URL form still needs the rest of
-          the setup, as <A to="docs/installation/#url">Add by URL</A> explains:
+          Or add items by their URLs, which needs neither the registry directory nor a <Code>registries</Code> entry.
+          The URL form still needs the rest of the setup, as <A to="docs/installation/#url">Add by URL</A> explains:
         </P>
         <Snippet title="Terminal" code={guideCommands.addUrls} label="the add command with URLs" />
         <ReferenceTable
@@ -194,8 +197,9 @@ export const page: DocsPage = {
         </P>
         <List>
           <li>
-            a name in a namespace <Code>components.json</Code> maps: <Code>{namespace}/button</Code>. A bare name, such
-            as <Code>button</Code>, means shadcn's own React component, which doesn't run in a Remix 3 app.
+            a name in a namespace: <Code>{namespace}/button</Code>. shadcn's registry directory maps{' '}
+            <Code>{namespace}</Code>, and so does <Code>components.json</Code> once the CLI saves it there. A bare name,
+            such as <Code>button</Code>, means shadcn's own React component, which doesn't run in a Remix 3 app.
           </li>
           <li>
             an item URL: <Code>{itemUrl('button')}</Code>
@@ -234,6 +238,11 @@ export const page: DocsPage = {
           columns={['shadcn says', 'What to do']}
           rows={troubles.map(([says, fix]) => [says, fix])}
         />
+        <P>
+          To map <Code>{namespace}</Code> by hand, add it under <Code>registries</Code> in <Code>components.json</Code>,
+          beside the namespaces it maps already, as <A to="docs/installation/#map-registry">Installation</A> explains:
+        </P>
+        <Snippet title="components.json" code={registriesEntry} label="the registries entry" />
       </Section>
     </>
   ),
