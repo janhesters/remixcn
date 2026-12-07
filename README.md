@@ -3,14 +3,14 @@
 # RemixCN
 
 **shadcn/ui components for Remix V3.**
-Copy accessible components into your app and own their source.
+shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry and MCP server.
 
 [Website](https://remixcn.com/) · [Docs](https://remixcn.com/docs/) · [Components](https://remixcn.com/docs/components/) · [Blocks](https://remixcn.com/blocks/)
 
 <br />
 
 <a href="https://remixcn.com/">
-  <img alt="RemixCN's link preview: the title “RemixCN - shadcn components for Remix V3” in large white type on a dark background, over the line “shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry for shadcn's CLI and MCP server.”, with the RemixCN mark in the corner." src="https://remixcn.com/og/home.png" width="800">
+  <img alt="RemixCN's link preview: the title “RemixCN - shadcn components for Remix V3” in large white type on a dark background, over the line “shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry and MCP server.”, with the RemixCN mark in the corner." src="https://remixcn.com/og/home.png" width="800">
 </a>
 
 </div>
