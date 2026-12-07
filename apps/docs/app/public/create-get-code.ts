@@ -156,31 +156,77 @@ export function presetFontsCss(config: PresetConfig): string {
   return `${sheetHeader(encodePreset(config), 'fonts')}\n@import './${fontsFolder}/fonts.css';\n\n${rules}`
 }
 
+/** A heredoc that writes `content` byte for byte, from the line after `command`. */
+const heredoc = (command: string, content: string) =>
+  `${command}\n${content.endsWith('\n') ? content : `${content}\n`}EOF`
+
 /** A shell command that writes `content` to `path` byte for byte, through a quoted heredoc. */
-const writeFile = (path: string, content: string) =>
-  `cat > ${path} <<'EOF'\n${content.endsWith('\n') ? content : `${content}\n`}EOF`
+const writeFile = (path: string, content: string) => heredoc(`cat > ${path} <<'EOF'`, content)
+
+/**
+ * The shell function the existing-app steps place each preset file with:
+ * `remixcn_place <temporary file> <path>`. Each step writes the preset's file
+ * to a temporary file of its own, which `mktemp` makes outside the app, and
+ * the function copies it to its path. A file the app has with the same bytes
+ * stays as it is. One with other content stays until the reader answers y;
+ * any other answer, or no input at all, keeps it. Copying into the file keeps
+ * its permissions, and the function removes only the temporary file.
+ */
+export const placeFunction =
+  'remixcn_place() { if cmp -s "$1" "$2"; then rm -f "$1"; return 0; fi; if [ -e "$2" ]; then ' +
+  'printf \'%s differs from the preset. Replace it? [y/N] \' "$2"; ' +
+  'read -r remixcn_answer || { remixcn_answer=; echo; }; ' +
+  'case "$remixcn_answer" in [Yy]*) ;; *) rm -f "$1"; echo "Kept $2"; return 0 ;; esac; fi; ' +
+  'mkdir -p "$(dirname "$2")" && cat "$1" > "$2" && rm -f "$1"; }'
+
+/** How a step puts a file in place: straight there in a new app, or through `remixcn_place` in an existing one. */
+type Placing = 'write' | 'ask'
+
+/** Makes the temporary file a step writes the preset's file to. */
+const temporary = 'remixcn_tmp=$(mktemp)'
+
+const download = (placing: Placing, { url, path }: { url: string; path: string }) =>
+  placing === 'write'
+    ? `curl --create-dirs -fsSLo ${path} ${url}`
+    : `${temporary} && curl -fsSLo "$remixcn_tmp" ${url} && remixcn_place "$remixcn_tmp" ${path}`
+
+const place = (placing: Placing, path: string, content: string) =>
+  placing === 'write'
+    ? writeFile(path, content)
+    : heredoc(`${temporary} && cat > "$remixcn_tmp" <<'EOF' && remixcn_place "$remixcn_tmp" ${path}`, content)
 
 /** The steps that add the preset's icons, which replace icons.tsx, the file every component draws its icons from. */
 const iconSteps = (setup: GetCodeSetup, config: PresetConfig) => [
   `${shadcnIn(setup)} add @remixcn/${iconsItemOf(config)}`,
 ]
 
-const fontSteps = (setup: GetCodeSetup, config: PresetConfig) => [
-  ...presetFontDownloads(setup, config).map(({ url, path }) => `curl --create-dirs -fsSLo ${path} ${url}`),
-  writeFile(`${setup.lib}/${fontsFolder}/fonts.css`, fontFacesCss(config)),
-  writeFile(`${setup.lib}/${presetStyleSheets.font}`, presetFontsCss(config)),
+const fontSteps = (setup: GetCodeSetup, config: PresetConfig, placing: Placing) => [
+  ...presetFontDownloads(setup, config).map((file) => download(placing, file)),
+  place(placing, `${setup.lib}/${fontsFolder}/fonts.css`, fontFacesCss(config)),
+  place(placing, `${setup.lib}/${presetStyleSheets.font}`, presetFontsCss(config)),
 ]
 
-const themeSteps = (setup: GetCodeSetup, config: PresetConfig) => [
-  writeFile(`${setup.lib}/${presetStyleSheets.theme}`, presetThemeCss(config)),
+const themeSteps = (setup: GetCodeSetup, config: PresetConfig, placing: Placing) => [
+  place(placing, `${setup.lib}/${presetStyleSheets.theme}`, presetThemeCss(config)),
 ]
 
-/** The steps that apply a preset, or a part of it, to an app set up for shadcn's CLI. They run the same in every package manager. */
+/**
+ * The steps that apply a preset, or a part of it, to an app set up for
+ * shadcn's CLI. They run the same in every package manager. shadcn asks
+ * before it replaces icons.tsx, and `remixcn_place` before it replaces a
+ * preset file the app has with other content, so nothing the app owns
+ * changes without the reader's answer.
+ */
 export function applySteps(setup: GetCodeSetup, config: PresetConfig): Record<ApplyMode, string> {
   return {
-    full: joinSteps([...iconSteps(setup, config), ...fontSteps(setup, config), ...themeSteps(setup, config)]),
-    theme: joinSteps(themeSteps(setup, config)),
-    font: joinSteps(fontSteps(setup, config)),
+    full: joinSteps([
+      placeFunction,
+      ...iconSteps(setup, config),
+      ...fontSteps(setup, config, 'ask'),
+      ...themeSteps(setup, config, 'ask'),
+    ]),
+    theme: joinSteps([placeFunction, ...themeSteps(setup, config, 'ask')]),
+    font: joinSteps([placeFunction, ...fontSteps(setup, config, 'ask')]),
   }
 }
 
@@ -190,8 +236,8 @@ export function newAppSteps(setup: GetCodeSetup, config: PresetConfig, run = 'np
     ...setup.setup,
     // The icons come first: shadcn asks before it installs a style, such as the theme, it was named first.
     `${shadcnIn(setup, run)} add @remixcn/${iconsItemOf(config)} @remixcn/theme`,
-    ...fontSteps(setup, config),
-    ...themeSteps(setup, config),
+    ...fontSteps(setup, config, 'write'),
+    ...themeSteps(setup, config, 'write'),
   ]
 }
 

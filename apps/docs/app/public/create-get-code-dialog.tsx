@@ -431,9 +431,12 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
               </FieldSet>
               <FieldDescription>
                 Run these in the root of an app set up for shadcn's CLI as the{' '}
-                <a href={setup.guide}>installation guide</a> shows. They write {written.join(' and ')}, and replace
-                {written.length === 1 ? ' it' : ' them'} if the app has {written.length === 1 ? 'it' : 'them'}
+                <a href={setup.guide}>installation guide</a> shows. They write {written.join(' and ')}
                 {mode === 'theme' ? '' : ', with the font files and their licenses under remixcn/presets/'}.
+              </FieldDescription>
+              <FieldDescription data-get-code-keep="">
+                When your app already has one of these files with other content, they ask before replacing it: answer y
+                to take the preset's, or anything else to keep yours.
               </FieldDescription>
               {mode === 'full' ? (
                 <FieldDescription data-get-code-replace="">
