@@ -165,7 +165,13 @@ describe('the installation controls', () => {
     let file = shadcn
       .locator('[data-docs-source]')
       .filter({ has: page.getByRole('button', { name: 'Copy components.json for shadcn', exact: true }) })
-    assert.equal(await file.locator('[data-slot="code-block-code"]').textContent(), json(shadcnSetupComponentsJson))
+    let shown = await file.locator('[data-slot="code-block-code"]').textContent()
+    assert.equal(
+      Object.hasOwn(JSON.parse(shown ?? ''), 'registries'),
+      false,
+      'the setup readers copy has no registries',
+    )
+    assert.equal(shown, json(shadcnSetupComponentsJson))
     assert.equal(await shadcn.getByText(registriesEntry, { exact: true }).count(), 0)
 
     await shadcn.getByRole('link', { name: 'map it by hand', exact: true }).click()
