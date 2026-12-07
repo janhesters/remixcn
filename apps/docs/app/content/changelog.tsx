@@ -18,6 +18,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-07',
     change:
+      "Adding an item by its @remixcn name needs no registries entry in components.json: shadcn's registry directory lists RemixCN, and the Installation guide's troubleshooting shows the mapping for when the CLI can't find it",
+    prs: [745],
+  },
+  {
+    day: '2026-12-07',
+    change:
       "Every install instruction uses shadcn's CLI with the @remixcn registry, by name or by URL, and the CLI and MCP guides document shadcn's commands and MCP server",
     prs: [738],
   },
