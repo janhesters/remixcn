@@ -5,7 +5,8 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { agentPrompt, agentPromptLinks } from '../apps/docs/app/agent-prompt.ts'
+import { agentPrompt, agentPromptCommands, agentPromptLinks, mapRegistryUrl } from '../apps/docs/app/agent-prompt.ts'
+import { registryMappingLine } from '../apps/docs/app/install.ts'
 import { href, repository } from '../apps/docs/app/site.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { clickWithMouse, heading, home, isFocused, open, themeButton, useSiteBuild, waitForText } from './site.ts'
@@ -212,6 +213,27 @@ describe('the home page', () => {
       await waitForText(promptStatus(page), 'Copied the prompt for your agent')
       assert.deepEqual(await copied(page), [agentPrompt])
       assert.ok(await isFocused(copyPrompt(page)))
+      // After the one-time setup, the named command, where shadcn saves its mapping, the hand mapping, then the URL form and MCP.
+      let [prompt] = await copied(page)
+      let order = [
+        "Set up the app's root once",
+        agentPromptCommands.namespaced,
+        `saves ${registryMappingLine} under "registries" in components.json`,
+        mapRegistryUrl,
+        agentPromptCommands.url,
+        '--dry-run',
+        '--overwrite',
+        agentPromptCommands.mcp,
+        'MCP server and client setup: ',
+      ].map((text) => prompt!.indexOf(text))
+      assert.ok(
+        order.every((at) => at > -1),
+        `${order}`,
+      )
+      assert.deepEqual(
+        order,
+        [...order].sort((a, b) => a - b),
+      )
 
       await page.keyboard.press('Space')
       await page.waitForFunction(

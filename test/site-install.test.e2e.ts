@@ -5,6 +5,7 @@ import { guideCommands } from '../apps/docs/app/content/cli.tsx'
 import {
   json,
   registriesEntry,
+  registryMappingLine,
   shadcnAddCommand,
   shadcnCommands,
   shadcnSetupComponentsJson,
@@ -58,14 +59,27 @@ describe('the installation controls', () => {
     await panel(page, 'command').waitFor()
     assert.ok(await panel(page, 'manual').isHidden())
 
-    // The name first, then the URL form for an app without the registries entry, which the panel names between them.
+    // The name first, then the mapping shadcn saves and the hand mapping, then the URL form, which needs no mapping.
     let command = panel(page, 'command')
     let shown = command.locator('[data-docs-source]')
     assert.deepEqual(await shown.locator('[data-slot="code-block-code"]').allTextContents(), [
       'npx shadcn@latest add @remixcn/button',
       'npx shadcn@latest add https://remixcn.com/r/button.json',
     ])
-    assert.ok(await command.getByText(registriesEntry, { exact: true }).isVisible())
+    let saved = command.getByText(registryMappingLine, { exact: true })
+    assert.ok(await saved.isVisible())
+    assert.equal(await command.getByText(registriesEntry, { exact: true }).count(), 0, 'no mapping to write by hand')
+    let explanation = command.locator('p').filter({ hasText: registryMappingLine })
+    assert.match(
+      (await explanation.textContent())!,
+      /registry directory\. Once the install succeeds, it saves the mapping in components\.json/,
+    )
+    let ordered = await command.evaluate((element) =>
+      [...element.querySelectorAll('[data-docs-source], p a[href$="#map-registry"]')].map((node) =>
+        node.matches('a') ? 'map' : node.textContent!.includes('https://') ? 'url' : 'name',
+      ),
+    )
+    assert.deepEqual(ordered, ['name', 'map', 'url'])
     for (let label of ['the shadcn install command', 'the shadcn install command with URLs']) {
       await command.getByRole('button', { name: `Copy ${label}`, exact: true }).click()
       await waitForText(command.getByRole('status'), `Copied ${label}`)
@@ -79,6 +93,17 @@ describe('the installation controls', () => {
     await page.getByRole('heading', { level: 2, name: 'Add components with the shadcn CLI' }).waitFor()
     await page.waitForFunction(() => {
       let top = document.getElementById('shadcn')!.getBoundingClientRect().top
+      return top >= 0 && top < window.innerHeight / 2
+    })
+
+    // The hand mapping link opens the troubleshooting entry that maps @remixcn beside existing entries.
+    await page.goBack()
+    await page.waitForURL((url) => url.pathname === button)
+    await panel(page, 'command').getByRole('link', { name: 'map it by hand', exact: true }).click()
+    await page.waitForURL((url) => url.pathname === installation && url.hash === '#map-registry')
+    await page.getByRole('heading', { level: 3, name: 'Map @remixcn by hand' }).waitFor()
+    await page.waitForFunction(() => {
+      let top = document.getElementById('map-registry')!.getBoundingClientRect().top
       return top >= 0 && top < window.innerHeight / 2
     })
     assert.deepEqual(problems, [])

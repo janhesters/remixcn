@@ -229,11 +229,12 @@ describe('the Markdown files', () => {
       assert.ok(button.startsWith('---\ntitle: "Button"\n'))
       assert.ok(button.includes(`url: "${canonicalUrl('docs/components/button/')}"`))
       assert.ok(button.includes('\n# Button\n'))
-      // The setup it needs comes first, then shadcn's command by name, the registries entry it needs, and the URL form.
+      // The setup it needs comes first, then shadcn's command by name, the mapping it saves, the hand mapping, and the URL form.
       let order = [
         `(${canonicalUrl('docs/installation/#shadcn')})`,
         '\n```bash\nnpx shadcn@latest add @remixcn/button\n```\n',
-        '`"registries": { "@remixcn": "https://remixcn.com/r/{name}.json" }`',
+        '`"@remixcn": "https://remixcn.com/r/{name}.json"`',
+        `(${canonicalUrl('docs/installation/#map-registry')})`,
         '\n```bash\nnpx shadcn@latest add https://remixcn.com/r/button.json\n```\n',
       ].map((text) => button.indexOf(text))
       assert.ok(
