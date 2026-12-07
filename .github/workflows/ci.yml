@@ -51,12 +51,13 @@ jobs:
         with:
           node-version: ${{ inputs.node || '24.3.0' }}
           package-manager-cache: false
-      # The image has no unzip, which setup-bun needs, so npm installs the Bun
-      # that package.json pins.
+      # mise installs the Bun that mise.toml pins. The image has no unzip, and
+      # mise 2026.12.3 extracts Bun's ZIP itself.
       - name: Install Bun
-        run: |
-          npm install --global --prefix "$HOME/.bun-cli" --no-audit --no-fund "$(node -p 'require("./package.json").packageManager')"
-          echo "$HOME/.bun-cli/bin" >> "$GITHUB_PATH"
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.12.3
+          cache: false
       - run: bun install --frozen-lockfile
       # The checks stop three minutes before the job's limit, so a check that
       # hangs still leaves the job time to scan and upload its diagnostics.
@@ -115,12 +116,13 @@ jobs:
         with:
           node-version: ${{ inputs.node || '24.3.0' }}
           package-manager-cache: false
-      # The image has no unzip, which setup-bun needs, so npm installs the Bun
-      # that package.json pins.
+      # mise installs the Bun that mise.toml pins. The image has no unzip, and
+      # mise 2026.12.3 extracts Bun's ZIP itself.
       - name: Install Bun
-        run: |
-          npm install --global --prefix "$HOME/.bun-cli" --no-audit --no-fund "$(node -p 'require("./package.json").packageManager')"
-          echo "$HOME/.bun-cli/bin" >> "$GITHUB_PATH"
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.12.3
+          cache: false
       - run: bun install --frozen-lockfile
       # CI retries each failed browser test once, as the Playwright config's
       # `retries` says, and the job's summary names a test that passed on its
