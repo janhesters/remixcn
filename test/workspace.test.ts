@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { projectDescription } from '../apps/docs/app/content/home.tsx'
 import { homepage as siteHomepage } from '../apps/docs/app/site.ts'
 import { checkCatalog, checkInventory, checkPackageMetadata, seoPhrase } from '../scripts/contracts.ts'
 import type { Catalog } from '../scripts/contracts.ts'
@@ -117,6 +118,17 @@ describe('metadata', () => {
     assert.match(readme, /^# RemixCN$/m)
     assert.ok(readme.includes(seoPhrase))
     assert.ok(readme.includes(siteHomepage))
+  })
+
+  it('describes the project in the README with the words of the home page and its link preview', () => {
+    let readme = read('README.md')
+
+    assert.ok(readme.includes(`**shadcn/ui components for Remix V3.**\n${projectDescription}\n`))
+    assert.ok(readme.includes(`over the line “${projectDescription}”`), 'the preview image names the line it shows')
+    assert.equal(
+      projectDescription,
+      'shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry and MCP server.',
+    )
   })
 
   it('keeps the CLI unpublished until Jan releases it', () => {

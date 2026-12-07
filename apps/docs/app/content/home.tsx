@@ -18,7 +18,7 @@ const summary =
 
 /** What search results and link previews say about the project, and the short description for the repository's About. */
 export const projectDescription =
-  "shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry for shadcn's CLI and MCP server."
+  'shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry and MCP server.'
 
 export const page: DocsPage = {
   path: '',
