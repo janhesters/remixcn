@@ -115,7 +115,8 @@ export const page: DocsPage = {
           </li>
           <li>
             <strong>Read its source.</strong> <Code>{mcpWalkthrough.source}</Code> prints Dialog's item with the source
-            of each file, and writes nothing. Your client may run it, or you can.
+            of each file, and leaves your project's files alone. When <Code>npx</Code> downloads shadcn's CLI to run it,
+            npm can save the package in its own cache, outside your project. Your client may run it, or you can.
           </li>
           <li>
             <strong>Get the command.</strong> <Code>{mcpWalkthrough.add.name}</Code> returns{' '}

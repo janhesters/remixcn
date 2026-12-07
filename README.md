@@ -29,7 +29,7 @@ npx shadcn@latest add @remixcn/button
 
 The command works after a one-time Remix setup: shadcn's settings and RemixCN's aliases in `components.json`, the `#remixcn/` imports in `package.json`, and one change to `tsconfig.json`. You don't map the registry yourself: shadcn's registry directory lists `@remixcn`, and the CLI saves the mapping in `components.json`. The [Installation guide](https://remixcn.com/docs/installation/) shows each step, how to link the theme, and [how to map `@remixcn` by hand](https://remixcn.com/docs/installation/#map-registry) when the CLI doesn't know it.
 
-To read a component's source before you add it, print its registry item, which holds each file's source. The command writes nothing and finds `@remixcn/dialog` through the same `registries` mapping in `components.json`:
+To read a component's source before you add it, print its registry item, which holds each file's source. The command finds `@remixcn/dialog` through the same `registries` mapping in `components.json` and leaves your project's files alone. When `npx` downloads shadcn's CLI to run it, npm can save the package in its own cache, outside your project:
 
 ```sh
 npx shadcn@latest view @remixcn/dialog
