@@ -75,6 +75,8 @@ jobs:
           cache: false
       # The commit's own package.json names its Bun, also in a commit from
       # before mise.toml, so a rollback builds with the Bun it was reviewed on.
+      # It adds that Bun to the path only once mise names a folder that holds
+      # it, so no later step runs another Bun the runner has (#765).
       - name: Install the commit's Bun
         run: |
           bun="$(node -p 'require("./package.json").packageManager')"
@@ -83,7 +85,15 @@ jobs:
             exit 1
           fi
           mise install "$bun"
-          echo "$(mise where "$bun")/bin" >> "$GITHUB_PATH"
+          if ! installed="$(mise where "$bun")"; then
+            echo "::error::mise installed $bun but can't say where, so the build stops before it runs another Bun."
+            exit 1
+          fi
+          if [ -z "$installed" ] || [ ! -f "$installed/bin/bun" ] || [ ! -x "$installed/bin/bun" ]; then
+            echo "::error::mise names \"$installed\" for $bun, which holds no executable bin/bun, so the build stops before it runs another Bun."
+            exit 1
+          fi
+          echo "$installed/bin" >> "$GITHUB_PATH"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.bun/install/cache

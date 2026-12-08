@@ -1,11 +1,12 @@
 // Runs the Pages workflow's own shell steps on a small site, as the runner
 // would (#39): the checksum step must list the same bytes as a release
 // build's site.SHA256SUMS, and the upload check must refuse an archive that
-// lost a file, as the upload action's default drops .nojekyll.
+// lost a file, as the upload action's default drops .nojekyll, and the Bun
+// step must stop before it adds a folder to the path that holds no Bun (#765).
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { delimiter, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import * as assert from 'remix/assert'
@@ -126,4 +127,110 @@ describe('the Pages workflow steps', () => {
     assert.match(result.stdout, /^-\.nojekyll$/m)
     assert.match(result.stdout, /doesn't hold exactly the files of the checked site/)
   })
+})
+
+describe("the Pages workflow's Bun step", () => {
+  let scratch = ''
+  let checkout = ''
+  let stubs = ''
+  let pathFile = ''
+  let calls = ''
+  let installed = ''
+  let earlierPath = '/opt/hostedtoolcache/node/24.3.0/x64/bin\n'
+
+  before(() => {
+    scratch = mkdtempSync(join(tmpdir(), 'remixcn-pages-bun-'))
+    checkout = join(scratch, 'checkout')
+    stubs = join(scratch, 'stubs')
+    pathFile = join(scratch, 'github-path')
+    calls = join(scratch, 'mise-calls')
+    installed = join(scratch, 'installs', 'bun', '1.4.5')
+    mkdirSync(checkout)
+    mkdirSync(stubs)
+    mkdirSync(join(installed, 'bin'), { recursive: true })
+    writeFileSync(join(checkout, 'package.json'), JSON.stringify({ packageManager: 'bun@1.4.5' }))
+    // A mise whose install succeeds without a download, and whose lookup answers as the test says.
+    writeFileSync(
+      join(stubs, 'mise'),
+      [
+        '#!/bin/sh',
+        'echo "$*" >> "$MISE_CALLS"',
+        'case "$1" in',
+        '  install) exit 0 ;;',
+        '  where) printf "%s" "$MISE_WHERE_OUTPUT"; [ -n "$MISE_WHERE_OUTPUT" ] && echo; exit "$MISE_WHERE_STATUS" ;;',
+        'esac',
+        'exit 2',
+        '',
+      ].join('\n'),
+    )
+    chmodSync(join(stubs, 'mise'), 0o755)
+  })
+
+  after(() => {
+    rmSync(scratch, { recursive: true, force: true })
+  })
+
+  function install(where: { status: number; output: string }) {
+    writeFileSync(pathFile, earlierPath)
+    writeFileSync(calls, '')
+    return runStep("Install the commit's Bun", checkout, {
+      PATH: `${stubs}${delimiter}${process.env.PATH ?? ''}`,
+      GITHUB_PATH: pathFile,
+      MISE_CALLS: calls,
+      MISE_WHERE_STATUS: String(where.status),
+      MISE_WHERE_OUTPUT: where.output,
+    })
+  }
+
+  function setBun(mode: number | undefined) {
+    let bun = join(installed, 'bin', 'bun')
+    rmSync(bun, { force: true })
+    if (mode === undefined) return
+    writeFileSync(bun, '#!/bin/sh\necho 1.4.5\n')
+    chmodSync(bun, mode)
+  }
+
+  it("adds the bin folder of the package.json's Bun to the path once mise names it", () => {
+    setBun(0o755)
+    let result = install({ status: 0, output: installed })
+
+    assert.equal(result.status, 0, result.stdout + result.stderr)
+    assert.equal(readFileSync(calls, 'utf8'), 'install bun@1.4.5\nwhere bun@1.4.5\n')
+    assert.equal(readFileSync(pathFile, 'utf8'), `${earlierPath}${installed}/bin\n`)
+  })
+
+  it('stops and leaves the path as it was when mise install succeeds but its lookup fails', () => {
+    setBun(0o755)
+    let result = install({ status: 1, output: '' })
+
+    assert.equal(result.status, 1, result.stdout + result.stderr)
+    assert.match(result.stdout, /::error::mise installed bun@1\.4\.5 but can't say where/)
+    assert.equal(readFileSync(pathFile, 'utf8'), earlierPath)
+  })
+
+  it('stops and leaves the path as it was when the lookup names no folder', () => {
+    setBun(0o755)
+    let result = install({ status: 0, output: '' })
+
+    assert.equal(result.status, 1, result.stdout + result.stderr)
+    assert.match(result.stdout, /::error::mise names "" for bun@1\.4\.5, which holds no executable bin\/bun/)
+    assert.equal(readFileSync(pathFile, 'utf8'), earlierPath)
+  })
+
+  for (let [missing, mode] of [
+    ['no bin/bun', undefined],
+    ['a bin/bun it may not run', 0o644],
+  ] as const) {
+    it(`stops and leaves the path as it was when the folder holds ${missing}`, () => {
+      setBun(mode)
+      let result = install({ status: 0, output: installed })
+
+      assert.equal(result.status, 1, result.stdout + result.stderr)
+      assert.ok(
+        result.stdout.includes(`::error::mise names "${installed}" for bun@1.4.5, which holds no executable bin/bun`),
+        result.stdout,
+      )
+      assert.equal(readFileSync(pathFile, 'utf8'), earlierPath)
+    })
+  }
 })
