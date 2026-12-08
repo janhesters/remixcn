@@ -2,7 +2,7 @@
 
 A button that shows the chosen value and opens a list of items to choose from. The form value lives in a native `<select>`, which is also the control until the script runs and on a page without JavaScript.
 
-- Source: `registry/ui/select.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `aria.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts` and `anchor-position.ts`.
+- Source: `registry/ui/select.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `aria.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts` and `portal.tsx`.
 - Examples: `registry/examples/select-example.tsx`. Run them with `bun run select-examples`.
 - Upstream: shadcn/ui [`select.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/select.tsx), its [examples](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/select-example.tsx) and [docs](https://ui.shadcn.com/docs/components/base/select), and [Base UI Select](https://base-ui.com/react/components/select.md).
 
@@ -150,6 +150,7 @@ A line between groups, hidden from assistive technology. The scroll buttons show
 - **Items in your components.** Items register while they render, so a component of yours that renders them works, also on the server. SelectValue renders before the items, so on the server it shows the label from `items`, else the item's content when it sits in the select's own JSX, else the raw value; the trigger is hidden then, and shows the item's content once the select runs. When a component of yours changes its items on its own, such as items it loads after the page shows, the select renders the trigger and the native select again.
 - **Several selects.** Each select has its own ids, layer and value. A modal select keeps the rest of the page inert while open, so a press on another select first closes the open one.
 - **In a dialog.** The list opens above the dialog in the top layer, and Escape closes only the list.
+- **Where it renders.** Once its client entry runs, the list renders through Remix's `Portal` into the body, or into the dialog, popover or form around the trigger, or an element marked with `data-portal-container`. So it stays usable in a modal dialog, and its items still read the context of the parts around the select. The trigger and the native select stay where you render them, with their labels and their form, so the form still gets one value and resets it. The list keeps the `dir`, `lang` and `data-theme` it had beside the trigger. A listener or theme token on a wrapper around the select reaches the list only once you mark that wrapper with `data-portal-container`, or set the token on the root or on the list with `mix`. Server HTML keeps the list in place, closed. Without `Portal`, as in an app locked to a `remix/component` from before Remix 3.4.0, it renders in place.
 - **Overrides.** A `css()` you pass with `mix` renders after the part's own rule, so it wins.
 
 ## Source and behavior map
@@ -165,7 +166,7 @@ A line between groups, hidden from assistive technology. The scroll buttons show
 | Root `actionsRef`, `onOpenChangeComplete`, `inputRef`, `id` | Not ported | No exit animation to wait for; find the native select by `[data-slot="select-native-select"]` |
 | `SelectTrigger` on `Select.Trigger` and `Select.Icon` | `SelectTrigger` with a chevron | `size: 'sm' \| 'default'` as in shadcn; `render` and `nativeButton` aren't ported |
 | `SelectValue` on `Select.Value` | Same | `placeholder` and function children as in Base UI |
-| `SelectContent` on `Portal`, `Positioner`, `Popup` and `List` | `SelectContent`, a native popover with a listbox | The top layer replaces the portal |
+| `SelectContent` on `Portal`, `Positioner`, `Popup` and `List` | `SelectContent`, a native popover with a listbox, rendered through `portal.tsx` | Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around its trigger, or an element marked with `data-portal-container`, which stand in for `container`. Server HTML stays in place. Without `Portal`, it renders in place |
 | Positioner `alignItemWithTrigger` | Same, `true` by default as in shadcn | Falls back as Base UI does: touch, 20px from an edge, too short |
 | Positioner `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding`, `collisionAvoidance` | Same, with shadcn's defaults | Offsets are numbers |
 | Positioner `anchor`, `collisionBoundary`, `sticky`, `positionMethod`, `disableAnchorTracking`, `arrowPadding` | Not ported | Always beside, or over, the trigger |
