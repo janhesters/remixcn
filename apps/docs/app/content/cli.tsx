@@ -54,9 +54,9 @@ const addOptions: Array<[option: string, does: string]> = [
   ['-c, --cwd <cwd>', "The app's root. Defaults to the current directory."],
   ['-p, --path <path>', 'Puts the item somewhere else than its alias names.'],
   ['-s, --silent', 'Prints nothing.'],
-  ['--dry-run', 'Lists what it would create, overwrite or skip, and writes nothing.'],
-  ['--diff [path]', "Shows how your files differ from the registry's, and writes nothing."],
-  ['--view [path]', "Shows the registry's file contents, and writes nothing."],
+  ['--dry-run', "Previews what it would create, overwrite or skip, and leaves your project's files alone."],
+  ['--diff [path]', "Shows how your files differ from the registry's, and leaves your project's files alone."],
+  ['--view [path]', "Shows the registry's file contents, and leaves your project's files alone."],
 ]
 
 /** The options of `shadcn search`, which `list` shares. */
@@ -150,8 +150,8 @@ export const page: DocsPage = {
         <Rule />
         <H3 id="command-add">add</H3>
         <P>
-          Use <Code>add</Code> to copy items into your app, with every item they depend on, such as the theme and the
-          shared helpers.
+          Use <Code>add</Code> to write items' files into your project, with every item they depend on, such as the
+          theme and the shared helpers. Add <Code>--dry-run</Code> to preview them first.
         </P>
         <Snippet title="Terminal" code={guideCommands.add} label="the add command" />
         <P>Add several items at once, each with its namespace:</P>
@@ -186,8 +186,9 @@ export const page: DocsPage = {
         <Rule />
         <H3 id="command-view">view</H3>
         <P>
-          Use <Code>view</Code> to read items as the registry serves them, with each file's content, before you add
-          them. It writes nothing.
+          Use <Code>view</Code> to print items as the registry serves them, with each file's content, before you add
+          them. It leaves your project's files alone. When <Code>npx</Code> downloads shadcn's CLI to run it, npm can
+          save the package in its own cache, outside your project.
         </P>
         <Snippet title="Terminal" code={guideCommands.view} label="the view command" />
       </Section>
@@ -225,7 +226,7 @@ export const page: DocsPage = {
             <Code>--overwrite</Code> replaces the files that differ without asking.
           </li>
         </List>
-        <P>See what adding Button would write, and write nothing:</P>
+        <P>Preview what adding Button would write, and leave your project's files alone:</P>
         <Snippet title="Terminal" code={guideCommands.dryRun} label="the preview command" />
         <P>Compare your files with the registry's:</P>
         <Snippet title="Terminal" code={guideCommands.diff} label="the diff command" />

@@ -123,8 +123,9 @@ export const page: DocsPage = {
             <Code>{mcpWalkthrough.command}</Code>.
           </li>
           <li>
-            <strong>Run it in the app.</strong> shadcn's CLI copies Dialog with the theme, the license texts and every
-            file it imports. Nothing is written before this step.
+            <strong>Run it in the app.</strong> This <Code>add</Code> writes your project's files: shadcn's CLI copies
+            Dialog with the theme, the license texts and every file it imports. Finding Dialog, reading its source and
+            getting the command leave your project's files alone.
           </li>
           <li>
             <strong>Render it.</strong> Import Dialog in your own code, as the{' '}
