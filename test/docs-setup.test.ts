@@ -26,6 +26,17 @@ const fixtures = 'test/fixtures/docs-setup'
 const build = fileURLToPath(new URL('fixtures/docs-setup/build.ts', import.meta.url))
 /** How long one run of the fixture may take before it's stopped, under each test's own limit. */
 const runLimit = 60_000
+/**
+ * The docs setup's limit in the cases that start the fixture's build: room for
+ * Node to start the build and install its SIGTERM handler on a busy runner,
+ * under the fixture's own 30-second end and each test's limit.
+ */
+const buildLimit = 10_000
+/** The docs setup's limit in the case that only waits for another file's build. */
+const waitLimit = 1_500
+
+/** The error the docs setup gives at `limit`. */
+const pastLimit = (limit: number) => `The docs setup ran past its limit of ${limit / 1000}s`
 
 interface Teardown {
   run: string
@@ -35,8 +46,12 @@ interface Teardown {
   failed: boolean
 }
 
-/** Runs the fixture's docs setup with a 1.5-second limit, with the environment `env` adds for its scratch folder. */
-async function runDocsSetup(t: TestContext, env: (scratch: string) => Record<string, string> = () => ({})) {
+/** Runs the fixture's docs setup with `limit`, with the environment `env` adds for its scratch folder. */
+async function runDocsSetup(
+  t: TestContext,
+  limit: number,
+  env: (scratch: string) => Record<string, string> = () => ({}),
+) {
   let scratch = mkdtempSync(join(tmpdir(), 'remixcn-docs-setup-'))
   t.after(() => rmSync(scratch, { recursive: true, force: true }))
   let [records, temporary] = ['records', 'tmp'].map((name) => join(scratch, name))
@@ -52,7 +67,7 @@ async function runDocsSetup(t: TestContext, env: (scratch: string) => Record<str
       detached: true,
       env: {
         ...outside,
-        REMIXCN_DOCS_SETUP_MS: '1500',
+        REMIXCN_DOCS_SETUP_MS: String(limit),
         REMIXCN_DOCS_SETUP_RECORDS: records,
         TMPDIR: temporary,
         ...env(scratch),
@@ -89,12 +104,12 @@ describe('the docs setup', () => {
     'stops the build it started at its limit and waits for it to exit before teardown',
     { timeout: 90_000 },
     async (t) => {
-      let result = await runDocsSetup(t)
+      let result = await runDocsSetup(t, buildLimit)
 
       assert.ok(result.teardown.started, result.output)
       assert.ok(result.teardown.exited, `teardown came before the build exited:\n${result.output}`)
       assert.equal(result.status, 1, result.output)
-      assert.match(result.output, /The docs setup ran past its limit of 1\.5s/)
+      assert.ok(result.output.includes(pastLimit(buildLimit)), result.output)
       assert.ok(result.teardown.failed, "the run's shared build wasn't recorded as failed")
       assert.equal(result.stopped, 'SIGTERM')
       assert.deepEqual(result.left, [], "the run's folder is still there")
@@ -105,14 +120,14 @@ describe('the docs setup', () => {
     "stops only its own wait at its limit while another file builds, and leaves that file's claim",
     { timeout: 90_000 },
     async (t) => {
-      let result = await runDocsSetup(t, (scratch) => {
+      let result = await runDocsSetup(t, waitLimit, (scratch) => {
         let run = join(scratch, 'run')
         mkdirSync(join(run, 'site-building'), { recursive: true })
         return { REMIXCN_TEST_RUN: run }
       })
 
       assert.equal(result.status, 1, result.output)
-      assert.match(result.output, /The docs setup ran past its limit of 1\.5s/)
+      assert.ok(result.output.includes(pastLimit(waitLimit)), result.output)
       assert.ok(!result.teardown.started, "the setup built a site while another file's build ran")
       assert.ok(result.teardown.claimed)
       assert.ok(!result.teardown.failed, "the setup marked another file's build as failed")
@@ -132,8 +147,8 @@ describe('the docs setup', () => {
     process.env[siteRunVariable] = run
 
     await assert.rejects(
-      docsSiteBuild((folder, signal) => runNode([build, folder, records], { cwd: scratch, signal }), 1500),
-      /The docs setup ran past its limit of 1\.5s/,
+      docsSiteBuild((folder, signal) => runNode([build, folder, records], { cwd: scratch, signal }), buildLimit),
+      { message: pastLimit(buildLimit) },
     )
 
     assert.ok(existsSync(join(records, 'started')))
