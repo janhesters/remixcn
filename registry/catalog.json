@@ -693,6 +693,7 @@
         "layer",
         "focus-scope",
         "modal",
+        "portal",
         "button"
       ],
       "upstreamImports": [

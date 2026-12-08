@@ -308,7 +308,12 @@ describe('Drawer examples', () => {
     ])
 
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-    let live = example(page, 'Snap points').locator('[data-slot="drawer-snap-point-button"]')
+    // Once it runs, the drawer renders through a portal into the body (#825), so its trigger names it.
+    let id = await example(page, 'Snap points')
+      .locator('[data-slot="drawer-trigger"]')
+      .first()
+      .getAttribute('aria-controls')
+    let live = page.locator(`[id="${id}"] [data-slot="drawer-snap-point-button"]`)
     assert.deepEqual(await live.evaluateAll((all) => all.map((button) => (button as HTMLButtonElement).disabled)), [
       false,
       false,
@@ -376,11 +381,31 @@ describe('Drawer examples', () => {
     assert.equal(await openDrawer(page).getAttribute('data-slot'), 'dialog-content')
     await page.keyboard.press('Escape')
     await closed(page)
+    await page.evaluate(() => {
+      let added: Element[] = []
+      Reflect.set(window, 'addedDrawers', added)
+      new MutationObserver((records) => {
+        for (let record of records) {
+          for (let node of record.addedNodes) {
+            if (!(node instanceof Element)) continue
+            let selector = 'dialog[data-slot="drawer-popup"]'
+            added.push(...(node.matches(selector) ? [node] : node.querySelectorAll(selector)))
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true })
+    })
 
     await page.setViewportSize({ width: 390, height: 720 })
     await page.waitForFunction(() => !matchMedia('(min-width: 48rem)').matches)
     await openFrom(page, 'Responsive', 'Edit Profile')
     assert.equal(await openDrawer(page).getAttribute('data-slot'), 'drawer-popup')
+    // The drawer mounts once, where it renders, beside the server's native drawer that no script takes over.
+    let mounted = await page.evaluate(() => {
+      let added = Reflect.get(window, 'addedDrawers') as Element[]
+      let native = document.querySelectorAll('[data-example="Server only"] dialog[data-server-rendered]').length
+      return [added.length, added[0] === document.querySelector('dialog[open]'), added[0]?.isConnected, native]
+    })
+    assert.deepEqual(mounted, [1, true, true, 1], JSON.stringify(mounted))
   })
 
   it('stack nested drawers behind the frontmost, and close only the frontmost on Escape', async (t) => {
@@ -401,6 +426,15 @@ describe('Drawer examples', () => {
     assert.deepEqual(
       stack.map((drawer) => drawer.nested),
       ['2', '1', ''],
+    )
+    // Each renders through the portal: the first at the end of the body, each nested one inside the drawer it opened from (#825).
+    assert.deepEqual(
+      await page.evaluate(() =>
+        [...document.querySelectorAll('dialog[open]')].map((dialog) =>
+          dialog.parentElement === document.body ? 'body' : dialog.parentElement!.getAttribute('data-slot'),
+        ),
+      ),
+      ['body', 'drawer-popup', 'drawer-popup'],
     )
     assert.ok(stack[0].scale < stack[1].scale && stack[1].scale < stack[2].scale, JSON.stringify(stack))
     assert.ok(

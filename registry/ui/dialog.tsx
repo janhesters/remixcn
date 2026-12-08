@@ -10,16 +10,18 @@ import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
 import { XIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer, getOpenLayers } from '#remixcn/lib/layer.ts'
 import { modal as modalBehavior } from '#remixcn/lib/modal.ts'
+import { isUntouched, PopupPortal, portalTarget, RemixPortal } from '#remixcn/lib/portal.tsx'
+import type { PortalTarget } from '#remixcn/lib/portal.tsx'
 import { mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { buttonVariants } from '#remixcn/ui/button.tsx'
 
 // The dialog is a native <dialog>. showModal() puts it in the browser's top
-// layer, above every stacking context, so it needs no portal. It makes the
-// rest of the page inert and keeps Tab inside, and its ::backdrop is the
-// overlay. The shared helpers add what the element lacks: one Escape and
-// outside press for the topmost layer (layer.ts), initial and return focus
-// with a fallback (focus-scope.ts), and the scroll lock (modal.ts).
+// layer, above every stacking context. It makes the rest of the page inert
+// and keeps Tab inside, and its ::backdrop is the overlay. The shared helpers
+// add what the element lacks: one Escape and outside press for the topmost
+// layer (layer.ts), initial and return focus with a fallback
+// (focus-scope.ts), and the scroll lock (modal.ts).
 //
 // The server renders a closed <dialog>, which takes no space, no tab stop
 // and no place in the accessibility tree. Its trigger and close buttons
@@ -27,6 +29,13 @@ import { buttonVariants } from '#remixcn/ui/button.tsx'
 // support them the dialog opens and closes before any script runs. Once the
 // dialog runs in the browser, inside your client entry, its open state comes
 // from the Dialog root, and the native commands step aside.
+//
+// Once it runs, in Remix 3.4.0 and later, the dialog moves into a portal at
+// the end of the page, as Base UI's does, or of the dialog, popover or form
+// around it: see portal.tsx. So a form around it still owns its fields, and
+// a dialog opened from another one stays inside it. A dialog the browser
+// opened, focused or took input in before it ran stays where it is, with
+// what it holds, and one it opened stays open.
 
 /** Why the dialog opens or closes, as Base UI names it, plus the native close paths. */
 export type DialogChangeReason =
@@ -259,8 +268,32 @@ export function DialogClose(handle: Handle<DialogCloseProps>) {
   }
 }
 
+// Marks the dialog the server rendered until the browser takes it over.
+const serverMark = 'data-server-rendered'
+
+// Whether a node sits inside a client entry, whose server HTML Remix wraps in <!-- rmx:h:<id> --> and <!-- /rmx:h -->
+// comments, so hydration can still take it over. A dialog the page renders outside every entry never runs a script.
+function inClientEntry(node: Node) {
+  for (let current: Node | null = node; current; current = current.parentNode) {
+    let closed = 0
+    for (let sibling = current.previousSibling; sibling; sibling = sibling.previousSibling) {
+      if (sibling.nodeType !== 8) continue
+      let data = (sibling as Comment).data.trim()
+      if (data === '/rmx:h') closed++
+      else if (data.startsWith('rmx:h:') && closed-- === 0) return true
+    }
+  }
+  return false
+}
+
+// Whether a dialog the server rendered inside a client entry still waits for the browser to take it over.
+function awaitsHydration(document: Document) {
+  return [...document.querySelectorAll(`dialog[${serverMark}]`)].some(inClientEntry)
+}
+
 interface NativeDialogOptions {
-  open: boolean
+  /** Whether the dialog is open, or `null` to leave the native dialog as it is. */
+  open: boolean | null
   modal: boolean
   /** Called when the dialog closed without the root asking, such as a form with method="dialog". */
   onNativeClose: (event: Event) => void
@@ -299,7 +332,7 @@ const nativeDialog: MixinFactory<HTMLDialogElement, [options: NativeDialogOption
     }
 
     function sync() {
-      if (!host?.isConnected) return
+      if (!host?.isConnected || options.open === null) return
       let { open, modal } = options
 
       if (open) {
@@ -391,6 +424,27 @@ export interface DialogPopupProps extends Omit<Props<'dialog'>, 'open' | 'id' | 
 export function DialogPopup(handle: Handle<DialogPopupProps>) {
   let dialog = getDialogContext(handle, 'DialogPopup')
   let element: HTMLDialogElement | null = null
+  // Whether the browser renders it first, rather than taking over the dialog the server rendered.
+  let renderedFirst: boolean | undefined
+  // Where a dialog the browser renders first is declared, until it knows where it goes.
+  let anchor: HTMLElement | null = null
+  // Where the dialog renders once it runs: a portal, or `null` to stay in place. Until it decides, it's undefined.
+  let target: PortalTarget | null | undefined
+  // The element that had focus in a dialog the browser opened before it ran: it keeps focus once the dialog runs.
+  let keptFocus: HTMLElement | null = null
+
+  // Decides once, on the dialog the server rendered, or on the anchor of one the browser renders first.
+  function place() {
+    if (handle.signal.aborted || target !== undefined) return
+    element?.removeAttribute(serverMark)
+    // One the browser opened natively before the script ran stays open, unless its owner closes it.
+    if (element?.open && !dialog.open) dialog.setOpen(true, { reason: 'none' })
+    let active = element?.ownerDocument.activeElement
+    keptFocus = element?.open && active instanceof HTMLElement && element.contains(active) ? active : null
+    // Moving mounts it anew, so a dialog in use keeps its place.
+    target = isUntouched(element) ? portalTarget(element ?? anchor) : null
+    void handle.update()
+  }
 
   // The trigger that opened the dialog, else the first one that names it, such as for a dialog that starts open.
   function defaultFinalFocus() {
@@ -399,6 +453,12 @@ export function DialogPopup(handle: Handle<DialogPopupProps>) {
       element?.ownerDocument.querySelector<HTMLElement>(`[aria-controls="${CSS.escape(dialog.ids.popup)}"]`) ??
       null
     )
+  }
+
+  function takeKeptFocus() {
+    let kept = keptFocus
+    keptFocus = null
+    return kept
   }
 
   function defaultInitialFocus() {
@@ -411,60 +471,77 @@ export function DialogPopup(handle: Handle<DialogPopupProps>) {
   return () => {
     dialog = getDialogContext(handle, 'DialogPopup')
     let { initialFocus, finalFocus, mix, children, ...props } = handle.props
-    let { open, modal, ids } = dialog
+    let { modal, ids } = dialog
     let named = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined
+    let running = target !== undefined
+    if (!running && typeof document !== 'undefined') {
+      handle.queueTask(place)
+      // Hydration finds the dialog where the server put it, so it stays there until it decides. Without one waiting
+      // to hydrate, the browser renders it first: only its anchor, so it mounts once, where it goes.
+      renderedFirst ??= RemixPortal !== undefined && !awaitsHydration(document)
+      if (renderedFirst) return <span hidden data-slot="portal-anchor" mix={ref((node) => (anchor = node))} />
+    }
+    // Until it decides where it goes, its behavior waits, and the native dialog stays as the browser has it.
+    let open = running && dialog.open
 
     return (
-      <dialog
-        data-slot="dialog-popup"
-        id={ids.popup}
-        role={dialog.role === 'alertdialog' ? 'alertdialog' : undefined}
-        aria-labelledby={named ? undefined : ids.title}
-        aria-describedby={ids.description}
-        data-open={open ? '' : undefined}
-        data-closed={open ? undefined : ''}
-        data-nested={dialog.nested ? '' : undefined}
-        {...serverOpen(open)}
-        {...props}
-        mix={[
-          nativeDialog({
-            open,
-            modal,
-            onNativeClose: (event) => {
-              dialog.setOpen(false, { reason: 'none', event })
-              // A controlled owner may keep it open: render again, so the native dialog follows.
-              void handle.update()
-            },
-            onSettled: (settledOpen) => dialog.complete(settledOpen),
-          }),
-          ref((node) => (element = node)),
-          mix,
-          on('focusout', (event) => {
-            let target = event.relatedTarget
-            let host = event.currentTarget
-            if (dialog.modal || !dialog.open || !dialog.pointerDismissal || !(target instanceof Element)) return
-            if (switching.has(host)) return
-            if (host.contains(target) || dialog.trigger?.contains(target) || isInChildLayer(host, target)) return
-            dialog.setOpen(false, { reason: 'focus-out', event })
-          }),
-          dismissableLayer({
-            open,
-            modal,
-            trigger: () => dialog.trigger,
-            dismissOnOutsidePress: dialog.pointerDismissal,
-            onDismiss: ({ reason, event }) => dialog.setOpen(false, { reason, event }),
-          }),
-          focusScope({
-            open,
-            trapFocus: modal,
-            initialFocus: initialFocus ?? defaultInitialFocus,
-            returnFocus: finalFocus ?? defaultFinalFocus,
-          }),
-          modalBehavior({ open: open && modal }),
-        ]}
-      >
-        {children}
-      </dialog>
+      <PopupPortal target={target ?? null} surface={() => element} tabOrder={open && !modal}>
+        <dialog
+          data-slot="dialog-popup"
+          id={ids.popup}
+          role={dialog.role === 'alertdialog' ? 'alertdialog' : undefined}
+          aria-labelledby={named ? undefined : ids.title}
+          aria-describedby={ids.description}
+          data-open={dialog.open ? '' : undefined}
+          data-closed={dialog.open ? undefined : ''}
+          data-nested={dialog.nested ? '' : undefined}
+          {...serverOpen(dialog.open)}
+          {...(typeof document === 'undefined' ? { [serverMark]: '' } : undefined)}
+          {...target?.inherited}
+          {...props}
+          mix={[
+            nativeDialog({
+              open: running ? open : null,
+              modal,
+              onNativeClose: (event) => {
+                dialog.setOpen(false, { reason: 'none', event })
+                // A controlled owner may keep it open: render again, so the native dialog follows.
+                void handle.update()
+              },
+              onSettled: (settledOpen) => {
+                if (!settledOpen) keptFocus = null
+                dialog.complete(settledOpen)
+              },
+            }),
+            ref((node) => (element = node)),
+            mix,
+            on('focusout', (event) => {
+              let target = event.relatedTarget
+              let host = event.currentTarget
+              if (dialog.modal || !dialog.open || !dialog.pointerDismissal || !(target instanceof Element)) return
+              if (switching.has(host)) return
+              if (host.contains(target) || dialog.trigger?.contains(target) || isInChildLayer(host, target)) return
+              dialog.setOpen(false, { reason: 'focus-out', event })
+            }),
+            dismissableLayer({
+              open,
+              modal,
+              trigger: () => dialog.trigger,
+              dismissOnOutsidePress: dialog.pointerDismissal,
+              onDismiss: ({ reason, event }) => dialog.setOpen(false, { reason, event }),
+            }),
+            focusScope({
+              open,
+              trapFocus: modal,
+              initialFocus: keptFocus ? takeKeptFocus : (initialFocus ?? defaultInitialFocus),
+              returnFocus: finalFocus ?? defaultFinalFocus,
+            }),
+            modalBehavior({ open: open && modal }),
+          ]}
+        >
+          {children}
+        </dialog>
+      </PopupPortal>
     )
   }
 }

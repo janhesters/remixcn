@@ -520,9 +520,9 @@ export function DrawerClose(handle: Handle<DialogCloseProps>) {
 }
 
 /**
- * shadcn's portal. A modal drawer is a native dialog in the browser's top
- * layer, above every stacking context wherever it sits, so this renders its
- * children where they are. It keeps shadcn compositions working.
+ * shadcn's portal. DrawerContent renders through Remix's Portal itself once
+ * it runs, as Dialog's does, so this renders its children where they are. It
+ * keeps shadcn compositions working.
  */
 export function DrawerPortal(handle: Handle<{ children?: RemixNode }>) {
   return () => handle.props.children

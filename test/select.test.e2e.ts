@@ -390,21 +390,32 @@ describe('Select examples', () => {
     await dialog.waitFor()
     let inside = dialog.locator('[data-slot="select-trigger"]')
     await inside.click()
-    await waitOpen(page, 'In a dialog')
-    assert.ok(await content(page, 'In a dialog').evaluate((element) => element.getBoundingClientRect().height > 0))
+    // Once it runs, the dialog renders through a portal into the body (#825), so its trigger names the list it opens.
+    let listId = await inside.getAttribute('aria-controls')
+    assert.ok(listId, 'the select in the dialog names no list')
+    let list = page.locator(`[data-slot="select-content"]:has(> [id="${listId}"])`)
+    let listOpen = (open: boolean) =>
+      page.waitForFunction(
+        ([id, open]) =>
+          document.getElementById(id)?.closest('[data-slot="select-content"]')?.matches(':popover-open') === open,
+        [listId, open] as const,
+        { timeout: 5000 },
+      )
+    await listOpen(true)
+    assert.ok(await list.evaluate((element) => element.getBoundingClientRect().height > 0))
     assert.equal(
-      await content(page, 'In a dialog').evaluate((element) => element.parentElement?.matches('dialog:modal')),
+      await list.evaluate((element) => element.parentElement?.matches('dialog:modal')),
       true,
       'the list renders inside the modal dialog',
     )
-    await content(page, 'In a dialog').getByRole('option', { name: 'Banana' }).click()
-    await waitOpen(page, 'In a dialog', false)
-    assert.equal(await value(page, 'In a dialog'), 'Banana')
+    await list.getByRole('option', { name: 'Banana' }).click()
+    await listOpen(false)
+    assert.equal(await inside.locator('[data-slot="select-value"]').innerText(), 'Banana')
     assert.equal(await inside.evaluate((element) => element === document.activeElement), true)
     await page.keyboard.press('ArrowDown')
-    await waitOpen(page, 'In a dialog')
+    await listOpen(true)
     await page.keyboard.press('Escape')
-    await waitOpen(page, 'In a dialog', false)
+    await listOpen(false)
     assert.equal(await dialog.isVisible(), true)
     await page.keyboard.press('Escape')
     await dialog.waitFor({ state: 'hidden' })

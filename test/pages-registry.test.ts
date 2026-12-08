@@ -118,6 +118,21 @@ describe('the Pages artifact', () => {
     return `${origin}${url.slice(homepage.length)}`
   }
 
+  /**
+   * Node options that send a child's requests to the public origin to the local preview, as if the artifact were
+   * live, since the payloads name each dependency by its public URL.
+   */
+  function servedLocally() {
+    let code = `let send = globalThis.fetch
+globalThis.fetch = (input, init) => {
+  let url = input instanceof Request ? input.url : String(input)
+  if (!url.startsWith(${JSON.stringify(homepage)})) return send(input, init)
+  let moved = ${JSON.stringify(origin)} + url.slice(${homepage.length})
+  return send(input instanceof Request ? new Request(moved, input) : moved, init)
+}`
+    return ['--import', `data:text/javascript,${encodeURIComponent(code)}`]
+  }
+
   async function fetchJson(url: string, signal?: AbortSignal) {
     let response = await fetch(url, { signal })
     assert.equal(response.status, 200, url)
@@ -545,12 +560,15 @@ describe('the Pages artifact', () => {
         mcp.close()
       }
       assert.ok(shadcnCommand.includes(mcpWalkthrough.command), shadcnCommand)
-      let source = await runCli([shadcn, ...mcpWalkthrough.source.replace(/^npx shadcn@latest /, '').split(' ')], other)
+      let source = await runCli(
+        [...servedLocally(), shadcn, ...mcpWalkthrough.source.replace(/^npx shadcn@latest /, '').split(' ')],
+        other,
+      )
       assert.equal(source.status, 0, source.stdout + source.stderr)
       assert.match(source.stdout, /export function Dialog\(/)
       assert.equal(existsSync(join(other, defaultDirectories.ui)), false, 'reading the source installed files')
       let args = mcpWalkthrough.command.replace(/^npx shadcn@latest /, '').split(' ')
-      let installed = await runCli([shadcn, ...args, '--yes'], other)
+      let installed = await runCli([...servedLocally(), shadcn, ...args, '--yes'], other)
       assert.equal(installed.status, 0, installed.stdout + installed.stderr)
       writeFileSync(join(other, 'app/render.tsx'), dialogRender('#remixcn/ui/dialog.tsx'))
       let checked = typecheckApp(other)

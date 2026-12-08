@@ -109,7 +109,7 @@ const shots: Shot[] = [
       let dialog = page.getByRole('dialog', { name: 'Select example' })
       await dialog.waitFor()
       await dialog.locator('[data-slot="select-trigger"]').click()
-      await waitOpen(page, 'In a dialog')
+      await dialog.locator('[data-slot="select-content"][data-open]').waitFor()
     },
   },
   {
