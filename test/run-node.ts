@@ -5,20 +5,27 @@
 // (#328).
 import { spawn } from 'node:child_process'
 
-/** Runs `node <args>` in `cwd`. It fails with the child's output, and `signal` stops the child. */
+/**
+ * Runs `node <args>` in `cwd` and resolves with what the child wrote to stdout.
+ * It fails with the child's output, and `signal` stops the child.
+ */
 export function runNode(args: string[], { cwd, signal }: { cwd: string; signal?: AbortSignal }) {
-  return new Promise<void>((resolve, reject) => {
+  return new Promise<{ stdout: string }>((resolve, reject) => {
     let child = spawn(process.execPath, args, { cwd, signal, stdio: ['ignore', 'pipe', 'pipe'] })
     let output = ''
+    let stdout = ''
     let failure: Error | undefined
-    child.stdout.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
+    child.stdout.setEncoding('utf8').on('data', (chunk: string) => {
+      output += chunk
+      stdout += chunk
+    })
     child.stderr.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
     child.on('error', (error) => {
       failure ??= error
       if (child.pid === undefined) reject(new Error(`node ${args.join(' ')} didn't start: ${error.message}`))
     })
     child.on('close', (code, killedBy) => {
-      if (code === 0 && !failure) return resolve()
+      if (code === 0 && !failure) return resolve({ stdout })
       let reason = failure ? failure.message : `exited with ${code ?? killedBy}`
       reject(new Error(`node ${args.join(' ')} failed: ${reason}\n${output}`))
     })

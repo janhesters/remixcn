@@ -33,6 +33,14 @@ describe('runNode', () => {
     await assert.rejects(runNode([script, '3'], { cwd: folder }), /fine/)
   })
 
+  it('resolves with what the script wrote to stdout, without its stderr', async (t) => {
+    let folder = scratch(t)
+    let script = join(folder, 'streams.mjs')
+    writeFileSync(script, "process.stdout.write('out\\n'); process.stderr.write('err\\n')\n")
+
+    assert.deepEqual(await runNode([script], { cwd: folder }), { stdout: 'out\n' })
+  })
+
   it('settles only once a stopped child has exited, however long it takes to shut down', async (t) => {
     let folder = scratch(t)
     let script = join(folder, 'slow-exit.mjs')
