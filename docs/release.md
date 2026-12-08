@@ -45,11 +45,19 @@ Without required reviewers, starting the workflow is the approval.
 
 1. Actions → Pages → Run workflow. Use the workflow from `main`, and enter the reviewed commit's full 40-character SHA as `commit`.
 2. With required reviewers on, the job waits before it does anything, since the `github-pages` environment covers the whole job. Open the run, check that its `commit` input is the reviewed commit, and approve it under Review deployments. Nothing is checked out or built before that.
-3. The job then checks that the commit is on main, builds the site and registry from it, and lists the checksums in the run's summary. It uploads the site with its `.nojekyll`, checks that the upload holds exactly the files it listed, and deploys. Any failed check stops the job before the deployment.
+3. The job then checks that the commit is on main, builds the site and registry from it, and lists the checksums in the run's summary. It uploads the site with its `.nojekyll`, checks that the upload holds exactly the files it listed, waits until GitHub's artifact service lists that upload, and deploys. Any failed check stops the job before the deployment. The wait's log line, *Wait until the deploy action can find the upload*, says how many lookups and seconds the upload took to show.
 4. After the run, compare the summary's SHA-256 of `r/registry.json` with your own build of that commit: `bun run build:registry`, then `sha256sum dist/r/registry.json`. The registry build writes the same bytes from the same source, so they match. The SHA-256 of the whole list may differ between machines, since some page files aren't byte for byte the same across builds, so don't compare that one.
 5. Run the smoke checks below.
 
 A run for a commit that isn't on main, or a SHA that isn't 40 lowercase hexadecimal characters, stops before it builds anything.
+
+### When a run fails
+
+Start a fresh run for the same reviewed commit: Actions → Pages → **Run workflow**, from `main`, with the same full SHA as `commit`, and approve it as in step 2. A failed run deployed nothing, so the site still serves the earlier deployment until the fresh run deploys.
+
+Don't use **Re-run jobs** or **Re-run failed jobs** on a Pages run. A rerun stays in the same workflow run and uploads a second artifact named `github-pages` to it, beside the first attempt's, and the deploy action refuses a run with two (#836, [run 48140033429](https://github.com/janhesters/remixcn/actions/runs/48140033429)). A fresh run starts with no artifacts.
+
+Why the wait is there: `actions/deploy-pages` looks the upload up once, through GitHub's artifact service, and stops when it finds none. Right after the upload finalized, that service can still list nothing for a while, so twice on 8 December 2026 the lookup found no artifact less than half a second after the upload, and a fresh run of the same commit deployed. The job now looks first, at once and then with growing pauses for about a minute, and calls the deploy action once the upload is listed. When it still isn't listed after that minute, when the run lists two artifacts of the name, another ID than the upload's, or the lookup fails, the wait stops the job with a message that names this recovery. The wait is the workflow's own step, taken from the workflow's revision on `main`, so it also runs when you deploy an earlier commit.
 
 ## 5. Smoke checks after each deployment
 
@@ -67,5 +75,5 @@ A run for a commit that isn't on main, or a SHA that isn't 40 lowercase hexadeci
 
 ## Rollback
 
-- **Site:** run the Pages workflow again with an earlier reviewed commit on main, such as the one that served before, as in step 4. The checksum and upload checks are the workflow's own steps, so they run for a commit from before this release too; only the commit's own `build:site` and `build:registry` run from its checkout. Or revert the commit on main and deploy the revert. To take the site down, unpublish it under Settings → Pages. Keep `remixcn.com` verified for the account, so nobody else can claim it while it points nowhere.
+- **Site:** run the Pages workflow again with an earlier reviewed commit on main, such as the one that served before, as in step 4. The checksum and upload checks and the wait for the upload are the workflow's own steps, so they run for a commit from before this release too; only the commit's own `build:site` and `build:registry` run from its checkout. Or revert the commit on main and deploy the revert. To take the site down, unpublish it under Settings → Pages. Keep `remixcn.com` verified for the account, so nobody else can claim it while it points nowhere.
 - **Users:** a rollback changes nothing in apps that installed components already. They keep the source they copied.
