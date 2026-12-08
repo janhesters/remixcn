@@ -1013,6 +1013,30 @@ syncBuiltinESMExports()
     assert.equal(existsSync(stage), false)
   })
 
+  it('reads a listing error with an unfamiliar code as an unknown error, without the code or its path, and stages nothing', (t) => {
+    let { diagnostics, stage } = folders(t)
+    writeFileSync(join(diagnostics, 'e2e.log'), 'invented data\n')
+    let code = 'EWIDGETJAM'
+    let nested = '/srv/acme-builds/widgets-7f3a/.diagnostics/traces'
+    let preload = failingListing(dirname(diagnostics), {
+      message: `${code}: widget jammed, scandir '${nested}'`,
+      code,
+    })
+
+    let result = stageSecrets(diagnostics, stage, preload)
+
+    assert.equal(result.status, 1)
+    assert.equal(
+      result.stderr,
+      "✗ .diagnostics: can't be opened or listed (an unknown error), so nothing is staged or uploaded\n",
+    )
+    for (let leak of [code, nested, '/srv/acme-builds', 'widget jammed', dirname(diagnostics)]) {
+      assert.ok(!result.stderr.includes(leak), `the log holds ${JSON.stringify(leak)}`)
+      assert.ok(!result.stdout.includes(leak), `the output holds ${JSON.stringify(leak)}`)
+    }
+    assert.equal(existsSync(stage), false)
+  })
+
   it('names a failed folder escaped, or by a fixed label when its name looks like a credential, and an unknown error by a fallback', (t) => {
     let { diagnostics, stage } = folders(t)
     let token = examples['a GitHub token']
