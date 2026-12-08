@@ -79,10 +79,7 @@ const shots: Shot[] = [
     example: 'hover-card-basic',
     async prepare(page) {
       await page.locator('[data-example="hover-card-basic"] button').first().hover()
-      await page
-        .locator('[data-example="hover-card-basic"] [data-slot="hover-card-trigger"][data-popup-open]')
-        .waitFor()
-      await page.locator('[data-slot="hover-card-content"][data-open]').waitFor()
+      await page.locator('[data-example="hover-card-basic"] [data-popup-open]').waitFor()
     },
   },
   {
@@ -198,20 +195,42 @@ try {
     if (target) {
       // The box of the target and of every popup open from it, with a margin for focus rings. A popup renders in the
       // body once its entry runs (#824), so it counts when a trigger in the target names it, or for a hover card,
-      // whose trigger doesn't, when a trigger in the target has its card open.
+      // whose trigger doesn't, when it's placed against an element in the target.
       let clip = await target.evaluate((element) => {
-        let named = new Set(
-          [...element.querySelectorAll('[aria-controls], [aria-describedby]')].flatMap((trigger) =>
-            [trigger.getAttribute('aria-controls'), trigger.getAttribute('aria-describedby')].join(' ').split(' '),
-          ),
-        )
-        let cardOpen = element.querySelector('[data-slot="hover-card-trigger"][data-popup-open]') !== null
-        let popups = [...document.querySelectorAll(':popover-open')].filter(
-          (popup) =>
-            element.contains(popup) ||
-            named.has(popup.id) ||
-            (cardOpen && popup.matches('[data-slot="hover-card-content"]')),
-        )
+        // The popups each part opens: the ones it names, and the ones placed against it.
+        let opened = (part: Element) => {
+          let parts = [part, ...part.querySelectorAll('*')]
+          let named = new Set(
+            parts.flatMap((trigger) =>
+              [trigger.getAttribute('aria-controls'), trigger.getAttribute('aria-describedby')]
+                .join(' ')
+                .split(' ')
+                .filter(Boolean),
+            ),
+          )
+          let anchors = new Set(
+            parts.flatMap((trigger) =>
+              getComputedStyle(trigger)
+                .anchorName.split(',')
+                .map((name) => name.trim())
+                .filter((name) => name.startsWith('--')),
+            ),
+          )
+          return [...document.querySelectorAll(':popover-open')].filter(
+            (popup) =>
+              part.contains(popup) || named.has(popup.id) || anchors.has(getComputedStyle(popup).positionAnchor),
+          )
+        }
+        // A nested popup's trigger sits in its parent popup, so each popup found adds the ones it opens.
+        let popups = new Set<Element>()
+        let queue: Element[] = [element]
+        while (queue.length > 0) {
+          for (let popup of opened(queue.pop()!)) {
+            if (popups.has(popup)) continue
+            popups.add(popup)
+            queue.push(popup)
+          }
+        }
         let boxes = [element, ...popups].map((part) => part.getBoundingClientRect())
         let margin = 16
         let left = Math.max(0, Math.min(...boxes.map((box) => box.left)) - margin)
