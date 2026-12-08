@@ -1,0 +1,16 @@
+# The Pages workflow's own step (#836): waits until the artifact service lists
+# this run's Pages upload, so actions/deploy-pages finds it with its one
+# lookup. The workflow checks it out from its own revision and installs its
+# lockfile with npm ci --ignore-scripts. See wait.ts.
+name: Wait for the Pages artifact
+description: Waits until this run's artifact listing holds exactly the uploaded Pages artifact
+inputs:
+  name:
+    description: The artifact name the upload used and the deploy action looks up
+    required: true
+  artifact-id:
+    description: The ID the upload step returned
+    required: true
+runs:
+  using: node24
+  main: index.ts

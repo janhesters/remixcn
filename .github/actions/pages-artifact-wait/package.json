@@ -1,0 +1,14 @@
+{
+  "name": "@remixcn/pages-artifact-wait",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Pages workflow's wait for its uploaded artifact",
+  "type": "module",
+  "engines": {
+    "node": ">=24.3.0"
+  },
+  "dependencies": {
+    "@actions/artifact": "6.3.1",
+    "@actions/core": "3.0.1"
+  }
+}
