@@ -67,13 +67,15 @@ export const OpenPopover = clientEntry(import.meta.url, function OpenPopover(han
   }
 })
 
-export const OpenHoverCard = clientEntry(import.meta.url, function OpenHoverCard() {
+// A hover card's trigger doesn't point at its card, which renders in the body once the entry runs (#824),
+// so the card carries its example's name for the tests to find it.
+export const OpenHoverCard = clientEntry(import.meta.url, function OpenHoverCard(handle: Handle<{ card: string }>) {
   return () => (
     <HoverCard defaultOpen>
       <HoverCardTrigger href="#acme-labs" mix={buttonVariants({ variant: 'link' })}>
         Acme Labs
       </HoverCardTrigger>
-      <HoverCardContent align="start">
+      <HoverCardContent align="start" data-card={handle.props.card}>
         <div mix={cardStyles}>
           <p>
             <strong>Acme Labs</strong>
@@ -86,13 +88,13 @@ export const OpenHoverCard = clientEntry(import.meta.url, function OpenHoverCard
   )
 })
 
-export const LinkHoverCard = clientEntry(import.meta.url, function LinkHoverCard() {
+export const LinkHoverCard = clientEntry(import.meta.url, function LinkHoverCard(handle: Handle<{ card: string }>) {
   return () => (
     <HoverCard>
       <HoverCardTrigger href="#acme-labs" delay={100} closeDelay={200} mix={buttonVariants({ variant: 'link' })}>
         @acme-labs
       </HoverCardTrigger>
-      <HoverCardContent>
+      <HoverCardContent data-card={handle.props.card}>
         <div mix={cardStyles}>
           <p>
             <strong>Acme Labs</strong>

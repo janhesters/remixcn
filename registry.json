@@ -283,6 +283,7 @@
         "@remixcn/anchor-position",
         "@remixcn/hover-intent",
         "@remixcn/layer",
+        "@remixcn/portal",
         "@remixcn/styles",
         "@remixcn/theme"
       ],
@@ -431,6 +432,7 @@
         "@remixcn/hover-intent",
         "@remixcn/layer",
         "@remixcn/modal",
+        "@remixcn/portal",
         "@remixcn/styles",
         "@remixcn/theme"
       ],
@@ -1021,6 +1023,7 @@
         "@remixcn/anchor-position",
         "@remixcn/hover-intent",
         "@remixcn/layer",
+        "@remixcn/portal",
         "@remixcn/styles",
         "@remixcn/theme"
       ],
@@ -1488,6 +1491,14 @@
       "description": "Stops page scrolling and makes everything outside a modal popup inert, and restores both when it closes.",
       "registryDependencies": ["@remixcn/licenses"],
       "files": [{ "path": "registry/lib/modal.ts", "type": "registry:lib", "target": "@lib/modal.ts" }]
+    },
+    {
+      "name": "portal",
+      "type": "registry:lib",
+      "title": "Portal",
+      "description": "Renders a popup's surface into the page's body, or the dialog, popover or form around its owner, with Remix's Portal from Remix 3.4.0 on, keeping its context, text direction, theme and place in the Tab order. In an earlier Remix 3 it renders in place.",
+      "registryDependencies": ["@remixcn/focus-scope", "@remixcn/licenses"],
+      "files": [{ "path": "registry/lib/portal.tsx", "type": "registry:lib", "target": "@lib/portal.tsx" }]
     },
     {
       "name": "styles",

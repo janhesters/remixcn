@@ -24,6 +24,13 @@
       "commit": "6ab529634e35cac4eff786b048800831d1c5cf99",
       "license": "MIT",
       "copyright": "Copyright (c) 2025 Shopify Inc."
+    },
+    "remixPortal": {
+      "package": "remix@3.4.0",
+      "repository": "https://github.com/remix-run/remix",
+      "commit": "83d5fe3c41f04542ee57355752a946b782e59c73",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 Shopify Inc."
     }
   },
   "reconciliation": {
@@ -846,7 +853,8 @@
         "styles",
         "layer",
         "anchor-position",
-        "hover-intent"
+        "hover-intent",
+        "portal"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1156,7 +1164,8 @@
         "focus-scope",
         "modal",
         "anchor-position",
-        "hover-intent"
+        "hover-intent",
+        "portal"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1622,7 +1631,8 @@
         "styles",
         "layer",
         "anchor-position",
-        "hover-intent"
+        "hover-intent",
+        "portal"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1909,6 +1919,16 @@
       "dependsOn": [],
       "upstreamImports": [],
       "target": "registry/lib/modal.ts"
+    },
+    {
+      "name": "portal",
+      "title": "Portal",
+      "kind": "helper",
+      "batch": 4,
+      "source": "https://github.com/remix-run/remix/blob/83d5fe3c41f04542ee57355752a946b782e59c73/packages/ui/src/lib/focus-portal.tsx",
+      "dependsOn": ["focus-scope"],
+      "upstreamImports": ["@remix-run/component", "tabbable"],
+      "target": "registry/lib/portal.tsx"
     },
     {
       "name": "anchor-position",

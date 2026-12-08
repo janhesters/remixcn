@@ -12,6 +12,7 @@ import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
+import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 // A popover is a non-modal dialog next to its trigger. A click on the
@@ -26,6 +27,11 @@ import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 // runs, it places the popover next to the trigger and handles focus. The
 // parts run in the browser inside your client entry, like Button, so they
 // take your mixins.
+//
+// Once it runs, in Remix 3.4.0 and later, the content moves into a portal at
+// the end of the page, as Base UI's does, or of the dialog or popover around
+// the trigger: see portal.tsx. Content the browser opened, focused or took
+// input in before it ran stays where it is, with what it holds.
 //
 // A trigger with openOnHover also opens it when the pointer rests on it, and
 // a popover opened that way stays open while the pointer is on the trigger,
@@ -75,6 +81,8 @@ type Label = 'title' | 'description'
 
 interface PopoverApi {
   open: boolean
+  /** Whether the content renders through a portal: decided once, when it starts to run. */
+  portaled: boolean
   /** Whether hover opened it and nothing pressed it since: it closes when the pointer leaves, keeps focus where it is and isn't modal. */
   hovered: boolean
   running: boolean
@@ -88,6 +96,8 @@ interface PopoverApi {
   rendered: Record<Label, boolean>
   trigger: HTMLElement | null
   content: HTMLElement | null
+  /** The element that held focus in content the browser opened before it ran, which gets it back once it runs. */
+  keptFocus: (() => HTMLElement | null) | null
   /** Asks to open or close it, and says whether the state changes. */
   setOpen(open: boolean, reason: PopoverOpenChangeReason, cause?: Event): boolean
   /** Hover intent's request: it opens a closed popover and closes only one hover opened. */
@@ -129,6 +139,22 @@ function findProps<P>(node: unknown, type: unknown, through: unknown[] = []): P 
   return undefined
 }
 
+/** Gives focus back to the element in `content` that has it now, with a text field's selection. */
+function keepFocus(content: HTMLElement | null): (() => HTMLElement | null) | null {
+  let active = content?.ownerDocument.activeElement
+  if (!content || !(active instanceof HTMLElement) || !content.contains(active)) return null
+  let field = active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement ? active : null
+  let start = field?.selectionStart ?? null
+  let end = field?.selectionEnd ?? null
+  let direction = field?.selectionDirection ?? undefined
+  return () => {
+    if (!active.isConnected) return null
+    active.focus()
+    if (field && start !== null && end !== null) field.setSelectionRange(start, end, direction)
+    return active
+  }
+}
+
 function usePopover(handle: { context: { get(type: unknown): unknown } }, part: string) {
   let api = handle.context.get(Popover) as PopoverApi | undefined
   if (!api) throw new Error(`${part} must be inside a Popover`)
@@ -157,6 +183,7 @@ export function Popover(handle: Handle<PopoverProps, PopoverApi>) {
 
   let api: PopoverApi = {
     open: false,
+    portaled: false,
     hovered: false,
     running: false,
     modal: false,
@@ -167,6 +194,7 @@ export function Popover(handle: Handle<PopoverProps, PopoverApi>) {
     rendered: { title: false, description: false },
     trigger: null,
     content: null,
+    keptFocus: null,
     setOpen(open, reason, cause) {
       if (handle.signal.aborted || !api.running) return false
       if (open === (handle.props.open ?? uncontrolledOpen)) return false
@@ -255,6 +283,11 @@ export function Popover(handle: Handle<PopoverProps, PopoverApi>) {
       handle.queueTask(() => {
         // One the browser already opened natively stays open, now next to its trigger.
         if (handle.props.open === undefined && api.content?.matches(':popover-open')) uncontrolledOpen = true
+        // Turning it into a manual popover hides it for a moment, and the browser returns focus to the
+        // trigger: the field that had it gets it back, with its selection.
+        api.keptFocus = keepFocus(api.content)
+        // Moving mounts the content anew, so content in use keeps its place.
+        api.portaled = isUntouched(api.content)
         api.running = true
         void handle.update()
       })
@@ -262,7 +295,10 @@ export function Popover(handle: Handle<PopoverProps, PopoverApi>) {
 
     api.contentId = findProps<{ id?: string }>(children, PopoverContent)?.id ?? foundContentId ?? `${handle.id}-content`
     api.open = api.running && (open ?? uncontrolledOpen)
-    if (!api.open) openedBy = null
+    if (!api.open) {
+      openedBy = null
+      api.keptFocus = null
+    }
     api.hovered = api.open && openedBy === 'trigger-hover'
     // Hover alone never makes the page wait.
     api.modal = modal && !api.hovered
@@ -479,53 +515,61 @@ export function PopoverContent(handle: Handle<PopoverContentProps>) {
     let contentId = id ?? api.contentId
     // The root can't see content inside another component, so it learns the id from each render.
     if (contentId !== api.contentId) handle.queueTask(() => api.adoptContentId(contentId))
+    let target = api.running && api.portaled ? portalTarget(api.trigger) : null
 
     return (
-      <div
-        role="dialog"
-        data-slot="popover-content"
-        aria-labelledby={title ? (title.id ?? api.titleId) : api.labels.title}
-        aria-describedby={description ? (description.id ?? api.descriptionId) : api.labels.description}
-        {...props}
-        id={contentId}
-        popover={api.running ? 'manual' : 'auto'}
-        data-open={open ? '' : undefined}
-        data-closed={open ? undefined : ''}
-        mix={[
-          contentStyles,
-          mix,
-          ref((node, signal) => api.attachContent(node, signal)),
-          // Until it runs, the browser may have opened it natively; the root keeps it open once it runs.
-          // Hover alone leaves focus where it is, also with an [autofocus] element inside.
-          topLayer(api.running ? open : null, !hovered),
-          anchorPosition({
-            open,
-            anchor: anchor ?? (() => api.trigger),
-            side,
-            sideOffset,
-            align,
-            alignOffset,
-            collisionPadding,
-            boundary: collisionBoundary,
-            flip: collisionAvoidance.side !== 'none',
-            shift: collisionAvoidance.align !== 'none',
-          }),
-          dismissableLayer({
-            open,
-            modal,
-            trigger: () => api.trigger,
-            onDismiss: ({ reason, event }) =>
-              api.setOpen(false, reason === 'close-request' ? 'escape-key' : reason, event),
-          }),
-          // Hover alone leaves focus where it is; a press on the trigger brings it inside.
-          focusScope({ open: open && !hovered, initialFocus, returnFocus: finalFocus ?? (() => api.trigger) }),
-          modalMixin({ open: open && modal, keep: () => [api.trigger] }),
-          // Tab out of a non-modal popover closes it. Focus inside a nested popover is still inside.
-          on('focusout', (event) => api.focusOut(event)),
-        ]}
-      >
-        {children}
-      </div>
+      <PopupPortal target={target} surface={() => api.content} tabOrder={open && !modal}>
+        <div
+          role="dialog"
+          data-slot="popover-content"
+          aria-labelledby={title ? (title.id ?? api.titleId) : api.labels.title}
+          aria-describedby={description ? (description.id ?? api.descriptionId) : api.labels.description}
+          {...target?.inherited}
+          {...props}
+          id={contentId}
+          popover={api.running ? 'manual' : 'auto'}
+          data-open={open ? '' : undefined}
+          data-closed={open ? undefined : ''}
+          mix={[
+            contentStyles,
+            mix,
+            ref((node, signal) => api.attachContent(node, signal)),
+            // Until it runs, the browser may have opened it natively; the root keeps it open once it runs.
+            // Hover alone leaves focus where it is, also with an [autofocus] element inside.
+            topLayer(api.running ? open : null, !hovered),
+            anchorPosition({
+              open,
+              anchor: anchor ?? (() => api.trigger),
+              side,
+              sideOffset,
+              align,
+              alignOffset,
+              collisionPadding,
+              boundary: collisionBoundary,
+              flip: collisionAvoidance.side !== 'none',
+              shift: collisionAvoidance.align !== 'none',
+            }),
+            dismissableLayer({
+              open,
+              modal,
+              trigger: () => api.trigger,
+              onDismiss: ({ reason, event }) =>
+                api.setOpen(false, reason === 'close-request' ? 'escape-key' : reason, event),
+            }),
+            // Hover alone leaves focus where it is; a press on the trigger brings it inside.
+            focusScope({
+              open: open && !hovered,
+              initialFocus: api.keptFocus ?? initialFocus,
+              returnFocus: finalFocus ?? (() => api.trigger),
+            }),
+            modalMixin({ open: open && modal, keep: () => [api.trigger] }),
+            // Tab out of a non-modal popover closes it. Focus inside a nested popover is still inside.
+            on('focusout', (event) => api.focusOut(event)),
+          ]}
+        >
+          {children}
+        </div>
+      </PopupPortal>
     )
   }
 }

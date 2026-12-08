@@ -2,7 +2,7 @@
 
 Previews what's behind a link for sighted pointer and keyboard users. It opens while the pointer rests on the link or the link has keyboard focus, and stays open while the pointer or focus is on the card, so links in it work. The link works as always, also on the first tap: touch never opens the card.
 
-- Source: `registry/ui/hover-card.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `anchor-position.ts` and `hover-intent.ts`.
+- Source: `registry/ui/hover-card.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `anchor-position.ts`, `hover-intent.ts` and `portal.tsx`, with `focus-scope.ts`.
 - Examples: `registry/examples/hover-card-example.tsx`. Run them with `bun run overlays`.
 - Upstream: shadcn/ui [`hover-card.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/hover-card.tsx), its [docs](https://ui.shadcn.com/docs/components/base/hover-card), and [Base UI Preview Card](https://base-ui.com/react/components/preview-card.md).
 
@@ -67,7 +67,7 @@ Dispatched on the card before it opens or closes, with `open`, `reason` and `cau
 | Trigger `delay`, `closeDelay` | Same, with Base UI's defaults of 600 and 300 | |
 | Hover with Base UI's safe polygon | `hover-intent.ts`: a bridge across the gap the size of both boxes | Simpler than a polygon; diagonal moves rely on the close delay |
 | Focus opens it | Same, on keyboard focus only (`:focus-visible`) | A click that focuses the link doesn't |
-| `HoverCardContent` on `Portal`, `Positioner` and `Popup` | `HoverCardContent`, a native popover, and `hoverCardContent()` | Same placement props and defaults as shadcn |
+| `HoverCardContent` on `Portal`, `Positioner` and `Popup` | `HoverCardContent`, a native popover rendered through `portal.tsx`, and `hoverCardContent()` | Same placement props and defaults as shadcn. Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around its trigger, or an element marked with `data-portal-container`. `hoverCardContent()` stays where you put it. Without `Portal`, it renders in place |
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; `w-64` stays within the room on screen |
 | Fade and zoom | A fade in | As in Popover |
 | `PreviewCard.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's hover card doesn't draw them |

@@ -9,6 +9,7 @@ import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
 import type { Align, AnchorTarget, Side } from '#remixcn/lib/anchor-position.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
+import { PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 // A hover card previews what's behind a link for sighted pointer and
@@ -21,6 +22,12 @@ import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
 //
 // The parts run in the browser inside your client entry, like Button, so they
 // take your mixins. On the server and until they run, the card renders closed.
+//
+// Once they run, in Remix 3.4.0 and later, HoverCardContent moves into a
+// portal at the end of the page, as Base UI's does, or of the dialog or
+// popover around the trigger, and Tab still reaches its links right after the
+// trigger: see portal.tsx. An element with `hoverCardContent()` stays where
+// you put it.
 
 export type HoverCardOpenChangeReason =
   | 'trigger-hover'
@@ -128,8 +135,8 @@ export function HoverCard(handle: Handle<HoverCardProps, HoverCardApi>) {
     if (!api.running) {
       handle.queueTask(() => {
         api.running = true
-        // Only one that starts open renders again.
-        if (handle.props.open ?? uncontrolledOpen) void handle.update()
+        // Its content moves into a portal now, and one that starts open opens.
+        void handle.update()
       })
     }
     api.open = api.running && (handle.props.open ?? uncontrolledOpen)
@@ -327,6 +334,7 @@ export function hoverCardContent(
  */
 export function HoverCardContent(handle: Handle<HoverCardContentProps>) {
   return () => {
+    let api = useHoverCard(handle, 'HoverCardContent')
     let {
       side,
       sideOffset,
@@ -339,26 +347,30 @@ export function HoverCardContent(handle: Handle<HoverCardContentProps>) {
       mix,
       ...props
     } = handle.props
+    let target = api.running ? portalTarget(api.trigger) : null
 
     return (
-      <div
-        data-slot="hover-card-content"
-        {...props}
-        mix={[
-          contentStyles,
-          mix,
-          hoverCardContent({
-            side,
-            sideOffset,
-            align,
-            alignOffset,
-            collisionPadding,
-            collisionBoundary,
-            collisionAvoidance,
-            anchor,
-          }),
-        ]}
-      />
+      <PopupPortal target={target} surface={() => api.content} tabOrder={api.open}>
+        <div
+          data-slot="hover-card-content"
+          {...target?.inherited}
+          {...props}
+          mix={[
+            contentStyles,
+            mix,
+            hoverCardContent({
+              side,
+              sideOffset,
+              align,
+              alignOffset,
+              collisionPadding,
+              collisionBoundary,
+              collisionAvoidance,
+              anchor,
+            }),
+          ]}
+        />
+      </PopupPortal>
     )
   }
 }

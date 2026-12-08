@@ -2,7 +2,7 @@
 
 A short description of its trigger. Hover and keyboard focus open it, Escape and a press elsewhere close it, and touch never opens it. The trigger's `aria-describedby` points at the tooltip's text, which stays in the document while hidden, so the description works before any script runs and while the tooltip is closed.
 
-- Source: `registry/ui/tooltip.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `anchor-position.ts` and `hover-intent.ts`.
+- Source: `registry/ui/tooltip.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `anchor-position.ts`, `hover-intent.ts` and `portal.tsx`, with `focus-scope.ts`.
 - Examples: `registry/examples/tooltip-example.tsx`. Run them with `bun run overlays`.
 - Upstream: shadcn/ui [`tooltip.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/tooltip.tsx), its [docs](https://ui.shadcn.com/docs/components/base/tooltip), and [Base UI Tooltip](https://base-ui.com/react/components/tooltip.md).
 
@@ -90,7 +90,7 @@ Dispatched on the content before the tooltip opens or closes, with `open`, `reas
 | Trigger `delay`, `closeDelay`, `closeOnClick` | Same | Defaults come from the provider |
 | Trigger `disabled` | `Tooltip`'s `disabled` | On `TooltipTrigger`, `disabled` is the native button's |
 | `data-popup-open`, `data-trigger-disabled` | Same | |
-| `TooltipContent` on `Portal`, `Positioner`, `Popup` and `Arrow` | `TooltipContent`, a native popover with its arrow | Same placement props and defaults as shadcn |
+| `TooltipContent` on `Portal`, `Positioner`, `Popup` and `Arrow` | `TooltipContent`, a native popover with its arrow, rendered through `portal.tsx` | Same placement props and defaults as shadcn. Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around its trigger, or an element marked with `data-portal-container`. Without `Portal`, it renders in place |
 | Arrow's position from Floating UI | `--anchor-center-x` and `--anchor-center-y` from `anchor-position.ts` | It points at the trigger's center, 10px from the corners. `data-uncentered` isn't ported |
 | `aria-describedby` while open | `aria-describedby` at all times | The hidden text still describes the trigger. `describe: false` leaves it out for a tooltip that repeats the trigger's name |
 | Classes in `style-vega.css` | Same measures and colors, and the tighter end padding around a Kbd | An outline in `CanvasText` draws the edge in forced colors, where the arrow hides |

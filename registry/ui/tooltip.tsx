@@ -9,6 +9,7 @@ import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
 import type { Align, AnchorTarget, Rect, Side, VirtualAnchor } from '#remixcn/lib/anchor-position.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
+import { PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 // A tooltip describes its trigger: the trigger's aria-describedby points at
@@ -20,7 +21,10 @@ import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
 //
 // The parts run in the browser inside your client entry, like Button, so they
 // take your mixins. On the server and until they run, the tooltip renders
-// closed.
+// closed, in place, so its text describes the trigger before any script runs.
+// Once they run, in Remix 3.4.0 and later, the content moves into a portal at
+// the end of the page, as Base UI's does, or of the dialog or popover around
+// the trigger: see portal.tsx.
 //
 // With `trackCursorAxis`, a tooltip that hover opened follows the pointer on
 // the chosen axes. Its anchor then measures the trigger on the other axes
@@ -326,8 +330,8 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
     if (!api.running) {
       handle.queueTask(() => {
         api.running = true
-        // Only one that starts open renders again.
-        if (handle.props.open ?? uncontrolledOpen) void handle.update()
+        // Its content moves into a portal now, and one that starts open opens.
+        void handle.update()
       })
     }
 
@@ -546,45 +550,49 @@ export function TooltipContent(handle: Handle<TooltipContentProps>) {
     let contentId = id ?? api.contentId
     // The root can't see content inside another component, so it learns the id from each render.
     if (contentId !== api.contentId) handle.queueTask(() => api.adoptContentId(contentId))
+    let target = api.running ? portalTarget(api.trigger) : null
 
     return (
-      <div
-        role="tooltip"
-        data-slot="tooltip-content"
-        {...props}
-        id={contentId}
-        popover="manual"
-        data-open={open ? '' : undefined}
-        data-closed={open ? undefined : ''}
-        mix={[
-          contentStyles,
-          api.trackCursorAxis === 'both' ? passThrough : undefined,
-          mix,
-          ref((node, signal) => api.attachContent(node, signal)),
-          topLayer(open),
-          anchorPosition({
-            open,
-            anchor: anchor ?? (() => api.cursorAnchor ?? api.trigger),
-            side,
-            sideOffset,
-            align,
-            alignOffset,
-            collisionPadding,
-            boundary: collisionBoundary,
-            flip: collisionAvoidance.side !== 'none',
-            shift: collisionAvoidance.align !== 'none',
-          }),
-          dismissableLayer({
-            open,
-            trigger: () => api.trigger,
-            onDismiss: ({ reason, event }) =>
-              api.setOpen(false, reason === 'close-request' ? 'escape-key' : reason, event),
-          }),
-        ]}
-      >
-        {children}
-        <span data-slot="tooltip-arrow" aria-hidden="true" mix={arrowStyles} />
-      </div>
+      <PopupPortal target={target}>
+        <div
+          role="tooltip"
+          data-slot="tooltip-content"
+          {...target?.inherited}
+          {...props}
+          id={contentId}
+          popover="manual"
+          data-open={open ? '' : undefined}
+          data-closed={open ? undefined : ''}
+          mix={[
+            contentStyles,
+            api.trackCursorAxis === 'both' ? passThrough : undefined,
+            mix,
+            ref((node, signal) => api.attachContent(node, signal)),
+            topLayer(open),
+            anchorPosition({
+              open,
+              anchor: anchor ?? (() => api.cursorAnchor ?? api.trigger),
+              side,
+              sideOffset,
+              align,
+              alignOffset,
+              collisionPadding,
+              boundary: collisionBoundary,
+              flip: collisionAvoidance.side !== 'none',
+              shift: collisionAvoidance.align !== 'none',
+            }),
+            dismissableLayer({
+              open,
+              trigger: () => api.trigger,
+              onDismiss: ({ reason, event }) =>
+                api.setOpen(false, reason === 'close-request' ? 'escape-key' : reason, event),
+            }),
+          ]}
+        >
+          {children}
+          <span data-slot="tooltip-arrow" aria-hidden="true" mix={arrowStyles} />
+        </div>
+      </PopupPortal>
     )
   }
 }

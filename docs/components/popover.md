@@ -2,7 +2,7 @@
 
 A non-modal dialog beside its trigger, in a native `popover` element in the top layer. A click opens it and moves focus inside, and with `openOnHover` the pointer resting on its trigger opens it too; Escape, a press elsewhere, focus leaving it and its trigger, and its close button close it. Escape and the close button return focus to the trigger.
 
-- Source: `registry/ui/popover.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts` and `hover-intent.ts`.
+- Source: `registry/ui/popover.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts`, `hover-intent.ts` and `portal.tsx`.
 - Examples: `registry/examples/popover-example.tsx`. Run them with `bun run overlays`.
 - Upstream: shadcn/ui [`popover.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/popover.tsx), its [docs](https://ui.shadcn.com/docs/components/base/popover), [Base UI Popover](https://base-ui.com/react/components/popover.md), and Remix's [`popover.ts`](https://github.com/remix-run/remix/blob/6ab529634e35cac4eff786b048800831d1c5cf99/packages/ui/src/popover.ts).
 
@@ -110,6 +110,7 @@ Dispatched on the content before the popover opens or closes, with `open`, the n
 - **Stays in the document.** The content renders while closed, hidden, so the trigger's `aria-controls` always points at it and fields keep what you typed. Base UI unmounts it unless you ask it to keep it mounted.
 - **Nested popovers.** Put one popover in another's content. Presses and focus in the inner one count as inside the outer one, Escape closes the inner one first, and a press outside both closes both.
 - **Modal.** With `modal`, the rest of the page is inert and doesn't scroll. The trigger stays usable, so it can close the popover.
+- **Where it renders.** Once its client entry runs, the content renders through Remix's `Portal` into the body, or into the dialog, popover or form around its trigger, or an element marked with `data-portal-container`. So a nested popover and one inside a modal dialog stay usable, and a field in it still submits and resets with the form around its trigger. It keeps the `dir`, `lang` and `data-theme` it had beside its trigger, and Tab moves between it and the page as if it sat there. A listener or theme token on a wrapper around the trigger reaches it only once you mark that wrapper with `data-portal-container`, or set the token on the root or on the content with `mix`. Server HTML stays in place, and so does a popover that's open, focused or edited before the script runs. Without `Portal`, as in an app locked to a `remix/component` from before Remix 3.4.0, it renders in place.
 - **Clipping.** The popover sits in the top layer, so a box with `overflow: hidden` around the trigger doesn't clip it.
 - **Overrides.** A `css()` you pass with `mix` renders after the content's own rule, so it wins, as in `mix={css({ width: '10rem' })}`.
 
@@ -126,7 +127,7 @@ Dispatched on the content before the popover opens or closes, with `open`, the n
 | `PopoverTrigger` on `Popover.Trigger` | `PopoverTrigger` and `popoverTrigger()` | `popoverTrigger()` replaces `render` and `nativeButton` |
 | Trigger `openOnHover`, `delay`, `closeDelay` | Same, with Base UI's defaults: off, 300 ms and 0 ms | The pointer's safe path and timers come from `hover-intent.ts`. A press keeps a popover hover opened, as Base UI's `stickIfOpen`. Hover opening skips the focus manager and the modal backdrop, as Base UI's popup does for `'trigger-hover'` |
 | Trigger `data-popup-open` | Same | `data-pressed` isn't ported |
-| `PopoverContent` on `Portal`, `Positioner` and `Popup` | `PopoverContent`, a native popover | The top layer replaces the portal and its `container` |
+| `PopoverContent` on `Portal`, `Positioner` and `Popup` | `PopoverContent`, a native popover, rendered through `portal.tsx` | Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around its trigger, or an element marked with `data-portal-container`, which stand in for `container`. Server HTML, and content that's open, focused or edited before hydration, stays in place. Without `Portal`, it renders in place |
 | Positioner `side`, `align`, `sideOffset`, `alignOffset` | Same, with shadcn's defaults | Offsets are numbers; the offset functions aren't ported |
 | Positioner `collisionPadding`, `collisionBoundary`, `anchor` | Same | `collisionBoundary` takes an element |
 | Positioner `collisionAvoidance` | `side: 'flip' \| 'none'`, `align: 'shift' \| 'none'` | Shifting on the side axis and flipping only the alignment aren't ported |
