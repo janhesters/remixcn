@@ -4,10 +4,12 @@
 # main, builds the static site from it, adds the registry's index and items
 # under r/, records the deployed commit and checksums in the run's summary,
 # uploads the folder with its .nojekyll, checks that the upload holds exactly
-# the checked files, and deploys it. The checksum and upload checks are this
-# workflow's own steps, so an earlier commit without them still deploys for a
-# rollback. It reads no secrets: deploy-pages signs in with the job's own OIDC
-# token. docs/release.md holds Jan's steps.
+# the checked files, waits until the artifact service lists that upload, and
+# deploys it. The checksum and upload checks and the wait are this workflow's
+# own steps, so an earlier commit without them still deploys for a rollback.
+# A failed run needs a fresh Run workflow, never Re-run jobs (#836). It reads
+# no secrets: deploy-pages signs in with the job's own OIDC token.
+# docs/release.md holds Jan's steps.
 name: Pages
 
 on:
@@ -125,7 +127,8 @@ jobs:
             done
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - id: upload
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist/site
           include-hidden-files: true
@@ -136,5 +139,27 @@ jobs:
             echo "::error::The Pages upload doesn't hold exactly the files of the checked site."
             exit 1
           fi
+      # deploy-pages looks the upload up once, and the artifact service may not
+      # list it yet then, though the upload finalized it (#836). So this waits
+      # for the listing with the workflow's own action, checked out from this
+      # workflow's revision rather than the commit it deploys, so it also runs
+      # for a rollback to a commit from before it. Its client installs from its
+      # own lockfile, apart from the commit's dependencies, without scripts.
+      - name: Check out the artifact wait
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: .pages-workflow
+          sparse-checkout: .github/actions/pages-artifact-wait
+          persist-credentials: false
+      - name: Install the artifact wait's client
+        working-directory: .pages-workflow/.github/actions/pages-artifact-wait
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Wait until the deploy action can find the upload
+        uses: ./.pages-workflow/.github/actions/pages-artifact-wait
+        timeout-minutes: 2
+        with:
+          name: github-pages
+          artifact-id: ${{ steps.upload.outputs.artifact_id }}
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

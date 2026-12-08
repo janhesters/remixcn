@@ -1182,12 +1182,29 @@ jobs:
           COMMIT: \${{ inputs.commit }}
         working-directory: dist/site
         run: find . -type f | xargs sha256sum >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-pages-artifact@${sha} # v5.0.0
+      - id: upload
+        uses: actions/upload-pages-artifact@${sha} # v5.0.0
         with:
           path: dist/site
           include-hidden-files: true
       - name: Check that the upload holds exactly the site's files
         run: tar -tf "$RUNNER_TEMP/artifact.tar"
+      - name: Check out the artifact wait
+        uses: actions/checkout@${sha} # v7.0.1
+        with:
+          ref: \${{ github.sha }}
+          path: .pages-workflow
+          sparse-checkout: .github/actions/pages-artifact-wait
+          persist-credentials: false
+      - name: Install the artifact wait's client
+        working-directory: .pages-workflow/.github/actions/pages-artifact-wait
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Wait until the deploy action can find the upload
+        uses: ./.pages-workflow/.github/actions/pages-artifact-wait
+        timeout-minutes: 2
+        with:
+          name: github-pages
+          artifact-id: \${{ steps.upload.outputs.artifact_id }}
       - id: deployment
         uses: actions/deploy-pages@${sha} # v5.0.1
 `
@@ -1238,7 +1255,7 @@ jobs:
       'the job\'s permissions must be "contents: read", "pages: write", "id-token: write", and nothing else asks for access',
       'the job deploys in the github-pages environment',
       'concurrency must be the "pages" group, without canceling a deployment in progress',
-      'the job ends within 10 minutes, as "timeout-minutes: 10" ("30")',
+      'the job ends within 10 minutes, as "timeout-minutes: 10" ("30", "2")',
       '"actions/checkout@v7": pin each action to a full commit SHA',
       'workflows read no secrets ("secrets.NPM_TOKEN")',
       'Pages publishes nothing but the site ("npm publish")',
@@ -1261,6 +1278,52 @@ jobs:
       'check the commit is on main, build the site into dist/site, then the registry into dist/site/r, record the checksums, upload dist/site, check the upload, and deploy it, in that order',
       'the upload keeps the site\'s .nojekyll, as "include-hidden-files: true"',
       'the checks run as the workflow\'s own steps, since an earlier commit for a rollback may lack a script ("run: node scripts/site-checksums.ts dist/site >> "$GITHUB_STEP_SUMMARY"")',
+    ])
+  })
+
+  it("reports a wait loaded from the deployed commit, which an older commit lacks, or one that installs the commit's way", () => {
+    let fromCommit = workflow
+      .replace('          ref: ${{ github.sha }}\n', '          ref: ${{ inputs.commit }}\n')
+      .replace('run: npm ci --ignore-scripts --no-audit --no-fund', 'run: npm install')
+      .replace(
+        '        uses: ./.pages-workflow/.github/actions/pages-artifact-wait\n',
+        '        uses: ./.github/actions/pages-artifact-wait\n',
+      )
+
+    assert.deepEqual(checkPagesWorkflow(fromCommit), [
+      '"./.github/actions/pages-artifact-wait": pin each action to a full commit SHA',
+      'check out the artifact wait from the workflow\'s own revision, as "ref: ${{ github.sha }}", into .pages-workflow, with "persist-credentials: false"',
+      'install the artifact wait\'s client from its lockfile without scripts, as "npm ci --ignore-scripts"',
+      'wait with ./.pages-workflow/.github/actions/pages-artifact-wait for "name: github-pages", the deploy action\'s artifact, and the "artifact-id" of the upload step, "id: upload"',
+    ])
+  })
+
+  it('reports a wait for another artifact or without a time limit, and one that runs after the deploy action', () => {
+    let unbounded = workflow
+      .replace('          artifact-id: ${{ steps.upload.outputs.artifact_id }}\n', '          artifact-id: 1\n')
+      .replace('        timeout-minutes: 2\n', '')
+
+    assert.deepEqual(checkPagesWorkflow(unbounded), [
+      'wait with ./.pages-workflow/.github/actions/pages-artifact-wait for "name: github-pages", the deploy action\'s artifact, and the "artifact-id" of the upload step, "id: upload"',
+      'the wait ends within its step\'s "timeout-minutes: 2" ()',
+    ])
+
+    let [before, wait] = workflow.split('      - name: Wait until the deploy action can find the upload\n')
+    let [waitStep, deployStep] = wait!.split('      - id: deployment\n')
+    let late = `${before}      - id: deployment\n${deployStep}      - name: Wait until the deploy action can find the upload\n${waitStep}`
+
+    assert.deepEqual(checkPagesWorkflow(late), [
+      'check the upload, check out and install the wait, wait for the upload, and deploy it, in that order',
+    ])
+  })
+
+  it('reports a wait whose failure lets the deployment go on', () => {
+    let lenient = workflow
+      .replace('        timeout-minutes: 2\n', '        timeout-minutes: 2\n        continue-on-error: true\n')
+      .replace('      - id: deployment\n', '      - id: deployment\n        if: always()\n')
+
+    assert.deepEqual(checkPagesWorkflow(lenient), [
+      'a failed step stops the job before the deployment, so no step has a condition ("continue-on-error: true", "if: always()")',
     ])
   })
 
