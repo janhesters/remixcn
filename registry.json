@@ -184,6 +184,7 @@
         "@remixcn/input-group",
         "@remixcn/layer",
         "@remixcn/modal",
+        "@remixcn/portal",
         "@remixcn/styles",
         "@remixcn/theme"
       ],
@@ -491,6 +492,7 @@
         "@remixcn/icons",
         "@remixcn/layer",
         "@remixcn/modal",
+        "@remixcn/portal",
         "@remixcn/styles",
         "@remixcn/theme"
       ],

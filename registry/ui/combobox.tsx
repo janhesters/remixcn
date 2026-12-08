@@ -19,6 +19,7 @@ import { getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import { CheckIcon, ChevronDownIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
+import { PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import {
   buttonGroupItem,
   fieldItem,
@@ -50,6 +51,14 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '
 // value: when the list closes, it goes back to the chosen item's label. The
 // list is a native popover in the top layer, placed beside the input
 // (anchor-position.ts). Escape and a press outside close it (layer.ts).
+//
+// Once it runs, in Remix 3.4.0 and later, the popup moves into a portal at
+// the end of the page, as Base UI's does, or of the dialog, popover or form
+// around the input: see portal.tsx. The input, the trigger and the native
+// select stay where you render them, with their labels and their form, and
+// Tab moves between a non-modal popup and the page as if it sat where you
+// render it. Before it runs, the popup stays in place, closed, as on the
+// server.
 //
 // The items come from the `items` prop, so the server knows every label and
 // value. The list renders the items that match the search through a function
@@ -2162,84 +2171,88 @@ export function ComboboxContent(handle: Handle<ComboboxContentProps, ContentApi>
       let say = open && api.searching && !(count === 0 && api.hasEmpty) ? resultsLabel(count) : ''
       handle.queueTask(() => scheduleAnnouncement(say))
     }
+    let target = api.running ? portalTarget(api.anchor()) : null
 
     return (
-      <div
-        data-slot="combobox-content"
-        {...props}
-        id={api.ids.popup}
-        {...(api.inputInPopup ? { role: 'dialog', ...dialogName(api, props) } : {})}
-        popover="manual"
-        data-open={open ? '' : undefined}
-        data-closed={open ? undefined : ''}
-        data-empty={empty ? '' : undefined}
-        mix={[
-          contentRule,
-          api.inputInPopup ? triggerAnchoredRule : null,
-          mix,
-          topLayer(open),
-          anchorPosition({
-            open,
-            anchor: () => resolveAnchor(anchor),
-            side,
-            sideOffset,
-            align,
-            alignOffset,
-            collisionPadding,
-            flip: collisionAvoidance.side !== 'none',
-            shift: collisionAvoidance.align !== 'none',
-          }),
-          dismissableLayer({
-            open,
-            modal: api.modal,
-            trigger: () => api.anchor(),
-            dismissOnOutsidePress: (target) => !api.contains(target),
-            onDismiss: ({ reason, event }) =>
-              api.setOpen(
-                false,
-                reason === 'close-request' ? 'escape-key' : reason === 'parent-dismissed' ? 'none' : reason,
-                event,
-              ),
-          }),
-          modalMixin({ open: open && api.modal, keep: () => [...api.areas] }),
-          ref((node, signal) => {
-            let popup = node as HTMLElement
-            api.popup = popup
-            signal.addEventListener('abort', () => {
-              stopHandoff(popup)
-              if (api.popup === popup) api.popup = null
-            })
-          }),
-          // A press in the list keeps focus in the input, so typing still searches.
-          on<HTMLElement, 'mousedown'>('mousedown', (event) => {
-            let target = event.target instanceof Element ? event.target : null
-            if (!target?.closest('input, textarea, select, [contenteditable]')) event.preventDefault()
-          }),
-          // A focus that leaves the popup for the page closes it.
-          on<HTMLElement, 'focusout'>('focusout', (event) => {
-            let next = event.relatedTarget
-            if (!api.open || !api.inputInPopup || (next instanceof Node && api.contains(next))) return
-            let document = (event.currentTarget as HTMLElement).ownerDocument
-            document.defaultView?.setTimeout(() => {
-              let active = document.activeElement
-              if (api.open && active && active !== document.body && !api.contains(active)) {
-                api.setOpen(false, 'focus-out', event)
-              }
-            })
-          }),
-          afterMixins(() => {
-            if (!open) return stopHandoff()
-            // A search in the popup takes focus once the popup shows.
-            if (api.inputInPopup && api.popup) handOffFocus(api.popup)
-            api.revealHighlighted()
-          }),
-        ]}
-      >
-        {children}
-        <div data-slot="combobox-status" role="status" aria-live="polite" aria-atomic="true" mix={statusRule}>
-          {announcement}
+      <PopupPortal target={target} surface={() => api.popup} tabOrder={open && !api.modal}>
+        <div
+          data-slot="combobox-content"
+          {...target?.inherited}
+          {...props}
+          id={api.ids.popup}
+          {...(api.inputInPopup ? { role: 'dialog', ...dialogName(api, props) } : {})}
+          popover="manual"
+          data-open={open ? '' : undefined}
+          data-closed={open ? undefined : ''}
+          data-empty={empty ? '' : undefined}
+          mix={[
+            contentRule,
+            api.inputInPopup ? triggerAnchoredRule : null,
+            mix,
+            topLayer(open),
+            anchorPosition({
+              open,
+              anchor: () => resolveAnchor(anchor),
+              side,
+              sideOffset,
+              align,
+              alignOffset,
+              collisionPadding,
+              flip: collisionAvoidance.side !== 'none',
+              shift: collisionAvoidance.align !== 'none',
+            }),
+            dismissableLayer({
+              open,
+              modal: api.modal,
+              trigger: () => api.anchor(),
+              dismissOnOutsidePress: (target) => !api.contains(target),
+              onDismiss: ({ reason, event }) =>
+                api.setOpen(
+                  false,
+                  reason === 'close-request' ? 'escape-key' : reason === 'parent-dismissed' ? 'none' : reason,
+                  event,
+                ),
+            }),
+            modalMixin({ open: open && api.modal, keep: () => [...api.areas] }),
+            ref((node, signal) => {
+              let popup = node as HTMLElement
+              api.popup = popup
+              signal.addEventListener('abort', () => {
+                stopHandoff(popup)
+                if (api.popup === popup) api.popup = null
+              })
+            }),
+            // A press in the list keeps focus in the input, so typing still searches.
+            on<HTMLElement, 'mousedown'>('mousedown', (event) => {
+              let target = event.target instanceof Element ? event.target : null
+              if (!target?.closest('input, textarea, select, [contenteditable]')) event.preventDefault()
+            }),
+            // A focus that leaves the popup for the page closes it.
+            on<HTMLElement, 'focusout'>('focusout', (event) => {
+              let next = event.relatedTarget
+              if (!api.open || !api.inputInPopup || (next instanceof Node && api.contains(next))) return
+              let document = (event.currentTarget as HTMLElement).ownerDocument
+              document.defaultView?.setTimeout(() => {
+                let active = document.activeElement
+                if (api.open && active && active !== document.body && !api.contains(active)) {
+                  api.setOpen(false, 'focus-out', event)
+                }
+              })
+            }),
+            afterMixins(() => {
+              if (!open) return stopHandoff()
+              // A search in the popup takes focus once the popup shows.
+              if (api.inputInPopup && api.popup) handOffFocus(api.popup)
+              api.revealHighlighted()
+            }),
+          ]}
+        >
+          {children}
+          <div data-slot="combobox-status" role="status" aria-live="polite" aria-atomic="true" mix={statusRule}>
+            {announcement}
+          </div>
         </div>
-      </div>
+      </PopupPortal>
     )
   }
 }
