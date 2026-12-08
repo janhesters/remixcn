@@ -37,32 +37,40 @@ async function waitForText(locator: Locator, text: string) {
 }
 
 /**
- * Starts recording each save notice the page's Notifications region shows, also one it removes again before the
- * test looks. The returned function stops recording and gives the notices' text.
+ * Starts recording each save notice the page's Notifications viewport shows, also one it removes again before the
+ * test looks. It watches only the viewport, and fails when Dashboard 01 hasn't mounted one. The returned function
+ * stops recording and gives the notices' text.
  */
 async function recordSaveNotices(page: Page) {
-  let recorder = await page.evaluateHandle(() => {
+  let viewport = page.locator('[data-slot="toast-viewport"]')
+  if ((await viewport.count()) === 0) {
+    throw new Error(
+      'Dashboard 01 has no Notifications viewport, [data-slot="toast-viewport"], to watch for save notices',
+    )
+  }
+  let recorder = await viewport.evaluateHandle((viewport) => {
     let notices: string[] = []
-    let inRegion = (node: Node) =>
-      (node instanceof Element ? node : node.parentElement)?.closest('[data-slot="toast-viewport"]') != null
-    let observer = new MutationObserver((records) => {
+    let record = (records: MutationRecord[]) => {
       for (let record of records) {
         let shown = record.type === 'characterData' ? [record.target] : [...record.addedNodes]
         for (let node of shown) {
           let text = node.textContent?.trim() ?? ''
-          if (/Saving \S/.test(text) && (inRegion(record.target) || inRegion(node))) notices.push(text)
+          if (/Saving \S/.test(text)) notices.push(text)
         }
       }
-    })
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true })
-    return { notices, observer }
+    }
+    let observer = new MutationObserver(record)
+    observer.observe(viewport, { childList: true, subtree: true, characterData: true })
+    return { notices, observer, record, viewport }
   })
   return async () => {
-    let notices = await recorder.evaluate(({ notices, observer }) => {
+    let { notices, connected } = await recorder.evaluate(({ notices, observer, record, viewport }) => {
+      record(observer.takeRecords())
       observer.disconnect()
-      return notices
+      return { notices, connected: viewport.isConnected }
     })
     await recorder.dispose()
+    assert.ok(connected, 'Dashboard 01 replaced its Notifications viewport while the test watched it')
     return notices
   }
 }
