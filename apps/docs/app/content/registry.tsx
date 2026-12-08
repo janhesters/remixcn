@@ -189,9 +189,9 @@ export const page: DocsPage = {
         <P>
           Each item's <Code>meta</Code> names the Remix version RemixCN tests it with, now 3.4.0, and installs into any
           Remix 3 app. Remix 3.4.0 added <Code>Portal</Code>, which renders part of a component somewhere else in the
-          same document while it keeps the context of the parts around it. Popover, Hover Card, Tooltip, Select and
-          Combobox show their popups through it, and Dialog, Alert Dialog, Sheet, Drawer and Command Dialog their
-          dialogs, with the <Code>@remixcn/portal</Code> helper:
+          same document while it keeps the context of the parts around it. Popover, Hover Card, Tooltip, Select,
+          Combobox, Dropdown Menu, Context Menu, Menubar and Navigation Menu show their popups through it, and Dialog,
+          Alert Dialog, Sheet, Drawer and Command Dialog their dialogs, with the <Code>@remixcn/portal</Code> helper:
         </P>
         <List>
           <li>
@@ -207,7 +207,7 @@ export const page: DocsPage = {
             hears the popup only once you mark the wrapper with <Code>data-portal-container</Code>. A token you set on a
             wrapper reaches the popup only from the page's root, a marked wrapper or the popup's own rule. The popup
             keeps the text direction, language and <Code>data-theme</Code> of its trigger, and Tab moves into it and out
-            of it where you declared it.
+            of it where you declared it. A submenu renders at the end of its menu, so it stays inside it.
           </li>
           <li>
             A popover or dialog the browser opened, focused or took input in before your entry ran stays where it is,

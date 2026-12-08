@@ -30,6 +30,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-08',
     change:
+      "Dropdown Menu, Context Menu, Menubar and Navigation Menu render their menus and panels through Remix 3.4.0's Portal once their client entry runs, a submenu at the end of its menu, and stay inline in server HTML and without JavaScript",
+    prs: [834],
+  },
+  {
+    day: '2026-12-08',
+    change:
       "Popover, Hover Card and Tooltip render their popups through Remix 3.4.0's Portal once their client entry runs, at the end of the body or of the dialog, popover or form around their trigger, and stay inline in server HTML and without JavaScript",
     prs: [831],
   },

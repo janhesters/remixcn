@@ -86,6 +86,7 @@ A native `<button type="button" role="menuitem">` with the menubar's button styl
 - **Pointer.** With a menu open, moving onto another button opens its menu at once and closes the first. A press on a button whose menu the pointer opened keeps it open, and can go on to an item; a second press closes it.
 - **Modal.** By default, the page around the menubar is inert and doesn't scroll while a menu is open; the menubar's buttons stay usable, so you can switch menus. A menu the pointer opened leaves the page alone.
 - **Without JavaScript.** Each button opens its menu natively, as Dropdown Menu's does.
+- **Where it renders.** Once its client entry runs, each menu renders through Remix's `Portal` at the end of the body, or of the dialog, popover or form around the menubar, as [Dropdown Menu](dropdown-menu.md)'s does, and a submenu at the end of its menu. Its buttons stay in the menubar. Without `Portal`, the menus render in place.
 
 ## Source and behavior map
 

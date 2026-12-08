@@ -66,6 +66,7 @@ The types `ContextMenuProps`, `DropdownMenuOpenChangeReason`, and the props of e
 - **A menu inside its area.** A menu can sit inside its area, such as in a table cell when the area is a row, since a row holds only cells. Its own right clicks, keys and touches don't reopen it.
 - **Focus.** Escape and a chosen item return focus to the element focused when the menu opened. Tab and Shift+Tab close it and move focus on from there.
 - **Without JavaScript.** A right click shows the browser's menu. Nothing in the area depends on the menu.
+- **Where it renders.** Once its client entry runs, the menu renders through Remix's `Portal` at the end of the body, or of the dialog, popover or form around its area, as [Dropdown Menu](dropdown-menu.md)'s does, and a submenu at the end of its menu. It keeps the area's `dir`, `lang` and `data-theme`. Without `Portal`, it renders in place.
 - **Edges.** Near the edges of the window, the menu flips to the other side of the pointer and shifts to stay in view.
 
 ## Source and behavior map
@@ -79,7 +80,7 @@ The types `ContextMenuProps`, `DropdownMenuOpenChangeReason`, and the props of e
 | Shift+right-click opens on `contextmenu` | Same | A Shift press waits for that event, as Base UI's does, so Firefox's own Shift+right-click menu shows alone |
 | — | Shift+F10 and the Context Menu key | Base UI waits for the browser's own `contextmenu` event, which not every browser sends for them |
 | Trigger `data-popup-open`, `data-pressed` | Same | |
-| `ContextMenuContent` on `Portal`, `Positioner` and `Popup` | Dropdown Menu's content, a native popover at the pointer | shadcn's defaults; `side="right"` becomes `'inline-end'`, so it opens to the left in right-to-left text |
+| `ContextMenuContent` on `Portal`, `Positioner` and `Popup` | Dropdown Menu's content, a native popover at the pointer, rendered through `portal.tsx` | shadcn's defaults; `side="right"` becomes `'inline-end'`, so it opens to the left in right-to-left text |
 | `ContextMenuItem`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `Label`, `Separator`, `Shortcut`, `Sub`, `SubTrigger`, `SubContent`, `Portal` | Dropdown Menu's parts | shadcn's context menu is a copy of its dropdown menu; here it is the same code, named per family |
 | — | `ContextMenuLinkItem` | Dropdown Menu's link item |
 | Context Menu classes in `style-vega.css` | The trigger area's own styles; the menu and its items take Dropdown Menu's Nova measures and colors | One look for every menu of the engine, as Dropdown Menu settled it (#115) |
