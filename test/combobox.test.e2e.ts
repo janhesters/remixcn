@@ -76,18 +76,47 @@ function input(page: Page, title: string, index = 0) {
   return example(page, title).locator('input[role="combobox"]').nth(index)
 }
 
+/**
+ * The popup of the example's nth combobox. Once the combobox runs, the popup renders through a portal at the end of
+ * the body, or of the dialog or form around it (#827), so its input, or its trigger when the search sits in the popup,
+ * names it with aria-controls.
+ */
 function content(page: Page, title: string, index = 0) {
-  return example(page, title).locator('[data-slot="combobox-content"]').nth(index)
+  let control = `(//*[@data-example="${title}"]//*[@role="combobox"])[${index + 1}]/@aria-controls`
+  return page.locator(`xpath=//*[@data-slot="combobox-content"][@id = ${control} or .//*[@id = ${control}]]`)
+}
+
+/** A CSS selector of the popup `content()` finds, for the helpers that take one. */
+async function contentSelector(page: Page, title: string, index = 0) {
+  let id = await content(page, title, index).getAttribute('id')
+  assert.ok(id, `${title} has no popup`)
+  return `[id="${id}"]`
 }
 
 /** Waits for the list to show or hide, after the render that follows an interaction. */
 function waitOpen(page: Page, title: string, open = true, index = 0) {
   return page.waitForFunction(
-    ([title, open, index]) =>
-      document
-        .querySelectorAll(`[data-example="${title}"] [data-slot="combobox-content"]`)
-        [index]?.matches(':popover-open') === open,
+    ([title, open, index]) => {
+      let control = document.querySelectorAll(`[data-example="${title}"] [role="combobox"]`)[index]
+      let target = document.getElementById(control?.getAttribute('aria-controls') ?? '')
+      return target?.closest('[data-slot="combobox-content"]')?.matches(':popover-open') === open
+    },
     [title, open, index] as const,
+    { timeout: 5000 },
+  )
+}
+
+/** Waits until the popup shows exactly these items, or any item at all. */
+function waitItems(page: Page, title: string, texts: readonly string[] | 'any', index = 0) {
+  return page.waitForFunction(
+    ([title, texts, index]) => {
+      let control = document.querySelectorAll(`[data-example="${title}"] [role="combobox"]`)[index]
+      let target = document.getElementById(control?.getAttribute('aria-controls') ?? '')
+      let popup = target?.closest('[data-slot="combobox-content"]')
+      let shown = [...(popup?.querySelectorAll('[role="option"]') ?? [])].map((option) => option.textContent?.trim())
+      return texts === 'any' ? shown.length > 0 : JSON.stringify(shown) === JSON.stringify(texts)
+    },
+    [title, texts, index] as const,
     { timeout: 5000 },
   )
 }
@@ -351,12 +380,7 @@ describe('Combobox examples', () => {
     await field.click()
     await waitOpen(page, 'Required')
     await page.keyboard.type('ux')
-    await page.waitForFunction(
-      () => document.querySelectorAll('[data-example="Required"] [role="option"]').length === 1,
-      undefined,
-      { timeout: 5000 },
-    )
-    assert.deepEqual(await shownItems(page, 'Required'), ['Nuxt.js'])
+    await waitItems(page, 'Required', ['Nuxt.js'])
     await page.keyboard.press('ArrowDown')
     await waitHighlighted(page, 'Required', 'Nuxt.js')
     await page.keyboard.press('Enter')
@@ -368,7 +392,7 @@ describe('Combobox examples', () => {
     await page.keyboard.press('Backspace')
     await page.keyboard.type('xyz')
     await waitOpen(page, 'Required')
-    assert.ok(await example(page, 'Required').getByText('No items found.').isVisible())
+    assert.ok(await content(page, 'Required').getByText('No items found.').isVisible())
     await page.keyboard.press('Escape')
     await waitOpen(page, 'Required', false)
     assert.equal(await field.inputValue(), 'Nuxt.js')
@@ -411,11 +435,11 @@ describe('Combobox examples', () => {
     for (let step = 0; step < 3; step++) await page.keyboard.press('ArrowDown')
     await waitHighlighted(page, 'Groups', '(GMT-6) Chicago')
 
-    let boxes = await example(page, 'Groups').evaluate((figure) => {
+    let popup = await content(page, 'Groups').elementHandle()
+    let boxes = await example(page, 'Groups').evaluate((figure, popup) => {
       let group = figure.querySelector('[data-slot="combobox-input"]')!.getBoundingClientRect()
-      let list = figure.querySelector('[data-slot="combobox-content"]')!.getBoundingClientRect()
-      return { side: figure.querySelector('[data-slot="combobox-content"]')!.getAttribute('data-side'), group, list }
-    })
+      return { side: popup!.getAttribute('data-side'), group, list: popup!.getBoundingClientRect() }
+    }, popup)
     assert.equal(boxes.side, 'top')
     assert.ok(
       Math.abs(boxes.list.bottom - (boxes.group.top - 6)) < 1.5,
@@ -493,18 +517,13 @@ describe('Combobox examples', () => {
   it('drop the answer to an older search that arrives late', async (t) => {
     let { page } = await open(t)
     let field = input(page, 'Async results')
-    let async = example(page, 'Async results')
 
     await field.click()
     // A one-letter search would answer after 500ms, a two-letter one after 350ms.
     await page.keyboard.type('h')
     await page.keyboard.type('a')
-    await async.getByText('Searching…').waitFor()
-    await page.waitForFunction(
-      () => document.querySelectorAll('[data-example="Async results"] [role="option"]').length > 0,
-      undefined,
-      { timeout: 5000 },
-    )
+    await content(page, 'Async results').getByText('Searching…').waitFor()
+    await waitItems(page, 'Async results', 'any')
     let names = () =>
       content(page, 'Async results')
         .locator('[role="option"] > span > span:first-child')
@@ -513,7 +532,7 @@ describe('Combobox examples', () => {
     // Long after the answer to “h” would have come, the list still holds the answer to “ha”.
     await page.waitForTimeout(400)
     assert.deepEqual(await names(), ['Dmitri Halvorsen', 'Hana Sorensen'])
-    assert.equal(await async.getByText('Searching…').count(), 0)
+    assert.equal(await content(page, 'Async results').getByText('Searching…').count(), 0)
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
     await waitOpen(page, 'Async results', false)
@@ -528,22 +547,16 @@ describe('Combobox examples', () => {
     await trigger.focus()
     await page.keyboard.press('Enter')
     await waitOpen(page, 'In a popup')
-    let search = popup.locator('[data-slot="combobox-content"] input')
-    await page.waitForFunction(
-      () => document.activeElement?.matches('[data-example="In a popup"] [data-slot="combobox-content"] input'),
-      undefined,
-      { timeout: 5000 },
+    let search = content(page, 'In a popup').locator('input')
+    await waitFocused(page, search)
+    assert.equal(
+      await content(page, 'In a popup').evaluate((element) => element.parentElement === document.body),
+      true,
+      'the popup renders at the end of the body',
     )
     assert.equal(await page.getByRole('dialog', { name: 'Country' }).count(), 1)
     await page.keyboard.type('ja')
-    await page.waitForFunction(
-      () => {
-        let options = document.querySelectorAll('[data-example="In a popup"] [role="option"]')
-        return options.length === 1 && options[0].textContent?.trim() === 'Japan'
-      },
-      undefined,
-      { timeout: 5000 },
-    )
+    await waitItems(page, 'In a popup', ['Japan'])
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
     await waitOpen(page, 'In a popup', false)
@@ -638,8 +651,8 @@ describe('Combobox examples', () => {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
       check(
         [
-          ...(await paintColors(page, '[data-example="Groups"] [role=option]')),
-          ...(await paintColors(page, '[data-example="Groups"] [data-slot="combobox-label"]')),
+          ...(await paintColors(page, `${await contentSelector(page, 'Groups')} [role=option]`)),
+          ...(await paintColors(page, `${await contentSelector(page, 'Groups')} [data-slot="combobox-label"]`)),
         ],
         colorScheme,
       )
@@ -647,7 +660,10 @@ describe('Combobox examples', () => {
     await page.keyboard.type('zz')
     for (let colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
-      check(await paintColors(page, '[data-example="Groups"] [data-slot="combobox-empty"]'), `${colorScheme} empty`)
+      check(
+        await paintColors(page, `${await contentSelector(page, 'Groups')} [data-slot="combobox-empty"]`),
+        `${colorScheme} empty`,
+      )
     }
   })
 
@@ -663,7 +679,8 @@ describe('Combobox examples', () => {
     for (let forcedColors of ['none', 'active'] as const) {
       await page.emulateMedia({ colorScheme: 'light', forcedColors, reducedMotion: 'reduce' })
       if (forcedColors === 'active') await page.waitForFunction(() => matchMedia('(forced-colors: active)').matches)
-      let styles = await example(page, 'Multiple').evaluate((figure) => {
+      let popup = await content(page, 'Multiple').elementHandle()
+      let styles = await example(page, 'Multiple').evaluate((figure, popup) => {
         let outline = (element: Element) => {
           let style = getComputedStyle(element)
           return { style: style.outlineStyle, width: parseFloat(style.outlineWidth) }
@@ -674,13 +691,13 @@ describe('Combobox examples', () => {
         }
         return {
           box: outline(figure.querySelector('[data-slot="combobox-chips"]')!),
-          item: outline(figure.querySelector('[role=option][data-highlighted]')!),
-          other: outline(figure.querySelector('[role=option]:not([data-highlighted])')!),
-          content: border(figure.querySelector('[data-slot="combobox-content"]')!),
+          item: outline(popup!.querySelector('[role=option][data-highlighted]')!),
+          other: outline(popup!.querySelector('[role=option]:not([data-highlighted])')!),
+          content: border(popup!),
           edge: border(figure.querySelector('[data-slot="combobox-chips"]')!),
           chip: border(figure.querySelector('[data-slot="combobox-chip"]')!),
         }
-      })
+      }, popup)
       assert.equal(styles.box.style, 'solid', `${forcedColors} focus ring`)
       assert.ok(styles.box.width >= 2)
       assert.equal(styles.other.style, 'none', forcedColors)
