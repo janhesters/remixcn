@@ -45,6 +45,21 @@ async function selectByKeyboard(page: Page, list: string, name: string) {
   await tabs.getByRole('tab', { name, selected: true }).waitFor()
 }
 
+/**
+ * Follows the Command tab's hand-mapping link and waits for the browser, not the test, to bring
+ * the guide's heading into the upper half of the window, below the sticky header.
+ */
+async function followHandMapping(page: Page) {
+  await panel(page, 'command').getByRole('link', { name: 'map it by hand', exact: true }).click()
+  await page.waitForURL((url) => url.pathname === installation && url.hash === '#map-registry')
+  await page.getByRole('heading', { level: 3, name: 'Map @remixcn by hand' }).waitFor()
+  await page.waitForFunction(() => {
+    let header = document.querySelector('[data-docs-header]')!.getBoundingClientRect().bottom
+    let top = document.getElementById('map-registry')!.getBoundingClientRect().top
+    return top >= header && top < window.innerHeight / 2
+  })
+}
+
 describe('the installation controls', () => {
   it("switch Button's installation between Command and Manual by keyboard, and copy shadcn's commands by name and by URL", async (t) => {
     let { page, problems } = await open(t, button)
@@ -99,13 +114,14 @@ describe('the installation controls', () => {
     // The hand mapping link opens the troubleshooting entry that maps @remixcn beside existing entries.
     await page.goBack()
     await page.waitForURL((url) => url.pathname === button)
-    await panel(page, 'command').getByRole('link', { name: 'map it by hand', exact: true }).click()
-    await page.waitForURL((url) => url.pathname === installation && url.hash === '#map-registry')
-    await page.getByRole('heading', { level: 3, name: 'Map @remixcn by hand' }).waitFor()
-    await page.waitForFunction(() => {
-      let top = document.getElementById('map-registry')!.getBoundingClientRect().top
-      return top >= 0 && top < window.innerHeight / 2
-    })
+    await followHandMapping(page)
+    assert.deepEqual(problems, [])
+  })
+
+  it("opens the installation guide's hand mapping from Button's Command tab on a fresh visit", async (t) => {
+    let { page, problems } = await open(t, button)
+
+    await followHandMapping(page)
     assert.deepEqual(problems, [])
   })
 
