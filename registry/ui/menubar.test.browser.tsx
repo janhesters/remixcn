@@ -123,16 +123,17 @@ function App(handle: Handle<AppProps>) {
 function parts(container: ParentNode) {
   let menubar = container.querySelector<HTMLElement>('[role="menubar"]')!
   let triggers = [...container.querySelectorAll<HTMLElement>('[data-slot="menubar-trigger"]')]
-  let contents = [...container.querySelectorAll<HTMLElement>('[data-slot="menubar-content"]')]
   let trigger = (name: string) => triggers.find((element) => element.textContent === name)!
-  let content = (name: string) => contents[triggers.indexOf(trigger(name))]
+  // The content renders through a portal, into the body.
+  let content = (name: string) => document.getElementById(trigger(name).getAttribute('aria-controls')!)!
   return { menubar, triggers, trigger, content }
 }
 
 function openMenus(container: ParentNode) {
-  return [...container.querySelectorAll('[data-slot="menubar-content"]:popover-open')].map(
-    (content) => document.getElementById(content.getAttribute('aria-labelledby')!)?.textContent,
-  )
+  let triggers = [...container.querySelectorAll('[data-slot="menubar-trigger"]')]
+  return [...document.querySelectorAll('[data-slot="menubar-content"]:popover-open')]
+    .filter((content) => triggers.some((trigger) => trigger.getAttribute('aria-controls') === content.id))
+    .map((content) => document.getElementById(content.getAttribute('aria-labelledby')!)?.textContent)
 }
 
 interface ChangingState {
@@ -198,6 +199,8 @@ describe('Menubar in the browser', () => {
     let { container } = mount(t, <App />)
     await settle()
     let { trigger, content, menubar } = parts(container)
+    assert.equal(content('Edit').parentElement, document.body, 'each menu renders through a portal')
+    assert.equal(menubar.contains(content('Edit')), false)
 
     trigger('Edit').focus()
     key('ArrowDown')
@@ -404,7 +407,7 @@ describe('Menubar in the browser', () => {
     assert.equal(editOpen, true, 'the owner kept its state')
     assert.deepEqual(openMenus(container), ['File'], 'Edit stays closed all the same')
     assert.equal(trigger('Edit').getAttribute('aria-expanded'), 'false')
-    assert.equal(container.querySelectorAll('[data-slot="menubar-content"]:popover-open').length, 1)
+    assert.equal(document.querySelectorAll('[data-slot="menubar-content"]:popover-open').length, 1)
 
     refuse = false
     pointer('pointerenter', trigger('Edit'))
@@ -493,7 +496,7 @@ describe('Menubar in the browser', () => {
       assert.deepEqual(openMenus(container), ['File'], label)
       assert.equal(trigger('File').getAttribute('aria-expanded'), 'true', label)
       assert.equal(trigger('Edit').getAttribute('aria-expanded'), 'false', label)
-      assert.equal(container.querySelectorAll('[data-slot="menubar-content"]:popover-open').length, 1, label)
+      assert.equal(document.querySelectorAll('[data-slot="menubar-content"]:popover-open').length, 1, label)
       assert.ok(document.querySelector('[inert]'), `${label}: File's layer stays`)
     }
 

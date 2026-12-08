@@ -51,8 +51,16 @@ function trigger(page: Page, name: string, index = 0) {
   return example(page, name).locator('[data-slot="dropdown-menu-trigger"]').nth(index)
 }
 
-function content(name: string) {
-  return `[data-example="${name}"] [data-slot="dropdown-menu-content"]`
+/**
+ * A selector for the menus of an example's triggers. Once a menu runs, it renders through a portal at the end of the
+ * body (#826), so its trigger's aria-controls names it, also before it runs.
+ */
+async function content(page: Page, name: string) {
+  let ids = await example(page, name)
+    .locator('[data-slot="dropdown-menu-trigger"]')
+    .evaluateAll((triggers) => triggers.map((trigger) => trigger.getAttribute('aria-controls')))
+  assert.ok(ids.length > 0 && ids.every(Boolean), `no menu in ${name}`)
+  return `:is(${ids.map((id) => `[id="${id}"]`).join(', ')})`
 }
 
 // WebKit's focus() leaves a trigger below the window out of view. The menu
@@ -136,7 +144,7 @@ describe('Dropdown Menu examples', () => {
   it('show a picker open beside its trigger with the chosen theme checked, and pass axe in both themes', async (t) => {
     for (let colorScheme of ['light', 'dark'] as const) {
       let { page } = await open(t, { colorScheme })
-      let menu = content(`open-${colorScheme}`)
+      let menu = await content(page, `open-${colorScheme}`)
       assert.equal(await isOpen(page, menu), true)
       let anchor = await box(page, `[data-example="open-${colorScheme}"] [data-slot="dropdown-menu-trigger"]`)
       let popup = await box(page, menu)
@@ -145,11 +153,11 @@ describe('Dropdown Menu examples', () => {
 
       let panel = example(page, `open-${colorScheme}`)
       assert.equal(await panel.getByRole('button', { name: 'Theme' }).getAttribute('aria-expanded'), 'true')
-      let group = panel.getByRole('group', { name: 'Theme' })
+      let group = page.locator(menu).getByRole('group', { name: 'Theme' })
       assert.equal(await group.getByRole('menuitemradio', { name: 'Dark', checked: true }).count(), 1)
       assert.equal(await group.getByRole('menuitemradio', { checked: false }).count(), 2)
       assert.equal(
-        await panel.locator('[data-checked] [data-slot="dropdown-menu-radio-item-indicator"] svg').count(),
+        await page.locator(menu).locator('[data-checked] [data-slot="dropdown-menu-radio-item-indicator"] svg').count(),
         1,
       )
 
@@ -161,7 +169,7 @@ describe('Dropdown Menu examples', () => {
     let { page } = await open(t)
     let two = example(page, 'two')
     let editor = trigger(page, 'two', 0)
-    let menu = `${content('two')}[aria-labelledby="${await editor.getAttribute('id')}"]`
+    let menu = `${await content(page, 'two')}[aria-labelledby="${await editor.getAttribute('id')}"]`
     let status = two.locator('[data-status]').first()
 
     await editor.click()
@@ -202,7 +210,7 @@ describe('Dropdown Menu examples', () => {
     await focusTrigger(trigger(page, 'theme'))
 
     await page.keyboard.press('Enter')
-    await waitOpen(page, content('theme'))
+    await waitOpen(page, await content(page, 'theme'))
     await waitFocused(page, 'Light')
     await page.keyboard.press('ArrowDown')
     assert.equal(await focused(page), 'Dark')
@@ -217,7 +225,7 @@ describe('Dropdown Menu examples', () => {
     await page.keyboard.type('da')
     assert.equal(await focused(page), 'Dark')
     await page.keyboard.press('Escape')
-    await waitOpen(page, content('theme'), false)
+    await waitOpen(page, await content(page, 'theme'), false)
     await waitFocused(page, 'Theme: System')
     assert.equal(await theme.getByText('Theme: System').count(), 1, 'Escape chooses nothing')
 
@@ -231,7 +239,7 @@ describe('Dropdown Menu examples', () => {
     await waitFocused(page, 'System')
     await page.keyboard.press('ArrowUp')
     await page.keyboard.press(' ')
-    await waitOpen(page, content('theme'), false)
+    await waitOpen(page, await content(page, 'theme'), false)
     await waitFocused(page, 'Theme: Dark')
     await theme.getByText('Theme: Dark').waitFor()
 
@@ -239,7 +247,7 @@ describe('Dropdown Menu examples', () => {
     await page.keyboard.press('ArrowDown')
     await waitFocused(page, 'Light')
     await page.keyboard.press('Enter')
-    await waitOpen(page, content('theme'), false)
+    await waitOpen(page, await content(page, 'theme'), false)
     await waitFocused(page, 'Theme: Light')
     await theme.getByText('Theme: Light').waitFor()
   })
@@ -252,13 +260,13 @@ describe('Dropdown Menu examples', () => {
 
     await page.keyboard.press('Tab')
     await waitFocused(page, 'Preview theme')
-    assert.equal(await page.locator(`${content('two')}:popover-open`).count(), 0)
+    assert.equal(await page.locator(`${await content(page, 'two')}:popover-open`).count(), 0)
 
     await page.keyboard.press('ArrowDown')
     await waitFocused(page, 'Light')
     await page.keyboard.press('Shift+Tab')
     await waitFocused(page, 'Editor theme')
-    assert.equal(await page.locator(`${content('two')}:popover-open`).count(), 0)
+    assert.equal(await page.locator(`${await content(page, 'two')}:popover-open`).count(), 0)
   })
 
   it('draw a visible focus ring on the focused choice in both themes, apart from the check on another', async (t) => {
@@ -268,7 +276,10 @@ describe('Dropdown Menu examples', () => {
       await page.keyboard.press('Enter')
       await waitFocused(page, 'Light')
       assert.equal(
-        await example(page, 'theme').getByRole('menuitemradio', { name: 'System', checked: true }).count(),
+        await page
+          .locator(await content(page, 'theme'))
+          .getByRole('menuitemradio', { name: 'System', checked: true })
+          .count(),
         1,
       )
 
@@ -289,27 +300,30 @@ describe('Dropdown Menu examples', () => {
     await waitRunning(touch)
 
     await trigger(touch, 'theme').tap()
-    await waitOpen(touch, content('theme'))
-    await example(touch, 'theme').getByRole('menuitemradio', { name: 'Dark' }).tap()
-    await waitOpen(touch, content('theme'), false)
+    await waitOpen(touch, await content(touch, 'theme'))
+    await touch
+      .locator(await content(touch, 'theme'))
+      .getByRole('menuitemradio', { name: 'Dark' })
+      .tap()
+    await waitOpen(touch, await content(touch, 'theme'), false)
     await example(touch, 'theme').getByText('Theme: Dark').waitFor()
 
     await trigger(touch, 'theme').tap()
-    await waitOpen(touch, content('theme'))
+    await waitOpen(touch, await content(touch, 'theme'))
     await touch.touchscreen.tap(5, 5)
-    await waitOpen(touch, content('theme'), false)
+    await waitOpen(touch, await content(touch, 'theme'), false)
     assert.equal(await example(touch, 'theme').getByText('Theme: Dark').count(), 1)
 
     // A tap on another button behind the open, modal menu only closes the menu.
     let [start, end] = [trigger(touch, 'edges', 0), trigger(touch, 'edges', 1)]
     await end.scrollIntoViewIfNeeded()
     await start.tap()
-    await waitOpen(touch, content('edges'))
+    await waitOpen(touch, await content(touch, 'edges'))
     let target = (await end.boundingBox())!
     await touch.touchscreen.tap(target.x + target.width / 2, target.y + target.height / 2)
-    await waitOpen(touch, content('edges'), false)
+    await waitOpen(touch, await content(touch, 'edges'), false)
     await touch.evaluate(() => new Promise((resolve) => setTimeout(resolve, 300)))
-    assert.equal(await touch.locator(`${content('edges')}:popover-open`).count(), 0)
+    assert.equal(await touch.locator(`${await content(touch, 'edges')}:popover-open`).count(), 0)
     assert.equal(await end.getAttribute('aria-expanded'), 'false')
   })
 
@@ -319,7 +333,7 @@ describe('Dropdown Menu examples', () => {
 
     await trigger(page, 'two', 1).click()
     await page
-      .locator(`${content('two')}[data-open]`)
+      .locator(`${await content(page, 'two')}[data-open]`)
       .getByRole('menuitemradio', { name: 'System' })
       .click()
     await waitFocused(page, 'Preview theme')
@@ -333,9 +347,9 @@ describe('Dropdown Menu examples', () => {
     ])
 
     await trigger(page, 'two', 0).click()
-    let editor = page.locator(`${content('two')}[data-open]`)
+    let editor = page.locator(`${await content(page, 'two')}[data-open]`)
     assert.equal(await editor.getByRole('menuitemradio', { name: 'Light', checked: true }).count(), 1)
-    assert.equal(await page.locator(`${content('two')}[data-open]`).count(), 1)
+    assert.equal(await page.locator(`${await content(page, 'two')}[data-open]`).count(), 1)
 
     let ids = await page
       .locator('[data-slot="dropdown-menu-content"]')
@@ -353,12 +367,15 @@ describe('Dropdown Menu examples', () => {
     for (let current of [static_, page]) {
       let form = example(current, 'form')
       await form.getByRole('button', { name: 'Note theme' }).click()
-      await waitOpen(current, content('form'))
-      await current.locator(content('form')).getByRole('menuitemradio', { name: 'Dark' }).click()
+      await waitOpen(current, await content(current, 'form'))
+      await current
+        .locator(await content(current, 'form'))
+        .getByRole('menuitemradio', { name: 'Dark' })
+        .click()
       assert.equal(new URL(current.url()).pathname, '/')
-      if (await isOpen(current, content('form'))) {
+      if (await isOpen(current, await content(current, 'form'))) {
         await current.keyboard.press('Escape')
-        await waitOpen(current, content('form'), false)
+        await waitOpen(current, await content(current, 'form'), false)
       }
 
       await form.getByRole('button', { name: 'Save' }).click()
@@ -382,11 +399,11 @@ describe('Dropdown Menu examples', () => {
       if (current === page) await waitRunning(page)
       let serverOnly = example(current, 'server-only')
       await serverOnly.getByRole('button', { name: 'Theme' }).click()
-      await waitOpen(current, content('server-only'))
-      let menu = current.locator(content('server-only'))
+      await waitOpen(current, await content(current, 'server-only'))
+      let menu = current.locator(await content(current, 'server-only'))
       assert.equal(await menu.getByRole('menuitemradio', { name: 'Light', checked: true }).count(), 1)
       await current.keyboard.press('Escape')
-      await waitOpen(current, content('server-only'), false)
+      await waitOpen(current, await content(current, 'server-only'), false)
     }
   })
 
@@ -398,7 +415,7 @@ describe('Dropdown Menu examples', () => {
       let anchor = trigger(page, 'edges', index)
       await anchor.scrollIntoViewIfNeeded()
       await anchor.click()
-      let menu = `${content('edges')}[data-open]`
+      let menu = `${await content(page, 'edges')}[data-open]`
       await page.locator(menu).waitFor()
       await frames(page)
       let popup = await box(page, menu)
@@ -423,9 +440,9 @@ describe('Dropdown Menu examples', () => {
     let anchor = trigger(page, 'edges', 1)
     await anchor.scrollIntoViewIfNeeded()
     await anchor.click()
-    await page.locator(`${content('edges')}[data-open]`).waitFor()
+    await page.locator(`${await content(page, 'edges')}[data-open]`).waitFor()
     await frames(page)
-    let { left, right, top, bottom } = await box(page, `${content('edges')}[data-open]`)
+    let { left, right, top, bottom } = await box(page, `${await content(page, 'edges')}[data-open]`)
 
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
     assert.ok(left >= 5 && right <= 315, `${left} to ${right}`)
@@ -439,7 +456,7 @@ describe('Dropdown Menu examples', () => {
     ] as const) {
       let { page } = await open(t, { reducedMotion })
       let duration_ = await page
-        .locator(content('open-light'))
+        .locator(await content(page, 'open-light'))
         .evaluate((element) => getComputedStyle(element).transitionDuration)
       assert.equal(duration_, duration, reducedMotion)
     }
@@ -460,8 +477,8 @@ describe('Dropdown Menu examples', () => {
       probe.style.color = 'Highlight'
       let highlight = getComputedStyle(probe).color
       probe.remove()
-      let menu = document.querySelector('[data-example="theme"] [data-slot="dropdown-menu-content"]')!
       let item = document.activeElement!
+      let menu = item.closest('[data-slot="dropdown-menu-content"]')!
       return {
         forced: matchMedia('(forced-colors: active)').matches,
         canvasText,
@@ -486,9 +503,9 @@ describe('Dropdown Menu examples', () => {
     await frames(page)
 
     let button = await box(page, '[data-example="rtl"] [data-slot="dropdown-menu-trigger"]')
-    let menu = await box(page, content('rtl'))
+    let menu = await box(page, await content(page, 'rtl'))
     assert.equal(menu.right, button.right)
-    let checked = page.locator(`${content('rtl')} [data-checked]`)
+    let checked = page.locator(`${await content(page, 'rtl')} [data-checked]`)
     let row = await checked.evaluate((element) => element.getBoundingClientRect().left)
     let mark = await checked
       .locator('[data-slot="dropdown-menu-radio-item-indicator"]')

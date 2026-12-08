@@ -111,9 +111,11 @@ function parts(container: ParentNode) {
 }
 
 function openPanels(container: ParentNode) {
-  return [...container.querySelectorAll('[data-slot="navigation-menu-content"]:popover-open')].map(
-    (content) => content.querySelector('a')?.textContent,
-  )
+  let triggers = [...container.querySelectorAll('[data-slot="navigation-menu-trigger"]')]
+  // The panels render through a portal, into the body.
+  return [...document.querySelectorAll('[data-slot="navigation-menu-content"]:popover-open')]
+    .filter((content) => triggers.some((trigger) => trigger.getAttribute('aria-controls') === content.id))
+    .map((content) => content.querySelector('a')?.textContent)
 }
 
 describe('NavigationMenu in the browser', () => {
@@ -259,6 +261,55 @@ describe('NavigationMenu in the browser', () => {
     press(after)
     await settle()
     assert.deepEqual(openPanels(container), [])
+  })
+
+  it('renders its panels into the body, and Tab moves from a button through its open panel to the next button', async (t) => {
+    let { container } = mount(t, <Site />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let shiftTab = (target: Element) =>
+      target.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }),
+      )
+    assert.equal(content('Invoices').parentElement, document.body)
+    assert.equal(container.contains(content('Invoices')), false)
+
+    trigger('Invoices').focus()
+    press(trigger('Invoices'))
+    await settle()
+    assert.equal(key('Tab').defaultPrevented, true)
+    assert.equal(focused(), 'All invoices', 'the panel comes right after its button')
+    shiftTab(document.activeElement!)
+    assert.equal(focused(), 'Invoices')
+    assert.deepEqual(openPanels(container), ['All invoices'])
+
+    key('Tab')
+    content('Invoices').querySelectorAll('a')[1]!.focus()
+    key('Tab')
+    await settle()
+    assert.equal(focused(), 'Customers', 'the panel’s last link leads on to the next button')
+    assert.deepEqual(openPanels(container), [])
+  })
+
+  it('keeps its links in a navigation landmark named as the menu once a panel renders in the body', async (t) => {
+    let { container } = mount(t, <Site />)
+    await settle()
+    let panel = parts(container).content('Invoices')
+    assert.equal(panel.parentElement, document.body)
+    assert.equal(panel.getAttribute('role'), 'navigation')
+    assert.equal(panel.getAttribute('aria-label'), 'Main')
+
+    let labelled = mount(
+      t,
+      <div>
+        <h2 id="billing-heading">Billing</h2>
+        <Site aria-label={undefined} aria-labelledby="billing-heading" />
+      </div>,
+    )
+    await settle()
+    let named = parts(labelled.container).content('Invoices')
+    assert.equal(named.getAttribute('aria-labelledby'), 'billing-heading')
+    assert.equal(named.hasAttribute('aria-label'), false)
   })
 
   it('reports each change with a reason, follows a value the app controls, and keeps it when canceled', async (t) => {
