@@ -22,7 +22,7 @@ import { AlternateCanvas, alternateCanvasName, alternateCanvasTitle } from './pu
 import type { CreateItem } from './public/create-state.ts'
 import { defaultItem } from './public/create-state.ts'
 import type { GetCodeSetup } from './public/create-get-code.ts'
-import { registryBase, setupCommands } from './install.ts'
+import { registryBase, setupCommands, shadcnPackage } from './install.ts'
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import { basePath, href } from './site.ts'
 
@@ -97,7 +97,7 @@ export const getCodeSetup: GetCodeSetup = {
   lib: defaultDirectories.lib,
   registry: registryBase,
   setup: setupCommands,
-  shadcn: 'shadcn@latest',
+  shadcn: shadcnPackage,
   guide: href('docs/installation/'),
 }
 

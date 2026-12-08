@@ -14,6 +14,7 @@ import type { PresetFontFace } from '../../../../packages/cli/src/preset-fonts.t
 import { presetFontFace, presetFontFaceRules } from '../../../../packages/cli/src/preset-fonts.ts'
 import type { ApplyMode } from '../../../../packages/cli/src/preset-theme.ts'
 import { presetStyleSheet, resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
+import { addItems, heredoc, runPackage, writeFileCommand } from './shell-commands.ts'
 
 export type { ApplyMode }
 
@@ -74,8 +75,8 @@ export interface GetCodeSetup {
   guide: string
 }
 
-/** How an existing app's steps start shadcn's CLI, the same in every package manager. */
-const shadcnIn = (setup: GetCodeSetup, run = 'npx') => `${run} ${setup.shadcn}`
+/** The runner the steps start shadcn's CLI with where no package manager is picked, as the installation guide's commands do: every step for an existing app. */
+const defaultRunner = 'npx'
 
 /**
  * Steps joined into one list that stops at the first failure. A shell reads
@@ -156,13 +157,6 @@ export function presetFontsCss(config: PresetConfig): string {
   return `${sheetHeader(encodePreset(config), 'fonts')}\n@import './${fontsFolder}/fonts.css';\n\n${rules}`
 }
 
-/** A heredoc that writes `content` byte for byte, from the line after `command`. */
-const heredoc = (command: string, content: string) =>
-  `${command}\n${content.endsWith('\n') ? content : `${content}\n`}EOF`
-
-/** A shell command that writes `content` to `path` byte for byte, through a quoted heredoc. */
-const writeFile = (path: string, content: string) => heredoc(`cat > ${path} <<'EOF'`, content)
-
 /**
  * The shell function the existing-app steps place each preset file with:
  * `remixcn_place <temporary file> <path>`. Each step writes the preset's file
@@ -199,12 +193,12 @@ const download = (placing: Placing, { url, path }: { url: string; path: string }
 
 const place = (placing: Placing, path: string, content: string) =>
   placing === 'write'
-    ? writeFile(path, content)
+    ? writeFileCommand(path, content)
     : heredoc(`${temporary} && cat > "$remixcn_tmp" <<'EOF' && remixcn_place "$remixcn_tmp" ${path}`, content)
 
 /** The steps that add the preset's icons, which replace icons.tsx, the file every component draws its icons from. */
 const iconSteps = (setup: GetCodeSetup, config: PresetConfig) => [
-  `${shadcnIn(setup)} add @remixcn/${iconsItemOf(config)}`,
+  addItems(defaultRunner, setup.shadcn, [`@remixcn/${iconsItemOf(config)}`]),
 ]
 
 const fontSteps = (setup: GetCodeSetup, config: PresetConfig, placing: Placing) => [
@@ -238,11 +232,11 @@ export function applySteps(setup: GetCodeSetup, config: PresetConfig): Record<Ap
 }
 
 /** The steps that set up an app `remix new` just made: the installation guide's setup for shadcn's CLI, the theme, and the whole preset. */
-export function newAppSteps(setup: GetCodeSetup, config: PresetConfig, run = 'npx'): string[] {
+export function newAppSteps(setup: GetCodeSetup, config: PresetConfig, run = defaultRunner): string[] {
   return [
     ...setup.setup,
     // The icons come first: shadcn asks before it installs a style, such as the theme, it was named first.
-    `${shadcnIn(setup, run)} add @remixcn/${iconsItemOf(config)} @remixcn/theme`,
+    addItems(run, setup.shadcn, [`@remixcn/${iconsItemOf(config)}`, '@remixcn/theme']),
     ...fontSteps(setup, config, 'write'),
     ...themeSteps(setup, config, 'write'),
   ]
@@ -254,7 +248,7 @@ export function newProjectSteps(setup: GetCodeSetup, config: PresetConfig): Pack
     id,
     label,
     code: joinSteps([
-      `${run} remix@${setup.remixVersion} new ${newAppName}`,
+      runPackage(run, `remix@${setup.remixVersion}`, 'new', newAppName),
       `cd ${newAppName}`,
       install,
       ...newAppSteps(setup, config, run),
