@@ -360,40 +360,69 @@ describe('Canvas 02 of the Create editor', () => {
     assert.deepEqual(problems, [])
   })
 
-  it('lists the files within 10MB as chosen and names the ones it skipped, from their sizes alone, sending nothing', async (t) => {
+  it('lists the files within 10MB as chosen and names the ones it skipped, from their sizes alone, sending nothing, and takes the same file twice in a row', async (t) => {
     let { page, problems } = await open(t, `${canvas}?preset=${encodePreset(blue)}`)
     let sent: string[] = []
     page.on('request', (request) => sent.push(`${request.method()} ${request.url()} ${request.postData() ?? ''}`))
     let upload = page.locator('[data-create-card="file-upload"]')
     let status = upload.getByRole('status')
+    let input = upload.locator('input[type="file"]')
+    // Each change the input fires, with the files it held then, before the card's own handler empties it.
+    await input.evaluate((node: HTMLInputElement) => {
+      let seen: string[][] = []
+      Object.assign(window, { uploadChanges: seen })
+      window.addEventListener(
+        'change',
+        (event) => {
+          if (event.target === node) seen.push([...(node.files ?? [])].map((picked) => `${picked.name}:${picked.size}`))
+        },
+        { capture: true },
+      )
+    })
+    let changes = () => page.evaluate(() => (window as unknown as { uploadChanges: string[][] }).uploadChanges)
     let file = (name: string, size: number) => ({ name, mimeType: 'image/png', buffer: Buffer.alloc(size) })
-    let choose = async (files: ReturnType<typeof file>[]) => {
+    let choose = async (files: ReturnType<typeof file>[], expected: string, what: string) => {
+      let before = (await changes()).length
       let picker = page.waitForEvent('filechooser')
       await upload.getByRole('button', { name: 'Browse Files' }).click()
       let chooser = await picker
       assert.equal(chooser.isMultiple(), true, 'the picker takes several files')
       await chooser.setFiles(files)
+      await until(async () => (await changes()).length, before + 1, `${what}: the input fires one fresh change`)
+      assert.deepEqual(
+        (await changes())[before],
+        files.map((picked) => `${picked.name}:${picked.buffer.length}`),
+        `${what}: the change carries this selection`,
+      )
+      await until(() => status.textContent(), expected, what)
+      assert.deepEqual(
+        await input.evaluate((node: HTMLInputElement) => ({ value: node.value, files: node.files?.length })),
+        { value: '', files: 0 },
+        `${what}: the picker empties, so the same file can be chosen again`,
+      )
     }
 
-    await choose([file('sketch.png', 2_048), file('at-limit.png', 10_000_000), file('one-over.png', 10_000_001)])
-    await until(
-      () => status.textContent(),
+    await choose(
+      [file('sketch.png', 2_048), file('at-limit.png', 10_000_000), file('one-over.png', 10_000_001)],
       'Chosen: sketch.png, at-limit.png. Skipped, over 10MB: one-over.png. This preview uploads nothing.',
       'a mixed selection: within the limit, exactly at it, and one byte over',
     )
 
-    await choose([file('one-over.png', 10_000_001), file('poster.png', 12_000_000)])
-    await until(
-      () => status.textContent(),
+    await choose(
+      [file('one-over.png', 10_000_001), file('poster.png', 12_000_000)],
       'No file chosen. Skipped, over 10MB: one-over.png, poster.png. This preview uploads nothing.',
       'every file over the limit',
     )
 
-    await choose([file('sketch.png', 2_048)])
-    await until(
-      () => status.textContent(),
+    await choose(
+      [file('sketch.png', 2_048)],
       'Chosen: sketch.png. This preview uploads nothing.',
-      'a later valid selection replaces the status, the same file again too',
+      'a later valid selection replaces the status',
+    )
+    await choose(
+      [file('sketch.png', 2_048)],
+      'Chosen: sketch.png. This preview uploads nothing.',
+      'the same file again, right after it',
     )
 
     let names = ['sketch.png', 'at-limit.png', 'one-over.png', 'poster.png']
