@@ -18,6 +18,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-08',
     change:
+      "Select and Combobox render their lists through Remix 3.4.0's Portal once their client entry runs, at the end of the body or of the dialog, popover or form around their trigger or input, while the native select, the trigger and the input stay where they are, and stay inline in server HTML and without JavaScript",
+    prs: [835],
+  },
+  {
+    day: '2026-12-08',
+    change:
       "Popover, Hover Card and Tooltip render their popups through Remix 3.4.0's Portal once their client entry runs, at the end of the body or of the dialog, popover or form around their trigger, and stay inline in server HTML and without JavaScript",
     prs: [831],
   },

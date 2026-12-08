@@ -189,8 +189,8 @@ export const page: DocsPage = {
         <P>
           Each item's <Code>meta</Code> names the Remix version RemixCN tests it with, now 3.4.0, and installs into any
           Remix 3 app. Remix 3.4.0 added <Code>Portal</Code>, which renders part of a component somewhere else in the
-          same document while it keeps the context of the parts around it. Popover, Hover Card and Tooltip show their
-          popups through it, with the <Code>@remixcn/portal</Code> helper:
+          same document while it keeps the context of the parts around it. Popover, Hover Card, Tooltip, Select and
+          Combobox show their popups through it, with the <Code>@remixcn/portal</Code> helper:
         </P>
         <List>
           <li>

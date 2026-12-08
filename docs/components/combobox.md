@@ -2,7 +2,7 @@
 
 A text input that filters a list of items to choose from, with one value or several shown as chips. The chosen value lives in a native `<select>`, which is also the control until the script runs and on a page without JavaScript.
 
-- Source: `registry/ui/combobox.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `aria.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts` and `anchor-position.ts`, and `registry/ui/button.tsx` and `input-group.tsx`.
+- Source: `registry/ui/combobox.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `aria.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts` and `portal.tsx`, and `registry/ui/button.tsx` and `input-group.tsx`.
 - Examples: `registry/examples/combobox-example.tsx`. Run them with `bun run combobox-examples`.
 - Upstream: shadcn/ui [`combobox.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/combobox.tsx), its [examples](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/combobox-example.tsx) and [docs](https://ui.shadcn.com/docs/components/base/combobox), and [Base UI Combobox](https://base-ui.com/react/components/combobox.md).
 
@@ -218,6 +218,7 @@ In place of Base UI's `useFilter()`: `contains`, `startsWith` and `endsWith` wit
 - **Static items.** Without `items`, hand-written ComboboxItems show and can be chosen, but nothing filters them, as Base UI's Empty and filtering need `items`.
 - **Several comboboxes.** Each has its own ids, layer and value. Focus leaving one closes its list.
 - **In a dialog.** The list opens above the dialog in the top layer, and Escape closes only the list.
+- **Where it renders.** Once its client entry runs, the popup renders through Remix's `Portal` into the body, or into the dialog, popover or form around the input, or the trigger when the search sits in the popup, or an element marked with `data-portal-container`. So it stays usable in a modal dialog, its items still read the context of the parts around the combobox, and a search with a `name` still submits with the form around it. The input, the trigger and the native select stay where you render them, with their labels and their form, and focus stays in the input while the highlight moves. The popup keeps the `dir`, `lang` and `data-theme` it had beside its input, and Tab moves between a popup that isn't modal and the page as if it sat where you render it. A listener or theme token on a wrapper around the combobox reaches the popup only once you mark that wrapper with `data-portal-container`, or set the token on the root or on the popup with `mix`. Server HTML keeps the popup in place, closed. Without `Portal`, as in an app locked to a `remix/component` from before Remix 3.4.0, it renders in place.
 - **Overrides.** A `css()` you pass with `mix` renders after the part's own rule, so it wins.
 
 ## Source and behavior map
@@ -239,7 +240,7 @@ In place of Base UI's `useFilter()`: `contains`, `startsWith` and `endsWith` wit
 | `ComboboxClear` on `Combobox.Clear` | Inside `ComboboxInput` with `showClear` | Not exported, as in shadcn |
 | `ComboboxTrigger` on `Combobox.Trigger` | `ComboboxTrigger` | Looks like a select's trigger, since `render` isn't ported; the chevron inside ComboboxInput is an InputGroupButton |
 | `ComboboxValue` on `Combobox.Value` | Same | No element of its own; `placeholder` and function children as in Base UI |
-| `ComboboxContent` on `Portal`, `Positioner` and `Popup` | `ComboboxContent`, a native popover | The top layer replaces the portal; same side, offset and align defaults as shadcn |
+| `ComboboxContent` on `Portal`, `Positioner` and `Popup` | `ComboboxContent`, a native popover, rendered through `portal.tsx` | Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around its input, or an element marked with `data-portal-container`, which stand in for `container`. Server HTML stays in place. Without `Portal`, it renders in place. Same side, offset and align defaults as shadcn |
 | Positioner `collisionBoundary`, `sticky`, `positionMethod`, `disableAnchorTracking`, `arrowPadding`, offset functions | Not ported | Offsets are numbers |
 | `Combobox.Status` | A status inside ComboboxContent | Says the results once a search rests, with `resultsLabel` |
 | `ComboboxList`, `ComboboxCollection`, `ComboboxGroup`, `ComboboxLabel` on `List`, `Collection`, `Group`, `GroupLabel` | Same | A labelled group is an optgroup in the native select |
