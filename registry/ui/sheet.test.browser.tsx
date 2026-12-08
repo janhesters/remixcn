@@ -22,7 +22,12 @@ import type { SheetSide } from './sheet.tsx'
 const tokens = css({ '--spacing': '0.25rem', '--radius-md': '0.25rem', '--text-sm': '0.875rem' })
 
 function mount(t: TestContext, node: RemixNode) {
-  let result = render(<div mix={tokens}>{node}</div>)
+  // The tokens' wrapper holds the dialog, which otherwise renders through a portal into the body.
+  let result = render(
+    <div mix={tokens} data-portal-container="">
+      {node}
+    </div>,
+  )
   t.after(() => {
     result.cleanup()
     for (let layer of getOpenLayers(document)) layer.release()

@@ -1010,9 +1010,10 @@ async function open(t: TestContext, node: RemixNode = <Opener />) {
   await settle()
   await nextFrame()
   await settle()
-  let dialog = result.$('dialog') as HTMLDialogElement
-  let input = result.$('input') as HTMLInputElement
-  return { ...result, trigger, dialog, input }
+  // The dialog renders through a portal into the body.
+  let dialog = document.querySelector('dialog') as HTMLDialogElement
+  let input = dialog.querySelector('input') as HTMLInputElement
+  return { ...result, $: (selector: string) => dialog.querySelector(selector), trigger, dialog, input }
 }
 
 describe('CommandDialog', () => {

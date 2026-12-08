@@ -27,7 +27,8 @@ function mount(t: TestContext, node: RemixNode) {
     result.cleanup()
     for (let layer of getOpenLayers(document)) layer.release()
   })
-  return result
+  // The dialog renders through a portal into the body, so look in the whole document.
+  return { ...result, $: (selector: string) => document.querySelector(selector) }
 }
 
 function nextFrame() {

@@ -746,6 +746,7 @@ export function InstalledPage() {
           'layer',
           'licenses',
           'modal',
+          'portal',
           'styles',
           'theme',
         ])

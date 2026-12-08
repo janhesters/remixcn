@@ -160,7 +160,7 @@ const shots: Shot[] = [
       let dialog = page.getByRole('dialog', { name: 'Select framework' })
       await dialog.waitFor()
       await dialog.getByRole('combobox', { name: 'Framework' }).click()
-      await waitOpen(page, 'In a dialog')
+      await dialog.locator('[data-slot="combobox-content"][data-open]').waitFor()
     },
   },
   {

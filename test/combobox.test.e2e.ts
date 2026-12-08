@@ -573,10 +573,19 @@ describe('Combobox examples', () => {
     let dialog = page.getByRole('dialog', { name: 'Select framework' })
     await dialog.waitFor()
     await dialog.getByRole('combobox', { name: 'Framework' }).click()
-    await waitOpen(page, 'In a dialog')
-    assert.ok(await content(page, 'In a dialog').evaluate((element) => element.getBoundingClientRect().height > 0))
+    // Once it runs, the dialog renders through a portal into the body (#825), and the list stays inside it.
+    let list = dialog.locator('[data-slot="combobox-content"]')
+    let listOpen = (open: boolean) =>
+      page.waitForFunction(
+        (open) =>
+          document.querySelector('dialog[open] [data-slot="combobox-content"]')?.matches(':popover-open') === open,
+        open,
+        { timeout: 5000 },
+      )
+    await listOpen(true)
+    assert.ok(await list.evaluate((element) => element.getBoundingClientRect().height > 0))
     await page.keyboard.press('Escape')
-    await waitOpen(page, 'In a dialog', false)
+    await listOpen(false)
     assert.equal(await dialog.isVisible(), true)
     await page.keyboard.press('Escape')
     await dialog.waitFor({ state: 'hidden' })

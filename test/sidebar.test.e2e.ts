@@ -315,9 +315,29 @@ describe('Sidebar examples', () => {
     let { page } = await open(t, '/icons')
 
     await page.getByRole('link', { name: 'Reports' }).focus()
+    await page.evaluate((selector) => {
+      let added: Element[] = []
+      Reflect.set(window, 'addedSheets', added)
+      new MutationObserver((records) => {
+        for (let record of records) {
+          for (let node of record.addedNodes) {
+            if (node instanceof Element)
+              added.push(...(node.matches(selector) ? [node] : node.querySelectorAll(selector)))
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true })
+    }, sheet)
     await page.setViewportSize({ width: 390, height: 720 })
     await page.locator(sheet).waitFor({ state: 'attached' })
     await waitFocused(page, 'Toggle Sidebar')
+    // The sheet mounts once, where it renders, rather than in place and then again in its destination.
+    assert.deepEqual(
+      await page.evaluate((selector) => {
+        let added = Reflect.get(window, 'addedSheets') as Element[]
+        return [added.length, added[0] === document.querySelector(selector), added[0]?.isConnected]
+      }, sheet),
+      [1, true, true],
+    )
 
     await page.keyboard.press('Enter')
     await page.locator(`${sheet}[open]`).waitFor()

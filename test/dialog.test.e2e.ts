@@ -220,6 +220,154 @@ describe('Dialog examples', () => {
     await page.waitForFunction(() => document.activeElement?.textContent === 'Show notice')
   })
 
+  it('render through the portal once hydrated, with the theme, direction and form around them', async (t) => {
+    let { page } = await open(t)
+    /** Where the dialog a trigger opens sits, and what it carries. */
+    let placement = (section: string, title: string, name: string) =>
+      page
+        .locator(`section[aria-labelledby="${section}"] [data-example="${title}"], [data-panel="${title}"]`)
+        .getByRole('button', { name, exact: true })
+        .first()
+        .evaluate((trigger) => {
+          let dialog = document.getElementById(trigger.getAttribute('aria-controls') ?? '')!
+          return {
+            parent: dialog.parentElement === document.body ? 'body' : dialog.parentElement!.localName,
+            beside: Boolean(trigger.closest('[data-example], [data-panel]')?.contains(dialog)),
+            theme: dialog.getAttribute('data-theme'),
+            dir: dialog.getAttribute('dir'),
+            lang: dialog.getAttribute('lang'),
+          }
+        })
+
+    assert.deepEqual(await placement('dialog', 'Not modal', 'Keyboard shortcuts'), {
+      parent: 'body',
+      beside: false,
+      theme: null,
+      dir: null,
+      lang: null,
+    })
+    // A form around it keeps owning its fields, so it renders at the end of the form.
+    assert.deepEqual(await placement('dialog', 'With form', 'Open Dialog'), {
+      parent: 'form',
+      beside: true,
+      theme: null,
+      dir: null,
+      lang: null,
+    })
+    assert.deepEqual(await placement('alert-dialog', 'dark', 'Delete Chat'), {
+      parent: 'body',
+      beside: false,
+      theme: 'dark',
+      dir: null,
+      lang: null,
+    })
+    assert.deepEqual(await placement('direction', 'تنبيه', 'Share Project'), {
+      parent: 'body',
+      beside: false,
+      theme: null,
+      dir: 'rtl',
+      lang: 'ar',
+    })
+
+    await openFrom(page, 'alert-dialog', 'In a dialog', 'Open dialog', { slot: 'dialog-content' })
+    await openDialog(page).getByRole('button', { name: 'Void invoice' }).click()
+    await page.waitForFunction(() => document.querySelectorAll('dialog[open]').length === 2)
+    // The alert dialog opened from the dialog renders inside it, so the modal dialog's subtree holds it.
+    assert.equal(
+      await page.evaluate(() => {
+        let [outer, inner] = [...document.querySelectorAll('dialog[open]')]
+        return outer!.parentElement === document.body && inner!.parentElement === outer
+      }),
+      true,
+    )
+  })
+
+  it('keep a dialog the browser opened before the script ran open and in place, with focus and what was typed', async (t) => {
+    let { page } = await serveExamples(t, 'dialog', createDialogExamples)
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+    let release!: () => void
+    let released = new Promise<void>((resolve) => (release = resolve))
+    await page.route(
+      (url) => /\.(ts|tsx|js)$/.test(url.pathname),
+      async (route) => {
+        await released
+        await route.continue()
+      },
+    )
+    // The module scripts wait, so the page never reaches DOMContentLoaded until they're released.
+    await page.goto('/', { waitUntil: 'commit' })
+    if (!(await hasInvokerCommands(page))) return release()
+
+    let form = example(page, 'dialog', 'With form')
+    await form.getByRole('button', { name: 'Open Dialog' }).click()
+    await openDialog(page).getByLabel('Name', { exact: true }).fill('Acme Labs AG')
+    // Focus ends on the second field, with two characters selected.
+    let username = openDialog(page).getByLabel('Username')
+    await username.fill('@acme')
+    await username.evaluate((field: HTMLInputElement) => field.setSelectionRange(1, 3))
+    let field = await username.evaluateHandle((element) => element)
+
+    release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+
+    assert.deepEqual(
+      await field.evaluate((element: HTMLInputElement) => {
+        let dialog = element.closest('dialog')!
+        return {
+          connected: element.isConnected,
+          focused: element === document.activeElement,
+          value: element.value,
+          selection: [element.selectionStart, element.selectionEnd],
+          modal: dialog.matches(':modal'),
+          inExample: Boolean(element.closest('[data-example="With form"]')),
+        }
+      }),
+      { connected: true, focused: true, value: '@acme', selection: [1, 3], modal: true, inExample: true },
+    )
+    await page.keyboard.type('x')
+    assert.equal(await field.evaluate((element: HTMLInputElement) => element.value), '@xme')
+    assert.equal(await form.getByRole('button', { name: 'Open Dialog' }).getAttribute('aria-expanded'), 'true')
+
+    // The root owns it now: Escape closes it, and it opens again with what was typed.
+    await page.keyboard.press('Escape')
+    assert.equal(await page.locator('dialog[open]').count(), 0)
+    await openFrom(page, 'dialog', 'With form', 'Open Dialog')
+    assert.equal(await openDialog(page).getByLabel('Name', { exact: true }).inputValue(), 'Acme Labs AG')
+    await openDialog(page).getByRole('button', { name: 'Save changes' }).click()
+    await page.locator('[data-echo="fields"]').waitFor()
+    assert.deepEqual(await page.locator('[data-echo="fields"] dd').allInnerTexts(), ['Acme Labs AG', '@xme'])
+  })
+
+  it('keep a field edited before the script ran in a dialog the browser closed again', async (t) => {
+    let { page } = await serveExamples(t, 'dialog', createDialogExamples)
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+    let release!: () => void
+    let released = new Promise<void>((resolve) => (release = resolve))
+    await page.route(
+      (url) => /\.(ts|tsx|js)$/.test(url.pathname),
+      async (route) => {
+        await released
+        await route.continue()
+      },
+    )
+    await page.goto('/', { waitUntil: 'commit' })
+    if (!(await hasInvokerCommands(page))) return release()
+
+    await example(page, 'dialog', 'With form').getByRole('button', { name: 'Open Dialog' }).click()
+    await openDialog(page).getByLabel('Username').fill('@acme')
+    await page.keyboard.press('Escape')
+    assert.equal(await page.locator('dialog[open]').count(), 0)
+
+    release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    await openFrom(page, 'dialog', 'With form', 'Open Dialog')
+    assert.equal(await openDialog(page).getByLabel('Username').inputValue(), '@acme')
+    await openDialog(page).getByRole('button', { name: 'Save changes' }).click()
+    await page.locator('[data-echo="fields"]').waitFor()
+    assert.deepEqual(await page.locator('[data-echo="fields"] dd').allInnerTexts(), ['Pedro Duarte', '@acme'])
+  })
+
   it('work beside the page when not modal, and close when focus leaves them', async (t) => {
     let { page } = await open(t)
     await openFrom(page, 'dialog', 'Not modal', 'Keyboard shortcuts', { keyboard: true })

@@ -25,7 +25,8 @@ function mount(t: TestContext, node: RemixNode) {
     result.cleanup()
     for (let layer of getOpenLayers(document)) layer.release()
   })
-  return result
+  // The dialog renders through a portal into the body, so look in the whole document.
+  return { ...result, $: (selector: string) => document.querySelector(selector) }
 }
 
 function nextFrame() {
@@ -674,5 +675,173 @@ describe('Dialog in the browser', () => {
 
     assert.equal(node, $('dialog'))
     assert.equal(node?.dataset.test, 'custom')
+  })
+})
+
+describe('Dialog through the portal in the browser', () => {
+  it('renders at the end of the body with its context, and keeps the direction, language and theme around it', async (t) => {
+    let { act } = mount(
+      t,
+      <main data-theme="dark" dir="rtl" lang="ar">
+        <InvoiceDialog />
+        <button type="button">After</button>
+      </main>,
+    )
+    let dialog = document.querySelector('dialog') as HTMLDialogElement
+    let main = document.querySelector('main') as HTMLElement
+
+    assert.equal(dialog.parentElement, document.body, 'it renders in the body')
+    assert.equal(main.contains(dialog), false)
+    assert.equal(main.querySelector('[data-slot="portal-anchor"]')?.hasAttribute('hidden'), true)
+    assert.deepEqual([dialog.dir, dialog.lang, dialog.dataset.theme], ['rtl', 'ar', 'dark'])
+    // The title and description read the root's ids through the portal.
+    let title = dialog.querySelector('h2') as HTMLElement
+    assert.equal(dialog.getAttribute('aria-labelledby'), title.id)
+    assert.equal(button('Edit invoice').getAttribute('aria-controls'), dialog.id)
+
+    await act(() => button('Edit invoice').click())
+    await nextFrame()
+    assert.ok(dialog.matches(':modal'))
+    assert.equal((document.activeElement as HTMLInputElement).name, 'due')
+    await act(() => escape())
+    await nextFrame()
+    assert.equal(dialog.open, false)
+    assert.equal(document.activeElement, button('Edit invoice'))
+  })
+
+  it('stays inside the form around it, whose submit and reset still reach its field', async (t) => {
+    let { act } = mount(
+      t,
+      <form>
+        <input name="client" defaultValue="Acme Labs" />
+        <InvoiceDialog />
+      </form>,
+    )
+    let form = document.querySelector('form') as HTMLFormElement
+    let dialog = document.querySelector('dialog') as HTMLDialogElement
+    assert.equal(dialog.parentElement, form)
+
+    await act(() => button('Edit invoice').click())
+    let due = dialog.querySelector('input') as HTMLInputElement
+    due.value = '2026-12-31'
+    assert.deepEqual(
+      [...new FormData(form)],
+      [
+        ['client', 'Acme Labs'],
+        ['due', '2026-12-31'],
+      ],
+    )
+    form.reset()
+    assert.equal(due.value, '2026-11-30')
+  })
+
+  it('renders a nested dialog inside the dialog around it', async (t) => {
+    let { act } = mount(
+      t,
+      <Dialog>
+        <DialogTrigger>Invoice</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Invoice</DialogTitle>
+          <Dialog>
+            <DialogTrigger>Delete</DialogTrigger>
+            <DialogContent>
+              <DialogTitle>Delete invoice?</DialogTitle>
+              <DialogClose>Keep</DialogClose>
+            </DialogContent>
+          </Dialog>
+        </DialogContent>
+      </Dialog>,
+    )
+    let [outer, nested] = [...document.querySelectorAll('dialog')]
+    assert.equal(outer.parentElement, document.body)
+    assert.equal(nested.parentElement, outer)
+
+    await act(() => button('Invoice').click())
+    await act(() => button('Delete').click())
+    await nextFrame()
+    assert.ok(nested.matches(':modal'))
+    assert.equal(focused(), 'Keep')
+    await act(() => escape())
+    await nextFrame()
+    assert.equal(nested.open, false)
+    assert.ok(outer.matches(':modal'))
+    assert.equal(focused(), 'Delete')
+  })
+
+  it('moves Tab from a dialog that is not modal to the page after where it is declared', async (t) => {
+    let reasons: DialogChangeReason[] = []
+    let { act } = mount(
+      t,
+      <main>
+        <InvoiceDialog modal={false} onOpenChange={(_open, details) => reasons.push(details.reason)} />
+        <button type="button">After</button>
+      </main>,
+    )
+    let dialog = document.querySelector('dialog') as HTMLDialogElement
+    assert.equal(dialog.parentElement, document.body)
+
+    await act(() => button('Edit invoice').click())
+    await nextFrame()
+    // The corner Close button is its last stop.
+    button('Close', dialog).focus()
+    let tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
+    await act(() => document.activeElement!.dispatchEvent(tab))
+    assert.ok(tab.defaultPrevented)
+    assert.equal(focused(), 'After')
+    assert.equal(dialog.open, false)
+    assert.deepEqual(reasons, ['trigger-press', 'focus-out'])
+  })
+
+  it('opens one that starts open only once it renders in the portal', async (t) => {
+    let completed: boolean[] = []
+    mount(
+      t,
+      <main>
+        <InvoiceDialog defaultOpen onOpenChangeComplete={(open) => completed.push(open)} />
+      </main>,
+    )
+    let dialog = document.querySelector('dialog') as HTMLDialogElement
+    assert.equal(dialog.parentElement, document.body)
+    assert.equal(document.querySelectorAll('dialog').length, 1)
+    assert.ok(dialog.matches(':modal'))
+    await nextFrame()
+    assert.equal((document.activeElement as HTMLInputElement).name, 'due')
+    assert.deepEqual(completed, [true])
+  })
+
+  it('mounts the contents of a dialog the browser renders first only once, in its destination', async (t) => {
+    let mounts: Array<Element | null> = []
+    let removed = 0
+    let probe = (
+      <span
+        mix={ref((node, signal) => {
+          mounts.push(node.closest('dialog')?.parentElement ?? null)
+          signal.addEventListener('abort', () => removed++)
+        })}
+      />
+    )
+    let { act } = mount(
+      t,
+      <form>
+        <InvoiceDialog extra={probe} />
+      </form>,
+    )
+    let form = document.querySelector('form') as HTMLFormElement
+
+    assert.deepEqual(mounts, [form], 'it mounts once, at the end of the form around it')
+    assert.equal(removed, 0)
+    await act(() => button('Edit invoice').click())
+    await nextFrame()
+    assert.ok((document.querySelector('dialog') as HTMLDialogElement).matches(':modal'))
+    assert.deepEqual([mounts.length, removed], [1, 0])
+  })
+
+  it('removes the dialog and its anchor when it unmounts', async (t) => {
+    let { root } = mount(t, <InvoiceDialog />)
+    assert.ok(document.querySelector('dialog'))
+    root.render(null)
+    root.flush()
+    assert.equal(document.querySelector('dialog'), null)
+    assert.equal(document.querySelector('[data-slot="portal-anchor"]'), null)
   })
 })

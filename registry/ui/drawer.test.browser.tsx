@@ -31,7 +31,12 @@ const tokens = css({
 })
 
 function mount(t: TestContext, node: RemixNode) {
-  let result = render(<div mix={tokens}>{node}</div>)
+  // The tokens' wrapper holds the dialog, which otherwise renders through a portal into the body.
+  let result = render(
+    <div mix={tokens} data-portal-container="">
+      {node}
+    </div>,
+  )
   t.after(() => {
     result.cleanup()
     for (let layer of getOpenLayers(document)) layer.release()
@@ -786,7 +791,7 @@ describe('Drawer scroll regions across snap points in the browser', () => {
     // With a motion token, the padding that makes room for the peek moves over 200ms.
     let { act } = mount(
       t,
-      <div style={{ '--duration-normal': '100ms' }}>
+      <div style={{ '--duration-normal': '100ms' }} data-portal-container="">
         <FittingList />
       </div>,
     )

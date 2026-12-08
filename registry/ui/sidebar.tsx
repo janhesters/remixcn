@@ -465,6 +465,8 @@ export function SidebarProvider(handle: Handle<SidebarProviderProps, ProviderApi
       <div
         data-slot="sidebar-wrapper"
         data-restoring={restoring ? '' : undefined}
+        // The narrow layout's sheet and the sidebar's popups render at its end, so they keep its widths and shortcut.
+        data-portal-container=""
         {...props}
         mix={[wrapperRule, ref((node) => (wrapper = node)), mix]}
       >
