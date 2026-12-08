@@ -655,6 +655,26 @@ describe('positionFloating strategy', () => {
     }
   })
 
+  it('places a popup that starts before it shows as it shows, before its first frame, at its full size', async (t) => {
+    // Regression: a popover that mounted open, as one rendered through a portal does, was placed while
+    // still hidden, sized to the room below its anchor, and stayed there instead of flipping (#824).
+    // Regression: one placed only on the frame after it showed painted a frame away from its anchor; https://github.com/janhesters/remixcn/pull/831#pullrequestreview-6247693431
+    for (let measured of [false, true]) {
+      if (measured) t.mock.method(CSS, 'supports', () => false)
+      let { anchor, floating } = setup(t, `left: 300px; top: ${innerHeight - 40}px`)
+      floating.hidePopover()
+      floating.style.maxHeight = 'var(--available-height, 100%)'
+      start(t, floating, anchor, { side: 'bottom' })
+      floating.showPopover()
+      await Promise.resolve()
+
+      let label = measured ? 'measured' : 'css'
+      assert.equal(floating.dataset.side, 'top', label)
+      assert.equal(box(floating).bottom, innerHeight - 40, label)
+      assert.equal(floating.getBoundingClientRect().height, 100, label)
+    }
+  })
+
   it('places against a virtual anchor as it moves, hides with its element, and stops watching on cleanup', async (t) => {
     let { anchor, floating } = setup(t, 'left: 100px; top: 50px')
     let point = { x: 120, y: 60 }
