@@ -27,8 +27,15 @@ import type { ComboboxInputValueChangeDetails, ComboboxMultipleProps, ComboboxSi
 // Browser tests run without theme.css, so the tokens the layout reads are set here.
 const tokens = '--spacing: 0.25rem; --text-sm: 0.875rem; --text-sm--line-height: 1.25rem; --radius-md: 6px;'
 
+// The list renders through a portal once it runs (#827). The wrapper is its destination, so it reads the tokens and a
+// query of the container finds it; the tests of where it goes mount without one.
 function mount(t: TestContext, node: RemixNode, container?: HTMLElement) {
-  let result = render(<div style={tokens}>{node}</div>, container ? { container } : undefined)
+  let result = render(
+    <div style={tokens} data-portal-container>
+      {node}
+    </div>,
+    container ? { container } : undefined,
+  )
   t.after(() => {
     result.cleanup()
     for (let layer of getOpenLayers(document)) layer.release()
@@ -285,6 +292,33 @@ function formValues(form: HTMLFormElement, name = 'framework') {
 
 function chips(root: ParentNode) {
   return [...root.querySelectorAll<HTMLElement>('[data-slot="combobox-chip"]')]
+}
+
+/** Mounts without a marked wrapper, so the popup goes where an app's would. */
+function mountInPage(t: TestContext, node: RemixNode) {
+  let result = render(<div style={tokens}>{node}</div>)
+  t.after(() => {
+    result.cleanup()
+    for (let layer of getOpenLayers(document)) layer.release()
+  })
+  return result
+}
+
+/** Whether a press at the element's center reaches it, as it doesn't under an inert page. */
+function pressable(element: HTMLElement) {
+  let { clientX, clientY } = center(element)
+  let hit = document.elementFromPoint(clientX, clientY)
+  return Boolean(hit && element.contains(hit) && !hit.closest('[inert]'))
+}
+
+function Badge(handle: Handle<{ children?: RemixNode }, { mark: string }>) {
+  handle.context.set({ mark: '★' })
+  return () => handle.props.children
+}
+
+/** A mark from a provider around the combobox, which the popup keeps through the portal. */
+function BadgeMark(handle: Handle) {
+  return () => <span data-slot="badge-mark">{(handle.context.get(Badge) as { mark: string }).mark}</span>
 }
 
 describe('Combobox', () => {
@@ -1497,5 +1531,146 @@ describe('Combobox', () => {
     hide()
     await settle()
     assert.equal(getOpenLayers(document).length, 0)
+  })
+  it('renders the popup at the end of the body once it runs, with its context, keys and focus in the input', async (t) => {
+    let { container, cleanup } = mountInPage(
+      t,
+      <div>
+        <label for="badge-framework">Framework</label>
+        <Badge>
+          <Combobox name="framework" items={frameworks}>
+            <ComboboxInput id="badge-framework" placeholder="Select a framework" />
+            <ComboboxContent>
+              <ComboboxEmpty>No items found.</ComboboxEmpty>
+              <ComboboxList>
+                {(entry: string) => (
+                  <ComboboxItem key={entry} value={entry}>
+                    {entry}
+                    <BadgeMark />
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </Badge>
+      </div>,
+    )
+    await settle()
+    let { input, native } = parts(container)
+    let content = document.querySelector<HTMLElement>('[data-slot="combobox-content"]')!
+    let list = document.getElementById(input.getAttribute('aria-controls')!)!
+
+    assert.equal(content.parentElement, document.body)
+    assert.equal(container.contains(content), false)
+    assert.ok(content.contains(list))
+    assert.ok(container.contains(input) && container.contains(native), 'the input and the native select stay')
+    assert.equal(container.querySelector('label')?.control, input)
+
+    input.focus()
+    await type(input, 're')
+    assert.ok(isOpen(content))
+    assert.equal(input.getAttribute('aria-expanded'), 'true')
+    assert.deepEqual(shownItems(list), ['Remix★'], 'the items read the provider around the combobox')
+    await key(input, 'ArrowDown')
+    assert.equal(highlighted(input), 'Remix★')
+    assert.equal(document.activeElement, input, 'focus stays in the input while the highlight moves')
+    await key(input, 'Enter')
+    assert.equal(isOpen(content), false)
+    assert.equal(native.value, 'Remix')
+    assert.equal(document.activeElement, input)
+
+    await key(input, 'ArrowDown')
+    assert.ok(isOpen(content))
+    await key(input, 'Escape')
+    assert.equal(isOpen(content), false)
+    assert.equal(input.getAttribute('aria-expanded'), 'false')
+    assert.equal(document.activeElement, input)
+    assert.equal(native.value, 'Remix')
+
+    cleanup()
+    assert.equal(content.isConnected, false, 'the popup goes with the combobox')
+  })
+
+  it('renders the popup inside the modal dialog around it, where presses and keys reach it', async (t) => {
+    let { container } = mountInPage(
+      t,
+      <dialog aria-label="Project">
+        <Framework modal />
+        <button type="button">After</button>
+      </dialog>,
+    )
+    let dialog = container.querySelector('dialog')!
+    dialog.showModal()
+    t.after(() => dialog.close())
+    await settle()
+    let { input, native, content } = parts(container)
+    let after = dialog.querySelector<HTMLButtonElement>('button:not([data-slot])')!
+
+    assert.equal(dialog.lastElementChild, content, 'at the end of the dialog')
+    input.focus()
+    await key(input, 'ArrowDown')
+    assert.ok(isOpen(content))
+    assert.equal(highlighted(input), 'Next.js')
+    assert.ok(pressable(item(dialog, 'Remix')), 'the item takes presses')
+    await press(item(dialog, 'Remix'))
+    assert.equal(isOpen(content), false)
+    assert.equal(native.value, 'Remix')
+    assert.equal(document.activeElement, input)
+
+    await key(input, 'ArrowDown')
+    await key(input, 'Escape')
+    assert.equal(isOpen(content), false)
+    assert.ok(dialog.open, 'Escape closes only the popup')
+    assert.equal(document.activeElement, input)
+
+    await key(input, 'ArrowDown')
+    await key(input, 'Tab')
+    await wait(10)
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, after, 'Tab moves on in the dialog')
+  })
+
+  it('moves Tab from the search in its popup to the page around where the popup is declared', async (t) => {
+    let { container } = mountInPage(
+      t,
+      <form>
+        <button type="button">Before</button>
+        <Combobox name="framework" items={frameworks} defaultValue="Astro">
+          <ComboboxTrigger aria-label="Framework">
+            <ComboboxValue placeholder="Select a framework" />
+          </ComboboxTrigger>
+          <ComboboxContent>
+            <ComboboxInput showTrigger={false} placeholder="Search" aria-label="Search frameworks" />
+            <ComboboxList>{(entry: string) => <ComboboxItem value={entry}>{entry}</ComboboxItem>}</ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+        <button type="button">After</button>
+      </form>,
+    )
+    await settle()
+    let form = container.querySelector('form')!
+    let trigger = container.querySelector<HTMLButtonElement>('[data-slot="combobox-trigger"]')!
+    let { input, content } = parts(document)
+    let after = [...form.querySelectorAll('button')].find((button) => button.textContent === 'After')!
+
+    assert.equal(form.lastElementChild, content, 'at the end of the form')
+    trigger.focus()
+    await key(trigger, 'ArrowDown')
+    assert.ok(isOpen(content))
+    assert.equal(document.activeElement, input, 'the search takes focus')
+
+    let tab = await key(input, 'Tab')
+    await wait(10)
+    assert.ok(tab.defaultPrevented)
+    assert.equal(document.activeElement, after, 'on to the control after the combobox')
+    assert.equal(isOpen(content), false, 'focus left the popup')
+
+    trigger.focus()
+    await key(trigger, 'ArrowDown')
+    assert.equal(document.activeElement, input, 'the search takes focus again')
+    await key(input, 'Tab', { shiftKey: true })
+    await wait(10)
+    assert.equal(document.activeElement, trigger, 'back to the trigger')
+    assert.deepEqual(formValues(form), ['Astro'])
   })
 })

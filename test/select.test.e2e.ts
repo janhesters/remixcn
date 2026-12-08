@@ -64,8 +64,20 @@ function value(page: Page, title: string, index = 0) {
   return trigger(page, title, index).locator('[data-slot="select-value"]').innerText()
 }
 
+/**
+ * The list of the example's nth trigger. Once the select runs, the list renders through a portal at the end of the
+ * body, or of the dialog or form around it (#827), so the trigger names it with aria-controls.
+ */
 function content(page: Page, title: string, index = 0) {
-  return example(page, title).locator('[data-slot="select-content"]').nth(index)
+  let control = `(//*[@data-example="${title}"]//*[@data-slot="select-trigger"])[${index + 1}]/@aria-controls`
+  return page.locator(`xpath=//*[@data-slot="select-content"][*[@data-slot="select-list"]/@id = ${control}]`)
+}
+
+/** A CSS selector of the list `content()` finds, for the helpers that take one. */
+async function contentSelector(page: Page, title: string, index = 0) {
+  let id = await trigger(page, title, index).getAttribute('aria-controls')
+  assert.ok(id, `${title} names no list`)
+  return `[data-slot="select-content"]:has(> [id="${id}"])`
 }
 
 function isOpen(page: Page, title: string, index = 0) {
@@ -75,10 +87,11 @@ function isOpen(page: Page, title: string, index = 0) {
 /** Waits for the list to show or hide, after the render that follows an interaction. */
 function waitOpen(page: Page, title: string, open = true, index = 0) {
   return page.waitForFunction(
-    ([title, open, index]) =>
-      document
-        .querySelectorAll(`[data-example="${title}"] [data-slot="select-content"]`)
-        [index]?.matches(':popover-open') === open,
+    ([title, open, index]) => {
+      let trigger = document.querySelectorAll(`[data-example="${title}"] [data-slot="select-trigger"]`)[index]
+      let list = document.getElementById(trigger?.getAttribute('aria-controls') ?? '')
+      return list?.closest('[data-slot="select-content"]')?.matches(':popover-open') === open
+    },
     [title, open, index] as const,
     { timeout: 5000 },
   )
@@ -245,7 +258,12 @@ describe('Select examples', () => {
 
     await trigger(page, 'Groups').click()
     await waitOpen(page, 'Groups')
-    await example(page, 'Groups').getByRole('option', { name: 'Carrot' }).click()
+    assert.equal(
+      await content(page, 'Groups').evaluate((element) => element.parentElement === document.body),
+      true,
+      'the list renders at the end of the body',
+    )
+    await content(page, 'Groups').getByRole('option', { name: 'Carrot' }).click()
     await waitOpen(page, 'Groups', false)
     assert.equal(await value(page, 'Groups'), 'Carrot')
     assert.equal(await trigger(page, 'Groups').evaluate((element) => element === document.activeElement), true)
@@ -328,7 +346,7 @@ describe('Select examples', () => {
     )
     await trigger(page, 'Required').click()
     await waitOpen(page, 'Required')
-    await form.getByRole('option', { name: 'Canada' }).click()
+    await content(page, 'Required').getByRole('option', { name: 'Canada' }).click()
     await waitOpen(page, 'Required', false)
     await form.getByRole('button', { name: 'Save' }).click()
     assert.deepEqual(await echoed(page), [['country', 'CA']])
@@ -374,6 +392,17 @@ describe('Select examples', () => {
     await inside.click()
     await waitOpen(page, 'In a dialog')
     assert.ok(await content(page, 'In a dialog').evaluate((element) => element.getBoundingClientRect().height > 0))
+    assert.equal(
+      await content(page, 'In a dialog').evaluate((element) => element.parentElement?.matches('dialog:modal')),
+      true,
+      'the list renders inside the modal dialog',
+    )
+    await content(page, 'In a dialog').getByRole('option', { name: 'Banana' }).click()
+    await waitOpen(page, 'In a dialog', false)
+    assert.equal(await value(page, 'In a dialog'), 'Banana')
+    assert.equal(await inside.evaluate((element) => element === document.activeElement), true)
+    await page.keyboard.press('ArrowDown')
+    await waitOpen(page, 'In a dialog')
     await page.keyboard.press('Escape')
     await waitOpen(page, 'In a dialog', false)
     assert.equal(await dialog.isVisible(), true)
@@ -434,8 +463,8 @@ describe('Select examples', () => {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
       check(
         [
-          ...(await paintColors(page, '[data-example="Groups"] [role=option]')),
-          ...(await paintColors(page, '[data-example="Groups"] [data-slot="select-label"]')),
+          ...(await paintColors(page, `${await contentSelector(page, 'Groups')} [role=option]`)),
+          ...(await paintColors(page, `${await contentSelector(page, 'Groups')} [data-slot="select-label"]`)),
         ],
         colorScheme,
       )
@@ -452,6 +481,8 @@ describe('Select examples', () => {
       await page.emulateMedia({ colorScheme: 'light', forcedColors, reducedMotion: 'reduce' })
       if (forcedColors === 'active') await page.waitForFunction(() => matchMedia('(forced-colors: active)').matches)
       let styles = await example(page, 'Groups').evaluate((figure) => {
+        let trigger = figure.querySelector('[data-slot="select-trigger"]')!
+        let list = document.getElementById(trigger.getAttribute('aria-controls')!)!
         let outline = (element: Element) => {
           let style = getComputedStyle(element)
           return { style: style.outlineStyle, width: parseFloat(style.outlineWidth) }
@@ -462,9 +493,9 @@ describe('Select examples', () => {
         }
         return {
           trigger: outline(figure.querySelector('[data-slot="select-trigger"]')!),
-          item: outline(figure.querySelector('[role=option][data-highlighted]')!),
-          other: outline(figure.querySelector('[role=option]:not([data-highlighted])')!),
-          content: border(figure.querySelector('[data-slot="select-content"]')!),
+          item: outline(list.querySelector('[role=option][data-highlighted]')!),
+          other: outline(list.querySelector('[role=option]:not([data-highlighted])')!),
+          content: border(list.closest('[data-slot="select-content"]')!),
           triggerEdge: border(figure.querySelector('[data-slot="select-trigger"]')!),
         }
       })

@@ -80,7 +80,8 @@ describe('Batch #249 opening highlights', () => {
     let page = await open(t, createComboboxExamples)
     let trigger = page.locator('[data-example="In a popup"] [data-slot="combobox-trigger"]')
     await trigger.click()
-    let list = page.locator('[data-example="In a popup"] [data-slot="combobox-content"]')
+    // The popup renders in the body once the combobox runs (#827), so the trigger names it.
+    let list = page.locator(`[id="${await trigger.getAttribute('aria-controls')}"]`)
     await list.waitFor()
     let [triggerBox, listBox] = await Promise.all([trigger.boundingBox(), list.boundingBox()])
     assert.ok(triggerBox && listBox)

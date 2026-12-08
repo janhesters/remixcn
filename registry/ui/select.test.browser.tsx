@@ -12,8 +12,15 @@ import type { SelectContentProps, SelectProps, SelectValueChangeDetails } from '
 // Browser tests run without theme.css, so the tokens the layout reads are set here.
 const tokens = '--spacing: 0.25rem; --text-sm: 0.875rem; --text-sm--line-height: 1.25rem; --radius-md: 6px;'
 
+// The list renders through a portal once it runs (#827). The wrapper is its destination, so it reads the tokens and a
+// query of the container finds it; the tests of where it goes mount without one.
 function mount(t: TestContext, node: RemixNode, container?: HTMLElement) {
-  let result = render(<div style={tokens}>{node}</div>, container ? { container } : undefined)
+  let result = render(
+    <div style={tokens} data-portal-container>
+      {node}
+    </div>,
+    container ? { container } : undefined,
+  )
   t.after(() => {
     result.cleanup()
     for (let layer of getOpenLayers(document)) layer.release()
@@ -132,6 +139,33 @@ function Fruit(handle: Handle<FruitProps>) {
 
 function formValues(form: HTMLFormElement, name = 'fruit') {
   return new FormData(form).getAll(name)
+}
+
+/** Mounts without a marked wrapper, so the list goes where an app's would. */
+function mountInPage(t: TestContext, node: RemixNode) {
+  let result = render(<div style={tokens}>{node}</div>)
+  t.after(() => {
+    result.cleanup()
+    for (let layer of getOpenLayers(document)) layer.release()
+  })
+  return result
+}
+
+/** Whether a press at the element's center reaches it, as it doesn't under an inert page. */
+function pressable(element: HTMLElement) {
+  let { clientX, clientY } = center(element)
+  let hit = document.elementFromPoint(clientX, clientY)
+  return Boolean(hit && element.contains(hit) && !hit.closest('[inert]'))
+}
+
+function Season(handle: Handle<{ children?: RemixNode }, { name: string }>) {
+  handle.context.set({ name: 'Kiwi' })
+  return () => handle.props.children
+}
+
+/** An item's text from a provider around the select, which the list keeps through the portal. */
+function SeasonName(handle: Handle) {
+  return () => <span data-slot="season">{(handle.context.get(Season) as { name: string }).name}</span>
 }
 
 describe('Select', () => {
@@ -1073,5 +1107,127 @@ describe('Select', () => {
     let labelledBy = list.getAttribute('aria-labelledby')
     assert.ok(labelledBy)
     assert.equal(document.getElementById(labelledBy)?.textContent, 'Favorite fruit')
+  })
+  it('renders the list at the end of the body once it runs, with its context, keys and focus', async (t) => {
+    let { container, cleanup } = mountInPage(
+      t,
+      <div>
+        <label for="season-fruit">Fruit</label>
+        <Season>
+          <Fruit
+            triggerId="season-fruit"
+            extra={
+              <SelectItem value="kiwi">
+                <SeasonName />
+              </SelectItem>
+            }
+          />
+        </Season>
+      </div>,
+    )
+    await settle()
+    let { trigger, native } = parts(container)
+    let content = document.querySelector<HTMLElement>('[data-slot="select-content"]')!
+    let list = document.getElementById(trigger.getAttribute('aria-controls')!)!
+
+    assert.equal(content.parentElement, document.body)
+    assert.equal(container.contains(content), false)
+    assert.ok(content.contains(list))
+    assert.ok(container.contains(trigger) && container.contains(native), 'the trigger and the native select stay')
+    assert.equal(container.querySelector('label')?.control, trigger)
+    assert.equal(list.getAttribute('aria-labelledby'), null, 'named once it opens')
+
+    trigger.focus()
+    await key(trigger, 'ArrowDown')
+    assert.ok(isOpen(content))
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true')
+    assert.equal(document.activeElement, trigger)
+    assert.equal(document.getElementById(list.getAttribute('aria-labelledby')!)?.textContent, 'Fruit')
+    assert.equal(highlighted(trigger), 'Apple')
+    await key(trigger, 'End')
+    assert.equal(highlighted(trigger), 'Kiwi', 'the item reads the provider around the select')
+    await key(trigger, 'Enter')
+    assert.equal(isOpen(content), false)
+    assert.equal(valueText(trigger), 'Kiwi')
+    assert.equal(native.value, 'kiwi')
+    assert.equal(document.activeElement, trigger)
+
+    await key(trigger, 'ArrowDown')
+    assert.ok(isOpen(content))
+    assert.equal(highlighted(trigger), 'Kiwi')
+    await key(trigger, 'Escape')
+    assert.equal(isOpen(content), false)
+    assert.equal(trigger.getAttribute('aria-expanded'), 'false')
+    assert.equal(document.activeElement, trigger)
+    assert.equal(native.value, 'kiwi')
+
+    cleanup()
+    assert.equal(content.isConnected, false, 'the list goes with the select')
+  })
+
+  it('renders the list inside the modal dialog around it, where presses and keys reach it', async (t) => {
+    let { container } = mountInPage(
+      t,
+      <dialog aria-label="Order">
+        <Fruit defaultValue="banana" />
+        <button type="button">After</button>
+      </dialog>,
+    )
+    let dialog = container.querySelector('dialog')!
+    dialog.showModal()
+    t.after(() => dialog.close())
+    await settle()
+    let { trigger, native, content } = parts(container)
+
+    assert.equal(dialog.lastElementChild, content, 'at the end of the dialog')
+    await press(trigger)
+    assert.ok(isOpen(content))
+    assert.ok(pressable(item(dialog, 'Apple')), 'the item takes presses')
+    await press(item(dialog, 'Apple'))
+    assert.equal(isOpen(content), false)
+    assert.equal(native.value, 'apple')
+    assert.equal(document.activeElement, trigger)
+
+    await key(trigger, 'ArrowDown')
+    assert.equal(highlighted(trigger), 'Apple')
+    await key(trigger, 'Escape')
+    assert.equal(isOpen(content), false)
+    assert.ok(dialog.open, 'Escape closes only the list')
+    assert.equal(document.activeElement, trigger)
+
+    await key(trigger, 'ArrowDown')
+    await key(trigger, 'Tab')
+    await wait(10)
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, dialog.querySelector('button:not([data-slot])'), 'Tab moves on in the dialog')
+  })
+
+  it('renders the list at the end of its form, which gets one value and resets it', async (t) => {
+    let { container } = mountInPage(
+      t,
+      <form>
+        <Fruit defaultValue="apple" />
+        <input name="note" defaultValue="ripe" />
+      </form>,
+    )
+    await settle()
+    let form = container.querySelector('form')!
+    let { trigger, content } = parts(container)
+
+    assert.equal(content.parentElement, form)
+    assert.equal(form.lastElementChild, content)
+    await press(trigger)
+    await press(item(form, 'Banana'))
+    assert.deepEqual(
+      [...new FormData(form)],
+      [
+        ['fruit', 'banana'],
+        ['note', 'ripe'],
+      ],
+    )
+    form.reset()
+    await settle()
+    assert.equal(valueText(trigger), 'Apple')
+    assert.deepEqual(formValues(form), ['apple'])
   })
 })
