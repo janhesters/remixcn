@@ -3,11 +3,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import * as assert from 'remix/assert'
-import { beforeAll, describe, it } from 'remix/test'
+import { describe, it } from 'remix/test'
 
 import { text } from '../../test/html.ts'
 import { buildSiteCommand } from '../../test/site-command.ts'
-import { siteBuild } from '../../test/site-run.ts'
+import { beforeDocsSiteBuild, docsSetupLimit } from '../../test/docs-setup.ts'
 import { allBlocks, blockCategories, featuredBlocks } from './app/blocks.ts'
 import { rasterIcons } from './app/brand.ts'
 import { aiCrawlers, isSitemapDate, llmsFullLimit } from './app/catalog.ts'
@@ -40,23 +40,15 @@ let out = ''
 let files: string[] = []
 
 /**
- * A site build gets four minutes: the server lane runs its files side by side
- * on CI's four cores, and there a build took over a minute (#219, PR #202),
- * up to 167 seconds on main and 183 on a slow runner (#214). It stays under
- * the five minutes of test/site.ts, since the server lane's deadline in CI is
- * six. This file reads the run's shared build, which the Pages artifact's
- * tests read too, so the lane builds the site once for both (#328). The
- * build runs build:site's command, which checks its stdout (#781).
+ * This file reads the run's shared build, which the Pages artifact's tests
+ * read too, so the lane builds the site once for both (#328). The build runs
+ * build:site's command, which checks its stdout (#781), and the setup stops
+ * it at its own limit, before the runner's teardown removes its folder (#817).
  */
-const buildTimeout = 240_000
-
-beforeAll(
-  async () => {
-    out = await siteBuild(buildSiteCommand)
-    files = readdirSync(out, { recursive: true, encoding: 'utf8' }).filter((file) => file.includes('.'))
-  },
-  { timeout: buildTimeout },
-)
+beforeDocsSiteBuild(buildSiteCommand, (site) => {
+  out = site
+  files = readdirSync(out, { recursive: true, encoding: 'utf8' }).filter((file) => file.includes('.'))
+})
 
 function read(file: string) {
   return readFileSync(join(out, file), 'utf8')
@@ -1004,7 +996,7 @@ describe('the site build', () => {
 
   it(
     'replaces an earlier build, but no folder with other files, and nothing when llms-full.txt is over its limit, and reports the room a bundle at its limit leaves',
-    { timeout: buildTimeout + 60_000 },
+    { timeout: docsSetupLimit + 60_000 },
     async () => {
       let other = mkdtempSync(join(tmpdir(), 'remixcn-other-'))
       let earlier = mkdtempSync(join(tmpdir(), 'remixcn-earlier-'))
