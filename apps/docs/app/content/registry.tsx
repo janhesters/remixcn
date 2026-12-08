@@ -185,6 +185,38 @@ export const page: DocsPage = {
             resolve it.
           </li>
         </List>
+        <H3 id="remix-versions">Remix versions</H3>
+        <P>
+          Each item's <Code>meta</Code> names the Remix version RemixCN tests it with, now 3.4.0, and installs into any
+          Remix 3 app. Remix 3.4.0 added <Code>Portal</Code>, which renders part of a component somewhere else in the
+          same document while it keeps the context of the parts around it. Popover, Hover Card and Tooltip show their
+          popups through it, with the <Code>@remixcn/portal</Code> helper:
+        </P>
+        <List>
+          <li>
+            A portal renders only in the browser, inside a client entry. On the server, and until your client entry
+            runs, a popup renders where you put it, so a tooltip still describes its trigger and a popover still opens
+            without JavaScript. Once the entry runs, the popup moves to the end of the page, or of the dialog, popover
+            or form around its trigger, or of an element you mark with <Code>data-portal-container</Code>.
+          </li>
+          <li>
+            Where the popup lands decides what the DOM decides: which listeners hear its events, which form owns its
+            fields, the styles and tokens it inherits, and the Tab order. A date picker in a form still submits and
+            resets with it. A listener on a wrapper around the trigger, such as one that handles the links inside it,
+            hears the popup only once you mark the wrapper with <Code>data-portal-container</Code>. A token you set on a
+            wrapper reaches the popup only from the page's root, a marked wrapper or the popup's own rule. The popup
+            keeps the text direction, language and <Code>data-theme</Code> of its trigger, and Tab moves into it and out
+            of it where you declared it.
+          </li>
+          <li>
+            A popover the browser opened, focused or took input in before your entry ran stays where it is, with what it
+            holds.
+          </li>
+          <li>
+            Without <Code>Portal</Code>, as in an app whose lockfile holds a <Code>remix/component</Code> from before
+            Remix 3.4.0, popups render where you put them, as before.
+          </li>
+        </List>
       </Section>
       <Section {...sections.build}>
         <P>
