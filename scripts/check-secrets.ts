@@ -7,7 +7,7 @@ import { lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync 
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 
 import { exactUtf8, findSecrets, isSecretFile, showName, showPath, splitGitPaths } from './secrets.ts'
-import { scanTrace } from './trace-scan.ts'
+import { readTrace, scanTrace } from './trace-scan.ts'
 
 /** How long the check reads traces in all, so a CI job keeps time to upload what passed. */
 const traceSeconds = 90
@@ -109,25 +109,40 @@ function check(file: Listed): Checked {
 }
 
 /**
- * Checks a trace as a file, then each of its entries. A trace the check can't
- * read or finish comes back with the reason, and without bytes to stage; a
- * credential it found before then still counts.
+ * Checks a trace as a file, read in chunks, then each of its entries. A trace
+ * the check can't read or finish comes back with the reason, and without bytes
+ * to stage; a credential it found before then still counts. The bytes it
+ * stages are the ones both checks read.
  */
 async function checkTrace(file: Listed, signal: AbortSignal): Promise<Checked & { unchecked?: string }> {
-  let checked = check(file)
-  if (!checked.bytes) {
-    let unreadable = checked.problems.find((problem) => problem.kind === 'unreadable')
-    return unreadable ? { problems: [], unchecked: "it can't be read" } : checked
+  if (isSecretFile(file.rules)) {
+    return { problems: [{ kind: 'credential', message: `${file.show()}: ${fileRule}` }] }
   }
-  let { findings, unchecked } = await scanTrace(checked.bytes, { signal })
-  let problems = [
-    ...checked.problems,
+  if (file.path === undefined) return { problems: [], unchecked: "it can't be read" }
+
+  let read: ReturnType<typeof readTrace>
+  try {
+    read = readTrace(file.path)
+  } catch (error) {
+    let code = (error as NodeJS.ErrnoException).code
+    if (code === 'ENOENT' || code === 'ENOTDIR') {
+      return { problems: [{ kind: 'missing', message: `${file.show()}: is listed, but missing from disk` }] }
+    }
+    return { problems: [], unchecked: "it can't be read" }
+  }
+  let problems: Problem[] = read.finding
+    ? [{ kind: 'credential', message: `${file.show()}:${read.finding.line}: looks like ${read.finding.kind}` }]
+    : []
+  if ('unchecked' in read) return { problems, unchecked: read.unchecked }
+
+  let { findings, unchecked } = await scanTrace(read.bytes, { signal })
+  problems.push(
     ...findings.map(({ entry, kind, line }): Problem => ({
       kind: 'credential',
       message: `${file.show()}: ${entry}${line === undefined ? `: ${fileRule}` : `:${line}: looks like ${kind}`}`,
     })),
-  ]
-  return unchecked ? { problems, unchecked } : { problems, bytes: checked.bytes }
+  )
+  return unchecked ? { problems, unchecked } : { problems, bytes: read.bytes }
 }
 
 /** Says a trace stays out, in the log and, in GitHub Actions, as a warning on the run. */

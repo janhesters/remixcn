@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process'
 import {
+  appendFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -10,16 +11,17 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { crc32 } from 'node:zlib'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { Uint8ArrayReader, Uint8ArrayWriter, ZipWriter } from '@zip.js/zip.js'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { exactUtf8, findSecrets, isSecretFile, showPath } from './secrets.ts'
-import { traceLimits } from './trace-scan.ts'
+import { createSecretScanner, exactUtf8, findSecrets, isSecretFile, showPath } from './secrets.ts'
+import type { SecretFinding } from './secrets.ts'
+import { readTrace, traceChunkBytes, traceLimits } from './trace-scan.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
@@ -53,6 +55,146 @@ describe('findSecrets', () => {
     ].join('\n')
 
     assert.deepEqual(findSecrets(text), [])
+  })
+})
+
+/** Scans text in the pieces given, as a chunked read does. */
+function scanPieces(pieces: string[]) {
+  let scanner = createSecretScanner()
+  let findings = pieces.flatMap((piece) => scanner.write(piece))
+  return [...findings, ...scanner.end()]
+}
+
+/** Findings in the order `findSecrets` gives them: by line, then by rule. */
+function inLineOrder(findings: SecretFinding[]) {
+  let rule = (kind: string) => Object.keys(examples).indexOf(kind)
+  return findings.toSorted((a, b) => a.line - b.line || rule(a.kind) - rule(b.kind))
+}
+
+/** A repeatable sequence of numbers in [0, 1), so a generated case fails the same way every run. */
+function numbers(seed: number) {
+  return () => {
+    seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648
+    return seed / 2_147_483_648
+  }
+}
+
+describe('createSecretScanner', () => {
+  /** Lines whose matches depend on what comes before, after or between their parts. */
+  const edges = [
+    ...Object.values(examples).map((secret) => `before ${secret} after`),
+    `${examples['an npm token']}0`,
+    `${examples['an npm token']}_`,
+    `${examples['an AWS access key']}9`,
+    `x${examples['a GitHub token']}`,
+    `é${examples['a GitHub token']}`,
+    ...[' \t =\r ${NPM_TOKEN}', ' = $', ' = $$', ' = ${NPM_TOKEN}', `\u00a0=${' '.repeat(100)}x`].map(
+      (setting) => `//registry.npmjs.org/:_auth${'Token'}${setting}`,
+    ),
+    ...[`${'A B '.repeat(40)}PRIVATE PRIVATE`, `${'LONGWORD'.repeat(10)} PRIVATE`, `${'LONGWORD'.repeat(10)}PRIVATE`]
+      .concat(['RSA  PRIVATE', 'PRIVATE KEY----x-----BEGIN PRIVATE'])
+      .map((header) => `-----BEGIN ${header} ${'KEY'}-----`),
+  ]
+
+  it('finds what findSecrets finds, wherever a read splits the line', () => {
+    for (let line of edges) {
+      let text = `first line\n${line}\nlast line`
+      for (let at = 0; at <= text.length; at += 1) {
+        let pieces = [text.slice(0, at), text.slice(at)]
+        assert.deepEqual(inLineOrder(scanPieces(pieces)), findSecrets(text), `${JSON.stringify(line)} split at ${at}`)
+      }
+    }
+  })
+
+  it('keeps each rule across random splits of generated text', () => {
+    let random = numbers(771)
+    let parts = [
+      ...Object.values(examples),
+      '-----BEGIN ',
+      'PRIVATE',
+      ' KEY',
+      '-----',
+      'RSA ',
+      'ghp_',
+      'github_pat_',
+      'npm_',
+      ':_auth',
+      ':_authToken',
+      '=',
+      ' ',
+      '\t',
+      '\r',
+      '\u00a0',
+      '$',
+      '{',
+      'AKIA',
+      'xoxb-',
+      'sk_live_',
+      'AIza',
+      'sk-ant-',
+      'a1B2c3D4',
+      'ABCDEFGH23456789',
+      '_',
+      '-',
+      'x',
+      '\n',
+      '\0',
+      '\u00e9',
+    ]
+    let pick = () => parts[Math.floor(random() * parts.length)]!
+    for (let round = 0; round < 3000; round += 1) {
+      let text = Array.from({ length: 1 + Math.floor(random() * 30) }, () =>
+        pick().repeat(random() < 0.2 ? 1 + Math.floor(random() * 30) : 1),
+      ).join('')
+      let pieces: string[] = []
+      for (let at = 0; at < text.length;) {
+        let size = 1 + Math.floor(random() * (random() < 0.5 ? 4 : 100))
+        pieces.push(text.slice(at, at + size))
+        at += size
+      }
+      assert.deepEqual(inLineOrder(scanPieces(pieces)), findSecrets(text), JSON.stringify(text))
+    }
+  })
+
+  it('finds a credential at the end of a very long line, and nothing in a long clean one', () => {
+    let clean = 'abc DEF 123 {"k":"v"} \u00e9\0 '.repeat(160_000)
+    let chunks = (text: string) => text.match(/[^]{1,65536}/g)!
+
+    assert.deepEqual(scanPieces(chunks(clean)), [])
+    for (let [kind, secret] of Object.entries(examples)) {
+      assert.deepEqual(scanPieces(chunks(`ok\n${clean}${secret}\n`)), [{ kind, line: 2 }], kind)
+    }
+  })
+
+  it('holds the same few characters however long a line grows, and each repeated match once', () => {
+    let held = (length: number) => {
+      let lines = [
+        `-----BEGIN ${'AB '.repeat(length / 3)}`,
+        `-----BEGIN ${'A'.repeat(length)}`,
+        `:_authToken${' '.repeat(length)}=${'\t'.repeat(length)}`,
+        `ghp_${'a'.repeat(length)}`,
+        'x'.repeat(length),
+      ]
+      let scanner = createSecretScanner()
+      let most = 0
+      for (let line of lines) {
+        for (let at = 0; at < line.length; at += 65_536) {
+          scanner.write(line.slice(at, at + 65_536))
+          most = Math.max(most, scanner.held())
+        }
+      }
+      return most
+    }
+    let repeated = createSecretScanner()
+    let findings = [
+      ...repeated.write(`${examples['a GitHub token']} `.repeat(100_000)),
+      ...repeated.write(examples['a GitHub token']),
+      ...repeated.end(),
+    ]
+
+    assert.equal(held(16 * 1024 * 1024), held(1024 * 1024))
+    assert.ok(held(1024 * 1024) <= 1024, `holds ${held(1024 * 1024)} characters`)
+    assert.deepEqual(findings, [{ kind: 'a GitHub token', line: 1 }])
   })
 })
 
@@ -342,13 +484,113 @@ function filesIn(directory: string) {
     .toSorted()
 }
 
-describe('check:secrets --stage', () => {
-  function stageSecrets(diagnostics: string, stage: string) {
-    return spawnSync(process.execPath, [join(root, 'scripts/check-secrets.ts'), '--stage', stage, diagnostics], {
-      cwd: root,
-      env: { ...process.env, GITHUB_ACTIONS: 'true' },
-      encoding: 'utf8',
+/** A ZIP of one stored entry whose archive takes exactly `bytes` bytes. */
+async function zipOfSize(bytes: number) {
+  let overhead = (await zipOf([['trace.trace', new Uint8Array(1), { level: 0 }]])).length - 1
+  let zip = await zipOf([['trace.trace', new Uint8Array(bytes - overhead), { level: 0 }]])
+  assert.equal(zip.length, bytes)
+  return zip
+}
+
+/** Lines of a Playwright trace's record file, `bytes` long, whose last line ends without a newline. */
+function traceRecords(bytes: number) {
+  return Buffer.alloc(bytes, '{"type":"log","message":"waiting"}\n')
+}
+
+describe('readTrace', () => {
+  function traceFile(t: { after(cleanup: () => void): void }, content: Buffer) {
+    let directory = mkdtempSync(join(tmpdir(), 'remixcn-trace-'))
+    t.after(() => rmSync(directory, { recursive: true, force: true }))
+    let path = join(directory, 'trace.zip')
+    writeFileSync(path, content)
+    return path
+  }
+
+  it('holds the bytes it read up to the archive limit, and none one byte past it', { timeout: 60_000 }, (t) => {
+    let content = traceRecords(traceLimits.archiveBytes)
+    let path = traceFile(t, content)
+
+    let atLimit = readTrace(path)
+    appendFileSync(path, '\n')
+    let pastLimit = readTrace(path)
+
+    assert.ok('bytes' in atLimit && atLimit.bytes.equals(content), 'it holds the bytes it scanned')
+    assert.equal(atLimit.finding, undefined)
+    assert.deepEqual(pastLimit, { unchecked: 'it is larger than 64 MiB' })
+  })
+
+  it('finds a raw credential past the archive limit, and holds no bytes', { timeout: 60_000 }, (t) => {
+    let records = traceRecords(traceLimits.archiveBytes + 1)
+    let lines = records.toString('latin1').split('\n').length
+    let path = traceFile(t, Buffer.concat([records, Buffer.from(` ${examples['a GitHub token']}\n{}\n`)]))
+
+    assert.deepEqual(readTrace(path), {
+      finding: { kind: 'a GitHub token', line: lines },
+      unchecked: 'it is larger than 64 MiB',
     })
+  })
+
+  it('finds a credential that crosses a read boundary', (t) => {
+    for (let [kind, secret] of Object.entries(examples)) {
+      let content = Buffer.from(`${'x'.repeat(traceChunkBytes - 5)} ${secret}\n{}\n`)
+      let path = traceFile(t, content)
+
+      for (let chunkBytes of [traceChunkBytes, 7]) {
+        let read = readTrace(path, { chunkBytes })
+        assert.deepEqual(read.finding, { kind, line: 1 }, `${kind} in chunks of ${chunkBytes}`)
+        assert.ok('bytes' in read && read.bytes.equals(content))
+      }
+    }
+  })
+
+  it(
+    'holds every byte of a file that grows past the size it had when it opened',
+    { skip: process.platform === 'linux' ? false : 'only Linux has files whose size reads as 0' },
+    () => {
+      let read = readTrace('/proc/version', { chunkBytes: 7 })
+
+      assert.ok('bytes' in read && read.bytes.length > 0 && read.bytes.equals(readFileSync('/proc/version')))
+    },
+  )
+})
+
+describe('check:secrets --stage', () => {
+  function stageSecrets(diagnostics: string, stage: string, nodeOptions: string[] = []) {
+    return spawnSync(
+      process.execPath,
+      [...nodeOptions, join(root, 'scripts/check-secrets.ts'), '--stage', stage, diagnostics],
+      { cwd: root, env: { ...process.env, GITHUB_ACTIONS: 'true' }, encoding: 'utf8' },
+    )
+  }
+
+  /**
+   * A module to preload into the check that fails the second read of every
+   * file it opens under a `traces` folder, as a disk error would.
+   */
+  function failingSecondRead(directory: string) {
+    let path = join(directory, 'failing-second-read.mjs')
+    writeFileSync(
+      path,
+      `import fs from 'node:fs'
+import { syncBuiltinESMExports } from 'node:module'
+const traces = new Map()
+const { openSync, readSync } = fs
+fs.openSync = (path, ...rest) => {
+  const file = openSync(path, ...rest)
+  if (String(path).includes('/traces/')) traces.set(file, 0)
+  return file
+}
+fs.readSync = (file, ...rest) => {
+  if (traces.has(file)) {
+    traces.set(file, traces.get(file) + 1)
+    if (traces.get(file) === 2) throw Object.assign(new Error('EIO: i/o error, read'), { code: 'EIO' })
+  }
+  return readSync(file, ...rest)
+}
+syncBuiltinESMExports()
+`,
+    )
+    return ['--import', pathToFileURL(path).href]
   }
 
   /** A diagnostics folder and a staging path beside it, which the check makes. */
@@ -455,6 +697,69 @@ describe('check:secrets --stage', () => {
     assert.match(result.stdout, /^::warning::.*traces\/cut\.zip: can't be checked/m)
     assert.match(result.stdout, /✓ 2 files in .* hold no credentials/)
     assert.deepEqual(filesIn(stage), ['e2e.log', 'traces/clean.zip'])
+  })
+
+  it(
+    'leaves out a trace past the archive limit that holds no credential, and stages the rest as it read them',
+    { timeout: 120_000 },
+    async (t) => {
+      let { diagnostics, stage } = folders(t)
+      let clean = await zipOf([['trace.trace', '{"type":"before"}\n']])
+      let atLimit = await zipOfSize(traceLimits.archiveBytes)
+      writeFileSync(join(diagnostics, 'e2e.log'), 'ok\n')
+      writeFileSync(join(diagnostics, 'traces/clean.zip'), clean)
+      writeFileSync(join(diagnostics, 'traces/at-limit.zip'), atLimit)
+      writeFileSync(join(diagnostics, 'traces/past-limit.zip'), Buffer.concat([atLimit, Buffer.from('\n')]))
+
+      let result = stageSecrets(diagnostics, stage)
+
+      assert.equal(result.status, 0, result.stderr)
+      assert.match(
+        result.stderr,
+        /^! .*traces\/past-limit\.zip: can't be checked, since it is larger than 64 MiB, so it stays out of the upload$/m,
+      )
+      assert.match(result.stdout, /^::warning::.*traces\/past-limit\.zip: can't be checked/m)
+      assert.match(result.stdout, /✓ 3 files in .* hold no credentials/)
+      assert.deepEqual(filesIn(stage), ['e2e.log', 'traces/at-limit.zip', 'traces/clean.zip'])
+      assert.ok(readFileSync(join(stage, 'traces/at-limit.zip')).equals(atLimit))
+      assert.ok(readFileSync(join(stage, 'traces/clean.zip')).equals(clean))
+    },
+  )
+
+  it('blocks the upload for a raw credential past the archive limit, without printing it', { timeout: 60_000 }, (t) => {
+    let { diagnostics, stage } = folders(t)
+    let token = examples['a GitHub token']
+    writeFileSync(join(diagnostics, 'e2e.log'), 'ok\n')
+    writeFileSync(
+      join(diagnostics, 'traces/large.zip'),
+      Buffer.concat([traceRecords(traceLimits.archiveBytes + 1), Buffer.from(`\nAuthorization: token ${token}\n`)]),
+    )
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /traces\/large\.zip:\d+: looks like a GitHub token/)
+    assert.match(result.stderr, /traces\/large\.zip: can't be checked, since it is larger than 64 MiB/)
+    for (let output of [result.stdout, result.stderr]) assert.ok(!output.includes(token))
+    assert.ok(!existsSync(stage), 'nothing is staged')
+  })
+
+  it('keeps a raw credential it found before a later read of the trace failed', (t) => {
+    let { diagnostics, stage } = folders(t)
+    let token = examples['a GitHub token']
+    writeFileSync(join(diagnostics, 'e2e.log'), 'ok\n')
+    writeFileSync(
+      join(diagnostics, 'traces/page.zip'),
+      Buffer.concat([Buffer.from(`Authorization: token ${token}\n`), traceRecords(4 * traceChunkBytes)]),
+    )
+
+    let result = stageSecrets(diagnostics, stage, failingSecondRead(dirname(diagnostics)))
+
+    assert.equal(result.status, 1, result.stderr)
+    assert.match(result.stderr, /traces\/page\.zip:1: looks like a GitHub token/)
+    assert.match(result.stderr, /traces\/page\.zip: can't be checked, since it can't be read/)
+    for (let output of [result.stdout, result.stderr]) assert.ok(!output.includes(token))
+    assert.ok(!existsSync(stage), 'nothing is staged')
   })
 
   it('blocks the whole upload for a credential in a plain log', async (t) => {

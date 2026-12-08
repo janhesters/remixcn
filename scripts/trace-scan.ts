@@ -1,3 +1,5 @@
+import { closeSync, fstatSync, openSync, readSync } from 'node:fs'
+
 import {
   ERR_ENCRYPTED,
   ERR_SPLIT_ZIP_FILE,
@@ -8,7 +10,8 @@ import {
 } from '@zip.js/zip.js'
 import type { FileEntry } from '@zip.js/zip.js'
 
-import { findSecrets, isSecretFile, showName } from './secrets.ts'
+import { createSecretScanner, findSecrets, isSecretFile, showName } from './secrets.ts'
+import type { SecretFinding } from './secrets.ts'
 
 const mebibyte = 1024 * 1024
 
@@ -35,6 +38,72 @@ export type TraceFinding = { entry: string; kind: string; line?: number }
  * block it.
  */
 export type TraceScan = { findings: TraceFinding[]; unchecked?: string }
+
+/** How much of a trace file the check reads at a time. */
+export const traceChunkBytes = 64 * 1024
+
+/**
+ * What reading a trace file found: the first credential its raw bytes hold,
+ * and the bytes it read for the ZIP check and the upload, or why it let them
+ * go.
+ */
+export type TraceRead = { finding?: SecretFinding } & ({ bytes: Buffer } | { unchecked: string })
+
+/**
+ * Reads a trace file in chunks and checks its raw bytes, as Latin-1, with the
+ * credential rules for plain files, so a trace past every limit is still
+ * checked to its end, in memory that doesn't grow with it. It holds the bytes
+ * it read for the ZIP check until they pass the archive limit, and then lets
+ * them go. Its first finding fails the trace: past the limit, it stops there.
+ * A file it opened but can't read to its end comes back unchecked, with any
+ * finding it made before. Only opening it throws.
+ */
+export function readTrace(
+  path: string | Buffer,
+  { limits = traceLimits, chunkBytes = traceChunkBytes }: { limits?: TraceLimits; chunkBytes?: number } = {},
+): TraceRead {
+  let file = openSync(path, 'r')
+  let finding: SecretFinding | undefined
+  try {
+    let scanner = createSecretScanner()
+    let held: Buffer | undefined = Buffer.allocUnsafe(Math.min(fstatSync(file).size, limits.archiveBytes))
+    let heldBytes = 0
+    let spare = Buffer.allocUnsafe(chunkBytes)
+    for (;;) {
+      let into: Buffer = held && heldBytes < held.length ? held : spare
+      let offset = into === held ? heldBytes : 0
+      let read = readSync(file, into, offset, Math.min(chunkBytes, into.length - offset), null)
+      if (read === 0) break
+      let bytes = into.subarray(offset, offset + read)
+      finding ??= scanner.write(bytes.toString('latin1'))[0]
+
+      if (held && into === held) heldBytes += read
+      else if (held && heldBytes + read <= limits.archiveBytes) {
+        held = grown(held, heldBytes, heldBytes + read, limits.archiveBytes)
+        heldBytes += bytes.copy(held, heldBytes)
+      } else held = undefined
+      if (finding && !held) return { finding, unchecked: tooLarge(limits) }
+    }
+    finding ??= scanner.end()[0]
+    let read = held ? { bytes: held.subarray(0, heldBytes) } : { unchecked: tooLarge(limits) }
+    return finding ? { finding, ...read } : read
+  } catch {
+    return { ...(finding && { finding }), unchecked: "it can't be read" }
+  } finally {
+    closeSync(file)
+  }
+}
+
+function tooLarge(limits: TraceLimits) {
+  return `it is larger than ${limits.archiveBytes / mebibyte} MiB`
+}
+
+/** A larger buffer with the bytes held so far, for a file that grew past the size it had when it opened. */
+function grown(held: Buffer, heldBytes: number, needed: number, limit: number): Buffer {
+  let larger = Buffer.allocUnsafe(Math.min(limit, Math.max(needed, held.length * 2)))
+  held.copy(larger, 0, 0, heldBytes)
+  return larger
+}
 
 const unsupported = new Set([
   ERR_ENCRYPTED,
@@ -94,9 +163,7 @@ export async function scanTrace(
   { limits = traceLimits, signal }: { limits?: TraceLimits; signal?: AbortSignal } = {},
 ): Promise<TraceScan> {
   let findings: TraceFinding[] = []
-  if (bytes.length > limits.archiveBytes) {
-    return { findings, unchecked: `it is larger than ${limits.archiveBytes / mebibyte} MiB` }
-  }
+  if (bytes.length > limits.archiveBytes) return { findings, unchecked: tooLarge(limits) }
 
   let reader = new ZipReader(new Uint8ArrayReader(bytes), {
     useWebWorkers: false,
