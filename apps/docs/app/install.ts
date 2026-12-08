@@ -4,6 +4,7 @@
 // CLI, and test/cli.test.ts copies files by hand with the same values.
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import { defaultAliases, defaultNamespace, defaultRegistryUrl } from '../../../packages/cli/src/project.ts'
+import { addItems, runPackage, writeFileCommand } from './public/shell-commands.ts'
 
 /** Where the theme stylesheet lands with the default aliases. */
 export const themePath = `${defaultDirectories.lib}/theme.css`
@@ -57,8 +58,14 @@ export const shadcnComponentsJson = {
   registries: { [defaultNamespace]: defaultRegistryUrl },
 }
 
+/** The runner the guides start shadcn's CLI with. */
+export const shadcnRunner = 'npx'
+
+/** The package of shadcn's published CLI a runner starts, which the Create editor's commands start too. */
+export const shadcnPackage = 'shadcn@latest'
+
 /** How every command starts shadcn's published CLI. */
-export const shadcnRun = 'npx shadcn@latest'
+export const shadcnRun = runPackage(shadcnRunner, shadcnPackage)
 
 /** An item's address in the @remixcn namespace, such as `@remixcn/button`. */
 export const itemAddress = (name: string) => `${defaultNamespace}/${name}`
@@ -67,10 +74,10 @@ export const itemAddress = (name: string) => `${defaultNamespace}/${name}`
  * The shadcn command that adds registry items by their names in the @remixcn
  * registry, each one namespaced, such as `npx shadcn@latest add @remixcn/select @remixcn/field`.
  */
-export const shadcnAddCommand = (names: string[]) => `${shadcnRun} add ${names.map(itemAddress).join(' ')}`
+export const shadcnAddCommand = (names: string[]) => addItems(shadcnRunner, shadcnPackage, names.map(itemAddress))
 
 /** The shadcn command that adds registry items by their payload URLs, such as `npx shadcn@latest add https://remixcn.com/r/button.json`. */
-export const shadcnUrlCommand = (names: string[]) => `${shadcnRun} add ${names.map(itemUrl).join(' ')}`
+export const shadcnUrlCommand = (names: string[]) => addItems(shadcnRunner, shadcnPackage, names.map(itemUrl))
 
 /** The shadcn commands that add Button: by its name in the @remixcn registry, or by its payload URL. */
 export const shadcnCommands = {
@@ -80,9 +87,9 @@ export const shadcnCommands = {
 
 /** The shadcn commands that find and read RemixCN items by the @remixcn namespace. */
 export const shadcnDiscoveryCommands = {
-  list: `${shadcnRun} list ${defaultNamespace}`,
-  search: `${shadcnRun} search ${defaultNamespace} --query dialog`,
-  view: `${shadcnRun} view ${itemAddress('button')}`,
+  list: runPackage(shadcnRunner, shadcnPackage, 'list', defaultNamespace),
+  search: runPackage(shadcnRunner, shadcnPackage, 'search', defaultNamespace, '--query', 'dialog'),
+  view: runPackage(shadcnRunner, shadcnPackage, 'view', itemAddress('button')),
 }
 
 /** The tsconfig.json option a `remix new` app sets, which reports the #remixcn/ imports shadcn's CLI keeps. */
@@ -151,10 +158,6 @@ export const relativeImportExample = {
   from: "'#remixcn/lib/styles.ts'",
   to: "'../../lib/styles.ts'",
 }
-
-/** A shell command that writes `content` to `path`, as a quoted heredoc keeps it, byte for byte. */
-export const writeFileCommand = (path: string, content: string) =>
-  `cat > ${path} <<'EOF'\n${content.endsWith('\n') ? content : `${content}\n`}EOF`
 
 /** The command that takes `rewriteRelativeImportExtensions` out of a `remix new` app's tsconfig.json. */
 export const rewriteOptionCommand = `node -e "const fs = require('fs'); const c = JSON.parse(fs.readFileSync('tsconfig.json', 'utf8')); delete c.compilerOptions.${rewriteOption}; fs.writeFileSync('tsconfig.json', JSON.stringify(c, null, 2) + '\\n')"`

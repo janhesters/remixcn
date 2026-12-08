@@ -10,7 +10,9 @@ import {
   registryUrl,
   relativeImportExample,
   rewriteOption,
+  shadcnAddCommand,
   shadcnCommands,
+  shadcnDiscoveryCommands,
   shadcnSetupComponentsJson,
   themeHrefSnippet,
   themeLinkSnippet,
@@ -187,8 +189,8 @@ export const page: DocsPage = {
           </li>
           <li>
             Add several items in one command, each with its namespace, such as{' '}
-            <Code>npx shadcn@latest add @remixcn/card @remixcn/dialog</Code>. The <A to="docs/cli/">CLI page</A> shows
-            how to find, view and preview items.
+            <Code>{shadcnAddCommand(['card', 'dialog'])}</Code>. The <A to="docs/cli/">CLI page</A> shows how to find,
+            view and preview items.
           </li>
         </List>
         <P>
@@ -292,7 +294,7 @@ export const page: DocsPage = {
           </li>
           <li>
             <strong>shadcn says an item "was not found".</strong> The name has a typo, or the item isn't in the
-            registry. <Code>npx shadcn@latest search {namespace} --query dialog</Code> lists the items that match.
+            registry. <Code>{shadcnDiscoveryCommands.search}</Code> lists the items that match.
           </li>
           <li>
             <strong>TypeScript reports TS2877.</strong> <Code>tsconfig.json</Code> still sets{' '}
