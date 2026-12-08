@@ -33,13 +33,21 @@ function trigger(page: Page, example: string, index = 0) {
   return page.locator(`[data-example="${example}"] [data-slot="dropdown-menu-trigger"]`).nth(index)
 }
 
+/** The menus the example's triggers open: they render in the body once their entry runs (#826). */
+async function menus(page: Page, example: string) {
+  let ids = await page
+    .locator(`[data-example="${example}"] [data-slot="dropdown-menu-trigger"]`)
+    .evaluateAll((triggers) => triggers.map((trigger) => trigger.getAttribute('aria-controls')))
+  return page.locator(ids.map((id) => `[id="${id}"]`).join(', '))
+}
+
 async function waitOpen(page: Page, example: string) {
-  await page.locator(`[data-example="${example}"] [data-slot="dropdown-menu-content"][data-open]`).first().waitFor()
+  await (await menus(page, example)).and(page.locator('[data-open]')).first().waitFor()
 }
 
 // A menu opened from the keyboard focuses its first choice on the next frame.
 async function waitFocusIn(page: Page, example: string) {
-  await page.locator(`[data-example="${example}"] [role="menuitemradio"]:focus`).waitFor()
+  await (await menus(page, example)).locator('[role="menuitemradio"]:focus').waitFor()
 }
 
 async function openWithKeyboard(page: Page, example: string) {
@@ -187,9 +195,16 @@ try {
         ? page.locator(`[data-example="${shot.example}"]`)
         : undefined
     if (target) {
-      // The box of the target and of every menu open inside it, with a margin for focus rings.
+      // The box of the target and of every menu open from it, with a margin for focus rings: a menu renders in the
+      // body once its entry runs (#826), so it counts when a trigger in the target names it.
       let clip = await target.evaluate((element) => {
-        let boxes = [element, ...element.querySelectorAll(':popover-open')].map((part) => part.getBoundingClientRect())
+        let named = new Set(
+          [...element.querySelectorAll('[aria-controls]')].map((trigger) => trigger.getAttribute('aria-controls')),
+        )
+        let popups = [...document.querySelectorAll(':popover-open')].filter(
+          (popup) => element.contains(popup) || named.has(popup.id),
+        )
+        let boxes = [element, ...popups].map((part) => part.getBoundingClientRect())
         let margin = 16
         let left = Math.max(0, Math.min(...boxes.map((box) => box.left)) - margin)
         let top = Math.max(0, Math.min(...boxes.map((box) => box.top)) - margin)
