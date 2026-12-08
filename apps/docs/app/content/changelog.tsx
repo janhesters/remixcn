@@ -16,6 +16,12 @@ export interface ChangelogEntry {
 /** The user-facing changes on main, newest day first, from the merged pull requests (#449). */
 export const entries: ChangelogEntry[] = [
   {
+    day: '2026-12-08',
+    change:
+      "Popover, Hover Card and Tooltip render their popups through Remix 3.4.0's Portal once their client entry runs, at the end of the body or of the dialog, popover or form around their trigger, and stay inline in server HTML and without JavaScript",
+    prs: [831],
+  },
+  {
     day: '2026-12-07',
     change:
       "Adding an item by its @remixcn name needs no registries entry in components.json: shadcn's registry directory lists RemixCN, and the Installation guide's troubleshooting shows the mapping for when the CLI can't find it",
