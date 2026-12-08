@@ -120,7 +120,8 @@ export const page: DocsPage = {
     <>
       <P>
         RemixCN has no CLI of its own to install. shadcn's published CLI reads RemixCN's registry, so it adds, finds and
-        shows RemixCN items. It runs with <Code>npx</Code>, so you install nothing.
+        shows RemixCN items. It runs with <Code>npx</Code>, which can run shadcn from npm's cache without adding it to
+        your project's dependencies.
       </P>
       <Section {...sections.start}>
         <P>
