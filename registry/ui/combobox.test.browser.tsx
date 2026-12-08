@@ -861,6 +861,54 @@ describe('Combobox', () => {
     )
   })
 
+  it('returns to a default item whose value is empty on a form reset, apart from the placeholder', async (t) => {
+    let statuses = [
+      { value: '', label: 'None' },
+      { value: 'open', label: 'Open' },
+    ]
+    let { container } = mount(
+      t,
+      <form>
+        <Combobox name="status" items={statuses} defaultValue={statuses[0]}>
+          <ComboboxInput aria-label="Status" placeholder="Select a status" />
+          <ComboboxContent>
+            <ComboboxList>
+              {(status: (typeof statuses)[number]) => (
+                <ComboboxItem key={status.label} value={status}>
+                  {status.label}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </form>,
+    )
+    await settle()
+    let form = container.querySelector('form')!
+    let { input, native, content } = parts(container)
+    let chosen = () => [...native.selectedOptions].map((option) => [option.value, option.textContent])
+    assert.equal(input.value, 'None')
+    assert.deepEqual(chosen(), [['', 'None']])
+
+    input.focus()
+    await key(input, 'ArrowDown')
+    assert.ok(isOpen(content))
+    await press(item(content, 'Open'))
+    assert.equal(input.value, 'Open')
+    assert.deepEqual(chosen(), [['open', 'Open']])
+    assert.deepEqual(formValues(form, 'status'), ['open'])
+
+    form.reset()
+    await wait(10)
+    await settle()
+    assert.equal(input.value, 'None', 'the default item’s label returns, not the placeholder')
+    let [option, ...others] = native.selectedOptions
+    assert.equal(others.length, 0)
+    assert.notEqual(option.getAttribute('data-slot'), 'combobox-native-placeholder')
+    assert.deepEqual(chosen(), [['', 'None']])
+    assert.deepEqual(formValues(form, 'status'), [''])
+  })
+
   it('keeps its value when a listener cancels the form reset', async (t) => {
     let { container } = mount(
       t,
