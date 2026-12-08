@@ -1,18 +1,34 @@
 // Runs test/serve-examples.ts with a request held open from each kind of context a test opens beside
 // the runner's page, touch and without JavaScript, and with an exit before t.serve() took its server,
-// also when a close rejects (#807). test/serve-examples.test.e2e.ts runs it through remix test and
-// checks that every cleanup ends, so the file reports (#655).
+// also when a close rejects (#807), where the test server's close settles before the examples' close
+// starts (#821). test/serve-examples.test.e2e.ts runs it through remix test with a diagnostics folder
+// for the phase records and checks that every cleanup ends, so the file reports (#655).
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
 import * as assert from 'remix/assert'
 import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { holdRequest, listens } from '../../held-request.ts'
-import { probe } from '../../phases.ts'
+import { probe, shareRecorder } from '../../phases.ts'
 import { serveExamples } from '../../serve-examples.ts'
 
 const it = probe('fixture')
 
 const html = `<!doctype html><html lang="en"><head><title>Cleanup</title></head><body><p>Examples</p></body></html>`
+
+/** This file's phase records of the test `name`, in the order they happened, each without its time. */
+function recordsOf(name: string) {
+  let folder = process.env.REMIXCN_DIAGNOSTICS
+  assert.ok(folder, 'test/cleanup-fixture.ts gives the fixture a diagnostics folder')
+  let prefix = `fixture > ${name}: `
+  return readFileSync(join(folder, 'phases-fixture.log'), 'utf8')
+    .split('\n')
+    .map((line) => line.slice(line.indexOf(' ') + 1))
+    .filter((record) => record.startsWith(prefix))
+    .map((record) => record.slice(prefix.length))
+}
 
 /**
  * A page small enough that a loaded browser opens it at once, and the close the cases check. A post
@@ -71,10 +87,10 @@ describe('Examples cleanup fixture', () => {
     ['both closes reject', { server: true, examples: true }],
     ["the examples' close rejects", { server: false, examples: true }],
   ] as const) {
-    it(`tries both closes in order and reports the first error when ${label} before t.serve() took its server`, async (t) => {
+    let name = `tries both closes in order and reports the first error when ${label} before t.serve() took its server`
+    it(name, async (t) => {
       let serverFailure = new Error('the test server failed to close')
       let examplesFailure = new Error('the examples failed to close')
-      let closes: string[] = []
       let failures: unknown[] = []
       let baseUrl: string | undefined
       let failingServe = new Proxy(t, {
@@ -96,7 +112,6 @@ describe('Examples cleanup fixture', () => {
             let close = server.close
             // The real close still runs first, so the server stops listening while its close rejects.
             server.close = async () => {
-              closes.push('server')
               await close()
               if (fails.server) throw serverFailure
             }
@@ -104,8 +119,9 @@ describe('Examples cleanup fixture', () => {
           }
         },
       }) as TestContext
+      // Its steps go to this test's records, so the check below can read when each close started and settled.
+      shareRecorder(t, failingServe)
       let create = createExamples(() => {
-        closes.push('examples')
         if (fails.examples) throw examplesFailure
       })
       await assert.rejects(serveExamples(failingServe, 'cleanup', create))
@@ -113,10 +129,23 @@ describe('Examples cleanup fixture', () => {
 
       t.after(async function checkBothClosed() {
         assert.equal(await listens(baseUrl!), false, 'the server stopped listening')
-        assert.deepEqual(closes, ['server', 'examples'], 'the cleanup tried both closes in order')
+        let server = 'step: close the test server t.serve() never took'
+        let examples = 'step: close the cleanup examples'
+        let steps = [
+          `${server} start`,
+          fails.server ? `${server} failed: ${serverFailure.message}` : `${server} done`,
+          `${examples} start`,
+          fails.examples ? `${examples} failed: ${examplesFailure.message}` : `${examples} done`,
+        ]
         assert.deepEqual(
-          failures,
-          [fails.server ? serverFailure : examplesFailure],
+          recordsOf(name).filter((record) => steps.includes(record)),
+          steps,
+          "the test server's close settled before the examples' close started",
+        )
+        assert.equal(failures.length, 1, 'the cleanup reported one error')
+        assert.equal(
+          failures[0],
+          fails.server ? serverFailure : examplesFailure,
           'the cleanup reported the first error',
         )
       })

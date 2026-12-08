@@ -36,6 +36,16 @@ interface Recorder {
 const recorders = new WeakMap<TestContext, Recorder>()
 const directory = () => process.env.REMIXCN_DIAGNOSTICS
 
+/**
+ * Records the phases and steps of `wrapper`, a context a probed test wraps around its own `t`, such as
+ * one whose t.serve() fails, in `t`'s records, and returns it.
+ */
+export function shareRecorder(t: TestContext, wrapper: TestContext) {
+  let recorder = recorders.get(t)
+  if (recorder) recorders.set(wrapper, recorder)
+  return wrapper
+}
+
 /** Records a phase of the running test. Outside a probed test it does nothing. */
 export function phase(t: TestContext, name: string) {
   recorders.get(t)?.record(name)
