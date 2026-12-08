@@ -39,7 +39,7 @@ import {
 
 ## How it runs
 
-- **A native dialog.** `DrawerContent` renders a `<dialog>`, as Dialog does: a modal drawer opens with `showModal()` in the browser's top layer, makes the page inert and draws its `::backdrop`, the overlay. Escape, outside presses, focus and the scroll lock come from Dialog.
+- **A native dialog.** `DrawerContent` renders a `<dialog>`, as Dialog does: a modal drawer opens with `showModal()` in the browser's top layer, makes the page inert and draws its `::backdrop`, the overlay. Escape, outside presses, focus, the scroll lock and where it renders come from Dialog: once it runs, the drawer renders through Remix's `Portal`, unless the browser opened, focused or took input in it before the script ran.
 - **On the server**, it renders a closed `<dialog>` on its edge, whose trigger and close buttons carry invoker commands. Without a script, it opens, slides in from its edge, closes from its buttons and Escape, and submits its form, in browsers with invoker commands. Gestures need the script; snap point buttons stay disabled until it runs.
 - **In the browser**, inside your client entry, the drawer follows the pointer. A gesture mixin on the dialog measures it, writes CSS variables and data attributes, and its styles move it. Nothing renders on a pointer move.
 
@@ -143,7 +143,7 @@ A column for the title and description, centered in a vertical drawer below 48re
 
 ### `DrawerPortal`
 
-Renders its children where they are, so shadcn compositions keep working: the top layer is the drawer's portal.
+Renders its children where they are, so shadcn compositions keep working: `DrawerContent` renders through Remix's `Portal` itself once it runs, as Dialog's content does.
 
 ### Also exported
 
@@ -177,7 +177,7 @@ Renders its children where they are, so shadcn compositions keep working: the to
 | `Drawer.SwipeArea` | Not ported | Base UI's swipe to open from an edge; shadcn doesn't use it. Triggers open the drawer |
 | `Drawer.VirtualKeyboardProvider` | Built in, smaller | `--drawer-keyboard-inset` lifts every drawer above a virtual keyboard. Base UI's provider also scrolls the focused field into view on iOS |
 | `DrawerTrigger`, `DrawerClose` | Same, native buttons | `render` and `nativeButton` aren't ported, as for Dialog |
-| `DrawerPortal` | `DrawerPortal`, which renders its children | The top layer is the portal |
+| `DrawerPortal` | `DrawerPortal`, which renders its children | `DrawerContent` renders through `portal.tsx` once it runs, as Dialog's does, and its gestures and snap points go with it |
 | `DrawerOverlay`, `Drawer.Backdrop` | The native `::backdrop`, `drawerOverlayStyles` | shadcn's `bg-black/10` and `backdrop-blur-xs`, fading with `--drawer-swipe-progress` down to `--drawer-overlay-min-opacity`. Nested drawers draw none, as Base UI's default |
 | `Drawer.Viewport` | Not needed | The dialog positions itself on its edge |
 | `Drawer.Popup` | The `<dialog>` of `DrawerContent`, `data-slot="drawer-popup"` | |

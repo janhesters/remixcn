@@ -190,7 +190,8 @@ export const page: DocsPage = {
           Each item's <Code>meta</Code> names the Remix version RemixCN tests it with, now 3.4.0, and installs into any
           Remix 3 app. Remix 3.4.0 added <Code>Portal</Code>, which renders part of a component somewhere else in the
           same document while it keeps the context of the parts around it. Popover, Hover Card, Tooltip, Select and
-          Combobox show their popups through it, with the <Code>@remixcn/portal</Code> helper:
+          Combobox show their popups through it, and Dialog, Alert Dialog, Sheet, Drawer and Command Dialog their
+          dialogs, with the <Code>@remixcn/portal</Code> helper:
         </P>
         <List>
           <li>
@@ -209,8 +210,9 @@ export const page: DocsPage = {
             of it where you declared it.
           </li>
           <li>
-            A popover the browser opened, focused or took input in before your entry ran stays where it is, with what it
-            holds.
+            A popover or dialog the browser opened, focused or took input in before your entry ran stays where it is,
+            with what it holds, and a dialog it opened stays open. Sidebar marks its wrapper with{' '}
+            <Code>data-portal-container</Code>, so its narrow sheet keeps the wrapper's widths.
           </li>
           <li>
             Without <Code>Portal</Code>, as in an app whose lockfile holds a <Code>remix/component</Code> from before

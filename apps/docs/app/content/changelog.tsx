@@ -18,6 +18,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-08',
     change:
+      "Dialog, Alert Dialog, Sheet, Drawer and Command Dialog render their dialogs through Remix 3.4.0's Portal once their client entry runs, at the end of the body or of the dialog, popover or form around them, and stay in place in server HTML, without JavaScript, and when the browser opened or took input in them first",
+    prs: [833],
+  },
+  {
+    day: '2026-12-08',
+    change:
       "Select and Combobox render their lists through Remix 3.4.0's Portal once their client entry runs, at the end of the body or of the dialog, popover or form around their trigger or input, while the native select, the trigger and the input stay where they are, and stay inline in server HTML and without JavaScript",
     prs: [835],
   },
