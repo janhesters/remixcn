@@ -86,7 +86,8 @@ export const page: DocsPage = {
         <P>
           It also adds <Code>shadcn</Code> to the app's development dependencies. For Codex, it prints the config to add
           to <Code>~/.codex/config.toml</Code> instead of writing it. Or write the config yourself; each starts the
-          server with <Code>npx</Code>, so you install nothing:
+          server with <Code>npx</Code>, which can run shadcn from npm's cache without adding it to your project's
+          dependencies:
         </P>
         {mcpClients.map(({ client, file, language, config }) => (
           <Snippet
