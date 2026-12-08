@@ -86,7 +86,7 @@ Holds the state and renders a `<div data-slot="sidebar-wrapper">` that lays the 
 
 `details.reason` is `'trigger-press'`, `'rail-press'`, `'keyboard-shortcut'`, `'link-press'`, `'viewport-change'`, `'none'` for a call of your own, or one of Dialog's reasons for the sheet, such as `'escape-key'` and `'outside-press'`.
 
-The wrapper sets three custom properties: `--sidebar-width` (16rem), `--sidebar-width-icon` (3rem) and `--sidebar-width-mobile` (18rem, the sheet's width). Change them with `style={{ '--sidebar-width': '20rem' }}` or a rule in `@layer app`.
+The wrapper sets three custom properties: `--sidebar-width` (16rem), `--sidebar-width-icon` (3rem) and `--sidebar-width-mobile` (18rem, the sheet's width). Change them with `style={{ '--sidebar-width': '20rem' }}` or a rule in `@layer app`. The wrapper carries `data-portal-container`, so the sheet and the collapsed labels' tooltips render at its end through Remix's `Portal`, where these properties, the theme around it and its shortcut still reach them.
 
 **The shortcut.** Ctrl+B or ⌘B, without Shift or Alt, toggles the sheet on a narrow screen and the sidebar on a wide one, and keeps the browser's own Ctrl+B from running. The provider listens on its wrapper and on the document while it runs, and stops once it unmounts. The nearest sidebar around focus owns the press, also when it has no shortcut or another key, so a nested sidebar's press never reaches the one around it; outside every sidebar, the first one on the page takes it. A text field, a select, an editable element and an input method that composes keep the press, and so does a modal dialog outside the sidebar. `keyboardShortcut={false}` turns it off, and then a press inside that sidebar does nothing.
 
