@@ -709,7 +709,7 @@ function quoted(values: string[]) {
  * The rules every workflow keeps: free hosted runners, actions pinned to a
  * commit, caches without fallback keys, and no secrets.
  */
-function checkRunnerAndInputs(workflow: string): string[] {
+function checkRunnerAndInputs(workflow: string, localActions: readonly string[] = []): string[] {
   let problems: string[] = []
 
   for (let [, runner] of workflow.matchAll(/^\s*runs-on:\s*(.+?)\s*$/gm)) {
@@ -721,7 +721,7 @@ function checkRunnerAndInputs(workflow: string): string[] {
   }
 
   for (let [, action] of workflow.matchAll(/^\s*(?:- )?uses:\s*([^\s#]+)/gm)) {
-    let local = /^\.\/\.github\/workflows\/[\w.-]+\.yml$/.test(action)
+    let local = /^\.\/\.github\/workflows\/[\w.-]+\.yml$/.test(action) || localActions.includes(action)
     if (!local && !/^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/.test(action))
       problems.push(`"${action}": pin each action to a full commit SHA`)
   }
@@ -891,6 +891,88 @@ export function readCiChecks(workflow: string): CiChecks {
 
 const pagesPermissions = ['contents: read', 'pages: write', 'id-token: write']
 
+/** Where the Pages workflow checks out its own revision's artifact wait (#836), apart from the commit it deploys. */
+export const pagesWaitCheckout = '.pages-workflow'
+
+/** The artifact wait's action, as the Pages workflow runs it from that checkout. */
+export const pagesWaitAction = `./${pagesWaitCheckout}/.github/actions/pages-artifact-wait`
+
+/** Each step of a workflow's jobs, from its `- ` line to the next one, with where it starts. */
+function workflowSteps(workflow: string): { at: number; lines: string[] }[] {
+  return [...workflow.matchAll(/^ {6}- .*\n(?: {8}.*\n| *\n)*/gm)].map((match) => ({
+    at: match.index,
+    lines: match[0].split('\n').map((line) => line.trim()),
+  }))
+}
+
+/**
+ * Checks the Pages workflow's wait for its upload (#836): after the upload
+ * check, it checks out the workflow's own revision into `pagesWaitCheckout`
+ * without credentials, installs the wait's client from its lockfile without
+ * lifecycle scripts, and runs the wait within a step timeout of at most two
+ * minutes, for the deploy action's artifact name and the upload step's ID,
+ * before the deploy action. No step runs on a condition or goes on after an
+ * error, so a failed wait stops the deployment.
+ */
+function checkPagesWait(workflow: string, uploadCheck: number, deploy: number): string[] {
+  let problems: string[] = []
+  let steps = workflowSteps(workflow)
+  let find = (...lines: string[]) => steps.find((step) => lines.every((line) => step.lines.includes(line)))?.at ?? -1
+
+  let checkout = find(
+    'ref: ${{ github.sha }}',
+    `path: ${pagesWaitCheckout}`,
+    `sparse-checkout: ${pagesWaitAction.slice(`./${pagesWaitCheckout}/`.length)}`,
+    'persist-credentials: false',
+  )
+  let install = find(
+    `working-directory: ${pagesWaitAction.slice(2)}`,
+    'run: npm ci --ignore-scripts --no-audit --no-fund',
+  )
+  let waitStep = steps.find((step) => step.lines.includes(`uses: ${pagesWaitAction}`))
+  let wait = waitStep?.at ?? -1
+  let limit = waitStep?.lines.find((line) => line.startsWith('timeout-minutes: '))?.slice('timeout-minutes: '.length)
+  let passed =
+    waitStep !== undefined &&
+    waitStep.lines.includes('name: github-pages') &&
+    waitStep.lines.includes('artifact-id: ${{ steps.upload.outputs.artifact_id }}') &&
+    /^ {6}- id: upload\n {8}uses: actions\/upload-pages-artifact@/m.test(workflow)
+  let deployName = /^ {10}artifact_name: (.+)$/m.exec(workflow.slice(Math.max(deploy, 0)))?.[1]
+
+  if (checkout === -1) {
+    problems.push(
+      `check out the artifact wait from the workflow's own revision, as "ref: \${{ github.sha }}", into ${pagesWaitCheckout}, with "persist-credentials: false"`,
+    )
+  }
+  if (install === -1) {
+    problems.push(`install the artifact wait's client from its lockfile without scripts, as "npm ci --ignore-scripts"`)
+  }
+  if (!passed || (deployName !== undefined && deployName !== 'github-pages')) {
+    problems.push(
+      `wait with ${pagesWaitAction} for "name: github-pages", the deploy action's artifact, and the "artifact-id" of the upload step, "id: upload"`,
+    )
+  }
+  if (waitStep !== undefined && !(limit !== undefined && Number(limit) > 0 && Number(limit) <= 2)) {
+    problems.push(
+      `the wait ends within its step's "timeout-minutes: 2" (${quoted(limit === undefined ? [] : [limit])})`,
+    )
+  }
+  let order = [uploadCheck, checkout, install, wait, deploy]
+  if (order.every((at) => at !== -1) && order.some((at, index) => index > 0 && at < order[index - 1]!)) {
+    problems.push('check the upload, check out and install the wait, wait for the upload, and deploy it, in that order')
+  }
+
+  let conditional = steps.flatMap((step) =>
+    step.lines.filter((line) => /^(?:- )?(?:if|continue-on-error):/.test(line)).map((line) => line.replace(/^- /, '')),
+  )
+  if (conditional.length > 0) {
+    problems.push(
+      `a failed step stops the job before the deployment, so no step has a condition (${quoted(conditional)})`,
+    )
+  }
+  return problems
+}
+
 /**
  * Checks the Pages workflow (R-1202, #39): it deploys the site and the
  * registry only when started by hand, for the reviewed commit its required
@@ -902,8 +984,12 @@ const pagesPermissions = ['contents: read', 'pages: write', 'id-token: write']
  * every workflow keeps. It builds the registry after the site, since the site
  * build replaces its folder, records the checksums, uploads that one folder
  * with its hidden .nojekyll, and checks the upload holds exactly the site's
- * files before it deploys. Its checks are its own steps, never a script of the
- * checked-out commit, so a rollback to an earlier commit still deploys.
+ * files before it deploys. Then it waits until the artifact service lists that
+ * upload, with its own action from the workflow's revision, installed from its
+ * lockfile without scripts, within a step timeout, so the deploy action's one
+ * lookup finds it (#836). Its checks are its own steps, never a script of the
+ * checked-out commit, so a rollback to an earlier commit still deploys. No
+ * failed step lets the deployment go on.
  */
 export function checkPagesWorkflow(workflow: string): string[] {
   let problems: string[] = []
@@ -971,7 +1057,7 @@ export function checkPagesWorkflow(workflow: string): string[] {
     problems.push(`the job ends within 10 minutes, as "timeout-minutes: 10" (${quoted(limits)})`)
   }
 
-  problems.push(...checkRunnerAndInputs(workflow))
+  problems.push(...checkRunnerAndInputs(workflow, [pagesWaitAction]))
 
   let published = [/\b(?:npm|bun|yarn|pnpm) publish\b/, /\bgh release\b/].flatMap(
     (pattern) => pattern.exec(workflow)?.[0].trim() ?? [],
@@ -982,7 +1068,9 @@ export function checkPagesWorkflow(workflow: string): string[] {
   let registry = workflow.indexOf('run: bun run build:registry -- --out dist/site/r\n')
   let checksums = workflow.indexOf('      - name: Record the commit and checksums\n')
   let upload =
-    /^\s*- uses: actions\/upload-pages-artifact@\S+.*\n {8}with:\n {10}path: dist\/site$/m.exec(workflow)?.index ?? -1
+    /^\s*- (?:id: upload\n {8})?uses: actions\/upload-pages-artifact@\S+.*\n {8}with:\n {10}path: dist\/site$/m.exec(
+      workflow,
+    )?.index ?? -1
   let uploadCheck = workflow.indexOf("      - name: Check that the upload holds exactly the site's files\n")
   let deploy = /^\s*uses: actions\/deploy-pages@/m.exec(workflow)?.index ?? -1
   if (
@@ -998,6 +1086,7 @@ export function checkPagesWorkflow(workflow: string): string[] {
       'check the commit is on main, build the site into dist/site, then the registry into dist/site/r, record the checksums, upload dist/site, check the upload, and deploy it, in that order',
     )
   }
+  problems.push(...checkPagesWait(workflow, uploadCheck, deploy))
   if (!/^ {10}path: dist\/site\n {10}include-hidden-files: true$/m.test(workflow)) {
     problems.push('the upload keeps the site\'s .nojekyll, as "include-hidden-files: true"')
   }
