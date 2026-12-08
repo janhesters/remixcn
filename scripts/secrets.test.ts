@@ -614,6 +614,33 @@ syncBuiltinESMExports()
     return ['--import', pathToFileURL(path).href]
   }
 
+  /**
+   * A module to preload into the check that closes the file it opened at
+   * `failing`, then fails the close, as a disk or network file system may.
+   */
+  function failingClose(directory: string, failing: string) {
+    let path = join(directory, 'failing-close.mjs')
+    writeFileSync(
+      path,
+      `import fs from 'node:fs'
+import { syncBuiltinESMExports } from 'node:module'
+const failing = new Set()
+const { openSync, closeSync } = fs
+fs.openSync = (path, ...rest) => {
+  const file = openSync(path, ...rest)
+  if (String(path) === ${JSON.stringify(failing)}) failing.add(file)
+  return file
+}
+fs.closeSync = (file) => {
+  closeSync(file)
+  if (failing.delete(file)) throw Object.assign(new Error('EIO: i/o error, close'), { code: 'EIO' })
+}
+syncBuiltinESMExports()
+`,
+    )
+    return ['--import', pathToFileURL(path).href]
+  }
+
   /** A diagnostics folder and a staging path beside it, which the check makes. */
   function folders(t: { after(cleanup: () => void): void }) {
     let parent = mkdtempSync(join(tmpdir(), 'remixcn-stage-'))
@@ -781,6 +808,45 @@ syncBuiltinESMExports()
     assert.match(result.stderr, /traces\/page\.zip: can't be checked, since it can't be read/)
     for (let output of [result.stdout, result.stderr]) assert.ok(!output.includes(token))
     assert.ok(!existsSync(stage), 'nothing is staged')
+  })
+
+  it('keeps a raw credential it found in a trace whose close failed, and stages nothing', (t) => {
+    let { diagnostics, stage } = folders(t)
+    let token = examples['a GitHub token']
+    let page = join(diagnostics, 'traces/page.zip')
+    writeFileSync(join(diagnostics, 'e2e.log'), 'ok\n')
+    writeFileSync(
+      page,
+      Buffer.concat([traceRecords(2 * traceChunkBytes), Buffer.from(`\nAuthorization: token ${token}\n`)]),
+    )
+
+    let result = stageSecrets(diagnostics, stage, failingClose(dirname(diagnostics), page))
+
+    assert.equal(result.status, 1, result.stderr)
+    assert.match(result.stderr, /traces\/page\.zip:\d+: looks like a GitHub token/)
+    assert.match(result.stderr, /traces\/page\.zip: can't be checked, since it can't be read/)
+    for (let output of [result.stdout, result.stderr]) assert.ok(!output.includes(token))
+    assert.ok(!existsSync(stage), 'nothing is staged')
+  })
+
+  it('leaves out a clean trace whose close failed, warns, and stages the rest', async (t) => {
+    let { diagnostics, stage } = folders(t)
+    let clean = await zipOf([['trace.trace', '{"type":"before"}\n']])
+    let closing = join(diagnostics, 'traces/closing.zip')
+    writeFileSync(join(diagnostics, 'e2e.log'), 'ok\n')
+    writeFileSync(join(diagnostics, 'traces/clean.zip'), clean)
+    writeFileSync(closing, clean)
+
+    let result = stageSecrets(diagnostics, stage, failingClose(dirname(diagnostics), closing))
+
+    assert.equal(result.status, 0, result.stderr)
+    assert.match(
+      result.stderr,
+      /^! .*traces\/closing\.zip: can't be checked, since it can't be read, so it stays out of the upload$/m,
+    )
+    assert.match(result.stdout, /^::warning::.*traces\/closing\.zip: can't be checked/m)
+    assert.match(result.stdout, /✓ 2 files in .* hold no credentials/)
+    assert.deepEqual(filesIn(stage), ['e2e.log', 'traces/clean.zip'])
   })
 
   it('blocks the whole upload for a credential in a plain log', async (t) => {

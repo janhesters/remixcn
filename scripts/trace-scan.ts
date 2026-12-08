@@ -55,14 +55,32 @@ export type TraceRead = { finding?: SecretFinding } & ({ bytes: Buffer } | { unc
  * checked to its end, in memory that doesn't grow with it. It holds the bytes
  * it read for the ZIP check until they pass the archive limit, and then lets
  * them go. Its first finding fails the trace: past the limit, it stops there.
- * A file it opened but can't read to its end comes back unchecked, with any
- * finding it made before. Only opening it throws.
+ * A file it opened but can't read to its end, or can't close, comes back
+ * unchecked and without bytes, with any finding it made before. Only opening
+ * it throws.
  */
 export function readTrace(
   path: string | Buffer,
-  { limits = traceLimits, chunkBytes = traceChunkBytes }: { limits?: TraceLimits; chunkBytes?: number } = {},
+  options: { limits?: TraceLimits; chunkBytes?: number } = {},
 ): TraceRead {
   let file = openSync(path, 'r')
+  let read = readOpenTrace(file, options)
+  try {
+    closeSync(file)
+  } catch {
+    return unreadable(read.finding)
+  }
+  return read
+}
+
+function unreadable(finding: SecretFinding | undefined): TraceRead {
+  return { ...(finding && { finding }), unchecked: "it can't be read" }
+}
+
+function readOpenTrace(
+  file: number,
+  { limits = traceLimits, chunkBytes = traceChunkBytes }: { limits?: TraceLimits; chunkBytes?: number },
+): TraceRead {
   let finding: SecretFinding | undefined
   try {
     let scanner = createSecretScanner()
@@ -88,9 +106,7 @@ export function readTrace(
     let read = held ? { bytes: held.subarray(0, heldBytes) } : { unchecked: tooLarge(limits) }
     return finding ? { finding, ...read } : read
   } catch {
-    return { ...(finding && { finding }), unchecked: "it can't be read" }
-  } finally {
-    closeSync(file)
+    return unreadable(finding)
   }
 }
 
