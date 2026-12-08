@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
 import { buildRegistryFolder } from '../../packages/cli/src/build.ts'
+import { catalogFiles } from './app/catalog.ts'
 import { createDocsSite, notFoundPath } from './app/router.tsx'
 import type { DocsSiteOptions } from './app/router.tsx'
 import { basePath } from './app/site.ts'
@@ -43,6 +44,19 @@ export interface SiteBuild {
   assets: number
   /** The registry items the site serves at r/. */
   items: number
+  /** llms-full.txt's size in bytes, as written, its limit, and the bytes left under it. */
+  llmsFull: LlmsFullSize
+}
+
+export interface LlmsFullSize {
+  bytes: number
+  limit: number
+  remaining: number
+}
+
+/** The success line that names llms-full.txt's size and the room left under its limit. */
+export function llmsFullLine({ bytes, limit, remaining }: LlmsFullSize): string {
+  return `${catalogFiles.llmsFull} is ${bytes} bytes, ${remaining} bytes left under its limit of ${limit} bytes`
 }
 
 /**
@@ -80,6 +94,14 @@ export async function buildSite(out: string, options: DocsSiteOptions = {}): Pro
         throw new Error(`${url} answered ${response.status}, not 200: ${(await response.text()).slice(0, 500)}`)
       }
       data.set(url, new Uint8Array(await response.arrayBuffer()))
+    }
+
+    let bundle = data.get(`${basePath}${catalogFiles.llmsFull}`)
+    if (!bundle) throw new Error(`The site serves no ${catalogFiles.llmsFull}`)
+    let llmsFull = {
+      bytes: bundle.byteLength,
+      limit: site.llmsFullLimit,
+      remaining: site.llmsFullLimit - bundle.byteLength,
     }
 
     let pages = new Map<string, string>()
@@ -144,7 +166,7 @@ export async function buildSite(out: string, options: DocsSiteOptions = {}): Pro
     copyFileSync(join(root, 'packages/cli/components.schema.json'), join(out, schemaFile))
     writeFileSync(join(out, marker), '')
 
-    return { pages: pages.size, assets: assets.size, items: items.length }
+    return { pages: pages.size, assets: assets.size, items: items.length, llmsFull }
   } finally {
     rmSync(registry, { recursive: true, force: true })
     await site?.close()
@@ -156,11 +178,12 @@ if (import.meta.main) {
   let out = resolve(values.out ?? fileURLToPath(new URL('../../dist/site', import.meta.url)))
 
   try {
-    let { pages, assets, items } = await buildSite(out)
+    let { pages, assets, items, llmsFull } = await buildSite(out)
     let shown = relative(process.cwd(), out)
     process.stdout.write(
       `✓ Built ${pages} pages and files, ${assets} assets and ${items} registry items into ${shown.startsWith('..') ? out : shown}\n`,
     )
+    process.stdout.write(`  ${llmsFullLine(llmsFull)}\n`)
     process.stdout.write(`  Run \`bun run preview:site\` to serve them under ${basePath}\n`)
   } catch (error) {
     process.stderr.write(`✗ ${error instanceof Error ? error.message : String(error)}\n`)

@@ -32,7 +32,7 @@ import {
   searchIndexUrl,
   siteTitle,
 } from './app/site.ts'
-import { buildSite, registryFolder, schemaFile } from './build.ts'
+import { buildSite, llmsFullLine, registryFolder, schemaFile } from './build.ts'
 import { findAssetUrls, staticFilePath } from './static.ts'
 
 let out = ''
@@ -1001,7 +1001,7 @@ describe('the site build', () => {
   })
 
   it(
-    'replaces an earlier build, but no folder with other files, and nothing when llms-full.txt is over its limit',
+    'replaces an earlier build, but no folder with other files, and nothing when llms-full.txt is over its limit, and reports the room a bundle at its limit leaves',
     { timeout: buildTimeout + 60_000 },
     async () => {
       let other = mkdtempSync(join(tmpdir(), 'remixcn-other-'))
@@ -1026,7 +1026,13 @@ describe('the site build', () => {
         assert.ok(existsSync(join(earlier, 'stale.html')))
         assert.deepEqual(readFileSync(join(earlier, 'llms-full.txt')), bundle)
 
-        await buildSite(earlier)
+        // A bundle exactly at its limit builds, and reports the bytes it wrote with none left.
+        let built = await buildSite(earlier, { llmsFullLimit: bundle.byteLength })
+        assert.deepEqual(built.llmsFull, { bytes: bundle.byteLength, limit: bundle.byteLength, remaining: 0 })
+        assert.equal(
+          llmsFullLine(built.llmsFull),
+          `llms-full.txt is ${bundle.byteLength} bytes, 0 bytes left under its limit of ${bundle.byteLength} bytes`,
+        )
         assert.equal(existsSync(join(earlier, 'stale.html')), false)
         assert.ok(existsSync(join(earlier, 'index.html')))
         // A second build from the same source writes the same index and bundle.

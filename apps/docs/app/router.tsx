@@ -201,6 +201,7 @@ function shareImageResponses(routes: readonly HtmlRoute[]) {
 }
 
 export async function createDocsSite(options: DocsSiteOptions = {}) {
+  let fullLimit = options.llmsFullLimit ?? llmsFullLimit
   let missing = entriesWithoutPages(pages)
   if (missing.length > 0) {
     throw new Error(
@@ -362,7 +363,7 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
       let bundled = await Promise.all(
         llmsFullRoutes(routes).map(async (route) => ({ url: route.metadata.url, markdown: await twin(route) })),
       )
-      return new Response(llmsFullTxt(bundled, options.llmsFullLimit ?? llmsFullLimit), {
+      return new Response(llmsFullTxt(bundled, fullLimit), {
         headers: { 'Content-Type': textType },
       })
     } catch (error) {
@@ -400,6 +401,8 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
     routes,
     /** The URLs of the machine-readable files and the data files the pages load, written as they are: llms-full.txt first, which checks its size before anything else is fetched, llms.txt, robots.txt, sitemap.xml, each page's Markdown twin and its alias, each item's files to copy, the icons, the manifest, the share images, the search's article index and the Create editor's notices. */
     files: [...files.keys(), searchIndexUrl, createNoticesUrl],
+    /** llms-full.txt's limit in bytes, as this site enforces it, so the build reports the room it leaves. */
+    llmsFullLimit: fullLimit,
     /** The asset server, so the static build can follow each script's imports. */
     assets,
     close: () => assets.close(),
