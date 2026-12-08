@@ -4,6 +4,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 import type { BrowserContext } from 'playwright'
 
+import { browserOnly } from '../apps/docs/app/content/forms.tsx'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createFormExamples } from './fixtures/form/server.tsx'
 import { tags } from './html.ts'
@@ -257,6 +258,30 @@ describe('Form recipe', () => {
     assert.equal(await control(page, 'customer').inputValue(), '')
     assert.equal(await form(page).locator('[role="alert"]').count(), 0)
     assert.equal(await form(page).locator('[aria-invalid="true"]').count(), 0)
+  })
+
+  it("refuses the Forms guide's amount and impossible date in the browser, which the server's checks accept", async (t) => {
+    let { page } = await open(t)
+    let amount = control(page, 'amount')
+    await amount.fill(browserOnly.amount.value)
+    assert.equal(await amount.inputValue(), browserOnly.amount.value, 'the amount keeps what was typed')
+    assert.equal(
+      await amount.evaluate((input: HTMLInputElement) => input.validity.stepMismatch),
+      true,
+      `${browserOnly.amount.value} doesn't fit step ${browserOnly.amount.step}`,
+    )
+
+    let due = control(page, 'due')
+    await due.fill(valid.due)
+    assert.equal(await due.inputValue(), valid.due)
+    // Assigned in the page, since fill() may refuse a day that doesn't exist before the input sanitizes it.
+    await due.evaluate((input: HTMLInputElement, value) => (input.value = value), browserOnly.due.value)
+    assert.equal(await due.inputValue(), '', `the date input drops ${browserOnly.due.value}`)
+    assert.equal(
+      await due.evaluate((input: HTMLInputElement) => input.validity.valueMissing),
+      true,
+      'the emptied required date is missing',
+    )
   })
 
   it('validates, rejects, recovers and resets without JavaScript', async (t) => {
