@@ -20,8 +20,15 @@ function nextFrame() {
   return new Promise((resolve) => requestAnimationFrame(resolve))
 }
 
+/** The popups the example's triggers open: once it runs, they render in the body (#824, #826), where each trigger names its own. */
+function popups(container: HTMLElement) {
+  return [...container.querySelectorAll('[aria-controls]')]
+    .map((trigger) => document.getElementById(trigger.getAttribute('aria-controls') ?? ''))
+    .filter((popup): popup is HTMLElement => popup instanceof HTMLElement && popup.matches('[popover]'))
+}
+
 function shownPopups(container: HTMLElement) {
-  return [...container.querySelectorAll<HTMLElement>('[popover]')].filter((popup) => popup.checkVisibility())
+  return popups(container).filter((popup) => popup.checkVisibility())
 }
 
 describe('Input Group examples', () => {
@@ -47,7 +54,7 @@ describe('Input Group examples', () => {
     let container = mount(t, <InputGroupDropdown />)
     await nextFrame()
 
-    assert.equal(container.querySelectorAll('[popover]').length, 2)
+    assert.equal(popups(container).length, 2)
     assert.deepEqual(shownPopups(container), [])
 
     container.querySelector<HTMLButtonElement>('button[aria-label="More"]')!.click()

@@ -49,6 +49,8 @@ async function open(t: TestContext, { path = '/', hydrate = true, colorScheme = 
 
 type Page = Awaited<ReturnType<typeof open>>['page']
 
+const partsTrigger = '[data-example="dropdown-parts"] [data-slot="dropdown-menu-trigger"]'
+
 function example(page: Page, name: string) {
   return page.locator(`[data-example="${name}"]`)
 }
@@ -57,6 +59,36 @@ function example(page: Page, name: string) {
 async function tabInto(page: Page, name: string) {
   await example(page, name).locator('h3').click()
   await page.keyboard.press('Tab')
+}
+
+/**
+ * A selector for the menu or panel `trigger` opens. Once the page runs, menus render through a portal at the end of
+ * the body (#826), a submenu at the end of its menu, so the trigger's aria-controls names it.
+ */
+async function popupOf(page: Page, trigger: string | ReturnType<Page['locator']>) {
+  let locator = typeof trigger === 'string' ? page.locator(trigger) : trigger
+  let id = await locator.first().getAttribute('aria-controls')
+  assert.ok(id, `${String(trigger)} controls no popup`)
+  return `[id="${id}"]`
+}
+
+/** A selector for the submenu of the first item in `menu` that opens one, or of the item named `name`. */
+function submenu(page: Page, menu: string, name?: string) {
+  let triggers = page.locator(`${menu} [aria-haspopup="menu"]`)
+  return popupOf(page, name ? triggers.filter({ hasText: name }) : triggers)
+}
+
+/**
+ * Waits until `area` opened its context menu and returns a selector for it. A context menu's area names no menu,
+ * and its menu renders through a portal at the end of the body (#826); one context menu opens at a time.
+ */
+async function openedContextMenu(area: ReturnType<Page['locator']>) {
+  let page = area.page()
+  let open = page.locator('[data-slot="context-menu-content"]:popover-open')
+  await area.and(page.locator('[data-popup-open]')).waitFor({ state: 'attached' })
+  await open.waitFor({ state: 'attached' })
+  assert.equal(await open.count(), 1)
+  return `[id="${await open.getAttribute('id')}"]`
 }
 
 function isOpen(page: Page, selector: string) {
@@ -221,16 +253,29 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
   it('show a menu of each family open beside its trigger, nested menus too, and pass axe in both themes', async (t) => {
     for (let colorScheme of ['light', 'dark'] as const) {
       let { page } = await open(t, { path: '/open', colorScheme })
-      let dropdown = '[data-example="open-dropdown"] [data-slot="dropdown-menu-content"]'
-      let sub = '[data-example="open-dropdown"] [data-slot="dropdown-menu-sub-content"]'
+      let dropdown = await popupOf(page, '[data-example="open-dropdown"] [data-slot="dropdown-menu-trigger"]')
+      let sub = await submenu(page, dropdown)
       await waitOpen(page, sub)
       assert.equal(await isOpen(page, dropdown), true)
-      assert.equal(await isOpen(page, '[data-example="open-menubar"] [data-slot="menubar-content"]'), true)
-      assert.equal(await isOpen(page, '[data-example="open-navigation"] [data-slot="navigation-menu-content"]'), true)
+      let menubar = await popupOf(
+        page,
+        '[data-example="open-menubar"] [data-slot="menubar-trigger"][aria-expanded="true"]',
+      )
+      assert.equal(await isOpen(page, menubar), true)
+      let panel = await popupOf(
+        page,
+        '[data-example="open-navigation"] [data-slot="navigation-menu-trigger"][aria-expanded="true"]',
+      )
+      assert.equal(await isOpen(page, panel), true)
+      // Each renders through a portal at the end of the page, and a submenu at the end of its menu.
+      for (let popup of [dropdown, menubar, panel]) {
+        assert.equal(await page.locator(popup).evaluate((element) => element.parentElement === document.body), true)
+      }
+      assert.equal(await page.locator(sub).evaluate((element) => element.parentElement?.id), dropdown.slice(5, -2))
       let trigger = await box(page, '[data-example="open-dropdown"] [data-slot="dropdown-menu-trigger"]')
       assert.equal((await box(page, dropdown)).top, trigger.bottom + 4)
       // Beside its item, over the menu's padding, as in shadcn.
-      let item = await box(page, '[data-example="open-dropdown"] [data-slot="dropdown-menu-sub-trigger"]')
+      let item = await box(page, `${dropdown} [data-slot="dropdown-menu-sub-trigger"]`)
       assert.equal((await box(page, sub)).left, item.right)
 
       assert.deepEqual(await findAccessibilityViolations(page), [], colorScheme)
@@ -239,25 +284,25 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
 
   it('pass axe with a menu, a context menu and a navigation panel open on the examples page', async (t) => {
     let { page } = await open(t)
+    let dropdown = await popupOf(page, partsTrigger)
     await example(page, 'dropdown-parts').getByRole('button', { name: 'Invoice INV-2041' }).click()
     await page.getByRole('menuitem', { name: 'Export' }).hover()
-    await waitOpen(
-      page,
-      '[data-example="dropdown-parts"] [aria-expanded="true"] + [data-slot="dropdown-menu-sub-content"]',
-    )
+    await waitOpen(page, await submenu(page, dropdown, 'Export'))
     assert.deepEqual(await findAccessibilityViolations(page), [], 'dropdown')
     await page.keyboard.press('Escape')
     await page.keyboard.press('Escape')
-    await waitOpen(page, '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]', false)
+    await waitOpen(page, dropdown, false)
 
-    await example(page, 'context-groups').locator('[data-slot="context-menu-trigger"]').click({ button: 'right' })
-    await waitOpen(page, '[data-example="context-groups"] [data-slot="context-menu-content"]')
+    let area = example(page, 'context-groups').locator('[data-slot="context-menu-trigger"]')
+    await area.click({ button: 'right' })
+    let context = await openedContextMenu(area)
     assert.deepEqual(await findAccessibilityViolations(page), [], 'context menu')
     await page.keyboard.press('Escape')
-    await waitOpen(page, '[data-example="context-groups"] [data-slot="context-menu-content"]', false)
+    await waitOpen(page, context, false)
 
-    await example(page, 'navigation-basic').getByRole('button', { name: 'Getting started' }).click()
-    await waitOpen(page, '[data-example="navigation-basic"] [data-slot="navigation-menu-content"]')
+    let gettingStarted = example(page, 'navigation-basic').getByRole('button', { name: 'Getting started' })
+    await gettingStarted.click()
+    await waitOpen(page, await popupOf(page, gettingStarted))
     assert.deepEqual(await findAccessibilityViolations(page), [], 'navigation menu')
   })
 
@@ -265,7 +310,8 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let { page } = await open(t)
     let parts = example(page, 'dropdown-parts')
     let trigger = parts.getByRole('button', { name: 'Invoice INV-2041' })
-    let sub = '[data-example="dropdown-parts"] [data-slot="dropdown-menu-sub-content"]'
+    let content = await popupOf(page, trigger)
+    let sub = await submenu(page, content, 'Send to')
 
     await tabInto(page, 'dropdown-parts')
     assert.equal(await focused(page), 'Invoice INV-2041')
@@ -287,16 +333,15 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await page.keyboard.press('Enter')
     await waitFocused(page, 'Invoice INV-2041')
     assert.equal(await parts.getByRole('status').textContent(), 'Last chosen: Send to accounts payable')
-    assert.equal(await isOpen(page, '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]'), false)
+    assert.equal(await isOpen(page, content), false)
   })
 
   it('open a submenu under the resting pointer, choose in it, and keep the page behind waiting', async (t) => {
     let { page } = await open(t)
     let parts = example(page, 'dropdown-parts')
     await parts.getByRole('button', { name: 'Invoice INV-2041' }).click()
-    let content = '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]'
-    let sub =
-      '[data-example="dropdown-parts"] [data-slot="dropdown-menu-sub-trigger"][aria-expanded="true"] + [data-slot="dropdown-menu-sub-content"]'
+    let content = await popupOf(page, partsTrigger)
+    let sub = await submenu(page, content, 'Export')
     await waitOpen(page, content)
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).overflow), 'hidden')
 
@@ -312,14 +357,13 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
   it('open a context menu at the pointer on a right click, and at the focused area with Shift+F10', async (t) => {
     let { page } = await open(t)
     let area = example(page, 'context-icons').locator('[data-slot="context-menu-trigger"]')
-    let content = '[data-example="context-icons"] [data-slot="context-menu-content"]'
     // In the middle of the window, so the menu has room below the pointer.
     await area.evaluate((element) => element.scrollIntoView({ block: 'center' }))
     let areaBox = await area.boundingBox()
     assert.ok(areaBox)
 
     await page.mouse.click(areaBox.x + 40, areaBox.y + 30, { button: 'right' })
-    await waitOpen(page, content)
+    let content = await openedContextMenu(area)
     let menu = await box(page, content)
     assert.ok(Math.abs(menu.left - (areaBox.x + 40)) <= 1, `starts at ${menu.left}, not at the pointer`)
     assert.ok(Math.abs(menu.top - (areaBox.y + 34)) <= 1, `starts at ${menu.top}, not 4px below the pointer`)
@@ -344,8 +388,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let rows = example(page, 'context-rows')
     let row = rows.getByRole('row', { name: /INV-2042/ })
     await row.click({ button: 'right', position: { x: 20, y: 10 } })
-    let content = '[data-example="context-rows"] tr:nth-child(2) [data-slot="context-menu-content"]'
-    await waitOpen(page, content)
+    let content = await openedContextMenu(row)
     let first = await box(page, content)
 
     await row.click({ button: 'right', position: { x: 200, y: 10 }, force: true })
@@ -362,11 +405,14 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
   it('move through a menubar and between its menus with the arrows, and switch menus under the pointer', async (t) => {
     let { page } = await open(t)
     let menubar = example(page, 'menubar-basic')
+    // The buttons whose menus are open: each renders through a portal, at the end of the page.
     let open_ = () =>
       page.evaluate(() =>
-        [...document.querySelectorAll('[data-example="menubar-basic"] [data-slot="menubar-content"]:popover-open')].map(
-          (content) => document.getElementById(content.getAttribute('aria-labelledby')!)?.textContent,
-        ),
+        [...document.querySelectorAll('[data-example="menubar-basic"] [data-slot="menubar-trigger"]')]
+          .filter((trigger) =>
+            document.getElementById(trigger.getAttribute('aria-controls')!)?.matches(':popover-open'),
+          )
+          .map((trigger) => trigger.textContent),
       )
 
     await tabInto(page, 'menubar-basic')
@@ -399,12 +445,15 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
   it('open navigation panels on hover and keys, switch between them, and follow their links', async (t) => {
     let { page } = await open(t)
     let navigation = example(page, 'navigation-basic')
+    // Whether the panel of the button `name` is open: each renders through a portal, at the end of the page.
     let panel = (name: string) =>
       page.evaluate(
         (name) =>
-          [...document.querySelectorAll('[data-example="navigation-basic"] [data-slot="navigation-menu-content"]')]
-            .filter((content) => content.matches(':popover-open'))
-            .map((content) => document.getElementById(content.id.replace(/-content$/, '-trigger'))?.textContent)
+          [...document.querySelectorAll('[data-example="navigation-basic"] [data-slot="navigation-menu-trigger"]')]
+            .filter((trigger) =>
+              document.getElementById(trigger.getAttribute('aria-controls')!)?.matches(':popover-open'),
+            )
+            .map((trigger) => trigger.textContent)
             .includes(name),
         name,
       )
@@ -412,6 +461,9 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await navigation.getByRole('button', { name: 'Getting started' }).hover()
     await page.waitForFunction(() => document.querySelector('[data-example="navigation-basic"] [aria-expanded="true"]'))
     assert.equal(await panel('Getting started'), true)
+    // In the body, the panel's links stay in a navigation landmark of the menu's name.
+    let billing = page.getByRole('navigation', { name: 'Billing', exact: true })
+    assert.equal(await billing.getByRole('link', { name: /^Introduction/ }).count(), 1)
     await navigation.getByRole('button', { name: 'Reports' }).hover()
     await page.waitForFunction(() =>
       document
@@ -423,9 +475,9 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await page.waitForFunction(() => {
       let root = document.querySelector('[data-example="navigation-basic"]')!
       let surfaces = root.querySelectorAll('[data-slot="navigation-menu-positioner"]')
-      let open = [...root.querySelectorAll('[data-slot="navigation-menu-content"]')].find((content) =>
-        content.matches(':popover-open'),
-      )
+      let expanded = root.querySelector('[data-slot="navigation-menu-trigger"][aria-expanded="true"]')
+      let open = document.getElementById(expanded?.getAttribute('aria-controls') ?? '')
+      if (open?.parentElement !== document.body) return false
       if (surfaces.length !== 1 || !open || !surfaces[0]!.matches(':popover-open')) return false
       let a = surfaces[0]!.getBoundingClientRect()
       let b = open.getBoundingClientRect()
@@ -445,7 +497,8 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     assert.match(await focused(page), /^Revenue/)
     await page.keyboard.press('Escape')
     await waitFocused(page, 'Reports')
-    assert.equal(await navigation.locator('a[href="#introduction"]').getAttribute('aria-current'), 'page')
+    let started = await popupOf(page, navigation.getByRole('button', { name: 'Getting started' }))
+    assert.equal(await page.locator(`${started} a[href="#introduction"]`).getAttribute('aria-current'), 'page')
   })
 
   it('open a dropdown and a menubar menu on a press, run the item it ends on once, and close it when it ends outside', async (t) => {
@@ -454,7 +507,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let parts = example(page, 'dropdown-parts')
     let status = parts.getByRole('status')
     let trigger = parts.getByRole('button', { name: 'Invoice INV-2041' })
-    let content = '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]'
+    let content = await popupOf(page, partsTrigger)
     let item = (name: string) => page.locator(content).getByRole('menuitem', { name, exact: true })
     // In the middle of the window, so the menu below the trigger stays inside it.
     await trigger.evaluate((element) => element.scrollIntoView({ block: 'center' }))
@@ -560,7 +613,8 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let rows = example(page, 'context-rows')
     let status = rows.getByRole('status')
     let row = rows.getByRole('row', { name: /INV-2042/ })
-    let content = '[data-example="context-rows"] tr:nth-child(2) [data-slot="context-menu-content"]'
+    // Found once it opens: a context menu's area names no menu.
+    let content = ''
     let item = (name: string) => page.locator(content).getByRole('menuitem', { name, exact: true })
     await row.evaluate((element) => element.scrollIntoView({ block: 'center' }))
     let box_ = await row.boundingBox()
@@ -568,7 +622,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let from = { x: box_.x + 20, y: box_.y + box_.height / 2 }
 
     await pressOn(page, from, 'right')
-    await waitOpen(page, content)
+    content = await openedContextMenu(row)
     await glide(page, from, await middle(item('Send reminder')))
     await page.mouse.up({ button: 'right' })
     await waitOpen(page, content, false)
@@ -623,7 +677,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await touch.goto('/')
     await touch.locator('html[data-ready]').waitFor({ state: 'attached' })
     let trigger = example(touch, 'dropdown-parts').getByRole('button', { name: 'Invoice INV-2041' })
-    let content = '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]'
+    let content = await popupOf(touch, partsTrigger)
     await trigger.evaluate((element) => element.scrollIntoView({ block: 'center' }))
     let from = await middle(trigger)
     let changes = await recordOpenChanges(touch, content)
@@ -651,7 +705,8 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let firefox = page.context().browser()?.browserType().name() === 'firefox'
     let rows = example(page, 'context-rows')
     let row = rows.getByRole('row', { name: /INV-2042/ })
-    let content = '[data-example="context-rows"] tr:nth-child(2) [data-slot="context-menu-content"]'
+    // Found once it opens: a context menu's area names no menu.
+    let content = ''
     await row.evaluate((element) => element.scrollIntoView({ block: 'center' }))
     let found = await row.boundingBox()
     assert.ok(found)
@@ -662,7 +717,11 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await page.mouse.down({ button: 'right' })
     await frames(page)
     if (firefox) {
-      assert.equal(await isOpen(page, content), false, 'the press opens nothing while Firefox shows its own menu')
+      assert.equal(
+        await page.locator('[data-slot="context-menu-content"]:popover-open').count(),
+        0,
+        'the press opens nothing while Firefox shows its own menu',
+      )
     }
     await page.mouse.up({ button: 'right' })
     await page.keyboard.up('Shift')
@@ -670,9 +729,9 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let shifted = await contextMenuEvents(page)
     if (firefox) {
       assert.deepEqual(shifted, [], 'Firefox keeps Shift+right-click and sends the page no context-menu event')
-      assert.equal(await isOpen(page, content), false)
+      assert.equal(await page.locator('[data-slot="context-menu-content"]:popover-open').count(), 0)
     } else {
-      await waitOpen(page, content)
+      content = await openedContextMenu(row)
       assert.ok(Math.abs((await box(page, content)).left - at.x) <= 1, 'it opens at the pointer')
       assert.deepEqual(shifted, [{ cancelable: true, prevented: true }])
       await page.keyboard.press('Escape')
@@ -680,6 +739,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     }
 
     await page.mouse.click(at.x, at.y, { button: 'right' })
+    content ||= await openedContextMenu(row)
     await waitOpen(page, content)
     let ordinary = (await contextMenuEvents(page)).slice(shifted.length)
     assert.deepEqual(ordinary, [{ cancelable: true, prevented: true }], 'an ordinary right click still keeps it')
@@ -692,7 +752,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let { page } = await open(t)
     let parts = example(page, 'dropdown-parts')
     let trigger = parts.getByRole('button', { name: 'Invoice INV-2041' })
-    let content = '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]'
+    let content = await popupOf(page, partsTrigger)
     await trigger.evaluate((element) => element.scrollIntoView({ block: 'center' }))
     let from = await middle(trigger)
     // A trigger the page lets the mouse drag, so the browser cancels a press that drags it.
@@ -778,8 +838,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await step(t, 'touch: CDP Input.dispatchTouchEvent touchStart', () =>
       cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] }),
     )
-    let content = '[data-example="context-basic"] [data-slot="context-menu-content"]'
-    await waitOpen(touch, content)
+    let content = await openedContextMenu(area)
     await step(t, 'touch: CDP Input.dispatchTouchEvent touchEnd', () =>
       cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }),
     )
@@ -822,7 +881,8 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let reports = menubar.getByRole('menuitem', { name: 'Reports' })
     let openMenus = () =>
       page.evaluate(() =>
-        [...document.querySelectorAll('[data-example="menubar-controlled"] [data-slot="menubar-content"]')]
+        [...document.querySelectorAll('[data-example="menubar-controlled"] [data-slot="menubar-trigger"]')]
+          .map((trigger) => document.getElementById(trigger.getAttribute('aria-controls')!)!)
           .filter((content) => content.matches(':popover-open'))
           .map((content) => document.getElementById(content.getAttribute('aria-labelledby')!)?.textContent),
       )
@@ -875,6 +935,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
 
   it('keep a menu the browser opened before the script ran, now below its trigger', async (t) => {
     let { page, release } = await holdScripts(t)
+    // Opened before the script ran, it stays in its example rather than move into the portal.
     let content = '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]'
     await example(page, 'dropdown-parts').getByRole('button', { name: 'Invoice INV-2041' }).click()
     assert.equal(await isOpen(page, content), true)
@@ -937,7 +998,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await page.setViewportSize({ width: 320, height: 640 })
     await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
 
-    let content = '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]'
+    let content = await popupOf(page, partsTrigger)
     await example(page, 'dropdown-parts').getByRole('button', { name: 'Invoice INV-2041' }).click()
     await page.locator(`${content}[data-open]`).waitFor()
     await frames(page)
@@ -960,8 +1021,9 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
       document.body.append(probe)
       let canvasText = getComputedStyle(probe).color
       probe.remove()
-      let menu = document.querySelector('[data-example="open-dropdown"] [data-slot="dropdown-menu-content"]')!
-      let open = document.querySelector('[data-example="open-dropdown"] [data-slot="dropdown-menu-sub-trigger"]')!
+      let trigger = document.querySelector('[data-example="open-dropdown"] [data-slot="dropdown-menu-trigger"]')!
+      let menu = document.getElementById(trigger.getAttribute('aria-controls')!)!
+      let open = menu.querySelector('[data-slot="dropdown-menu-sub-trigger"]')!
       return {
         canvasText,
         menu: [getComputedStyle(menu).borderTopStyle, getComputedStyle(menu).borderTopColor],
@@ -977,8 +1039,8 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let { page } = await open(t)
     await example(page, 'rtl-dropdown-parts').scrollIntoViewIfNeeded()
     await example(page, 'rtl-dropdown-parts').getByRole('button', { name: 'Invoice INV-2041' }).click()
-    let content = '[data-example="rtl-dropdown-parts"] [data-slot="dropdown-menu-content"]'
-    let sub = '[data-example="rtl-dropdown-parts"] [data-slot="dropdown-menu-sub-content"]'
+    let content = await popupOf(page, '[data-example="rtl-dropdown-parts"] [data-slot="dropdown-menu-trigger"]')
+    let sub = await submenu(page, content)
     await waitOpen(page, content)
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('ArrowDown')
@@ -986,7 +1048,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await waitOpen(page, sub)
     await frames(page)
     assert.equal(await page.locator(sub).first().getAttribute('data-side'), 'left')
-    let item = await box(page, '[data-example="rtl-dropdown-parts"] [data-slot="dropdown-menu-sub-trigger"]')
+    let item = await box(page, `${content} [data-slot="dropdown-menu-sub-trigger"]`)
     assert.equal((await box(page, sub)).right, item.left)
     await page.keyboard.press('ArrowRight')
     await waitOpen(page, sub, false)
@@ -998,8 +1060,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await area.scrollIntoViewIfNeeded()
     let areaBox = (await area.boundingBox())!
     await page.mouse.click(areaBox.x + areaBox.width - 20, areaBox.y + 20, { button: 'right' })
-    let menu = '[data-example="rtl-context-basic"] [data-slot="context-menu-content"]'
-    await waitOpen(page, menu)
+    let menu = await openedContextMenu(area)
     let placed = await box(page, menu)
     let x = areaBox.x + areaBox.width - 20
     assert.ok(Math.abs(placed.right - x) <= 1, `ends at ${placed.right}, not at the pointer at ${x}`)

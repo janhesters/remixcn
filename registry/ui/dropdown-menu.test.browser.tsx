@@ -75,8 +75,13 @@ function isOpen(content: Element) {
   return content.matches(':popover-open')
 }
 
+/** Where to find a menu's items: in the menu itself, or for a mounted container in the body, which the content renders into. */
+function scope(container: ParentNode): ParentNode {
+  return container instanceof Element && container.closest('[role="menu"]') ? container : document
+}
+
 function item(container: ParentNode, name: string) {
-  let found = [...container.querySelectorAll<HTMLElement>('[role="menuitemradio"]')].find(
+  let found = [...scope(container).querySelectorAll<HTMLElement>('[role="menuitemradio"]')].find(
     (element) => element.textContent?.trim() === name,
   )
   assert.ok(found, `no item ${name}`)
@@ -85,7 +90,7 @@ function item(container: ParentNode, name: string) {
 
 function parts(container: ParentNode, index = 0) {
   let trigger = container.querySelectorAll<HTMLElement>('[data-slot="dropdown-menu-trigger"]')[index]
-  let content = container.querySelectorAll<HTMLElement>('[data-slot="dropdown-menu-content"]')[index]
+  let content = trigger && document.getElementById(trigger.getAttribute('aria-controls') ?? '')
   assert.ok(trigger && content, 'no menu')
   return { trigger, content }
 }
@@ -142,7 +147,9 @@ function checked(content: Element) {
 
 function menuItem(container: ParentNode, name: string) {
   let found = [
-    ...container.querySelectorAll<HTMLElement>('[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]'),
+    ...scope(container).querySelectorAll<HTMLElement>(
+      '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]',
+    ),
   ].find((element) => element.textContent?.trim() === name)
   assert.ok(found, `no item ${name}`)
   return found
@@ -765,9 +772,16 @@ function subContent(content: Element) {
 }
 
 // A File menu as shadcn's examples write one: groups with labels, shortcuts, a submenu and a link.
-function File(handle: Handle<DropdownMenuProps & { left?: number; subDelay?: number }>) {
+interface FileProps extends DropdownMenuProps {
+  left?: number
+  subDelay?: number
+  /** Wraps the submenu inside the menu, such as in a fieldset. */
+  wrapSub?: (sub: RemixNode) => RemixNode
+}
+
+function File(handle: Handle<FileProps>) {
   return () => {
-    let { left = 200, subDelay, ...root } = handle.props
+    let { left = 200, subDelay, wrapSub = (sub) => sub, ...root } = handle.props
     return (
       <DropdownMenu {...root}>
         <DropdownMenuTrigger mix={at(left, 100)}>File</DropdownMenuTrigger>
@@ -777,13 +791,15 @@ function File(handle: Handle<DropdownMenuProps & { left?: number; subDelay?: num
             <DropdownMenuItem>
               New <DropdownMenuShortcut>⌘N</DropdownMenuShortcut>
             </DropdownMenuItem>
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger delay={subDelay}>Share</DropdownMenuSubTrigger>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem>Email</DropdownMenuItem>
-                <DropdownMenuItem>Message</DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
+            {wrapSub(
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger delay={subDelay}>Share</DropdownMenuSubTrigger>
+                <DropdownMenuSubContent>
+                  <DropdownMenuItem>Email</DropdownMenuItem>
+                  <DropdownMenuItem>Message</DropdownMenuItem>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>,
+            )}
             <DropdownMenuItem disabled>Print</DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
@@ -912,9 +928,8 @@ describe('DropdownMenu submenus, groups and links', () => {
   it('opens no submenu whose trigger a fieldset disabled while the pointer rested on it', async (t) => {
     let { container } = mount(
       t,
-      <fieldset>
-        <File subDelay={60} modal={false} />
-      </fieldset>,
+      // The fieldset is in the menu, which renders through a portal, away from a fieldset around its trigger.
+      <File subDelay={60} modal={false} wrapSub={(sub) => <fieldset>{sub}</fieldset>} />,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -925,23 +940,18 @@ describe('DropdownMenu submenus, groups and links', () => {
 
     hover(share)
     await wait(10)
-    container.querySelector('fieldset')!.disabled = true
+    content.querySelector('fieldset')!.disabled = true
     await settle(100)
     assert.equal(isOpen(sub), false, 'the delay finds it disabled')
   })
 
   it('opens no submenu whose trigger a fieldset disabled when the pointer arrived, though the delay finds it enabled', async (t) => {
-    let { container } = mount(
-      t,
-      <fieldset>
-        <File subDelay={60} modal={false} />
-      </fieldset>,
-    )
+    let { container } = mount(t, <File subDelay={60} modal={false} wrapSub={(sub) => <fieldset>{sub}</fieldset>} />)
     await settle()
     let { trigger, content } = parts(container)
     let share = menuItem(content, 'Share')
     let sub = subContent(content)
-    let fieldset = container.querySelector('fieldset')!
+    let fieldset = content.querySelector('fieldset')!
     press(trigger)
     await settle()
 
@@ -963,11 +973,15 @@ describe('DropdownMenu submenus, groups and links', () => {
   it('opens a submenu on hover in the first legend of a disabled fieldset, which stays enabled', async (t) => {
     let { container } = mount(
       t,
-      <fieldset disabled>
-        <legend>
-          <File subDelay={20} modal={false} />
-        </legend>
-      </fieldset>,
+      <File
+        subDelay={20}
+        modal={false}
+        wrapSub={(sub) => (
+          <fieldset disabled>
+            <legend>{sub}</legend>
+          </fieldset>
+        )}
+      />,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -1450,5 +1464,89 @@ describe('Dropdown Menu on a mouse press', () => {
     trigger.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, ...center(trigger) }))
     await settle()
     assert.equal(isOpen(content), true)
+  })
+})
+
+describe('DropdownMenu through a portal', () => {
+  it('renders its menu into the body with its trigger’s direction and theme, a submenu into its menu, and Escape closes the submenu first', async (t) => {
+    let { container } = mount(
+      t,
+      <div dir="rtl" data-theme="dark">
+        <File />
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let share = menuItem(content, 'Share')
+    let sub = subContent(content)
+    assert.equal(content.parentElement, document.body)
+    assert.equal(sub.parentElement, content, 'a submenu stays inside the menu it opens from')
+    assert.equal(content.getAttribute('dir'), 'rtl')
+    assert.equal(content.getAttribute('data-theme'), 'dark')
+
+    trigger.focus()
+    trigger.click()
+    await settle()
+    key('ArrowDown')
+    assert.equal(document.activeElement, share)
+    // In right-to-left text, the arrow that points at the submenu is Arrow Left.
+    key('ArrowLeft')
+    await settle()
+    assert.equal(isOpen(sub), true)
+    assert.equal(focused(), 'Email')
+
+    key('Escape')
+    await settle()
+    assert.equal(isOpen(sub), false)
+    assert.equal(isOpen(content), true, 'Escape closes the submenu before its menu')
+    assert.equal(document.activeElement, share)
+
+    key('Escape')
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it('renders a menu in a modal dialog into the dialog, where its items take focus and run', async (t) => {
+    let log: string[] = []
+    let { container } = mount(
+      t,
+      <dialog>
+        <DropdownMenu>
+          <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem mix={on('click', () => void log.push('Edit'))}>Edit</DropdownMenuItem>
+            <DropdownMenuItem>Delete</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <button type="button">Close</button>
+      </dialog>,
+    )
+    let dialog = container.querySelector('dialog')!
+    dialog.showModal()
+    t.after(() => dialog.close())
+    await settle()
+    let { trigger, content } = parts(container)
+    assert.equal(dialog.lastElementChild, content, 'at the end of the dialog')
+
+    trigger.focus()
+    trigger.click()
+    await settle()
+    assert.equal(focused(), 'Edit', 'the page outside the dialog is inert, the menu isn’t')
+    key('ArrowDown')
+    assert.equal(focused(), 'Delete')
+    menuItem(content, 'Edit').click()
+    await settle()
+    assert.deepEqual(log, ['Edit'])
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+
+    // Tab closes the menu and moves on from its trigger, within the dialog.
+    trigger.click()
+    await settle()
+    key('Tab')
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(focused(), 'Close')
   })
 })

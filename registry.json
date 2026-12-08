@@ -254,6 +254,7 @@
         "@remixcn/icons",
         "@remixcn/layer",
         "@remixcn/modal",
+        "@remixcn/portal",
         "@remixcn/styles",
         "@remixcn/theme"
       ],
@@ -403,6 +404,7 @@
         "@remixcn/hover-intent",
         "@remixcn/icons",
         "@remixcn/layer",
+        "@remixcn/portal",
         "@remixcn/styles",
         "@remixcn/theme"
       ],

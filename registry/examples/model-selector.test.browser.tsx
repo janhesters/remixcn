@@ -33,17 +33,22 @@ function press(element: Element) {
   element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, ...at }))
 }
 
+/** The menu `trigger` opens: once the example runs, menus render in the body (#826), where its aria-controls names it. */
+function menuOf(trigger: Element) {
+  return document.getElementById(trigger.getAttribute('aria-controls') ?? '')
+}
+
 function parts(container: ParentNode, index = 0) {
   let trigger = container.querySelectorAll<HTMLElement>('[aria-haspopup="menu"]')[index]
-  let content = container.querySelectorAll<HTMLElement>('[role="menu"]')[index]
+  let content = trigger && menuOf(trigger)
   assert.ok(trigger && content, 'no menu')
   return { trigger, content }
 }
 
 function item(container: ParentNode, name: string) {
-  let found = [...container.querySelectorAll<HTMLElement>('[role="menuitemradio"]')].find(
-    (element) => element.textContent?.trim() === name,
-  )
+  let menus = [...container.querySelectorAll('[aria-haspopup="menu"]')].map(menuOf)
+  let items = menus.flatMap((menu) => [...(menu?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? [])])
+  let found = items.find((element) => element.textContent?.trim() === name)
   assert.ok(found, `no item ${name}`)
   return found
 }

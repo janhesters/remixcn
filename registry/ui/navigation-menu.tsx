@@ -12,6 +12,7 @@ import { getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
+import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 // A navigation menu is a site's main links: a list of links and of buttons
@@ -28,6 +29,13 @@ import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 // below the open panel, takes its size, and grows, shrinks and moves as
 // another panel opens. Without JavaScript, a button opens its panel natively,
 // in the middle of the screen, with a surface of its own, and every link works.
+//
+// Once it runs, in Remix 3.4.0 and later, each panel moves into a portal at
+// the end of the page, or of the dialog, popover or form around its button:
+// see portal.tsx. Tab still moves from a button into its open panel and on
+// to the next button, as if the panel sat in its item. The list, its links
+// and the shared surface stay where they are, and a panel the browser opened
+// or focused before the menu ran stays in its item.
 
 export type NavigationMenuValueChangeReason =
   | 'trigger-press'
@@ -88,6 +96,10 @@ interface RootApi {
   element: HTMLElement | null
   /** The shared surface the open panel shows on, while a NavigationMenuPositioner runs. */
   positioner: HTMLElement | null
+  /** The `<nav>`'s accessible name, which a panel in a portal repeats, so its links stay in a landmark of that name. */
+  name: { 'aria-label'?: string; 'aria-labelledby'?: string }
+  /** Whether a panel renders through a portal: one the browser opened or focused before the menu ran stays in place. */
+  portals(content: HTMLElement | null): boolean
   /** Registers the NavigationMenuPositioner's element until `signal` aborts. */
   attachPositioner(node: HTMLElement, signal: AbortSignal): void
   /** Asks to open the item with `value`, or to close every panel with `null`. Returns whether it changes. */
@@ -163,6 +175,8 @@ const rootStyles = css({
  */
 export function NavigationMenu(handle: Handle<NavigationMenuProps, RootApi>) {
   let uncontrolled = handle.props.defaultValue ?? null
+  // The panels in use when the menu started to run, decided once: moving mounts a panel anew.
+  let kept = new WeakSet<Element>()
 
   let api: RootApi = {
     value: null,
@@ -175,6 +189,8 @@ export function NavigationMenu(handle: Handle<NavigationMenuProps, RootApi>) {
     openedBy: null,
     element: null,
     positioner: null,
+    name: {},
+    portals: (content) => !content || !kept.has(content),
     attachPositioner(node, signal) {
       api.positioner = node
       signal.addEventListener('abort', () => {
@@ -205,12 +221,18 @@ export function NavigationMenu(handle: Handle<NavigationMenuProps, RootApi>) {
   }
   handle.context.set(api)
 
+  /** This menu's own panels, not those of a navigation menu inside one. */
+  function panels() {
+    let root = api.element
+    return [...(root?.querySelectorAll<HTMLElement>('[data-slot="navigation-menu-content"]') ?? [])].filter(
+      (content) => content.closest('[data-slot="navigation-menu"]') === root,
+    )
+  }
+
   /** The value of this menu's item whose panel the browser opened natively, before the menu ran. */
   function nativelyOpen() {
     let root = api.element
-    let panel = [...(root?.querySelectorAll('[data-slot="navigation-menu-content"]:popover-open') ?? [])].find(
-      (content) => content.closest('[data-slot="navigation-menu"]') === root,
-    )
+    let panel = panels().find((content) => content.matches(':popover-open'))
     if (!panel || !root) return undefined
     let trigger = [...root.querySelectorAll<HTMLElement>('[data-slot="navigation-menu-trigger"]')].find(
       (button) => button.getAttribute('aria-controls') === panel.id,
@@ -249,6 +271,7 @@ export function NavigationMenu(handle: Handle<NavigationMenuProps, RootApi>) {
       handle.queueTask(() => {
         // A panel the browser already opened natively stays open, now below its button.
         if (handle.props.value === undefined) uncontrolled = nativelyOpen() ?? uncontrolled
+        for (let content of panels()) if (!isUntouched(content)) kept.add(content)
         api.running = true
         void handle.update()
       })
@@ -262,6 +285,7 @@ export function NavigationMenu(handle: Handle<NavigationMenuProps, RootApi>) {
     api.delay = delay
     api.closeDelay = closeDelay
     api.placement = { side, sideOffset, align, alignOffset }
+    api.name = { 'aria-label': props['aria-label'], 'aria-labelledby': props['aria-labelledby'] }
 
     return (
       <nav
@@ -626,61 +650,67 @@ export function NavigationMenuContent(handle: Handle<Omit<Props<'div'>, 'id'>>) 
     let item = useItem(handle, 'NavigationMenuContent')
     let { mix, ...props } = handle.props
     let open = root.value === item.value
+    let target = root.running && root.portals(item.content) ? portalTarget(item.trigger) : null
 
     return (
-      <div
-        data-slot="navigation-menu-content"
-        {...props}
-        id={item.contentId}
-        popover={root.running ? 'manual' : 'auto'}
-        data-open={open ? '' : undefined}
-        data-closed={open ? undefined : ''}
-        data-activation-direction={open ? root.direction : undefined}
-        data-viewport={root.running && root.positioner ? '' : undefined}
-        mix={[
-          contentStyles,
-          mix,
-          ref((node, signal) => {
-            item.content = node
-            signal.addEventListener('abort', () => {
-              if (item.content === node) item.content = null
-            })
-          }),
-          topLayer(root.running ? open : null, () => root.positioner),
-          anchorPosition({ open, anchor: () => item.trigger, ...root.placement }),
-          dismissableLayer({
-            open,
-            trigger: () => item.trigger,
-            onDismiss: ({ reason, event }) => {
-              let content = item.content
-              let hadFocus = Boolean(content?.contains(content.ownerDocument.activeElement))
-              if (!root.setValue(null, reason === 'escape-key' ? 'escape-key' : 'outside-press', event)) return
-              if (reason === 'escape-key' && hadFocus) item.trigger?.focus()
-            },
-          }),
-          on('keydown', (event) => {
-            if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
-            let content = event.currentTarget as HTMLElement
-            let links = getTabbableElements(content)
-            let current = links.indexOf(event.target as HTMLElement)
-            if (current === -1) return
-            let next = getNextIndex(
-              event.key,
-              current,
-              links.map(() => false),
-              {
-                orientation: 'both',
-                loop: false,
-                dir: getDirection(content),
+      <PopupPortal target={target} surface={() => item.content} tabOrder={open}>
+        <div
+          data-slot="navigation-menu-content"
+          {...target?.inherited}
+          // Out of the <nav>, its links stay in a landmark of the same name, as Base UI's Popup renders a nav.
+          {...(target ? { role: 'navigation', ...root.name } : null)}
+          {...props}
+          id={item.contentId}
+          popover={root.running ? 'manual' : 'auto'}
+          data-open={open ? '' : undefined}
+          data-closed={open ? undefined : ''}
+          data-activation-direction={open ? root.direction : undefined}
+          data-viewport={root.running && root.positioner ? '' : undefined}
+          mix={[
+            contentStyles,
+            mix,
+            ref((node, signal) => {
+              item.content = node
+              signal.addEventListener('abort', () => {
+                if (item.content === node) item.content = null
+              })
+            }),
+            topLayer(root.running ? open : null, () => root.positioner),
+            anchorPosition({ open, anchor: () => item.trigger, ...root.placement }),
+            dismissableLayer({
+              open,
+              trigger: () => item.trigger,
+              onDismiss: ({ reason, event }) => {
+                let content = item.content
+                let hadFocus = Boolean(content?.contains(content.ownerDocument.activeElement))
+                if (!root.setValue(null, reason === 'escape-key' ? 'escape-key' : 'outside-press', event)) return
+                if (reason === 'escape-key' && hadFocus) item.trigger?.focus()
               },
-            )
-            if (next === undefined) return
-            event.preventDefault()
-            links[next]?.focus()
-          }),
-          on('focusout', (event) => closeOnFocusOut(root, item, event)),
-        ]}
-      />
+            }),
+            on('keydown', (event) => {
+              if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
+              let content = event.currentTarget as HTMLElement
+              let links = getTabbableElements(content)
+              let current = links.indexOf(event.target as HTMLElement)
+              if (current === -1) return
+              let next = getNextIndex(
+                event.key,
+                current,
+                links.map(() => false),
+                {
+                  orientation: 'both',
+                  loop: false,
+                  dir: getDirection(content),
+                },
+              )
+              if (next === undefined) return
+              event.preventDefault()
+              links[next]?.focus()
+            }),
+            on('focusout', (event) => closeOnFocusOut(root, item, event)),
+          ]}
+        />
+      </PopupPortal>
     )
   }
 }

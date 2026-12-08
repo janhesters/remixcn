@@ -121,7 +121,8 @@ describe('the right-to-left guide', () => {
         let part = section(page, label)
         let trigger = part.getByRole('button', { name: 'Theme: System' })
         await trigger.click()
-        let menu = part.getByRole('menu')
+        // The menu renders at the end of the body once the page runs (#826), and takes the section's direction.
+        let menu = page.getByRole('menu')
         await menu.waitFor()
         // The menu slides into place over a frame or two once it opens.
         await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))

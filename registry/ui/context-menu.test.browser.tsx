@@ -112,7 +112,8 @@ function Invoice(handle: Handle<ContextMenuProps & { onClickLink?: () => void }>
 
 function parts(container: ParentNode) {
   let trigger = container.querySelector<HTMLElement>('[data-slot="context-menu-trigger"]')
-  let content = container.querySelector<HTMLElement>('[data-slot="context-menu-content"]')
+  // The content renders through a portal, into the body.
+  let content = document.querySelector<HTMLElement>('[data-slot="context-menu-content"]')
   assert.ok(trigger && content, 'no context menu')
   return { trigger, content }
 }
@@ -122,6 +123,7 @@ describe('ContextMenu in the browser', () => {
     let { container } = mount(t, <Invoice />)
     await settle()
     let { trigger, content } = parts(container)
+    assert.equal(content.parentElement, document.body, 'the menu renders through a portal')
 
     let native = rightClick(250, 180)
     await settle()
@@ -328,7 +330,7 @@ describe('ContextMenu in the browser', () => {
     )
     await settle()
     let { content } = parts(container)
-    let sub = container.querySelector<HTMLElement>('[data-slot="context-menu-sub-content"]')!
+    let sub = content.querySelector<HTMLElement>('[data-slot="context-menu-sub-content"]')!
 
     rightClick(200, 150)
     await settle()

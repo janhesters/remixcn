@@ -22,6 +22,7 @@ import { CheckIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import type { DismissReason } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
+import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { disabledState, focusRing, mergeStyles, mirrorInRtl, transition } from '#remixcn/lib/styles.ts'
 
 // A button that opens a menu: actions, such as Edit and Delete, options that
@@ -44,6 +45,12 @@ import { disabledState, focusRing, mergeStyles, mirrorInRtl, transition } from '
 // buttons that submit no form, and its links work. Once it runs, it sits next
 // to the trigger and handles the keyboard. The parts run in the browser
 // inside your client entry, like Button, so they take your mixins.
+//
+// Once it runs, in Remix 3.4.0 and later, the content moves into a portal at
+// the end of the page, as Base UI's does, or of the dialog, popover or form
+// around the trigger: see portal.tsx. So a submenu moves to the end of the
+// menu it's in. A menu the browser opened or focused before it ran stays where
+// it is.
 //
 // This file also holds the menu engine Context Menu and Menubar build on.
 // Each part takes its data-slot from the family of the menu it's in, such as
@@ -210,6 +217,8 @@ export interface MenuApi extends MenuController {
   open: boolean
   /** Whether the browser runs the menu. Until then it renders closed. */
   running: boolean
+  /** Whether the content renders through a portal: decided once, when it starts to run. */
+  portaled: boolean
   modal: boolean
   disabled: boolean
   closeParentOnEsc: boolean
@@ -421,6 +430,7 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
     group: null,
     open: false,
     running: false,
+    portaled: false,
     modal: true,
     disabled: false,
     closeParentOnEsc: false,
@@ -585,6 +595,8 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
       handle.queueTask(() => {
         // Keeps open a menu the browser opened natively before it ran.
         if (handle.props.open === undefined && api.content?.matches(':popover-open')) uncontrolledOpen = true
+        // Moving mounts the content anew, so content in use keeps its place.
+        api.portaled = isUntouched(api.content)
         api.running = true
         update()
       })
@@ -624,8 +636,9 @@ export function DropdownMenu(handle: Handle<DropdownMenuProps>) {
 }
 
 /**
- * shadcn's portal part. The content shows in the browser's top layer, which
- * does what the portal did, so this renders its children where they are.
+ * shadcn's portal part. The content moves into a portal itself once it runs,
+ * and shows in the browser's top layer, so this renders its children where
+ * they are.
  */
 export function DropdownMenuPortal(handle: Handle<{ children?: RemixNode }>) {
   return () => handle.props.children
@@ -1086,62 +1099,67 @@ export function DropdownMenuContent(handle: Handle<DropdownMenuContentProps>) {
     // A context menu's area isn't a button that names it, and focus goes back to where it was.
     let byArea = family === 'context-menu' && !nested
     let returnFocus = finalFocus ?? (byArea ? undefined : () => api.trigger)
+    // The menu takes Tab itself, so the portal keeps no place in the Tab order for it.
+    let target = running && api.portaled ? portalTarget(api.trigger) : null
 
     return (
-      <div
-        role="menu"
-        aria-labelledby={byArea ? undefined : api.triggerId}
-        aria-orientation="vertical"
-        tabIndex={-1}
-        data-slot={`${family}-${nested ? 'sub-content' : 'content'}`}
-        {...props}
-        id={contentId}
-        popover={running ? 'manual' : 'auto'}
-        data-open={open ? '' : undefined}
-        data-closed={open ? undefined : ''}
-        mix={[
-          contentStyles,
-          mix,
-          ref((node, signal) => api.attachContent(node, signal)),
-          // Until it runs, the browser may have opened it natively; the menu keeps it open once it runs.
-          topLayer(running ? open : null),
-          anchorPosition({
-            open,
-            anchor: () => api.anchor ?? api.trigger,
-            side,
-            sideOffset,
-            align,
-            alignOffset,
-            collisionPadding,
-            boundary: collisionBoundary,
-            flip: collisionAvoidance.side !== 'none',
-            shift: collisionAvoidance.align !== 'none',
-          }),
-          dismissableLayer({
-            open,
-            modal: api.modal,
-            trigger: () => api.trigger,
-            onDismiss: ({ reason, event }) => onDismiss(api, reason, event),
-          }),
-          focusScope({
-            open,
-            initialFocus: api.focus === 'none' ? false : () => initialFocusTarget(api),
-            returnFocus,
-          }),
-          modalMixin({
-            open: open && api.modal,
-            keep: () => (byArea ? [] : [api.trigger, ...(api.group?.keep() ?? [])]),
-          }),
-          rovingFocus({ items: itemSelector, orientation: 'vertical', loop: true, typeahead: true }),
-          menuKeys(),
-          pointerFocus(),
-          on('keydown', (event) => onContentKeyDown(api, event)),
-          // Tab out of a non-modal menu closes it.
-          on('focusout', (event) => api.focusOut(event)),
-        ]}
-      >
-        {children}
-      </div>
+      <PopupPortal target={target}>
+        <div
+          role="menu"
+          aria-labelledby={byArea ? undefined : api.triggerId}
+          aria-orientation="vertical"
+          tabIndex={-1}
+          data-slot={`${family}-${nested ? 'sub-content' : 'content'}`}
+          {...target?.inherited}
+          {...props}
+          id={contentId}
+          popover={running ? 'manual' : 'auto'}
+          data-open={open ? '' : undefined}
+          data-closed={open ? undefined : ''}
+          mix={[
+            contentStyles,
+            mix,
+            ref((node, signal) => api.attachContent(node, signal)),
+            // Until it runs, the browser may have opened it natively; the menu keeps it open once it runs.
+            topLayer(running ? open : null),
+            anchorPosition({
+              open,
+              anchor: () => api.anchor ?? api.trigger,
+              side,
+              sideOffset,
+              align,
+              alignOffset,
+              collisionPadding,
+              boundary: collisionBoundary,
+              flip: collisionAvoidance.side !== 'none',
+              shift: collisionAvoidance.align !== 'none',
+            }),
+            dismissableLayer({
+              open,
+              modal: api.modal,
+              trigger: () => api.trigger,
+              onDismiss: ({ reason, event }) => onDismiss(api, reason, event),
+            }),
+            focusScope({
+              open,
+              initialFocus: api.focus === 'none' ? false : () => initialFocusTarget(api),
+              returnFocus,
+            }),
+            modalMixin({
+              open: open && api.modal,
+              keep: () => (byArea ? [] : [api.trigger, ...(api.group?.keep() ?? [])]),
+            }),
+            rovingFocus({ items: itemSelector, orientation: 'vertical', loop: true, typeahead: true }),
+            menuKeys(),
+            pointerFocus(),
+            on('keydown', (event) => onContentKeyDown(api, event)),
+            // Tab out of a non-modal menu closes it.
+            on('focusout', (event) => api.focusOut(event)),
+          ]}
+        >
+          {children}
+        </div>
+      </PopupPortal>
     )
   }
 }
