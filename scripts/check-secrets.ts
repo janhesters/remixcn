@@ -3,8 +3,8 @@
 //        node scripts/check-secrets.ts <dir> ...              (every file in each folder, such as CI diagnostics)
 //        node scripts/check-secrets.ts --stage <new> <dir>    (also copies the files it passed into a new folder, for CI to upload)
 import { execFileSync } from 'node:child_process'
-import { lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { type Dirent, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 
 import { exactUtf8, findSecrets, isSecretFile, showName, showPath, splitGitPaths } from './secrets.ts'
 import { readTrace, scanTrace } from './trace-scan.ts'
@@ -15,18 +15,26 @@ const traceSeconds = 90
 /**
  * Lists a folder's regular files, and refuses every entry the check can't read
  * as one: a link, which an upload follows to what it names, also outside the
- * folder, and anything else that isn't a file or a folder.
+ * folder, and anything else that isn't a file or a folder. A folder it can't
+ * open or list, also one inside it, ends the check before anything is staged.
  */
 function readFolder(directory: string): { files: string[]; refused: string[] } {
   let name = folderName(directory)
-  let root = lstatSync(directory)
-  if (root.isSymbolicLink()) return { files: [], refused: [`${name}: is a link, not a folder`] }
-  if (!root.isDirectory()) return { files: [], refused: [`${name}: is not a folder`] }
+  let listed: Dirent[]
+  try {
+    let root = lstatSync(directory)
+    if (root.isSymbolicLink()) return { files: [], refused: [`${name}: is a link, not a folder`] }
+    if (!root.isDirectory()) return { files: [], refused: [`${name}: is not a folder`] }
+    listed = readdirSync(directory, { recursive: true, withFileTypes: true })
+  } catch (error) {
+    let upload = stage === undefined ? '' : ', so nothing is staged or uploaded'
+    fail(`${inputName(directory)}: can't be opened or listed (${errorCode(error)})${upload}`)
+  }
 
   let files: string[] = []
   let refused: string[] = []
   let entries = 0
-  for (let entry of readdirSync(directory, { recursive: true, withFileTypes: true })) {
+  for (let entry of listed) {
     entries += 1
     let path = join(entry.parentPath, entry.name)
     let show = () => showName(Buffer.from(relative(process.cwd(), path)), `entry ${entries} in ${name}`)
@@ -35,6 +43,39 @@ function readFolder(directory: string): { files: string[]; refused: string[] } {
     else if (!entry.isDirectory()) refused.push(`${show()}: is not a regular file`)
   }
   return { files, refused }
+}
+
+/**
+ * How a folder that failed reads in the log: only its own name, escaped, or a
+ * fixed label when it has none or its name looks like a credential, so the
+ * runner's private parent folders never show.
+ */
+function inputName(directory: string): string {
+  let place = 'the folder to check'
+  let name = basename(directory)
+  return name === '' || name === '.' || name === '..' ? place : showName(Buffer.from(name), place)
+}
+
+/** The file system errors a failure may name; any other reads as a fixed fallback, never the exception's own text. */
+const knownCodes = new Set([
+  'EACCES',
+  'EBADF',
+  'EBUSY',
+  'EIO',
+  'ELOOP',
+  'EMFILE',
+  'ENAMETOOLONG',
+  'ENFILE',
+  'ENOENT',
+  'ENOMEM',
+  'ENOTDIR',
+  'EPERM',
+  'ESTALE',
+])
+
+function errorCode(error: unknown): string {
+  let code = (error as NodeJS.ErrnoException | undefined)?.code
+  return typeof code === 'string' && knownCodes.has(code) ? code : 'an unknown error'
 }
 
 /** How a folder to check reads in the log: escaped, or by its place when its name looks like a credential. */
@@ -173,6 +214,10 @@ if (stage !== undefined) {
     fail(
       `${folderName(stage, 'the staging folder')}: the staging folder must be outside ${folderName(directories[0]!)}`,
     )
+}
+
+let folders = directories.map((directory) => ({ directory, ...readFolder(directory) }))
+if (stage !== undefined) {
   try {
     mkdirSync(stage)
   } catch (error) {
@@ -183,7 +228,6 @@ if (stage !== undefined) {
   }
 }
 
-let folders = directories.map((directory) => ({ directory, ...readFolder(directory) }))
 let refused = folders.flatMap((folder) => folder.refused)
 let files: Listed[] =
   directories.length > 0
