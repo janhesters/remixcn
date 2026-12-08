@@ -4,11 +4,10 @@
 // the type from the extension alone, so a module with another extension fails
 // here as it would there. Run `bun run build:site`, then `bun run preview:site`.
 import { readFile, stat } from 'node:fs/promises'
-import * as http from 'node:http'
 import { extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { createRequestListener } from 'remix/node-fetch-server'
+import { serve } from 'remix/node-fetch-server'
 
 import { basePath } from './app/site.ts'
 import { staticFilePath } from './static.ts'
@@ -69,10 +68,12 @@ export function createStaticSite(directory: string, base = basePath) {
 }
 
 if (import.meta.main) {
-  let port = Number(process.env.PORT ?? 4441)
   let directory = resolve(process.argv[2] ?? fileURLToPath(new URL('../../dist/site', import.meta.url)))
-
-  http.createServer(createRequestListener(createStaticSite(directory))).listen(port, 'localhost', () => {
-    process.stdout.write(`RemixCN site build: http://localhost:${port}${basePath}\n`)
+  let server = await serve({
+    fetch: createStaticSite(directory),
+    hostname: 'localhost',
+    port: Number(process.env.PORT ?? 4441),
   })
+
+  process.stdout.write(`RemixCN site build: ${new URL(basePath, server.url)}\n`)
 }
