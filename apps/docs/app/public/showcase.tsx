@@ -538,7 +538,7 @@ function Cell(handle: Handle<{ name: string; children?: RemixNode }>) {
  */
 export function Showcase(handle: Handle<{ home: string }>) {
   return () => (
-    <section aria-labelledby="showcase-title" data-docs-showcase="" data-pending="">
+    <section aria-labelledby="showcase-title" data-docs-showcase="" data-portal-container="" data-pending="">
       <h2 id="showcase-title" mix={styles.hiddenLabel}>
         Examples
       </h2>

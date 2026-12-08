@@ -57,7 +57,7 @@ function escape(target: Element) {
 
 function parts(container: HTMLElement, index = 0) {
   let trigger = container.querySelectorAll<HTMLElement>('[data-slot="tooltip-trigger"]')[index]
-  let content = container.querySelectorAll<HTMLElement>('[data-slot="tooltip-content"]')[index]
+  let content = document.querySelectorAll<HTMLElement>('[data-slot="tooltip-content"]')[index]
   assert.ok(trigger && content, 'no tooltip')
   return { trigger, content }
 }
@@ -457,9 +457,9 @@ describe('Tooltip in the browser', () => {
       )
     }
 
-    let { container } = mount(t, <Removable />)
+    mount(t, <Removable />)
     await settle()
-    let content = container.querySelector<HTMLElement>('[data-slot="tooltip-content"]')!
+    let content = document.querySelector<HTMLElement>('[data-slot="tooltip-content"]')!
     assert.equal(isOpen(content), true)
 
     await remove!()
@@ -495,16 +495,18 @@ describe('Tooltip in the browser', () => {
   })
 
   it('tightens its end padding around a keyboard key, as shadcn does', async (t) => {
+    let spacing = css({ '--spacing': '4px' })
     let { container } = mount(
       t,
-      <div mix={css({ '--spacing': '4px' })}>
+      // The content renders through a portal, outside this wrapper, so it sets the token itself.
+      <div>
         <Tooltip defaultOpen>
           <TooltipTrigger>Save</TooltipTrigger>
-          <TooltipContent>Save changes</TooltipContent>
+          <TooltipContent mix={spacing}>Save changes</TooltipContent>
         </Tooltip>
         <Tooltip defaultOpen>
           <TooltipTrigger>Save draft</TooltipTrigger>
-          <TooltipContent>
+          <TooltipContent mix={spacing}>
             Save changes <kbd data-slot="kbd">S</kbd>
           </TooltipContent>
         </Tooltip>

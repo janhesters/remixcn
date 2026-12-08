@@ -92,6 +92,11 @@ function sent(page: Page) {
   return example(page, 'prompt-input-example').locator('li').allInnerTexts()
 }
 
+/** The Context card open now: it renders in the body once its entry runs (#824), and one opens at a time. */
+function openCard(page: Page) {
+  return page.locator('[data-slot="context-content"]:popover-open')
+}
+
 describe('Context, Model Selector and Prompt Input examples', () => {
   it('pass axe-core WCAG 2.2 A and AA checks, in both color schemes, also with a card and a menu open', async (t) => {
     let { page } = await open(t)
@@ -103,7 +108,7 @@ describe('Context, Model Selector and Prompt Input examples', () => {
     }
 
     await example(page, 'context-example').getByRole('button').focus()
-    await example(page, 'context-example').locator('[data-slot="context-content"]').waitFor()
+    await openCard(page).waitFor()
     let card = await findAccessibilityViolations(page)
     assert.deepEqual(card, [], `card:\n${card.join('\n')}`)
 
@@ -129,7 +134,7 @@ describe('Context, Model Selector and Prompt Input examples', () => {
     let { page } = await open(t)
     let context = example(page, 'context-example')
     let trigger = context.getByRole('button', { name: '8% context' })
-    let card = context.locator('[data-slot="context-content"]')
+    let card = openCard(page)
 
     await trigger.hover()
     await card.waitFor()
@@ -162,13 +167,13 @@ describe('Context, Model Selector and Prompt Input examples', () => {
     ])
     let over = limits.getByRole('button', { name: '106% context' })
     await over.hover()
-    let card = limits.locator('[data-slot="context-content"]').nth(2)
+    let card = openCard(page).filter({ hasText: '212k' })
     await card.waitFor()
     assert.match(await card.innerText(), /212k \/ 200k/)
     assert.equal(await card.getByRole('progressbar').getAttribute('aria-valuenow'), '100')
 
     await limits.getByRole('button', { name: 'Context', exact: true }).hover()
-    let unknown = limits.locator('[data-slot="context-content"]').nth(3)
+    let unknown = openCard(page).filter({ hasText: '5.4k' })
     await unknown.waitFor()
     assert.match(await unknown.innerText(), /5\.4k \/ \?/)
     assert.equal(await unknown.getByRole('progressbar').count(), 0)

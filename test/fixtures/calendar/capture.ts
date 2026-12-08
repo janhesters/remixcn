@@ -126,9 +126,16 @@ try {
         ? page.locator(`[data-example="${shot.example}"]`)
         : undefined
     if (target) {
-      // The box of the target and of every popup open inside it, with a margin for focus rings.
+      // The box of the target and of every popup open from it, with a margin for focus rings. A date picker's popover
+      // renders in the body once its entry runs (#824), so it counts when a trigger in the target names it.
       let clip = await target.evaluate((element) => {
-        let boxes = [element, ...element.querySelectorAll(':popover-open')].map((part) => part.getBoundingClientRect())
+        let named = new Set(
+          [...element.querySelectorAll('[aria-controls]')].map((trigger) => trigger.getAttribute('aria-controls')),
+        )
+        let popups = [...document.querySelectorAll(':popover-open')].filter(
+          (popup) => element.contains(popup) || named.has(popup.id),
+        )
+        let boxes = [element, ...popups].map((part) => part.getBoundingClientRect())
         let margin = 16
         let left = Math.max(0, Math.min(...boxes.map((box) => box.left)) - margin)
         let top = Math.max(0, Math.min(...boxes.map((box) => box.top)) - margin)

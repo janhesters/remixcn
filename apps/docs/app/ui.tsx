@@ -998,7 +998,8 @@ export interface ExamplePreviewProps {
  * An example running in its own preview, with its guard: inert until the
  * guard runs, with a note that says it runs with JavaScript. The component
  * pages show it above the example's source, and the Create editor's canvas
- * shows it alone.
+ * shows it alone. The popups the example opens render inside the preview
+ * (`data-portal-container`), so the guard still sees their links and forms.
  */
 export function ExamplePreview(handle: Handle<ExamplePreviewProps>) {
   return () => {
@@ -1012,7 +1013,13 @@ export function ExamplePreview(handle: Handle<ExamplePreviewProps>) {
     } = handle.props
 
     return (
-      <div data-docs-preview="" data-pending="" data-align={alignStart ? 'start' : undefined} mix={styles.preview}>
+      <div
+        data-docs-preview=""
+        data-portal-container=""
+        data-pending=""
+        data-align={alignStart ? 'start' : undefined}
+        mix={styles.preview}
+      >
         <div
           data-docs-canvas=""
           data-docs-contained={contained === undefined ? undefined : ''}

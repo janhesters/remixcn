@@ -499,10 +499,11 @@ describe('Sidebar in the browser', () => {
     viewport(t, false)
     let { container, root: app, act } = mount(t, <App sidebar={{ collapsible: 'icon' }} />)
     await settle()
-    let tip = (name: string) => {
-      let row = link(container, name)
-      return row.parentElement!.querySelector<HTMLElement>('[data-slot="tooltip-content"]')!
-    }
+    // A tooltip renders in the body once the sidebar runs (#824), and names the item it labels.
+    let tip = (name: string) =>
+      [...document.querySelectorAll<HTMLElement>('[data-slot="tooltip-content"]')].find(
+        (content) => content.textContent === name,
+      )!
 
     pointer('pointerenter', link(container, 'Inbox'))
     await settle()

@@ -203,7 +203,7 @@ function OpenSet(handle: Handle<{ prefix: string }>) {
         </Example>
         <Example title="Hover Card" name={`${prefix}-hover-card`}>
           <div mix={roomBelow(9)}>
-            <OpenHoverCard />
+            <OpenHoverCard card={`${prefix}-hover-card`} />
           </div>
         </Example>
         <Example title="Tooltip" name={`${prefix}-tooltip`}>
@@ -300,7 +300,7 @@ export function OverlayExamples(handle: Handle<{ stylesheets: string[]; script: 
               <HoverCardSides />
             </Example>
             <Example title="With a link" name="hover-card-link" description="The pointer crosses to the link in it.">
-              <LinkHoverCard />
+              <LinkHoverCard card="hover-card-link" />
             </Example>
             <Example title="Delays" name="hover-card-delays">
               <HoverCardDelays />

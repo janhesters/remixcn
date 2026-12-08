@@ -38,7 +38,7 @@ describe('Popover, Hover Card and Tooltip examples after the reference', () => {
     let page = await open(t)
     let form = page.locator('[data-example="popover-form"]')
     await form.getByRole('button', { name: 'Open Popover' }).click()
-    let dialog = form.getByRole('dialog', { name: 'Dimensions' })
+    let dialog = page.getByRole('dialog', { name: 'Dimensions' })
     await dialog.waitFor()
 
     for (let name of ['Width', 'Height']) {

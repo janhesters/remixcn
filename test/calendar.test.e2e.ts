@@ -64,6 +64,16 @@ function example(page: Page, name: string) {
   return page.locator(`[data-example="${name}"]`)
 }
 
+/** The selector of a date picker's popover, which renders in the body once its client entry runs (#824). */
+async function pickerOf(page: Page, name: string) {
+  let id = await example(page, name)
+    .locator('[aria-haspopup="dialog"][aria-controls]')
+    .first()
+    .getAttribute('aria-controls')
+  assert.ok(id, `${name} names no popover`)
+  return `[id="${id}"]`
+}
+
 function dayIn(page: Page, scope: string, date: string) {
   return page.locator(`${scope} [data-slot="calendar-day"][data-day="${date}"]:not([data-outside]) > button`)
 }
@@ -98,21 +108,31 @@ async function echoed(page: Page) {
 
 /** Each calendar's grids, today and picked days, as the page shows them now. */
 function calendarState(page: Page) {
-  return page.locator('[data-slot="calendar"]').evaluateAll((calendars) =>
-    calendars.map((calendar) => ({
-      grids: [...calendar.querySelectorAll('[data-slot="calendar-grid"]')].map((grid) =>
-        grid.getAttribute('aria-label'),
-      ),
-      today: [...calendar.querySelectorAll('[data-slot="calendar-day"][data-today]')].map((cell) =>
-        cell.getAttribute('data-day'),
-      ),
-      selected: [...calendar.querySelectorAll('[data-slot="calendar-day"][aria-selected="true"]')].map((cell) =>
-        cell.getAttribute('data-day'),
-      ),
-      tabStop: calendar.querySelector('[data-slot="calendar-day-button"][tabindex="0"]')?.getAttribute('data-day'),
-      inputs: [...calendar.querySelectorAll<HTMLInputElement>('input[type="hidden"]')].map((input) => input.value),
-    })),
-  )
+  return page.locator('[data-slot="calendar"]').evaluateAll((calendars) => {
+    // A date picker's calendar renders at the end of its form or the body once its entry runs (#824), so each
+    // calendar counts where its trigger is.
+    let placeOf = (calendar: Element) => {
+      let content = calendar.closest('[data-slot="popover-content"]')
+      return (content?.id ? document.querySelector(`[aria-controls="${content.id}"]`) : null) ?? calendar
+    }
+    return calendars
+      .map((calendar) => ({ calendar, place: placeOf(calendar) }))
+      .sort((a, b) => (a.place.compareDocumentPosition(b.place) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      .map(({ calendar, place }) => ({
+        example: place.closest('[data-example]')?.getAttribute('data-example'),
+        grids: [...calendar.querySelectorAll('[data-slot="calendar-grid"]')].map((grid) =>
+          grid.getAttribute('aria-label'),
+        ),
+        today: [...calendar.querySelectorAll('[data-slot="calendar-day"][data-today]')].map((cell) =>
+          cell.getAttribute('data-day'),
+        ),
+        selected: [...calendar.querySelectorAll('[data-slot="calendar-day"][aria-selected="true"]')].map((cell) =>
+          cell.getAttribute('data-day'),
+        ),
+        tabStop: calendar.querySelector('[data-slot="calendar-day-button"][tabindex="0"]')?.getAttribute('data-day'),
+        inputs: [...calendar.querySelectorAll<HTMLInputElement>('input[type="hidden"]')].map((input) => input.value),
+      }))
+  })
 }
 
 const timeTrigger = '[data-example="date-picker-time"] button[data-variant="outline"]'
@@ -249,7 +269,7 @@ describe('Calendar and Date Picker examples', () => {
     let { page } = await open(t)
     let basic = '[data-example="date-picker-basic"]'
     let trigger = page.locator(`${basic} [data-slot="popover-trigger"]`)
-    let content = `${basic} [data-slot="popover-content"]`
+    let content = await pickerOf(page, 'date-picker-basic')
 
     await example(page, 'date-picker-basic').locator('h3').click()
     await page.keyboard.press('Tab')
@@ -309,7 +329,7 @@ describe('Calendar and Date Picker examples', () => {
     let { page } = await open(t)
     let dob = example(page, 'date-picker-dob')
     let trigger = dob.locator('[data-slot="popover-trigger"]')
-    let content = '[data-example="date-picker-dob"] [data-slot="popover-content"]'
+    let content = await pickerOf(page, 'date-picker-dob')
     await trigger.click()
     await waitFocusedDay(page, fixtureToday)
 
@@ -336,7 +356,7 @@ describe('Calendar and Date Picker examples', () => {
     let { page } = await open(t)
     let range = example(page, 'date-picker-range')
     let trigger = range.locator('[data-slot="popover-trigger"]')
-    let content = '[data-example="date-picker-range"] [data-slot="popover-content"]'
+    let content = await pickerOf(page, 'date-picker-range')
     assert.match((await trigger.textContent()) ?? '', /Jan 20\s–\sFeb 9, 2026/)
     await trigger.click()
     await waitFocusedDay(page, '2026-01-20')
@@ -366,7 +386,7 @@ describe('Calendar and Date Picker examples', () => {
     let { page } = await open(t)
     let field = example(page, 'date-picker-input')
     let input = field.getByRole('textbox', { name: 'Subscription date' })
-    let content = '[data-example="date-picker-input"] [data-slot="popover-content"]'
+    let content = await pickerOf(page, 'date-picker-input')
 
     assert.equal(await input.inputValue(), '2026-06-01')
     assert.match((await field.locator('[data-slot="field-description"]').textContent()) ?? '', /Monday, June 1, 2026/)
@@ -456,11 +476,12 @@ describe('Calendar and Date Picker examples', () => {
     await input.fill('2026-12-24')
     await dayIn(page, rangeScope, '2026-10-20').click()
     await form.getByRole('button', { name: 'Send' }).click()
+    // The date picker's field renders at the end of the form once its entry runs (#824), so it's sent last.
     assert.deepEqual(await echoed(page), [
       ['subscription', '2026-12-24'],
-      ['due', '(empty)'],
       ['stay', '2026-10-12'],
       ['stay', '2026-10-20'],
+      ['due', '(empty)'],
     ])
   })
 

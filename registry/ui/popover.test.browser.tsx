@@ -74,8 +74,11 @@ function byText(container: ParentNode, text: string) {
 }
 
 function parts(container: ParentNode, index = 0) {
-  let trigger = container.querySelectorAll<HTMLElement>('[data-slot="popover-trigger"]')[index]
-  let content = container.querySelectorAll<HTMLElement>('[data-slot="popover-content"]')[index]
+  // A nested popover's trigger sits in the content around it, which renders through a portal.
+  let trigger = (container.isConnected ? document : container).querySelectorAll<HTMLElement>(
+    '[data-slot="popover-trigger"]',
+  )[index]
+  let content = trigger && document.getElementById(trigger.getAttribute('aria-controls') ?? '')
   assert.ok(trigger && content, 'no popover')
   return { trigger, content }
 }
@@ -271,7 +274,7 @@ describe('Popover in the browser', () => {
     )
     await settle()
     let { trigger, content } = parts(container)
-    let tooltip = container.querySelector<HTMLElement>('[data-slot="tooltip-content"]')!
+    let tooltip = document.querySelector<HTMLElement>('[data-slot="tooltip-content"]')!
 
     trigger.click()
     await settle()
@@ -305,7 +308,7 @@ describe('Popover in the browser', () => {
     )
     await settle()
     let { trigger, content } = parts(container)
-    let card = container.querySelector<HTMLElement>('[data-slot="hover-card-content"]')!
+    let card = document.querySelector<HTMLElement>('[data-slot="hover-card-content"]')!
 
     trigger.click()
     await settle()
@@ -628,10 +631,68 @@ describe('Popover in the browser', () => {
     )
     await settle()
     let { content } = parts(container)
-    let title = container.querySelector('[data-slot="popover-title"]')!
+    let title = document.querySelector('[data-slot="popover-title"]')!
 
     assert.ok(title.id)
     assert.equal(content.getAttribute('aria-labelledby'), title.id)
+  })
+
+  it('renders its content through a portal into the body, the popover around a nested one, or the modal dialog around its trigger', async (t) => {
+    let { container, cleanup } = render(
+      <div>
+        <Popover>
+          <PopoverTrigger>Filters</PopoverTrigger>
+          <PopoverContent>
+            <Popover>
+              <PopoverTrigger>Customer</PopoverTrigger>
+              <PopoverContent>
+                <input aria-label="Customer name" />
+              </PopoverContent>
+            </Popover>
+          </PopoverContent>
+        </Popover>
+        <dialog>
+          <button type="button">Close</button>
+          <Popover>
+            <PopoverTrigger>Terms</PopoverTrigger>
+            <PopoverContent>
+              <input aria-label="Days" />
+            </PopoverContent>
+          </Popover>
+        </dialog>
+        <button type="button">After</button>
+      </div>,
+    )
+    t.after(cleanup)
+    let dialog = container.querySelector('dialog')!
+    dialog.showModal()
+    t.after(() => dialog.close())
+    await settle()
+    // Triggers in document order: two in the container, then the one inside the outer content.
+    let [outer, terms, inner] = [0, 1, 2].map((index) => parts(container, index))
+
+    assert.equal(outer.content.parentElement, document.body)
+    assert.equal(inner.content.parentElement, outer.content)
+    assert.equal(terms.content.parentElement, dialog)
+    // Each still reads its own root: its trigger opens it.
+    terms.trigger.click()
+    await settle()
+    assert.equal(isOpen(terms.content), true)
+    assert.equal(document.activeElement, byText(terms.content, 'Days'))
+    // Tab from its last field, with no stop after the trigger in the dialog, is the browser's to move
+    // within the dialog, never toward the inert page after it, where focus would stay stuck.
+    let tab = (shiftKey: boolean) => {
+      let event = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, cancelable: true })
+      document.activeElement!.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+    assert.equal(tab(false), false)
+    assert.equal(document.activeElement, byText(terms.content, 'Days'))
+    assert.equal(tab(true), true)
+    assert.equal(document.activeElement, terms.trigger)
+
+    cleanup()
+    assert.equal(document.querySelector('[data-slot="popover-content"]'), null)
   })
 
   it('keeps each instance apart', async (t) => {

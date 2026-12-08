@@ -47,7 +47,7 @@ function pointer(type: string, target: Element, pointerType = 'mouse', at?: { x:
 
 function parts(container: HTMLElement) {
   let trigger = container.querySelector<HTMLElement>('[data-slot="hover-card-trigger"]')
-  let content = container.querySelector<HTMLElement>('[data-slot="hover-card-content"]')
+  let content = document.querySelector<HTMLElement>('[data-slot="hover-card-content"]')
   assert.ok(trigger && content, 'no hover card')
   return { trigger, content }
 }
@@ -275,9 +275,9 @@ describe('Hover Card in the browser', () => {
       )
     }
 
-    let { container } = mount(t, <Removable />)
+    mount(t, <Removable />)
     await settle()
-    let content = container.querySelector<HTMLElement>('[data-slot="hover-card-content"]')!
+    let content = document.querySelector<HTMLElement>('[data-slot="hover-card-content"]')!
     assert.equal(isOpen(content), true)
     await remove!()
     await settle()

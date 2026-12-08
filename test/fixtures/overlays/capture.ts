@@ -30,6 +30,23 @@ interface Shot {
   prepare?: (page: Page) => Promise<void>
 }
 
+/** The selector of the popup an example's trigger names, which renders in the body once its entry runs (#824). */
+async function popupOf(page: Page, example: string) {
+  let id = await page
+    .locator(`[data-example="${example}"]`)
+    .evaluate((root) =>
+      [...root.querySelectorAll('[aria-controls], [aria-describedby]')]
+        .flatMap((trigger) =>
+          [trigger.getAttribute('aria-controls'), trigger.getAttribute('aria-describedby')].join(' ').split(' '),
+        )
+        .find((id) =>
+          document.getElementById(id)?.matches('[data-slot="popover-content"], [data-slot="tooltip-content"]'),
+        ),
+    )
+  if (!id) throw new Error(`${example} names no popup`)
+  return `[id="${id}"]`
+}
+
 /** Tabs from the example's heading to its first control. */
 async function tabInto(page: Page, example: string) {
   await page.locator(`[data-example="${example}"] h3`).click()
@@ -62,7 +79,10 @@ const shots: Shot[] = [
     example: 'hover-card-basic',
     async prepare(page) {
       await page.locator('[data-example="hover-card-basic"] button').first().hover()
-      await page.locator('[data-example="hover-card-basic"] [data-slot="hover-card-content"][data-open]').waitFor()
+      await page
+        .locator('[data-example="hover-card-basic"] [data-slot="hover-card-trigger"][data-popup-open]')
+        .waitFor()
+      await page.locator('[data-slot="hover-card-content"][data-open]').waitFor()
     },
   },
   {
@@ -72,7 +92,7 @@ const shots: Shot[] = [
     example: 'popover-hover',
     async prepare(page) {
       await page.locator('[data-example="popover-hover"] [data-slot="popover-trigger"]').hover()
-      await page.locator('[data-example="popover-hover"] [data-slot="popover-content"][data-open]').waitFor()
+      await page.locator(`${await popupOf(page, 'popover-hover')}[data-open]`).waitFor()
     },
   },
   {
@@ -82,7 +102,7 @@ const shots: Shot[] = [
     example: 'tooltip-keyboard',
     async prepare(page) {
       await tabInto(page, 'tooltip-keyboard')
-      await page.locator('[data-example="tooltip-keyboard"] [data-slot="tooltip-content"][data-open]').waitFor()
+      await page.locator(`${await popupOf(page, 'tooltip-keyboard')}[data-open]`).waitFor()
     },
   },
   {
@@ -97,7 +117,7 @@ const shots: Shot[] = [
       let area = (await trigger.boundingBox())!
       await page.mouse.move(area.x + 20, area.y + area.height / 2)
       await page.mouse.move(area.x + area.width - 24, area.y + area.height / 2, { steps: 4 })
-      await page.locator('[data-example="tooltip-track-cursor"] [data-slot="tooltip-content"][data-open]').waitFor()
+      await page.locator(`${await popupOf(page, 'tooltip-track-cursor')}[data-open]`).waitFor()
     },
   },
   {
@@ -108,7 +128,7 @@ const shots: Shot[] = [
     async prepare(page) {
       let example = page.locator('[data-example="popover-nested"]')
       await example.getByRole('button', { name: 'Filters' }).click()
-      await example.getByRole('button', { name: 'Customer' }).click()
+      await page.getByRole('button', { name: 'Customer' }).click()
     },
   },
   { name: 'forced-colors', width: desktop, colorScheme: 'light', forcedColors: 'active', section: 'open' },
@@ -176,9 +196,23 @@ try {
         ? page.locator(`[data-example="${shot.example}"]`)
         : undefined
     if (target) {
-      // The box of the target and of every popup open inside it, with a margin for focus rings.
+      // The box of the target and of every popup open from it, with a margin for focus rings. A popup renders in the
+      // body once its entry runs (#824), so it counts when a trigger in the target names it, or for a hover card,
+      // whose trigger doesn't, when a trigger in the target has its card open.
       let clip = await target.evaluate((element) => {
-        let boxes = [element, ...element.querySelectorAll(':popover-open')].map((part) => part.getBoundingClientRect())
+        let named = new Set(
+          [...element.querySelectorAll('[aria-controls], [aria-describedby]')].flatMap((trigger) =>
+            [trigger.getAttribute('aria-controls'), trigger.getAttribute('aria-describedby')].join(' ').split(' '),
+          ),
+        )
+        let cardOpen = element.querySelector('[data-slot="hover-card-trigger"][data-popup-open]') !== null
+        let popups = [...document.querySelectorAll(':popover-open')].filter(
+          (popup) =>
+            element.contains(popup) ||
+            named.has(popup.id) ||
+            (cardOpen && popup.matches('[data-slot="hover-card-content"]')),
+        )
+        let boxes = [element, ...popups].map((part) => part.getBoundingClientRect())
         let margin = 16
         let left = Math.max(0, Math.min(...boxes.map((box) => box.left)) - margin)
         let top = Math.max(0, Math.min(...boxes.map((box) => box.top)) - margin)

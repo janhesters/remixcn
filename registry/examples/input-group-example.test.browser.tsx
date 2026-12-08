@@ -29,15 +29,17 @@ describe('Input Group examples', () => {
   it('keep the Button example notice closed until its trigger opens it', async (t) => {
     let container = mount(t, <InputGroupButtons />)
     await nextFrame()
+    let trigger = container.querySelector<HTMLButtonElement>('button[aria-label="Connection"]')!
+    // The notice renders in the body once the example runs (#824), where its trigger names it.
+    let notice = document.getElementById(trigger.getAttribute('aria-controls') ?? '')
 
-    assert.equal(container.querySelectorAll('[popover]').length, 1)
-    assert.deepEqual(shownPopups(container), [])
+    assert.ok(notice instanceof HTMLElement && notice.matches('[popover]'), 'no notice')
+    assert.equal(notice.checkVisibility(), false)
 
-    container.querySelector<HTMLButtonElement>('button[aria-label="Connection"]')!.click()
+    trigger.click()
     await nextFrame()
 
-    let [notice] = shownPopups(container)
-    assert.ok(notice, 'the notice opens')
+    assert.equal(notice.checkVisibility(), true, 'the notice opens')
     assert.match(notice.textContent ?? '', /Your connection is not secure\./)
   })
 
