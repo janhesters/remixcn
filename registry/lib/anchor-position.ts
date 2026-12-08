@@ -609,6 +609,9 @@ export function positionFloating(
   }
 
   function update() {
+    // A popup that isn't shown yet, such as one that mounts open before its popover shows, has no size
+    // to place: the room found then would cap its size. It's placed once it shows.
+    if (floating.getClientRects().length === 0) return
     let anchorRect = readAnchor()
     let hidden = contextElement
       ? !isAnchorVisible(contextElement, anchorElement ? anchorRect : contextElement.getBoundingClientRect())
@@ -703,6 +706,17 @@ export function positionFloating(
   view.visualViewport?.addEventListener('resize', schedule, listen)
   view.visualViewport?.addEventListener('scroll', schedule, listen)
   let observer = new view.ResizeObserver(schedule)
+  // A popover that shows is placed right after showPopover() returns, before its first frame.
+  floating.addEventListener(
+    'beforetoggle',
+    (event) => {
+      if ((event as ToggleEvent).newState !== 'open') return
+      queueMicrotask(() => {
+        if (!controller.signal.aborted) update()
+      })
+    },
+    { signal: controller.signal },
+  )
   observer.observe(floating)
   if (contextElement) observer.observe(contextElement)
   if (options.boundary) observer.observe(options.boundary)
