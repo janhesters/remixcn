@@ -1,7 +1,7 @@
 // Runs test/serve-examples.ts with a request held open from each kind of context a test opens beside
-// the runner's page, touch and without JavaScript, and once with an exit before t.serve() took its
-// server. test/serve-examples.test.e2e.ts runs it through remix test and checks that every cleanup
-// ends, so the file reports (#655).
+// the runner's page, touch and without JavaScript, and with an exit before t.serve() took its server,
+// also when a close rejects (#807). test/serve-examples.test.e2e.ts runs it through remix test and
+// checks that every cleanup ends, so the file reports (#655).
 import * as assert from 'remix/assert'
 import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -65,4 +65,61 @@ describe('Examples cleanup fixture', () => {
       assert.equal(examplesClosed, true, 'the examples closed')
     })
   })
+
+  for (let [label, fails] of [
+    ["the test server's close rejects", { server: true, examples: false }],
+    ['both closes reject', { server: true, examples: true }],
+    ["the examples' close rejects", { server: false, examples: true }],
+  ] as const) {
+    it(`tries both closes in order and reports the first error when ${label} before t.serve() took its server`, async (t) => {
+      let serverFailure = new Error('the test server failed to close')
+      let examplesFailure = new Error('the examples failed to close')
+      let closes: string[] = []
+      let failures: unknown[] = []
+      let baseUrl: string | undefined
+      let failingServe = new Proxy(t, {
+        get: (target, key) => {
+          // Each cleanup's error is kept here rather than failing this test, so the check below can read it.
+          if (key === 'after') {
+            return (fn: () => unknown) =>
+              target.after(async () => {
+                try {
+                  await fn()
+                } catch (error) {
+                  failures.push(error)
+                }
+              })
+          }
+          if (key !== 'serve') return Reflect.get(target, key, target)
+          return (server: { baseUrl: string; close(): Promise<void> }) => {
+            baseUrl = server.baseUrl
+            let close = server.close
+            // The real close still runs first, so the server stops listening while its close rejects.
+            server.close = async () => {
+              closes.push('server')
+              await close()
+              if (fails.server) throw serverFailure
+            }
+            return Promise.reject(new Error('t.serve() failed'))
+          }
+        },
+      }) as TestContext
+      let create = createExamples(() => {
+        closes.push('examples')
+        if (fails.examples) throw examplesFailure
+      })
+      await assert.rejects(serveExamples(failingServe, 'cleanup', create))
+      assert.ok(baseUrl, 't.serve() got the server')
+
+      t.after(async function checkBothClosed() {
+        assert.equal(await listens(baseUrl!), false, 'the server stopped listening')
+        assert.deepEqual(closes, ['server', 'examples'], 'the cleanup tried both closes in order')
+        assert.deepEqual(
+          failures,
+          [fails.server ? serverFailure : examplesFailure],
+          'the cleanup reported the first error',
+        )
+      })
+    })
+  }
 })

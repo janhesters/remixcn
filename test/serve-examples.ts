@@ -32,7 +32,8 @@ interface Beside {
  * never sent a request, holds the server's close, so those contexts close
  * first (#327, #421, #655). A test that ends before t.serve() took the server,
  * such as when the browser closed, closes the server and the examples itself,
- * so no server stays listening.
+ * so no server stays listening: it tries both closes, in that order, and
+ * throws the first one's error.
  */
 export async function serveExamples(t: TestContext, name: string, create: () => Promise<Examples>) {
   phase(t, 'open: start')
@@ -44,8 +45,20 @@ export async function serveExamples(t: TestContext, name: string, create: () => 
   let served = false
   t.after(async function closeUnserved() {
     if (served) return
-    if (server) await step(t, 'close the test server t.serve() never took', () => server!.close())
-    await closeExamples()
+    let failure: { error: unknown } | undefined
+    if (server) {
+      try {
+        await step(t, 'close the test server t.serve() never took', () => server!.close())
+      } catch (error) {
+        failure = { error }
+      }
+    }
+    try {
+      await closeExamples()
+    } catch (error) {
+      failure ??= { error }
+    }
+    if (failure) throw failure.error
   })
 
   server = await step(t, 'start the test server', () => createTestServer(examples.fetch))
