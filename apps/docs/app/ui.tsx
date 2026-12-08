@@ -669,11 +669,15 @@ export function Code(handle: Handle<{ children?: RemixNode }>) {
   return () => <code mix={styles.code}>{handle.props.children}</code>
 }
 
-/** A link to a page of the site (`to`, such as `docs/cli/`) or to another site (`href`). */
-export function A(handle: Handle<{ to?: string; href?: string; children?: RemixNode }>) {
+/**
+ * A link to a page of the site (`to`, such as `docs/cli/`) or to another site (`href`).
+ * `document` leaves it to the browser as a full document load, without Remix's in-place navigation.
+ */
+export function A(handle: Handle<{ to?: string; href?: string; document?: boolean; children?: RemixNode }>) {
   return () => (
     <a
       href={handle.props.to === undefined ? handle.props.href : href(handle.props.to)}
+      data-rmx-document={handle.props.document ? '' : undefined}
       mix={[typography.link, styles.link]}
     >
       {handle.props.children}

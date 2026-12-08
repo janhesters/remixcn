@@ -525,8 +525,11 @@ function Installation(
                   shadcn's CLI finds <Code>{namespace}</Code> in its registry directory. Once the install succeeds, it
                   saves the mapping in <Code>components.json</Code>, as <Code>{registryMappingLine}</Code> under{' '}
                   <Code>registries</Code>, so later commands read it from there. If it says it doesn't know the
-                  registry, <A to="docs/installation/#map-registry">map it by hand</A>. Or add the same items by their
-                  URLs, which needs no mapping; the rest of the setup stays the same:
+                  registry,{' '}
+                  <A to="docs/installation/#map-registry" document>
+                    map it by hand
+                  </A>
+                  . Or add the same items by their URLs, which needs no mapping; the rest of the setup stays the same:
                 </P>
                 <Snippet
                   title="Terminal"
