@@ -84,7 +84,7 @@ const shots: Shot[] = [
       await page.keyboard.press('Enter')
       await page.keyboard.press('ArrowDown')
       await page.keyboard.press('ArrowRight')
-      await waitOpen(page, '[data-example="dropdown-parts"] [data-slot="dropdown-menu-sub-content"]')
+      await waitOpen(page, '[data-slot="dropdown-menu-sub-content"]')
       await page.keyboard.press('ArrowDown')
     },
   },
@@ -95,7 +95,7 @@ const shots: Shot[] = [
     example: 'dropdown-parts',
     async prepare(page) {
       await page.locator('[data-example="dropdown-parts"] [data-slot="dropdown-menu-trigger"]').click()
-      await page.locator('[data-example="dropdown-parts"]').getByRole('menuitem', { name: 'Help center' }).hover()
+      await page.getByRole('menuitem', { name: 'Help center' }).hover()
     },
   },
   {
@@ -106,7 +106,7 @@ const shots: Shot[] = [
     async prepare(page) {
       let area = page.locator('[data-example="context-icons"] [data-slot="context-menu-trigger"]')
       await area.click({ button: 'right', position: { x: 60, y: 30 } })
-      await waitOpen(page, '[data-example="context-icons"] [data-slot="context-menu-content"]')
+      await waitOpen(page, '[data-slot="context-menu-content"]')
       await page.getByRole('menuitem', { name: 'Copy' }).hover()
     },
   },
@@ -146,7 +146,7 @@ const shots: Shot[] = [
       await page.keyboard.press('ArrowDown')
       await page.keyboard.press('ArrowRight')
       await page.keyboard.press('ArrowRight')
-      await waitOpen(page, '[data-example="menubar-basic"] [data-slot="menubar-content"]')
+      await waitOpen(page, '[data-slot="menubar-content"]')
     },
   },
   {
@@ -157,7 +157,7 @@ const shots: Shot[] = [
     async prepare(page) {
       let menubar = page.locator('[data-example="menubar-controlled"]')
       await menubar.getByRole('menuitem', { name: 'Invoices' }).click()
-      await waitOpen(page, '[data-example="menubar-controlled"] [data-slot="menubar-content"]')
+      await waitOpen(page, '[data-slot="menubar-content"]')
       await page.getByRole('menuitemcheckbox', { name: 'Keep open' }).click()
       await page.getByRole('menuitemcheckbox', { name: 'Keep open', checked: true }).waitFor()
       await menubar.getByRole('menuitem', { name: 'Reports' }).hover()
@@ -171,7 +171,7 @@ const shots: Shot[] = [
     example: 'navigation-basic',
     async prepare(page) {
       await page.locator('[data-example="navigation-basic"]').getByRole('button', { name: 'Reports' }).hover()
-      await waitOpen(page, '[data-example="navigation-basic"] [data-slot="navigation-menu-content"]')
+      await waitOpen(page, '[data-slot="navigation-menu-content"]')
     },
   },
   {
@@ -182,12 +182,12 @@ const shots: Shot[] = [
     async prepare(page) {
       let navigation = page.locator('[data-example="navigation-basic"]')
       await navigation.getByRole('button', { name: 'Getting started' }).hover()
-      await waitOpen(page, '[data-example="navigation-basic"] [data-slot="navigation-menu-content"]')
+      await waitOpen(page, '[data-slot="navigation-menu-content"]')
       await navigation.getByRole('button', { name: 'Reports' }).hover()
       // The shared surface has moved to the next panel and taken its size.
       await page.waitForFunction(() => {
         let root = document.querySelector('[data-example="navigation-basic"]')!
-        let open = [...root.querySelectorAll('[data-slot="navigation-menu-content"]')].find((panel) =>
+        let open = [...document.querySelectorAll('[data-slot="navigation-menu-content"]')].find((panel) =>
           panel.matches(':popover-open'),
         )
         let surface = root.querySelector('[data-slot="navigation-menu-positioner"]')!.getBoundingClientRect()
@@ -224,7 +224,7 @@ const shots: Shot[] = [
     async prepare(page) {
       await tabInto(page, 'dropdown-parts')
       await page.keyboard.press('Enter')
-      await waitOpen(page, '[data-example="dropdown-parts"] [data-slot="dropdown-menu-content"]')
+      await waitOpen(page, '[data-slot="dropdown-menu-content"]')
     },
   },
   {
@@ -284,9 +284,33 @@ try {
         ? page.locator(`[data-example="${shot.example}"]`)
         : undefined
     if (target) {
-      // The box of the target and of every menu open inside it, with a margin for focus rings.
+      // The box of the target and of every menu open from it, with a margin for focus rings. A menu renders in the
+      // body once its entry runs (#826), so it counts when a trigger in the target names it, or for a context menu,
+      // whose area doesn't, when an area in the target has its menu open.
       let clip = await target.evaluate((element) => {
-        let boxes = [element, ...element.querySelectorAll(':popover-open')].map((part) => part.getBoundingClientRect())
+        let opened = (part: Element) => {
+          let named = new Set(
+            [part, ...part.querySelectorAll('[aria-controls]')].map((trigger) => trigger.getAttribute('aria-controls')),
+          )
+          let contextOpen = part.querySelector('[data-slot="context-menu-trigger"][data-popup-open]') !== null
+          return [...document.querySelectorAll(':popover-open')].filter(
+            (popup) =>
+              part.contains(popup) ||
+              named.has(popup.id) ||
+              (contextOpen && popup.matches('[data-slot="context-menu-content"]')),
+          )
+        }
+        // A submenu's trigger sits in its parent menu, so each menu found adds the ones it opens.
+        let popups = new Set<Element>()
+        let queue: Element[] = [element]
+        while (queue.length > 0) {
+          for (let popup of opened(queue.pop()!)) {
+            if (popups.has(popup)) continue
+            popups.add(popup)
+            queue.push(popup)
+          }
+        }
+        let boxes = [element, ...popups].map((part) => part.getBoundingClientRect())
         let margin = 16
         let left = Math.max(0, Math.min(...boxes.map((box) => box.left)) - margin)
         let top = Math.max(0, Math.min(...boxes.map((box) => box.top)) - margin)
