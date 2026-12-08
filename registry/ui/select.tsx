@@ -19,6 +19,7 @@ import { getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import { CheckIcon, ChevronDownIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
+import { PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { buttonGroupItem, fieldItem, invalidState, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 // A select: a button that shows the chosen value and opens a list of items,
@@ -39,6 +40,12 @@ import { buttonGroupItem, fieldItem, invalidState, keptRadius, mergeStyles, tran
 // the chosen item over the trigger, or beside it (anchor-position.ts).
 // Escape and a press outside close it (layer.ts), and a modal select keeps
 // the rest of the page still while it's open (modal.ts).
+//
+// Once it runs, in Remix 3.4.0 and later, the list moves into a portal at the
+// end of the page, as Base UI's does, or of the dialog, popover or form
+// around the trigger: see portal.tsx. The trigger and the native select stay
+// where you render them, with their labels and their form. Before it runs,
+// the list stays in place, closed, as on the server.
 //
 // The parts register their items with the Select root while they render, so
 // the native select, which renders after them, knows every item, also on the
@@ -1589,83 +1596,88 @@ export function SelectContent(handle: Handle<SelectContentProps, ContentApi>) {
         : control['aria-label'] !== undefined
           ? { 'aria-label': control['aria-label'] as string }
           : { 'aria-labelledby': api.listLabelledBy }
+    // Focus stays on the trigger, so the list keeps no place in the Tab order.
+    let target = api.running ? portalTarget(api.trigger) : null
 
     return (
-      <div
-        data-slot="select-content"
-        data-align-trigger={String(alignItemWithTrigger)}
-        {...props}
-        popover="manual"
-        data-open={open ? '' : undefined}
-        data-closed={open ? undefined : ''}
-        mix={[
-          contentRule,
-          mix,
-          topLayer(open),
-          itemAligned({
-            open: open && api.placement === 'item',
-            trigger: () => api.trigger,
-            list: () => api.list,
-            item: () => api.alignItem(),
-            collisionPadding,
-            onFallback: () => api.fallBack(),
-          }),
-          anchorPosition({
-            open: open && api.placement === 'side',
-            anchor: () => api.trigger,
-            side,
-            sideOffset,
-            align,
-            alignOffset,
-            collisionPadding,
-            flip: collisionAvoidance.side !== 'none',
-            shift: collisionAvoidance.align !== 'none',
-          }),
-          dismissableLayer({
-            open,
-            modal: api.modal,
-            trigger: () => api.trigger,
-            onDismiss: ({ reason, event }) =>
-              api.setOpen(false, reason === 'close-request' ? 'escape-key' : reason, event),
-          }),
-          modalMixin({ open: open && api.modal, keep: () => [api.trigger] }),
-          // A press in the list keeps focus on the trigger.
-          on('mousedown', (event) => event.preventDefault()),
-          afterMixins(() => {
-            if (!open) return
-            api.revealHighlighted()
-            content.updateArrows()
-          }),
-        ]}
-      >
-        <SelectScrollUpButton />
+      <PopupPortal target={target}>
         <div
-          data-slot="select-list"
-          role="listbox"
-          id={api.ids.list}
-          {...named}
-          aria-multiselectable={api.multiple ? 'true' : undefined}
+          data-slot="select-content"
+          data-align-trigger={String(alignItemWithTrigger)}
+          {...target?.inherited}
+          {...props}
+          popover="manual"
+          data-open={open ? '' : undefined}
+          data-closed={open ? undefined : ''}
           mix={[
-            listRule,
-            ref((node, signal) => {
-              let list = node as HTMLElement
-              api.list = list
-              content.list = list
-              resizeObserver = new ResizeObserver(() => content.updateArrows())
-              resizeObserver.observe(list)
-              signal.addEventListener('abort', () => {
-                resizeObserver?.disconnect()
-                if (api.list === list) api.list = null
-                if (content.list === list) content.list = null
-              })
+            contentRule,
+            mix,
+            topLayer(open),
+            itemAligned({
+              open: open && api.placement === 'item',
+              trigger: () => api.trigger,
+              list: () => api.list,
+              item: () => api.alignItem(),
+              collisionPadding,
+              onFallback: () => api.fallBack(),
             }),
-            on('scroll', () => content.updateArrows()),
+            anchorPosition({
+              open: open && api.placement === 'side',
+              anchor: () => api.trigger,
+              side,
+              sideOffset,
+              align,
+              alignOffset,
+              collisionPadding,
+              flip: collisionAvoidance.side !== 'none',
+              shift: collisionAvoidance.align !== 'none',
+            }),
+            dismissableLayer({
+              open,
+              modal: api.modal,
+              trigger: () => api.trigger,
+              onDismiss: ({ reason, event }) =>
+                api.setOpen(false, reason === 'close-request' ? 'escape-key' : reason, event),
+            }),
+            modalMixin({ open: open && api.modal, keep: () => [api.trigger] }),
+            // A press in the list keeps focus on the trigger.
+            on('mousedown', (event) => event.preventDefault()),
+            afterMixins(() => {
+              if (!open) return
+              api.revealHighlighted()
+              content.updateArrows()
+            }),
           ]}
         >
-          {children}
+          <SelectScrollUpButton />
+          <div
+            data-slot="select-list"
+            role="listbox"
+            id={api.ids.list}
+            {...named}
+            aria-multiselectable={api.multiple ? 'true' : undefined}
+            mix={[
+              listRule,
+              ref((node, signal) => {
+                let list = node as HTMLElement
+                api.list = list
+                content.list = list
+                resizeObserver = new ResizeObserver(() => content.updateArrows())
+                resizeObserver.observe(list)
+                signal.addEventListener('abort', () => {
+                  resizeObserver?.disconnect()
+                  if (api.list === list) api.list = null
+                  if (content.list === list) content.list = null
+                })
+              }),
+              on('scroll', () => content.updateArrows()),
+            ]}
+          >
+            {children}
+          </div>
+          <SelectScrollDownButton />
         </div>
-        <SelectScrollDownButton />
-      </div>
+      </PopupPortal>
     )
   }
 }
