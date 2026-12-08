@@ -36,8 +36,17 @@ function input(page: Page, example: string, index = 0) {
   return page.locator(`[data-example="${example}"] input[role="combobox"]`).nth(index)
 }
 
+/**
+ * The popup of the example's nth combobox, which its input, or its trigger when the search sits in the popup, names:
+ * it renders in the body once its entry runs (#827).
+ */
+function popup(page: Page, example: string, index = 0) {
+  let control = `(//*[@data-example="${example}"]//*[@role="combobox"])[${index + 1}]/@aria-controls`
+  return page.locator(`xpath=//*[@data-slot="combobox-content"][@id = ${control} or .//*[@id = ${control}]]`)
+}
+
 async function waitOpen(page: Page, example: string) {
-  await page.locator(`[data-example="${example}"] [data-slot="combobox-content"][data-open]`).first().waitFor()
+  await popup(page, example).and(page.locator('[data-open]')).waitFor()
 }
 
 async function waitHighlighted(page: Page, example: string) {
@@ -113,7 +122,7 @@ const shots: Shot[] = [
     async prepare(page) {
       await input(page, 'Async results').click()
       await page.keyboard.type('ha')
-      await page.locator('[data-example="Async results"] [role="option"]').first().waitFor()
+      await popup(page, 'Async results').getByRole('option').first().waitFor()
       await page.keyboard.press('ArrowDown')
     },
   },
@@ -137,11 +146,8 @@ const shots: Shot[] = [
       await page.locator('[data-example="In a popup"] [data-slot="combobox-trigger"]').focus()
       await page.keyboard.press('Enter')
       await waitOpen(page, 'In a popup')
-      await page.waitForFunction(
-        () => document.activeElement?.matches('[data-example="In a popup"] [data-slot="combobox-content"] input'),
-        undefined,
-        { timeout: 5000 },
-      )
+      let search = await popup(page, 'In a popup').locator('input').elementHandle()
+      await page.waitForFunction((search) => document.activeElement === search, search, { timeout: 5000 })
     },
   },
   {
@@ -218,7 +224,7 @@ const shots: Shot[] = [
     async prepare(page) {
       await input(page, 'Empty values').click()
       await waitOpen(page, 'Empty values')
-      await page.locator('[data-example="Empty values"] [role="option"]', { hasText: 'None' }).click()
+      await popup(page, 'Empty values').getByRole('option').filter({ hasText: 'None' }).click()
       await input(page, 'Empty values').click()
       await waitOpen(page, 'Empty values')
     },
@@ -264,9 +270,18 @@ try {
         ? page.locator(`[data-example="${shot.example}"]`)
         : undefined
     if (target) {
-      // The box of the target and of every popup open inside it, with a margin for focus rings.
+      // The box of the target and of every popup open from it, with a margin for focus rings. A popup renders in the
+      // body once its entry runs (#827), so it counts when a control in the target names it with aria-controls.
       let clip = await target.evaluate((element) => {
-        let boxes = [element, ...element.querySelectorAll(':popover-open')].map((part) => part.getBoundingClientRect())
+        let named = [...element.querySelectorAll('[aria-controls]')].map((control) =>
+          control.getAttribute('aria-controls'),
+        )
+        let popups = [...document.querySelectorAll(':popover-open')].filter(
+          (popup) =>
+            element.contains(popup) ||
+            named.some((id) => id && (popup.id === id || popup.querySelector(`[id="${CSS.escape(id)}"]`))),
+        )
+        let boxes = [element, ...popups].map((part) => part.getBoundingClientRect())
         let margin = 16
         let left = Math.max(0, Math.min(...boxes.map((box) => box.left)) - margin)
         let top = Math.max(0, Math.min(...boxes.map((box) => box.top)) - margin)

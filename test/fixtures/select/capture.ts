@@ -34,8 +34,14 @@ function trigger(page: Page, example: string, index = 0) {
   return page.locator(`[data-example="${example}"] [data-slot="select-trigger"]`).nth(index)
 }
 
+/** The list of the example's nth trigger, which names it: it renders in the body once its entry runs (#827). */
+function list(page: Page, example: string, index = 0) {
+  let control = `(//*[@data-example="${example}"]//*[@data-slot="select-trigger"])[${index + 1}]/@aria-controls`
+  return page.locator(`xpath=//*[@data-slot="select-content"][*[@data-slot="select-list"]/@id = ${control}]`)
+}
+
 async function waitOpen(page: Page, example: string) {
-  await page.locator(`[data-example="${example}"] [data-slot="select-content"][data-open]`).first().waitFor()
+  await list(page, example).and(page.locator('[data-open]')).waitFor()
 }
 
 const desktop = 1280
@@ -89,9 +95,8 @@ const shots: Shot[] = [
     async prepare(page) {
       await trigger(page, 'Multiple').click()
       await waitOpen(page, 'Multiple')
-      let list = page.locator('[data-example="Multiple"] [role=listbox]')
-      await list.getByRole('option', { name: 'Apple', exact: true }).click()
-      await list.getByRole('option', { name: 'Blueberry' }).click()
+      await list(page, 'Multiple').getByRole('option', { name: 'Apple', exact: true }).click()
+      await list(page, 'Multiple').getByRole('option', { name: 'Blueberry' }).click()
     },
   },
   {
@@ -201,9 +206,18 @@ try {
         ? page.locator(`[data-example="${shot.example}"]`)
         : undefined
     if (target) {
-      // The box of the target and of every popup open inside it, with a margin for focus rings.
+      // The box of the target and of every popup open from it, with a margin for focus rings. A list renders in the
+      // body once its entry runs (#827), so it counts when a control in the target names it with aria-controls.
       let clip = await target.evaluate((element) => {
-        let boxes = [element, ...element.querySelectorAll(':popover-open')].map((part) => part.getBoundingClientRect())
+        let named = [...element.querySelectorAll('[aria-controls]')].map((control) =>
+          control.getAttribute('aria-controls'),
+        )
+        let popups = [...document.querySelectorAll(':popover-open')].filter(
+          (popup) =>
+            element.contains(popup) ||
+            named.some((id) => id && (popup.id === id || popup.querySelector(`[id="${CSS.escape(id)}"]`))),
+        )
+        let boxes = [element, ...popups].map((part) => part.getBoundingClientRect())
         let margin = 16
         let left = Math.max(0, Math.min(...boxes.map((box) => box.left)) - margin)
         let top = Math.max(0, Math.min(...boxes.map((box) => box.top)) - margin)
