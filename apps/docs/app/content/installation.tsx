@@ -140,8 +140,9 @@ export const page: DocsPage = {
       <Section {...sections.shadcn}>
         <P>
           RemixCN serves its items in shadcn's registry format at <Code>{registryUrl}</Code>, so shadcn's published CLI
-          copies a component and every file it imports into your app. It runs with <Code>npx</Code>, so you install
-          nothing. Set up three files in the app's root once, then add components and link the theme.
+          copies a component and every file it imports into your app. It runs with <Code>npx</Code>, which can download
+          shadcn into npm's cache, outside your app, and run it from there without adding it to your app's dependencies.
+          Set up three files in the app's root once, then add components and link the theme.
         </P>
         <P>
           <strong>1. components.json</strong> in your app's root. It holds shadcn's settings and the aliases that say
