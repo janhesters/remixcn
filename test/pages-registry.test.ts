@@ -8,7 +8,8 @@
 // is a copy of the run's shared build, which apps/docs/build.test.ts reads too:
 // a build of its own beside that one kept this setup past its three minutes on
 // CI's four cores (#328), and on a slow runner the shared build alone took
-// longer (#214). The site lane runs build:site's command itself.
+// longer (#214). Whichever file claims that build runs build:site's command
+// and checks its report on stdout (test/site-command.ts, #781).
 import {
   cpSync,
   existsSync,
@@ -33,7 +34,6 @@ import { createRequestListener } from 'remix/node-fetch-server'
 import { after, before, describe, it } from 'remix/test'
 import { registryItemSchema, registrySchema } from 'shadcn/schema'
 
-import { buildSite } from '../apps/docs/build.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
 import { aiCrawlers } from '../apps/docs/app/catalog.ts'
 import { itemUrl, packageImports, registryUrl, rewriteOption, shadcnComponentsJson } from '../apps/docs/app/install.ts'
@@ -45,6 +45,7 @@ import { configSchemaUrl, defaultRegistryUrl } from '../packages/cli/src/project
 import { startMcp } from './mcp-client.ts'
 import { createConsumerApp, packCli, runNode as runCli, typecheckApp } from './packed-cli.ts'
 import { runNode } from './run-node.ts'
+import { buildSiteCommand } from './site-command.ts'
 import { siteBuild } from './site-run.ts'
 import { createStepLog } from './timed-steps.ts'
 
@@ -106,7 +107,7 @@ describe('the Pages artifact', () => {
   let origin = ''
   let server: http.Server | undefined
   let setup = new AbortController()
-  let registryBuild: Promise<void> | undefined
+  let registryBuild: Promise<unknown> | undefined
   let released: Promise<void> | undefined
   let log: ReturnType<typeof createStepLog> | undefined
   let payloads = new Map<string, Payload>()
@@ -134,7 +135,9 @@ describe('the Pages artifact', () => {
     })
 
     // .github/workflows/pages.yml runs build:site, then build:registry into its r/ folder, with no other options.
-    let built = await log.step("the run's site build", () => siteBuild(buildSite, signal))
+    let built = await log.step("the run's site build", () =>
+      siteBuild((folder) => buildSiteCommand(folder, signal), signal),
+    )
     await log.step('copy of the site', () => {
       signal.throwIfAborted()
       cpSync(built, site, { recursive: true })

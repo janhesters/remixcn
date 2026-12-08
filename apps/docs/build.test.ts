@@ -6,6 +6,7 @@ import * as assert from 'remix/assert'
 import { beforeAll, describe, it } from 'remix/test'
 
 import { text } from '../../test/html.ts'
+import { buildSiteCommand } from '../../test/site-command.ts'
 import { siteBuild } from '../../test/site-run.ts'
 import { allBlocks, blockCategories, featuredBlocks } from './app/blocks.ts'
 import { rasterIcons } from './app/brand.ts'
@@ -44,13 +45,14 @@ let files: string[] = []
  * up to 167 seconds on main and 183 on a slow runner (#214). It stays under
  * the five minutes of test/site.ts, since the server lane's deadline in CI is
  * six. This file reads the run's shared build, which the Pages artifact's
- * tests read too, so the lane builds the site once for both (#328).
+ * tests read too, so the lane builds the site once for both (#328). The
+ * build runs build:site's command, which checks its stdout (#781).
  */
 const buildTimeout = 240_000
 
 beforeAll(
   async () => {
-    out = await siteBuild(buildSite)
+    out = await siteBuild(buildSiteCommand)
     files = readdirSync(out, { recursive: true, encoding: 'utf8' }).filter((file) => file.includes('.'))
   },
   { timeout: buildTimeout },
