@@ -94,6 +94,25 @@ function cleanupsOf(records: string[]) {
   return cleanups
 }
 
+/**
+ * Checks that a fixture test failed at its planned assertion: once it read the code from its page,
+ * the deep comparison of 12 with 123.
+ */
+function assertFailedAtCodeCheck(records: string[], output: string, log: string) {
+  let read = "action: locator('#code').inputValue()"
+  let failures = records.filter((record) => record.startsWith('failed in phase '))
+  assert.deepEqual(
+    failures,
+    [
+      `failed in phase "${read} done": Objects not deeply equal\n    actual: {"code":"12"}\n    expected: {"code":"123"}`,
+    ],
+    log,
+  )
+  let order = [`${read} start`, `${read} done`, failures[0]!].map((record) => records.indexOf(record))
+  assert.ok(!order.includes(-1) && order[0]! < order[1]! && order[1]! < order[2]!, `${JSON.stringify(order)}\n${log}`)
+  assert.ok(output.includes(`[last phase: ${read} done]`), output)
+}
+
 describe('phase records', () => {
   it(
     "keep a failed test's actions, its assertion's output, its cleanups and the traces of both its contexts",
@@ -115,14 +134,7 @@ describe('phase records', () => {
         assert.ok(records.includes(`action: ${action} start`), `${action} start\n${log}`)
         assert.ok(records.includes(`action: ${action} done`), `${action} done\n${log}`)
       }
-      let failure = records.find((record) => record.startsWith('failed in phase '))
-      assert.ok(failure, log)
-      assert.match(failure, /^failed in phase "action: locator\('#code'\)\.inputValue\(\) done": /)
-      assert.ok(
-        failure.endsWith('Objects not deeply equal\n    actual: {"code":"12"}\n    expected: {"code":"123"}'),
-        log,
-      )
-      assert.match(output, /\[last phase: action: locator\('#code'\)\.inputValue\(\) done\]/)
+      assertFailedAtCodeCheck(records, output, log)
 
       // Every cleanup is named, and each finished.
       let cleanups = cleanupsOf(records)
@@ -158,6 +170,7 @@ describe('phase records', () => {
         records.some((record) => new RegExp(`^static: opened in ${engine} \\d`).test(record)),
         log,
       )
+      assertFailedAtCodeCheck(records, output, log)
       for (let label of ['page', 'static']) {
         // A trace's name is lowercase.
         let file = `fixture--${test.toLowerCase().replaceAll(' ', '-')}--${label}--${engine}.zip`
