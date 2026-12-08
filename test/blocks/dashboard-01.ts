@@ -36,6 +36,37 @@ async function waitForText(locator: Locator, text: string) {
     )
 }
 
+/**
+ * Starts recording each save notice the page's Notifications region shows, also one it removes again before the
+ * test looks. The returned function stops recording and gives the notices' text.
+ */
+async function recordSaveNotices(page: Page) {
+  let recorder = await page.evaluateHandle(() => {
+    let notices: string[] = []
+    let inRegion = (node: Node) =>
+      (node instanceof Element ? node : node.parentElement)?.closest('[data-slot="toast-viewport"]') != null
+    let observer = new MutationObserver((records) => {
+      for (let record of records) {
+        let shown = record.type === 'characterData' ? [record.target] : [...record.addedNodes]
+        for (let node of shown) {
+          let text = node.textContent?.trim() ?? ''
+          if (/Saving \S/.test(text) && (inRegion(record.target) || inRegion(node))) notices.push(text)
+        }
+      }
+    })
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true })
+    return { notices, observer }
+  })
+  return async () => {
+    let notices = await recorder.evaluate(({ notices, observer }) => {
+      observer.disconnect()
+      return notices
+    })
+    await recorder.dispose()
+    return notices
+  }
+}
+
 export default {
   params: {
     async rendered(page, width) {
@@ -567,7 +598,6 @@ export default {
       async run(t, { open, visit }) {
         let { page, sent } = await open(t, path)
         let pages = page.locator('[data-slot="data-table-page"]')
-        let notices = page.getByRole('region', { name: /Notifications/ }).getByText(/^Saving /)
         let field = (name: string, header: string) => table(page).getByLabel(`${name} of ${header}`)
         async function roundTrip() {
           await page.getByRole('button', { name: 'Go to next page' }).click()
@@ -594,7 +624,9 @@ export default {
           return values
         }
 
-        // Drafts on the first page, an empty one included, and one on the second page.
+        // Drafts on the first page, an empty one included, and one on the second page. Every save notice from here
+        // to the last unsaved page change counts, also one that's gone again by then.
+        let stopRecording = await recordSaveNotices(page)
         await field('Target', 'Cover page').fill('33')
         await field('Limit', 'Cover page').fill('')
         await field('Target', 'Table of contents').fill('44')
@@ -616,8 +648,9 @@ export default {
         assert.equal(await field('Limit', 'Past Performance').inputValue(), '7')
         assert.equal(await field('Target', 'Past Performance').inputValue(), '22')
 
-        // Paging saved nothing: no notice, and the drawer opens with the saved values.
-        assert.equal(await notices.count(), 0)
+        // Paging saved nothing: no notice at any point, and the drawer opens with the saved values.
+        let shown = await stopRecording()
+        assert.deepEqual(shown, [], `paging an unsaved draft showed ${JSON.stringify(shown)}`)
         assert.deepEqual(await inDrawer('Past Performance'), ['22', '33'])
 
         // Enter saves a restored draft, which then stays through paging and shows in the drawer.
