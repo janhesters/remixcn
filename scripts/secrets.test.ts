@@ -593,6 +593,27 @@ syncBuiltinESMExports()
     return ['--import', pathToFileURL(path).href]
   }
 
+  /**
+   * A module to preload into the check that fails its recursive listing with
+   * the error given, as a folder deep in the tree that can't be read would.
+   */
+  function failingListing(directory: string, failure: { message: string; code?: string }) {
+    let path = join(directory, 'failing-listing.mjs')
+    writeFileSync(
+      path,
+      `import fs from 'node:fs'
+import { syncBuiltinESMExports } from 'node:module'
+const { readdirSync } = fs
+fs.readdirSync = (path, options) => {
+  if (options?.recursive) throw Object.assign(new Error(${JSON.stringify(failure.message)}), ${JSON.stringify(failure.code === undefined ? {} : { code: failure.code })})
+  return readdirSync(path, options)
+}
+syncBuiltinESMExports()
+`,
+    )
+    return ['--import', pathToFileURL(path).href]
+  }
+
   /** A diagnostics folder and a staging path beside it, which the check makes. */
   function folders(t: { after(cleanup: () => void): void }) {
     let parent = mkdtempSync(join(tmpdir(), 'remixcn-stage-'))
@@ -883,6 +904,78 @@ syncBuiltinESMExports()
     assert.ok(!result.stderr.includes('\u001b'))
     assert.ok(!result.stderr.includes(token))
     assert.ok(!result.stdout.includes(token))
+    assert.equal(existsSync(stage), false)
+  })
+
+  it('fails on a missing folder to check, naming only the folder and its error code, and stages nothing', (t) => {
+    let { diagnostics, stage } = folders(t)
+    rmSync(diagnostics, { recursive: true })
+
+    let result = stageSecrets(diagnostics, stage)
+
+    assert.equal(result.status, 1)
+    assert.equal(
+      result.stderr,
+      "✗ .diagnostics: can't be opened or listed (ENOENT), so nothing is staged or uploaded\n",
+    )
+    assert.ok(!result.stderr.includes(dirname(diagnostics)))
+    assert.equal(result.stdout, '')
+    assert.equal(existsSync(stage), false)
+  })
+
+  it('fails on a folder in the traces tree it cannot list, without the error text, its path or a stack', (t) => {
+    let { diagnostics, stage } = folders(t)
+    mkdirSync(join(diagnostics, 'traces/page'))
+    writeFileSync(join(diagnostics, 'e2e.log'), 'invented data\n')
+    let nested = '/home/ada/acme-runner/work/widgets/.diagnostics/traces/page'
+    let preload = failingListing(dirname(diagnostics), {
+      message: `EACCES: permission denied, scandir '${nested}'`,
+      code: 'EACCES',
+    })
+
+    let result = stageSecrets(diagnostics, stage, preload)
+
+    assert.equal(result.status, 1)
+    assert.equal(
+      result.stderr,
+      "✗ .diagnostics: can't be opened or listed (EACCES), so nothing is staged or uploaded\n",
+    )
+    for (let leak of [nested, '/home/ada', 'permission denied', 'scandir', dirname(diagnostics), '    at ']) {
+      assert.ok(!result.stderr.includes(leak), `the log holds ${JSON.stringify(leak)}`)
+      assert.ok(!result.stdout.includes(leak), `the output holds ${JSON.stringify(leak)}`)
+    }
+    assert.equal(existsSync(stage), false)
+  })
+
+  it('names a failed folder escaped, or by a fixed label when its name looks like a credential, and an unknown error by a fallback', (t) => {
+    let { diagnostics, stage } = folders(t)
+    let token = examples['a GitHub token']
+    let named = join(dirname(diagnostics), token)
+    let escaped = join(dirname(diagnostics), '\u001b[2Kdiagnostics')
+    mkdirSync(named)
+    let preload = failingListing(dirname(diagnostics), {
+      message: `ESOMETHING: odd failure, scandir '${named}/traces'`,
+    })
+
+    let redacted = stageSecrets(named, stage, preload)
+    let missing = stageSecrets(escaped, stage)
+
+    assert.equal(redacted.status, 1)
+    assert.equal(
+      redacted.stderr,
+      "✗ the folder to check, whose name looks like a GitHub token: can't be opened or listed (an unknown error), so nothing is staged or uploaded\n",
+    )
+    assert.equal(missing.status, 1)
+    assert.equal(
+      missing.stderr,
+      "✗ \\u{1b}[2Kdiagnostics: can't be opened or listed (ENOENT), so nothing is staged or uploaded\n",
+    )
+    for (let output of [redacted.stderr, missing.stderr]) {
+      assert.ok(!output.includes(token))
+      assert.ok(!output.includes('\u001b'))
+      assert.ok(!output.includes('odd failure'))
+      assert.ok(!output.includes(dirname(diagnostics)))
+    }
     assert.equal(existsSync(stage), false)
   })
 })
