@@ -967,6 +967,9 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
     } catch {
       characterKeys = true
     }
+    // A frame that said it was ready before this listener ran never hears back, so it gets both now; one still loading asks again.
+    sendShortcuts()
+    sendPreset()
 
     let welcomed = false
     try {

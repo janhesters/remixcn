@@ -15,6 +15,7 @@ import { encodePreset, parsePresetCode, updatePreset, defaultPreset } from '../p
 import type { PresetConfig, PresetField } from '../packages/cli/src/preset.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
+import { createHold } from './held-entry.ts'
 import { home, hydrated, isFocused, open, useSiteBuild } from './site.ts'
 import type { Page } from './site.ts'
 
@@ -469,6 +470,20 @@ describe('the Create editor', () => {
     assert.equal(await framePreset(page), encodePreset(blue), 'the frame takes presets only from the editor')
   })
 
+  it('tells a preview that was ready before the editor ran whether single-key shortcuts are on', async (t) => {
+    // Regression: a frame that said it was ready before the editor listened never heard the setting; https://github.com/janhesters/remixcn/pull/834#pullrequestreview-6249606367
+    let hold = createHold(t)
+    let { page } = await open(t, `${create}?preset=${encodePreset(blue)}`, {
+      hold,
+      holdPattern: '**/create-editor.*',
+    })
+    await frameReady(page)
+    hold.release()
+    await page.getByRole('dialog', { name: 'Build your own RemixCN' }).waitFor()
+    await until(() => frameSetting(page), 'on', 'the editor tells the frame once it runs')
+    assert.equal(await framePreset(page), encodePreset(blue))
+  })
+
   it('starts with single-key shortcuts on, and turns them off and on from the menu in the editor and its preview', async (t) => {
     let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`)
     let body = page.locator('body')
@@ -491,6 +506,12 @@ describe('the Create editor', () => {
     await trigger.focus()
     await page.keyboard.press('Enter')
     await page.getByRole('menu').waitFor()
+    // Focus moves into the menu a frame after it shows; a key pressed before that goes to the trigger.
+    await until(
+      () => isFocused(page.getByRole('menuitem', { name: /^Navigate/ })),
+      true,
+      'Enter focuses the first item',
+    )
     await page.keyboard.press('End')
     assert.ok(await isFocused(shortcutsItem(page)), 'End reaches the setting')
     await page.keyboard.press('Enter')
