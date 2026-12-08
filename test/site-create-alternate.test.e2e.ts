@@ -360,6 +360,51 @@ describe('Canvas 02 of the Create editor', () => {
     assert.deepEqual(problems, [])
   })
 
+  it('lists the files within 10MB as chosen and names the ones it skipped, from their sizes alone, sending nothing', async (t) => {
+    let { page, problems } = await open(t, `${canvas}?preset=${encodePreset(blue)}`)
+    let sent: string[] = []
+    page.on('request', (request) => sent.push(`${request.method()} ${request.url()} ${request.postData() ?? ''}`))
+    let upload = page.locator('[data-create-card="file-upload"]')
+    let status = upload.getByRole('status')
+    let file = (name: string, size: number) => ({ name, mimeType: 'image/png', buffer: Buffer.alloc(size) })
+    let choose = async (files: ReturnType<typeof file>[]) => {
+      let picker = page.waitForEvent('filechooser')
+      await upload.getByRole('button', { name: 'Browse Files' }).click()
+      let chooser = await picker
+      assert.equal(chooser.isMultiple(), true, 'the picker takes several files')
+      await chooser.setFiles(files)
+    }
+
+    await choose([file('sketch.png', 2_048), file('at-limit.png', 10_000_000), file('one-over.png', 10_000_001)])
+    await until(
+      () => status.textContent(),
+      'Chosen: sketch.png, at-limit.png. Skipped, over 10MB: one-over.png. This preview uploads nothing.',
+      'a mixed selection: within the limit, exactly at it, and one byte over',
+    )
+
+    await choose([file('one-over.png', 10_000_001), file('poster.png', 12_000_000)])
+    await until(
+      () => status.textContent(),
+      'No file chosen. Skipped, over 10MB: one-over.png, poster.png. This preview uploads nothing.',
+      'every file over the limit',
+    )
+
+    await choose([file('sketch.png', 2_048)])
+    await until(
+      () => status.textContent(),
+      'Chosen: sketch.png. This preview uploads nothing.',
+      'a later valid selection replaces the status, the same file again too',
+    )
+
+    let names = ['sketch.png', 'at-limit.png', 'one-over.png', 'poster.png']
+    assert.deepEqual(
+      sent.filter((request) => !request.startsWith('GET ') || names.some((name) => request.includes(name))),
+      [],
+      'no file data or filename leaves the page',
+    )
+    assert.deepEqual(problems, [])
+  })
+
   it('keeps every form on its card before its script runs and without scripting: no request, no navigation', async (t) => {
     let code = encodePreset(blue)
     for (let [mode, options] of [

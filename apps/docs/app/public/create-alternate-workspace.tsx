@@ -859,9 +859,33 @@ export const Contributors = clientEntry(import.meta.url, function Contributors(h
   )
 })
 
+/** The most a file may weigh to upload, in bytes: the 10MB the card advertises. */
+const uploadLimit = 10_000_000
+
+/** Splits the picked files by the limit, from their names and sizes alone. */
+function sortUploads(files: readonly { name: string; size: number }[]) {
+  return {
+    chosen: files.filter((file) => file.size <= uploadLimit).map((file) => file.name),
+    skipped: files.filter((file) => file.size > uploadLimit).map((file) => file.name),
+  }
+}
+
+/** What the card says about one selection: the files chosen, then the ones skipped and why. */
+function uploadStatus({ chosen, skipped }: { chosen: readonly string[]; skipped: readonly string[] }) {
+  if (!chosen.length && !skipped.length) return 'No file chosen.'
+  return [
+    chosen.length ? `Chosen: ${chosen.join(', ')}.` : 'No file chosen.',
+    skipped.length ? `Skipped, over 10MB: ${skipped.join(', ')}.` : '',
+    'This preview uploads nothing.',
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
+
 /**
  * An empty upload area. Browse Files opens the browser's own picker, and the
- * card names the files chosen; nothing is read or uploaded.
+ * card names the files chosen and the ones it skipped for weighing over
+ * 10MB, from their names and sizes; nothing is read or uploaded.
  */
 export const FileUpload = clientEntry(import.meta.url, function FileUpload(handle: Handle) {
   let picker: HTMLInputElement | undefined
@@ -892,10 +916,7 @@ export const FileUpload = clientEntry(import.meta.url, function FileUpload(handl
               mix={[
                 ref((node) => void (picker = node as HTMLInputElement)),
                 on('change', (event) => {
-                  let names = [...(event.currentTarget.files ?? [])].map((file) => file.name)
-                  message = names.length
-                    ? `Chosen: ${names.join(', ')}. This preview uploads nothing.`
-                    : 'No file chosen.'
+                  message = uploadStatus(sortUploads([...(event.currentTarget.files ?? [])]))
                   event.currentTarget.value = ''
                   void handle.update()
                 }),

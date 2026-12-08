@@ -41,7 +41,8 @@
 // narrow screen in both themes, its introduction, a picker previewing a
 // choice, a picker opened by touch on a phone, the item search, Open Preset
 // refusing a code, the reset's confirmation, the menu with single-key
-// shortcuts on and off, Canvas 01 in the editor on both
+// shortcuts on and off, Canvas 02's File Upload card with files within
+// and over its 10MB limit, Canvas 01 in the editor on both
 // screens in both themes and alone at its grid's width, a component canvas and a block
 // canvas, the editor at 320px with text at 200%, Get Code's tabs on both screens
 // in both themes and a copy the clipboard answers after another package manager
@@ -570,6 +571,32 @@ const createShots: Shot[] = [
       await page.waitForTimeout(300)
     },
   },
+  ...(['light', 'dark'] as const).map((colorScheme): Shot => ({
+    name: `create-canvas-02-file-upload-desktop-${colorScheme}`,
+    path: `${href('create/preview/preview/')}?preset=b1PzeM`,
+    width: desktop,
+    height: 800,
+    colorScheme,
+    async prepare(page) {
+      await page.locator('html[data-preset]').waitFor({ state: 'attached' })
+      let upload = page.locator('[data-create-card="file-upload"]')
+      await upload.scrollIntoViewIfNeeded()
+      let picker = page.waitForEvent('filechooser')
+      await upload.getByRole('button', { name: 'Browse Files' }).click()
+      // Invented files: one well within 10MB, one at exactly 10,000,000 bytes and one a byte over.
+      let file = (name: string, size: number) => ({ name, mimeType: 'image/png', buffer: Buffer.alloc(size) })
+      let chooser = await picker
+      await chooser.setFiles([
+        file('sketch.png', 2_048),
+        file('at-limit.png', 10_000_000),
+        file('one-over.png', 10_000_001),
+      ])
+      await upload.getByRole('status').filter({ hasText: 'Skipped' }).waitFor()
+      await page.mouse.move(0, 0)
+      await page.evaluate(() => document.fonts.ready.then(() => undefined))
+      await page.waitForTimeout(300)
+    },
+  })),
   ...(
     [
       ['desktop', 'light', 'New Project'],
