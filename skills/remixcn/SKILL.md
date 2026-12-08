@@ -36,8 +36,8 @@ npx shadcn@latest add @remixcn/dialog
 ```
 
 1. `search` finds items by name and description. `list` is the same command; both take `--type ui`, `--limit` and `--json`.
-2. `view` prints an item as the registry serves it: its files with their source and the items it depends on. It writes nothing.
-3. `add --dry-run` shows every file `add` would write. `add` then installs the item with its helpers, theme tokens and license texts.
+2. `view` prints an item as the registry serves it: its files with their source and the items it depends on. It leaves the project's files alone. When `npx` downloads shadcn's CLI to run it, npm can save the package in its own cache, outside the project.
+3. `add --dry-run` previews every file `add` would write, and leaves the project's files alone. `add` then writes the project's files: the item with its helpers, theme tokens and license texts.
 4. Read the component's page, such as https://remixcn.com/docs/components/dialog.md, for its parts, props and examples before you use it.
 
 Always namespace an item, as `@remixcn/button`: a bare name such as `button` means shadcn's React component. Namespace each one when you pass several: `npx shadcn@latest add @remixcn/button @remixcn/card @remixcn/dialog`. Without the `registries` entry, add an item by its URL, such as `npx shadcn@latest add https://remixcn.com/r/button.json`; the rest of the setup still applies.
