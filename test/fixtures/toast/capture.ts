@@ -1,8 +1,8 @@
 // Captures the Toast and Sonner examples in headless Chromium for UI reviews:
 // desktop and narrow pages in both themes with a stack of toasts, the stack
-// expanded under the pointer, a focused urgent toast in dark mode, Sonner's
-// toasts, a focused toast in forced colors, right-to-left toasts, and the
-// narrow stack with text at 200%. Run `bun run capture:toast-examples`.
+// expanded under the pointer, a focused urgent toast in dark mode, focus handed
+// to the next toast after Escape, Sonner's toasts, a focused toast in forced
+// colors, right-to-left toasts, and the narrow stack with text at 200%. Run `bun run capture:toast-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -72,6 +72,18 @@ const shots: Shot[] = [
       // F6 moves keyboard focus to the newest toast, which opens the stack.
       await page.keyboard.press('F6')
       await page.keyboard.press('Tab')
+    },
+  },
+  {
+    name: 'focus-handoff-light',
+    width: desktop,
+    colorScheme: 'light',
+    async prepare(page) {
+      await showStack(page)
+      // F6 focuses the newest toast, and Escape closes it and hands focus to the next one.
+      await page.keyboard.press('F6')
+      await page.keyboard.press('Escape')
+      await page.waitForFunction(() => document.activeElement?.matches('[data-slot="toast"][data-type="success"]'))
     },
   },
   {
