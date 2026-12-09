@@ -33,7 +33,7 @@ import type { Item } from './resolve.ts'
 export const presetFile = 'preset.css'
 
 /** Where the preset's fonts.css goes, from the lib directory. */
-const fontStyleSheetPath = `remixcn/${presetFilesFolder}/${fontStyleSheetFile}`
+export const fontStyleSheetPath = `remixcn/${presetFilesFolder}/${fontStyleSheetFile}`
 
 /** The preset components.json keeps: its code, and the parts the app took from it. */
 export interface StoredPreset {

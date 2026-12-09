@@ -377,6 +377,25 @@ describe('remixcn apply', () => {
     assert.equal(read(app, `${lib}/icons.tsx`), payload('icons', '@lib/icons.tsx'))
   })
 
+  it('replaces the fonts.css it wrote without asking, and asks before it replaces an edited one', async () => {
+    let app = await vegaApp()
+    let icons = read(app, `${lib}/icons.tsx`)
+
+    await ok(['apply', '--preset', novaCode, '--only', 'font', '--cwd', app, '--yes'])
+
+    let fonts = { ...vega, font: nova.font, fontHeading: nova.fontHeading }
+    assert.deepEqual(config(app).preset, { code: encodePreset(fonts), parts: ['style', 'theme', 'font'] })
+    assertFonts(app, fonts, ['inter'])
+    assert.equal(read(app, `${lib}/icons.tsx`), icons)
+
+    writeFileSync(join(app, lib, 'remixcn/presets/fonts.css'), '/* the app’s own faces */\n')
+    let before = snapshot(app)
+    let edited = await remixcn(['apply', '--preset', vegaCode, '--only', 'font', '--cwd', app, '--yes'])
+    assert.equal(edited.code, 7)
+    assert.ok(edited.stderr.includes(`${lib}/remixcn/presets/fonts.css`))
+    assert.deepEqual(snapshot(app), before)
+  })
+
   it('takes only the theme in an app without a preset, without fonts', async () => {
     let app = createApp({ registries: { '@remixcn': plain } })
     await ok(['init', '--cwd', app])
