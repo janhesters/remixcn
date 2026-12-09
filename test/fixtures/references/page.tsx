@@ -262,7 +262,10 @@ export function ReferencesExamples(handle: Handle<{ stylesheets: string[]; scrip
             <Example title="Changing entries" description="The button reorders and adds entries; state follows paths.">
               <ChangingFileTree />
             </Example>
-            <Example title="Controlled" description="The owner keeps the open folders; a file has an action.">
+            <Example
+              title="Controlled"
+              description="The owner keeps the open folders and the selection, which it clears with null; a file has an action."
+            >
               <ControlledFileTree />
             </Example>
           </div>

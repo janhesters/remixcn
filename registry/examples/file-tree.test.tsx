@@ -78,6 +78,15 @@ describe('File Tree', () => {
     assert.deepEqual(rows(html), ['app false -', 'README.md - true'])
   })
 
+  it('selects no file when its owner passes null, not the default path', async () => {
+    let html = await renderToString(
+      <FileTree defaultExpanded={['app']} selectedPath={null} defaultSelectedPath="app/page.tsx">
+        <FileTreeItems nodes={nodes} />
+      </FileTree>,
+    )
+    assert.deepEqual(rows(html), ['app true -', 'app/routes false -', 'app/page.tsx - -', 'README.md - -'])
+  })
+
   it('renders names as text and puts actions beside the row, not in it', async () => {
     let html = await renderToString(
       <FileTree>

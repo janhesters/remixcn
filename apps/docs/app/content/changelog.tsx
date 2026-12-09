@@ -17,6 +17,11 @@ export interface ChangelogEntry {
 export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-09',
+    change: 'File Tree takes selectedPath={null} for no selected file, so an owner can clear the selection',
+    prs: [997],
+  },
+  {
+    day: '2026-12-09',
     change:
       "A tap on another Menubar button switches menus, as Base UI's does, shortcut keys such as ⌘E keep their order in right-to-left text, and a Navigation Menu panel shows only over its background while it resizes",
     prs: [971],
