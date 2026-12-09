@@ -737,8 +737,9 @@ type FormControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
  * JavaScript, the browser checks the required fields, types and limits, and
  * the server returns its own errors in the HTML. Once hydrated, the form
  * shows the browser's messages in FieldError instead of the browser's
- * bubbles, focuses the first invalid field, and clears an error as soon as
- * its field is fixed. A refused save shows as an alert for the whole form
+ * bubbles, focuses the first invalid field, keeps each message on its
+ * field's current problem while you type, and clears it as soon as the field
+ * is fixed. A refused save shows as an alert for the whole form
  * and marks no field invalid. Internal reference sits outside the form and
  * joins it through its form attribute.
  */
@@ -785,7 +786,9 @@ export const FieldInvoiceForm = clientEntry(
         let control = event.target as FormControl
         if (!control.name) return
         edited.add(control.name)
+        // A shown message follows the field's current problem, such as an empty field that now lacks an @ part.
         if (control.validity.valid) delete browserErrors[control.name]
+        else if (browserErrors[control.name]) browserErrors[control.name] = control.validationMessage
         void handle.update()
       }),
       on<HTMLFormElement, 'reset'>('reset', () => {

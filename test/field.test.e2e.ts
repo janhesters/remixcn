@@ -396,8 +396,16 @@ describe('Field examples', () => {
     assert.equal(await customer.getAttribute('aria-describedby'), null)
     assert.equal(await form.locator('#invoice-customer-error').count(), 0)
 
+    let emailError = form.locator('#invoice-email-error')
+    let missing = await emailError.textContent()
     await email.fill('ap@')
     assert.equal(await email.getAttribute('aria-invalid'), 'true', 'a field stays invalid until it is valid')
+    assert.equal(
+      await emailError.textContent(),
+      await email.evaluate((input: HTMLInputElement) => input.validationMessage),
+      'the message follows the current problem',
+    )
+    assert.notEqual(await emailError.textContent(), missing)
     await email.fill('ap@globex.example')
     assert.equal(await email.getAttribute('aria-describedby'), 'invoice-email-hint')
     assert.deepEqual(await checkReferences(page), [])

@@ -1,7 +1,8 @@
 // Captures the Field, Input, Label, Native Select and Textarea examples in
 // headless Chromium for UI reviews: the desktop page in both themes, the
 // narrow page in both themes in three parts, and the important non-default
-// states: the browser's validation messages in the invoice form, a save the
+// states: the browser's validation messages in the invoice form, an email
+// message that follows what was typed after a submit, a save the
 // server refused, recipient rows that changed, keyboard focus on an invalid
 // field in forced colors, a theme panel with text at 200%, the Subscription
 // Plan radio group its legend names, right-to-left text, and the invoice form
@@ -64,6 +65,17 @@ const shots: Shot[] = [
     async prepare(page) {
       await submitInvoice(page, { 'Billing email (required)': 'ap@' })
       await page.locator('#invoice-customer-error').waitFor()
+    },
+  },
+  {
+    name: 'invoice-error-follows-typing-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '#validation',
+    async prepare(page) {
+      await submitInvoice(page, {})
+      await page.locator('#invoice-email-error').waitFor()
+      await page.locator('[data-example="field-invoice"]').getByLabel('Billing email (required)').fill('ap@')
     },
   },
   {
