@@ -127,7 +127,7 @@ describe('CI', () => {
     assert.equal(engines.node, `>=${ciNode.default}`)
     assert.deepEqual(
       [...ci.matchAll(/^\s*node-version:\s*(.+)$/gm)].map(([, version]) => version),
-      [`\${{ inputs.node || '${ciNode.default}' }}`, `\${{ inputs.node || '${ciNode.default}' }}`],
+      Array.from({ length: 3 }, () => `\${{ inputs.node || '${ciNode.default}' }}`),
     )
     assert.match(
       read('.github/workflows/nightly.yml'),
@@ -169,49 +169,24 @@ describe('CI', () => {
     )
   })
 
-  it('runs seven jobs for a pull request and fourteen on main, CI included', () => {
+  it('runs the same fourteen jobs for every event, CI included, so a pull request runs what main runs (#1039)', () => {
     let { tests } = readCiChecks(ci)
 
-    assert.equal(1 + tests.pullRequest.length + 1, 7)
-    assert.equal(1 + tests.main.length + 1, 14)
+    assert.equal(1 + tests.length + 1, 14)
+    assert.doesNotMatch(job('static'), /github\.event_name/)
+    assert.doesNotMatch(job('tests'), /github\.event_name/)
+    assert.ok(tests.includes('e2e --project webkit --shard 3/4'))
   })
 
-  it('runs the browser tests of every engine in one job of their own, on pull requests and main', () => {
+  it('runs the browser tests of every engine in one job of their own', () => {
     let { tests } = readCiChecks(ci)
+    let browser = tests.map(readCheck).filter((check) => check.lanes.includes('browser'))
 
-    for (let checks of [tests.pullRequest, tests.main]) {
-      let browser = checks.map(readCheck).filter((check) => check.lanes.includes('browser'))
-      assert.deepEqual(browser, [{ lanes: ['browser'], projects: [...ciProjects], shard: undefined }])
-    }
+    assert.deepEqual(browser, [{ lanes: ['browser'], projects: [...ciProjects], shard: undefined }])
   })
 
-  it('runs every lane on a pull request, the browser tests in every engine and the end-to-end tests in Chromium, each file once', () => {
-    let checks = readCiChecks(ci)
-    let { plain, browser } = coverage({ static: checks.static.pullRequest, tests: checks.tests.pullRequest })
-    let workspace = listWorkspaceFiles(root)
-    let lane = (name: string) => lanes.find((candidate) => candidate.name === name)!
-
-    assert.deepEqual(
-      plain,
-      lanes
-        .filter((candidate) => !candidate.perProject)
-        .map((candidate) => candidate.name)
-        .sort(),
-    )
-    assert.deepEqual(Object.keys(browser).sort(), [
-      'browser chromium',
-      'browser firefox',
-      'browser webkit',
-      'e2e chromium',
-    ])
-    for (let project of ciProjects)
-      assert.deepEqual(browser[`browser ${project}`], testFiles(lane('browser'), workspace))
-    assert.deepEqual(browser['e2e chromium']!.sort(), testFiles(lane('e2e'), workspace))
-  })
-
-  it('runs every lane on main and in the nightly, the browser and end-to-end tests in every engine, each file once', () => {
-    let checks = readCiChecks(ci)
-    let { plain, browser } = coverage({ static: checks.static.main, tests: checks.tests.main })
+  it('runs every lane, the browser and end-to-end tests in every engine, each file once', () => {
+    let { plain, browser } = coverage(readCiChecks(ci))
     let workspace = listWorkspaceFiles(root)
     let lane = (name: string) => lanes.find((candidate) => candidate.name === name)!
 
@@ -231,20 +206,27 @@ describe('CI', () => {
 
   it('splits each engine into every shard of its count, as `--shard <i>/<n>` names them', () => {
     let { tests } = readCiChecks(ci)
-    for (let checks of [tests.pullRequest, tests.main]) {
-      let shards: Record<string, string[]> = {}
-      for (let { projects, shard } of checks.map(readCheck)) {
-        if (shard) for (let project of projects) (shards[project] ??= []).push(shard)
-      }
-      for (let [project, list] of Object.entries(shards)) {
-        let count = parseShard(list[0]!)!.count
-        assert.deepEqual(
-          list.sort(),
-          Array.from({ length: count }, (_, i) => `${i + 1}/${count}`),
-          project,
-        )
-      }
+    let shards: Record<string, string[]> = {}
+    for (let { projects, shard } of tests.map(readCheck)) {
+      if (shard) for (let project of projects) (shards[project] ??= []).push(shard)
     }
+    assert.deepEqual(Object.keys(shards).sort(), [...ciProjects].sort())
+    for (let [project, list] of Object.entries(shards)) {
+      let count = parseShard(list[0]!)!.count
+      assert.deepEqual(
+        list.sort(),
+        Array.from({ length: count }, (_, i) => `${i + 1}/${count}`),
+        project,
+      )
+    }
+  })
+
+  it('reads the static lanes and the test matrix only as plain values, never picked per event', () => {
+    let perEvent = ci.replace(
+      /^ {6}LANES: (.+)$/m,
+      "      LANES: ${{ github.event_name == 'pull_request' && 'format' || '$1' }}",
+    )
+    assert.throws(() => readCiChecks(perEvent), /no longer plain lists/)
   })
 
   it('passes CI only when every job it needs succeeded', () => {
@@ -291,6 +273,30 @@ describe('CI', () => {
     assert.ok(gateJob.includes('STATIC: ${{ needs.static.result }}\n'))
     assert.ok(gateJob.includes('TESTS: ${{ needs.tests.result }}\n'))
     assert.ok(gateJob.includes("RESULTS: ${{ join(needs.*.result, ' ') }}\n"))
+  })
+
+  it("proves the base in the CI job with a read-only token, after the jobs' results, whatever they were (#1039)", () => {
+    let gateJob = job('ci')
+    let steps = gateJob.split(/^ {6}- /m).slice(1)
+    let index = (pattern: RegExp) => steps.findIndex((step) => pattern.test(step))
+    let lanesStep = index(/^name: Require every job to pass\n/)
+    let checkout = index(/uses: actions\/checkout@/)
+    let node = index(/uses: actions\/setup-node@/)
+    let proof = index(/^name: Prove the base\n/)
+
+    assert.match(gateJob, /^ {4}permissions:\n {6}actions: read\n {6}contents: read\n {4}steps:$/m)
+    assert.deepEqual([lanesStep, checkout, node, proof], [0, 1, 2, 3])
+    for (let step of steps.slice(1)) assert.match(step, /^(?:name: .+\n {8})?if: \$\{\{ !cancelled\(\) \}\}$/m)
+    assert.match(steps[checkout]!, /^ {10}persist-credentials: false$/m)
+    assert.match(steps[checkout]!, /^ {10}fetch-depth: 2$/m)
+    assert.match(steps[proof]!, /^ {8}timeout-minutes: 12$/m)
+    assert.match(steps[proof]!, /^ {10}GITHUB_TOKEN: \$\{\{ github\.token \}\}$/m)
+    assert.match(steps[proof]!, /^ {10}HEAD_SHA: \$\{\{ github\.event\.pull_request\.head\.sha \}\}$/m)
+    assert.match(steps[proof]!, /^ {8}run: node scripts\/check-base\.ts --wait-minutes 10$/m)
+  })
+
+  it('grants the nightly the Actions read access the CI job asks for, since a called workflow gets no more than its caller', () => {
+    assert.match(read('.github/workflows/nightly.yml'), /^permissions:\n {2}actions: read\n {2}contents: read\n(?! )/m)
   })
 
   it('uploads only the diagnostics the credential check staged, from the folder whose name starts with a dot', () => {

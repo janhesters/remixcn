@@ -277,10 +277,10 @@ describe('the end-to-end shards', () => {
   let workspace = listWorkspaceFiles(root)
   let suite = testFiles(e2e, workspace)
   let { tests } = readCiChecks(readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8'))
-  /** The shard counts CI runs in each project, on pull requests or main, from its `--shard` arguments. */
+  /** The shard counts CI runs in each project, from its `--shard` arguments. */
   let counts = (project: string) => [
     ...new Set(
-      [...tests.pullRequest, ...tests.main]
+      tests
         .filter((check) => check.includes(`--project ${project} `) && check.includes('--shard '))
         .map((check) => parseShard(/--shard (\S+)/.exec(check)![1]!)!.count),
     ),
@@ -293,7 +293,7 @@ describe('the end-to-end shards', () => {
       .slice(0, count)
       .map(([file]) => file)
 
-  it('runs three shards in Chromium on pull requests and main, and on main four in Firefox and four in WebKit', () => {
+  it('runs three shards in Chromium, four in Firefox and four in WebKit, on pull requests and main alike', () => {
     assert.deepEqual(projects.map(counts), [[3], [4], [4]])
   })
 

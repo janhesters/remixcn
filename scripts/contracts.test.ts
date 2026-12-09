@@ -1059,6 +1059,22 @@ jobs:
     ])
   })
 
+  it('lets a job read Actions runs, and reports a job that asks for any other access', () => {
+    let job = (permissions: string) =>
+      workflow.replace('    timeout-minutes: 15\n', `    timeout-minutes: 15\n    permissions:${permissions}\n`)
+
+    assert.deepEqual(checkWorkflow(job('\n      actions: read\n      contents: read'), { image }), [])
+    assert.deepEqual(checkWorkflow(job('\n      actions: read\n      pull-requests: read'), { image }), [
+      'a job may ask only for "actions: read", "contents: read" ("pull-requests: read")',
+    ])
+    assert.deepEqual(checkWorkflow(job(' read-all'), { image }), [
+      'a job may ask only for "actions: read", "contents: read" ("read-all")',
+    ])
+    assert.deepEqual(checkWorkflow(job(' {}'), { image }), [
+      'a job may ask only for "actions: read", "contents: read" ("{}")',
+    ])
+  })
+
   it('reports an artifact upload without a retention limit', () => {
     assert.deepEqual(checkWorkflow(workflow.replace('          retention-days: 7\n', ''), { image }), [
       'each upload-artifact step sets retention-days (1 upload, 0 limits)',
@@ -1124,6 +1140,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -1141,6 +1158,18 @@ jobs:
     assert.deepEqual(checkNightlyWorkflow(workflow, { node: '26.13.0' }), [])
   })
 
+  it("reports a nightly that doesn't grant the Actions read access CI's gate asks for, or grants more", () => {
+    let problem = 'permissions must be "actions: read", "contents: read" only'
+
+    assert.deepEqual(checkNightlyWorkflow(workflow.replace('  actions: read\n', ''), { node: '26.13.0' }), [problem])
+    assert.deepEqual(
+      checkNightlyWorkflow(workflow.replace('  contents: read\n', '  contents: read\n  pull-requests: read\n'), {
+        node: '26.13.0',
+      }),
+      [problem],
+    )
+  })
+
   it('reports a push trigger, write access, a shared group, another Node and another workflow', () => {
     let risky = workflow
       .replace('  workflow_dispatch:\n', '  workflow_dispatch:\n  push:\n')
@@ -1150,7 +1179,7 @@ jobs:
 
     assert.deepEqual(checkNightlyWorkflow(risky, { node: '26.13.0' }), [
       'trigger "push": the nightly runs only on its schedule or by hand',
-      'permissions must be "contents: read" only',
+      'permissions must be "actions: read", "contents: read" only',
       'concurrency must be the "nightly" group, apart from the runs of pull requests and main',
       'the nightly runs on Node 26.13.0',
     ])
