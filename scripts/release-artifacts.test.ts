@@ -6,6 +6,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import {
+  checkPackageCredentials,
   checkPackedFiles,
   checkReleaseUrls,
   checkReleaseVersion,
@@ -209,6 +210,39 @@ describe('site checksums', () => {
       )
     } finally {
       rmSync(site, { recursive: true, force: true })
+    }
+  })
+})
+
+describe('checkPackageCredentials', () => {
+  let marker = `ghp_${'a1B2'.repeat(9)}`
+
+  function stagePackage(bin: string) {
+    let staging = mkdtempSync(join(tmpdir(), 'remixcn-release-package-'))
+    mkdirSync(join(staging, 'dist'))
+    writeFileSync(join(staging, 'package.json'), '{ "name": "remixcn", "version": "0.1.0" }\n')
+    writeFileSync(join(staging, 'dist/bin.js'), bin)
+    return staging
+  }
+
+  it('passes a staged package without credentials', () => {
+    let staging = stagePackage("console.log('remixcn')\n")
+    try {
+      assert.deepEqual(checkPackageCredentials(staging), [])
+    } finally {
+      rmSync(staging, { recursive: true, force: true })
+    }
+  })
+
+  it("names a credential in a staged file, which the packed tarball's compressed bytes would hide", () => {
+    let staging = stagePackage(`let token = '${marker}'\n`)
+    try {
+      let problems = checkPackageCredentials(staging)
+      assert.equal(problems.length, 1, problems.join('\n'))
+      assert.match(problems[0]!, /dist\/bin\.js:1: looks like a GitHub token$/)
+      assert.ok(!problems[0]!.includes(marker), problems[0])
+    } finally {
+      rmSync(staging, { recursive: true, force: true })
     }
   })
 })
