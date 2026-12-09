@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -7,6 +7,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { alive } from './process-tree.ts'
 import { runNode } from './run-node.ts'
 
 function scratch(t: TestContext) {
@@ -64,5 +65,40 @@ setInterval(() => {}, 1000)
 
     await assert.rejects(running)
     assert.ok(existsSync(exited), 'the child was still shutting down when runNode settled')
+  })
+
+  it('stops a process the child waits on with spawnSync, as the registry build waits on tsc', async (t) => {
+    let folder = scratch(t)
+    let script = join(folder, 'waits.mjs')
+    let worker = join(folder, 'worker.mjs')
+    let pidFile = join(folder, 'worker.pid')
+    writeFileSync(
+      worker,
+      `import { writeFileSync } from 'node:fs'
+writeFileSync(${JSON.stringify(pidFile)}, String(process.pid))
+setInterval(() => {}, 1000)
+`,
+    )
+    writeFileSync(
+      script,
+      `import { spawnSync } from 'node:child_process'
+spawnSync(process.execPath, [${JSON.stringify(worker)}], { stdio: 'pipe' })
+`,
+    )
+    let stop = new AbortController()
+
+    let running = runNode([script], { cwd: folder, signal: stop.signal })
+    await until(() => existsSync(pidFile) && readFileSync(pidFile, 'utf8') !== '')
+    let pid = Number(readFileSync(pidFile, 'utf8'))
+    t.after(() => {
+      try {
+        process.kill(pid, 'SIGKILL')
+      } catch {}
+    })
+    stop.abort()
+
+    await assert.rejects(running, /The operation was aborted/)
+    // A process nothing reaps, as under a container's first process, stays a zombie that signal 0 still finds.
+    assert.equal(alive(pid), false, 'the process the child waited on still runs')
   })
 })

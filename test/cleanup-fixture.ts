@@ -2,17 +2,18 @@
 // through remix test in the current engine, and checks that every cleanup it registers ends within a
 // fixed limit, so the file reports. test/button.test.e2e.ts and test/payment-forms.test.e2e.ts run
 // theirs (#259, #495).
-import { execFileSync, spawn } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { stripVTControlCharacters } from 'node:util'
 
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import type { TestContext } from 'remix/test'
+
+import { alive, exited, processTree, signalAll } from './process-tree.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const remix = fileURLToPath(new URL('../node_modules/remix/dist/cli-entry.js', import.meta.url))
@@ -23,55 +24,6 @@ export const cleanupLimitMs = 45_000
 /** The limit a test that runs a fixture takes, so the fixture's own limit and its stop come first. */
 export const cleanupTimeout = { timeout: cleanupLimitMs + 15_000 }
 
-/** How long listing the processes may take, so a stop that can't list them fails rather than hangs. */
-const psLimitMs = 5_000
-
-/** Each process under `pid`, with its process group, read before any of them stops, since a stopped parent leaves its children to init. */
-function processTree(pid: number) {
-  let table = execFileSync('ps', ['-A', '-o', 'pid=,ppid=,pgid='], { encoding: 'utf8', timeout: psLimitMs })
-    .trim()
-    .split('\n')
-    .map((line) => line.trim().split(/\s+/).map(Number))
-  let tree = new Map<number, number>()
-  let parents = [pid]
-  while (parents.length > 0) {
-    let parent = parents.pop()!
-    for (let [child, ppid, pgid] of table) {
-      if (child === parent) tree.set(child, pgid)
-      if (ppid === parent && !tree.has(child)) parents.push(child)
-    }
-  }
-  let own = table.find(([child]) => child === process.pid)?.[2]
-  return { pids: [...tree.keys()], groups: [...new Set(tree.values())].filter((group) => group !== own) }
-}
-
-function signalGroups(groups: number[], signal: NodeJS.Signals) {
-  for (let group of groups) {
-    try {
-      process.kill(-group, signal)
-    } catch {}
-  }
-}
-
-/** Whether `pid` still runs. A zombie, which only waits for its parent to read its status, doesn't. */
-function alive(pid: number) {
-  try {
-    process.kill(pid, 0)
-  } catch {
-    return false
-  }
-  try {
-    return readFileSync(`/proc/${pid}/stat`, 'utf8').split(') ').at(-1)![0] !== 'Z'
-  } catch {
-    return !existsSync('/proc/self')
-  }
-}
-
-async function exited(pids: number[], ms: number) {
-  for (let until = Date.now() + ms; pids.some(alive) && Date.now() < until;) await delay(100)
-  return !pids.some(alive)
-}
-
 /**
  * Stops the runner under `pid` and every process it started. Playwright launches the browser in a
  * process group of its own, so the runner's group alone misses it. SIGTERM first lets Playwright close
@@ -79,9 +31,9 @@ async function exited(pids: number[], ms: number) {
  */
 async function stopProcessTree(pid: number) {
   let { pids, groups } = processTree(pid)
-  signalGroups([pid], 'SIGTERM')
+  signalAll([pid], 'SIGTERM', { group: true })
   if (await exited(pids, 5_000)) return
-  signalGroups(groups, 'SIGKILL')
+  signalAll(groups, 'SIGKILL', { group: true })
   if (!(await exited(pids, 2_000))) throw new Error(`Processes ${pids.filter(alive).join(', ')} outlived SIGKILL`)
 }
 
