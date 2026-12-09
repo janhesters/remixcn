@@ -144,7 +144,7 @@ Also exported: `DataTableProps`, `DataTableValue`, `DataTableSort`, `DataTableSo
 | "N of M row(s) selected." | Same, and how many selected rows the filter hides | |
 | `manualPagination`, `manualSorting`, `manualFiltering` | `rowCount` and `status` | The table never fetches |
 | The sort button with `ArrowUpDown` | A ghost Button with `aria-sort` on its header | RemixCN's own up-and-down arrow until the column is sorted, then an arrow that shows the direction. Amount sorts too |
-| The rows-per-page Select | A NativeSelect with a Label | Works before the script runs and in forms |
+| The rows-per-page Select | A NativeSelect with a Label | Shows the current choice but stays turned off before the script runs, and has no form name, so it sends nothing; once the script runs, a choice changes the rows per page in place |
 | `VisibilityState` | `state.hiddenColumns`, `withDataTableColumnVisible`, `hideable` | |
 | The Columns menu of `DropdownMenuCheckboxItem`s | `columnsMenu` | Offers only hideable columns, reads the live state, and stays open between toggles |
 | The row actions menu of `DropdownMenuItem`, `Label` and `Separator` | `PaymentActions` | The label and separator are native markup: a labeled `role="group"` and an `<hr>`. Each action takes the payment's id. The Controlled example adds Remove payment |

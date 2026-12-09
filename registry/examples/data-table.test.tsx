@@ -196,6 +196,7 @@ describe('Data Table state', () => {
 
     let filtered = dataTableModel(invoices, columns, { ...selected, filters: { customer: 'acme' } }, { getRowId })
     assert.equal(filtered.selectedMatching, 1)
+    assert.deepEqual(filtered.selectedMatchingIds, ['d'])
     assert.equal(filtered.selectedHidden, 1)
     assert.deepEqual(filtered.selected, ['d', 'a'])
     assert.equal(filtered.pageSelection, 'some')
@@ -256,6 +257,7 @@ describe('Data Table state', () => {
     assert.deepEqual(model.selected, ['zz'])
     // Without the server's count of the selected rows that match, it claims none.
     assert.equal(model.selectedMatching, undefined)
+    assert.equal(model.selectedMatchingIds, undefined)
     assert.equal(model.selectedHidden, undefined)
   })
 
