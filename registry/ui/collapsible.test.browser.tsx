@@ -285,9 +285,19 @@ describe('Collapsible in the browser', () => {
     let panel = $('[data-slot="collapsible-content"]') as HTMLElement
 
     await act(() => trigger.click())
+    // Holding the closing transition keeps the panel mid-close until the
+    // second click, however busy the worker is.
+    let [closing] = panel.getAnimations() as CSSTransition[]
+    assert.equal(closing?.transitionProperty, 'height')
+    closing.pause()
     await settle(act)
+    assert.ok(panel.hasAttribute('data-ending-style'), 'still closing at the second click')
+    assert.ok(panel.getAnimations().includes(closing), 'the height still shrinks at the second click')
+
     await act(() => trigger.click())
-    await new Promise((resolve) => setTimeout(resolve, 250))
+    // Opening again turns the height back, which replaces the held transition.
+    assert.ok(!panel.getAnimations().includes(closing), 'the panel still shrinks after the second click')
+    await Promise.allSettled(panel.getAnimations().map((animation) => animation.finished))
     await settle(act)
 
     assert.equal($('[data-slot="collapsible-content"]'), panel)
