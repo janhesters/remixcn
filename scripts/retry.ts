@@ -1,7 +1,10 @@
 // Reads `remix test` output for check's one retry of a failed browser test in CI (#543).
-// @remix-run/test 1.2.0 drives the browsers with Playwright but has no retries of its own,
-// so check matches Playwright's `retries: 1` itself: it reruns each failed test once, alone
-// in its file and project, and reports the test as flaky when that retry passes.
+// @remix-run/test 1.2.1 drives the browsers with Playwright, and its only retry of its own is
+// for WebKit's history limit, a SecurityError from pushState or replaceState: after 11 seconds
+// it runs that beforeAll hook, or that test when its cleanup passed, once more (#735). So
+// check matches Playwright's `retries: 1` itself for every failure the runner reports: it
+// reruns each failed test once, alone in its file and project, and reports the test as flaky
+// when that retry passes.
 import { stripVTControlCharacters } from 'node:util'
 
 /** A test the runner reported as failed, with the file it ran in and the first line of its error. */
@@ -101,6 +104,22 @@ export interface RetryVerdict {
   problem?: string
 }
 
+/** A test's result from one TAP row of the runner, such as `not ok 2 - Menu > opens # e2e:webkit`. */
+export interface TapResult {
+  name: string
+  passed: boolean
+}
+
+/** Reads each test's TAP row, without its number and the project it ran in, from the runner's `tap` reporter. */
+export function readTapResults(output: string): TapResult[] {
+  return stripVTControlCharacters(output)
+    .split('\n')
+    .flatMap((line) => {
+      let match = /^(not )?ok \d+ - (.*?)(?: # (?:server|browser|e2e)(?::[\w-]+)?)?$/.exec(line)
+      return match ? [{ name: match[2]!, passed: match[1] === undefined }] : []
+    })
+}
+
 /**
  * Judges a retry from its TAP output: each test it asked for must report
  * exactly once, and nothing else may run. A test that passes recovered, one
@@ -108,12 +127,7 @@ export interface RetryVerdict {
  * extra test or a failed run without a failed test makes the retry a problem.
  */
 export function judgeRetry(names: string[], output: string, exitCode: number | null): RetryVerdict {
-  let results = stripVTControlCharacters(output)
-    .split('\n')
-    .flatMap((line) => {
-      let match = /^(not )?ok \d+ - (.*?)(?: # (?:server|browser|e2e)(?::[\w-]+)?)?$/.exec(line)
-      return match ? [{ name: match[2]!, passed: match[1] === undefined }] : []
-    })
+  let results = readTapResults(output)
 
   let verdict: RetryVerdict = { recovered: [], failed: [] }
   let problems: string[] = []

@@ -7,6 +7,8 @@ import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { readTapResults } from '../scripts/retry.ts'
+
 const root = fileURLToPath(new URL('..', import.meta.url))
 const remix = fileURLToPath(new URL('../node_modules/remix/dist/cli-entry.js', import.meta.url))
 const fixtures = 'test/fixtures/browser-runner'
@@ -37,9 +39,7 @@ async function runFixtures(t: TestContext, names: string[]) {
   child.stderr.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
   let status = await new Promise<number | null>((resolve) => child.on('close', resolve))
   output = stripVTControlCharacters(output)
-  let results = [...output.matchAll(/^(ok|not ok) \d+ - (.+) # browser:\w+$/gm)].map(([, result, name]) => {
-    return `${result} ${name}`
-  })
+  let results = readTapResults(output).map(({ name, passed }) => `${passed ? 'ok' : 'not ok'} ${name}`)
   return { status, output, results }
 }
 
