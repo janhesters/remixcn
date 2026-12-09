@@ -51,14 +51,16 @@ export type TraceRead = { finding?: SecretFinding } & ({ bytes: Buffer } | { unc
 
 /**
  * Reads a trace file in chunks and checks its raw bytes, as Latin-1, with the
- * credential rules for plain files, so a trace past every limit is still
+ * credential rules for plain files, so a clean trace past every limit is still
  * checked to its end, in memory that doesn't grow with it. It holds the bytes
  * it read for the ZIP check until they pass the archive limit, and then lets
- * them go. Its first finding fails the trace: past the limit, it stops there.
- * A file it opened but can't read to its end, or can't close, comes back
- * unchecked and without bytes, with any finding it made before. It reads its
- * options before it opens the file, so only reading the options or opening the
- * file throws, and a file it opened is always closed.
+ * them go. Its first finding fails the trace, and it stops reading once it has
+ * both a finding and read past the archive limit, since the finding alone
+ * blocks the upload: until then it reads on, so a trace within the limit is
+ * read to its end. A file it opened but can't read to its end, or can't close,
+ * comes back unchecked and without bytes, with any finding it made before. It
+ * reads its options before it opens the file, so only reading the options or
+ * opening the file throws, and a file it opened is always closed.
  */
 export function readTrace(
   path: string | Buffer,
