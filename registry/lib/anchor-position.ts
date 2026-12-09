@@ -15,6 +15,13 @@ import type { MixinFactory } from 'remix/component'
 // the browser's placement leaves those bounds: the browser knows neither a
 // boundary element nor a pinch-zoomed viewport.
 //
+// The floating element is fixed. In the top layer, or where no ancestor
+// contains it, the measurement places it in viewport coordinates. Inline in a
+// transformed, filtered or contained ancestor, which becomes its containing
+// block, scrolls it with its content and may scale it, the measurement
+// converts that placement into the block's own insets, after Remix UI's
+// anchor.
+//
 // The floating element gets the resolved `data-side` and `data-align`,
 // `data-anchor-hidden` while its anchor is detached or scrolled out of view,
 // and the CSS variables `--anchor-width`, `--anchor-height`,
@@ -374,6 +381,70 @@ function isInTopLayer(element: Element) {
   return [':modal', ':popover-open', ':fullscreen'].some((selector) => matchesSelector(element, selector))
 }
 
+const fixedContainingBlockReports = new WeakMap<Document, boolean>()
+
+/**
+ * Whether the document's engine names a fixed element's containing block as its `offsetParent`, such as a transformed
+ * ancestor, and `null` once the viewport contains it. Older engines report `null` in both cases.
+ */
+function reportsFixedContainingBlock(document: Document) {
+  let known = fixedContainingBlockReports.get(document)
+  if (known !== undefined) return known
+  let container = document.createElement('div')
+  container.style.cssText =
+    'all: initial !important; position: absolute !important; left: -10000px !important; top: 0 !important; width: 0 !important; height: 0 !important; transform: translateZ(0) !important; visibility: hidden !important;'
+  let fixed = document.createElement('div')
+  fixed.style.cssText =
+    'all: initial !important; position: fixed !important; left: 0 !important; top: 0 !important; width: 0 !important; height: 0 !important;'
+  container.append(fixed)
+  document.documentElement.append(container)
+  let containingBlock = fixed.offsetParent
+  container.style.setProperty('transform', 'none', 'important')
+  let reports = containingBlock === container && fixed.offsetParent === null
+  container.remove()
+  fixedContainingBlockReports.set(document, reports)
+  return reports
+}
+
+/** How a fixed element's insets map to viewport coordinates: where `left: 0; top: 0` lands, and the scale of a pixel. */
+interface FixedFrame {
+  x: number
+  y: number
+  scaleX: number
+  scaleY: number
+}
+
+const viewportFrame: FixedFrame = { x: 0, y: 0, scaleX: 1, scaleY: 1 }
+const probeStyle =
+  'all: initial !important; position: fixed !important; left: 0 !important; top: 0 !important; width: 0 !important; height: 0 !important; margin: 0 !important; visibility: hidden !important; pointer-events: none !important;'
+
+/**
+ * The frame the floating element's insets place it in. The viewport is its containing block while the browser shows
+ * it in the top layer or no ancestor contains it. A transformed, filtered or contained ancestor contains it instead:
+ * the element then scrolls with that ancestor's content and takes its transform, such as a scale. A zero-size fixed
+ * probe beside the element measures that frame at two insets, so the element's own transform doesn't count.
+ */
+function getFixedFrame(floating: HTMLElement): FixedFrame {
+  let parent = floating.parentNode
+  if (!parent || isInTopLayer(floating)) return viewportFrame
+  let document = floating.ownerDocument
+  if (reportsFixedContainingBlock(document) && floating.offsetParent === null) return viewportFrame
+
+  let probe = document.createElement('div')
+  probe.style.cssText = probeStyle
+  parent.insertBefore(probe, floating)
+  let start = probe.getBoundingClientRect()
+  probe.style.setProperty('left', '100px', 'important')
+  probe.style.setProperty('top', '100px', 'important')
+  let end = probe.getBoundingClientRect()
+  probe.remove()
+  let scaleX = (end.left - start.left) / 100
+  let scaleY = (end.top - start.top) / 100
+  if (!(scaleX > 0) || !(scaleY > 0)) return viewportFrame
+  if (start.left === 0 && start.top === 0 && scaleX === 1 && scaleY === 1) return viewportFrame
+  return { x: start.left, y: start.top, scaleX, scaleY }
+}
+
 /**
  * Whether any part of the anchor shows inside the viewport and every scroll
  * container around it. The browser lifts a top-layer element out of its
@@ -600,12 +671,15 @@ export function positionFloating(
     setBox(auto, cssMargins)
   }
 
-  function useMeasuredPlacement(position: Position) {
+  function useMeasuredPlacement(position: Position, frame: FixedFrame) {
     if (canUseCss) {
       floatingStyles.style('position-area', 'none')
       floatingStyles.style('position-try-fallbacks', 'none')
     }
-    setBox({ ...auto, top: `${position.y}px`, left: `${position.x}px` }, { top: 0, right: 0, bottom: 0, left: 0 })
+    // Viewport coordinates, converted into the insets of the frame an ancestor may give it.
+    let top = (position.y - frame.y) / frame.scaleY
+    let left = (position.x - frame.x) / frame.scaleX
+    setBox({ ...auto, top: `${top}px`, left: `${left}px` }, { top: 0, right: 0, bottom: 0, left: 0 })
   }
 
   function readAnchor(): Rect {
@@ -632,11 +706,22 @@ export function positionFloating(
 
     let boundary = getViewport(document)
     if (options.boundary) boundary = intersect(boundary, options.boundary.getBoundingClientRect())
+    // Lengths it reads in viewport pixels go into its styles in its own, which a scaled ancestor shrinks or grows.
+    let frame = getFixedFrame(floating)
+    let localX = (length: number) => length / frame.scaleX
+    let localY = (length: number) => length / frame.scaleY
     // The floating element's size may depend on its anchor's, such as a menu as wide as its button.
-    floatingStyles.style('--anchor-width', `${anchorRect.width}px`)
-    floatingStyles.style('--anchor-height', `${anchorRect.height}px`)
-    let size = { width: floating.offsetWidth, height: floating.offsetHeight }
-    let position = computePosition(anchorRect, size, boundary, placement)
+    floatingStyles.style('--anchor-width', `${localX(anchorRect.width)}px`)
+    floatingStyles.style('--anchor-height', `${localY(anchorRect.height)}px`)
+    let size = { width: floating.offsetWidth * frame.scaleX, height: floating.offsetHeight * frame.scaleY }
+    // Its offsets are its own pixels too, as the browser's margins for them are.
+    let vertical = isVertical(requestedSide)
+    let measured = {
+      ...placement,
+      sideOffset: placement.sideOffset * (vertical ? frame.scaleY : frame.scaleX),
+      alignOffset: placement.alignOffset * (vertical ? frame.scaleX : frame.scaleY),
+    }
+    let position = computePosition(anchorRect, size, boundary, measured)
     let padding = placement.collisionPadding
     let bounds = {
       x: boundary.x + padding,
@@ -656,7 +741,7 @@ export function positionFloating(
 
       let side = readSide(rect, anchorRect, position.side)
       let placed = (align: Align) =>
-        computePosition(anchorRect, size, boundary, { ...placement, side, align, flip: false })
+        computePosition(anchorRect, size, boundary, { ...measured, side, align, flip: false })
       // The browser flips start and end alignment only when it may flip.
       let alignments: Align[] = placement.flip && placement.align !== 'center' ? ['start', 'end'] : [placement.align]
       let align = placement.shift
@@ -677,23 +762,23 @@ export function positionFloating(
 
     let browserPosition = canUseCss ? readBrowserPlacement() : undefined
     if (browserPosition) position = browserPosition
-    else useMeasuredPlacement(position)
+    else useMeasuredPlacement(position, frame)
 
     let { side, x, y } = position
     let { sideOffset } = placement
-    let originX = clamp(anchorRect.x + anchorRect.width / 2 - x, 0, size.width)
-    let originY = clamp(anchorRect.y + anchorRect.height / 2 - y, 0, size.height)
+    let originX = localX(clamp(anchorRect.x + anchorRect.width / 2 - x, 0, size.width))
+    let originY = localY(clamp(anchorRect.y + anchorRect.height / 2 - y, 0, size.height))
     let origin = {
       bottom: `${originX}px ${-sideOffset}px`,
-      top: `${originX}px ${size.height + sideOffset}px`,
+      top: `${originX}px ${localY(size.height) + sideOffset}px`,
       right: `${-sideOffset}px ${originY}px`,
-      left: `${size.width + sideOffset}px ${originY}px`,
+      left: `${localX(size.width) + sideOffset}px ${originY}px`,
     }[side]
 
     floatingStyles.attribute('data-side', side)
     floatingStyles.attribute('data-align', position.align)
-    floatingStyles.style('--available-width', `${position.availableWidth}px`)
-    floatingStyles.style('--available-height', `${position.availableHeight}px`)
+    floatingStyles.style('--available-width', `${localX(position.availableWidth)}px`)
+    floatingStyles.style('--available-height', `${localY(position.availableHeight)}px`)
     floatingStyles.style('--transform-origin', origin)
     floatingStyles.style('--anchor-center-x', `${originX}px`)
     floatingStyles.style('--anchor-center-y', `${originY}px`)

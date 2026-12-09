@@ -64,6 +64,44 @@ function setupDialog(t: TestContext) {
 }
 
 /**
+ * Renders an anchor and a floating element inline in a bordered, scrollable
+ * ancestor at 60px by 40px, on a page that scrolls. `ancestorStyle` may give the
+ * ancestor's fixed descendants their containing block, such as a transform.
+ * With `popover`, the floating element shows in the top layer instead.
+ */
+function setupInline(t: TestContext, ancestorStyle: string, { popover = false, document = globalThis.document } = {}) {
+  let ancestor = document.createElement('div')
+  ancestor.style.cssText = `position: absolute; left: 60px; top: 40px; width: 300px; height: 200px; margin: 0; padding: 0; border: 3px solid; overflow: auto; ${ancestorStyle}`
+  let content = document.createElement('div')
+  content.style.cssText = 'height: 600px; padding: 50px 0 0 20px'
+  let anchor = document.createElement('button')
+  anchor.textContent = 'Anchor'
+  anchor.style.cssText = 'display: block; width: 40px; height: 20px; padding: 0; border: 0'
+  let floating = document.createElement('div')
+  if (popover) floating.popover = 'manual'
+  floating.style.cssText = 'width: 100px; height: 50px; padding: 0; border: 0'
+  content.append(anchor, floating)
+  ancestor.append(content)
+  let page = document.createElement('div')
+  page.style.cssText = 'height: 3000px'
+  document.body.append(ancestor, page)
+  if (popover) floating.showPopover()
+  let root = document.scrollingElement!
+  t.after(() => {
+    ancestor.remove()
+    page.remove()
+    root.scrollTop = 0
+  })
+  /** Where the floating element sits from the anchor's bottom-left corner. */
+  let gap = () => {
+    let from = anchor.getBoundingClientRect()
+    let to = floating.getBoundingClientRect()
+    return { x: Math.round(to.left - from.left), y: Math.round(to.top - from.bottom) }
+  }
+  return { ancestor, anchor, floating, root, gap }
+}
+
+/**
  * Gives the visual viewport the size and offsets a pinch zoom would, and fires
  * its resize event. Browser tests can't zoom the page itself.
  */
@@ -243,6 +281,87 @@ for (let strategy of ['auto', 'measure'] as const) {
       await nextFrame(frame.view)
       await nextFrame(frame.view)
       assert.equal(floating.style.getPropertyValue('--anchor-width'), '60px')
+    })
+
+    // A scaled ancestor scales the side offset with the popup, from 4px to 3.2px on screen.
+    for (let [ancestor, style, expected] of [
+      ['a plain positioned ancestor', '', { x: 0, y: 4 }],
+      ['a transformed ancestor', 'transform: translate(10px, 20px)', { x: 0, y: 4 }],
+      ['a scaled ancestor', 'transform: scale(0.8)', { x: 0, y: 3 }],
+      ['a contained ancestor', 'contain: paint', { x: 0, y: 4 }],
+    ] as const) {
+      it(`keeps an inline fixed popup at its gap inside ${ancestor}, through its scroll and the page's`, async (t) => {
+        let { anchor, floating, root, gap, ...parts } = setupInline(t, style)
+        let before = floating.getAttribute('style')
+        let cleanup = start(t, floating, anchor, { strategy, align: 'start', sideOffset: 4 })
+        await nextFrame()
+        assert.deepEqual(gap(), expected)
+        assert.equal(floating.dataset.side, 'bottom')
+
+        parts.ancestor.scrollTop = 30
+        await nextFrame()
+        assert.deepEqual(gap(), expected)
+
+        root.scrollTop = 25
+        await nextFrame()
+        assert.equal(root.scrollTop, 25)
+        assert.deepEqual(gap(), expected)
+
+        cleanup()
+        assert.equal(floating.getAttribute('style'), before)
+        assert.equal(anchor.style.getPropertyValue('anchor-name'), '')
+      })
+    }
+
+    it('keeps an inline fixed popup at its gap when a translated static body with a margin contains it', async (t) => {
+      let frame = await openFrame(t, new URL('./anchor-position.ts', import.meta.url), { width: 600, height: 400 })
+      frame.document.body.style.cssText = 'margin: 12px; transform: translate(24px, 20px)'
+      let { anchor, floating, root, gap } = setupInline(t, '', { document: frame.document })
+      start(t, floating, anchor, { strategy, align: 'start', sideOffset: 4 })
+      await nextFrame(frame.view)
+      assert.deepEqual(gap(), { x: 0, y: 4 })
+
+      root.scrollTop = 25
+      await nextFrame(frame.view)
+      assert.equal(root.scrollTop, 25)
+      assert.deepEqual(gap(), { x: 0, y: 4 })
+    })
+
+    it('keeps viewport coordinates for a top-layer popup inside a transformed ancestor', async (t) => {
+      let { anchor, floating, root, gap, ...parts } = setupInline(t, 'transform: translate(10px, 20px)', {
+        popover: true,
+      })
+      start(t, floating, anchor, { strategy, align: 'start', sideOffset: 4 })
+      await nextFrame()
+      assert.deepEqual(gap(), { x: 0, y: 4 })
+
+      parts.ancestor.scrollTop = 30
+      root.scrollTop = 25
+      await nextFrame()
+      assert.deepEqual(gap(), { x: 0, y: 4 })
+    })
+
+    it('finds the containing block in the floating element’s own document', async (t) => {
+      let frame = await openFrame(t, new URL('./anchor-position.ts', import.meta.url), { width: 600, height: 400 })
+      let { anchor, floating, root, gap, ...parts } = setupInline(t, 'transform: translate(10px, 20px)', {
+        document: frame.document,
+      })
+      start(t, floating, anchor, { strategy, align: 'start', sideOffset: 4 })
+      await nextFrame(frame.view)
+      assert.deepEqual(gap(), { x: 0, y: 4 })
+
+      parts.ancestor.scrollTop = 30
+      root.scrollTop = 25
+      await nextFrame(frame.view)
+      assert.deepEqual(gap(), { x: 0, y: 4 })
+    })
+
+    it('places the layout box inside a transformed ancestor, leaving the popup’s own transform to it', async (t) => {
+      let { anchor, floating, gap } = setupInline(t, 'transform: translate(10px, 20px)')
+      floating.style.transform = 'translate(7px, 9px)'
+      start(t, floating, anchor, { strategy, align: 'start', sideOffset: 4 })
+      await nextFrame()
+      assert.deepEqual(gap(), { x: 7, y: 13 })
     })
 
     it('keeps the collision padding when it shifts and when it flips', async (t) => {

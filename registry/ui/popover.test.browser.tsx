@@ -507,6 +507,57 @@ describe('Popover in the browser', () => {
     assert.equal(getComputedStyle(content).visibility, 'hidden')
   })
 
+  it('stays at its gap when it renders into a transformed portal container that scrolls, as the page does', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <div
+          data-portal-container
+          mix={css({
+            position: 'absolute',
+            left: '100px',
+            top: '100px',
+            width: '300px',
+            height: '200px',
+            overflow: 'auto',
+            transform: 'translate(10px, 20px)',
+          })}
+        >
+          <div mix={css({ height: '1000px', paddingTop: '50px' })}>
+            <Popover defaultOpen>
+              <PopoverTrigger>Filters</PopoverTrigger>
+              <PopoverContent align="start">Filters</PopoverContent>
+            </Popover>
+          </div>
+        </div>
+        <div mix={css({ height: '3000px' })} />
+      </div>,
+    )
+    let root = document.scrollingElement!
+    t.after(() => {
+      root.scrollTop = 0
+    })
+    await settle()
+    let { trigger, content } = parts(container)
+    let portal = container.querySelector('[data-portal-container]')!
+    assert.equal(content.parentElement, portal)
+    let gap = () => {
+      let from = trigger.getBoundingClientRect()
+      let to = content.getBoundingClientRect()
+      return { x: Math.round(to.left - from.left), y: Math.round(to.top - from.bottom) }
+    }
+    assert.deepEqual(gap(), { x: 0, y: 4 })
+
+    portal.scrollTop = 30
+    await settle()
+    assert.deepEqual(gap(), { x: 0, y: 4 })
+
+    root.scrollTop = 25
+    await settle()
+    assert.equal(root.scrollTop, 25)
+    assert.deepEqual(gap(), { x: 0, y: 4 })
+  })
+
   it('shows in full inside a box that clips its overflow', async (t) => {
     let { container } = mount(
       t,
