@@ -671,6 +671,20 @@ function isTriggerDisabled(trigger: Element) {
   return trigger.matches(':disabled') || trigger.getAttribute('aria-disabled') === 'true'
 }
 
+/**
+ * Whether `target` is in the button of another menu of `api`'s group that can open, such as the next
+ * button of a menubar. A press there asks that menu to open, and the group closes this one with
+ * `'sibling-open'`, or keeps it when it refuses, so it isn't a press outside.
+ */
+function isSiblingTrigger(api: MenuApi, target: Element) {
+  if (!api.group) return false
+  for (let node: Element | null = target; node; node = node.parentElement) {
+    let menu = triggerMenus.get(node)
+    if (menu) return menu !== api && menu.group === api.group && !menu.disabled && !isTriggerDisabled(node)
+  }
+  return false
+}
+
 const triggerMixin = createMixin<HTMLElement>((handle, type) => {
   // Only a button can open a popover natively.
   let native = type === 'button'
@@ -1151,6 +1165,8 @@ export function DropdownMenuContent(handle: Handle<DropdownMenuContentProps>) {
               open,
               modal: api.modal,
               trigger: () => api.trigger,
+              dismissOnOutsidePress: (target) => !isSiblingTrigger(api, target),
+              keep: () => (byArea ? [] : (api.group?.keep() ?? [])),
               onDismiss: ({ reason, event }) => onDismiss(api, reason, event),
             }),
             focusScope({
@@ -1693,6 +1709,8 @@ const shortcutStyles = css({
   ...textXs,
   marginInlineStart: 'auto',
   paddingInlineStart: space(2),
+  // Keys such as ⌘E keep their order in right-to-left text; the shortcut still sits at the item's end.
+  unicodeBidi: 'plaintext',
   letterSpacing: '0.1em',
   color: 'var(--muted-foreground)',
   ':where([role^="menuitem"]:focus) &': { color: 'inherit' },

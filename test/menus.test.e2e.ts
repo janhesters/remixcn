@@ -1191,3 +1191,153 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     assert.ok(Math.abs(placed.right - x) <= 1, `ends at ${placed.right}, not at the pointer at ${x}`)
   })
 })
+
+  it('keep the keys of a shortcut in their order, at the end of the item, in right-to-left text', async (t) => {
+    let { page } = await open(t)
+    let menubar = example(page, 'rtl-menubar-basic')
+    await menubar.scrollIntoViewIfNeeded()
+    let trigger = menubar.locator('[data-slot="menubar-trigger"]').first()
+    await trigger.click()
+    let content = await popupOf(page, trigger)
+    await waitOpen(page, content)
+    let shortcuts = await page.locator(`${content} [data-slot="menubar-shortcut"]`).evaluateAll((spans) =>
+      spans.map((span) => {
+        let text = span.firstChild as Text
+        // Each key's place on the screen, from the left.
+        let shown = [...text.data]
+          .map((key, index) => {
+            let range = document.createRange()
+            range.setStart(text, index)
+            range.setEnd(text, index + 1)
+            return { key, left: range.getBoundingClientRect().left }
+          })
+          .sort((a, b) => a.left - b.left)
+          .map(({ key }) => key)
+          .join('')
+        let label = span.parentElement!.firstChild as Text
+        let range = document.createRange()
+        range.selectNodeContents(label)
+        return {
+          text: text.data,
+          shown,
+          atEnd: span.getBoundingClientRect().right <= range.getBoundingClientRect().left,
+        }
+      }),
+    )
+    assert.ok(shortcuts.length >= 2, 'the menu shows shortcuts')
+    for (let shortcut of shortcuts) {
+      assert.equal(shortcut.shown, shortcut.text, `${shortcut.text} reads in its own order`)
+      assert.ok(shortcut.atEnd, `${shortcut.text} sits at the end of its item, on the left`)
+    }
+  })
+
+  it('switch menubar menus with a tap on another button, unless the open one refuses', async (t) => {
+    let { newPage } = await open(t)
+    let touch = await newPage('touch', { hasTouch: true })
+    await touch.emulateMedia({ reducedMotion: 'reduce' })
+    await touch.goto('/')
+    await touch.locator('html[data-ready]').waitFor({ state: 'attached' })
+    let expanded = (name: string) =>
+      example(touch, name)
+        .locator('[data-slot="menubar-trigger"]')
+        .evaluateAll((triggers) =>
+          triggers.filter((trigger) => trigger.getAttribute('aria-expanded') === 'true').map((t) => t.textContent),
+        )
+
+    // shadcn's Base UI menubar opens Edit, then View, on these taps.
+    let basic = example(touch, 'menubar-basic')
+    await basic.getByRole('menuitem', { name: 'File', exact: true }).tap()
+    await touch.waitForFunction(() =>
+      document.querySelector('[data-example="menubar-basic"] [data-slot="menubar-trigger"][aria-expanded="true"]'),
+    )
+    for (let name of ['Edit', 'View']) {
+      await basic.getByRole('menuitem', { name, exact: true }).tap()
+      await touch.waitForFunction(
+        (name) =>
+          document.querySelector('[data-example="menubar-basic"] [data-slot="menubar-trigger"][aria-expanded="true"]')
+            ?.textContent === name,
+        name,
+      )
+      await frames(touch)
+      assert.deepEqual(await expanded('menubar-basic'), [name], `a tap on ${name} switches to it`)
+      let content = await popupOf(touch, basic.getByRole('menuitem', { name, exact: true }))
+      assert.equal(await isOpen(touch, content), true)
+      assert.equal(
+        await touch.locator(content).evaluate((menu) => menu.contains(document.activeElement)),
+        true,
+        `${name} takes focus`,
+      )
+    }
+
+    // A switch from a menu with its submenu open leaves focus in the next menu, and Escape closes the deepest menu first.
+    let file = basic.getByRole('menuitem', { name: 'File', exact: true })
+    let edit = basic.getByRole('menuitem', { name: 'Edit', exact: true })
+    let exportItem = touch.getByRole('menuitem', { name: 'Export' })
+    await file.tap()
+    await exportItem.tap()
+    await touch.waitForFunction(() => document.activeElement?.getAttribute('aria-expanded') === 'true')
+    await edit.tap()
+    await touch.waitForFunction(
+      () =>
+        document.querySelector('[data-example="menubar-basic"] [data-slot="menubar-trigger"][aria-expanded="true"]')
+          ?.textContent === 'Edit',
+    )
+    await frames(touch)
+    let editMenu = await popupOf(touch, edit)
+    assert.deepEqual(await expanded('menubar-basic'), ['Edit'], 'the tap closed File and its submenu')
+    assert.equal(
+      await touch.locator(editMenu).evaluate((menu) => menu.contains(document.activeElement)),
+      true,
+      'Edit keeps focus',
+    )
+
+    await file.tap()
+    await exportItem.tap()
+    await touch.waitForFunction(() => document.activeElement?.getAttribute('aria-expanded') === 'true')
+    await touch.keyboard.press('Escape')
+    await frames(touch)
+    assert.equal(await touch.evaluate(() => document.activeElement?.textContent), 'Export', 'Escape closes the submenu')
+    assert.deepEqual(await expanded('menubar-basic'), ['File'], 'File stays open')
+    await touch.keyboard.press('Escape')
+    await touch.waitForFunction(
+      () =>
+        !document.querySelector('[data-example="menubar-basic"] [data-slot="menubar-trigger"][aria-expanded="true"]'),
+    )
+    assert.equal(await file.evaluate((trigger) => trigger === document.activeElement), true, 'focus returns to File')
+
+    let controlled = example(touch, 'menubar-controlled')
+    let status = controlled.getByRole('status')
+    let invoices = controlled.getByRole('menuitem', { name: 'Invoices' })
+    let reports = controlled.getByRole('menuitem', { name: 'Reports' })
+    await invoices.tap()
+    await status.filter({ hasText: 'Open menu: Invoices.' }).waitFor()
+    await reports.tap()
+    await status.filter({ hasText: 'Open menu: Reports.' }).waitFor()
+    await frames(touch)
+    assert.deepEqual(await expanded('menubar-controlled'), ['Reports'], 'the tap switched to Reports')
+
+    // A pinned Invoices refuses the switch, by a tap as by the mouse.
+    await invoices.tap()
+    await status.filter({ hasText: 'Open menu: Invoices.' }).waitFor()
+    await touch.getByRole('menuitemcheckbox', { name: 'Keep open' }).tap()
+    await touch.getByRole('menuitemcheckbox', { name: 'Keep open', checked: true }).waitFor()
+    await reports.tap()
+    await status.filter({ hasText: 'Reports stayed closed' }).waitFor()
+    await frames(touch)
+    assert.equal(await status.textContent(), 'Open menu: Invoices. Reports stayed closed: Invoices is kept open.')
+    assert.deepEqual(await expanded('menubar-controlled'), ['Invoices'], 'Invoices stays the one open menu')
+  })
+
+  it('keep a pinned menubar menu open through a click on another button', async (t) => {
+    let { page } = await open(t)
+    let controlled = example(page, 'menubar-controlled')
+    let status = controlled.getByRole('status')
+    await controlled.getByRole('menuitem', { name: 'Invoices' }).click()
+    await status.filter({ hasText: 'Open menu: Invoices.' }).waitFor()
+    await page.getByRole('menuitemcheckbox', { name: 'Keep open' }).click()
+    await page.getByRole('menuitemcheckbox', { name: 'Keep open', checked: true }).waitFor()
+    await controlled.getByRole('menuitem', { name: 'Reports' }).click()
+    await status.filter({ hasText: 'Reports stayed closed' }).waitFor()
+    await frames(page)
+    assert.equal(await status.textContent(), 'Open menu: Invoices. Reports stayed closed: Invoices is kept open.')
+  })

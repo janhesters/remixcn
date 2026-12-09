@@ -194,6 +194,39 @@ describe('openLayer', () => {
     }
   })
 
+  it('lets a tap on an element a modal layer keeps usable reach it, as a menubar beside its menu', (t) => {
+    let bar = box(t, 'bar', 300, 300)
+    bar.style.width = '160px'
+    let control = document.createElement('button')
+    control.style.cssText = 'width: 60px; height: 40px'
+    bar.append(control)
+    let reached: string[] = []
+    for (let type of ['mousedown', 'mouseup', 'click']) control.addEventListener(type, () => reached.push(type))
+    // The layer decides presses on the control itself, here keeping the layer open.
+    let { dismissed } = track(t, box(t, 'a', 0, 0), {
+      modal: true,
+      keep: () => [bar],
+      dismissOnOutsidePress: (target) => !control.contains(target),
+    })
+
+    pointer('pointerdown', control, center(control), 'touch')
+    pointer('pointerup', control, center(control), 'touch')
+    for (let type of ['mousedown', 'mouseup', 'click']) {
+      control.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, detail: 1, ...center(control) }))
+    }
+    assert.deepEqual(dismissed, [])
+    assert.deepEqual(reached, ['mousedown', 'mouseup', 'click'])
+
+    // A tap elsewhere in what it keeps still dismisses it as a press outside, and reaches the page.
+    reached = []
+    pointer('pointerdown', bar, { clientX: 430, clientY: 320 }, 'touch')
+    pointer('pointerup', bar, { clientX: 430, clientY: 320 }, 'touch')
+    let click = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, clientX: 430, clientY: 320 })
+    bar.dispatchEvent(click)
+    assert.deepEqual(dismissed, ['outside-press'])
+    assert.equal(click.defaultPrevented, false)
+  })
+
   it('lets a key press through after a tap that dismissed a modal layer without a click, as in WebKit', (t) => {
     let control = document.createElement('button')
     control.style.cssText = 'position: fixed; left: 300px; top: 300px; width: 60px; height: 40px'

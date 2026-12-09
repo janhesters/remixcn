@@ -84,7 +84,7 @@ A native `<button type="button" role="menuitem">` with the menubar's button styl
 - **Switching menus.** Moving from File to Edit, by the arrows or the pointer, first asks Edit to open with its usual reason. If Edit declines, by canceling its event, calling `cancel()`, or, for an Edit you control, keeping `open` as `false` in the render that follows, nothing else happens: File keeps its focus, its layer and its open state. A controlled Edit stays closed until that render shows it open. Only then is File asked to close with `'sibling-open'`. If File closes, only Edit is open. If File cancels, or its owner keeps `open` as `true`, File stays the only open menu, with its layer and focus on its button, and Edit stays closed, also when its owner already set its `open` to `true`. Edit then hears `onOpenChange(false)` once with `'sibling-close-refused'`, so its owner can reset its state. A controlled Edit whose owner keeps `true` stays closed until it asks to open again.
 - **Menus that change.** A menu that leaves the page while open is gone with its state, so it comes back closed. An uncontrolled menu that is disabled closes and stays closed once enabled again, as Dropdown Menu's does.
 - **Pointer.** With a menu open, moving onto another button opens its menu at once and closes the first. A press on a button whose menu the pointer opened keeps it open, and can go on to an item; a second press closes it.
-- **Modal.** By default, the page around the menubar is inert and doesn't scroll while a menu is open; the menubar's buttons stay usable, so you can switch menus. A menu the pointer opened leaves the page alone.
+- **Modal.** By default, the page around the menubar is inert and doesn't scroll while a menu is open, however it opened: by a press, by the pointer moving onto its button, or by the keys. The menubar's buttons stay usable, so you can switch menus, also with a tap: a press or tap on another button asks its menu to open, as under Switching menus, and doesn't close the open one as a press outside it. With `modal={false}`, the page stays usable.
 - **Without JavaScript.** Each button opens its menu natively, as Dropdown Menu's does.
 - **Where it renders.** Once its client entry runs, each menu renders through Remix's `Portal` at the end of the body, or of the dialog, popover or form around the menubar, as [Dropdown Menu](dropdown-menu.md)'s does, and a submenu at the end of its menu. Its buttons stay in the menubar. Without `Portal`, the menus render in place.
 
@@ -94,7 +94,7 @@ A native `<button type="button" role="menuitem">` with the menubar's button styl
 | --- | --- | --- |
 | `Menubar` on Base UI's `Menubar` | `Menubar` | `orientation`, `loopFocus`, `modal`, `disabled` and its data attributes are ported; roving focus comes from `composite.ts` |
 | `MenubarMenu` on `DropdownMenu`, on Base UI's `Menu.Root` | `MenubarMenu` on Dropdown Menu's `MenuRoot` | `open`, `defaultOpen`, `onOpenChange(open, details)` and `disabled` per menu, as in shadcn's Base UI Menubar (R-1191). A refused `'sibling-open'` close keeps the open menu and tells the other `'sibling-close-refused'`, a reason RemixCN adds so a controlled menu can reset its state |
-| `MenubarTrigger` on `DropdownMenuTrigger` | `MenubarTrigger`, a button with role `menuitem` | shadcn's `cn-menubar-trigger` style |
+| `MenubarTrigger` on `DropdownMenuTrigger` | `MenubarTrigger`, a button with role `menuitem` | shadcn's `cn-menubar-trigger` style. A tap on another button switches menus, as Base UI's does; a press on it asks with `'sibling-open'` rather than closing the open menu as a press outside, so a refused switch keeps it open |
 | `MenubarContent` with `align="start"`, `alignOffset={-4}`, `sideOffset={8}` | Same defaults | A vertical menubar's menus show on `'inline-end'`, as Base UI's do |
 | `MenubarItem`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `Label`, `Separator`, `Shortcut`, `Sub`, `SubTrigger`, `SubContent`, `Portal` | Dropdown Menu's parts | shadcn's menubar wraps its dropdown parts with other slots and classes; here the styles key on `data-slot` |
 | — | `MenubarLinkItem` | Dropdown Menu's link item |
@@ -113,7 +113,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - The arrows, Home and End move between the buttons past a disabled one; Arrow Down opens a menu at its first item; Escape returns focus to its button.
 - Arrow Left and Right move between the open menus, wrapping and skipping a disabled menu, after opening or closing a submenu first.
 - A press opens a menu before the release, and letting go over an item after moving there runs it once.
-- The pointer switches menus once one is open, and a click keeps a menu it opened.
+- The pointer switches menus once one is open, and a click keeps a menu it opened. A tap on another button switches menus, and a tap or click there leaves a menu that refuses the switch open.
 - The page waits behind an open menu while the menubar stays usable; a disabled menubar opens nothing.
 - A refused switch, by the keys and the pointer, keeps one open menu, its layer and focus on its button, also when the other menu's owner took the opening; a retry opens only the other menu.
 - An open menu that is removed or disabled stays closed when it comes back, and the page stays usable.

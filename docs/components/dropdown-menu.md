@@ -127,7 +127,7 @@ A native link as an item: `<a role="menuitem">`. It navigates as any link does, 
 
 ### `DropdownMenuShortcut`
 
-A `<span>` at the end of an item that shows the keys that run it, such as `⌘E`. It only shows them: your app listens for the keys itself.
+A `<span>` at the end of an item that shows the keys that run it, such as `⌘E`. It only shows them: your app listens for the keys itself. In right-to-left text it still sits at the item's end, and its keys keep their order, so `⌘E` doesn't read as `E⌘`: it lays out its text in the direction of its first letter (`unicode-bidi: plaintext`).
 
 ### `DropdownMenuSub`, `DropdownMenuSubTrigger` and `DropdownMenuSubContent`
 
@@ -196,7 +196,7 @@ The types `DropdownMenuProps`, `DropdownMenuContentProps`, `DropdownMenuItemProp
 | `Menu.CheckboxItem`, `CheckboxItemIndicator`; shadcn's `DropdownMenuCheckboxItem` | `DropdownMenuCheckboxItem` with its check mark | `onCheckedChange` becomes `DropdownMenuCheckedChangeEvent`, cancelable. `closeOnClick` defaults to `false`, as in Base UI. The indicator isn't a separate part |
 | `Menu.Group`, `GroupLabel`, `Separator`; shadcn's `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuSeparator` | `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuSeparator` | The label names its group with `aria-labelledby`; the separator is a `div`, as in Base UI. Native markup, as in the Data Table's row actions, still works |
 | `Menu.LinkItem` | `DropdownMenuLinkItem` | A native `<a>`, which works before the script runs; Space follows it too |
-| shadcn's `DropdownMenuShortcut` | `DropdownMenuShortcut` | |
+| shadcn's `DropdownMenuShortcut` | `DropdownMenuShortcut` | Keeps its keys' order in right-to-left text, which shadcn's doesn't |
 | `Menu.SubmenuRoot`, `SubmenuTrigger`; shadcn's `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent` | `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent` | Opens on hover with Base UI's 100 ms delay, a click, Enter, Space or the inward arrow; the pointer's safe path comes from `hover-intent.ts` |
 | shadcn's `DropdownMenuPortal` | `DropdownMenuPortal` | Renders its children in place: the content renders through `portal.tsx` itself |
 | `Menu.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's menu doesn't draw them; `modal` makes the page inert instead of a backdrop |
