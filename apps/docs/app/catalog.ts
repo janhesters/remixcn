@@ -259,12 +259,12 @@ export function llmsFullRoutes(routes: readonly SiteRoute[]): SiteRoute[] {
  * is the page's canonical URL. It checks the whole UTF-8 text, and fails with
  * its size above `limit`, never cutting it.
  */
-export function llmsFullTxt(twins: ReadonlyArray<{ url: string; markdown: string }>, limit = llmsFullLimit): string {
+export function llmsFullTxt(twins: readonly string[], limit = llmsFullLimit): string {
   let text = `# ${siteName} docs in full
 
 > ${seoPhrase}: the Markdown of every ${siteName} docs page, one after another. Each page starts with front matter whose url is the page it comes from.
 
-${twins.map((twin) => twin.markdown).join('\n')}`
+${twins.join('\n')}`
   let bytes = new TextEncoder().encode(text)
   if (new TextDecoder('utf-8', { fatal: true }).decode(bytes) !== text) {
     throw new Error(`${catalogFiles.llmsFull} holds text that isn't valid UTF-8`)

@@ -416,9 +416,7 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
   let llms = llmsTxt(routes, navigationGroups)
   let llmsFull = async () => {
     try {
-      let bundled = await Promise.all(
-        llmsFullRoutes(routes).map(async (route) => ({ url: route.metadata.url, markdown: await twin(route) })),
-      )
+      let bundled = await Promise.all(llmsFullRoutes(routes).map((route) => twin(route)))
       return new Response(llmsFullTxt(bundled, fullLimit), {
         headers: { 'Content-Type': textType },
       })
