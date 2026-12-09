@@ -9,7 +9,13 @@
 name: CI
 
 on:
+  # GitHub's default pull request events leave out a change of base, so a
+  # stacked pull request moved to main would keep the result of its old base.
+  # `edited` runs every job again then, and after an edit of the title or
+  # text too: skipping them would report a skipped CI, which branch
+  # protection counts as passing (#1039).
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
   workflow_dispatch:
@@ -23,11 +29,12 @@ on:
 permissions:
   contents: read
 
-# A pull request runs only its latest head. Every run on main finishes, so one
-# push never cancels or replaces another's run.
+# A pull request runs only its latest head and base: a push or a new base
+# cancels its older run, and an edit of its title or text waits for it. Every
+# run on main finishes, so one push never cancels or replaces another's run.
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('ci-pr-{0}', github.event.pull_request.number) || format('ci-{0}-{1}', github.event_name, github.run_id) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && (github.event.action != 'edited' || github.event.changes.base.ref.from != null) }}
 
 jobs:
   static:

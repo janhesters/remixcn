@@ -997,6 +997,7 @@ describe('checkWorkflow', () => {
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
   workflow_dispatch:
@@ -1057,6 +1058,17 @@ jobs:
       'workflows publish and deploy nothing ("npm publish", "environment:")',
       'retention-days 90: keep diagnostics for 14 days at most',
     ])
+  })
+
+  it("reports a pull request trigger that misses a change of base, as GitHub's default events do (#1039)", () => {
+    let problem =
+      'pull_request must run for "opened", "synchronize", "reopened" and "edited", so a pull request moved to main runs again (#1039)'
+
+    assert.deepEqual(
+      checkWorkflow(workflow.replace('    types: [opened, synchronize, reopened, edited]\n', ''), { image }),
+      [problem],
+    )
+    assert.deepEqual(checkWorkflow(workflow.replace(', edited]', ']'), { image }), [problem])
   })
 
   it('lets a job read Actions runs, and reports a job that asks for any other access', () => {
