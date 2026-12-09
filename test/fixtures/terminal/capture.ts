@@ -26,8 +26,6 @@ interface Shot {
   fontSize?: string
   // Capture only this element, after preparing its state.
   clip?: string
-  // Capture the viewport instead of the full page, such as for an open dialog.
-  viewport?: boolean
   prepare?: (page: Page) => Promise<void>
 }
 
@@ -189,7 +187,7 @@ try {
         })
       await page.screenshot({ path, clip, fullPage: true })
     } else {
-      await page.screenshot({ path, fullPage: !shot.viewport })
+      await page.screenshot({ path, fullPage: true })
     }
 
     await page.close()
