@@ -315,7 +315,7 @@ export const ChartBarInteractiveExample = clientEntry(
             <CardTitle level={3} id={`${handle.id}-title`}>
               Bar Chart - Interactive
             </CardTitle>
-            <CardDescription>Showing total visitors for the last 3 months</CardDescription>
+            <CardDescription>Showing total visitors for April 1–30, 2024</CardDescription>
           </div>
           <div mix={seriesButtonsStyles}>
             {(['desktop', 'mobile'] as const).map((key) => (
