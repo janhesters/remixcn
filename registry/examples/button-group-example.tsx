@@ -6,7 +6,17 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Icon } from '#remixcn/lib/icons.tsx'
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  ClockIcon,
+  CopyIcon,
+  EllipsisIcon,
+  Icon,
+  MinusIcon,
+  SearchIcon,
+  TriangleAlertIcon,
+} from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import {
   buttonGroupItem,
@@ -113,23 +123,6 @@ function PlusIcon(handle: Handle<IconProps>) {
   )
 }
 
-function MinusIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <path d="M5 12h14" />
-    </Icon>
-  )
-}
-
-function CopyIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-    </Icon>
-  )
-}
-
 function ShareIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
@@ -146,23 +139,6 @@ function TrashIcon(handle: Handle<IconProps>) {
       <path d="M3 6h18" />
       <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
       <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-    </Icon>
-  )
-}
-
-function SearchIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <circle cx="11" cy="11" r="8" />
-      <path d="m21 21-4.3-4.3" />
-    </Icon>
-  )
-}
-
-function ChevronDownIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <path d="m6 9 6 6 6-6" />
     </Icon>
   )
 }
@@ -188,16 +164,6 @@ function AudioLinesIcon(handle: Handle<IconProps>) {
   )
 }
 
-function EllipsisIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="1" />
-      <circle cx="19" cy="12" r="1" />
-      <circle cx="5" cy="12" r="1" />
-    </Icon>
-  )
-}
-
 function MailCheckIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
@@ -214,15 +180,6 @@ function ArchiveIcon(handle: Handle<IconProps>) {
       <rect width="20" height="5" x="2" y="3" rx="1" />
       <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
       <path d="M10 12h4" />
-    </Icon>
-  )
-}
-
-function ClockIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="10" />
-      <polyline points="12 6 12 12 16 14" />
     </Icon>
   )
 }
@@ -279,24 +236,6 @@ function VolumeOffIcon(handle: Handle<IconProps>) {
       <path d="m2 2 20 20" />
       <path d="m7 7-.587.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298V11" />
       <path d="M9.828 4.172A.686.686 0 0 1 11 4.657v.686" />
-    </Icon>
-  )
-}
-
-function CheckIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <path d="M20 6 9 17l-5-5" />
-    </Icon>
-  )
-}
-
-function TriangleAlertIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
-      <path d="M12 9v4" />
-      <path d="M12 17h.01" />
     </Icon>
   )
 }
