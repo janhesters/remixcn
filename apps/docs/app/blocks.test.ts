@@ -13,12 +13,15 @@ const block = (name: string, category: string, files: string[]) => ({
   name,
   title: name,
   category,
+  source: `https://example.com/${name}`,
+  docs: `https://example.com/docs#${name}`,
   files,
 })
 const item = (name: string, files: string[]) => ({
   name,
   type: 'registry:block',
   description: `The ${name} block.`,
+  registryDependencies: ['@remixcn/sidebar'],
   files: files.map((path) => ({ path, type: 'registry:component', target: `@components/${path.slice(9)}` })),
 })
 
@@ -59,6 +62,7 @@ describe('siteBlocks', () => {
     ])
     assert.equal(first!.command, 'npx shadcn@latest add @remixcn/a-01')
     assert.equal(first!.description, 'The a-01 block.')
+    assert.deepEqual(first!.dependencies, ['sidebar'])
     assert.equal(first!.previewPath, 'blocks/view/a-01/')
     assert.equal(first!.preview, '/blocks/view/a-01/')
     assert.equal(first!.height, '930px')

@@ -76,6 +76,8 @@ export interface SiteBlock {
   description: string
   /** The page module first, then the block's other files. */
   files: BlockFile[]
+  /** The `@remixcn` items it installs with it. */
+  dependencies: string[]
   /** The shadcn command that adds it from the registry. */
   command: string
   /** Its payload on the registry, which the command can name instead. */
@@ -157,6 +159,7 @@ export function siteBlocks(
               installsTo: installsTo(targets.get(path), path),
               code: readSource(path),
             })),
+            dependencies: (item.registryDependencies ?? []).map((name) => name.replace(/^@remixcn\//, '')),
             command: `npx shadcn@latest add @remixcn/${block.name}`,
             payload: itemUrl(block.name),
             preview: href(previewPath),
