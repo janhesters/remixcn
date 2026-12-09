@@ -64,5 +64,5 @@ import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } 
       </li>
     </List>
   ),
-  related: ['bubble', 'marker', 'message-scroller', 'avatar'],
+  related: ['ai-message', 'bubble', 'marker', 'message-scroller', 'avatar'],
 })
