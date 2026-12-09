@@ -1,8 +1,8 @@
 // The article index the search loads: each page the search lists, read from
 // the HTML the site renders for it, as text under its headings. It reads the
 // article only, without the header, the navigation, the outline, the title's
-// page links, the credits, code, examples or hidden text, so a result names
-// what a reader sees there.
+// page links, the credits, code, examples, controls or hidden text, so a
+// result names what a reader sees there.
 import { decode, rawText, readAttributes, skipRawText, tokenRe, voidElements } from './html.ts'
 import type { Attributes } from './html.ts'
 import type { IndexedSection, SearchEntry, SearchIndex } from './public/search-match.ts'
@@ -40,11 +40,17 @@ const blocks = new Set([
 ])
 const headings = new Set(['h1', 'h2', 'h3', 'h4'])
 
-/** Elements whose text isn't the article's: navigation, code, examples, controls, the title's actions, hidden text and marked parts. */
+/**
+ * Elements whose text isn't the article's: navigation, code, examples,
+ * controls, such as a source's View Code toggle, the title's actions, hidden
+ * text and marked parts. A question's own disclosure stays, since its label
+ * is the question.
+ */
 function skips(name: string, attributes: Attributes) {
   return (
     name === 'nav' ||
     name === 'button' ||
+    attributes.has('data-docs-code-toggle') ||
     name === 'svg' ||
     name === 'template' ||
     rawText.has(name) ||

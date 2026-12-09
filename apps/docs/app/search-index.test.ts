@@ -42,6 +42,24 @@ describe('readArticle', () => {
     ])
   })
 
+  it("leaves a View Code toggle's labels out and keeps the text around it", () => {
+    let html = `<div data-docs-page=""><h1>Button</h1>
+      <section data-docs-example="ButtonDemo"><h3 id="example-demo">Demo</h3>
+        <p>An outline button beside an icon button.</p>
+        <details data-docs-code=""><summary data-docs-code-toggle=""><pre aria-hidden="true">export function</pre><span data-docs-code-label=""><span>View Code</span><span>Hide Code</span><span> for ButtonDemo</span></span></summary>
+        <div data-slot="code-block"><pre><code>export function ButtonDemo() {}</code></pre></div></details>
+        <p>Its icon button names its action.</p>
+      </section></div>`
+    assert.deepEqual(readArticle(html), [
+      { id: '', heading: 'Button', text: '' },
+      {
+        id: 'example-demo',
+        heading: 'Demo',
+        text: 'An outline button beside an icon button. Its icon button names its action.',
+      },
+    ])
+  })
+
   it('reads nothing from a page without an article, such as the home page', () => {
     assert.deepEqual(readArticle('<main><div data-docs-landing=""><h1>RemixCN</h1><p>Hi</p></div></main>'), [])
   })
@@ -72,6 +90,24 @@ describe('the search index', () => {
       assert.ok(manual?.text.includes('remix/component'), "the Manual panel's text is its own section")
       assert.ok(!manual?.text.includes('export function Button'), 'the files it shows stay out')
       assert.ok(!button.sections.some((section) => section.id === 'credits'))
+      // Regression: the View Code toggle's labels were indexed in 89 articles; https://github.com/janhesters/remixcn/pull/210#pullrequestreview-6148123354
+      let labeled = index.pages.flatMap((page) =>
+        page.sections
+          .filter((section) => /View Code ?Hide Code|Hide Code for /.test(section.text))
+          .map((section) => `${page.href}#${section.id}`),
+      )
+      assert.deepEqual(labeled, [], "a source disclosure's toggle stays out")
+      assert.equal(
+        button.sections.find((section) => section.id === 'example-demo')?.text,
+        'An outline button beside an icon button.',
+        "an example's description stays in",
+      )
+      assert.ok(
+        button.sections
+          .find((section) => section.id === 'examples')
+          ?.text.includes("View Code shows an example's source."),
+        'text that names the toggle stays in',
+      )
     } finally {
       await site.close()
     }
