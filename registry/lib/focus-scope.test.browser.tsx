@@ -4,7 +4,14 @@ import { render } from 'remix/component/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { createFocusScope, focusScope, getTabbableElements, revealFocusRing } from '#remixcn/lib/focus-scope.ts'
+import {
+  createFocusScope,
+  focusScope,
+  getDeepActiveElement,
+  getTabbableElements,
+  revealFocusRing,
+} from '#remixcn/lib/focus-scope.ts'
+import { openLayer } from '#remixcn/lib/layer.ts'
 
 function nextFrame() {
   return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
@@ -241,6 +248,123 @@ describe('createFocusScope', () => {
     release()
     await settle()
     assert.equal(focused(), 'First')
+  })
+
+  it('returns focus from a child popup rendered elsewhere in the page, which its layer owns', async (t) => {
+    let { popup, trigger } = setup(t, '<button data-child-trigger>Child trigger</button>')
+    let child = document.createElement('div')
+    child.innerHTML = '<button>In the child</button>'
+    // A portal that renders the child outside the popup, such as into an app's container.
+    document.body.append(child)
+    t.after(() => child.remove())
+    let parentLayer = openLayer(popup, { onDismiss: () => {} })
+    let childLayer = openLayer(child, { onDismiss: () => {}, trigger: popup.querySelector('[data-child-trigger]') })
+    t.after(() => {
+      childLayer.release()
+      parentLayer.release()
+    })
+    let release = createFocusScope(popup)
+    await nextFrame()
+    child.querySelector('button')!.focus()
+
+    // The parent leaves the stack first, as its popup closes, and its child after it.
+    parentLayer.release()
+    release()
+    childLayer.release()
+    await settle()
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it("returns focus from a child popup rendered elsewhere, whose trigger sits in the popup's shadow tree", async (t) => {
+    let { popup, trigger } = setup(t, '<div data-host></div>')
+    let shadow = popup.querySelector('[data-host]')!.attachShadow({ mode: 'open' })
+    shadow.innerHTML = '<button>Child trigger</button>'
+    let child = document.createElement('div')
+    child.innerHTML = '<input aria-label="In the child">'
+    document.body.append(child)
+    t.after(() => child.remove())
+    let parentLayer = openLayer(popup, { onDismiss: () => {} })
+    let childLayer = openLayer(child, { onDismiss: () => {}, trigger: shadow.querySelector('button') })
+    t.after(() => {
+      childLayer.release()
+      parentLayer.release()
+    })
+    assert.equal(childLayer.parent, parentLayer)
+    let release = createFocusScope(popup)
+    await nextFrame()
+    child.querySelector('input')!.focus()
+
+    parentLayer.release()
+    release()
+    childLayer.release()
+    await settle()
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it('returns focus from a control in a shadow tree, also when the popup itself sits in one', async (t) => {
+    let { popup, trigger } = setup(t, '<div data-host></div>')
+    let inner = popup.querySelector('[data-host]')!.attachShadow({ mode: 'open' })
+    inner.innerHTML = '<button>In the shadow</button>'
+    let release = createFocusScope(popup)
+    await nextFrame()
+    inner.querySelector('button')!.focus()
+    assert.equal(getDeepActiveElement(document)?.textContent, 'In the shadow')
+    release()
+    await settle()
+    assert.equal(document.activeElement, trigger)
+
+    // A widget whose popup and trigger live in its own shadow root: the page only sees the widget's host.
+    let host = document.createElement('div')
+    document.body.append(host)
+    t.after(() => host.remove())
+    let root = host.attachShadow({ mode: 'open' })
+    root.innerHTML = '<button>Shadow trigger</button><div><button>Shadow popup</button></div>'
+    let [shadowTrigger, shadowControl] = root.querySelectorAll('button')
+    shadowTrigger!.focus()
+    release = createFocusScope(shadowControl!.parentElement!, { returnFocus: shadowTrigger })
+    await nextFrame()
+    assert.equal(root.activeElement, shadowControl)
+    release()
+    await settle()
+    assert.equal(root.activeElement, shadowTrigger, 'focus inside the shadow popup counts as inside')
+  })
+
+  it('returns focus that fell to the page, as when the focused control went away', async (t) => {
+    let { popup, trigger } = setup(t)
+    let release = createFocusScope(popup)
+    await nextFrame()
+    assert.equal(focused(), 'First')
+    popup.querySelector('button')!.remove()
+    assert.equal(getDeepActiveElement(document), null)
+    release()
+    await settle()
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it("leaves focus on a control outside, also in an unrelated popup, and returns it to a disabled target's neighbor", async (t) => {
+    let { popup, toolbar, trigger } = setup(t)
+    let other = document.createElement('div')
+    other.innerHTML = '<button>Other popup</button>'
+    document.body.append(other)
+    let otherLayer = openLayer(other, { onDismiss: () => {} })
+    t.after(() => {
+      otherLayer.release()
+      other.remove()
+    })
+    let release = createFocusScope(popup)
+    await nextFrame()
+    other.querySelector('button')!.focus()
+    release()
+    await settle()
+    assert.equal(focused(), 'Other popup')
+
+    release = createFocusScope(popup, { returnFocus: () => trigger })
+    await nextFrame()
+    trigger.disabled = true
+    release()
+    await settle()
+    assert.equal(focused(), 'Before', 'a disabled final focus target gives way to its neighbor')
+    assert.ok(toolbar.contains(document.activeElement))
   })
 
   it('wraps Tab and Shift+Tab around inside the container with trapFocus, and stops when released', async (t) => {

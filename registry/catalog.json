@@ -770,7 +770,8 @@
         "anchor-position",
         "hover-intent",
         "portal",
-        "button"
+        "button",
+        "top-layer"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -863,7 +864,8 @@
         "layer",
         "anchor-position",
         "hover-intent",
-        "portal"
+        "portal",
+        "top-layer"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1125,7 +1127,8 @@
         "focus-scope",
         "anchor-position",
         "hover-intent",
-        "portal"
+        "portal",
+        "top-layer"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1175,7 +1178,8 @@
         "modal",
         "anchor-position",
         "hover-intent",
-        "portal"
+        "portal",
+        "top-layer"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1646,7 +1650,8 @@
         "layer",
         "anchor-position",
         "hover-intent",
-        "portal"
+        "portal",
+        "top-layer"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1905,6 +1910,7 @@
       "kind": "helper",
       "batch": 4,
       "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/utils/popups/interactions/useDismiss.ts",
+      "behavior": "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/dismissable-layer.ts",
       "dependsOn": [],
       "upstreamImports": [
         "react"
@@ -1917,7 +1923,10 @@
       "kind": "helper",
       "batch": 4,
       "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/utils/popups/focus/FloatingFocusManager.tsx",
-      "dependsOn": [],
+      "behavior": "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/popover.ts",
+      "dependsOn": [
+        "layer"
+      ],
       "upstreamImports": [
         "@floating-ui/utils",
         "react"
@@ -1940,9 +1949,26 @@
       "kind": "helper",
       "batch": 4,
       "source": "https://github.com/remix-run/remix/blob/83d5fe3c41f04542ee57355752a946b782e59c73/packages/ui/src/lib/focus-portal.tsx",
-      "dependsOn": ["focus-scope"],
-      "upstreamImports": ["@remix-run/component", "tabbable"],
+      "dependsOn": [
+        "focus-scope"
+      ],
+      "upstreamImports": [
+        "@remix-run/component",
+        "tabbable"
+      ],
       "target": "registry/lib/portal.tsx"
+    },
+    {
+      "name": "top-layer",
+      "title": "Top layer",
+      "kind": "helper",
+      "batch": 4,
+      "source": "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/finish-animations.ts",
+      "dependsOn": [],
+      "upstreamImports": [
+        "@remix-run/component"
+      ],
+      "target": "registry/lib/top-layer.ts"
     },
     {
       "name": "anchor-position",

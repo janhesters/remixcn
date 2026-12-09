@@ -1,9 +1,11 @@
 // RemixCN Focus scope: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
-// Adapted from Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
+// Adapted from Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { createMixin, on } from 'remix/component'
 import type { MixinFactory } from 'remix/component'
+
+import { containsComposed, getLayerBranch } from '#remixcn/lib/layer.ts'
 
 // Initial and return focus for popups. A native modal <dialog> already moves
 // focus inside and keeps it there; this fills the gaps: popups that aren't
@@ -139,6 +141,13 @@ function resolve(target: FocusTarget | undefined): HTMLElement | null {
 function getFocused(document: Document) {
   let active = document.activeElement
   return active instanceof HTMLElement && active !== document.body ? active : null
+}
+
+/** The element that has focus, inside the shadow trees it's in, or `null` while the document's body has it. */
+export function getDeepActiveElement(document: Document): Element | null {
+  let active = document.activeElement
+  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement
+  return active === document.body ? null : active
 }
 
 /** A running focus scope: call it to end it, or update the options that matter while it runs. */
@@ -284,8 +293,11 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
     // Returning focus never scrolls, as in Base UI: a tap that closes the popup
     // lifts before its click, which would land elsewhere on a scrolled page.
     queueMicrotask(() => {
-      let active = getFocused(document)
-      if (active && !container.contains(active)) return
+      // Focus the user moved elsewhere stays there, as in Remix UI and Base UI. Focus that is still in the
+      // popup or a popup it opened, also in a shadow tree or a portal elsewhere, or that fell to the page
+      // because the focused control went away or hid, comes back.
+      let active = getDeepActiveElement(document)
+      if (active && !getLayerBranch(container).some((element) => containsComposed(element, active))) return
       getReturnTarget()?.focus({ preventScroll: true })
     })
   }

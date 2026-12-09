@@ -1,0 +1,164 @@
+// RemixCN Top layer: https://remixcn.com/
+// Copyright (c) 2026 Jan Hesters. MIT License.
+// Adapted from Remix (MIT, Copyright (c) 2025 Shopify Inc.).
+// License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
+import { createMixin } from 'remix/component'
+import type { MixinFactory } from 'remix/component'
+
+// Shows a popup's native popover in the top layer while it's open, and lets
+// it finish its exit before it hides, as Remix UI's popups do. A popup marks
+// its closed state, such as with data-closed, and its styles animate from
+// there with any transition or animation. The popover stays shown, inert, so
+// it takes no presses, focus or Tab, until every finite animation on it ends;
+// with none, as with reduced motion, it hides at once. Each open and close is
+// an operation of its own, so a close that finishes after the popup opened
+// again hides nothing.
+
+/**
+ * Waits for the finite animations that run on `nodes` now, or returns
+ * `undefined` when none runs, so the caller can finish at once. Reading them
+ * starts the transitions the latest style changes asked for, each property
+ * with its own timing. An infinite animation, such as a spinner's, never
+ * keeps a closed popup on the page.
+ */
+export function finishAnimations(nodes: Element[]): Promise<void> | undefined {
+  let animations = nodes
+    .flatMap((node) => node.getAnimations())
+    .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+  if (animations.length === 0) return undefined
+  return Promise.all(animations.map((animation) => animation.finished.catch(() => {}))).then(() => {})
+}
+
+/** The opens and closes of one popover, each an operation that supersedes the ones before it. */
+export interface PopupExit {
+  /** Whether a close is still playing its exit. */
+  readonly closing: boolean
+  /** Starts a new operation, such as an open, which ends a running close where it is: the popover stays shown. */
+  cancel(): void
+  /**
+   * Hides `popover` once the finite animations on it and on `with` end, and
+   * keeps it inert until then. `done` runs once it's hidden, unless a later
+   * operation took over. A popover that is closing already goes on.
+   */
+  close(popover: HTMLElement, done?: () => void, with_?: Element[]): void
+  /** Ends a running close now, as if its animations had ended. */
+  finish(): void
+}
+
+export function createPopupExit(): PopupExit {
+  let operation = 0
+  let running: { node: HTMLElement; finish: () => void; addedInert: boolean } | null = null
+
+  function settle() {
+    if (running?.addedInert) running.node.removeAttribute('inert')
+    running = null
+  }
+
+  return {
+    get closing() {
+      return running !== null
+    },
+    cancel() {
+      operation++
+      settle()
+    },
+    close(node, done, others = []) {
+      if (running?.node === node) return
+      operation++
+      settle()
+      let current = operation
+      let finish = () => {
+        if (current !== operation) return
+        settle()
+        if (node.isConnected && node.matches(':popover-open')) node.hidePopover()
+        done?.()
+      }
+      let finished = finishAnimations([node, ...others])
+      if (!finished) return finish()
+      // Still shown while it exits, it's out of reach: presses pass through it, and Tab skips it.
+      let addedInert = !node.hasAttribute('inert')
+      if (addedInert) node.setAttribute('inert', '')
+      running = { node, finish, addedInert }
+      void finished.then(finish)
+    },
+    finish() {
+      running?.finish()
+    },
+  }
+}
+
+/** Shows `node` as a popover, without the browser's move to an `[autofocus]` element inside unless `focus`. */
+export function showPopup(node: HTMLElement, focus = true) {
+  if (focus) return node.showPopover()
+  let autofocused = [node, ...node.querySelectorAll('[autofocus]')]
+    .filter((element) => element.hasAttribute('autofocus'))
+    .map((element) => [element, element.getAttribute('autofocus') ?? ''] as const)
+  for (let [element] of autofocused) element.removeAttribute('autofocus')
+  try {
+    node.showPopover()
+  } finally {
+    for (let [element, value] of autofocused) element.setAttribute('autofocus', value)
+  }
+}
+
+export interface TopLayerOptions {
+  /** Whether it shows, or `null` to leave it alone, such as while the browser runs it natively before the script. */
+  open: boolean | null
+  /** Whether showing it may move focus to an `[autofocus]` element inside (defaults to `true`). */
+  focus?: boolean
+  /**
+   * How it closes: through its exit, run by its own operations or by the
+   * `PopupExit` given, which its owner may finish early, or at once with
+   * `false`, such as for a panel another one replaces.
+   */
+  exit?: PopupExit | false
+  /** Called once a close finished and the popover is hidden. */
+  onExited?: () => void
+}
+
+/**
+ * Shows the host, a `[popover]`, in the top layer while `open`, and hides it
+ * once its exit finishes after `open` turns false. It leaves it alone while
+ * `open` is null. The browser hides a closed popover.
+ */
+export const topLayer: MixinFactory<HTMLElement, [options: TopLayerOptions]> = createMixin<
+  HTMLElement,
+  [options: TopLayerOptions]
+>(
+  (handle) => {
+    let own = createPopupExit()
+    let used: PopupExit = own
+    handle.signal.addEventListener('abort', () => used.cancel())
+
+    return (options) => {
+      handle.queueTask((node) => {
+        let { open, focus = true, exit = own, onExited } = options
+        if (open === null || !node.isConnected) return
+        if (exit && exit !== used) {
+          used.cancel()
+          used = exit
+        }
+        let shown = node.matches(':popover-open')
+        if (open) {
+          used.cancel()
+          if (!shown) showPopup(node, focus)
+          return
+        }
+        if (!shown) {
+          // Hidden some other way, such as by the browser, it has nothing left to finish.
+          if (used.closing) used.cancel()
+          return
+        }
+        if (exit === false) {
+          used.cancel()
+          node.hidePopover()
+          onExited?.()
+          return
+        }
+        used.close(node, onExited)
+      })
+      return handle.element
+    }
+  },
+  { ssr: false },
+)
