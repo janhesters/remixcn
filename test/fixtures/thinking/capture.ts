@@ -17,15 +17,12 @@ interface Shot {
   name: string
   width: number
   colorScheme: 'light' | 'dark'
-  forcedColors?: 'active'
   // Running titles shimmer only without reduced motion.
   reducedMotion?: 'reduce' | 'no-preference'
   // The root font size, such as 32px for text at 200%.
   fontSize?: string
   // Capture only this element, after preparing its state.
   clip?: string
-  // Capture the viewport instead of the full page, such as for an open dialog.
-  viewport?: boolean
   prepare?: (page: Page) => Promise<void>
 }
 
@@ -131,7 +128,6 @@ try {
     let page = await browser.newPage({ viewport: { width: shot.width, height: 900 } })
     await page.emulateMedia({
       colorScheme: shot.colorScheme,
-      forcedColors: shot.forcedColors ?? 'none',
       reducedMotion: shot.reducedMotion ?? 'reduce',
     })
     await page.goto(server.baseUrl)
@@ -160,7 +156,7 @@ try {
         })
       await page.screenshot({ path, clip, fullPage: true })
     } else {
-      await page.screenshot({ path, fullPage: !shot.viewport })
+      await page.screenshot({ path, fullPage: true })
     }
 
     await page.close()
