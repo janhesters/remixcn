@@ -7,7 +7,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
-import type { BrowserContext, Request } from 'playwright'
+import type { BrowserContext } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { beforeAll } from 'remix/test'
@@ -16,9 +16,9 @@ import type { TestContext } from 'remix/test'
 import { href } from '../apps/docs/app/site.ts'
 import { buildSite } from '../apps/docs/build.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
-import { staticFilePath } from '../apps/docs/static.ts'
 import type { Hold } from './held-entry.ts'
 import { registeredAt } from './phases.ts'
+import { departure } from './site-requests.ts'
 import { siteBuild } from './site-run.ts'
 import { createStepLog } from './timed-steps.ts'
 
@@ -173,12 +173,17 @@ export async function open(
     })
   }, clipboard)
 
-  // Every request to leave the site, such as an example's form or link going to its app's route.
+  // Every request to leave the site, such as an example's form or link going to its app's route: another
+  // origin, another method than GET or HEAD, or a path the build holds no file for, also when the site is at the root.
   let departures: string[] = []
-  let origin = new URL(server.baseUrl).origin
+  let served = {
+    origin: new URL(server.baseUrl).origin,
+    basePath: href(),
+    holds: (file: string) => existsSync(join(site, file)),
+  }
   page.on('request', (request) => {
-    let departure = departs(request, origin)
-    if (departure) departures.push(departure)
+    let left = departure({ method: request.method(), url: request.url() }, served)
+    if (left) departures.push(left)
   })
 
   await before?.(page)
@@ -191,25 +196,6 @@ export async function open(
 }
 
 export type Page = Awaited<ReturnType<typeof open>>['page']
-
-/**
- * Says how a request leaves the site, or nothing when the build serves it: it
- * goes to another origin, uses a method a static host refuses, such as a
- * form's POST, or names a path the build holds no file or folder for, such as
- * an example's link to its app's route. The site sits at the root, so a path
- * outside the base path can't tell any more (#378).
- */
-function departs(request: Request, origin: string): string | undefined {
-  let url = new URL(request.url())
-  if (url.protocol === 'data:' || url.protocol === 'blob:') return undefined
-  let method = request.method()
-  if (url.origin !== origin) return `${method} ${url.origin}${url.pathname}`
-  if (method !== 'GET' && method !== 'HEAD') return `${method} ${url.pathname}`
-  try {
-    if (existsSync(join(site, staticFilePath(url.pathname, href())))) return undefined
-  } catch {}
-  return `${method} ${url.pathname}`
-}
 
 /**
  * Opens a page and waits until it hydrated every client entry, then for its load event, so every
