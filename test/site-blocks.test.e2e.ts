@@ -171,6 +171,26 @@ async function check(passed: boolean, what: string, page: Page, watched: Watched
   if (!passed) assert.fail(`${what}: ${await stateOf(page, watched)}`)
 }
 
+/**
+ * Fails, with the gallery's state, unless the target holds focus. It reads the target at once, so a
+ * target that's missing fails here, saying so, rather than holding the locator until its timeout.
+ */
+async function checkFocus(target: ReturnType<Page['locator']>, what: string, page: Page, watched: Watched) {
+  let found = await target.evaluateAll((nodes) => nodes.map((node) => node === document.activeElement))
+  let problem = found.length === 0 ? 'the target is missing' : found.length > 1 ? `${found.length} targets match` : ''
+  await check(found.length === 1 && found[0]!, problem ? `${what} (${problem})` : what, page, watched)
+}
+
+/** Fails, with the expected and observed offsets and the gallery's state, unless the gallery is within 2px of `expected`. */
+async function checkPlace(observed: number, expected: number, what: string, page: Page, watched: Watched) {
+  await check(
+    Math.abs(observed - expected) <= 2,
+    `${what}: expected ${expected}px, within 2px, observed ${observed}px`,
+    page,
+    watched,
+  )
+}
+
 /** Awaits a bounded wait, and once it fails, says what it waited for and the gallery's state then. */
 async function explained<T>(wait: Promise<T>, what: string, page: Page, watched: Watched) {
   try {
@@ -713,12 +733,7 @@ describe('the Blocks gallery', () => {
       let place = () => page.evaluate(() => window.scrollY)
       let before = await place()
       await check(before > 0, 'Setup: the link to Sidebar 09 scrolls the gallery', page, watched)
-      await check(
-        await isFocused(code),
-        "Setup: Sidebar 09's Code tab has focus before Sidebar 10 loads",
-        page,
-        watched,
-      )
+      await checkFocus(code, "Setup: Sidebar 09's Code tab has focus before Sidebar 10 loads", page, watched)
 
       // Sidebar 10's frame is ready once its page hydrated and loaded and its Page actions popover opened.
       // The wait reads it from the gallery on a timer: WebKit doesn't run the animation frames of a frame
@@ -752,8 +767,8 @@ describe('the Blocks gallery', () => {
         project: page.context().browser()?.browserType().name(),
       })
       let after = await place()
-      await check(await isFocused(code), "Sidebar 09's Code tab keeps focus once Sidebar 10 is ready", page, watched)
-      await check(Math.abs(after - before) <= 2, 'the gallery stays where the reader was', page, watched)
+      await checkFocus(code, "Sidebar 09's Code tab keeps focus once Sidebar 10 is ready", page, watched)
+      await checkPlace(after, before, 'the gallery stays where the reader was', page, watched)
 
       // The reader scrolls on to Sidebar 10 by wheel, which ends the link's hold on Sidebar 09's place, so
       // its frame runs the work it left for an animation frame, such as its popover's initial focus.
@@ -791,8 +806,8 @@ describe('the Blocks gallery', () => {
         observedMs: Date.now() - shown,
         project: page.context().browser()?.browserType().name(),
       })
-      await check(await isFocused(code), "Sidebar 09's Code tab keeps focus once Sidebar 10 draws", page, watched)
-      await check(Math.abs((await place()) - landed) <= 2, 'the gallery stays where the wheel left it', page, watched)
+      await checkFocus(code, "Sidebar 09's Code tab keeps focus once Sidebar 10 draws", page, watched)
+      await checkPlace(await place(), landed, 'the gallery stays where the wheel left it', page, watched)
       await page.keyboard.press('Enter')
       await block(page, 'sidebar-09').locator('[data-docs-block-code]').waitFor()
       assert.deepEqual(problems, [])
@@ -862,12 +877,7 @@ describe('the Blocks gallery', () => {
       }
       await page.locator('#sidebar-09').evaluate((title) => title.removeAttribute('tabindex'))
       let target = entry.locator('[data-docs-block-open]')
-      await check(
-        await isFocused(target),
-        'Tab reaches the link to the preview page after the views and widths',
-        page,
-        watched,
-      )
+      await checkFocus(target, 'Tab reaches the link to the preview page after the views and widths', page, watched)
 
       // Once the script is two seconds late, the command shows in place of the toolbar's controls.
       await runFallback(page)
@@ -885,7 +895,7 @@ describe('the Blocks gallery', () => {
           watched,
         )
       }
-      await check(await isFocused(target), 'the link keeps focus once the fallback shows', page, watched)
+      await checkFocus(target, 'the link keeps focus once the fallback shows', page, watched)
 
       hold.release()
       await explained(
@@ -894,9 +904,9 @@ describe('the Blocks gallery', () => {
         page,
         watched,
       )
-      await check(await isFocused(target), 'the link keeps focus once the gallery hydrated', page, watched)
+      await checkFocus(target, 'the link keeps focus once the gallery hydrated', page, watched)
       await page.keyboard.press('Shift+Tab')
-      await check(await isFocused(back(entry)), `Shift+Tab reaches ${backName} once they work`, page, watched)
+      await checkFocus(back(entry), `Shift+Tab reaches ${backName} once they work`, page, watched)
       assert.deepEqual(problems, [])
     })
   }
