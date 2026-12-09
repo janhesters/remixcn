@@ -10,6 +10,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import type { RegistryItem } from '../../../packages/cli/src/registry.ts'
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import { itemUrl } from './install.ts'
+import type { FileTreeEntry } from './public/block-viewer.tsx'
 import { href } from './site.ts'
 
 const root = new URL('../../../', import.meta.url)
@@ -22,8 +23,6 @@ interface CatalogBlock {
   name: string
   title: string
   category: string
-  source: string
-  docs: string
   files: string[]
 }
 
@@ -91,7 +90,6 @@ export interface SiteBlock {
   frame?: BlockFrame
   /** How tall its preview frame is on a wide screen, as shadcn's registry item gives it. */
   height: string
-  upstream: { source: string; docs: string }
 }
 
 export interface SiteCategory {
@@ -168,7 +166,6 @@ export function siteBlocks(
             previewPath,
             frame: props && { url: href(framePath), path: framePath, props },
             height: frameHeights[block.name] ?? frameHeight,
-            upstream: { source: block.source, docs: block.docs },
           },
         ]
       }),
@@ -207,22 +204,13 @@ export const featuredBlocks: SiteBlock[] = pickBlocks(featuredNames, allBlocks)
  */
 export const hiddenCategories = new Set(['dashboard'])
 
-/** A folder or a file in a block's file tree. */
-export interface FileTreeNode {
-  /** A file's name, or a folder's path below its parent, such as `app/ui/public`. */
-  name: string
-  /** A file's index in the block's files. */
-  file?: number
-  children?: FileTreeNode[]
-}
-
 /**
  * The tree of the files a block installs, in their order, as the reference's
  * Code view lists them. A folder with only one folder in it joins it on one
  * row, such as `app/ui/public/components/blocks/sidebar-07`, so deep install
  * paths don't push the names out of the narrow list.
  */
-export function fileTree(paths: string[]): FileTreeNode[] {
+export function fileTree(paths: string[]): FileTreeEntry[] {
   interface Folder {
     folders: Map<string, Folder>
     entries: Array<{ folder: string } | { file: number; name: string }>
@@ -245,7 +233,7 @@ export function fileTree(paths: string[]): FileTreeNode[] {
     folder.entries.push({ file: index, name })
   })
 
-  let nodes = (folder: Folder): FileTreeNode[] =>
+  let nodes = (folder: Folder): FileTreeEntry[] =>
     folder.entries.map((entry) => {
       if ('file' in entry) return { name: entry.name, file: entry.file }
       let name = entry.folder

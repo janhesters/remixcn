@@ -211,10 +211,11 @@ describe('the home page', () => {
       await copyPrompt(page).focus()
       await page.keyboard.press('Enter')
       await waitForText(promptStatus(page), 'Copied the prompt for your agent')
-      assert.deepEqual(await copied(page), [agentPrompt])
+      let writes = await copied(page)
+      assert.deepEqual(writes, [agentPrompt])
       assert.ok(await isFocused(copyPrompt(page)))
       // After the one-time setup, the named command, where shadcn saves its mapping, the hand mapping, then the URL form and MCP.
-      let [prompt] = await copied(page)
+      let [prompt] = writes
       let order = [
         "Set up the app's root once",
         agentPromptCommands.namespaced,

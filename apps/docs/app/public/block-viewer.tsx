@@ -32,14 +32,16 @@ import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../..
 
 import { highlightShown } from './highlight-on-open.ts'
 
-/** The frame's widths, as shares of the stage, as the reference's toggles resize its panel. */
+/** The frame's widths, as shares of the stage, as the reference's toggles resize its panel, with each toggle's name and icon. */
 export const previewWidths = {
-  desktop: { label: 'Desktop', size: 100 },
-  tablet: { label: 'Tablet', size: 60 },
-  mobile: { label: 'Mobile', size: 30 },
+  desktop: { label: 'Desktop', size: 100, Icon: MonitorIcon },
+  tablet: { label: 'Tablet', size: 60, Icon: TabletIcon },
+  mobile: { label: 'Mobile', size: 30, Icon: PhoneIcon },
 } as const
 
 export type PreviewWidth = keyof typeof previewWidths
+
+const widthOrder: PreviewWidth[] = ['desktop', 'tablet', 'mobile']
 
 export type BlockView = 'preview' | 'code'
 
@@ -263,15 +265,14 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
                 data-docs-block-widths=""
                 mix={pickWidth}
               >
-                <ToggleGroupItem value="desktop" aria-label="Desktop" title="Desktop">
-                  <MonitorIcon />
-                </ToggleGroupItem>
-                <ToggleGroupItem value="tablet" aria-label="Tablet" title="Tablet">
-                  <TabletIcon />
-                </ToggleGroupItem>
-                <ToggleGroupItem value="mobile" aria-label="Mobile" title="Mobile">
-                  <PhoneIcon />
-                </ToggleGroupItem>
+                {widthOrder.map((key) => {
+                  let { label, Icon } = previewWidths[key]
+                  return (
+                    <ToggleGroupItem key={key} value={key} aria-label={label} title={label}>
+                      <Icon />
+                    </ToggleGroupItem>
+                  )
+                })}
               </ToggleGroup>
               <Separator orientation="vertical" role="none" data-docs-block-separator="widths" />
               <a
@@ -353,7 +354,9 @@ export interface BlockFilesProps {
 
 /** A folder or a file of the Code view's list. */
 export interface FileTreeEntry {
+  /** A file's name, or a folder's path below its parent, such as `app/ui/public`. */
   name: string
+  /** A file's index in the block's files. */
   file?: number
   children?: FileTreeEntry[]
 }
