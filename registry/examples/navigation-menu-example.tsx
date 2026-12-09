@@ -447,8 +447,8 @@ export const NavigationMenuWithIndicator = clientEntry(import.meta.url, function
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
-        <NavigationMenuIndicator />
       </NavigationMenuList>
+      <NavigationMenuIndicator />
     </NavigationMenu>
   )
 })

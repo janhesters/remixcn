@@ -93,8 +93,8 @@ function Site(handle: Handle<Partial<NavigationMenuProps>>) {
           <NavigationMenuItem>
             <NavigationMenuLink href="#reports">Reports</NavigationMenuLink>
           </NavigationMenuItem>
-          <NavigationMenuIndicator />
         </NavigationMenuList>
+        <NavigationMenuIndicator />
       </NavigationMenu>
       <button type="button">After</button>
     </div>
