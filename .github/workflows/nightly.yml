@@ -1,5 +1,8 @@
 # Runs CI's main checks every night on the newest Node LTS release, apart from
 # the runs of pull requests and main, so it never holds or cancels one (#543).
+# It grants `actions: read`, which CI's gate asks for to prove a pull
+# request's base (#1039): a called workflow gets no more than its caller
+# grants. A scheduled run proves no base and reads no run.
 name: Nightly
 
 on:
@@ -8,6 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:

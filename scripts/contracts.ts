@@ -790,12 +790,18 @@ export const jobMinutes = 15
 export const checkMinutes = 12
 
 /**
+ * The most a CI job may ask for: reading the repository, and its Actions runs,
+ * which the gate reads to prove a pull request's base (#1039).
+ */
+const jobScopes = ['actions: read', 'contents: read']
+
+/**
  * Checks a GitHub Actions workflow against the CI contract: it runs for pull
  * requests, main, a manual run and the nightly's call, only reads the
- * repository, pins each action to a commit and its container to the
- * Playwright image of the locked version, runs on free hosted runners without
- * secrets within 15 minutes a job, publishes and deploys nothing, and keeps
- * its diagnostics briefly. It plans no jobs, gives no lane a deadline, and
+ * repository, and a job at most its Actions runs too, pins each action to a
+ * commit and its container to the Playwright image of the locked version,
+ * runs on free hosted runners without secrets within 15 minutes a job,
+ * publishes and deploys nothing, and keeps its diagnostics briefly. It plans no jobs, gives no lane a deadline, and
  * installs no browser or Ubuntu package (#543).
  */
 export function checkWorkflow(workflow: string, { image }: { image: string }): string[] {
@@ -813,6 +819,14 @@ export function checkWorkflow(workflow: string, { image }: { image: string }): s
   if (!/^permissions:\n {2}contents: read\n(?! )/m.test(workflow) || writes.length > 0) {
     let found = writes.length > 0 ? ` (${quoted(writes)})` : ''
     problems.push(`permissions must be "contents: read" only, and no job asks for write access${found}`)
+  }
+
+  for (let [, inline, body] of workflow.matchAll(/^ {4}permissions:(.*)\n((?: {6}.+\n)*)/gm)) {
+    let scopes = body!.split('\n').flatMap((line) => line.trim() || [])
+    let other = inline!.trim() ? [inline!.trim()] : scopes.filter((scope) => !jobScopes.includes(scope))
+    if (other.length > 0 || scopes.length === 0) {
+      problems.push(`a job may ask only for ${quoted(jobScopes)} (${quoted(other)})`)
+    }
   }
 
   problems.push(...checkRunnerAndInputs(workflow))
@@ -861,9 +875,10 @@ export function checkWorkflow(workflow: string, { image }: { image: string }): s
 
 /**
  * Checks the nightly workflow: it runs only on its schedule or by hand, only
- * reads the repository, and calls the CI workflow on the newest Node, in a
- * concurrency group of its own, so it never holds or cancels a run of a pull
- * request or main (#543).
+ * reads the repository and its Actions runs, which CI's gate may ask for
+ * (#1039), and calls the CI workflow on the newest Node, in a concurrency
+ * group of its own, so it never holds or cancels a run of a pull request or
+ * main (#543).
  */
 export function checkNightlyWorkflow(workflow: string, { node }: { node: string }): string[] {
   let problems: string[] = []
@@ -875,8 +890,8 @@ export function checkNightlyWorkflow(workflow: string, { node }: { node: string 
     }
   }
   if (!triggers.includes('schedule')) problems.push('the nightly runs on a schedule')
-  if (!/^permissions:\n {2}contents: read\n(?! )/m.test(workflow) || /: write/.test(workflow)) {
-    problems.push('permissions must be "contents: read" only')
+  if (!/^permissions:\n {2}actions: read\n {2}contents: read\n(?! )/m.test(workflow) || /: write/.test(workflow)) {
+    problems.push(`permissions must be ${quoted(jobScopes)} only`)
   }
   if (!/^concurrency:\n {2}group: nightly\n {2}cancel-in-progress: false$/m.test(workflow)) {
     problems.push('concurrency must be the "nightly" group, apart from the runs of pull requests and main')
@@ -890,25 +905,29 @@ export function checkNightlyWorkflow(workflow: string, { node }: { node: string 
   return problems
 }
 
-/** The checks each CI job runs: the static job's lanes and each test job's `bun run check` arguments, for pull requests and for every other run. */
+/** The checks each CI job runs, the same for every event (#1039): the static job's lanes and each test job's `bun run check` arguments. */
 export interface CiChecks {
-  static: { pullRequest: string; main: string }
-  tests: { pullRequest: string[]; main: string[] }
+  static: string
+  tests: string[]
 }
 
-/** Reads the static job's lanes and the test matrix's entries for pull requests and for main, from their `event == 'pull_request' && … || …` expressions. */
+/**
+ * Reads the static job's lanes and the test matrix's entries, as plain values.
+ * A value that an expression picks, such as one per event, throws, so pull
+ * requests can't drift from main again unnoticed.
+ */
 export function readCiChecks(workflow: string): CiChecks {
-  let lanes = /^ {6}LANES: \$\{\{ github\.event_name == 'pull_request' && '([^']*)' \|\| '([^']*)' \}\}$/m.exec(
-    workflow,
-  )
-  let matrix =
-    /^ {8}check: >-\n {10}\$\{\{ fromJSON\(github\.event_name == 'pull_request'\n {10}&& '([^']*)'\n {10}\|\| '([^']*)'\) \}\}$/m.exec(
-      workflow,
-    )
-  if (!lanes || !matrix) throw new Error("CI's static lanes or test matrix no longer read by event")
+  let lanes = /^ {6}LANES: ([^$'"\n]+)$/m.exec(workflow)
+  let matrix = /^ {8}check:\n((?: {10}- [^$'"\n]+\n)+)/m.exec(workflow)
+  if (!lanes || !matrix) {
+    throw new Error("CI's static lanes or test matrix are no longer plain lists, the same for every event")
+  }
   return {
-    static: { pullRequest: lanes[1]!, main: lanes[2]! },
-    tests: { pullRequest: JSON.parse(matrix[1]!) as string[], main: JSON.parse(matrix[2]!) as string[] },
+    static: lanes[1]!.trim(),
+    tests: matrix[1]!
+      .split('\n')
+      .filter(Boolean)
+      .map((line) => line.slice('          - '.length)),
   }
 }
 
