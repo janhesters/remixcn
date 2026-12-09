@@ -936,10 +936,14 @@ describe('Combobox', () => {
     await wait(10)
     await settle()
     assert.equal(input.value, 'None', 'the default item’s label returns, not the placeholder')
-    let [option, ...others] = native.selectedOptions
-    assert.equal(others.length, 0)
-    assert.notEqual(option.getAttribute('data-slot'), 'combobox-native-placeholder')
-    assert.deepEqual(chosen(), [['', 'None']])
+    // The None item is the one selected option, not the placeholder. The runner prints only
+    // the message, so it names what the native select holds, also when that's nothing.
+    let selected = [...native.selectedOptions].map((option) => [
+      option.value,
+      option.textContent,
+      option.getAttribute('data-slot'),
+    ])
+    assert.deepEqual(selected, [['', 'None', null]], `selected options: ${JSON.stringify(selected)}`)
     assert.deepEqual(formValues(form, 'status'), [''])
   })
 
