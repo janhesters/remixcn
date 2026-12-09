@@ -1,25 +1,32 @@
-// Writes shadcn.json from a checkout of shadcn/ui at the pinned commit, by
-// running upstream's own preset encoder and theme builder.
-// Usage: node test/fixtures/presets/generate.ts <shadcn/ui checkout>
+// Writes shadcn.json from the pinned commit of a shadcn/ui clone, by running
+// upstream's own preset encoder and theme builder. It reads each file from
+// that commit's Git tree, so the checked-out branch and edits in the working
+// files change nothing.
+// Usage: node test/fixtures/presets/generate.ts <shadcn/ui clone>
 //
-// The checkout needs packages/registry/src/preset/preset.ts,
+// The commit holds packages/registry/src/preset/preset.ts,
 // packages/registry/src/icons/libraries.ts, apps/v4/registry/{themes,base-colors,
 // config,styles}.ts(x), apps/v4/lib/font-definitions.ts and
 // apps/v4/app/(app)/(create)/{lib/fonts.ts,components/menu-picker.tsx}.
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const commit = 'c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7'
-const checkout = process.argv[2]
-if (!checkout) throw new Error('Pass the path of a shadcn/ui checkout.')
+const clone = process.argv[2]
+if (!clone) throw new Error('Pass the path of a shadcn/ui clone.')
 
-let head = execFileSync('git', ['-C', checkout, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
-if (head !== commit) throw new Error(`The checkout is at ${head}, not ${commit}.`)
+let git = (...args: string[]) =>
+  execFileSync('git', ['-C', clone, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+try {
+  git('cat-file', '-e', `${commit}^{commit}`)
+} catch {
+  throw new Error(`The clone doesn't have ${commit}. Fetch it first.`)
+}
 
-let read = (path: string) => readFileSync(join(checkout, path), 'utf8')
+let read = (path: string) => git('show', `${commit}:${path}`)
 let scratch = mkdtempSync(join(tmpdir(), 'remixcn-presets-'))
 
 /** Copies an upstream module without its imports, so Node can run it alone. */
