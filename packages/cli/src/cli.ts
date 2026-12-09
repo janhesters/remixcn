@@ -188,7 +188,9 @@ Options:
 
 Builds a RemixCN registry: checks registry.json and registry/catalog.json
 next to it, then writes registry.json and one <name>.json per item. A failed
-build writes nothing, and the build replaces only an earlier build.
+build writes nothing. The build replaces the whole output folder: every JSON
+file in it, and the preset files under presets/ that a build writes. It stops
+with CONFLICT when the folder holds anything else.
 
 Options:
   -c, --cwd <dir>      The directory to work in
