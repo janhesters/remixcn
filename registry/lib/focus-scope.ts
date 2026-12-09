@@ -205,19 +205,43 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
 
   // The popup may still be hidden on that frame, such as a menu whose
   // positioner hides it while its trigger is out of view, before the browser
-  // scrolls a just-focused trigger into view. Initial focus then waits for it
-  // to show, unless focus moves away from where it was meanwhile, also on the
-  // frame it shows.
+  // scrolls a just-focused trigger into view. Initial focus then waits for a
+  // change that can show it: an attribute of the popup or a box around it,
+  // such as the positioner's data-anchor-hidden and visibility, or a popover
+  // or details that toggles. It looks again on the next frame after such a
+  // change, and stays put once focus moved away from where it was meanwhile.
   let deferred = false
+  let watcher: MutationObserver | null = null
+  function schedule() {
+    if (frame || released) return
+    frame = view.requestAnimationFrame(() => {
+      frame = 0
+      moveIn()
+    })
+  }
+  function watchVisibility() {
+    watcher = new view.MutationObserver(schedule)
+    for (let element: Element | null = container; element; element = element.parentElement) {
+      watcher.observe(element, { attributes: true })
+    }
+    document.addEventListener('toggle', schedule, true)
+  }
+  function stopWaiting() {
+    stopNoting()
+    watcher?.disconnect()
+    watcher = null
+    document.removeEventListener('toggle', schedule, true)
+  }
+
   function moveIn() {
-    if (options.initialFocus === false || interacted) return stopNoting()
-    if (deferred && getFocused(document) !== focused) return stopNoting()
+    if (options.initialFocus === false || interacted) return stopWaiting()
+    if (deferred && getFocused(document) !== focused) return stopWaiting()
     if (!isVisible(container)) {
+      if (!deferred) watchVisibility()
       deferred = true
-      frame = view.requestAnimationFrame(moveIn)
       return
     }
-    stopNoting()
+    stopWaiting()
     let explicit = resolve(options.initialFocus)
     let active = getFocused(document)
     if (!explicit && active && container.contains(active)) return
@@ -233,7 +257,8 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
     }
     target.focus()
   }
-  let frame = view.requestAnimationFrame(moveIn)
+  let frame = 0
+  schedule()
 
   function getReturnTarget() {
     let target = current.returnFocus === undefined ? returnTarget : resolve(current.returnFocus || null)
@@ -250,7 +275,7 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
     if (released) return
     released = true
     view.cancelAnimationFrame(frame)
-    stopNoting()
+    stopWaiting()
     container.removeEventListener('keydown', wrapTab)
     if (addedTabIndex) container.removeAttribute('tabindex')
     if (current.returnFocus === false) return

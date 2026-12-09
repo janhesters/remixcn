@@ -10,6 +10,18 @@ function nextFrame() {
   return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
 }
 
+/** Counts the animation frames the page requests from now on. */
+function countFrames(t: TestContext) {
+  let count = 0
+  let request = window.requestAnimationFrame
+  window.requestAnimationFrame = (callback) => {
+    count++
+    return request.call(window, callback)
+  }
+  t.after(() => (window.requestAnimationFrame = request))
+  return () => count
+}
+
 function settle() {
   return new Promise((resolve) => setTimeout(resolve))
 }
@@ -340,6 +352,54 @@ describe('createFocusScope', () => {
     popup.style.visibility = ''
     await nextFrame()
     assert.equal(focused(), 'First')
+  })
+
+  it('requests no frames while a popup stays hidden, and wakes when its box or a box around it changes', async (t) => {
+    let { popup, trigger } = setup(t)
+    let wrapper = document.createElement('div')
+    popup.replaceWith(wrapper)
+    wrapper.append(popup)
+    t.after(() => wrapper.remove())
+
+    // A positioner hides it while its anchor is out of view.
+    popup.setAttribute('data-anchor-hidden', '')
+    popup.style.visibility = 'hidden'
+    let release = createFocusScope(popup)
+    await nextFrame()
+    let frames = countFrames(t)
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    assert.equal(frames(), 0, 'nothing checks on each frame')
+    assert.equal(focused(), 'Trigger')
+    popup.removeAttribute('data-anchor-hidden')
+    popup.style.visibility = ''
+    await nextFrame()
+    assert.equal(focused(), 'First')
+    release()
+    await settle()
+
+    // A box around it hides it.
+    trigger.focus()
+    wrapper.hidden = true
+    release = createFocusScope(popup)
+    t.after(release)
+    await nextFrame()
+    assert.equal(focused(), 'Trigger')
+    wrapper.hidden = false
+    await nextFrame()
+    assert.equal(focused(), 'First', 'an ancestor that shows it wakes the focus')
+    release()
+    await settle()
+
+    // A popover shows without an attribute change; its toggle wakes it.
+    trigger.focus()
+    popup.popover = 'manual'
+    release = createFocusScope(popup)
+    t.after(release)
+    await nextFrame()
+    assert.equal(focused(), 'Trigger')
+    popup.showPopover()
+    await nextFrame()
+    assert.equal(focused(), 'First', 'a popover that opens wakes the focus')
   })
 
   it('stops waiting for a hidden popup once it closes or the user moves focus', async (t) => {
