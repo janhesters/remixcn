@@ -355,7 +355,6 @@ describe('isUntouched', () => {
     assert.equal(isUntouched(fresh), false)
 
     // An option a div wraps inside a disabled group is disabled too.
-    select.value = 'EUR'
     let wrapped = surface(
       '<select>' +
         '<optgroup label="Retired" disabled><div><option>GBP</option></div></optgroup>' +
