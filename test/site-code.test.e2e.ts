@@ -121,6 +121,57 @@ async function hasFocus(locator: Locator) {
   await locator.page().waitForFunction((target) => target === document.activeElement, element, { timeout: 5_000 })
 }
 
+/**
+ * Waits until the page's stylesheets apply. A held page shows its source
+ * before they do, and then hides it while the script may still run, and a
+ * selection made in text that hides reads empty.
+ */
+async function stylesApplied(page: Page) {
+  await page.waitForFunction(
+    () => [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every((link) => link.sheet),
+    null,
+    { timeout: 5_000 },
+  )
+}
+
+/**
+ * Selects the code's text from one offset to another, as a reader drags
+ * across it, and gives the text the selection holds.
+ */
+async function selectText(code: Locator, start: number, end: number) {
+  return code.evaluate(
+    (element, [start, end]) => {
+      let walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      let seen = 0
+      let points: Array<[Node, number]> = []
+      for (let node = walker.nextNode(); node && points.length < 2; node = walker.nextNode()) {
+        let length = (node as Text).length
+        for (let at of [start, end].slice(points.length)) {
+          if (at > seen + length) break
+          points.push([node, at - seen])
+        }
+        seen += length
+      }
+      let [[anchor, anchorOffset], [focus, focusOffset]] = points as [[Node, number], [Node, number]]
+      document.getSelection()!.setBaseAndExtent(anchor, anchorOffset, focus, focusOffset)
+      return document.getSelection()!.toString()
+    },
+    [start, end],
+  )
+}
+
+/** The text the page's selection holds, and whether it sits inside the element. */
+async function selectionIn(code: Locator) {
+  return code.evaluate((element) => {
+    let selection = document.getSelection()!
+    return {
+      text: selection.toString(),
+      inside:
+        selection.rangeCount > 0 && element.contains(selection.anchorNode) && element.contains(selection.focusNode),
+    }
+  })
+}
+
 /** Waits until a Code view's file button is the current one and its pane shows, and gives the pane. */
 async function chosen(button: Locator, shown: Locator) {
   let element = await button.elementHandle()
@@ -312,6 +363,53 @@ describe('before the script runs', () => {
     )
     await page.getByRole('tab', { name: 'Command' }).click()
     assert.equal(await code.isVisible(), false, 'the tabs pick the panel from then on')
+    assert.deepEqual(problems, [])
+  })
+  it('keeps the text a reader selected in an open Manual file once its colors load', async (t) => {
+    let hold = createHold(t)
+    let { page, problems } = await open(t, button, { hold })
+    let source = installedSources(['button']).find((file) => file.path === 'registry/ui/button.tsx')!
+    let file = page.locator(`[data-docs-file="${source.installsTo}"]`)
+    let code = file.locator('[data-slot="code-block-code"]')
+
+    await step("the page's stylesheets apply", stylesApplied(page))
+    await page.getByRole('heading', { level: 3, name: 'Manual' }).waitFor({ state: 'visible' })
+    await file.locator('summary').click()
+    assert.equal(await toneCount(code), 0)
+    let selected = await selectText(code, 40, 400)
+    assert.equal(selected, source.code.slice(40, 400))
+
+    hold.release()
+    await hydrated(page)
+    await step('the open file is colored', code.locator('[data-tone]').first().waitFor())
+    assert.deepEqual(await selectionIn(code), { text: selected, inside: true }, 'the selection stays as it was')
+    assert.equal(await code.textContent(), source.code)
+    assert.deepEqual(problems, [])
+  })
+
+  it("keeps the text a reader selected in Sidebar 07's file once the viewer runs and its Code view colors it", async (t) => {
+    let hold = createHold(t)
+    let { page, problems } = await open(t, featured, { hold, empty: featuredPreviews })
+    let block = featuredBlocks.find((candidate) => candidate.name === 'sidebar-07')!
+    let first = block.files[0]!
+    let entry = page.locator(`[data-docs-block="${block.name}"]`)
+    let code = pane(entry.locator('[data-docs-block-code]'), first.installsTo).locator('[data-slot="code-block-code"]')
+
+    await step("the page's stylesheets apply", stylesApplied(page))
+    await step('the source shows once the viewer is late', code.waitFor({ state: 'visible' }))
+    assert.equal(await toneCount(code), 0)
+    let selected = await selectText(code, 40, 400)
+    assert.equal(selected, first.code.slice(40, 400))
+
+    hold.release()
+    await hydrated(page)
+    let codeTab = entry.getByRole('tab', { name: 'Code' })
+    await codeTab.focus()
+    await step('the Code tab takes focus', hasFocus(codeTab))
+    await page.keyboard.press('Enter')
+    await step(`${first.installsTo} is colored`, code.locator('[data-tone]').first().waitFor())
+    assert.deepEqual(await selectionIn(code), { text: selected, inside: true }, 'the selection stays as it was')
+    assert.equal(await code.textContent(), first.code)
     assert.deepEqual(problems, [])
   })
 })

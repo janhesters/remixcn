@@ -20,8 +20,6 @@ interface CatalogBlock {
   name: string
   title: string
   category: string
-  source: string
-  docs: string
   files: string[]
 }
 
@@ -66,8 +64,6 @@ export interface SiteBlock {
   description: string
   /** The page module first, then the block's other files. */
   files: BlockFile[]
-  /** The `@remixcn` items it installs with it. */
-  dependencies: string[]
   /** The shadcn command that adds it from the registry. */
   command: string
   /** Its payload on the registry, which the command can name instead. */
@@ -80,7 +76,6 @@ export interface SiteBlock {
   frame?: BlockFrame
   /** How tall its preview frame is on a wide screen, as shadcn's registry item gives it. */
   height: string
-  upstream: { source: string; docs: string }
 }
 
 export interface SiteCategory {
@@ -150,14 +145,12 @@ export function siteBlocks(
               installsTo: installsTo(targets.get(path), path),
               code: readSource(path),
             })),
-            dependencies: (item.registryDependencies ?? []).map((name) => name.replace(/^@remixcn\//, '')),
             command: `npx shadcn@latest add @remixcn/${block.name}`,
             payload: itemUrl(block.name),
             preview: href(previewPath),
             previewPath,
             frame: props && { url: href(framePath), path: framePath, props },
             height: frameHeights[block.name] ?? frameHeight,
-            upstream: { source: block.source, docs: block.docs },
           },
         ]
       }),
