@@ -14,11 +14,12 @@ import { buttonVariants } from '../../../../registry/ui/button.tsx'
 import { blockCategories, featuredBlocks, fileTree, hiddenCategories } from '../blocks.ts'
 import type { SiteBlock, SiteCategory } from '../blocks.ts'
 import { Hero } from '../hero.tsx'
+import { loginRoutes } from '../login-routes.ts'
 import type { DocsPage } from '../page.ts'
 import { BlockFiles, BlockViewer, blockViewIds, filePaneId } from '../public/block-viewer.tsx'
 import { languageOf } from '../public/highlight.ts'
 import { href } from '../site.ts'
-import { A, Code, CodePane, P, Section, Snippet } from '../ui.tsx'
+import { A, Code, CodePane, List, P, Section, Snippet } from '../ui.tsx'
 
 /** The heading every Blocks gallery page opens with, as shadcn's do. */
 export const heroTitle = 'Building Blocks for the Web'
@@ -139,25 +140,6 @@ function BlockSection(handle: Handle<{ block: SiteBlock; unsearched?: boolean }>
   }
 }
 
-const loginRoute = `import { Page as LoginPage } from './ui/public/components/blocks/login-01/page.tsx'
-
-router.get('/login', (context) =>
-  context.render(
-    <Document title="Login">
-      <LoginPage action="/login" forgotPasswordHref="/forgot-password" signUpHref="/signup" />
-    </Document>,
-  ),
-)
-
-router.post('/login', async ({ request }) => {
-  let form = await request.formData()
-  let email = String(form.get('email') ?? '')
-  let password = String(form.get('password') ?? '')
-  // Check them with your own sign-in, keep the session, then go on with GET.
-  return new Response(null, { status: 303, headers: { Location: '/' } })
-})
-`
-
 const signupRoute = `import { Page as SignupPage } from './ui/public/components/blocks/signup-01/page.tsx'
 
 router.get('/signup', (context) =>
@@ -194,17 +176,60 @@ const guides: Record<string, CategoryGuide> = {
     Content: () => () => (
       <>
         <P>
-          Each Login block's <Code>Page</Code> takes your routes as props. With <Code>action</Code>, its form posts{' '}
-          <Code>email</Code> and <Code>password</Code> there, also before its script runs and without it. Login 05 asks
-          only for <Code>email</Code>, such as to send a sign-in link. Without <Code>action</Code>, it's the demo shown
-          here: it says what it would send and sends nothing.
-        </P>
-        <P>
-          <Code>forgotPasswordHref</Code> and <Code>signUpHref</Code> take your recovery and sign-up pages, and Login
-          03, 04 and 05 also take <Code>termsHref</Code> and <Code>privacyHref</Code>. The provider buttons do nothing:
+          Each Login block's <Code>Page</Code> takes your routes as props. With <Code>action</Code>, its form posts
+          there with <Code>method="post"</Code>, also before its script runs and without it. Without <Code>action</Code>
+          , it's the demo shown here: it says what it would send and sends nothing. The provider buttons do nothing:
           make each a link to your provider's sign-in route.
         </P>
-        <Snippet title="app/router.tsx" code={loginRoute} label="the login route example" />
+        <List>
+          <li>
+            Login 01 and 02 post <Code>email</Code> and <Code>password</Code>, and take <Code>forgotPasswordHref</Code>{' '}
+            and <Code>signUpHref</Code>.
+          </li>
+          <li>
+            Login 03 and 04 post the same fields and also take <Code>termsHref</Code> and <Code>privacyHref</Code>.
+          </li>
+          <li>
+            Login 05 posts only <Code>email</Code>, such as to send a sign-in link. It has no password, so it takes no{' '}
+            <Code>forgotPasswordHref</Code>: only <Code>signUpHref</Code>, <Code>termsHref</Code> and{' '}
+            <Code>privacyHref</Code>.
+          </li>
+        </List>
+        <P>
+          The files below give Login 01 the <Code>/login</Code> route in an app that <Code>npx remix new</Code> set up,
+          with the block added as above. Add the route to the route map:
+        </P>
+        <Snippet title={loginRoutes.routes.file} code={loginRoutes.routes.code} label="the login route" />
+        <P>
+          Put your own sign-in in one place. This one knows a made-up account, so the example runs; check your own
+          accounts there instead:
+        </P>
+        <Snippet title={loginRoutes.signIn.file} code={loginRoutes.signIn.code} label="the sign-in check" />
+        <P>
+          The session keeps the user signed in between requests. Remix's session middleware keeps it in a signed,
+          HTTP-only cookie, so set <Code>SESSION_SECRET</Code> on your server to a long random value:
+        </P>
+        <Snippet title={loginRoutes.session.file} code={loginRoutes.session.code} label="the session cookie" />
+        <P>
+          The controller renders the block in the starter's <Code>Document</Code>, from{' '}
+          <Code>app/actions/document.tsx</Code>. Its action reads the fields, checks them again, since a post can skip
+          the browser's checks, and signs in. A refused post comes back with the form and a message, status 400 or 401.
+          A sign-in starts a new session with the user's ID and only then redirects, with status 303, so a reload
+          doesn't post again:
+        </P>
+        <Snippet title={loginRoutes.controller.file} code={loginRoutes.controller.code} label="the login controller" />
+        <P>
+          Then add the session middleware and map the controller beside the starter's. Every later action reads the user
+          with <Code>context.session.get('userId')</Code>. <Code>cop()</Code> refuses a post another site's page sends,
+          by the <Code>Sec-Fetch-Site</Code> and <Code>Origin</Code> headers browsers add, so no other site can sign
+          your visitors in to an account it chose:
+        </P>
+        <Snippet title={loginRoutes.router.file} code={loginRoutes.router.code} label="the router" />
+        <P>
+          For Login 05, the controller reads only <Code>email</Code>, sends the link, and comes back to the page with a
+          note:
+        </P>
+        <Snippet title={loginRoutes.emailOnly.file} code={loginRoutes.emailOnly.code} label="the Login 05 controller" />
       </>
     ),
   },

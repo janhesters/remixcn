@@ -35,6 +35,7 @@ import { snippets as scrollFadeGuide } from '../apps/docs/app/content/scroll-fad
 import { snippets as shimmerGuide } from '../apps/docs/app/content/shimmer.tsx'
 import { snippets as typesetGuide } from '../apps/docs/app/content/typeset.tsx'
 import { packageImports, relativeImportExample, themePath } from '../apps/docs/app/install.ts'
+import { loginRoutes } from '../apps/docs/app/login-routes.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
 import {
   appImports,
@@ -1631,6 +1632,173 @@ describe('the packed remixcn executable', () => {
         await remixcn([...argumentsOf(formsGuide.install.code, 'npx shadcn@latest'), '--cwd', app])
         for (let file of manual)
           assert.equal(readFileSync(join(app, file.installsTo), 'utf8'), file.code, file.installsTo)
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
+    "follows the Login blocks' route guide in a fresh app: Login 01 refuses a bad post, signs in before it redirects, and Login 05 sends a link for its email alone",
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'login-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('login-routes', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        await remixcn(['add', 'login-01', 'login-05', '--cwd', app])
+
+        // The guide's files, beside the home controller and the document `remix new` writes in app/actions/.
+        let { routes, signIn, session, controller, emailOnly, router } = loginRoutes
+        for (let snippet of [signIn, session, controller, router]) {
+          mkdirSync(join(app, dirname(snippet.file)), { recursive: true })
+          writeFileSync(join(app, snippet.file), `${snippet.code}\n`)
+        }
+        let starterRoutes = "  assets: get('/assets/*path'),\n  home: '/',"
+        writeFileSync(join(app, routes.file), `${routes.code.replace(/^ {2}\/\/ .*$/m, starterRoutes)}\n`)
+        assert.match(readFileSync(join(app, routes.file), 'utf8'), /home: '\/',\n {2}login: form\('\/login'\),/)
+        writeFileSync(join(app, 'app/actions/document.tsx'), "export { Document } from '../document.tsx'\n")
+        writeFileSync(
+          join(app, 'app/actions/controller.tsx'),
+          [
+            "import { createController } from 'remix/router'",
+            '',
+            "import { assets } from '../assets.ts'",
+            "import { routes } from '../routes.ts'",
+            '',
+            'export default createController(routes, {',
+            '  actions: {',
+            '    async assets(context) {',
+            "      return (await assets.fetch(context.request)) ?? new Response('Not Found', { status: 404 })",
+            '    },',
+            '    home(context) {',
+            "      return new Response(`Home: ${context.session.get('userId') ?? 'signed out'}`)",
+            '    },',
+            '  },',
+            '})',
+            '',
+          ].join('\n'),
+        )
+        writeFileSync(
+          join(app, 'app/actions/try-login.ts'),
+          [
+            "process.env.SESSION_SECRET = 'a test secret that only this run uses'",
+            "let { router } = await import('../router.ts')",
+            "let { sentLinks } = await import('./login/sign-in.ts')",
+            '',
+            "let login = 'http://localhost/login'",
+            'let post = (fields: Record<string, string>, headers: Record<string, string> = {}) =>',
+            '  router.fetch(',
+            "    new Request(login, { method: 'POST', headers, body: new URLSearchParams(fields), redirect: 'manual' }),",
+            '  )',
+            "let account = { email: 'ada@example.com', password: 'a long secret' }",
+            'let read = async (response: Response) => ({',
+            '  status: response.status,',
+            "  location: response.headers.get('Location'),",
+            "  cookie: response.headers.get('Set-Cookie'),",
+            '  html: await response.text(),',
+            '})',
+            'let home = async (cookie?: string) =>',
+            "  (await router.fetch(new Request('http://localhost/', { headers: cookie ? { Cookie: cookie } : {} }))).text()",
+            '',
+            'let page = await read(await router.fetch(new Request(login)))',
+            "let noPassword = await read(await post({ email: 'ada@example.com' }))",
+            "let wrong = await read(await post({ email: 'ada@example.com', password: 'a guess' }))",
+            'let signedIn = await read(',
+            "  await post({ ...account, email: ' Ada@example.com ' }, { 'Sec-Fetch-Site': 'same-origin', Origin: 'http://localhost' }),",
+            ')',
+            "let crossSite = await read(await post(account, { 'Sec-Fetch-Site': 'cross-site', Origin: 'https://other.example' }))",
+            "let otherOrigin = await read(await post(account, { Origin: 'https://other.example' }))",
+            "let sessionCookie = signedIn.cookie?.split(';')[0]",
+            'let nextRequest = await home(sessionCookie)',
+            'let withoutCookie = await home()',
+            "let forged = await home(sessionCookie?.replace(/=./, (start) => start.slice(0, -1) + (start.endsWith('A') ? 'B' : 'A')))",
+            "let noEmail = await read(await post({ email: 'ada' }))",
+            "let link = await read(await post({ email: 'ada@example.com' }))",
+            'let sent = link.location ? await read(await router.fetch(new Request(new URL(link.location, login)))) : null',
+            'process.stdout.write(',
+            '  JSON.stringify({',
+            '    page, noPassword, wrong, signedIn, crossSite, otherOrigin, nextRequest, withoutCookie, forged,',
+            '    noEmail, link, sent, sentLinks,',
+            '  }),',
+            '  () => process.exit(0),',
+            ')',
+            '',
+          ].join('\n'),
+        )
+        let tryLogin = async () => {
+          typecheck(app)
+          let result = await runNode(['--import', 'remix/node-tsx', 'app/actions/try-login.ts'], app)
+          assert.equal(result.status, 0, result.stderr)
+          return JSON.parse(result.stdout)
+        }
+        let form = (html: string) => html.match(/<form\b[^>]*>/)?.[0] ?? ''
+        let alert = (html: string) => html.match(/<p role="alert">([^<]*)<\/p>/)?.[1]
+
+        // Login 01 in the starter's Document: its form posts email and password to the route.
+        let password = await tryLogin()
+        assert.equal(password.page.status, 200)
+        assert.match(password.page.html, /<title>Login<\/title>/)
+        assert.match(form(password.page.html), /action="\/login"/)
+        assert.match(form(password.page.html), /method="post"/)
+        assert.match(password.page.html, /<input[^>]*name="password"[^>]*>/)
+        assert.match(password.page.html, /href="\/forgot-password"/)
+        assert.equal(alert(password.page.html), undefined)
+
+        // A post the server refuses comes back with the form and says why; only a sign-in redirects.
+        assert.equal(password.noPassword.status, 400)
+        assert.equal(alert(password.noPassword.html), 'Enter your email address and your password.')
+        assert.match(form(password.noPassword.html), /action="\/login"/)
+        assert.equal(password.wrong.status, 401)
+        assert.match(
+          alert(password.wrong.html) ?? '',
+          /^That email address and password don.{1,6}t match an account\.$/,
+        )
+        assert.equal(password.wrong.location, null)
+        assert.equal(password.wrong.cookie, null)
+        assert.equal(password.signedIn.status, 303)
+        assert.equal(password.signedIn.location, '/')
+
+        // The sign-in sets a signed, HTTP-only session cookie with the 303, and the next request reads the user from it.
+        assert.match(password.signedIn.cookie ?? '', /^__session=/)
+        assert.match(password.signedIn.cookie ?? '', /HttpOnly/i)
+        assert.match(password.signedIn.cookie ?? '', /SameSite=Lax/i)
+        assert.equal(password.nextRequest, 'Home: user-1')
+        assert.equal(password.withoutCookie, 'Home: signed out')
+        assert.equal(password.forged, 'Home: signed out')
+
+        // A sign-in another site's page posts, told by Sec-Fetch-Site or by Origin alone, gets no session.
+        for (let refused of [password.crossSite, password.otherOrigin]) {
+          assert.equal(refused.status, 403)
+          assert.equal(refused.cookie, null)
+          assert.equal(refused.location, null)
+        }
+        assert.deepEqual(password.sentLinks, [])
+
+        // Without SESSION_SECRET the app refuses to start rather than sign cookies with a guessable secret.
+        let unsigned = await runNode(['--import', 'remix/node-tsx', session.file], app)
+        assert.notEqual(unsigned.status, 0)
+        assert.match(unsigned.stderr, /Set SESSION_SECRET/)
+
+        // Login 05's controller instead: email alone, a link sent, and a note on the page it comes back to.
+        writeFileSync(join(app, emailOnly.file), `${emailOnly.code}\n`)
+        let link = await tryLogin()
+        assert.equal(link.page.status, 200)
+        assert.match(form(link.page.html), /action="\/login"/)
+        assert.doesNotMatch(link.page.html, /name="password"/)
+        assert.doesNotMatch(link.page.html, /forgot-password/)
+        assert.match(link.page.html, /href="\/terms"/)
+        assert.equal(link.noEmail.status, 400)
+        assert.equal(alert(link.noEmail.html), 'Enter your email address.')
+        assert.equal(link.link.status, 303)
+        assert.equal(link.link.location, '/login?sent')
+        assert.equal(link.sent.status, 200)
+        assert.match(link.sent.html, /<p role="status">Check your email for a sign-in link\.<\/p>/)
+        assert.equal(link.sentLinks.at(-1), 'ada@example.com')
+        assert.ok(!link.sentLinks.includes('ada'), 'a refused address gets no link')
       } finally {
         await workspace.close()
       }
