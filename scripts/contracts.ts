@@ -905,12 +905,24 @@ export const pagesWaitCheckout = '.pages-workflow'
 /** The artifact wait's action, as the Pages workflow runs it from that checkout. */
 export const pagesWaitAction = `./${pagesWaitCheckout}/.github/actions/pages-artifact-wait`
 
-/** Each step of a workflow's jobs, from its `- ` line to the next one, with where it starts. */
-function workflowSteps(workflow: string): { at: number; lines: string[] }[] {
-  return [...workflow.matchAll(/^ {6}- .*\n(?: {8}.*\n| *\n)*/gm)].map((match) => ({
-    at: match.index,
-    lines: match[0].split('\n').map((line) => line.trim()),
-  }))
+/**
+ * Each step of a workflow's jobs, from its `- ` line to the next one, with
+ * where it starts: every line trimmed, and the step's own fields apart, read
+ * from its `- ` line and the lines indented to its level, so a key nested
+ * deeper, such as a `with:` input, never counts as the step's (#883).
+ */
+function workflowSteps(workflow: string): { at: number; lines: string[]; fields: string[] }[] {
+  return [...workflow.matchAll(/^ {6}- .*\n(?: {8}.*\n| *\n)*/gm)].map((match) => {
+    let lines = match[0].split('\n')
+    return {
+      at: match.index,
+      lines: lines.map((line) => line.trim()),
+      fields: lines.flatMap((line) => {
+        let field = /^ {6}- (.+)$/.exec(line)?.[1] ?? /^ {8}(\S.*)$/.exec(line)?.[1]
+        return field === undefined ? [] : [field.trim()]
+      }),
+    }
+  })
 }
 
 /**
@@ -925,7 +937,7 @@ function workflowSteps(workflow: string): { at: number; lines: string[] }[] {
 function checkPagesWait(workflow: string, uploadCheck: number, deploy: number): string[] {
   let problems: string[] = []
   let steps = workflowSteps(workflow)
-  let find = (lines: string[], holds: (step: { lines: string[] }) => boolean = () => true) =>
+  let find = (lines: string[], holds: (step: { fields: string[] }) => boolean = () => true) =>
     steps.find((step) => holds(step) && lines.every((line) => step.lines.includes(line)))?.at ?? -1
 
   let checkout = find(
@@ -935,7 +947,7 @@ function checkPagesWait(workflow: string, uploadCheck: number, deploy: number): 
       `sparse-checkout: ${pagesWaitAction.slice(`./${pagesWaitCheckout}/`.length)}`,
       'persist-credentials: false',
     ],
-    (step) => step.lines.some((line) => usesPinned(line, 'actions/checkout')),
+    (step) => step.fields.some((field) => usesPinned(field, 'actions/checkout')),
   )
   let install = find([
     `working-directory: ${pagesWaitAction.slice(2)}`,
