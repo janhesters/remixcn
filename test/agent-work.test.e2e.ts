@@ -102,6 +102,35 @@ describe('Task, Queue and Subagent examples', () => {
     )
   })
 
+  it("follow a step's link to the file it read on the same page, keeping the task open", async (t) => {
+    let { page, server } = await open(t)
+    let tasks = example(page, 'Task states')
+    let found = tasks.getByRole('button', { name: 'Found the project files', exact: true })
+    await found.click()
+    assert.equal(await found.getAttribute('aria-expanded'), 'true')
+    // A reload would drop this mark and close the task again.
+    await page.evaluate(() => Object.assign(window, { stayed: true }))
+
+    for (let [name, id, file] of [
+      ['Read app/layout.tsx', 'app-layout', 'app/layout.tsx'],
+      ['Read app/page.tsx', 'app-page', 'app/page.tsx'],
+    ]) {
+      let link = tasks.getByRole('link', { name, exact: true })
+      await link.focus()
+      await page.keyboard.press('Enter')
+      await page.waitForURL(`${server.baseUrl}/#${id}`, { timeout: 5_000 })
+      let target = page.locator(':target')
+      assert.equal(await target.getAttribute('id'), id)
+      assert.equal(await page.locator(`[data-example="${file}"]`).locator(`#${id}`).count(), 1)
+      let { top, bottom } = await target.evaluate((node) => node.getBoundingClientRect().toJSON())
+      // Within a pixel, since the page scrolls by fractions.
+      let height = await page.evaluate(() => innerHeight)
+      assert.ok(top > -1 && bottom < height + 1, `${file} scrolled into view: ${top} to ${bottom} of ${height}`)
+    }
+    assert.equal(await page.evaluate(() => (window as unknown as { stayed?: boolean }).stayed), true)
+    assert.equal(await found.getAttribute('aria-expanded'), 'true')
+  })
+
   it('open and close tasks, todos and runs with Enter, Space and Tab, keeping steps out of the tab order', async (t) => {
     let { page } = await open(t)
     let tasks = example(page, 'Task states')
