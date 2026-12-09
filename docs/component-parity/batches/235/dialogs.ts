@@ -1,7 +1,7 @@
 // Batch #235's Alert Dialog steps: on both sites, the same keys and clicks
 // open and close each matched alert dialog, in light and dark at 1280×800 and
 // 390×844. Each step records the open dialog's computed styles, roles and
-// names, the hover state of its trigger and footer buttons, its opening and
+// names, the hover state of its trigger, footer buttons and description links, its opening and
 // closing frames, where focus lands, the Tab order inside, whether a press
 // outside closes it, and where focus goes once Escape, Cancel or the action
 // closes it.
@@ -107,7 +107,27 @@ async function waitOpen(page: Page, open: boolean) {
 const overlay = '[data-slot="alert-dialog-overlay"], [data-slot="alert-dialog-backdrop"]'
 const hoverProperties = ['color', 'background-color', 'border-top', 'box-shadow', 'text-decoration-line', 'cursor']
 
-/** A control's styles at rest and while the mouse is over it, with the ones the hover changed. */
+/**
+ * Waits until no transition or animation runs on the element or inside it,
+ * such as a button's background going back once the mouse left it, so the
+ * next step's trace starts from a still page.
+ */
+async function settle(element: Locator) {
+  await element.evaluate(
+    (element) =>
+      new Promise<void>((done, fail) => {
+        let started = performance.now()
+        let check = () => {
+          if (!element.getAnimations({ subtree: true }).some((animation) => animation.playState === 'running')) done()
+          else if (performance.now() - started > 5000) fail(new Error('Its animations still run after 5s'))
+          else requestAnimationFrame(check)
+        }
+        check()
+      }),
+  )
+}
+
+/** A control's styles at rest and while the mouse is over it, with the ones the hover changed, once they settled. */
 async function hover(page: Page, control: Locator) {
   let read = () =>
     control.evaluate((element, properties) => {
@@ -136,6 +156,7 @@ async function hover(page: Page, control: Locator) {
   await page.waitForTimeout(300)
   let hovered = await read()
   await page.mouse.move(1, 1)
+  await settle(control)
   return {
     control: (await control.innerText()).trim(),
     rest,
@@ -392,9 +413,9 @@ async function run() {
     remixcnBuild: when === 'after' ? values.ref : 'the deployed site',
     reducedMotion: 'no-preference',
     transitions:
-      'From the click that opens a dialog and the Escape that closes it, 700ms of frames: the opacity, transform and scale of the dialog, its overlay and its ::backdrop whenever one changes, and each animation or transition running on them, with its duration, delay and easing.',
+      "From the click that opens a dialog and the Escape that closes it, 700ms of frames: the opacity, transform and scale of the dialog, its overlay and its ::backdrop whenever one changes, and each animation or transition running on them, with its duration, delay and easing. The Escape trace starts once no transition runs in the dialog, so the footer buttons' hover-out stays out of it; runningBeforeEscape counts what still ran, 0 when it settled.",
     hovers:
-      'The trigger before it opens, and the cancel and action buttons of the open dialog, each read at rest with the mouse in the window corner, then 300ms after the mouse moved over it: color, background, top border, box shadow, underline and cursor.',
+      "The trigger before it opens, and the cancel and action buttons and each link in the description of the open dialog, such as Destructive's Settings link, each read at rest with the mouse in the window corner, then 300ms after the mouse moved over it: color, background, top border, box shadow, underline and cursor. After each hover, the mouse goes back to the corner and the capture waits until no transition runs on the control.",
     steps:
       'Each trigger is focused and opened with Enter, once per closing: Escape after three Tabs, a click on Cancel, a click on the action, and a click at the window corner, outside the dialog.',
   }
@@ -444,6 +465,17 @@ async function run() {
               let controlHovers = []
               for (let slot of ['alert-dialog-cancel', 'alert-dialog-action'])
                 controlHovers.push(await hover(page, shown.locator(`[data-slot="${slot}"]`).first()))
+              let links = shown.locator('[data-slot="alert-dialog-description"] a')
+              let linkHovers = []
+              for (let link = 0; link < (await links.count()); link++)
+                linkHovers.push(await hover(page, links.nth(link)))
+              // The footer's hover-out has settled in hover(); this holds for the whole dialog.
+              await settle(shown)
+              let runningBeforeEscape = await shown.evaluate(
+                (element) =>
+                  element.getAnimations({ subtree: true }).filter((animation) => animation.playState === 'running')
+                    .length,
+              )
               await startTrace(page)
               await page.keyboard.press('Escape')
               let closing = await finishTrace(page)
@@ -453,8 +485,8 @@ async function run() {
               opened.push({
                 trigger: triggerLabel,
                 ...measured,
-                hovers: { trigger: triggerHover, controls: controlHovers },
-                transitions: { opening, closing },
+                hovers: { trigger: triggerHover, controls: controlHovers, links: linkHovers },
+                transitions: { opening, closing: { runningBeforeEscape, ...(closing as object) } },
                 steps,
               })
               if (!(await locate(page, where))) break
