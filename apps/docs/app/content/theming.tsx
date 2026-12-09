@@ -147,16 +147,18 @@ const banner = css({
           <li>
             Each component reads the radius its shadcn class names. Buttons, inputs, selects, toggles, popovers and
             menus read <Code>--radius-lg</Code>; small buttons and selects cap <Code>--radius-md</Code> at 10 or 12px.
-            Menu, select and combobox rows, Menubar triggers and Navigation Menu links read <Code>--radius-md</Code>,
-            Empty and dialogs <Code>--radius-xl</Code>, and toasts <Code>--radius-2xl</Code>.
+            Input Group's <Code>xs</Code> and <Code>icon-xs</Code> buttons take <Code>--radius</Code> less 3px, 7px at
+            the default radius. Menu, select and combobox rows, Menubar triggers and Navigation Menu links read{' '}
+            <Code>--radius-md</Code>, Empty and dialogs <Code>--radius-xl</Code>, and toasts <Code>--radius-2xl</Code>.
           </li>
           <li>
             Overrides you set before RemixCN took shadcn's default look keep working. A part that read another token
             then follows it once you set it: Button, Input, Select, Toggle, Popover and the other parts that moved to{' '}
             <Code>--radius-lg</Code> follow <Code>--radius-md</Code>; select and combobox rows, Menubar triggers and
-            Navigation Menu links follow <Code>--radius-sm</Code>; Empty follows <Code>--radius-lg</Code>, and toasts{' '}
-            <Code>--radius-xl</Code>. Set the radii, never the <Code>--theme-radius-*</Code> values the theme keeps to
-            tell your override from its own.
+            Navigation Menu links and Input Group's <Code>xs</Code> and <Code>icon-xs</Code> buttons follow{' '}
+            <Code>--radius-sm</Code>; Empty follows <Code>--radius-lg</Code>, and toasts <Code>--radius-xl</Code>. Set
+            the radii, never the <Code>--theme-radius-*</Code> values the theme keeps to tell your override from its
+            own.
           </li>
           <li>
             A value equal to the theme's own counts as the stock value, so the part keeps its new corner. With the
