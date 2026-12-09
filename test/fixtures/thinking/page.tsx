@@ -105,7 +105,6 @@ const exampleStyles = css({
     overflowWrap: 'anywhere',
   },
 })
-const wideStyles = css({ gridColumn: '1 / -1' })
 const mutedStyles = css({
   margin: 0,
   color: 'var(--muted-foreground)',
@@ -147,12 +146,12 @@ function Section(handle: Handle<{ id: string; title: string; description: string
   }
 }
 
-function Example(handle: Handle<{ title: string; description?: string; wide?: boolean; children?: RemixNode }>) {
+function Example(handle: Handle<{ title: string; description?: string; children?: RemixNode }>) {
   return () => {
-    let { title, description, wide, children } = handle.props
+    let { title, description, children } = handle.props
 
     return (
-      <figure mix={[exampleStyles, wide ? wideStyles : null]} data-example={title}>
+      <figure mix={exampleStyles} data-example={title}>
         <h3>{title}</h3>
         {description ? <p mix={mutedStyles}>{description}</p> : null}
         {children}
