@@ -16,6 +16,7 @@ import { after, before, describe, it } from 'remix/test'
 
 import { installedFiles } from '../apps/docs/app/reference.ts'
 import { isIconVariant } from '../packages/cli/src/registry.ts'
+import { allowsJsx, findScriptImports } from '../packages/cli/src/source.ts'
 import { tsc } from '../scripts/typescript.ts'
 import { inPool, installInto, packCli, runNode } from './packed-cli.ts'
 import { serveRegistry } from './static-server.ts'
@@ -45,10 +46,16 @@ function listInstalled(app: string): string[] {
 /** The installed path of each registry file, such as `app/ui/public/lib/theme.css` for `registry/lib/theme.css`. */
 const installPaths = new Map(installedFiles(together).map((file) => [file.installsTo, file]))
 
-/** Type-checks `app` with its own tsconfig.json, the consumer fixture's settings, and returns tsc's errors. */
+/**
+ * Type-checks `app` with its own tsconfig.json, the consumer fixture's
+ * settings, and returns nothing when tsc exits with status 0, or else its exit
+ * status and output, so a crash or a silent failure still fails.
+ */
 async function typeErrors(app: string): Promise<string> {
   let result = await runNode([tsc, '--noEmit', '--pretty', 'false', '-p', app], app)
-  return result.status === 0 ? '' : result.stdout + result.stderr
+  if (result.status === 0) return ''
+  let exit = result.status === null ? 'tsc exited without a status' : `tsc exited with status ${result.status}`
+  return `${exit}\n${result.stdout}${result.stderr}`
 }
 
 describe('the full catalog in clean consumer apps', () => {
@@ -113,12 +120,12 @@ describe('the full catalog in clean consumer apps', () => {
     }
   })
 
-  it('imports only remix/component and other installed files from installed source', () => {
+  it('imports only remix/component and other installed files from installed source, statically, alone or dynamically', () => {
     for (let file of listInstalled(combined).filter((path) => /\.tsx?$/.test(path))) {
       let source = readFileSync(join(combined, file), 'utf8')
-      for (let [, specifier] of source.matchAll(/^(?:import|export)\b[^'"]*?\bfrom\s+'([^']+)'/gm)) {
-        if (specifier!.startsWith('.')) {
-          let target = relative(combined, join(combined, file, '..', specifier!)).replaceAll('\\', '/')
+      for (let specifier of findScriptImports(source, { jsx: allowsJsx(file) })) {
+        if (specifier.startsWith('.')) {
+          let target = relative(combined, join(combined, file, '..', specifier)).replaceAll('\\', '/')
           assert.ok(installPaths.has(target), `${file} imports ${specifier}, which nothing installs`)
         } else {
           assert.equal(specifier, 'remix/component', `${file} imports ${specifier}`)
