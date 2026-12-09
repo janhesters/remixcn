@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 
+import { format } from 'prettier'
 import * as assert from 'remix/assert'
 import { jsx } from 'remix/component/jsx-runtime'
 import { renderToString } from 'remix/component/server'
@@ -440,6 +441,22 @@ describe('the component pages', () => {
     let form = await usageText('form')
     assert.ok(form.includes('../ui/public/components/form.tsx'))
     assert.ok(!form.includes(aliasNote), form)
+  })
+
+  it("show Alert Dialog's controlled close as TSX that parses, on its page and in its guide", async () => {
+    let page = componentPages.find((entry) => entry.reference!.name === 'alert-dialog')!.reference!.usage
+    let guide = readFileSync(new URL('docs/components/alert-dialog.md', root), 'utf8').match(
+      /```tsx\n([\s\S]*?)```/,
+    )![1]
+    for (let [where, usage] of [
+      ['page', page],
+      ['guide', guide],
+    ]) {
+      assert.ok(usage.includes('open={open}'), `the ${where} shows the controlled dialog`)
+      await format(usage, { filepath: 'usage.tsx' }).catch((error: Error) => {
+        throw new Error(`the ${where}'s usage doesn't parse: ${error.message.split('\n')[0]}`)
+      })
+    }
   })
 
   it('install every file their usage imports, and name each extra item in the command', () => {

@@ -384,6 +384,8 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
     message = text
     void handle.update()
   }
+  let alertOpen = false
+  let setAlertOpen = (next: boolean) => void ((alertOpen = next), handle.update())
 
   return () => (
     <Card mix={styles.full}>
@@ -443,7 +445,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
           </div>
         </div>
         <div mix={styles.rowWide}>
-          <AlertDialog>
+          <AlertDialog open={alertOpen} onOpenChange={setAlertOpen}>
             <AlertDialogTrigger mix={buttonVariants({ variant: 'outline' })}>
               <span mix={styles.wideLabel}>Alert Dialog</span>
               <span mix={styles.narrowLabel}>Dialog</span>
@@ -457,7 +459,12 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Don't allow</AlertDialogCancel>
-                <AlertDialogAction mix={on('click', say('The accessory may connect. This preview connects nothing.'))}>
+                <AlertDialogAction
+                  mix={[
+                    on('click', say('The accessory may connect. This preview connects nothing.')),
+                    on('click', () => setAlertOpen(false)),
+                  ]}
+                >
                   Allow
                 </AlertDialogAction>
               </AlertDialogFooter>

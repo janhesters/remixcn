@@ -23,8 +23,9 @@ import type { DialogPopupProps, DialogProps, DialogTriggerProps } from '#remixcn
 
 // An Alert Dialog is a modal Dialog with the alertdialog role that waits for
 // an answer: no press outside closes it, Escape cancels, and it has no corner
-// close button. AlertDialogCancel closes it, natively too, and
-// AlertDialogAction confirms, then closes it.
+// close button. AlertDialogCancel closes it, natively too. AlertDialogAction
+// is a plain Button, as in Base UI: your handler confirms, and your owner
+// closes the dialog when the confirmation is done.
 
 export interface AlertDialogProps extends Omit<DialogProps, 'modal' | 'role'> {
   /** Keeps the alert dialog open on presses outside it (defaults to `true`). */
@@ -211,20 +212,20 @@ export function AlertDialogDescription(handle: Handle<Omit<Props<'p'>, 'id'>>) {
 }
 
 /**
- * A Button that confirms: your click handlers run first, then the alert
- * dialog closes with the reason `action-press`. Call `preventDefault()` in
- * your handler to keep it open while the confirmation runs, and close it
- * from your owner. As a submit button, it posts its form when pressed.
- * Nothing else presses it: neither a key held down before the action had
- * focus, such as the Enter that opened the dialog, nor Enter in a field of
- * its form, also before any script runs.
+ * A Button that confirms, as Base UI's plain Button does: it runs your click
+ * handlers and leaves the alert dialog open, so you decide when it closes.
+ * Control the dialog with `open` and `onOpenChange`, and set `open` to
+ * `false` once the confirmation is done. As a submit button, it posts its
+ * form when pressed. Nothing else presses it: neither a key held down before
+ * the action had focus, such as the Enter that opened the dialog, nor Enter
+ * in a field of its form, also before any script runs.
  */
 export function AlertDialogAction(handle: Handle<ButtonProps>) {
   // Whether the key that is down was pressed on this button.
   let pressedHere = false
 
   return () => {
-    let dialog = getDialogContext(handle, 'AlertDialogAction')
+    getDialogContext(handle, 'AlertDialogAction')
     let { mix, ...props } = handle.props
     let action = (
       <Button
@@ -239,10 +240,6 @@ export function AlertDialogAction(handle: Handle<ButtonProps>) {
           on('keyup', () => void (pressedHere = false)),
           on('blur', () => void (pressedHere = false)),
           mix,
-          on('click', (event) => {
-            if (event.defaultPrevented) return
-            dialog.setOpen(false, { reason: 'action-press', event })
-          }),
         ]}
       />
     )
