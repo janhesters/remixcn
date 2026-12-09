@@ -1939,18 +1939,21 @@ describe('the packed remixcn executable', () => {
         stdio: ['ignore', 'pipe', 'pipe'],
       })
       try {
-        await new Promise<void>((resolve, reject) => {
-          let output = ''
-          let timer = setTimeout(() => reject(new Error(`serve.mjs never started: ${output}`)), 10_000)
-          server.stdout.setEncoding('utf8').on('data', (chunk: string) => {
-            output += chunk
-            if (output.includes(`Serving ${servedUrl(origin)}`)) {
-              clearTimeout(timer)
-              resolve()
-            }
+        let output = ''
+        let timer: NodeJS.Timeout | undefined
+        try {
+          await new Promise<void>((resolve, reject) => {
+            timer = setTimeout(() => reject(new Error(`serve.mjs never started: ${output}`)), 10_000)
+            server.stderr.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
+            server.stdout.setEncoding('utf8').on('data', (chunk: string) => {
+              output += chunk
+              if (output.includes(`Serving ${servedUrl(origin)}`)) resolve()
+            })
+            server.on('exit', (code) => reject(new Error(`serve.mjs exited with ${code}: ${output}`)))
           })
-          server.on('exit', (code) => reject(new Error(`serve.mjs exited with ${code}: ${output}`)))
-        })
+        } finally {
+          clearTimeout(timer)
+        }
         assert.equal((await fetch(`${servedUrl(origin)}button.json`)).headers.get('content-type'), 'application/json')
         assert.equal((await fetch(`${origin}/dist/r/button.json`)).status, 404)
 
@@ -2031,7 +2034,14 @@ describe('the packed remixcn executable', () => {
           new RegExp(`The item at ${servedUrl(origin)}buton\\.json was not found`),
         )
       } finally {
-        server.kill()
+        if (server.exitCode === null && server.signalCode === null) {
+          let exited = new Promise((resolve) => server.once('exit', resolve))
+          server.kill()
+          let limit: NodeJS.Timeout | undefined
+          await Promise.race([exited, new Promise((resolve) => (limit = setTimeout(resolve, 5_000)))])
+          clearTimeout(limit)
+          if (server.exitCode === null && server.signalCode === null) server.kill('SIGKILL')
+        }
       }
     },
   )

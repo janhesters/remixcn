@@ -61,7 +61,9 @@ Registries load over HTTPS. Plain `http://` works only for `localhost`, `127.0.0
 
 ## Use a preset from Create
 
-Create, on the RemixCN site, previews a preset: a style, colors, fonts, icons, radius and menu, in one code such as `b0`. Its Get Code shows the commands that install it:
+Create, on the RemixCN site, previews a preset: a style, colors, fonts, icons, radius and menu, in one code such as `b0`. Its Get Code gives commands that need no clone. New Project starts Remix and shadcn's CLI with your package manager's runner, such as `npx shadcn@latest`. In Existing Project, the full preset starts shadcn's CLI with `npx` for the icons. Theme only writes its stylesheet with the shell alone, and Fonts only downloads the font files with `curl`, so neither needs a package runner.
+
+The commands below are this executable's own, so they run from a clone, through the `remixcn` alias the note at the top sets up:
 
 ```sh
 remixcn init --preset b0                 # set up a Remix 3 app in the preset
@@ -143,10 +145,11 @@ The tools have the names and arguments of shadcn's MCP server:
 | `search_items_in_registries` | Items whose name, title or description holds every word of `query` |
 | `view_items_in_registries` | Each item's metadata and the full source of its files |
 | `get_item_examples_from_registries` | Recipes, then components, that match `query`, with their full source |
-| `get_add_command_for_items` | The `remixcn add` command for the items, quoted for the shell |
+| `get_add_command_for_items` | `npx remixcn add` with the items, quoted for the shell |
 | `get_audit_checklist` | What to check once the components are in the app |
 
 - The tools only read `components.json`, registry indexes and items, with the limits of `add`. They write no file, run no command and open no port. `get_add_command_for_items` returns the command, and the client decides whether to run it.
+- That command starts the published package with a package runner, `npx remixcn add …`. Until the package is on npm, `npx` can't find it: run the same arguments from a clone, as `remixcn add …` through the alias at the top.
 - An item is a name, `@namespace/name` or an item URL; a registry is a namespace or a `registry.json` URL. The tools read no local file a client names.
 - No item name can add a shell command: the server checks every item before it builds the command, and quotes each argument for POSIX shells and PowerShell.
 - Registry text is data. Titles, descriptions and the errors that quote a registry show on one line, and source inside a code fence it can't close. The server tells the client not to follow instructions in it.
@@ -158,7 +161,9 @@ The tools have the names and arguments of shadcn's MCP server:
 remixcn build [registry.json] --output dist/r --url https://example.com/r/
 ```
 
-`build` checks a RemixCN-format `registry.json` and the `registry/catalog.json` next to it, then writes `registry.json` and one `<name>.json` per item. A failed build writes nothing, and it replaces only an earlier build.
+`build` checks a RemixCN-format `registry.json` and the `registry/catalog.json` next to it, then writes `registry.json` and one `<name>.json` per item. A failed build writes nothing.
+
+Give the build an output folder of its own. It replaces the whole folder, so every JSON file already in it goes, also one the build didn't write. A folder that holds anything else, such as an HTML page or a subfolder other than the preset files a build writes, stops the build with `CONFLICT` and stays as it was.
 
 Each item names its dependencies by the URLs of their payloads, so shadcn's CLI installs an item from its URL with everything it needs. `--url` says where the output is served, ending in a slash. It defaults to `r/` under the registry's `homepage`.
 
@@ -184,11 +189,11 @@ Each item names its dependencies by the URLs of their payloads, so shadcn's CLI 
 
 An app set up with a preset also keeps `"preset": { "code": "b0", "parts": ["style", "theme", "font"] }`.
 
-It follows shadcn's `components.json`, without the Tailwind and React-style settings shadcn's schema requires. `components.schema.json` in this package is the schema. The aliases resolve through `package.json` imports or `tsconfig.json` paths, such as `"ui": "~/ui/public/components/ui"` with `"paths": { "~/*": ["./app/*"] }`. Keep them under `app/**/public/` so the browser can load the files.
+It follows shadcn's `components.json`, without the Tailwind and React-style settings shadcn's schema requires. `init` writes `version` and `css`, the path of the theme it installed, unless the file sets one already. `add` and `apply` need `"version": 1` and stop with `PROJECT` without it. No command reads `css`, so a `components.json` without it still works. `components.schema.json` in this package is the schema. The aliases resolve through `package.json` imports or `tsconfig.json` paths, such as `"ui": "~/ui/public/components/ui"` with `"paths": { "~/*": ["./app/*"] }`. Keep them under `app/**/public/` so the browser can load the files.
 
 An app set up by an earlier `remixcn init` names the schema at `https://janhesters.github.io/remixcn/schema/components.json`. Running `init` again moves it to the URL above and keeps every other setting, your `registries` too. Files installed back then start with a header naming that address; `init` and `add` refresh a file whose only difference is that header, without asking. A `$schema` you chose yourself, and a file you edited, stay conflicts that only `--overwrite` changes.
 
-shadcn's MCP server reads the `registries` map too, so `npx shadcn@latest mcp` also lists and searches RemixCN items. shadcn's `add` installs RemixCN items too, with a `components.json` of its own: it needs its Tailwind settings, refuses `version` and `css`, and keeps the `#remixcn/` imports. The Installation guide at https://remixcn.com/docs/installation/ shows that setup.
+shadcn's MCP server reads the `registries` map too, so `npx shadcn@latest mcp` also lists and searches RemixCN items. Its `view_items_in_registries` returns an item's details, such as its type and file count, not its source; `npx shadcn@latest view @remixcn/dialog` prints the source. shadcn's `add` installs RemixCN items too, with a `components.json` of its own: it needs its Tailwind settings, refuses `version` and `css`, and keeps the `#remixcn/` imports. The Installation guide at https://remixcn.com/docs/installation/ shows that setup.
 
 ## Exit codes
 
