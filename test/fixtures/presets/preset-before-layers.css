@@ -1,0 +1,54 @@
+/*
+ * RemixCN preset b4DKXr42IF.
+ * remixcn writes this file from the preset: link it right after theme.css.
+ */
+@import './remixcn/presets/fonts.css';
+
+:root {
+  --background: light-dark(oklch(1 0 0), oklch(0.145 0 0));
+  --foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+  --card: light-dark(oklch(1 0 0), oklch(0.205 0 0));
+  --card-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+  --popover: light-dark(oklch(1 0 0), oklch(0.205 0 0));
+  --popover-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+  --primary: light-dark(oklch(0.488 0.243 264.376), oklch(0.492 0.199 265.638));
+  --primary-foreground: light-dark(oklch(0.97 0.014 254.604), oklch(0.97 0.014 254.604));
+  --secondary: light-dark(oklch(0.967 0.001 286.375), oklch(0.274 0.006 286.033));
+  --secondary-foreground: light-dark(oklch(0.21 0.006 285.885), oklch(0.985 0 0));
+  --muted: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
+  --muted-foreground: light-dark(oklch(0.545 0 0), oklch(0.708 0 0));
+  --accent: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
+  --accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
+  --destructive: light-dark(oklch(0.563 0.245 27.325), oklch(0.704 0.191 22.216));
+  --border: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%));
+  --input: light-dark(oklch(0.643 0 0), oklch(1 0 0 / 35%));
+  --ring: light-dark(oklch(0.643 0 0), oklch(0.556 0 0));
+  --chart-1: light-dark(oklch(0.809 0.105 251.813), oklch(0.809 0.105 251.813));
+  --chart-2: light-dark(oklch(0.623 0.214 259.815), oklch(0.623 0.214 259.815));
+  --chart-3: light-dark(oklch(0.546 0.245 262.881), oklch(0.546 0.245 262.881));
+  --chart-4: light-dark(oklch(0.488 0.243 264.376), oklch(0.488 0.243 264.376));
+  --chart-5: light-dark(oklch(0.424 0.199 265.638), oklch(0.424 0.199 265.638));
+  --sidebar: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
+  --sidebar-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+  --sidebar-primary: light-dark(oklch(0.546 0.245 262.881), oklch(0.623 0.214 259.815));
+  --sidebar-primary-foreground: light-dark(oklch(0.97 0.014 254.604), oklch(0.227 0.014 254.604));
+  --sidebar-accent: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
+  --sidebar-accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
+  --sidebar-border: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%));
+  --sidebar-ring: light-dark(oklch(0.653 0 0), oklch(0.556 0 0));
+  --radius: 0.625rem;
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading: 'Lora Variable', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+@layer base {
+  :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-heading);
+  }
+}
+:is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="context-menu-content"], [data-slot="context-menu-sub-content"], [data-slot="menubar-content"], [data-slot="menubar-sub-content"], [data-slot="select-content"], [data-slot="combobox-content"], [data-slot="navigation-menu-content"]) {
+  color-scheme: dark;
+}
+:is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="context-menu-content"], [data-slot="context-menu-sub-content"], [data-slot="menubar-content"], [data-slot="menubar-sub-content"], [data-slot="select-content"], [data-slot="combobox-content"], [data-slot="navigation-menu-content"]) {
+  background-color: color-mix(in oklab, var(--popover) 72%, transparent);
+  backdrop-filter: blur(24px) saturate(1.5);
+}

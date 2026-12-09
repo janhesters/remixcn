@@ -396,6 +396,44 @@ describe('remixcn apply', () => {
     assert.deepEqual(snapshot(app), before)
   })
 
+  it('replaces the preset.css an earlier remixcn wrote, before its tokens moved into the base layer, and asks about an edited one', async () => {
+    let menus = preset({ ...vega, menuColor: 'inverted-translucent' })
+    let menusCode = encodePreset(menus)
+    let earlier = readFileSync(join(root, 'test/fixtures/presets/preset-before-layers.css'), 'utf8')
+    let upgraded = async () => {
+      let app = createApp({ registries: { '@remixcn': plain } })
+      await ok(['init', '--preset', menusCode, '--cwd', app])
+      await ok(['add', 'checkbox', '--cwd', app])
+      writeFileSync(join(app, lib, 'preset.css'), earlier)
+      return app
+    }
+
+    let again = await upgraded()
+    await ok(['init', '--preset', menusCode, '--cwd', again, '--yes'])
+    assert.equal(read(again, `${lib}/preset.css`), presetStyleSheetFile(mergePreset(undefined, menus)))
+
+    let theme = await upgraded()
+    await ok(['apply', '--preset', novaCode, '--only', 'theme', '--cwd', theme, '--yes'])
+    assert.ok(read(theme, `${lib}/preset.css`).includes('@layer base {\n  :root {'))
+
+    let fonts = await upgraded()
+    await ok(['apply', '--preset', novaCode, '--only', 'font', '--cwd', fonts, '--yes'])
+    assertFonts(fonts, { ...menus, font: nova.font, fontHeading: nova.fontHeading }, ['inter'])
+
+    let edited = await upgraded()
+    writeFileSync(join(edited, lib, 'preset.css'), `${earlier}/* mine */\n`)
+    let before = snapshot(edited)
+    for (let argv of [
+      ['init', '--preset', menusCode],
+      ['apply', '--preset', novaCode, '--only', 'theme'],
+    ]) {
+      let refused = await remixcn([...argv, '--cwd', edited, '--yes'])
+      assert.equal(refused.code, 7, argv.join(' '))
+      assert.ok(refused.stderr.includes(`${lib}/preset.css`))
+    }
+    assert.deepEqual(snapshot(edited), before)
+  })
+
   it('takes only the theme in an app without a preset, without fonts', async () => {
     let app = createApp({ registries: { '@remixcn': plain } })
     await ok(['init', '--cwd', app])

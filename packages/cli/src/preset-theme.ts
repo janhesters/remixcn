@@ -249,34 +249,58 @@ const menuSelector = `:is(${menuSurfaces.map((slot) => `[data-slot="${slot}"]`).
 /**
  * The stylesheet of a resolved preset, which the Create preview applies and
  * remixcn installs as preset.css. Every color is `light-dark(light, dark)`,
- * as the theme writes them, so the scheme picks it. The body font sets
- * `--font-sans`, which the theme's text reads, as upstream's preview does,
- * and `--font-heading` sets the headings in the base layer, under any
- * component's own font. Each names the font's local face, then the system
+ * as the theme writes them, so the scheme picks it. The tokens sit in the
+ * base layer after the theme's, so they replace its values, while an app's
+ * own tokens in `@layer app`, as the Theming guide shows them, still win.
+ * The body font sets `--font-sans`, which the theme's text reads, as
+ * upstream's preview does, and `--font-heading` sets the headings in the
+ * base layer, under any component's own font. Each names the font's local face, then the system
  * stack of its type, which shows while the face loads or where it lacks a
  * glyph. An inverted menu takes the dark scheme, and a
  * translucent one lets the page show through, blurred. `parts` limits it to
  * the theme or the fonts; the style part has no CSS of its own.
  */
 export function presetStyleSheet(resolved: ResolvedPreset, parts: readonly PresetPart[] = presetParts): string {
+  return styleSheet(resolved, parts, true)
+}
+
+/**
+ * The stylesheets earlier remixcn versions wrote for the same preset, newest
+ * first: before the tokens moved into the base layer, they sat in a plain
+ * `:root` rule. An install replaces one of them as its own output.
+ */
+export function earlierPresetStyleSheets(
+  resolved: ResolvedPreset,
+  parts: readonly PresetPart[] = presetParts,
+): string[] {
+  return [styleSheet(resolved, parts, false)]
+}
+
+function styleSheet(resolved: ResolvedPreset, parts: readonly PresetPart[], layered: boolean): string {
   let theme = parts.includes('theme')
   let font = parts.includes('font')
   let { light, dark, shared } = resolved.tokens
   let colors = Object.keys(light).map(
-    (token) => `  --${token}: light-dark(${light[token]}, ${dark[token] ?? light[token]});`,
+    (token) => `--${token}: light-dark(${light[token]}, ${dark[token] ?? light[token]});`,
   )
   let lines = [
     ...(theme ? colors : []),
-    ...(theme && shared.radius ? [`  --radius: ${shared.radius};`] : []),
+    ...(theme && shared.radius ? [`--radius: ${shared.radius};`] : []),
     ...(font
       ? [
-          `  --font-sans: ${presetFontStack(resolved.fonts.body.value)};`,
-          `  --font-heading: ${presetFontStack(resolved.fonts.heading.value)};`,
+          `--font-sans: ${presetFontStack(resolved.fonts.body.value)};`,
+          `--font-heading: ${presetFontStack(resolved.fonts.heading.value)};`,
         ]
       : []),
   ]
-  let rules = lines.length > 0 ? [`:root {\n${lines.join('\n')}\n}`] : []
-  if (font) rules.push(`@layer base {\n  :is(h1, h2, h3, h4, h5, h6) {\n    font-family: var(--font-heading);\n  }\n}`)
+  let indent = (text: string) => text.replace(/^(?=.)/gm, '  ')
+  let tokens = lines.length > 0 ? [`:root {\n${indent(lines.join('\n'))}\n}`] : []
+  let headings = font ? [':is(h1, h2, h3, h4, h5, h6) {\n  font-family: var(--font-heading);\n}'] : []
+  let rules = layered
+    ? [...tokens, ...headings].length > 0
+      ? [`@layer base {\n${indent([...tokens, ...headings].join('\n\n'))}\n}`]
+      : []
+    : [...tokens, ...headings.map((rule) => `@layer base {\n${indent(rule)}\n}`)]
   if (theme && resolved.menu.color === 'inverted') rules.push(`${menuSelector} {\n  color-scheme: dark;\n}`)
   if (theme && resolved.menu.surface === 'translucent') {
     rules.push(

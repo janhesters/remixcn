@@ -21,6 +21,7 @@ import {
   presetReplacements,
   presetStyleSheetFile,
   readPresetInput,
+  writtenPresetStyleSheetFiles,
   storedPreset,
 } from './preset-install.ts'
 import type { StoredPreset } from './preset-install.ts'
@@ -73,7 +74,10 @@ export async function apply(options: ApplyOptions, context: Context): Promise<Ap
   let stylesheet = join(directories.lib, presetFile)
   let current = readText(stylesheet)
   let content = presetStyleSheetFile(next)
-  let written = current === undefined || current === content || (kept && current === presetStyleSheetFile(kept))
+  let written =
+    current === undefined ||
+    current === content ||
+    (kept !== undefined && writtenPresetStyleSheetFiles(kept).includes(current))
   // fonts.css is remixcn's to replace the same way: an edited one still asks first.
   let fonts = join(directories.lib, fontStyleSheetPath)
   let fontsWritten = takesFonts && kept?.parts.includes('font') && readText(fonts) === fontStyleSheet(kept.config)

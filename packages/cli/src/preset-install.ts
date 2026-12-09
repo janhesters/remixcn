@@ -22,7 +22,7 @@ import {
 } from './preset-files.ts'
 import { presetIconFiles } from './preset-icon-files.ts'
 import { presetIconLibraries } from './preset-icons.ts'
-import { partFields, presetParts, presetStyleSheet, resolvePreset } from './preset-theme.ts'
+import { earlierPresetStyleSheets, partFields, presetParts, presetStyleSheet, resolvePreset } from './preset-theme.ts'
 import type { PresetPart } from './preset-theme.ts'
 import { defaultNamespace } from './project.ts'
 import type { ComponentsConfig } from './project.ts'
@@ -151,6 +151,15 @@ export function mergePreset(
  * that loads their files from the app.
  */
 export function presetStyleSheetFile(preset: StoredPreset): string {
+  return writtenPresetStyleSheetFiles(preset)[0]!
+}
+
+/**
+ * Every preset.css remixcn has written for a preset, this version's first,
+ * then the earlier versions'. An install replaces any of them as its own
+ * output; other content is the app's edit.
+ */
+export function writtenPresetStyleSheetFiles(preset: StoredPreset): string[] {
   let only =
     preset.parts.length === presetParts.length
       ? ''
@@ -162,7 +171,10 @@ export function presetStyleSheetFile(preset: StoredPreset): string {
     ' */',
   ].join('\n')
   let fonts = preset.parts.includes('font') ? `@import './${fontStyleSheetPath}';\n\n` : ''
-  return `${header}\n${fonts}${presetStyleSheet(resolvePreset(preset.config), preset.parts)}`
+  let resolved = resolvePreset(preset.config)
+  return [presetStyleSheet(resolved, preset.parts), ...earlierPresetStyleSheets(resolved, preset.parts)].map(
+    (sheet) => `${header}\n${fonts}${sheet}`,
+  )
 }
 
 /** The icon library an app with this preset draws, or undefined for RemixCN's own icons. */

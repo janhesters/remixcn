@@ -2,6 +2,7 @@
 // components.json, maps the default #remixcn aliases in package.json imports,
 // and installs the theme and license texts, as one change. It installs no npm
 // package and replaces no file the user changed without --overwrite.
+import { existsSync, readFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 
 import { commit } from './add.ts'
@@ -16,6 +17,7 @@ import {
   presetFileChanges,
   presetReplacements,
   presetStyleSheetFile,
+  writtenPresetStyleSheetFiles,
   readPresetInput,
   storedPreset,
 } from './preset-install.ts'
@@ -188,7 +190,12 @@ export async function init(options: InitOptions, context: Context): Promise<Init
     { path: join(project.root, 'components.json'), content: toJson(config, indent), merge: true },
   ]
   let stylesheet = chosen && join(directories.lib, presetFile)
-  if (chosen && stylesheet) changes.push({ path: stylesheet, content: presetStyleSheetFile(chosen) }, ...presetFiles)
+  if (chosen && stylesheet) {
+    // A preset.css an earlier remixcn wrote for the same preset is its own to replace; an edited one still asks.
+    let current = existsSync(stylesheet) ? readFileSync(stylesheet, 'utf8') : undefined
+    let merge = current !== undefined && writtenPresetStyleSheetFiles(chosen).includes(current)
+    changes.push({ path: stylesheet, content: presetStyleSheetFile(chosen), merge }, ...presetFiles)
+  }
   if (prepared !== project) {
     changes.push({
       path: project.packageJson.path,
