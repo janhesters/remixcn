@@ -47,12 +47,14 @@ let scratch = ''
 let registry: Awaited<ReturnType<typeof serveRegistry>>
 let mirror: Awaited<ReturnType<typeof serveRegistry>>
 let broken: Awaited<ReturnType<typeof serveRegistry>>
+let queried: Awaited<ReturnType<typeof serveRegistry>>
 let plain = ''
 
 /**
  * Builds RemixCN's own registry, with its preset font files, and serves it
- * as remixcn.com does, as a mirror whose URL names the style, and as a copy
- * where one font file was changed and one license is missing.
+ * as remixcn.com does, as a mirror whose URL names the style, as a mirror of
+ * its own for a URL with a query string, and as a copy where one font file was
+ * changed and one license is missing.
  */
 before(async () => {
   scratch = mkdtempSync(join(tmpdir(), 'remixcn-apply-'))
@@ -61,6 +63,7 @@ before(async () => {
   registry = await serveRegistry(out, '/remixcn/r/')
   plain = `${registry.url}{name}.json`
   mirror = await serveRegistry(out, `/mirror/${vega.style}/`)
+  queried = await serveRegistry(out, '/queried/r/')
 
   let changed = join(scratch, 'broken')
   cpSync(out, changed, { recursive: true })
@@ -73,7 +76,7 @@ before(async () => {
 })
 
 after(async () => {
-  await Promise.all([registry?.close(), mirror?.close(), broken?.close()])
+  await Promise.all([registry?.close(), mirror?.close(), queried?.close(), broken?.close()])
   rmSync(scratch, { recursive: true, force: true })
 })
 
@@ -210,7 +213,7 @@ describe('remixcn init --preset', () => {
   })
 
   it('installs from a mirror whose URL keeps a query string, fonts included', async () => {
-    let app = createApp({ registries: { '@remixcn': `${plain}?version=1` } })
+    let app = createApp({ registries: { '@remixcn': `${queried.url}{name}.json?version=1` } })
 
     await ok(['init', '--preset', vegaCode, '--cwd', app])
     await ok(['add', 'checkbox', '--cwd', app])
@@ -218,6 +221,21 @@ describe('remixcn init --preset', () => {
 
     assert.equal(read(app, `${lib}/icons.tsx`), payload('icons-phosphor', '@lib/icons.tsx'))
     assertFonts(app, nova, ['inter'])
+    let received = queried.requests.map((request) => new URL(request, 'http://localhost'))
+    for (let path of [
+      '/queried/r/checkbox.json',
+      '/queried/r/icons-phosphor.json',
+      '/queried/r/presets/fonts/inter/LICENSE',
+    ])
+      assert.ok(
+        received.some((url) => url.pathname === path),
+        `${path} wasn't requested: ${queried.requests.join(', ')}`,
+      )
+    assert.deepEqual(
+      queried.requests.filter((request) => !request.endsWith('?version=1')),
+      [],
+      'every request keeps the query string',
+    )
   })
 
   it('keeps drawing the saved icon library when init runs again without --preset', async () => {
