@@ -820,12 +820,22 @@
       grid-area: pager;
     }
 
+    /*
+     * An outline longer than the window scrolls inside it, as shadcn/ui's
+     * does, so the wheel and Tab reach its last link without moving the
+     * article. Its padding keeps a focused link's ring inside the scrollport.
+     */
     [data-docs-toc] {
       display: grid;
       grid-area: toc;
       align-self: start;
       position: sticky;
-      inset-block-start: calc(var(--docs-header-height) + calc(var(--spacing) * 8));
+      inset-block-start: calc(var(--docs-header-height) + calc(var(--spacing) * 7));
+      max-block-size: calc(100svh - var(--docs-header-height) - calc(var(--spacing) * 14));
+      margin-inline-start: calc(var(--spacing) * -1);
+      padding: calc(var(--spacing) * 1);
+      scroll-padding-block: calc(var(--spacing) * 1);
+      overflow-y: auto;
     }
   }
 

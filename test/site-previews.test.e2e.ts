@@ -179,6 +179,68 @@ describe('the examples', () => {
     await page.waitForFunction(() => document.querySelector('[data-docs-toc] a[aria-current]') === null)
   })
 
+  it('keep a long outline inside a short window, where the keyboard and the wheel reach every link and then the article', async (t) => {
+    let { page } = await open(t, href('docs/components/typography/'), { width: 1280, height: 600 })
+    let outline = page.getByRole('navigation', { name: 'On this page' })
+    let links = outline.getByRole('link')
+    let count = await links.count()
+    let scroller = () =>
+      outline.evaluate((nav) => ({ top: nav.scrollTop, height: nav.scrollHeight, client: nav.clientHeight }))
+    // Each link shows whole in the outline's scrollport and the window, with its 2px focus ring 2px out.
+    let shown = (link: ReturnType<Page['locator']>) =>
+      link.evaluate((element) => {
+        let ring = 4
+        let box = element.getBoundingClientRect()
+        let nav = element.closest('[data-docs-toc]')!.getBoundingClientRect()
+        return (
+          box.top - ring >= Math.max(nav.top, 0) - 0.5 &&
+          box.bottom + ring <= Math.min(nav.bottom, window.innerHeight) + 0.5 &&
+          box.left - ring >= nav.left - 0.5
+        )
+      })
+
+    let box = (await outline.boundingBox())!
+    assert.ok(box.y + box.height <= 600, `the outline ends inside the window, at ${box.y + box.height}`)
+    let start = await scroller()
+    assert.ok(start.height > start.client, 'Typography’s outline is longer than the room it has')
+
+    await links.first().focus()
+    for (let index = 0; index < count; index++) {
+      if (index > 0) await page.keyboard.press('Tab')
+      let link = links.nth(index)
+      assert.ok(await link.evaluate((element) => element === document.activeElement), `Tab reaches link ${index}`)
+      assert.ok(await shown(link), `link ${index} shows whole while it has focus`)
+    }
+    assert.equal(await page.evaluate(() => window.scrollY), 0, 'the article stays where it was')
+    await page.keyboard.press('Tab')
+    assert.ok(
+      await page.evaluate(() => document.activeElement?.closest('[data-docs-content]') != null),
+      'the next Tab enters the article',
+    )
+
+    await page.evaluate(() => {
+      window.scrollTo(0, 0)
+      document.querySelector('[data-docs-toc]')!.scrollTop = 0
+    })
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.wheel(0, start.height)
+    await page.waitForFunction(
+      () => {
+        let nav = document.querySelector('[data-docs-toc]')!
+        return nav.scrollTop > 0 && nav.scrollTop >= nav.scrollHeight - nav.clientHeight - 1
+      },
+      undefined,
+      { timeout: 5_000 },
+    )
+    assert.ok(await shown(links.last()), 'the wheel over the outline reaches its last link')
+
+    let article = (await page.locator('[data-docs-content]').boundingBox())!
+    let before = await page.evaluate(() => window.scrollY)
+    await page.mouse.move(article.x + article.width / 2, 400)
+    await page.mouse.wheel(0, 400)
+    await page.waitForFunction((from) => window.scrollY > from, before, { timeout: 5_000 })
+  })
+
   it('open and close View Code by keyboard, with numbered, colored source, while the preview keeps working', async (t) => {
     let { page } = await open(t, dialog)
     let lead = example(page, 'DialogWithForm')

@@ -8,7 +8,9 @@
 // themes and on a narrow screen through /, an example after a
 // form and a copy, the Dialog page without JavaScript, where its lead shows
 // its heading, a lead preview with its source open, the Dialog lead open, an
-// example with View Code closed and the outline marking it, the components
+// example with View Code closed and the outline marking it, Typography's long
+// outline in a 1280 by 600 window, at its start and with the keyboard on its
+// last link, the components
 // index on a wide and a narrow screen in both themes and with a name focused
 // from the keyboard, the introduction at 320px with text
 // at 200%, and the narrow page and an example without JavaScript, then the
@@ -937,6 +939,25 @@ const shots: Shot[] = [
         .click()
       await page.locator('[data-docs-toc] a[aria-current="location"][href="#example-controlled"]').waitFor()
       await page.mouse.move(0, 0)
+    },
+  },
+  {
+    name: 'typography-outline-short-window-light',
+    path: href('docs/components/typography/'),
+    width: desktop,
+    height: 600,
+    colorScheme: 'light',
+  },
+  {
+    name: 'typography-outline-short-window-end-dark',
+    path: href('docs/components/typography/'),
+    width: desktop,
+    height: 600,
+    colorScheme: 'dark',
+    async prepare(page) {
+      let links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link')
+      await links.first().focus()
+      for (let step = 1; step < (await links.count()); step++) await page.keyboard.press('Tab')
     },
   },
   { name: 'components-desktop-light', path: components, width: desktop, colorScheme: 'light', fullPage: true },

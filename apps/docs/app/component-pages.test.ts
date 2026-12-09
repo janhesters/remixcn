@@ -191,6 +191,9 @@ describe('the component pages', () => {
     // Base UI's Calendar opens with its demo, and its Direction page with a login card in Arabic (#243).
     assert.equal(lead('calendar'), 'CalendarDemo')
     assert.equal(lead('direction'), 'DirectionDemo')
+    // Base UI's Trace and Typography pages open with trace-demo and typography-demo (#208).
+    assert.equal(lead('trace'), 'TraceDemo')
+    assert.equal(lead('typography'), 'TypographyDemo')
     let calendar = componentPages.find((page) => page.reference!.name === 'calendar')!
     // Base UI's examples in its order, then RemixCN's own (#243).
     assert.deepEqual(
