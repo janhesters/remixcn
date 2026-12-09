@@ -1,4 +1,3 @@
-import type { Handle } from 'remix/component'
 import { css } from 'remix/component'
 
 import { shadcnAddCommand } from '../install.ts'
@@ -156,35 +155,11 @@ const sections = {
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` })
-const gridStyles = css({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 14rem), 1fr))',
-  gap: space(3),
-  margin: 0,
-  padding: 0,
-  listStyle: 'none',
-})
-const cardStyles = css({
-  display: 'grid',
-  gap: space(1),
-  height: '100%',
-  padding: space(4),
-  border: '1px solid var(--border)',
-  borderRadius: 'var(--radius-lg)',
-  color: 'inherit',
-  textDecoration: 'none',
-  '&:hover': { backgroundColor: 'var(--muted)' },
-})
-const titleStyles = css({ fontWeight: 600, overflowWrap: 'anywhere' })
-const summaryStyles = css({
-  color: 'var(--muted-foreground)',
-  fontSize: 'var(--text-sm)',
-  lineHeight: 'var(--text-sm--line-height)',
-  overflowWrap: 'anywhere',
-})
 // shadcn/ui's name index (components-list.tsx at the pinned commit): two
 // columns, three from 48rem, with the gaps widening at 48, 64 and 80rem.
-// The grid fills row by row, so the tab order reads as the eye does.
+// The grid fills row by row, so the tab order reads as the eye does. The list
+// draws no markers, so it says role="list": WebKit exposes a markerless list
+// without it as a plain group, and VoiceOver then announces no item count.
 const nameListStyles = css({
   display: 'grid',
   gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
@@ -210,37 +185,6 @@ const nameStyles = css({
 const llmsUrl = new URL(catalogFiles.llms, homepage).href
 const sitemapUrl = new URL(catalogFiles.sitemap, homepage).href
 
-/** Reference pages as a list of their names, each a link, as shadcn/ui's Components index lists them. */
-export function NameList(handle: Handle<{ pages: DocsPage[] }>) {
-  return () => (
-    <ul mix={nameListStyles}>
-      {handle.props.pages.map((component) => (
-        <li key={component.path}>
-          <a href={href(component.path)} mix={nameStyles}>
-            {component.title}
-          </a>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/** Reference pages as a grid of cards, each with its title and what it does: its search description, or its summary. */
-export function PageGrid(handle: Handle<{ pages: DocsPage[] }>) {
-  return () => (
-    <ul mix={gridStyles}>
-      {handle.props.pages.map((component) => (
-        <li key={component.path}>
-          <a href={href(component.path)} mix={cardStyles}>
-            <span mix={titleStyles}>{component.title}</span>
-            <span mix={summaryStyles}>{component.seo?.description ?? component.summary}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 export const page: DocsPage = {
   path: 'docs/components/',
   title: 'Components',
@@ -252,7 +196,15 @@ export const page: DocsPage = {
   Content: () => () => (
     <>
       <Section {...sections.components}>
-        <NameList pages={componentPages} />
+        <ul role="list" mix={nameListStyles}>
+          {componentPages.map((component) => (
+            <li key={component.path}>
+              <a href={href(component.path)} mix={nameStyles}>
+                {component.title}
+              </a>
+            </li>
+          ))}
+        </ul>
       </Section>
       <Section {...sections.install}>
         <P>
