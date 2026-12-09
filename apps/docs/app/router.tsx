@@ -21,6 +21,8 @@ import {
   llmsFullRoutes,
   llmsFullTxt,
   llmsTxt,
+  registryIndexPath,
+  registryIndexUrl,
   robotsTxt,
   sitemap,
 } from './catalog.ts'
@@ -439,6 +441,9 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
     ...shareImageResponses(routes),
   ])
   for (let [url, answer] of files) router.get(url, answer)
+  // The static build writes the registry's index beside the pages, where the Components page links it (#943).
+  // Served on demand, without that build, the link leads to the published index.
+  router.get(registryIndexPath, () => Response.redirect(registryIndexUrl, 307))
   let pageUrls = routes.map((route) => route.url).filter((url) => url !== notFoundPath)
   router.get('*', (context) => {
     // A static host redirects a directory without its slash; so does this server.

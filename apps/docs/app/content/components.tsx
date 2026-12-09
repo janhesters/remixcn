@@ -2,8 +2,8 @@ import { css } from 'remix/component'
 
 import { shadcnAddCommand } from '../install.ts'
 import type { DocsPage } from '../page.ts'
-import { catalogFiles, registryIndexUrl } from '../catalog.ts'
-import { homepage, href } from '../site.ts'
+import { catalogFiles, registryIndexPath, registryIndexUrl } from '../catalog.ts'
+import { basePath, homepage, href } from '../site.ts'
 import { A, Code, List, P, Section, Snippet } from '../ui.tsx'
 import { page as accordion } from './components/accordion.tsx'
 import { page as alert } from './components/alert.tsx'
@@ -184,6 +184,9 @@ const nameStyles = css({
 
 const llmsUrl = new URL(catalogFiles.llms, homepage).href
 const sitemapUrl = new URL(catalogFiles.sitemap, homepage).href
+// Links stay on the site that serves the page, so a preview opens its own files; the text names each one's public address.
+const llmsPath = `${basePath}${catalogFiles.llms}`
+const sitemapPath = `${basePath}${catalogFiles.sitemap}`
 
 export const page: DocsPage = {
   path: 'docs/components/',
@@ -217,12 +220,21 @@ export const page: DocsPage = {
       <Section {...sections.machine}>
         <List>
           <li>
-            <A href={registryIndexUrl}>The registry index</A> lists every item in shadcn's registry format, and each
-            page links its item's JSON. <A to="docs/registry/">The registry guide</A> describes them.
+            <A href={registryIndexPath} document>
+              The registry index
+            </A>
+            , <Code>{registryIndexUrl}</Code>, lists every item in shadcn's registry format, and each page links its
+            item's JSON. <A to="docs/registry/">The registry guide</A> describes them.
           </li>
           <li>
-            <A href={llmsUrl}>llms.txt</A> lists every page and its registry item for language models, and{' '}
-            <A href={sitemapUrl}>sitemap.xml</A> lists every page for search engines.
+            <A href={llmsPath} document>
+              llms.txt
+            </A>
+            , <Code>{llmsUrl}</Code>, lists every page and its registry item for language models, and{' '}
+            <A href={sitemapPath} document>
+              sitemap.xml
+            </A>
+            , <Code>{sitemapUrl}</Code>, lists every page for search engines.
           </li>
         </List>
       </Section>

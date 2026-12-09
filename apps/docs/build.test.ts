@@ -680,6 +680,23 @@ describe('the site build', () => {
     assert.ok(read('llms.txt').startsWith('# RemixCN\n'))
   })
 
+  it("links the catalog's machine-readable files on the site that serves it, and names each one's public URL", () => {
+    let html = read('docs/components/index.html')
+    let section = html.slice(html.indexOf('id="for-tools"'), html.indexOf('id="what-isnt-here"'))
+    let links = all(section, /<a\s[^>]*?\bhref="([^"]*)"/g)
+    let shown = all(section, /<code[^>]*>([^<]*)<\/code>/g)
+    for (let file of ['r/registry.json', 'llms.txt', 'sitemap.xml']) {
+      assert.ok(links.includes(`${basePath}${file}`), `${file} is linked by its path: ${links.join(', ')}`)
+      assert.ok(exists(`${basePath}${file}`), `the build holds ${file}`)
+      assert.ok(shown.includes(`${homepage}${file}`), `${file} names its public URL: ${shown.join(', ')}`)
+    }
+    assert.deepEqual(
+      links.filter((link) => link.startsWith(homepage)),
+      [],
+      'no machine-readable link leaves the site that serves it',
+    )
+  })
+
   it('contains the full-window Sidebar examples in their previews', () => {
     let html = read('docs/components/sidebar/index.html')
     let canvases = [...html.matchAll(/<div data-docs-canvas=""[^>]*>/g)].map(([tag]) => tag)

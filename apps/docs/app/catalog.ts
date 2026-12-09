@@ -9,7 +9,7 @@
 import type { PageMetadata } from './metadata.ts'
 import type { DocsPage } from './page.ts'
 import { catalogNames, componentReference, patternNames } from './reference.ts'
-import { canonicalUrl, homepage, publicUrl, seoPhrase, siteName } from './site.ts'
+import { basePath, canonicalUrl, homepage, publicUrl, seoPhrase, siteName } from './site.ts'
 
 /** The files, by their path under the site's base path. */
 export const catalogFiles = {
@@ -34,6 +34,10 @@ export interface SiteRoute {
 
 /** The registry index and an item's payload, as the site serves them. */
 export const registryIndexUrl = new URL('r/registry.json', homepage).href
+
+/** Where the static build writes that index, under the site's base path. */
+export const registryIndexPath = `${basePath}r/registry.json`
+
 /** The installation guide's shadcn setup: the registries entry components.json needs, and the rest of an app's setup. */
 export const shadcnSetupUrl = new URL('docs/installation/#shadcn', homepage).href
 /** The URL of each item's payload, with the item's name for `{name}`, as components.json maps `@remixcn`. */
