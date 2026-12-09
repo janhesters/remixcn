@@ -69,6 +69,15 @@ export interface Invoice {
 const text = () => s.defaulted(s.string(), '').transform((value) => value.trim())
 const required = (message: string) => text().refine((value) => value.length > 0, message)
 
+const fitsStep = (amount: number) => Math.abs(amount * 20 - Math.round(amount * 20)) < 1e-9
+
+function isDay(value: string) {
+  let match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(value)
+  if (!match) return false
+  let [year, month, day] = match.slice(1).map(Number) as [number, number, number]
+  return new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10) === value
+}
+
 const invoiceSchema = f.object({
   customer: f.field(required('Enter the customer.')),
   email: f.field(
@@ -78,6 +87,7 @@ const invoiceSchema = f.object({
     text()
       .refine((value) => value !== '' && Number(value) >= 1, 'Enter an amount of at least 1.')
       .transform(Number)
+      .refine(fitsStep, 'Enter an amount in steps of 0.05, such as 10.05.')
       .refine((amount) => amount <= 10_000, 'Invoices over 10,000 need a second approver.'),
   ),
   currency: f.field(
@@ -87,10 +97,7 @@ const invoiceSchema = f.object({
     ),
   ),
   due: f.field(
-    text().refine(
-      (value) => /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && value >= '2026-01-01',
-      'Enter a due date in 2026 or later.',
-    ),
+    text().refine((value) => isDay(value) && value >= '2026-01-01', 'Enter a due date that exists, in 2026 or later.'),
   ),
   note: f.field(text().refine((value) => value.length <= 500, 'Keep the note to 500 characters.')),
 })
@@ -249,10 +256,10 @@ router.map(routes.invoices, invoicesController)`,
 } satisfies Record<string, GuideSnippet>
 
 /**
- * Posts the browser refuses but the server's checks accept, as the guide
+ * Posts the browser refuses and the server's checks refuse too, as the guide
  * describes them. forms.test.ts runs them through the form fixture's checks.
  */
-export const browserOnly = {
+export const sharedRules = {
   amount: { value: '10.03', step: '0.05' },
   due: { value: '2026-02-30', min: '2026-01-01' },
 }
@@ -322,8 +329,10 @@ export const page: DocsPage = {
           relative paths.
         </P>
         <P>
-          Your document links the theme stylesheet, and your browser entry starts Remix's runtime, as the{' '}
-          <A to="docs/installation/#theme">Installation</A> guide shows. Skip that if your app does it already.
+          Your document links the theme stylesheet, as <A to="docs/installation/#theme">Link the theme</A> shows, and
+          your browser entry starts Remix's runtime, as{' '}
+          <A to="docs/installation/#client-entries">Start the browser runtime</A> shows. Skip either step your app does
+          already.
         </P>
         <P>
           Or let shadcn's CLI write the same files, in an app set up as{' '}
@@ -387,22 +396,22 @@ export const page: DocsPage = {
           </li>
         </List>
         <P>
-          The server checks every field again, but not always with the browser's exact rule. Two fields differ in the
-          recipe as it ships:
+          The schema repeats the browser's own rules, so a post that skips the browser gets the same answer. Two of them
+          take more than a comparison:
         </P>
         <List>
           <li>
-            Amount: the field's <Code>step</Code> is {browserOnly.amount.step}, so the browser refuses{' '}
-            {browserOnly.amount.value}. The schema checks only that the amount is at least 1 and at most 10,000, so a
-            post that skips the browser saves {browserOnly.amount.value}.
+            Amount: the field's <Code>min</Code> is 1 and its <Code>step</Code> is {sharedRules.amount.step}, so the
+            browser refuses {sharedRules.amount.value}. <Code>fitsStep()</Code> refuses it too: an amount fits when 20
+            times it is a whole number, within a small margin for floating point.
           </li>
           <li>
-            Due date: the browser's date field sends only days that exist, from {browserOnly.due.min} on. The schema
-            checks that the text has the <Code>YYYY-MM-DD</Code> shape and doesn't sort before {browserOnly.due.min}, so
-            it accepts {browserOnly.due.value}, a day that doesn't exist.
+            Due date: the browser's date field sends only days that exist, from {sharedRules.due.min} on.{' '}
+            <Code>isDay()</Code> refuses a day that doesn't exist, such as {sharedRules.due.value}: it builds the day in
+            UTC and checks that it reads back as the same text.
           </li>
         </List>
-        <P>If your app relies on either rule, add it to the schema too.</P>
+        <P>When you change a constraint in the field, change its rule in the schema with it.</P>
       </Section>
       <Section {...sections.action}>
         <P>
@@ -491,9 +500,22 @@ export const page: DocsPage = {
         </List>
         <P>
           With JavaScript, Remix's runtime posts the same form, renders the action's answer in place and follows the
-          redirect, so the page doesn't reload. <Code>InvoiceForm</Code> takes the answer's errors, keeps what the user
-          typed before the script ran, and starts empty again after a save.
+          redirect, so the page doesn't reload. <Code>InvoiceForm</Code> takes the answer's errors and starts empty
+          again after a save.
         </P>
+        <P>A user may edit the form before its script runs. Nothing they did is lost:</P>
+        <List>
+          <li>
+            Text typed into a field stays, since the fields are uncontrolled. Remix replays an <Code>input</Code> event
+            for each field edited before hydration, so <Code>InvoiceForm</Code> counts those edits too: a fix typed
+            before the script ran clears that field's server error.
+          </li>
+          <li>
+            A choice in a <A to="docs/components/native-select/">Native Select</A>, such as the currency, stays too.
+            Since Remix 3.3, hydration keeps a select's options as the server rendered them, with the choice the user
+            made in the meantime, so the select doesn't jump back to its <Code>defaultValue</Code>.
+          </li>
+        </List>
       </Section>
       <Section {...sections.example}>
         <P>

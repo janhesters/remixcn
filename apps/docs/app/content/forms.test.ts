@@ -6,9 +6,10 @@ import { renderToString } from 'remix/component/server'
 import { describe, it } from 'remix/test'
 
 import { InvoiceForm } from '../../../../registry/examples/form.tsx'
+import { installedFiles } from '../reference.ts'
 import { tags } from '../../../../test/html.ts'
 import { checkInvoice } from '../../../../test/fixtures/form/invoice.ts'
-import { browserOnly, snippets } from './forms.tsx'
+import { sharedRules, snippets } from './forms.tsx'
 
 const read = (file: string) =>
   readFileSync(new URL(`../../../../${file}`, import.meta.url), 'utf8')
@@ -89,13 +90,13 @@ describe('the forms guide', () => {
     }
   })
 
-  it("describes the amount and date posts the browser refuses but the fixture's server checks accept", async () => {
+  it("describes the amount and date posts the browser refuses, which the fixture's server checks refuse too", async () => {
     let html = await renderToString(jsx(InvoiceForm, { action: '/invoices' }))
     let control = (name: string) => tags(html, 'input').find((tag) => tag.attributes.get('name') === name)?.attributes
-    assert.equal(control('amount')?.get('step'), browserOnly.amount.step)
+    assert.equal(control('amount')?.get('step'), sharedRules.amount.step)
     assert.equal(control('amount')?.get('min'), '1')
     assert.equal(control('due')?.get('type'), 'date')
-    assert.equal(control('due')?.get('min'), browserOnly.due.min)
+    assert.equal(control('due')?.get('min'), sharedRules.due.min)
 
     let post = (fields: Record<string, string>) => {
       let data = new FormData()
@@ -109,9 +110,28 @@ describe('the forms guide', () => {
       for (let [name, value] of Object.entries({ ...valid, ...fields })) data.set(name, value)
       return checkInvoice(data)
     }
-    assert.ok('invoice' in post({ amount: browserOnly.amount.value }))
-    assert.ok('invoice' in post({ due: browserOnly.due.value }))
-    assert.ok('result' in post({ amount: '0.5' }))
-    assert.ok('result' in post({ due: '2025-12-31' }))
+    let refused = (fields: Record<string, string>) => {
+      let outcome = post(fields)
+      return 'result' in outcome ? outcome.result.errors : undefined
+    }
+    assert.ok('invoice' in post({}))
+    assert.ok('invoice' in post({ amount: '10.05', due: '2028-02-29' }))
+    assert.deepEqual(refused({ amount: sharedRules.amount.value }), {
+      amount: [{ message: 'Enter an amount in steps of 0.05, such as 10.05.' }],
+    })
+    assert.deepEqual(refused({ due: sharedRules.due.value }), {
+      due: [{ message: 'Enter a due date that exists, in 2026 or later.' }],
+    })
+    assert.ok(refused({ amount: '0.5' })?.amount)
+    assert.ok(refused({ due: '2025-12-31' })?.due)
+  })
+})
+
+describe('the Form reference', () => {
+  it('lists every file the Manual installation copies, the theme and license texts too, at the same paths', () => {
+    let reference = readFileSync(new URL('../../../../docs/components/form.md', import.meta.url), 'utf8')
+    let rows = [...reference.matchAll(/^\| `([^`]+)` \| `([^`]+)` \|$/gm)].map(([, from, to]) => `${from} -> ${to}`)
+    let manual = installedFiles(['form']).map((file) => `${file.path} -> ${file.installsTo}`)
+    assert.deepEqual([...rows].sort(), [...manual].sort())
   })
 })
