@@ -103,16 +103,34 @@ describe('keyboard', () => {
 
   it('leaves Ctrl+K to an example and a text field, and keeps the sidebar on Ctrl+B', async (t) => {
     let { page } = await open(t, button)
+    await page.evaluate(() => {
+      let presses: KeyboardEvent[] = []
+      Object.assign(window, { shortcutPresses: presses })
+      window.addEventListener(
+        'keydown',
+        (event) => {
+          if ((event.ctrlKey || event.metaKey) && !['Control', 'Meta'].includes(event.key)) presses.push(event)
+        },
+        { capture: true },
+      )
+    })
 
     await example(page, 'ButtonForm').getByLabel('Billing email').focus()
     await page.keyboard.press('Control+k')
     assert.equal(await page.getByRole('dialog', { name: 'Search the docs' }).isVisible(), false)
 
     await example(page, 'ButtonForm').getByRole('button').first().focus()
-    await page.keyboard.press('Control+k')
-    await page.keyboard.press('Control+b')
+    for (let key of ['Control+k', 'Meta+k', 'Control+b', 'Meta+b']) await page.keyboard.press(key)
     assert.equal(await page.getByRole('dialog', { name: 'Search the docs' }).isVisible(), false)
     assert.ok(await page.locator('#docs-navigation').isVisible())
+    assert.deepEqual(
+      await page.evaluate(() =>
+        (window as unknown as { shortcutPresses: KeyboardEvent[] }).shortcutPresses.map(
+          (event) => `${event.metaKey ? 'Meta' : 'Control'}+${event.key}:${event.defaultPrevented}`,
+        ),
+      ),
+      ['Control+k:false', 'Control+k:false', 'Meta+k:false', 'Control+b:false', 'Meta+b:false'],
+    )
   })
 
   it('says when the search finds nothing, and closes with Escape back on its button', async (t) => {
