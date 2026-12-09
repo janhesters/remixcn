@@ -265,8 +265,10 @@ export function supportsCssAnchorPositioning(): boolean {
 /** Records the inline styles and attributes it changes so they can be put back. */
 function createRestorer(element: HTMLElement) {
   let styles = new Map<string, [value: string, priority: string]>()
-  // The value this helper wants for each style it set.
+  // The value this helper wants for each style it set, as the element serializes it: a browser may
+  // reorder a value, such as `bottom span-right` read back as `span-right bottom`.
   let wanted = new Map<string, string>()
+  let requested = new Map<string, string>()
   let attributes = new Map<string, string | null>()
 
   return {
@@ -274,8 +276,11 @@ function createRestorer(element: HTMLElement) {
       if (!styles.has(property)) {
         styles.set(property, [element.style.getPropertyValue(property), element.style.getPropertyPriority(property)])
       }
-      wanted.set(property, value)
-      if (element.style.getPropertyValue(property) !== value) element.style.setProperty(property, value)
+      let current = element.style.getPropertyValue(property)
+      if (requested.get(property) === value && current === wanted.get(property)) return
+      if (current !== value) element.style.setProperty(property, value)
+      requested.set(property, value)
+      wanted.set(property, element.style.getPropertyValue(property))
     },
     /** Puts one style back as it was before. */
     reset(property: string) {
@@ -283,6 +288,7 @@ function createRestorer(element: HTMLElement) {
       if (!saved) return
       styles.delete(property)
       wanted.delete(property)
+      requested.delete(property)
       if (saved[0]) element.style.setProperty(property, saved[0], saved[1])
       else element.style.removeProperty(property)
     },
@@ -317,6 +323,7 @@ function createRestorer(element: HTMLElement) {
       }
       styles.clear()
       wanted.clear()
+      requested.clear()
       attributes.clear()
     },
   }
