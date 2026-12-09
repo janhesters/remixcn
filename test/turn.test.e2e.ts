@@ -4,6 +4,7 @@ import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createTurnExamples } from './fixtures/turn/server.tsx'
+import { shots } from './fixtures/turn/shots.ts'
 import { phase, probe } from './phases.ts'
 import { serveExamples } from './serve-examples.ts'
 
@@ -286,6 +287,22 @@ describe('AI Message, Checkpoint and Suggestion examples', () => {
     assert.deepEqual(await plain.getByRole('list', { name: 'Fields' }).locator('li').allTextContents(), [
       'prompt: Add a loading state',
     ])
+  })
+
+  it('crop the right-to-left screenshot around its heading and all three examples', async (t) => {
+    let { page } = await open(t)
+    let shot = shots.find((each) => each.name === 'right-to-left-dark')
+    assert.ok(shot?.clip, 'right-to-left-dark crops a part of the page')
+
+    // Regression: the crop named the section's heading, so the image showed only "Direction"; https://github.com/janhesters/remixcn/issues/376
+    let crop = page.locator(shot.clip).first()
+    assert.equal(await crop.locator('#direction').count(), 1)
+    assert.deepEqual(
+      await crop
+        .locator('[data-example]')
+        .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-example'))),
+      ['رد', 'نقطة حفظ', 'اقتراحات'],
+    )
   })
 
   it('pass the WCAG checks in both themes, and fit a 320px window with text at 200%', async (t) => {
