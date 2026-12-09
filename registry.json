@@ -1047,7 +1047,6 @@
       "title": "Data Table",
       "description": "A typed data table on Table: sorting, a text filter, pages, selection by row id across pages, controlled state, server results, and loading, error and empty states, without a table engine.",
       "registryDependencies": [
-        "@remixcn/badge",
         "@remixcn/button",
         "@remixcn/checkbox",
         "@remixcn/dropdown-menu",

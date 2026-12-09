@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs'
+
 import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { findScriptImports } from '../../packages/cli/src/source.ts'
 import { attributes, slots, tags, text } from '../../test/html.ts'
 import {
   clampDataTablePage,
@@ -507,5 +510,27 @@ describe('Data Table on the server', () => {
 
     assert.ok(text(html).includes('2 row(s) selected.'))
     assert.ok(!text(html).includes('of 1 row(s) selected.'))
+  })
+})
+
+describe('Data Table manifests', () => {
+  let read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8')
+  let imported = findScriptImports(read('registry/examples/data-table.tsx'))
+    .filter((specifier) => specifier.startsWith('#remixcn/'))
+    .map((specifier) => specifier.replace(/^#remixcn\/(?:ui|lib)\/(.+)\.tsx?$/, '$1'))
+
+  it('installs only the items its file imports', () => {
+    let registry = JSON.parse(read('registry.json'))
+    let item = registry.items.find((entry: { name: string }) => entry.name === 'data-table')
+    assert.deepEqual(
+      item.registryDependencies.map((dependency: string) => dependency.replace('@remixcn/', '')).sort(),
+      [...new Set(imported)].sort(),
+    )
+  })
+
+  it('depends in the catalog only on the theme and the items its file imports', () => {
+    let catalog = JSON.parse(read('registry/catalog.json'))
+    let entry = catalog.entries.find((candidate: { name: string }) => candidate.name === 'data-table')
+    assert.deepEqual([...entry.dependsOn].sort(), [...new Set(['theme', ...imported])].sort())
   })
 })
