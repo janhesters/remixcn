@@ -181,7 +181,7 @@ describe('Chat examples', () => {
     assert.deepEqual(errors, [])
   })
 
-  it('stays where the reader scrolled back while a reply streams, then jumps to the latest message and follows it again', async (t) => {
+  it('stays where the reader scrolled back while a reply streams, then jumps to the latest message, also while the same reply streams, and follows it', async (t) => {
     // The reply's chunks wait for the test's clock, so the real wheel scroll settles while the reply is still open.
     let { page } = await open(t, { pausedClock: true })
     let demo = example(page, 'Saved thread')
@@ -226,10 +226,37 @@ describe('Chat examples', () => {
     await until(page, () => atEnd(transcript), 'the button scrolls to the latest message')
     await until(page, async () => (await latest.getAttribute('data-active')) === 'false', 'the button goes away')
 
-    // Back at the live edge, the next reply is followed to its end.
+    // The next reply: the reader scrolls back while it streams, and jumps to it before it ends.
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000)
+    let next = demo.locator(
+      '[data-slot="message-scroller-item"][data-message-id="turn-2-reply"] [data-slot="ai-message-body"]',
+    )
     await demo.getByRole('button', { name: second }).click()
+    await page.clock.runFor(700)
+    await status(demo, 'streaming')
+    let nextStart = await scrollTop(transcript)
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.wheel(0, -400)
+    await settledScrollTop(page, transcript, (top) => top < nextStart - 100)
+    await until(page, async () => (await latest.getAttribute('data-active')) === 'true', 'the button shows again')
+
+    await latest.click()
+    await until(page, () => atEnd(transcript), 'the button scrolls to the reply while it streams')
+    assert.equal(
+      await demo.locator('[data-slot="chat"]').getAttribute('data-status'),
+      'streaming',
+      'the reader jumps while the same reply still streams',
+    )
+    // Back at the live edge, the rest of the same reply is followed to its end.
+    let jumped = ((await next.textContent()) ?? '').length
+    await page.clock.runFor(200)
+    assert.ok(((await next.textContent()) ?? '').length > jumped, 'more chunks arrive after the jump')
+    await until(page, () => atEnd(transcript), 'the view follows the chunks after the jump')
+    await page.clock.runFor(5000)
     await status(demo, 'ready')
-    assert.ok(await atEnd(transcript), 'the reply is followed to the end')
+    await page.clock.resume()
+    await until(page, () => atEnd(transcript), 'the reply is followed to the end')
+    await until(page, async () => (await latest.getAttribute('data-active')) === 'false', 'the button goes away')
   })
 
   it('types, stops and retries a reply from the keyboard, keeps its focus, copies it and puts the question back with Edit', async (t) => {
@@ -310,6 +337,13 @@ describe('Chat examples', () => {
     assert.equal(await reply.locator('[data-slot="chat-stopped"]').textContent(), 'Stopped')
     assert.equal(await demo.locator('[data-slot="chat-pending"]').count(), 0)
     assert.equal(await demo.locator('[data-slot="chat"]').getAttribute('data-status'), 'ready')
+    // Nothing arrived, so there's nothing to copy or rate: the turn offers Retry alone.
+    assert.deepEqual(
+      await reply
+        .locator('[data-slot="message-footer"] button')
+        .evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label'))),
+      ['Retry'],
+    )
 
     await reply.getByRole('button', { name: 'Retry' }).click()
     await status(demo, 'streaming')

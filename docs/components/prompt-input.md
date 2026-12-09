@@ -45,7 +45,8 @@ With an `action`, the browser posts the text, the files and the hidden inputs of
 - `action`: where the form posts without `onSubmit`.
 - `name` and `filesName`: the field names of the text and the files, `text` and `files` by default.
 - `accept` and `multiple`: as on the file input. With `multiple={false}`, a new pick replaces the file.
-- `defaultValue`, `placeholder`, `disabled`: as usual. `disabled` turns off typing, attaching, removing and sending, such as while the agent answers.
+- `defaultValue`, `placeholder`, `disabled`: as usual. `disabled` turns off typing, attaching, removing and sending.
+- `sendDisabled`: turns off Send alone, as AI Elements' Chat does while the agent answers. Typing and attaching go on, and Enter still submits, so your `onSubmit` decides and can say why.
 - `labels`: your own words for `message`, `attach`, `send`, `remove(name)`, `attached(count)` and `files`.
 - `children`: your controls between the attach and send buttons.
 

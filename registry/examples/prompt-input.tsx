@@ -89,8 +89,14 @@ export interface PromptInputProps {
   defaultValue?: string
   /** Defaults to "Ask the agent to change your code...". */
   placeholder?: string
-  /** Turns off typing, attaching and sending, such as while the agent answers. */
+  /** Turns off typing, attaching and sending. */
   disabled?: boolean
+  /**
+   * Turns off Send alone, such as while the agent answers. Typing and
+   * attaching go on, and Enter still submits, so your onSubmit decides and
+   * can say why.
+   */
+  sendDisabled?: boolean
   /** Your own words, such as a translation. */
   labels?: PromptInputLabels
   /** Your controls between the attach and send buttons, such as the Model Selector menus. */
@@ -237,6 +243,7 @@ export function PromptInput(handle: Handle<PromptInputProps>) {
       defaultValue,
       placeholder = 'Ask the agent to change your code...',
       disabled,
+      sendDisabled,
       children,
     } = handle.props
     let words = labels()
@@ -376,7 +383,7 @@ export function PromptInput(handle: Handle<PromptInputProps>) {
               aria-label={words.send}
               // Without an action, only your onSubmit can send, so Send waits for the script. With one, the browser
               // posts the form until then.
-              disabled={disabled || (running ? !canSend : !action)}
+              disabled={disabled || (running ? sendDisabled || !canSend : !action)}
               mix={roundStyles}
             >
               <ArrowUpIcon />
