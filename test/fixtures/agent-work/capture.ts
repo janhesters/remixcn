@@ -2,8 +2,9 @@
 // UI reviews: desktop and narrow pages in both themes, then states that
 // differ from the first render: each demo while it runs and after Stop,
 // keyboard focus on an opened task in dark mode, the states in forced
-// colors, right-to-left text in dark mode, and the examples on a narrow
-// screen with text at 200%. Run `bun run capture:agent-work-examples`.
+// colors, right-to-left text in dark mode, the files the Task links open
+// on desktop and narrow screens, and the examples on a narrow screen with
+// text at 200%. Run `bun run capture:agent-work-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -113,6 +114,18 @@ const shots: Shot[] = [
     width: desktop,
     colorScheme: 'dark',
     clip: '[aria-labelledby="direction"]',
+  },
+  {
+    name: 'files-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[aria-labelledby="files"]',
+  },
+  {
+    name: 'files-narrow-dark',
+    width: narrow,
+    colorScheme: 'dark',
+    clip: '[aria-labelledby="files"]',
   },
   {
     name: 'narrow-text-200-light',

@@ -81,6 +81,17 @@ const mutedStyles = css({
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
 })
+const fileStyles = css({
+  margin: 0,
+  padding: space(4),
+  whiteSpace: 'pre-wrap',
+  overflowWrap: 'anywhere',
+  border: '1px solid var(--border)',
+  borderRadius: 'var(--radius-lg)',
+  fontFamily: 'var(--font-mono)',
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+})
 const themesStyles = css({
   display: 'grid',
   gap: space(6),
@@ -218,6 +229,20 @@ const serverRuns: SubagentRun[] = [
   },
 ]
 
+/** The files the Task example's link steps read, at the fragments their links name. */
+const readFiles = [
+  {
+    id: 'app-layout',
+    name: 'app/layout.tsx',
+    text: "export const metadata = { title: 'Acme Widgets' }",
+  },
+  {
+    id: 'app-page',
+    name: 'app/page.tsx',
+    text: 'export default function Page() {\n  return <h1>Acme Widgets</h1>\n}',
+  },
+]
+
 function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
   return () => {
     let { theme } = handle.props
@@ -309,6 +334,18 @@ export function AgentWorkExamples(handle: Handle<{ stylesheets: string[]; script
             <Example title="Server only">
               <ServerOnly />
             </Example>
+          </div>
+        </Section>
+
+        <Section id="files" title="Files" description="The files the Task example's steps link to, on this page.">
+          <div mix={gridStyles}>
+            {readFiles.map((file) => (
+              <Example key={file.id} title={file.name}>
+                <pre id={file.id} mix={fileStyles}>
+                  {file.text}
+                </pre>
+              </Example>
+            ))}
           </div>
         </Section>
 
