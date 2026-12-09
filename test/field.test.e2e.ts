@@ -8,6 +8,7 @@ import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createFieldExamples } from './fixtures/field/server.tsx'
 import { createHold } from './held-entry.ts'
+import { assertNamedByLegend } from './legend.ts'
 import { tags } from './html.ts'
 import { paintColors, toRgba } from './paint.ts'
 
@@ -57,29 +58,6 @@ type Page = Awaited<ReturnType<typeof open>>['page']
 
 function example(page: Page, id: string) {
   return page.locator(`[data-example="${id}"]`)
-}
-
-// Where a group's aria-labelledby points: the element, whether it sits in the
-// group's own fieldset, and whether it shows.
-function nameSource(group: ReturnType<Page['locator']>) {
-  return group.evaluate((element) => {
-    let source = document.getElementById(element.getAttribute('aria-labelledby') ?? '')
-    return {
-      tag: source?.tagName,
-      inSameFieldset: source?.parentElement === element.closest('fieldset'),
-      visible: source?.checkVisibility() ?? false,
-    }
-  })
-}
-
-// The text of the elements a group's aria-describedby names, in order.
-function describedText(group: ReturnType<Page['locator']>) {
-  return group.evaluate((element) =>
-    (element.getAttribute('aria-describedby') ?? '')
-      .split(/\s+/)
-      .map((id) => document.getElementById(id)?.textContent?.trim())
-      .join(' '),
-  )
 }
 
 function invoice(page: Page) {
@@ -229,8 +207,7 @@ describe('Field examples', () => {
     let plan = example(page, 'field-subscription-plan').getByRole('radiogroup', { name: 'Subscription Plan' })
 
     assert.equal(await plan.count(), 1)
-    assert.deepEqual(await nameSource(plan), { tag: 'LEGEND', inSameFieldset: true, visible: true })
-    assert.equal(await describedText(plan), 'Yearly and lifetime plans offer significant savings.')
+    await assertNamedByLegend(plan, 'Yearly and lifetime plans offer significant savings.')
     assert.deepEqual(
       await plan
         .getByRole('radio')
