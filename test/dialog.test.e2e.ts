@@ -4,6 +4,7 @@ import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createDialogExamples } from './fixtures/dialog/server.tsx'
+import { createHold } from './held-entry.ts'
 import { phase, probe } from './phases.ts'
 import { serveExamples } from './serve-examples.ts'
 
@@ -42,6 +43,9 @@ const openDialog = (page: Page) => page.locator('dialog[open]').last()
 function hasInvokerCommands(page: Page) {
   return page.evaluate(() => 'command' in HTMLButtonElement.prototype)
 }
+
+/** The page's module scripts, which a held test keeps back so it can act before hydration. */
+const isModule = (url: URL) => /\.(ts|tsx|js)$/.test(url.pathname)
 
 /**
  * Opens a dialog from the trigger named `name` in an example, waits until
@@ -283,20 +287,13 @@ describe('Dialog examples', () => {
   })
 
   it('keep a dialog the browser opened before the script ran open and in place, with focus and what was typed', async (t) => {
+    let hold = createHold(t, { record: (step) => phase(t, step) })
     let { page } = await serveExamples(t, 'dialog', createDialogExamples)
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
-    let release!: () => void
-    let released = new Promise<void>((resolve) => (release = resolve))
-    await page.route(
-      (url) => /\.(ts|tsx|js)$/.test(url.pathname),
-      async (route) => {
-        await released
-        await route.continue()
-      },
-    )
+    await hold.attach(page, isModule)
     // The module scripts wait, so the page never reaches DOMContentLoaded until they're released.
     await page.goto('/', { waitUntil: 'commit' })
-    if (!(await hasInvokerCommands(page))) return release()
+    if (!(await hasInvokerCommands(page))) return hold.release()
 
     let form = example(page, 'dialog', 'With form')
     await form.getByRole('button', { name: 'Open Dialog' }).click()
@@ -307,7 +304,7 @@ describe('Dialog examples', () => {
     await username.evaluate((field: HTMLInputElement) => field.setSelectionRange(1, 3))
     let field = await username.evaluateHandle((element) => element)
 
-    release()
+    hold.release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 
@@ -340,26 +337,19 @@ describe('Dialog examples', () => {
   })
 
   it('keep a field edited before the script ran in a dialog the browser closed again', async (t) => {
+    let hold = createHold(t, { record: (step) => phase(t, step) })
     let { page } = await serveExamples(t, 'dialog', createDialogExamples)
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
-    let release!: () => void
-    let released = new Promise<void>((resolve) => (release = resolve))
-    await page.route(
-      (url) => /\.(ts|tsx|js)$/.test(url.pathname),
-      async (route) => {
-        await released
-        await route.continue()
-      },
-    )
+    await hold.attach(page, isModule)
     await page.goto('/', { waitUntil: 'commit' })
-    if (!(await hasInvokerCommands(page))) return release()
+    if (!(await hasInvokerCommands(page))) return hold.release()
 
     await example(page, 'dialog', 'With form').getByRole('button', { name: 'Open Dialog' }).click()
     await openDialog(page).getByLabel('Username').fill('@acme')
     await page.keyboard.press('Escape')
     assert.equal(await page.locator('dialog[open]').count(), 0)
 
-    release()
+    hold.release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     await openFrom(page, 'dialog', 'With form', 'Open Dialog')
     assert.equal(await openDialog(page).getByLabel('Username').inputValue(), '@acme')
