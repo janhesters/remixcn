@@ -220,6 +220,26 @@ describe('Prompt Input in the browser', () => {
     assert.equal(sent.length, 0)
   })
 
+  it('turns off Send alone with sendDisabled, and still hands Enter to your onSubmit', async (t) => {
+    let { container, act, sent } = setup(t, { sendDisabled: true })
+    await act(() => wait())
+    let { textarea, file, send } = parts(container)
+
+    await act(() => type(textarea, 'Hold on'))
+    await act(() => pick(file, ['a.txt']))
+    assert.ok(send.disabled)
+    assert.ok(!textarea.disabled)
+    assert.ok(!file.disabled)
+    assert.deepEqual(chips(container), ['a.txt'])
+
+    enter(textarea)
+    await act(() => wait())
+    assert.deepEqual(
+      sent.map((message) => message.text),
+      ['Hold on'],
+    )
+  })
+
   it('takes over the text and files someone added before the script ran', async (t) => {
     let sent: PromptInputMessage[] = []
     let node = <PromptInput onSubmit={(message) => void sent.push(message)} />

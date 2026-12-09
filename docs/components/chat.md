@@ -10,10 +10,10 @@ The thread of a conversation with an agent. Each turn is an AI Message inside a 
 
 | Part | Before the script runs, and without JavaScript | Once it runs |
 | --- | --- | --- |
-| The transcript | Every message is in the page, in a labelled log | Opens at the end, or where `defaultScrollPosition` says, and follows the reply at the live edge |
+| The transcript | Every message is in the page, in a log inside the scroll area named Messages | Opens at the end, or where `defaultScrollPosition` says, and follows the reply at the live edge |
 | The field | Posts the text and files to your `action`, as Prompt Input does | Calls your `onSend` instead |
 | Suggestions | Disabled, so a press sends nothing before `onSend` can | Call your `onSend` with the suggestion alone |
-| Copy, Edit, Retry, the ratings, Stop | Disabled, since only the script runs them | Work, as AI Message describes |
+| Copy, Edit, Retry, the ratings, Stop | Disabled, since only the script runs them. Stop waits for the script too, as AI Message's actions do | Work, as AI Message describes |
 
 ## Usage
 
@@ -44,9 +44,9 @@ Chat runs inside your client entry, as `ChatDemo` does. It isn't one itself: an 
 
 - `messages`: `ChatMessage[]`, each `{ id, role, text, files?, rating?, stopped? }`. Keep `id` the same while a reply streams and when it's retried, so its row, its focus and its rating stay. The text renders escaped, with fenced code in a Code Block.
 - `status`: `ready`, `submitted`, `streaming` or `error`, the AI SDK's statuses. `submitted` shows a pending row after the question. `streaming` marks the last reply busy. `error` counts as ready.
-- `onSend(message)`: gets Prompt Input's `{ text, files, formData }` when the person sends or picks a suggestion. Return `false` to keep the text and the files. While the agent answers, nothing is sent: the text stays and a status says why.
+- `onSend(message)`: gets Prompt Input's `{ text, files, formData }` when the person sends or picks a suggestion. Return `false` to keep the text and the files. While the agent answers, Send is off, as in AI Elements' Chat, and nothing is sent: the text stays, and Enter says why in a status.
 - `onStop()`: shows Stop in the field while the agent answers. Focus goes to the field once Stop goes away.
-- `onRetry(id)`, `onRate(rating, id)`, `onEdit(edit)`: AI Message's actions. Edit puts the question back in the field and focuses it.
+- `onRetry(id)`, `onRate(rating, id)`, `onEdit(edit)`: AI Message's actions. Edit puts the question back in the field and focuses it. While the agent answers, every reply's Retry waits, focusable, so a retry never starts beside a running reply. A reply without text, such as one stopped before its first chunk, offers Retry alone: it has nothing to copy or rate.
 - `suggestions`: prompts above the field, sent in one press. They stay focusable but do nothing while the agent answers.
 - `action`, `accept`, `multiple`, `placeholder`, `promptLabels`, `children`: passed to Prompt Input. `children` are your controls in the field, such as the Model Selector menus.
 - `defaultScrollPosition`: Message Scroller's, the end by default.
@@ -64,8 +64,8 @@ Stop's square and the empty conversation's dashed bubble.
 
 - **Anchoring.** Each question is the scroll anchor of its turn, so a sent question moves near the top of the view and the reply grows under it.
 - **The live edge.** While the reader is at the end, the transcript follows the reply. Once they scroll back, it keeps their place, and the jump button takes them to the latest message. From there it follows again.
-- **Sending.** Enter or Send sends; a suggestion sends its own text and leaves the draft alone. While the agent answers, a send keeps the text and a polite status says to stop the agent or wait. The field stays enabled, so focus never drops.
-- **Stopping.** Stop ends the reply through your `onStop`, and focus moves to the field. A message with `stopped` shows Stopped under it. When the reader stops before the first chunk, add the reply with `stopped` and empty text, as `ChatDemo` does, so the turn keeps its Retry.
+- **Sending.** Enter or Send sends; a suggestion sends its own text and leaves the draft alone. While the agent answers, Send is off, as in AI Elements' Chat, and Stop sits beside it. Enter keeps the text, and a polite status says to stop the agent or wait. The field stays enabled, so focus never drops.
+- **Stopping.** Stop ends the reply through your `onStop`, and focus moves to the field. It's disabled until the script runs, so it never shows as a button that does nothing. A message with `stopped` shows Stopped under it. When the reader stops before the first chunk, add the reply with `stopped` and empty text, as `ChatDemo` does, so the turn keeps its Retry, which is then its only action.
 - **Empty.** Without messages, an Empty state and the suggestions take the transcript's place.
 - **Files.** The names of a question's files show as Attachment chips above it.
 
@@ -73,13 +73,15 @@ Stop's square and the empty conversation's dashed bubble.
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `MessageScrollerProvider autoScroll`, `MessageScroller`, `Viewport`, `Content`, `Button` | The same parts | `aria-busy` on the log while a reply streams |
+| `MessageScrollerProvider autoScroll`, `MessageScroller`, `Viewport`, `Content`, `Button` | The same parts | The viewport is the scroll area named Messages, and the content its log, `aria-busy` while a reply streams |
 | `MessageScrollerItem messageId scrollAnchor` on the person's turn | The same | Each message keeps its `id` |
 | `Message` and `Bubble` per turn, `Markdown` for the reply | `AiMessage` | Escaped text with Code Blocks instead of a Markdown runtime, and AI Message's actions |
 | Reasoning and tool rows in a `Trace` | Not shipped | Compose Trace, Reasoning or Tool in your own rows |
 | `motion` entry animations | Not shipped | The scroller's own scroll behavior, which reduced motion respects |
 | `Empty` with `MessageCircleDashedIcon` | `Empty` with `ChatEmptyIcon` | |
 | `InputGroupTextarea` with a `+` menu and a send button | `PromptInput`, with `Suggestions` above | Native form, files, Stop while answering |
+| `canSend` is false while `busy`, so Send is off | `sendDisabled` while the agent answers | Enter still reaches Chat, which says why in a status |
+| No actions on the thread's replies; the Message page's Copy, ratings and Retry | AI Message's actions on each reply | Retry waits while any reply streams; a reply without text offers Retry alone |
 | `useChat` and `createChat` | Your `messages`, `status` and callbacks | `ChatDemo` scripts its turns with timers |
 | A tooltip Reset button | A text Reset button in the demo's header | |
 
@@ -88,8 +90,9 @@ Stop's square and the empty conversation's dashed bubble.
 Automated, in Chromium and Firefox here, and WebKit in CI:
 
 - A suggestion goes from pending to streaming to ready; its question settles near the top, and the view is at the end once the reply ends.
-- A reader who scrolls back while a reply streams keeps their place; the jump button returns them to the end, and the next reply is followed.
-- Typing with Shift+Enter, Stop with the keyboard, Retry, Copy and Edit; focus moves to the field when Stop goes away.
+- A reader who scrolls back while a reply streams keeps their place; the jump button returns them to the end, also while the same reply still streams, and the rest of it is followed.
+- Typing with Shift+Enter, Stop with the keyboard, Retry, Copy and Edit; focus moves to the field when Stop goes away. A reply stopped before its first chunk offers Retry alone.
+- In the browser lane: Send is off while the agent answers, an older reply's Retry waits while another streams, and a rating stays on its reply while that reply's and the next one's text change.
 - Text with markup shows as text; attached files show by name.
 - Without JavaScript, the saved thread shows and the field posts to its action.
 - axe-core finds no WCAG 2.2 A or AA violation, in both themes, after a stopped reply, and at 320px with text at 200%.

@@ -76,7 +76,7 @@ export interface ChatLabels {
   /** Shows under a reply the person stopped. */
   stopped: string
   stop: string
-  /** Said when someone sends while the agent still answers. */
+  /** Said when someone presses Enter while the agent still answers. */
   busy: string
   latest: string
   emptyTitle: string
@@ -106,14 +106,14 @@ export interface ChatProps {
   /**
    * Called with the message when the person sends one, or picks a
    * suggestion. The field empties afterwards, unless it returns false. While
-   * the agent answers, nothing is sent and the text stays.
+   * the agent answers, Send is off, nothing is sent and the text stays.
    */
   onSend?: (message: PromptInputMessage) => void | boolean
   /** Shows Stop while the agent answers. */
   onStop?: () => void
-  /** Shows Retry on each reply. */
+  /** Shows Retry on each reply. It waits while the agent answers. A reply without text offers only Retry. */
   onRetry?: (messageId: string) => void
-  /** Shows Good response and Bad response on each reply. */
+  /** Shows Good response and Bad response on each reply that has text. */
   onRate?: (rating: AiMessageRating | null, messageId: string) => void
   /** Called after Edit put a message's text back in the field. */
   onEdit?: (edit: AiMessageEdit) => void
@@ -235,6 +235,8 @@ export function Chat(handle: Handle<ChatProps>) {
   let notice = ''
   // Whether Stop had focus, which goes to the field when Stop leaves with the reply.
   let stopFocused = false
+  // Tasks run only in the browser, after the first commit. Until then Stop can't call you back.
+  let running = false
 
   let busy = () => handle.props.status === 'submitted' || handle.props.status === 'streaming'
   let field = () => root?.querySelector<HTMLTextAreaElement>('[data-slot="prompt-input"] textarea') ?? undefined
@@ -335,6 +337,13 @@ export function Chat(handle: Handle<ChatProps>) {
     if (!answering) notice = ''
     let last = messages.at(-1)
 
+    if (!running) {
+      handle.queueTask(() => {
+        running = true
+        void handle.update()
+      })
+    }
+
     return (
       <div
         data-slot="chat"
@@ -366,6 +375,8 @@ export function Chat(handle: Handle<ChatProps>) {
                     {messages.map((message) => {
                       let user = message.role === 'user'
                       let streaming = status === 'streaming' && !user && message === last
+                      // A reply without text, such as one stopped before its first chunk, has nothing to copy or rate.
+                      let empty = !user && message.text.trim() === ''
                       return (
                         <MessageScrollerItem key={message.id} messageId={message.id} scrollAnchor={user}>
                           {user && message.files && message.files.length > 0 ? (
@@ -376,10 +387,12 @@ export function Chat(handle: Handle<ChatProps>) {
                             from={message.role}
                             text={message.text}
                             streaming={streaming}
-                            rating={message.rating}
+                            rating={empty ? undefined : message.rating}
                             labels={messageLabels}
-                            onRate={user ? undefined : onRate}
+                            copy={!empty}
+                            onRate={user || empty ? undefined : onRate}
                             onRetry={user ? undefined : onRetry}
+                            retryDisabled={answering}
                             onEdit={user ? edit : undefined}
                           />
                           {!user && message.stopped ? (
@@ -427,6 +440,7 @@ export function Chat(handle: Handle<ChatProps>) {
             multiple={multiple}
             placeholder={placeholder}
             labels={promptLabels}
+            sendDisabled={answering && onSend !== undefined}
             onSubmit={onSend ? submit : undefined}
           >
             {children}
@@ -437,6 +451,7 @@ export function Chat(handle: Handle<ChatProps>) {
                 variant="outline"
                 aria-label={words.stop}
                 data-slot="chat-stop"
+                disabled={!running}
                 mix={[roundStyles, trackStop, on('click', stop)]}
               >
                 <StopIcon />

@@ -165,6 +165,33 @@ describe('AI Message in the browser', () => {
     assert.equal(button(reply(), 'Retry').getAttribute('aria-disabled'), 'true')
   })
 
+  it('holds Retry, focusable, with retryDisabled, and keeps the ratings', async (t) => {
+    let retries: string[] = []
+    let ratings: Array<AiMessageRating | null> = []
+    let { container, act } = mount(
+      t,
+      <AiMessage
+        messageId="r1"
+        from="assistant"
+        text="Done."
+        retryDisabled
+        onRetry={(id) => void retries.push(id)}
+        onRate={(rating) => void ratings.push(rating)}
+      />,
+    )
+    await act(() => nextFrame())
+
+    let retry = button(container, 'Retry')
+    retry.focus()
+    await act(() => retry.click())
+    await act(() => button(container, 'Good response').click())
+
+    assert.equal(retry.getAttribute('aria-disabled'), 'true')
+    assert.equal(document.activeElement, retry)
+    assert.deepEqual(retries, [])
+    assert.deepEqual(ratings, ['up'])
+  })
+
   it('follows a rating its owner holds', async (t) => {
     let set: (rating: AiMessageRating | null) => void = () => {}
     function Held(handle: Handle) {

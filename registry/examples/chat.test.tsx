@@ -17,7 +17,7 @@ const thread: ChatMessage[] = [
 const buttonNames = (html: string) => tags(html, 'button').map((button) => button.attributes.get('aria-label'))
 
 describe('Chat on the server', () => {
-  it('renders every message in a labelled log, each row anchored on its question and keyed by its id', async () => {
+  it('renders every message in a log inside the scroll area named Messages, each row anchored on its question and keyed by its id', async () => {
     let html = await renderToString(<Chat messages={thread} status="streaming" />)
 
     let viewport = attributes(html, 'slot:message-scroller-viewport')
@@ -110,6 +110,35 @@ describe('Chat on the server', () => {
     assert.equal(attributes(html, 'form').get('action'), '/chat')
     let send = tags(html, 'button').find((button) => button.attributes.get('aria-label') === 'Send')
     assert.ok(send && !send.attributes.has('disabled'))
+  })
+
+  it('renders Stop disabled until the browser can call onStop', async () => {
+    let html = await renderToString(<Chat messages={thread} status="streaming" onSend={() => {}} onStop={() => {}} />)
+
+    let stop = tags(html, 'button').find((button) => button.attributes.get('aria-label') === 'Stop')
+    assert.ok(stop, 'Stop shows while the agent answers')
+    assert.ok(stop.attributes.has('disabled'))
+  })
+
+  it('keeps Send on for a field that only posts to its action, also while the agent answers', async () => {
+    let html = await renderToString(<Chat messages={thread} status="streaming" action="/chat" />)
+    let send = tags(html, 'button').find((button) => button.attributes.get('aria-label') === 'Send')
+
+    assert.ok(send && !send.attributes.has('disabled'))
+  })
+
+  it('offers only Retry on a stopped reply without text, since it has nothing to copy or rate', async () => {
+    let stoppedEarly: ChatMessage[] = [
+      { id: 'q1', role: 'user', text: 'Fix the build' },
+      { id: 'r1', role: 'assistant', text: '', stopped: true, rating: 'up' },
+    ]
+    let html = await renderToString(
+      <Chat messages={stoppedEarly} onSend={() => {}} onRetry={() => {}} onRate={() => {}} />,
+    )
+    let reply = html.slice(html.indexOf('data-message-id="r1"'))
+
+    assert.deepEqual(buttonNames(reply), ['Retry', 'Scroll to the latest message', 'Send'])
+    assert.equal(slots(reply, 'chat-stopped').length, 1)
   })
 
   it('renders the demo empty, or with the thread it starts from', async () => {

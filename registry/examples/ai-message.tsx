@@ -85,6 +85,8 @@ export interface AiMessageProps {
   onRate?: (rating: AiMessageRating | null, messageId: string) => void
   /** Shows Retry on a reply. Called with the message's id, such as for the AI SDK's regenerate. */
   onRetry?: (messageId: string) => void
+  /** Holds Retry, focusable, such as while another reply of the thread streams. */
+  retryDisabled?: boolean
   /** Shows Edit on the person's message. Called with its id and text, to put back in your field. */
   onEdit?: (edit: AiMessageEdit) => void
   /** Whether to show Copy. Defaults to true. */
@@ -423,8 +425,8 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
   }
 
   function retry() {
-    let { messageId, streaming, onRetry } = handle.props
-    if (streaming) return
+    let { messageId, streaming, retryDisabled, onRetry } = handle.props
+    if (streaming || retryDisabled) return
     // A new reply starts without a rating.
     ownRating = null
     onRetry?.(messageId)
@@ -441,6 +443,7 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
       rating,
       onRate,
       onRetry,
+      retryDisabled = false,
       onEdit,
       copy = true,
       actions,
@@ -531,7 +534,12 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
                 </AiMessageAction>
               ) : null}
               {showRetry ? (
-                <AiMessageAction label={words.retry} disabled={waiting} focusableWhenDisabled mix={on('click', retry)}>
+                <AiMessageAction
+                  label={words.retry}
+                  disabled={waiting || retryDisabled}
+                  focusableWhenDisabled
+                  mix={on('click', retry)}
+                >
                   <RetryIcon />
                 </AiMessageAction>
               ) : null}

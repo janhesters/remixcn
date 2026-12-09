@@ -51,7 +51,7 @@ The component reads its props on every render, so a new chunk updates the same m
 | Copy | both | `copy` isn't `false` | Copies `text` once the browser confirms the write, shows a check for two seconds and says "Copied" in a status, or says when the browser refuses |
 | Edit | the person's message | `onEdit` | Calls `onEdit({ messageId, text })`, to put the text back in your field |
 | Good response, Bad response | the reply | `onRate` or `rating` | Toggles with `aria-pressed`, and calls `onRate(rating, messageId)` with `'up'`, `'down'` or `null` |
-| Retry | the reply | `onRetry` | Calls `onRetry(messageId)` and clears the rating it keeps |
+| Retry | the reply | `onRetry` | Calls `onRetry(messageId)` and clears the rating it keeps. With `retryDisabled`, it stays focusable but does nothing |
 
 Each action is a ghost icon button named by its label, with a tooltip that shows the label on hover and keyboard focus. Add your own with `actions` and `AiMessageAction`.
 
@@ -69,6 +69,7 @@ Each action is a ghost icon button named by its label, with a tooltip that shows
 | `rating` | `'up' \| 'down' \| null` | not set: kept by the message | The rating, for a rating you hold |
 | `onRate` | `(rating, messageId) => void` | | Shows the rating buttons on a reply |
 | `onRetry` | `(messageId) => void` | | Shows Retry on a reply |
+| `retryDisabled` | `boolean` | `false` | Holds Retry, focusable, such as while another reply of the thread streams |
 | `onEdit` | `(edit: AiMessageEdit) => void` | | Shows Edit on the person's message |
 | `copy` | `boolean` | `true` | Shows Copy |
 | `actions` | `RemixNode` | | More actions after the built-in ones |

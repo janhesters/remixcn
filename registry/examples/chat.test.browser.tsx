@@ -158,6 +158,7 @@ describe('Chat', () => {
 
     type(field(root), 'One more thing')
     await wait()
+    assert.equal(button(root, 'Send').disabled, true, 'Send waits while the agent answers')
     enter(field(root))
     await wait()
 
@@ -170,6 +171,7 @@ describe('Chat', () => {
 
     await control.set({ status: 'ready' })
     assert.equal(root.querySelector('[data-slot="chat-notice"]')?.textContent, '')
+    assert.equal(button(root, 'Send').disabled, false)
     enter(field(root))
     await wait()
     assert.deepEqual(
@@ -261,7 +263,7 @@ describe('Chat', () => {
     assert.equal(document.activeElement, field(root))
   })
 
-  it("keeps a streaming reply's row, its focus and its rating as chunks arrive, and marks only it busy", async (t) => {
+  it("keeps a streaming reply's row and its focus as chunks arrive, and marks only it busy", async (t) => {
     let { root, control } = await setup(t, {
       messages: [...thread, { id: 'q2', role: 'user', text: 'And the colors?' }],
       status: 'submitted',
@@ -299,6 +301,75 @@ describe('Chat', () => {
     assert.equal(document.activeElement, copy)
     assert.ok(row?.textContent?.includes('They are tokens.'))
     assert.deepEqual(bodies(), [null, null])
+  })
+
+  it("keeps an older reply's Retry focusable but inert while another reply streams", async (t) => {
+    let retried: string[] = []
+    let { root, control } = await setup(t, {
+      messages: [
+        ...thread,
+        { id: 'q2', role: 'user', text: 'And the colors?' },
+        { id: 'r2', role: 'assistant', text: 'They are' },
+      ],
+      status: 'streaming',
+      props: { onRetry: (id) => void retried.push(id) },
+    })
+
+    let older = button(root.querySelector('[data-message-id="r1"]')!, 'Retry')
+    older.focus()
+    older.click()
+    await wait()
+
+    assert.deepEqual(retried, [])
+    assert.equal(document.activeElement, older)
+    assert.equal(older.getAttribute('aria-disabled'), 'true')
+
+    await control.set({ status: 'ready' })
+    older.click()
+    await wait()
+    assert.deepEqual(retried, ['r1'])
+  })
+
+  it('keeps a rating on its reply while that reply and the next one change their text', async (t) => {
+    let rated: Array<[string | null, string]> = []
+    let question: ChatMessage = { id: 'q2', role: 'user', text: 'And the colors?' }
+    let { root, control } = await setup(t, {
+      props: { onRate: (rating, id) => void rated.push([rating, id]), onRetry: () => {} },
+    })
+    let reply = () => root.querySelector('[data-slot="message-scroller-item"][data-message-id="r1"]')!
+    let row = reply()
+
+    button(row, 'Good response').click()
+    await wait()
+    assert.deepEqual(rated, [['up', 'r1']])
+
+    await control.set({
+      messages: [{ ...thread[0]! }, { ...thread[1]!, text: 'In app/root.tsx, beside the document.' }, question],
+      status: 'submitted',
+    })
+    for (let text of ['They', 'They are tokens', 'They are tokens in app/theme.css.']) {
+      await control.set({
+        messages: [
+          { ...thread[0]! },
+          { ...thread[1]!, text: 'In app/root.tsx, beside the document.' },
+          question,
+          { id: 'r2', role: 'assistant', text },
+        ],
+        status: 'streaming',
+      })
+      assert.equal(reply(), row)
+      assert.equal(button(row, 'Good response').getAttribute('aria-pressed'), 'true')
+      assert.equal(
+        button(root.querySelector('[data-message-id="r2"]')!, 'Good response').getAttribute('aria-pressed'),
+        'false',
+      )
+    }
+    await control.set({ status: 'ready' })
+
+    assert.ok(row.textContent?.includes('beside the document'))
+    assert.equal(button(row, 'Good response').getAttribute('aria-pressed'), 'true')
+    assert.equal(button(row, 'Bad response').getAttribute('aria-pressed'), 'false')
+    assert.deepEqual(rated, [['up', 'r1']])
   })
 
   it('shows the empty conversation until the first message, then the transcript', async (t) => {

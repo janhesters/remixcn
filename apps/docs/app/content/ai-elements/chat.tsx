@@ -47,12 +47,12 @@ import { Chat } from '#remixcn/components/chat.tsx'
   accessibility: () => (
     <List>
       <li>
-        The transcript is a log that's <Code>aria-busy</Code> while a reply streams, so screen readers wait for it to
-        settle.
+        The transcript is a scroll area named Messages around a log that's <Code>aria-busy</Code> while a reply streams,
+        so screen readers wait for it to settle.
       </li>
       <li>
-        While the agent answers, a send keeps the text, and a polite status says to stop the agent or wait. The field
-        stays enabled, so focus never drops.
+        While the agent answers, Send is off, as in AI Elements' Chat, and Stop sits beside it. Enter keeps the text,
+        and a polite status says to stop the agent or wait. The field stays enabled, so focus never drops.
       </li>
       <li>Edit puts the question back in the field and focuses it.</li>
     </List>
@@ -77,6 +77,10 @@ import { Chat } from '#remixcn/components/chat.tsx'
       </li>
       <li>
         A reply stopped before its first chunk keeps its row, empty and marked Stopped, so Retry answers the same turn.
+        It offers Retry alone, since it has nothing to copy or rate.
+      </li>
+      <li>
+        While the agent answers, every reply's Retry waits, focusable, so a retry never starts beside a running reply.
       </li>
       <li>Without messages, an Empty state and the suggestions take the transcript's place.</li>
     </List>

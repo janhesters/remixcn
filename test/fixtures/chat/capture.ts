@@ -1,9 +1,10 @@
 // Captures the Chat examples in headless Chromium for UI reviews: the
 // desktop and narrow pages in both themes, and the states in between: an
 // empty conversation, a question waiting for its reply, a reply streaming,
-// a stopped reply with Stop gone, a reader scrolled back with the jump to
-// the latest message, attached files, forced colors, right-to-left text,
-// and a narrow screen with text at 200%.
+// a stopped reply with Stop gone, a reply stopped before its first chunk
+// with Retry alone, a draft typed while Send waits, a reader scrolled back
+// with the jump to the latest message, attached files, forced colors,
+// right-to-left text, and a narrow screen with text at 200%.
 // Run `bun run capture:chat-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -67,6 +68,29 @@ const shots: Shot[] = [
       await sendAndRun(page, 'Chat demo', 1200)
       await demo(page).getByRole('button', { name: 'Stop' }).click()
       await page.clock.runFor(100)
+    },
+  },
+  {
+    name: 'stopped-early-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[data-example="Chat demo"]',
+    async prepare(page) {
+      // Stopped before its first chunk: the reply has no text, so it offers Retry alone.
+      await sendAndRun(page, 'Chat demo', 300)
+      await demo(page).getByRole('button', { name: 'Stop' }).click()
+      await page.clock.runFor(100)
+    },
+  },
+  {
+    name: 'busy-dark',
+    width: desktop,
+    colorScheme: 'dark',
+    clip: '[data-example="Chat demo"]',
+    async prepare(page) {
+      // A draft typed while the reply streams: Send is off, with Stop beside it.
+      await sendAndRun(page, 'Chat demo', 1200)
+      await demo(page).getByRole('textbox', { name: 'Message' }).fill('Also add a keyboard shortcut.')
     },
   },
   {
