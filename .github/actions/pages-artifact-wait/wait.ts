@@ -13,34 +13,27 @@ export interface ListedArtifact {
 }
 
 /** The client's `listArtifacts()` without options: this run's artifacts, from the Actions Results service. */
-export type ListArtifacts = () => Promise<{ artifacts: readonly ListedArtifact[] }>
+type ListArtifacts = () => Promise<{ artifacts: readonly ListedArtifact[] }>
 
 /** The seconds between lookups after the first one, which runs at once: 60 in all. */
 export const retryDelaysSeconds: readonly number[] = [1, 2, 4, 8, 15, 15, 15]
 
-export type WaitOutcome =
+type WaitOutcome =
   | { status: 'found'; lookups: number; waitedSeconds: number }
   | { status: 'missing'; lookups: number; waitedSeconds: number }
   | { status: 'duplicate'; lookups: number; ids: number[] }
   | { status: 'mismatch'; lookups: number; id: number }
   | { status: 'error'; lookups: number; error: unknown }
 
-export interface WaitOptions {
+interface WaitOptions {
   list: ListArtifacts
   name: string
   id: number
   sleep: (seconds: number) => Promise<void>
-  delays?: readonly number[]
 }
 
 /** Lists until the name has a match, then says whether it's exactly the upload. */
-export async function waitForArtifact({
-  list,
-  name,
-  id,
-  sleep,
-  delays = retryDelaysSeconds,
-}: WaitOptions): Promise<WaitOutcome> {
+async function waitForArtifact({ list, name, id, sleep }: WaitOptions): Promise<WaitOutcome> {
   let waitedSeconds = 0
   for (let lookups = 1; ; lookups++) {
     let artifacts: readonly ListedArtifact[]
@@ -56,7 +49,7 @@ export async function waitForArtifact({
         ? { status: 'found', lookups, waitedSeconds }
         : { status: 'mismatch', lookups, id: matches[0]!.id }
     }
-    let delay = delays[lookups - 1]
+    let delay = retryDelaysSeconds[lookups - 1]
     if (delay === undefined) return { status: 'missing', lookups, waitedSeconds }
     await sleep(delay)
     waitedSeconds += delay
@@ -70,14 +63,14 @@ export const recovery =
 const jwtShaped = /\beyJ[\w-]*\.[\w-]*\.[\w-]*/g
 
 /** An error's message on one line, without the runtime token or anything shaped like a token. */
-export function describeError(error: unknown, secrets: readonly string[] = []): string {
+function describeError(error: unknown, secrets: readonly string[] = []): string {
   let message = error instanceof Error ? error.message : String(error)
   for (let secret of secrets) if (secret) message = message.split(secret).join('***')
   return message.replace(jwtShaped, '***').replace(/\s+/g, ' ').trim() || 'no message'
 }
 
 /** The log line of an outcome: what the lookup saw, and for a failure, how to recover. */
-export function describeOutcome(outcome: WaitOutcome, name: string, id: number, secrets: readonly string[] = []) {
+function describeOutcome(outcome: WaitOutcome, name: string, id: number, secrets: readonly string[] = []) {
   let tries = (lookups: number) => `${lookups} lookup${lookups === 1 ? '' : 's'}`
   switch (outcome.status) {
     case 'found':
@@ -94,23 +87,22 @@ export function describeOutcome(outcome: WaitOutcome, name: string, id: number, 
 }
 
 /** The upload's ID from the step's input: a positive whole number, or undefined. */
-export function parseArtifactId(input: string): number | undefined {
+function parseArtifactId(input: string): number | undefined {
   if (!/^[1-9][0-9]*$/.test(input.trim())) return undefined
   let id = Number(input.trim())
   return Number.isSafeInteger(id) ? id : undefined
 }
 
-export interface RunOptions {
+interface RunOptions {
   input: (name: 'name' | 'artifact-id') => string
   list: ListArtifacts
   sleep: (seconds: number) => Promise<void>
   info: (message: string) => void
   secrets?: readonly string[]
-  delays?: readonly number[]
 }
 
 /** The action: reads its inputs, waits, logs the outcome, and returns the failure that stops the job, if any. */
-export async function run({ input, list, sleep, info, secrets = [], delays }: RunOptions): Promise<string | undefined> {
+export async function run({ input, list, sleep, info, secrets = [] }: RunOptions): Promise<string | undefined> {
   let name = input('name').trim()
   let id = parseArtifactId(input('artifact-id'))
   if (!name) return 'The step names no artifact. Pass the name the upload used, such as github-pages.'
@@ -123,7 +115,6 @@ export async function run({ input, list, sleep, info, secrets = [], delays }: Ru
     list,
     name,
     id,
-    delays,
     sleep: async (seconds) => {
       info(`No artifact named "${name}" is listed yet. Looking again in ${seconds} s.`)
       await sleep(seconds)
