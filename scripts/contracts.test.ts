@@ -1153,6 +1153,8 @@ jobs:
 
 describe('checkPagesWorkflow', () => {
   let sha = 'a'.repeat(40)
+  let setupOrder =
+    'after the commit check and before the site build, set up an exact Node with a pinned actions/setup-node, set up mise with a pinned jdx/mise-action, install the Bun that package.json\'s packageManager names with "mise install", put the folder mise names for it on the path, and install with "bun install --frozen-lockfile", in that order'
   let workflow = `name: Pages
 
 on:
@@ -1191,11 +1193,25 @@ jobs:
         env:
           COMMIT: \${{ inputs.commit }}
         run: git merge-base --is-ancestor "$COMMIT" origin/main
+      - uses: actions/setup-node@${sha} # v7.1.0
+        with:
+          node-version: 24.3.0
+      - uses: jdx/mise-action@${sha} # v5.6.0
+      - name: Install the commit's Bun
+        run: |
+          bun="$(node -p 'require("./package.json").packageManager')"
+          mise install "$bun"
+          echo "$(mise where "$bun")/bin" >> "$GITHUB_PATH"
       - run: bun install --frozen-lockfile
       - name: Build the site
         run: bun run build:site -- --out dist/site
-      - name: Add the registry
-        run: bun run build:registry -- --out dist/site/r
+      - name: Check the registry
+        run: |
+          if [ -f scripts/registry-checks.ts ]; then
+            echo "The site build checked the registry."
+          else
+            bun run build:registry -- --out dist/site/r
+          fi
       - name: Record the commit and checksums
         env:
           COMMIT: \${{ inputs.commit }}
@@ -1278,6 +1294,7 @@ jobs:
       '"actions/checkout@v7": pin each action to a full commit SHA',
       'workflows read no secrets ("secrets.NPM_TOKEN")',
       'Pages publishes nothing but the site ("npm publish")',
+      setupOrder,
     ])
   })
 
@@ -1294,7 +1311,7 @@ jobs:
       )
 
     assert.deepEqual(checkPagesWorkflow(fragile), [
-      'check the commit is on main, build the site into dist/site, then the registry into dist/site/r, record the checksums, upload dist/site, check the upload, and deploy it, in that order',
+      'check the commit is on main, build the site into dist/site with its registry, check the registry, record the checksums, upload dist/site, check the upload, and deploy it, in that order',
       'the upload keeps the site\'s .nojekyll, as "include-hidden-files: true"',
       'the checks run as the workflow\'s own steps, since an earlier commit for a rollback may lack a script ("run: node scripts/site-checksums.ts dist/site >> "$GITHUB_STEP_SUMMARY"")',
     ])
@@ -1387,14 +1404,92 @@ jobs:
     ])
   })
 
-  it('reports a registry built before the site, whose build would replace it', () => {
-    let swapped = workflow
-      .replace('run: bun run build:site -- --out dist/site\n', 'run: SITE\n')
-      .replace('run: bun run build:registry -- --out dist/site/r\n', 'run: bun run build:site -- --out dist/site\n')
-      .replace('run: SITE\n', 'run: bun run build:registry -- --out dist/site/r\n')
+  it("reports a build without Node, the commit's Bun or the frozen install before it", () => {
+    let without = (text: string) => {
+      assert.ok(workflow.includes(text), text)
+      return checkPagesWorkflow(workflow.replace(text, ''))
+    }
 
-    assert.deepEqual(checkPagesWorkflow(swapped), [
-      'check the commit is on main, build the site into dist/site, then the registry into dist/site/r, record the checksums, upload dist/site, check the upload, and deploy it, in that order',
+    assert.deepEqual(
+      without('      - uses: actions/setup-node@' + sha + ' # v7.1.0\n        with:\n          node-version: 24.3.0\n'),
+      [setupOrder],
+    )
+    assert.deepEqual(
+      checkPagesWorkflow(workflow.replace('          node-version: 24.3.0\n', '          node-version: lts/*\n')),
+      [setupOrder],
+    )
+    assert.deepEqual(without('      - uses: jdx/mise-action@' + sha + ' # v5.6.0\n'), [setupOrder])
+    assert.deepEqual(without('          mise install "$bun"\n'), [setupOrder])
+    assert.deepEqual(without('          echo "$(mise where "$bun")/bin" >> "$GITHUB_PATH"\n'), [setupOrder])
+    assert.deepEqual(
+      checkPagesWorkflow(
+        workflow.replace('      - run: bun install --frozen-lockfile\n', '      - run: bun install\n'),
+      ),
+      [setupOrder],
+    )
+
+    let late = workflow
+      .replace('      - run: bun install --frozen-lockfile\n', '')
+      .replace(
+        '      - name: Check the registry\n',
+        '      - run: bun install --frozen-lockfile\n      - name: Check the registry\n',
+      )
+    assert.deepEqual(checkPagesWorkflow(late), [setupOrder])
+  })
+
+  it("accepts mise's folder kept in a variable, and puts nothing else on the path", () => {
+    let kept = workflow.replace(
+      '          echo "$(mise where "$bun")/bin" >> "$GITHUB_PATH"\n',
+      '          installed="$(mise where "$bun")"\n          echo "$installed/bin" >> "$GITHUB_PATH"\n',
+    )
+    assert.deepEqual(checkPagesWorkflow(kept), [])
+    assert.deepEqual(
+      checkPagesWorkflow(kept.replace('          installed="$(mise where "$bun")"\n', '          installed=/opt\n')),
+      [setupOrder],
+    )
+
+    let unrelated = workflow.replace(
+      '          mise install "$bun"\n          echo "$(mise where "$bun")/bin" >> "$GITHUB_PATH"\n',
+      '          echo "$HOME/.bun/bin" >> "$GITHUB_PATH"\n',
+    )
+    assert.deepEqual(checkPagesWorkflow(unrelated), [
+      setupOrder,
+      'only the folder mise names for the commit\'s Bun goes on the path ("echo "$HOME/.bun/bin" >> "$GITHUB_PATH"")',
+    ])
+
+    let extra = workflow.replace(
+      '      - run: bun install --frozen-lockfile\n',
+      '      - run: echo /opt/tools >> "$GITHUB_PATH"\n      - run: bun install --frozen-lockfile\n',
+    )
+    assert.deepEqual(checkPagesWorkflow(extra), [
+      'only the folder mise names for the commit\'s Bun goes on the path ("- run: echo /opt/tools >> "$GITHUB_PATH"")',
+    ])
+  })
+
+  it('reports a registry step that drops its checks or runs before the site build', () => {
+    let missing =
+      'after the site build, a step named "Check the registry" deploys the registry the site build checked when the commit has scripts/registry-checks.ts, and builds it again with "bun run build:registry -- --out dist/site/r" otherwise'
+
+    assert.deepEqual(
+      checkPagesWorkflow(
+        workflow.replace(
+          '            bun run build:registry -- --out dist/site/r\n',
+          '            echo "Nothing to check."\n',
+        ),
+      ),
+      [missing],
+    )
+    assert.deepEqual(checkPagesWorkflow(workflow.replace('if [ -f scripts/registry-checks.ts ]', 'if true')), [missing])
+
+    let step = workflow.slice(
+      workflow.indexOf('      - name: Check the registry\n'),
+      workflow.indexOf('      - name: Record the commit and checksums\n'),
+    )
+    let early = workflow
+      .replace(step, '')
+      .replace('      - name: Build the site\n', step + '      - name: Build the site\n')
+    assert.deepEqual(checkPagesWorkflow(early), [
+      'check the commit is on main, build the site into dist/site with its registry, check the registry, record the checksums, upload dist/site, check the upload, and deploy it, in that order',
     ])
   })
 })
