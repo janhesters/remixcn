@@ -6,7 +6,7 @@ import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createMenuExamples } from './fixtures/menus/server.tsx'
-import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
+import { phase, probe, step, traceContext, traceOnFailure, watchPage } from './phases.ts'
 
 // Each test records its phases, so one that fails or never finishes says where it was (#327).
 const it = probe('menus')
@@ -24,16 +24,26 @@ async function open(t: TestContext, { path = '/', hydrate = true, colorScheme = 
   // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
   // and server. So a context a test opens beside that page closes first: on Node 24.3.0 a connection
   // it keeps open, even one that never sent a request, holds the server's close (#327).
-  let contexts: BrowserContext[] = []
-  t.after(() => Promise.all(contexts.map((context) => context.close())))
+  // Each keeps its trace before its context closes.
+  let contexts: { context: BrowserContext; stopTrace: () => Promise<void> }[] = []
+  t.after(() =>
+    Promise.all(
+      contexts.map(async ({ context, stopTrace }) => {
+        await stopTrace()
+        await context.close()
+      }),
+    ),
+  )
   let page = watchPage(t, await step(t, "t.serve(): open the runner's page", () => t.serve(server)))
   let browser = page.context().browser()!
-  /** Opens a page in a context of its own beside the runner's, recorded as `label`. */
+  /** Opens a page in a context of its own beside the runner's, recorded and traced as `label`. */
   let newPage = async (label: string, options: BrowserContextOptions, { watchdog = true } = {}) => {
     let context = await step(t, `${label}: browser.newContext(${JSON.stringify(options)})`, () =>
       browser.newContext({ baseURL: server.baseUrl, ...options }),
     )
-    contexts.push(context)
+    let entry = { context, stopTrace: async () => {} }
+    contexts.push(entry)
+    entry.stopTrace = await step(t, `${label}: start the trace`, () => traceContext(t, context, label))
     return watchPage(t, await step(t, `${label}: context.newPage()`, () => context.newPage()), { label, watchdog })
   }
   await step(t, 'start the trace', () => trace.start(page))
