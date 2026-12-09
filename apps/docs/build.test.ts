@@ -450,6 +450,7 @@ describe('the site build', () => {
       let title = decode(attribute(html, /<title>([^<]*)<\/title>/))!
       let heading = decode(attribute(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.replace(/<[^>]*>/g, ''))?.trim()
       let named = JSON.parse(front[1]!) as string
+      assert.ok(named.trim() !== '', `${twin} has a title`)
       assert.ok(
         title.startsWith(named) || named === heading,
         `${twin}: ${named} names its page, as its title or heading does`,

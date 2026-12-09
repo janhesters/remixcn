@@ -147,6 +147,18 @@ describe("the site's machine-readable files", () => {
     assert.equal(itemUrlTemplate, 'https://remixcn.com/r/{name}.json')
     assert.ok(install.includes(itemUrlTemplate))
 
+    // Each section has a heading of its own, so the Registry guides read apart from the registry's files.
+    let headings = text.split('\n').filter((line) => line.startsWith('## '))
+    assert.deepEqual(headings, [...new Set(headings)])
+    let registryStart = text.indexOf('\n## Registry\n')
+    assert.ok(registryStart > 0, 'llms.txt has a Registry section')
+    let registryGuides = text.slice(registryStart, text.indexOf('\n## ', registryStart + 1))
+    assert.ok(
+      registryGuides.includes(`(${publicUrl(markdownHref('docs/registry/examples/'))})`),
+      'it lists the Registry guides',
+    )
+    assert.ok(!registryGuides.includes(registryIndexUrl), 'the registry index stays out of the Registry guides')
+
     let aiElementsStart = text.indexOf('\n## AI Elements\n')
     let aiElements = text.slice(aiElementsStart, text.indexOf('\n## ', aiElementsStart + 1))
     assert.ok(
