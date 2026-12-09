@@ -13,7 +13,10 @@ import {
   shadcnAddCommand,
   shadcnCommands,
   shadcnDiscoveryCommands,
+  shadcnPackage,
   shadcnSetupComponentsJson,
+  testedShadcnRun,
+  testedShadcnVersion,
   themeHrefSnippet,
   themeLinkSnippet,
   themePath,
@@ -188,6 +191,11 @@ export const page: DocsPage = {
           <li>
             Nothing is added to your dependencies. The components import only <Code>remix/component</Code> and each
             other.
+          </li>
+          <li>
+            <Code>{shadcnPackage}</Code> runs shadcn's newest release. RemixCN's tests run these steps with shadcn{' '}
+            {testedShadcnVersion}; to repeat them with that release, start it as <Code>{testedShadcnRun}</Code>, such as{' '}
+            <Code>{`${testedShadcnRun} add ${namespace}/button`}</Code>.
           </li>
           <li>
             Add several items in one command, each with its namespace, such as{' '}

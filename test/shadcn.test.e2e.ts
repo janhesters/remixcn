@@ -28,7 +28,7 @@ import { createTestServer } from 'remix/node-fetch-server/test'
 import { after, before, describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { agentPromptCommands } from '../apps/docs/app/agent-prompt.ts'
+import { agentPrompt, agentPromptCommands } from '../apps/docs/app/agent-prompt.ts'
 import { guideCommands } from '../apps/docs/app/content/cli.tsx'
 import { getCodeSetup } from '../apps/docs/app/create.tsx'
 import {
@@ -334,6 +334,39 @@ router.get('/${name}', (context) => context.render(<${component} />))
       },
     )
   }
+
+  it(
+    "follows the prompt in an app whose components.json exists: the theme lands where the prompt links it, and the app's own stylesheet and registries stay",
+    { timeout: 120_000 },
+    async () => {
+      // The prompt keeps an existing components.json, with its other settings and registries, and links the theme at its default path.
+      let app = createApp('agent-prompt-existing', 'namespaced')
+      let given = JSON.parse(readFileSync(join(app, 'components.json'), 'utf8'))
+      let existing = {
+        ...given,
+        tailwind: { ...given.tailwind, css: 'app/styles/app.css' },
+        registries: { ...given.registries, '@acme': 'https://registry.example.com/r/{name}.json' },
+      }
+      writeFileSync(join(app, 'components.json'), JSON.stringify(existing, null, 2))
+      let stylesheet = 'body { margin: 0; }\n'
+      mkdirSync(join(app, 'app/styles'), { recursive: true })
+      writeFileSync(join(app, 'app/styles/app.css'), stylesheet)
+
+      let address = agentPromptCommands.namespaced.split(' ')[3]!.replace('<name>', 'button')
+      let result = await runNode([shadcn, 'add', address, '--yes'], app)
+
+      assert.equal(result.status, 0, result.output)
+      checkInstalled(app, await closure([`${origin}r/button.json`]))
+      assert.ok(agentPrompt.includes(themePath), themePath)
+      assert.ok(existsSync(join(app, themePath)), themePath)
+      assert.equal(readFileSync(join(app, 'app/styles/app.css'), 'utf8'), stylesheet)
+      let config = JSON.parse(readFileSync(join(app, 'components.json'), 'utf8'))
+      assert.equal(config.css, undefined)
+      assert.equal(config.tailwind.css, existing.tailwind.css)
+      assert.deepEqual(config.registries, existing.registries)
+      typecheck(app)
+    },
+  )
 
   /** Runs a documented shadcn command, such as `npx shadcn@latest add @remixcn/button`, with the pinned CLI against the local registry. */
   async function runShadcn(command: string, app: string, ...options: string[]) {
