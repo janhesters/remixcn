@@ -551,7 +551,7 @@ export function ClaimableBalance() {
           <ItemContent mix={s.gap3}>
             <SummaryRow label="Net Royalties" value="$0.00" />
             <SummaryRow label="Processing Fee" value="-$0.00" />
-            <Separator decorative />
+            <Separator role="none" />
             <SummaryRow label="Total Ready to Claim" value="$0.00 USD" strong />
           </ItemContent>
         </Item>
@@ -649,12 +649,12 @@ export function SavingsProgress() {
           <span mix={s.muted}>Projected Finish</span>
           <span mix={s.strong}>October 2024</span>
         </div>
-        <Separator decorative />
+        <Separator role="none" />
         <div mix={styles.fact}>
           <span mix={s.muted}>Monthly Average</span>
           <span mix={s.strong}>$1,250</span>
         </div>
-        <Separator decorative />
+        <Separator role="none" />
         <div mix={styles.fact}>
           <span mix={s.muted}>Top Contributor</span>
           <span mix={s.strong}>Auto-Transfer</span>

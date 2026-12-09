@@ -471,7 +471,7 @@ export function ClaimableBalance() {
               <span mix={styles.muted}>Processing Fee</span>
               <span mix={styles.amount}>-${usd(fee)}</span>
             </div>
-            <Separator decorative />
+            <Separator role="none" />
             <div mix={styles.spread}>
               <span mix={styles.muted}>Total Ready to Claim</span>
               <span mix={styles.total}>${usd(total)} USD</span>

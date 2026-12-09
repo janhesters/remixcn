@@ -49,7 +49,7 @@ export function SiteHeader() {
     <header mix={styles.header}>
       <div mix={styles.bar}>
         <SidebarTrigger mix={styles.trigger} />
-        <Separator orientation="vertical" decorative mix={styles.separator} />
+        <Separator orientation="vertical" mix={styles.separator} />
         <h1 mix={styles.title}>Documents</h1>
         <div mix={styles.actions}>
           <a

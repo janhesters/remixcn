@@ -204,7 +204,7 @@ export function SeparatorVerticalMenu() {
   return () => (
     <div mix={menuStyles}>
       {entries.map((entry, index) => [
-        index > 0 ? <Separator key={`${entry.title}-separator`} orientation="vertical" decorative /> : null,
+        index > 0 ? <Separator key={`${entry.title}-separator`} orientation="vertical" /> : null,
         <div key={entry.title} mix={entryStyles}>
           <span style={{ fontWeight: 500 }}>{entry.title}</span>
           <span mix={mutedStyles}>{entry.detail}</span>
@@ -215,8 +215,8 @@ export function SeparatorVerticalMenu() {
 }
 
 /**
- * Decorative lines between terms and values. A description list holds only
- * its terms and values, so each pair is its own list with a line between.
+ * Separators between terms and values. A description list holds only its
+ * terms and values, so each pair is its own list with a line between.
  */
 export function SeparatorInList() {
   let pairs = [
@@ -228,7 +228,7 @@ export function SeparatorInList() {
   return () => (
     <div mix={listStyles}>
       {pairs.map(([term, value], index) => [
-        index > 0 ? <Separator key={`${term}-separator`} decorative /> : null,
+        index > 0 ? <Separator key={`${term}-separator`} /> : null,
         <dl key={term} mix={pairStyles}>
           <dt>{term}</dt>
           <dd>{value}</dd>

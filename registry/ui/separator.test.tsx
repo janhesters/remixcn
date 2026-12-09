@@ -22,7 +22,17 @@ describe('Separator', () => {
     assert.equal(separator.get('data-orientation'), 'vertical')
   })
 
-  it('hides a decorative separator from assistive technology, in either orientation', async () => {
+  it("takes a caller's role, as Base UI does, and drops the orientation once it isn't a separator", async () => {
+    for (let orientation of ['horizontal', 'vertical'] as const) {
+      let separator = attributes(await renderToString(<Separator role="none" orientation={orientation} />), 'div')
+
+      assert.equal(separator.get('role'), 'none')
+      assert.equal(separator.has('aria-orientation'), false)
+      assert.equal(separator.get('data-orientation'), orientation)
+    }
+  })
+
+  it('keeps the decorative prop of earlier copies, as role="none"', async () => {
     for (let orientation of ['horizontal', 'vertical'] as const) {
       let separator = attributes(await renderToString(<Separator decorative orientation={orientation} />), 'div')
 

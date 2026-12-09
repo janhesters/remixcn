@@ -66,7 +66,7 @@ export const Page = clientEntry(import.meta.url, function Page() {
       <SidebarInset>
         <header mix={styles.header}>
           <SidebarTrigger mix={styles.trigger} />
-          <Separator orientation="vertical" decorative mix={styles.separator} />
+          <Separator orientation="vertical" mix={styles.separator} />
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem mix={styles.wideOnly}>

@@ -246,7 +246,7 @@ function PageHeader(handle: Handle<{ title: string; children?: RemixNode }>) {
   return () => (
     <header mix={styles.header}>
       <SidebarTrigger />
-      <Separator orientation="vertical" decorative mix={styles.separator} />
+      <Separator orientation="vertical" mix={styles.separator} />
       <h1 mix={styles.title}>{handle.props.title}</h1>
       {handle.props.children}
     </header>

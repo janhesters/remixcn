@@ -8,11 +8,12 @@ export const page = componentPage({
   usage: `import { Separator } from '#remixcn/ui/separator.tsx'
 
 <Separator />
-<Separator orientation="vertical" decorative />`,
+<Separator orientation="vertical" />`,
   usageNotes: () => (
     <P>
-      Use a meaningful separator between sections, and a <Code>decorative</Code> one between things that already read as
-      separate, such as links in a row.
+      It renders the <Code>separator</Code> role with its orientation, as Base UI does. Pass <Code>role="none"</Code> to
+      hide a line that only draws from assistive technology. The <Code>decorative</Code> prop of earlier versions still
+      does the same, so blocks you copied before keep working.
     </P>
   ),
   examples: {
@@ -26,7 +27,8 @@ export const page = componentPage({
   accessibility: () => (
     <List>
       <li>
-        A meaningful separator has the <Code>separator</Code> role and its orientation. A decorative one is hidden.
+        A separator has the <Code>separator</Code> role and its orientation. One you give <Code>role="none"</Code> is
+        hidden, without an orientation.
       </li>
       <li>
         A list may hold only its items, so put separators between lists, not in them, or use Item's{' '}

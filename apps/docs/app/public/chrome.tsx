@@ -414,15 +414,15 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
           <div data-docs-header-end="">
             {/* The open Menu keeps the rest of the page inert, the search too, so it closes first. */}
             <DocsSearch entries={search} index={searchIndex} onOpen={closeMenuForSearch} />
-            <Separator orientation="vertical" decorative data-docs-search-separator="" />
+            <Separator orientation="vertical" role="none" data-docs-search-separator="" />
             <a href={repository} mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>
               GitHub
             </a>
-            <Separator orientation="vertical" decorative data-docs-theme-separator="" />
+            <Separator orientation="vertical" role="none" data-docs-theme-separator="" />
             <ThemeToggle />
             {action ? (
               <>
-                <Separator orientation="vertical" decorative data-docs-action-separator="" />
+                <Separator orientation="vertical" role="none" data-docs-action-separator="" />
                 <Button size="sm" aria-haspopup="dialog" data-docs-app-action={action.name}>
                   {action.label}
                 </Button>

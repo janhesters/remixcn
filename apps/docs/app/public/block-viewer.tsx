@@ -247,7 +247,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
               </TabsTrigger>
             </TabsList>
           </Tabs>
-          <Separator orientation="vertical" decorative data-docs-block-separator="views" />
+          <Separator orientation="vertical" role="none" data-docs-block-separator="views" />
           <a href={`#${name}`} data-docs-block-description="">
             {description.replace(/\.$/, '')}
           </a>
@@ -273,7 +273,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
                   <PhoneIcon />
                 </ToggleGroupItem>
               </ToggleGroup>
-              <Separator orientation="vertical" decorative data-docs-block-separator="widths" />
+              <Separator orientation="vertical" role="none" data-docs-block-separator="widths" />
               <a
                 href={src}
                 target="_blank"
@@ -284,7 +284,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
                 <OpenIcon />
                 <span mix={hidden}>Open {title} in a new tab</span>
               </a>
-              <Separator orientation="vertical" decorative data-docs-block-separator="open" />
+              <Separator orientation="vertical" role="none" data-docs-block-separator="open" />
               <Button
                 variant="ghost"
                 size="icon-xs"
@@ -297,7 +297,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
                 <ReloadIcon />
               </Button>
             </div>
-            <Separator orientation="vertical" decorative data-docs-block-separator="tools" />
+            <Separator orientation="vertical" role="none" data-docs-block-separator="tools" />
             <Button
               variant="outline"
               size="sm"
