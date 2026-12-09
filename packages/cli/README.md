@@ -104,6 +104,8 @@ remixcn view button
 
 `remixcn mcp` lets an AI client find RemixCN items and the command that installs them. It reads the registries in `components.json`, and `@remixcn`, and speaks MCP on stdin and stdout: version 2026-07-28, and 2025-11-25 for clients that start with `initialize`.
 
+The server needs no setup to read: in an app without `components.json`, before `init`, it still lists, searches and shows `@remixcn` items. `init` prepares the app for installing them, so run it once before the `remixcn add` command a tool returns, which refuses an app without `components.json`. `add` keeps each file's license header; shadcn's CLI installs the license texts but leaves the header out.
+
 Add it to your client in the app's root. `remixcn` changes no client config itself.
 
 Claude Code, in `.mcp.json`, and Cursor, in `.cursor/mcp.json`:
