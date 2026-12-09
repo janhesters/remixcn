@@ -1,10 +1,13 @@
 // Captures the Sources, Inline Citation and File Tree examples in headless
-// Chromium for UI reviews: desktop and narrow pages in both themes, then
+// Chromium for UI reviews: desktop and 390px pages in both themes, then
 // states that differ from the first render: a citation's card opened with
 // the keyboard, a file tree after the keyboard closed a folder and selected
-// a file, the sources demo while it plays, the selected file in forced
-// colors, right-to-left text, and a narrow screen with text at 200%. Run
-// `bun run capture:references-examples`.
+// a file, a controlled tree whose owner cleared the selection after removing
+// the selected file, the sources demo while it plays, the selected file in
+// forced colors, right-to-left text, and a 390px screen with text at 200%.
+// Each narrow shot's name says its width, 390px, a phone's. The 320px reflow,
+// also with text at 200%, is checked in test/references.test.e2e.ts, not
+// captured. Run `bun run capture:references-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -38,8 +41,8 @@ function example(page: Page, title: string) {
 const shots: Shot[] = [
   { name: 'desktop-light', width: desktop, colorScheme: 'light' },
   { name: 'desktop-dark', width: desktop, colorScheme: 'dark' },
-  { name: 'narrow-light', width: narrow, colorScheme: 'light' },
-  { name: 'narrow-dark', width: narrow, colorScheme: 'dark' },
+  { name: 'narrow-390-light', width: narrow, colorScheme: 'light' },
+  { name: 'narrow-390-dark', width: narrow, colorScheme: 'dark' },
   {
     name: 'citation-keyboard-dark',
     width: desktop,
@@ -73,6 +76,19 @@ const shots: Shot[] = [
     },
   },
   {
+    name: 'file-tree-controlled-cleared-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[data-example="Controlled"]',
+    async prepare(page) {
+      let controlled = example(page, 'Controlled')
+      await controlled.getByRole('button', { name: 'README.md', exact: true }).click()
+      await controlled.getByText('selected: README.md').waitFor()
+      await controlled.getByRole('button', { name: 'Remove README.md' }).click()
+      await controlled.getByText('selected: none').waitFor()
+    },
+  },
+  {
     name: 'sources-demo-playing-light',
     width: desktop,
     colorScheme: 'light',
@@ -98,7 +114,7 @@ const shots: Shot[] = [
     clip: '[aria-labelledby="direction"]',
   },
   {
-    name: 'narrow-text-200-light',
+    name: 'narrow-390-text-200-light',
     width: narrow,
     colorScheme: 'light',
     fontSize: '32px',
