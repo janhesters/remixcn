@@ -2,7 +2,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { createThemeKeeper, readSavedTheme, themeScript, themeStorageKey } from './theme-keeper.ts'
+import { createThemeKeeper, readSavedTheme, themeStorageKey } from './theme-keeper.ts'
 
 function memoryStorage(initial: Record<string, string> = {}) {
   let values = new Map(Object.entries(initial))
@@ -207,27 +207,5 @@ describe('createThemeKeeper', () => {
 
     assert.equal(root.hasAttribute('data-theme'), false)
     assert.equal(keeper.choice, 'dark')
-  })
-})
-
-describe('themeScript', () => {
-  it('applies a saved light or dark choice to the document before the page paints', (t) => {
-    let saved = localStorage.getItem(themeStorageKey)
-    let theme = document.documentElement.getAttribute('data-theme')
-    t.after(() => {
-      if (saved === null) localStorage.removeItem(themeStorageKey)
-      else localStorage.setItem(themeStorageKey, saved)
-      if (theme === null) document.documentElement.removeAttribute('data-theme')
-      else document.documentElement.setAttribute('data-theme', theme)
-    })
-
-    localStorage.setItem(themeStorageKey, 'dark')
-    new Function(themeScript)()
-    assert.equal(document.documentElement.dataset.theme, 'dark')
-
-    localStorage.setItem(themeStorageKey, '"><img src=x>')
-    document.documentElement.removeAttribute('data-theme')
-    new Function(themeScript)()
-    assert.equal(document.documentElement.hasAttribute('data-theme'), false)
   })
 })

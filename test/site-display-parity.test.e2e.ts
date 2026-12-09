@@ -91,14 +91,15 @@ function names(page: Page) {
  * Waits up to 5 seconds for an element to take focus. A menu shows before its
  * focus scope moves focus into it, which WebKit can paint a frame apart.
  * Playwright keeps the deadline, so it ends on time also when the page stops
- * drawing frames.
+ * drawing frames. A failure names the locator and keeps Playwright's error as
+ * its cause, without another lookup that could wait on a menu that closed.
  */
 async function waitForFocus(locator: ReturnType<Page['locator']>) {
   let element = await locator.elementHandle()
   try {
     await locator.page().waitForFunction((target) => target === document.activeElement, element, { timeout: 5_000 })
   } catch (error) {
-    throw new Error(`${await locator.textContent()} never took focus`, { cause: error })
+    throw new Error(`${locator} never took focus within 5 seconds`, { cause: error })
   }
 }
 
